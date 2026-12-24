@@ -44,28 +44,28 @@ export function instanceOfDimensionKind(value: any): boolean {
 /**
  * Decodes JSON data into `DimensionKind`.
  */
-export function DimensionKindFromJSON(json: any): DimensionKind {
-    return DimensionKindFromJSONTyped(json, false);
+export function DimensionKindFromWire(json: any): DimensionKind {
+    return DimensionKindFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `DimensionKind`, optionally ignoring discriminators.
  */
-export function DimensionKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): DimensionKind {
+export function DimensionKindFromWireTyped(json: any, ignoreDiscriminator: boolean): DimensionKind {
     return json as DimensionKind;
 }
 
 /**
  * Encodes `DimensionKind` as JSON-compatible data.
  */
-export function DimensionKindToJSON(value?: DimensionKind | null): any {
+export function DimensionKindToWire(value?: DimensionKind | null): any {
     return value as any;
 }
 
 /**
  * Encodes `DimensionKind` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function DimensionKindToJSONTyped(value: any, ignoreDiscriminator: boolean): DimensionKind {
+export function DimensionKindToWireTyped(value: any, ignoreDiscriminator: boolean): DimensionKind {
     return value as DimensionKind;
 }
 

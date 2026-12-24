@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { OsbOrigin } from '../../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../../core/OsbOrigin';
 import type { Vector3 } from '../../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../../core/Vector3';
 
 /**
@@ -69,22 +69,22 @@ export function instanceOfOriginResolveAnchor3dRequest(value: object): value is 
 /**
  * Decodes JSON data into `OriginResolveAnchor3dRequest`.
  */
-export function OriginResolveAnchor3dRequestFromJSON(json: any): OriginResolveAnchor3dRequest {
-    return OriginResolveAnchor3dRequestFromJSONTyped(json, false);
+export function OriginResolveAnchor3dRequestFromWire(json: any): OriginResolveAnchor3dRequest {
+    return OriginResolveAnchor3dRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OriginResolveAnchor3dRequest`, optionally ignoring discriminators.
  */
-export function OriginResolveAnchor3dRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): OriginResolveAnchor3dRequest {
+export function OriginResolveAnchor3dRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): OriginResolveAnchor3dRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'anchor': Vector3FromJSON(json['anchor']),
+        'anchor': Vector3FromWire(json['anchor']),
         'height': json['height'],
-        'origin': OsbOriginFromJSON(json['origin']),
+        'origin': OsbOriginFromWire(json['origin']),
         'width': json['width'],
     };
 }
@@ -92,23 +92,23 @@ export function OriginResolveAnchor3dRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `OriginResolveAnchor3dRequest` as JSON-compatible data.
  */
-export function OriginResolveAnchor3dRequestToJSON(json: any): OriginResolveAnchor3dRequest {
-    return OriginResolveAnchor3dRequestToJSONTyped(json, false);
+export function OriginResolveAnchor3dRequestToWire(json: any): OriginResolveAnchor3dRequest {
+    return OriginResolveAnchor3dRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `OriginResolveAnchor3dRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OriginResolveAnchor3dRequestToJSONTyped(value?: OriginResolveAnchor3dRequest | null, ignoreDiscriminator: boolean = false): any {
+export function OriginResolveAnchor3dRequestToWireTyped(value?: OriginResolveAnchor3dRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'anchor': Vector3ToJSON(value['anchor']),
+        'anchor': Vector3ToWire(value['anchor']),
         'height': value['height'],
-        'origin': OsbOriginToJSON(value['origin']),
+        'origin': OsbOriginToWire(value['origin']),
         'width': value['width'],
     };
 }

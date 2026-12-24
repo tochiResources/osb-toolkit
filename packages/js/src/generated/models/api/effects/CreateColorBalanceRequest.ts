@@ -73,14 +73,14 @@ export function instanceOfCreateColorBalanceRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateColorBalanceRequest`.
  */
-export function CreateColorBalanceRequestFromJSON(json: any): CreateColorBalanceRequest {
-    return CreateColorBalanceRequestFromJSONTyped(json, false);
+export function CreateColorBalanceRequestFromWire(json: any): CreateColorBalanceRequest {
+    return CreateColorBalanceRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateColorBalanceRequest`, optionally ignoring discriminators.
  */
-export function CreateColorBalanceRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateColorBalanceRequest {
+export function CreateColorBalanceRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateColorBalanceRequest {
     if (json == null) {
         return json;
     }
@@ -102,14 +102,14 @@ export function CreateColorBalanceRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateColorBalanceRequest` as JSON-compatible data.
  */
-export function CreateColorBalanceRequestToJSON(json: any): CreateColorBalanceRequest {
-    return CreateColorBalanceRequestToJSONTyped(json, false);
+export function CreateColorBalanceRequestToWire(json: any): CreateColorBalanceRequest {
+    return CreateColorBalanceRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateColorBalanceRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateColorBalanceRequestToJSONTyped(value?: CreateColorBalanceRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateColorBalanceRequestToWireTyped(value?: CreateColorBalanceRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

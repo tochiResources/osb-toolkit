@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { StylizeEffectsAPI } from '../../../../api/effects/StylizeEffectsAPI';
 import type { Color4 } from '../../../../models/color/Color4';
 import type { Effect } from '../../../../models/effects/Effect';
@@ -58,7 +57,7 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createBlockReveal: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createBlockReveal(options));
+        return new StylizeEffectsAPI(this.configuration).createBlockReveal(options);
     }
 
     /**
@@ -99,7 +98,7 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createBrushStrokes: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createBrushStrokes(options));
+        return new StylizeEffectsAPI(this.configuration).createBrushStrokes(options);
     }
 
     /**
@@ -145,7 +144,7 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createCartoon: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createCartoon(options));
+        return new StylizeEffectsAPI(this.configuration).createCartoon(options);
     }
 
     /**
@@ -183,7 +182,7 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createChannelThreshold: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createChannelThreshold(options));
+        return new StylizeEffectsAPI(this.configuration).createChannelThreshold(options);
     }
 
     /**
@@ -221,7 +220,7 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createColorEmboss: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createColorEmboss(options));
+        return new StylizeEffectsAPI(this.configuration).createColorEmboss(options);
     }
 
     /**
@@ -261,7 +260,7 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createEdgeTileRepeat: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createEdgeTileRepeat(options));
+        return new StylizeEffectsAPI(this.configuration).createEdgeTileRepeat(options);
     }
 
     /**
@@ -299,7 +298,7 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createEmboss: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createEmboss(options));
+        return new StylizeEffectsAPI(this.configuration).createEmboss(options);
     }
 
     /**
@@ -336,7 +335,7 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createFilmBurn: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createFilmBurn(options));
+        return new StylizeEffectsAPI(this.configuration).createFilmBurn(options);
     }
 
     /**
@@ -372,7 +371,7 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createFindEdges: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createFindEdges(options));
+        return new StylizeEffectsAPI(this.configuration).createFindEdges(options);
     }
 
     /**
@@ -423,7 +422,7 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createGlassRelief: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createGlassRelief(options));
+        return new StylizeEffectsAPI(this.configuration).createGlassRelief(options);
     }
 
     /**
@@ -471,7 +470,7 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createGlow: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createGlow(options));
+        return new StylizeEffectsAPI(this.configuration).createGlow(options);
     }
 
     /**
@@ -511,7 +510,7 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createHexagonalTiles: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createHexagonalTiles(options));
+        return new StylizeEffectsAPI(this.configuration).createHexagonalTiles(options);
     }
 
     /**
@@ -550,7 +549,7 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createKaleidoscope: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createKaleidoscope(options));
+        return new StylizeEffectsAPI(this.configuration).createKaleidoscope(options);
     }
 
     /**
@@ -587,7 +586,7 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createMosaic: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createMosaic(options));
+        return new StylizeEffectsAPI(this.configuration).createMosaic(options);
     }
 
     /**
@@ -629,7 +628,7 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createMotionTile: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createMotionTile(options));
+        return new StylizeEffectsAPI(this.configuration).createMotionTile(options);
     }
 
     /**
@@ -670,7 +669,7 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createPaletteMap: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createPaletteMap(options));
+        return new StylizeEffectsAPI(this.configuration).createPaletteMap(options);
     }
 
     /**
@@ -724,7 +723,7 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createPlasticShading: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createPlasticShading(options));
+        return new StylizeEffectsAPI(this.configuration).createPlasticShading(options);
     }
 
     /**
@@ -759,7 +758,7 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createPosterize: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createPosterize(options));
+        return new StylizeEffectsAPI(this.configuration).createPosterize(options);
     }
 
     /**
@@ -800,7 +799,7 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createRGBThreshold: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createRGBThreshold(options));
+        return new StylizeEffectsAPI(this.configuration).createRGBThreshold(options);
     }
 
     /**
@@ -847,7 +846,7 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createRoughenEdges: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createRoughenEdges(options));
+        return new StylizeEffectsAPI(this.configuration).createRoughenEdges(options);
     }
 
     /**
@@ -884,7 +883,7 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createScatter: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createScatter(options));
+        return new StylizeEffectsAPI(this.configuration).createScatter(options);
     }
 
     /**
@@ -926,7 +925,7 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createStrobeLight: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createStrobeLight(options));
+        return new StylizeEffectsAPI(this.configuration).createStrobeLight(options);
     }
 
     /**
@@ -964,7 +963,7 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createTexturize: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createTexturize(options));
+        return new StylizeEffectsAPI(this.configuration).createTexturize(options);
     }
 
     /**
@@ -999,7 +998,7 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createThreshold: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createThreshold(options));
+        return new StylizeEffectsAPI(this.configuration).createThreshold(options);
     }
 
     /**
@@ -1037,6 +1036,6 @@ export abstract class StylizeEffects {
             : (() => {
                   throw new TypeError(`createVignette: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StylizeEffectsAPI(this.configuration).createVignette(options));
+        return new StylizeEffectsAPI(this.configuration).createVignette(options);
     }
 }

@@ -38,14 +38,14 @@ export function instanceOfBeatmapNameRequest(value: object): value is BeatmapNam
 /**
  * Decodes JSON data into `BeatmapNameRequest`.
  */
-export function BeatmapNameRequestFromJSON(json: any): BeatmapNameRequest {
-    return BeatmapNameRequestFromJSONTyped(json, false);
+export function BeatmapNameRequestFromWire(json: any): BeatmapNameRequest {
+    return BeatmapNameRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `BeatmapNameRequest`, optionally ignoring discriminators.
  */
-export function BeatmapNameRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): BeatmapNameRequest {
+export function BeatmapNameRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): BeatmapNameRequest {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function BeatmapNameRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `BeatmapNameRequest` as JSON-compatible data.
  */
-export function BeatmapNameRequestToJSON(json: any): BeatmapNameRequest {
-    return BeatmapNameRequestToJSONTyped(json, false);
+export function BeatmapNameRequestToWire(json: any): BeatmapNameRequest {
+    return BeatmapNameRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `BeatmapNameRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function BeatmapNameRequestToJSONTyped(value?: BeatmapNameRequest | null, ignoreDiscriminator: boolean = false): any {
+export function BeatmapNameRequestToWireTyped(value?: BeatmapNameRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

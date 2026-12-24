@@ -48,14 +48,14 @@ export function instanceOfOptimizeOsuStats(value: object): value is OptimizeOsuS
 /**
  * Decodes JSON data into `OptimizeOsuStats`.
  */
-export function OptimizeOsuStatsFromJSON(json: any): OptimizeOsuStats {
-    return OptimizeOsuStatsFromJSONTyped(json, false);
+export function OptimizeOsuStatsFromWire(json: any): OptimizeOsuStats {
+    return OptimizeOsuStatsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OptimizeOsuStats`, optionally ignoring discriminators.
  */
-export function OptimizeOsuStatsFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptimizeOsuStats {
+export function OptimizeOsuStatsFromWireTyped(json: any, ignoreDiscriminator: boolean): OptimizeOsuStats {
     if (json == null) {
         return json;
     }
@@ -70,14 +70,14 @@ export function OptimizeOsuStatsFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `OptimizeOsuStats` as JSON-compatible data.
  */
-export function OptimizeOsuStatsToJSON(json: any): OptimizeOsuStats {
-    return OptimizeOsuStatsToJSONTyped(json, false);
+export function OptimizeOsuStatsToWire(json: any): OptimizeOsuStats {
+    return OptimizeOsuStatsToWireTyped(json, false);
 }
 
 /**
  * Encodes `OptimizeOsuStats` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OptimizeOsuStatsToJSONTyped(value?: OptimizeOsuStats | null, ignoreDiscriminator: boolean = false): any {
+export function OptimizeOsuStatsToWireTyped(value?: OptimizeOsuStats | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

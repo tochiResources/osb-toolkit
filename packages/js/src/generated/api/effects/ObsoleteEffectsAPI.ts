@@ -15,53 +15,53 @@
 import * as runtime from '../../runtime';
 import {
     type CreateBasic3DRequest,
-    CreateBasic3DRequestFromJSON,
-    CreateBasic3DRequestToJSON,
+    CreateBasic3DRequestFromWire,
+    CreateBasic3DRequestToWire,
 } from '../../models/index';
 import {
     type CreateBasicTextRequest,
-    CreateBasicTextRequestFromJSON,
-    CreateBasicTextRequestToJSON,
+    CreateBasicTextRequestFromWire,
+    CreateBasicTextRequestToWire,
 } from '../../models/index';
 import {
     type CreateColorKeyRequest,
-    CreateColorKeyRequestFromJSON,
-    CreateColorKeyRequestToJSON,
+    CreateColorKeyRequestFromWire,
+    CreateColorKeyRequestToWire,
 } from '../../models/index';
 import {
     type CreateGaussianBlurLegacyRequest,
-    CreateGaussianBlurLegacyRequestFromJSON,
-    CreateGaussianBlurLegacyRequestToJSON,
+    CreateGaussianBlurLegacyRequestFromWire,
+    CreateGaussianBlurLegacyRequestToWire,
 } from '../../models/index';
 import {
     type CreateLightningRequest,
-    CreateLightningRequestFromJSON,
-    CreateLightningRequestToJSON,
+    CreateLightningRequestFromWire,
+    CreateLightningRequestToWire,
 } from '../../models/index';
 import {
     type CreateLumaKeyRequest,
-    CreateLumaKeyRequestFromJSON,
-    CreateLumaKeyRequestToJSON,
+    CreateLumaKeyRequestFromWire,
+    CreateLumaKeyRequestToWire,
 } from '../../models/index';
 import {
     type CreatePathTextRequest,
-    CreatePathTextRequestFromJSON,
-    CreatePathTextRequestToJSON,
+    CreatePathTextRequestFromWire,
+    CreatePathTextRequestToWire,
 } from '../../models/index';
 import {
     type CreateReduceInterlaceFlickerRequest,
-    CreateReduceInterlaceFlickerRequestFromJSON,
-    CreateReduceInterlaceFlickerRequestToJSON,
+    CreateReduceInterlaceFlickerRequestFromWire,
+    CreateReduceInterlaceFlickerRequestToWire,
 } from '../../models/index';
 import {
     type CreateSpillSuppressorRequest,
-    CreateSpillSuppressorRequestFromJSON,
-    CreateSpillSuppressorRequestToJSON,
+    CreateSpillSuppressorRequestFromWire,
+    CreateSpillSuppressorRequestToWire,
 } from '../../models/index';
 import {
     type Effect,
-    EffectFromJSON,
-    EffectToJSON,
+    EffectFromWire,
+    EffectToWire,
 } from '../../models/index';
 
 /**
@@ -92,9 +92,10 @@ export class ObsoleteEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateBasic3DRequestToJSON(requestParameters['createBasic3DRequest']),
+            body: CreateBasic3DRequestToWire(createBasic3DRequest),
+            onProgress: (createBasic3DRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -119,9 +120,10 @@ export class ObsoleteEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateBasicTextRequestToJSON(requestParameters['createBasicTextRequest']),
+            body: CreateBasicTextRequestToWire(createBasicTextRequest),
+            onProgress: (createBasicTextRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -146,9 +148,10 @@ export class ObsoleteEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateColorKeyRequestToJSON(requestParameters['createColorKeyRequest']),
+            body: CreateColorKeyRequestToWire(createColorKeyRequest),
+            onProgress: (createColorKeyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -173,9 +176,10 @@ export class ObsoleteEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateGaussianBlurLegacyRequestToJSON(requestParameters['createGaussianBlurLegacyRequest']),
+            body: CreateGaussianBlurLegacyRequestToWire(createGaussianBlurLegacyRequest),
+            onProgress: (createGaussianBlurLegacyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -200,9 +204,10 @@ export class ObsoleteEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateLightningRequestToJSON(requestParameters['createLightningRequest']),
+            body: CreateLightningRequestToWire(createLightningRequest),
+            onProgress: (createLightningRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -227,9 +232,10 @@ export class ObsoleteEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateLumaKeyRequestToJSON(requestParameters['createLumaKeyRequest']),
+            body: CreateLumaKeyRequestToWire(createLumaKeyRequest),
+            onProgress: (createLumaKeyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -254,9 +260,10 @@ export class ObsoleteEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreatePathTextRequestToJSON(requestParameters['createPathTextRequest']),
+            body: CreatePathTextRequestToWire(createPathTextRequest),
+            onProgress: (createPathTextRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -281,9 +288,10 @@ export class ObsoleteEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateReduceInterlaceFlickerRequestToJSON(requestParameters['createReduceInterlaceFlickerRequest']),
+            body: CreateReduceInterlaceFlickerRequestToWire(createReduceInterlaceFlickerRequest),
+            onProgress: (createReduceInterlaceFlickerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -308,9 +316,10 @@ export class ObsoleteEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateSpillSuppressorRequestToJSON(requestParameters['createSpillSuppressorRequest']),
+            body: CreateSpillSuppressorRequestToWire(createSpillSuppressorRequest),
+            onProgress: (createSpillSuppressorRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
 }

@@ -38,14 +38,14 @@ export function instanceOfIoStreamHandle(value: object): value is IoStreamHandle
 /**
  * Decodes JSON data into `IoStreamHandle`.
  */
-export function IoStreamHandleFromJSON(json: any): IoStreamHandle {
-    return IoStreamHandleFromJSONTyped(json, false);
+export function IoStreamHandleFromWire(json: any): IoStreamHandle {
+    return IoStreamHandleFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoStreamHandle`, optionally ignoring discriminators.
  */
-export function IoStreamHandleFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoStreamHandle {
+export function IoStreamHandleFromWireTyped(json: any, ignoreDiscriminator: boolean): IoStreamHandle {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function IoStreamHandleFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `IoStreamHandle` as JSON-compatible data.
  */
-export function IoStreamHandleToJSON(json: any): IoStreamHandle {
-    return IoStreamHandleToJSONTyped(json, false);
+export function IoStreamHandleToWire(json: any): IoStreamHandle {
+    return IoStreamHandleToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoStreamHandle` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoStreamHandleToJSONTyped(value?: IoStreamHandle | null, ignoreDiscriminator: boolean = false): any {
+export function IoStreamHandleToWireTyped(value?: IoStreamHandle | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

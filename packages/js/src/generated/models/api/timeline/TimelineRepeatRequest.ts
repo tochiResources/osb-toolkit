@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { TimelineTree } from '../../timeline/TimelineTree';
 import {
-    TimelineTreeFromJSON,
-    TimelineTreeFromJSONTyped,
-    TimelineTreeToJSON,
-    TimelineTreeToJSONTyped,
+    TimelineTreeFromWire,
+    TimelineTreeFromWireTyped,
+    TimelineTreeToWire,
+    TimelineTreeToWireTyped,
 } from '../../timeline/TimelineTree';
 
 /**
@@ -53,14 +53,14 @@ export function instanceOfTimelineRepeatRequest(value: object): value is Timelin
 /**
  * Decodes JSON data into `TimelineRepeatRequest`.
  */
-export function TimelineRepeatRequestFromJSON(json: any): TimelineRepeatRequest {
-    return TimelineRepeatRequestFromJSONTyped(json, false);
+export function TimelineRepeatRequestFromWire(json: any): TimelineRepeatRequest {
+    return TimelineRepeatRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineRepeatRequest`, optionally ignoring discriminators.
  */
-export function TimelineRepeatRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineRepeatRequest {
+export function TimelineRepeatRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineRepeatRequest {
     if (json == null) {
         return json;
     }
@@ -68,21 +68,21 @@ export function TimelineRepeatRequestFromJSONTyped(json: any, ignoreDiscriminato
         
         'count': json['count'] === undefined ? undefined : json['count'] === null ? null : json['count'],
         'pingPong': json['pingPong'] === undefined ? undefined : json['pingPong'] === null ? null : json['pingPong'],
-        'timeline': TimelineTreeFromJSON(json['timeline']),
+        'timeline': TimelineTreeFromWire(json['timeline']),
     };
 }
 
 /**
  * Encodes `TimelineRepeatRequest` as JSON-compatible data.
  */
-export function TimelineRepeatRequestToJSON(json: any): TimelineRepeatRequest {
-    return TimelineRepeatRequestToJSONTyped(json, false);
+export function TimelineRepeatRequestToWire(json: any): TimelineRepeatRequest {
+    return TimelineRepeatRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineRepeatRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineRepeatRequestToJSONTyped(value?: TimelineRepeatRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineRepeatRequestToWireTyped(value?: TimelineRepeatRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -91,7 +91,7 @@ export function TimelineRepeatRequestToJSONTyped(value?: TimelineRepeatRequest |
         
         'count': value['count'],
         'pingPong': value['pingPong'],
-        'timeline': TimelineTreeToJSON(value['timeline']),
+        'timeline': TimelineTreeToWire(value['timeline']),
     };
 }
 

@@ -61,14 +61,14 @@ export function instanceOfCreateOCIOColorSpaceTransformRequest(value: object): v
 /**
  * Decodes JSON data into `CreateOCIOColorSpaceTransformRequest`.
  */
-export function CreateOCIOColorSpaceTransformRequestFromJSON(json: any): CreateOCIOColorSpaceTransformRequest {
-    return CreateOCIOColorSpaceTransformRequestFromJSONTyped(json, false);
+export function CreateOCIOColorSpaceTransformRequestFromWire(json: any): CreateOCIOColorSpaceTransformRequest {
+    return CreateOCIOColorSpaceTransformRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateOCIOColorSpaceTransformRequest`, optionally ignoring discriminators.
  */
-export function CreateOCIOColorSpaceTransformRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateOCIOColorSpaceTransformRequest {
+export function CreateOCIOColorSpaceTransformRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateOCIOColorSpaceTransformRequest {
     if (json == null) {
         return json;
     }
@@ -87,14 +87,14 @@ export function CreateOCIOColorSpaceTransformRequestFromJSONTyped(json: any, ign
 /**
  * Encodes `CreateOCIOColorSpaceTransformRequest` as JSON-compatible data.
  */
-export function CreateOCIOColorSpaceTransformRequestToJSON(json: any): CreateOCIOColorSpaceTransformRequest {
-    return CreateOCIOColorSpaceTransformRequestToJSONTyped(json, false);
+export function CreateOCIOColorSpaceTransformRequestToWire(json: any): CreateOCIOColorSpaceTransformRequest {
+    return CreateOCIOColorSpaceTransformRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateOCIOColorSpaceTransformRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateOCIOColorSpaceTransformRequestToJSONTyped(value?: CreateOCIOColorSpaceTransformRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateOCIOColorSpaceTransformRequestToWireTyped(value?: CreateOCIOColorSpaceTransformRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

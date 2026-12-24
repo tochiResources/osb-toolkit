@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../core/OsbLayer';
 
 /**
@@ -57,14 +57,14 @@ export function instanceOfImportLayerGroup(value: object): value is ImportLayerG
 /**
  * Decodes JSON data into `ImportLayerGroup`.
  */
-export function ImportLayerGroupFromJSON(json: any): ImportLayerGroup {
-    return ImportLayerGroupFromJSONTyped(json, false);
+export function ImportLayerGroupFromWire(json: any): ImportLayerGroup {
+    return ImportLayerGroupFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImportLayerGroup`, optionally ignoring discriminators.
  */
-export function ImportLayerGroupFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImportLayerGroup {
+export function ImportLayerGroupFromWireTyped(json: any, ignoreDiscriminator: boolean): ImportLayerGroup {
     if (json == null) {
         return json;
     }
@@ -72,21 +72,21 @@ export function ImportLayerGroupFromJSONTyped(json: any, ignoreDiscriminator: bo
         
         'layers': json['layers'],
         'name': json['name'],
-        'osbLayer': OsbLayerFromJSON(json['osbLayer']),
+        'osbLayer': OsbLayerFromWire(json['osbLayer']),
     };
 }
 
 /**
  * Encodes `ImportLayerGroup` as JSON-compatible data.
  */
-export function ImportLayerGroupToJSON(json: any): ImportLayerGroup {
-    return ImportLayerGroupToJSONTyped(json, false);
+export function ImportLayerGroupToWire(json: any): ImportLayerGroup {
+    return ImportLayerGroupToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImportLayerGroup` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImportLayerGroupToJSONTyped(value?: ImportLayerGroup | null, ignoreDiscriminator: boolean = false): any {
+export function ImportLayerGroupToWireTyped(value?: ImportLayerGroup | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -95,7 +95,7 @@ export function ImportLayerGroupToJSONTyped(value?: ImportLayerGroup | null, ign
         
         'layers': value['layers'],
         'name': value['name'],
-        'osbLayer': OsbLayerToJSON(value['osbLayer']),
+        'osbLayer': OsbLayerToWire(value['osbLayer']),
     };
 }
 

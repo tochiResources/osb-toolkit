@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { Channel2d } from '../../keyframe/Channel2d';
 import {
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
-    Channel2dToJSONTyped,
+    Channel2dFromWire,
+    Channel2dFromWireTyped,
+    Channel2dToWire,
+    Channel2dToWireTyped,
 } from '../../keyframe/Channel2d';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../../command/StoryboardCommandKind';
 
 /**
@@ -77,38 +77,38 @@ export function instanceOfKeyframeMergeKeyframesRequest(value: object): value is
 /**
  * Decodes JSON data into `KeyframeMergeKeyframesRequest`.
  */
-export function KeyframeMergeKeyframesRequestFromJSON(json: any): KeyframeMergeKeyframesRequest {
-    return KeyframeMergeKeyframesRequestFromJSONTyped(json, false);
+export function KeyframeMergeKeyframesRequestFromWire(json: any): KeyframeMergeKeyframesRequest {
+    return KeyframeMergeKeyframesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `KeyframeMergeKeyframesRequest`, optionally ignoring discriminators.
  */
-export function KeyframeMergeKeyframesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): KeyframeMergeKeyframesRequest {
+export function KeyframeMergeKeyframesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): KeyframeMergeKeyframesRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'amount': json['amount'] === undefined ? undefined : json['amount'] === null ? null : json['amount'],
-        'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromJSON(json['channel']),
-        'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
-        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromJSON(json['kind']),
-        'other': Channel2dFromJSON(json['other']),
+        'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromWire(json['channel']),
+        'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
+        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromWire(json['kind']),
+        'other': Channel2dFromWire(json['other']),
     };
 }
 
 /**
  * Encodes `KeyframeMergeKeyframesRequest` as JSON-compatible data.
  */
-export function KeyframeMergeKeyframesRequestToJSON(json: any): KeyframeMergeKeyframesRequest {
-    return KeyframeMergeKeyframesRequestToJSONTyped(json, false);
+export function KeyframeMergeKeyframesRequestToWire(json: any): KeyframeMergeKeyframesRequest {
+    return KeyframeMergeKeyframesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `KeyframeMergeKeyframesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function KeyframeMergeKeyframesRequestToJSONTyped(value?: KeyframeMergeKeyframesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function KeyframeMergeKeyframesRequestToWireTyped(value?: KeyframeMergeKeyframesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -116,10 +116,10 @@ export function KeyframeMergeKeyframesRequestToJSONTyped(value?: KeyframeMergeKe
     return {
         
         'amount': value['amount'],
-        'channel': Channel2dToJSON(value['channel']),
-        'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
-        'kind': StoryboardCommandKindToJSON(value['kind']),
-        'other': Channel2dToJSON(value['other']),
+        'channel': Channel2dToWire(value['channel']),
+        'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
+        'kind': StoryboardCommandKindToWire(value['kind']),
+        'other': Channel2dToWire(value['other']),
     };
 }
 

@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { ObsoleteEffectsAPI } from '../../../../api/effects/ObsoleteEffectsAPI';
 import type { Color4 } from '../../../../models/color/Color4';
 import type { Effect } from '../../../../models/effects/Effect';
@@ -57,7 +56,7 @@ export abstract class ObsoleteEffects {
             : (() => {
                   throw new TypeError(`createBasic3D: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ObsoleteEffectsAPI(this.configuration).createBasic3D(options));
+        return new ObsoleteEffectsAPI(this.configuration).createBasic3D(options);
     }
 
     /**
@@ -102,7 +101,7 @@ export abstract class ObsoleteEffects {
             : (() => {
                   throw new TypeError(`createBasicText: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ObsoleteEffectsAPI(this.configuration).createBasicText(options));
+        return new ObsoleteEffectsAPI(this.configuration).createBasicText(options);
     }
 
     /**
@@ -140,7 +139,7 @@ export abstract class ObsoleteEffects {
             : (() => {
                   throw new TypeError(`createColorKey: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ObsoleteEffectsAPI(this.configuration).createColorKey(options));
+        return new ObsoleteEffectsAPI(this.configuration).createColorKey(options);
     }
 
     /**
@@ -176,7 +175,7 @@ export abstract class ObsoleteEffects {
             : (() => {
                   throw new TypeError(`createGaussianBlurLegacy: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ObsoleteEffectsAPI(this.configuration).createGaussianBlurLegacy(options));
+        return new ObsoleteEffectsAPI(this.configuration).createGaussianBlurLegacy(options);
     }
 
     /**
@@ -235,7 +234,7 @@ export abstract class ObsoleteEffects {
             : (() => {
                   throw new TypeError(`createLightning: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ObsoleteEffectsAPI(this.configuration).createLightning(options));
+        return new ObsoleteEffectsAPI(this.configuration).createLightning(options);
     }
 
     /**
@@ -274,7 +273,7 @@ export abstract class ObsoleteEffects {
             : (() => {
                   throw new TypeError(`createLumaKey: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ObsoleteEffectsAPI(this.configuration).createLumaKey(options));
+        return new ObsoleteEffectsAPI(this.configuration).createLumaKey(options);
     }
 
     /**
@@ -340,7 +339,7 @@ export abstract class ObsoleteEffects {
             : (() => {
                   throw new TypeError(`createPathText: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ObsoleteEffectsAPI(this.configuration).createPathText(options));
+        return new ObsoleteEffectsAPI(this.configuration).createPathText(options);
     }
 
     /**
@@ -375,7 +374,7 @@ export abstract class ObsoleteEffects {
             : (() => {
                   throw new TypeError(`createReduceInterlaceFlicker: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ObsoleteEffectsAPI(this.configuration).createReduceInterlaceFlicker(options));
+        return new ObsoleteEffectsAPI(this.configuration).createReduceInterlaceFlicker(options);
     }
 
     /**
@@ -412,6 +411,6 @@ export abstract class ObsoleteEffects {
             : (() => {
                   throw new TypeError(`createSpillSuppressor: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ObsoleteEffectsAPI(this.configuration).createSpillSuppressor(options));
+        return new ObsoleteEffectsAPI(this.configuration).createSpillSuppressor(options);
     }
 }

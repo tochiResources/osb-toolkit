@@ -41,14 +41,14 @@ export function instanceOfCreateMedianRequest(value: object): value is CreateMed
 /**
  * Decodes JSON data into `CreateMedianRequest`.
  */
-export function CreateMedianRequestFromJSON(json: any): CreateMedianRequest {
-    return CreateMedianRequestFromJSONTyped(json, false);
+export function CreateMedianRequestFromWire(json: any): CreateMedianRequest {
+    return CreateMedianRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateMedianRequest`, optionally ignoring discriminators.
  */
-export function CreateMedianRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateMedianRequest {
+export function CreateMedianRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateMedianRequest {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function CreateMedianRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `CreateMedianRequest` as JSON-compatible data.
  */
-export function CreateMedianRequestToJSON(json: any): CreateMedianRequest {
-    return CreateMedianRequestToJSONTyped(json, false);
+export function CreateMedianRequestToWire(json: any): CreateMedianRequest {
+    return CreateMedianRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateMedianRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateMedianRequestToJSONTyped(value?: CreateMedianRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateMedianRequestToWireTyped(value?: CreateMedianRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

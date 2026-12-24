@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -60,20 +60,20 @@ export function instanceOfCreateRadialWipeRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreateRadialWipeRequest`.
  */
-export function CreateRadialWipeRequestFromJSON(json: any): CreateRadialWipeRequest {
-    return CreateRadialWipeRequestFromJSONTyped(json, false);
+export function CreateRadialWipeRequestFromWire(json: any): CreateRadialWipeRequest {
+    return CreateRadialWipeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateRadialWipeRequest`, optionally ignoring discriminators.
  */
-export function CreateRadialWipeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateRadialWipeRequest {
+export function CreateRadialWipeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateRadialWipeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
         'completion': json['completion'] === undefined ? undefined : json['completion'] === null ? null : json['completion'],
         'feather': json['feather'] === undefined ? undefined : json['feather'] === null ? null : json['feather'],
         'startAngle': json['startAngle'] === undefined ? undefined : json['startAngle'] === null ? null : json['startAngle'],
@@ -84,21 +84,21 @@ export function CreateRadialWipeRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreateRadialWipeRequest` as JSON-compatible data.
  */
-export function CreateRadialWipeRequestToJSON(json: any): CreateRadialWipeRequest {
-    return CreateRadialWipeRequestToJSONTyped(json, false);
+export function CreateRadialWipeRequestToWire(json: any): CreateRadialWipeRequest {
+    return CreateRadialWipeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateRadialWipeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateRadialWipeRequestToJSONTyped(value?: CreateRadialWipeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateRadialWipeRequestToWireTyped(value?: CreateRadialWipeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'completion': value['completion'],
         'feather': value['feather'],
         'startAngle': value['startAngle'],

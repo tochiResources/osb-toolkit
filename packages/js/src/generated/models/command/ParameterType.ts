@@ -45,28 +45,28 @@ export function instanceOfParameterType(value: any): boolean {
 /**
  * Decodes JSON data into `ParameterType`.
  */
-export function ParameterTypeFromJSON(json: any): ParameterType {
-    return ParameterTypeFromJSONTyped(json, false);
+export function ParameterTypeFromWire(json: any): ParameterType {
+    return ParameterTypeFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ParameterType`, optionally ignoring discriminators.
  */
-export function ParameterTypeFromJSONTyped(json: any, ignoreDiscriminator: boolean): ParameterType {
+export function ParameterTypeFromWireTyped(json: any, ignoreDiscriminator: boolean): ParameterType {
     return json as ParameterType;
 }
 
 /**
  * Encodes `ParameterType` as JSON-compatible data.
  */
-export function ParameterTypeToJSON(value?: ParameterType | null): any {
+export function ParameterTypeToWire(value?: ParameterType | null): any {
     return value as any;
 }
 
 /**
  * Encodes `ParameterType` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ParameterTypeToJSONTyped(value: any, ignoreDiscriminator: boolean): ParameterType {
+export function ParameterTypeToWireTyped(value: any, ignoreDiscriminator: boolean): ParameterType {
     return value as ParameterType;
 }
 

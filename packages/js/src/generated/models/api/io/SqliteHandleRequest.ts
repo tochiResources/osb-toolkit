@@ -38,14 +38,14 @@ export function instanceOfSqliteHandleRequest(value: object): value is SqliteHan
 /**
  * Decodes JSON data into `SqliteHandleRequest`.
  */
-export function SqliteHandleRequestFromJSON(json: any): SqliteHandleRequest {
-    return SqliteHandleRequestFromJSONTyped(json, false);
+export function SqliteHandleRequestFromWire(json: any): SqliteHandleRequest {
+    return SqliteHandleRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SqliteHandleRequest`, optionally ignoring discriminators.
  */
-export function SqliteHandleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SqliteHandleRequest {
+export function SqliteHandleRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SqliteHandleRequest {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function SqliteHandleRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `SqliteHandleRequest` as JSON-compatible data.
  */
-export function SqliteHandleRequestToJSON(json: any): SqliteHandleRequest {
-    return SqliteHandleRequestToJSONTyped(json, false);
+export function SqliteHandleRequestToWire(json: any): SqliteHandleRequest {
+    return SqliteHandleRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SqliteHandleRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SqliteHandleRequestToJSONTyped(value?: SqliteHandleRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SqliteHandleRequestToWireTyped(value?: SqliteHandleRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

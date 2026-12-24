@@ -15,33 +15,33 @@
 import * as runtime from '../../runtime';
 import {
     type AudioDurationResult,
-    AudioDurationResultFromJSON,
-    AudioDurationResultToJSON,
+    AudioDurationResultFromWire,
+    AudioDurationResultToWire,
 } from '../../models/index';
 import {
     type FftFrequencyRequest,
-    FftFrequencyRequestFromJSON,
-    FftFrequencyRequestToJSON,
+    FftFrequencyRequestFromWire,
+    FftFrequencyRequestToWire,
 } from '../../models/index';
 import {
     type FftRequest,
-    FftRequestFromJSON,
-    FftRequestToJSON,
+    FftRequestFromWire,
+    FftRequestToWire,
 } from '../../models/index';
 import {
     type FftResult,
-    FftResultFromJSON,
-    FftResultToJSON,
+    FftResultFromWire,
+    FftResultToWire,
 } from '../../models/index';
 import {
     type GetFftRequest,
-    GetFftRequestFromJSON,
-    GetFftRequestToJSON,
+    GetFftRequestFromWire,
+    GetFftRequestToWire,
 } from '../../models/index';
 import {
     type ScalarResult,
-    ScalarResultFromJSON,
-    ScalarResultToJSON,
+    ScalarResultFromWire,
+    ScalarResultToWire,
 } from '../../models/index';
 
 /**
@@ -64,7 +64,7 @@ export class AudioAPI {
                 
             },
         });
-        return AudioDurationResultFromJSON(response.json());
+        return AudioDurationResultFromWire(response.json());
     }
 
     /**
@@ -89,9 +89,10 @@ export class AudioAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: FftRequestToJSON(requestParameters['fftRequest']),
+            body: FftRequestToWire(fftRequest),
+            onProgress: (fftRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return FftResultFromJSON(response.json());
+        return FftResultFromWire(response.json());
     }
 
     /**
@@ -116,9 +117,10 @@ export class AudioAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GetFftRequestToJSON(requestParameters['getFftRequest']),
+            body: GetFftRequestToWire(getFftRequest),
+            onProgress: (getFftRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return FftResultFromJSON(response.json());
+        return FftResultFromWire(response.json());
     }
 
     /**
@@ -143,9 +145,10 @@ export class AudioAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: FftFrequencyRequestToJSON(requestParameters['fftFrequencyRequest']),
+            body: FftFrequencyRequestToWire(fftFrequencyRequest),
+            onProgress: (fftFrequencyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
 }

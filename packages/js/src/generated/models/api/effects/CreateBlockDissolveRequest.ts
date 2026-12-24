@@ -53,14 +53,14 @@ export function instanceOfCreateBlockDissolveRequest(value: object): value is Cr
 /**
  * Decodes JSON data into `CreateBlockDissolveRequest`.
  */
-export function CreateBlockDissolveRequestFromJSON(json: any): CreateBlockDissolveRequest {
-    return CreateBlockDissolveRequestFromJSONTyped(json, false);
+export function CreateBlockDissolveRequestFromWire(json: any): CreateBlockDissolveRequest {
+    return CreateBlockDissolveRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateBlockDissolveRequest`, optionally ignoring discriminators.
  */
-export function CreateBlockDissolveRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBlockDissolveRequest {
+export function CreateBlockDissolveRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateBlockDissolveRequest {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function CreateBlockDissolveRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `CreateBlockDissolveRequest` as JSON-compatible data.
  */
-export function CreateBlockDissolveRequestToJSON(json: any): CreateBlockDissolveRequest {
-    return CreateBlockDissolveRequestToJSONTyped(json, false);
+export function CreateBlockDissolveRequestToWire(json: any): CreateBlockDissolveRequest {
+    return CreateBlockDissolveRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateBlockDissolveRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateBlockDissolveRequestToJSONTyped(value?: CreateBlockDissolveRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateBlockDissolveRequestToWireTyped(value?: CreateBlockDissolveRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

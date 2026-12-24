@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { ColorSpace } from '../../color/ColorSpace';
 import {
-    ColorSpaceFromJSON,
-    ColorSpaceFromJSONTyped,
-    ColorSpaceToJSON,
-    ColorSpaceToJSONTyped,
+    ColorSpaceFromWire,
+    ColorSpaceFromWireTyped,
+    ColorSpaceToWire,
+    ColorSpaceToWireTyped,
 } from '../../color/ColorSpace';
 
 /**
@@ -62,21 +62,21 @@ export function instanceOfColorTintRequest(value: object): value is ColorTintReq
 /**
  * Decodes JSON data into `ColorTintRequest`.
  */
-export function ColorTintRequestFromJSON(json: any): ColorTintRequest {
-    return ColorTintRequestFromJSONTyped(json, false);
+export function ColorTintRequestFromWire(json: any): ColorTintRequest {
+    return ColorTintRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorTintRequest`, optionally ignoring discriminators.
  */
-export function ColorTintRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorTintRequest {
+export function ColorTintRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorTintRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': Color4FromJSON(json['color']),
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
+        'color': Color4FromWire(json['color']),
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromWire(json['space']),
         'weight': json['weight'] === undefined ? undefined : json['weight'] === null ? null : json['weight'],
     };
 }
@@ -84,22 +84,22 @@ export function ColorTintRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `ColorTintRequest` as JSON-compatible data.
  */
-export function ColorTintRequestToJSON(json: any): ColorTintRequest {
-    return ColorTintRequestToJSONTyped(json, false);
+export function ColorTintRequestToWire(json: any): ColorTintRequest {
+    return ColorTintRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorTintRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorTintRequestToJSONTyped(value?: ColorTintRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorTintRequestToWireTyped(value?: ColorTintRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
-        'space': ColorSpaceToJSON(value['space']),
+        'color': Color4ToWire(value['color']),
+        'space': ColorSpaceToWire(value['space']),
         'weight': value['weight'],
     };
 }

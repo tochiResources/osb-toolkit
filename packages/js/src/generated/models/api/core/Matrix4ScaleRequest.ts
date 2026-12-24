@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector3 } from '../../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../../core/Vector3';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfMatrix4ScaleRequest(value: object): value is Matrix4Sc
 /**
  * Decodes JSON data into `Matrix4ScaleRequest`.
  */
-export function Matrix4ScaleRequestFromJSON(json: any): Matrix4ScaleRequest {
-    return Matrix4ScaleRequestFromJSONTyped(json, false);
+export function Matrix4ScaleRequestFromWire(json: any): Matrix4ScaleRequest {
+    return Matrix4ScaleRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Matrix4ScaleRequest`, optionally ignoring discriminators.
  */
-export function Matrix4ScaleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Matrix4ScaleRequest {
+export function Matrix4ScaleRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Matrix4ScaleRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'scale': Vector3FromJSON(json['scale']),
+        'scale': Vector3FromWire(json['scale']),
     };
 }
 
 /**
  * Encodes `Matrix4ScaleRequest` as JSON-compatible data.
  */
-export function Matrix4ScaleRequestToJSON(json: any): Matrix4ScaleRequest {
-    return Matrix4ScaleRequestToJSONTyped(json, false);
+export function Matrix4ScaleRequestToWire(json: any): Matrix4ScaleRequest {
+    return Matrix4ScaleRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Matrix4ScaleRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Matrix4ScaleRequestToJSONTyped(value?: Matrix4ScaleRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Matrix4ScaleRequestToWireTyped(value?: Matrix4ScaleRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'scale': Vector3ToJSON(value['scale']),
+        'scale': Vector3ToWire(value['scale']),
     };
 }
 

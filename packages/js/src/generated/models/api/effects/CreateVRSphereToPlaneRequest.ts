@@ -69,14 +69,14 @@ export function instanceOfCreateVRSphereToPlaneRequest(value: object): value is 
 /**
  * Decodes JSON data into `CreateVRSphereToPlaneRequest`.
  */
-export function CreateVRSphereToPlaneRequestFromJSON(json: any): CreateVRSphereToPlaneRequest {
-    return CreateVRSphereToPlaneRequestFromJSONTyped(json, false);
+export function CreateVRSphereToPlaneRequestFromWire(json: any): CreateVRSphereToPlaneRequest {
+    return CreateVRSphereToPlaneRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateVRSphereToPlaneRequest`, optionally ignoring discriminators.
  */
-export function CreateVRSphereToPlaneRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateVRSphereToPlaneRequest {
+export function CreateVRSphereToPlaneRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateVRSphereToPlaneRequest {
     if (json == null) {
         return json;
     }
@@ -97,14 +97,14 @@ export function CreateVRSphereToPlaneRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `CreateVRSphereToPlaneRequest` as JSON-compatible data.
  */
-export function CreateVRSphereToPlaneRequestToJSON(json: any): CreateVRSphereToPlaneRequest {
-    return CreateVRSphereToPlaneRequestToJSONTyped(json, false);
+export function CreateVRSphereToPlaneRequestToWire(json: any): CreateVRSphereToPlaneRequest {
+    return CreateVRSphereToPlaneRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateVRSphereToPlaneRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateVRSphereToPlaneRequestToJSONTyped(value?: CreateVRSphereToPlaneRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateVRSphereToPlaneRequestToWireTyped(value?: CreateVRSphereToPlaneRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

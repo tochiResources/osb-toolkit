@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { StoryboardCommandKind } from '../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../command/StoryboardCommandKind';
 
 /**
@@ -66,21 +66,21 @@ export function instanceOfGenerateFilter(value: object): value is GenerateFilter
 /**
  * Decodes JSON data into `GenerateFilter`.
  */
-export function GenerateFilterFromJSON(json: any): GenerateFilter {
-    return GenerateFilterFromJSONTyped(json, false);
+export function GenerateFilterFromWire(json: any): GenerateFilter {
+    return GenerateFilterFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GenerateFilter`, optionally ignoring discriminators.
  */
-export function GenerateFilterFromJSONTyped(json: any, ignoreDiscriminator: boolean): GenerateFilter {
+export function GenerateFilterFromWireTyped(json: any, ignoreDiscriminator: boolean): GenerateFilter {
     if (json == null) {
         return json;
     }
     return {
         
         'ids': json['ids'] == null ? undefined : json['ids'],
-        'kinds': json['kinds'] == null ? undefined : ((json['kinds'] as Array<any>).map(StoryboardCommandKindFromJSON)),
+        'kinds': json['kinds'] == null ? undefined : ((json['kinds'] as Array<any>).map(StoryboardCommandKindFromWire)),
         'layers': json['layers'] == null ? undefined : json['layers'],
         'names': json['names'] == null ? undefined : json['names'],
         'texturePaths': json['texturePaths'] == null ? undefined : json['texturePaths'],
@@ -90,14 +90,14 @@ export function GenerateFilterFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `GenerateFilter` as JSON-compatible data.
  */
-export function GenerateFilterToJSON(json: any): GenerateFilter {
-    return GenerateFilterToJSONTyped(json, false);
+export function GenerateFilterToWire(json: any): GenerateFilter {
+    return GenerateFilterToWireTyped(json, false);
 }
 
 /**
  * Encodes `GenerateFilter` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GenerateFilterToJSONTyped(value?: GenerateFilter | null, ignoreDiscriminator: boolean = false): any {
+export function GenerateFilterToWireTyped(value?: GenerateFilter | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -105,7 +105,7 @@ export function GenerateFilterToJSONTyped(value?: GenerateFilter | null, ignoreD
     return {
         
         'ids': value['ids'],
-        'kinds': value['kinds'] == null ? undefined : ((value['kinds'] as Array<any>).map(StoryboardCommandKindToJSON)),
+        'kinds': value['kinds'] == null ? undefined : ((value['kinds'] as Array<any>).map(StoryboardCommandKindToWire)),
         'layers': value['layers'],
         'names': value['names'],
         'texturePaths': value['texturePaths'],

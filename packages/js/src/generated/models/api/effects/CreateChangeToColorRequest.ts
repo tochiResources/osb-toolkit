@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -76,14 +76,14 @@ export function instanceOfCreateChangeToColorRequest(value: object): value is Cr
 /**
  * Decodes JSON data into `CreateChangeToColorRequest`.
  */
-export function CreateChangeToColorRequestFromJSON(json: any): CreateChangeToColorRequest {
-    return CreateChangeToColorRequestFromJSONTyped(json, false);
+export function CreateChangeToColorRequestFromWire(json: any): CreateChangeToColorRequest {
+    return CreateChangeToColorRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateChangeToColorRequest`, optionally ignoring discriminators.
  */
-export function CreateChangeToColorRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateChangeToColorRequest {
+export function CreateChangeToColorRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateChangeToColorRequest {
     if (json == null) {
         return json;
     }
@@ -91,9 +91,9 @@ export function CreateChangeToColorRequestFromJSONTyped(json: any, ignoreDiscrim
         
         'change': json['change'] === undefined ? undefined : json['change'] === null ? null : json['change'],
         'changeBy': json['changeBy'] === undefined ? undefined : json['changeBy'] === null ? null : json['changeBy'],
-        'from': json['from'] === undefined ? undefined : json['from'] === null ? null : Color4FromJSON(json['from']),
+        'from': json['from'] === undefined ? undefined : json['from'] === null ? null : Color4FromWire(json['from']),
         'softness': json['softness'] === undefined ? undefined : json['softness'] === null ? null : json['softness'],
-        'to': json['to'] === undefined ? undefined : json['to'] === null ? null : Color4FromJSON(json['to']),
+        'to': json['to'] === undefined ? undefined : json['to'] === null ? null : Color4FromWire(json['to']),
         'toleranceGroupHue': json['toleranceGroupHue'] === undefined ? undefined : json['toleranceGroupHue'] === null ? null : json['toleranceGroupHue'],
         'toleranceGroupLightness': json['toleranceGroupLightness'] === undefined ? undefined : json['toleranceGroupLightness'] === null ? null : json['toleranceGroupLightness'],
         'toleranceGroupSaturation': json['toleranceGroupSaturation'] === undefined ? undefined : json['toleranceGroupSaturation'] === null ? null : json['toleranceGroupSaturation'],
@@ -104,14 +104,14 @@ export function CreateChangeToColorRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `CreateChangeToColorRequest` as JSON-compatible data.
  */
-export function CreateChangeToColorRequestToJSON(json: any): CreateChangeToColorRequest {
-    return CreateChangeToColorRequestToJSONTyped(json, false);
+export function CreateChangeToColorRequestToWire(json: any): CreateChangeToColorRequest {
+    return CreateChangeToColorRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateChangeToColorRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateChangeToColorRequestToJSONTyped(value?: CreateChangeToColorRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateChangeToColorRequestToWireTyped(value?: CreateChangeToColorRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -120,9 +120,9 @@ export function CreateChangeToColorRequestToJSONTyped(value?: CreateChangeToColo
         
         'change': value['change'],
         'changeBy': value['changeBy'],
-        'from': Color4ToJSON(value['from']),
+        'from': Color4ToWire(value['from']),
         'softness': value['softness'],
-        'to': Color4ToJSON(value['to']),
+        'to': Color4ToWire(value['to']),
         'toleranceGroupHue': value['toleranceGroupHue'],
         'toleranceGroupLightness': value['toleranceGroupLightness'],
         'toleranceGroupSaturation': value['toleranceGroupSaturation'],

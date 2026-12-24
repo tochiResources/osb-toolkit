@@ -15,53 +15,53 @@
 import * as runtime from '../../runtime';
 import {
     type Create3DPointControlRequest,
-    Create3DPointControlRequestFromJSON,
-    Create3DPointControlRequestToJSON,
+    Create3DPointControlRequestFromWire,
+    Create3DPointControlRequestToWire,
 } from '../../models/index';
 import {
     type CreateAngleControlRequest,
-    CreateAngleControlRequestFromJSON,
-    CreateAngleControlRequestToJSON,
+    CreateAngleControlRequestFromWire,
+    CreateAngleControlRequestToWire,
 } from '../../models/index';
 import {
     type CreateCheckboxControlRequest,
-    CreateCheckboxControlRequestFromJSON,
-    CreateCheckboxControlRequestToJSON,
+    CreateCheckboxControlRequestFromWire,
+    CreateCheckboxControlRequestToWire,
 } from '../../models/index';
 import {
     type CreateColorControlRequest,
-    CreateColorControlRequestFromJSON,
-    CreateColorControlRequestToJSON,
+    CreateColorControlRequestFromWire,
+    CreateColorControlRequestToWire,
 } from '../../models/index';
 import {
     type CreateDropdownMenuControlRequest,
-    CreateDropdownMenuControlRequestFromJSON,
-    CreateDropdownMenuControlRequestToJSON,
+    CreateDropdownMenuControlRequestFromWire,
+    CreateDropdownMenuControlRequestToWire,
 } from '../../models/index';
 import {
     type CreateLayerControlRequest,
-    CreateLayerControlRequestFromJSON,
-    CreateLayerControlRequestToJSON,
+    CreateLayerControlRequestFromWire,
+    CreateLayerControlRequestToWire,
 } from '../../models/index';
 import {
     type CreatePointControlRequest,
-    CreatePointControlRequestFromJSON,
-    CreatePointControlRequestToJSON,
+    CreatePointControlRequestFromWire,
+    CreatePointControlRequestToWire,
 } from '../../models/index';
 import {
     type CreateSliderControlRequest,
-    CreateSliderControlRequestFromJSON,
-    CreateSliderControlRequestToJSON,
+    CreateSliderControlRequestFromWire,
+    CreateSliderControlRequestToWire,
 } from '../../models/index';
 import {
     type CreateStereo3DControlsRequest,
-    CreateStereo3DControlsRequestFromJSON,
-    CreateStereo3DControlsRequestToJSON,
+    CreateStereo3DControlsRequestFromWire,
+    CreateStereo3DControlsRequestToWire,
 } from '../../models/index';
 import {
     type Effect,
-    EffectFromJSON,
-    EffectToJSON,
+    EffectFromWire,
+    EffectToWire,
 } from '../../models/index';
 
 /**
@@ -92,9 +92,10 @@ export class ExpressionControlsEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Create3DPointControlRequestToJSON(requestParameters['create3DPointControlRequest']),
+            body: Create3DPointControlRequestToWire(create3DPointControlRequest),
+            onProgress: (create3DPointControlRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -119,9 +120,10 @@ export class ExpressionControlsEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateAngleControlRequestToJSON(requestParameters['createAngleControlRequest']),
+            body: CreateAngleControlRequestToWire(createAngleControlRequest),
+            onProgress: (createAngleControlRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -146,9 +148,10 @@ export class ExpressionControlsEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateCheckboxControlRequestToJSON(requestParameters['createCheckboxControlRequest']),
+            body: CreateCheckboxControlRequestToWire(createCheckboxControlRequest),
+            onProgress: (createCheckboxControlRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -173,9 +176,10 @@ export class ExpressionControlsEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateColorControlRequestToJSON(requestParameters['createColorControlRequest']),
+            body: CreateColorControlRequestToWire(createColorControlRequest),
+            onProgress: (createColorControlRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -200,9 +204,10 @@ export class ExpressionControlsEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateDropdownMenuControlRequestToJSON(requestParameters['createDropdownMenuControlRequest']),
+            body: CreateDropdownMenuControlRequestToWire(createDropdownMenuControlRequest),
+            onProgress: (createDropdownMenuControlRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -227,9 +232,10 @@ export class ExpressionControlsEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateLayerControlRequestToJSON(requestParameters['createLayerControlRequest']),
+            body: CreateLayerControlRequestToWire(createLayerControlRequest),
+            onProgress: (createLayerControlRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -254,9 +260,10 @@ export class ExpressionControlsEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreatePointControlRequestToJSON(requestParameters['createPointControlRequest']),
+            body: CreatePointControlRequestToWire(createPointControlRequest),
+            onProgress: (createPointControlRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -281,9 +288,10 @@ export class ExpressionControlsEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateSliderControlRequestToJSON(requestParameters['createSliderControlRequest']),
+            body: CreateSliderControlRequestToWire(createSliderControlRequest),
+            onProgress: (createSliderControlRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -308,9 +316,10 @@ export class ExpressionControlsEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateStereo3DControlsRequestToJSON(requestParameters['createStereo3DControlsRequest']),
+            body: CreateStereo3DControlsRequestToWire(createStereo3DControlsRequest),
+            onProgress: (createStereo3DControlsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
 }

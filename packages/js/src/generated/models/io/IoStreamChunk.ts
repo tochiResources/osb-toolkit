@@ -23,7 +23,7 @@ export interface IoStreamChunk {
     /**
      * The bytes in this chunk.
      */
-    content: Array<number>;
+    content: Uint8Array;
     /**
      * Whether the end of the stream was reached.
      */
@@ -43,14 +43,14 @@ export function instanceOfIoStreamChunk(value: object): value is IoStreamChunk {
 /**
  * Decodes JSON data into `IoStreamChunk`.
  */
-export function IoStreamChunkFromJSON(json: any): IoStreamChunk {
-    return IoStreamChunkFromJSONTyped(json, false);
+export function IoStreamChunkFromWire(json: any): IoStreamChunk {
+    return IoStreamChunkFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoStreamChunk`, optionally ignoring discriminators.
  */
-export function IoStreamChunkFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoStreamChunk {
+export function IoStreamChunkFromWireTyped(json: any, ignoreDiscriminator: boolean): IoStreamChunk {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function IoStreamChunkFromJSONTyped(json: any, ignoreDiscriminator: boole
 /**
  * Encodes `IoStreamChunk` as JSON-compatible data.
  */
-export function IoStreamChunkToJSON(json: any): IoStreamChunk {
-    return IoStreamChunkToJSONTyped(json, false);
+export function IoStreamChunkToWire(json: any): IoStreamChunk {
+    return IoStreamChunkToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoStreamChunk` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoStreamChunkToJSONTyped(value?: IoStreamChunk | null, ignoreDiscriminator: boolean = false): any {
+export function IoStreamChunkToWireTyped(value?: IoStreamChunk | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

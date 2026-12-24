@@ -49,14 +49,14 @@ export function instanceOfCreateTexturizeRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateTexturizeRequest`.
  */
-export function CreateTexturizeRequestFromJSON(json: any): CreateTexturizeRequest {
-    return CreateTexturizeRequestFromJSONTyped(json, false);
+export function CreateTexturizeRequestFromWire(json: any): CreateTexturizeRequest {
+    return CreateTexturizeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateTexturizeRequest`, optionally ignoring discriminators.
  */
-export function CreateTexturizeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateTexturizeRequest {
+export function CreateTexturizeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateTexturizeRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function CreateTexturizeRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateTexturizeRequest` as JSON-compatible data.
  */
-export function CreateTexturizeRequestToJSON(json: any): CreateTexturizeRequest {
-    return CreateTexturizeRequestToJSONTyped(json, false);
+export function CreateTexturizeRequestToWire(json: any): CreateTexturizeRequest {
+    return CreateTexturizeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateTexturizeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateTexturizeRequestToJSONTyped(value?: CreateTexturizeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateTexturizeRequestToWireTyped(value?: CreateTexturizeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

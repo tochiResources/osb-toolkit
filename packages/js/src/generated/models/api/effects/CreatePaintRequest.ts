@@ -37,14 +37,14 @@ export function instanceOfCreatePaintRequest(value: object): value is CreatePain
 /**
  * Decodes JSON data into `CreatePaintRequest`.
  */
-export function CreatePaintRequestFromJSON(json: any): CreatePaintRequest {
-    return CreatePaintRequestFromJSONTyped(json, false);
+export function CreatePaintRequestFromWire(json: any): CreatePaintRequest {
+    return CreatePaintRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreatePaintRequest`, optionally ignoring discriminators.
  */
-export function CreatePaintRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreatePaintRequest {
+export function CreatePaintRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreatePaintRequest {
     if (json == null) {
         return json;
     }
@@ -57,14 +57,14 @@ export function CreatePaintRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `CreatePaintRequest` as JSON-compatible data.
  */
-export function CreatePaintRequestToJSON(json: any): CreatePaintRequest {
-    return CreatePaintRequestToJSONTyped(json, false);
+export function CreatePaintRequestToWire(json: any): CreatePaintRequest {
+    return CreatePaintRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreatePaintRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreatePaintRequestToJSONTyped(value?: CreatePaintRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreatePaintRequestToWireTyped(value?: CreatePaintRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

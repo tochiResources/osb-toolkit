@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { GenerateOptions } from '../../storyboard/GenerateOptions';
 import {
-    GenerateOptionsFromJSON,
-    GenerateOptionsFromJSONTyped,
-    GenerateOptionsToJSON,
-    GenerateOptionsToJSONTyped,
+    GenerateOptionsFromWire,
+    GenerateOptionsFromWireTyped,
+    GenerateOptionsToWire,
+    GenerateOptionsToWireTyped,
 } from '../../storyboard/GenerateOptions';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfGeneratorGenerateRequest(value: object): value is Gene
 /**
  * Decodes JSON data into `GeneratorGenerateRequest`.
  */
-export function GeneratorGenerateRequestFromJSON(json: any): GeneratorGenerateRequest {
-    return GeneratorGenerateRequestFromJSONTyped(json, false);
+export function GeneratorGenerateRequestFromWire(json: any): GeneratorGenerateRequest {
+    return GeneratorGenerateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GeneratorGenerateRequest`, optionally ignoring discriminators.
  */
-export function GeneratorGenerateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GeneratorGenerateRequest {
+export function GeneratorGenerateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): GeneratorGenerateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : GenerateOptionsFromJSON(json['options']),
+        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : GenerateOptionsFromWire(json['options']),
     };
 }
 
 /**
  * Encodes `GeneratorGenerateRequest` as JSON-compatible data.
  */
-export function GeneratorGenerateRequestToJSON(json: any): GeneratorGenerateRequest {
-    return GeneratorGenerateRequestToJSONTyped(json, false);
+export function GeneratorGenerateRequestToWire(json: any): GeneratorGenerateRequest {
+    return GeneratorGenerateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `GeneratorGenerateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GeneratorGenerateRequestToJSONTyped(value?: GeneratorGenerateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function GeneratorGenerateRequestToWireTyped(value?: GeneratorGenerateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'options': GenerateOptionsToJSON(value['options']),
+        'options': GenerateOptionsToWire(value['options']),
     };
 }
 

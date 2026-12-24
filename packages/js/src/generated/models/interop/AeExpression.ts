@@ -65,14 +65,14 @@ export function instanceOfAeExpression(value: object): value is AeExpression {
 /**
  * Decodes JSON data into `AeExpression`.
  */
-export function AeExpressionFromJSON(json: any): AeExpression {
-    return AeExpressionFromJSONTyped(json, false);
+export function AeExpressionFromWire(json: any): AeExpression {
+    return AeExpressionFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeExpression`, optionally ignoring discriminators.
  */
-export function AeExpressionFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeExpression {
+export function AeExpressionFromWireTyped(json: any, ignoreDiscriminator: boolean): AeExpression {
     if (json == null) {
         return json;
     }
@@ -92,14 +92,14 @@ export function AeExpressionFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `AeExpression` as JSON-compatible data.
  */
-export function AeExpressionToJSON(json: any): AeExpression {
-    return AeExpressionToJSONTyped(json, false);
+export function AeExpressionToWire(json: any): AeExpression {
+    return AeExpressionToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeExpression` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeExpressionToJSONTyped(value?: AeExpression | null, ignoreDiscriminator: boolean = false): any {
+export function AeExpressionToWireTyped(value?: AeExpression | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -79,14 +79,14 @@ export function instanceOfCreateLensFlareRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateLensFlareRequest`.
  */
-export function CreateLensFlareRequestFromJSON(json: any): CreateLensFlareRequest {
-    return CreateLensFlareRequestFromJSONTyped(json, false);
+export function CreateLensFlareRequestFromWire(json: any): CreateLensFlareRequest {
+    return CreateLensFlareRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateLensFlareRequest`, optionally ignoring discriminators.
  */
-export function CreateLensFlareRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateLensFlareRequest {
+export function CreateLensFlareRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateLensFlareRequest {
     if (json == null) {
         return json;
     }
@@ -94,10 +94,10 @@ export function CreateLensFlareRequestFromJSONTyped(json: any, ignoreDiscriminat
         
         'blendWithOriginal': json['blendWithOriginal'] === undefined ? undefined : json['blendWithOriginal'] === null ? null : json['blendWithOriginal'],
         'flareBrightness': json['flareBrightness'] === undefined ? undefined : json['flareBrightness'] === null ? null : json['flareBrightness'],
-        'flareCenter': json['flareCenter'] === undefined ? undefined : json['flareCenter'] === null ? null : Vector2FromJSON(json['flareCenter']),
-        'flareColor': json['flareColor'] === undefined ? undefined : json['flareColor'] === null ? null : Color4FromJSON(json['flareColor']),
+        'flareCenter': json['flareCenter'] === undefined ? undefined : json['flareCenter'] === null ? null : Vector2FromWire(json['flareCenter']),
+        'flareColor': json['flareColor'] === undefined ? undefined : json['flareColor'] === null ? null : Color4FromWire(json['flareColor']),
         'lensType': json['lensType'] === undefined ? undefined : json['lensType'] === null ? null : json['lensType'],
-        'spikeColor': json['spikeColor'] === undefined ? undefined : json['spikeColor'] === null ? null : Color4FromJSON(json['spikeColor']),
+        'spikeColor': json['spikeColor'] === undefined ? undefined : json['spikeColor'] === null ? null : Color4FromWire(json['spikeColor']),
         'spikeLength': json['spikeLength'] === undefined ? undefined : json['spikeLength'] === null ? null : json['spikeLength'],
         'spikeRotation': json['spikeRotation'] === undefined ? undefined : json['spikeRotation'] === null ? null : json['spikeRotation'],
     };
@@ -106,14 +106,14 @@ export function CreateLensFlareRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateLensFlareRequest` as JSON-compatible data.
  */
-export function CreateLensFlareRequestToJSON(json: any): CreateLensFlareRequest {
-    return CreateLensFlareRequestToJSONTyped(json, false);
+export function CreateLensFlareRequestToWire(json: any): CreateLensFlareRequest {
+    return CreateLensFlareRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateLensFlareRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateLensFlareRequestToJSONTyped(value?: CreateLensFlareRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateLensFlareRequestToWireTyped(value?: CreateLensFlareRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -122,10 +122,10 @@ export function CreateLensFlareRequestToJSONTyped(value?: CreateLensFlareRequest
         
         'blendWithOriginal': value['blendWithOriginal'],
         'flareBrightness': value['flareBrightness'],
-        'flareCenter': Vector2ToJSON(value['flareCenter']),
-        'flareColor': Color4ToJSON(value['flareColor']),
+        'flareCenter': Vector2ToWire(value['flareCenter']),
+        'flareColor': Color4ToWire(value['flareColor']),
         'lensType': value['lensType'],
-        'spikeColor': Color4ToJSON(value['spikeColor']),
+        'spikeColor': Color4ToWire(value['spikeColor']),
         'spikeLength': value['spikeLength'],
         'spikeRotation': value['spikeRotation'],
     };

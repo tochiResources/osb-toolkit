@@ -15,43 +15,43 @@
 import * as runtime from '../../runtime';
 import {
     type AnimationInfo,
-    AnimationInfoFromJSON,
-    AnimationInfoToJSON,
+    AnimationInfoFromWire,
+    AnimationInfoToWire,
 } from '../../models/index';
 import {
     type AnimationState,
-    AnimationStateFromJSON,
-    AnimationStateToJSON,
+    AnimationStateFromWire,
+    AnimationStateToWire,
 } from '../../models/index';
 import {
     type FrameIndexResult,
-    FrameIndexResultFromJSON,
-    FrameIndexResultToJSON,
+    FrameIndexResultFromWire,
+    FrameIndexResultToWire,
 } from '../../models/index';
 import {
     type HandleRequest,
-    HandleRequestFromJSON,
-    HandleRequestToJSON,
+    HandleRequestFromWire,
+    HandleRequestToWire,
 } from '../../models/index';
 import {
     type ScalarResult,
-    ScalarResultFromJSON,
-    ScalarResultToJSON,
+    ScalarResultFromWire,
+    ScalarResultToWire,
 } from '../../models/index';
 import {
     type SpriteConfigureRequest,
-    SpriteConfigureRequestFromJSON,
-    SpriteConfigureRequestToJSON,
+    SpriteConfigureRequestFromWire,
+    SpriteConfigureRequestToWire,
 } from '../../models/index';
 import {
     type SpriteTimeRequest,
-    SpriteTimeRequestFromJSON,
-    SpriteTimeRequestToJSON,
+    SpriteTimeRequestFromWire,
+    SpriteTimeRequestToWire,
 } from '../../models/index';
 import {
     type StringResult,
-    StringResultFromJSON,
-    StringResultToJSON,
+    StringResultFromWire,
+    StringResultToWire,
 } from '../../models/index';
 
 /**
@@ -82,9 +82,10 @@ export class AnimationAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteConfigureRequestToJSON(requestParameters['spriteConfigureRequest']),
+            body: SpriteConfigureRequestToWire(spriteConfigureRequest),
+            onProgress: (spriteConfigureRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return AnimationInfoFromJSON(response.json());
+        return AnimationInfoFromWire(response.json());
     }
 
     /**
@@ -109,9 +110,10 @@ export class AnimationAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: HandleRequestToJSON(requestParameters['handleRequest']),
+            body: HandleRequestToWire(handleRequest),
+            onProgress: (handleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -136,9 +138,10 @@ export class AnimationAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+            body: SpriteTimeRequestToWire(spriteTimeRequest),
+            onProgress: (spriteTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return FrameIndexResultFromJSON(response.json());
+        return FrameIndexResultFromWire(response.json());
     }
 
     /**
@@ -163,9 +166,10 @@ export class AnimationAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: HandleRequestToJSON(requestParameters['handleRequest']),
+            body: HandleRequestToWire(handleRequest),
+            onProgress: (handleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return AnimationInfoFromJSON(response.json());
+        return AnimationInfoFromWire(response.json());
     }
 
     /**
@@ -190,9 +194,10 @@ export class AnimationAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: HandleRequestToJSON(requestParameters['handleRequest']),
+            body: HandleRequestToWire(handleRequest),
+            onProgress: (handleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -217,9 +222,10 @@ export class AnimationAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+            body: SpriteTimeRequestToWire(spriteTimeRequest),
+            onProgress: (spriteTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return AnimationStateFromJSON(response.json());
+        return AnimationStateFromWire(response.json());
     }
 
     /**
@@ -244,9 +250,10 @@ export class AnimationAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+            body: SpriteTimeRequestToWire(spriteTimeRequest),
+            onProgress: (spriteTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
 }

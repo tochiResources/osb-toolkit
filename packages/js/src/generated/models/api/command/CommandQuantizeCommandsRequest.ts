@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 
 /**
@@ -53,20 +53,20 @@ export function instanceOfCommandQuantizeCommandsRequest(value: object): value i
 /**
  * Decodes JSON data into `CommandQuantizeCommandsRequest`.
  */
-export function CommandQuantizeCommandsRequestFromJSON(json: any): CommandQuantizeCommandsRequest {
-    return CommandQuantizeCommandsRequestFromJSONTyped(json, false);
+export function CommandQuantizeCommandsRequestFromWire(json: any): CommandQuantizeCommandsRequest {
+    return CommandQuantizeCommandsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandQuantizeCommandsRequest`, optionally ignoring discriminators.
  */
-export function CommandQuantizeCommandsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandQuantizeCommandsRequest {
+export function CommandQuantizeCommandsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandQuantizeCommandsRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
+        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
         'timeStep': json['timeStep'] === undefined ? undefined : json['timeStep'] === null ? null : json['timeStep'],
         'valueStep': json['valueStep'] === undefined ? undefined : json['valueStep'] === null ? null : json['valueStep'],
     };
@@ -75,21 +75,21 @@ export function CommandQuantizeCommandsRequestFromJSONTyped(json: any, ignoreDis
 /**
  * Encodes `CommandQuantizeCommandsRequest` as JSON-compatible data.
  */
-export function CommandQuantizeCommandsRequestToJSON(json: any): CommandQuantizeCommandsRequest {
-    return CommandQuantizeCommandsRequestToJSONTyped(json, false);
+export function CommandQuantizeCommandsRequestToWire(json: any): CommandQuantizeCommandsRequest {
+    return CommandQuantizeCommandsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandQuantizeCommandsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandQuantizeCommandsRequestToJSONTyped(value?: CommandQuantizeCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CommandQuantizeCommandsRequestToWireTyped(value?: CommandQuantizeCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
+        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
         'timeStep': value['timeStep'],
         'valueStep': value['valueStep'],
     };

@@ -15,198 +15,198 @@
 import * as runtime from '../../runtime';
 import {
     type Beatmap,
-    BeatmapFromJSON,
-    BeatmapToJSON,
+    BeatmapFromWire,
+    BeatmapToWire,
 } from '../../models/index';
 import {
     type BoolResult,
-    BoolResultFromJSON,
-    BoolResultToJSON,
+    BoolResultFromWire,
+    BoolResultToWire,
 } from '../../models/index';
 import {
     type ExportOsbRequest,
-    ExportOsbRequestFromJSON,
-    ExportOsbRequestToJSON,
+    ExportOsbRequestFromWire,
+    ExportOsbRequestToWire,
 } from '../../models/index';
 import {
     type ExportOsuRequest,
-    ExportOsuRequestFromJSON,
-    ExportOsuRequestToJSON,
+    ExportOsuRequestFromWire,
+    ExportOsuRequestToWire,
 } from '../../models/index';
 import {
     type ExportOsuResult,
-    ExportOsuResultFromJSON,
-    ExportOsuResultToJSON,
+    ExportOsuResultFromWire,
+    ExportOsuResultToWire,
 } from '../../models/index';
 import {
     type ExportStoryboardRequest,
-    ExportStoryboardRequestFromJSON,
-    ExportStoryboardRequestToJSON,
+    ExportStoryboardRequestFromWire,
+    ExportStoryboardRequestToWire,
 } from '../../models/index';
 import {
     type InjectOsuEventsRequest,
-    InjectOsuEventsRequestFromJSON,
-    InjectOsuEventsRequestToJSON,
+    InjectOsuEventsRequestFromWire,
+    InjectOsuEventsRequestToWire,
 } from '../../models/index';
 import {
     type IoBlob,
-    IoBlobFromJSON,
-    IoBlobToJSON,
+    IoBlobFromWire,
+    IoBlobToWire,
 } from '../../models/index';
 import {
     type IoBuffer,
-    IoBufferFromJSON,
-    IoBufferToJSON,
+    IoBufferFromWire,
+    IoBufferToWire,
 } from '../../models/index';
 import {
     type IoCreateTempDirRequest,
-    IoCreateTempDirRequestFromJSON,
-    IoCreateTempDirRequestToJSON,
+    IoCreateTempDirRequestFromWire,
+    IoCreateTempDirRequestToWire,
 } from '../../models/index';
 import {
     type IoListEntriesRequest,
-    IoListEntriesRequestFromJSON,
-    IoListEntriesRequestToJSON,
+    IoListEntriesRequestFromWire,
+    IoListEntriesRequestToWire,
 } from '../../models/index';
 import {
     type IoListEntriesResult,
-    IoListEntriesResultFromJSON,
-    IoListEntriesResultToJSON,
+    IoListEntriesResultFromWire,
+    IoListEntriesResultToWire,
 } from '../../models/index';
 import {
     type IoListResult,
-    IoListResultFromJSON,
-    IoListResultToJSON,
+    IoListResultFromWire,
+    IoListResultToWire,
 } from '../../models/index';
 import {
     type IoPickResult,
-    IoPickResultFromJSON,
-    IoPickResultToJSON,
+    IoPickResultFromWire,
+    IoPickResultToWire,
 } from '../../models/index';
 import {
     type IoPickerRequest,
-    IoPickerRequestFromJSON,
-    IoPickerRequestToJSON,
+    IoPickerRequestFromWire,
+    IoPickerRequestToWire,
 } from '../../models/index';
 import {
     type IoReadResult,
-    IoReadResultFromJSON,
-    IoReadResultToJSON,
+    IoReadResultFromWire,
+    IoReadResultToWire,
 } from '../../models/index';
 import {
     type IoReadStreamChunkRequest,
-    IoReadStreamChunkRequestFromJSON,
-    IoReadStreamChunkRequestToJSON,
+    IoReadStreamChunkRequestFromWire,
+    IoReadStreamChunkRequestToWire,
 } from '../../models/index';
 import {
     type IoSetModifiedRequest,
-    IoSetModifiedRequestFromJSON,
-    IoSetModifiedRequestToJSON,
+    IoSetModifiedRequestFromWire,
+    IoSetModifiedRequestToWire,
 } from '../../models/index';
 import {
     type IoStat,
-    IoStatFromJSON,
-    IoStatToJSON,
+    IoStatFromWire,
+    IoStatToWire,
 } from '../../models/index';
 import {
     type IoStreamChunk,
-    IoStreamChunkFromJSON,
-    IoStreamChunkToJSON,
+    IoStreamChunkFromWire,
+    IoStreamChunkToWire,
 } from '../../models/index';
 import {
     type IoStreamHandle,
-    IoStreamHandleFromJSON,
-    IoStreamHandleToJSON,
+    IoStreamHandleFromWire,
+    IoStreamHandleToWire,
 } from '../../models/index';
 import {
     type IoStreamIdRequest,
-    IoStreamIdRequestFromJSON,
-    IoStreamIdRequestToJSON,
+    IoStreamIdRequestFromWire,
+    IoStreamIdRequestToWire,
 } from '../../models/index';
 import {
     type IoTempPathRequest,
-    IoTempPathRequestFromJSON,
-    IoTempPathRequestToJSON,
+    IoTempPathRequestFromWire,
+    IoTempPathRequestToWire,
 } from '../../models/index';
 import {
     type IoTransferRequest,
-    IoTransferRequestFromJSON,
-    IoTransferRequestToJSON,
+    IoTransferRequestFromWire,
+    IoTransferRequestToWire,
 } from '../../models/index';
 import {
     type IoWriteBlobRequest,
-    IoWriteBlobRequestFromJSON,
-    IoWriteBlobRequestToJSON,
+    IoWriteBlobRequestFromWire,
+    IoWriteBlobRequestToWire,
 } from '../../models/index';
 import {
     type IoWriteBufferRequest,
-    IoWriteBufferRequestFromJSON,
-    IoWriteBufferRequestToJSON,
+    IoWriteBufferRequestFromWire,
+    IoWriteBufferRequestToWire,
 } from '../../models/index';
 import {
     type IoWriteRequest,
-    IoWriteRequestFromJSON,
-    IoWriteRequestToJSON,
+    IoWriteRequestFromWire,
+    IoWriteRequestToWire,
 } from '../../models/index';
 import {
     type IoWriteResult,
-    IoWriteResultFromJSON,
-    IoWriteResultToJSON,
+    IoWriteResultFromWire,
+    IoWriteResultToWire,
 } from '../../models/index';
 import {
     type IoWriteStreamChunkRequest,
-    IoWriteStreamChunkRequestFromJSON,
-    IoWriteStreamChunkRequestToJSON,
+    IoWriteStreamChunkRequestFromWire,
+    IoWriteStreamChunkRequestToWire,
 } from '../../models/index';
 import {
     type IoWriteTextRequest,
-    IoWriteTextRequestFromJSON,
-    IoWriteTextRequestToJSON,
+    IoWriteTextRequestFromWire,
+    IoWriteTextRequestToWire,
 } from '../../models/index';
 import {
     type IoWriteTextResult,
-    IoWriteTextResultFromJSON,
-    IoWriteTextResultToJSON,
+    IoWriteTextResultFromWire,
+    IoWriteTextResultToWire,
 } from '../../models/index';
 import {
     type OkResult,
-    OkResultFromJSON,
-    OkResultToJSON,
+    OkResultFromWire,
+    OkResultToWire,
 } from '../../models/index';
 import {
     type OszExportRequest,
-    OszExportRequestFromJSON,
-    OszExportRequestToJSON,
+    OszExportRequestFromWire,
+    OszExportRequestToWire,
 } from '../../models/index';
 import {
     type OszImportRequest,
-    OszImportRequestFromJSON,
-    OszImportRequestToJSON,
+    OszImportRequestFromWire,
+    OszImportRequestToWire,
 } from '../../models/index';
 import {
     type OszManifest,
-    OszManifestFromJSON,
-    OszManifestToJSON,
+    OszManifestFromWire,
+    OszManifestToWire,
 } from '../../models/index';
 import {
     type PathRequest,
-    PathRequestFromJSON,
-    PathRequestToJSON,
+    PathRequestFromWire,
+    PathRequestToWire,
 } from '../../models/index';
 import {
     type ScalarResult,
-    ScalarResultFromJSON,
-    ScalarResultToJSON,
+    ScalarResultFromWire,
+    ScalarResultToWire,
 } from '../../models/index';
 import {
     type Storyboard,
-    StoryboardFromJSON,
-    StoryboardToJSON,
+    StoryboardFromWire,
+    StoryboardToWire,
 } from '../../models/index';
 import {
     type StringResult,
-    StringResultFromJSON,
-    StringResultToJSON,
+    StringResultFromWire,
+    StringResultToWire,
 } from '../../models/index';
 
 /**
@@ -237,9 +237,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -264,9 +265,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
     /**
@@ -291,9 +293,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
     /**
@@ -318,9 +321,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoWriteRequestToJSON(requestParameters['ioWriteRequest']),
+            body: IoWriteRequestToWire(ioWriteRequest),
+            onProgress: (ioWriteRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -345,9 +349,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoWriteBlobRequestToJSON(requestParameters['ioWriteBlobRequest']),
+            body: IoWriteBlobRequestToWire(ioWriteBlobRequest),
+            onProgress: (ioWriteBlobRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -372,9 +377,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoWriteBlobRequestToJSON(requestParameters['ioWriteBlobRequest']),
+            body: IoWriteBlobRequestToWire(ioWriteBlobRequest),
+            onProgress: (ioWriteBlobRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -399,9 +405,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoWriteBufferRequestToJSON(requestParameters['ioWriteBufferRequest']),
+            body: IoWriteBufferRequestToWire(ioWriteBufferRequest),
+            onProgress: (ioWriteBufferRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -426,9 +433,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoWriteBufferRequestToJSON(requestParameters['ioWriteBufferRequest']),
+            body: IoWriteBufferRequestToWire(ioWriteBufferRequest),
+            onProgress: (ioWriteBufferRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -453,9 +461,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoWriteTextRequestToJSON(requestParameters['ioWriteTextRequest']),
+            body: IoWriteTextRequestToWire(ioWriteTextRequest),
+            onProgress: (ioWriteTextRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -480,9 +489,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoWriteTextRequestToJSON(requestParameters['ioWriteTextRequest']),
+            body: IoWriteTextRequestToWire(ioWriteTextRequest),
+            onProgress: (ioWriteTextRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -507,9 +517,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoWriteRequestToJSON(requestParameters['ioWriteRequest']),
+            body: IoWriteRequestToWire(ioWriteRequest),
+            onProgress: (ioWriteRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -534,9 +545,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoStreamIdRequestToJSON(requestParameters['ioStreamIdRequest']),
+            body: IoStreamIdRequestToWire(ioStreamIdRequest),
+            onProgress: (ioStreamIdRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -561,9 +573,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoStreamIdRequestToJSON(requestParameters['ioStreamIdRequest']),
+            body: IoStreamIdRequestToWire(ioStreamIdRequest),
+            onProgress: (ioStreamIdRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -588,9 +601,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoStreamIdRequestToJSON(requestParameters['ioStreamIdRequest']),
+            body: IoStreamIdRequestToWire(ioStreamIdRequest),
+            onProgress: (ioStreamIdRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -615,9 +629,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoStreamIdRequestToJSON(requestParameters['ioStreamIdRequest']),
+            body: IoStreamIdRequestToWire(ioStreamIdRequest),
+            onProgress: (ioStreamIdRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -642,9 +657,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoStreamIdRequestToJSON(requestParameters['ioStreamIdRequest']),
+            body: IoStreamIdRequestToWire(ioStreamIdRequest),
+            onProgress: (ioStreamIdRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoWriteResultFromJSON(response.json());
+        return IoWriteResultFromWire(response.json());
     }
 
     /**
@@ -669,9 +685,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoStreamIdRequestToJSON(requestParameters['ioStreamIdRequest']),
+            body: IoStreamIdRequestToWire(ioStreamIdRequest),
+            onProgress: (ioStreamIdRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoWriteResultFromJSON(response.json());
+        return IoWriteResultFromWire(response.json());
     }
 
     /**
@@ -696,9 +713,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoTransferRequestToJSON(requestParameters['ioTransferRequest']),
+            body: IoTransferRequestToWire(ioTransferRequest),
+            onProgress: (ioTransferRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -723,9 +741,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoTransferRequestToJSON(requestParameters['ioTransferRequest']),
+            body: IoTransferRequestToWire(ioTransferRequest),
+            onProgress: (ioTransferRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -750,9 +769,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -777,9 +797,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -804,9 +825,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoCreateTempDirRequestToJSON(requestParameters['ioCreateTempDirRequest']),
+            body: IoCreateTempDirRequestToWire(ioCreateTempDirRequest),
+            onProgress: (ioCreateTempDirRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
     /**
@@ -831,9 +853,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoCreateTempDirRequestToJSON(requestParameters['ioCreateTempDirRequest']),
+            body: IoCreateTempDirRequestToWire(ioCreateTempDirRequest),
+            onProgress: (ioCreateTempDirRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
     /**
@@ -850,7 +873,7 @@ export class IOAPI {
                 
             },
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
     /**
@@ -867,7 +890,7 @@ export class IOAPI {
                 
             },
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
     /**
@@ -892,9 +915,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -919,9 +943,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ExportOsbRequestToJSON(requestParameters['exportOsbRequest']),
+            body: ExportOsbRequestToWire(exportOsbRequest),
+            onProgress: (exportOsbRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
     /**
@@ -946,9 +971,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ExportOsuRequestToJSON(requestParameters['exportOsuRequest']),
+            body: ExportOsuRequestToWire(exportOsuRequest),
+            onProgress: (exportOsuRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ExportOsuResultFromJSON(response.json());
+        return ExportOsuResultFromWire(response.json());
     }
 
     /**
@@ -973,9 +999,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: OszExportRequestToJSON(requestParameters['oszExportRequest']),
+            body: OszExportRequestToWire(oszExportRequest),
+            onProgress: (oszExportRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OszManifestFromJSON(response.json());
+        return OszManifestFromWire(response.json());
     }
 
     /**
@@ -1000,9 +1027,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ExportStoryboardRequestToJSON(requestParameters['exportStoryboardRequest']),
+            body: ExportStoryboardRequestToWire(exportStoryboardRequest),
+            onProgress: (exportStoryboardRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
     /**
@@ -1027,9 +1055,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -1054,9 +1083,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -1081,9 +1111,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StoryboardFromJSON(response.json());
+        return StoryboardFromWire(response.json());
     }
 
     /**
@@ -1108,9 +1139,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BeatmapFromJSON(response.json());
+        return BeatmapFromWire(response.json());
     }
 
     /**
@@ -1135,9 +1167,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: OszImportRequestToJSON(requestParameters['oszImportRequest']),
+            body: OszImportRequestToWire(oszImportRequest),
+            onProgress: (oszImportRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OszManifestFromJSON(response.json());
+        return OszManifestFromWire(response.json());
     }
 
     /**
@@ -1162,9 +1195,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: InjectOsuEventsRequestToJSON(requestParameters['injectOsuEventsRequest']),
+            body: InjectOsuEventsRequestToWire(injectOsuEventsRequest),
+            onProgress: (injectOsuEventsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
     /**
@@ -1181,7 +1215,7 @@ export class IOAPI {
                 
             },
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
     /**
@@ -1198,7 +1232,7 @@ export class IOAPI {
                 
             },
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
     /**
@@ -1223,9 +1257,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -1250,9 +1285,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -1277,9 +1313,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -1304,9 +1341,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -1331,9 +1369,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoListResultFromJSON(response.json());
+        return IoListResultFromWire(response.json());
     }
 
     /**
@@ -1358,9 +1397,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoListEntriesRequestToJSON(requestParameters['ioListEntriesRequest']),
+            body: IoListEntriesRequestToWire(ioListEntriesRequest),
+            onProgress: (ioListEntriesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoListEntriesResultFromJSON(response.json());
+        return IoListEntriesResultFromWire(response.json());
     }
 
     /**
@@ -1385,9 +1425,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoListEntriesRequestToJSON(requestParameters['ioListEntriesRequest']),
+            body: IoListEntriesRequestToWire(ioListEntriesRequest),
+            onProgress: (ioListEntriesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoListEntriesResultFromJSON(response.json());
+        return IoListEntriesResultFromWire(response.json());
     }
 
     /**
@@ -1412,9 +1453,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoListResultFromJSON(response.json());
+        return IoListResultFromWire(response.json());
     }
 
     /**
@@ -1439,9 +1481,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -1466,9 +1509,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -1493,9 +1537,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoStreamHandleFromJSON(response.json());
+        return IoStreamHandleFromWire(response.json());
     }
 
     /**
@@ -1520,9 +1565,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoStreamHandleFromJSON(response.json());
+        return IoStreamHandleFromWire(response.json());
     }
 
     /**
@@ -1547,9 +1593,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoStreamHandleFromJSON(response.json());
+        return IoStreamHandleFromWire(response.json());
     }
 
     /**
@@ -1574,9 +1621,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoStreamHandleFromJSON(response.json());
+        return IoStreamHandleFromWire(response.json());
     }
 
     /**
@@ -1601,9 +1649,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoPickerRequestToJSON(requestParameters['ioPickerRequest']),
+            body: IoPickerRequestToWire(ioPickerRequest),
+            onProgress: (ioPickerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoPickResultFromJSON(response.json());
+        return IoPickResultFromWire(response.json());
     }
 
     /**
@@ -1628,9 +1677,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoPickerRequestToJSON(requestParameters['ioPickerRequest']),
+            body: IoPickerRequestToWire(ioPickerRequest),
+            onProgress: (ioPickerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoPickResultFromJSON(response.json());
+        return IoPickResultFromWire(response.json());
     }
 
     /**
@@ -1655,9 +1705,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoPickerRequestToJSON(requestParameters['ioPickerRequest']),
+            body: IoPickerRequestToWire(ioPickerRequest),
+            onProgress: (ioPickerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoPickResultFromJSON(response.json());
+        return IoPickResultFromWire(response.json());
     }
 
     /**
@@ -1682,9 +1733,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoPickerRequestToJSON(requestParameters['ioPickerRequest']),
+            body: IoPickerRequestToWire(ioPickerRequest),
+            onProgress: (ioPickerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoPickResultFromJSON(response.json());
+        return IoPickResultFromWire(response.json());
     }
 
     /**
@@ -1709,9 +1761,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoPickerRequestToJSON(requestParameters['ioPickerRequest']),
+            body: IoPickerRequestToWire(ioPickerRequest),
+            onProgress: (ioPickerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoPickResultFromJSON(response.json());
+        return IoPickResultFromWire(response.json());
     }
 
     /**
@@ -1736,9 +1789,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoPickerRequestToJSON(requestParameters['ioPickerRequest']),
+            body: IoPickerRequestToWire(ioPickerRequest),
+            onProgress: (ioPickerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoPickResultFromJSON(response.json());
+        return IoPickResultFromWire(response.json());
     }
 
     /**
@@ -1763,9 +1817,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoPickerRequestToJSON(requestParameters['ioPickerRequest']),
+            body: IoPickerRequestToWire(ioPickerRequest),
+            onProgress: (ioPickerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoPickResultFromJSON(response.json());
+        return IoPickResultFromWire(response.json());
     }
 
     /**
@@ -1790,9 +1845,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoPickerRequestToJSON(requestParameters['ioPickerRequest']),
+            body: IoPickerRequestToWire(ioPickerRequest),
+            onProgress: (ioPickerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoPickResultFromJSON(response.json());
+        return IoPickResultFromWire(response.json());
     }
 
     /**
@@ -1817,9 +1873,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoReadResultFromJSON(response.json());
+        return IoReadResultFromWire(response.json());
     }
 
     /**
@@ -1844,9 +1901,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoBlobFromJSON(response.json());
+        return IoBlobFromWire(response.json());
     }
 
     /**
@@ -1871,9 +1929,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoBlobFromJSON(response.json());
+        return IoBlobFromWire(response.json());
     }
 
     /**
@@ -1898,9 +1957,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoBufferFromJSON(response.json());
+        return IoBufferFromWire(response.json());
     }
 
     /**
@@ -1925,9 +1985,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoBufferFromJSON(response.json());
+        return IoBufferFromWire(response.json());
     }
 
     /**
@@ -1952,9 +2013,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoReadStreamChunkRequestToJSON(requestParameters['ioReadStreamChunkRequest']),
+            body: IoReadStreamChunkRequestToWire(ioReadStreamChunkRequest),
+            onProgress: (ioReadStreamChunkRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoStreamChunkFromJSON(response.json());
+        return IoStreamChunkFromWire(response.json());
     }
 
     /**
@@ -1979,9 +2041,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoReadStreamChunkRequestToJSON(requestParameters['ioReadStreamChunkRequest']),
+            body: IoReadStreamChunkRequestToWire(ioReadStreamChunkRequest),
+            onProgress: (ioReadStreamChunkRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoStreamChunkFromJSON(response.json());
+        return IoStreamChunkFromWire(response.json());
     }
 
     /**
@@ -2006,9 +2069,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
     /**
@@ -2033,9 +2097,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
     /**
@@ -2060,9 +2125,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoReadResultFromJSON(response.json());
+        return IoReadResultFromWire(response.json());
     }
 
     /**
@@ -2087,9 +2153,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -2114,9 +2181,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -2141,9 +2209,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -2168,9 +2237,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -2195,9 +2265,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -2222,9 +2293,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -2249,9 +2321,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoTransferRequestToJSON(requestParameters['ioTransferRequest']),
+            body: IoTransferRequestToWire(ioTransferRequest),
+            onProgress: (ioTransferRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -2276,9 +2349,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoTransferRequestToJSON(requestParameters['ioTransferRequest']),
+            body: IoTransferRequestToWire(ioTransferRequest),
+            onProgress: (ioTransferRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -2303,9 +2377,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoPickerRequestToJSON(requestParameters['ioPickerRequest']),
+            body: IoPickerRequestToWire(ioPickerRequest),
+            onProgress: (ioPickerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoPickResultFromJSON(response.json());
+        return IoPickResultFromWire(response.json());
     }
 
     /**
@@ -2330,9 +2405,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoPickerRequestToJSON(requestParameters['ioPickerRequest']),
+            body: IoPickerRequestToWire(ioPickerRequest),
+            onProgress: (ioPickerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoPickResultFromJSON(response.json());
+        return IoPickResultFromWire(response.json());
     }
 
     /**
@@ -2357,9 +2433,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoSetModifiedRequestToJSON(requestParameters['ioSetModifiedRequest']),
+            body: IoSetModifiedRequestToWire(ioSetModifiedRequest),
+            onProgress: (ioSetModifiedRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -2384,9 +2461,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoSetModifiedRequestToJSON(requestParameters['ioSetModifiedRequest']),
+            body: IoSetModifiedRequestToWire(ioSetModifiedRequest),
+            onProgress: (ioSetModifiedRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -2411,9 +2489,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoStatFromJSON(response.json());
+        return IoStatFromWire(response.json());
     }
 
     /**
@@ -2438,9 +2517,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoStatFromJSON(response.json());
+        return IoStatFromWire(response.json());
     }
 
     /**
@@ -2457,7 +2537,7 @@ export class IOAPI {
                 
             },
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
     /**
@@ -2474,7 +2554,7 @@ export class IOAPI {
                 
             },
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
     /**
@@ -2499,9 +2579,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoTempPathRequestToJSON(requestParameters['ioTempPathRequest']),
+            body: IoTempPathRequestToWire(ioTempPathRequest),
+            onProgress: (ioTempPathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
     /**
@@ -2526,9 +2607,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoTempPathRequestToJSON(requestParameters['ioTempPathRequest']),
+            body: IoTempPathRequestToWire(ioTempPathRequest),
+            onProgress: (ioTempPathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
     /**
@@ -2553,9 +2635,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -2580,9 +2663,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -2607,9 +2691,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoWriteRequestToJSON(requestParameters['ioWriteRequest']),
+            body: IoWriteRequestToWire(ioWriteRequest),
+            onProgress: (ioWriteRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoWriteResultFromJSON(response.json());
+        return IoWriteResultFromWire(response.json());
     }
 
     /**
@@ -2634,9 +2719,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoWriteBlobRequestToJSON(requestParameters['ioWriteBlobRequest']),
+            body: IoWriteBlobRequestToWire(ioWriteBlobRequest),
+            onProgress: (ioWriteBlobRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoWriteResultFromJSON(response.json());
+        return IoWriteResultFromWire(response.json());
     }
 
     /**
@@ -2661,9 +2747,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoWriteBlobRequestToJSON(requestParameters['ioWriteBlobRequest']),
+            body: IoWriteBlobRequestToWire(ioWriteBlobRequest),
+            onProgress: (ioWriteBlobRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoWriteResultFromJSON(response.json());
+        return IoWriteResultFromWire(response.json());
     }
 
     /**
@@ -2688,9 +2775,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoWriteBufferRequestToJSON(requestParameters['ioWriteBufferRequest']),
+            body: IoWriteBufferRequestToWire(ioWriteBufferRequest),
+            onProgress: (ioWriteBufferRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoWriteResultFromJSON(response.json());
+        return IoWriteResultFromWire(response.json());
     }
 
     /**
@@ -2715,9 +2803,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoWriteBufferRequestToJSON(requestParameters['ioWriteBufferRequest']),
+            body: IoWriteBufferRequestToWire(ioWriteBufferRequest),
+            onProgress: (ioWriteBufferRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoWriteResultFromJSON(response.json());
+        return IoWriteResultFromWire(response.json());
     }
 
     /**
@@ -2742,9 +2831,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoWriteStreamChunkRequestToJSON(requestParameters['ioWriteStreamChunkRequest']),
+            body: IoWriteStreamChunkRequestToWire(ioWriteStreamChunkRequest),
+            onProgress: (ioWriteStreamChunkRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -2769,9 +2859,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoWriteStreamChunkRequestToJSON(requestParameters['ioWriteStreamChunkRequest']),
+            body: IoWriteStreamChunkRequestToWire(ioWriteStreamChunkRequest),
+            onProgress: (ioWriteStreamChunkRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -2796,9 +2887,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoWriteTextRequestToJSON(requestParameters['ioWriteTextRequest']),
+            body: IoWriteTextRequestToWire(ioWriteTextRequest),
+            onProgress: (ioWriteTextRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoWriteTextResultFromJSON(response.json());
+        return IoWriteTextResultFromWire(response.json());
     }
 
     /**
@@ -2823,9 +2915,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoWriteTextRequestToJSON(requestParameters['ioWriteTextRequest']),
+            body: IoWriteTextRequestToWire(ioWriteTextRequest),
+            onProgress: (ioWriteTextRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoWriteTextResultFromJSON(response.json());
+        return IoWriteTextResultFromWire(response.json());
     }
 
     /**
@@ -2850,9 +2943,10 @@ export class IOAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: IoWriteRequestToJSON(requestParameters['ioWriteRequest']),
+            body: IoWriteRequestToWire(ioWriteRequest),
+            onProgress: (ioWriteRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoWriteResultFromJSON(response.json());
+        return IoWriteResultFromWire(response.json());
     }
 
 }

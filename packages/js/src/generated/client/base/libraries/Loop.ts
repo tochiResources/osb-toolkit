@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../progress';
 import { LoopAPI } from '../../../api/loops/LoopAPI';
 import type { LoopDetectResult } from '../../../models/api/loops/LoopDetectResult';
 import type { LoopSample } from '../../../models/loops/LoopSample';
@@ -55,6 +54,6 @@ export abstract class Loop {
             : (() => {
                   throw new TypeError(`detect: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new LoopAPI(this.configuration).detect(options));
+        return new LoopAPI(this.configuration).detect(options);
     }
 }

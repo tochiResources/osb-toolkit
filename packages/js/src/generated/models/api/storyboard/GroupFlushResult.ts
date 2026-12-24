@@ -38,14 +38,14 @@ export function instanceOfGroupFlushResult(value: object): value is GroupFlushRe
 /**
  * Decodes JSON data into `GroupFlushResult`.
  */
-export function GroupFlushResultFromJSON(json: any): GroupFlushResult {
-    return GroupFlushResultFromJSONTyped(json, false);
+export function GroupFlushResultFromWire(json: any): GroupFlushResult {
+    return GroupFlushResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GroupFlushResult`, optionally ignoring discriminators.
  */
-export function GroupFlushResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): GroupFlushResult {
+export function GroupFlushResultFromWireTyped(json: any, ignoreDiscriminator: boolean): GroupFlushResult {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function GroupFlushResultFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `GroupFlushResult` as JSON-compatible data.
  */
-export function GroupFlushResultToJSON(json: any): GroupFlushResult {
-    return GroupFlushResultToJSONTyped(json, false);
+export function GroupFlushResultToWire(json: any): GroupFlushResult {
+    return GroupFlushResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `GroupFlushResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GroupFlushResultToJSONTyped(value?: GroupFlushResult | null, ignoreDiscriminator: boolean = false): any {
+export function GroupFlushResultToWireTyped(value?: GroupFlushResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

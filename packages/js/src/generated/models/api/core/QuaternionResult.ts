@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Quaternion } from '../../core/Quaternion';
 import {
-    QuaternionFromJSON,
-    QuaternionFromJSONTyped,
-    QuaternionToJSON,
-    QuaternionToJSONTyped,
+    QuaternionFromWire,
+    QuaternionFromWireTyped,
+    QuaternionToWire,
+    QuaternionToWireTyped,
 } from '../../core/Quaternion';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfQuaternionResult(value: object): value is QuaternionRe
 /**
  * Decodes JSON data into `QuaternionResult`.
  */
-export function QuaternionResultFromJSON(json: any): QuaternionResult {
-    return QuaternionResultFromJSONTyped(json, false);
+export function QuaternionResultFromWire(json: any): QuaternionResult {
+    return QuaternionResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `QuaternionResult`, optionally ignoring discriminators.
  */
-export function QuaternionResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): QuaternionResult {
+export function QuaternionResultFromWireTyped(json: any, ignoreDiscriminator: boolean): QuaternionResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'value': QuaternionFromJSON(json['value']),
+        'value': QuaternionFromWire(json['value']),
     };
 }
 
 /**
  * Encodes `QuaternionResult` as JSON-compatible data.
  */
-export function QuaternionResultToJSON(json: any): QuaternionResult {
-    return QuaternionResultToJSONTyped(json, false);
+export function QuaternionResultToWire(json: any): QuaternionResult {
+    return QuaternionResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `QuaternionResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function QuaternionResultToJSONTyped(value?: QuaternionResult | null, ignoreDiscriminator: boolean = false): any {
+export function QuaternionResultToWireTyped(value?: QuaternionResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'value': QuaternionToJSON(value['value']),
+        'value': QuaternionToWire(value['value']),
     };
 }
 

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { TimelineTree } from '../../timeline/TimelineTree';
 import {
-    TimelineTreeFromJSON,
-    TimelineTreeFromJSONTyped,
-    TimelineTreeToJSON,
-    TimelineTreeToJSONTyped,
+    TimelineTreeFromWire,
+    TimelineTreeFromWireTyped,
+    TimelineTreeToWire,
+    TimelineTreeToWireTyped,
 } from '../../timeline/TimelineTree';
 
 /**
@@ -54,14 +54,14 @@ export function instanceOfTimelineScaleRequest(value: object): value is Timeline
 /**
  * Decodes JSON data into `TimelineScaleRequest`.
  */
-export function TimelineScaleRequestFromJSON(json: any): TimelineScaleRequest {
-    return TimelineScaleRequestFromJSONTyped(json, false);
+export function TimelineScaleRequestFromWire(json: any): TimelineScaleRequest {
+    return TimelineScaleRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineScaleRequest`, optionally ignoring discriminators.
  */
-export function TimelineScaleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineScaleRequest {
+export function TimelineScaleRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineScaleRequest {
     if (json == null) {
         return json;
     }
@@ -69,21 +69,21 @@ export function TimelineScaleRequestFromJSONTyped(json: any, ignoreDiscriminator
         
         'anchor': json['anchor'] === undefined ? undefined : json['anchor'] === null ? null : json['anchor'],
         'factor': json['factor'],
-        'timeline': TimelineTreeFromJSON(json['timeline']),
+        'timeline': TimelineTreeFromWire(json['timeline']),
     };
 }
 
 /**
  * Encodes `TimelineScaleRequest` as JSON-compatible data.
  */
-export function TimelineScaleRequestToJSON(json: any): TimelineScaleRequest {
-    return TimelineScaleRequestToJSONTyped(json, false);
+export function TimelineScaleRequestToWire(json: any): TimelineScaleRequest {
+    return TimelineScaleRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineScaleRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineScaleRequestToJSONTyped(value?: TimelineScaleRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineScaleRequestToWireTyped(value?: TimelineScaleRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -92,7 +92,7 @@ export function TimelineScaleRequestToJSONTyped(value?: TimelineScaleRequest | n
         
         'anchor': value['anchor'],
         'factor': value['factor'],
-        'timeline': TimelineTreeToJSON(value['timeline']),
+        'timeline': TimelineTreeToWire(value['timeline']),
     };
 }
 

@@ -57,14 +57,14 @@ export function instanceOfCreateReshapeRequest(value: object): value is CreateRe
 /**
  * Decodes JSON data into `CreateReshapeRequest`.
  */
-export function CreateReshapeRequestFromJSON(json: any): CreateReshapeRequest {
-    return CreateReshapeRequestFromJSONTyped(json, false);
+export function CreateReshapeRequestFromWire(json: any): CreateReshapeRequest {
+    return CreateReshapeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateReshapeRequest`, optionally ignoring discriminators.
  */
-export function CreateReshapeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateReshapeRequest {
+export function CreateReshapeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateReshapeRequest {
     if (json == null) {
         return json;
     }
@@ -82,14 +82,14 @@ export function CreateReshapeRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `CreateReshapeRequest` as JSON-compatible data.
  */
-export function CreateReshapeRequestToJSON(json: any): CreateReshapeRequest {
-    return CreateReshapeRequestToJSONTyped(json, false);
+export function CreateReshapeRequestToWire(json: any): CreateReshapeRequest {
+    return CreateReshapeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateReshapeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateReshapeRequestToJSONTyped(value?: CreateReshapeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateReshapeRequestToWireTyped(value?: CreateReshapeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

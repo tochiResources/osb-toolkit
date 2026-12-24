@@ -69,14 +69,14 @@ export function instanceOfCreateCalculationsRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateCalculationsRequest`.
  */
-export function CreateCalculationsRequestFromJSON(json: any): CreateCalculationsRequest {
-    return CreateCalculationsRequestFromJSONTyped(json, false);
+export function CreateCalculationsRequestFromWire(json: any): CreateCalculationsRequest {
+    return CreateCalculationsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateCalculationsRequest`, optionally ignoring discriminators.
  */
-export function CreateCalculationsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCalculationsRequest {
+export function CreateCalculationsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateCalculationsRequest {
     if (json == null) {
         return json;
     }
@@ -97,14 +97,14 @@ export function CreateCalculationsRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateCalculationsRequest` as JSON-compatible data.
  */
-export function CreateCalculationsRequestToJSON(json: any): CreateCalculationsRequest {
-    return CreateCalculationsRequestToJSONTyped(json, false);
+export function CreateCalculationsRequestToWire(json: any): CreateCalculationsRequest {
+    return CreateCalculationsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateCalculationsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateCalculationsRequestToJSONTyped(value?: CreateCalculationsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateCalculationsRequestToWireTyped(value?: CreateCalculationsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

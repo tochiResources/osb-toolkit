@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../../command/StoryboardCommandKind';
 
 /**
@@ -83,21 +83,21 @@ export function instanceOfCommandApplyBezierRequest(value: object): value is Com
 /**
  * Decodes JSON data into `CommandApplyBezierRequest`.
  */
-export function CommandApplyBezierRequestFromJSON(json: any): CommandApplyBezierRequest {
-    return CommandApplyBezierRequestFromJSONTyped(json, false);
+export function CommandApplyBezierRequestFromWire(json: any): CommandApplyBezierRequest {
+    return CommandApplyBezierRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandApplyBezierRequest`, optionally ignoring discriminators.
  */
-export function CommandApplyBezierRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandApplyBezierRequest {
+export function CommandApplyBezierRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandApplyBezierRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
-        'kind': StoryboardCommandKindFromJSON(json['kind']),
+        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
+        'kind': StoryboardCommandKindFromWire(json['kind']),
         'samples': json['samples'] === undefined ? undefined : json['samples'] === null ? null : json['samples'],
         'x1': json['x1'],
         'x2': json['x2'],
@@ -109,22 +109,22 @@ export function CommandApplyBezierRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CommandApplyBezierRequest` as JSON-compatible data.
  */
-export function CommandApplyBezierRequestToJSON(json: any): CommandApplyBezierRequest {
-    return CommandApplyBezierRequestToJSONTyped(json, false);
+export function CommandApplyBezierRequestToWire(json: any): CommandApplyBezierRequest {
+    return CommandApplyBezierRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandApplyBezierRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandApplyBezierRequestToJSONTyped(value?: CommandApplyBezierRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CommandApplyBezierRequestToWireTyped(value?: CommandApplyBezierRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
-        'kind': StoryboardCommandKindToJSON(value['kind']),
+        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
+        'kind': StoryboardCommandKindToWire(value['kind']),
         'samples': value['samples'],
         'x1': value['x1'],
         'x2': value['x2'],

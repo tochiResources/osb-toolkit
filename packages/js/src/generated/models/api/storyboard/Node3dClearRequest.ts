@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
-    Object3dFromJSON,
-    Object3dFromJSONTyped,
-    Object3dToJSON,
-    Object3dToJSONTyped,
+    Object3dFromWire,
+    Object3dFromWireTyped,
+    Object3dToWire,
+    Object3dToWireTyped,
 } from '../../storyboard/Object3d';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../../command/StoryboardCommandKind';
 
 /**
@@ -69,14 +69,14 @@ export function instanceOfNode3dClearRequest(value: object): value is Node3dClea
 /**
  * Decodes JSON data into `Node3dClearRequest`.
  */
-export function Node3dClearRequestFromJSON(json: any): Node3dClearRequest {
-    return Node3dClearRequestFromJSONTyped(json, false);
+export function Node3dClearRequestFromWire(json: any): Node3dClearRequest {
+    return Node3dClearRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node3dClearRequest`, optionally ignoring discriminators.
  */
-export function Node3dClearRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node3dClearRequest {
+export function Node3dClearRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Node3dClearRequest {
     if (json == null) {
         return json;
     }
@@ -84,8 +84,8 @@ export function Node3dClearRequestFromJSONTyped(json: any, ignoreDiscriminator: 
         
         'cleanCut': json['cleanCut'] === undefined ? undefined : json['cleanCut'] === null ? null : json['cleanCut'],
         'fromTime': json['fromTime'] === undefined ? undefined : json['fromTime'] === null ? null : json['fromTime'],
-        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromJSON(json['kind']),
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromJSON(json['object']),
+        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromWire(json['kind']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromWire(json['object']),
         'toTime': json['toTime'] === undefined ? undefined : json['toTime'] === null ? null : json['toTime'],
     };
 }
@@ -93,14 +93,14 @@ export function Node3dClearRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `Node3dClearRequest` as JSON-compatible data.
  */
-export function Node3dClearRequestToJSON(json: any): Node3dClearRequest {
-    return Node3dClearRequestToJSONTyped(json, false);
+export function Node3dClearRequestToWire(json: any): Node3dClearRequest {
+    return Node3dClearRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node3dClearRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node3dClearRequestToJSONTyped(value?: Node3dClearRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Node3dClearRequestToWireTyped(value?: Node3dClearRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -109,8 +109,8 @@ export function Node3dClearRequestToJSONTyped(value?: Node3dClearRequest | null,
         
         'cleanCut': value['cleanCut'],
         'fromTime': value['fromTime'],
-        'kind': StoryboardCommandKindToJSON(value['kind']),
-        'object': Object3dToJSON(value['object']),
+        'kind': StoryboardCommandKindToWire(value['kind']),
+        'object': Object3dToWire(value['object']),
         'toTime': value['toTime'],
     };
 }

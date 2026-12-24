@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { CurveSpec } from '../../curve/CurveSpec';
 import {
-    CurveSpecFromJSON,
-    CurveSpecFromJSONTyped,
-    CurveSpecToJSON,
-    CurveSpecToJSONTyped,
+    CurveSpecFromWire,
+    CurveSpecFromWireTyped,
+    CurveSpecToWire,
+    CurveSpecToWireTyped,
 } from '../../curve/CurveSpec';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -57,43 +57,43 @@ export function instanceOfCurveDistanceRequest(value: object): value is CurveDis
 /**
  * Decodes JSON data into `CurveDistanceRequest`.
  */
-export function CurveDistanceRequestFromJSON(json: any): CurveDistanceRequest {
-    return CurveDistanceRequestFromJSONTyped(json, false);
+export function CurveDistanceRequestFromWire(json: any): CurveDistanceRequest {
+    return CurveDistanceRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CurveDistanceRequest`, optionally ignoring discriminators.
  */
-export function CurveDistanceRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CurveDistanceRequest {
+export function CurveDistanceRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CurveDistanceRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'curve': CurveSpecFromJSON(json['curve']),
-        'point': Vector2FromJSON(json['point']),
+        'curve': CurveSpecFromWire(json['curve']),
+        'point': Vector2FromWire(json['point']),
     };
 }
 
 /**
  * Encodes `CurveDistanceRequest` as JSON-compatible data.
  */
-export function CurveDistanceRequestToJSON(json: any): CurveDistanceRequest {
-    return CurveDistanceRequestToJSONTyped(json, false);
+export function CurveDistanceRequestToWire(json: any): CurveDistanceRequest {
+    return CurveDistanceRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CurveDistanceRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CurveDistanceRequestToJSONTyped(value?: CurveDistanceRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CurveDistanceRequestToWireTyped(value?: CurveDistanceRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'curve': CurveSpecToJSON(value['curve']),
-        'point': Vector2ToJSON(value['point']),
+        'curve': CurveSpecToWire(value['curve']),
+        'point': Vector2ToWire(value['point']),
     };
 }
 

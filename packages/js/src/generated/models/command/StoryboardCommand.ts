@@ -15,24 +15,24 @@
 import { mapValues } from '../../runtime';
 import type { CommandValue } from './CommandValue';
 import {
-    CommandValueFromJSON,
-    CommandValueFromJSONTyped,
-    CommandValueToJSON,
-    CommandValueToJSONTyped,
+    CommandValueFromWire,
+    CommandValueFromWireTyped,
+    CommandValueToWire,
+    CommandValueToWireTyped,
 } from './CommandValue';
 import type { EasingValue } from '../easing/EasingValue';
 import {
-    EasingValueFromJSON,
-    EasingValueFromJSONTyped,
-    EasingValueToJSON,
-    EasingValueToJSONTyped,
+    EasingValueFromWire,
+    EasingValueFromWireTyped,
+    EasingValueToWire,
+    EasingValueToWireTyped,
 } from '../easing/EasingValue';
 import type { StoryboardCommandKind } from './StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from './StoryboardCommandKind';
 
 /**
@@ -86,24 +86,24 @@ export function instanceOfStoryboardCommand(value: object): value is StoryboardC
 /**
  * Decodes JSON data into `StoryboardCommand`.
  */
-export function StoryboardCommandFromJSON(json: any): StoryboardCommand {
-    return StoryboardCommandFromJSONTyped(json, false);
+export function StoryboardCommandFromWire(json: any): StoryboardCommand {
+    return StoryboardCommandFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `StoryboardCommand`, optionally ignoring discriminators.
  */
-export function StoryboardCommandFromJSONTyped(json: any, ignoreDiscriminator: boolean): StoryboardCommand {
+export function StoryboardCommandFromWireTyped(json: any, ignoreDiscriminator: boolean): StoryboardCommand {
     if (json == null) {
         return json;
     }
     return {
         
-        'easing': EasingValueFromJSON(json['easing']),
-        'end': CommandValueFromJSON(json['end']),
+        'easing': EasingValueFromWire(json['easing']),
+        'end': CommandValueFromWire(json['end']),
         'endTime': json['endTime'],
-        'kind': StoryboardCommandKindFromJSON(json['kind']),
-        'start': CommandValueFromJSON(json['start']),
+        'kind': StoryboardCommandKindFromWire(json['kind']),
+        'start': CommandValueFromWire(json['start']),
         'startTime': json['startTime'],
     };
 }
@@ -111,25 +111,25 @@ export function StoryboardCommandFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `StoryboardCommand` as JSON-compatible data.
  */
-export function StoryboardCommandToJSON(json: any): StoryboardCommand {
-    return StoryboardCommandToJSONTyped(json, false);
+export function StoryboardCommandToWire(json: any): StoryboardCommand {
+    return StoryboardCommandToWireTyped(json, false);
 }
 
 /**
  * Encodes `StoryboardCommand` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function StoryboardCommandToJSONTyped(value?: StoryboardCommand | null, ignoreDiscriminator: boolean = false): any {
+export function StoryboardCommandToWireTyped(value?: StoryboardCommand | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easing': EasingValueToJSON(value['easing']),
-        'end': CommandValueToJSON(value['end']),
+        'easing': EasingValueToWire(value['easing']),
+        'end': CommandValueToWire(value['end']),
         'endTime': value['endTime'],
-        'kind': StoryboardCommandKindToJSON(value['kind']),
-        'start': CommandValueToJSON(value['start']),
+        'kind': StoryboardCommandKindToWire(value['kind']),
+        'start': CommandValueToWire(value['start']),
         'startTime': value['startTime'],
     };
 }

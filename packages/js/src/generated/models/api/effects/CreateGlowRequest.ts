@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -96,14 +96,14 @@ export function instanceOfCreateGlowRequest(value: object): value is CreateGlowR
 /**
  * Decodes JSON data into `CreateGlowRequest`.
  */
-export function CreateGlowRequestFromJSON(json: any): CreateGlowRequest {
-    return CreateGlowRequestFromJSONTyped(json, false);
+export function CreateGlowRequestFromWire(json: any): CreateGlowRequest {
+    return CreateGlowRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateGlowRequest`, optionally ignoring discriminators.
  */
-export function CreateGlowRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateGlowRequest {
+export function CreateGlowRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateGlowRequest {
     if (json == null) {
         return json;
     }
@@ -111,8 +111,8 @@ export function CreateGlowRequestFromJSONTyped(json: any, ignoreDiscriminator: b
         
         'abMidpoint': json['abMidpoint'] === undefined ? undefined : json['abMidpoint'] === null ? null : json['abMidpoint'],
         'based': json['based'] === undefined ? undefined : json['based'] === null ? null : json['based'],
-        'colorA': json['colorA'] === undefined ? undefined : json['colorA'] === null ? null : Color4FromJSON(json['colorA']),
-        'colorB': json['colorB'] === undefined ? undefined : json['colorB'] === null ? null : Color4FromJSON(json['colorB']),
+        'colorA': json['colorA'] === undefined ? undefined : json['colorA'] === null ? null : Color4FromWire(json['colorA']),
+        'colorB': json['colorB'] === undefined ? undefined : json['colorB'] === null ? null : Color4FromWire(json['colorB']),
         'colorLooping': json['colorLooping'] === undefined ? undefined : json['colorLooping'] === null ? null : json['colorLooping'],
         'colorLoops': json['colorLoops'] === undefined ? undefined : json['colorLoops'] === null ? null : json['colorLoops'],
         'colorPhase': json['colorPhase'] === undefined ? undefined : json['colorPhase'] === null ? null : json['colorPhase'],
@@ -129,14 +129,14 @@ export function CreateGlowRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `CreateGlowRequest` as JSON-compatible data.
  */
-export function CreateGlowRequestToJSON(json: any): CreateGlowRequest {
-    return CreateGlowRequestToJSONTyped(json, false);
+export function CreateGlowRequestToWire(json: any): CreateGlowRequest {
+    return CreateGlowRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateGlowRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateGlowRequestToJSONTyped(value?: CreateGlowRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateGlowRequestToWireTyped(value?: CreateGlowRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -145,8 +145,8 @@ export function CreateGlowRequestToJSONTyped(value?: CreateGlowRequest | null, i
         
         'abMidpoint': value['abMidpoint'],
         'based': value['based'],
-        'colorA': Color4ToJSON(value['colorA']),
-        'colorB': Color4ToJSON(value['colorB']),
+        'colorA': Color4ToWire(value['colorA']),
+        'colorB': Color4ToWire(value['colorB']),
         'colorLooping': value['colorLooping'],
         'colorLoops': value['colorLoops'],
         'colorPhase': value['colorPhase'],

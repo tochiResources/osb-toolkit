@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { ImmersiveVideoEffectsAPI } from '../../../../api/effects/ImmersiveVideoEffectsAPI';
 import type { Color4 } from '../../../../models/color/Color4';
 import type { Effect } from '../../../../models/effects/Effect';
@@ -56,7 +55,7 @@ export abstract class ImmersiveVideoEffects {
             : (() => {
                   throw new TypeError(`createVRBlur: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImmersiveVideoEffectsAPI(this.configuration).createVRBlur(options));
+        return new ImmersiveVideoEffectsAPI(this.configuration).createVRBlur(options);
     }
 
     /**
@@ -100,7 +99,7 @@ export abstract class ImmersiveVideoEffects {
             : (() => {
                   throw new TypeError(`createVRChromaticAberrations: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImmersiveVideoEffectsAPI(this.configuration).createVRChromaticAberrations(options));
+        return new ImmersiveVideoEffectsAPI(this.configuration).createVRChromaticAberrations(options);
     }
 
     /**
@@ -165,7 +164,7 @@ export abstract class ImmersiveVideoEffects {
             : (() => {
                   throw new TypeError(`createVRColorGradients: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImmersiveVideoEffectsAPI(this.configuration).createVRColorGradients(options));
+        return new ImmersiveVideoEffectsAPI(this.configuration).createVRColorGradients(options);
     }
 
     /**
@@ -211,7 +210,7 @@ export abstract class ImmersiveVideoEffects {
             : (() => {
                   throw new TypeError(`createVRConverter: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImmersiveVideoEffectsAPI(this.configuration).createVRConverter(options));
+        return new ImmersiveVideoEffectsAPI(this.configuration).createVRConverter(options);
     }
 
     /**
@@ -251,7 +250,7 @@ export abstract class ImmersiveVideoEffects {
             : (() => {
                   throw new TypeError(`createVRDeNoise: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImmersiveVideoEffectsAPI(this.configuration).createVRDeNoise(options));
+        return new ImmersiveVideoEffectsAPI(this.configuration).createVRDeNoise(options);
     }
 
     /**
@@ -327,7 +326,7 @@ export abstract class ImmersiveVideoEffects {
             : (() => {
                   throw new TypeError(`createVRDigitalGlitch: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImmersiveVideoEffectsAPI(this.configuration).createVRDigitalGlitch(options));
+        return new ImmersiveVideoEffectsAPI(this.configuration).createVRDigitalGlitch(options);
     }
 
     /**
@@ -382,7 +381,7 @@ export abstract class ImmersiveVideoEffects {
             : (() => {
                   throw new TypeError(`createVRFractalNoise: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImmersiveVideoEffectsAPI(this.configuration).createVRFractalNoise(options));
+        return new ImmersiveVideoEffectsAPI(this.configuration).createVRFractalNoise(options);
     }
 
     /**
@@ -425,7 +424,7 @@ export abstract class ImmersiveVideoEffects {
             : (() => {
                   throw new TypeError(`createVRGlow: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImmersiveVideoEffectsAPI(this.configuration).createVRGlow(options));
+        return new ImmersiveVideoEffectsAPI(this.configuration).createVRGlow(options);
     }
 
     /**
@@ -471,7 +470,7 @@ export abstract class ImmersiveVideoEffects {
             : (() => {
                   throw new TypeError(`createVRPlaneToSphere: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImmersiveVideoEffectsAPI(this.configuration).createVRPlaneToSphere(options));
+        return new ImmersiveVideoEffectsAPI(this.configuration).createVRPlaneToSphere(options);
     }
 
     /**
@@ -512,7 +511,7 @@ export abstract class ImmersiveVideoEffects {
             : (() => {
                   throw new TypeError(`createVRRotateSphere: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImmersiveVideoEffectsAPI(this.configuration).createVRRotateSphere(options));
+        return new ImmersiveVideoEffectsAPI(this.configuration).createVRRotateSphere(options);
     }
 
     /**
@@ -550,7 +549,7 @@ export abstract class ImmersiveVideoEffects {
             : (() => {
                   throw new TypeError(`createVRSharpen: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImmersiveVideoEffectsAPI(this.configuration).createVRSharpen(options));
+        return new ImmersiveVideoEffectsAPI(this.configuration).createVRSharpen(options);
     }
 
     /**
@@ -593,6 +592,6 @@ export abstract class ImmersiveVideoEffects {
             : (() => {
                   throw new TypeError(`createVRSphereToPlane: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImmersiveVideoEffectsAPI(this.configuration).createVRSphereToPlane(options));
+        return new ImmersiveVideoEffectsAPI(this.configuration).createVRSphereToPlane(options);
     }
 }

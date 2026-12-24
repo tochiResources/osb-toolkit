@@ -61,14 +61,14 @@ export function instanceOfCreateLuminanceImageWipeRequest(value: object): value 
 /**
  * Decodes JSON data into `CreateLuminanceImageWipeRequest`.
  */
-export function CreateLuminanceImageWipeRequestFromJSON(json: any): CreateLuminanceImageWipeRequest {
-    return CreateLuminanceImageWipeRequestFromJSONTyped(json, false);
+export function CreateLuminanceImageWipeRequestFromWire(json: any): CreateLuminanceImageWipeRequest {
+    return CreateLuminanceImageWipeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateLuminanceImageWipeRequest`, optionally ignoring discriminators.
  */
-export function CreateLuminanceImageWipeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateLuminanceImageWipeRequest {
+export function CreateLuminanceImageWipeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateLuminanceImageWipeRequest {
     if (json == null) {
         return json;
     }
@@ -87,14 +87,14 @@ export function CreateLuminanceImageWipeRequestFromJSONTyped(json: any, ignoreDi
 /**
  * Encodes `CreateLuminanceImageWipeRequest` as JSON-compatible data.
  */
-export function CreateLuminanceImageWipeRequestToJSON(json: any): CreateLuminanceImageWipeRequest {
-    return CreateLuminanceImageWipeRequestToJSONTyped(json, false);
+export function CreateLuminanceImageWipeRequestToWire(json: any): CreateLuminanceImageWipeRequest {
+    return CreateLuminanceImageWipeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateLuminanceImageWipeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateLuminanceImageWipeRequestToJSONTyped(value?: CreateLuminanceImageWipeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateLuminanceImageWipeRequestToWireTyped(value?: CreateLuminanceImageWipeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

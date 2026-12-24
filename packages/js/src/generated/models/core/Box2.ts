@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { Vector2 } from './Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from './Vector2';
 
 /**
@@ -50,43 +50,43 @@ export function instanceOfBox2(value: object): value is Box2 {
 /**
  * Decodes JSON data into `Box2`.
  */
-export function Box2FromJSON(json: any): Box2 {
-    return Box2FromJSONTyped(json, false);
+export function Box2FromWire(json: any): Box2 {
+    return Box2FromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Box2`, optionally ignoring discriminators.
  */
-export function Box2FromJSONTyped(json: any, ignoreDiscriminator: boolean): Box2 {
+export function Box2FromWireTyped(json: any, ignoreDiscriminator: boolean): Box2 {
     if (json == null) {
         return json;
     }
     return {
         
-        'max': Vector2FromJSON(json['max']),
-        'min': Vector2FromJSON(json['min']),
+        'max': Vector2FromWire(json['max']),
+        'min': Vector2FromWire(json['min']),
     };
 }
 
 /**
  * Encodes `Box2` as JSON-compatible data.
  */
-export function Box2ToJSON(json: any): Box2 {
-    return Box2ToJSONTyped(json, false);
+export function Box2ToWire(json: any): Box2 {
+    return Box2ToWireTyped(json, false);
 }
 
 /**
  * Encodes `Box2` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Box2ToJSONTyped(value?: Box2 | null, ignoreDiscriminator: boolean = false): any {
+export function Box2ToWireTyped(value?: Box2 | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'max': Vector2ToJSON(value['max']),
-        'min': Vector2ToJSON(value['min']),
+        'max': Vector2ToWire(value['max']),
+        'min': Vector2ToWire(value['min']),
     };
 }
 import { Vector2 as makeVector2 } from './Vector2';

@@ -44,28 +44,28 @@ export function instanceOfOsbLoopType(value: any): boolean {
 /**
  * Decodes JSON data into `OsbLoopType`.
  */
-export function OsbLoopTypeFromJSON(json: any): OsbLoopType {
-    return OsbLoopTypeFromJSONTyped(json, false);
+export function OsbLoopTypeFromWire(json: any): OsbLoopType {
+    return OsbLoopTypeFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OsbLoopType`, optionally ignoring discriminators.
  */
-export function OsbLoopTypeFromJSONTyped(json: any, ignoreDiscriminator: boolean): OsbLoopType {
+export function OsbLoopTypeFromWireTyped(json: any, ignoreDiscriminator: boolean): OsbLoopType {
     return json as OsbLoopType;
 }
 
 /**
  * Encodes `OsbLoopType` as JSON-compatible data.
  */
-export function OsbLoopTypeToJSON(value?: OsbLoopType | null): any {
+export function OsbLoopTypeToWire(value?: OsbLoopType | null): any {
     return value as any;
 }
 
 /**
  * Encodes `OsbLoopType` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OsbLoopTypeToJSONTyped(value: any, ignoreDiscriminator: boolean): OsbLoopType {
+export function OsbLoopTypeToWireTyped(value: any, ignoreDiscriminator: boolean): OsbLoopType {
     return value as OsbLoopType;
 }
 

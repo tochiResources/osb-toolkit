@@ -48,28 +48,28 @@ export function instanceOfNode3dKind(value: any): boolean {
 /**
  * Decodes JSON data into `Node3dKind`.
  */
-export function Node3dKindFromJSON(json: any): Node3dKind {
-    return Node3dKindFromJSONTyped(json, false);
+export function Node3dKindFromWire(json: any): Node3dKind {
+    return Node3dKindFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node3dKind`, optionally ignoring discriminators.
  */
-export function Node3dKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node3dKind {
+export function Node3dKindFromWireTyped(json: any, ignoreDiscriminator: boolean): Node3dKind {
     return json as Node3dKind;
 }
 
 /**
  * Encodes `Node3dKind` as JSON-compatible data.
  */
-export function Node3dKindToJSON(value?: Node3dKind | null): any {
+export function Node3dKindToWire(value?: Node3dKind | null): any {
     return value as any;
 }
 
 /**
  * Encodes `Node3dKind` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node3dKindToJSONTyped(value: any, ignoreDiscriminator: boolean): Node3dKind {
+export function Node3dKindToWireTyped(value: any, ignoreDiscriminator: boolean): Node3dKind {
     return value as Node3dKind;
 }
 

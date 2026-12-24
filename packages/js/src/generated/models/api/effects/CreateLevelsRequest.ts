@@ -177,14 +177,14 @@ export function instanceOfCreateLevelsRequest(value: object): value is CreateLev
 /**
  * Decodes JSON data into `CreateLevelsRequest`.
  */
-export function CreateLevelsRequestFromJSON(json: any): CreateLevelsRequest {
-    return CreateLevelsRequestFromJSONTyped(json, false);
+export function CreateLevelsRequestFromWire(json: any): CreateLevelsRequest {
+    return CreateLevelsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateLevelsRequest`, optionally ignoring discriminators.
  */
-export function CreateLevelsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateLevelsRequest {
+export function CreateLevelsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateLevelsRequest {
     if (json == null) {
         return json;
     }
@@ -232,14 +232,14 @@ export function CreateLevelsRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `CreateLevelsRequest` as JSON-compatible data.
  */
-export function CreateLevelsRequestToJSON(json: any): CreateLevelsRequest {
-    return CreateLevelsRequestToJSONTyped(json, false);
+export function CreateLevelsRequestToWire(json: any): CreateLevelsRequest {
+    return CreateLevelsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateLevelsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateLevelsRequestToJSONTyped(value?: CreateLevelsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateLevelsRequestToWireTyped(value?: CreateLevelsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

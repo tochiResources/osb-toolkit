@@ -38,14 +38,14 @@ export function instanceOfMathSignRequest(value: object): value is MathSignReque
 /**
  * Decodes JSON data into `MathSignRequest`.
  */
-export function MathSignRequestFromJSON(json: any): MathSignRequest {
-    return MathSignRequestFromJSONTyped(json, false);
+export function MathSignRequestFromWire(json: any): MathSignRequest {
+    return MathSignRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathSignRequest`, optionally ignoring discriminators.
  */
-export function MathSignRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathSignRequest {
+export function MathSignRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathSignRequest {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function MathSignRequestFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `MathSignRequest` as JSON-compatible data.
  */
-export function MathSignRequestToJSON(json: any): MathSignRequest {
-    return MathSignRequestToJSONTyped(json, false);
+export function MathSignRequestToWire(json: any): MathSignRequest {
+    return MathSignRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathSignRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathSignRequestToJSONTyped(value?: MathSignRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MathSignRequestToWireTyped(value?: MathSignRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

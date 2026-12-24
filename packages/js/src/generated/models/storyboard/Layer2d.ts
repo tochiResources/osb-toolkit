@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { Effect } from '../effects/Effect';
 import {
-    EffectFromJSON,
-    EffectFromJSONTyped,
-    EffectToJSON,
-    EffectToJSONTyped,
+    EffectFromWire,
+    EffectFromWireTyped,
+    EffectToWire,
+    EffectToWireTyped,
 } from '../effects/Effect';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../core/OsbLayer';
 
 /**
@@ -67,47 +67,47 @@ export function instanceOfLayer2d(value: object): value is Layer2d {
 /**
  * Decodes JSON data into `Layer2d`.
  */
-export function Layer2dFromJSON(json: any): Layer2d {
-    return Layer2dFromJSONTyped(json, false);
+export function Layer2dFromWire(json: any): Layer2d {
+    return Layer2dFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Layer2d`, optionally ignoring discriminators.
  */
-export function Layer2dFromJSONTyped(json: any, ignoreDiscriminator: boolean): Layer2d {
+export function Layer2dFromWireTyped(json: any, ignoreDiscriminator: boolean): Layer2d {
     if (json == null) {
         return json;
     }
     return {
         
-        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(EffectFromJSON)),
+        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(EffectFromWire)),
         'layer': json['layer'],
         'name': json['name'] == null ? undefined : json['name'],
-        'osbLayer': json['osbLayer'] == null ? undefined : OsbLayerFromJSON(json['osbLayer']),
+        'osbLayer': json['osbLayer'] == null ? undefined : OsbLayerFromWire(json['osbLayer']),
     };
 }
 
 /**
  * Encodes `Layer2d` as JSON-compatible data.
  */
-export function Layer2dToJSON(json: any): Layer2d {
-    return Layer2dToJSONTyped(json, false);
+export function Layer2dToWire(json: any): Layer2d {
+    return Layer2dToWireTyped(json, false);
 }
 
 /**
  * Encodes `Layer2d` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Layer2dToJSONTyped(value?: Layer2d | null, ignoreDiscriminator: boolean = false): any {
+export function Layer2dToWireTyped(value?: Layer2d | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToJSON)),
+        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToWire)),
         'layer': value['layer'],
         'name': value['name'],
-        'osbLayer': OsbLayerToJSON(value['osbLayer']),
+        'osbLayer': OsbLayerToWire(value['osbLayer']),
     };
 }
 

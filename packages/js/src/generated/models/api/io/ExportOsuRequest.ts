@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Beatmap } from '../../beatmap/Beatmap';
 import {
-    BeatmapFromJSON,
-    BeatmapFromJSONTyped,
-    BeatmapToJSON,
-    BeatmapToJSONTyped,
+    BeatmapFromWire,
+    BeatmapFromWireTyped,
+    BeatmapToWire,
+    BeatmapToWireTyped,
 } from '../../beatmap/Beatmap';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfExportOsuRequest(value: object): value is ExportOsuReq
 /**
  * Decodes JSON data into `ExportOsuRequest`.
  */
-export function ExportOsuRequestFromJSON(json: any): ExportOsuRequest {
-    return ExportOsuRequestFromJSONTyped(json, false);
+export function ExportOsuRequestFromWire(json: any): ExportOsuRequest {
+    return ExportOsuRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ExportOsuRequest`, optionally ignoring discriminators.
  */
-export function ExportOsuRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ExportOsuRequest {
+export function ExportOsuRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ExportOsuRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'beatmap': BeatmapFromJSON(json['beatmap']),
+        'beatmap': BeatmapFromWire(json['beatmap']),
     };
 }
 
 /**
  * Encodes `ExportOsuRequest` as JSON-compatible data.
  */
-export function ExportOsuRequestToJSON(json: any): ExportOsuRequest {
-    return ExportOsuRequestToJSONTyped(json, false);
+export function ExportOsuRequestToWire(json: any): ExportOsuRequest {
+    return ExportOsuRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ExportOsuRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ExportOsuRequestToJSONTyped(value?: ExportOsuRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ExportOsuRequestToWireTyped(value?: ExportOsuRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'beatmap': BeatmapToJSON(value['beatmap']),
+        'beatmap': BeatmapToWire(value['beatmap']),
     };
 }
 

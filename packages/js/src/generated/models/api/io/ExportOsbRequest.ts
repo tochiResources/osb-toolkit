@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { ExportSettings } from '../../io/ExportSettings';
 import {
-    ExportSettingsFromJSON,
-    ExportSettingsFromJSONTyped,
-    ExportSettingsToJSON,
-    ExportSettingsToJSONTyped,
+    ExportSettingsFromWire,
+    ExportSettingsFromWireTyped,
+    ExportSettingsToWire,
+    ExportSettingsToWireTyped,
 } from '../../io/ExportSettings';
 
 /**
@@ -49,20 +49,20 @@ export function instanceOfExportOsbRequest(value: object): value is ExportOsbReq
 /**
  * Decodes JSON data into `ExportOsbRequest`.
  */
-export function ExportOsbRequestFromJSON(json: any): ExportOsbRequest {
-    return ExportOsbRequestFromJSONTyped(json, false);
+export function ExportOsbRequestFromWire(json: any): ExportOsbRequest {
+    return ExportOsbRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ExportOsbRequest`, optionally ignoring discriminators.
  */
-export function ExportOsbRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ExportOsbRequest {
+export function ExportOsbRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ExportOsbRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsFromJSON(json['exportSettings']),
+        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsFromWire(json['exportSettings']),
         'text': json['text'],
     };
 }
@@ -70,21 +70,21 @@ export function ExportOsbRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `ExportOsbRequest` as JSON-compatible data.
  */
-export function ExportOsbRequestToJSON(json: any): ExportOsbRequest {
-    return ExportOsbRequestToJSONTyped(json, false);
+export function ExportOsbRequestToWire(json: any): ExportOsbRequest {
+    return ExportOsbRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ExportOsbRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ExportOsbRequestToJSONTyped(value?: ExportOsbRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ExportOsbRequestToWireTyped(value?: ExportOsbRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'exportSettings': ExportSettingsToJSON(value['exportSettings']),
+        'exportSettings': ExportSettingsToWire(value['exportSettings']),
         'text': value['text'],
     };
 }

@@ -57,14 +57,14 @@ export function instanceOfCreateChannelCombinerRequest(value: object): value is 
 /**
  * Decodes JSON data into `CreateChannelCombinerRequest`.
  */
-export function CreateChannelCombinerRequestFromJSON(json: any): CreateChannelCombinerRequest {
-    return CreateChannelCombinerRequestFromJSONTyped(json, false);
+export function CreateChannelCombinerRequestFromWire(json: any): CreateChannelCombinerRequest {
+    return CreateChannelCombinerRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateChannelCombinerRequest`, optionally ignoring discriminators.
  */
-export function CreateChannelCombinerRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateChannelCombinerRequest {
+export function CreateChannelCombinerRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateChannelCombinerRequest {
     if (json == null) {
         return json;
     }
@@ -82,14 +82,14 @@ export function CreateChannelCombinerRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `CreateChannelCombinerRequest` as JSON-compatible data.
  */
-export function CreateChannelCombinerRequestToJSON(json: any): CreateChannelCombinerRequest {
-    return CreateChannelCombinerRequestToJSONTyped(json, false);
+export function CreateChannelCombinerRequestToWire(json: any): CreateChannelCombinerRequest {
+    return CreateChannelCombinerRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateChannelCombinerRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateChannelCombinerRequestToJSONTyped(value?: CreateChannelCombinerRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateChannelCombinerRequestToWireTyped(value?: CreateChannelCombinerRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,128 +15,128 @@
 import * as runtime from '../../runtime';
 import {
     type BoolResult,
-    BoolResultFromJSON,
-    BoolResultToJSON,
+    BoolResultFromWire,
+    BoolResultToWire,
 } from '../../models/index';
 import {
     type ColorResult,
-    ColorResultFromJSON,
-    ColorResultToJSON,
+    ColorResultFromWire,
+    ColorResultToWire,
 } from '../../models/index';
 import {
     type Node3d,
-    Node3dFromJSON,
-    Node3dToJSON,
+    Node3dFromWire,
+    Node3dToWire,
 } from '../../models/index';
 import {
     type Object3d,
-    Object3dFromJSON,
-    Object3dToJSON,
+    Object3dFromWire,
+    Object3dToWire,
 } from '../../models/index';
 import {
     type Object3dAddChildRequest,
-    Object3dAddChildRequestFromJSON,
-    Object3dAddChildRequestToJSON,
+    Object3dAddChildRequestFromWire,
+    Object3dAddChildRequestToWire,
 } from '../../models/index';
 import {
     type Object3dAddChildrenRequest,
-    Object3dAddChildrenRequestFromJSON,
-    Object3dAddChildrenRequestToJSON,
+    Object3dAddChildrenRequestFromWire,
+    Object3dAddChildrenRequestToWire,
 } from '../../models/index';
 import {
     type Object3dColorRequest,
-    Object3dColorRequestFromJSON,
-    Object3dColorRequestToJSON,
+    Object3dColorRequestFromWire,
+    Object3dColorRequestToWire,
 } from '../../models/index';
 import {
     type Object3dConfigureRequest,
-    Object3dConfigureRequestFromJSON,
-    Object3dConfigureRequestToJSON,
+    Object3dConfigureRequestFromWire,
+    Object3dConfigureRequestToWire,
 } from '../../models/index';
 import {
     type Object3dExcludeRequest,
-    Object3dExcludeRequestFromJSON,
-    Object3dExcludeRequestToJSON,
+    Object3dExcludeRequestFromWire,
+    Object3dExcludeRequestToWire,
 } from '../../models/index';
 import {
     type Object3dFadeRequest,
-    Object3dFadeRequestFromJSON,
-    Object3dFadeRequestToJSON,
+    Object3dFadeRequestFromWire,
+    Object3dFadeRequestToWire,
 } from '../../models/index';
 import {
     type Object3dGetChildRequest,
-    Object3dGetChildRequestFromJSON,
-    Object3dGetChildRequestToJSON,
+    Object3dGetChildRequestFromWire,
+    Object3dGetChildRequestToWire,
 } from '../../models/index';
 import {
     type Object3dInfo,
-    Object3dInfoFromJSON,
-    Object3dInfoToJSON,
+    Object3dInfoFromWire,
+    Object3dInfoToWire,
 } from '../../models/index';
 import {
     type Object3dRemoveChildRequest,
-    Object3dRemoveChildRequestFromJSON,
-    Object3dRemoveChildRequestToJSON,
+    Object3dRemoveChildRequestFromWire,
+    Object3dRemoveChildRequestToWire,
 } from '../../models/index';
 import {
     type Object3dRemoveChildrenRequest,
-    Object3dRemoveChildrenRequestFromJSON,
-    Object3dRemoveChildrenRequestToJSON,
+    Object3dRemoveChildrenRequestFromWire,
+    Object3dRemoveChildrenRequestToWire,
 } from '../../models/index';
 import {
     type Object3dRequest,
-    Object3dRequestFromJSON,
-    Object3dRequestToJSON,
+    Object3dRequestFromWire,
+    Object3dRequestToWire,
 } from '../../models/index';
 import {
     type Object3dState,
-    Object3dStateFromJSON,
-    Object3dStateToJSON,
+    Object3dStateFromWire,
+    Object3dStateToWire,
 } from '../../models/index';
 import {
     type Object3dStateRequest,
-    Object3dStateRequestFromJSON,
-    Object3dStateRequestToJSON,
+    Object3dStateRequestFromWire,
+    Object3dStateRequestToWire,
 } from '../../models/index';
 import {
     type Object3dTimeRangeRequest,
-    Object3dTimeRangeRequestFromJSON,
-    Object3dTimeRangeRequestToJSON,
+    Object3dTimeRangeRequestFromWire,
+    Object3dTimeRangeRequestToWire,
 } from '../../models/index';
 import {
     type Object3dTimeRequest,
-    Object3dTimeRequestFromJSON,
-    Object3dTimeRequestToJSON,
+    Object3dTimeRequestFromWire,
+    Object3dTimeRequestToWire,
 } from '../../models/index';
 import {
     type OkResult,
-    OkResultFromJSON,
-    OkResultToJSON,
+    OkResultFromWire,
+    OkResultToWire,
 } from '../../models/index';
 import {
     type OptionalObject3dResult,
-    OptionalObject3dResultFromJSON,
-    OptionalObject3dResultToJSON,
+    OptionalObject3dResultFromWire,
+    OptionalObject3dResultToWire,
 } from '../../models/index';
 import {
     type ParentRequest,
-    ParentRequestFromJSON,
-    ParentRequestToJSON,
+    ParentRequestFromWire,
+    ParentRequestToWire,
 } from '../../models/index';
 import {
     type ScalarResult,
-    ScalarResultFromJSON,
-    ScalarResultToJSON,
+    ScalarResultFromWire,
+    ScalarResultToWire,
 } from '../../models/index';
 import {
     type TimeRangeResult,
-    TimeRangeResultFromJSON,
-    TimeRangeResultToJSON,
+    TimeRangeResultFromWire,
+    TimeRangeResultToWire,
 } from '../../models/index';
 import {
     type Vector3Result,
-    Vector3ResultFromJSON,
-    Vector3ResultToJSON,
+    Vector3ResultFromWire,
+    Vector3ResultToWire,
 } from '../../models/index';
 
 /**
@@ -167,9 +167,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dAddChildRequestToJSON(requestParameters['object3dAddChildRequest']),
+            body: Object3dAddChildRequestToWire(object3dAddChildRequest),
+            onProgress: (object3dAddChildRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object3dFromJSON(response.json());
+        return Object3dFromWire(response.json());
     }
 
     /**
@@ -194,9 +195,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dAddChildrenRequestToJSON(requestParameters['object3dAddChildrenRequest']),
+            body: Object3dAddChildrenRequestToWire(object3dAddChildrenRequest),
+            onProgress: (object3dAddChildrenRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object3dFromJSON(response.json());
+        return Object3dFromWire(response.json());
     }
 
     /**
@@ -221,9 +223,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -248,9 +251,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -275,9 +279,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -302,9 +307,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -329,9 +335,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dColorRequestToJSON(requestParameters['object3dColorRequest']),
+            body: Object3dColorRequestToWire(object3dColorRequest),
+            onProgress: (object3dColorRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -356,9 +363,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -383,9 +391,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -410,9 +419,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dColorRequestToJSON(requestParameters['object3dColorRequest']),
+            body: Object3dColorRequestToWire(object3dColorRequest),
+            onProgress: (object3dColorRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -437,9 +447,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -464,9 +475,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -491,9 +503,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dConfigureRequestToJSON(requestParameters['object3dConfigureRequest']),
+            body: Object3dConfigureRequestToWire(object3dConfigureRequest),
+            onProgress: (object3dConfigureRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object3dInfoFromJSON(response.json());
+        return Object3dInfoFromWire(response.json());
     }
 
     /**
@@ -518,9 +531,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dFadeRequestToJSON(requestParameters['object3dFadeRequest']),
+            body: Object3dFadeRequestToWire(object3dFadeRequest),
+            onProgress: (object3dFadeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -545,9 +559,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -572,9 +587,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dGetChildRequestToJSON(requestParameters['object3dGetChildRequest']),
+            body: Object3dGetChildRequestToWire(object3dGetChildRequest),
+            onProgress: (object3dGetChildRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Node3dFromJSON(response.json());
+        return Node3dFromWire(response.json());
     }
 
     /**
@@ -599,9 +615,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dRequestToJSON(requestParameters['object3dRequest']),
+            body: Object3dRequestToWire(object3dRequest),
+            onProgress: (object3dRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object3dInfoFromJSON(response.json());
+        return Object3dInfoFromWire(response.json());
     }
 
     /**
@@ -626,9 +643,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -653,9 +671,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -680,9 +699,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ParentRequestToJSON(requestParameters['parentRequest']),
+            body: ParentRequestToWire(parentRequest),
+            onProgress: (parentRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OptionalObject3dResultFromJSON(response.json());
+        return OptionalObject3dResultFromWire(response.json());
     }
 
     /**
@@ -707,9 +727,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -734,9 +755,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -761,9 +783,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -788,9 +811,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -815,9 +839,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dRemoveChildRequestToJSON(requestParameters['object3dRemoveChildRequest']),
+            body: Object3dRemoveChildRequestToWire(object3dRemoveChildRequest),
+            onProgress: (object3dRemoveChildRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object3dFromJSON(response.json());
+        return Object3dFromWire(response.json());
     }
 
     /**
@@ -842,9 +867,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dRemoveChildrenRequestToJSON(requestParameters['object3dRemoveChildrenRequest']),
+            body: Object3dRemoveChildrenRequestToWire(object3dRemoveChildrenRequest),
+            onProgress: (object3dRemoveChildrenRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object3dFromJSON(response.json());
+        return Object3dFromWire(response.json());
     }
 
     /**
@@ -869,9 +895,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -896,9 +923,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -923,9 +951,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -950,9 +979,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -977,9 +1007,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -1004,9 +1035,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -1031,9 +1063,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -1058,9 +1091,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -1085,9 +1119,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dExcludeRequestToJSON(requestParameters['object3dExcludeRequest']),
+            body: Object3dExcludeRequestToWire(object3dExcludeRequest),
+            onProgress: (object3dExcludeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -1112,9 +1147,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dStateRequestToJSON(requestParameters['object3dStateRequest']),
+            body: Object3dStateRequestToWire(object3dStateRequest),
+            onProgress: (object3dStateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object3dStateFromJSON(response.json());
+        return Object3dStateFromWire(response.json());
     }
 
     /**
@@ -1139,9 +1175,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRangeRequestToJSON(requestParameters['object3dTimeRangeRequest']),
+            body: Object3dTimeRangeRequestToWire(object3dTimeRangeRequest),
+            onProgress: (object3dTimeRangeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimeRangeResultFromJSON(response.json());
+        return TimeRangeResultFromWire(response.json());
     }
 
     /**
@@ -1166,9 +1203,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -1193,9 +1231,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -1220,9 +1259,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -1247,9 +1287,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -1274,9 +1315,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -1301,9 +1343,10 @@ export class Object3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
 }

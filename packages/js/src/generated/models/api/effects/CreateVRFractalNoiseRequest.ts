@@ -117,14 +117,14 @@ export function instanceOfCreateVRFractalNoiseRequest(value: object): value is C
 /**
  * Decodes JSON data into `CreateVRFractalNoiseRequest`.
  */
-export function CreateVRFractalNoiseRequestFromJSON(json: any): CreateVRFractalNoiseRequest {
-    return CreateVRFractalNoiseRequestFromJSONTyped(json, false);
+export function CreateVRFractalNoiseRequestFromWire(json: any): CreateVRFractalNoiseRequest {
+    return CreateVRFractalNoiseRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateVRFractalNoiseRequest`, optionally ignoring discriminators.
  */
-export function CreateVRFractalNoiseRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateVRFractalNoiseRequest {
+export function CreateVRFractalNoiseRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateVRFractalNoiseRequest {
     if (json == null) {
         return json;
     }
@@ -157,14 +157,14 @@ export function CreateVRFractalNoiseRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `CreateVRFractalNoiseRequest` as JSON-compatible data.
  */
-export function CreateVRFractalNoiseRequestToJSON(json: any): CreateVRFractalNoiseRequest {
-    return CreateVRFractalNoiseRequestToJSONTyped(json, false);
+export function CreateVRFractalNoiseRequestToWire(json: any): CreateVRFractalNoiseRequest {
+    return CreateVRFractalNoiseRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateVRFractalNoiseRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateVRFractalNoiseRequestToJSONTyped(value?: CreateVRFractalNoiseRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateVRFractalNoiseRequestToWireTyped(value?: CreateVRFractalNoiseRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

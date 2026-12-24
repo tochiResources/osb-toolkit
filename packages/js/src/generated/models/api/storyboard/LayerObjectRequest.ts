@@ -43,14 +43,14 @@ export function instanceOfLayerObjectRequest(value: object): value is LayerObjec
 /**
  * Decodes JSON data into `LayerObjectRequest`.
  */
-export function LayerObjectRequestFromJSON(json: any): LayerObjectRequest {
-    return LayerObjectRequestFromJSONTyped(json, false);
+export function LayerObjectRequestFromWire(json: any): LayerObjectRequest {
+    return LayerObjectRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `LayerObjectRequest`, optionally ignoring discriminators.
  */
-export function LayerObjectRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): LayerObjectRequest {
+export function LayerObjectRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): LayerObjectRequest {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function LayerObjectRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `LayerObjectRequest` as JSON-compatible data.
  */
-export function LayerObjectRequestToJSON(json: any): LayerObjectRequest {
-    return LayerObjectRequestToJSONTyped(json, false);
+export function LayerObjectRequestToWire(json: any): LayerObjectRequest {
+    return LayerObjectRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `LayerObjectRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function LayerObjectRequestToJSONTyped(value?: LayerObjectRequest | null, ignoreDiscriminator: boolean = false): any {
+export function LayerObjectRequestToWireTyped(value?: LayerObjectRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

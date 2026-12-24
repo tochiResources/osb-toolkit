@@ -15,138 +15,138 @@
 import * as runtime from '../../runtime';
 import {
     type Create4ColorGradientRequest,
-    Create4ColorGradientRequestFromJSON,
-    Create4ColorGradientRequestToJSON,
+    Create4ColorGradientRequestFromWire,
+    Create4ColorGradientRequestToWire,
 } from '../../models/index';
 import {
     type CreateAdvancedLightningRequest,
-    CreateAdvancedLightningRequestFromJSON,
-    CreateAdvancedLightningRequestToJSON,
+    CreateAdvancedLightningRequestFromWire,
+    CreateAdvancedLightningRequestToWire,
 } from '../../models/index';
 import {
     type CreateAudioSpectrumRequest,
-    CreateAudioSpectrumRequestFromJSON,
-    CreateAudioSpectrumRequestToJSON,
+    CreateAudioSpectrumRequestFromWire,
+    CreateAudioSpectrumRequestToWire,
 } from '../../models/index';
 import {
     type CreateAudioWaveformRequest,
-    CreateAudioWaveformRequestFromJSON,
-    CreateAudioWaveformRequestToJSON,
+    CreateAudioWaveformRequestFromWire,
+    CreateAudioWaveformRequestToWire,
 } from '../../models/index';
 import {
     type CreateBeamRequest,
-    CreateBeamRequestFromJSON,
-    CreateBeamRequestToJSON,
+    CreateBeamRequestFromWire,
+    CreateBeamRequestToWire,
 } from '../../models/index';
 import {
     type CreateCellPatternRequest,
-    CreateCellPatternRequestFromJSON,
-    CreateCellPatternRequestToJSON,
+    CreateCellPatternRequestFromWire,
+    CreateCellPatternRequestToWire,
 } from '../../models/index';
 import {
     type CreateCheckerboardRequest,
-    CreateCheckerboardRequestFromJSON,
-    CreateCheckerboardRequestToJSON,
+    CreateCheckerboardRequestFromWire,
+    CreateCheckerboardRequestToWire,
 } from '../../models/index';
 import {
     type CreateCircleRequest,
-    CreateCircleRequestFromJSON,
-    CreateCircleRequestToJSON,
+    CreateCircleRequestFromWire,
+    CreateCircleRequestToWire,
 } from '../../models/index';
 import {
     type CreateEllipseRequest,
-    CreateEllipseRequestFromJSON,
-    CreateEllipseRequestToJSON,
+    CreateEllipseRequestFromWire,
+    CreateEllipseRequestToWire,
 } from '../../models/index';
 import {
     type CreateEyedropperFillRequest,
-    CreateEyedropperFillRequestFromJSON,
-    CreateEyedropperFillRequestToJSON,
+    CreateEyedropperFillRequestFromWire,
+    CreateEyedropperFillRequestToWire,
 } from '../../models/index';
 import {
     type CreateFillRequest,
-    CreateFillRequestFromJSON,
-    CreateFillRequestToJSON,
+    CreateFillRequestFromWire,
+    CreateFillRequestToWire,
 } from '../../models/index';
 import {
     type CreateFractalRequest,
-    CreateFractalRequestFromJSON,
-    CreateFractalRequestToJSON,
+    CreateFractalRequestFromWire,
+    CreateFractalRequestToWire,
 } from '../../models/index';
 import {
     type CreateGradientRampRequest,
-    CreateGradientRampRequestFromJSON,
-    CreateGradientRampRequestToJSON,
+    CreateGradientRampRequestFromWire,
+    CreateGradientRampRequestToWire,
 } from '../../models/index';
 import {
     type CreateGridRequest,
-    CreateGridRequestFromJSON,
-    CreateGridRequestToJSON,
+    CreateGridRequestFromWire,
+    CreateGridRequestToWire,
 } from '../../models/index';
 import {
     type CreateLensFlareRequest,
-    CreateLensFlareRequestFromJSON,
-    CreateLensFlareRequestToJSON,
+    CreateLensFlareRequestFromWire,
+    CreateLensFlareRequestToWire,
 } from '../../models/index';
 import {
     type CreateLightRaysRequest,
-    CreateLightRaysRequestFromJSON,
-    CreateLightRaysRequestToJSON,
+    CreateLightRaysRequestFromWire,
+    CreateLightRaysRequestToWire,
 } from '../../models/index';
 import {
     type CreateLightSweepRequest,
-    CreateLightSweepRequestFromJSON,
-    CreateLightSweepRequestToJSON,
+    CreateLightSweepRequestFromWire,
+    CreateLightSweepRequestToWire,
 } from '../../models/index';
 import {
     type CreatePaintBeadsRequest,
-    CreatePaintBeadsRequestFromJSON,
-    CreatePaintBeadsRequestToJSON,
+    CreatePaintBeadsRequestFromWire,
+    CreatePaintBeadsRequestToWire,
 } from '../../models/index';
 import {
     type CreatePaintBucketRequest,
-    CreatePaintBucketRequestFromJSON,
-    CreatePaintBucketRequestToJSON,
+    CreatePaintBucketRequestFromWire,
+    CreatePaintBucketRequestToWire,
 } from '../../models/index';
 import {
     type CreateRadialLightBurstRequest,
-    CreateRadialLightBurstRequestFromJSON,
-    CreateRadialLightBurstRequestToJSON,
+    CreateRadialLightBurstRequestFromWire,
+    CreateRadialLightBurstRequestToWire,
 } from '../../models/index';
 import {
     type CreateRadioWavesRequest,
-    CreateRadioWavesRequestFromJSON,
-    CreateRadioWavesRequestToJSON,
+    CreateRadioWavesRequestFromWire,
+    CreateRadioWavesRequestToWire,
 } from '../../models/index';
 import {
     type CreateScribbleRequest,
-    CreateScribbleRequestFromJSON,
-    CreateScribbleRequestToJSON,
+    CreateScribbleRequestFromWire,
+    CreateScribbleRequestToWire,
 } from '../../models/index';
 import {
     type CreateStrokeRequest,
-    CreateStrokeRequestFromJSON,
-    CreateStrokeRequestToJSON,
+    CreateStrokeRequestFromWire,
+    CreateStrokeRequestToWire,
 } from '../../models/index';
 import {
     type CreateVegasRequest,
-    CreateVegasRequestFromJSON,
-    CreateVegasRequestToJSON,
+    CreateVegasRequestFromWire,
+    CreateVegasRequestToWire,
 } from '../../models/index';
 import {
     type CreateWovenThreadsRequest,
-    CreateWovenThreadsRequestFromJSON,
-    CreateWovenThreadsRequestToJSON,
+    CreateWovenThreadsRequestFromWire,
+    CreateWovenThreadsRequestToWire,
 } from '../../models/index';
 import {
     type CreateWriteOnRequest,
-    CreateWriteOnRequestFromJSON,
-    CreateWriteOnRequestToJSON,
+    CreateWriteOnRequestFromWire,
+    CreateWriteOnRequestToWire,
 } from '../../models/index';
 import {
     type Effect,
-    EffectFromJSON,
-    EffectToJSON,
+    EffectFromWire,
+    EffectToWire,
 } from '../../models/index';
 
 /**
@@ -177,9 +177,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Create4ColorGradientRequestToJSON(requestParameters['create4ColorGradientRequest']),
+            body: Create4ColorGradientRequestToWire(create4ColorGradientRequest),
+            onProgress: (create4ColorGradientRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -204,9 +205,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateAdvancedLightningRequestToJSON(requestParameters['createAdvancedLightningRequest']),
+            body: CreateAdvancedLightningRequestToWire(createAdvancedLightningRequest),
+            onProgress: (createAdvancedLightningRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -231,9 +233,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateAudioSpectrumRequestToJSON(requestParameters['createAudioSpectrumRequest']),
+            body: CreateAudioSpectrumRequestToWire(createAudioSpectrumRequest),
+            onProgress: (createAudioSpectrumRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -258,9 +261,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateAudioWaveformRequestToJSON(requestParameters['createAudioWaveformRequest']),
+            body: CreateAudioWaveformRequestToWire(createAudioWaveformRequest),
+            onProgress: (createAudioWaveformRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -285,9 +289,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateBeamRequestToJSON(requestParameters['createBeamRequest']),
+            body: CreateBeamRequestToWire(createBeamRequest),
+            onProgress: (createBeamRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -312,9 +317,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateCellPatternRequestToJSON(requestParameters['createCellPatternRequest']),
+            body: CreateCellPatternRequestToWire(createCellPatternRequest),
+            onProgress: (createCellPatternRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -339,9 +345,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateCheckerboardRequestToJSON(requestParameters['createCheckerboardRequest']),
+            body: CreateCheckerboardRequestToWire(createCheckerboardRequest),
+            onProgress: (createCheckerboardRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -366,9 +373,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateCircleRequestToJSON(requestParameters['createCircleRequest']),
+            body: CreateCircleRequestToWire(createCircleRequest),
+            onProgress: (createCircleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -393,9 +401,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateEllipseRequestToJSON(requestParameters['createEllipseRequest']),
+            body: CreateEllipseRequestToWire(createEllipseRequest),
+            onProgress: (createEllipseRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -420,9 +429,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateEyedropperFillRequestToJSON(requestParameters['createEyedropperFillRequest']),
+            body: CreateEyedropperFillRequestToWire(createEyedropperFillRequest),
+            onProgress: (createEyedropperFillRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -447,9 +457,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateFillRequestToJSON(requestParameters['createFillRequest']),
+            body: CreateFillRequestToWire(createFillRequest),
+            onProgress: (createFillRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -474,9 +485,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateFractalRequestToJSON(requestParameters['createFractalRequest']),
+            body: CreateFractalRequestToWire(createFractalRequest),
+            onProgress: (createFractalRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -501,9 +513,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateGradientRampRequestToJSON(requestParameters['createGradientRampRequest']),
+            body: CreateGradientRampRequestToWire(createGradientRampRequest),
+            onProgress: (createGradientRampRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -528,9 +541,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateGridRequestToJSON(requestParameters['createGridRequest']),
+            body: CreateGridRequestToWire(createGridRequest),
+            onProgress: (createGridRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -555,9 +569,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateLensFlareRequestToJSON(requestParameters['createLensFlareRequest']),
+            body: CreateLensFlareRequestToWire(createLensFlareRequest),
+            onProgress: (createLensFlareRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -582,9 +597,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateLightRaysRequestToJSON(requestParameters['createLightRaysRequest']),
+            body: CreateLightRaysRequestToWire(createLightRaysRequest),
+            onProgress: (createLightRaysRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -609,9 +625,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateLightSweepRequestToJSON(requestParameters['createLightSweepRequest']),
+            body: CreateLightSweepRequestToWire(createLightSweepRequest),
+            onProgress: (createLightSweepRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -636,9 +653,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreatePaintBeadsRequestToJSON(requestParameters['createPaintBeadsRequest']),
+            body: CreatePaintBeadsRequestToWire(createPaintBeadsRequest),
+            onProgress: (createPaintBeadsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -663,9 +681,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreatePaintBucketRequestToJSON(requestParameters['createPaintBucketRequest']),
+            body: CreatePaintBucketRequestToWire(createPaintBucketRequest),
+            onProgress: (createPaintBucketRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -690,9 +709,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateRadialLightBurstRequestToJSON(requestParameters['createRadialLightBurstRequest']),
+            body: CreateRadialLightBurstRequestToWire(createRadialLightBurstRequest),
+            onProgress: (createRadialLightBurstRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -717,9 +737,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateRadioWavesRequestToJSON(requestParameters['createRadioWavesRequest']),
+            body: CreateRadioWavesRequestToWire(createRadioWavesRequest),
+            onProgress: (createRadioWavesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -744,9 +765,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateScribbleRequestToJSON(requestParameters['createScribbleRequest']),
+            body: CreateScribbleRequestToWire(createScribbleRequest),
+            onProgress: (createScribbleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -771,9 +793,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateStrokeRequestToJSON(requestParameters['createStrokeRequest']),
+            body: CreateStrokeRequestToWire(createStrokeRequest),
+            onProgress: (createStrokeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -798,9 +821,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateVegasRequestToJSON(requestParameters['createVegasRequest']),
+            body: CreateVegasRequestToWire(createVegasRequest),
+            onProgress: (createVegasRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -825,9 +849,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateWovenThreadsRequestToJSON(requestParameters['createWovenThreadsRequest']),
+            body: CreateWovenThreadsRequestToWire(createWovenThreadsRequest),
+            onProgress: (createWovenThreadsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -852,9 +877,10 @@ export class GenerateEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateWriteOnRequestToJSON(requestParameters['createWriteOnRequest']),
+            body: CreateWriteOnRequestToWire(createWriteOnRequest),
+            onProgress: (createWriteOnRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
 }

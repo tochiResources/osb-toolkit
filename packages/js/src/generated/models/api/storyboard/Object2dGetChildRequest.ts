@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
+    Object2dFromWire,
+    Object2dFromWireTyped,
+    Object2dToWire,
+    Object2dToWireTyped,
 } from '../../storyboard/Object2d';
 
 /**
@@ -50,35 +50,35 @@ export function instanceOfObject2dGetChildRequest(value: object): value is Objec
 /**
  * Decodes JSON data into `Object2dGetChildRequest`.
  */
-export function Object2dGetChildRequestFromJSON(json: any): Object2dGetChildRequest {
-    return Object2dGetChildRequestFromJSONTyped(json, false);
+export function Object2dGetChildRequestFromWire(json: any): Object2dGetChildRequest {
+    return Object2dGetChildRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Object2dGetChildRequest`, optionally ignoring discriminators.
  */
-export function Object2dGetChildRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object2dGetChildRequest {
+export function Object2dGetChildRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Object2dGetChildRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'index': json['index'],
-        'object': Object2dFromJSON(json['object']),
+        'object': Object2dFromWire(json['object']),
     };
 }
 
 /**
  * Encodes `Object2dGetChildRequest` as JSON-compatible data.
  */
-export function Object2dGetChildRequestToJSON(json: any): Object2dGetChildRequest {
-    return Object2dGetChildRequestToJSONTyped(json, false);
+export function Object2dGetChildRequestToWire(json: any): Object2dGetChildRequest {
+    return Object2dGetChildRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Object2dGetChildRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Object2dGetChildRequestToJSONTyped(value?: Object2dGetChildRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Object2dGetChildRequestToWireTyped(value?: Object2dGetChildRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -86,7 +86,7 @@ export function Object2dGetChildRequestToJSONTyped(value?: Object2dGetChildReque
     return {
         
         'index': value['index'],
-        'object': Object2dToJSON(value['object']),
+        'object': Object2dToWire(value['object']),
     };
 }
 

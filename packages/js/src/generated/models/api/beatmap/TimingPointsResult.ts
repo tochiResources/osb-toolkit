@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { ControlPoint } from '../../beatmap/ControlPoint';
 import {
-    ControlPointFromJSON,
-    ControlPointFromJSONTyped,
-    ControlPointToJSON,
-    ControlPointToJSONTyped,
+    ControlPointFromWire,
+    ControlPointFromWireTyped,
+    ControlPointToWire,
+    ControlPointToWireTyped,
 } from '../../beatmap/ControlPoint';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfTimingPointsResult(value: object): value is TimingPoin
 /**
  * Decodes JSON data into `TimingPointsResult`.
  */
-export function TimingPointsResultFromJSON(json: any): TimingPointsResult {
-    return TimingPointsResultFromJSONTyped(json, false);
+export function TimingPointsResultFromWire(json: any): TimingPointsResult {
+    return TimingPointsResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimingPointsResult`, optionally ignoring discriminators.
  */
-export function TimingPointsResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimingPointsResult {
+export function TimingPointsResultFromWireTyped(json: any, ignoreDiscriminator: boolean): TimingPointsResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'timingPoints': ((json['timingPoints'] as Array<any>).map(ControlPointFromJSON)),
+        'timingPoints': ((json['timingPoints'] as Array<any>).map(ControlPointFromWire)),
     };
 }
 
 /**
  * Encodes `TimingPointsResult` as JSON-compatible data.
  */
-export function TimingPointsResultToJSON(json: any): TimingPointsResult {
-    return TimingPointsResultToJSONTyped(json, false);
+export function TimingPointsResultToWire(json: any): TimingPointsResult {
+    return TimingPointsResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimingPointsResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimingPointsResultToJSONTyped(value?: TimingPointsResult | null, ignoreDiscriminator: boolean = false): any {
+export function TimingPointsResultToWireTyped(value?: TimingPointsResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'timingPoints': ((value['timingPoints'] as Array<any>).map(ControlPointToJSON)),
+        'timingPoints': ((value['timingPoints'] as Array<any>).map(ControlPointToWire)),
     };
 }
 

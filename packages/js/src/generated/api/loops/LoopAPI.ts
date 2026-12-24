@@ -15,13 +15,13 @@
 import * as runtime from '../../runtime';
 import {
     type LoopDetectRequest,
-    LoopDetectRequestFromJSON,
-    LoopDetectRequestToJSON,
+    LoopDetectRequestFromWire,
+    LoopDetectRequestToWire,
 } from '../../models/index';
 import {
     type LoopDetectResult,
-    LoopDetectResultFromJSON,
-    LoopDetectResultToJSON,
+    LoopDetectResultFromWire,
+    LoopDetectResultToWire,
 } from '../../models/index';
 
 /**
@@ -52,9 +52,10 @@ export class LoopAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: LoopDetectRequestToJSON(requestParameters['loopDetectRequest']),
+            body: LoopDetectRequestToWire(loopDetectRequest),
+            onProgress: (loopDetectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return LoopDetectResultFromJSON(response.json());
+        return LoopDetectResultFromWire(response.json());
     }
 
 }

@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../progress';
 import { CurveAPI } from '../../../api/curve/CurveAPI';
 import type { BooleanOperation } from '../../../models/curve/BooleanOperation';
 import type { Box2 } from '../../../models/core/Box2';
@@ -74,7 +73,7 @@ export abstract class Curve {
             : (() => {
                   throw new TypeError(`arc: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CurveAPI(this.configuration).arc(options));
+        return new CurveAPI(this.configuration).arc(options);
     }
 
     /**
@@ -111,7 +110,7 @@ export abstract class Curve {
             : (() => {
                   throw new TypeError(`boolean: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CurveAPI(this.configuration)._boolean(options));
+        return new CurveAPI(this.configuration)._boolean(options);
     }
 
     /**
@@ -146,7 +145,7 @@ export abstract class Curve {
             : (() => {
                   throw new TypeError(`boundingBox: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CurveAPI(this.configuration).boundingBox(options));
+        return new CurveAPI(this.configuration).boundingBox(options);
     }
 
     /**
@@ -194,7 +193,7 @@ export abstract class Curve {
             : (() => {
                   throw new TypeError(`curvature: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CurveAPI(this.configuration).curvature(options)).value;
+        return new CurveAPI(this.configuration).curvature(options).value;
     }
 
     /**
@@ -230,7 +229,7 @@ export abstract class Curve {
             : (() => {
                   throw new TypeError(`distanceTo: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CurveAPI(this.configuration).distanceTo(options)).value;
+        return new CurveAPI(this.configuration).distanceTo(options).value;
     }
 
     /**
@@ -280,7 +279,7 @@ export abstract class Curve {
             : (() => {
                   throw new TypeError(`ellipse: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CurveAPI(this.configuration).ellipse(options));
+        return new CurveAPI(this.configuration).ellipse(options);
     }
 
     /**
@@ -316,7 +315,7 @@ export abstract class Curve {
             : (() => {
                   throw new TypeError(`fit: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CurveAPI(this.configuration).fit(options));
+        return new CurveAPI(this.configuration).fit(options);
     }
 
     /**
@@ -351,7 +350,7 @@ export abstract class Curve {
             : (() => {
                   throw new TypeError(`flatten: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CurveAPI(this.configuration).flatten(options));
+        return new CurveAPI(this.configuration).flatten(options);
     }
 
     /**
@@ -386,7 +385,7 @@ export abstract class Curve {
             : (() => {
                   throw new TypeError(`length: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CurveAPI(this.configuration).length(options)).value;
+        return new CurveAPI(this.configuration).length(options).value;
     }
 
     /**
@@ -424,7 +423,7 @@ export abstract class Curve {
             : (() => {
                   throw new TypeError(`lineIntersect: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CurveAPI(this.configuration).lineIntersect(options)).point ?? null;
+        return new CurveAPI(this.configuration).lineIntersect(options).point ?? null;
     }
 
     /**
@@ -472,7 +471,7 @@ export abstract class Curve {
             : (() => {
                   throw new TypeError(`normal: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CurveAPI(this.configuration).normal(options));
+        return new CurveAPI(this.configuration).normal(options);
     }
 
     /**
@@ -508,7 +507,7 @@ export abstract class Curve {
             : (() => {
                   throw new TypeError(`offset: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CurveAPI(this.configuration).offset(options));
+        return new CurveAPI(this.configuration).offset(options);
     }
 
     /**
@@ -556,7 +555,7 @@ export abstract class Curve {
             : (() => {
                   throw new TypeError(`point: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CurveAPI(this.configuration).point(options));
+        return new CurveAPI(this.configuration).point(options);
     }
 
     /**
@@ -604,7 +603,7 @@ export abstract class Curve {
             : (() => {
                   throw new TypeError(`sample: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CurveAPI(this.configuration).sample(options));
+        return new CurveAPI(this.configuration).sample(options);
     }
 
     /**
@@ -640,7 +639,7 @@ export abstract class Curve {
             : (() => {
                   throw new TypeError(`simplify: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CurveAPI(this.configuration).simplify(options));
+        return new CurveAPI(this.configuration).simplify(options);
     }
 
     /**
@@ -688,7 +687,7 @@ export abstract class Curve {
             : (() => {
                   throw new TypeError(`stroke: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CurveAPI(this.configuration).stroke(options));
+        return new CurveAPI(this.configuration).stroke(options);
     }
 
     /**
@@ -736,6 +735,6 @@ export abstract class Curve {
             : (() => {
                   throw new TypeError(`tangent: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CurveAPI(this.configuration).tangent(options));
+        return new CurveAPI(this.configuration).tangent(options);
     }
 }

@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Matrix4 } from '../../core/Matrix4';
 import {
-    Matrix4FromJSON,
-    Matrix4FromJSONTyped,
-    Matrix4ToJSON,
-    Matrix4ToJSONTyped,
+    Matrix4FromWire,
+    Matrix4FromWireTyped,
+    Matrix4ToWire,
+    Matrix4ToWireTyped,
 } from '../../core/Matrix4';
 import type { Vector3 } from '../../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../../core/Vector3';
 
 /**
@@ -57,43 +57,43 @@ export function instanceOfMatrix4TransformPointRequest(value: object): value is 
 /**
  * Decodes JSON data into `Matrix4TransformPointRequest`.
  */
-export function Matrix4TransformPointRequestFromJSON(json: any): Matrix4TransformPointRequest {
-    return Matrix4TransformPointRequestFromJSONTyped(json, false);
+export function Matrix4TransformPointRequestFromWire(json: any): Matrix4TransformPointRequest {
+    return Matrix4TransformPointRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Matrix4TransformPointRequest`, optionally ignoring discriminators.
  */
-export function Matrix4TransformPointRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Matrix4TransformPointRequest {
+export function Matrix4TransformPointRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Matrix4TransformPointRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'matrix': Matrix4FromJSON(json['matrix']),
-        'point': Vector3FromJSON(json['point']),
+        'matrix': Matrix4FromWire(json['matrix']),
+        'point': Vector3FromWire(json['point']),
     };
 }
 
 /**
  * Encodes `Matrix4TransformPointRequest` as JSON-compatible data.
  */
-export function Matrix4TransformPointRequestToJSON(json: any): Matrix4TransformPointRequest {
-    return Matrix4TransformPointRequestToJSONTyped(json, false);
+export function Matrix4TransformPointRequestToWire(json: any): Matrix4TransformPointRequest {
+    return Matrix4TransformPointRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Matrix4TransformPointRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Matrix4TransformPointRequestToJSONTyped(value?: Matrix4TransformPointRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Matrix4TransformPointRequestToWireTyped(value?: Matrix4TransformPointRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'matrix': Matrix4ToJSON(value['matrix']),
-        'point': Vector3ToJSON(value['point']),
+        'matrix': Matrix4ToWire(value['matrix']),
+        'point': Vector3ToWire(value['point']),
     };
 }
 

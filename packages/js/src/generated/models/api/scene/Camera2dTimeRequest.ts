@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Camera2d } from '../../scene/Camera2d';
 import {
-    Camera2dFromJSON,
-    Camera2dFromJSONTyped,
-    Camera2dToJSON,
-    Camera2dToJSONTyped,
+    Camera2dFromWire,
+    Camera2dFromWireTyped,
+    Camera2dToWire,
+    Camera2dToWireTyped,
 } from '../../scene/Camera2d';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfCamera2dTimeRequest(value: object): value is Camera2dT
 /**
  * Decodes JSON data into `Camera2dTimeRequest`.
  */
-export function Camera2dTimeRequestFromJSON(json: any): Camera2dTimeRequest {
-    return Camera2dTimeRequestFromJSONTyped(json, false);
+export function Camera2dTimeRequestFromWire(json: any): Camera2dTimeRequest {
+    return Camera2dTimeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Camera2dTimeRequest`, optionally ignoring discriminators.
  */
-export function Camera2dTimeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Camera2dTimeRequest {
+export function Camera2dTimeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Camera2dTimeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'camera': Camera2dFromJSON(json['camera']),
+        'camera': Camera2dFromWire(json['camera']),
         'time': json['time'],
     };
 }
@@ -71,21 +71,21 @@ export function Camera2dTimeRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `Camera2dTimeRequest` as JSON-compatible data.
  */
-export function Camera2dTimeRequestToJSON(json: any): Camera2dTimeRequest {
-    return Camera2dTimeRequestToJSONTyped(json, false);
+export function Camera2dTimeRequestToWire(json: any): Camera2dTimeRequest {
+    return Camera2dTimeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Camera2dTimeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Camera2dTimeRequestToJSONTyped(value?: Camera2dTimeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Camera2dTimeRequestToWireTyped(value?: Camera2dTimeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'camera': Camera2dToJSON(value['camera']),
+        'camera': Camera2dToWire(value['camera']),
         'time': value['time'],
     };
 }

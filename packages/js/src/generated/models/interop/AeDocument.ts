@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { AeDocumentChunk } from './AeDocumentChunk';
 import {
-    AeDocumentChunkFromJSON,
-    AeDocumentChunkFromJSONTyped,
-    AeDocumentChunkToJSON,
-    AeDocumentChunkToJSONTyped,
+    AeDocumentChunkFromWire,
+    AeDocumentChunkFromWireTyped,
+    AeDocumentChunkToWire,
+    AeDocumentChunkToWireTyped,
 } from './AeDocumentChunk';
 
 /**
@@ -34,7 +34,7 @@ export interface AeDocument {
     /**
      * Bytes after the declared container end (usually the XMP packet).
      */
-    trailer?: Array<number>;
+    trailer?: Uint8Array;
 }
 
 
@@ -49,20 +49,20 @@ export function instanceOfAeDocument(value: object): value is AeDocument {
 /**
  * Decodes JSON data into `AeDocument`.
  */
-export function AeDocumentFromJSON(json: any): AeDocument {
-    return AeDocumentFromJSONTyped(json, false);
+export function AeDocumentFromWire(json: any): AeDocument {
+    return AeDocumentFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeDocument`, optionally ignoring discriminators.
  */
-export function AeDocumentFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeDocument {
+export function AeDocumentFromWireTyped(json: any, ignoreDiscriminator: boolean): AeDocument {
     if (json == null) {
         return json;
     }
     return {
         
-        'chunks': ((json['chunks'] as Array<any>).map(AeDocumentChunkFromJSON)),
+        'chunks': ((json['chunks'] as Array<any>).map(AeDocumentChunkFromWire)),
         'trailer': json['trailer'] == null ? undefined : json['trailer'],
     };
 }
@@ -70,21 +70,21 @@ export function AeDocumentFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `AeDocument` as JSON-compatible data.
  */
-export function AeDocumentToJSON(json: any): AeDocument {
-    return AeDocumentToJSONTyped(json, false);
+export function AeDocumentToWire(json: any): AeDocument {
+    return AeDocumentToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeDocument` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeDocumentToJSONTyped(value?: AeDocument | null, ignoreDiscriminator: boolean = false): any {
+export function AeDocumentToWireTyped(value?: AeDocument | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'chunks': ((value['chunks'] as Array<any>).map(AeDocumentChunkToJSON)),
+        'chunks': ((value['chunks'] as Array<any>).map(AeDocumentChunkToWire)),
         'trailer': value['trailer'],
     };
 }

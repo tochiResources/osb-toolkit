@@ -15,24 +15,24 @@
 import { mapValues } from '../../runtime';
 import type { AeAdobeCache } from './AeAdobeCache';
 import {
-    AeAdobeCacheFromJSON,
-    AeAdobeCacheFromJSONTyped,
-    AeAdobeCacheToJSON,
-    AeAdobeCacheToJSONTyped,
+    AeAdobeCacheFromWire,
+    AeAdobeCacheFromWireTyped,
+    AeAdobeCacheToWire,
+    AeAdobeCacheToWireTyped,
 } from './AeAdobeCache';
 import type { AeDiagnostic } from './AeDiagnostic';
 import {
-    AeDiagnosticFromJSON,
-    AeDiagnosticFromJSONTyped,
-    AeDiagnosticToJSON,
-    AeDiagnosticToJSONTyped,
+    AeDiagnosticFromWire,
+    AeDiagnosticFromWireTyped,
+    AeDiagnosticToWire,
+    AeDiagnosticToWireTyped,
 } from './AeDiagnostic';
 import type { AeItem } from './AeItem';
 import {
-    AeItemFromJSON,
-    AeItemFromJSONTyped,
-    AeItemToJSON,
-    AeItemToJSONTyped,
+    AeItemFromWire,
+    AeItemFromWireTyped,
+    AeItemToWire,
+    AeItemToWireTyped,
 } from './AeItem';
 
 /**
@@ -75,49 +75,49 @@ export function instanceOfAeProject(value: object): value is AeProject {
 /**
  * Decodes JSON data into `AeProject`.
  */
-export function AeProjectFromJSON(json: any): AeProject {
-    return AeProjectFromJSONTyped(json, false);
+export function AeProjectFromWire(json: any): AeProject {
+    return AeProjectFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeProject`, optionally ignoring discriminators.
  */
-export function AeProjectFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeProject {
+export function AeProjectFromWireTyped(json: any, ignoreDiscriminator: boolean): AeProject {
     if (json == null) {
         return json;
     }
     return {
         
-        'adobeCache': json['adobeCache'] === undefined ? undefined : json['adobeCache'] === null ? null : AeAdobeCacheFromJSON(json['adobeCache']),
+        'adobeCache': json['adobeCache'] === undefined ? undefined : json['adobeCache'] === null ? null : AeAdobeCacheFromWire(json['adobeCache']),
         'bitDepth': json['bitDepth'] == null ? undefined : json['bitDepth'],
-        'diagnostics': json['diagnostics'] == null ? undefined : ((json['diagnostics'] as Array<any>).map(AeDiagnosticFromJSON)),
+        'diagnostics': json['diagnostics'] == null ? undefined : ((json['diagnostics'] as Array<any>).map(AeDiagnosticFromWire)),
         'expressionEngine': json['expressionEngine'] == null ? undefined : json['expressionEngine'],
-        'items': ((json['items'] as Array<any>).map(AeItemFromJSON)),
+        'items': ((json['items'] as Array<any>).map(AeItemFromWire)),
     };
 }
 
 /**
  * Encodes `AeProject` as JSON-compatible data.
  */
-export function AeProjectToJSON(json: any): AeProject {
-    return AeProjectToJSONTyped(json, false);
+export function AeProjectToWire(json: any): AeProject {
+    return AeProjectToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeProject` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeProjectToJSONTyped(value?: AeProject | null, ignoreDiscriminator: boolean = false): any {
+export function AeProjectToWireTyped(value?: AeProject | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'adobeCache': AeAdobeCacheToJSON(value['adobeCache']),
+        'adobeCache': AeAdobeCacheToWire(value['adobeCache']),
         'bitDepth': value['bitDepth'],
-        'diagnostics': value['diagnostics'] == null ? undefined : ((value['diagnostics'] as Array<any>).map(AeDiagnosticToJSON)),
+        'diagnostics': value['diagnostics'] == null ? undefined : ((value['diagnostics'] as Array<any>).map(AeDiagnosticToWire)),
         'expressionEngine': value['expressionEngine'],
-        'items': ((value['items'] as Array<any>).map(AeItemToJSON)),
+        'items': ((value['items'] as Array<any>).map(AeItemToWire)),
     };
 }
 

@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
+    Object2dFromWire,
+    Object2dFromWireTyped,
+    Object2dToWire,
+    Object2dToWireTyped,
 } from '../../storyboard/Object2d';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../../command/StoryboardCommandKind';
 
 /**
@@ -69,14 +69,14 @@ export function instanceOfNode2dClearRequest(value: object): value is Node2dClea
 /**
  * Decodes JSON data into `Node2dClearRequest`.
  */
-export function Node2dClearRequestFromJSON(json: any): Node2dClearRequest {
-    return Node2dClearRequestFromJSONTyped(json, false);
+export function Node2dClearRequestFromWire(json: any): Node2dClearRequest {
+    return Node2dClearRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node2dClearRequest`, optionally ignoring discriminators.
  */
-export function Node2dClearRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node2dClearRequest {
+export function Node2dClearRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Node2dClearRequest {
     if (json == null) {
         return json;
     }
@@ -84,8 +84,8 @@ export function Node2dClearRequestFromJSONTyped(json: any, ignoreDiscriminator: 
         
         'cleanCut': json['cleanCut'] === undefined ? undefined : json['cleanCut'] === null ? null : json['cleanCut'],
         'fromTime': json['fromTime'] === undefined ? undefined : json['fromTime'] === null ? null : json['fromTime'],
-        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromJSON(json['kind']),
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromJSON(json['object']),
+        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromWire(json['kind']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromWire(json['object']),
         'toTime': json['toTime'] === undefined ? undefined : json['toTime'] === null ? null : json['toTime'],
     };
 }
@@ -93,14 +93,14 @@ export function Node2dClearRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `Node2dClearRequest` as JSON-compatible data.
  */
-export function Node2dClearRequestToJSON(json: any): Node2dClearRequest {
-    return Node2dClearRequestToJSONTyped(json, false);
+export function Node2dClearRequestToWire(json: any): Node2dClearRequest {
+    return Node2dClearRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node2dClearRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node2dClearRequestToJSONTyped(value?: Node2dClearRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Node2dClearRequestToWireTyped(value?: Node2dClearRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -109,8 +109,8 @@ export function Node2dClearRequestToJSONTyped(value?: Node2dClearRequest | null,
         
         'cleanCut': value['cleanCut'],
         'fromTime': value['fromTime'],
-        'kind': StoryboardCommandKindToJSON(value['kind']),
-        'object': Object2dToJSON(value['object']),
+        'kind': StoryboardCommandKindToWire(value['kind']),
+        'object': Object2dToWire(value['object']),
         'toTime': value['toTime'],
     };
 }

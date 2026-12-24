@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector3 } from '../../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../../core/Vector3';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfVector3XyRequest(value: object): value is Vector3XyReq
 /**
  * Decodes JSON data into `Vector3XyRequest`.
  */
-export function Vector3XyRequestFromJSON(json: any): Vector3XyRequest {
-    return Vector3XyRequestFromJSONTyped(json, false);
+export function Vector3XyRequestFromWire(json: any): Vector3XyRequest {
+    return Vector3XyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Vector3XyRequest`, optionally ignoring discriminators.
  */
-export function Vector3XyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Vector3XyRequest {
+export function Vector3XyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Vector3XyRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'value': Vector3FromJSON(json['value']),
+        'value': Vector3FromWire(json['value']),
     };
 }
 
 /**
  * Encodes `Vector3XyRequest` as JSON-compatible data.
  */
-export function Vector3XyRequestToJSON(json: any): Vector3XyRequest {
-    return Vector3XyRequestToJSONTyped(json, false);
+export function Vector3XyRequestToWire(json: any): Vector3XyRequest {
+    return Vector3XyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Vector3XyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Vector3XyRequestToJSONTyped(value?: Vector3XyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Vector3XyRequestToWireTyped(value?: Vector3XyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'value': Vector3ToJSON(value['value']),
+        'value': Vector3ToWire(value['value']),
     };
 }
 

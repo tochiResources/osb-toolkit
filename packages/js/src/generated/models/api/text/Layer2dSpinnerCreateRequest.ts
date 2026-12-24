@@ -15,31 +15,31 @@
 import { mapValues } from '../../../runtime';
 import type { Beatmap } from '../../beatmap/Beatmap';
 import {
-    BeatmapFromJSON,
-    BeatmapFromJSONTyped,
-    BeatmapToJSON,
-    BeatmapToJSONTyped,
+    BeatmapFromWire,
+    BeatmapFromWireTyped,
+    BeatmapToWire,
+    BeatmapToWireTyped,
 } from '../../beatmap/Beatmap';
 import type { GameplayCreateOptions } from '../../media/GameplayCreateOptions';
 import {
-    GameplayCreateOptionsFromJSON,
-    GameplayCreateOptionsFromJSONTyped,
-    GameplayCreateOptionsToJSON,
-    GameplayCreateOptionsToJSONTyped,
+    GameplayCreateOptionsFromWire,
+    GameplayCreateOptionsFromWireTyped,
+    GameplayCreateOptionsToWire,
+    GameplayCreateOptionsToWireTyped,
 } from '../../media/GameplayCreateOptions';
 import type { GameplayOptions } from '../../media/GameplayOptions';
 import {
-    GameplayOptionsFromJSON,
-    GameplayOptionsFromJSONTyped,
-    GameplayOptionsToJSON,
-    GameplayOptionsToJSONTyped,
+    GameplayOptionsFromWire,
+    GameplayOptionsFromWireTyped,
+    GameplayOptionsToWire,
+    GameplayOptionsToWireTyped,
 } from '../../media/GameplayOptions';
 import type { Layer2d } from '../../storyboard/Layer2d';
 import {
-    Layer2dFromJSON,
-    Layer2dFromJSONTyped,
-    Layer2dToJSON,
-    Layer2dToJSONTyped,
+    Layer2dFromWire,
+    Layer2dFromWireTyped,
+    Layer2dToWire,
+    Layer2dToWireTyped,
 } from '../../storyboard/Layer2d';
 
 /**
@@ -91,53 +91,53 @@ export function instanceOfLayer2dSpinnerCreateRequest(value: object): value is L
 /**
  * Decodes JSON data into `Layer2dSpinnerCreateRequest`.
  */
-export function Layer2dSpinnerCreateRequestFromJSON(json: any): Layer2dSpinnerCreateRequest {
-    return Layer2dSpinnerCreateRequestFromJSONTyped(json, false);
+export function Layer2dSpinnerCreateRequestFromWire(json: any): Layer2dSpinnerCreateRequest {
+    return Layer2dSpinnerCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Layer2dSpinnerCreateRequest`, optionally ignoring discriminators.
  */
-export function Layer2dSpinnerCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Layer2dSpinnerCreateRequest {
+export function Layer2dSpinnerCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Layer2dSpinnerCreateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'beatmap': json['beatmap'] === undefined ? undefined : json['beatmap'] === null ? null : BeatmapFromJSON(json['beatmap']),
+        'beatmap': json['beatmap'] === undefined ? undefined : json['beatmap'] === null ? null : BeatmapFromWire(json['beatmap']),
         'directory': json['directory'] == null ? undefined : json['directory'],
-        'gameplay': json['gameplay'] === undefined ? undefined : json['gameplay'] === null ? null : GameplayOptionsFromJSON(json['gameplay']),
+        'gameplay': json['gameplay'] === undefined ? undefined : json['gameplay'] === null ? null : GameplayOptionsFromWire(json['gameplay']),
         'mods': json['mods'] === undefined ? undefined : json['mods'] === null ? null : json['mods'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'skinPath': json['skinPath'] === undefined ? undefined : json['skinPath'] === null ? null : json['skinPath'],
-        'layer': Layer2dFromJSON(json['layer']),
+        'layer': Layer2dFromWire(json['layer']),
     };
 }
 
 /**
  * Encodes `Layer2dSpinnerCreateRequest` as JSON-compatible data.
  */
-export function Layer2dSpinnerCreateRequestToJSON(json: any): Layer2dSpinnerCreateRequest {
-    return Layer2dSpinnerCreateRequestToJSONTyped(json, false);
+export function Layer2dSpinnerCreateRequestToWire(json: any): Layer2dSpinnerCreateRequest {
+    return Layer2dSpinnerCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Layer2dSpinnerCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Layer2dSpinnerCreateRequestToJSONTyped(value?: Layer2dSpinnerCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Layer2dSpinnerCreateRequestToWireTyped(value?: Layer2dSpinnerCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'beatmap': BeatmapToJSON(value['beatmap']),
+        'beatmap': BeatmapToWire(value['beatmap']),
         'directory': value['directory'],
-        'gameplay': GameplayOptionsToJSON(value['gameplay']),
+        'gameplay': GameplayOptionsToWire(value['gameplay']),
         'mods': value['mods'],
         'name': value['name'],
         'skinPath': value['skinPath'],
-        'layer': Layer2dToJSON(value['layer']),
+        'layer': Layer2dToWire(value['layer']),
     };
 }
 

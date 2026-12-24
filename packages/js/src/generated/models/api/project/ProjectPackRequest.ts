@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { ArchiveEntry } from '../../project/ArchiveEntry';
 import {
-    ArchiveEntryFromJSON,
-    ArchiveEntryFromJSONTyped,
-    ArchiveEntryToJSON,
-    ArchiveEntryToJSONTyped,
+    ArchiveEntryFromWire,
+    ArchiveEntryFromWireTyped,
+    ArchiveEntryToWire,
+    ArchiveEntryToWireTyped,
 } from '../../project/ArchiveEntry';
 
 /**
@@ -49,20 +49,20 @@ export function instanceOfProjectPackRequest(value: object): value is ProjectPac
 /**
  * Decodes JSON data into `ProjectPackRequest`.
  */
-export function ProjectPackRequestFromJSON(json: any): ProjectPackRequest {
-    return ProjectPackRequestFromJSONTyped(json, false);
+export function ProjectPackRequestFromWire(json: any): ProjectPackRequest {
+    return ProjectPackRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ProjectPackRequest`, optionally ignoring discriminators.
  */
-export function ProjectPackRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProjectPackRequest {
+export function ProjectPackRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ProjectPackRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'entries': ((json['entries'] as Array<any>).map(ArchiveEntryFromJSON)),
+        'entries': ((json['entries'] as Array<any>).map(ArchiveEntryFromWire)),
         'level': json['level'] === undefined ? undefined : json['level'] === null ? null : json['level'],
     };
 }
@@ -70,21 +70,21 @@ export function ProjectPackRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `ProjectPackRequest` as JSON-compatible data.
  */
-export function ProjectPackRequestToJSON(json: any): ProjectPackRequest {
-    return ProjectPackRequestToJSONTyped(json, false);
+export function ProjectPackRequestToWire(json: any): ProjectPackRequest {
+    return ProjectPackRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ProjectPackRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ProjectPackRequestToJSONTyped(value?: ProjectPackRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ProjectPackRequestToWireTyped(value?: ProjectPackRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'entries': ((value['entries'] as Array<any>).map(ArchiveEntryToJSON)),
+        'entries': ((value['entries'] as Array<any>).map(ArchiveEntryToWire)),
         'level': value['level'],
     };
 }

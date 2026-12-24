@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingValueFromJSON,
-    EasingValueFromJSONTyped,
-    EasingValueToJSON,
-    EasingValueToJSONTyped,
+    EasingValueFromWire,
+    EasingValueFromWireTyped,
+    EasingValueToWire,
+    EasingValueToWireTyped,
 } from '../../easing/EasingValue';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 
 /**
@@ -57,43 +57,43 @@ export function instanceOfCommandSetEasingRequest(value: object): value is Comma
 /**
  * Decodes JSON data into `CommandSetEasingRequest`.
  */
-export function CommandSetEasingRequestFromJSON(json: any): CommandSetEasingRequest {
-    return CommandSetEasingRequestFromJSONTyped(json, false);
+export function CommandSetEasingRequestFromWire(json: any): CommandSetEasingRequest {
+    return CommandSetEasingRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandSetEasingRequest`, optionally ignoring discriminators.
  */
-export function CommandSetEasingRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandSetEasingRequest {
+export function CommandSetEasingRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandSetEasingRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
-        'easing': EasingValueFromJSON(json['easing']),
+        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
+        'easing': EasingValueFromWire(json['easing']),
     };
 }
 
 /**
  * Encodes `CommandSetEasingRequest` as JSON-compatible data.
  */
-export function CommandSetEasingRequestToJSON(json: any): CommandSetEasingRequest {
-    return CommandSetEasingRequestToJSONTyped(json, false);
+export function CommandSetEasingRequestToWire(json: any): CommandSetEasingRequest {
+    return CommandSetEasingRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandSetEasingRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandSetEasingRequestToJSONTyped(value?: CommandSetEasingRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CommandSetEasingRequestToWireTyped(value?: CommandSetEasingRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
-        'easing': EasingValueToJSON(value['easing']),
+        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
+        'easing': EasingValueToWire(value['easing']),
     };
 }
 

@@ -16,23 +16,23 @@ import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../.
 import type { Node3d } from './Node3d';
 import {
     instanceOfNode3d,
-    Node3dFromJSON,
-    Node3dFromJSONTyped,
-    Node3dToJSON,
+    Node3dFromWire,
+    Node3dFromWireTyped,
+    Node3dToWire,
 } from './Node3d';
 import type { StoryboardLayer } from './StoryboardLayer';
 import {
     instanceOfStoryboardLayer,
-    StoryboardLayerFromJSON,
-    StoryboardLayerFromJSONTyped,
-    StoryboardLayerToJSON,
+    StoryboardLayerFromWire,
+    StoryboardLayerFromWireTyped,
+    StoryboardLayerToWire,
 } from './StoryboardLayer';
 import type { StoryboardSprite } from './StoryboardSprite';
 import {
     instanceOfStoryboardSprite,
-    StoryboardSpriteFromJSON,
-    StoryboardSpriteFromJSONTyped,
-    StoryboardSpriteToJSON,
+    StoryboardSpriteFromWire,
+    StoryboardSpriteFromWireTyped,
+    StoryboardSpriteToWire,
 } from './StoryboardSprite';
 
 /**
@@ -50,14 +50,14 @@ export type Node3dChild = Node3d | StoryboardLayer | StoryboardSprite;
 /**
  * Decodes JSON data into `Node3dChild`.
  */
-export function Node3dChildFromJSON(json: any): Node3dChild {
-    return Node3dChildFromJSONTyped(json, false);
+export function Node3dChildFromWire(json: any): Node3dChild {
+    return Node3dChildFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node3dChild`, optionally ignoring discriminators.
  */
-export function Node3dChildFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node3dChild {
+export function Node3dChildFromWireTyped(json: any, ignoreDiscriminator: boolean): Node3dChild {
     if (json == null) {
         return json;
     }
@@ -65,25 +65,25 @@ export function Node3dChildFromJSONTyped(json: any, ignoreDiscriminator: boolean
         return json;
     }
     if ('texturePath' in json) {
-        return StoryboardSpriteFromJSONTyped(json, true);
+        return StoryboardSpriteFromWireTyped(json, true);
     }
     if ('sprites' in json || 'identifier' in json) {
-        return StoryboardLayerFromJSONTyped(json, true);
+        return StoryboardLayerFromWireTyped(json, true);
     }
-    return Node3dFromJSONTyped(json, true);
+    return Node3dFromWireTyped(json, true);
 }
 
 /**
  * Encodes `Node3dChild` as JSON-compatible data.
  */
-export function Node3dChildToJSON(json: any): any {
-    return Node3dChildToJSONTyped(json, false);
+export function Node3dChildToWire(json: any): any {
+    return Node3dChildToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node3dChild` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node3dChildToJSONTyped(value?: Node3dChild | null, ignoreDiscriminator: boolean = false): any {
+export function Node3dChildToWireTyped(value?: Node3dChild | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -91,11 +91,11 @@ export function Node3dChildToJSONTyped(value?: Node3dChild | null, ignoreDiscrim
         return value;
     }
     if ('texturePath' in value) {
-        return StoryboardSpriteToJSON(value as StoryboardSprite);
+        return StoryboardSpriteToWire(value as StoryboardSprite);
     }
     if ('sprites' in value || 'identifier' in value) {
-        return StoryboardLayerToJSON(value as StoryboardLayer);
+        return StoryboardLayerToWire(value as StoryboardLayer);
     }
-    return Node3dToJSON(value as Node3d);
+    return Node3dToWire(value as Node3d);
 }
 

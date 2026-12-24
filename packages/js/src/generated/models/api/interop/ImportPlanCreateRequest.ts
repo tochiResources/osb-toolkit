@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { ImportPlanOptions } from '../../interop/ImportPlanOptions';
 import {
-    ImportPlanOptionsFromJSON,
-    ImportPlanOptionsFromJSONTyped,
-    ImportPlanOptionsToJSON,
-    ImportPlanOptionsToJSONTyped,
+    ImportPlanOptionsFromWire,
+    ImportPlanOptionsFromWireTyped,
+    ImportPlanOptionsToWire,
+    ImportPlanOptionsToWireTyped,
 } from '../../interop/ImportPlanOptions';
 import type { Storyboard } from '../../storyboard/Storyboard';
 import {
-    StoryboardFromJSON,
-    StoryboardFromJSONTyped,
-    StoryboardToJSON,
-    StoryboardToJSONTyped,
+    StoryboardFromWire,
+    StoryboardFromWireTyped,
+    StoryboardToWire,
+    StoryboardToWireTyped,
 } from '../../storyboard/Storyboard';
 
 /**
@@ -56,43 +56,43 @@ export function instanceOfImportPlanCreateRequest(value: object): value is Impor
 /**
  * Decodes JSON data into `ImportPlanCreateRequest`.
  */
-export function ImportPlanCreateRequestFromJSON(json: any): ImportPlanCreateRequest {
-    return ImportPlanCreateRequestFromJSONTyped(json, false);
+export function ImportPlanCreateRequestFromWire(json: any): ImportPlanCreateRequest {
+    return ImportPlanCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImportPlanCreateRequest`, optionally ignoring discriminators.
  */
-export function ImportPlanCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImportPlanCreateRequest {
+export function ImportPlanCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ImportPlanCreateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : ImportPlanOptionsFromJSON(json['options']),
-        'storyboard': StoryboardFromJSON(json['storyboard']),
+        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : ImportPlanOptionsFromWire(json['options']),
+        'storyboard': StoryboardFromWire(json['storyboard']),
     };
 }
 
 /**
  * Encodes `ImportPlanCreateRequest` as JSON-compatible data.
  */
-export function ImportPlanCreateRequestToJSON(json: any): ImportPlanCreateRequest {
-    return ImportPlanCreateRequestToJSONTyped(json, false);
+export function ImportPlanCreateRequestToWire(json: any): ImportPlanCreateRequest {
+    return ImportPlanCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImportPlanCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImportPlanCreateRequestToJSONTyped(value?: ImportPlanCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ImportPlanCreateRequestToWireTyped(value?: ImportPlanCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'options': ImportPlanOptionsToJSON(value['options']),
-        'storyboard': StoryboardToJSON(value['storyboard']),
+        'options': ImportPlanOptionsToWire(value['options']),
+        'storyboard': StoryboardToWire(value['storyboard']),
     };
 }
 

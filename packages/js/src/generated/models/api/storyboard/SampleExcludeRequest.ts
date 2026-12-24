@@ -48,14 +48,14 @@ export function instanceOfSampleExcludeRequest(value: object): value is SampleEx
 /**
  * Decodes JSON data into `SampleExcludeRequest`.
  */
-export function SampleExcludeRequestFromJSON(json: any): SampleExcludeRequest {
-    return SampleExcludeRequestFromJSONTyped(json, false);
+export function SampleExcludeRequestFromWire(json: any): SampleExcludeRequest {
+    return SampleExcludeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SampleExcludeRequest`, optionally ignoring discriminators.
  */
-export function SampleExcludeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SampleExcludeRequest {
+export function SampleExcludeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SampleExcludeRequest {
     if (json == null) {
         return json;
     }
@@ -70,14 +70,14 @@ export function SampleExcludeRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `SampleExcludeRequest` as JSON-compatible data.
  */
-export function SampleExcludeRequestToJSON(json: any): SampleExcludeRequest {
-    return SampleExcludeRequestToJSONTyped(json, false);
+export function SampleExcludeRequestToWire(json: any): SampleExcludeRequest {
+    return SampleExcludeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SampleExcludeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SampleExcludeRequestToJSONTyped(value?: SampleExcludeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SampleExcludeRequestToWireTyped(value?: SampleExcludeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

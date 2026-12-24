@@ -53,14 +53,14 @@ export function instanceOfCommandValueNone(value: object): value is CommandValue
 /**
  * Decodes JSON data into `CommandValueNone`.
  */
-export function CommandValueNoneFromJSON(json: any): CommandValueNone {
-    return CommandValueNoneFromJSONTyped(json, false);
+export function CommandValueNoneFromWire(json: any): CommandValueNone {
+    return CommandValueNoneFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandValueNone`, optionally ignoring discriminators.
  */
-export function CommandValueNoneFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandValueNone {
+export function CommandValueNoneFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandValueNone {
     if (json == null) {
         return json;
     }
@@ -73,14 +73,14 @@ export function CommandValueNoneFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `CommandValueNone` as JSON-compatible data.
  */
-export function CommandValueNoneToJSON(json: any): CommandValueNone {
-    return CommandValueNoneToJSONTyped(json, false);
+export function CommandValueNoneToWire(json: any): CommandValueNone {
+    return CommandValueNoneToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandValueNone` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandValueNoneToJSONTyped(value?: CommandValueNone | null, ignoreDiscriminator: boolean = false): any {
+export function CommandValueNoneToWireTyped(value?: CommandValueNone | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

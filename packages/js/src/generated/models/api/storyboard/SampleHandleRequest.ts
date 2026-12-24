@@ -43,14 +43,14 @@ export function instanceOfSampleHandleRequest(value: object): value is SampleHan
 /**
  * Decodes JSON data into `SampleHandleRequest`.
  */
-export function SampleHandleRequestFromJSON(json: any): SampleHandleRequest {
-    return SampleHandleRequestFromJSONTyped(json, false);
+export function SampleHandleRequestFromWire(json: any): SampleHandleRequest {
+    return SampleHandleRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SampleHandleRequest`, optionally ignoring discriminators.
  */
-export function SampleHandleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SampleHandleRequest {
+export function SampleHandleRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SampleHandleRequest {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function SampleHandleRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `SampleHandleRequest` as JSON-compatible data.
  */
-export function SampleHandleRequestToJSON(json: any): SampleHandleRequest {
-    return SampleHandleRequestToJSONTyped(json, false);
+export function SampleHandleRequestToWire(json: any): SampleHandleRequest {
+    return SampleHandleRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SampleHandleRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SampleHandleRequestToJSONTyped(value?: SampleHandleRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SampleHandleRequestToWireTyped(value?: SampleHandleRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

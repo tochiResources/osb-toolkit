@@ -15,31 +15,31 @@
 import { mapValues } from '../../../runtime';
 import type { Box2 } from '../../core/Box2';
 import {
-    Box2FromJSON,
-    Box2FromJSONTyped,
-    Box2ToJSON,
-    Box2ToJSONTyped,
+    Box2FromWire,
+    Box2FromWireTyped,
+    Box2ToWire,
+    Box2ToWireTyped,
 } from '../../core/Box2';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
+    Object2dFromWire,
+    Object2dFromWireTyped,
+    Object2dToWire,
+    Object2dToWireTyped,
 } from '../../storyboard/Object2d';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 import type { Vector3 } from '../../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../../core/Vector3';
 
 /**
@@ -84,23 +84,23 @@ export function instanceOfNode2dBoundsRequest(value: object): value is Node2dBou
 /**
  * Decodes JSON data into `Node2dBoundsRequest`.
  */
-export function Node2dBoundsRequestFromJSON(json: any): Node2dBoundsRequest {
-    return Node2dBoundsRequestFromJSONTyped(json, false);
+export function Node2dBoundsRequestFromWire(json: any): Node2dBoundsRequest {
+    return Node2dBoundsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node2dBoundsRequest`, optionally ignoring discriminators.
  */
-export function Node2dBoundsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node2dBoundsRequest {
+export function Node2dBoundsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Node2dBoundsRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'bounds': json['bounds'] === undefined ? undefined : json['bounds'] === null ? null : Box2FromJSON(json['bounds']),
-        'object': Object2dFromJSON(json['object']),
-        'originOffset': json['originOffset'] === undefined ? undefined : json['originOffset'] === null ? null : Vector2FromJSON(json['originOffset']),
-        'size': Vector3FromJSON(json['size']),
+        'bounds': json['bounds'] === undefined ? undefined : json['bounds'] === null ? null : Box2FromWire(json['bounds']),
+        'object': Object2dFromWire(json['object']),
+        'originOffset': json['originOffset'] === undefined ? undefined : json['originOffset'] === null ? null : Vector2FromWire(json['originOffset']),
+        'size': Vector3FromWire(json['size']),
         'time': json['time'],
     };
 }
@@ -108,24 +108,24 @@ export function Node2dBoundsRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `Node2dBoundsRequest` as JSON-compatible data.
  */
-export function Node2dBoundsRequestToJSON(json: any): Node2dBoundsRequest {
-    return Node2dBoundsRequestToJSONTyped(json, false);
+export function Node2dBoundsRequestToWire(json: any): Node2dBoundsRequest {
+    return Node2dBoundsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node2dBoundsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node2dBoundsRequestToJSONTyped(value?: Node2dBoundsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Node2dBoundsRequestToWireTyped(value?: Node2dBoundsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'bounds': Box2ToJSON(value['bounds']),
-        'object': Object2dToJSON(value['object']),
-        'originOffset': Vector2ToJSON(value['originOffset']),
-        'size': Vector3ToJSON(value['size']),
+        'bounds': Box2ToWire(value['bounds']),
+        'object': Object2dToWire(value['object']),
+        'originOffset': Vector2ToWire(value['originOffset']),
+        'size': Vector3ToWire(value['size']),
         'time': value['time'],
     };
 }

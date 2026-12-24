@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { GenerateEffectsAPI } from '../../../../api/effects/GenerateEffectsAPI';
 import type { Color4 } from '../../../../models/color/Color4';
 import type { Effect } from '../../../../models/effects/Effect';
@@ -64,7 +63,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`create4ColorGradient: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).create4ColorGradient(options));
+        return new GenerateEffectsAPI(this.configuration).create4ColorGradient(options);
     }
 
     /**
@@ -122,7 +121,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createAdvancedLightning: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createAdvancedLightning(options));
+        return new GenerateEffectsAPI(this.configuration).createAdvancedLightning(options);
     }
 
     /**
@@ -179,7 +178,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createAudioSpectrum: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createAudioSpectrum(options));
+        return new GenerateEffectsAPI(this.configuration).createAudioSpectrum(options);
     }
 
     /**
@@ -230,7 +229,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createAudioWaveform: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createAudioWaveform(options));
+        return new GenerateEffectsAPI(this.configuration).createAudioWaveform(options);
     }
 
     /**
@@ -275,7 +274,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createBeam: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createBeam(options));
+        return new GenerateEffectsAPI(this.configuration).createBeam(options);
     }
 
     /**
@@ -323,7 +322,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createCellPattern: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createCellPattern(options));
+        return new GenerateEffectsAPI(this.configuration).createCellPattern(options);
     }
 
     /**
@@ -367,7 +366,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createCheckerboard: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createCheckerboard(options));
+        return new GenerateEffectsAPI(this.configuration).createCheckerboard(options);
     }
 
     /**
@@ -412,7 +411,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createCircle: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createCircle(options));
+        return new GenerateEffectsAPI(this.configuration).createCircle(options);
     }
 
     /**
@@ -454,7 +453,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createEllipse: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createEllipse(options));
+        return new GenerateEffectsAPI(this.configuration).createEllipse(options);
     }
 
     /**
@@ -493,7 +492,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createEyedropperFill: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createEyedropperFill(options));
+        return new GenerateEffectsAPI(this.configuration).createEyedropperFill(options);
     }
 
     /**
@@ -534,7 +533,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createFill: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createFill(options));
+        return new GenerateEffectsAPI(this.configuration).createFill(options);
     }
 
     /**
@@ -589,7 +588,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createFractal: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createFractal(options));
+        return new GenerateEffectsAPI(this.configuration).createFractal(options);
     }
 
     /**
@@ -630,7 +629,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createGradientRamp: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createGradientRamp(options));
+        return new GenerateEffectsAPI(this.configuration).createGradientRamp(options);
     }
 
     /**
@@ -676,7 +675,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createGrid: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createGrid(options));
+        return new GenerateEffectsAPI(this.configuration).createGrid(options);
     }
 
     /**
@@ -718,7 +717,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createLensFlare: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createLensFlare(options));
+        return new GenerateEffectsAPI(this.configuration).createLensFlare(options);
     }
 
     /**
@@ -762,7 +761,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createLightRays: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createLightRays(options));
+        return new GenerateEffectsAPI(this.configuration).createLightRays(options);
     }
 
     /**
@@ -805,7 +804,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createLightSweep: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createLightSweep(options));
+        return new GenerateEffectsAPI(this.configuration).createLightSweep(options);
     }
 
     /**
@@ -861,7 +860,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createPaintBeads: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createPaintBeads(options));
+        return new GenerateEffectsAPI(this.configuration).createPaintBeads(options);
     }
 
     /**
@@ -907,7 +906,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createPaintBucket: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createPaintBucket(options));
+        return new GenerateEffectsAPI(this.configuration).createPaintBucket(options);
     }
 
     /**
@@ -948,7 +947,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createRadialLightBurst: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createRadialLightBurst(options));
+        return new GenerateEffectsAPI(this.configuration).createRadialLightBurst(options);
     }
 
     /**
@@ -1015,7 +1014,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createRadioWaves: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createRadioWaves(options));
+        return new GenerateEffectsAPI(this.configuration).createRadioWaves(options);
     }
 
     /**
@@ -1074,7 +1073,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createScribble: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createScribble(options));
+        return new GenerateEffectsAPI(this.configuration).createScribble(options);
     }
 
     /**
@@ -1119,7 +1118,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createStroke: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createStroke(options));
+        return new GenerateEffectsAPI(this.configuration).createStroke(options);
     }
 
     /**
@@ -1179,7 +1178,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createVegas: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createVegas(options));
+        return new GenerateEffectsAPI(this.configuration).createVegas(options);
     }
 
     /**
@@ -1221,7 +1220,7 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createWovenThreads: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createWovenThreads(options));
+        return new GenerateEffectsAPI(this.configuration).createWovenThreads(options);
     }
 
     /**
@@ -1265,6 +1264,6 @@ export abstract class GenerateEffects {
             : (() => {
                   throw new TypeError(`createWriteOn: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new GenerateEffectsAPI(this.configuration).createWriteOn(options));
+        return new GenerateEffectsAPI(this.configuration).createWriteOn(options);
     }
 }

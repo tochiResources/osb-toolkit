@@ -41,14 +41,14 @@ export function instanceOfCreateVibranceRequest(value: object): value is CreateV
 /**
  * Decodes JSON data into `CreateVibranceRequest`.
  */
-export function CreateVibranceRequestFromJSON(json: any): CreateVibranceRequest {
-    return CreateVibranceRequestFromJSONTyped(json, false);
+export function CreateVibranceRequestFromWire(json: any): CreateVibranceRequest {
+    return CreateVibranceRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateVibranceRequest`, optionally ignoring discriminators.
  */
-export function CreateVibranceRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateVibranceRequest {
+export function CreateVibranceRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateVibranceRequest {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function CreateVibranceRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `CreateVibranceRequest` as JSON-compatible data.
  */
-export function CreateVibranceRequestToJSON(json: any): CreateVibranceRequest {
-    return CreateVibranceRequestToJSONTyped(json, false);
+export function CreateVibranceRequestToWire(json: any): CreateVibranceRequest {
+    return CreateVibranceRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateVibranceRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateVibranceRequestToJSONTyped(value?: CreateVibranceRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateVibranceRequestToWireTyped(value?: CreateVibranceRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

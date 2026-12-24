@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Matrix4 } from '../../core/Matrix4';
 import {
-    Matrix4FromJSON,
-    Matrix4FromJSONTyped,
-    Matrix4ToJSON,
-    Matrix4ToJSONTyped,
+    Matrix4FromWire,
+    Matrix4FromWireTyped,
+    Matrix4ToWire,
+    Matrix4ToWireTyped,
 } from '../../core/Matrix4';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfMatrix4DeterminantRequest(value: object): value is Mat
 /**
  * Decodes JSON data into `Matrix4DeterminantRequest`.
  */
-export function Matrix4DeterminantRequestFromJSON(json: any): Matrix4DeterminantRequest {
-    return Matrix4DeterminantRequestFromJSONTyped(json, false);
+export function Matrix4DeterminantRequestFromWire(json: any): Matrix4DeterminantRequest {
+    return Matrix4DeterminantRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Matrix4DeterminantRequest`, optionally ignoring discriminators.
  */
-export function Matrix4DeterminantRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Matrix4DeterminantRequest {
+export function Matrix4DeterminantRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Matrix4DeterminantRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'value': Matrix4FromJSON(json['value']),
+        'value': Matrix4FromWire(json['value']),
     };
 }
 
 /**
  * Encodes `Matrix4DeterminantRequest` as JSON-compatible data.
  */
-export function Matrix4DeterminantRequestToJSON(json: any): Matrix4DeterminantRequest {
-    return Matrix4DeterminantRequestToJSONTyped(json, false);
+export function Matrix4DeterminantRequestToWire(json: any): Matrix4DeterminantRequest {
+    return Matrix4DeterminantRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Matrix4DeterminantRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Matrix4DeterminantRequestToJSONTyped(value?: Matrix4DeterminantRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Matrix4DeterminantRequestToWireTyped(value?: Matrix4DeterminantRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'value': Matrix4ToJSON(value['value']),
+        'value': Matrix4ToWire(value['value']),
     };
 }
 

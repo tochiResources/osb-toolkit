@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -124,14 +124,14 @@ export function instanceOfCreateSurfaceFibersRequest(value: object): value is Cr
 /**
  * Decodes JSON data into `CreateSurfaceFibersRequest`.
  */
-export function CreateSurfaceFibersRequestFromJSON(json: any): CreateSurfaceFibersRequest {
-    return CreateSurfaceFibersRequestFromJSONTyped(json, false);
+export function CreateSurfaceFibersRequestFromWire(json: any): CreateSurfaceFibersRequest {
+    return CreateSurfaceFibersRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateSurfaceFibersRequest`, optionally ignoring discriminators.
  */
-export function CreateSurfaceFibersRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateSurfaceFibersRequest {
+export function CreateSurfaceFibersRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateSurfaceFibersRequest {
     if (json == null) {
         return json;
     }
@@ -141,7 +141,7 @@ export function CreateSurfaceFibersRequestFromJSONTyped(json: any, ignoreDiscrim
         'density': json['density'] === undefined ? undefined : json['density'] === null ? null : json['density'],
         'hairColorBrightness': json['hairColorBrightness'] === undefined ? undefined : json['hairColorBrightness'] === null ? null : json['hairColorBrightness'],
         'hairColorColorInheritance': json['hairColorColorInheritance'] === undefined ? undefined : json['hairColorColorInheritance'] === null ? null : json['hairColorColorInheritance'],
-        'hairColorHairColor': json['hairColorHairColor'] === undefined ? undefined : json['hairColorHairColor'] === null ? null : Color4FromJSON(json['hairColorHairColor']),
+        'hairColorHairColor': json['hairColorHairColor'] === undefined ? undefined : json['hairColorHairColor'] === null ? null : Color4FromWire(json['hairColorHairColor']),
         'hairColorOpacity': json['hairColorOpacity'] === undefined ? undefined : json['hairColorOpacity'] === null ? null : json['hairColorOpacity'],
         'hairfallMapAddNoise': json['hairfallMapAddNoise'] === undefined ? undefined : json['hairfallMapAddNoise'] === null ? null : json['hairfallMapAddNoise'],
         'hairfallMapMapLayer': json['hairfallMapMapLayer'] === undefined ? undefined : json['hairfallMapMapLayer'] === null ? null : json['hairfallMapMapLayer'],
@@ -164,14 +164,14 @@ export function CreateSurfaceFibersRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `CreateSurfaceFibersRequest` as JSON-compatible data.
  */
-export function CreateSurfaceFibersRequestToJSON(json: any): CreateSurfaceFibersRequest {
-    return CreateSurfaceFibersRequestToJSONTyped(json, false);
+export function CreateSurfaceFibersRequestToWire(json: any): CreateSurfaceFibersRequest {
+    return CreateSurfaceFibersRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateSurfaceFibersRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateSurfaceFibersRequestToJSONTyped(value?: CreateSurfaceFibersRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateSurfaceFibersRequestToWireTyped(value?: CreateSurfaceFibersRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -182,7 +182,7 @@ export function CreateSurfaceFibersRequestToJSONTyped(value?: CreateSurfaceFiber
         'density': value['density'],
         'hairColorBrightness': value['hairColorBrightness'],
         'hairColorColorInheritance': value['hairColorColorInheritance'],
-        'hairColorHairColor': Color4ToJSON(value['hairColorHairColor']),
+        'hairColorHairColor': Color4ToWire(value['hairColorHairColor']),
         'hairColorOpacity': value['hairColorOpacity'],
         'hairfallMapAddNoise': value['hairfallMapAddNoise'],
         'hairfallMapMapLayer': value['hairfallMapMapLayer'],

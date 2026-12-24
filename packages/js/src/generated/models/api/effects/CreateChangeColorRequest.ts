@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -76,20 +76,20 @@ export function instanceOfCreateChangeColorRequest(value: object): value is Crea
 /**
  * Decodes JSON data into `CreateChangeColorRequest`.
  */
-export function CreateChangeColorRequestFromJSON(json: any): CreateChangeColorRequest {
-    return CreateChangeColorRequestFromJSONTyped(json, false);
+export function CreateChangeColorRequestFromWire(json: any): CreateChangeColorRequest {
+    return CreateChangeColorRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateChangeColorRequest`, optionally ignoring discriminators.
  */
-export function CreateChangeColorRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateChangeColorRequest {
+export function CreateChangeColorRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateChangeColorRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'colorToChange': json['colorToChange'] === undefined ? undefined : json['colorToChange'] === null ? null : Color4FromJSON(json['colorToChange']),
+        'colorToChange': json['colorToChange'] === undefined ? undefined : json['colorToChange'] === null ? null : Color4FromWire(json['colorToChange']),
         'hueTransform': json['hueTransform'] === undefined ? undefined : json['hueTransform'] === null ? null : json['hueTransform'],
         'invertColorCorrectionMask': json['invertColorCorrectionMask'] === undefined ? undefined : json['invertColorCorrectionMask'] === null ? null : json['invertColorCorrectionMask'],
         'lightnessTransform': json['lightnessTransform'] === undefined ? undefined : json['lightnessTransform'] === null ? null : json['lightnessTransform'],
@@ -104,21 +104,21 @@ export function CreateChangeColorRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `CreateChangeColorRequest` as JSON-compatible data.
  */
-export function CreateChangeColorRequestToJSON(json: any): CreateChangeColorRequest {
-    return CreateChangeColorRequestToJSONTyped(json, false);
+export function CreateChangeColorRequestToWire(json: any): CreateChangeColorRequest {
+    return CreateChangeColorRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateChangeColorRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateChangeColorRequestToJSONTyped(value?: CreateChangeColorRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateChangeColorRequestToWireTyped(value?: CreateChangeColorRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'colorToChange': Color4ToJSON(value['colorToChange']),
+        'colorToChange': Color4ToWire(value['colorToChange']),
         'hueTransform': value['hueTransform'],
         'invertColorCorrectionMask': value['invertColorCorrectionMask'],
         'lightnessTransform': value['lightnessTransform'],

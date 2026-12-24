@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -72,20 +72,20 @@ export function instanceOfCreateFog3DRequest(value: object): value is CreateFog3
 /**
  * Decodes JSON data into `CreateFog3DRequest`.
  */
-export function CreateFog3DRequestFromJSON(json: any): CreateFog3DRequest {
-    return CreateFog3DRequestFromJSONTyped(json, false);
+export function CreateFog3DRequestFromWire(json: any): CreateFog3DRequest {
+    return CreateFog3DRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateFog3DRequest`, optionally ignoring discriminators.
  */
-export function CreateFog3DRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateFog3DRequest {
+export function CreateFog3DRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateFog3DRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'fogColor': json['fogColor'] === undefined ? undefined : json['fogColor'] === null ? null : Color4FromJSON(json['fogColor']),
+        'fogColor': json['fogColor'] === undefined ? undefined : json['fogColor'] === null ? null : Color4FromWire(json['fogColor']),
         'fogEndDepth': json['fogEndDepth'] === undefined ? undefined : json['fogEndDepth'] === null ? null : json['fogEndDepth'],
         'fogOpacity': json['fogOpacity'] === undefined ? undefined : json['fogOpacity'] === null ? null : json['fogOpacity'],
         'fogStartDepth': json['fogStartDepth'] === undefined ? undefined : json['fogStartDepth'] === null ? null : json['fogStartDepth'],
@@ -99,21 +99,21 @@ export function CreateFog3DRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `CreateFog3DRequest` as JSON-compatible data.
  */
-export function CreateFog3DRequestToJSON(json: any): CreateFog3DRequest {
-    return CreateFog3DRequestToJSONTyped(json, false);
+export function CreateFog3DRequestToWire(json: any): CreateFog3DRequest {
+    return CreateFog3DRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateFog3DRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateFog3DRequestToJSONTyped(value?: CreateFog3DRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateFog3DRequestToWireTyped(value?: CreateFog3DRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'fogColor': Color4ToJSON(value['fogColor']),
+        'fogColor': Color4ToWire(value['fogColor']),
         'fogEndDepth': value['fogEndDepth'],
         'fogOpacity': value['fogOpacity'],
         'fogStartDepth': value['fogStartDepth'],

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { TimelineTree } from '../../timeline/TimelineTree';
 import {
-    TimelineTreeFromJSON,
-    TimelineTreeFromJSONTyped,
-    TimelineTreeToJSON,
-    TimelineTreeToJSONTyped,
+    TimelineTreeFromWire,
+    TimelineTreeFromWireTyped,
+    TimelineTreeToWire,
+    TimelineTreeToWireTyped,
 } from '../../timeline/TimelineTree';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfTimelineAllClipsRequest(value: object): value is Timel
 /**
  * Decodes JSON data into `TimelineAllClipsRequest`.
  */
-export function TimelineAllClipsRequestFromJSON(json: any): TimelineAllClipsRequest {
-    return TimelineAllClipsRequestFromJSONTyped(json, false);
+export function TimelineAllClipsRequestFromWire(json: any): TimelineAllClipsRequest {
+    return TimelineAllClipsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineAllClipsRequest`, optionally ignoring discriminators.
  */
-export function TimelineAllClipsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineAllClipsRequest {
+export function TimelineAllClipsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineAllClipsRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'timeline': TimelineTreeFromJSON(json['timeline']),
+        'timeline': TimelineTreeFromWire(json['timeline']),
     };
 }
 
 /**
  * Encodes `TimelineAllClipsRequest` as JSON-compatible data.
  */
-export function TimelineAllClipsRequestToJSON(json: any): TimelineAllClipsRequest {
-    return TimelineAllClipsRequestToJSONTyped(json, false);
+export function TimelineAllClipsRequestToWire(json: any): TimelineAllClipsRequest {
+    return TimelineAllClipsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineAllClipsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineAllClipsRequestToJSONTyped(value?: TimelineAllClipsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineAllClipsRequestToWireTyped(value?: TimelineAllClipsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'timeline': TimelineTreeToJSON(value['timeline']),
+        'timeline': TimelineTreeToWire(value['timeline']),
     };
 }
 

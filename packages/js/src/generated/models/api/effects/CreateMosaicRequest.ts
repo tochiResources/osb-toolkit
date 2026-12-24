@@ -45,14 +45,14 @@ export function instanceOfCreateMosaicRequest(value: object): value is CreateMos
 /**
  * Decodes JSON data into `CreateMosaicRequest`.
  */
-export function CreateMosaicRequestFromJSON(json: any): CreateMosaicRequest {
-    return CreateMosaicRequestFromJSONTyped(json, false);
+export function CreateMosaicRequestFromWire(json: any): CreateMosaicRequest {
+    return CreateMosaicRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateMosaicRequest`, optionally ignoring discriminators.
  */
-export function CreateMosaicRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateMosaicRequest {
+export function CreateMosaicRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateMosaicRequest {
     if (json == null) {
         return json;
     }
@@ -67,14 +67,14 @@ export function CreateMosaicRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `CreateMosaicRequest` as JSON-compatible data.
  */
-export function CreateMosaicRequestToJSON(json: any): CreateMosaicRequest {
-    return CreateMosaicRequestToJSONTyped(json, false);
+export function CreateMosaicRequestToWire(json: any): CreateMosaicRequest {
+    return CreateMosaicRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateMosaicRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateMosaicRequestToJSONTyped(value?: CreateMosaicRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateMosaicRequestToWireTyped(value?: CreateMosaicRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

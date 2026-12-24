@@ -57,14 +57,14 @@ export function instanceOfCreateAutoColorRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateAutoColorRequest`.
  */
-export function CreateAutoColorRequestFromJSON(json: any): CreateAutoColorRequest {
-    return CreateAutoColorRequestFromJSONTyped(json, false);
+export function CreateAutoColorRequestFromWire(json: any): CreateAutoColorRequest {
+    return CreateAutoColorRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateAutoColorRequest`, optionally ignoring discriminators.
  */
-export function CreateAutoColorRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateAutoColorRequest {
+export function CreateAutoColorRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateAutoColorRequest {
     if (json == null) {
         return json;
     }
@@ -82,14 +82,14 @@ export function CreateAutoColorRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateAutoColorRequest` as JSON-compatible data.
  */
-export function CreateAutoColorRequestToJSON(json: any): CreateAutoColorRequest {
-    return CreateAutoColorRequestToJSONTyped(json, false);
+export function CreateAutoColorRequestToWire(json: any): CreateAutoColorRequest {
+    return CreateAutoColorRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateAutoColorRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateAutoColorRequestToJSONTyped(value?: CreateAutoColorRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateAutoColorRequestToWireTyped(value?: CreateAutoColorRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

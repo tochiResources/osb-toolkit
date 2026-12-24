@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -80,14 +80,14 @@ export function instanceOfCreatePixelShatterRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreatePixelShatterRequest`.
  */
-export function CreatePixelShatterRequestFromJSON(json: any): CreatePixelShatterRequest {
-    return CreatePixelShatterRequestFromJSONTyped(json, false);
+export function CreatePixelShatterRequestFromWire(json: any): CreatePixelShatterRequest {
+    return CreatePixelShatterRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreatePixelShatterRequest`, optionally ignoring discriminators.
  */
-export function CreatePixelShatterRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreatePixelShatterRequest {
+export function CreatePixelShatterRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreatePixelShatterRequest {
     if (json == null) {
         return json;
     }
@@ -96,7 +96,7 @@ export function CreatePixelShatterRequestFromJSONTyped(json: any, ignoreDiscrimi
         'directionRandomness': json['directionRandomness'] === undefined ? undefined : json['directionRandomness'] === null ? null : json['directionRandomness'],
         'enableDepthSort': json['enableDepthSort'] === undefined ? undefined : json['enableDepthSort'] === null ? null : json['enableDepthSort'],
         'force': json['force'] === undefined ? undefined : json['force'] === null ? null : json['force'],
-        'forceCenter': json['forceCenter'] === undefined ? undefined : json['forceCenter'] === null ? null : Vector2FromJSON(json['forceCenter']),
+        'forceCenter': json['forceCenter'] === undefined ? undefined : json['forceCenter'] === null ? null : Vector2FromWire(json['forceCenter']),
         'gravity': json['gravity'] === undefined ? undefined : json['gravity'] === null ? null : json['gravity'],
         'gridSpacing': json['gridSpacing'] === undefined ? undefined : json['gridSpacing'] === null ? null : json['gridSpacing'],
         'object': json['object'] === undefined ? undefined : json['object'] === null ? null : json['object'],
@@ -109,14 +109,14 @@ export function CreatePixelShatterRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreatePixelShatterRequest` as JSON-compatible data.
  */
-export function CreatePixelShatterRequestToJSON(json: any): CreatePixelShatterRequest {
-    return CreatePixelShatterRequestToJSONTyped(json, false);
+export function CreatePixelShatterRequestToWire(json: any): CreatePixelShatterRequest {
+    return CreatePixelShatterRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreatePixelShatterRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreatePixelShatterRequestToJSONTyped(value?: CreatePixelShatterRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreatePixelShatterRequestToWireTyped(value?: CreatePixelShatterRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -126,7 +126,7 @@ export function CreatePixelShatterRequestToJSONTyped(value?: CreatePixelShatterR
         'directionRandomness': value['directionRandomness'],
         'enableDepthSort': value['enableDepthSort'],
         'force': value['force'],
-        'forceCenter': Vector2ToJSON(value['forceCenter']),
+        'forceCenter': Vector2ToWire(value['forceCenter']),
         'gravity': value['gravity'],
         'gridSpacing': value['gridSpacing'],
         'object': value['object'],

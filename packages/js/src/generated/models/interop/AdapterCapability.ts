@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { AdapterDirection } from './AdapterDirection';
 import {
-    AdapterDirectionFromJSON,
-    AdapterDirectionFromJSONTyped,
-    AdapterDirectionToJSON,
-    AdapterDirectionToJSONTyped,
+    AdapterDirectionFromWire,
+    AdapterDirectionFromWireTyped,
+    AdapterDirectionToWire,
+    AdapterDirectionToWireTyped,
 } from './AdapterDirection';
 
 /**
@@ -61,21 +61,21 @@ export function instanceOfAdapterCapability(value: object): value is AdapterCapa
 /**
  * Decodes JSON data into `AdapterCapability`.
  */
-export function AdapterCapabilityFromJSON(json: any): AdapterCapability {
-    return AdapterCapabilityFromJSONTyped(json, false);
+export function AdapterCapabilityFromWire(json: any): AdapterCapability {
+    return AdapterCapabilityFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AdapterCapability`, optionally ignoring discriminators.
  */
-export function AdapterCapabilityFromJSONTyped(json: any, ignoreDiscriminator: boolean): AdapterCapability {
+export function AdapterCapabilityFromWireTyped(json: any, ignoreDiscriminator: boolean): AdapterCapability {
     if (json == null) {
         return json;
     }
     return {
         
         'description': json['description'] == null ? undefined : json['description'],
-        'direction': AdapterDirectionFromJSON(json['direction']),
+        'direction': AdapterDirectionFromWire(json['direction']),
         'format': json['format'],
         'operation': json['operation'],
     };
@@ -84,14 +84,14 @@ export function AdapterCapabilityFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `AdapterCapability` as JSON-compatible data.
  */
-export function AdapterCapabilityToJSON(json: any): AdapterCapability {
-    return AdapterCapabilityToJSONTyped(json, false);
+export function AdapterCapabilityToWire(json: any): AdapterCapability {
+    return AdapterCapabilityToWireTyped(json, false);
 }
 
 /**
  * Encodes `AdapterCapability` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AdapterCapabilityToJSONTyped(value?: AdapterCapability | null, ignoreDiscriminator: boolean = false): any {
+export function AdapterCapabilityToWireTyped(value?: AdapterCapability | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -99,7 +99,7 @@ export function AdapterCapabilityToJSONTyped(value?: AdapterCapability | null, i
     return {
         
         'description': value['description'],
-        'direction': AdapterDirectionToJSON(value['direction']),
+        'direction': AdapterDirectionToWire(value['direction']),
         'format': value['format'],
         'operation': value['operation'],
     };

@@ -24,7 +24,7 @@ export interface IoWriteResult {
     /**
      * The bytes that were written.
      */
-    content: Array<number>;
+    content: Uint8Array;
     /**
      * The resolved file path; in a browser this is reduced to its base name.
      */
@@ -50,14 +50,14 @@ export function instanceOfIoWriteResult(value: object): value is IoWriteResult {
 /**
  * Decodes JSON data into `IoWriteResult`.
  */
-export function IoWriteResultFromJSON(json: any): IoWriteResult {
-    return IoWriteResultFromJSONTyped(json, false);
+export function IoWriteResultFromWire(json: any): IoWriteResult {
+    return IoWriteResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoWriteResult`, optionally ignoring discriminators.
  */
-export function IoWriteResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoWriteResult {
+export function IoWriteResultFromWireTyped(json: any, ignoreDiscriminator: boolean): IoWriteResult {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function IoWriteResultFromJSONTyped(json: any, ignoreDiscriminator: boole
 /**
  * Encodes `IoWriteResult` as JSON-compatible data.
  */
-export function IoWriteResultToJSON(json: any): IoWriteResult {
-    return IoWriteResultToJSONTyped(json, false);
+export function IoWriteResultToWire(json: any): IoWriteResult {
+    return IoWriteResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoWriteResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoWriteResultToJSONTyped(value?: IoWriteResult | null, ignoreDiscriminator: boolean = false): any {
+export function IoWriteResultToWireTyped(value?: IoWriteResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

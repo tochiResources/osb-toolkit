@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { BakePlanLayer } from './BakePlanLayer';
 import {
-    BakePlanLayerFromJSON,
-    BakePlanLayerFromJSONTyped,
-    BakePlanLayerToJSON,
-    BakePlanLayerToJSONTyped,
+    BakePlanLayerFromWire,
+    BakePlanLayerFromWireTyped,
+    BakePlanLayerToWire,
+    BakePlanLayerToWireTyped,
 } from './BakePlanLayer';
 
 /**
@@ -66,14 +66,14 @@ export function instanceOfBakePlan(value: object): value is BakePlan {
 /**
  * Decodes JSON data into `BakePlan`.
  */
-export function BakePlanFromJSON(json: any): BakePlan {
-    return BakePlanFromJSONTyped(json, false);
+export function BakePlanFromWire(json: any): BakePlan {
+    return BakePlanFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `BakePlan`, optionally ignoring discriminators.
  */
-export function BakePlanFromJSONTyped(json: any, ignoreDiscriminator: boolean): BakePlan {
+export function BakePlanFromWireTyped(json: any, ignoreDiscriminator: boolean): BakePlan {
     if (json == null) {
         return json;
     }
@@ -81,7 +81,7 @@ export function BakePlanFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         
         'bakeCount': json['bakeCount'],
         'frameCount': json['frameCount'],
-        'layers': ((json['layers'] as Array<any>).map(BakePlanLayerFromJSON)),
+        'layers': ((json['layers'] as Array<any>).map(BakePlanLayerFromWire)),
         'skipped': json['skipped'],
         'skippedCount': json['skippedCount'],
     };
@@ -90,14 +90,14 @@ export function BakePlanFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
 /**
  * Encodes `BakePlan` as JSON-compatible data.
  */
-export function BakePlanToJSON(json: any): BakePlan {
-    return BakePlanToJSONTyped(json, false);
+export function BakePlanToWire(json: any): BakePlan {
+    return BakePlanToWireTyped(json, false);
 }
 
 /**
  * Encodes `BakePlan` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function BakePlanToJSONTyped(value?: BakePlan | null, ignoreDiscriminator: boolean = false): any {
+export function BakePlanToWireTyped(value?: BakePlan | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -106,7 +106,7 @@ export function BakePlanToJSONTyped(value?: BakePlan | null, ignoreDiscriminator
         
         'bakeCount': value['bakeCount'],
         'frameCount': value['frameCount'],
-        'layers': ((value['layers'] as Array<any>).map(BakePlanLayerToJSON)),
+        'layers': ((value['layers'] as Array<any>).map(BakePlanLayerToWire)),
         'skipped': value['skipped'],
         'skippedCount': value['skippedCount'],
     };

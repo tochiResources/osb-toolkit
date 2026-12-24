@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Layer3d } from '../../storyboard/Layer3d';
 import {
-    Layer3dFromJSON,
-    Layer3dFromJSONTyped,
-    Layer3dToJSON,
-    Layer3dToJSONTyped,
+    Layer3dFromWire,
+    Layer3dFromWireTyped,
+    Layer3dToWire,
+    Layer3dToWireTyped,
 } from '../../storyboard/Layer3d';
 import type { Mesh3dCreateRequest } from './Mesh3dCreateRequest';
 import {
-    Mesh3dCreateRequestFromJSON,
-    Mesh3dCreateRequestFromJSONTyped,
-    Mesh3dCreateRequestToJSON,
-    Mesh3dCreateRequestToJSONTyped,
+    Mesh3dCreateRequestFromWire,
+    Mesh3dCreateRequestFromWireTyped,
+    Mesh3dCreateRequestToWire,
+    Mesh3dCreateRequestToWireTyped,
 } from './Mesh3dCreateRequest';
 
 /**
@@ -56,35 +56,35 @@ export function instanceOfLayer3dMeshCreateRequest(value: object): value is Laye
 /**
  * Decodes JSON data into `Layer3dMeshCreateRequest`.
  */
-export function Layer3dMeshCreateRequestFromJSON(json: any): Layer3dMeshCreateRequest {
-    return Layer3dMeshCreateRequestFromJSONTyped(json, false);
+export function Layer3dMeshCreateRequestFromWire(json: any): Layer3dMeshCreateRequest {
+    return Layer3dMeshCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Layer3dMeshCreateRequest`, optionally ignoring discriminators.
  */
-export function Layer3dMeshCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Layer3dMeshCreateRequest {
+export function Layer3dMeshCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Layer3dMeshCreateRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'layer': Layer3dFromJSON(json['layer']),
+        'layer': Layer3dFromWire(json['layer']),
     };
 }
 
 /**
  * Encodes `Layer3dMeshCreateRequest` as JSON-compatible data.
  */
-export function Layer3dMeshCreateRequestToJSON(json: any): Layer3dMeshCreateRequest {
-    return Layer3dMeshCreateRequestToJSONTyped(json, false);
+export function Layer3dMeshCreateRequestToWire(json: any): Layer3dMeshCreateRequest {
+    return Layer3dMeshCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Layer3dMeshCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Layer3dMeshCreateRequestToJSONTyped(value?: Layer3dMeshCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Layer3dMeshCreateRequestToWireTyped(value?: Layer3dMeshCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -92,7 +92,7 @@ export function Layer3dMeshCreateRequestToJSONTyped(value?: Layer3dMeshCreateReq
     return {
         
         'name': value['name'],
-        'layer': Layer3dToJSON(value['layer']),
+        'layer': Layer3dToWire(value['layer']),
     };
 }
 

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -52,21 +52,21 @@ export function instanceOfCreateSpillSuppressorRequest(value: object): value is 
 /**
  * Decodes JSON data into `CreateSpillSuppressorRequest`.
  */
-export function CreateSpillSuppressorRequestFromJSON(json: any): CreateSpillSuppressorRequest {
-    return CreateSpillSuppressorRequestFromJSONTyped(json, false);
+export function CreateSpillSuppressorRequestFromWire(json: any): CreateSpillSuppressorRequest {
+    return CreateSpillSuppressorRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateSpillSuppressorRequest`, optionally ignoring discriminators.
  */
-export function CreateSpillSuppressorRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateSpillSuppressorRequest {
+export function CreateSpillSuppressorRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateSpillSuppressorRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'colorAccuracy': json['colorAccuracy'] === undefined ? undefined : json['colorAccuracy'] === null ? null : json['colorAccuracy'],
-        'colorToSuppress': json['colorToSuppress'] === undefined ? undefined : json['colorToSuppress'] === null ? null : Color4FromJSON(json['colorToSuppress']),
+        'colorToSuppress': json['colorToSuppress'] === undefined ? undefined : json['colorToSuppress'] === null ? null : Color4FromWire(json['colorToSuppress']),
         'suppression': json['suppression'] === undefined ? undefined : json['suppression'] === null ? null : json['suppression'],
     };
 }
@@ -74,14 +74,14 @@ export function CreateSpillSuppressorRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `CreateSpillSuppressorRequest` as JSON-compatible data.
  */
-export function CreateSpillSuppressorRequestToJSON(json: any): CreateSpillSuppressorRequest {
-    return CreateSpillSuppressorRequestToJSONTyped(json, false);
+export function CreateSpillSuppressorRequestToWire(json: any): CreateSpillSuppressorRequest {
+    return CreateSpillSuppressorRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateSpillSuppressorRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateSpillSuppressorRequestToJSONTyped(value?: CreateSpillSuppressorRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateSpillSuppressorRequestToWireTyped(value?: CreateSpillSuppressorRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -89,7 +89,7 @@ export function CreateSpillSuppressorRequestToJSONTyped(value?: CreateSpillSuppr
     return {
         
         'colorAccuracy': value['colorAccuracy'],
-        'colorToSuppress': Color4ToJSON(value['colorToSuppress']),
+        'colorToSuppress': Color4ToWire(value['colorToSuppress']),
         'suppression': value['suppression'],
     };
 }

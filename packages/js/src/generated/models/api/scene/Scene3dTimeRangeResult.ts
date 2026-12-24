@@ -41,14 +41,14 @@ export function instanceOfScene3dTimeRangeResult(value: object): value is Scene3
 /**
  * Decodes JSON data into `Scene3dTimeRangeResult`.
  */
-export function Scene3dTimeRangeResultFromJSON(json: any): Scene3dTimeRangeResult {
-    return Scene3dTimeRangeResultFromJSONTyped(json, false);
+export function Scene3dTimeRangeResultFromWire(json: any): Scene3dTimeRangeResult {
+    return Scene3dTimeRangeResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Scene3dTimeRangeResult`, optionally ignoring discriminators.
  */
-export function Scene3dTimeRangeResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene3dTimeRangeResult {
+export function Scene3dTimeRangeResultFromWireTyped(json: any, ignoreDiscriminator: boolean): Scene3dTimeRangeResult {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function Scene3dTimeRangeResultFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `Scene3dTimeRangeResult` as JSON-compatible data.
  */
-export function Scene3dTimeRangeResultToJSON(json: any): Scene3dTimeRangeResult {
-    return Scene3dTimeRangeResultToJSONTyped(json, false);
+export function Scene3dTimeRangeResultToWire(json: any): Scene3dTimeRangeResult {
+    return Scene3dTimeRangeResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `Scene3dTimeRangeResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Scene3dTimeRangeResultToJSONTyped(value?: Scene3dTimeRangeResult | null, ignoreDiscriminator: boolean = false): any {
+export function Scene3dTimeRangeResultToWireTyped(value?: Scene3dTimeRangeResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

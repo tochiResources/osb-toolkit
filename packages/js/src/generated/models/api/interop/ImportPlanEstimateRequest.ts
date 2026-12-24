@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { ImportPlan } from '../../interop/ImportPlan';
 import {
-    ImportPlanFromJSON,
-    ImportPlanFromJSONTyped,
-    ImportPlanToJSON,
-    ImportPlanToJSONTyped,
+    ImportPlanFromWire,
+    ImportPlanFromWireTyped,
+    ImportPlanToWire,
+    ImportPlanToWireTyped,
 } from '../../interop/ImportPlan';
 
 /**
@@ -49,35 +49,35 @@ export function instanceOfImportPlanEstimateRequest(value: object): value is Imp
 /**
  * Decodes JSON data into `ImportPlanEstimateRequest`.
  */
-export function ImportPlanEstimateRequestFromJSON(json: any): ImportPlanEstimateRequest {
-    return ImportPlanEstimateRequestFromJSONTyped(json, false);
+export function ImportPlanEstimateRequestFromWire(json: any): ImportPlanEstimateRequest {
+    return ImportPlanEstimateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImportPlanEstimateRequest`, optionally ignoring discriminators.
  */
-export function ImportPlanEstimateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImportPlanEstimateRequest {
+export function ImportPlanEstimateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ImportPlanEstimateRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'maxLayersPerComp': json['maxLayersPerComp'] === undefined ? undefined : json['maxLayersPerComp'] === null ? null : json['maxLayersPerComp'],
-        'plan': ImportPlanFromJSON(json['plan']),
+        'plan': ImportPlanFromWire(json['plan']),
     };
 }
 
 /**
  * Encodes `ImportPlanEstimateRequest` as JSON-compatible data.
  */
-export function ImportPlanEstimateRequestToJSON(json: any): ImportPlanEstimateRequest {
-    return ImportPlanEstimateRequestToJSONTyped(json, false);
+export function ImportPlanEstimateRequestToWire(json: any): ImportPlanEstimateRequest {
+    return ImportPlanEstimateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImportPlanEstimateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImportPlanEstimateRequestToJSONTyped(value?: ImportPlanEstimateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ImportPlanEstimateRequestToWireTyped(value?: ImportPlanEstimateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -85,7 +85,7 @@ export function ImportPlanEstimateRequestToJSONTyped(value?: ImportPlanEstimateR
     return {
         
         'maxLayersPerComp': value['maxLayersPerComp'],
-        'plan': ImportPlanToJSON(value['plan']),
+        'plan': ImportPlanToWire(value['plan']),
     };
 }
 

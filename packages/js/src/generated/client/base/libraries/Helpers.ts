@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../progress';
 import { HelpersAPI } from '../../../api/core/HelpersAPI';
 import type { StoryboardCommand } from '../../../models/command/StoryboardCommand';
 import type { HelperOptions } from '../../options';
@@ -62,7 +61,7 @@ export abstract class Helpers {
             : (() => {
                   throw new TypeError(`call: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new HelpersAPI(this.configuration).call(options)).value;
+        return new HelpersAPI(this.configuration).call(options).value;
     }
 
     /**
@@ -108,7 +107,7 @@ export abstract class Helpers {
             : (() => {
                   throw new TypeError(`commands: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new HelpersAPI(this.configuration).commands(options)).value;
+        return new HelpersAPI(this.configuration).commands(options).value;
     }
 
     /**
@@ -154,6 +153,6 @@ export abstract class Helpers {
             : (() => {
                   throw new TypeError(`keyframes: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new HelpersAPI(this.configuration).keyframes(options)).value;
+        return new HelpersAPI(this.configuration).keyframes(options).value;
     }
 }

@@ -15,33 +15,33 @@
 import * as runtime from '../../runtime';
 import {
     type DiagnoseBeatmapRequest,
-    DiagnoseBeatmapRequestFromJSON,
-    DiagnoseBeatmapRequestToJSON,
+    DiagnoseBeatmapRequestFromWire,
+    DiagnoseBeatmapRequestToWire,
 } from '../../models/index';
 import {
     type DiagnoseStoryboardRequest,
-    DiagnoseStoryboardRequestFromJSON,
-    DiagnoseStoryboardRequestToJSON,
+    DiagnoseStoryboardRequestFromWire,
+    DiagnoseStoryboardRequestToWire,
 } from '../../models/index';
 import {
     type DiagnosticReport,
-    DiagnosticReportFromJSON,
-    DiagnosticReportToJSON,
+    DiagnosticReportFromWire,
+    DiagnosticReportToWire,
 } from '../../models/index';
 import {
     type FrameStatsRequest,
-    FrameStatsRequestFromJSON,
-    FrameStatsRequestToJSON,
+    FrameStatsRequestFromWire,
+    FrameStatsRequestToWire,
 } from '../../models/index';
 import {
     type FrameStatsResult,
-    FrameStatsResultFromJSON,
-    FrameStatsResultToJSON,
+    FrameStatsResultFromWire,
+    FrameStatsResultToWire,
 } from '../../models/index';
 import {
     type TextRequest,
-    TextRequestFromJSON,
-    TextRequestToJSON,
+    TextRequestFromWire,
+    TextRequestToWire,
 } from '../../models/index';
 
 /**
@@ -72,9 +72,10 @@ export class DiagnosticsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: DiagnoseBeatmapRequestToJSON(requestParameters['diagnoseBeatmapRequest']),
+            body: DiagnoseBeatmapRequestToWire(diagnoseBeatmapRequest),
+            onProgress: (diagnoseBeatmapRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return DiagnosticReportFromJSON(response.json());
+        return DiagnosticReportFromWire(response.json());
     }
 
     /**
@@ -99,9 +100,10 @@ export class DiagnosticsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TextRequestToJSON(requestParameters['textRequest']),
+            body: TextRequestToWire(textRequest),
+            onProgress: (textRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return DiagnosticReportFromJSON(response.json());
+        return DiagnosticReportFromWire(response.json());
     }
 
     /**
@@ -126,9 +128,10 @@ export class DiagnosticsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TextRequestToJSON(requestParameters['textRequest']),
+            body: TextRequestToWire(textRequest),
+            onProgress: (textRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return DiagnosticReportFromJSON(response.json());
+        return DiagnosticReportFromWire(response.json());
     }
 
     /**
@@ -153,9 +156,10 @@ export class DiagnosticsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: DiagnoseStoryboardRequestToJSON(requestParameters['diagnoseStoryboardRequest']),
+            body: DiagnoseStoryboardRequestToWire(diagnoseStoryboardRequest),
+            onProgress: (diagnoseStoryboardRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return DiagnosticReportFromJSON(response.json());
+        return DiagnosticReportFromWire(response.json());
     }
 
     /**
@@ -180,9 +184,10 @@ export class DiagnosticsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: FrameStatsRequestToJSON(requestParameters['frameStatsRequest']),
+            body: FrameStatsRequestToWire(frameStatsRequest),
+            onProgress: (frameStatsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return FrameStatsResultFromJSON(response.json());
+        return FrameStatsResultFromWire(response.json());
     }
 
 }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfColorAdjustHueRequest(value: object): value is ColorAd
 /**
  * Decodes JSON data into `ColorAdjustHueRequest`.
  */
-export function ColorAdjustHueRequestFromJSON(json: any): ColorAdjustHueRequest {
-    return ColorAdjustHueRequestFromJSONTyped(json, false);
+export function ColorAdjustHueRequestFromWire(json: any): ColorAdjustHueRequest {
+    return ColorAdjustHueRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorAdjustHueRequest`, optionally ignoring discriminators.
  */
-export function ColorAdjustHueRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorAdjustHueRequest {
+export function ColorAdjustHueRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorAdjustHueRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': Color4FromJSON(json['color']),
+        'color': Color4FromWire(json['color']),
         'degrees': json['degrees'],
     };
 }
@@ -71,21 +71,21 @@ export function ColorAdjustHueRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `ColorAdjustHueRequest` as JSON-compatible data.
  */
-export function ColorAdjustHueRequestToJSON(json: any): ColorAdjustHueRequest {
-    return ColorAdjustHueRequestToJSONTyped(json, false);
+export function ColorAdjustHueRequestToWire(json: any): ColorAdjustHueRequest {
+    return ColorAdjustHueRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorAdjustHueRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorAdjustHueRequestToJSONTyped(value?: ColorAdjustHueRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorAdjustHueRequestToWireTyped(value?: ColorAdjustHueRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
         'degrees': value['degrees'],
     };
 }

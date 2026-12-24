@@ -15,31 +15,31 @@
 import { mapValues } from '../../../runtime';
 import type { BeatmapBreak } from '../../beatmap/BeatmapBreak';
 import {
-    BeatmapBreakFromJSON,
-    BeatmapBreakFromJSONTyped,
-    BeatmapBreakToJSON,
-    BeatmapBreakToJSONTyped,
+    BeatmapBreakFromWire,
+    BeatmapBreakFromWireTyped,
+    BeatmapBreakToWire,
+    BeatmapBreakToWireTyped,
 } from '../../beatmap/BeatmapBreak';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { ControlPoint } from '../../beatmap/ControlPoint';
 import {
-    ControlPointFromJSON,
-    ControlPointFromJSONTyped,
-    ControlPointToJSON,
-    ControlPointToJSONTyped,
+    ControlPointFromWire,
+    ControlPointFromWireTyped,
+    ControlPointToWire,
+    ControlPointToWireTyped,
 } from '../../beatmap/ControlPoint';
 import type { HitObject } from '../../beatmap/HitObject';
 import {
-    HitObjectFromJSON,
-    HitObjectFromJSONTyped,
-    HitObjectToJSON,
-    HitObjectToJSONTyped,
+    HitObjectFromWire,
+    HitObjectFromWireTyped,
+    HitObjectToWire,
+    HitObjectToWireTyped,
 } from '../../beatmap/HitObject';
 
 /**
@@ -173,14 +173,14 @@ export function instanceOfBeatmapCreateRequest(value: object): value is BeatmapC
 /**
  * Decodes JSON data into `BeatmapCreateRequest`.
  */
-export function BeatmapCreateRequestFromJSON(json: any): BeatmapCreateRequest {
-    return BeatmapCreateRequestFromJSONTyped(json, false);
+export function BeatmapCreateRequestFromWire(json: any): BeatmapCreateRequest {
+    return BeatmapCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `BeatmapCreateRequest`, optionally ignoring discriminators.
  */
-export function BeatmapCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): BeatmapCreateRequest {
+export function BeatmapCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): BeatmapCreateRequest {
     if (json == null) {
         return json;
     }
@@ -194,12 +194,12 @@ export function BeatmapCreateRequestFromJSONTyped(json: any, ignoreDiscriminator
         'backgroundPath': json['backgroundPath'] === undefined ? undefined : json['backgroundPath'] === null ? null : json['backgroundPath'],
         'beatmapSetId': json['beatmapSetId'] == null ? undefined : json['beatmapSetId'],
         'bookmarks': json['bookmarks'] == null ? undefined : json['bookmarks'],
-        'breaks': json['breaks'] == null ? undefined : ((json['breaks'] as Array<any>).map(BeatmapBreakFromJSON)),
+        'breaks': json['breaks'] == null ? undefined : ((json['breaks'] as Array<any>).map(BeatmapBreakFromWire)),
         'circleSize': json['circleSize'] == null ? undefined : json['circleSize'],
-        'comboColors': json['comboColors'] == null ? undefined : ((json['comboColors'] as Array<any>).map(Color4FromJSON)),
+        'comboColors': json['comboColors'] == null ? undefined : ((json['comboColors'] as Array<any>).map(Color4FromWire)),
         'creator': json['creator'] == null ? undefined : json['creator'],
         'formatVersion': json['formatVersion'] == null ? undefined : json['formatVersion'],
-        'hitObjects': json['hitObjects'] == null ? undefined : ((json['hitObjects'] as Array<any>).map(HitObjectFromJSON)),
+        'hitObjects': json['hitObjects'] == null ? undefined : ((json['hitObjects'] as Array<any>).map(HitObjectFromWire)),
         'hpDrainRate': json['hpDrainRate'] == null ? undefined : json['hpDrainRate'],
         'id': json['id'] == null ? undefined : json['id'],
         'mode': json['mode'] == null ? undefined : json['mode'],
@@ -210,7 +210,7 @@ export function BeatmapCreateRequestFromJSONTyped(json: any, ignoreDiscriminator
         'source': json['source'] == null ? undefined : json['source'],
         'stackLeniency': json['stackLeniency'] == null ? undefined : json['stackLeniency'],
         'tags': json['tags'] == null ? undefined : json['tags'],
-        'timingPoints': json['timingPoints'] == null ? undefined : ((json['timingPoints'] as Array<any>).map(ControlPointFromJSON)),
+        'timingPoints': json['timingPoints'] == null ? undefined : ((json['timingPoints'] as Array<any>).map(ControlPointFromWire)),
         'title': json['title'] == null ? undefined : json['title'],
         'titleUnicode': json['titleUnicode'] == null ? undefined : json['titleUnicode'],
         'version': json['version'] == null ? undefined : json['version'],
@@ -220,14 +220,14 @@ export function BeatmapCreateRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `BeatmapCreateRequest` as JSON-compatible data.
  */
-export function BeatmapCreateRequestToJSON(json: any): BeatmapCreateRequest {
-    return BeatmapCreateRequestToJSONTyped(json, false);
+export function BeatmapCreateRequestToWire(json: any): BeatmapCreateRequest {
+    return BeatmapCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `BeatmapCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function BeatmapCreateRequestToJSONTyped(value?: BeatmapCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function BeatmapCreateRequestToWireTyped(value?: BeatmapCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -242,12 +242,12 @@ export function BeatmapCreateRequestToJSONTyped(value?: BeatmapCreateRequest | n
         'backgroundPath': value['backgroundPath'],
         'beatmapSetId': value['beatmapSetId'],
         'bookmarks': value['bookmarks'],
-        'breaks': value['breaks'] == null ? undefined : ((value['breaks'] as Array<any>).map(BeatmapBreakToJSON)),
+        'breaks': value['breaks'] == null ? undefined : ((value['breaks'] as Array<any>).map(BeatmapBreakToWire)),
         'circleSize': value['circleSize'],
-        'comboColors': value['comboColors'] == null ? undefined : ((value['comboColors'] as Array<any>).map(Color4ToJSON)),
+        'comboColors': value['comboColors'] == null ? undefined : ((value['comboColors'] as Array<any>).map(Color4ToWire)),
         'creator': value['creator'],
         'formatVersion': value['formatVersion'],
-        'hitObjects': value['hitObjects'] == null ? undefined : ((value['hitObjects'] as Array<any>).map(HitObjectToJSON)),
+        'hitObjects': value['hitObjects'] == null ? undefined : ((value['hitObjects'] as Array<any>).map(HitObjectToWire)),
         'hpDrainRate': value['hpDrainRate'],
         'id': value['id'],
         'mode': value['mode'],
@@ -258,7 +258,7 @@ export function BeatmapCreateRequestToJSONTyped(value?: BeatmapCreateRequest | n
         'source': value['source'],
         'stackLeniency': value['stackLeniency'],
         'tags': value['tags'],
-        'timingPoints': value['timingPoints'] == null ? undefined : ((value['timingPoints'] as Array<any>).map(ControlPointToJSON)),
+        'timingPoints': value['timingPoints'] == null ? undefined : ((value['timingPoints'] as Array<any>).map(ControlPointToWire)),
         'title': value['title'],
         'titleUnicode': value['titleUnicode'],
         'version': value['version'],

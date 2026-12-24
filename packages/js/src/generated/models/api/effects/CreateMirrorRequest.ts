@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -48,35 +48,35 @@ export function instanceOfCreateMirrorRequest(value: object): value is CreateMir
 /**
  * Decodes JSON data into `CreateMirrorRequest`.
  */
-export function CreateMirrorRequestFromJSON(json: any): CreateMirrorRequest {
-    return CreateMirrorRequestFromJSONTyped(json, false);
+export function CreateMirrorRequestFromWire(json: any): CreateMirrorRequest {
+    return CreateMirrorRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateMirrorRequest`, optionally ignoring discriminators.
  */
-export function CreateMirrorRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateMirrorRequest {
+export function CreateMirrorRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateMirrorRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'angle': json['angle'] === undefined ? undefined : json['angle'] === null ? null : json['angle'],
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
     };
 }
 
 /**
  * Encodes `CreateMirrorRequest` as JSON-compatible data.
  */
-export function CreateMirrorRequestToJSON(json: any): CreateMirrorRequest {
-    return CreateMirrorRequestToJSONTyped(json, false);
+export function CreateMirrorRequestToWire(json: any): CreateMirrorRequest {
+    return CreateMirrorRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateMirrorRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateMirrorRequestToJSONTyped(value?: CreateMirrorRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateMirrorRequestToWireTyped(value?: CreateMirrorRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -84,7 +84,7 @@ export function CreateMirrorRequestToJSONTyped(value?: CreateMirrorRequest | nul
     return {
         
         'angle': value['angle'],
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
     };
 }
 

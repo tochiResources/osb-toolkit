@@ -43,14 +43,14 @@ export function instanceOfMediaInfoRequest(value: object): value is MediaInfoReq
 /**
  * Decodes JSON data into `MediaInfoRequest`.
  */
-export function MediaInfoRequestFromJSON(json: any): MediaInfoRequest {
-    return MediaInfoRequestFromJSONTyped(json, false);
+export function MediaInfoRequestFromWire(json: any): MediaInfoRequest {
+    return MediaInfoRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MediaInfoRequest`, optionally ignoring discriminators.
  */
-export function MediaInfoRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MediaInfoRequest {
+export function MediaInfoRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MediaInfoRequest {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function MediaInfoRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `MediaInfoRequest` as JSON-compatible data.
  */
-export function MediaInfoRequestToJSON(json: any): MediaInfoRequest {
-    return MediaInfoRequestToJSONTyped(json, false);
+export function MediaInfoRequestToWire(json: any): MediaInfoRequest {
+    return MediaInfoRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MediaInfoRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MediaInfoRequestToJSONTyped(value?: MediaInfoRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MediaInfoRequestToWireTyped(value?: MediaInfoRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

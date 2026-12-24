@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Object3dState } from '../../storyboard/Object3dState';
 import {
-    Object3dStateFromJSON,
-    Object3dStateFromJSONTyped,
-    Object3dStateToJSON,
-    Object3dStateToJSONTyped,
+    Object3dStateFromWire,
+    Object3dStateFromWireTyped,
+    Object3dStateToWire,
+    Object3dStateToWireTyped,
 } from '../../storyboard/Object3dState';
 
 /**
@@ -49,35 +49,35 @@ export function instanceOfObject3dRotationFlipRequest(value: object): value is O
 /**
  * Decodes JSON data into `Object3dRotationFlipRequest`.
  */
-export function Object3dRotationFlipRequestFromJSON(json: any): Object3dRotationFlipRequest {
-    return Object3dRotationFlipRequestFromJSONTyped(json, false);
+export function Object3dRotationFlipRequestFromWire(json: any): Object3dRotationFlipRequest {
+    return Object3dRotationFlipRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Object3dRotationFlipRequest`, optionally ignoring discriminators.
  */
-export function Object3dRotationFlipRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object3dRotationFlipRequest {
+export function Object3dRotationFlipRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Object3dRotationFlipRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'flip': json['flip'] === undefined ? undefined : json['flip'] === null ? null : json['flip'],
-        'state': Object3dStateFromJSON(json['state']),
+        'state': Object3dStateFromWire(json['state']),
     };
 }
 
 /**
  * Encodes `Object3dRotationFlipRequest` as JSON-compatible data.
  */
-export function Object3dRotationFlipRequestToJSON(json: any): Object3dRotationFlipRequest {
-    return Object3dRotationFlipRequestToJSONTyped(json, false);
+export function Object3dRotationFlipRequestToWire(json: any): Object3dRotationFlipRequest {
+    return Object3dRotationFlipRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Object3dRotationFlipRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Object3dRotationFlipRequestToJSONTyped(value?: Object3dRotationFlipRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Object3dRotationFlipRequestToWireTyped(value?: Object3dRotationFlipRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -85,7 +85,7 @@ export function Object3dRotationFlipRequestToJSONTyped(value?: Object3dRotationF
     return {
         
         'flip': value['flip'],
-        'state': Object3dStateToJSON(value['state']),
+        'state': Object3dStateToWire(value['state']),
     };
 }
 

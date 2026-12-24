@@ -53,14 +53,14 @@ export function instanceOfMaskReport(value: object): value is MaskReport {
 /**
  * Decodes JSON data into `MaskReport`.
  */
-export function MaskReportFromJSON(json: any): MaskReport {
-    return MaskReportFromJSONTyped(json, false);
+export function MaskReportFromWire(json: any): MaskReport {
+    return MaskReportFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MaskReport`, optionally ignoring discriminators.
  */
-export function MaskReportFromJSONTyped(json: any, ignoreDiscriminator: boolean): MaskReport {
+export function MaskReportFromWireTyped(json: any, ignoreDiscriminator: boolean): MaskReport {
     if (json == null) {
         return json;
     }
@@ -76,14 +76,14 @@ export function MaskReportFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `MaskReport` as JSON-compatible data.
  */
-export function MaskReportToJSON(json: any): MaskReport {
-    return MaskReportToJSONTyped(json, false);
+export function MaskReportToWire(json: any): MaskReport {
+    return MaskReportToWireTyped(json, false);
 }
 
 /**
  * Encodes `MaskReport` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MaskReportToJSONTyped(value?: MaskReport | null, ignoreDiscriminator: boolean = false): any {
+export function MaskReportToWireTyped(value?: MaskReport | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

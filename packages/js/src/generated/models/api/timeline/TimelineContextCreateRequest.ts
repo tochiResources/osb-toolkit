@@ -49,14 +49,14 @@ export function instanceOfTimelineContextCreateRequest(value: object): value is 
 /**
  * Decodes JSON data into `TimelineContextCreateRequest`.
  */
-export function TimelineContextCreateRequestFromJSON(json: any): TimelineContextCreateRequest {
-    return TimelineContextCreateRequestFromJSONTyped(json, false);
+export function TimelineContextCreateRequestFromWire(json: any): TimelineContextCreateRequest {
+    return TimelineContextCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineContextCreateRequest`, optionally ignoring discriminators.
  */
-export function TimelineContextCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineContextCreateRequest {
+export function TimelineContextCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineContextCreateRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function TimelineContextCreateRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `TimelineContextCreateRequest` as JSON-compatible data.
  */
-export function TimelineContextCreateRequestToJSON(json: any): TimelineContextCreateRequest {
-    return TimelineContextCreateRequestToJSONTyped(json, false);
+export function TimelineContextCreateRequestToWire(json: any): TimelineContextCreateRequest {
+    return TimelineContextCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineContextCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineContextCreateRequestToJSONTyped(value?: TimelineContextCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineContextCreateRequestToWireTyped(value?: TimelineContextCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

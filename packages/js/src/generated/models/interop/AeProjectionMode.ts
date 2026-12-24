@@ -46,28 +46,28 @@ export function instanceOfAeProjectionMode(value: any): boolean {
 /**
  * Decodes JSON data into `AeProjectionMode`.
  */
-export function AeProjectionModeFromJSON(json: any): AeProjectionMode {
-    return AeProjectionModeFromJSONTyped(json, false);
+export function AeProjectionModeFromWire(json: any): AeProjectionMode {
+    return AeProjectionModeFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeProjectionMode`, optionally ignoring discriminators.
  */
-export function AeProjectionModeFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeProjectionMode {
+export function AeProjectionModeFromWireTyped(json: any, ignoreDiscriminator: boolean): AeProjectionMode {
     return json as AeProjectionMode;
 }
 
 /**
  * Encodes `AeProjectionMode` as JSON-compatible data.
  */
-export function AeProjectionModeToJSON(value?: AeProjectionMode | null): any {
+export function AeProjectionModeToWire(value?: AeProjectionMode | null): any {
     return value as any;
 }
 
 /**
  * Encodes `AeProjectionMode` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeProjectionModeToJSONTyped(value: any, ignoreDiscriminator: boolean): AeProjectionMode {
+export function AeProjectionModeToWireTyped(value: any, ignoreDiscriminator: boolean): AeProjectionMode {
     return value as AeProjectionMode;
 }
 

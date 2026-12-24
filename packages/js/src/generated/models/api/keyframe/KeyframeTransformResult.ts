@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { KeyframeTransformValue } from '../../keyframe/KeyframeTransformValue';
 import {
-    KeyframeTransformValueFromJSON,
-    KeyframeTransformValueFromJSONTyped,
-    KeyframeTransformValueToJSON,
-    KeyframeTransformValueToJSONTyped,
+    KeyframeTransformValueFromWire,
+    KeyframeTransformValueFromWireTyped,
+    KeyframeTransformValueToWire,
+    KeyframeTransformValueToWireTyped,
 } from '../../keyframe/KeyframeTransformValue';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfKeyframeTransformResult(value: object): value is Keyfr
 /**
  * Decodes JSON data into `KeyframeTransformResult`.
  */
-export function KeyframeTransformResultFromJSON(json: any): KeyframeTransformResult {
-    return KeyframeTransformResultFromJSONTyped(json, false);
+export function KeyframeTransformResultFromWire(json: any): KeyframeTransformResult {
+    return KeyframeTransformResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `KeyframeTransformResult`, optionally ignoring discriminators.
  */
-export function KeyframeTransformResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): KeyframeTransformResult {
+export function KeyframeTransformResultFromWireTyped(json: any, ignoreDiscriminator: boolean): KeyframeTransformResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'value': KeyframeTransformValueFromJSON(json['value']),
+        'value': KeyframeTransformValueFromWire(json['value']),
     };
 }
 
 /**
  * Encodes `KeyframeTransformResult` as JSON-compatible data.
  */
-export function KeyframeTransformResultToJSON(json: any): KeyframeTransformResult {
-    return KeyframeTransformResultToJSONTyped(json, false);
+export function KeyframeTransformResultToWire(json: any): KeyframeTransformResult {
+    return KeyframeTransformResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `KeyframeTransformResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function KeyframeTransformResultToJSONTyped(value?: KeyframeTransformResult | null, ignoreDiscriminator: boolean = false): any {
+export function KeyframeTransformResultToWireTyped(value?: KeyframeTransformResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'value': KeyframeTransformValueToJSON(value['value']),
+        'value': KeyframeTransformValueToWire(value['value']),
     };
 }
 

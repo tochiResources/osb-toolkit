@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 import type { StoryboardLoop } from '../../storyboard/StoryboardLoop';
 import {
-    StoryboardLoopFromJSON,
-    StoryboardLoopFromJSONTyped,
-    StoryboardLoopToJSON,
-    StoryboardLoopToJSONTyped,
+    StoryboardLoopFromWire,
+    StoryboardLoopFromWireTyped,
+    StoryboardLoopToWire,
+    StoryboardLoopToWireTyped,
 } from '../../storyboard/StoryboardLoop';
 import type { StoryboardTrigger } from '../../storyboard/StoryboardTrigger';
 import {
-    StoryboardTriggerFromJSON,
-    StoryboardTriggerFromJSONTyped,
-    StoryboardTriggerToJSON,
-    StoryboardTriggerToJSONTyped,
+    StoryboardTriggerFromWire,
+    StoryboardTriggerFromWireTyped,
+    StoryboardTriggerToWire,
+    StoryboardTriggerToWireTyped,
 } from '../../storyboard/StoryboardTrigger';
 
 /**
@@ -69,45 +69,45 @@ export function instanceOfSpriteCommandsResult(value: object): value is SpriteCo
 /**
  * Decodes JSON data into `SpriteCommandsResult`.
  */
-export function SpriteCommandsResultFromJSON(json: any): SpriteCommandsResult {
-    return SpriteCommandsResultFromJSONTyped(json, false);
+export function SpriteCommandsResultFromWire(json: any): SpriteCommandsResult {
+    return SpriteCommandsResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SpriteCommandsResult`, optionally ignoring discriminators.
  */
-export function SpriteCommandsResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteCommandsResult {
+export function SpriteCommandsResultFromWireTyped(json: any, ignoreDiscriminator: boolean): SpriteCommandsResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
-        'loops': ((json['loops'] as Array<any>).map(StoryboardLoopFromJSON)),
-        'triggers': ((json['triggers'] as Array<any>).map(StoryboardTriggerFromJSON)),
+        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
+        'loops': ((json['loops'] as Array<any>).map(StoryboardLoopFromWire)),
+        'triggers': ((json['triggers'] as Array<any>).map(StoryboardTriggerFromWire)),
     };
 }
 
 /**
  * Encodes `SpriteCommandsResult` as JSON-compatible data.
  */
-export function SpriteCommandsResultToJSON(json: any): SpriteCommandsResult {
-    return SpriteCommandsResultToJSONTyped(json, false);
+export function SpriteCommandsResultToWire(json: any): SpriteCommandsResult {
+    return SpriteCommandsResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `SpriteCommandsResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpriteCommandsResultToJSONTyped(value?: SpriteCommandsResult | null, ignoreDiscriminator: boolean = false): any {
+export function SpriteCommandsResultToWireTyped(value?: SpriteCommandsResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
-        'loops': ((value['loops'] as Array<any>).map(StoryboardLoopToJSON)),
-        'triggers': ((value['triggers'] as Array<any>).map(StoryboardTriggerToJSON)),
+        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
+        'loops': ((value['loops'] as Array<any>).map(StoryboardLoopToWire)),
+        'triggers': ((value['triggers'] as Array<any>).map(StoryboardTriggerToWire)),
     };
 }
 

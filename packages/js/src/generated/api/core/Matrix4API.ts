@@ -15,98 +15,98 @@
 import * as runtime from '../../runtime';
 import {
     type Matrix4DeterminantRequest,
-    Matrix4DeterminantRequestFromJSON,
-    Matrix4DeterminantRequestToJSON,
+    Matrix4DeterminantRequestFromWire,
+    Matrix4DeterminantRequestToWire,
 } from '../../models/index';
 import {
     type Matrix4FromEulerRequest,
-    Matrix4FromEulerRequestFromJSON,
-    Matrix4FromEulerRequestToJSON,
+    Matrix4FromEulerRequestFromWire,
+    Matrix4FromEulerRequestToWire,
 } from '../../models/index';
 import {
     type Matrix4FromQuaternionRequest,
-    Matrix4FromQuaternionRequestFromJSON,
-    Matrix4FromQuaternionRequestToJSON,
+    Matrix4FromQuaternionRequestFromWire,
+    Matrix4FromQuaternionRequestToWire,
 } from '../../models/index';
 import {
     type Matrix4LookAtRequest,
-    Matrix4LookAtRequestFromJSON,
-    Matrix4LookAtRequestToJSON,
+    Matrix4LookAtRequestFromWire,
+    Matrix4LookAtRequestToWire,
 } from '../../models/index';
 import {
     type Matrix4MultiplyRequest,
-    Matrix4MultiplyRequestFromJSON,
-    Matrix4MultiplyRequestToJSON,
+    Matrix4MultiplyRequestFromWire,
+    Matrix4MultiplyRequestToWire,
 } from '../../models/index';
 import {
     type Matrix4OrthographicRequest,
-    Matrix4OrthographicRequestFromJSON,
-    Matrix4OrthographicRequestToJSON,
+    Matrix4OrthographicRequestFromWire,
+    Matrix4OrthographicRequestToWire,
 } from '../../models/index';
 import {
     type Matrix4PerspectiveRequest,
-    Matrix4PerspectiveRequestFromJSON,
-    Matrix4PerspectiveRequestToJSON,
+    Matrix4PerspectiveRequestFromWire,
+    Matrix4PerspectiveRequestToWire,
 } from '../../models/index';
 import {
     type Matrix4Result,
-    Matrix4ResultFromJSON,
-    Matrix4ResultToJSON,
+    Matrix4ResultFromWire,
+    Matrix4ResultToWire,
 } from '../../models/index';
 import {
     type Matrix4RotationXRequest,
-    Matrix4RotationXRequestFromJSON,
-    Matrix4RotationXRequestToJSON,
+    Matrix4RotationXRequestFromWire,
+    Matrix4RotationXRequestToWire,
 } from '../../models/index';
 import {
     type Matrix4RotationYRequest,
-    Matrix4RotationYRequestFromJSON,
-    Matrix4RotationYRequestToJSON,
+    Matrix4RotationYRequestFromWire,
+    Matrix4RotationYRequestToWire,
 } from '../../models/index';
 import {
     type Matrix4RotationZRequest,
-    Matrix4RotationZRequestFromJSON,
-    Matrix4RotationZRequestToJSON,
+    Matrix4RotationZRequestFromWire,
+    Matrix4RotationZRequestToWire,
 } from '../../models/index';
 import {
     type Matrix4ScaleRequest,
-    Matrix4ScaleRequestFromJSON,
-    Matrix4ScaleRequestToJSON,
+    Matrix4ScaleRequestFromWire,
+    Matrix4ScaleRequestToWire,
 } from '../../models/index';
 import {
     type Matrix4TransformPointRequest,
-    Matrix4TransformPointRequestFromJSON,
-    Matrix4TransformPointRequestToJSON,
+    Matrix4TransformPointRequestFromWire,
+    Matrix4TransformPointRequestToWire,
 } from '../../models/index';
 import {
     type Matrix4TransformVectorRequest,
-    Matrix4TransformVectorRequestFromJSON,
-    Matrix4TransformVectorRequestToJSON,
+    Matrix4TransformVectorRequestFromWire,
+    Matrix4TransformVectorRequestToWire,
 } from '../../models/index';
 import {
     type Matrix4TranslationRequest,
-    Matrix4TranslationRequestFromJSON,
-    Matrix4TranslationRequestToJSON,
+    Matrix4TranslationRequestFromWire,
+    Matrix4TranslationRequestToWire,
 } from '../../models/index';
 import {
     type Matrix4TransposeRequest,
-    Matrix4TransposeRequestFromJSON,
-    Matrix4TransposeRequestToJSON,
+    Matrix4TransposeRequestFromWire,
+    Matrix4TransposeRequestToWire,
 } from '../../models/index';
 import {
     type ScalarResult,
-    ScalarResultFromJSON,
-    ScalarResultToJSON,
+    ScalarResultFromWire,
+    ScalarResultToWire,
 } from '../../models/index';
 import {
     type Vector3Result,
-    Vector3ResultFromJSON,
-    Vector3ResultToJSON,
+    Vector3ResultFromWire,
+    Vector3ResultToWire,
 } from '../../models/index';
 import {
     type Vector4Result,
-    Vector4ResultFromJSON,
-    Vector4ResultToJSON,
+    Vector4ResultFromWire,
+    Vector4ResultToWire,
 } from '../../models/index';
 
 /**
@@ -137,9 +137,10 @@ export class Matrix4API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Matrix4DeterminantRequestToJSON(requestParameters['matrix4DeterminantRequest']),
+            body: Matrix4DeterminantRequestToWire(matrix4DeterminantRequest),
+            onProgress: (matrix4DeterminantRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -164,9 +165,10 @@ export class Matrix4API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Matrix4FromEulerRequestToJSON(requestParameters['matrix4FromEulerRequest']),
+            body: Matrix4FromEulerRequestToWire(matrix4FromEulerRequest),
+            onProgress: (matrix4FromEulerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Matrix4ResultFromJSON(response.json());
+        return Matrix4ResultFromWire(response.json());
     }
 
     /**
@@ -191,9 +193,10 @@ export class Matrix4API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Matrix4FromQuaternionRequestToJSON(requestParameters['matrix4FromQuaternionRequest']),
+            body: Matrix4FromQuaternionRequestToWire(matrix4FromQuaternionRequest),
+            onProgress: (matrix4FromQuaternionRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Matrix4ResultFromJSON(response.json());
+        return Matrix4ResultFromWire(response.json());
     }
 
     /**
@@ -218,9 +221,10 @@ export class Matrix4API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: requestParameters['body'] as any,
+            body: body,
+            onProgress: (body as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Matrix4ResultFromJSON(response.json());
+        return Matrix4ResultFromWire(response.json());
     }
 
     /**
@@ -245,9 +249,10 @@ export class Matrix4API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Matrix4LookAtRequestToJSON(requestParameters['matrix4LookAtRequest']),
+            body: Matrix4LookAtRequestToWire(matrix4LookAtRequest),
+            onProgress: (matrix4LookAtRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Matrix4ResultFromJSON(response.json());
+        return Matrix4ResultFromWire(response.json());
     }
 
     /**
@@ -272,9 +277,10 @@ export class Matrix4API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Matrix4MultiplyRequestToJSON(requestParameters['matrix4MultiplyRequest']),
+            body: Matrix4MultiplyRequestToWire(matrix4MultiplyRequest),
+            onProgress: (matrix4MultiplyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Matrix4ResultFromJSON(response.json());
+        return Matrix4ResultFromWire(response.json());
     }
 
     /**
@@ -299,9 +305,10 @@ export class Matrix4API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Matrix4OrthographicRequestToJSON(requestParameters['matrix4OrthographicRequest']),
+            body: Matrix4OrthographicRequestToWire(matrix4OrthographicRequest),
+            onProgress: (matrix4OrthographicRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Matrix4ResultFromJSON(response.json());
+        return Matrix4ResultFromWire(response.json());
     }
 
     /**
@@ -326,9 +333,10 @@ export class Matrix4API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Matrix4PerspectiveRequestToJSON(requestParameters['matrix4PerspectiveRequest']),
+            body: Matrix4PerspectiveRequestToWire(matrix4PerspectiveRequest),
+            onProgress: (matrix4PerspectiveRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Matrix4ResultFromJSON(response.json());
+        return Matrix4ResultFromWire(response.json());
     }
 
     /**
@@ -353,9 +361,10 @@ export class Matrix4API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Matrix4RotationXRequestToJSON(requestParameters['matrix4RotationXRequest']),
+            body: Matrix4RotationXRequestToWire(matrix4RotationXRequest),
+            onProgress: (matrix4RotationXRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Matrix4ResultFromJSON(response.json());
+        return Matrix4ResultFromWire(response.json());
     }
 
     /**
@@ -380,9 +389,10 @@ export class Matrix4API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Matrix4RotationYRequestToJSON(requestParameters['matrix4RotationYRequest']),
+            body: Matrix4RotationYRequestToWire(matrix4RotationYRequest),
+            onProgress: (matrix4RotationYRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Matrix4ResultFromJSON(response.json());
+        return Matrix4ResultFromWire(response.json());
     }
 
     /**
@@ -407,9 +417,10 @@ export class Matrix4API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Matrix4RotationZRequestToJSON(requestParameters['matrix4RotationZRequest']),
+            body: Matrix4RotationZRequestToWire(matrix4RotationZRequest),
+            onProgress: (matrix4RotationZRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Matrix4ResultFromJSON(response.json());
+        return Matrix4ResultFromWire(response.json());
     }
 
     /**
@@ -434,9 +445,10 @@ export class Matrix4API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Matrix4ScaleRequestToJSON(requestParameters['matrix4ScaleRequest']),
+            body: Matrix4ScaleRequestToWire(matrix4ScaleRequest),
+            onProgress: (matrix4ScaleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Matrix4ResultFromJSON(response.json());
+        return Matrix4ResultFromWire(response.json());
     }
 
     /**
@@ -461,9 +473,10 @@ export class Matrix4API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Matrix4TransformPointRequestToJSON(requestParameters['matrix4TransformPointRequest']),
+            body: Matrix4TransformPointRequestToWire(matrix4TransformPointRequest),
+            onProgress: (matrix4TransformPointRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -488,9 +501,10 @@ export class Matrix4API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Matrix4TransformVectorRequestToJSON(requestParameters['matrix4TransformVectorRequest']),
+            body: Matrix4TransformVectorRequestToWire(matrix4TransformVectorRequest),
+            onProgress: (matrix4TransformVectorRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector4ResultFromJSON(response.json());
+        return Vector4ResultFromWire(response.json());
     }
 
     /**
@@ -515,9 +529,10 @@ export class Matrix4API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Matrix4TranslationRequestToJSON(requestParameters['matrix4TranslationRequest']),
+            body: Matrix4TranslationRequestToWire(matrix4TranslationRequest),
+            onProgress: (matrix4TranslationRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Matrix4ResultFromJSON(response.json());
+        return Matrix4ResultFromWire(response.json());
     }
 
     /**
@@ -542,9 +557,10 @@ export class Matrix4API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Matrix4TransposeRequestToJSON(requestParameters['matrix4TransposeRequest']),
+            body: Matrix4TransposeRequestToWire(matrix4TransposeRequest),
+            onProgress: (matrix4TransposeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Matrix4ResultFromJSON(response.json());
+        return Matrix4ResultFromWire(response.json());
     }
 
 }

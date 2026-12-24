@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Scene } from '../../scene/Scene';
 import {
-    SceneFromJSON,
-    SceneFromJSONTyped,
-    SceneToJSON,
-    SceneToJSONTyped,
+    SceneFromWire,
+    SceneFromWireTyped,
+    SceneToWire,
+    SceneToWireTyped,
 } from '../../scene/Scene';
 import type { TimelineContext } from '../../timeline/TimelineContext';
 import {
-    TimelineContextFromJSON,
-    TimelineContextFromJSONTyped,
-    TimelineContextToJSON,
-    TimelineContextToJSONTyped,
+    TimelineContextFromWire,
+    TimelineContextFromWireTyped,
+    TimelineContextToWire,
+    TimelineContextToWireTyped,
 } from '../../timeline/TimelineContext';
 
 /**
@@ -57,43 +57,43 @@ export function instanceOfTimelineContextAddSceneRequest(value: object): value i
 /**
  * Decodes JSON data into `TimelineContextAddSceneRequest`.
  */
-export function TimelineContextAddSceneRequestFromJSON(json: any): TimelineContextAddSceneRequest {
-    return TimelineContextAddSceneRequestFromJSONTyped(json, false);
+export function TimelineContextAddSceneRequestFromWire(json: any): TimelineContextAddSceneRequest {
+    return TimelineContextAddSceneRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineContextAddSceneRequest`, optionally ignoring discriminators.
  */
-export function TimelineContextAddSceneRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineContextAddSceneRequest {
+export function TimelineContextAddSceneRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineContextAddSceneRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'scene': SceneFromJSON(json['scene']),
-        'timeline': TimelineContextFromJSON(json['timeline']),
+        'scene': SceneFromWire(json['scene']),
+        'timeline': TimelineContextFromWire(json['timeline']),
     };
 }
 
 /**
  * Encodes `TimelineContextAddSceneRequest` as JSON-compatible data.
  */
-export function TimelineContextAddSceneRequestToJSON(json: any): TimelineContextAddSceneRequest {
-    return TimelineContextAddSceneRequestToJSONTyped(json, false);
+export function TimelineContextAddSceneRequestToWire(json: any): TimelineContextAddSceneRequest {
+    return TimelineContextAddSceneRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineContextAddSceneRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineContextAddSceneRequestToJSONTyped(value?: TimelineContextAddSceneRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineContextAddSceneRequestToWireTyped(value?: TimelineContextAddSceneRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'scene': SceneToJSON(value['scene']),
-        'timeline': TimelineContextToJSON(value['timeline']),
+        'scene': SceneToWire(value['scene']),
+        'timeline': TimelineContextToWire(value['timeline']),
     };
 }
 

@@ -61,14 +61,14 @@ export function instanceOfCreateToneRequest(value: object): value is CreateToneR
 /**
  * Decodes JSON data into `CreateToneRequest`.
  */
-export function CreateToneRequestFromJSON(json: any): CreateToneRequest {
-    return CreateToneRequestFromJSONTyped(json, false);
+export function CreateToneRequestFromWire(json: any): CreateToneRequest {
+    return CreateToneRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateToneRequest`, optionally ignoring discriminators.
  */
-export function CreateToneRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateToneRequest {
+export function CreateToneRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateToneRequest {
     if (json == null) {
         return json;
     }
@@ -87,14 +87,14 @@ export function CreateToneRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `CreateToneRequest` as JSON-compatible data.
  */
-export function CreateToneRequestToJSON(json: any): CreateToneRequest {
-    return CreateToneRequestToJSONTyped(json, false);
+export function CreateToneRequestToWire(json: any): CreateToneRequest {
+    return CreateToneRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateToneRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateToneRequestToJSONTyped(value?: CreateToneRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateToneRequestToWireTyped(value?: CreateToneRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -73,14 +73,14 @@ export function instanceOfCreateVRChromaticAberrationsRequest(value: object): va
 /**
  * Decodes JSON data into `CreateVRChromaticAberrationsRequest`.
  */
-export function CreateVRChromaticAberrationsRequestFromJSON(json: any): CreateVRChromaticAberrationsRequest {
-    return CreateVRChromaticAberrationsRequestFromJSONTyped(json, false);
+export function CreateVRChromaticAberrationsRequestFromWire(json: any): CreateVRChromaticAberrationsRequest {
+    return CreateVRChromaticAberrationsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateVRChromaticAberrationsRequest`, optionally ignoring discriminators.
  */
-export function CreateVRChromaticAberrationsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateVRChromaticAberrationsRequest {
+export function CreateVRChromaticAberrationsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateVRChromaticAberrationsRequest {
     if (json == null) {
         return json;
     }
@@ -102,14 +102,14 @@ export function CreateVRChromaticAberrationsRequestFromJSONTyped(json: any, igno
 /**
  * Encodes `CreateVRChromaticAberrationsRequest` as JSON-compatible data.
  */
-export function CreateVRChromaticAberrationsRequestToJSON(json: any): CreateVRChromaticAberrationsRequest {
-    return CreateVRChromaticAberrationsRequestToJSONTyped(json, false);
+export function CreateVRChromaticAberrationsRequestToWire(json: any): CreateVRChromaticAberrationsRequest {
+    return CreateVRChromaticAberrationsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateVRChromaticAberrationsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateVRChromaticAberrationsRequestToJSONTyped(value?: CreateVRChromaticAberrationsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateVRChromaticAberrationsRequestToWireTyped(value?: CreateVRChromaticAberrationsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

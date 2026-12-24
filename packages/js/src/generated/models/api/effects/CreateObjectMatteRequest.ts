@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -92,26 +92,26 @@ export function instanceOfCreateObjectMatteRequest(value: object): value is Crea
 /**
  * Decodes JSON data into `CreateObjectMatteRequest`.
  */
-export function CreateObjectMatteRequestFromJSON(json: any): CreateObjectMatteRequest {
-    return CreateObjectMatteRequestFromJSONTyped(json, false);
+export function CreateObjectMatteRequestFromWire(json: any): CreateObjectMatteRequest {
+    return CreateObjectMatteRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateObjectMatteRequest`, optionally ignoring discriminators.
  */
-export function CreateObjectMatteRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateObjectMatteRequest {
+export function CreateObjectMatteRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateObjectMatteRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'boxBottomRight': json['boxBottomRight'] === undefined ? undefined : json['boxBottomRight'] === null ? null : Vector2FromJSON(json['boxBottomRight']),
-        'boxTopLeft': json['boxTopLeft'] === undefined ? undefined : json['boxTopLeft'] === null ? null : Vector2FromJSON(json['boxTopLeft']),
+        'boxBottomRight': json['boxBottomRight'] === undefined ? undefined : json['boxBottomRight'] === null ? null : Vector2FromWire(json['boxBottomRight']),
+        'boxTopLeft': json['boxTopLeft'] === undefined ? undefined : json['boxTopLeft'] === null ? null : Vector2FromWire(json['boxTopLeft']),
         'invert': json['invert'] === undefined ? undefined : json['invert'] === null ? null : json['invert'],
         'objectMatteContrast': json['objectMatteContrast'] === undefined ? undefined : json['objectMatteContrast'] === null ? null : json['objectMatteContrast'],
         'objectMatteFeather': json['objectMatteFeather'] === undefined ? undefined : json['objectMatteFeather'] === null ? null : json['objectMatteFeather'],
         'objectMatteShiftEdge': json['objectMatteShiftEdge'] === undefined ? undefined : json['objectMatteShiftEdge'] === null ? null : json['objectMatteShiftEdge'],
-        'objectPoint': json['objectPoint'] === undefined ? undefined : json['objectPoint'] === null ? null : Vector2FromJSON(json['objectPoint']),
+        'objectPoint': json['objectPoint'] === undefined ? undefined : json['objectPoint'] === null ? null : Vector2FromWire(json['objectPoint']),
         'objectTrackingFramesAfter': json['objectTrackingFramesAfter'] === undefined ? undefined : json['objectTrackingFramesAfter'] === null ? null : json['objectTrackingFramesAfter'],
         'objectTrackingFramesBefore': json['objectTrackingFramesBefore'] === undefined ? undefined : json['objectTrackingFramesBefore'] === null ? null : json['objectTrackingFramesBefore'],
         'objectTrackingReferenceFrame': json['objectTrackingReferenceFrame'] === undefined ? undefined : json['objectTrackingReferenceFrame'] === null ? null : json['objectTrackingReferenceFrame'],
@@ -124,27 +124,27 @@ export function CreateObjectMatteRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `CreateObjectMatteRequest` as JSON-compatible data.
  */
-export function CreateObjectMatteRequestToJSON(json: any): CreateObjectMatteRequest {
-    return CreateObjectMatteRequestToJSONTyped(json, false);
+export function CreateObjectMatteRequestToWire(json: any): CreateObjectMatteRequest {
+    return CreateObjectMatteRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateObjectMatteRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateObjectMatteRequestToJSONTyped(value?: CreateObjectMatteRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateObjectMatteRequestToWireTyped(value?: CreateObjectMatteRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'boxBottomRight': Vector2ToJSON(value['boxBottomRight']),
-        'boxTopLeft': Vector2ToJSON(value['boxTopLeft']),
+        'boxBottomRight': Vector2ToWire(value['boxBottomRight']),
+        'boxTopLeft': Vector2ToWire(value['boxTopLeft']),
         'invert': value['invert'],
         'objectMatteContrast': value['objectMatteContrast'],
         'objectMatteFeather': value['objectMatteFeather'],
         'objectMatteShiftEdge': value['objectMatteShiftEdge'],
-        'objectPoint': Vector2ToJSON(value['objectPoint']),
+        'objectPoint': Vector2ToWire(value['objectPoint']),
         'objectTrackingFramesAfter': value['objectTrackingFramesAfter'],
         'objectTrackingFramesBefore': value['objectTrackingFramesBefore'],
         'objectTrackingReferenceFrame': value['objectTrackingReferenceFrame'],

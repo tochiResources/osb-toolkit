@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -115,14 +115,14 @@ export function instanceOfCreateAudioWaveformRequest(value: object): value is Cr
 /**
  * Decodes JSON data into `CreateAudioWaveformRequest`.
  */
-export function CreateAudioWaveformRequestFromJSON(json: any): CreateAudioWaveformRequest {
-    return CreateAudioWaveformRequestFromJSONTyped(json, false);
+export function CreateAudioWaveformRequestFromWire(json: any): CreateAudioWaveformRequest {
+    return CreateAudioWaveformRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateAudioWaveformRequest`, optionally ignoring discriminators.
  */
-export function CreateAudioWaveformRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateAudioWaveformRequest {
+export function CreateAudioWaveformRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateAudioWaveformRequest {
     if (json == null) {
         return json;
     }
@@ -134,14 +134,14 @@ export function CreateAudioWaveformRequestFromJSONTyped(json: any, ignoreDiscrim
         'compositeOnOriginal': json['compositeOnOriginal'] === undefined ? undefined : json['compositeOnOriginal'] === null ? null : json['compositeOnOriginal'],
         'displayOptions': json['displayOptions'] === undefined ? undefined : json['displayOptions'] === null ? null : json['displayOptions'],
         'displayedSamples': json['displayedSamples'] === undefined ? undefined : json['displayedSamples'] === null ? null : json['displayedSamples'],
-        'endPoint': json['endPoint'] === undefined ? undefined : json['endPoint'] === null ? null : Vector2FromJSON(json['endPoint']),
-        'insideColor': json['insideColor'] === undefined ? undefined : json['insideColor'] === null ? null : Color4FromJSON(json['insideColor']),
+        'endPoint': json['endPoint'] === undefined ? undefined : json['endPoint'] === null ? null : Vector2FromWire(json['endPoint']),
+        'insideColor': json['insideColor'] === undefined ? undefined : json['insideColor'] === null ? null : Color4FromWire(json['insideColor']),
         'maximumHeight': json['maximumHeight'] === undefined ? undefined : json['maximumHeight'] === null ? null : json['maximumHeight'],
-        'outsideColor': json['outsideColor'] === undefined ? undefined : json['outsideColor'] === null ? null : Color4FromJSON(json['outsideColor']),
+        'outsideColor': json['outsideColor'] === undefined ? undefined : json['outsideColor'] === null ? null : Color4FromWire(json['outsideColor']),
         'path': json['path'] === undefined ? undefined : json['path'] === null ? null : json['path'],
         'randomSeed': json['randomSeed'] === undefined ? undefined : json['randomSeed'] === null ? null : json['randomSeed'],
         'softness': json['softness'] === undefined ? undefined : json['softness'] === null ? null : json['softness'],
-        'startPoint': json['startPoint'] === undefined ? undefined : json['startPoint'] === null ? null : Vector2FromJSON(json['startPoint']),
+        'startPoint': json['startPoint'] === undefined ? undefined : json['startPoint'] === null ? null : Vector2FromWire(json['startPoint']),
         'thickness': json['thickness'] === undefined ? undefined : json['thickness'] === null ? null : json['thickness'],
         'usePolarPath': json['usePolarPath'] === undefined ? undefined : json['usePolarPath'] === null ? null : json['usePolarPath'],
         'waveformOptions': json['waveformOptions'] === undefined ? undefined : json['waveformOptions'] === null ? null : json['waveformOptions'],
@@ -151,14 +151,14 @@ export function CreateAudioWaveformRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `CreateAudioWaveformRequest` as JSON-compatible data.
  */
-export function CreateAudioWaveformRequestToJSON(json: any): CreateAudioWaveformRequest {
-    return CreateAudioWaveformRequestToJSONTyped(json, false);
+export function CreateAudioWaveformRequestToWire(json: any): CreateAudioWaveformRequest {
+    return CreateAudioWaveformRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateAudioWaveformRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateAudioWaveformRequestToJSONTyped(value?: CreateAudioWaveformRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateAudioWaveformRequestToWireTyped(value?: CreateAudioWaveformRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -171,14 +171,14 @@ export function CreateAudioWaveformRequestToJSONTyped(value?: CreateAudioWavefor
         'compositeOnOriginal': value['compositeOnOriginal'],
         'displayOptions': value['displayOptions'],
         'displayedSamples': value['displayedSamples'],
-        'endPoint': Vector2ToJSON(value['endPoint']),
-        'insideColor': Color4ToJSON(value['insideColor']),
+        'endPoint': Vector2ToWire(value['endPoint']),
+        'insideColor': Color4ToWire(value['insideColor']),
         'maximumHeight': value['maximumHeight'],
-        'outsideColor': Color4ToJSON(value['outsideColor']),
+        'outsideColor': Color4ToWire(value['outsideColor']),
         'path': value['path'],
         'randomSeed': value['randomSeed'],
         'softness': value['softness'],
-        'startPoint': Vector2ToJSON(value['startPoint']),
+        'startPoint': Vector2ToWire(value['startPoint']),
         'thickness': value['thickness'],
         'usePolarPath': value['usePolarPath'],
         'waveformOptions': value['waveformOptions'],

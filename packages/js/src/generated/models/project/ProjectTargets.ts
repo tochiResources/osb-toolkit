@@ -41,14 +41,14 @@ export function instanceOfProjectTargets(value: object): value is ProjectTargets
 /**
  * Decodes JSON data into `ProjectTargets`.
  */
-export function ProjectTargetsFromJSON(json: any): ProjectTargets {
-    return ProjectTargetsFromJSONTyped(json, false);
+export function ProjectTargetsFromWire(json: any): ProjectTargets {
+    return ProjectTargetsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ProjectTargets`, optionally ignoring discriminators.
  */
-export function ProjectTargetsFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProjectTargets {
+export function ProjectTargetsFromWireTyped(json: any, ignoreDiscriminator: boolean): ProjectTargets {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function ProjectTargetsFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `ProjectTargets` as JSON-compatible data.
  */
-export function ProjectTargetsToJSON(json: any): ProjectTargets {
-    return ProjectTargetsToJSONTyped(json, false);
+export function ProjectTargetsToWire(json: any): ProjectTargets {
+    return ProjectTargetsToWireTyped(json, false);
 }
 
 /**
  * Encodes `ProjectTargets` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ProjectTargetsToJSONTyped(value?: ProjectTargets | null, ignoreDiscriminator: boolean = false): any {
+export function ProjectTargetsToWireTyped(value?: ProjectTargets | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

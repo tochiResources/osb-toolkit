@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Object3dAPI } from '../../../../api/storyboard/Object3dAPI';
 import type { Color4 } from '../../../../models/color/Color4';
@@ -75,7 +74,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`stateAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Object3dAPI['stateAt']>[0]));
+        return new Object3dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Object3dAPI['stateAt']>[0]);
     }
 
     /**
@@ -110,7 +109,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`addChild: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).addChild({ ...options, object: this.value } as Parameters<Object3dAPI['addChild']>[0]));
+        const value = new Object3dAPI(this.configuration).addChild({ ...options, object: this.value } as Parameters<Object3dAPI['addChild']>[0]);
         return this.createValueClient('Object3d', value) as Object3dRuntime;
     }
 
@@ -146,7 +145,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`addChildren: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).addChildren({ ...options, object: this.value } as Parameters<Object3dAPI['addChildren']>[0]));
+        const value = new Object3dAPI(this.configuration).addChildren({ ...options, object: this.value } as Parameters<Object3dAPI['addChildren']>[0]);
         return this.createValueClient('Object3d', value) as Object3dRuntime;
     }
 
@@ -182,7 +181,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`anchorAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).anchorAt({ ...options, object: this.value } as Parameters<Object3dAPI['anchorAt']>[0])).value;
+        return new Object3dAPI(this.configuration).anchorAt({ ...options, object: this.value } as Parameters<Object3dAPI['anchorAt']>[0]).value;
     }
 
     /**
@@ -217,7 +216,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`anchorXAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).anchorXAt({ ...options, object: this.value } as Parameters<Object3dAPI['anchorXAt']>[0])).value;
+        return new Object3dAPI(this.configuration).anchorXAt({ ...options, object: this.value } as Parameters<Object3dAPI['anchorXAt']>[0]).value;
     }
 
     /**
@@ -252,7 +251,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`anchorYAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).anchorYAt({ ...options, object: this.value } as Parameters<Object3dAPI['anchorYAt']>[0])).value;
+        return new Object3dAPI(this.configuration).anchorYAt({ ...options, object: this.value } as Parameters<Object3dAPI['anchorYAt']>[0]).value;
     }
 
     /**
@@ -287,7 +286,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`anchorZAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).anchorZAt({ ...options, object: this.value } as Parameters<Object3dAPI['anchorZAt']>[0])).value;
+        return new Object3dAPI(this.configuration).anchorZAt({ ...options, object: this.value } as Parameters<Object3dAPI['anchorZAt']>[0]).value;
     }
 
     /**
@@ -350,7 +349,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`color: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).color({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object3dAPI['color']>[0]), object: this.value } as Parameters<Object3dAPI['color']>[0]));
+        new Object3dAPI(this.configuration).color({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object3dAPI['color']>[0]), object: this.value } as Parameters<Object3dAPI['color']>[0]);
     }
 
     /**
@@ -385,7 +384,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`colorAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).colorAt({ ...options, object: this.value } as Parameters<Object3dAPI['colorAt']>[0])).value;
+        return new Object3dAPI(this.configuration).colorAt({ ...options, object: this.value } as Parameters<Object3dAPI['colorAt']>[0]).value;
     }
 
     /**
@@ -420,7 +419,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`colorEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).colorEasingAt({ ...options, object: this.value } as Parameters<Object3dAPI['colorEasingAt']>[0])).value;
+        return new Object3dAPI(this.configuration).colorEasingAt({ ...options, object: this.value } as Parameters<Object3dAPI['colorEasingAt']>[0]).value;
     }
 
     /**
@@ -483,7 +482,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`colorHsb: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).colorHsb({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object3dAPI['colorHsb']>[0]), object: this.value } as Parameters<Object3dAPI['colorHsb']>[0]));
+        new Object3dAPI(this.configuration).colorHsb({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object3dAPI['colorHsb']>[0]), object: this.value } as Parameters<Object3dAPI['colorHsb']>[0]);
     }
 
     /**
@@ -518,7 +517,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`colorHsbAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).colorHsbAt({ ...options, object: this.value } as Parameters<Object3dAPI['colorHsbAt']>[0])).value;
+        return new Object3dAPI(this.configuration).colorHsbAt({ ...options, object: this.value } as Parameters<Object3dAPI['colorHsbAt']>[0]).value;
     }
 
     /**
@@ -553,7 +552,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`colorHsbEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).colorHsbEasingAt({ ...options, object: this.value } as Parameters<Object3dAPI['colorHsbEasingAt']>[0])).value;
+        return new Object3dAPI(this.configuration).colorHsbEasingAt({ ...options, object: this.value } as Parameters<Object3dAPI['colorHsbEasingAt']>[0]).value;
     }
 
     /**
@@ -562,7 +561,7 @@ export abstract class Object3d implements Disposable {
      * @returns Set the 3D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     configure(options: Object3dConfigureOptions): Object3dInfo {
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Object3dAPI['configure']>[0]));
+        return new Object3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Object3dAPI['configure']>[0]);
     }
 
     /**
@@ -625,7 +624,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`fade: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).fade({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object3dAPI['fade']>[0]), object: this.value } as Parameters<Object3dAPI['fade']>[0]));
+        new Object3dAPI(this.configuration).fade({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object3dAPI['fade']>[0]), object: this.value } as Parameters<Object3dAPI['fade']>[0]);
     }
 
     /**
@@ -660,7 +659,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`fadeEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).fadeEasingAt({ ...options, object: this.value } as Parameters<Object3dAPI['fadeEasingAt']>[0])).value;
+        return new Object3dAPI(this.configuration).fadeEasingAt({ ...options, object: this.value } as Parameters<Object3dAPI['fadeEasingAt']>[0]).value;
     }
 
     /**
@@ -695,7 +694,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`getChild: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).getChild({ ...options, object: this.value } as Parameters<Object3dAPI['getChild']>[0]));
+        const value = new Object3dAPI(this.configuration).getChild({ ...options, object: this.value } as Parameters<Object3dAPI['getChild']>[0]);
         return this.createValueClient('Node3d', value) as Node3d;
     }
 
@@ -740,7 +739,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`isActive: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).isActive({ ...options, object: this.value } as Parameters<Object3dAPI['isActive']>[0])).value;
+        return new Object3dAPI(this.configuration).isActive({ ...options, object: this.value } as Parameters<Object3dAPI['isActive']>[0]).value;
     }
 
     /**
@@ -775,7 +774,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`opacityAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).opacityAt({ ...options, object: this.value } as Parameters<Object3dAPI['opacityAt']>[0])).value;
+        return new Object3dAPI(this.configuration).opacityAt({ ...options, object: this.value } as Parameters<Object3dAPI['opacityAt']>[0]).value;
     }
 
     /**
@@ -829,7 +828,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`parent: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).parent({ ...options, child3d: this.value } as Parameters<Object3dAPI['parent']>[0]));
+        return new Object3dAPI(this.configuration).parent({ ...options, child3d: this.value } as Parameters<Object3dAPI['parent']>[0]);
     }
 
     /**
@@ -864,7 +863,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`positionAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).positionAt({ ...options, object: this.value } as Parameters<Object3dAPI['positionAt']>[0])).value;
+        return new Object3dAPI(this.configuration).positionAt({ ...options, object: this.value } as Parameters<Object3dAPI['positionAt']>[0]).value;
     }
 
     /**
@@ -899,7 +898,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`positionXAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).positionXAt({ ...options, object: this.value } as Parameters<Object3dAPI['positionXAt']>[0])).value;
+        return new Object3dAPI(this.configuration).positionXAt({ ...options, object: this.value } as Parameters<Object3dAPI['positionXAt']>[0]).value;
     }
 
     /**
@@ -934,7 +933,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`positionYAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).positionYAt({ ...options, object: this.value } as Parameters<Object3dAPI['positionYAt']>[0])).value;
+        return new Object3dAPI(this.configuration).positionYAt({ ...options, object: this.value } as Parameters<Object3dAPI['positionYAt']>[0]).value;
     }
 
     /**
@@ -969,7 +968,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`positionZAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).positionZAt({ ...options, object: this.value } as Parameters<Object3dAPI['positionZAt']>[0])).value;
+        return new Object3dAPI(this.configuration).positionZAt({ ...options, object: this.value } as Parameters<Object3dAPI['positionZAt']>[0]).value;
     }
 
     /**
@@ -1004,7 +1003,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`removeChild: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).removeChild({ ...options, object: this.value } as Parameters<Object3dAPI['removeChild']>[0]));
+        const value = new Object3dAPI(this.configuration).removeChild({ ...options, object: this.value } as Parameters<Object3dAPI['removeChild']>[0]);
         return this.createValueClient('Object3d', value) as Object3dRuntime;
     }
 
@@ -1040,7 +1039,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`removeChildren: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).removeChildren({ ...options, object: this.value } as Parameters<Object3dAPI['removeChildren']>[0]));
+        const value = new Object3dAPI(this.configuration).removeChildren({ ...options, object: this.value } as Parameters<Object3dAPI['removeChildren']>[0]);
         return this.createValueClient('Object3d', value) as Object3dRuntime;
     }
 
@@ -1076,7 +1075,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`rotationAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).rotationAt({ ...options, object: this.value } as Parameters<Object3dAPI['rotationAt']>[0])).value;
+        return new Object3dAPI(this.configuration).rotationAt({ ...options, object: this.value } as Parameters<Object3dAPI['rotationAt']>[0]).value;
     }
 
     /**
@@ -1111,7 +1110,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`rotationXAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).rotationXAt({ ...options, object: this.value } as Parameters<Object3dAPI['rotationXAt']>[0])).value;
+        return new Object3dAPI(this.configuration).rotationXAt({ ...options, object: this.value } as Parameters<Object3dAPI['rotationXAt']>[0]).value;
     }
 
     /**
@@ -1146,7 +1145,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`rotationYAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).rotationYAt({ ...options, object: this.value } as Parameters<Object3dAPI['rotationYAt']>[0])).value;
+        return new Object3dAPI(this.configuration).rotationYAt({ ...options, object: this.value } as Parameters<Object3dAPI['rotationYAt']>[0]).value;
     }
 
     /**
@@ -1181,7 +1180,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`rotationZAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).rotationZAt({ ...options, object: this.value } as Parameters<Object3dAPI['rotationZAt']>[0])).value;
+        return new Object3dAPI(this.configuration).rotationZAt({ ...options, object: this.value } as Parameters<Object3dAPI['rotationZAt']>[0]).value;
     }
 
     /**
@@ -1216,7 +1215,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`scaleAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).scaleAt({ ...options, object: this.value } as Parameters<Object3dAPI['scaleAt']>[0])).value;
+        return new Object3dAPI(this.configuration).scaleAt({ ...options, object: this.value } as Parameters<Object3dAPI['scaleAt']>[0]).value;
     }
 
     /**
@@ -1251,7 +1250,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`scaleXAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).scaleXAt({ ...options, object: this.value } as Parameters<Object3dAPI['scaleXAt']>[0])).value;
+        return new Object3dAPI(this.configuration).scaleXAt({ ...options, object: this.value } as Parameters<Object3dAPI['scaleXAt']>[0]).value;
     }
 
     /**
@@ -1286,7 +1285,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`scaleYAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).scaleYAt({ ...options, object: this.value } as Parameters<Object3dAPI['scaleYAt']>[0])).value;
+        return new Object3dAPI(this.configuration).scaleYAt({ ...options, object: this.value } as Parameters<Object3dAPI['scaleYAt']>[0]).value;
     }
 
     /**
@@ -1321,7 +1320,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`scaleZAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).scaleZAt({ ...options, object: this.value } as Parameters<Object3dAPI['scaleZAt']>[0])).value;
+        return new Object3dAPI(this.configuration).scaleZAt({ ...options, object: this.value } as Parameters<Object3dAPI['scaleZAt']>[0]).value;
     }
 
     /**
@@ -1356,7 +1355,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`setExclude: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).setExclude({ ...options, object: this.value } as Parameters<Object3dAPI['setExclude']>[0]));
+        new Object3dAPI(this.configuration).setExclude({ ...options, object: this.value } as Parameters<Object3dAPI['setExclude']>[0]);
     }
 
     /**
@@ -1400,7 +1399,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`worldAnchorAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).worldAnchorAt({ ...options, object: this.value } as Parameters<Object3dAPI['worldAnchorAt']>[0])).value;
+        return new Object3dAPI(this.configuration).worldAnchorAt({ ...options, object: this.value } as Parameters<Object3dAPI['worldAnchorAt']>[0]).value;
     }
 
     /**
@@ -1435,7 +1434,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`worldColorAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).worldColorAt({ ...options, object: this.value } as Parameters<Object3dAPI['worldColorAt']>[0])).value;
+        return new Object3dAPI(this.configuration).worldColorAt({ ...options, object: this.value } as Parameters<Object3dAPI['worldColorAt']>[0]).value;
     }
 
     /**
@@ -1470,7 +1469,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`worldOpacityAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).worldOpacityAt({ ...options, object: this.value } as Parameters<Object3dAPI['worldOpacityAt']>[0])).value;
+        return new Object3dAPI(this.configuration).worldOpacityAt({ ...options, object: this.value } as Parameters<Object3dAPI['worldOpacityAt']>[0]).value;
     }
 
     /**
@@ -1505,7 +1504,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`worldPositionAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).worldPositionAt({ ...options, object: this.value } as Parameters<Object3dAPI['worldPositionAt']>[0])).value;
+        return new Object3dAPI(this.configuration).worldPositionAt({ ...options, object: this.value } as Parameters<Object3dAPI['worldPositionAt']>[0]).value;
     }
 
     /**
@@ -1540,7 +1539,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`worldRotationAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).worldRotationAt({ ...options, object: this.value } as Parameters<Object3dAPI['worldRotationAt']>[0])).value;
+        return new Object3dAPI(this.configuration).worldRotationAt({ ...options, object: this.value } as Parameters<Object3dAPI['worldRotationAt']>[0]).value;
     }
 
     /**
@@ -1575,6 +1574,6 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`worldScaleAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object3dAPI(this.configuration).worldScaleAt({ ...options, object: this.value } as Parameters<Object3dAPI['worldScaleAt']>[0])).value;
+        return new Object3dAPI(this.configuration).worldScaleAt({ ...options, object: this.value } as Parameters<Object3dAPI['worldScaleAt']>[0]).value;
     }
 }

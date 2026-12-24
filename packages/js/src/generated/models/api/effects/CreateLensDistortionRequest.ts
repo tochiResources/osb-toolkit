@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -52,20 +52,20 @@ export function instanceOfCreateLensDistortionRequest(value: object): value is C
 /**
  * Decodes JSON data into `CreateLensDistortionRequest`.
  */
-export function CreateLensDistortionRequestFromJSON(json: any): CreateLensDistortionRequest {
-    return CreateLensDistortionRequestFromJSONTyped(json, false);
+export function CreateLensDistortionRequestFromWire(json: any): CreateLensDistortionRequest {
+    return CreateLensDistortionRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateLensDistortionRequest`, optionally ignoring discriminators.
  */
-export function CreateLensDistortionRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateLensDistortionRequest {
+export function CreateLensDistortionRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateLensDistortionRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
         'convergence': json['convergence'] === undefined ? undefined : json['convergence'] === null ? null : json['convergence'],
         'size': json['size'] === undefined ? undefined : json['size'] === null ? null : json['size'],
     };
@@ -74,21 +74,21 @@ export function CreateLensDistortionRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `CreateLensDistortionRequest` as JSON-compatible data.
  */
-export function CreateLensDistortionRequestToJSON(json: any): CreateLensDistortionRequest {
-    return CreateLensDistortionRequestToJSONTyped(json, false);
+export function CreateLensDistortionRequestToWire(json: any): CreateLensDistortionRequest {
+    return CreateLensDistortionRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateLensDistortionRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateLensDistortionRequestToJSONTyped(value?: CreateLensDistortionRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateLensDistortionRequestToWireTyped(value?: CreateLensDistortionRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'convergence': value['convergence'],
         'size': value['size'],
     };

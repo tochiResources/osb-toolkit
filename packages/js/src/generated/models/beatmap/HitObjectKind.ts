@@ -46,28 +46,28 @@ export function instanceOfHitObjectKind(value: any): boolean {
 /**
  * Decodes JSON data into `HitObjectKind`.
  */
-export function HitObjectKindFromJSON(json: any): HitObjectKind {
-    return HitObjectKindFromJSONTyped(json, false);
+export function HitObjectKindFromWire(json: any): HitObjectKind {
+    return HitObjectKindFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `HitObjectKind`, optionally ignoring discriminators.
  */
-export function HitObjectKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): HitObjectKind {
+export function HitObjectKindFromWireTyped(json: any, ignoreDiscriminator: boolean): HitObjectKind {
     return json as HitObjectKind;
 }
 
 /**
  * Encodes `HitObjectKind` as JSON-compatible data.
  */
-export function HitObjectKindToJSON(value?: HitObjectKind | null): any {
+export function HitObjectKindToWire(value?: HitObjectKind | null): any {
     return value as any;
 }
 
 /**
  * Encodes `HitObjectKind` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function HitObjectKindToJSONTyped(value: any, ignoreDiscriminator: boolean): HitObjectKind {
+export function HitObjectKindToWireTyped(value: any, ignoreDiscriminator: boolean): HitObjectKind {
     return value as HitObjectKind;
 }
 

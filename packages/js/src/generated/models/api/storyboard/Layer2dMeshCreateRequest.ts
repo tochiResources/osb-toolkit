@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { Layer2d } from '../../storyboard/Layer2d';
 import {
-    Layer2dFromJSON,
-    Layer2dFromJSONTyped,
-    Layer2dToJSON,
-    Layer2dToJSONTyped,
+    Layer2dFromWire,
+    Layer2dFromWireTyped,
+    Layer2dToWire,
+    Layer2dToWireTyped,
 } from '../../storyboard/Layer2d';
 import type { Mesh2dCreateRequest } from './Mesh2dCreateRequest';
 import {
-    Mesh2dCreateRequestFromJSON,
-    Mesh2dCreateRequestFromJSONTyped,
-    Mesh2dCreateRequestToJSON,
-    Mesh2dCreateRequestToJSONTyped,
+    Mesh2dCreateRequestFromWire,
+    Mesh2dCreateRequestFromWireTyped,
+    Mesh2dCreateRequestToWire,
+    Mesh2dCreateRequestToWireTyped,
 } from './Mesh2dCreateRequest';
 import type { OsbOrigin } from '../../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../../core/OsbOrigin';
 
 /**
@@ -77,14 +77,14 @@ export function instanceOfLayer2dMeshCreateRequest(value: object): value is Laye
 /**
  * Decodes JSON data into `Layer2dMeshCreateRequest`.
  */
-export function Layer2dMeshCreateRequestFromJSON(json: any): Layer2dMeshCreateRequest {
-    return Layer2dMeshCreateRequestFromJSONTyped(json, false);
+export function Layer2dMeshCreateRequestFromWire(json: any): Layer2dMeshCreateRequest {
+    return Layer2dMeshCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Layer2dMeshCreateRequest`, optionally ignoring discriminators.
  */
-export function Layer2dMeshCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Layer2dMeshCreateRequest {
+export function Layer2dMeshCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Layer2dMeshCreateRequest {
     if (json == null) {
         return json;
     }
@@ -92,23 +92,23 @@ export function Layer2dMeshCreateRequestFromJSONTyped(json: any, ignoreDiscrimin
         
         'bitmapSize': json['bitmapSize'] === undefined ? undefined : json['bitmapSize'] === null ? null : json['bitmapSize'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : OsbOriginFromJSON(json['origin']),
+        'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : OsbOriginFromWire(json['origin']),
         'texturePath': json['texturePath'] === undefined ? undefined : json['texturePath'] === null ? null : json['texturePath'],
-        'layer': Layer2dFromJSON(json['layer']),
+        'layer': Layer2dFromWire(json['layer']),
     };
 }
 
 /**
  * Encodes `Layer2dMeshCreateRequest` as JSON-compatible data.
  */
-export function Layer2dMeshCreateRequestToJSON(json: any): Layer2dMeshCreateRequest {
-    return Layer2dMeshCreateRequestToJSONTyped(json, false);
+export function Layer2dMeshCreateRequestToWire(json: any): Layer2dMeshCreateRequest {
+    return Layer2dMeshCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Layer2dMeshCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Layer2dMeshCreateRequestToJSONTyped(value?: Layer2dMeshCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Layer2dMeshCreateRequestToWireTyped(value?: Layer2dMeshCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -117,9 +117,9 @@ export function Layer2dMeshCreateRequestToJSONTyped(value?: Layer2dMeshCreateReq
         
         'bitmapSize': value['bitmapSize'],
         'name': value['name'],
-        'origin': OsbOriginToJSON(value['origin']),
+        'origin': OsbOriginToWire(value['origin']),
         'texturePath': value['texturePath'],
-        'layer': Layer2dToJSON(value['layer']),
+        'layer': Layer2dToWire(value['layer']),
     };
 }
 

@@ -41,14 +41,14 @@ export function instanceOfAutoFlipSettings(value: object): value is AutoFlipSett
 /**
  * Decodes JSON data into `AutoFlipSettings`.
  */
-export function AutoFlipSettingsFromJSON(json: any): AutoFlipSettings {
-    return AutoFlipSettingsFromJSONTyped(json, false);
+export function AutoFlipSettingsFromWire(json: any): AutoFlipSettings {
+    return AutoFlipSettingsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AutoFlipSettings`, optionally ignoring discriminators.
  */
-export function AutoFlipSettingsFromJSONTyped(json: any, ignoreDiscriminator: boolean): AutoFlipSettings {
+export function AutoFlipSettingsFromWireTyped(json: any, ignoreDiscriminator: boolean): AutoFlipSettings {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function AutoFlipSettingsFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `AutoFlipSettings` as JSON-compatible data.
  */
-export function AutoFlipSettingsToJSON(json: any): AutoFlipSettings {
-    return AutoFlipSettingsToJSONTyped(json, false);
+export function AutoFlipSettingsToWire(json: any): AutoFlipSettings {
+    return AutoFlipSettingsToWireTyped(json, false);
 }
 
 /**
  * Encodes `AutoFlipSettings` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AutoFlipSettingsToJSONTyped(value?: AutoFlipSettings | null, ignoreDiscriminator: boolean = false): any {
+export function AutoFlipSettingsToWireTyped(value?: AutoFlipSettings | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

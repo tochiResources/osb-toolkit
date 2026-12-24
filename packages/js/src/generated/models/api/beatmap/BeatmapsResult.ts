@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Beatmap } from '../../beatmap/Beatmap';
 import {
-    BeatmapFromJSON,
-    BeatmapFromJSONTyped,
-    BeatmapToJSON,
-    BeatmapToJSONTyped,
+    BeatmapFromWire,
+    BeatmapFromWireTyped,
+    BeatmapToWire,
+    BeatmapToWireTyped,
 } from '../../beatmap/Beatmap';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfBeatmapsResult(value: object): value is BeatmapsResult
 /**
  * Decodes JSON data into `BeatmapsResult`.
  */
-export function BeatmapsResultFromJSON(json: any): BeatmapsResult {
-    return BeatmapsResultFromJSONTyped(json, false);
+export function BeatmapsResultFromWire(json: any): BeatmapsResult {
+    return BeatmapsResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `BeatmapsResult`, optionally ignoring discriminators.
  */
-export function BeatmapsResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): BeatmapsResult {
+export function BeatmapsResultFromWireTyped(json: any, ignoreDiscriminator: boolean): BeatmapsResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'beatmaps': ((json['beatmaps'] as Array<any>).map(BeatmapFromJSON)),
+        'beatmaps': ((json['beatmaps'] as Array<any>).map(BeatmapFromWire)),
         'count': json['count'],
     };
 }
@@ -71,21 +71,21 @@ export function BeatmapsResultFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `BeatmapsResult` as JSON-compatible data.
  */
-export function BeatmapsResultToJSON(json: any): BeatmapsResult {
-    return BeatmapsResultToJSONTyped(json, false);
+export function BeatmapsResultToWire(json: any): BeatmapsResult {
+    return BeatmapsResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `BeatmapsResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function BeatmapsResultToJSONTyped(value?: BeatmapsResult | null, ignoreDiscriminator: boolean = false): any {
+export function BeatmapsResultToWireTyped(value?: BeatmapsResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'beatmaps': ((value['beatmaps'] as Array<any>).map(BeatmapToJSON)),
+        'beatmaps': ((value['beatmaps'] as Array<any>).map(BeatmapToWire)),
         'count': value['count'],
     };
 }

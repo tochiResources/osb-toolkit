@@ -46,28 +46,28 @@ export function instanceOfSliderCurveType(value: any): boolean {
 /**
  * Decodes JSON data into `SliderCurveType`.
  */
-export function SliderCurveTypeFromJSON(json: any): SliderCurveType {
-    return SliderCurveTypeFromJSONTyped(json, false);
+export function SliderCurveTypeFromWire(json: any): SliderCurveType {
+    return SliderCurveTypeFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SliderCurveType`, optionally ignoring discriminators.
  */
-export function SliderCurveTypeFromJSONTyped(json: any, ignoreDiscriminator: boolean): SliderCurveType {
+export function SliderCurveTypeFromWireTyped(json: any, ignoreDiscriminator: boolean): SliderCurveType {
     return json as SliderCurveType;
 }
 
 /**
  * Encodes `SliderCurveType` as JSON-compatible data.
  */
-export function SliderCurveTypeToJSON(value?: SliderCurveType | null): any {
+export function SliderCurveTypeToWire(value?: SliderCurveType | null): any {
     return value as any;
 }
 
 /**
  * Encodes `SliderCurveType` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SliderCurveTypeToJSONTyped(value: any, ignoreDiscriminator: boolean): SliderCurveType {
+export function SliderCurveTypeToWireTyped(value: any, ignoreDiscriminator: boolean): SliderCurveType {
     return value as SliderCurveType;
 }
 

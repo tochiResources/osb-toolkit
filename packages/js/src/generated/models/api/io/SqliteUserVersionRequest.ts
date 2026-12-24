@@ -43,14 +43,14 @@ export function instanceOfSqliteUserVersionRequest(value: object): value is Sqli
 /**
  * Decodes JSON data into `SqliteUserVersionRequest`.
  */
-export function SqliteUserVersionRequestFromJSON(json: any): SqliteUserVersionRequest {
-    return SqliteUserVersionRequestFromJSONTyped(json, false);
+export function SqliteUserVersionRequestFromWire(json: any): SqliteUserVersionRequest {
+    return SqliteUserVersionRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SqliteUserVersionRequest`, optionally ignoring discriminators.
  */
-export function SqliteUserVersionRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SqliteUserVersionRequest {
+export function SqliteUserVersionRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SqliteUserVersionRequest {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function SqliteUserVersionRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `SqliteUserVersionRequest` as JSON-compatible data.
  */
-export function SqliteUserVersionRequestToJSON(json: any): SqliteUserVersionRequest {
-    return SqliteUserVersionRequestToJSONTyped(json, false);
+export function SqliteUserVersionRequestToWire(json: any): SqliteUserVersionRequest {
+    return SqliteUserVersionRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SqliteUserVersionRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SqliteUserVersionRequestToJSONTyped(value?: SqliteUserVersionRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SqliteUserVersionRequestToWireTyped(value?: SqliteUserVersionRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

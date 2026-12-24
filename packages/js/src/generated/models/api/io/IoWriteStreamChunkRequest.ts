@@ -23,7 +23,7 @@ export interface IoWriteStreamChunkRequest {
     /**
      * The bytes to append to the stream.
      */
-    content: Array<number>;
+    content: Uint8Array;
     /**
      * The stream session id returned by `IO.openWriteStream`.
      */
@@ -43,14 +43,14 @@ export function instanceOfIoWriteStreamChunkRequest(value: object): value is IoW
 /**
  * Decodes JSON data into `IoWriteStreamChunkRequest`.
  */
-export function IoWriteStreamChunkRequestFromJSON(json: any): IoWriteStreamChunkRequest {
-    return IoWriteStreamChunkRequestFromJSONTyped(json, false);
+export function IoWriteStreamChunkRequestFromWire(json: any): IoWriteStreamChunkRequest {
+    return IoWriteStreamChunkRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoWriteStreamChunkRequest`, optionally ignoring discriminators.
  */
-export function IoWriteStreamChunkRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoWriteStreamChunkRequest {
+export function IoWriteStreamChunkRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): IoWriteStreamChunkRequest {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function IoWriteStreamChunkRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `IoWriteStreamChunkRequest` as JSON-compatible data.
  */
-export function IoWriteStreamChunkRequestToJSON(json: any): IoWriteStreamChunkRequest {
-    return IoWriteStreamChunkRequestToJSONTyped(json, false);
+export function IoWriteStreamChunkRequestToWire(json: any): IoWriteStreamChunkRequest {
+    return IoWriteStreamChunkRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoWriteStreamChunkRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoWriteStreamChunkRequestToJSONTyped(value?: IoWriteStreamChunkRequest | null, ignoreDiscriminator: boolean = false): any {
+export function IoWriteStreamChunkRequestToWireTyped(value?: IoWriteStreamChunkRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -53,14 +53,14 @@ export function instanceOfCreateIDMatteRequest(value: object): value is CreateID
 /**
  * Decodes JSON data into `CreateIDMatteRequest`.
  */
-export function CreateIDMatteRequestFromJSON(json: any): CreateIDMatteRequest {
-    return CreateIDMatteRequestFromJSONTyped(json, false);
+export function CreateIDMatteRequestFromWire(json: any): CreateIDMatteRequest {
+    return CreateIDMatteRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateIDMatteRequest`, optionally ignoring discriminators.
  */
-export function CreateIDMatteRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateIDMatteRequest {
+export function CreateIDMatteRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateIDMatteRequest {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function CreateIDMatteRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `CreateIDMatteRequest` as JSON-compatible data.
  */
-export function CreateIDMatteRequestToJSON(json: any): CreateIDMatteRequest {
-    return CreateIDMatteRequestToJSONTyped(json, false);
+export function CreateIDMatteRequestToWire(json: any): CreateIDMatteRequest {
+    return CreateIDMatteRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateIDMatteRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateIDMatteRequestToJSONTyped(value?: CreateIDMatteRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateIDMatteRequestToWireTyped(value?: CreateIDMatteRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

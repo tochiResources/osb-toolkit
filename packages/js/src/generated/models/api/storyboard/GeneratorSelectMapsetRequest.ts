@@ -42,14 +42,14 @@ export function instanceOfGeneratorSelectMapsetRequest(value: object): value is 
 /**
  * Decodes JSON data into `GeneratorSelectMapsetRequest`.
  */
-export function GeneratorSelectMapsetRequestFromJSON(json: any): GeneratorSelectMapsetRequest {
-    return GeneratorSelectMapsetRequestFromJSONTyped(json, false);
+export function GeneratorSelectMapsetRequestFromWire(json: any): GeneratorSelectMapsetRequest {
+    return GeneratorSelectMapsetRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GeneratorSelectMapsetRequest`, optionally ignoring discriminators.
  */
-export function GeneratorSelectMapsetRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GeneratorSelectMapsetRequest {
+export function GeneratorSelectMapsetRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): GeneratorSelectMapsetRequest {
     if (json == null) {
         return json;
     }
@@ -63,14 +63,14 @@ export function GeneratorSelectMapsetRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `GeneratorSelectMapsetRequest` as JSON-compatible data.
  */
-export function GeneratorSelectMapsetRequestToJSON(json: any): GeneratorSelectMapsetRequest {
-    return GeneratorSelectMapsetRequestToJSONTyped(json, false);
+export function GeneratorSelectMapsetRequestToWire(json: any): GeneratorSelectMapsetRequest {
+    return GeneratorSelectMapsetRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `GeneratorSelectMapsetRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GeneratorSelectMapsetRequestToJSONTyped(value?: GeneratorSelectMapsetRequest | null, ignoreDiscriminator: boolean = false): any {
+export function GeneratorSelectMapsetRequestToWireTyped(value?: GeneratorSelectMapsetRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

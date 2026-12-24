@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../progress';
 import { TimelineAPI } from '../../../api/timeline/TimelineAPI';
 import type { Channel2d } from '../../../models/keyframe/Channel2d';
 import type { TimeRangeResult } from '../../../models/api/timeline/TimeRangeResult';
@@ -67,7 +66,7 @@ export abstract class Timeline {
             : (() => {
                   throw new TypeError(`add: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimelineAPI(this.configuration).add(options)).value;
+        return new TimelineAPI(this.configuration).add(options).value;
     }
 
     /**
@@ -102,7 +101,7 @@ export abstract class Timeline {
             : (() => {
                   throw new TypeError(`allClips: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimelineAPI(this.configuration).allClips(options)).value;
+        return new TimelineAPI(this.configuration).allClips(options).value;
     }
 
     /**
@@ -148,7 +147,7 @@ export abstract class Timeline {
             : (() => {
                   throw new TypeError(`call: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimelineAPI(this.configuration).call(options)).value;
+        return new TimelineAPI(this.configuration).call(options).value;
     }
 
     /**
@@ -183,7 +182,7 @@ export abstract class Timeline {
             : (() => {
                   throw new TypeError(`childCount: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimelineAPI(this.configuration).childCount(options)).value;
+        return new TimelineAPI(this.configuration).childCount(options).value;
     }
 
     /**
@@ -218,7 +217,7 @@ export abstract class Timeline {
             : (() => {
                   throw new TypeError(`clipCount: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimelineAPI(this.configuration).clipCount(options)).value;
+        return new TimelineAPI(this.configuration).clipCount(options).value;
     }
 
     /**
@@ -253,7 +252,7 @@ export abstract class Timeline {
             : (() => {
                   throw new TypeError(`duration: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimelineAPI(this.configuration).duration(options)).value;
+        return new TimelineAPI(this.configuration).duration(options).value;
     }
 
     /**
@@ -288,7 +287,7 @@ export abstract class Timeline {
             : (() => {
                   throw new TypeError(`flush: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimelineAPI(this.configuration).flush(options)).value;
+        return new TimelineAPI(this.configuration).flush(options).value;
     }
 
     /**
@@ -334,7 +333,7 @@ export abstract class Timeline {
             : (() => {
                   throw new TypeError(`group: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimelineAPI(this.configuration).group(options)).value;
+        return new TimelineAPI(this.configuration).group(options).value;
     }
 
     /**
@@ -370,7 +369,7 @@ export abstract class Timeline {
             : (() => {
                   throw new TypeError(`merge: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimelineAPI(this.configuration).merge(options)).value;
+        return new TimelineAPI(this.configuration).merge(options).value;
     }
 
     /**
@@ -425,7 +424,7 @@ export abstract class Timeline {
             : (() => {
                   throw new TypeError(`repeat: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimelineAPI(this.configuration).repeat(options)).value;
+        return new TimelineAPI(this.configuration).repeat(options).value;
     }
 
     /**
@@ -471,7 +470,7 @@ export abstract class Timeline {
             : (() => {
                   throw new TypeError(`reverse: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimelineAPI(this.configuration).reverse(options)).value;
+        return new TimelineAPI(this.configuration).reverse(options).value;
     }
 
     /**
@@ -519,7 +518,7 @@ export abstract class Timeline {
             : (() => {
                   throw new TypeError(`scale: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimelineAPI(this.configuration).scale(options)).value;
+        return new TimelineAPI(this.configuration).scale(options).value;
     }
 
     /**
@@ -555,7 +554,7 @@ export abstract class Timeline {
             : (() => {
                   throw new TypeError(`shift: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimelineAPI(this.configuration).shift(options)).value;
+        return new TimelineAPI(this.configuration).shift(options).value;
     }
 
     /**
@@ -603,7 +602,7 @@ export abstract class Timeline {
             : (() => {
                   throw new TypeError(`slice: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimelineAPI(this.configuration).slice(options)).value;
+        return new TimelineAPI(this.configuration).slice(options).value;
     }
 
     /**
@@ -639,7 +638,7 @@ export abstract class Timeline {
             : (() => {
                   throw new TypeError(`stagger: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimelineAPI(this.configuration).stagger(options)).value;
+        return new TimelineAPI(this.configuration).stagger(options).value;
     }
 
     /**
@@ -674,6 +673,6 @@ export abstract class Timeline {
             : (() => {
                   throw new TypeError(`timeRange: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimelineAPI(this.configuration).timeRange(options)).value ?? null;
+        return new TimelineAPI(this.configuration).timeRange(options).value ?? null;
     }
 }

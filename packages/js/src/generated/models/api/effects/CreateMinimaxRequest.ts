@@ -53,14 +53,14 @@ export function instanceOfCreateMinimaxRequest(value: object): value is CreateMi
 /**
  * Decodes JSON data into `CreateMinimaxRequest`.
  */
-export function CreateMinimaxRequestFromJSON(json: any): CreateMinimaxRequest {
-    return CreateMinimaxRequestFromJSONTyped(json, false);
+export function CreateMinimaxRequestFromWire(json: any): CreateMinimaxRequest {
+    return CreateMinimaxRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateMinimaxRequest`, optionally ignoring discriminators.
  */
-export function CreateMinimaxRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateMinimaxRequest {
+export function CreateMinimaxRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateMinimaxRequest {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function CreateMinimaxRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `CreateMinimaxRequest` as JSON-compatible data.
  */
-export function CreateMinimaxRequestToJSON(json: any): CreateMinimaxRequest {
-    return CreateMinimaxRequestToJSONTyped(json, false);
+export function CreateMinimaxRequestToWire(json: any): CreateMinimaxRequest {
+    return CreateMinimaxRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateMinimaxRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateMinimaxRequestToJSONTyped(value?: CreateMinimaxRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateMinimaxRequestToWireTyped(value?: CreateMinimaxRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

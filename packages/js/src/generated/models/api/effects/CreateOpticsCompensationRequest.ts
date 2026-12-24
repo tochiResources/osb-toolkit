@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -64,14 +64,14 @@ export function instanceOfCreateOpticsCompensationRequest(value: object): value 
 /**
  * Decodes JSON data into `CreateOpticsCompensationRequest`.
  */
-export function CreateOpticsCompensationRequestFromJSON(json: any): CreateOpticsCompensationRequest {
-    return CreateOpticsCompensationRequestFromJSONTyped(json, false);
+export function CreateOpticsCompensationRequestFromWire(json: any): CreateOpticsCompensationRequest {
+    return CreateOpticsCompensationRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateOpticsCompensationRequest`, optionally ignoring discriminators.
  */
-export function CreateOpticsCompensationRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateOpticsCompensationRequest {
+export function CreateOpticsCompensationRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateOpticsCompensationRequest {
     if (json == null) {
         return json;
     }
@@ -82,21 +82,21 @@ export function CreateOpticsCompensationRequestFromJSONTyped(json: any, ignoreDi
         'optimalPixels': json['optimalPixels'] === undefined ? undefined : json['optimalPixels'] === null ? null : json['optimalPixels'],
         'resize': json['resize'] === undefined ? undefined : json['resize'] === null ? null : json['resize'],
         'reverseLensDistortion': json['reverseLensDistortion'] === undefined ? undefined : json['reverseLensDistortion'] === null ? null : json['reverseLensDistortion'],
-        'viewCenter': json['viewCenter'] === undefined ? undefined : json['viewCenter'] === null ? null : Vector2FromJSON(json['viewCenter']),
+        'viewCenter': json['viewCenter'] === undefined ? undefined : json['viewCenter'] === null ? null : Vector2FromWire(json['viewCenter']),
     };
 }
 
 /**
  * Encodes `CreateOpticsCompensationRequest` as JSON-compatible data.
  */
-export function CreateOpticsCompensationRequestToJSON(json: any): CreateOpticsCompensationRequest {
-    return CreateOpticsCompensationRequestToJSONTyped(json, false);
+export function CreateOpticsCompensationRequestToWire(json: any): CreateOpticsCompensationRequest {
+    return CreateOpticsCompensationRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateOpticsCompensationRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateOpticsCompensationRequestToJSONTyped(value?: CreateOpticsCompensationRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateOpticsCompensationRequestToWireTyped(value?: CreateOpticsCompensationRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -108,7 +108,7 @@ export function CreateOpticsCompensationRequestToJSONTyped(value?: CreateOpticsC
         'optimalPixels': value['optimalPixels'],
         'resize': value['resize'],
         'reverseLensDistortion': value['reverseLensDistortion'],
-        'viewCenter': Vector2ToJSON(value['viewCenter']),
+        'viewCenter': Vector2ToWire(value['viewCenter']),
     };
 }
 

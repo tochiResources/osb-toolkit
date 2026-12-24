@@ -41,14 +41,14 @@ export function instanceOfCreateSimpleChokerRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateSimpleChokerRequest`.
  */
-export function CreateSimpleChokerRequestFromJSON(json: any): CreateSimpleChokerRequest {
-    return CreateSimpleChokerRequestFromJSONTyped(json, false);
+export function CreateSimpleChokerRequestFromWire(json: any): CreateSimpleChokerRequest {
+    return CreateSimpleChokerRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateSimpleChokerRequest`, optionally ignoring discriminators.
  */
-export function CreateSimpleChokerRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateSimpleChokerRequest {
+export function CreateSimpleChokerRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateSimpleChokerRequest {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function CreateSimpleChokerRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateSimpleChokerRequest` as JSON-compatible data.
  */
-export function CreateSimpleChokerRequestToJSON(json: any): CreateSimpleChokerRequest {
-    return CreateSimpleChokerRequestToJSONTyped(json, false);
+export function CreateSimpleChokerRequestToWire(json: any): CreateSimpleChokerRequest {
+    return CreateSimpleChokerRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateSimpleChokerRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateSimpleChokerRequestToJSONTyped(value?: CreateSimpleChokerRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateSimpleChokerRequestToWireTyped(value?: CreateSimpleChokerRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { AeStaticFormat } from './AeStaticFormat';
 import {
-    AeStaticFormatFromJSON,
-    AeStaticFormatFromJSONTyped,
-    AeStaticFormatToJSON,
-    AeStaticFormatToJSONTyped,
+    AeStaticFormatFromWire,
+    AeStaticFormatFromWireTyped,
+    AeStaticFormatToWire,
+    AeStaticFormatToWireTyped,
 } from './AeStaticFormat';
 
 /**
@@ -30,7 +30,7 @@ export interface AeLiveEnrichment {
     /**
      * The static project bytes.
      */
-    bytes?: Array<number>;
+    bytes?: Uint8Array;
     /**
      * The static file's checksum, for the stale guard.
      */
@@ -66,14 +66,14 @@ export function instanceOfAeLiveEnrichment(value: object): value is AeLiveEnrich
 /**
  * Decodes JSON data into `AeLiveEnrichment`.
  */
-export function AeLiveEnrichmentFromJSON(json: any): AeLiveEnrichment {
-    return AeLiveEnrichmentFromJSONTyped(json, false);
+export function AeLiveEnrichmentFromWire(json: any): AeLiveEnrichment {
+    return AeLiveEnrichmentFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeLiveEnrichment`, optionally ignoring discriminators.
  */
-export function AeLiveEnrichmentFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeLiveEnrichment {
+export function AeLiveEnrichmentFromWireTyped(json: any, ignoreDiscriminator: boolean): AeLiveEnrichment {
     if (json == null) {
         return json;
     }
@@ -81,7 +81,7 @@ export function AeLiveEnrichmentFromJSONTyped(json: any, ignoreDiscriminator: bo
         
         'bytes': json['bytes'] == null ? undefined : json['bytes'],
         'checksum': json['checksum'] === undefined ? undefined : json['checksum'] === null ? null : json['checksum'],
-        'format': json['format'] === undefined ? undefined : json['format'] === null ? null : AeStaticFormatFromJSON(json['format']),
+        'format': json['format'] === undefined ? undefined : json['format'] === null ? null : AeStaticFormatFromWire(json['format']),
         'mtimeMs': json['mtimeMs'] === undefined ? undefined : json['mtimeMs'] === null ? null : json['mtimeMs'],
         'path': json['path'] === undefined ? undefined : json['path'] === null ? null : json['path'],
         'version': json['version'] === undefined ? undefined : json['version'] === null ? null : json['version'],
@@ -91,14 +91,14 @@ export function AeLiveEnrichmentFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `AeLiveEnrichment` as JSON-compatible data.
  */
-export function AeLiveEnrichmentToJSON(json: any): AeLiveEnrichment {
-    return AeLiveEnrichmentToJSONTyped(json, false);
+export function AeLiveEnrichmentToWire(json: any): AeLiveEnrichment {
+    return AeLiveEnrichmentToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeLiveEnrichment` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeLiveEnrichmentToJSONTyped(value?: AeLiveEnrichment | null, ignoreDiscriminator: boolean = false): any {
+export function AeLiveEnrichmentToWireTyped(value?: AeLiveEnrichment | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -107,7 +107,7 @@ export function AeLiveEnrichmentToJSONTyped(value?: AeLiveEnrichment | null, ign
         
         'bytes': value['bytes'],
         'checksum': value['checksum'],
-        'format': AeStaticFormatToJSON(value['format']),
+        'format': AeStaticFormatToWire(value['format']),
         'mtimeMs': value['mtimeMs'],
         'path': value['path'],
         'version': value['version'],

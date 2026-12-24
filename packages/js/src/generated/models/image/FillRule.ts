@@ -44,28 +44,28 @@ export function instanceOfFillRule(value: any): boolean {
 /**
  * Decodes JSON data into `FillRule`.
  */
-export function FillRuleFromJSON(json: any): FillRule {
-    return FillRuleFromJSONTyped(json, false);
+export function FillRuleFromWire(json: any): FillRule {
+    return FillRuleFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `FillRule`, optionally ignoring discriminators.
  */
-export function FillRuleFromJSONTyped(json: any, ignoreDiscriminator: boolean): FillRule {
+export function FillRuleFromWireTyped(json: any, ignoreDiscriminator: boolean): FillRule {
     return json as FillRule;
 }
 
 /**
  * Encodes `FillRule` as JSON-compatible data.
  */
-export function FillRuleToJSON(value?: FillRule | null): any {
+export function FillRuleToWire(value?: FillRule | null): any {
     return value as any;
 }
 
 /**
  * Encodes `FillRule` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function FillRuleToJSONTyped(value: any, ignoreDiscriminator: boolean): FillRule {
+export function FillRuleToWireTyped(value: any, ignoreDiscriminator: boolean): FillRule {
     return value as FillRule;
 }
 

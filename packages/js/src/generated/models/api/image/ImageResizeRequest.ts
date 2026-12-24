@@ -51,14 +51,14 @@ export function instanceOfImageResizeRequest(value: object): value is ImageResiz
 /**
  * Decodes JSON data into `ImageResizeRequest`.
  */
-export function ImageResizeRequestFromJSON(json: any): ImageResizeRequest {
-    return ImageResizeRequestFromJSONTyped(json, false);
+export function ImageResizeRequestFromWire(json: any): ImageResizeRequest {
+    return ImageResizeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImageResizeRequest`, optionally ignoring discriminators.
  */
-export function ImageResizeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageResizeRequest {
+export function ImageResizeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ImageResizeRequest {
     if (json == null) {
         return json;
     }
@@ -74,14 +74,14 @@ export function ImageResizeRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `ImageResizeRequest` as JSON-compatible data.
  */
-export function ImageResizeRequestToJSON(json: any): ImageResizeRequest {
-    return ImageResizeRequestToJSONTyped(json, false);
+export function ImageResizeRequestToWire(json: any): ImageResizeRequest {
+    return ImageResizeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImageResizeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImageResizeRequestToJSONTyped(value?: ImageResizeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ImageResizeRequestToWireTyped(value?: ImageResizeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

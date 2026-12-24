@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { ImageColor } from './ImageColor';
 import {
-    ImageColorFromJSON,
-    ImageColorFromJSONTyped,
-    ImageColorToJSON,
-    ImageColorToJSONTyped,
+    ImageColorFromWire,
+    ImageColorFromWireTyped,
+    ImageColorToWire,
+    ImageColorToWireTyped,
 } from './ImageColor';
 import type { ImagePatternKind } from './ImagePatternKind';
 import {
-    ImagePatternKindFromJSON,
-    ImagePatternKindFromJSONTyped,
-    ImagePatternKindToJSON,
-    ImagePatternKindToJSONTyped,
+    ImagePatternKindFromWire,
+    ImagePatternKindFromWireTyped,
+    ImagePatternKindToWire,
+    ImagePatternKindToWireTyped,
 } from './ImagePatternKind';
 
 /**
@@ -69,21 +69,21 @@ export function instanceOfImagePattern(value: object): value is ImagePattern {
 /**
  * Decodes JSON data into `ImagePattern`.
  */
-export function ImagePatternFromJSON(json: any): ImagePattern {
-    return ImagePatternFromJSONTyped(json, false);
+export function ImagePatternFromWire(json: any): ImagePattern {
+    return ImagePatternFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImagePattern`, optionally ignoring discriminators.
  */
-export function ImagePatternFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImagePattern {
+export function ImagePatternFromWireTyped(json: any, ignoreDiscriminator: boolean): ImagePattern {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': ImageColorFromJSON(json['color']),
-        'kind': ImagePatternKindFromJSON(json['kind']),
+        'color': ImageColorFromWire(json['color']),
+        'kind': ImagePatternKindFromWire(json['kind']),
         'opacity': json['opacity'],
         'size': json['size'],
     };
@@ -92,22 +92,22 @@ export function ImagePatternFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `ImagePattern` as JSON-compatible data.
  */
-export function ImagePatternToJSON(json: any): ImagePattern {
-    return ImagePatternToJSONTyped(json, false);
+export function ImagePatternToWire(json: any): ImagePattern {
+    return ImagePatternToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImagePattern` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImagePatternToJSONTyped(value?: ImagePattern | null, ignoreDiscriminator: boolean = false): any {
+export function ImagePatternToWireTyped(value?: ImagePattern | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': ImageColorToJSON(value['color']),
-        'kind': ImagePatternKindToJSON(value['kind']),
+        'color': ImageColorToWire(value['color']),
+        'kind': ImagePatternKindToWire(value['kind']),
         'opacity': value['opacity'],
         'size': value['size'],
     };

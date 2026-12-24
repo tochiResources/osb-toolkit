@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { AtlasFrame } from '../../image/AtlasFrame';
 import {
-    AtlasFrameFromJSON,
-    AtlasFrameFromJSONTyped,
-    AtlasFrameToJSON,
-    AtlasFrameToJSONTyped,
+    AtlasFrameFromWire,
+    AtlasFrameFromWireTyped,
+    AtlasFrameToWire,
+    AtlasFrameToWireTyped,
 } from '../../image/AtlasFrame';
 
 /**
@@ -55,20 +55,20 @@ export function instanceOfAtlasResult(value: object): value is AtlasResult {
 /**
  * Decodes JSON data into `AtlasResult`.
  */
-export function AtlasResultFromJSON(json: any): AtlasResult {
-    return AtlasResultFromJSONTyped(json, false);
+export function AtlasResultFromWire(json: any): AtlasResult {
+    return AtlasResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AtlasResult`, optionally ignoring discriminators.
  */
-export function AtlasResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): AtlasResult {
+export function AtlasResultFromWireTyped(json: any, ignoreDiscriminator: boolean): AtlasResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'frames': ((json['frames'] as Array<any>).map(AtlasFrameFromJSON)),
+        'frames': ((json['frames'] as Array<any>).map(AtlasFrameFromWire)),
         'height': json['height'],
         'width': json['width'],
     };
@@ -77,21 +77,21 @@ export function AtlasResultFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `AtlasResult` as JSON-compatible data.
  */
-export function AtlasResultToJSON(json: any): AtlasResult {
-    return AtlasResultToJSONTyped(json, false);
+export function AtlasResultToWire(json: any): AtlasResult {
+    return AtlasResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `AtlasResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AtlasResultToJSONTyped(value?: AtlasResult | null, ignoreDiscriminator: boolean = false): any {
+export function AtlasResultToWireTyped(value?: AtlasResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'frames': ((value['frames'] as Array<any>).map(AtlasFrameToJSON)),
+        'frames': ((value['frames'] as Array<any>).map(AtlasFrameToWire)),
         'height': value['height'],
         'width': value['width'],
     };

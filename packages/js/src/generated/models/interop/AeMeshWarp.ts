@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { AeMeshVertex } from './AeMeshVertex';
 import {
-    AeMeshVertexFromJSON,
-    AeMeshVertexFromJSONTyped,
-    AeMeshVertexToJSON,
-    AeMeshVertexToJSONTyped,
+    AeMeshVertexFromWire,
+    AeMeshVertexFromWireTyped,
+    AeMeshVertexToWire,
+    AeMeshVertexToWireTyped,
 } from './AeMeshVertex';
 
 /**
@@ -38,7 +38,7 @@ export interface AeMeshWarp {
     /**
      * The stored tail bytes.
      */
-    tail?: Array<number>;
+    tail?: Uint8Array;
     /**
      * Per-vertex position and four tangents.
      */
@@ -56,14 +56,14 @@ export function instanceOfAeMeshWarp(value: object): value is AeMeshWarp {
 /**
  * Decodes JSON data into `AeMeshWarp`.
  */
-export function AeMeshWarpFromJSON(json: any): AeMeshWarp {
-    return AeMeshWarpFromJSONTyped(json, false);
+export function AeMeshWarpFromWire(json: any): AeMeshWarp {
+    return AeMeshWarpFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeMeshWarp`, optionally ignoring discriminators.
  */
-export function AeMeshWarpFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeMeshWarp {
+export function AeMeshWarpFromWireTyped(json: any, ignoreDiscriminator: boolean): AeMeshWarp {
     if (json == null) {
         return json;
     }
@@ -72,21 +72,21 @@ export function AeMeshWarpFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         'columns': json['columns'] == null ? undefined : json['columns'],
         'rows': json['rows'] == null ? undefined : json['rows'],
         'tail': json['tail'] == null ? undefined : json['tail'],
-        'vertices': json['vertices'] == null ? undefined : ((json['vertices'] as Array<any>).map(AeMeshVertexFromJSON)),
+        'vertices': json['vertices'] == null ? undefined : ((json['vertices'] as Array<any>).map(AeMeshVertexFromWire)),
     };
 }
 
 /**
  * Encodes `AeMeshWarp` as JSON-compatible data.
  */
-export function AeMeshWarpToJSON(json: any): AeMeshWarp {
-    return AeMeshWarpToJSONTyped(json, false);
+export function AeMeshWarpToWire(json: any): AeMeshWarp {
+    return AeMeshWarpToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeMeshWarp` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeMeshWarpToJSONTyped(value?: AeMeshWarp | null, ignoreDiscriminator: boolean = false): any {
+export function AeMeshWarpToWireTyped(value?: AeMeshWarp | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -96,7 +96,7 @@ export function AeMeshWarpToJSONTyped(value?: AeMeshWarp | null, ignoreDiscrimin
         'columns': value['columns'],
         'rows': value['rows'],
         'tail': value['tail'],
-        'vertices': value['vertices'] == null ? undefined : ((value['vertices'] as Array<any>).map(AeMeshVertexToJSON)),
+        'vertices': value['vertices'] == null ? undefined : ((value['vertices'] as Array<any>).map(AeMeshVertexToWire)),
     };
 }
 

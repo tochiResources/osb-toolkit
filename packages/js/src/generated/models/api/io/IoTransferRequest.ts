@@ -43,14 +43,14 @@ export function instanceOfIoTransferRequest(value: object): value is IoTransferR
 /**
  * Decodes JSON data into `IoTransferRequest`.
  */
-export function IoTransferRequestFromJSON(json: any): IoTransferRequest {
-    return IoTransferRequestFromJSONTyped(json, false);
+export function IoTransferRequestFromWire(json: any): IoTransferRequest {
+    return IoTransferRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoTransferRequest`, optionally ignoring discriminators.
  */
-export function IoTransferRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoTransferRequest {
+export function IoTransferRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): IoTransferRequest {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function IoTransferRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `IoTransferRequest` as JSON-compatible data.
  */
-export function IoTransferRequestToJSON(json: any): IoTransferRequest {
-    return IoTransferRequestToJSONTyped(json, false);
+export function IoTransferRequestToWire(json: any): IoTransferRequest {
+    return IoTransferRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoTransferRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoTransferRequestToJSONTyped(value?: IoTransferRequest | null, ignoreDiscriminator: boolean = false): any {
+export function IoTransferRequestToWireTyped(value?: IoTransferRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

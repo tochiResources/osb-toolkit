@@ -61,14 +61,14 @@ export function instanceOfAeMarkerRow(value: object): value is AeMarkerRow {
 /**
  * Decodes JSON data into `AeMarkerRow`.
  */
-export function AeMarkerRowFromJSON(json: any): AeMarkerRow {
-    return AeMarkerRowFromJSONTyped(json, false);
+export function AeMarkerRowFromWire(json: any): AeMarkerRow {
+    return AeMarkerRowFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeMarkerRow`, optionally ignoring discriminators.
  */
-export function AeMarkerRowFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeMarkerRow {
+export function AeMarkerRowFromWireTyped(json: any, ignoreDiscriminator: boolean): AeMarkerRow {
     if (json == null) {
         return json;
     }
@@ -87,14 +87,14 @@ export function AeMarkerRowFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `AeMarkerRow` as JSON-compatible data.
  */
-export function AeMarkerRowToJSON(json: any): AeMarkerRow {
-    return AeMarkerRowToJSONTyped(json, false);
+export function AeMarkerRowToWire(json: any): AeMarkerRow {
+    return AeMarkerRowToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeMarkerRow` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeMarkerRowToJSONTyped(value?: AeMarkerRow | null, ignoreDiscriminator: boolean = false): any {
+export function AeMarkerRowToWireTyped(value?: AeMarkerRow | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

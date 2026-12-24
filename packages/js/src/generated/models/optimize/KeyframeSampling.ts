@@ -15,24 +15,24 @@
 import { mapValues } from '../../runtime';
 import type { EasingBake } from '../easing/EasingBake';
 import {
-    EasingBakeFromJSON,
-    EasingBakeFromJSONTyped,
-    EasingBakeToJSON,
-    EasingBakeToJSONTyped,
+    EasingBakeFromWire,
+    EasingBakeFromWireTyped,
+    EasingBakeToWire,
+    EasingBakeToWireTyped,
 } from '../easing/EasingBake';
 import type { MotionSmoothing } from '../storyboard/MotionSmoothing';
 import {
-    MotionSmoothingFromJSON,
-    MotionSmoothingFromJSONTyped,
-    MotionSmoothingToJSON,
-    MotionSmoothingToJSONTyped,
+    MotionSmoothingFromWire,
+    MotionSmoothingFromWireTyped,
+    MotionSmoothingToWire,
+    MotionSmoothingToWireTyped,
 } from '../storyboard/MotionSmoothing';
 import type { SamplingAlgorithm } from '../storyboard/SamplingAlgorithm';
 import {
-    SamplingAlgorithmFromJSON,
-    SamplingAlgorithmFromJSONTyped,
-    SamplingAlgorithmToJSON,
-    SamplingAlgorithmToJSONTyped,
+    SamplingAlgorithmFromWire,
+    SamplingAlgorithmFromWireTyped,
+    SamplingAlgorithmToWire,
+    SamplingAlgorithmToWireTyped,
 } from '../storyboard/SamplingAlgorithm';
 
 /**
@@ -89,24 +89,24 @@ export function instanceOfKeyframeSampling(value: object): value is KeyframeSamp
 /**
  * Decodes JSON data into `KeyframeSampling`.
  */
-export function KeyframeSamplingFromJSON(json: any): KeyframeSampling {
-    return KeyframeSamplingFromJSONTyped(json, false);
+export function KeyframeSamplingFromWire(json: any): KeyframeSampling {
+    return KeyframeSamplingFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `KeyframeSampling`, optionally ignoring discriminators.
  */
-export function KeyframeSamplingFromJSONTyped(json: any, ignoreDiscriminator: boolean): KeyframeSampling {
+export function KeyframeSamplingFromWireTyped(json: any, ignoreDiscriminator: boolean): KeyframeSampling {
     if (json == null) {
         return json;
     }
     return {
         
-        'algorithm': json['algorithm'] === undefined ? undefined : json['algorithm'] === null ? null : SamplingAlgorithmFromJSON(json['algorithm']),
+        'algorithm': json['algorithm'] === undefined ? undefined : json['algorithm'] === null ? null : SamplingAlgorithmFromWire(json['algorithm']),
         'decimals': json['decimals'] === undefined ? undefined : json['decimals'] === null ? null : json['decimals'],
-        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromJSON(json['easingBake']),
+        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromWire(json['easingBake']),
         'endThreshold': json['endThreshold'] === undefined ? undefined : json['endThreshold'] === null ? null : json['endThreshold'],
-        'smoothing': json['smoothing'] === undefined ? undefined : json['smoothing'] === null ? null : MotionSmoothingFromJSON(json['smoothing']),
+        'smoothing': json['smoothing'] === undefined ? undefined : json['smoothing'] === null ? null : MotionSmoothingFromWire(json['smoothing']),
         'startThreshold': json['startThreshold'] === undefined ? undefined : json['startThreshold'] === null ? null : json['startThreshold'],
         'timeStep': json['timeStep'] === undefined ? undefined : json['timeStep'] === null ? null : json['timeStep'],
         'tolerance': json['tolerance'] === undefined ? undefined : json['tolerance'] === null ? null : json['tolerance'],
@@ -116,25 +116,25 @@ export function KeyframeSamplingFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `KeyframeSampling` as JSON-compatible data.
  */
-export function KeyframeSamplingToJSON(json: any): KeyframeSampling {
-    return KeyframeSamplingToJSONTyped(json, false);
+export function KeyframeSamplingToWire(json: any): KeyframeSampling {
+    return KeyframeSamplingToWireTyped(json, false);
 }
 
 /**
  * Encodes `KeyframeSampling` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function KeyframeSamplingToJSONTyped(value?: KeyframeSampling | null, ignoreDiscriminator: boolean = false): any {
+export function KeyframeSamplingToWireTyped(value?: KeyframeSampling | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'algorithm': SamplingAlgorithmToJSON(value['algorithm']),
+        'algorithm': SamplingAlgorithmToWire(value['algorithm']),
         'decimals': value['decimals'],
-        'easingBake': EasingBakeToJSON(value['easingBake']),
+        'easingBake': EasingBakeToWire(value['easingBake']),
         'endThreshold': value['endThreshold'],
-        'smoothing': MotionSmoothingToJSON(value['smoothing']),
+        'smoothing': MotionSmoothingToWire(value['smoothing']),
         'startThreshold': value['startThreshold'],
         'timeStep': value['timeStep'],
         'tolerance': value['tolerance'],

@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -87,14 +87,14 @@ export function instanceOfCreateWriteOnRequest(value: object): value is CreateWr
 /**
  * Decodes JSON data into `CreateWriteOnRequest`.
  */
-export function CreateWriteOnRequestFromJSON(json: any): CreateWriteOnRequest {
-    return CreateWriteOnRequestFromJSONTyped(json, false);
+export function CreateWriteOnRequestFromWire(json: any): CreateWriteOnRequest {
+    return CreateWriteOnRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateWriteOnRequest`, optionally ignoring discriminators.
  */
-export function CreateWriteOnRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateWriteOnRequest {
+export function CreateWriteOnRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateWriteOnRequest {
     if (json == null) {
         return json;
     }
@@ -102,11 +102,11 @@ export function CreateWriteOnRequestFromJSONTyped(json: any, ignoreDiscriminator
         
         'brushHardness': json['brushHardness'] === undefined ? undefined : json['brushHardness'] === null ? null : json['brushHardness'],
         'brushOpacity': json['brushOpacity'] === undefined ? undefined : json['brushOpacity'] === null ? null : json['brushOpacity'],
-        'brushPosition': json['brushPosition'] === undefined ? undefined : json['brushPosition'] === null ? null : Vector2FromJSON(json['brushPosition']),
+        'brushPosition': json['brushPosition'] === undefined ? undefined : json['brushPosition'] === null ? null : Vector2FromWire(json['brushPosition']),
         'brushSize': json['brushSize'] === undefined ? undefined : json['brushSize'] === null ? null : json['brushSize'],
         'brushSpacing': json['brushSpacing'] === undefined ? undefined : json['brushSpacing'] === null ? null : json['brushSpacing'],
         'brushTimeProperties': json['brushTimeProperties'] === undefined ? undefined : json['brushTimeProperties'] === null ? null : json['brushTimeProperties'],
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
         'paintStyle': json['paintStyle'] === undefined ? undefined : json['paintStyle'] === null ? null : json['paintStyle'],
         'paintTimeProperties': json['paintTimeProperties'] === undefined ? undefined : json['paintTimeProperties'] === null ? null : json['paintTimeProperties'],
         'strokeLength': json['strokeLength'] === undefined ? undefined : json['strokeLength'] === null ? null : json['strokeLength'],
@@ -116,14 +116,14 @@ export function CreateWriteOnRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `CreateWriteOnRequest` as JSON-compatible data.
  */
-export function CreateWriteOnRequestToJSON(json: any): CreateWriteOnRequest {
-    return CreateWriteOnRequestToJSONTyped(json, false);
+export function CreateWriteOnRequestToWire(json: any): CreateWriteOnRequest {
+    return CreateWriteOnRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateWriteOnRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateWriteOnRequestToJSONTyped(value?: CreateWriteOnRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateWriteOnRequestToWireTyped(value?: CreateWriteOnRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -132,11 +132,11 @@ export function CreateWriteOnRequestToJSONTyped(value?: CreateWriteOnRequest | n
         
         'brushHardness': value['brushHardness'],
         'brushOpacity': value['brushOpacity'],
-        'brushPosition': Vector2ToJSON(value['brushPosition']),
+        'brushPosition': Vector2ToWire(value['brushPosition']),
         'brushSize': value['brushSize'],
         'brushSpacing': value['brushSpacing'],
         'brushTimeProperties': value['brushTimeProperties'],
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
         'paintStyle': value['paintStyle'],
         'paintTimeProperties': value['paintTimeProperties'],
         'strokeLength': value['strokeLength'],

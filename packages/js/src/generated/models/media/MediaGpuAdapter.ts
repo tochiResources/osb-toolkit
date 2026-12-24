@@ -58,14 +58,14 @@ export function instanceOfMediaGpuAdapter(value: object): value is MediaGpuAdapt
 /**
  * Decodes JSON data into `MediaGpuAdapter`.
  */
-export function MediaGpuAdapterFromJSON(json: any): MediaGpuAdapter {
-    return MediaGpuAdapterFromJSONTyped(json, false);
+export function MediaGpuAdapterFromWire(json: any): MediaGpuAdapter {
+    return MediaGpuAdapterFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MediaGpuAdapter`, optionally ignoring discriminators.
  */
-export function MediaGpuAdapterFromJSONTyped(json: any, ignoreDiscriminator: boolean): MediaGpuAdapter {
+export function MediaGpuAdapterFromWireTyped(json: any, ignoreDiscriminator: boolean): MediaGpuAdapter {
     if (json == null) {
         return json;
     }
@@ -82,14 +82,14 @@ export function MediaGpuAdapterFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `MediaGpuAdapter` as JSON-compatible data.
  */
-export function MediaGpuAdapterToJSON(json: any): MediaGpuAdapter {
-    return MediaGpuAdapterToJSONTyped(json, false);
+export function MediaGpuAdapterToWire(json: any): MediaGpuAdapter {
+    return MediaGpuAdapterToWireTyped(json, false);
 }
 
 /**
  * Encodes `MediaGpuAdapter` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MediaGpuAdapterToJSONTyped(value?: MediaGpuAdapter | null, ignoreDiscriminator: boolean = false): any {
+export function MediaGpuAdapterToWireTyped(value?: MediaGpuAdapter | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

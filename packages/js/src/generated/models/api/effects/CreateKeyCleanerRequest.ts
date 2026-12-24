@@ -49,14 +49,14 @@ export function instanceOfCreateKeyCleanerRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreateKeyCleanerRequest`.
  */
-export function CreateKeyCleanerRequestFromJSON(json: any): CreateKeyCleanerRequest {
-    return CreateKeyCleanerRequestFromJSONTyped(json, false);
+export function CreateKeyCleanerRequestFromWire(json: any): CreateKeyCleanerRequest {
+    return CreateKeyCleanerRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateKeyCleanerRequest`, optionally ignoring discriminators.
  */
-export function CreateKeyCleanerRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateKeyCleanerRequest {
+export function CreateKeyCleanerRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateKeyCleanerRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function CreateKeyCleanerRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreateKeyCleanerRequest` as JSON-compatible data.
  */
-export function CreateKeyCleanerRequestToJSON(json: any): CreateKeyCleanerRequest {
-    return CreateKeyCleanerRequestToJSONTyped(json, false);
+export function CreateKeyCleanerRequestToWire(json: any): CreateKeyCleanerRequest {
+    return CreateKeyCleanerRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateKeyCleanerRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateKeyCleanerRequestToJSONTyped(value?: CreateKeyCleanerRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateKeyCleanerRequestToWireTyped(value?: CreateKeyCleanerRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

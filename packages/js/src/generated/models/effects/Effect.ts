@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { ActiveSpan } from '../storyboard/ActiveSpan';
 import {
-    ActiveSpanFromJSON,
-    ActiveSpanFromJSONTyped,
-    ActiveSpanToJSON,
-    ActiveSpanToJSONTyped,
+    ActiveSpanFromWire,
+    ActiveSpanFromWireTyped,
+    ActiveSpanToWire,
+    ActiveSpanToWireTyped,
 } from '../storyboard/ActiveSpan';
 
 /**
@@ -74,20 +74,20 @@ export function instanceOfEffect(value: object): value is Effect {
 /**
  * Decodes JSON data into `Effect`.
  */
-export function EffectFromJSON(json: any): Effect {
-    return EffectFromJSONTyped(json, false);
+export function EffectFromWire(json: any): Effect {
+    return EffectFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Effect`, optionally ignoring discriminators.
  */
-export function EffectFromJSONTyped(json: any, ignoreDiscriminator: boolean): Effect {
+export function EffectFromWireTyped(json: any, ignoreDiscriminator: boolean): Effect {
     if (json == null) {
         return json;
     }
     return {
         
-        'activeSpans': json['activeSpans'] == null ? undefined : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromJSON)),
+        'activeSpans': json['activeSpans'] == null ? undefined : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromWire)),
         'category': json['category'] == null ? undefined : json['category'],
         'effectType': json['effectType'] == null ? undefined : json['effectType'],
         'enabled': json['enabled'] == null ? undefined : json['enabled'],
@@ -101,21 +101,21 @@ export function EffectFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ef
 /**
  * Encodes `Effect` as JSON-compatible data.
  */
-export function EffectToJSON(json: any): Effect {
-    return EffectToJSONTyped(json, false);
+export function EffectToWire(json: any): Effect {
+    return EffectToWireTyped(json, false);
 }
 
 /**
  * Encodes `Effect` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EffectToJSONTyped(value?: Effect | null, ignoreDiscriminator: boolean = false): any {
+export function EffectToWireTyped(value?: Effect | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
+        'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToWire)),
         'category': value['category'],
         'effectType': value['effectType'],
         'enabled': value['enabled'],

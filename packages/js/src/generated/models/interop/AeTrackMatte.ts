@@ -57,14 +57,14 @@ export function instanceOfAeTrackMatte(value: object): value is AeTrackMatte {
 /**
  * Decodes JSON data into `AeTrackMatte`.
  */
-export function AeTrackMatteFromJSON(json: any): AeTrackMatte {
-    return AeTrackMatteFromJSONTyped(json, false);
+export function AeTrackMatteFromWire(json: any): AeTrackMatte {
+    return AeTrackMatteFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeTrackMatte`, optionally ignoring discriminators.
  */
-export function AeTrackMatteFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeTrackMatte {
+export function AeTrackMatteFromWireTyped(json: any, ignoreDiscriminator: boolean): AeTrackMatte {
     if (json == null) {
         return json;
     }
@@ -82,14 +82,14 @@ export function AeTrackMatteFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `AeTrackMatte` as JSON-compatible data.
  */
-export function AeTrackMatteToJSON(json: any): AeTrackMatte {
-    return AeTrackMatteToJSONTyped(json, false);
+export function AeTrackMatteToWire(json: any): AeTrackMatte {
+    return AeTrackMatteToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeTrackMatte` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeTrackMatteToJSONTyped(value?: AeTrackMatte | null, ignoreDiscriminator: boolean = false): any {
+export function AeTrackMatteToWireTyped(value?: AeTrackMatte | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

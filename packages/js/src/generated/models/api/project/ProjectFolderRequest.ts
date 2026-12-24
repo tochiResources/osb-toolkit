@@ -42,14 +42,14 @@ export function instanceOfProjectFolderRequest(value: object): value is ProjectF
 /**
  * Decodes JSON data into `ProjectFolderRequest`.
  */
-export function ProjectFolderRequestFromJSON(json: any): ProjectFolderRequest {
-    return ProjectFolderRequestFromJSONTyped(json, false);
+export function ProjectFolderRequestFromWire(json: any): ProjectFolderRequest {
+    return ProjectFolderRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ProjectFolderRequest`, optionally ignoring discriminators.
  */
-export function ProjectFolderRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProjectFolderRequest {
+export function ProjectFolderRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ProjectFolderRequest {
     if (json == null) {
         return json;
     }
@@ -63,14 +63,14 @@ export function ProjectFolderRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `ProjectFolderRequest` as JSON-compatible data.
  */
-export function ProjectFolderRequestToJSON(json: any): ProjectFolderRequest {
-    return ProjectFolderRequestToJSONTyped(json, false);
+export function ProjectFolderRequestToWire(json: any): ProjectFolderRequest {
+    return ProjectFolderRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ProjectFolderRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ProjectFolderRequestToJSONTyped(value?: ProjectFolderRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ProjectFolderRequestToWireTyped(value?: ProjectFolderRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

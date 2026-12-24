@@ -65,14 +65,14 @@ export function instanceOfCreate3DGlassesRequest(value: object): value is Create
 /**
  * Decodes JSON data into `Create3DGlassesRequest`.
  */
-export function Create3DGlassesRequestFromJSON(json: any): Create3DGlassesRequest {
-    return Create3DGlassesRequestFromJSONTyped(json, false);
+export function Create3DGlassesRequestFromWire(json: any): Create3DGlassesRequest {
+    return Create3DGlassesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Create3DGlassesRequest`, optionally ignoring discriminators.
  */
-export function Create3DGlassesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Create3DGlassesRequest {
+export function Create3DGlassesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Create3DGlassesRequest {
     if (json == null) {
         return json;
     }
@@ -92,14 +92,14 @@ export function Create3DGlassesRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `Create3DGlassesRequest` as JSON-compatible data.
  */
-export function Create3DGlassesRequestToJSON(json: any): Create3DGlassesRequest {
-    return Create3DGlassesRequestToJSONTyped(json, false);
+export function Create3DGlassesRequestToWire(json: any): Create3DGlassesRequest {
+    return Create3DGlassesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Create3DGlassesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Create3DGlassesRequestToJSONTyped(value?: Create3DGlassesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Create3DGlassesRequestToWireTyped(value?: Create3DGlassesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

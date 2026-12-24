@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Box2 } from '../../core/Box2';
 import {
-    Box2FromJSON,
-    Box2FromJSONTyped,
-    Box2ToJSON,
-    Box2ToJSONTyped,
+    Box2FromWire,
+    Box2FromWireTyped,
+    Box2ToWire,
+    Box2ToWireTyped,
 } from '../../core/Box2';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfBox2CenterRequest(value: object): value is Box2CenterR
 /**
  * Decodes JSON data into `Box2CenterRequest`.
  */
-export function Box2CenterRequestFromJSON(json: any): Box2CenterRequest {
-    return Box2CenterRequestFromJSONTyped(json, false);
+export function Box2CenterRequestFromWire(json: any): Box2CenterRequest {
+    return Box2CenterRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Box2CenterRequest`, optionally ignoring discriminators.
  */
-export function Box2CenterRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Box2CenterRequest {
+export function Box2CenterRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Box2CenterRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'value': Box2FromJSON(json['value']),
+        'value': Box2FromWire(json['value']),
     };
 }
 
 /**
  * Encodes `Box2CenterRequest` as JSON-compatible data.
  */
-export function Box2CenterRequestToJSON(json: any): Box2CenterRequest {
-    return Box2CenterRequestToJSONTyped(json, false);
+export function Box2CenterRequestToWire(json: any): Box2CenterRequest {
+    return Box2CenterRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Box2CenterRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Box2CenterRequestToJSONTyped(value?: Box2CenterRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Box2CenterRequestToWireTyped(value?: Box2CenterRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'value': Box2ToJSON(value['value']),
+        'value': Box2ToWire(value['value']),
     };
 }
 

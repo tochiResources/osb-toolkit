@@ -49,28 +49,28 @@ export function instanceOfTextJustify(value: any): boolean {
 /**
  * Decodes JSON data into `TextJustify`.
  */
-export function TextJustifyFromJSON(json: any): TextJustify {
-    return TextJustifyFromJSONTyped(json, false);
+export function TextJustifyFromWire(json: any): TextJustify {
+    return TextJustifyFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TextJustify`, optionally ignoring discriminators.
  */
-export function TextJustifyFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextJustify {
+export function TextJustifyFromWireTyped(json: any, ignoreDiscriminator: boolean): TextJustify {
     return json as TextJustify;
 }
 
 /**
  * Encodes `TextJustify` as JSON-compatible data.
  */
-export function TextJustifyToJSON(value?: TextJustify | null): any {
+export function TextJustifyToWire(value?: TextJustify | null): any {
     return value as any;
 }
 
 /**
  * Encodes `TextJustify` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TextJustifyToJSONTyped(value: any, ignoreDiscriminator: boolean): TextJustify {
+export function TextJustifyToWireTyped(value: any, ignoreDiscriminator: boolean): TextJustify {
     return value as TextJustify;
 }
 

@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { AeMaskPathKey } from './AeMaskPathKey';
 import {
-    AeMaskPathKeyFromJSON,
-    AeMaskPathKeyFromJSONTyped,
-    AeMaskPathKeyToJSON,
-    AeMaskPathKeyToJSONTyped,
+    AeMaskPathKeyFromWire,
+    AeMaskPathKeyFromWireTyped,
+    AeMaskPathKeyToWire,
+    AeMaskPathKeyToWireTyped,
 } from './AeMaskPathKey';
 
 /**
@@ -80,14 +80,14 @@ export function instanceOfAeMask(value: object): value is AeMask {
 /**
  * Decodes JSON data into `AeMask`.
  */
-export function AeMaskFromJSON(json: any): AeMask {
-    return AeMaskFromJSONTyped(json, false);
+export function AeMaskFromWire(json: any): AeMask {
+    return AeMaskFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeMask`, optionally ignoring discriminators.
  */
-export function AeMaskFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeMask {
+export function AeMaskFromWireTyped(json: any, ignoreDiscriminator: boolean): AeMask {
     if (json == null) {
         return json;
     }
@@ -102,21 +102,21 @@ export function AeMaskFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ae
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'opacity': json['opacity'] == null ? undefined : json['opacity'],
         'path': json['path'] === undefined ? undefined : json['path'] === null ? null : json['path'],
-        'pathKeys': json['pathKeys'] == null ? undefined : ((json['pathKeys'] as Array<any>).map(AeMaskPathKeyFromJSON)),
+        'pathKeys': json['pathKeys'] == null ? undefined : ((json['pathKeys'] as Array<any>).map(AeMaskPathKeyFromWire)),
     };
 }
 
 /**
  * Encodes `AeMask` as JSON-compatible data.
  */
-export function AeMaskToJSON(json: any): AeMask {
-    return AeMaskToJSONTyped(json, false);
+export function AeMaskToWire(json: any): AeMask {
+    return AeMaskToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeMask` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeMaskToJSONTyped(value?: AeMask | null, ignoreDiscriminator: boolean = false): any {
+export function AeMaskToWireTyped(value?: AeMask | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -132,7 +132,7 @@ export function AeMaskToJSONTyped(value?: AeMask | null, ignoreDiscriminator: bo
         'name': value['name'],
         'opacity': value['opacity'],
         'path': value['path'],
-        'pathKeys': value['pathKeys'] == null ? undefined : ((value['pathKeys'] as Array<any>).map(AeMaskPathKeyToJSON)),
+        'pathKeys': value['pathKeys'] == null ? undefined : ((value['pathKeys'] as Array<any>).map(AeMaskPathKeyToWire)),
     };
 }
 

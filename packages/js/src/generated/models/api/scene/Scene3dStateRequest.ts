@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Scene3d } from '../../scene/Scene3d';
 import {
-    Scene3dFromJSON,
-    Scene3dFromJSONTyped,
-    Scene3dToJSON,
-    Scene3dToJSONTyped,
+    Scene3dFromWire,
+    Scene3dFromWireTyped,
+    Scene3dToWire,
+    Scene3dToWireTyped,
 } from '../../scene/Scene3d';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfScene3dStateRequest(value: object): value is Scene3dSt
 /**
  * Decodes JSON data into `Scene3dStateRequest`.
  */
-export function Scene3dStateRequestFromJSON(json: any): Scene3dStateRequest {
-    return Scene3dStateRequestFromJSONTyped(json, false);
+export function Scene3dStateRequestFromWire(json: any): Scene3dStateRequest {
+    return Scene3dStateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Scene3dStateRequest`, optionally ignoring discriminators.
  */
-export function Scene3dStateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene3dStateRequest {
+export function Scene3dStateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Scene3dStateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'scene': Scene3dFromJSON(json['scene']),
+        'scene': Scene3dFromWire(json['scene']),
         'time': json['time'],
     };
 }
@@ -71,21 +71,21 @@ export function Scene3dStateRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `Scene3dStateRequest` as JSON-compatible data.
  */
-export function Scene3dStateRequestToJSON(json: any): Scene3dStateRequest {
-    return Scene3dStateRequestToJSONTyped(json, false);
+export function Scene3dStateRequestToWire(json: any): Scene3dStateRequest {
+    return Scene3dStateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Scene3dStateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Scene3dStateRequestToJSONTyped(value?: Scene3dStateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Scene3dStateRequestToWireTyped(value?: Scene3dStateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'scene': Scene3dToJSON(value['scene']),
+        'scene': Scene3dToWire(value['scene']),
         'time': value['time'],
     };
 }

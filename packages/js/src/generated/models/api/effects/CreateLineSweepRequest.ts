@@ -53,14 +53,14 @@ export function instanceOfCreateLineSweepRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateLineSweepRequest`.
  */
-export function CreateLineSweepRequestFromJSON(json: any): CreateLineSweepRequest {
-    return CreateLineSweepRequestFromJSONTyped(json, false);
+export function CreateLineSweepRequestFromWire(json: any): CreateLineSweepRequest {
+    return CreateLineSweepRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateLineSweepRequest`, optionally ignoring discriminators.
  */
-export function CreateLineSweepRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateLineSweepRequest {
+export function CreateLineSweepRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateLineSweepRequest {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function CreateLineSweepRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateLineSweepRequest` as JSON-compatible data.
  */
-export function CreateLineSweepRequestToJSON(json: any): CreateLineSweepRequest {
-    return CreateLineSweepRequestToJSONTyped(json, false);
+export function CreateLineSweepRequestToWire(json: any): CreateLineSweepRequest {
+    return CreateLineSweepRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateLineSweepRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateLineSweepRequestToJSONTyped(value?: CreateLineSweepRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateLineSweepRequestToWireTyped(value?: CreateLineSweepRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

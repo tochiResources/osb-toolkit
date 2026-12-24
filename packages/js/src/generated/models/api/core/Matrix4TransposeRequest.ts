@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Matrix4 } from '../../core/Matrix4';
 import {
-    Matrix4FromJSON,
-    Matrix4FromJSONTyped,
-    Matrix4ToJSON,
-    Matrix4ToJSONTyped,
+    Matrix4FromWire,
+    Matrix4FromWireTyped,
+    Matrix4ToWire,
+    Matrix4ToWireTyped,
 } from '../../core/Matrix4';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfMatrix4TransposeRequest(value: object): value is Matri
 /**
  * Decodes JSON data into `Matrix4TransposeRequest`.
  */
-export function Matrix4TransposeRequestFromJSON(json: any): Matrix4TransposeRequest {
-    return Matrix4TransposeRequestFromJSONTyped(json, false);
+export function Matrix4TransposeRequestFromWire(json: any): Matrix4TransposeRequest {
+    return Matrix4TransposeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Matrix4TransposeRequest`, optionally ignoring discriminators.
  */
-export function Matrix4TransposeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Matrix4TransposeRequest {
+export function Matrix4TransposeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Matrix4TransposeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'value': Matrix4FromJSON(json['value']),
+        'value': Matrix4FromWire(json['value']),
     };
 }
 
 /**
  * Encodes `Matrix4TransposeRequest` as JSON-compatible data.
  */
-export function Matrix4TransposeRequestToJSON(json: any): Matrix4TransposeRequest {
-    return Matrix4TransposeRequestToJSONTyped(json, false);
+export function Matrix4TransposeRequestToWire(json: any): Matrix4TransposeRequest {
+    return Matrix4TransposeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Matrix4TransposeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Matrix4TransposeRequestToJSONTyped(value?: Matrix4TransposeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Matrix4TransposeRequestToWireTyped(value?: Matrix4TransposeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'value': Matrix4ToJSON(value['value']),
+        'value': Matrix4ToWire(value['value']),
     };
 }
 

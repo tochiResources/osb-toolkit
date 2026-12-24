@@ -43,14 +43,14 @@ export function instanceOfGroupTimeRequest(value: object): value is GroupTimeReq
 /**
  * Decodes JSON data into `GroupTimeRequest`.
  */
-export function GroupTimeRequestFromJSON(json: any): GroupTimeRequest {
-    return GroupTimeRequestFromJSONTyped(json, false);
+export function GroupTimeRequestFromWire(json: any): GroupTimeRequest {
+    return GroupTimeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GroupTimeRequest`, optionally ignoring discriminators.
  */
-export function GroupTimeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GroupTimeRequest {
+export function GroupTimeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): GroupTimeRequest {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function GroupTimeRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `GroupTimeRequest` as JSON-compatible data.
  */
-export function GroupTimeRequestToJSON(json: any): GroupTimeRequest {
-    return GroupTimeRequestToJSONTyped(json, false);
+export function GroupTimeRequestToWire(json: any): GroupTimeRequest {
+    return GroupTimeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `GroupTimeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GroupTimeRequestToJSONTyped(value?: GroupTimeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function GroupTimeRequestToWireTyped(value?: GroupTimeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

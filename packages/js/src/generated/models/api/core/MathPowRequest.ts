@@ -43,14 +43,14 @@ export function instanceOfMathPowRequest(value: object): value is MathPowRequest
 /**
  * Decodes JSON data into `MathPowRequest`.
  */
-export function MathPowRequestFromJSON(json: any): MathPowRequest {
-    return MathPowRequestFromJSONTyped(json, false);
+export function MathPowRequestFromWire(json: any): MathPowRequest {
+    return MathPowRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathPowRequest`, optionally ignoring discriminators.
  */
-export function MathPowRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathPowRequest {
+export function MathPowRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathPowRequest {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function MathPowRequestFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `MathPowRequest` as JSON-compatible data.
  */
-export function MathPowRequestToJSON(json: any): MathPowRequest {
-    return MathPowRequestToJSONTyped(json, false);
+export function MathPowRequestToWire(json: any): MathPowRequest {
+    return MathPowRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathPowRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathPowRequestToJSONTyped(value?: MathPowRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MathPowRequestToWireTyped(value?: MathPowRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

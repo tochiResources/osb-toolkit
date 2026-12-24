@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Scene } from '../../scene/Scene';
 import {
-    SceneFromJSON,
-    SceneFromJSONTyped,
-    SceneToJSON,
-    SceneToJSONTyped,
+    SceneFromWire,
+    SceneFromWireTyped,
+    SceneToWire,
+    SceneToWireTyped,
 } from '../../scene/Scene';
 
 /**
@@ -50,35 +50,35 @@ export function instanceOfSceneListResult(value: object): value is SceneListResu
 /**
  * Decodes JSON data into `SceneListResult`.
  */
-export function SceneListResultFromJSON(json: any): SceneListResult {
-    return SceneListResultFromJSONTyped(json, false);
+export function SceneListResultFromWire(json: any): SceneListResult {
+    return SceneListResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SceneListResult`, optionally ignoring discriminators.
  */
-export function SceneListResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): SceneListResult {
+export function SceneListResultFromWireTyped(json: any, ignoreDiscriminator: boolean): SceneListResult {
     if (json == null) {
         return json;
     }
     return {
         
         'count': json['count'],
-        'scenes': ((json['scenes'] as Array<any>).map(SceneFromJSON)),
+        'scenes': ((json['scenes'] as Array<any>).map(SceneFromWire)),
     };
 }
 
 /**
  * Encodes `SceneListResult` as JSON-compatible data.
  */
-export function SceneListResultToJSON(json: any): SceneListResult {
-    return SceneListResultToJSONTyped(json, false);
+export function SceneListResultToWire(json: any): SceneListResult {
+    return SceneListResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `SceneListResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SceneListResultToJSONTyped(value?: SceneListResult | null, ignoreDiscriminator: boolean = false): any {
+export function SceneListResultToWireTyped(value?: SceneListResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -86,7 +86,7 @@ export function SceneListResultToJSONTyped(value?: SceneListResult | null, ignor
     return {
         
         'count': value['count'],
-        'scenes': ((value['scenes'] as Array<any>).map(SceneToJSON)),
+        'scenes': ((value['scenes'] as Array<any>).map(SceneToWire)),
     };
 }
 

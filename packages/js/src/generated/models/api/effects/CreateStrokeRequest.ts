@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -84,14 +84,14 @@ export function instanceOfCreateStrokeRequest(value: object): value is CreateStr
 /**
  * Decodes JSON data into `CreateStrokeRequest`.
  */
-export function CreateStrokeRequestFromJSON(json: any): CreateStrokeRequest {
-    return CreateStrokeRequestFromJSONTyped(json, false);
+export function CreateStrokeRequestFromWire(json: any): CreateStrokeRequest {
+    return CreateStrokeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateStrokeRequest`, optionally ignoring discriminators.
  */
-export function CreateStrokeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateStrokeRequest {
+export function CreateStrokeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateStrokeRequest {
     if (json == null) {
         return json;
     }
@@ -100,7 +100,7 @@ export function CreateStrokeRequestFromJSONTyped(json: any, ignoreDiscriminator:
         'allMasks': json['allMasks'] === undefined ? undefined : json['allMasks'] === null ? null : json['allMasks'],
         'brushHardness': json['brushHardness'] === undefined ? undefined : json['brushHardness'] === null ? null : json['brushHardness'],
         'brushSize': json['brushSize'] === undefined ? undefined : json['brushSize'] === null ? null : json['brushSize'],
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
         'end': json['end'] === undefined ? undefined : json['end'] === null ? null : json['end'],
         'opacity': json['opacity'] === undefined ? undefined : json['opacity'] === null ? null : json['opacity'],
         'paintStyle': json['paintStyle'] === undefined ? undefined : json['paintStyle'] === null ? null : json['paintStyle'],
@@ -114,14 +114,14 @@ export function CreateStrokeRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `CreateStrokeRequest` as JSON-compatible data.
  */
-export function CreateStrokeRequestToJSON(json: any): CreateStrokeRequest {
-    return CreateStrokeRequestToJSONTyped(json, false);
+export function CreateStrokeRequestToWire(json: any): CreateStrokeRequest {
+    return CreateStrokeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateStrokeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateStrokeRequestToJSONTyped(value?: CreateStrokeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateStrokeRequestToWireTyped(value?: CreateStrokeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -131,7 +131,7 @@ export function CreateStrokeRequestToJSONTyped(value?: CreateStrokeRequest | nul
         'allMasks': value['allMasks'],
         'brushHardness': value['brushHardness'],
         'brushSize': value['brushSize'],
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
         'end': value['end'],
         'opacity': value['opacity'],
         'paintStyle': value['paintStyle'],

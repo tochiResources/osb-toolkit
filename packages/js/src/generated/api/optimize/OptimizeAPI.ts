@@ -15,53 +15,53 @@
 import * as runtime from '../../runtime';
 import {
     type KeyframesResult,
-    KeyframesResultFromJSON,
-    KeyframesResultToJSON,
+    KeyframesResultFromWire,
+    KeyframesResultToWire,
 } from '../../models/index';
 import {
     type OptimizeOsuRequest,
-    OptimizeOsuRequestFromJSON,
-    OptimizeOsuRequestToJSON,
+    OptimizeOsuRequestFromWire,
+    OptimizeOsuRequestToWire,
 } from '../../models/index';
 import {
     type OptimizeOsuResult,
-    OptimizeOsuResultFromJSON,
-    OptimizeOsuResultToJSON,
+    OptimizeOsuResultFromWire,
+    OptimizeOsuResultToWire,
 } from '../../models/index';
 import {
     type OptimizeReduceCommandsRequest,
-    OptimizeReduceCommandsRequestFromJSON,
-    OptimizeReduceCommandsRequestToJSON,
+    OptimizeReduceCommandsRequestFromWire,
+    OptimizeReduceCommandsRequestToWire,
 } from '../../models/index';
 import {
     type OptimizeReduceCommandsResult,
-    OptimizeReduceCommandsResultFromJSON,
-    OptimizeReduceCommandsResultToJSON,
+    OptimizeReduceCommandsResultFromWire,
+    OptimizeReduceCommandsResultToWire,
 } from '../../models/index';
 import {
     type OptimizeReduceKeyframesRequest,
-    OptimizeReduceKeyframesRequestFromJSON,
-    OptimizeReduceKeyframesRequestToJSON,
+    OptimizeReduceKeyframesRequestFromWire,
+    OptimizeReduceKeyframesRequestToWire,
 } from '../../models/index';
 import {
     type OptimizeRequest,
-    OptimizeRequestFromJSON,
-    OptimizeRequestToJSON,
+    OptimizeRequestFromWire,
+    OptimizeRequestToWire,
 } from '../../models/index';
 import {
     type OptimizeResult,
-    OptimizeResultFromJSON,
-    OptimizeResultToJSON,
+    OptimizeResultFromWire,
+    OptimizeResultToWire,
 } from '../../models/index';
 import {
     type OptimizeSmoothKeyframesRequest,
-    OptimizeSmoothKeyframesRequestFromJSON,
-    OptimizeSmoothKeyframesRequestToJSON,
+    OptimizeSmoothKeyframesRequestFromWire,
+    OptimizeSmoothKeyframesRequestToWire,
 } from '../../models/index';
 import {
     type OptimizeStoryboardRequest,
-    OptimizeStoryboardRequestFromJSON,
-    OptimizeStoryboardRequestToJSON,
+    OptimizeStoryboardRequestFromWire,
+    OptimizeStoryboardRequestToWire,
 } from '../../models/index';
 
 /**
@@ -92,9 +92,10 @@ export class OptimizeAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: OptimizeRequestToJSON(requestParameters['optimizeRequest']),
+            body: OptimizeRequestToWire(optimizeRequest),
+            onProgress: (optimizeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OptimizeResultFromJSON(response.json());
+        return OptimizeResultFromWire(response.json());
     }
 
     /**
@@ -119,9 +120,10 @@ export class OptimizeAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: OptimizeOsuRequestToJSON(requestParameters['optimizeOsuRequest']),
+            body: OptimizeOsuRequestToWire(optimizeOsuRequest),
+            onProgress: (optimizeOsuRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OptimizeOsuResultFromJSON(response.json());
+        return OptimizeOsuResultFromWire(response.json());
     }
 
     /**
@@ -146,9 +148,10 @@ export class OptimizeAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: OptimizeStoryboardRequestToJSON(requestParameters['optimizeStoryboardRequest']),
+            body: OptimizeStoryboardRequestToWire(optimizeStoryboardRequest),
+            onProgress: (optimizeStoryboardRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OptimizeResultFromJSON(response.json());
+        return OptimizeResultFromWire(response.json());
     }
 
     /**
@@ -173,9 +176,10 @@ export class OptimizeAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: OptimizeReduceCommandsRequestToJSON(requestParameters['optimizeReduceCommandsRequest']),
+            body: OptimizeReduceCommandsRequestToWire(optimizeReduceCommandsRequest),
+            onProgress: (optimizeReduceCommandsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OptimizeReduceCommandsResultFromJSON(response.json());
+        return OptimizeReduceCommandsResultFromWire(response.json());
     }
 
     /**
@@ -200,9 +204,10 @@ export class OptimizeAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: OptimizeReduceKeyframesRequestToJSON(requestParameters['optimizeReduceKeyframesRequest']),
+            body: OptimizeReduceKeyframesRequestToWire(optimizeReduceKeyframesRequest),
+            onProgress: (optimizeReduceKeyframesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return KeyframesResultFromJSON(response.json());
+        return KeyframesResultFromWire(response.json());
     }
 
     /**
@@ -227,9 +232,10 @@ export class OptimizeAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: OptimizeSmoothKeyframesRequestToJSON(requestParameters['optimizeSmoothKeyframesRequest']),
+            body: OptimizeSmoothKeyframesRequestToWire(optimizeSmoothKeyframesRequest),
+            onProgress: (optimizeSmoothKeyframesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return KeyframesResultFromJSON(response.json());
+        return KeyframesResultFromWire(response.json());
     }
 
 }

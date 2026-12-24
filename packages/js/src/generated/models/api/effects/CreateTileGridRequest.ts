@@ -53,14 +53,14 @@ export function instanceOfCreateTileGridRequest(value: object): value is CreateT
 /**
  * Decodes JSON data into `CreateTileGridRequest`.
  */
-export function CreateTileGridRequestFromJSON(json: any): CreateTileGridRequest {
-    return CreateTileGridRequestFromJSONTyped(json, false);
+export function CreateTileGridRequestFromWire(json: any): CreateTileGridRequest {
+    return CreateTileGridRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateTileGridRequest`, optionally ignoring discriminators.
  */
-export function CreateTileGridRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateTileGridRequest {
+export function CreateTileGridRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateTileGridRequest {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function CreateTileGridRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `CreateTileGridRequest` as JSON-compatible data.
  */
-export function CreateTileGridRequestToJSON(json: any): CreateTileGridRequest {
-    return CreateTileGridRequestToJSONTyped(json, false);
+export function CreateTileGridRequestToWire(json: any): CreateTileGridRequest {
+    return CreateTileGridRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateTileGridRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateTileGridRequestToJSONTyped(value?: CreateTileGridRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateTileGridRequestToWireTyped(value?: CreateTileGridRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -38,14 +38,14 @@ export function instanceOfMathExpRequest(value: object): value is MathExpRequest
 /**
  * Decodes JSON data into `MathExpRequest`.
  */
-export function MathExpRequestFromJSON(json: any): MathExpRequest {
-    return MathExpRequestFromJSONTyped(json, false);
+export function MathExpRequestFromWire(json: any): MathExpRequest {
+    return MathExpRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathExpRequest`, optionally ignoring discriminators.
  */
-export function MathExpRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathExpRequest {
+export function MathExpRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathExpRequest {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function MathExpRequestFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `MathExpRequest` as JSON-compatible data.
  */
-export function MathExpRequestToJSON(json: any): MathExpRequest {
-    return MathExpRequestToJSONTyped(json, false);
+export function MathExpRequestToWire(json: any): MathExpRequest {
+    return MathExpRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathExpRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathExpRequestToJSONTyped(value?: MathExpRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MathExpRequestToWireTyped(value?: MathExpRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

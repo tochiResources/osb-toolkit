@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { AssetManifestEntry } from './AssetManifestEntry';
 import {
-    AssetManifestEntryFromJSON,
-    AssetManifestEntryFromJSONTyped,
-    AssetManifestEntryToJSON,
-    AssetManifestEntryToJSONTyped,
+    AssetManifestEntryFromWire,
+    AssetManifestEntryFromWireTyped,
+    AssetManifestEntryToWire,
+    AssetManifestEntryToWireTyped,
 } from './AssetManifestEntry';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfAssetManifest(value: object): value is AssetManifest {
 /**
  * Decodes JSON data into `AssetManifest`.
  */
-export function AssetManifestFromJSON(json: any): AssetManifest {
-    return AssetManifestFromJSONTyped(json, false);
+export function AssetManifestFromWire(json: any): AssetManifest {
+    return AssetManifestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AssetManifest`, optionally ignoring discriminators.
  */
-export function AssetManifestFromJSONTyped(json: any, ignoreDiscriminator: boolean): AssetManifest {
+export function AssetManifestFromWireTyped(json: any, ignoreDiscriminator: boolean): AssetManifest {
     if (json == null) {
         return json;
     }
     return {
         
-        'entries': ((json['entries'] as Array<any>).map(AssetManifestEntryFromJSON)),
+        'entries': ((json['entries'] as Array<any>).map(AssetManifestEntryFromWire)),
     };
 }
 
 /**
  * Encodes `AssetManifest` as JSON-compatible data.
  */
-export function AssetManifestToJSON(json: any): AssetManifest {
-    return AssetManifestToJSONTyped(json, false);
+export function AssetManifestToWire(json: any): AssetManifest {
+    return AssetManifestToWireTyped(json, false);
 }
 
 /**
  * Encodes `AssetManifest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AssetManifestToJSONTyped(value?: AssetManifest | null, ignoreDiscriminator: boolean = false): any {
+export function AssetManifestToWireTyped(value?: AssetManifest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'entries': ((value['entries'] as Array<any>).map(AssetManifestEntryToJSON)),
+        'entries': ((value['entries'] as Array<any>).map(AssetManifestEntryToWire)),
     };
 }
 

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { HitObject } from '../../beatmap/HitObject';
 import {
-    HitObjectFromJSON,
-    HitObjectFromJSONTyped,
-    HitObjectToJSON,
-    HitObjectToJSONTyped,
+    HitObjectFromWire,
+    HitObjectFromWireTyped,
+    HitObjectToWire,
+    HitObjectToWireTyped,
 } from '../../beatmap/HitObject';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfHitObjectsResult(value: object): value is HitObjectsRe
 /**
  * Decodes JSON data into `HitObjectsResult`.
  */
-export function HitObjectsResultFromJSON(json: any): HitObjectsResult {
-    return HitObjectsResultFromJSONTyped(json, false);
+export function HitObjectsResultFromWire(json: any): HitObjectsResult {
+    return HitObjectsResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `HitObjectsResult`, optionally ignoring discriminators.
  */
-export function HitObjectsResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): HitObjectsResult {
+export function HitObjectsResultFromWireTyped(json: any, ignoreDiscriminator: boolean): HitObjectsResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'hitObjects': ((json['hitObjects'] as Array<any>).map(HitObjectFromJSON)),
+        'hitObjects': ((json['hitObjects'] as Array<any>).map(HitObjectFromWire)),
     };
 }
 
 /**
  * Encodes `HitObjectsResult` as JSON-compatible data.
  */
-export function HitObjectsResultToJSON(json: any): HitObjectsResult {
-    return HitObjectsResultToJSONTyped(json, false);
+export function HitObjectsResultToWire(json: any): HitObjectsResult {
+    return HitObjectsResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `HitObjectsResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function HitObjectsResultToJSONTyped(value?: HitObjectsResult | null, ignoreDiscriminator: boolean = false): any {
+export function HitObjectsResultToWireTyped(value?: HitObjectsResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'hitObjects': ((value['hitObjects'] as Array<any>).map(HitObjectToJSON)),
+        'hitObjects': ((value['hitObjects'] as Array<any>).map(HitObjectToWire)),
     };
 }
 

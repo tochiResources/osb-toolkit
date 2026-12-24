@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -304,14 +304,14 @@ export function instanceOfCreateColorGradingRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateColorGradingRequest`.
  */
-export function CreateColorGradingRequestFromJSON(json: any): CreateColorGradingRequest {
-    return CreateColorGradingRequestFromJSONTyped(json, false);
+export function CreateColorGradingRequestFromWire(json: any): CreateColorGradingRequest {
+    return CreateColorGradingRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateColorGradingRequest`, optionally ignoring discriminators.
  */
-export function CreateColorGradingRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateColorGradingRequest {
+export function CreateColorGradingRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateColorGradingRequest {
     if (json == null) {
         return json;
     }
@@ -330,13 +330,13 @@ export function CreateColorGradingRequestFromJSONTyped(json: any, ignoreDiscrimi
         'basicCorrectionToneWhites': json['basicCorrectionToneWhites'] === undefined ? undefined : json['basicCorrectionToneWhites'] === null ? null : json['basicCorrectionToneWhites'],
         'basicCorrectionWhiteBalanceTemperature': json['basicCorrectionWhiteBalanceTemperature'] === undefined ? undefined : json['basicCorrectionWhiteBalanceTemperature'] === null ? null : json['basicCorrectionWhiteBalanceTemperature'],
         'basicCorrectionWhiteBalanceTint': json['basicCorrectionWhiteBalanceTint'] === undefined ? undefined : json['basicCorrectionWhiteBalanceTint'] === null ? null : json['basicCorrectionWhiteBalanceTint'],
-        'colorWheelsHighlightsWheel': json['colorWheelsHighlightsWheel'] === undefined ? undefined : json['colorWheelsHighlightsWheel'] === null ? null : Color4FromJSON(json['colorWheelsHighlightsWheel']),
-        'colorWheelsMidtonesWheel': json['colorWheelsMidtonesWheel'] === undefined ? undefined : json['colorWheelsMidtonesWheel'] === null ? null : Color4FromJSON(json['colorWheelsMidtonesWheel']),
-        'colorWheelsShadowsWheel': json['colorWheelsShadowsWheel'] === undefined ? undefined : json['colorWheelsShadowsWheel'] === null ? null : Color4FromJSON(json['colorWheelsShadowsWheel']),
+        'colorWheelsHighlightsWheel': json['colorWheelsHighlightsWheel'] === undefined ? undefined : json['colorWheelsHighlightsWheel'] === null ? null : Color4FromWire(json['colorWheelsHighlightsWheel']),
+        'colorWheelsMidtonesWheel': json['colorWheelsMidtonesWheel'] === undefined ? undefined : json['colorWheelsMidtonesWheel'] === null ? null : Color4FromWire(json['colorWheelsMidtonesWheel']),
+        'colorWheelsShadowsWheel': json['colorWheelsShadowsWheel'] === undefined ? undefined : json['colorWheelsShadowsWheel'] === null ? null : Color4FromWire(json['colorWheelsShadowsWheel']),
         'creativeAdjustmentsCreativeSaturation': json['creativeAdjustmentsCreativeSaturation'] === undefined ? undefined : json['creativeAdjustmentsCreativeSaturation'] === null ? null : json['creativeAdjustmentsCreativeSaturation'],
         'creativeAdjustmentsFadedFilm': json['creativeAdjustmentsFadedFilm'] === undefined ? undefined : json['creativeAdjustmentsFadedFilm'] === null ? null : json['creativeAdjustmentsFadedFilm'],
-        'creativeAdjustmentsHighlightTint': json['creativeAdjustmentsHighlightTint'] === undefined ? undefined : json['creativeAdjustmentsHighlightTint'] === null ? null : Color4FromJSON(json['creativeAdjustmentsHighlightTint']),
-        'creativeAdjustmentsShadowTint': json['creativeAdjustmentsShadowTint'] === undefined ? undefined : json['creativeAdjustmentsShadowTint'] === null ? null : Color4FromJSON(json['creativeAdjustmentsShadowTint']),
+        'creativeAdjustmentsHighlightTint': json['creativeAdjustmentsHighlightTint'] === undefined ? undefined : json['creativeAdjustmentsHighlightTint'] === null ? null : Color4FromWire(json['creativeAdjustmentsHighlightTint']),
+        'creativeAdjustmentsShadowTint': json['creativeAdjustmentsShadowTint'] === undefined ? undefined : json['creativeAdjustmentsShadowTint'] === null ? null : Color4FromWire(json['creativeAdjustmentsShadowTint']),
         'creativeAdjustmentsSharpen': json['creativeAdjustmentsSharpen'] === undefined ? undefined : json['creativeAdjustmentsSharpen'] === null ? null : json['creativeAdjustmentsSharpen'],
         'creativeAdjustmentsTintBalance': json['creativeAdjustmentsTintBalance'] === undefined ? undefined : json['creativeAdjustmentsTintBalance'] === null ? null : json['creativeAdjustmentsTintBalance'],
         'creativeAdjustmentsVibrance': json['creativeAdjustmentsVibrance'] === undefined ? undefined : json['creativeAdjustmentsVibrance'] === null ? null : json['creativeAdjustmentsVibrance'],
@@ -357,7 +357,7 @@ export function CreateColorGradingRequestFromJSONTyped(json: any, ignoreDiscrimi
         'curvesCurveRedShadows': json['curvesCurveRedShadows'] === undefined ? undefined : json['curvesCurveRedShadows'] === null ? null : json['curvesCurveRedShadows'],
         'highDynamicRange': json['highDynamicRange'] === undefined ? undefined : json['highDynamicRange'] === null ? null : json['highDynamicRange'],
         'hslSecondaryCorrectionContrast': json['hslSecondaryCorrectionContrast'] === undefined ? undefined : json['hslSecondaryCorrectionContrast'] === null ? null : json['hslSecondaryCorrectionContrast'],
-        'hslSecondaryCorrectionCorrectionWheel': json['hslSecondaryCorrectionCorrectionWheel'] === undefined ? undefined : json['hslSecondaryCorrectionCorrectionWheel'] === null ? null : Color4FromJSON(json['hslSecondaryCorrectionCorrectionWheel']),
+        'hslSecondaryCorrectionCorrectionWheel': json['hslSecondaryCorrectionCorrectionWheel'] === undefined ? undefined : json['hslSecondaryCorrectionCorrectionWheel'] === null ? null : Color4FromWire(json['hslSecondaryCorrectionCorrectionWheel']),
         'hslSecondaryCorrectionSaturation': json['hslSecondaryCorrectionSaturation'] === undefined ? undefined : json['hslSecondaryCorrectionSaturation'] === null ? null : json['hslSecondaryCorrectionSaturation'],
         'hslSecondaryCorrectionSharpen': json['hslSecondaryCorrectionSharpen'] === undefined ? undefined : json['hslSecondaryCorrectionSharpen'] === null ? null : json['hslSecondaryCorrectionSharpen'],
         'hslSecondaryCorrectionTemperature': json['hslSecondaryCorrectionTemperature'] === undefined ? undefined : json['hslSecondaryCorrectionTemperature'] === null ? null : json['hslSecondaryCorrectionTemperature'],
@@ -389,14 +389,14 @@ export function CreateColorGradingRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateColorGradingRequest` as JSON-compatible data.
  */
-export function CreateColorGradingRequestToJSON(json: any): CreateColorGradingRequest {
-    return CreateColorGradingRequestToJSONTyped(json, false);
+export function CreateColorGradingRequestToWire(json: any): CreateColorGradingRequest {
+    return CreateColorGradingRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateColorGradingRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateColorGradingRequestToJSONTyped(value?: CreateColorGradingRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateColorGradingRequestToWireTyped(value?: CreateColorGradingRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -416,13 +416,13 @@ export function CreateColorGradingRequestToJSONTyped(value?: CreateColorGradingR
         'basicCorrectionToneWhites': value['basicCorrectionToneWhites'],
         'basicCorrectionWhiteBalanceTemperature': value['basicCorrectionWhiteBalanceTemperature'],
         'basicCorrectionWhiteBalanceTint': value['basicCorrectionWhiteBalanceTint'],
-        'colorWheelsHighlightsWheel': Color4ToJSON(value['colorWheelsHighlightsWheel']),
-        'colorWheelsMidtonesWheel': Color4ToJSON(value['colorWheelsMidtonesWheel']),
-        'colorWheelsShadowsWheel': Color4ToJSON(value['colorWheelsShadowsWheel']),
+        'colorWheelsHighlightsWheel': Color4ToWire(value['colorWheelsHighlightsWheel']),
+        'colorWheelsMidtonesWheel': Color4ToWire(value['colorWheelsMidtonesWheel']),
+        'colorWheelsShadowsWheel': Color4ToWire(value['colorWheelsShadowsWheel']),
         'creativeAdjustmentsCreativeSaturation': value['creativeAdjustmentsCreativeSaturation'],
         'creativeAdjustmentsFadedFilm': value['creativeAdjustmentsFadedFilm'],
-        'creativeAdjustmentsHighlightTint': Color4ToJSON(value['creativeAdjustmentsHighlightTint']),
-        'creativeAdjustmentsShadowTint': Color4ToJSON(value['creativeAdjustmentsShadowTint']),
+        'creativeAdjustmentsHighlightTint': Color4ToWire(value['creativeAdjustmentsHighlightTint']),
+        'creativeAdjustmentsShadowTint': Color4ToWire(value['creativeAdjustmentsShadowTint']),
         'creativeAdjustmentsSharpen': value['creativeAdjustmentsSharpen'],
         'creativeAdjustmentsTintBalance': value['creativeAdjustmentsTintBalance'],
         'creativeAdjustmentsVibrance': value['creativeAdjustmentsVibrance'],
@@ -443,7 +443,7 @@ export function CreateColorGradingRequestToJSONTyped(value?: CreateColorGradingR
         'curvesCurveRedShadows': value['curvesCurveRedShadows'],
         'highDynamicRange': value['highDynamicRange'],
         'hslSecondaryCorrectionContrast': value['hslSecondaryCorrectionContrast'],
-        'hslSecondaryCorrectionCorrectionWheel': Color4ToJSON(value['hslSecondaryCorrectionCorrectionWheel']),
+        'hslSecondaryCorrectionCorrectionWheel': Color4ToWire(value['hslSecondaryCorrectionCorrectionWheel']),
         'hslSecondaryCorrectionSaturation': value['hslSecondaryCorrectionSaturation'],
         'hslSecondaryCorrectionSharpen': value['hslSecondaryCorrectionSharpen'],
         'hslSecondaryCorrectionTemperature': value['hslSecondaryCorrectionTemperature'],

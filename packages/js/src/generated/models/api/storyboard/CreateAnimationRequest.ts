@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { OsbLoopType } from '../../core/OsbLoopType';
 import {
-    OsbLoopTypeFromJSON,
-    OsbLoopTypeFromJSONTyped,
-    OsbLoopTypeToJSON,
-    OsbLoopTypeToJSONTyped,
+    OsbLoopTypeFromWire,
+    OsbLoopTypeFromWireTyped,
+    OsbLoopTypeToWire,
+    OsbLoopTypeToWireTyped,
 } from '../../core/OsbLoopType';
 import type { OsbOrigin } from '../../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../../core/OsbOrigin';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -94,14 +94,14 @@ export function instanceOfCreateAnimationRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateAnimationRequest`.
  */
-export function CreateAnimationRequestFromJSON(json: any): CreateAnimationRequest {
-    return CreateAnimationRequestFromJSONTyped(json, false);
+export function CreateAnimationRequestFromWire(json: any): CreateAnimationRequest {
+    return CreateAnimationRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateAnimationRequest`, optionally ignoring discriminators.
  */
-export function CreateAnimationRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateAnimationRequest {
+export function CreateAnimationRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateAnimationRequest {
     if (json == null) {
         return json;
     }
@@ -111,24 +111,24 @@ export function CreateAnimationRequestFromJSONTyped(json: any, ignoreDiscriminat
         'frames': json['frames'],
         'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : json['layer'],
         'layerHandle': json['layerHandle'] === undefined ? undefined : json['layerHandle'] === null ? null : json['layerHandle'],
-        'loopType': OsbLoopTypeFromJSON(json['loopType']),
-        'origin': OsbOriginFromJSON(json['origin']),
+        'loopType': OsbLoopTypeFromWire(json['loopType']),
+        'origin': OsbOriginFromWire(json['origin']),
         'path': json['path'],
-        'position': Vector2FromJSON(json['position']),
+        'position': Vector2FromWire(json['position']),
     };
 }
 
 /**
  * Encodes `CreateAnimationRequest` as JSON-compatible data.
  */
-export function CreateAnimationRequestToJSON(json: any): CreateAnimationRequest {
-    return CreateAnimationRequestToJSONTyped(json, false);
+export function CreateAnimationRequestToWire(json: any): CreateAnimationRequest {
+    return CreateAnimationRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateAnimationRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateAnimationRequestToJSONTyped(value?: CreateAnimationRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateAnimationRequestToWireTyped(value?: CreateAnimationRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -139,10 +139,10 @@ export function CreateAnimationRequestToJSONTyped(value?: CreateAnimationRequest
         'frames': value['frames'],
         'layer': value['layer'],
         'layerHandle': value['layerHandle'],
-        'loopType': OsbLoopTypeToJSON(value['loopType']),
-        'origin': OsbOriginToJSON(value['origin']),
+        'loopType': OsbLoopTypeToWire(value['loopType']),
+        'origin': OsbOriginToWire(value['origin']),
         'path': value['path'],
-        'position': Vector2ToJSON(value['position']),
+        'position': Vector2ToWire(value['position']),
     };
 }
 

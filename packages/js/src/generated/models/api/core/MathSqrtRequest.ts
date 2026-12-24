@@ -38,14 +38,14 @@ export function instanceOfMathSqrtRequest(value: object): value is MathSqrtReque
 /**
  * Decodes JSON data into `MathSqrtRequest`.
  */
-export function MathSqrtRequestFromJSON(json: any): MathSqrtRequest {
-    return MathSqrtRequestFromJSONTyped(json, false);
+export function MathSqrtRequestFromWire(json: any): MathSqrtRequest {
+    return MathSqrtRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathSqrtRequest`, optionally ignoring discriminators.
  */
-export function MathSqrtRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathSqrtRequest {
+export function MathSqrtRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathSqrtRequest {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function MathSqrtRequestFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `MathSqrtRequest` as JSON-compatible data.
  */
-export function MathSqrtRequestToJSON(json: any): MathSqrtRequest {
-    return MathSqrtRequestToJSONTyped(json, false);
+export function MathSqrtRequestToWire(json: any): MathSqrtRequest {
+    return MathSqrtRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathSqrtRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathSqrtRequestToJSONTyped(value?: MathSqrtRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MathSqrtRequestToWireTyped(value?: MathSqrtRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

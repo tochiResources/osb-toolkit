@@ -37,14 +37,14 @@ export function instanceOfCreateAngleControlRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateAngleControlRequest`.
  */
-export function CreateAngleControlRequestFromJSON(json: any): CreateAngleControlRequest {
-    return CreateAngleControlRequestFromJSONTyped(json, false);
+export function CreateAngleControlRequestFromWire(json: any): CreateAngleControlRequest {
+    return CreateAngleControlRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateAngleControlRequest`, optionally ignoring discriminators.
  */
-export function CreateAngleControlRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateAngleControlRequest {
+export function CreateAngleControlRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateAngleControlRequest {
     if (json == null) {
         return json;
     }
@@ -57,14 +57,14 @@ export function CreateAngleControlRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateAngleControlRequest` as JSON-compatible data.
  */
-export function CreateAngleControlRequestToJSON(json: any): CreateAngleControlRequest {
-    return CreateAngleControlRequestToJSONTyped(json, false);
+export function CreateAngleControlRequestToWire(json: any): CreateAngleControlRequest {
+    return CreateAngleControlRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateAngleControlRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateAngleControlRequestToJSONTyped(value?: CreateAngleControlRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateAngleControlRequestToWireTyped(value?: CreateAngleControlRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

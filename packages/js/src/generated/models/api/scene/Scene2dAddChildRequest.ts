@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Node2dChild } from '../../storyboard/Node2dChild';
 import {
-    Node2dChildFromJSON,
-    Node2dChildFromJSONTyped,
-    Node2dChildToJSON,
-    Node2dChildToJSONTyped,
+    Node2dChildFromWire,
+    Node2dChildFromWireTyped,
+    Node2dChildToWire,
+    Node2dChildToWireTyped,
 } from '../../storyboard/Node2dChild';
 import type { Scene2d } from '../../scene/Scene2d';
 import {
-    Scene2dFromJSON,
-    Scene2dFromJSONTyped,
-    Scene2dToJSON,
-    Scene2dToJSONTyped,
+    Scene2dFromWire,
+    Scene2dFromWireTyped,
+    Scene2dToWire,
+    Scene2dToWireTyped,
 } from '../../scene/Scene2d';
 
 /**
@@ -58,43 +58,43 @@ export function instanceOfScene2dAddChildRequest(value: object): value is Scene2
 /**
  * Decodes JSON data into `Scene2dAddChildRequest`.
  */
-export function Scene2dAddChildRequestFromJSON(json: any): Scene2dAddChildRequest {
-    return Scene2dAddChildRequestFromJSONTyped(json, false);
+export function Scene2dAddChildRequestFromWire(json: any): Scene2dAddChildRequest {
+    return Scene2dAddChildRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Scene2dAddChildRequest`, optionally ignoring discriminators.
  */
-export function Scene2dAddChildRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene2dAddChildRequest {
+export function Scene2dAddChildRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Scene2dAddChildRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'child': Node2dChildFromJSON(json['child']),
-        'scene': Scene2dFromJSON(json['scene']),
+        'child': Node2dChildFromWire(json['child']),
+        'scene': Scene2dFromWire(json['scene']),
     };
 }
 
 /**
  * Encodes `Scene2dAddChildRequest` as JSON-compatible data.
  */
-export function Scene2dAddChildRequestToJSON(json: any): Scene2dAddChildRequest {
-    return Scene2dAddChildRequestToJSONTyped(json, false);
+export function Scene2dAddChildRequestToWire(json: any): Scene2dAddChildRequest {
+    return Scene2dAddChildRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Scene2dAddChildRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Scene2dAddChildRequestToJSONTyped(value?: Scene2dAddChildRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Scene2dAddChildRequestToWireTyped(value?: Scene2dAddChildRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'child': Node2dChildToJSON(value['child']),
-        'scene': Scene2dToJSON(value['scene']),
+        'child': Node2dChildToWire(value['child']),
+        'scene': Scene2dToWire(value['scene']),
     };
 }
 

@@ -37,14 +37,14 @@ export function instanceOfCreateHDRHighlightCompressionRequest(value: object): v
 /**
  * Decodes JSON data into `CreateHDRHighlightCompressionRequest`.
  */
-export function CreateHDRHighlightCompressionRequestFromJSON(json: any): CreateHDRHighlightCompressionRequest {
-    return CreateHDRHighlightCompressionRequestFromJSONTyped(json, false);
+export function CreateHDRHighlightCompressionRequestFromWire(json: any): CreateHDRHighlightCompressionRequest {
+    return CreateHDRHighlightCompressionRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateHDRHighlightCompressionRequest`, optionally ignoring discriminators.
  */
-export function CreateHDRHighlightCompressionRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateHDRHighlightCompressionRequest {
+export function CreateHDRHighlightCompressionRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateHDRHighlightCompressionRequest {
     if (json == null) {
         return json;
     }
@@ -57,14 +57,14 @@ export function CreateHDRHighlightCompressionRequestFromJSONTyped(json: any, ign
 /**
  * Encodes `CreateHDRHighlightCompressionRequest` as JSON-compatible data.
  */
-export function CreateHDRHighlightCompressionRequestToJSON(json: any): CreateHDRHighlightCompressionRequest {
-    return CreateHDRHighlightCompressionRequestToJSONTyped(json, false);
+export function CreateHDRHighlightCompressionRequestToWire(json: any): CreateHDRHighlightCompressionRequest {
+    return CreateHDRHighlightCompressionRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateHDRHighlightCompressionRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateHDRHighlightCompressionRequestToJSONTyped(value?: CreateHDRHighlightCompressionRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateHDRHighlightCompressionRequestToWireTyped(value?: CreateHDRHighlightCompressionRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

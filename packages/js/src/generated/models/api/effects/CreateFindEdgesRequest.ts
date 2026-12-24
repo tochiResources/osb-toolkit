@@ -41,14 +41,14 @@ export function instanceOfCreateFindEdgesRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateFindEdgesRequest`.
  */
-export function CreateFindEdgesRequestFromJSON(json: any): CreateFindEdgesRequest {
-    return CreateFindEdgesRequestFromJSONTyped(json, false);
+export function CreateFindEdgesRequestFromWire(json: any): CreateFindEdgesRequest {
+    return CreateFindEdgesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateFindEdgesRequest`, optionally ignoring discriminators.
  */
-export function CreateFindEdgesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateFindEdgesRequest {
+export function CreateFindEdgesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateFindEdgesRequest {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function CreateFindEdgesRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateFindEdgesRequest` as JSON-compatible data.
  */
-export function CreateFindEdgesRequestToJSON(json: any): CreateFindEdgesRequest {
-    return CreateFindEdgesRequestToJSONTyped(json, false);
+export function CreateFindEdgesRequestToWire(json: any): CreateFindEdgesRequest {
+    return CreateFindEdgesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateFindEdgesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateFindEdgesRequestToJSONTyped(value?: CreateFindEdgesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateFindEdgesRequestToWireTyped(value?: CreateFindEdgesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -159,14 +159,14 @@ export function instanceOfCreateCausticsRequest(value: object): value is CreateC
 /**
  * Decodes JSON data into `CreateCausticsRequest`.
  */
-export function CreateCausticsRequestFromJSON(json: any): CreateCausticsRequest {
-    return CreateCausticsRequestFromJSONTyped(json, false);
+export function CreateCausticsRequestFromWire(json: any): CreateCausticsRequest {
+    return CreateCausticsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateCausticsRequest`, optionally ignoring discriminators.
  */
-export function CreateCausticsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCausticsRequest {
+export function CreateCausticsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateCausticsRequest {
     if (json == null) {
         return json;
     }
@@ -178,10 +178,10 @@ export function CreateCausticsRequestFromJSONTyped(json: any, ignoreDiscriminato
         'bottomRepeatMode': json['bottomRepeatMode'] === undefined ? undefined : json['bottomRepeatMode'] === null ? null : json['bottomRepeatMode'],
         'bottomScaling': json['bottomScaling'] === undefined ? undefined : json['bottomScaling'] === null ? null : json['bottomScaling'],
         'lightingAmbientLight': json['lightingAmbientLight'] === undefined ? undefined : json['lightingAmbientLight'] === null ? null : json['lightingAmbientLight'],
-        'lightingLightColor': json['lightingLightColor'] === undefined ? undefined : json['lightingLightColor'] === null ? null : Color4FromJSON(json['lightingLightColor']),
+        'lightingLightColor': json['lightingLightColor'] === undefined ? undefined : json['lightingLightColor'] === null ? null : Color4FromWire(json['lightingLightColor']),
         'lightingLightHeight': json['lightingLightHeight'] === undefined ? undefined : json['lightingLightHeight'] === null ? null : json['lightingLightHeight'],
         'lightingLightIntensity': json['lightingLightIntensity'] === undefined ? undefined : json['lightingLightIntensity'] === null ? null : json['lightingLightIntensity'],
-        'lightingLightPosition': json['lightingLightPosition'] === undefined ? undefined : json['lightingLightPosition'] === null ? null : Vector2FromJSON(json['lightingLightPosition']),
+        'lightingLightPosition': json['lightingLightPosition'] === undefined ? undefined : json['lightingLightPosition'] === null ? null : Vector2FromWire(json['lightingLightPosition']),
         'lightingLightType': json['lightingLightType'] === undefined ? undefined : json['lightingLightType'] === null ? null : json['lightingLightType'],
         'materialDiffuse': json['materialDiffuse'] === undefined ? undefined : json['materialDiffuse'] === null ? null : json['materialDiffuse'],
         'materialHighlightSharpness': json['materialHighlightSharpness'] === undefined ? undefined : json['materialHighlightSharpness'] === null ? null : json['materialHighlightSharpness'],
@@ -195,7 +195,7 @@ export function CreateCausticsRequestFromJSONTyped(json: any, ignoreDiscriminato
         'waterCausticsStrength': json['waterCausticsStrength'] === undefined ? undefined : json['waterCausticsStrength'] === null ? null : json['waterCausticsStrength'],
         'waterRefractiveIndex': json['waterRefractiveIndex'] === undefined ? undefined : json['waterRefractiveIndex'] === null ? null : json['waterRefractiveIndex'],
         'waterSmoothing': json['waterSmoothing'] === undefined ? undefined : json['waterSmoothing'] === null ? null : json['waterSmoothing'],
-        'waterSurfaceColor': json['waterSurfaceColor'] === undefined ? undefined : json['waterSurfaceColor'] === null ? null : Color4FromJSON(json['waterSurfaceColor']),
+        'waterSurfaceColor': json['waterSurfaceColor'] === undefined ? undefined : json['waterSurfaceColor'] === null ? null : Color4FromWire(json['waterSurfaceColor']),
         'waterSurfaceOpacity': json['waterSurfaceOpacity'] === undefined ? undefined : json['waterSurfaceOpacity'] === null ? null : json['waterSurfaceOpacity'],
         'waterWaterDepth': json['waterWaterDepth'] === undefined ? undefined : json['waterWaterDepth'] === null ? null : json['waterWaterDepth'],
         'waterWaterSurface': json['waterWaterSurface'] === undefined ? undefined : json['waterWaterSurface'] === null ? null : json['waterWaterSurface'],
@@ -206,14 +206,14 @@ export function CreateCausticsRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `CreateCausticsRequest` as JSON-compatible data.
  */
-export function CreateCausticsRequestToJSON(json: any): CreateCausticsRequest {
-    return CreateCausticsRequestToJSONTyped(json, false);
+export function CreateCausticsRequestToWire(json: any): CreateCausticsRequest {
+    return CreateCausticsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateCausticsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateCausticsRequestToJSONTyped(value?: CreateCausticsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateCausticsRequestToWireTyped(value?: CreateCausticsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -226,10 +226,10 @@ export function CreateCausticsRequestToJSONTyped(value?: CreateCausticsRequest |
         'bottomRepeatMode': value['bottomRepeatMode'],
         'bottomScaling': value['bottomScaling'],
         'lightingAmbientLight': value['lightingAmbientLight'],
-        'lightingLightColor': Color4ToJSON(value['lightingLightColor']),
+        'lightingLightColor': Color4ToWire(value['lightingLightColor']),
         'lightingLightHeight': value['lightingLightHeight'],
         'lightingLightIntensity': value['lightingLightIntensity'],
-        'lightingLightPosition': Vector2ToJSON(value['lightingLightPosition']),
+        'lightingLightPosition': Vector2ToWire(value['lightingLightPosition']),
         'lightingLightType': value['lightingLightType'],
         'materialDiffuse': value['materialDiffuse'],
         'materialHighlightSharpness': value['materialHighlightSharpness'],
@@ -243,7 +243,7 @@ export function CreateCausticsRequestToJSONTyped(value?: CreateCausticsRequest |
         'waterCausticsStrength': value['waterCausticsStrength'],
         'waterRefractiveIndex': value['waterRefractiveIndex'],
         'waterSmoothing': value['waterSmoothing'],
-        'waterSurfaceColor': Color4ToJSON(value['waterSurfaceColor']),
+        'waterSurfaceColor': Color4ToWire(value['waterSurfaceColor']),
         'waterSurfaceOpacity': value['waterSurfaceOpacity'],
         'waterWaterDepth': value['waterWaterDepth'],
         'waterWaterSurface': value['waterWaterSurface'],

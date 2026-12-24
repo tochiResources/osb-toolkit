@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { Beatmap } from '../beatmap/Beatmap';
 import {
-    BeatmapFromJSON,
-    BeatmapFromJSONTyped,
-    BeatmapToJSON,
-    BeatmapToJSONTyped,
+    BeatmapFromWire,
+    BeatmapFromWireTyped,
+    BeatmapToWire,
+    BeatmapToWireTyped,
 } from '../beatmap/Beatmap';
 
 /**
@@ -49,20 +49,20 @@ export function instanceOfMapset(value: object): value is Mapset {
 /**
  * Decodes JSON data into `Mapset`.
  */
-export function MapsetFromJSON(json: any): Mapset {
-    return MapsetFromJSONTyped(json, false);
+export function MapsetFromWire(json: any): Mapset {
+    return MapsetFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Mapset`, optionally ignoring discriminators.
  */
-export function MapsetFromJSONTyped(json: any, ignoreDiscriminator: boolean): Mapset {
+export function MapsetFromWireTyped(json: any, ignoreDiscriminator: boolean): Mapset {
     if (json == null) {
         return json;
     }
     return {
         
-        'beatmaps': json['beatmaps'] == null ? undefined : ((json['beatmaps'] as Array<any>).map(BeatmapFromJSON)),
+        'beatmaps': json['beatmaps'] == null ? undefined : ((json['beatmaps'] as Array<any>).map(BeatmapFromWire)),
         'name': json['name'],
     };
 }
@@ -70,21 +70,21 @@ export function MapsetFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ma
 /**
  * Encodes `Mapset` as JSON-compatible data.
  */
-export function MapsetToJSON(json: any): Mapset {
-    return MapsetToJSONTyped(json, false);
+export function MapsetToWire(json: any): Mapset {
+    return MapsetToWireTyped(json, false);
 }
 
 /**
  * Encodes `Mapset` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MapsetToJSONTyped(value?: Mapset | null, ignoreDiscriminator: boolean = false): any {
+export function MapsetToWireTyped(value?: Mapset | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'beatmaps': value['beatmaps'] == null ? undefined : ((value['beatmaps'] as Array<any>).map(BeatmapToJSON)),
+        'beatmaps': value['beatmaps'] == null ? undefined : ((value['beatmaps'] as Array<any>).map(BeatmapToWire)),
         'name': value['name'],
     };
 }

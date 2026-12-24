@@ -63,14 +63,14 @@ export function instanceOfSpriteOrientationHybrid(value: object): value is Sprit
 /**
  * Decodes JSON data into `SpriteOrientationHybrid`.
  */
-export function SpriteOrientationHybridFromJSON(json: any): SpriteOrientationHybrid {
-    return SpriteOrientationHybridFromJSONTyped(json, false);
+export function SpriteOrientationHybridFromWire(json: any): SpriteOrientationHybrid {
+    return SpriteOrientationHybridFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SpriteOrientationHybrid`, optionally ignoring discriminators.
  */
-export function SpriteOrientationHybridFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteOrientationHybrid {
+export function SpriteOrientationHybridFromWireTyped(json: any, ignoreDiscriminator: boolean): SpriteOrientationHybrid {
     if (json == null) {
         return json;
     }
@@ -85,14 +85,14 @@ export function SpriteOrientationHybridFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `SpriteOrientationHybrid` as JSON-compatible data.
  */
-export function SpriteOrientationHybridToJSON(json: any): SpriteOrientationHybrid {
-    return SpriteOrientationHybridToJSONTyped(json, false);
+export function SpriteOrientationHybridToWire(json: any): SpriteOrientationHybrid {
+    return SpriteOrientationHybridToWireTyped(json, false);
 }
 
 /**
  * Encodes `SpriteOrientationHybrid` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpriteOrientationHybridToJSONTyped(value?: SpriteOrientationHybrid | null, ignoreDiscriminator: boolean = false): any {
+export function SpriteOrientationHybridToWireTyped(value?: SpriteOrientationHybrid | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

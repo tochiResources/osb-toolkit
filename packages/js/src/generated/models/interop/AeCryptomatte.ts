@@ -41,14 +41,14 @@ export function instanceOfAeCryptomatte(value: object): value is AeCryptomatte {
 /**
  * Decodes JSON data into `AeCryptomatte`.
  */
-export function AeCryptomatteFromJSON(json: any): AeCryptomatte {
-    return AeCryptomatteFromJSONTyped(json, false);
+export function AeCryptomatteFromWire(json: any): AeCryptomatte {
+    return AeCryptomatteFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeCryptomatte`, optionally ignoring discriminators.
  */
-export function AeCryptomatteFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeCryptomatte {
+export function AeCryptomatteFromWireTyped(json: any, ignoreDiscriminator: boolean): AeCryptomatte {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function AeCryptomatteFromJSONTyped(json: any, ignoreDiscriminator: boole
 /**
  * Encodes `AeCryptomatte` as JSON-compatible data.
  */
-export function AeCryptomatteToJSON(json: any): AeCryptomatte {
-    return AeCryptomatteToJSONTyped(json, false);
+export function AeCryptomatteToWire(json: any): AeCryptomatte {
+    return AeCryptomatteToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeCryptomatte` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeCryptomatteToJSONTyped(value?: AeCryptomatte | null, ignoreDiscriminator: boolean = false): any {
+export function AeCryptomatteToWireTyped(value?: AeCryptomatte | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

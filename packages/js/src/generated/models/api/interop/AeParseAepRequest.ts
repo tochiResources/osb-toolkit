@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { AeParseOptions } from '../../interop/AeParseOptions';
 import {
-    AeParseOptionsFromJSON,
-    AeParseOptionsFromJSONTyped,
-    AeParseOptionsToJSON,
-    AeParseOptionsToJSONTyped,
+    AeParseOptionsFromWire,
+    AeParseOptionsFromWireTyped,
+    AeParseOptionsToWire,
+    AeParseOptionsToWireTyped,
 } from '../../interop/AeParseOptions';
 
 /**
@@ -30,7 +30,7 @@ export interface AeParseAepRequest {
     /**
      * The `.aep` file bytes.
      */
-    bytes?: Array<number>;
+    bytes?: Uint8Array;
     /**
      * How keyframes are parsed (custom easing intensity, ...).
      */
@@ -52,21 +52,21 @@ export function instanceOfAeParseAepRequest(value: object): value is AeParseAepR
 /**
  * Decodes JSON data into `AeParseAepRequest`.
  */
-export function AeParseAepRequestFromJSON(json: any): AeParseAepRequest {
-    return AeParseAepRequestFromJSONTyped(json, false);
+export function AeParseAepRequestFromWire(json: any): AeParseAepRequest {
+    return AeParseAepRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeParseAepRequest`, optionally ignoring discriminators.
  */
-export function AeParseAepRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeParseAepRequest {
+export function AeParseAepRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): AeParseAepRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'bytes': json['bytes'] == null ? undefined : json['bytes'],
-        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : AeParseOptionsFromJSON(json['options']),
+        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : AeParseOptionsFromWire(json['options']),
         'path': json['path'] === undefined ? undefined : json['path'] === null ? null : json['path'],
     };
 }
@@ -74,14 +74,14 @@ export function AeParseAepRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `AeParseAepRequest` as JSON-compatible data.
  */
-export function AeParseAepRequestToJSON(json: any): AeParseAepRequest {
-    return AeParseAepRequestToJSONTyped(json, false);
+export function AeParseAepRequestToWire(json: any): AeParseAepRequest {
+    return AeParseAepRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeParseAepRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeParseAepRequestToJSONTyped(value?: AeParseAepRequest | null, ignoreDiscriminator: boolean = false): any {
+export function AeParseAepRequestToWireTyped(value?: AeParseAepRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -89,7 +89,7 @@ export function AeParseAepRequestToJSONTyped(value?: AeParseAepRequest | null, i
     return {
         
         'bytes': value['bytes'],
-        'options': AeParseOptionsToJSON(value['options']),
+        'options': AeParseOptionsToWire(value['options']),
         'path': value['path'],
     };
 }

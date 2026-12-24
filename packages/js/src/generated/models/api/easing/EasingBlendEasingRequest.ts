@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { OsbEasing } from '../../easing/OsbEasing';
 import {
-    OsbEasingFromJSON,
-    OsbEasingFromJSONTyped,
-    OsbEasingToJSON,
-    OsbEasingToJSONTyped,
+    OsbEasingFromWire,
+    OsbEasingFromWireTyped,
+    OsbEasingToWire,
+    OsbEasingToWireTyped,
 } from '../../easing/OsbEasing';
 
 /**
@@ -61,22 +61,22 @@ export function instanceOfEasingBlendEasingRequest(value: object): value is Easi
 /**
  * Decodes JSON data into `EasingBlendEasingRequest`.
  */
-export function EasingBlendEasingRequestFromJSON(json: any): EasingBlendEasingRequest {
-    return EasingBlendEasingRequestFromJSONTyped(json, false);
+export function EasingBlendEasingRequestFromWire(json: any): EasingBlendEasingRequest {
+    return EasingBlendEasingRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EasingBlendEasingRequest`, optionally ignoring discriminators.
  */
-export function EasingBlendEasingRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): EasingBlendEasingRequest {
+export function EasingBlendEasingRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): EasingBlendEasingRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'a': OsbEasingFromJSON(json['a']),
+        'a': OsbEasingFromWire(json['a']),
         'amount': json['amount'] === undefined ? undefined : json['amount'] === null ? null : json['amount'],
-        'b': OsbEasingFromJSON(json['b']),
+        'b': OsbEasingFromWire(json['b']),
         't': json['t'],
     };
 }
@@ -84,23 +84,23 @@ export function EasingBlendEasingRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `EasingBlendEasingRequest` as JSON-compatible data.
  */
-export function EasingBlendEasingRequestToJSON(json: any): EasingBlendEasingRequest {
-    return EasingBlendEasingRequestToJSONTyped(json, false);
+export function EasingBlendEasingRequestToWire(json: any): EasingBlendEasingRequest {
+    return EasingBlendEasingRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `EasingBlendEasingRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EasingBlendEasingRequestToJSONTyped(value?: EasingBlendEasingRequest | null, ignoreDiscriminator: boolean = false): any {
+export function EasingBlendEasingRequestToWireTyped(value?: EasingBlendEasingRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'a': OsbEasingToJSON(value['a']),
+        'a': OsbEasingToWire(value['a']),
         'amount': value['amount'],
-        'b': OsbEasingToJSON(value['b']),
+        'b': OsbEasingToWire(value['b']),
         't': value['t'],
     };
 }

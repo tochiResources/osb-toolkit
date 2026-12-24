@@ -38,14 +38,14 @@ export function instanceOfScalarResult(value: object): value is ScalarResult {
 /**
  * Decodes JSON data into `ScalarResult`.
  */
-export function ScalarResultFromJSON(json: any): ScalarResult {
-    return ScalarResultFromJSONTyped(json, false);
+export function ScalarResultFromWire(json: any): ScalarResult {
+    return ScalarResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ScalarResult`, optionally ignoring discriminators.
  */
-export function ScalarResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): ScalarResult {
+export function ScalarResultFromWireTyped(json: any, ignoreDiscriminator: boolean): ScalarResult {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function ScalarResultFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `ScalarResult` as JSON-compatible data.
  */
-export function ScalarResultToJSON(json: any): ScalarResult {
-    return ScalarResultToJSONTyped(json, false);
+export function ScalarResultToWire(json: any): ScalarResult {
+    return ScalarResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `ScalarResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ScalarResultToJSONTyped(value?: ScalarResult | null, ignoreDiscriminator: boolean = false): any {
+export function ScalarResultToWireTyped(value?: ScalarResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

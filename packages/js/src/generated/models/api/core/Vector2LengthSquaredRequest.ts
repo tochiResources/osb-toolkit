@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfVector2LengthSquaredRequest(value: object): value is V
 /**
  * Decodes JSON data into `Vector2LengthSquaredRequest`.
  */
-export function Vector2LengthSquaredRequestFromJSON(json: any): Vector2LengthSquaredRequest {
-    return Vector2LengthSquaredRequestFromJSONTyped(json, false);
+export function Vector2LengthSquaredRequestFromWire(json: any): Vector2LengthSquaredRequest {
+    return Vector2LengthSquaredRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Vector2LengthSquaredRequest`, optionally ignoring discriminators.
  */
-export function Vector2LengthSquaredRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Vector2LengthSquaredRequest {
+export function Vector2LengthSquaredRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Vector2LengthSquaredRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'value': Vector2FromJSON(json['value']),
+        'value': Vector2FromWire(json['value']),
     };
 }
 
 /**
  * Encodes `Vector2LengthSquaredRequest` as JSON-compatible data.
  */
-export function Vector2LengthSquaredRequestToJSON(json: any): Vector2LengthSquaredRequest {
-    return Vector2LengthSquaredRequestToJSONTyped(json, false);
+export function Vector2LengthSquaredRequestToWire(json: any): Vector2LengthSquaredRequest {
+    return Vector2LengthSquaredRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Vector2LengthSquaredRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Vector2LengthSquaredRequestToJSONTyped(value?: Vector2LengthSquaredRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Vector2LengthSquaredRequestToWireTyped(value?: Vector2LengthSquaredRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'value': Vector2ToJSON(value['value']),
+        'value': Vector2ToWire(value['value']),
     };
 }
 

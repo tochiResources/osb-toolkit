@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../progress';
 import { TextAPI } from '../../../api/text/TextAPI';
 import type { Color4 } from '../../../models/color/Color4';
 import type { GlyphAtlas } from '../../../models/text/GlyphAtlas';
@@ -104,7 +103,7 @@ export abstract class Text {
             : (() => {
                   throw new TypeError(`createStyle: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TextAPI(this.configuration).createStyle(options));
+        return new TextAPI(this.configuration).createStyle(options);
     }
 
     /**
@@ -152,7 +151,7 @@ export abstract class Text {
             : (() => {
                   throw new TypeError(`layout: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TextAPI(this.configuration).layout(options));
+        return new TextAPI(this.configuration).layout(options);
     }
 
     /**
@@ -198,7 +197,7 @@ export abstract class Text {
             : (() => {
                   throw new TypeError(`measure: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TextAPI(this.configuration).measure(options));
+        return new TextAPI(this.configuration).measure(options);
     }
 
     /**
@@ -246,7 +245,7 @@ export abstract class Text {
             : (() => {
                   throw new TypeError(`plane: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TextAPI(this.configuration).plane(options));
+        return new TextAPI(this.configuration).plane(options);
     }
 
     /**
@@ -294,7 +293,7 @@ export abstract class Text {
             : (() => {
                   throw new TypeError(`render: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TextAPI(this.configuration).render(options));
+        return new TextAPI(this.configuration).render(options);
     }
 
     /**
@@ -369,6 +368,6 @@ export abstract class Text {
             : (() => {
                   throw new TypeError(`renderUnits: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TextAPI(this.configuration).renderUnits(options));
+        return new TextAPI(this.configuration).renderUnits(options);
     }
 }

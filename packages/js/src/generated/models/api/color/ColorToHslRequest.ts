@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfColorToHslRequest(value: object): value is ColorToHslR
 /**
  * Decodes JSON data into `ColorToHslRequest`.
  */
-export function ColorToHslRequestFromJSON(json: any): ColorToHslRequest {
-    return ColorToHslRequestFromJSONTyped(json, false);
+export function ColorToHslRequestFromWire(json: any): ColorToHslRequest {
+    return ColorToHslRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorToHslRequest`, optionally ignoring discriminators.
  */
-export function ColorToHslRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorToHslRequest {
+export function ColorToHslRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorToHslRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': Color4FromJSON(json['color']),
+        'color': Color4FromWire(json['color']),
     };
 }
 
 /**
  * Encodes `ColorToHslRequest` as JSON-compatible data.
  */
-export function ColorToHslRequestToJSON(json: any): ColorToHslRequest {
-    return ColorToHslRequestToJSONTyped(json, false);
+export function ColorToHslRequestToWire(json: any): ColorToHslRequest {
+    return ColorToHslRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorToHslRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorToHslRequestToJSONTyped(value?: ColorToHslRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorToHslRequestToWireTyped(value?: ColorToHslRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
     };
 }
 

@@ -48,14 +48,14 @@ export function instanceOfImageAdjustRequest(value: object): value is ImageAdjus
 /**
  * Decodes JSON data into `ImageAdjustRequest`.
  */
-export function ImageAdjustRequestFromJSON(json: any): ImageAdjustRequest {
-    return ImageAdjustRequestFromJSONTyped(json, false);
+export function ImageAdjustRequestFromWire(json: any): ImageAdjustRequest {
+    return ImageAdjustRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImageAdjustRequest`, optionally ignoring discriminators.
  */
-export function ImageAdjustRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageAdjustRequest {
+export function ImageAdjustRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ImageAdjustRequest {
     if (json == null) {
         return json;
     }
@@ -70,14 +70,14 @@ export function ImageAdjustRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `ImageAdjustRequest` as JSON-compatible data.
  */
-export function ImageAdjustRequestToJSON(json: any): ImageAdjustRequest {
-    return ImageAdjustRequestToJSONTyped(json, false);
+export function ImageAdjustRequestToWire(json: any): ImageAdjustRequest {
+    return ImageAdjustRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImageAdjustRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImageAdjustRequestToJSONTyped(value?: ImageAdjustRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ImageAdjustRequestToWireTyped(value?: ImageAdjustRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

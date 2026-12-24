@@ -48,14 +48,14 @@ export function instanceOfMathClampRequest(value: object): value is MathClampReq
 /**
  * Decodes JSON data into `MathClampRequest`.
  */
-export function MathClampRequestFromJSON(json: any): MathClampRequest {
-    return MathClampRequestFromJSONTyped(json, false);
+export function MathClampRequestFromWire(json: any): MathClampRequest {
+    return MathClampRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathClampRequest`, optionally ignoring discriminators.
  */
-export function MathClampRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathClampRequest {
+export function MathClampRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathClampRequest {
     if (json == null) {
         return json;
     }
@@ -70,14 +70,14 @@ export function MathClampRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `MathClampRequest` as JSON-compatible data.
  */
-export function MathClampRequestToJSON(json: any): MathClampRequest {
-    return MathClampRequestToJSONTyped(json, false);
+export function MathClampRequestToWire(json: any): MathClampRequest {
+    return MathClampRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathClampRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathClampRequestToJSONTyped(value?: MathClampRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MathClampRequestToWireTyped(value?: MathClampRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

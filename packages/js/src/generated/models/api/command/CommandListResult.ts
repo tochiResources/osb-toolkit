@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfCommandListResult(value: object): value is CommandList
 /**
  * Decodes JSON data into `CommandListResult`.
  */
-export function CommandListResultFromJSON(json: any): CommandListResult {
-    return CommandListResultFromJSONTyped(json, false);
+export function CommandListResultFromWire(json: any): CommandListResult {
+    return CommandListResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandListResult`, optionally ignoring discriminators.
  */
-export function CommandListResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandListResult {
+export function CommandListResultFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandListResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'value': ((json['value'] as Array<any>).map(StoryboardCommandFromJSON)),
+        'value': ((json['value'] as Array<any>).map(StoryboardCommandFromWire)),
     };
 }
 
 /**
  * Encodes `CommandListResult` as JSON-compatible data.
  */
-export function CommandListResultToJSON(json: any): CommandListResult {
-    return CommandListResultToJSONTyped(json, false);
+export function CommandListResultToWire(json: any): CommandListResult {
+    return CommandListResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandListResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandListResultToJSONTyped(value?: CommandListResult | null, ignoreDiscriminator: boolean = false): any {
+export function CommandListResultToWireTyped(value?: CommandListResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'value': ((value['value'] as Array<any>).map(StoryboardCommandToJSON)),
+        'value': ((value['value'] as Array<any>).map(StoryboardCommandToWire)),
     };
 }
 

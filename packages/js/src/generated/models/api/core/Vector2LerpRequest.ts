@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -55,21 +55,21 @@ export function instanceOfVector2LerpRequest(value: object): value is Vector2Ler
 /**
  * Decodes JSON data into `Vector2LerpRequest`.
  */
-export function Vector2LerpRequestFromJSON(json: any): Vector2LerpRequest {
-    return Vector2LerpRequestFromJSONTyped(json, false);
+export function Vector2LerpRequestFromWire(json: any): Vector2LerpRequest {
+    return Vector2LerpRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Vector2LerpRequest`, optionally ignoring discriminators.
  */
-export function Vector2LerpRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Vector2LerpRequest {
+export function Vector2LerpRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Vector2LerpRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'a': Vector2FromJSON(json['a']),
-        'b': Vector2FromJSON(json['b']),
+        'a': Vector2FromWire(json['a']),
+        'b': Vector2FromWire(json['b']),
         't': json['t'],
     };
 }
@@ -77,22 +77,22 @@ export function Vector2LerpRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `Vector2LerpRequest` as JSON-compatible data.
  */
-export function Vector2LerpRequestToJSON(json: any): Vector2LerpRequest {
-    return Vector2LerpRequestToJSONTyped(json, false);
+export function Vector2LerpRequestToWire(json: any): Vector2LerpRequest {
+    return Vector2LerpRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Vector2LerpRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Vector2LerpRequestToJSONTyped(value?: Vector2LerpRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Vector2LerpRequestToWireTyped(value?: Vector2LerpRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'a': Vector2ToJSON(value['a']),
-        'b': Vector2ToJSON(value['b']),
+        'a': Vector2ToWire(value['a']),
+        'b': Vector2ToWire(value['b']),
         't': value['t'],
     };
 }

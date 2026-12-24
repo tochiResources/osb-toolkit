@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -65,35 +65,35 @@ export function instanceOfBakedValueVector2(value: object): value is BakedValueV
 /**
  * Decodes JSON data into `BakedValueVector2`.
  */
-export function BakedValueVector2FromJSON(json: any): BakedValueVector2 {
-    return BakedValueVector2FromJSONTyped(json, false);
+export function BakedValueVector2FromWire(json: any): BakedValueVector2 {
+    return BakedValueVector2FromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `BakedValueVector2`, optionally ignoring discriminators.
  */
-export function BakedValueVector2FromJSONTyped(json: any, ignoreDiscriminator: boolean): BakedValueVector2 {
+export function BakedValueVector2FromWireTyped(json: any, ignoreDiscriminator: boolean): BakedValueVector2 {
     if (json == null) {
         return json;
     }
     return {
         
         'kind': json['kind'],
-        'value': Vector2FromJSON(json['value']),
+        'value': Vector2FromWire(json['value']),
     };
 }
 
 /**
  * Encodes `BakedValueVector2` as JSON-compatible data.
  */
-export function BakedValueVector2ToJSON(json: any): BakedValueVector2 {
-    return BakedValueVector2ToJSONTyped(json, false);
+export function BakedValueVector2ToWire(json: any): BakedValueVector2 {
+    return BakedValueVector2ToWireTyped(json, false);
 }
 
 /**
  * Encodes `BakedValueVector2` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function BakedValueVector2ToJSONTyped(value?: BakedValueVector2 | null, ignoreDiscriminator: boolean = false): any {
+export function BakedValueVector2ToWireTyped(value?: BakedValueVector2 | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -101,7 +101,7 @@ export function BakedValueVector2ToJSONTyped(value?: BakedValueVector2 | null, i
     return {
         
         'kind': value['kind'],
-        'value': Vector2ToJSON(value['value']),
+        'value': Vector2ToWire(value['value']),
     };
 }
 

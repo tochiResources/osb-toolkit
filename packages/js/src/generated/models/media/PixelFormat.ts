@@ -55,28 +55,28 @@ export function instanceOfPixelFormat(value: any): boolean {
 /**
  * Decodes JSON data into `PixelFormat`.
  */
-export function PixelFormatFromJSON(json: any): PixelFormat {
-    return PixelFormatFromJSONTyped(json, false);
+export function PixelFormatFromWire(json: any): PixelFormat {
+    return PixelFormatFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `PixelFormat`, optionally ignoring discriminators.
  */
-export function PixelFormatFromJSONTyped(json: any, ignoreDiscriminator: boolean): PixelFormat {
+export function PixelFormatFromWireTyped(json: any, ignoreDiscriminator: boolean): PixelFormat {
     return json as PixelFormat;
 }
 
 /**
  * Encodes `PixelFormat` as JSON-compatible data.
  */
-export function PixelFormatToJSON(value?: PixelFormat | null): any {
+export function PixelFormatToWire(value?: PixelFormat | null): any {
     return value as any;
 }
 
 /**
  * Encodes `PixelFormat` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function PixelFormatToJSONTyped(value: any, ignoreDiscriminator: boolean): PixelFormat {
+export function PixelFormatToWireTyped(value: any, ignoreDiscriminator: boolean): PixelFormat {
     return value as PixelFormat;
 }
 

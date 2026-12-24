@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { SliderCurveType } from './SliderCurveType';
 import {
-    SliderCurveTypeFromJSON,
-    SliderCurveTypeFromJSONTyped,
-    SliderCurveTypeToJSON,
-    SliderCurveTypeToJSONTyped,
+    SliderCurveTypeFromWire,
+    SliderCurveTypeFromWireTyped,
+    SliderCurveTypeToWire,
+    SliderCurveTypeToWireTyped,
 } from './SliderCurveType';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -89,25 +89,25 @@ export function instanceOfSliderData(value: object): value is SliderData {
 /**
  * Decodes JSON data into `SliderData`.
  */
-export function SliderDataFromJSON(json: any): SliderData {
-    return SliderDataFromJSONTyped(json, false);
+export function SliderDataFromWire(json: any): SliderData {
+    return SliderDataFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SliderData`, optionally ignoring discriminators.
  */
-export function SliderDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): SliderData {
+export function SliderDataFromWireTyped(json: any, ignoreDiscriminator: boolean): SliderData {
     if (json == null) {
         return json;
     }
     return {
         
-        'controlPoints': ((json['controlPoints'] as Array<any>).map(Vector2FromJSON)),
-        'curveType': SliderCurveTypeFromJSON(json['curveType']),
+        'controlPoints': ((json['controlPoints'] as Array<any>).map(Vector2FromWire)),
+        'curveType': SliderCurveTypeFromWire(json['curveType']),
         'pixelLength': json['pixelLength'],
         'repeatCount': json['repeatCount'],
         'repeats': json['repeats'],
-        'tipPosition': Vector2FromJSON(json['tipPosition']),
+        'tipPosition': Vector2FromWire(json['tipPosition']),
         'travelCount': json['travelCount'],
         'travelDuration': json['travelDuration'],
     };
@@ -116,26 +116,26 @@ export function SliderDataFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `SliderData` as JSON-compatible data.
  */
-export function SliderDataToJSON(json: any): SliderData {
-    return SliderDataToJSONTyped(json, false);
+export function SliderDataToWire(json: any): SliderData {
+    return SliderDataToWireTyped(json, false);
 }
 
 /**
  * Encodes `SliderData` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SliderDataToJSONTyped(value?: SliderData | null, ignoreDiscriminator: boolean = false): any {
+export function SliderDataToWireTyped(value?: SliderData | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'controlPoints': ((value['controlPoints'] as Array<any>).map(Vector2ToJSON)),
-        'curveType': SliderCurveTypeToJSON(value['curveType']),
+        'controlPoints': ((value['controlPoints'] as Array<any>).map(Vector2ToWire)),
+        'curveType': SliderCurveTypeToWire(value['curveType']),
         'pixelLength': value['pixelLength'],
         'repeatCount': value['repeatCount'],
         'repeats': value['repeats'],
-        'tipPosition': Vector2ToJSON(value['tipPosition']),
+        'tipPosition': Vector2ToWire(value['tipPosition']),
         'travelCount': value['travelCount'],
         'travelDuration': value['travelDuration'],
     };

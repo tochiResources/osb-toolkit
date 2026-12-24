@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { CommandSampling } from '../../storyboard/CommandSampling';
 import {
-    CommandSamplingFromJSON,
-    CommandSamplingFromJSONTyped,
-    CommandSamplingToJSON,
-    CommandSamplingToJSONTyped,
+    CommandSamplingFromWire,
+    CommandSamplingFromWireTyped,
+    CommandSamplingToWire,
+    CommandSamplingToWireTyped,
 } from '../../storyboard/CommandSampling';
 import type { EasingBake } from '../../easing/EasingBake';
 import {
-    EasingBakeFromJSON,
-    EasingBakeFromJSONTyped,
-    EasingBakeToJSON,
-    EasingBakeToJSONTyped,
+    EasingBakeFromWire,
+    EasingBakeFromWireTyped,
+    EasingBakeToWire,
+    EasingBakeToWireTyped,
 } from '../../easing/EasingBake';
 import type { Storyboard } from '../../storyboard/Storyboard';
 import {
-    StoryboardFromJSON,
-    StoryboardFromJSONTyped,
-    StoryboardToJSON,
-    StoryboardToJSONTyped,
+    StoryboardFromWire,
+    StoryboardFromWireTyped,
+    StoryboardToWire,
+    StoryboardToWireTyped,
 } from '../../storyboard/Storyboard';
 
 /**
@@ -72,22 +72,22 @@ export function instanceOfOptimizeReduceCommandsRequest(value: object): value is
 /**
  * Decodes JSON data into `OptimizeReduceCommandsRequest`.
  */
-export function OptimizeReduceCommandsRequestFromJSON(json: any): OptimizeReduceCommandsRequest {
-    return OptimizeReduceCommandsRequestFromJSONTyped(json, false);
+export function OptimizeReduceCommandsRequestFromWire(json: any): OptimizeReduceCommandsRequest {
+    return OptimizeReduceCommandsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OptimizeReduceCommandsRequest`, optionally ignoring discriminators.
  */
-export function OptimizeReduceCommandsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptimizeReduceCommandsRequest {
+export function OptimizeReduceCommandsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): OptimizeReduceCommandsRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromJSON(json['easingBake']),
-        'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : CommandSamplingFromJSON(json['sampling']),
-        'storyboard': StoryboardFromJSON(json['storyboard']),
+        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromWire(json['easingBake']),
+        'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : CommandSamplingFromWire(json['sampling']),
+        'storyboard': StoryboardFromWire(json['storyboard']),
         'timeStep': json['timeStep'] === undefined ? undefined : json['timeStep'] === null ? null : json['timeStep'],
     };
 }
@@ -95,23 +95,23 @@ export function OptimizeReduceCommandsRequestFromJSONTyped(json: any, ignoreDisc
 /**
  * Encodes `OptimizeReduceCommandsRequest` as JSON-compatible data.
  */
-export function OptimizeReduceCommandsRequestToJSON(json: any): OptimizeReduceCommandsRequest {
-    return OptimizeReduceCommandsRequestToJSONTyped(json, false);
+export function OptimizeReduceCommandsRequestToWire(json: any): OptimizeReduceCommandsRequest {
+    return OptimizeReduceCommandsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `OptimizeReduceCommandsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OptimizeReduceCommandsRequestToJSONTyped(value?: OptimizeReduceCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function OptimizeReduceCommandsRequestToWireTyped(value?: OptimizeReduceCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easingBake': EasingBakeToJSON(value['easingBake']),
-        'sampling': CommandSamplingToJSON(value['sampling']),
-        'storyboard': StoryboardToJSON(value['storyboard']),
+        'easingBake': EasingBakeToWire(value['easingBake']),
+        'sampling': CommandSamplingToWire(value['sampling']),
+        'storyboard': StoryboardToWire(value['storyboard']),
         'timeStep': value['timeStep'],
     };
 }

@@ -15,80 +15,80 @@
 import { mapValues } from '../../runtime';
 import type { ColorSampling } from './ColorSampling';
 import {
-    ColorSamplingFromJSON,
-    ColorSamplingFromJSONTyped,
-    ColorSamplingToJSON,
-    ColorSamplingToJSONTyped,
+    ColorSamplingFromWire,
+    ColorSamplingFromWireTyped,
+    ColorSamplingToWire,
+    ColorSamplingToWireTyped,
 } from './ColorSampling';
 import type { EasingBake } from '../easing/EasingBake';
 import {
-    EasingBakeFromJSON,
-    EasingBakeFromJSONTyped,
-    EasingBakeToJSON,
-    EasingBakeToJSONTyped,
+    EasingBakeFromWire,
+    EasingBakeFromWireTyped,
+    EasingBakeToWire,
+    EasingBakeToWireTyped,
 } from '../easing/EasingBake';
 import type { FadeSampling } from './FadeSampling';
 import {
-    FadeSamplingFromJSON,
-    FadeSamplingFromJSONTyped,
-    FadeSamplingToJSON,
-    FadeSamplingToJSONTyped,
+    FadeSamplingFromWire,
+    FadeSamplingFromWireTyped,
+    FadeSamplingToWire,
+    FadeSamplingToWireTyped,
 } from './FadeSampling';
 import type { MotionSmoothing } from './MotionSmoothing';
 import {
-    MotionSmoothingFromJSON,
-    MotionSmoothingFromJSONTyped,
-    MotionSmoothingToJSON,
-    MotionSmoothingToJSONTyped,
+    MotionSmoothingFromWire,
+    MotionSmoothingFromWireTyped,
+    MotionSmoothingToWire,
+    MotionSmoothingToWireTyped,
 } from './MotionSmoothing';
 import type { MoveSampling } from './MoveSampling';
 import {
-    MoveSamplingFromJSON,
-    MoveSamplingFromJSONTyped,
-    MoveSamplingToJSON,
-    MoveSamplingToJSONTyped,
+    MoveSamplingFromWire,
+    MoveSamplingFromWireTyped,
+    MoveSamplingToWire,
+    MoveSamplingToWireTyped,
 } from './MoveSampling';
 import type { MoveXSampling } from './MoveXSampling';
 import {
-    MoveXSamplingFromJSON,
-    MoveXSamplingFromJSONTyped,
-    MoveXSamplingToJSON,
-    MoveXSamplingToJSONTyped,
+    MoveXSamplingFromWire,
+    MoveXSamplingFromWireTyped,
+    MoveXSamplingToWire,
+    MoveXSamplingToWireTyped,
 } from './MoveXSampling';
 import type { MoveYSampling } from './MoveYSampling';
 import {
-    MoveYSamplingFromJSON,
-    MoveYSamplingFromJSONTyped,
-    MoveYSamplingToJSON,
-    MoveYSamplingToJSONTyped,
+    MoveYSamplingFromWire,
+    MoveYSamplingFromWireTyped,
+    MoveYSamplingToWire,
+    MoveYSamplingToWireTyped,
 } from './MoveYSampling';
 import type { RotateSampling } from './RotateSampling';
 import {
-    RotateSamplingFromJSON,
-    RotateSamplingFromJSONTyped,
-    RotateSamplingToJSON,
-    RotateSamplingToJSONTyped,
+    RotateSamplingFromWire,
+    RotateSamplingFromWireTyped,
+    RotateSamplingToWire,
+    RotateSamplingToWireTyped,
 } from './RotateSampling';
 import type { SamplingAlgorithm } from './SamplingAlgorithm';
 import {
-    SamplingAlgorithmFromJSON,
-    SamplingAlgorithmFromJSONTyped,
-    SamplingAlgorithmToJSON,
-    SamplingAlgorithmToJSONTyped,
+    SamplingAlgorithmFromWire,
+    SamplingAlgorithmFromWireTyped,
+    SamplingAlgorithmToWire,
+    SamplingAlgorithmToWireTyped,
 } from './SamplingAlgorithm';
 import type { ScaleSampling } from './ScaleSampling';
 import {
-    ScaleSamplingFromJSON,
-    ScaleSamplingFromJSONTyped,
-    ScaleSamplingToJSON,
-    ScaleSamplingToJSONTyped,
+    ScaleSamplingFromWire,
+    ScaleSamplingFromWireTyped,
+    ScaleSamplingToWire,
+    ScaleSamplingToWireTyped,
 } from './ScaleSampling';
 import type { ScaleVecSampling } from './ScaleVecSampling';
 import {
-    ScaleVecSamplingFromJSON,
-    ScaleVecSamplingFromJSONTyped,
-    ScaleVecSamplingToJSON,
-    ScaleVecSamplingToJSONTyped,
+    ScaleVecSamplingFromWire,
+    ScaleVecSamplingFromWireTyped,
+    ScaleVecSamplingToWire,
+    ScaleVecSamplingToWireTyped,
 } from './ScaleVecSampling';
 
 /**
@@ -177,32 +177,32 @@ export function instanceOfCommandSampling(value: object): value is CommandSampli
 /**
  * Decodes JSON data into `CommandSampling`.
  */
-export function CommandSamplingFromJSON(json: any): CommandSampling {
-    return CommandSamplingFromJSONTyped(json, false);
+export function CommandSamplingFromWire(json: any): CommandSampling {
+    return CommandSamplingFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandSampling`, optionally ignoring discriminators.
  */
-export function CommandSamplingFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandSampling {
+export function CommandSamplingFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandSampling {
     if (json == null) {
         return json;
     }
     return {
         
-        'algorithm': json['algorithm'] === undefined ? undefined : json['algorithm'] === null ? null : SamplingAlgorithmFromJSON(json['algorithm']),
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : ColorSamplingFromJSON(json['color']),
+        'algorithm': json['algorithm'] === undefined ? undefined : json['algorithm'] === null ? null : SamplingAlgorithmFromWire(json['algorithm']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : ColorSamplingFromWire(json['color']),
         'decimals': json['decimals'] === undefined ? undefined : json['decimals'] === null ? null : json['decimals'],
-        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromJSON(json['easingBake']),
+        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromWire(json['easingBake']),
         'endThreshold': json['endThreshold'] === undefined ? undefined : json['endThreshold'] === null ? null : json['endThreshold'],
-        'fade': json['fade'] === undefined ? undefined : json['fade'] === null ? null : FadeSamplingFromJSON(json['fade']),
-        'move': json['move'] === undefined ? undefined : json['move'] === null ? null : MoveSamplingFromJSON(json['move']),
-        'moveX': json['moveX'] === undefined ? undefined : json['moveX'] === null ? null : MoveXSamplingFromJSON(json['moveX']),
-        'moveY': json['moveY'] === undefined ? undefined : json['moveY'] === null ? null : MoveYSamplingFromJSON(json['moveY']),
-        'rotate': json['rotate'] === undefined ? undefined : json['rotate'] === null ? null : RotateSamplingFromJSON(json['rotate']),
-        'scale': json['scale'] === undefined ? undefined : json['scale'] === null ? null : ScaleSamplingFromJSON(json['scale']),
-        'scaleVec': json['scaleVec'] === undefined ? undefined : json['scaleVec'] === null ? null : ScaleVecSamplingFromJSON(json['scaleVec']),
-        'smoothing': json['smoothing'] === undefined ? undefined : json['smoothing'] === null ? null : MotionSmoothingFromJSON(json['smoothing']),
+        'fade': json['fade'] === undefined ? undefined : json['fade'] === null ? null : FadeSamplingFromWire(json['fade']),
+        'move': json['move'] === undefined ? undefined : json['move'] === null ? null : MoveSamplingFromWire(json['move']),
+        'moveX': json['moveX'] === undefined ? undefined : json['moveX'] === null ? null : MoveXSamplingFromWire(json['moveX']),
+        'moveY': json['moveY'] === undefined ? undefined : json['moveY'] === null ? null : MoveYSamplingFromWire(json['moveY']),
+        'rotate': json['rotate'] === undefined ? undefined : json['rotate'] === null ? null : RotateSamplingFromWire(json['rotate']),
+        'scale': json['scale'] === undefined ? undefined : json['scale'] === null ? null : ScaleSamplingFromWire(json['scale']),
+        'scaleVec': json['scaleVec'] === undefined ? undefined : json['scaleVec'] === null ? null : ScaleVecSamplingFromWire(json['scaleVec']),
+        'smoothing': json['smoothing'] === undefined ? undefined : json['smoothing'] === null ? null : MotionSmoothingFromWire(json['smoothing']),
         'startThreshold': json['startThreshold'] === undefined ? undefined : json['startThreshold'] === null ? null : json['startThreshold'],
         'threshold': json['threshold'] === undefined ? undefined : json['threshold'] === null ? null : json['threshold'],
         'timeStep': json['timeStep'] === undefined ? undefined : json['timeStep'] === null ? null : json['timeStep'],
@@ -212,33 +212,33 @@ export function CommandSamplingFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `CommandSampling` as JSON-compatible data.
  */
-export function CommandSamplingToJSON(json: any): CommandSampling {
-    return CommandSamplingToJSONTyped(json, false);
+export function CommandSamplingToWire(json: any): CommandSampling {
+    return CommandSamplingToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandSampling` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandSamplingToJSONTyped(value?: CommandSampling | null, ignoreDiscriminator: boolean = false): any {
+export function CommandSamplingToWireTyped(value?: CommandSampling | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'algorithm': SamplingAlgorithmToJSON(value['algorithm']),
-        'color': ColorSamplingToJSON(value['color']),
+        'algorithm': SamplingAlgorithmToWire(value['algorithm']),
+        'color': ColorSamplingToWire(value['color']),
         'decimals': value['decimals'],
-        'easingBake': EasingBakeToJSON(value['easingBake']),
+        'easingBake': EasingBakeToWire(value['easingBake']),
         'endThreshold': value['endThreshold'],
-        'fade': FadeSamplingToJSON(value['fade']),
-        'move': MoveSamplingToJSON(value['move']),
-        'moveX': MoveXSamplingToJSON(value['moveX']),
-        'moveY': MoveYSamplingToJSON(value['moveY']),
-        'rotate': RotateSamplingToJSON(value['rotate']),
-        'scale': ScaleSamplingToJSON(value['scale']),
-        'scaleVec': ScaleVecSamplingToJSON(value['scaleVec']),
-        'smoothing': MotionSmoothingToJSON(value['smoothing']),
+        'fade': FadeSamplingToWire(value['fade']),
+        'move': MoveSamplingToWire(value['move']),
+        'moveX': MoveXSamplingToWire(value['moveX']),
+        'moveY': MoveYSamplingToWire(value['moveY']),
+        'rotate': RotateSamplingToWire(value['rotate']),
+        'scale': ScaleSamplingToWire(value['scale']),
+        'scaleVec': ScaleVecSamplingToWire(value['scaleVec']),
+        'smoothing': MotionSmoothingToWire(value['smoothing']),
         'startThreshold': value['startThreshold'],
         'threshold': value['threshold'],
         'timeStep': value['timeStep'],

@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { Timeline } from '../timeline/Timeline';
 import {
-    TimelineFromJSON,
-    TimelineFromJSONTyped,
-    TimelineToJSON,
-    TimelineToJSONTyped,
+    TimelineFromWire,
+    TimelineFromWireTyped,
+    TimelineToWire,
+    TimelineToWireTyped,
 } from '../timeline/Timeline';
 
 /**
@@ -84,61 +84,61 @@ export function instanceOfTransformTimeline3d(value: object): value is Transform
 /**
  * Decodes JSON data into `TransformTimeline3d`.
  */
-export function TransformTimeline3dFromJSON(json: any): TransformTimeline3d {
-    return TransformTimeline3dFromJSONTyped(json, false);
+export function TransformTimeline3dFromWire(json: any): TransformTimeline3d {
+    return TransformTimeline3dFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TransformTimeline3d`, optionally ignoring discriminators.
  */
-export function TransformTimeline3dFromJSONTyped(json: any, ignoreDiscriminator: boolean): TransformTimeline3d {
+export function TransformTimeline3dFromWireTyped(json: any, ignoreDiscriminator: boolean): TransformTimeline3d {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': json['color'] == null ? undefined : TimelineFromJSON(json['color']),
-        'opacity': json['opacity'] == null ? undefined : TimelineFromJSON(json['opacity']),
-        'orientation': json['orientation'] == null ? undefined : TimelineFromJSON(json['orientation']),
-        'pivot': json['pivot'] == null ? undefined : TimelineFromJSON(json['pivot']),
-        'position': json['position'] == null ? undefined : TimelineFromJSON(json['position']),
-        'rotation': json['rotation'] == null ? undefined : TimelineFromJSON(json['rotation']),
-        'rotationX': json['rotationX'] == null ? undefined : TimelineFromJSON(json['rotationX']),
-        'rotationY': json['rotationY'] == null ? undefined : TimelineFromJSON(json['rotationY']),
-        'rotationZ': json['rotationZ'] == null ? undefined : TimelineFromJSON(json['rotationZ']),
-        'scale': json['scale'] == null ? undefined : TimelineFromJSON(json['scale']),
-        'zDepth': json['zDepth'] == null ? undefined : TimelineFromJSON(json['zDepth']),
+        'color': json['color'] == null ? undefined : TimelineFromWire(json['color']),
+        'opacity': json['opacity'] == null ? undefined : TimelineFromWire(json['opacity']),
+        'orientation': json['orientation'] == null ? undefined : TimelineFromWire(json['orientation']),
+        'pivot': json['pivot'] == null ? undefined : TimelineFromWire(json['pivot']),
+        'position': json['position'] == null ? undefined : TimelineFromWire(json['position']),
+        'rotation': json['rotation'] == null ? undefined : TimelineFromWire(json['rotation']),
+        'rotationX': json['rotationX'] == null ? undefined : TimelineFromWire(json['rotationX']),
+        'rotationY': json['rotationY'] == null ? undefined : TimelineFromWire(json['rotationY']),
+        'rotationZ': json['rotationZ'] == null ? undefined : TimelineFromWire(json['rotationZ']),
+        'scale': json['scale'] == null ? undefined : TimelineFromWire(json['scale']),
+        'zDepth': json['zDepth'] == null ? undefined : TimelineFromWire(json['zDepth']),
     };
 }
 
 /**
  * Encodes `TransformTimeline3d` as JSON-compatible data.
  */
-export function TransformTimeline3dToJSON(json: any): TransformTimeline3d {
-    return TransformTimeline3dToJSONTyped(json, false);
+export function TransformTimeline3dToWire(json: any): TransformTimeline3d {
+    return TransformTimeline3dToWireTyped(json, false);
 }
 
 /**
  * Encodes `TransformTimeline3d` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TransformTimeline3dToJSONTyped(value?: TransformTimeline3d | null, ignoreDiscriminator: boolean = false): any {
+export function TransformTimeline3dToWireTyped(value?: TransformTimeline3d | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': TimelineToJSON(value['color']),
-        'opacity': TimelineToJSON(value['opacity']),
-        'orientation': TimelineToJSON(value['orientation']),
-        'pivot': TimelineToJSON(value['pivot']),
-        'position': TimelineToJSON(value['position']),
-        'rotation': TimelineToJSON(value['rotation']),
-        'rotationX': TimelineToJSON(value['rotationX']),
-        'rotationY': TimelineToJSON(value['rotationY']),
-        'rotationZ': TimelineToJSON(value['rotationZ']),
-        'scale': TimelineToJSON(value['scale']),
-        'zDepth': TimelineToJSON(value['zDepth']),
+        'color': TimelineToWire(value['color']),
+        'opacity': TimelineToWire(value['opacity']),
+        'orientation': TimelineToWire(value['orientation']),
+        'pivot': TimelineToWire(value['pivot']),
+        'position': TimelineToWire(value['position']),
+        'rotation': TimelineToWire(value['rotation']),
+        'rotationX': TimelineToWire(value['rotationX']),
+        'rotationY': TimelineToWire(value['rotationY']),
+        'rotationZ': TimelineToWire(value['rotationZ']),
+        'scale': TimelineToWire(value['scale']),
+        'zDepth': TimelineToWire(value['zDepth']),
     };
 }
 

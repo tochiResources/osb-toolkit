@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfColorToRgba8Request(value: object): value is ColorToRg
 /**
  * Decodes JSON data into `ColorToRgba8Request`.
  */
-export function ColorToRgba8RequestFromJSON(json: any): ColorToRgba8Request {
-    return ColorToRgba8RequestFromJSONTyped(json, false);
+export function ColorToRgba8RequestFromWire(json: any): ColorToRgba8Request {
+    return ColorToRgba8RequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorToRgba8Request`, optionally ignoring discriminators.
  */
-export function ColorToRgba8RequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorToRgba8Request {
+export function ColorToRgba8RequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorToRgba8Request {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': Color4FromJSON(json['color']),
+        'color': Color4FromWire(json['color']),
     };
 }
 
 /**
  * Encodes `ColorToRgba8Request` as JSON-compatible data.
  */
-export function ColorToRgba8RequestToJSON(json: any): ColorToRgba8Request {
-    return ColorToRgba8RequestToJSONTyped(json, false);
+export function ColorToRgba8RequestToWire(json: any): ColorToRgba8Request {
+    return ColorToRgba8RequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorToRgba8Request` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorToRgba8RequestToJSONTyped(value?: ColorToRgba8Request | null, ignoreDiscriminator: boolean = false): any {
+export function ColorToRgba8RequestToWireTyped(value?: ColorToRgba8Request | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
     };
 }
 

@@ -43,14 +43,14 @@ export function instanceOfGroupReverseDepthRequest(value: object): value is Grou
 /**
  * Decodes JSON data into `GroupReverseDepthRequest`.
  */
-export function GroupReverseDepthRequestFromJSON(json: any): GroupReverseDepthRequest {
-    return GroupReverseDepthRequestFromJSONTyped(json, false);
+export function GroupReverseDepthRequestFromWire(json: any): GroupReverseDepthRequest {
+    return GroupReverseDepthRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GroupReverseDepthRequest`, optionally ignoring discriminators.
  */
-export function GroupReverseDepthRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GroupReverseDepthRequest {
+export function GroupReverseDepthRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): GroupReverseDepthRequest {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function GroupReverseDepthRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `GroupReverseDepthRequest` as JSON-compatible data.
  */
-export function GroupReverseDepthRequestToJSON(json: any): GroupReverseDepthRequest {
-    return GroupReverseDepthRequestToJSONTyped(json, false);
+export function GroupReverseDepthRequestToWire(json: any): GroupReverseDepthRequest {
+    return GroupReverseDepthRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `GroupReverseDepthRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GroupReverseDepthRequestToJSONTyped(value?: GroupReverseDepthRequest | null, ignoreDiscriminator: boolean = false): any {
+export function GroupReverseDepthRequestToWireTyped(value?: GroupReverseDepthRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

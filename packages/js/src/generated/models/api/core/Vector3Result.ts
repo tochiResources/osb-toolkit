@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector3 } from '../../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../../core/Vector3';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfVector3Result(value: object): value is Vector3Result {
 /**
  * Decodes JSON data into `Vector3Result`.
  */
-export function Vector3ResultFromJSON(json: any): Vector3Result {
-    return Vector3ResultFromJSONTyped(json, false);
+export function Vector3ResultFromWire(json: any): Vector3Result {
+    return Vector3ResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Vector3Result`, optionally ignoring discriminators.
  */
-export function Vector3ResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): Vector3Result {
+export function Vector3ResultFromWireTyped(json: any, ignoreDiscriminator: boolean): Vector3Result {
     if (json == null) {
         return json;
     }
     return {
         
-        'value': Vector3FromJSON(json['value']),
+        'value': Vector3FromWire(json['value']),
     };
 }
 
 /**
  * Encodes `Vector3Result` as JSON-compatible data.
  */
-export function Vector3ResultToJSON(json: any): Vector3Result {
-    return Vector3ResultToJSONTyped(json, false);
+export function Vector3ResultToWire(json: any): Vector3Result {
+    return Vector3ResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `Vector3Result` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Vector3ResultToJSONTyped(value?: Vector3Result | null, ignoreDiscriminator: boolean = false): any {
+export function Vector3ResultToWireTyped(value?: Vector3Result | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'value': Vector3ToJSON(value['value']),
+        'value': Vector3ToWire(value['value']),
     };
 }
 

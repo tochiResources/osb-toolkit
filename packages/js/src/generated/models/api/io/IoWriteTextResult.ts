@@ -50,14 +50,14 @@ export function instanceOfIoWriteTextResult(value: object): value is IoWriteText
 /**
  * Decodes JSON data into `IoWriteTextResult`.
  */
-export function IoWriteTextResultFromJSON(json: any): IoWriteTextResult {
-    return IoWriteTextResultFromJSONTyped(json, false);
+export function IoWriteTextResultFromWire(json: any): IoWriteTextResult {
+    return IoWriteTextResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoWriteTextResult`, optionally ignoring discriminators.
  */
-export function IoWriteTextResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoWriteTextResult {
+export function IoWriteTextResultFromWireTyped(json: any, ignoreDiscriminator: boolean): IoWriteTextResult {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function IoWriteTextResultFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `IoWriteTextResult` as JSON-compatible data.
  */
-export function IoWriteTextResultToJSON(json: any): IoWriteTextResult {
-    return IoWriteTextResultToJSONTyped(json, false);
+export function IoWriteTextResultToWire(json: any): IoWriteTextResult {
+    return IoWriteTextResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoWriteTextResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoWriteTextResultToJSONTyped(value?: IoWriteTextResult | null, ignoreDiscriminator: boolean = false): any {
+export function IoWriteTextResultToWireTyped(value?: IoWriteTextResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

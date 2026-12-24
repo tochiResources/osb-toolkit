@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -71,21 +71,21 @@ export function instanceOfCreateSlantRequest(value: object): value is CreateSlan
 /**
  * Decodes JSON data into `CreateSlantRequest`.
  */
-export function CreateSlantRequestFromJSON(json: any): CreateSlantRequest {
-    return CreateSlantRequestFromJSONTyped(json, false);
+export function CreateSlantRequestFromWire(json: any): CreateSlantRequest {
+    return CreateSlantRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateSlantRequest`, optionally ignoring discriminators.
  */
-export function CreateSlantRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateSlantRequest {
+export function CreateSlantRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateSlantRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
-        'floor': json['floor'] === undefined ? undefined : json['floor'] === null ? null : Vector2FromJSON(json['floor']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
+        'floor': json['floor'] === undefined ? undefined : json['floor'] === null ? null : Vector2FromWire(json['floor']),
         'height': json['height'] === undefined ? undefined : json['height'] === null ? null : json['height'],
         'setColor': json['setColor'] === undefined ? undefined : json['setColor'] === null ? null : json['setColor'],
         'slant': json['slant'] === undefined ? undefined : json['slant'] === null ? null : json['slant'],
@@ -96,22 +96,22 @@ export function CreateSlantRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `CreateSlantRequest` as JSON-compatible data.
  */
-export function CreateSlantRequestToJSON(json: any): CreateSlantRequest {
-    return CreateSlantRequestToJSONTyped(json, false);
+export function CreateSlantRequestToWire(json: any): CreateSlantRequest {
+    return CreateSlantRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateSlantRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateSlantRequestToJSONTyped(value?: CreateSlantRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateSlantRequestToWireTyped(value?: CreateSlantRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
-        'floor': Vector2ToJSON(value['floor']),
+        'color': Color4ToWire(value['color']),
+        'floor': Vector2ToWire(value['floor']),
         'height': value['height'],
         'setColor': value['setColor'],
         'slant': value['slant'],

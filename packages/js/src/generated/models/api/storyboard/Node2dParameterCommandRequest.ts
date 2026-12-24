@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingValueFromJSON,
-    EasingValueFromJSONTyped,
-    EasingValueToJSON,
-    EasingValueToJSONTyped,
+    EasingValueFromWire,
+    EasingValueFromWireTyped,
+    EasingValueToWire,
+    EasingValueToWireTyped,
 } from '../../easing/EasingValue';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
+    Object2dFromWire,
+    Object2dFromWireTyped,
+    Object2dToWire,
+    Object2dToWireTyped,
 } from '../../storyboard/Object2d';
 import type { ParameterType } from '../../command/ParameterType';
 import {
-    ParameterTypeFromJSON,
-    ParameterTypeFromJSONTyped,
-    ParameterTypeToJSON,
-    ParameterTypeToJSONTyped,
+    ParameterTypeFromWire,
+    ParameterTypeFromWireTyped,
+    ParameterTypeToWire,
+    ParameterTypeToWireTyped,
 } from '../../command/ParameterType';
 
 /**
@@ -85,24 +85,24 @@ export function instanceOfNode2dParameterCommandRequest(value: object): value is
 /**
  * Decodes JSON data into `Node2dParameterCommandRequest`.
  */
-export function Node2dParameterCommandRequestFromJSON(json: any): Node2dParameterCommandRequest {
-    return Node2dParameterCommandRequestFromJSONTyped(json, false);
+export function Node2dParameterCommandRequestFromWire(json: any): Node2dParameterCommandRequest {
+    return Node2dParameterCommandRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node2dParameterCommandRequest`, optionally ignoring discriminators.
  */
-export function Node2dParameterCommandRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node2dParameterCommandRequest {
+export function Node2dParameterCommandRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Node2dParameterCommandRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromWire(json['easing']),
         'end': json['end'] == null ? undefined : json['end'],
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromJSON(json['object']),
-        'parameter': json['parameter'] === undefined ? undefined : json['parameter'] === null ? null : ParameterTypeFromJSON(json['parameter']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromWire(json['object']),
+        'parameter': json['parameter'] === undefined ? undefined : json['parameter'] === null ? null : ParameterTypeFromWire(json['parameter']),
         'start': json['start'] == null ? undefined : json['start'],
         'startTime': json['startTime'],
     };
@@ -111,25 +111,25 @@ export function Node2dParameterCommandRequestFromJSONTyped(json: any, ignoreDisc
 /**
  * Encodes `Node2dParameterCommandRequest` as JSON-compatible data.
  */
-export function Node2dParameterCommandRequestToJSON(json: any): Node2dParameterCommandRequest {
-    return Node2dParameterCommandRequestToJSONTyped(json, false);
+export function Node2dParameterCommandRequestToWire(json: any): Node2dParameterCommandRequest {
+    return Node2dParameterCommandRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node2dParameterCommandRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node2dParameterCommandRequestToJSONTyped(value?: Node2dParameterCommandRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Node2dParameterCommandRequestToWireTyped(value?: Node2dParameterCommandRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easing': EasingValueToJSON(value['easing']),
+        'easing': EasingValueToWire(value['easing']),
         'end': value['end'],
         'endTime': value['endTime'],
-        'object': Object2dToJSON(value['object']),
-        'parameter': ParameterTypeToJSON(value['parameter']),
+        'object': Object2dToWire(value['object']),
+        'parameter': ParameterTypeToWire(value['parameter']),
         'start': value['start'],
         'startTime': value['startTime'],
     };

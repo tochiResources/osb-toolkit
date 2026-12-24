@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Camera3dState } from '../../scene/Camera3dState';
 import {
-    Camera3dStateFromJSON,
-    Camera3dStateFromJSONTyped,
-    Camera3dStateToJSON,
-    Camera3dStateToJSONTyped,
+    Camera3dStateFromWire,
+    Camera3dStateFromWireTyped,
+    Camera3dStateToWire,
+    Camera3dStateToWireTyped,
 } from '../../scene/Camera3dState';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfCamera3dLinearizeZRequest(value: object): value is Cam
 /**
  * Decodes JSON data into `Camera3dLinearizeZRequest`.
  */
-export function Camera3dLinearizeZRequestFromJSON(json: any): Camera3dLinearizeZRequest {
-    return Camera3dLinearizeZRequestFromJSONTyped(json, false);
+export function Camera3dLinearizeZRequestFromWire(json: any): Camera3dLinearizeZRequest {
+    return Camera3dLinearizeZRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Camera3dLinearizeZRequest`, optionally ignoring discriminators.
  */
-export function Camera3dLinearizeZRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Camera3dLinearizeZRequest {
+export function Camera3dLinearizeZRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Camera3dLinearizeZRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'camera': Camera3dStateFromJSON(json['camera']),
+        'camera': Camera3dStateFromWire(json['camera']),
         'z': json['z'],
     };
 }
@@ -71,21 +71,21 @@ export function Camera3dLinearizeZRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `Camera3dLinearizeZRequest` as JSON-compatible data.
  */
-export function Camera3dLinearizeZRequestToJSON(json: any): Camera3dLinearizeZRequest {
-    return Camera3dLinearizeZRequestToJSONTyped(json, false);
+export function Camera3dLinearizeZRequestToWire(json: any): Camera3dLinearizeZRequest {
+    return Camera3dLinearizeZRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Camera3dLinearizeZRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Camera3dLinearizeZRequestToJSONTyped(value?: Camera3dLinearizeZRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Camera3dLinearizeZRequestToWireTyped(value?: Camera3dLinearizeZRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'camera': Camera3dStateToJSON(value['camera']),
+        'camera': Camera3dStateToWire(value['camera']),
         'z': value['z'],
     };
 }

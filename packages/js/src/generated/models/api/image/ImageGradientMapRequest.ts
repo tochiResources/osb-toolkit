@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { ImageColor } from '../../image/ImageColor';
 import {
-    ImageColorFromJSON,
-    ImageColorFromJSONTyped,
-    ImageColorToJSON,
-    ImageColorToJSONTyped,
+    ImageColorFromWire,
+    ImageColorFromWireTyped,
+    ImageColorToWire,
+    ImageColorToWireTyped,
 } from '../../image/ImageColor';
 import type { ImageGradientMap } from '../../image/ImageGradientMap';
 import {
-    ImageGradientMapFromJSON,
-    ImageGradientMapFromJSONTyped,
-    ImageGradientMapToJSON,
-    ImageGradientMapToJSONTyped,
+    ImageGradientMapFromWire,
+    ImageGradientMapFromWireTyped,
+    ImageGradientMapToWire,
+    ImageGradientMapToWireTyped,
 } from '../../image/ImageGradientMap';
 
 /**
@@ -67,21 +67,21 @@ export function instanceOfImageGradientMapRequest(value: object): value is Image
 /**
  * Decodes JSON data into `ImageGradientMapRequest`.
  */
-export function ImageGradientMapRequestFromJSON(json: any): ImageGradientMapRequest {
-    return ImageGradientMapRequestFromJSONTyped(json, false);
+export function ImageGradientMapRequestFromWire(json: any): ImageGradientMapRequest {
+    return ImageGradientMapRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImageGradientMapRequest`, optionally ignoring discriminators.
  */
-export function ImageGradientMapRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageGradientMapRequest {
+export function ImageGradientMapRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ImageGradientMapRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'black': ImageColorFromJSON(json['black']),
-        'white': ImageColorFromJSON(json['white']),
+        'black': ImageColorFromWire(json['black']),
+        'white': ImageColorFromWire(json['white']),
         'output': json['output'],
         'path': json['path'],
     };
@@ -90,22 +90,22 @@ export function ImageGradientMapRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `ImageGradientMapRequest` as JSON-compatible data.
  */
-export function ImageGradientMapRequestToJSON(json: any): ImageGradientMapRequest {
-    return ImageGradientMapRequestToJSONTyped(json, false);
+export function ImageGradientMapRequestToWire(json: any): ImageGradientMapRequest {
+    return ImageGradientMapRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImageGradientMapRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImageGradientMapRequestToJSONTyped(value?: ImageGradientMapRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ImageGradientMapRequestToWireTyped(value?: ImageGradientMapRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'black': ImageColorToJSON(value['black']),
-        'white': ImageColorToJSON(value['white']),
+        'black': ImageColorToWire(value['black']),
+        'white': ImageColorToWire(value['white']),
         'output': value['output'],
         'path': value['path'],
     };

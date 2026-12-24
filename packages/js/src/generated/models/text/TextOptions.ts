@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { Color4 } from '../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../color/Color4';
 
 /**
@@ -64,20 +64,20 @@ export function instanceOfTextOptions(value: object): value is TextOptions {
 /**
  * Decodes JSON data into `TextOptions`.
  */
-export function TextOptionsFromJSON(json: any): TextOptions {
-    return TextOptionsFromJSONTyped(json, false);
+export function TextOptionsFromWire(json: any): TextOptions {
+    return TextOptionsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TextOptions`, optionally ignoring discriminators.
  */
-export function TextOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextOptions {
+export function TextOptionsFromWireTyped(json: any, ignoreDiscriminator: boolean): TextOptions {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
         'fallbackAdvance': json['fallbackAdvance'] === undefined ? undefined : json['fallbackAdvance'] === null ? null : json['fallbackAdvance'],
         'lineSpacing': json['lineSpacing'] === undefined ? undefined : json['lineSpacing'] === null ? null : json['lineSpacing'],
         'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : json['origin'],
@@ -89,21 +89,21 @@ export function TextOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `TextOptions` as JSON-compatible data.
  */
-export function TextOptionsToJSON(json: any): TextOptions {
-    return TextOptionsToJSONTyped(json, false);
+export function TextOptionsToWire(json: any): TextOptions {
+    return TextOptionsToWireTyped(json, false);
 }
 
 /**
  * Encodes `TextOptions` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TextOptionsToJSONTyped(value?: TextOptions | null, ignoreDiscriminator: boolean = false): any {
+export function TextOptionsToWireTyped(value?: TextOptions | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
         'fallbackAdvance': value['fallbackAdvance'],
         'lineSpacing': value['lineSpacing'],
         'origin': value['origin'],

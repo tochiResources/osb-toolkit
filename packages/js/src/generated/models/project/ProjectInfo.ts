@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { ProjectManifest } from './ProjectManifest';
 import {
-    ProjectManifestFromJSON,
-    ProjectManifestFromJSONTyped,
-    ProjectManifestToJSON,
-    ProjectManifestToJSONTyped,
+    ProjectManifestFromWire,
+    ProjectManifestFromWireTyped,
+    ProjectManifestToWire,
+    ProjectManifestToWireTyped,
 } from './ProjectManifest';
 
 /**
@@ -55,14 +55,14 @@ export function instanceOfProjectInfo(value: object): value is ProjectInfo {
 /**
  * Decodes JSON data into `ProjectInfo`.
  */
-export function ProjectInfoFromJSON(json: any): ProjectInfo {
-    return ProjectInfoFromJSONTyped(json, false);
+export function ProjectInfoFromWire(json: any): ProjectInfo {
+    return ProjectInfoFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ProjectInfo`, optionally ignoring discriminators.
  */
-export function ProjectInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProjectInfo {
+export function ProjectInfoFromWireTyped(json: any, ignoreDiscriminator: boolean): ProjectInfo {
     if (json == null) {
         return json;
     }
@@ -70,21 +70,21 @@ export function ProjectInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean
         
         'assets': json['assets'],
         'hasDatabase': json['hasDatabase'],
-        'manifest': ProjectManifestFromJSON(json['manifest']),
+        'manifest': ProjectManifestFromWire(json['manifest']),
     };
 }
 
 /**
  * Encodes `ProjectInfo` as JSON-compatible data.
  */
-export function ProjectInfoToJSON(json: any): ProjectInfo {
-    return ProjectInfoToJSONTyped(json, false);
+export function ProjectInfoToWire(json: any): ProjectInfo {
+    return ProjectInfoToWireTyped(json, false);
 }
 
 /**
  * Encodes `ProjectInfo` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ProjectInfoToJSONTyped(value?: ProjectInfo | null, ignoreDiscriminator: boolean = false): any {
+export function ProjectInfoToWireTyped(value?: ProjectInfo | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -93,7 +93,7 @@ export function ProjectInfoToJSONTyped(value?: ProjectInfo | null, ignoreDiscrim
         
         'assets': value['assets'],
         'hasDatabase': value['hasDatabase'],
-        'manifest': ProjectManifestToJSON(value['manifest']),
+        'manifest': ProjectManifestToWire(value['manifest']),
     };
 }
 

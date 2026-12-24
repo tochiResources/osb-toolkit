@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -144,91 +144,91 @@ export function instanceOfCreateFaceTrackPointsRequest(value: object): value is 
 /**
  * Decodes JSON data into `CreateFaceTrackPointsRequest`.
  */
-export function CreateFaceTrackPointsRequestFromJSON(json: any): CreateFaceTrackPointsRequest {
-    return CreateFaceTrackPointsRequestFromJSONTyped(json, false);
+export function CreateFaceTrackPointsRequestFromWire(json: any): CreateFaceTrackPointsRequest {
+    return CreateFaceTrackPointsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateFaceTrackPointsRequest`, optionally ignoring discriminators.
  */
-export function CreateFaceTrackPointsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateFaceTrackPointsRequest {
+export function CreateFaceTrackPointsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateFaceTrackPointsRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'chin': json['chin'] === undefined ? undefined : json['chin'] === null ? null : Vector2FromJSON(json['chin']),
-        'leftEyeBottom': json['leftEyeBottom'] === undefined ? undefined : json['leftEyeBottom'] === null ? null : Vector2FromJSON(json['leftEyeBottom']),
-        'leftEyeInner': json['leftEyeInner'] === undefined ? undefined : json['leftEyeInner'] === null ? null : Vector2FromJSON(json['leftEyeInner']),
-        'leftEyeOuter': json['leftEyeOuter'] === undefined ? undefined : json['leftEyeOuter'] === null ? null : Vector2FromJSON(json['leftEyeOuter']),
-        'leftEyeTop': json['leftEyeTop'] === undefined ? undefined : json['leftEyeTop'] === null ? null : Vector2FromJSON(json['leftEyeTop']),
-        'leftEyebrowInner': json['leftEyebrowInner'] === undefined ? undefined : json['leftEyebrowInner'] === null ? null : Vector2FromJSON(json['leftEyebrowInner']),
-        'leftEyebrowMiddle': json['leftEyebrowMiddle'] === undefined ? undefined : json['leftEyebrowMiddle'] === null ? null : Vector2FromJSON(json['leftEyebrowMiddle']),
-        'leftEyebrowOuter': json['leftEyebrowOuter'] === undefined ? undefined : json['leftEyebrowOuter'] === null ? null : Vector2FromJSON(json['leftEyebrowOuter']),
-        'leftJaw': json['leftJaw'] === undefined ? undefined : json['leftJaw'] === null ? null : Vector2FromJSON(json['leftJaw']),
-        'leftNostril': json['leftNostril'] === undefined ? undefined : json['leftNostril'] === null ? null : Vector2FromJSON(json['leftNostril']),
-        'leftPupil': json['leftPupil'] === undefined ? undefined : json['leftPupil'] === null ? null : Vector2FromJSON(json['leftPupil']),
-        'mouthBottom': json['mouthBottom'] === undefined ? undefined : json['mouthBottom'] === null ? null : Vector2FromJSON(json['mouthBottom']),
-        'mouthLeft': json['mouthLeft'] === undefined ? undefined : json['mouthLeft'] === null ? null : Vector2FromJSON(json['mouthLeft']),
-        'mouthRight': json['mouthRight'] === undefined ? undefined : json['mouthRight'] === null ? null : Vector2FromJSON(json['mouthRight']),
-        'mouthTop': json['mouthTop'] === undefined ? undefined : json['mouthTop'] === null ? null : Vector2FromJSON(json['mouthTop']),
-        'noseTip': json['noseTip'] === undefined ? undefined : json['noseTip'] === null ? null : Vector2FromJSON(json['noseTip']),
-        'rightEyeBottom': json['rightEyeBottom'] === undefined ? undefined : json['rightEyeBottom'] === null ? null : Vector2FromJSON(json['rightEyeBottom']),
-        'rightEyeInner': json['rightEyeInner'] === undefined ? undefined : json['rightEyeInner'] === null ? null : Vector2FromJSON(json['rightEyeInner']),
-        'rightEyeOuter': json['rightEyeOuter'] === undefined ? undefined : json['rightEyeOuter'] === null ? null : Vector2FromJSON(json['rightEyeOuter']),
-        'rightEyeTop': json['rightEyeTop'] === undefined ? undefined : json['rightEyeTop'] === null ? null : Vector2FromJSON(json['rightEyeTop']),
-        'rightEyebrowInner': json['rightEyebrowInner'] === undefined ? undefined : json['rightEyebrowInner'] === null ? null : Vector2FromJSON(json['rightEyebrowInner']),
-        'rightEyebrowMiddle': json['rightEyebrowMiddle'] === undefined ? undefined : json['rightEyebrowMiddle'] === null ? null : Vector2FromJSON(json['rightEyebrowMiddle']),
-        'rightEyebrowOuter': json['rightEyebrowOuter'] === undefined ? undefined : json['rightEyebrowOuter'] === null ? null : Vector2FromJSON(json['rightEyebrowOuter']),
-        'rightJaw': json['rightJaw'] === undefined ? undefined : json['rightJaw'] === null ? null : Vector2FromJSON(json['rightJaw']),
-        'rightNostril': json['rightNostril'] === undefined ? undefined : json['rightNostril'] === null ? null : Vector2FromJSON(json['rightNostril']),
-        'rightPupil': json['rightPupil'] === undefined ? undefined : json['rightPupil'] === null ? null : Vector2FromJSON(json['rightPupil']),
+        'chin': json['chin'] === undefined ? undefined : json['chin'] === null ? null : Vector2FromWire(json['chin']),
+        'leftEyeBottom': json['leftEyeBottom'] === undefined ? undefined : json['leftEyeBottom'] === null ? null : Vector2FromWire(json['leftEyeBottom']),
+        'leftEyeInner': json['leftEyeInner'] === undefined ? undefined : json['leftEyeInner'] === null ? null : Vector2FromWire(json['leftEyeInner']),
+        'leftEyeOuter': json['leftEyeOuter'] === undefined ? undefined : json['leftEyeOuter'] === null ? null : Vector2FromWire(json['leftEyeOuter']),
+        'leftEyeTop': json['leftEyeTop'] === undefined ? undefined : json['leftEyeTop'] === null ? null : Vector2FromWire(json['leftEyeTop']),
+        'leftEyebrowInner': json['leftEyebrowInner'] === undefined ? undefined : json['leftEyebrowInner'] === null ? null : Vector2FromWire(json['leftEyebrowInner']),
+        'leftEyebrowMiddle': json['leftEyebrowMiddle'] === undefined ? undefined : json['leftEyebrowMiddle'] === null ? null : Vector2FromWire(json['leftEyebrowMiddle']),
+        'leftEyebrowOuter': json['leftEyebrowOuter'] === undefined ? undefined : json['leftEyebrowOuter'] === null ? null : Vector2FromWire(json['leftEyebrowOuter']),
+        'leftJaw': json['leftJaw'] === undefined ? undefined : json['leftJaw'] === null ? null : Vector2FromWire(json['leftJaw']),
+        'leftNostril': json['leftNostril'] === undefined ? undefined : json['leftNostril'] === null ? null : Vector2FromWire(json['leftNostril']),
+        'leftPupil': json['leftPupil'] === undefined ? undefined : json['leftPupil'] === null ? null : Vector2FromWire(json['leftPupil']),
+        'mouthBottom': json['mouthBottom'] === undefined ? undefined : json['mouthBottom'] === null ? null : Vector2FromWire(json['mouthBottom']),
+        'mouthLeft': json['mouthLeft'] === undefined ? undefined : json['mouthLeft'] === null ? null : Vector2FromWire(json['mouthLeft']),
+        'mouthRight': json['mouthRight'] === undefined ? undefined : json['mouthRight'] === null ? null : Vector2FromWire(json['mouthRight']),
+        'mouthTop': json['mouthTop'] === undefined ? undefined : json['mouthTop'] === null ? null : Vector2FromWire(json['mouthTop']),
+        'noseTip': json['noseTip'] === undefined ? undefined : json['noseTip'] === null ? null : Vector2FromWire(json['noseTip']),
+        'rightEyeBottom': json['rightEyeBottom'] === undefined ? undefined : json['rightEyeBottom'] === null ? null : Vector2FromWire(json['rightEyeBottom']),
+        'rightEyeInner': json['rightEyeInner'] === undefined ? undefined : json['rightEyeInner'] === null ? null : Vector2FromWire(json['rightEyeInner']),
+        'rightEyeOuter': json['rightEyeOuter'] === undefined ? undefined : json['rightEyeOuter'] === null ? null : Vector2FromWire(json['rightEyeOuter']),
+        'rightEyeTop': json['rightEyeTop'] === undefined ? undefined : json['rightEyeTop'] === null ? null : Vector2FromWire(json['rightEyeTop']),
+        'rightEyebrowInner': json['rightEyebrowInner'] === undefined ? undefined : json['rightEyebrowInner'] === null ? null : Vector2FromWire(json['rightEyebrowInner']),
+        'rightEyebrowMiddle': json['rightEyebrowMiddle'] === undefined ? undefined : json['rightEyebrowMiddle'] === null ? null : Vector2FromWire(json['rightEyebrowMiddle']),
+        'rightEyebrowOuter': json['rightEyebrowOuter'] === undefined ? undefined : json['rightEyebrowOuter'] === null ? null : Vector2FromWire(json['rightEyebrowOuter']),
+        'rightJaw': json['rightJaw'] === undefined ? undefined : json['rightJaw'] === null ? null : Vector2FromWire(json['rightJaw']),
+        'rightNostril': json['rightNostril'] === undefined ? undefined : json['rightNostril'] === null ? null : Vector2FromWire(json['rightNostril']),
+        'rightPupil': json['rightPupil'] === undefined ? undefined : json['rightPupil'] === null ? null : Vector2FromWire(json['rightPupil']),
     };
 }
 
 /**
  * Encodes `CreateFaceTrackPointsRequest` as JSON-compatible data.
  */
-export function CreateFaceTrackPointsRequestToJSON(json: any): CreateFaceTrackPointsRequest {
-    return CreateFaceTrackPointsRequestToJSONTyped(json, false);
+export function CreateFaceTrackPointsRequestToWire(json: any): CreateFaceTrackPointsRequest {
+    return CreateFaceTrackPointsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateFaceTrackPointsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateFaceTrackPointsRequestToJSONTyped(value?: CreateFaceTrackPointsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateFaceTrackPointsRequestToWireTyped(value?: CreateFaceTrackPointsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'chin': Vector2ToJSON(value['chin']),
-        'leftEyeBottom': Vector2ToJSON(value['leftEyeBottom']),
-        'leftEyeInner': Vector2ToJSON(value['leftEyeInner']),
-        'leftEyeOuter': Vector2ToJSON(value['leftEyeOuter']),
-        'leftEyeTop': Vector2ToJSON(value['leftEyeTop']),
-        'leftEyebrowInner': Vector2ToJSON(value['leftEyebrowInner']),
-        'leftEyebrowMiddle': Vector2ToJSON(value['leftEyebrowMiddle']),
-        'leftEyebrowOuter': Vector2ToJSON(value['leftEyebrowOuter']),
-        'leftJaw': Vector2ToJSON(value['leftJaw']),
-        'leftNostril': Vector2ToJSON(value['leftNostril']),
-        'leftPupil': Vector2ToJSON(value['leftPupil']),
-        'mouthBottom': Vector2ToJSON(value['mouthBottom']),
-        'mouthLeft': Vector2ToJSON(value['mouthLeft']),
-        'mouthRight': Vector2ToJSON(value['mouthRight']),
-        'mouthTop': Vector2ToJSON(value['mouthTop']),
-        'noseTip': Vector2ToJSON(value['noseTip']),
-        'rightEyeBottom': Vector2ToJSON(value['rightEyeBottom']),
-        'rightEyeInner': Vector2ToJSON(value['rightEyeInner']),
-        'rightEyeOuter': Vector2ToJSON(value['rightEyeOuter']),
-        'rightEyeTop': Vector2ToJSON(value['rightEyeTop']),
-        'rightEyebrowInner': Vector2ToJSON(value['rightEyebrowInner']),
-        'rightEyebrowMiddle': Vector2ToJSON(value['rightEyebrowMiddle']),
-        'rightEyebrowOuter': Vector2ToJSON(value['rightEyebrowOuter']),
-        'rightJaw': Vector2ToJSON(value['rightJaw']),
-        'rightNostril': Vector2ToJSON(value['rightNostril']),
-        'rightPupil': Vector2ToJSON(value['rightPupil']),
+        'chin': Vector2ToWire(value['chin']),
+        'leftEyeBottom': Vector2ToWire(value['leftEyeBottom']),
+        'leftEyeInner': Vector2ToWire(value['leftEyeInner']),
+        'leftEyeOuter': Vector2ToWire(value['leftEyeOuter']),
+        'leftEyeTop': Vector2ToWire(value['leftEyeTop']),
+        'leftEyebrowInner': Vector2ToWire(value['leftEyebrowInner']),
+        'leftEyebrowMiddle': Vector2ToWire(value['leftEyebrowMiddle']),
+        'leftEyebrowOuter': Vector2ToWire(value['leftEyebrowOuter']),
+        'leftJaw': Vector2ToWire(value['leftJaw']),
+        'leftNostril': Vector2ToWire(value['leftNostril']),
+        'leftPupil': Vector2ToWire(value['leftPupil']),
+        'mouthBottom': Vector2ToWire(value['mouthBottom']),
+        'mouthLeft': Vector2ToWire(value['mouthLeft']),
+        'mouthRight': Vector2ToWire(value['mouthRight']),
+        'mouthTop': Vector2ToWire(value['mouthTop']),
+        'noseTip': Vector2ToWire(value['noseTip']),
+        'rightEyeBottom': Vector2ToWire(value['rightEyeBottom']),
+        'rightEyeInner': Vector2ToWire(value['rightEyeInner']),
+        'rightEyeOuter': Vector2ToWire(value['rightEyeOuter']),
+        'rightEyeTop': Vector2ToWire(value['rightEyeTop']),
+        'rightEyebrowInner': Vector2ToWire(value['rightEyebrowInner']),
+        'rightEyebrowMiddle': Vector2ToWire(value['rightEyebrowMiddle']),
+        'rightEyebrowOuter': Vector2ToWire(value['rightEyebrowOuter']),
+        'rightJaw': Vector2ToWire(value['rightJaw']),
+        'rightNostril': Vector2ToWire(value['rightNostril']),
+        'rightPupil': Vector2ToWire(value['rightPupil']),
     };
 }
 

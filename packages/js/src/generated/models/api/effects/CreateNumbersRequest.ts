@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -103,14 +103,14 @@ export function instanceOfCreateNumbersRequest(value: object): value is CreateNu
 /**
  * Decodes JSON data into `CreateNumbersRequest`.
  */
-export function CreateNumbersRequestFromJSON(json: any): CreateNumbersRequest {
-    return CreateNumbersRequestFromJSONTyped(json, false);
+export function CreateNumbersRequestFromWire(json: any): CreateNumbersRequest {
+    return CreateNumbersRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateNumbersRequest`, optionally ignoring discriminators.
  */
-export function CreateNumbersRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateNumbersRequest {
+export function CreateNumbersRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateNumbersRequest {
     if (json == null) {
         return json;
     }
@@ -118,9 +118,9 @@ export function CreateNumbersRequestFromJSONTyped(json: any, ignoreDiscriminator
         
         'compositeOnOriginal': json['compositeOnOriginal'] === undefined ? undefined : json['compositeOnOriginal'] === null ? null : json['compositeOnOriginal'],
         'fillAndStrokeDisplayOptions': json['fillAndStrokeDisplayOptions'] === undefined ? undefined : json['fillAndStrokeDisplayOptions'] === null ? null : json['fillAndStrokeDisplayOptions'],
-        'fillAndStrokeFillColor': json['fillAndStrokeFillColor'] === undefined ? undefined : json['fillAndStrokeFillColor'] === null ? null : Color4FromJSON(json['fillAndStrokeFillColor']),
-        'fillAndStrokePosition': json['fillAndStrokePosition'] === undefined ? undefined : json['fillAndStrokePosition'] === null ? null : Vector2FromJSON(json['fillAndStrokePosition']),
-        'fillAndStrokeStrokeColor': json['fillAndStrokeStrokeColor'] === undefined ? undefined : json['fillAndStrokeStrokeColor'] === null ? null : Color4FromJSON(json['fillAndStrokeStrokeColor']),
+        'fillAndStrokeFillColor': json['fillAndStrokeFillColor'] === undefined ? undefined : json['fillAndStrokeFillColor'] === null ? null : Color4FromWire(json['fillAndStrokeFillColor']),
+        'fillAndStrokePosition': json['fillAndStrokePosition'] === undefined ? undefined : json['fillAndStrokePosition'] === null ? null : Vector2FromWire(json['fillAndStrokePosition']),
+        'fillAndStrokeStrokeColor': json['fillAndStrokeStrokeColor'] === undefined ? undefined : json['fillAndStrokeStrokeColor'] === null ? null : Color4FromWire(json['fillAndStrokeStrokeColor']),
         'fillAndStrokeStrokeWidth': json['fillAndStrokeStrokeWidth'] === undefined ? undefined : json['fillAndStrokeStrokeWidth'] === null ? null : json['fillAndStrokeStrokeWidth'],
         'formatCurrentTimeDate': json['formatCurrentTimeDate'] === undefined ? undefined : json['formatCurrentTimeDate'] === null ? null : json['formatCurrentTimeDate'],
         'formatDecimalPlaces': json['formatDecimalPlaces'] === undefined ? undefined : json['formatDecimalPlaces'] === null ? null : json['formatDecimalPlaces'],
@@ -136,14 +136,14 @@ export function CreateNumbersRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `CreateNumbersRequest` as JSON-compatible data.
  */
-export function CreateNumbersRequestToJSON(json: any): CreateNumbersRequest {
-    return CreateNumbersRequestToJSONTyped(json, false);
+export function CreateNumbersRequestToWire(json: any): CreateNumbersRequest {
+    return CreateNumbersRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateNumbersRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateNumbersRequestToJSONTyped(value?: CreateNumbersRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateNumbersRequestToWireTyped(value?: CreateNumbersRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -152,9 +152,9 @@ export function CreateNumbersRequestToJSONTyped(value?: CreateNumbersRequest | n
         
         'compositeOnOriginal': value['compositeOnOriginal'],
         'fillAndStrokeDisplayOptions': value['fillAndStrokeDisplayOptions'],
-        'fillAndStrokeFillColor': Color4ToJSON(value['fillAndStrokeFillColor']),
-        'fillAndStrokePosition': Vector2ToJSON(value['fillAndStrokePosition']),
-        'fillAndStrokeStrokeColor': Color4ToJSON(value['fillAndStrokeStrokeColor']),
+        'fillAndStrokeFillColor': Color4ToWire(value['fillAndStrokeFillColor']),
+        'fillAndStrokePosition': Vector2ToWire(value['fillAndStrokePosition']),
+        'fillAndStrokeStrokeColor': Color4ToWire(value['fillAndStrokeStrokeColor']),
         'fillAndStrokeStrokeWidth': value['fillAndStrokeStrokeWidth'],
         'formatCurrentTimeDate': value['formatCurrentTimeDate'],
         'formatDecimalPlaces': value['formatDecimalPlaces'],

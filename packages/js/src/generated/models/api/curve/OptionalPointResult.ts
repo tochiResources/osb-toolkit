@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -44,41 +44,41 @@ export function instanceOfOptionalPointResult(value: object): value is OptionalP
 /**
  * Decodes JSON data into `OptionalPointResult`.
  */
-export function OptionalPointResultFromJSON(json: any): OptionalPointResult {
-    return OptionalPointResultFromJSONTyped(json, false);
+export function OptionalPointResultFromWire(json: any): OptionalPointResult {
+    return OptionalPointResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OptionalPointResult`, optionally ignoring discriminators.
  */
-export function OptionalPointResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptionalPointResult {
+export function OptionalPointResultFromWireTyped(json: any, ignoreDiscriminator: boolean): OptionalPointResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'point': json['point'] === undefined ? undefined : json['point'] === null ? null : Vector2FromJSON(json['point']),
+        'point': json['point'] === undefined ? undefined : json['point'] === null ? null : Vector2FromWire(json['point']),
     };
 }
 
 /**
  * Encodes `OptionalPointResult` as JSON-compatible data.
  */
-export function OptionalPointResultToJSON(json: any): OptionalPointResult {
-    return OptionalPointResultToJSONTyped(json, false);
+export function OptionalPointResultToWire(json: any): OptionalPointResult {
+    return OptionalPointResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `OptionalPointResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OptionalPointResultToJSONTyped(value?: OptionalPointResult | null, ignoreDiscriminator: boolean = false): any {
+export function OptionalPointResultToWireTyped(value?: OptionalPointResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'point': Vector2ToJSON(value['point']),
+        'point': Vector2ToWire(value['point']),
     };
 }
 

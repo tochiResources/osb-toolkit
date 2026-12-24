@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -87,23 +87,23 @@ export function instanceOfCreateCheckerboardRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateCheckerboardRequest`.
  */
-export function CreateCheckerboardRequestFromJSON(json: any): CreateCheckerboardRequest {
-    return CreateCheckerboardRequestFromJSONTyped(json, false);
+export function CreateCheckerboardRequestFromWire(json: any): CreateCheckerboardRequest {
+    return CreateCheckerboardRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateCheckerboardRequest`, optionally ignoring discriminators.
  */
-export function CreateCheckerboardRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCheckerboardRequest {
+export function CreateCheckerboardRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateCheckerboardRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'anchor': json['anchor'] === undefined ? undefined : json['anchor'] === null ? null : Vector2FromJSON(json['anchor']),
+        'anchor': json['anchor'] === undefined ? undefined : json['anchor'] === null ? null : Vector2FromWire(json['anchor']),
         'blendingMode': json['blendingMode'] === undefined ? undefined : json['blendingMode'] === null ? null : json['blendingMode'],
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
-        'corner': json['corner'] === undefined ? undefined : json['corner'] === null ? null : Vector2FromJSON(json['corner']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
+        'corner': json['corner'] === undefined ? undefined : json['corner'] === null ? null : Vector2FromWire(json['corner']),
         'featherFeatherHeight': json['featherFeatherHeight'] === undefined ? undefined : json['featherFeatherHeight'] === null ? null : json['featherFeatherHeight'],
         'featherFeatherWidth': json['featherFeatherWidth'] === undefined ? undefined : json['featherFeatherWidth'] === null ? null : json['featherFeatherWidth'],
         'height': json['height'] === undefined ? undefined : json['height'] === null ? null : json['height'],
@@ -116,24 +116,24 @@ export function CreateCheckerboardRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateCheckerboardRequest` as JSON-compatible data.
  */
-export function CreateCheckerboardRequestToJSON(json: any): CreateCheckerboardRequest {
-    return CreateCheckerboardRequestToJSONTyped(json, false);
+export function CreateCheckerboardRequestToWire(json: any): CreateCheckerboardRequest {
+    return CreateCheckerboardRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateCheckerboardRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateCheckerboardRequestToJSONTyped(value?: CreateCheckerboardRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateCheckerboardRequestToWireTyped(value?: CreateCheckerboardRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'anchor': Vector2ToJSON(value['anchor']),
+        'anchor': Vector2ToWire(value['anchor']),
         'blendingMode': value['blendingMode'],
-        'color': Color4ToJSON(value['color']),
-        'corner': Vector2ToJSON(value['corner']),
+        'color': Color4ToWire(value['color']),
+        'corner': Vector2ToWire(value['corner']),
         'featherFeatherHeight': value['featherFeatherHeight'],
         'featherFeatherWidth': value['featherFeatherWidth'],
         'height': value['height'],

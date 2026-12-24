@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -72,14 +72,14 @@ export function instanceOfCreateAdvancedSpillSuppressorRequest(value: object): v
 /**
  * Decodes JSON data into `CreateAdvancedSpillSuppressorRequest`.
  */
-export function CreateAdvancedSpillSuppressorRequestFromJSON(json: any): CreateAdvancedSpillSuppressorRequest {
-    return CreateAdvancedSpillSuppressorRequestFromJSONTyped(json, false);
+export function CreateAdvancedSpillSuppressorRequestFromWire(json: any): CreateAdvancedSpillSuppressorRequest {
+    return CreateAdvancedSpillSuppressorRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateAdvancedSpillSuppressorRequest`, optionally ignoring discriminators.
  */
-export function CreateAdvancedSpillSuppressorRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateAdvancedSpillSuppressorRequest {
+export function CreateAdvancedSpillSuppressorRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateAdvancedSpillSuppressorRequest {
     if (json == null) {
         return json;
     }
@@ -88,7 +88,7 @@ export function CreateAdvancedSpillSuppressorRequestFromJSONTyped(json: any, ign
         'method': json['method'] === undefined ? undefined : json['method'] === null ? null : json['method'],
         'suppression': json['suppression'] === undefined ? undefined : json['suppression'] === null ? null : json['suppression'],
         'ultraSettingsDesaturate': json['ultraSettingsDesaturate'] === undefined ? undefined : json['ultraSettingsDesaturate'] === null ? null : json['ultraSettingsDesaturate'],
-        'ultraSettingsKeyColor': json['ultraSettingsKeyColor'] === undefined ? undefined : json['ultraSettingsKeyColor'] === null ? null : Color4FromJSON(json['ultraSettingsKeyColor']),
+        'ultraSettingsKeyColor': json['ultraSettingsKeyColor'] === undefined ? undefined : json['ultraSettingsKeyColor'] === null ? null : Color4FromWire(json['ultraSettingsKeyColor']),
         'ultraSettingsLumaCorrection': json['ultraSettingsLumaCorrection'] === undefined ? undefined : json['ultraSettingsLumaCorrection'] === null ? null : json['ultraSettingsLumaCorrection'],
         'ultraSettingsSpillColorCorrection': json['ultraSettingsSpillColorCorrection'] === undefined ? undefined : json['ultraSettingsSpillColorCorrection'] === null ? null : json['ultraSettingsSpillColorCorrection'],
         'ultraSettingsSpillRange': json['ultraSettingsSpillRange'] === undefined ? undefined : json['ultraSettingsSpillRange'] === null ? null : json['ultraSettingsSpillRange'],
@@ -99,14 +99,14 @@ export function CreateAdvancedSpillSuppressorRequestFromJSONTyped(json: any, ign
 /**
  * Encodes `CreateAdvancedSpillSuppressorRequest` as JSON-compatible data.
  */
-export function CreateAdvancedSpillSuppressorRequestToJSON(json: any): CreateAdvancedSpillSuppressorRequest {
-    return CreateAdvancedSpillSuppressorRequestToJSONTyped(json, false);
+export function CreateAdvancedSpillSuppressorRequestToWire(json: any): CreateAdvancedSpillSuppressorRequest {
+    return CreateAdvancedSpillSuppressorRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateAdvancedSpillSuppressorRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateAdvancedSpillSuppressorRequestToJSONTyped(value?: CreateAdvancedSpillSuppressorRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateAdvancedSpillSuppressorRequestToWireTyped(value?: CreateAdvancedSpillSuppressorRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -116,7 +116,7 @@ export function CreateAdvancedSpillSuppressorRequestToJSONTyped(value?: CreateAd
         'method': value['method'],
         'suppression': value['suppression'],
         'ultraSettingsDesaturate': value['ultraSettingsDesaturate'],
-        'ultraSettingsKeyColor': Color4ToJSON(value['ultraSettingsKeyColor']),
+        'ultraSettingsKeyColor': Color4ToWire(value['ultraSettingsKeyColor']),
         'ultraSettingsLumaCorrection': value['ultraSettingsLumaCorrection'],
         'ultraSettingsSpillColorCorrection': value['ultraSettingsSpillColorCorrection'],
         'ultraSettingsSpillRange': value['ultraSettingsSpillRange'],

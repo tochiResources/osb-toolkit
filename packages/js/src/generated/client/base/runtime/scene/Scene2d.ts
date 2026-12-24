@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import type { Layer } from '../../../runtime/storyboard/Layer';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Scene2dAPI } from '../../../../api/scene/Scene2dAPI';
@@ -80,7 +79,7 @@ export abstract class Scene2d extends StoryboardObjectScene2dBase implements Dis
             : (() => {
                   throw new TypeError(`addTimeline: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Scene2dAPI(this.configuration).addTimeline({ ...options, scene: this.value } as Parameters<Scene2dAPI['addTimeline']>[0]));
+        const value = new Scene2dAPI(this.configuration).addTimeline({ ...options, scene: this.value } as Parameters<Scene2dAPI['addTimeline']>[0]);
         return this.createValueClient('Scene2d', value) as Scene2dRuntime;
     }
 
@@ -116,7 +115,7 @@ export abstract class Scene2d extends StoryboardObjectScene2dBase implements Dis
             : (() => {
                   throw new TypeError(`colorAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Scene2dAPI(this.configuration).colorAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['colorAt']>[0])).value;
+        return new Scene2dAPI(this.configuration).colorAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['colorAt']>[0]).value;
     }
 
     /**
@@ -125,7 +124,7 @@ export abstract class Scene2d extends StoryboardObjectScene2dBase implements Dis
      * @returns Set the 2d scene's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     configure(options: Scene2dConfigureOptions): Scene2dInfo {
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Scene2dAPI(this.configuration).configure({ ...options, scene: this.value } as Parameters<Scene2dAPI['configure']>[0]));
+        return new Scene2dAPI(this.configuration).configure({ ...options, scene: this.value } as Parameters<Scene2dAPI['configure']>[0]);
     }
 
     /**
@@ -179,7 +178,7 @@ export abstract class Scene2d extends StoryboardObjectScene2dBase implements Dis
             : (() => {
                   throw new TypeError(`createCamera2d: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Scene2dAPI(this.configuration).createCamera2d(options));
+        const value = new Scene2dAPI(this.configuration).createCamera2d(options);
         return this.createValueClient('Camera2d', value) as Camera2d;
     }
 
@@ -234,7 +233,7 @@ export abstract class Scene2d extends StoryboardObjectScene2dBase implements Dis
             : (() => {
                   throw new TypeError(`createCamera3d: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Scene2dAPI(this.configuration).createCamera3d(options));
+        const value = new Scene2dAPI(this.configuration).createCamera3d(options);
         return this.createValueClient('Camera3d', value) as Camera3d;
     }
 
@@ -289,14 +288,14 @@ export abstract class Scene2d extends StoryboardObjectScene2dBase implements Dis
             : (() => {
                   throw new TypeError(`createNode: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Scene2dAPI(this.configuration).createNode((() => {
+        const value = new Scene2dAPI(this.configuration).createNode((() => {
             const layerValue = (options as Node2dCreateOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
                 const { layer: _layer, ...rest } = options as Node2dCreateOptions;
                 return { ...rest, layerHandle: (layerValue as { handle?: number }).handle } as unknown as Parameters<Scene2dAPI['createNode']>[0];
             }
             return options as unknown as Parameters<Scene2dAPI['createNode']>[0];
-        })()));
+        })());
         return this.createValueClient('Node2d', value) as Node2d;
     }
 
@@ -351,7 +350,7 @@ export abstract class Scene2d extends StoryboardObjectScene2dBase implements Dis
             : (() => {
                   throw new TypeError(`getCamera: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Scene2dAPI(this.configuration).getCamera({ ...options, scene: this.value } as Parameters<Scene2dAPI['getCamera']>[0])) as { camera2d?: unknown; camera3d?: unknown };
+        const value = new Scene2dAPI(this.configuration).getCamera({ ...options, scene: this.value } as Parameters<Scene2dAPI['getCamera']>[0]) as { camera2d?: unknown; camera3d?: unknown };
         return value.camera2d != null
             ? (this.createValueClient('Camera2d', value.camera2d) as Camera2d)
             : (this.createValueClient('Camera3d', value.camera3d ?? {}) as Camera3d);
@@ -408,7 +407,7 @@ export abstract class Scene2d extends StoryboardObjectScene2dBase implements Dis
             : (() => {
                   throw new TypeError(`getCamera2d: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Scene2dAPI(this.configuration).getCamera2d({ ...options, scene: this.value } as Parameters<Scene2dAPI['getCamera2d']>[0]));
+        const value = new Scene2dAPI(this.configuration).getCamera2d({ ...options, scene: this.value } as Parameters<Scene2dAPI['getCamera2d']>[0]);
         return this.createValueClient('Camera2d', value) as Camera2d;
     }
 
@@ -463,7 +462,7 @@ export abstract class Scene2d extends StoryboardObjectScene2dBase implements Dis
             : (() => {
                   throw new TypeError(`getCamera3d: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Scene2dAPI(this.configuration).getCamera3d({ ...options, scene: this.value } as Parameters<Scene2dAPI['getCamera3d']>[0]));
+        const value = new Scene2dAPI(this.configuration).getCamera3d({ ...options, scene: this.value } as Parameters<Scene2dAPI['getCamera3d']>[0]);
         return this.createValueClient('Camera3d', value) as Camera3d;
     }
 
@@ -518,7 +517,7 @@ export abstract class Scene2d extends StoryboardObjectScene2dBase implements Dis
             : (() => {
                   throw new TypeError(`getNode: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Scene2dAPI(this.configuration).getNode({ ...options, scene: this.value } as Parameters<Scene2dAPI['getNode']>[0]));
+        const value = new Scene2dAPI(this.configuration).getNode({ ...options, scene: this.value } as Parameters<Scene2dAPI['getNode']>[0]);
         return this.createValueClient('Node2d', value) as Node2d;
     }
 
@@ -563,7 +562,7 @@ export abstract class Scene2d extends StoryboardObjectScene2dBase implements Dis
             : (() => {
                   throw new TypeError(`opacityAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Scene2dAPI(this.configuration).opacityAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['opacityAt']>[0])).value;
+        return new Scene2dAPI(this.configuration).opacityAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['opacityAt']>[0]).value;
     }
 
     /**
@@ -598,7 +597,7 @@ export abstract class Scene2d extends StoryboardObjectScene2dBase implements Dis
             : (() => {
                   throw new TypeError(`positionAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Scene2dAPI(this.configuration).positionAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['positionAt']>[0])).value;
+        return new Scene2dAPI(this.configuration).positionAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['positionAt']>[0]).value;
     }
 
     /**
@@ -633,7 +632,7 @@ export abstract class Scene2d extends StoryboardObjectScene2dBase implements Dis
             : (() => {
                   throw new TypeError(`rotationAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Scene2dAPI(this.configuration).rotationAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['rotationAt']>[0])).value;
+        return new Scene2dAPI(this.configuration).rotationAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['rotationAt']>[0]).value;
     }
 
     /**
@@ -668,7 +667,7 @@ export abstract class Scene2d extends StoryboardObjectScene2dBase implements Dis
             : (() => {
                   throw new TypeError(`scaleAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Scene2dAPI(this.configuration).scaleAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['scaleAt']>[0])).value;
+        return new Scene2dAPI(this.configuration).scaleAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['scaleAt']>[0]).value;
     }
 
     /**
@@ -703,7 +702,7 @@ export abstract class Scene2d extends StoryboardObjectScene2dBase implements Dis
             : (() => {
                   throw new TypeError(`stateAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Scene2dAPI(this.configuration).stateAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['stateAt']>[0]));
+        return new Scene2dAPI(this.configuration).stateAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['stateAt']>[0]);
     }
 
     /**
@@ -738,7 +737,7 @@ export abstract class Scene2d extends StoryboardObjectScene2dBase implements Dis
             : (() => {
                   throw new TypeError(`worldColorAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Scene2dAPI(this.configuration).worldColorAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['worldColorAt']>[0])).value;
+        return new Scene2dAPI(this.configuration).worldColorAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['worldColorAt']>[0]).value;
     }
 
     /**
@@ -773,7 +772,7 @@ export abstract class Scene2d extends StoryboardObjectScene2dBase implements Dis
             : (() => {
                   throw new TypeError(`worldOpacityAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Scene2dAPI(this.configuration).worldOpacityAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['worldOpacityAt']>[0])).value;
+        return new Scene2dAPI(this.configuration).worldOpacityAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['worldOpacityAt']>[0]).value;
     }
 
     /**
@@ -808,7 +807,7 @@ export abstract class Scene2d extends StoryboardObjectScene2dBase implements Dis
             : (() => {
                   throw new TypeError(`worldPositionAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Scene2dAPI(this.configuration).worldPositionAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['worldPositionAt']>[0])).value;
+        return new Scene2dAPI(this.configuration).worldPositionAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['worldPositionAt']>[0]).value;
     }
 
     /**
@@ -843,7 +842,7 @@ export abstract class Scene2d extends StoryboardObjectScene2dBase implements Dis
             : (() => {
                   throw new TypeError(`worldRotationAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Scene2dAPI(this.configuration).worldRotationAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['worldRotationAt']>[0])).value;
+        return new Scene2dAPI(this.configuration).worldRotationAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['worldRotationAt']>[0]).value;
     }
 
     /**
@@ -878,6 +877,6 @@ export abstract class Scene2d extends StoryboardObjectScene2dBase implements Dis
             : (() => {
                   throw new TypeError(`worldScaleAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Scene2dAPI(this.configuration).worldScaleAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['worldScaleAt']>[0])).value;
+        return new Scene2dAPI(this.configuration).worldScaleAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['worldScaleAt']>[0]).value;
     }
 }

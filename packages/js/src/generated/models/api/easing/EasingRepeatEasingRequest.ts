@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { OsbEasing } from '../../easing/OsbEasing';
 import {
-    OsbEasingFromJSON,
-    OsbEasingFromJSONTyped,
-    OsbEasingToJSON,
-    OsbEasingToJSONTyped,
+    OsbEasingFromWire,
+    OsbEasingFromWireTyped,
+    OsbEasingToWire,
+    OsbEasingToWireTyped,
 } from '../../easing/OsbEasing';
 
 /**
@@ -56,21 +56,21 @@ export function instanceOfEasingRepeatEasingRequest(value: object): value is Eas
 /**
  * Decodes JSON data into `EasingRepeatEasingRequest`.
  */
-export function EasingRepeatEasingRequestFromJSON(json: any): EasingRepeatEasingRequest {
-    return EasingRepeatEasingRequestFromJSONTyped(json, false);
+export function EasingRepeatEasingRequestFromWire(json: any): EasingRepeatEasingRequest {
+    return EasingRepeatEasingRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EasingRepeatEasingRequest`, optionally ignoring discriminators.
  */
-export function EasingRepeatEasingRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): EasingRepeatEasingRequest {
+export function EasingRepeatEasingRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): EasingRepeatEasingRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'count': json['count'] === undefined ? undefined : json['count'] === null ? null : json['count'],
-        'easing': OsbEasingFromJSON(json['easing']),
+        'easing': OsbEasingFromWire(json['easing']),
         't': json['t'],
     };
 }
@@ -78,14 +78,14 @@ export function EasingRepeatEasingRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `EasingRepeatEasingRequest` as JSON-compatible data.
  */
-export function EasingRepeatEasingRequestToJSON(json: any): EasingRepeatEasingRequest {
-    return EasingRepeatEasingRequestToJSONTyped(json, false);
+export function EasingRepeatEasingRequestToWire(json: any): EasingRepeatEasingRequest {
+    return EasingRepeatEasingRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `EasingRepeatEasingRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EasingRepeatEasingRequestToJSONTyped(value?: EasingRepeatEasingRequest | null, ignoreDiscriminator: boolean = false): any {
+export function EasingRepeatEasingRequestToWireTyped(value?: EasingRepeatEasingRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -93,7 +93,7 @@ export function EasingRepeatEasingRequestToJSONTyped(value?: EasingRepeatEasingR
     return {
         
         'count': value['count'],
-        'easing': OsbEasingToJSON(value['easing']),
+        'easing': OsbEasingToWire(value['easing']),
         't': value['t'],
     };
 }

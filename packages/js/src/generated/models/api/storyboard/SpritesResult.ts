@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { SpriteInfo } from '../../storyboard/SpriteInfo';
 import {
-    SpriteInfoFromJSON,
-    SpriteInfoFromJSONTyped,
-    SpriteInfoToJSON,
-    SpriteInfoToJSONTyped,
+    SpriteInfoFromWire,
+    SpriteInfoFromWireTyped,
+    SpriteInfoToWire,
+    SpriteInfoToWireTyped,
 } from '../../storyboard/SpriteInfo';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfSpritesResult(value: object): value is SpritesResult {
 /**
  * Decodes JSON data into `SpritesResult`.
  */
-export function SpritesResultFromJSON(json: any): SpritesResult {
-    return SpritesResultFromJSONTyped(json, false);
+export function SpritesResultFromWire(json: any): SpritesResult {
+    return SpritesResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SpritesResult`, optionally ignoring discriminators.
  */
-export function SpritesResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpritesResult {
+export function SpritesResultFromWireTyped(json: any, ignoreDiscriminator: boolean): SpritesResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'sprites': ((json['sprites'] as Array<any>).map(SpriteInfoFromJSON)),
+        'sprites': ((json['sprites'] as Array<any>).map(SpriteInfoFromWire)),
     };
 }
 
 /**
  * Encodes `SpritesResult` as JSON-compatible data.
  */
-export function SpritesResultToJSON(json: any): SpritesResult {
-    return SpritesResultToJSONTyped(json, false);
+export function SpritesResultToWire(json: any): SpritesResult {
+    return SpritesResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `SpritesResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpritesResultToJSONTyped(value?: SpritesResult | null, ignoreDiscriminator: boolean = false): any {
+export function SpritesResultToWireTyped(value?: SpritesResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'sprites': ((value['sprites'] as Array<any>).map(SpriteInfoToJSON)),
+        'sprites': ((value['sprites'] as Array<any>).map(SpriteInfoToWire)),
     };
 }
 

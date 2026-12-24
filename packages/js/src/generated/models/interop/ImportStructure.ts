@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { ImportLayerGroup } from './ImportLayerGroup';
 import {
-    ImportLayerGroupFromJSON,
-    ImportLayerGroupFromJSONTyped,
-    ImportLayerGroupToJSON,
-    ImportLayerGroupToJSONTyped,
+    ImportLayerGroupFromWire,
+    ImportLayerGroupFromWireTyped,
+    ImportLayerGroupToWire,
+    ImportLayerGroupToWireTyped,
 } from './ImportLayerGroup';
 
 /**
@@ -70,21 +70,21 @@ export function instanceOfImportStructure(value: object): value is ImportStructu
 /**
  * Decodes JSON data into `ImportStructure`.
  */
-export function ImportStructureFromJSON(json: any): ImportStructure {
-    return ImportStructureFromJSONTyped(json, false);
+export function ImportStructureFromWire(json: any): ImportStructure {
+    return ImportStructureFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImportStructure`, optionally ignoring discriminators.
  */
-export function ImportStructureFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImportStructure {
+export function ImportStructureFromWireTyped(json: any, ignoreDiscriminator: boolean): ImportStructure {
     if (json == null) {
         return json;
     }
     return {
         
         'base': json['base'],
-        'groups': ((json['groups'] as Array<any>).map(ImportLayerGroupFromJSON)),
+        'groups': ((json['groups'] as Array<any>).map(ImportLayerGroupFromWire)),
         'layersBin': json['layersBin'],
         'main': json['main'],
         'samples': json['samples'],
@@ -95,14 +95,14 @@ export function ImportStructureFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `ImportStructure` as JSON-compatible data.
  */
-export function ImportStructureToJSON(json: any): ImportStructure {
-    return ImportStructureToJSONTyped(json, false);
+export function ImportStructureToWire(json: any): ImportStructure {
+    return ImportStructureToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImportStructure` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImportStructureToJSONTyped(value?: ImportStructure | null, ignoreDiscriminator: boolean = false): any {
+export function ImportStructureToWireTyped(value?: ImportStructure | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -110,7 +110,7 @@ export function ImportStructureToJSONTyped(value?: ImportStructure | null, ignor
     return {
         
         'base': value['base'],
-        'groups': ((value['groups'] as Array<any>).map(ImportLayerGroupToJSON)),
+        'groups': ((value['groups'] as Array<any>).map(ImportLayerGroupToWire)),
         'layersBin': value['layersBin'],
         'main': value['main'],
         'samples': value['samples'],

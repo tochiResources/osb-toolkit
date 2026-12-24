@@ -43,14 +43,14 @@ export function instanceOfImageFilterRequest(value: object): value is ImageFilte
 /**
  * Decodes JSON data into `ImageFilterRequest`.
  */
-export function ImageFilterRequestFromJSON(json: any): ImageFilterRequest {
-    return ImageFilterRequestFromJSONTyped(json, false);
+export function ImageFilterRequestFromWire(json: any): ImageFilterRequest {
+    return ImageFilterRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImageFilterRequest`, optionally ignoring discriminators.
  */
-export function ImageFilterRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageFilterRequest {
+export function ImageFilterRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ImageFilterRequest {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function ImageFilterRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `ImageFilterRequest` as JSON-compatible data.
  */
-export function ImageFilterRequestToJSON(json: any): ImageFilterRequest {
-    return ImageFilterRequestToJSONTyped(json, false);
+export function ImageFilterRequestToWire(json: any): ImageFilterRequest {
+    return ImageFilterRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImageFilterRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImageFilterRequestToJSONTyped(value?: ImageFilterRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ImageFilterRequestToWireTyped(value?: ImageFilterRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

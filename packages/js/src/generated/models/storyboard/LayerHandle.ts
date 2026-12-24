@@ -38,14 +38,14 @@ export function instanceOfLayerHandle(value: object): value is LayerHandle {
 /**
  * Decodes JSON data into `LayerHandle`.
  */
-export function LayerHandleFromJSON(json: any): LayerHandle {
-    return LayerHandleFromJSONTyped(json, false);
+export function LayerHandleFromWire(json: any): LayerHandle {
+    return LayerHandleFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `LayerHandle`, optionally ignoring discriminators.
  */
-export function LayerHandleFromJSONTyped(json: any, ignoreDiscriminator: boolean): LayerHandle {
+export function LayerHandleFromWireTyped(json: any, ignoreDiscriminator: boolean): LayerHandle {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function LayerHandleFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `LayerHandle` as JSON-compatible data.
  */
-export function LayerHandleToJSON(json: any): LayerHandle {
-    return LayerHandleToJSONTyped(json, false);
+export function LayerHandleToWire(json: any): LayerHandle {
+    return LayerHandleToWireTyped(json, false);
 }
 
 /**
  * Encodes `LayerHandle` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function LayerHandleToJSONTyped(value?: LayerHandle | null, ignoreDiscriminator: boolean = false): any {
+export function LayerHandleToWireTyped(value?: LayerHandle | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

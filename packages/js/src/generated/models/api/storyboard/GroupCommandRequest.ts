@@ -15,31 +15,31 @@
 import { mapValues } from '../../../runtime';
 import type { CommandRequestKind } from '../../command/CommandRequestKind';
 import {
-    CommandRequestKindFromJSON,
-    CommandRequestKindFromJSONTyped,
-    CommandRequestKindToJSON,
-    CommandRequestKindToJSONTyped,
+    CommandRequestKindFromWire,
+    CommandRequestKindFromWireTyped,
+    CommandRequestKindToWire,
+    CommandRequestKindToWireTyped,
 } from '../../command/CommandRequestKind';
 import type { CommandValue } from '../../command/CommandValue';
 import {
-    CommandValueFromJSON,
-    CommandValueFromJSONTyped,
-    CommandValueToJSON,
-    CommandValueToJSONTyped,
+    CommandValueFromWire,
+    CommandValueFromWireTyped,
+    CommandValueToWire,
+    CommandValueToWireTyped,
 } from '../../command/CommandValue';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingValueFromJSON,
-    EasingValueFromJSONTyped,
-    EasingValueToJSON,
-    EasingValueToJSONTyped,
+    EasingValueFromWire,
+    EasingValueFromWireTyped,
+    EasingValueToWire,
+    EasingValueToWireTyped,
 } from '../../easing/EasingValue';
 import type { ParameterType } from '../../command/ParameterType';
 import {
-    ParameterTypeFromJSON,
-    ParameterTypeFromJSONTyped,
-    ParameterTypeToJSON,
-    ParameterTypeToJSONTyped,
+    ParameterTypeFromWire,
+    ParameterTypeFromWireTyped,
+    ParameterTypeToWire,
+    ParameterTypeToWireTyped,
 } from '../../command/ParameterType';
 
 /**
@@ -99,26 +99,26 @@ export function instanceOfGroupCommandRequest(value: object): value is GroupComm
 /**
  * Decodes JSON data into `GroupCommandRequest`.
  */
-export function GroupCommandRequestFromJSON(json: any): GroupCommandRequest {
-    return GroupCommandRequestFromJSONTyped(json, false);
+export function GroupCommandRequestFromWire(json: any): GroupCommandRequest {
+    return GroupCommandRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GroupCommandRequest`, optionally ignoring discriminators.
  */
-export function GroupCommandRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GroupCommandRequest {
+export function GroupCommandRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): GroupCommandRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
-        'end': json['end'] === undefined ? undefined : json['end'] === null ? null : CommandValueFromJSON(json['end']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromWire(json['easing']),
+        'end': json['end'] === undefined ? undefined : json['end'] === null ? null : CommandValueFromWire(json['end']),
         'endTime': json['endTime'],
-        'kind': CommandRequestKindFromJSON(json['kind']),
+        'kind': CommandRequestKindFromWire(json['kind']),
         'layer': json['layer'],
-        'parameter': json['parameter'] === undefined ? undefined : json['parameter'] === null ? null : ParameterTypeFromJSON(json['parameter']),
-        'start': json['start'] === undefined ? undefined : json['start'] === null ? null : CommandValueFromJSON(json['start']),
+        'parameter': json['parameter'] === undefined ? undefined : json['parameter'] === null ? null : ParameterTypeFromWire(json['parameter']),
+        'start': json['start'] === undefined ? undefined : json['start'] === null ? null : CommandValueFromWire(json['start']),
         'startTime': json['startTime'],
     };
 }
@@ -126,27 +126,27 @@ export function GroupCommandRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `GroupCommandRequest` as JSON-compatible data.
  */
-export function GroupCommandRequestToJSON(json: any): GroupCommandRequest {
-    return GroupCommandRequestToJSONTyped(json, false);
+export function GroupCommandRequestToWire(json: any): GroupCommandRequest {
+    return GroupCommandRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `GroupCommandRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GroupCommandRequestToJSONTyped(value?: GroupCommandRequest | null, ignoreDiscriminator: boolean = false): any {
+export function GroupCommandRequestToWireTyped(value?: GroupCommandRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easing': EasingValueToJSON(value['easing']),
-        'end': CommandValueToJSON(value['end']),
+        'easing': EasingValueToWire(value['easing']),
+        'end': CommandValueToWire(value['end']),
         'endTime': value['endTime'],
-        'kind': CommandRequestKindToJSON(value['kind']),
+        'kind': CommandRequestKindToWire(value['kind']),
         'layer': value['layer'],
-        'parameter': ParameterTypeToJSON(value['parameter']),
-        'start': CommandValueToJSON(value['start']),
+        'parameter': ParameterTypeToWire(value['parameter']),
+        'start': CommandValueToWire(value['start']),
         'startTime': value['startTime'],
     };
 }

@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { Color4 } from '../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../color/Color4';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -87,59 +87,59 @@ export function instanceOfObject2dState(value: object): value is Object2dState {
 /**
  * Decodes JSON data into `Object2dState`.
  */
-export function Object2dStateFromJSON(json: any): Object2dState {
-    return Object2dStateFromJSONTyped(json, false);
+export function Object2dStateFromWire(json: any): Object2dState {
+    return Object2dStateFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Object2dState`, optionally ignoring discriminators.
  */
-export function Object2dStateFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object2dState {
+export function Object2dStateFromWireTyped(json: any, ignoreDiscriminator: boolean): Object2dState {
     if (json == null) {
         return json;
     }
     return {
         
-        'anchor': json['anchor'] == null ? undefined : Vector2FromJSON(json['anchor']),
-        'color': json['color'] == null ? undefined : Color4FromJSON(json['color']),
+        'anchor': json['anchor'] == null ? undefined : Vector2FromWire(json['anchor']),
+        'color': json['color'] == null ? undefined : Color4FromWire(json['color']),
         'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
         'dofLevel': json['dofLevel'] == null ? undefined : json['dofLevel'],
         'lodDisabled': json['lodDisabled'] == null ? undefined : json['lodDisabled'],
         'lodLevel': json['lodLevel'] == null ? undefined : json['lodLevel'],
         'opacity': json['opacity'] == null ? undefined : json['opacity'],
-        'position': json['position'] == null ? undefined : Vector2FromJSON(json['position']),
+        'position': json['position'] == null ? undefined : Vector2FromWire(json['position']),
         'rotation': json['rotation'] == null ? undefined : json['rotation'],
-        'scale': json['scale'] == null ? undefined : Vector2FromJSON(json['scale']),
+        'scale': json['scale'] == null ? undefined : Vector2FromWire(json['scale']),
     };
 }
 
 /**
  * Encodes `Object2dState` as JSON-compatible data.
  */
-export function Object2dStateToJSON(json: any): Object2dState {
-    return Object2dStateToJSONTyped(json, false);
+export function Object2dStateToWire(json: any): Object2dState {
+    return Object2dStateToWireTyped(json, false);
 }
 
 /**
  * Encodes `Object2dState` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Object2dStateToJSONTyped(value?: Object2dState | null, ignoreDiscriminator: boolean = false): any {
+export function Object2dStateToWireTyped(value?: Object2dState | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'anchor': Vector2ToJSON(value['anchor']),
-        'color': Color4ToJSON(value['color']),
+        'anchor': Vector2ToWire(value['anchor']),
+        'color': Color4ToWire(value['color']),
         'dofDisabled': value['dofDisabled'],
         'dofLevel': value['dofLevel'],
         'lodDisabled': value['lodDisabled'],
         'lodLevel': value['lodLevel'],
         'opacity': value['opacity'],
-        'position': Vector2ToJSON(value['position']),
+        'position': Vector2ToWire(value['position']),
         'rotation': value['rotation'],
-        'scale': Vector2ToJSON(value['scale']),
+        'scale': Vector2ToWire(value['scale']),
     };
 }
 

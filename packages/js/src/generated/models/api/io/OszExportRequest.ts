@@ -43,14 +43,14 @@ export function instanceOfOszExportRequest(value: object): value is OszExportReq
 /**
  * Decodes JSON data into `OszExportRequest`.
  */
-export function OszExportRequestFromJSON(json: any): OszExportRequest {
-    return OszExportRequestFromJSONTyped(json, false);
+export function OszExportRequestFromWire(json: any): OszExportRequest {
+    return OszExportRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OszExportRequest`, optionally ignoring discriminators.
  */
-export function OszExportRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): OszExportRequest {
+export function OszExportRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): OszExportRequest {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function OszExportRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `OszExportRequest` as JSON-compatible data.
  */
-export function OszExportRequestToJSON(json: any): OszExportRequest {
-    return OszExportRequestToJSONTyped(json, false);
+export function OszExportRequestToWire(json: any): OszExportRequest {
+    return OszExportRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `OszExportRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OszExportRequestToJSONTyped(value?: OszExportRequest | null, ignoreDiscriminator: boolean = false): any {
+export function OszExportRequestToWireTyped(value?: OszExportRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { ImageColor } from './ImageColor';
 import {
-    ImageColorFromJSON,
-    ImageColorFromJSONTyped,
-    ImageColorToJSON,
-    ImageColorToJSONTyped,
+    ImageColorFromWire,
+    ImageColorFromWireTyped,
+    ImageColorToWire,
+    ImageColorToWireTyped,
 } from './ImageColor';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfImageOutline(value: object): value is ImageOutline {
 /**
  * Decodes JSON data into `ImageOutline`.
  */
-export function ImageOutlineFromJSON(json: any): ImageOutline {
-    return ImageOutlineFromJSONTyped(json, false);
+export function ImageOutlineFromWire(json: any): ImageOutline {
+    return ImageOutlineFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImageOutline`, optionally ignoring discriminators.
  */
-export function ImageOutlineFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageOutline {
+export function ImageOutlineFromWireTyped(json: any, ignoreDiscriminator: boolean): ImageOutline {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': ImageColorFromJSON(json['color']),
+        'color': ImageColorFromWire(json['color']),
         'width': json['width'],
     };
 }
@@ -71,21 +71,21 @@ export function ImageOutlineFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `ImageOutline` as JSON-compatible data.
  */
-export function ImageOutlineToJSON(json: any): ImageOutline {
-    return ImageOutlineToJSONTyped(json, false);
+export function ImageOutlineToWire(json: any): ImageOutline {
+    return ImageOutlineToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImageOutline` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImageOutlineToJSONTyped(value?: ImageOutline | null, ignoreDiscriminator: boolean = false): any {
+export function ImageOutlineToWireTyped(value?: ImageOutline | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': ImageColorToJSON(value['color']),
+        'color': ImageColorToWire(value['color']),
         'width': value['width'],
     };
 }

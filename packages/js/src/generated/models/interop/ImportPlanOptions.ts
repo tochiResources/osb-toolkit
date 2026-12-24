@@ -61,14 +61,14 @@ export function instanceOfImportPlanOptions(value: object): value is ImportPlanO
 /**
  * Decodes JSON data into `ImportPlanOptions`.
  */
-export function ImportPlanOptionsFromJSON(json: any): ImportPlanOptions {
-    return ImportPlanOptionsFromJSONTyped(json, false);
+export function ImportPlanOptionsFromWire(json: any): ImportPlanOptions {
+    return ImportPlanOptionsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImportPlanOptions`, optionally ignoring discriminators.
  */
-export function ImportPlanOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImportPlanOptions {
+export function ImportPlanOptionsFromWireTyped(json: any, ignoreDiscriminator: boolean): ImportPlanOptions {
     if (json == null) {
         return json;
     }
@@ -87,14 +87,14 @@ export function ImportPlanOptionsFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `ImportPlanOptions` as JSON-compatible data.
  */
-export function ImportPlanOptionsToJSON(json: any): ImportPlanOptions {
-    return ImportPlanOptionsToJSONTyped(json, false);
+export function ImportPlanOptionsToWire(json: any): ImportPlanOptions {
+    return ImportPlanOptionsToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImportPlanOptions` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImportPlanOptionsToJSONTyped(value?: ImportPlanOptions | null, ignoreDiscriminator: boolean = false): any {
+export function ImportPlanOptionsToWireTyped(value?: ImportPlanOptions | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

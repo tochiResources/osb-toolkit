@@ -15,28 +15,28 @@
 import * as runtime from '../../runtime';
 import {
     type AdapterDescriptor,
-    AdapterDescriptorFromJSON,
-    AdapterDescriptorToJSON,
+    AdapterDescriptorFromWire,
+    AdapterDescriptorToWire,
 } from '../../models/index';
 import {
     type AdapterIdRequest,
-    AdapterIdRequestFromJSON,
-    AdapterIdRequestToJSON,
+    AdapterIdRequestFromWire,
+    AdapterIdRequestToWire,
 } from '../../models/index';
 import {
     type AdapterList,
-    AdapterListFromJSON,
-    AdapterListToJSON,
+    AdapterListFromWire,
+    AdapterListToWire,
 } from '../../models/index';
 import {
     type AdapterRegisterRequest,
-    AdapterRegisterRequestFromJSON,
-    AdapterRegisterRequestToJSON,
+    AdapterRegisterRequestFromWire,
+    AdapterRegisterRequestToWire,
 } from '../../models/index';
 import {
     type BoolResult,
-    BoolResultFromJSON,
-    BoolResultToJSON,
+    BoolResultFromWire,
+    BoolResultToWire,
 } from '../../models/index';
 
 /**
@@ -67,9 +67,10 @@ export class AdapterAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: AdapterIdRequestToJSON(requestParameters['adapterIdRequest']),
+            body: AdapterIdRequestToWire(adapterIdRequest),
+            onProgress: (adapterIdRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return AdapterDescriptorFromJSON(response.json());
+        return AdapterDescriptorFromWire(response.json());
     }
 
     /**
@@ -86,7 +87,7 @@ export class AdapterAPI {
                 
             },
         });
-        return AdapterListFromJSON(response.json());
+        return AdapterListFromWire(response.json());
     }
 
     /**
@@ -111,9 +112,10 @@ export class AdapterAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: AdapterRegisterRequestToJSON(requestParameters['adapterRegisterRequest']),
+            body: AdapterRegisterRequestToWire(adapterRegisterRequest),
+            onProgress: (adapterRegisterRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return AdapterDescriptorFromJSON(response.json());
+        return AdapterDescriptorFromWire(response.json());
     }
 
     /**
@@ -138,9 +140,10 @@ export class AdapterAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: AdapterIdRequestToJSON(requestParameters['adapterIdRequest']),
+            body: AdapterIdRequestToWire(adapterIdRequest),
+            onProgress: (adapterIdRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
 }

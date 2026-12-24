@@ -57,14 +57,14 @@ export function instanceOfSpriteSwitchTextureRequest(value: object): value is Sp
 /**
  * Decodes JSON data into `SpriteSwitchTextureRequest`.
  */
-export function SpriteSwitchTextureRequestFromJSON(json: any): SpriteSwitchTextureRequest {
-    return SpriteSwitchTextureRequestFromJSONTyped(json, false);
+export function SpriteSwitchTextureRequestFromWire(json: any): SpriteSwitchTextureRequest {
+    return SpriteSwitchTextureRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SpriteSwitchTextureRequest`, optionally ignoring discriminators.
  */
-export function SpriteSwitchTextureRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteSwitchTextureRequest {
+export function SpriteSwitchTextureRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SpriteSwitchTextureRequest {
     if (json == null) {
         return json;
     }
@@ -81,14 +81,14 @@ export function SpriteSwitchTextureRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `SpriteSwitchTextureRequest` as JSON-compatible data.
  */
-export function SpriteSwitchTextureRequestToJSON(json: any): SpriteSwitchTextureRequest {
-    return SpriteSwitchTextureRequestToJSONTyped(json, false);
+export function SpriteSwitchTextureRequestToWire(json: any): SpriteSwitchTextureRequest {
+    return SpriteSwitchTextureRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SpriteSwitchTextureRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpriteSwitchTextureRequestToJSONTyped(value?: SpriteSwitchTextureRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SpriteSwitchTextureRequestToWireTyped(value?: SpriteSwitchTextureRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

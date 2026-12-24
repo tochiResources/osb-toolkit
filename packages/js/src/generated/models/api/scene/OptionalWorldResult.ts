@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { World } from '../../scene/World';
 import {
-    WorldFromJSON,
-    WorldFromJSONTyped,
-    WorldToJSON,
-    WorldToJSONTyped,
+    WorldFromWire,
+    WorldFromWireTyped,
+    WorldToWire,
+    WorldToWireTyped,
 } from '../../scene/World';
 
 /**
@@ -44,41 +44,41 @@ export function instanceOfOptionalWorldResult(value: object): value is OptionalW
 /**
  * Decodes JSON data into `OptionalWorldResult`.
  */
-export function OptionalWorldResultFromJSON(json: any): OptionalWorldResult {
-    return OptionalWorldResultFromJSONTyped(json, false);
+export function OptionalWorldResultFromWire(json: any): OptionalWorldResult {
+    return OptionalWorldResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OptionalWorldResult`, optionally ignoring discriminators.
  */
-export function OptionalWorldResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptionalWorldResult {
+export function OptionalWorldResultFromWireTyped(json: any, ignoreDiscriminator: boolean): OptionalWorldResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'world': json['world'] === undefined ? undefined : json['world'] === null ? null : WorldFromJSON(json['world']),
+        'world': json['world'] === undefined ? undefined : json['world'] === null ? null : WorldFromWire(json['world']),
     };
 }
 
 /**
  * Encodes `OptionalWorldResult` as JSON-compatible data.
  */
-export function OptionalWorldResultToJSON(json: any): OptionalWorldResult {
-    return OptionalWorldResultToJSONTyped(json, false);
+export function OptionalWorldResultToWire(json: any): OptionalWorldResult {
+    return OptionalWorldResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `OptionalWorldResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OptionalWorldResultToJSONTyped(value?: OptionalWorldResult | null, ignoreDiscriminator: boolean = false): any {
+export function OptionalWorldResultToWireTyped(value?: OptionalWorldResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'world': WorldToJSON(value['world']),
+        'world': WorldToWire(value['world']),
     };
 }
 

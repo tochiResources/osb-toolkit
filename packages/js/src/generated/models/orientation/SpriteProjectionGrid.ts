@@ -61,14 +61,14 @@ export function instanceOfSpriteProjectionGrid(value: object): value is SpritePr
 /**
  * Decodes JSON data into `SpriteProjectionGrid`.
  */
-export function SpriteProjectionGridFromJSON(json: any): SpriteProjectionGrid {
-    return SpriteProjectionGridFromJSONTyped(json, false);
+export function SpriteProjectionGridFromWire(json: any): SpriteProjectionGrid {
+    return SpriteProjectionGridFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SpriteProjectionGrid`, optionally ignoring discriminators.
  */
-export function SpriteProjectionGridFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteProjectionGrid {
+export function SpriteProjectionGridFromWireTyped(json: any, ignoreDiscriminator: boolean): SpriteProjectionGrid {
     if (json == null) {
         return json;
     }
@@ -83,14 +83,14 @@ export function SpriteProjectionGridFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `SpriteProjectionGrid` as JSON-compatible data.
  */
-export function SpriteProjectionGridToJSON(json: any): SpriteProjectionGrid {
-    return SpriteProjectionGridToJSONTyped(json, false);
+export function SpriteProjectionGridToWire(json: any): SpriteProjectionGrid {
+    return SpriteProjectionGridToWireTyped(json, false);
 }
 
 /**
  * Encodes `SpriteProjectionGrid` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpriteProjectionGridToJSONTyped(value?: SpriteProjectionGrid | null, ignoreDiscriminator: boolean = false): any {
+export function SpriteProjectionGridToWireTyped(value?: SpriteProjectionGrid | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

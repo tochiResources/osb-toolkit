@@ -46,14 +46,14 @@ export function instanceOfTimelineKey(value: object): value is TimelineKey {
 /**
  * Decodes JSON data into `TimelineKey`.
  */
-export function TimelineKeyFromJSON(json: any): TimelineKey {
-    return TimelineKeyFromJSONTyped(json, false);
+export function TimelineKeyFromWire(json: any): TimelineKey {
+    return TimelineKeyFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineKey`, optionally ignoring discriminators.
  */
-export function TimelineKeyFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineKey {
+export function TimelineKeyFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineKey {
     if (json == null) {
         return json;
     }
@@ -68,14 +68,14 @@ export function TimelineKeyFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `TimelineKey` as JSON-compatible data.
  */
-export function TimelineKeyToJSON(json: any): TimelineKey {
-    return TimelineKeyToJSONTyped(json, false);
+export function TimelineKeyToWire(json: any): TimelineKey {
+    return TimelineKeyToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineKey` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineKeyToJSONTyped(value?: TimelineKey | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineKeyToWireTyped(value?: TimelineKey | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

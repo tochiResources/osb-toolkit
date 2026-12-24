@@ -3,19 +3,27 @@
 // Linux, `.dylib` on macOS). It is exclusive to the `@tochii/osb-sdk-js/native`
 // entry point, which requires the platform library installed by the package
 // postinstall script and loads it directly with `process.dlopen`.
-import { nodeRequire, parseProgressEvent } from '@tochii/osb-sdk-wasm/runtime';
+import {
+  decodeWireFrames,
+  encodeWireValue,
+  FRAME_ERROR,
+  FRAME_PROGRESS,
+  FRAME_RESULT,
+  nodeRequire,
+  parseProgressEvent,
+} from '@tochii/osb-sdk-wasm/runtime';
 import type { ProgressCallback } from './progress';
-
-interface NativeBlobResult {
-  meta: string;
-  bytes: Uint8Array;
-}
 
 interface NativeAddon {
   version(): string;
-  exec(request: string): string;
-  execWithProgress?(request: string, callback: (eventJson: string) => void): string;
-  execBlob(request: string, input: Uint8Array): NativeBlobResult;
+  execBinary?(request: Uint8Array): Uint8Array;
+  execBinaryWithProgress?(
+    request: Uint8Array,
+    callback: (frameBytes: Uint8Array) => void
+  ): Uint8Array;
+  callOpen?(request: Uint8Array): Uint8Array;
+  callNext?(session: number): Uint8Array;
+  callClose?(session: number): Uint8Array;
   createRuntime(width: number, height: number): unknown;
   runtimeExec(handle: unknown, request: string): string;
   runtimeExecWithProgress?(
@@ -68,8 +76,7 @@ interface NativeAddonError extends Error {
 
 const NATIVE_EXPORTS = [
   'version',
-  'exec',
-  'execBlob',
+  'execBinary',
   'createRuntime',
   'runtimeExec',
   'runtimeFree',
@@ -333,14 +340,55 @@ function progressHandler(onProgress: ProgressCallback, errors: unknown[]): (even
 /** Runs a bridge request directly against the native Rust SDK. */
 export function nativeBridgeExec(request: unknown, onProgress?: ProgressCallback): unknown {
   const addon = requireNativeAddon();
-  const encoded = JSON.stringify(request);
-  if (typeof onProgress === 'function' && typeof addon.execWithProgress === 'function') {
-    const errors: unknown[] = [];
-    const result = addon.execWithProgress(encoded, progressHandler(onProgress, errors));
-    if (errors.length > 0) throw errors[0];
-    return JSON.parse(result) as unknown;
+  if (typeof addon.execBinary !== 'function') {
+    throw new Error('The loaded native addon does not expose the binary bridge transport.');
   }
-  return JSON.parse(addon.exec(encoded)) as unknown;
+  const errors: unknown[] = [];
+  const handleFrame = (frameBytes: Uint8Array): void => {
+    for (const frame of decodeWireFrames(frameBytes)) {
+      if (frame.kind !== FRAME_PROGRESS || typeof onProgress !== 'function') continue;
+      try {
+        onProgress(frame.value as Parameters<ProgressCallback>[0]);
+      } catch (error) {
+        errors.push(error);
+      }
+    }
+  };
+  const encoded = encodeWireValue(request);
+  const resultBytes =
+    typeof onProgress === 'function' && typeof addon.execBinaryWithProgress === 'function'
+      ? addon.execBinaryWithProgress(encoded, handleFrame)
+      : addon.execBinary(encoded);
+  if (errors.length > 0) throw errors[0];
+  for (const frame of decodeWireFrames(resultBytes)) {
+    if (frame.kind === FRAME_ERROR) {
+      const value = frame.value as { error?: unknown } | null;
+      throw new Error(
+        typeof value?.error === 'string' ? value.error : 'binary bridge operation failed'
+      );
+    }
+    if (frame.kind === FRAME_RESULT) return frame.value;
+  }
+  throw new Error('binary bridge operation returned no result frame');
+}
+
+function binaryRawIoRequest(request: unknown, input: Uint8Array): Record<string, unknown> {
+  const fields =
+    typeof request === 'object' && request !== null && !Array.isArray(request)
+      ? { ...(request as Record<string, unknown>) }
+      : {};
+  const op = typeof fields.op === 'string' ? fields.op : '';
+  const base = op.endsWith('Sync') ? op.slice(0, -'Sync'.length) : op;
+  if (base === 'IO.write' || base === 'IO.append' || base === 'IO.writeStreamChunk') {
+    fields.content = input;
+  } else if (base === 'IO.writeBuffer' || base === 'IO.appendBuffer') {
+    fields.buffer = { content: input };
+  } else if (base === 'IO.writeBlob' || base === 'IO.appendBlob') {
+    const mimeType = typeof fields.mimeType === 'string' ? fields.mimeType : undefined;
+    delete fields.mimeType;
+    fields.blob = { content: input, ...(mimeType !== undefined ? { mimeType } : {}) };
+  }
+  return fields;
 }
 
 /** Runs a byte-carrying IO bridge request directly against the native Rust SDK. */
@@ -348,9 +396,18 @@ export function nativeBridgeExecBlob(
   request: unknown,
   input: Uint8Array
 ): { meta: unknown; bytes: Uint8Array } {
-  const addon = requireNativeAddon();
-  const result = addon.execBlob(JSON.stringify(request), input);
-  return { meta: JSON.parse(result.meta) as unknown, bytes: result.bytes };
+  const response = nativeBridgeExec(binaryRawIoRequest(request, input));
+  const meta =
+    typeof response === 'object' && response !== null && !Array.isArray(response)
+      ? { ...(response as Record<string, unknown>) }
+      : {};
+  const content = meta.content;
+  let bytes: Uint8Array = new Uint8Array();
+  if (content instanceof Uint8Array) bytes = content;
+  else if (Array.isArray(content)) bytes = Uint8Array.from(content as number[]);
+  else if (content instanceof ArrayBuffer) bytes = new Uint8Array(content);
+  delete meta.content;
+  return { meta, bytes };
 }
 
 /** Creates a native runtime handle for the `/native` entry point. */

@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { ArchiveEntry } from './ArchiveEntry';
 import {
-    ArchiveEntryFromJSON,
-    ArchiveEntryFromJSONTyped,
-    ArchiveEntryToJSON,
-    ArchiveEntryToJSONTyped,
+    ArchiveEntryFromWire,
+    ArchiveEntryFromWireTyped,
+    ArchiveEntryToWire,
+    ArchiveEntryToWireTyped,
 } from './ArchiveEntry';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfProjectArchiveEntries(value: object): value is Project
 /**
  * Decodes JSON data into `ProjectArchiveEntries`.
  */
-export function ProjectArchiveEntriesFromJSON(json: any): ProjectArchiveEntries {
-    return ProjectArchiveEntriesFromJSONTyped(json, false);
+export function ProjectArchiveEntriesFromWire(json: any): ProjectArchiveEntries {
+    return ProjectArchiveEntriesFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ProjectArchiveEntries`, optionally ignoring discriminators.
  */
-export function ProjectArchiveEntriesFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProjectArchiveEntries {
+export function ProjectArchiveEntriesFromWireTyped(json: any, ignoreDiscriminator: boolean): ProjectArchiveEntries {
     if (json == null) {
         return json;
     }
     return {
         
-        'entries': ((json['entries'] as Array<any>).map(ArchiveEntryFromJSON)),
+        'entries': ((json['entries'] as Array<any>).map(ArchiveEntryFromWire)),
     };
 }
 
 /**
  * Encodes `ProjectArchiveEntries` as JSON-compatible data.
  */
-export function ProjectArchiveEntriesToJSON(json: any): ProjectArchiveEntries {
-    return ProjectArchiveEntriesToJSONTyped(json, false);
+export function ProjectArchiveEntriesToWire(json: any): ProjectArchiveEntries {
+    return ProjectArchiveEntriesToWireTyped(json, false);
 }
 
 /**
  * Encodes `ProjectArchiveEntries` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ProjectArchiveEntriesToJSONTyped(value?: ProjectArchiveEntries | null, ignoreDiscriminator: boolean = false): any {
+export function ProjectArchiveEntriesToWireTyped(value?: ProjectArchiveEntries | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'entries': ((value['entries'] as Array<any>).map(ArchiveEntryToJSON)),
+        'entries': ((value['entries'] as Array<any>).map(ArchiveEntryToWire)),
     };
 }
 

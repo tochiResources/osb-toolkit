@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -83,24 +83,24 @@ export function instanceOfCreateLightSweepRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreateLightSweepRequest`.
  */
-export function CreateLightSweepRequestFromJSON(json: any): CreateLightSweepRequest {
-    return CreateLightSweepRequestFromJSONTyped(json, false);
+export function CreateLightSweepRequestFromWire(json: any): CreateLightSweepRequest {
+    return CreateLightSweepRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateLightSweepRequest`, optionally ignoring discriminators.
  */
-export function CreateLightSweepRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateLightSweepRequest {
+export function CreateLightSweepRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateLightSweepRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
         'direction': json['direction'] === undefined ? undefined : json['direction'] === null ? null : json['direction'],
         'edgeIntensity': json['edgeIntensity'] === undefined ? undefined : json['edgeIntensity'] === null ? null : json['edgeIntensity'],
         'edgeThickness': json['edgeThickness'] === undefined ? undefined : json['edgeThickness'] === null ? null : json['edgeThickness'],
-        'lightColor': json['lightColor'] === undefined ? undefined : json['lightColor'] === null ? null : Color4FromJSON(json['lightColor']),
+        'lightColor': json['lightColor'] === undefined ? undefined : json['lightColor'] === null ? null : Color4FromWire(json['lightColor']),
         'lightReceptionMode': json['lightReceptionMode'] === undefined ? undefined : json['lightReceptionMode'] === null ? null : json['lightReceptionMode'],
         'shape': json['shape'] === undefined ? undefined : json['shape'] === null ? null : json['shape'],
         'sweepIntensity': json['sweepIntensity'] === undefined ? undefined : json['sweepIntensity'] === null ? null : json['sweepIntensity'],
@@ -111,25 +111,25 @@ export function CreateLightSweepRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreateLightSweepRequest` as JSON-compatible data.
  */
-export function CreateLightSweepRequestToJSON(json: any): CreateLightSweepRequest {
-    return CreateLightSweepRequestToJSONTyped(json, false);
+export function CreateLightSweepRequestToWire(json: any): CreateLightSweepRequest {
+    return CreateLightSweepRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateLightSweepRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateLightSweepRequestToJSONTyped(value?: CreateLightSweepRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateLightSweepRequestToWireTyped(value?: CreateLightSweepRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'direction': value['direction'],
         'edgeIntensity': value['edgeIntensity'],
         'edgeThickness': value['edgeThickness'],
-        'lightColor': Color4ToJSON(value['lightColor']),
+        'lightColor': Color4ToWire(value['lightColor']),
         'lightReceptionMode': value['lightReceptionMode'],
         'shape': value['shape'],
         'sweepIntensity': value['sweepIntensity'],

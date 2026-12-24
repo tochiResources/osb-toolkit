@@ -107,12 +107,12 @@ describe('export/import progress callbacks', () => {
     const packed: ProgressEvent[] = [];
     const archive = await client.project.pack({
       entries: [
-        { path: 'one.txt', bytes: Array.from(new TextEncoder().encode('one')) },
-        { path: 'two.txt', bytes: Array.from(new TextEncoder().encode('two')) },
+        { path: 'one.txt', bytes: new TextEncoder().encode('one') },
+        { path: 'two.txt', bytes: new TextEncoder().encode('two') },
       ],
       onProgress: collect(packed),
     });
-    const archiveBytes = archive.bytes ?? [];
+    const archiveBytes = archive.bytes ?? new Uint8Array();
     expect(archiveBytes.length).toBeGreaterThan(0);
     expectProgress(packed, 'Project.pack');
 
@@ -140,7 +140,7 @@ describe('export/import progress callbacks', () => {
     const write: ProgressEvent[] = [];
     const result = await client.afterEffects.writeAep({
       document: {
-        chunks: [{ id: 'LIST', data: Array.from(new TextEncoder().encode('x')) }],
+        chunks: [{ id: 'LIST', data: new TextEncoder().encode('x') }],
       },
       onProgress: collect(write),
     });

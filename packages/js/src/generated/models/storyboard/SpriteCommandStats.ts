@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { CommandKindStats } from '../command/CommandKindStats';
 import {
-    CommandKindStatsFromJSON,
-    CommandKindStatsFromJSONTyped,
-    CommandKindStatsToJSON,
-    CommandKindStatsToJSONTyped,
+    CommandKindStatsFromWire,
+    CommandKindStatsFromWireTyped,
+    CommandKindStatsToWire,
+    CommandKindStatsToWireTyped,
 } from '../command/CommandKindStats';
 
 /**
@@ -135,20 +135,20 @@ export function instanceOfSpriteCommandStats(value: object): value is SpriteComm
 /**
  * Decodes JSON data into `SpriteCommandStats`.
  */
-export function SpriteCommandStatsFromJSON(json: any): SpriteCommandStats {
-    return SpriteCommandStatsFromJSONTyped(json, false);
+export function SpriteCommandStatsFromWire(json: any): SpriteCommandStats {
+    return SpriteCommandStatsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SpriteCommandStats`, optionally ignoring discriminators.
  */
-export function SpriteCommandStatsFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteCommandStats {
+export function SpriteCommandStatsFromWireTyped(json: any, ignoreDiscriminator: boolean): SpriteCommandStats {
     if (json == null) {
         return json;
     }
     return {
         
-        'byKind': ((json['byKind'] as Array<any>).map(CommandKindStatsFromJSON)),
+        'byKind': ((json['byKind'] as Array<any>).map(CommandKindStatsFromWire)),
         'commandCost': json['commandCost'],
         'commandCount': json['commandCount'],
         'endTime': json['endTime'],
@@ -173,21 +173,21 @@ export function SpriteCommandStatsFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `SpriteCommandStats` as JSON-compatible data.
  */
-export function SpriteCommandStatsToJSON(json: any): SpriteCommandStats {
-    return SpriteCommandStatsToJSONTyped(json, false);
+export function SpriteCommandStatsToWire(json: any): SpriteCommandStats {
+    return SpriteCommandStatsToWireTyped(json, false);
 }
 
 /**
  * Encodes `SpriteCommandStats` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpriteCommandStatsToJSONTyped(value?: SpriteCommandStats | null, ignoreDiscriminator: boolean = false): any {
+export function SpriteCommandStatsToWireTyped(value?: SpriteCommandStats | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'byKind': ((value['byKind'] as Array<any>).map(CommandKindStatsToJSON)),
+        'byKind': ((value['byKind'] as Array<any>).map(CommandKindStatsToWire)),
         'commandCost': value['commandCost'],
         'commandCount': value['commandCount'],
         'endTime': value['endTime'],

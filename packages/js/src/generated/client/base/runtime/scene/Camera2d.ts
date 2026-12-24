@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Camera2dAPI } from '../../../../api/scene/Camera2dAPI';
 import { Node2d as Node2dBase } from '../storyboard/Node2d';
@@ -76,7 +75,7 @@ export abstract class Camera2d extends Node2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`stateAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera2dAPI(this.configuration).stateAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['stateAt']>[0]));
+        return new Camera2dAPI(this.configuration).stateAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['stateAt']>[0]);
     }
 
     /**
@@ -111,7 +110,7 @@ export abstract class Camera2d extends Node2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchorAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera2dAPI(this.configuration).anchorAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['anchorAt']>[0])).value;
+        return new Camera2dAPI(this.configuration).anchorAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['anchorAt']>[0]).value;
     }
 
     /**
@@ -146,7 +145,7 @@ export abstract class Camera2d extends Node2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`colorAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera2dAPI(this.configuration).colorAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['colorAt']>[0])).value;
+        return new Camera2dAPI(this.configuration).colorAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['colorAt']>[0]).value;
     }
 
     /**
@@ -155,7 +154,7 @@ export abstract class Camera2d extends Node2dBase implements Disposable {
      * @returns Set the 2d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     configure(options: Camera2dConfigureOptions): Camera2dInfo {
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera2dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Camera2dAPI['configure']>[0]));
+        return new Camera2dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Camera2dAPI['configure']>[0]);
     }
 
     /**
@@ -190,7 +189,7 @@ export abstract class Camera2d extends Node2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`dofAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera2dAPI(this.configuration).dofAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['dofAt']>[0]));
+        return new Camera2dAPI(this.configuration).dofAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['dofAt']>[0]);
     }
 
     /**
@@ -234,7 +233,7 @@ export abstract class Camera2d extends Node2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`lodAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera2dAPI(this.configuration).lodAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['lodAt']>[0]));
+        return new Camera2dAPI(this.configuration).lodAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['lodAt']>[0]);
     }
 
     /**
@@ -269,7 +268,7 @@ export abstract class Camera2d extends Node2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`opacityAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera2dAPI(this.configuration).opacityAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['opacityAt']>[0])).value;
+        return new Camera2dAPI(this.configuration).opacityAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['opacityAt']>[0]).value;
     }
 
     /**
@@ -304,7 +303,7 @@ export abstract class Camera2d extends Node2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`positionAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera2dAPI(this.configuration).positionAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['positionAt']>[0])).value;
+        return new Camera2dAPI(this.configuration).positionAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['positionAt']>[0]).value;
     }
 
     /**
@@ -339,7 +338,7 @@ export abstract class Camera2d extends Node2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotationAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera2dAPI(this.configuration).rotationAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['rotationAt']>[0])).value;
+        return new Camera2dAPI(this.configuration).rotationAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['rotationAt']>[0]).value;
     }
 
     /**
@@ -374,7 +373,7 @@ export abstract class Camera2d extends Node2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`worldPositionAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera2dAPI(this.configuration).worldPositionAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['worldPositionAt']>[0])).value;
+        return new Camera2dAPI(this.configuration).worldPositionAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['worldPositionAt']>[0]).value;
     }
 
     /**
@@ -409,7 +408,7 @@ export abstract class Camera2d extends Node2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`worldRotationAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera2dAPI(this.configuration).worldRotationAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['worldRotationAt']>[0])).value;
+        return new Camera2dAPI(this.configuration).worldRotationAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['worldRotationAt']>[0]).value;
     }
 
     /**
@@ -444,6 +443,6 @@ export abstract class Camera2d extends Node2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`zoomAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Camera2dAPI(this.configuration).zoomAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['zoomAt']>[0])).value;
+        return new Camera2dAPI(this.configuration).zoomAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['zoomAt']>[0]).value;
     }
 }

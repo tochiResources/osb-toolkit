@@ -46,28 +46,28 @@ export function instanceOfFlattenMode(value: any): boolean {
 /**
  * Decodes JSON data into `FlattenMode`.
  */
-export function FlattenModeFromJSON(json: any): FlattenMode {
-    return FlattenModeFromJSONTyped(json, false);
+export function FlattenModeFromWire(json: any): FlattenMode {
+    return FlattenModeFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `FlattenMode`, optionally ignoring discriminators.
  */
-export function FlattenModeFromJSONTyped(json: any, ignoreDiscriminator: boolean): FlattenMode {
+export function FlattenModeFromWireTyped(json: any, ignoreDiscriminator: boolean): FlattenMode {
     return json as FlattenMode;
 }
 
 /**
  * Encodes `FlattenMode` as JSON-compatible data.
  */
-export function FlattenModeToJSON(value?: FlattenMode | null): any {
+export function FlattenModeToWire(value?: FlattenMode | null): any {
     return value as any;
 }
 
 /**
  * Encodes `FlattenMode` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function FlattenModeToJSONTyped(value: any, ignoreDiscriminator: boolean): FlattenMode {
+export function FlattenModeToWireTyped(value: any, ignoreDiscriminator: boolean): FlattenMode {
     return value as FlattenMode;
 }
 

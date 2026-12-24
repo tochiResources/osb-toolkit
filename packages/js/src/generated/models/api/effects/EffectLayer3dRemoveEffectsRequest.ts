@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Layer3d } from '../../storyboard/Layer3d';
 import {
-    Layer3dFromJSON,
-    Layer3dFromJSONTyped,
-    Layer3dToJSON,
-    Layer3dToJSONTyped,
+    Layer3dFromWire,
+    Layer3dFromWireTyped,
+    Layer3dToWire,
+    Layer3dToWireTyped,
 } from '../../storyboard/Layer3d';
 
 /**
@@ -50,35 +50,35 @@ export function instanceOfEffectLayer3dRemoveEffectsRequest(value: object): valu
 /**
  * Decodes JSON data into `EffectLayer3dRemoveEffectsRequest`.
  */
-export function EffectLayer3dRemoveEffectsRequestFromJSON(json: any): EffectLayer3dRemoveEffectsRequest {
-    return EffectLayer3dRemoveEffectsRequestFromJSONTyped(json, false);
+export function EffectLayer3dRemoveEffectsRequestFromWire(json: any): EffectLayer3dRemoveEffectsRequest {
+    return EffectLayer3dRemoveEffectsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EffectLayer3dRemoveEffectsRequest`, optionally ignoring discriminators.
  */
-export function EffectLayer3dRemoveEffectsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): EffectLayer3dRemoveEffectsRequest {
+export function EffectLayer3dRemoveEffectsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): EffectLayer3dRemoveEffectsRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'indexes': json['indexes'],
-        'layer': Layer3dFromJSON(json['layer']),
+        'layer': Layer3dFromWire(json['layer']),
     };
 }
 
 /**
  * Encodes `EffectLayer3dRemoveEffectsRequest` as JSON-compatible data.
  */
-export function EffectLayer3dRemoveEffectsRequestToJSON(json: any): EffectLayer3dRemoveEffectsRequest {
-    return EffectLayer3dRemoveEffectsRequestToJSONTyped(json, false);
+export function EffectLayer3dRemoveEffectsRequestToWire(json: any): EffectLayer3dRemoveEffectsRequest {
+    return EffectLayer3dRemoveEffectsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `EffectLayer3dRemoveEffectsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EffectLayer3dRemoveEffectsRequestToJSONTyped(value?: EffectLayer3dRemoveEffectsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function EffectLayer3dRemoveEffectsRequestToWireTyped(value?: EffectLayer3dRemoveEffectsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -86,7 +86,7 @@ export function EffectLayer3dRemoveEffectsRequestToJSONTyped(value?: EffectLayer
     return {
         
         'indexes': value['indexes'],
-        'layer': Layer3dToJSON(value['layer']),
+        'layer': Layer3dToWire(value['layer']),
     };
 }
 

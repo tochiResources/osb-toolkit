@@ -15,498 +15,498 @@
 import * as runtime from '../../runtime';
 import {
     type ActiveItemResult,
-    ActiveItemResultFromJSON,
-    ActiveItemResultToJSON,
+    ActiveItemResultFromWire,
+    ActiveItemResultToWire,
 } from '../../models/index';
 import {
     type AudioDurationResult,
-    AudioDurationResultFromJSON,
-    AudioDurationResultToJSON,
+    AudioDurationResultFromWire,
+    AudioDurationResultToWire,
 } from '../../models/index';
 import {
     type Beatmap,
-    BeatmapFromJSON,
-    BeatmapToJSON,
+    BeatmapFromWire,
+    BeatmapToWire,
 } from '../../models/index';
 import {
     type BeatmapCreateRequest,
-    BeatmapCreateRequestFromJSON,
-    BeatmapCreateRequestToJSON,
+    BeatmapCreateRequestFromWire,
+    BeatmapCreateRequestToWire,
 } from '../../models/index';
 import {
     type BeatmapNameRequest,
-    BeatmapNameRequestFromJSON,
-    BeatmapNameRequestToJSON,
+    BeatmapNameRequestFromWire,
+    BeatmapNameRequestToWire,
 } from '../../models/index';
 import {
     type BeatmapsResult,
-    BeatmapsResultFromJSON,
-    BeatmapsResultToJSON,
+    BeatmapsResultFromWire,
+    BeatmapsResultToWire,
 } from '../../models/index';
 import {
     type BitmapInfo,
-    BitmapInfoFromJSON,
-    BitmapInfoToJSON,
+    BitmapInfoFromWire,
+    BitmapInfoToWire,
 } from '../../models/index';
 import {
     type BoolResult,
-    BoolResultFromJSON,
-    BoolResultToJSON,
+    BoolResultFromWire,
+    BoolResultToWire,
 } from '../../models/index';
 import {
     type Camera2d,
-    Camera2dFromJSON,
-    Camera2dToJSON,
+    Camera2dFromWire,
+    Camera2dToWire,
 } from '../../models/index';
 import {
     type Camera3d,
-    Camera3dFromJSON,
-    Camera3dToJSON,
+    Camera3dFromWire,
+    Camera3dToWire,
 } from '../../models/index';
 import {
     type ColorSampling,
-    ColorSamplingFromJSON,
-    ColorSamplingToJSON,
+    ColorSamplingFromWire,
+    ColorSamplingToWire,
 } from '../../models/index';
 import {
     type CommandLoop,
-    CommandLoopFromJSON,
-    CommandLoopToJSON,
+    CommandLoopFromWire,
+    CommandLoopToWire,
 } from '../../models/index';
 import {
     type CommandLoopCreateRequest,
-    CommandLoopCreateRequestFromJSON,
-    CommandLoopCreateRequestToJSON,
+    CommandLoopCreateRequestFromWire,
+    CommandLoopCreateRequestToWire,
 } from '../../models/index';
 import {
     type CommandOffset,
-    CommandOffsetFromJSON,
-    CommandOffsetToJSON,
+    CommandOffsetFromWire,
+    CommandOffsetToWire,
 } from '../../models/index';
 import {
     type CommandOffsetCreateRequest,
-    CommandOffsetCreateRequestFromJSON,
-    CommandOffsetCreateRequestToJSON,
+    CommandOffsetCreateRequestFromWire,
+    CommandOffsetCreateRequestToWire,
 } from '../../models/index';
 import {
     type CommandSampling,
-    CommandSamplingFromJSON,
-    CommandSamplingToJSON,
+    CommandSamplingFromWire,
+    CommandSamplingToWire,
 } from '../../models/index';
 import {
     type ControlPoint,
-    ControlPointFromJSON,
-    ControlPointToJSON,
+    ControlPointFromWire,
+    ControlPointToWire,
 } from '../../models/index';
 import {
     type ControlPointCreateRequest,
-    ControlPointCreateRequestFromJSON,
-    ControlPointCreateRequestToJSON,
+    ControlPointCreateRequestFromWire,
+    ControlPointCreateRequestToWire,
 } from '../../models/index';
 import {
     type ControlPointsResult,
-    ControlPointsResultFromJSON,
-    ControlPointsResultToJSON,
+    ControlPointsResultFromWire,
+    ControlPointsResultToWire,
 } from '../../models/index';
 import {
     type EasingIntensity,
-    EasingIntensityFromJSON,
-    EasingIntensityToJSON,
+    EasingIntensityFromWire,
+    EasingIntensityToWire,
 } from '../../models/index';
 import {
     type EasingIntensityCreateRequest,
-    EasingIntensityCreateRequestFromJSON,
-    EasingIntensityCreateRequestToJSON,
+    EasingIntensityCreateRequestFromWire,
+    EasingIntensityCreateRequestToWire,
 } from '../../models/index';
 import {
     type FadeSampling,
-    FadeSamplingFromJSON,
-    FadeSamplingToJSON,
+    FadeSamplingFromWire,
+    FadeSamplingToWire,
 } from '../../models/index';
 import {
     type FftFrequencyRequest,
-    FftFrequencyRequestFromJSON,
-    FftFrequencyRequestToJSON,
+    FftFrequencyRequestFromWire,
+    FftFrequencyRequestToWire,
 } from '../../models/index';
 import {
     type FftResult,
-    FftResultFromJSON,
-    FftResultToJSON,
+    FftResultFromWire,
+    FftResultToWire,
 } from '../../models/index';
 import {
     type GenerateFilter,
-    GenerateFilterFromJSON,
-    GenerateFilterToJSON,
+    GenerateFilterFromWire,
+    GenerateFilterToWire,
 } from '../../models/index';
 import {
     type GenerateFilterCreateRequest,
-    GenerateFilterCreateRequestFromJSON,
-    GenerateFilterCreateRequestToJSON,
+    GenerateFilterCreateRequestFromWire,
+    GenerateFilterCreateRequestToWire,
 } from '../../models/index';
 import {
     type GenerateOptions,
-    GenerateOptionsFromJSON,
-    GenerateOptionsToJSON,
+    GenerateOptionsFromWire,
+    GenerateOptionsToWire,
 } from '../../models/index';
 import {
     type GenerateOptionsCreateRequest,
-    GenerateOptionsCreateRequestFromJSON,
-    GenerateOptionsCreateRequestToJSON,
+    GenerateOptionsCreateRequestFromWire,
+    GenerateOptionsCreateRequestToWire,
 } from '../../models/index';
 import {
     type GeneratorAssignDifficultyRequest,
-    GeneratorAssignDifficultyRequestFromJSON,
-    GeneratorAssignDifficultyRequestToJSON,
+    GeneratorAssignDifficultyRequestFromWire,
+    GeneratorAssignDifficultyRequestToWire,
 } from '../../models/index';
 import {
     type GeneratorAssignMapsetRequest,
-    GeneratorAssignMapsetRequestFromJSON,
-    GeneratorAssignMapsetRequestToJSON,
+    GeneratorAssignMapsetRequestFromWire,
+    GeneratorAssignMapsetRequestToWire,
 } from '../../models/index';
 import {
     type GeneratorCamera2dCreateRequest,
-    GeneratorCamera2dCreateRequestFromJSON,
-    GeneratorCamera2dCreateRequestToJSON,
+    GeneratorCamera2dCreateRequestFromWire,
+    GeneratorCamera2dCreateRequestToWire,
 } from '../../models/index';
 import {
     type GeneratorCamera3dCreateRequest,
-    GeneratorCamera3dCreateRequestFromJSON,
-    GeneratorCamera3dCreateRequestToJSON,
+    GeneratorCamera3dCreateRequestFromWire,
+    GeneratorCamera3dCreateRequestToWire,
 } from '../../models/index';
 import {
     type GeneratorContextInfo,
-    GeneratorContextInfoFromJSON,
-    GeneratorContextInfoToJSON,
+    GeneratorContextInfoFromWire,
+    GeneratorContextInfoToWire,
 } from '../../models/index';
 import {
     type GeneratorContextRequest,
-    GeneratorContextRequestFromJSON,
-    GeneratorContextRequestToJSON,
+    GeneratorContextRequestFromWire,
+    GeneratorContextRequestToWire,
 } from '../../models/index';
 import {
     type GeneratorGenerateRequest,
-    GeneratorGenerateRequestFromJSON,
-    GeneratorGenerateRequestToJSON,
+    GeneratorGenerateRequestFromWire,
+    GeneratorGenerateRequestToWire,
 } from '../../models/index';
 import {
     type GeneratorObjectRequest,
-    GeneratorObjectRequestFromJSON,
-    GeneratorObjectRequestToJSON,
+    GeneratorObjectRequestFromWire,
+    GeneratorObjectRequestToWire,
 } from '../../models/index';
 import {
     type GeneratorSelectDifficultyRequest,
-    GeneratorSelectDifficultyRequestFromJSON,
-    GeneratorSelectDifficultyRequestToJSON,
+    GeneratorSelectDifficultyRequestFromWire,
+    GeneratorSelectDifficultyRequestToWire,
 } from '../../models/index';
 import {
     type GeneratorSelectMapsetRequest,
-    GeneratorSelectMapsetRequestFromJSON,
-    GeneratorSelectMapsetRequestToJSON,
+    GeneratorSelectMapsetRequestFromWire,
+    GeneratorSelectMapsetRequestToWire,
 } from '../../models/index';
 import {
     type GeneratorTimelineCreateRequest,
-    GeneratorTimelineCreateRequestFromJSON,
-    GeneratorTimelineCreateRequestToJSON,
+    GeneratorTimelineCreateRequestFromWire,
+    GeneratorTimelineCreateRequestToWire,
 } from '../../models/index';
 import {
     type GeneratorTimelineInfoRequest,
-    GeneratorTimelineInfoRequestFromJSON,
-    GeneratorTimelineInfoRequestToJSON,
+    GeneratorTimelineInfoRequestFromWire,
+    GeneratorTimelineInfoRequestToWire,
 } from '../../models/index';
 import {
     type GeneratorTimelineSelectRequest,
-    GeneratorTimelineSelectRequestFromJSON,
-    GeneratorTimelineSelectRequestToJSON,
+    GeneratorTimelineSelectRequestFromWire,
+    GeneratorTimelineSelectRequestToWire,
 } from '../../models/index';
 import {
     type GetFftRequest,
-    GetFftRequestFromJSON,
-    GetFftRequestToJSON,
+    GetFftRequestFromWire,
+    GetFftRequestToWire,
 } from '../../models/index';
 import {
     type HitObjectsResult,
-    HitObjectsResultFromJSON,
-    HitObjectsResultToJSON,
+    HitObjectsResultFromWire,
+    HitObjectsResultToWire,
 } from '../../models/index';
 import {
     type ImportOsbResult,
-    ImportOsbResultFromJSON,
-    ImportOsbResultToJSON,
+    ImportOsbResultFromWire,
+    ImportOsbResultToWire,
 } from '../../models/index';
 import {
     type IntResult,
-    IntResultFromJSON,
-    IntResultToJSON,
+    IntResultFromWire,
+    IntResultToWire,
 } from '../../models/index';
 import {
     type Layer2d,
-    Layer2dFromJSON,
-    Layer2dToJSON,
+    Layer2dFromWire,
+    Layer2dToWire,
 } from '../../models/index';
 import {
     type Layer3d,
-    Layer3dFromJSON,
-    Layer3dToJSON,
+    Layer3dFromWire,
+    Layer3dToWire,
 } from '../../models/index';
 import {
     type LayerHandle,
-    LayerHandleFromJSON,
-    LayerHandleToJSON,
+    LayerHandleFromWire,
+    LayerHandleToWire,
 } from '../../models/index';
 import {
     type LayerHandleRequest,
-    LayerHandleRequestFromJSON,
-    LayerHandleRequestToJSON,
+    LayerHandleRequestFromWire,
+    LayerHandleRequestToWire,
 } from '../../models/index';
 import {
     type LoadBeatmapResult,
-    LoadBeatmapResultFromJSON,
-    LoadBeatmapResultToJSON,
+    LoadBeatmapResultFromWire,
+    LoadBeatmapResultToWire,
 } from '../../models/index';
 import {
     type MoveSampling,
-    MoveSamplingFromJSON,
-    MoveSamplingToJSON,
+    MoveSamplingFromWire,
+    MoveSamplingToWire,
 } from '../../models/index';
 import {
     type MoveXSampling,
-    MoveXSamplingFromJSON,
-    MoveXSamplingToJSON,
+    MoveXSamplingFromWire,
+    MoveXSamplingToWire,
 } from '../../models/index';
 import {
     type MoveYSampling,
-    MoveYSamplingFromJSON,
-    MoveYSamplingToJSON,
+    MoveYSamplingFromWire,
+    MoveYSamplingToWire,
 } from '../../models/index';
 import {
     type Node2d,
-    Node2dFromJSON,
-    Node2dToJSON,
+    Node2dFromWire,
+    Node2dToWire,
 } from '../../models/index';
 import {
     type Node2dCreateRequest,
-    Node2dCreateRequestFromJSON,
-    Node2dCreateRequestToJSON,
+    Node2dCreateRequestFromWire,
+    Node2dCreateRequestToWire,
 } from '../../models/index';
 import {
     type Node3d,
-    Node3dFromJSON,
-    Node3dToJSON,
+    Node3dFromWire,
+    Node3dToWire,
 } from '../../models/index';
 import {
     type Node3dCreateRequest,
-    Node3dCreateRequestFromJSON,
-    Node3dCreateRequestToJSON,
+    Node3dCreateRequestFromWire,
+    Node3dCreateRequestToWire,
 } from '../../models/index';
 import {
     type Object2d,
-    Object2dFromJSON,
-    Object2dToJSON,
+    Object2dFromWire,
+    Object2dToWire,
 } from '../../models/index';
 import {
     type Object3d,
-    Object3dFromJSON,
-    Object3dToJSON,
+    Object3dFromWire,
+    Object3dToWire,
 } from '../../models/index';
 import {
     type OkResult,
-    OkResultFromJSON,
-    OkResultToJSON,
+    OkResultFromWire,
+    OkResultToWire,
 } from '../../models/index';
 import {
     type OptionalWorldResult,
-    OptionalWorldResultFromJSON,
-    OptionalWorldResultToJSON,
+    OptionalWorldResultFromWire,
+    OptionalWorldResultToWire,
 } from '../../models/index';
 import {
     type PathRequest,
-    PathRequestFromJSON,
-    PathRequestToJSON,
+    PathRequestFromWire,
+    PathRequestToWire,
 } from '../../models/index';
 import {
     type RandomIntRequest,
-    RandomIntRequestFromJSON,
-    RandomIntRequestToJSON,
+    RandomIntRequestFromWire,
+    RandomIntRequestToWire,
 } from '../../models/index';
 import {
     type RandomRequest,
-    RandomRequestFromJSON,
-    RandomRequestToJSON,
+    RandomRequestFromWire,
+    RandomRequestToWire,
 } from '../../models/index';
 import {
     type RandomResult,
-    RandomResultFromJSON,
-    RandomResultToJSON,
+    RandomResultFromWire,
+    RandomResultToWire,
 } from '../../models/index';
 import {
     type RandomSeedRequest,
-    RandomSeedRequestFromJSON,
-    RandomSeedRequestToJSON,
+    RandomSeedRequestFromWire,
+    RandomSeedRequestToWire,
 } from '../../models/index';
 import {
     type RotateSampling,
-    RotateSamplingFromJSON,
-    RotateSamplingToJSON,
+    RotateSamplingFromWire,
+    RotateSamplingToWire,
 } from '../../models/index';
 import {
     type SamplingColorRequest,
-    SamplingColorRequestFromJSON,
-    SamplingColorRequestToJSON,
+    SamplingColorRequestFromWire,
+    SamplingColorRequestToWire,
 } from '../../models/index';
 import {
     type SamplingFadeRequest,
-    SamplingFadeRequestFromJSON,
-    SamplingFadeRequestToJSON,
+    SamplingFadeRequestFromWire,
+    SamplingFadeRequestToWire,
 } from '../../models/index';
 import {
     type SamplingMoveRequest,
-    SamplingMoveRequestFromJSON,
-    SamplingMoveRequestToJSON,
+    SamplingMoveRequestFromWire,
+    SamplingMoveRequestToWire,
 } from '../../models/index';
 import {
     type SamplingMoveXRequest,
-    SamplingMoveXRequestFromJSON,
-    SamplingMoveXRequestToJSON,
+    SamplingMoveXRequestFromWire,
+    SamplingMoveXRequestToWire,
 } from '../../models/index';
 import {
     type SamplingMoveYRequest,
-    SamplingMoveYRequestFromJSON,
-    SamplingMoveYRequestToJSON,
+    SamplingMoveYRequestFromWire,
+    SamplingMoveYRequestToWire,
 } from '../../models/index';
 import {
     type SamplingRequest,
-    SamplingRequestFromJSON,
-    SamplingRequestToJSON,
+    SamplingRequestFromWire,
+    SamplingRequestToWire,
 } from '../../models/index';
 import {
     type SamplingRotateRequest,
-    SamplingRotateRequestFromJSON,
-    SamplingRotateRequestToJSON,
+    SamplingRotateRequestFromWire,
+    SamplingRotateRequestToWire,
 } from '../../models/index';
 import {
     type SamplingScaleRequest,
-    SamplingScaleRequestFromJSON,
-    SamplingScaleRequestToJSON,
+    SamplingScaleRequestFromWire,
+    SamplingScaleRequestToWire,
 } from '../../models/index';
 import {
     type SamplingScaleVecRequest,
-    SamplingScaleVecRequestFromJSON,
-    SamplingScaleVecRequestToJSON,
+    SamplingScaleVecRequestFromWire,
+    SamplingScaleVecRequestToWire,
 } from '../../models/index';
 import {
     type ScalarResult,
-    ScalarResultFromJSON,
-    ScalarResultToJSON,
+    ScalarResultFromWire,
+    ScalarResultToWire,
 } from '../../models/index';
 import {
     type ScaleSampling,
-    ScaleSamplingFromJSON,
-    ScaleSamplingToJSON,
+    ScaleSamplingFromWire,
+    ScaleSamplingToWire,
 } from '../../models/index';
 import {
     type ScaleVecSampling,
-    ScaleVecSamplingFromJSON,
-    ScaleVecSamplingToJSON,
+    ScaleVecSamplingFromWire,
+    ScaleVecSamplingToWire,
 } from '../../models/index';
 import {
     type Scene,
-    SceneFromJSON,
-    SceneToJSON,
+    SceneFromWire,
+    SceneToWire,
 } from '../../models/index';
 import {
     type Scene2d,
-    Scene2dFromJSON,
-    Scene2dToJSON,
+    Scene2dFromWire,
+    Scene2dToWire,
 } from '../../models/index';
 import {
     type Scene3d,
-    Scene3dFromJSON,
-    Scene3dToJSON,
+    Scene3dFromWire,
+    Scene3dToWire,
 } from '../../models/index';
 import {
     type SceneCameraValue,
-    SceneCameraValueFromJSON,
-    SceneCameraValueToJSON,
+    SceneCameraValueFromWire,
+    SceneCameraValueToWire,
 } from '../../models/index';
 import {
     type SceneCreateRequest,
-    SceneCreateRequestFromJSON,
-    SceneCreateRequestToJSON,
+    SceneCreateRequestFromWire,
+    SceneCreateRequestToWire,
 } from '../../models/index';
 import {
     type SceneGenerateRequest,
-    SceneGenerateRequestFromJSON,
-    SceneGenerateRequestToJSON,
+    SceneGenerateRequestFromWire,
+    SceneGenerateRequestToWire,
 } from '../../models/index';
 import {
     type SceneListResult,
-    SceneListResultFromJSON,
-    SceneListResultToJSON,
+    SceneListResultFromWire,
+    SceneListResultToWire,
 } from '../../models/index';
 import {
     type SeedResult,
-    SeedResultFromJSON,
-    SeedResultToJSON,
+    SeedResultFromWire,
+    SeedResultToWire,
 } from '../../models/index';
 import {
     type SpriteCountResult,
-    SpriteCountResultFromJSON,
-    SpriteCountResultToJSON,
+    SpriteCountResultFromWire,
+    SpriteCountResultToWire,
 } from '../../models/index';
 import {
     type Storyboard,
-    StoryboardFromJSON,
-    StoryboardToJSON,
+    StoryboardFromWire,
+    StoryboardToWire,
 } from '../../models/index';
 import {
     type StringResult,
-    StringResultFromJSON,
-    StringResultToJSON,
+    StringResultFromWire,
+    StringResultToWire,
 } from '../../models/index';
 import {
     type TextRequest,
-    TextRequestFromJSON,
-    TextRequestToJSON,
+    TextRequestFromWire,
+    TextRequestToWire,
 } from '../../models/index';
 import {
     type TimeRequest,
-    TimeRequestFromJSON,
-    TimeRequestToJSON,
+    TimeRequestFromWire,
+    TimeRequestToWire,
 } from '../../models/index';
 import {
     type TimelineContext,
-    TimelineContextFromJSON,
-    TimelineContextToJSON,
+    TimelineContextFromWire,
+    TimelineContextToWire,
 } from '../../models/index';
 import {
     type TimelineContextInfo,
-    TimelineContextInfoFromJSON,
-    TimelineContextInfoToJSON,
+    TimelineContextInfoFromWire,
+    TimelineContextInfoToWire,
 } from '../../models/index';
 import {
     type TimingPointsResult,
-    TimingPointsResultFromJSON,
-    TimingPointsResultToJSON,
+    TimingPointsResultFromWire,
+    TimingPointsResultToWire,
 } from '../../models/index';
 import {
     type TimingTickSpanRequest,
-    TimingTickSpanRequestFromJSON,
-    TimingTickSpanRequestToJSON,
+    TimingTickSpanRequestFromWire,
+    TimingTickSpanRequestToWire,
 } from '../../models/index';
 import {
     type TimingTicksResult,
-    TimingTicksResultFromJSON,
-    TimingTicksResultToJSON,
+    TimingTicksResultFromWire,
+    TimingTicksResultToWire,
 } from '../../models/index';
 import {
     type World,
-    WorldFromJSON,
-    WorldToJSON,
+    WorldFromWire,
+    WorldToWire,
 } from '../../models/index';
 import {
     type WorldCreateRequest,
-    WorldCreateRequestFromJSON,
-    WorldCreateRequestToJSON,
+    WorldCreateRequestFromWire,
+    WorldCreateRequestToWire,
 } from '../../models/index';
 
 /**
@@ -537,9 +537,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorTimelineInfoRequestToJSON(requestParameters['generatorTimelineInfoRequest']),
+            body: GeneratorTimelineInfoRequestToWire(generatorTimelineInfoRequest),
+            onProgress: (generatorTimelineInfoRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimelineContextInfoFromJSON(response.json());
+        return TimelineContextInfoFromWire(response.json());
     }
 
     /**
@@ -564,9 +565,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorTimelineInfoRequestToJSON(requestParameters['generatorTimelineInfoRequest']),
+            body: GeneratorTimelineInfoRequestToWire(generatorTimelineInfoRequest),
+            onProgress: (generatorTimelineInfoRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ActiveItemResultFromJSON(response.json());
+        return ActiveItemResultFromWire(response.json());
     }
 
     /**
@@ -591,9 +593,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -618,9 +621,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorGenerateRequestToJSON(requestParameters['generatorGenerateRequest']),
+            body: GeneratorGenerateRequestToWire(generatorGenerateRequest),
+            onProgress: (generatorGenerateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -645,9 +649,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorAssignDifficultyRequestToJSON(requestParameters['generatorAssignDifficultyRequest']),
+            body: GeneratorAssignDifficultyRequestToWire(generatorAssignDifficultyRequest),
+            onProgress: (generatorAssignDifficultyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimelineContextInfoFromJSON(response.json());
+        return TimelineContextInfoFromWire(response.json());
     }
 
     /**
@@ -672,9 +677,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorAssignMapsetRequestToJSON(requestParameters['generatorAssignMapsetRequest']),
+            body: GeneratorAssignMapsetRequestToWire(generatorAssignMapsetRequest),
+            onProgress: (generatorAssignMapsetRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimelineContextInfoFromJSON(response.json());
+        return TimelineContextInfoFromWire(response.json());
     }
 
     /**
@@ -691,7 +697,7 @@ export class GeneratorAPI {
                 
             },
         });
-        return AudioDurationResultFromJSON(response.json());
+        return AudioDurationResultFromWire(response.json());
     }
 
     /**
@@ -716,9 +722,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimeRequestToJSON(requestParameters['timeRequest']),
+            body: TimeRequestToWire(timeRequest),
+            onProgress: (timeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -735,7 +742,7 @@ export class GeneratorAPI {
                 
             },
         });
-        return BeatmapFromJSON(response.json());
+        return BeatmapFromWire(response.json());
     }
 
     /**
@@ -752,7 +759,7 @@ export class GeneratorAPI {
                 
             },
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -769,7 +776,7 @@ export class GeneratorAPI {
                 
             },
         });
-        return BeatmapsResultFromJSON(response.json());
+        return BeatmapsResultFromWire(response.json());
     }
 
     /**
@@ -786,7 +793,7 @@ export class GeneratorAPI {
                 
             },
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -811,9 +818,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimeRequestToJSON(requestParameters['timeRequest']),
+            body: TimeRequestToWire(timeRequest),
+            onProgress: (timeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -830,7 +838,7 @@ export class GeneratorAPI {
                 
             },
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -847,7 +855,7 @@ export class GeneratorAPI {
                 
             },
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -872,9 +880,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorContextRequestToJSON(requestParameters['generatorContextRequest']),
+            body: GeneratorContextRequestToWire(generatorContextRequest),
+            onProgress: (generatorContextRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return GeneratorContextInfoFromJSON(response.json());
+        return GeneratorContextInfoFromWire(response.json());
     }
 
     /**
@@ -899,9 +908,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SamplingRequestToJSON(requestParameters['samplingRequest']),
+            body: SamplingRequestToWire(samplingRequest),
+            onProgress: (samplingRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandSamplingFromJSON(response.json());
+        return CommandSamplingFromWire(response.json());
     }
 
     /**
@@ -926,9 +936,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SamplingColorRequestToJSON(requestParameters['samplingColorRequest']),
+            body: SamplingColorRequestToWire(samplingColorRequest),
+            onProgress: (samplingColorRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandSamplingFromJSON(response.json());
+        return CommandSamplingFromWire(response.json());
     }
 
     /**
@@ -953,9 +964,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SamplingFadeRequestToJSON(requestParameters['samplingFadeRequest']),
+            body: SamplingFadeRequestToWire(samplingFadeRequest),
+            onProgress: (samplingFadeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandSamplingFromJSON(response.json());
+        return CommandSamplingFromWire(response.json());
     }
 
     /**
@@ -980,9 +992,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SamplingMoveRequestToJSON(requestParameters['samplingMoveRequest']),
+            body: SamplingMoveRequestToWire(samplingMoveRequest),
+            onProgress: (samplingMoveRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandSamplingFromJSON(response.json());
+        return CommandSamplingFromWire(response.json());
     }
 
     /**
@@ -1007,9 +1020,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SamplingMoveXRequestToJSON(requestParameters['samplingMoveXRequest']),
+            body: SamplingMoveXRequestToWire(samplingMoveXRequest),
+            onProgress: (samplingMoveXRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandSamplingFromJSON(response.json());
+        return CommandSamplingFromWire(response.json());
     }
 
     /**
@@ -1034,9 +1048,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SamplingMoveYRequestToJSON(requestParameters['samplingMoveYRequest']),
+            body: SamplingMoveYRequestToWire(samplingMoveYRequest),
+            onProgress: (samplingMoveYRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandSamplingFromJSON(response.json());
+        return CommandSamplingFromWire(response.json());
     }
 
     /**
@@ -1061,9 +1076,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SamplingRotateRequestToJSON(requestParameters['samplingRotateRequest']),
+            body: SamplingRotateRequestToWire(samplingRotateRequest),
+            onProgress: (samplingRotateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandSamplingFromJSON(response.json());
+        return CommandSamplingFromWire(response.json());
     }
 
     /**
@@ -1088,9 +1104,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SamplingScaleRequestToJSON(requestParameters['samplingScaleRequest']),
+            body: SamplingScaleRequestToWire(samplingScaleRequest),
+            onProgress: (samplingScaleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandSamplingFromJSON(response.json());
+        return CommandSamplingFromWire(response.json());
     }
 
     /**
@@ -1115,9 +1132,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SamplingScaleVecRequestToJSON(requestParameters['samplingScaleVecRequest']),
+            body: SamplingScaleVecRequestToWire(samplingScaleVecRequest),
+            onProgress: (samplingScaleVecRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandSamplingFromJSON(response.json());
+        return CommandSamplingFromWire(response.json());
     }
 
     /**
@@ -1134,7 +1152,7 @@ export class GeneratorAPI {
                 
             },
         });
-        return GeneratorContextInfoFromJSON(response.json());
+        return GeneratorContextInfoFromWire(response.json());
     }
 
     /**
@@ -1159,9 +1177,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimeRequestToJSON(requestParameters['timeRequest']),
+            body: TimeRequestToWire(timeRequest),
+            onProgress: (timeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ControlPointFromJSON(response.json());
+        return ControlPointFromWire(response.json());
     }
 
     /**
@@ -1178,7 +1197,7 @@ export class GeneratorAPI {
                 
             },
         });
-        return ControlPointsResultFromJSON(response.json());
+        return ControlPointsResultFromWire(response.json());
     }
 
     /**
@@ -1195,7 +1214,7 @@ export class GeneratorAPI {
                 
             },
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -1220,9 +1239,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: BeatmapCreateRequestToJSON(requestParameters['beatmapCreateRequest']),
+            body: BeatmapCreateRequestToWire(beatmapCreateRequest),
+            onProgress: (beatmapCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BeatmapFromJSON(response.json());
+        return BeatmapFromWire(response.json());
     }
 
     /**
@@ -1247,9 +1267,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorCamera2dCreateRequestToJSON(requestParameters['generatorCamera2dCreateRequest']),
+            body: GeneratorCamera2dCreateRequestToWire(generatorCamera2dCreateRequest),
+            onProgress: (generatorCamera2dCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Camera2dFromJSON(response.json());
+        return Camera2dFromWire(response.json());
     }
 
     /**
@@ -1274,9 +1295,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorCamera3dCreateRequestToJSON(requestParameters['generatorCamera3dCreateRequest']),
+            body: GeneratorCamera3dCreateRequestToWire(generatorCamera3dCreateRequest),
+            onProgress: (generatorCamera3dCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Camera3dFromJSON(response.json());
+        return Camera3dFromWire(response.json());
     }
 
     /**
@@ -1301,9 +1323,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandLoopCreateRequestToJSON(requestParameters['commandLoopCreateRequest']),
+            body: CommandLoopCreateRequestToWire(commandLoopCreateRequest),
+            onProgress: (commandLoopCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandLoopFromJSON(response.json());
+        return CommandLoopFromWire(response.json());
     }
 
     /**
@@ -1328,9 +1351,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandOffsetCreateRequestToJSON(requestParameters['commandOffsetCreateRequest']),
+            body: CommandOffsetCreateRequestToWire(commandOffsetCreateRequest),
+            onProgress: (commandOffsetCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandOffsetFromJSON(response.json());
+        return CommandOffsetFromWire(response.json());
     }
 
     /**
@@ -1355,9 +1379,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ControlPointCreateRequestToJSON(requestParameters['controlPointCreateRequest']),
+            body: ControlPointCreateRequestToWire(controlPointCreateRequest),
+            onProgress: (controlPointCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ControlPointFromJSON(response.json());
+        return ControlPointFromWire(response.json());
     }
 
     /**
@@ -1382,9 +1407,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EasingIntensityCreateRequestToJSON(requestParameters['easingIntensityCreateRequest']),
+            body: EasingIntensityCreateRequestToWire(easingIntensityCreateRequest),
+            onProgress: (easingIntensityCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EasingIntensityFromJSON(response.json());
+        return EasingIntensityFromWire(response.json());
     }
 
     /**
@@ -1409,9 +1435,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GenerateFilterCreateRequestToJSON(requestParameters['generateFilterCreateRequest']),
+            body: GenerateFilterCreateRequestToWire(generateFilterCreateRequest),
+            onProgress: (generateFilterCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return GenerateFilterFromJSON(response.json());
+        return GenerateFilterFromWire(response.json());
     }
 
     /**
@@ -1436,9 +1463,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GenerateOptionsCreateRequestToJSON(requestParameters['generateOptionsCreateRequest']),
+            body: GenerateOptionsCreateRequestToWire(generateOptionsCreateRequest),
+            onProgress: (generateOptionsCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return GenerateOptionsFromJSON(response.json());
+        return GenerateOptionsFromWire(response.json());
     }
 
     /**
@@ -1463,9 +1491,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: LayerHandleRequestToJSON(requestParameters['layerHandleRequest']),
+            body: LayerHandleRequestToWire(layerHandleRequest),
+            onProgress: (layerHandleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return LayerHandleFromJSON(response.json());
+        return LayerHandleFromWire(response.json());
     }
 
     /**
@@ -1490,9 +1519,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Node2dCreateRequestToJSON(requestParameters['node2dCreateRequest']),
+            body: Node2dCreateRequestToWire(node2dCreateRequest),
+            onProgress: (node2dCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Node2dFromJSON(response.json());
+        return Node2dFromWire(response.json());
     }
 
     /**
@@ -1517,9 +1547,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Node3dCreateRequestToJSON(requestParameters['node3dCreateRequest']),
+            body: Node3dCreateRequestToWire(node3dCreateRequest),
+            onProgress: (node3dCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Node3dFromJSON(response.json());
+        return Node3dFromWire(response.json());
     }
 
     /**
@@ -1544,9 +1575,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Node2dCreateRequestToJSON(requestParameters['node2dCreateRequest']),
+            body: Node2dCreateRequestToWire(node2dCreateRequest),
+            onProgress: (node2dCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object2dFromJSON(response.json());
+        return Object2dFromWire(response.json());
     }
 
     /**
@@ -1571,9 +1603,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Node3dCreateRequestToJSON(requestParameters['node3dCreateRequest']),
+            body: Node3dCreateRequestToWire(node3dCreateRequest),
+            onProgress: (node3dCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object3dFromJSON(response.json());
+        return Object3dFromWire(response.json());
     }
 
     /**
@@ -1598,9 +1631,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SamplingRequestToJSON(requestParameters['samplingRequest']),
+            body: SamplingRequestToWire(samplingRequest),
+            onProgress: (samplingRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandSamplingFromJSON(response.json());
+        return CommandSamplingFromWire(response.json());
     }
 
     /**
@@ -1625,9 +1659,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SamplingColorRequestToJSON(requestParameters['samplingColorRequest']),
+            body: SamplingColorRequestToWire(samplingColorRequest),
+            onProgress: (samplingColorRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorSamplingFromJSON(response.json());
+        return ColorSamplingFromWire(response.json());
     }
 
     /**
@@ -1652,9 +1687,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SamplingFadeRequestToJSON(requestParameters['samplingFadeRequest']),
+            body: SamplingFadeRequestToWire(samplingFadeRequest),
+            onProgress: (samplingFadeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return FadeSamplingFromJSON(response.json());
+        return FadeSamplingFromWire(response.json());
     }
 
     /**
@@ -1679,9 +1715,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SamplingMoveRequestToJSON(requestParameters['samplingMoveRequest']),
+            body: SamplingMoveRequestToWire(samplingMoveRequest),
+            onProgress: (samplingMoveRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return MoveSamplingFromJSON(response.json());
+        return MoveSamplingFromWire(response.json());
     }
 
     /**
@@ -1706,9 +1743,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SamplingMoveXRequestToJSON(requestParameters['samplingMoveXRequest']),
+            body: SamplingMoveXRequestToWire(samplingMoveXRequest),
+            onProgress: (samplingMoveXRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return MoveXSamplingFromJSON(response.json());
+        return MoveXSamplingFromWire(response.json());
     }
 
     /**
@@ -1733,9 +1771,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SamplingMoveYRequestToJSON(requestParameters['samplingMoveYRequest']),
+            body: SamplingMoveYRequestToWire(samplingMoveYRequest),
+            onProgress: (samplingMoveYRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return MoveYSamplingFromJSON(response.json());
+        return MoveYSamplingFromWire(response.json());
     }
 
     /**
@@ -1760,9 +1799,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SamplingRotateRequestToJSON(requestParameters['samplingRotateRequest']),
+            body: SamplingRotateRequestToWire(samplingRotateRequest),
+            onProgress: (samplingRotateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return RotateSamplingFromJSON(response.json());
+        return RotateSamplingFromWire(response.json());
     }
 
     /**
@@ -1787,9 +1827,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SamplingScaleRequestToJSON(requestParameters['samplingScaleRequest']),
+            body: SamplingScaleRequestToWire(samplingScaleRequest),
+            onProgress: (samplingScaleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScaleSamplingFromJSON(response.json());
+        return ScaleSamplingFromWire(response.json());
     }
 
     /**
@@ -1814,9 +1855,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SamplingScaleVecRequestToJSON(requestParameters['samplingScaleVecRequest']),
+            body: SamplingScaleVecRequestToWire(samplingScaleVecRequest),
+            onProgress: (samplingScaleVecRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScaleVecSamplingFromJSON(response.json());
+        return ScaleVecSamplingFromWire(response.json());
     }
 
     /**
@@ -1841,9 +1883,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SceneCreateRequestToJSON(requestParameters['sceneCreateRequest']),
+            body: SceneCreateRequestToWire(sceneCreateRequest),
+            onProgress: (sceneCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Scene2dFromJSON(response.json());
+        return Scene2dFromWire(response.json());
     }
 
     /**
@@ -1868,9 +1911,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SceneCreateRequestToJSON(requestParameters['sceneCreateRequest']),
+            body: SceneCreateRequestToWire(sceneCreateRequest),
+            onProgress: (sceneCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Scene3dFromJSON(response.json());
+        return Scene3dFromWire(response.json());
     }
 
     /**
@@ -1895,9 +1939,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorTimelineCreateRequestToJSON(requestParameters['generatorTimelineCreateRequest']),
+            body: GeneratorTimelineCreateRequestToWire(generatorTimelineCreateRequest),
+            onProgress: (generatorTimelineCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimelineContextFromJSON(response.json());
+        return TimelineContextFromWire(response.json());
     }
 
     /**
@@ -1922,9 +1967,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: WorldCreateRequestToJSON(requestParameters['worldCreateRequest']),
+            body: WorldCreateRequestToWire(worldCreateRequest),
+            onProgress: (worldCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return WorldFromJSON(response.json());
+        return WorldFromWire(response.json());
     }
 
     /**
@@ -1949,9 +1995,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: WorldCreateRequestToJSON(requestParameters['worldCreateRequest']),
+            body: WorldCreateRequestToWire(worldCreateRequest),
+            onProgress: (worldCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return WorldFromJSON(response.json());
+        return WorldFromWire(response.json());
     }
 
     /**
@@ -1976,9 +2023,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: WorldCreateRequestToJSON(requestParameters['worldCreateRequest']),
+            body: WorldCreateRequestToWire(worldCreateRequest),
+            onProgress: (worldCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return WorldFromJSON(response.json());
+        return WorldFromWire(response.json());
     }
 
     /**
@@ -2003,9 +2051,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorGenerateRequestToJSON(requestParameters['generatorGenerateRequest']),
+            body: GeneratorGenerateRequestToWire(generatorGenerateRequest),
+            onProgress: (generatorGenerateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StoryboardFromJSON(response.json());
+        return StoryboardFromWire(response.json());
     }
 
     /**
@@ -2030,9 +2079,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SceneGenerateRequestToJSON(requestParameters['sceneGenerateRequest']),
+            body: SceneGenerateRequestToWire(sceneGenerateRequest),
+            onProgress: (sceneGenerateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StoryboardFromJSON(response.json());
+        return StoryboardFromWire(response.json());
     }
 
     /**
@@ -2057,9 +2107,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: BeatmapNameRequestToJSON(requestParameters['beatmapNameRequest']),
+            body: BeatmapNameRequestToWire(beatmapNameRequest),
+            onProgress: (beatmapNameRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BeatmapFromJSON(response.json());
+        return BeatmapFromWire(response.json());
     }
 
     /**
@@ -2084,9 +2135,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BitmapInfoFromJSON(response.json());
+        return BitmapInfoFromWire(response.json());
     }
 
     /**
@@ -2111,9 +2163,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+            body: GeneratorObjectRequestToWire(generatorObjectRequest),
+            onProgress: (generatorObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SceneCameraValueFromJSON(response.json());
+        return SceneCameraValueFromWire(response.json());
     }
 
     /**
@@ -2138,9 +2191,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+            body: GeneratorObjectRequestToWire(generatorObjectRequest),
+            onProgress: (generatorObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Camera2dFromJSON(response.json());
+        return Camera2dFromWire(response.json());
     }
 
     /**
@@ -2165,9 +2219,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+            body: GeneratorObjectRequestToWire(generatorObjectRequest),
+            onProgress: (generatorObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Camera3dFromJSON(response.json());
+        return Camera3dFromWire(response.json());
     }
 
     /**
@@ -2192,9 +2247,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+            body: GeneratorObjectRequestToWire(generatorObjectRequest),
+            onProgress: (generatorObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ControlPointFromJSON(response.json());
+        return ControlPointFromWire(response.json());
     }
 
     /**
@@ -2219,9 +2275,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GetFftRequestToJSON(requestParameters['getFftRequest']),
+            body: GetFftRequestToWire(getFftRequest),
+            onProgress: (getFftRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return FftResultFromJSON(response.json());
+        return FftResultFromWire(response.json());
     }
 
     /**
@@ -2246,9 +2303,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: FftFrequencyRequestToJSON(requestParameters['fftFrequencyRequest']),
+            body: FftFrequencyRequestToWire(fftFrequencyRequest),
+            onProgress: (fftFrequencyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -2273,9 +2331,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+            body: GeneratorObjectRequestToWire(generatorObjectRequest),
+            onProgress: (generatorObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return LayerHandleFromJSON(response.json());
+        return LayerHandleFromWire(response.json());
     }
 
     /**
@@ -2300,9 +2359,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: LayerHandleRequestToJSON(requestParameters['layerHandleRequest']),
+            body: LayerHandleRequestToWire(layerHandleRequest),
+            onProgress: (layerHandleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return LayerHandleFromJSON(response.json());
+        return LayerHandleFromWire(response.json());
     }
 
     /**
@@ -2327,9 +2387,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: LayerHandleRequestToJSON(requestParameters['layerHandleRequest']),
+            body: LayerHandleRequestToWire(layerHandleRequest),
+            onProgress: (layerHandleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Layer2dFromJSON(response.json());
+        return Layer2dFromWire(response.json());
     }
 
     /**
@@ -2354,9 +2415,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: LayerHandleRequestToJSON(requestParameters['layerHandleRequest']),
+            body: LayerHandleRequestToWire(layerHandleRequest),
+            onProgress: (layerHandleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Layer3dFromJSON(response.json());
+        return Layer3dFromWire(response.json());
     }
 
     /**
@@ -2381,9 +2443,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BitmapInfoFromJSON(response.json());
+        return BitmapInfoFromWire(response.json());
     }
 
     /**
@@ -2408,9 +2471,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+            body: GeneratorObjectRequestToWire(generatorObjectRequest),
+            onProgress: (generatorObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Node3dFromJSON(response.json());
+        return Node3dFromWire(response.json());
     }
 
     /**
@@ -2435,9 +2499,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+            body: GeneratorObjectRequestToWire(generatorObjectRequest),
+            onProgress: (generatorObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Node2dFromJSON(response.json());
+        return Node2dFromWire(response.json());
     }
 
     /**
@@ -2462,9 +2527,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+            body: GeneratorObjectRequestToWire(generatorObjectRequest),
+            onProgress: (generatorObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Node3dFromJSON(response.json());
+        return Node3dFromWire(response.json());
     }
 
     /**
@@ -2489,9 +2555,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+            body: GeneratorObjectRequestToWire(generatorObjectRequest),
+            onProgress: (generatorObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object2dFromJSON(response.json());
+        return Object2dFromWire(response.json());
     }
 
     /**
@@ -2516,9 +2583,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+            body: GeneratorObjectRequestToWire(generatorObjectRequest),
+            onProgress: (generatorObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object3dFromJSON(response.json());
+        return Object3dFromWire(response.json());
     }
 
     /**
@@ -2543,9 +2611,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BitmapInfoFromJSON(response.json());
+        return BitmapInfoFromWire(response.json());
     }
 
     /**
@@ -2570,9 +2639,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+            body: GeneratorObjectRequestToWire(generatorObjectRequest),
+            onProgress: (generatorObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SceneFromJSON(response.json());
+        return SceneFromWire(response.json());
     }
 
     /**
@@ -2597,9 +2667,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+            body: GeneratorObjectRequestToWire(generatorObjectRequest),
+            onProgress: (generatorObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return WorldFromJSON(response.json());
+        return WorldFromWire(response.json());
     }
 
     /**
@@ -2616,7 +2687,7 @@ export class GeneratorAPI {
                 
             },
         });
-        return HitObjectsResultFromJSON(response.json());
+        return HitObjectsResultFromWire(response.json());
     }
 
     /**
@@ -2641,9 +2712,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImportOsbResultFromJSON(response.json());
+        return ImportOsbResultFromWire(response.json());
     }
 
     /**
@@ -2668,9 +2740,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -2695,9 +2768,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return AudioDurationResultFromJSON(response.json());
+        return AudioDurationResultFromWire(response.json());
     }
 
     /**
@@ -2722,9 +2796,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TextRequestToJSON(requestParameters['textRequest']),
+            body: TextRequestToWire(textRequest),
+            onProgress: (textRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return LoadBeatmapResultFromJSON(response.json());
+        return LoadBeatmapResultFromWire(response.json());
     }
 
     /**
@@ -2749,9 +2824,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return LoadBeatmapResultFromJSON(response.json());
+        return LoadBeatmapResultFromWire(response.json());
     }
 
     /**
@@ -2776,9 +2852,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BeatmapsResultFromJSON(response.json());
+        return BeatmapsResultFromWire(response.json());
     }
 
     /**
@@ -2803,9 +2880,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TextRequestToJSON(requestParameters['textRequest']),
+            body: TextRequestToWire(textRequest),
+            onProgress: (textRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -2822,7 +2900,7 @@ export class GeneratorAPI {
                 
             },
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
     /**
@@ -2847,9 +2925,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: RandomRequestToJSON(requestParameters['randomRequest']),
+            body: RandomRequestToWire(randomRequest),
+            onProgress: (randomRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return RandomResultFromJSON(response.json());
+        return RandomResultFromWire(response.json());
     }
 
     /**
@@ -2874,9 +2953,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: RandomIntRequestToJSON(requestParameters['randomIntRequest']),
+            body: RandomIntRequestToWire(randomIntRequest),
+            onProgress: (randomIntRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IntResultFromJSON(response.json());
+        return IntResultFromWire(response.json());
     }
 
     /**
@@ -2893,7 +2973,7 @@ export class GeneratorAPI {
                 
             },
         });
-        return SeedResultFromJSON(response.json());
+        return SeedResultFromWire(response.json());
     }
 
     /**
@@ -2918,9 +2998,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
     /**
@@ -2945,9 +3026,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
     /**
@@ -2964,7 +3046,7 @@ export class GeneratorAPI {
                 
             },
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -2981,7 +3063,7 @@ export class GeneratorAPI {
                 
             },
         });
-        return CommandSamplingFromJSON(response.json());
+        return CommandSamplingFromWire(response.json());
     }
 
     /**
@@ -2998,7 +3080,7 @@ export class GeneratorAPI {
                 
             },
         });
-        return SceneListResultFromJSON(response.json());
+        return SceneListResultFromWire(response.json());
     }
 
     /**
@@ -3023,9 +3105,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: RandomSeedRequestToJSON(requestParameters['randomSeedRequest']),
+            body: RandomSeedRequestToWire(randomSeedRequest),
+            onProgress: (randomSeedRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SeedResultFromJSON(response.json());
+        return SeedResultFromWire(response.json());
     }
 
     /**
@@ -3050,9 +3133,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: BeatmapNameRequestToJSON(requestParameters['beatmapNameRequest']),
+            body: BeatmapNameRequestToWire(beatmapNameRequest),
+            onProgress: (beatmapNameRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -3077,9 +3161,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorSelectDifficultyRequestToJSON(requestParameters['generatorSelectDifficultyRequest']),
+            body: GeneratorSelectDifficultyRequestToWire(generatorSelectDifficultyRequest),
+            onProgress: (generatorSelectDifficultyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -3104,9 +3189,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorSelectMapsetRequestToJSON(requestParameters['generatorSelectMapsetRequest']),
+            body: GeneratorSelectMapsetRequestToWire(generatorSelectMapsetRequest),
+            onProgress: (generatorSelectMapsetRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -3131,9 +3217,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GeneratorTimelineSelectRequestToJSON(requestParameters['generatorTimelineSelectRequest']),
+            body: GeneratorTimelineSelectRequestToWire(generatorTimelineSelectRequest),
+            onProgress: (generatorTimelineSelectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -3158,9 +3245,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TextRequestToJSON(requestParameters['textRequest']),
+            body: TextRequestToWire(textRequest),
+            onProgress: (textRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -3177,7 +3265,7 @@ export class GeneratorAPI {
                 
             },
         });
-        return SpriteCountResultFromJSON(response.json());
+        return SpriteCountResultFromWire(response.json());
     }
 
     /**
@@ -3194,7 +3282,7 @@ export class GeneratorAPI {
                 
             },
         });
-        return StoryboardFromJSON(response.json());
+        return StoryboardFromWire(response.json());
     }
 
     /**
@@ -3219,9 +3307,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimeRequestToJSON(requestParameters['timeRequest']),
+            body: TimeRequestToWire(timeRequest),
+            onProgress: (timeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ControlPointFromJSON(response.json());
+        return ControlPointFromWire(response.json());
     }
 
     /**
@@ -3238,7 +3327,7 @@ export class GeneratorAPI {
                 
             },
         });
-        return TimingPointsResultFromJSON(response.json());
+        return TimingPointsResultFromWire(response.json());
     }
 
     /**
@@ -3263,9 +3352,10 @@ export class GeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimingTickSpanRequestToJSON(requestParameters['timingTickSpanRequest']),
+            body: TimingTickSpanRequestToWire(timingTickSpanRequest),
+            onProgress: (timingTickSpanRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimingTicksResultFromJSON(response.json());
+        return TimingTicksResultFromWire(response.json());
     }
 
     /**
@@ -3282,7 +3372,7 @@ export class GeneratorAPI {
                 
             },
         });
-        return OptionalWorldResultFromJSON(response.json());
+        return OptionalWorldResultFromWire(response.json());
     }
 
 }

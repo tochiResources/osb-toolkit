@@ -425,3 +425,9 @@ export {
 } from '../interceptor';
 
 export type { ProgressCallback, ProgressEvent } from '../progress';
+export { RawClient, RawGenerator, RawSession, TypedSession } from '@tochii/osb-sdk-wasm/runtime';
+export {
+  decodeWireFrames,
+  encodeWireValue,
+  type RawFrame,
+} from '@tochii/osb-sdk-wasm/runtime';

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { ImageColor } from '../../image/ImageColor';
 import {
-    ImageColorFromJSON,
-    ImageColorFromJSONTyped,
-    ImageColorToJSON,
-    ImageColorToJSONTyped,
+    ImageColorFromWire,
+    ImageColorFromWireTyped,
+    ImageColorToWire,
+    ImageColorToWireTyped,
 } from '../../image/ImageColor';
 
 /**
@@ -60,14 +60,14 @@ export function instanceOfImageColorCreateRequest(value: object): value is Image
 /**
  * Decodes JSON data into `ImageColorCreateRequest`.
  */
-export function ImageColorCreateRequestFromJSON(json: any): ImageColorCreateRequest {
-    return ImageColorCreateRequestFromJSONTyped(json, false);
+export function ImageColorCreateRequestFromWire(json: any): ImageColorCreateRequest {
+    return ImageColorCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImageColorCreateRequest`, optionally ignoring discriminators.
  */
-export function ImageColorCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageColorCreateRequest {
+export function ImageColorCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ImageColorCreateRequest {
     if (json == null) {
         return json;
     }
@@ -83,14 +83,14 @@ export function ImageColorCreateRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `ImageColorCreateRequest` as JSON-compatible data.
  */
-export function ImageColorCreateRequestToJSON(json: any): ImageColorCreateRequest {
-    return ImageColorCreateRequestToJSONTyped(json, false);
+export function ImageColorCreateRequestToWire(json: any): ImageColorCreateRequest {
+    return ImageColorCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImageColorCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImageColorCreateRequestToJSONTyped(value?: ImageColorCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ImageColorCreateRequestToWireTyped(value?: ImageColorCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

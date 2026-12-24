@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { AeLiveEnrichment } from '../../interop/AeLiveEnrichment';
 import {
-    AeLiveEnrichmentFromJSON,
-    AeLiveEnrichmentFromJSONTyped,
-    AeLiveEnrichmentToJSON,
-    AeLiveEnrichmentToJSONTyped,
+    AeLiveEnrichmentFromWire,
+    AeLiveEnrichmentFromWireTyped,
+    AeLiveEnrichmentToWire,
+    AeLiveEnrichmentToWireTyped,
 } from '../../interop/AeLiveEnrichment';
 import type { AeLiveSnapshot } from '../../interop/AeLiveSnapshot';
 import {
-    AeLiveSnapshotFromJSON,
-    AeLiveSnapshotFromJSONTyped,
-    AeLiveSnapshotToJSON,
-    AeLiveSnapshotToJSONTyped,
+    AeLiveSnapshotFromWire,
+    AeLiveSnapshotFromWireTyped,
+    AeLiveSnapshotToWire,
+    AeLiveSnapshotToWireTyped,
 } from '../../interop/AeLiveSnapshot';
 import type { AeParseOptions } from '../../interop/AeParseOptions';
 import {
-    AeParseOptionsFromJSON,
-    AeParseOptionsFromJSONTyped,
-    AeParseOptionsToJSON,
-    AeParseOptionsToJSONTyped,
+    AeParseOptionsFromWire,
+    AeParseOptionsFromWireTyped,
+    AeParseOptionsToWire,
+    AeParseOptionsToWireTyped,
 } from '../../interop/AeParseOptions';
 
 /**
@@ -68,45 +68,45 @@ export function instanceOfAeParseLiveRequest(value: object): value is AeParseLiv
 /**
  * Decodes JSON data into `AeParseLiveRequest`.
  */
-export function AeParseLiveRequestFromJSON(json: any): AeParseLiveRequest {
-    return AeParseLiveRequestFromJSONTyped(json, false);
+export function AeParseLiveRequestFromWire(json: any): AeParseLiveRequest {
+    return AeParseLiveRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeParseLiveRequest`, optionally ignoring discriminators.
  */
-export function AeParseLiveRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeParseLiveRequest {
+export function AeParseLiveRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): AeParseLiveRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'enrichment': json['enrichment'] === undefined ? undefined : json['enrichment'] === null ? null : AeLiveEnrichmentFromJSON(json['enrichment']),
-        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : AeParseOptionsFromJSON(json['options']),
-        'snapshot': AeLiveSnapshotFromJSON(json['snapshot']),
+        'enrichment': json['enrichment'] === undefined ? undefined : json['enrichment'] === null ? null : AeLiveEnrichmentFromWire(json['enrichment']),
+        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : AeParseOptionsFromWire(json['options']),
+        'snapshot': AeLiveSnapshotFromWire(json['snapshot']),
     };
 }
 
 /**
  * Encodes `AeParseLiveRequest` as JSON-compatible data.
  */
-export function AeParseLiveRequestToJSON(json: any): AeParseLiveRequest {
-    return AeParseLiveRequestToJSONTyped(json, false);
+export function AeParseLiveRequestToWire(json: any): AeParseLiveRequest {
+    return AeParseLiveRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeParseLiveRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeParseLiveRequestToJSONTyped(value?: AeParseLiveRequest | null, ignoreDiscriminator: boolean = false): any {
+export function AeParseLiveRequestToWireTyped(value?: AeParseLiveRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'enrichment': AeLiveEnrichmentToJSON(value['enrichment']),
-        'options': AeParseOptionsToJSON(value['options']),
-        'snapshot': AeLiveSnapshotToJSON(value['snapshot']),
+        'enrichment': AeLiveEnrichmentToWire(value['enrichment']),
+        'options': AeParseOptionsToWire(value['options']),
+        'snapshot': AeLiveSnapshotToWire(value['snapshot']),
     };
 }
 

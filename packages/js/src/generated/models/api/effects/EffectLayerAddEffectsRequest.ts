@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Effect } from '../../effects/Effect';
 import {
-    EffectFromJSON,
-    EffectFromJSONTyped,
-    EffectToJSON,
-    EffectToJSONTyped,
+    EffectFromWire,
+    EffectFromWireTyped,
+    EffectToWire,
+    EffectToWireTyped,
 } from '../../effects/Effect';
 
 /**
@@ -49,20 +49,20 @@ export function instanceOfEffectLayerAddEffectsRequest(value: object): value is 
 /**
  * Decodes JSON data into `EffectLayerAddEffectsRequest`.
  */
-export function EffectLayerAddEffectsRequestFromJSON(json: any): EffectLayerAddEffectsRequest {
-    return EffectLayerAddEffectsRequestFromJSONTyped(json, false);
+export function EffectLayerAddEffectsRequestFromWire(json: any): EffectLayerAddEffectsRequest {
+    return EffectLayerAddEffectsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EffectLayerAddEffectsRequest`, optionally ignoring discriminators.
  */
-export function EffectLayerAddEffectsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): EffectLayerAddEffectsRequest {
+export function EffectLayerAddEffectsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): EffectLayerAddEffectsRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'effects': ((json['effects'] as Array<any>).map(EffectFromJSON)),
+        'effects': ((json['effects'] as Array<any>).map(EffectFromWire)),
         'layer': json['layer'] == null ? undefined : json['layer'],
     };
 }
@@ -70,21 +70,21 @@ export function EffectLayerAddEffectsRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `EffectLayerAddEffectsRequest` as JSON-compatible data.
  */
-export function EffectLayerAddEffectsRequestToJSON(json: any): EffectLayerAddEffectsRequest {
-    return EffectLayerAddEffectsRequestToJSONTyped(json, false);
+export function EffectLayerAddEffectsRequestToWire(json: any): EffectLayerAddEffectsRequest {
+    return EffectLayerAddEffectsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `EffectLayerAddEffectsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EffectLayerAddEffectsRequestToJSONTyped(value?: EffectLayerAddEffectsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function EffectLayerAddEffectsRequestToWireTyped(value?: EffectLayerAddEffectsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'effects': ((value['effects'] as Array<any>).map(EffectToJSON)),
+        'effects': ((value['effects'] as Array<any>).map(EffectToWire)),
         'layer': value['layer'],
     };
 }

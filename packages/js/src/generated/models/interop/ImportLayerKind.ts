@@ -45,28 +45,28 @@ export function instanceOfImportLayerKind(value: any): boolean {
 /**
  * Decodes JSON data into `ImportLayerKind`.
  */
-export function ImportLayerKindFromJSON(json: any): ImportLayerKind {
-    return ImportLayerKindFromJSONTyped(json, false);
+export function ImportLayerKindFromWire(json: any): ImportLayerKind {
+    return ImportLayerKindFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImportLayerKind`, optionally ignoring discriminators.
  */
-export function ImportLayerKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImportLayerKind {
+export function ImportLayerKindFromWireTyped(json: any, ignoreDiscriminator: boolean): ImportLayerKind {
     return json as ImportLayerKind;
 }
 
 /**
  * Encodes `ImportLayerKind` as JSON-compatible data.
  */
-export function ImportLayerKindToJSON(value?: ImportLayerKind | null): any {
+export function ImportLayerKindToWire(value?: ImportLayerKind | null): any {
     return value as any;
 }
 
 /**
  * Encodes `ImportLayerKind` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImportLayerKindToJSONTyped(value: any, ignoreDiscriminator: boolean): ImportLayerKind {
+export function ImportLayerKindToWireTyped(value: any, ignoreDiscriminator: boolean): ImportLayerKind {
     return value as ImportLayerKind;
 }
 

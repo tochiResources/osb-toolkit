@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -60,22 +60,22 @@ export function instanceOfTextLine(value: object): value is TextLine {
 /**
  * Decodes JSON data into `TextLine`.
  */
-export function TextLineFromJSON(json: any): TextLine {
-    return TextLineFromJSONTyped(json, false);
+export function TextLineFromWire(json: any): TextLine {
+    return TextLineFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TextLine`, optionally ignoring discriminators.
  */
-export function TextLineFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextLine {
+export function TextLineFromWireTyped(json: any, ignoreDiscriminator: boolean): TextLine {
     if (json == null) {
         return json;
     }
     return {
         
         'baseline': json['baseline'],
-        'position': Vector2FromJSON(json['position']),
-        'size': Vector2FromJSON(json['size']),
+        'position': Vector2FromWire(json['position']),
+        'size': Vector2FromWire(json['size']),
         'text': json['text'],
     };
 }
@@ -83,14 +83,14 @@ export function TextLineFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
 /**
  * Encodes `TextLine` as JSON-compatible data.
  */
-export function TextLineToJSON(json: any): TextLine {
-    return TextLineToJSONTyped(json, false);
+export function TextLineToWire(json: any): TextLine {
+    return TextLineToWireTyped(json, false);
 }
 
 /**
  * Encodes `TextLine` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TextLineToJSONTyped(value?: TextLine | null, ignoreDiscriminator: boolean = false): any {
+export function TextLineToWireTyped(value?: TextLine | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -98,8 +98,8 @@ export function TextLineToJSONTyped(value?: TextLine | null, ignoreDiscriminator
     return {
         
         'baseline': value['baseline'],
-        'position': Vector2ToJSON(value['position']),
-        'size': Vector2ToJSON(value['size']),
+        'position': Vector2ToWire(value['position']),
+        'size': Vector2ToWire(value['size']),
         'text': value['text'],
     };
 }

@@ -38,14 +38,14 @@ export function instanceOfIntResult(value: object): value is IntResult {
 /**
  * Decodes JSON data into `IntResult`.
  */
-export function IntResultFromJSON(json: any): IntResult {
-    return IntResultFromJSONTyped(json, false);
+export function IntResultFromWire(json: any): IntResult {
+    return IntResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IntResult`, optionally ignoring discriminators.
  */
-export function IntResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): IntResult {
+export function IntResultFromWireTyped(json: any, ignoreDiscriminator: boolean): IntResult {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function IntResultFromJSONTyped(json: any, ignoreDiscriminator: boolean):
 /**
  * Encodes `IntResult` as JSON-compatible data.
  */
-export function IntResultToJSON(json: any): IntResult {
-    return IntResultToJSONTyped(json, false);
+export function IntResultToWire(json: any): IntResult {
+    return IntResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `IntResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IntResultToJSONTyped(value?: IntResult | null, ignoreDiscriminator: boolean = false): any {
+export function IntResultToWireTyped(value?: IntResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

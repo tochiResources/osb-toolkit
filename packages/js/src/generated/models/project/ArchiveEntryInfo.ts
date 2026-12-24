@@ -43,14 +43,14 @@ export function instanceOfArchiveEntryInfo(value: object): value is ArchiveEntry
 /**
  * Decodes JSON data into `ArchiveEntryInfo`.
  */
-export function ArchiveEntryInfoFromJSON(json: any): ArchiveEntryInfo {
-    return ArchiveEntryInfoFromJSONTyped(json, false);
+export function ArchiveEntryInfoFromWire(json: any): ArchiveEntryInfo {
+    return ArchiveEntryInfoFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ArchiveEntryInfo`, optionally ignoring discriminators.
  */
-export function ArchiveEntryInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean): ArchiveEntryInfo {
+export function ArchiveEntryInfoFromWireTyped(json: any, ignoreDiscriminator: boolean): ArchiveEntryInfo {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function ArchiveEntryInfoFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `ArchiveEntryInfo` as JSON-compatible data.
  */
-export function ArchiveEntryInfoToJSON(json: any): ArchiveEntryInfo {
-    return ArchiveEntryInfoToJSONTyped(json, false);
+export function ArchiveEntryInfoToWire(json: any): ArchiveEntryInfo {
+    return ArchiveEntryInfoToWireTyped(json, false);
 }
 
 /**
  * Encodes `ArchiveEntryInfo` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ArchiveEntryInfoToJSONTyped(value?: ArchiveEntryInfo | null, ignoreDiscriminator: boolean = false): any {
+export function ArchiveEntryInfoToWireTyped(value?: ArchiveEntryInfo | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

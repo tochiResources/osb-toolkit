@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../../command/StoryboardCommandKind';
 
 /**
@@ -64,14 +64,14 @@ export function instanceOfGroupClearCommandsRequest(value: object): value is Gro
 /**
  * Decodes JSON data into `GroupClearCommandsRequest`.
  */
-export function GroupClearCommandsRequestFromJSON(json: any): GroupClearCommandsRequest {
-    return GroupClearCommandsRequestFromJSONTyped(json, false);
+export function GroupClearCommandsRequestFromWire(json: any): GroupClearCommandsRequest {
+    return GroupClearCommandsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GroupClearCommandsRequest`, optionally ignoring discriminators.
  */
-export function GroupClearCommandsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GroupClearCommandsRequest {
+export function GroupClearCommandsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): GroupClearCommandsRequest {
     if (json == null) {
         return json;
     }
@@ -79,7 +79,7 @@ export function GroupClearCommandsRequestFromJSONTyped(json: any, ignoreDiscrimi
         
         'cleanCut': json['cleanCut'] === undefined ? undefined : json['cleanCut'] === null ? null : json['cleanCut'],
         'fromTime': json['fromTime'] === undefined ? undefined : json['fromTime'] === null ? null : json['fromTime'],
-        'kind': StoryboardCommandKindFromJSON(json['kind']),
+        'kind': StoryboardCommandKindFromWire(json['kind']),
         'layer': json['layer'],
         'toTime': json['toTime'] === undefined ? undefined : json['toTime'] === null ? null : json['toTime'],
     };
@@ -88,14 +88,14 @@ export function GroupClearCommandsRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `GroupClearCommandsRequest` as JSON-compatible data.
  */
-export function GroupClearCommandsRequestToJSON(json: any): GroupClearCommandsRequest {
-    return GroupClearCommandsRequestToJSONTyped(json, false);
+export function GroupClearCommandsRequestToWire(json: any): GroupClearCommandsRequest {
+    return GroupClearCommandsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `GroupClearCommandsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GroupClearCommandsRequestToJSONTyped(value?: GroupClearCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function GroupClearCommandsRequestToWireTyped(value?: GroupClearCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -104,7 +104,7 @@ export function GroupClearCommandsRequestToJSONTyped(value?: GroupClearCommandsR
         
         'cleanCut': value['cleanCut'],
         'fromTime': value['fromTime'],
-        'kind': StoryboardCommandKindToJSON(value['kind']),
+        'kind': StoryboardCommandKindToWire(value['kind']),
         'layer': value['layer'],
         'toTime': value['toTime'],
     };

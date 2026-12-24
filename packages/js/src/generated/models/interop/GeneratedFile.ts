@@ -43,14 +43,14 @@ export function instanceOfGeneratedFile(value: object): value is GeneratedFile {
 /**
  * Decodes JSON data into `GeneratedFile`.
  */
-export function GeneratedFileFromJSON(json: any): GeneratedFile {
-    return GeneratedFileFromJSONTyped(json, false);
+export function GeneratedFileFromWire(json: any): GeneratedFile {
+    return GeneratedFileFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GeneratedFile`, optionally ignoring discriminators.
  */
-export function GeneratedFileFromJSONTyped(json: any, ignoreDiscriminator: boolean): GeneratedFile {
+export function GeneratedFileFromWireTyped(json: any, ignoreDiscriminator: boolean): GeneratedFile {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function GeneratedFileFromJSONTyped(json: any, ignoreDiscriminator: boole
 /**
  * Encodes `GeneratedFile` as JSON-compatible data.
  */
-export function GeneratedFileToJSON(json: any): GeneratedFile {
-    return GeneratedFileToJSONTyped(json, false);
+export function GeneratedFileToWire(json: any): GeneratedFile {
+    return GeneratedFileToWireTyped(json, false);
 }
 
 /**
  * Encodes `GeneratedFile` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GeneratedFileToJSONTyped(value?: GeneratedFile | null, ignoreDiscriminator: boolean = false): any {
+export function GeneratedFileToWireTyped(value?: GeneratedFile | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

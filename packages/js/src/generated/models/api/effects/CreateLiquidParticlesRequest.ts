@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -159,14 +159,14 @@ export function instanceOfCreateLiquidParticlesRequest(value: object): value is 
 /**
  * Decodes JSON data into `CreateLiquidParticlesRequest`.
  */
-export function CreateLiquidParticlesRequestFromJSON(json: any): CreateLiquidParticlesRequest {
-    return CreateLiquidParticlesRequestFromJSONTyped(json, false);
+export function CreateLiquidParticlesRequestFromWire(json: any): CreateLiquidParticlesRequest {
+    return CreateLiquidParticlesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateLiquidParticlesRequest`, optionally ignoring discriminators.
  */
-export function CreateLiquidParticlesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateLiquidParticlesRequest {
+export function CreateLiquidParticlesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateLiquidParticlesRequest {
     if (json == null) {
         return json;
     }
@@ -181,15 +181,15 @@ export function CreateLiquidParticlesRequestFromJSONTyped(json: any, ignoreDiscr
         'extra': json['extra'] === undefined ? undefined : json['extra'] === null ? null : json['extra'],
         'gravity': json['gravity'] === undefined ? undefined : json['gravity'] === null ? null : json['gravity'],
         'influenceMap': json['influenceMap'] === undefined ? undefined : json['influenceMap'] === null ? null : json['influenceMap'],
-        'lightLightColor': json['lightLightColor'] === undefined ? undefined : json['lightLightColor'] === null ? null : Color4FromJSON(json['lightLightColor']),
+        'lightLightColor': json['lightLightColor'] === undefined ? undefined : json['lightLightColor'] === null ? null : Color4FromWire(json['lightLightColor']),
         'lightLightDirection': json['lightLightDirection'] === undefined ? undefined : json['lightLightDirection'] === null ? null : json['lightLightDirection'],
         'lightLightHeight': json['lightLightHeight'] === undefined ? undefined : json['lightLightHeight'] === null ? null : json['lightLightHeight'],
         'lightLightIntensity': json['lightLightIntensity'] === undefined ? undefined : json['lightLightIntensity'] === null ? null : json['lightLightIntensity'],
-        'lightLightPosition': json['lightLightPosition'] === undefined ? undefined : json['lightLightPosition'] === null ? null : Vector2FromJSON(json['lightLightPosition']),
+        'lightLightPosition': json['lightLightPosition'] === undefined ? undefined : json['lightLightPosition'] === null ? null : Vector2FromWire(json['lightLightPosition']),
         'lightLightType': json['lightLightType'] === undefined ? undefined : json['lightLightType'] === null ? null : json['lightLightType'],
         'lightUsing': json['lightUsing'] === undefined ? undefined : json['lightUsing'] === null ? null : json['lightUsing'],
         'longevity': json['longevity'] === undefined ? undefined : json['longevity'] === null ? null : json['longevity'],
-        'producer': json['producer'] === undefined ? undefined : json['producer'] === null ? null : Vector2FromJSON(json['producer']),
+        'producer': json['producer'] === undefined ? undefined : json['producer'] === null ? null : Vector2FromWire(json['producer']),
         'radiusX': json['radiusX'] === undefined ? undefined : json['radiusX'] === null ? null : json['radiusX'],
         'radiusY': json['radiusY'] === undefined ? undefined : json['radiusY'] === null ? null : json['radiusY'],
         'resistance': json['resistance'] === undefined ? undefined : json['resistance'] === null ? null : json['resistance'],
@@ -206,14 +206,14 @@ export function CreateLiquidParticlesRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `CreateLiquidParticlesRequest` as JSON-compatible data.
  */
-export function CreateLiquidParticlesRequestToJSON(json: any): CreateLiquidParticlesRequest {
-    return CreateLiquidParticlesRequestToJSONTyped(json, false);
+export function CreateLiquidParticlesRequestToWire(json: any): CreateLiquidParticlesRequest {
+    return CreateLiquidParticlesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateLiquidParticlesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateLiquidParticlesRequestToJSONTyped(value?: CreateLiquidParticlesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateLiquidParticlesRequestToWireTyped(value?: CreateLiquidParticlesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -229,15 +229,15 @@ export function CreateLiquidParticlesRequestToJSONTyped(value?: CreateLiquidPart
         'extra': value['extra'],
         'gravity': value['gravity'],
         'influenceMap': value['influenceMap'],
-        'lightLightColor': Color4ToJSON(value['lightLightColor']),
+        'lightLightColor': Color4ToWire(value['lightLightColor']),
         'lightLightDirection': value['lightLightDirection'],
         'lightLightHeight': value['lightLightHeight'],
         'lightLightIntensity': value['lightLightIntensity'],
-        'lightLightPosition': Vector2ToJSON(value['lightLightPosition']),
+        'lightLightPosition': Vector2ToWire(value['lightLightPosition']),
         'lightLightType': value['lightLightType'],
         'lightUsing': value['lightUsing'],
         'longevity': value['longevity'],
-        'producer': Vector2ToJSON(value['producer']),
+        'producer': Vector2ToWire(value['producer']),
         'radiusX': value['radiusX'],
         'radiusY': value['radiusY'],
         'resistance': value['resistance'],

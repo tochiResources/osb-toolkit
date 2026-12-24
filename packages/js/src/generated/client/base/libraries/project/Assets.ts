@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { AssetsAPI } from '../../../../api/project/AssetsAPI';
 import type { AssetCopyEntry } from '../../../../models/project/AssetCopyEntry';
 import type { AssetCopyPlan } from '../../../../models/project/AssetCopyPlan';
@@ -56,7 +55,7 @@ export abstract class Assets {
             : (() => {
                   throw new TypeError(`copy: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AssetsAPI(this.configuration).copy(options));
+        return new AssetsAPI(this.configuration).copy(options);
     }
 
     /**
@@ -93,7 +92,7 @@ export abstract class Assets {
             : (() => {
                   throw new TypeError(`copyPlan: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AssetsAPI(this.configuration).copyPlan(options));
+        return new AssetsAPI(this.configuration).copyPlan(options);
     }
 
     /**
@@ -139,6 +138,6 @@ export abstract class Assets {
             : (() => {
                   throw new TypeError(`manifest: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AssetsAPI(this.configuration).manifest(options));
+        return new AssetsAPI(this.configuration).manifest(options);
     }
 }

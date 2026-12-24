@@ -53,14 +53,14 @@ export function instanceOfCreateStereo3DControlsRequest(value: object): value is
 /**
  * Decodes JSON data into `CreateStereo3DControlsRequest`.
  */
-export function CreateStereo3DControlsRequestFromJSON(json: any): CreateStereo3DControlsRequest {
-    return CreateStereo3DControlsRequestFromJSONTyped(json, false);
+export function CreateStereo3DControlsRequestFromWire(json: any): CreateStereo3DControlsRequest {
+    return CreateStereo3DControlsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateStereo3DControlsRequest`, optionally ignoring discriminators.
  */
-export function CreateStereo3DControlsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateStereo3DControlsRequest {
+export function CreateStereo3DControlsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateStereo3DControlsRequest {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function CreateStereo3DControlsRequestFromJSONTyped(json: any, ignoreDisc
 /**
  * Encodes `CreateStereo3DControlsRequest` as JSON-compatible data.
  */
-export function CreateStereo3DControlsRequestToJSON(json: any): CreateStereo3DControlsRequest {
-    return CreateStereo3DControlsRequestToJSONTyped(json, false);
+export function CreateStereo3DControlsRequestToWire(json: any): CreateStereo3DControlsRequest {
+    return CreateStereo3DControlsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateStereo3DControlsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateStereo3DControlsRequestToJSONTyped(value?: CreateStereo3DControlsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateStereo3DControlsRequestToWireTyped(value?: CreateStereo3DControlsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

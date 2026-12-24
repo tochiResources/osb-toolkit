@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { EffectLayerAPI } from '../../../../api/storyboard/EffectLayerAPI';
 import { LayerAPI } from '../../../../api/storyboard/LayerAPI';
@@ -75,7 +74,7 @@ export abstract class EffectLayer extends LayerBase implements Disposable {
             : (() => {
                   throw new TypeError(`addEffect: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EffectLayerAPI(this.configuration).addEffect({ layer: this.handle, ...options }));
+        return new EffectLayerAPI(this.configuration).addEffect({ layer: this.handle, ...options });
     }
 
     /**
@@ -110,7 +109,7 @@ export abstract class EffectLayer extends LayerBase implements Disposable {
             : (() => {
                   throw new TypeError(`addEffects: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EffectLayerAPI(this.configuration).addEffects({ layer: this.handle, ...options }));
+        return new EffectLayerAPI(this.configuration).addEffects({ layer: this.handle, ...options });
     }
 
     /**
@@ -145,7 +144,7 @@ export abstract class EffectLayer extends LayerBase implements Disposable {
             : (() => {
                   throw new TypeError(`getEffect: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EffectLayerAPI(this.configuration).getEffect({ layer: this.handle, ...options }));
+        return new EffectLayerAPI(this.configuration).getEffect({ layer: this.handle, ...options });
     }
 
     /**
@@ -189,7 +188,7 @@ export abstract class EffectLayer extends LayerBase implements Disposable {
             : (() => {
                   throw new TypeError(`removeEffect: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EffectLayerAPI(this.configuration).removeEffect({ layer: this.handle, ...options }));
+        return new EffectLayerAPI(this.configuration).removeEffect({ layer: this.handle, ...options });
     }
 
     /**
@@ -224,6 +223,6 @@ export abstract class EffectLayer extends LayerBase implements Disposable {
             : (() => {
                   throw new TypeError(`removeEffects: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EffectLayerAPI(this.configuration).removeEffects({ layer: this.handle, ...options }));
+        return new EffectLayerAPI(this.configuration).removeEffects({ layer: this.handle, ...options });
     }
 }

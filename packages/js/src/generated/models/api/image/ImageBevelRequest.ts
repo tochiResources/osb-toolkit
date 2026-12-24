@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { ImageBevel } from '../../image/ImageBevel';
 import {
-    ImageBevelFromJSON,
-    ImageBevelFromJSONTyped,
-    ImageBevelToJSON,
-    ImageBevelToJSONTyped,
+    ImageBevelFromWire,
+    ImageBevelFromWireTyped,
+    ImageBevelToWire,
+    ImageBevelToWireTyped,
 } from '../../image/ImageBevel';
 import type { ImageColor } from '../../image/ImageColor';
 import {
-    ImageColorFromJSON,
-    ImageColorFromJSONTyped,
-    ImageColorToJSON,
-    ImageColorToJSONTyped,
+    ImageColorFromWire,
+    ImageColorFromWireTyped,
+    ImageColorToWire,
+    ImageColorToWireTyped,
 } from '../../image/ImageColor';
 
 /**
@@ -72,21 +72,21 @@ export function instanceOfImageBevelRequest(value: object): value is ImageBevelR
 /**
  * Decodes JSON data into `ImageBevelRequest`.
  */
-export function ImageBevelRequestFromJSON(json: any): ImageBevelRequest {
-    return ImageBevelRequestFromJSONTyped(json, false);
+export function ImageBevelRequestFromWire(json: any): ImageBevelRequest {
+    return ImageBevelRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImageBevelRequest`, optionally ignoring discriminators.
  */
-export function ImageBevelRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageBevelRequest {
+export function ImageBevelRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ImageBevelRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'highlight': ImageColorFromJSON(json['highlight']),
-        'shadow': ImageColorFromJSON(json['shadow']),
+        'highlight': ImageColorFromWire(json['highlight']),
+        'shadow': ImageColorFromWire(json['shadow']),
         'strength': json['strength'],
         'output': json['output'],
         'path': json['path'],
@@ -96,22 +96,22 @@ export function ImageBevelRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `ImageBevelRequest` as JSON-compatible data.
  */
-export function ImageBevelRequestToJSON(json: any): ImageBevelRequest {
-    return ImageBevelRequestToJSONTyped(json, false);
+export function ImageBevelRequestToWire(json: any): ImageBevelRequest {
+    return ImageBevelRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImageBevelRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImageBevelRequestToJSONTyped(value?: ImageBevelRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ImageBevelRequestToWireTyped(value?: ImageBevelRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'highlight': ImageColorToJSON(value['highlight']),
-        'shadow': ImageColorToJSON(value['shadow']),
+        'highlight': ImageColorToWire(value['highlight']),
+        'shadow': ImageColorToWire(value['shadow']),
         'strength': value['strength'],
         'output': value['output'],
         'path': value['path'],

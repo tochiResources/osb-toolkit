@@ -15,53 +15,53 @@
 import * as runtime from '../../runtime';
 import {
     type AeBuildAepRequest,
-    AeBuildAepRequestFromJSON,
-    AeBuildAepRequestToJSON,
+    AeBuildAepRequestFromWire,
+    AeBuildAepRequestToWire,
 } from '../../models/index';
 import {
     type AeDocument,
-    AeDocumentFromJSON,
-    AeDocumentToJSON,
+    AeDocumentFromWire,
+    AeDocumentToWire,
 } from '../../models/index';
 import {
     type AeDocumentParseRequest,
-    AeDocumentParseRequestFromJSON,
-    AeDocumentParseRequestToJSON,
+    AeDocumentParseRequestFromWire,
+    AeDocumentParseRequestToWire,
 } from '../../models/index';
 import {
     type AeParseAepRequest,
-    AeParseAepRequestFromJSON,
-    AeParseAepRequestToJSON,
+    AeParseAepRequestFromWire,
+    AeParseAepRequestToWire,
 } from '../../models/index';
 import {
     type AeParseAepxRequest,
-    AeParseAepxRequestFromJSON,
-    AeParseAepxRequestToJSON,
+    AeParseAepxRequestFromWire,
+    AeParseAepxRequestToWire,
 } from '../../models/index';
 import {
     type AeParseLiveRequest,
-    AeParseLiveRequestFromJSON,
-    AeParseLiveRequestToJSON,
+    AeParseLiveRequestFromWire,
+    AeParseLiveRequestToWire,
 } from '../../models/index';
 import {
     type AeProject,
-    AeProjectFromJSON,
-    AeProjectToJSON,
+    AeProjectFromWire,
+    AeProjectToWire,
 } from '../../models/index';
 import {
     type AeWriteDocumentRequest,
-    AeWriteDocumentRequestFromJSON,
-    AeWriteDocumentRequestToJSON,
+    AeWriteDocumentRequestFromWire,
+    AeWriteDocumentRequestToWire,
 } from '../../models/index';
 import {
     type AeWriteResult,
-    AeWriteResultFromJSON,
-    AeWriteResultToJSON,
+    AeWriteResultFromWire,
+    AeWriteResultToWire,
 } from '../../models/index';
 import {
     type OkResult,
-    OkResultFromJSON,
-    OkResultToJSON,
+    OkResultFromWire,
+    OkResultToWire,
 } from '../../models/index';
 
 /**
@@ -92,9 +92,10 @@ export class AfterEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: AeBuildAepRequestToJSON(requestParameters['aeBuildAepRequest']),
+            body: AeBuildAepRequestToWire(aeBuildAepRequest),
+            onProgress: (aeBuildAepRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return AeDocumentFromJSON(response.json());
+        return AeDocumentFromWire(response.json());
     }
 
     /**
@@ -111,7 +112,7 @@ export class AfterEffectsAPI {
                 
             },
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -136,9 +137,10 @@ export class AfterEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: AeParseAepRequestToJSON(requestParameters['aeParseAepRequest']),
+            body: AeParseAepRequestToWire(aeParseAepRequest),
+            onProgress: (aeParseAepRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return AeProjectFromJSON(response.json());
+        return AeProjectFromWire(response.json());
     }
 
     /**
@@ -163,9 +165,10 @@ export class AfterEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: AeParseAepxRequestToJSON(requestParameters['aeParseAepxRequest']),
+            body: AeParseAepxRequestToWire(aeParseAepxRequest),
+            onProgress: (aeParseAepxRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return AeProjectFromJSON(response.json());
+        return AeProjectFromWire(response.json());
     }
 
     /**
@@ -190,9 +193,10 @@ export class AfterEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: AeDocumentParseRequestToJSON(requestParameters['aeDocumentParseRequest']),
+            body: AeDocumentParseRequestToWire(aeDocumentParseRequest),
+            onProgress: (aeDocumentParseRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return AeDocumentFromJSON(response.json());
+        return AeDocumentFromWire(response.json());
     }
 
     /**
@@ -217,9 +221,10 @@ export class AfterEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: AeParseLiveRequestToJSON(requestParameters['aeParseLiveRequest']),
+            body: AeParseLiveRequestToWire(aeParseLiveRequest),
+            onProgress: (aeParseLiveRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return AeProjectFromJSON(response.json());
+        return AeProjectFromWire(response.json());
     }
 
     /**
@@ -244,9 +249,10 @@ export class AfterEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: AeWriteDocumentRequestToJSON(requestParameters['aeWriteDocumentRequest']),
+            body: AeWriteDocumentRequestToWire(aeWriteDocumentRequest),
+            onProgress: (aeWriteDocumentRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return AeWriteResultFromJSON(response.json());
+        return AeWriteResultFromWire(response.json());
     }
 
     /**
@@ -271,9 +277,10 @@ export class AfterEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: AeWriteDocumentRequestToJSON(requestParameters['aeWriteDocumentRequest']),
+            body: AeWriteDocumentRequestToWire(aeWriteDocumentRequest),
+            onProgress: (aeWriteDocumentRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return AeWriteResultFromJSON(response.json());
+        return AeWriteResultFromWire(response.json());
     }
 
 }

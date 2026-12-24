@@ -61,14 +61,14 @@ export function instanceOfCreateBubblesRequest(value: object): value is CreateBu
 /**
  * Decodes JSON data into `CreateBubblesRequest`.
  */
-export function CreateBubblesRequestFromJSON(json: any): CreateBubblesRequest {
-    return CreateBubblesRequestFromJSONTyped(json, false);
+export function CreateBubblesRequestFromWire(json: any): CreateBubblesRequest {
+    return CreateBubblesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateBubblesRequest`, optionally ignoring discriminators.
  */
-export function CreateBubblesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBubblesRequest {
+export function CreateBubblesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateBubblesRequest {
     if (json == null) {
         return json;
     }
@@ -87,14 +87,14 @@ export function CreateBubblesRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `CreateBubblesRequest` as JSON-compatible data.
  */
-export function CreateBubblesRequestToJSON(json: any): CreateBubblesRequest {
-    return CreateBubblesRequestToJSONTyped(json, false);
+export function CreateBubblesRequestToWire(json: any): CreateBubblesRequest {
+    return CreateBubblesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateBubblesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateBubblesRequestToJSONTyped(value?: CreateBubblesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateBubblesRequestToWireTyped(value?: CreateBubblesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

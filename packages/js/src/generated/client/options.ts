@@ -212,7 +212,7 @@ export interface AeDocumentParseOptions {
     /**
      * The file bytes.
      */
-    bytes?: number[];
+    bytes?: Uint8Array;
     /**
      * The format; inferred from the path extension or content when absent.
      */
@@ -237,7 +237,7 @@ export interface AeParseAepOptions {
     /**
      * The `.aep` file bytes.
      */
-    bytes?: number[];
+    bytes?: Uint8Array;
     /**
      * How keyframes are parsed (custom easing intensity, ...).
      */
@@ -23070,7 +23070,7 @@ export interface IoWriteOptions {
     /**
      * The bytes to write.
      */
-    content: number[];
+    content: Uint8Array;
     /**
      * The destination file path.
      */
@@ -23091,7 +23091,7 @@ export interface IoWriteStreamChunkOptions {
     /**
      * The bytes to append to the stream.
      */
-    content: number[];
+    content: Uint8Array;
     /**
      * The stream session id returned by `IO.openWriteStream`.
      */
@@ -28332,7 +28332,7 @@ export interface ParseBytesOptions {
     /**
      * The file bytes.
      */
-    bytes: number[];
+    bytes: Uint8Array;
     /**
      * Parsing/material options.
      */
@@ -28391,7 +28391,7 @@ export interface ProjectBytesOptions {
     /**
      * The archive bytes.
      */
-    bytes: number[];
+    bytes: Uint8Array;
     /** Receives progress events for long-running export/import operations. */
     onProgress?: ProgressCallback;
 }
@@ -28526,7 +28526,7 @@ export interface ProjectUnpackFolderOptions {
     /**
      * The archive bytes (used when `path` is absent).
      */
-    bytes?: number[];
+    bytes?: Uint8Array;
     /**
      * The manifest file name (`osbp.yaml` by default).
      */

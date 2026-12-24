@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Scene2d } from '../../scene/Scene2d';
 import {
-    Scene2dFromJSON,
-    Scene2dFromJSONTyped,
-    Scene2dToJSON,
-    Scene2dToJSONTyped,
+    Scene2dFromWire,
+    Scene2dFromWireTyped,
+    Scene2dToWire,
+    Scene2dToWireTyped,
 } from '../../scene/Scene2d';
 import type { TimelineContext } from '../../timeline/TimelineContext';
 import {
-    TimelineContextFromJSON,
-    TimelineContextFromJSONTyped,
-    TimelineContextToJSON,
-    TimelineContextToJSONTyped,
+    TimelineContextFromWire,
+    TimelineContextFromWireTyped,
+    TimelineContextToWire,
+    TimelineContextToWireTyped,
 } from '../../timeline/TimelineContext';
 
 /**
@@ -57,43 +57,43 @@ export function instanceOfScene2dAddTimelineRequest(value: object): value is Sce
 /**
  * Decodes JSON data into `Scene2dAddTimelineRequest`.
  */
-export function Scene2dAddTimelineRequestFromJSON(json: any): Scene2dAddTimelineRequest {
-    return Scene2dAddTimelineRequestFromJSONTyped(json, false);
+export function Scene2dAddTimelineRequestFromWire(json: any): Scene2dAddTimelineRequest {
+    return Scene2dAddTimelineRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Scene2dAddTimelineRequest`, optionally ignoring discriminators.
  */
-export function Scene2dAddTimelineRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene2dAddTimelineRequest {
+export function Scene2dAddTimelineRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Scene2dAddTimelineRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'scene': Scene2dFromJSON(json['scene']),
-        'timeline': TimelineContextFromJSON(json['timeline']),
+        'scene': Scene2dFromWire(json['scene']),
+        'timeline': TimelineContextFromWire(json['timeline']),
     };
 }
 
 /**
  * Encodes `Scene2dAddTimelineRequest` as JSON-compatible data.
  */
-export function Scene2dAddTimelineRequestToJSON(json: any): Scene2dAddTimelineRequest {
-    return Scene2dAddTimelineRequestToJSONTyped(json, false);
+export function Scene2dAddTimelineRequestToWire(json: any): Scene2dAddTimelineRequest {
+    return Scene2dAddTimelineRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Scene2dAddTimelineRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Scene2dAddTimelineRequestToJSONTyped(value?: Scene2dAddTimelineRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Scene2dAddTimelineRequestToWireTyped(value?: Scene2dAddTimelineRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'scene': Scene2dToJSON(value['scene']),
-        'timeline': TimelineContextToJSON(value['timeline']),
+        'scene': Scene2dToWire(value['scene']),
+        'timeline': TimelineContextToWire(value['timeline']),
     };
 }
 

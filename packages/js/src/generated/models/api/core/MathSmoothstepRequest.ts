@@ -48,14 +48,14 @@ export function instanceOfMathSmoothstepRequest(value: object): value is MathSmo
 /**
  * Decodes JSON data into `MathSmoothstepRequest`.
  */
-export function MathSmoothstepRequestFromJSON(json: any): MathSmoothstepRequest {
-    return MathSmoothstepRequestFromJSONTyped(json, false);
+export function MathSmoothstepRequestFromWire(json: any): MathSmoothstepRequest {
+    return MathSmoothstepRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathSmoothstepRequest`, optionally ignoring discriminators.
  */
-export function MathSmoothstepRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathSmoothstepRequest {
+export function MathSmoothstepRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathSmoothstepRequest {
     if (json == null) {
         return json;
     }
@@ -70,14 +70,14 @@ export function MathSmoothstepRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `MathSmoothstepRequest` as JSON-compatible data.
  */
-export function MathSmoothstepRequestToJSON(json: any): MathSmoothstepRequest {
-    return MathSmoothstepRequestToJSONTyped(json, false);
+export function MathSmoothstepRequestToWire(json: any): MathSmoothstepRequest {
+    return MathSmoothstepRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathSmoothstepRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathSmoothstepRequestToJSONTyped(value?: MathSmoothstepRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MathSmoothstepRequestToWireTyped(value?: MathSmoothstepRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

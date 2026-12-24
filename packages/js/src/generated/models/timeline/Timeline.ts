@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { TimelineClip } from './TimelineClip';
 import {
-    TimelineClipFromJSON,
-    TimelineClipFromJSONTyped,
-    TimelineClipToJSON,
-    TimelineClipToJSONTyped,
+    TimelineClipFromWire,
+    TimelineClipFromWireTyped,
+    TimelineClipToWire,
+    TimelineClipToWireTyped,
 } from './TimelineClip';
 
 /**
@@ -48,43 +48,43 @@ export function instanceOfTimeline(value: object): value is Timeline {
 /**
  * Decodes JSON data into `Timeline`.
  */
-export function TimelineFromJSON(json: any): Timeline {
-    return TimelineFromJSONTyped(json, false);
+export function TimelineFromWire(json: any): Timeline {
+    return TimelineFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Timeline`, optionally ignoring discriminators.
  */
-export function TimelineFromJSONTyped(json: any, ignoreDiscriminator: boolean): Timeline {
+export function TimelineFromWireTyped(json: any, ignoreDiscriminator: boolean): Timeline {
     if (json == null) {
         return json;
     }
     return {
         
-        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(TimelineFromJSON)),
-        'clips': json['clips'] == null ? undefined : ((json['clips'] as Array<any>).map(TimelineClipFromJSON)),
+        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(TimelineFromWire)),
+        'clips': json['clips'] == null ? undefined : ((json['clips'] as Array<any>).map(TimelineClipFromWire)),
     };
 }
 
 /**
  * Encodes `Timeline` as JSON-compatible data.
  */
-export function TimelineToJSON(json: any): Timeline {
-    return TimelineToJSONTyped(json, false);
+export function TimelineToWire(json: any): Timeline {
+    return TimelineToWireTyped(json, false);
 }
 
 /**
  * Encodes `Timeline` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineToJSONTyped(value?: Timeline | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineToWireTyped(value?: Timeline | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(TimelineToJSON)),
-        'clips': value['clips'] == null ? undefined : ((value['clips'] as Array<any>).map(TimelineClipToJSON)),
+        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(TimelineToWire)),
+        'clips': value['clips'] == null ? undefined : ((value['clips'] as Array<any>).map(TimelineClipToWire)),
     };
 }
 

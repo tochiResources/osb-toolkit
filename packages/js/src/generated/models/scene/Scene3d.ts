@@ -15,24 +15,24 @@
 import { mapValues } from '../../runtime';
 import type { BakeOptions } from './BakeOptions';
 import {
-    BakeOptionsFromJSON,
-    BakeOptionsFromJSONTyped,
-    BakeOptionsToJSON,
-    BakeOptionsToJSONTyped,
+    BakeOptionsFromWire,
+    BakeOptionsFromWireTyped,
+    BakeOptionsToWire,
+    BakeOptionsToWireTyped,
 } from './BakeOptions';
 import type { Node3d } from '../storyboard/Node3d';
 import {
-    Node3dFromJSON,
-    Node3dFromJSONTyped,
-    Node3dToJSON,
-    Node3dToJSONTyped,
+    Node3dFromWire,
+    Node3dFromWireTyped,
+    Node3dToWire,
+    Node3dToWireTyped,
 } from '../storyboard/Node3d';
 import type { TimelineContext } from '../timeline/TimelineContext';
 import {
-    TimelineContextFromJSON,
-    TimelineContextFromJSONTyped,
-    TimelineContextToJSON,
-    TimelineContextToJSONTyped,
+    TimelineContextFromWire,
+    TimelineContextFromWireTyped,
+    TimelineContextToWire,
+    TimelineContextToWireTyped,
 } from '../timeline/TimelineContext';
 
 /**
@@ -77,14 +77,14 @@ export function instanceOfScene3d(value: object): value is Scene3d {
 /**
  * Decodes JSON data into `Scene3d`.
  */
-export function Scene3dFromJSON(json: any): Scene3d {
-    return Scene3dFromJSONTyped(json, false);
+export function Scene3dFromWire(json: any): Scene3d {
+    return Scene3dFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Scene3d`, optionally ignoring discriminators.
  */
-export function Scene3dFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene3d {
+export function Scene3dFromWireTyped(json: any, ignoreDiscriminator: boolean): Scene3d {
     if (json == null) {
         return json;
     }
@@ -92,23 +92,23 @@ export function Scene3dFromJSONTyped(json: any, ignoreDiscriminator: boolean): S
         
         'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'nodes': ((json['nodes'] as Array<any>).map(Node3dFromJSON)),
-        'options': json['options'] == null ? undefined : BakeOptionsFromJSON(json['options']),
-        'timelines': json['timelines'] == null ? undefined : ((json['timelines'] as Array<any>).map(TimelineContextFromJSON)),
+        'nodes': ((json['nodes'] as Array<any>).map(Node3dFromWire)),
+        'options': json['options'] == null ? undefined : BakeOptionsFromWire(json['options']),
+        'timelines': json['timelines'] == null ? undefined : ((json['timelines'] as Array<any>).map(TimelineContextFromWire)),
     };
 }
 
 /**
  * Encodes `Scene3d` as JSON-compatible data.
  */
-export function Scene3dToJSON(json: any): Scene3d {
-    return Scene3dToJSONTyped(json, false);
+export function Scene3dToWire(json: any): Scene3d {
+    return Scene3dToWireTyped(json, false);
 }
 
 /**
  * Encodes `Scene3d` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Scene3dToJSONTyped(value?: Scene3d | null, ignoreDiscriminator: boolean = false): any {
+export function Scene3dToWireTyped(value?: Scene3d | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -117,9 +117,9 @@ export function Scene3dToJSONTyped(value?: Scene3d | null, ignoreDiscriminator: 
         
         'index': value['index'],
         'name': value['name'],
-        'nodes': ((value['nodes'] as Array<any>).map(Node3dToJSON)),
-        'options': BakeOptionsToJSON(value['options']),
-        'timelines': value['timelines'] == null ? undefined : ((value['timelines'] as Array<any>).map(TimelineContextToJSON)),
+        'nodes': ((value['nodes'] as Array<any>).map(Node3dToWire)),
+        'options': BakeOptionsToWire(value['options']),
+        'timelines': value['timelines'] == null ? undefined : ((value['timelines'] as Array<any>).map(TimelineContextToWire)),
     };
 }
 

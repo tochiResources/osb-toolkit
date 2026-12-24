@@ -15,66 +15,66 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { ImageOptions } from '../../image/ImageOptions';
 import {
-    ImageOptionsFromJSON,
-    ImageOptionsFromJSONTyped,
-    ImageOptionsToJSON,
-    ImageOptionsToJSONTyped,
+    ImageOptionsFromWire,
+    ImageOptionsFromWireTyped,
+    ImageOptionsToWire,
+    ImageOptionsToWireTyped,
 } from '../../image/ImageOptions';
 import type { TextAlign } from '../../text/TextAlign';
 import {
-    TextAlignFromJSON,
-    TextAlignFromJSONTyped,
-    TextAlignToJSON,
-    TextAlignToJSONTyped,
+    TextAlignFromWire,
+    TextAlignFromWireTyped,
+    TextAlignToWire,
+    TextAlignToWireTyped,
 } from '../../text/TextAlign';
 import type { TextDirection } from '../../text/TextDirection';
 import {
-    TextDirectionFromJSON,
-    TextDirectionFromJSONTyped,
-    TextDirectionToJSON,
-    TextDirectionToJSONTyped,
+    TextDirectionFromWire,
+    TextDirectionFromWireTyped,
+    TextDirectionToWire,
+    TextDirectionToWireTyped,
 } from '../../text/TextDirection';
 import type { TextFont } from '../../text/TextFont';
 import {
-    TextFontFromJSON,
-    TextFontFromJSONTyped,
-    TextFontToJSON,
-    TextFontToJSONTyped,
+    TextFontFromWire,
+    TextFontFromWireTyped,
+    TextFontToWire,
+    TextFontToWireTyped,
 } from '../../text/TextFont';
 import type { TextJustify } from '../../text/TextJustify';
 import {
-    TextJustifyFromJSON,
-    TextJustifyFromJSONTyped,
-    TextJustifyToJSON,
-    TextJustifyToJSONTyped,
+    TextJustifyFromWire,
+    TextJustifyFromWireTyped,
+    TextJustifyToWire,
+    TextJustifyToWireTyped,
 } from '../../text/TextJustify';
 import type { TextKernRun } from '../../text/TextKernRun';
 import {
-    TextKernRunFromJSON,
-    TextKernRunFromJSONTyped,
-    TextKernRunToJSON,
-    TextKernRunToJSONTyped,
+    TextKernRunFromWire,
+    TextKernRunFromWireTyped,
+    TextKernRunToWire,
+    TextKernRunToWireTyped,
 } from '../../text/TextKernRun';
 import type { TextStyle } from '../../text/TextStyle';
 import {
-    TextStyleFromJSON,
-    TextStyleFromJSONTyped,
-    TextStyleToJSON,
-    TextStyleToJSONTyped,
+    TextStyleFromWire,
+    TextStyleFromWireTyped,
+    TextStyleToWire,
+    TextStyleToWireTyped,
 } from '../../text/TextStyle';
 import type { TextStyleRun } from '../../text/TextStyleRun';
 import {
-    TextStyleRunFromJSON,
-    TextStyleRunFromJSONTyped,
-    TextStyleRunToJSON,
-    TextStyleRunToJSONTyped,
+    TextStyleRunFromWire,
+    TextStyleRunFromWireTyped,
+    TextStyleRunToWire,
+    TextStyleRunToWireTyped,
 } from '../../text/TextStyleRun';
 
 /**
@@ -162,33 +162,33 @@ export function instanceOfTextStyleCreateRequest(value: object): value is TextSt
 /**
  * Decodes JSON data into `TextStyleCreateRequest`.
  */
-export function TextStyleCreateRequestFromJSON(json: any): TextStyleCreateRequest {
-    return TextStyleCreateRequestFromJSONTyped(json, false);
+export function TextStyleCreateRequestFromWire(json: any): TextStyleCreateRequest {
+    return TextStyleCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TextStyleCreateRequest`, optionally ignoring discriminators.
  */
-export function TextStyleCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextStyleCreateRequest {
+export function TextStyleCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TextStyleCreateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'align': json['align'] == null ? undefined : TextAlignFromJSON(json['align']),
+        'align': json['align'] == null ? undefined : TextAlignFromWire(json['align']),
         'boxHeight': json['boxHeight'] === undefined ? undefined : json['boxHeight'] === null ? null : json['boxHeight'],
         'boxWidth': json['boxWidth'] === undefined ? undefined : json['boxWidth'] === null ? null : json['boxWidth'],
-        'color': json['color'] == null ? undefined : Color4FromJSON(json['color']),
-        'direction': json['direction'] == null ? undefined : TextDirectionFromJSON(json['direction']),
-        'effects': json['effects'] === undefined ? undefined : json['effects'] === null ? null : ImageOptionsFromJSON(json['effects']),
-        'font': json['font'] == null ? undefined : TextFontFromJSON(json['font']),
-        'justify': json['justify'] === undefined ? undefined : json['justify'] === null ? null : TextJustifyFromJSON(json['justify']),
-        'kerning': json['kerning'] == null ? undefined : ((json['kerning'] as Array<any>).map(TextKernRunFromJSON)),
+        'color': json['color'] == null ? undefined : Color4FromWire(json['color']),
+        'direction': json['direction'] == null ? undefined : TextDirectionFromWire(json['direction']),
+        'effects': json['effects'] === undefined ? undefined : json['effects'] === null ? null : ImageOptionsFromWire(json['effects']),
+        'font': json['font'] == null ? undefined : TextFontFromWire(json['font']),
+        'justify': json['justify'] === undefined ? undefined : json['justify'] === null ? null : TextJustifyFromWire(json['justify']),
+        'kerning': json['kerning'] == null ? undefined : ((json['kerning'] as Array<any>).map(TextKernRunFromWire)),
         'letterSpacing': json['letterSpacing'] == null ? undefined : json['letterSpacing'],
         'lineHeight': json['lineHeight'] == null ? undefined : json['lineHeight'],
         'maxWidth': json['maxWidth'] === undefined ? undefined : json['maxWidth'] === null ? null : json['maxWidth'],
         'padding': json['padding'] == null ? undefined : json['padding'],
-        'runs': json['runs'] == null ? undefined : ((json['runs'] as Array<any>).map(TextStyleRunFromJSON)),
+        'runs': json['runs'] == null ? undefined : ((json['runs'] as Array<any>).map(TextStyleRunFromWire)),
         'size': json['size'] == null ? undefined : json['size'],
         'wordSpacing': json['wordSpacing'] == null ? undefined : json['wordSpacing'],
     };
@@ -197,34 +197,34 @@ export function TextStyleCreateRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `TextStyleCreateRequest` as JSON-compatible data.
  */
-export function TextStyleCreateRequestToJSON(json: any): TextStyleCreateRequest {
-    return TextStyleCreateRequestToJSONTyped(json, false);
+export function TextStyleCreateRequestToWire(json: any): TextStyleCreateRequest {
+    return TextStyleCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TextStyleCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TextStyleCreateRequestToJSONTyped(value?: TextStyleCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TextStyleCreateRequestToWireTyped(value?: TextStyleCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'align': TextAlignToJSON(value['align']),
+        'align': TextAlignToWire(value['align']),
         'boxHeight': value['boxHeight'],
         'boxWidth': value['boxWidth'],
-        'color': Color4ToJSON(value['color']),
-        'direction': TextDirectionToJSON(value['direction']),
-        'effects': ImageOptionsToJSON(value['effects']),
-        'font': TextFontToJSON(value['font']),
-        'justify': TextJustifyToJSON(value['justify']),
-        'kerning': value['kerning'] == null ? undefined : ((value['kerning'] as Array<any>).map(TextKernRunToJSON)),
+        'color': Color4ToWire(value['color']),
+        'direction': TextDirectionToWire(value['direction']),
+        'effects': ImageOptionsToWire(value['effects']),
+        'font': TextFontToWire(value['font']),
+        'justify': TextJustifyToWire(value['justify']),
+        'kerning': value['kerning'] == null ? undefined : ((value['kerning'] as Array<any>).map(TextKernRunToWire)),
         'letterSpacing': value['letterSpacing'],
         'lineHeight': value['lineHeight'],
         'maxWidth': value['maxWidth'],
         'padding': value['padding'],
-        'runs': value['runs'] == null ? undefined : ((value['runs'] as Array<any>).map(TextStyleRunToJSON)),
+        'runs': value['runs'] == null ? undefined : ((value['runs'] as Array<any>).map(TextStyleRunToWire)),
         'size': value['size'],
         'wordSpacing': value['wordSpacing'],
     };

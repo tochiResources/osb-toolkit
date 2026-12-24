@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -255,14 +255,14 @@ export function instanceOfCreateAddGrainRequest(value: object): value is CreateA
 /**
  * Decodes JSON data into `CreateAddGrainRequest`.
  */
-export function CreateAddGrainRequestFromJSON(json: any): CreateAddGrainRequest {
-    return CreateAddGrainRequestFromJSONTyped(json, false);
+export function CreateAddGrainRequestFromWire(json: any): CreateAddGrainRequest {
+    return CreateAddGrainRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateAddGrainRequest`, optionally ignoring discriminators.
  */
-export function CreateAddGrainRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateAddGrainRequest {
+export function CreateAddGrainRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateAddGrainRequest {
     if (json == null) {
         return json;
     }
@@ -289,7 +289,7 @@ export function CreateAddGrainRequestFromJSONTyped(json: any, ignoreDiscriminato
         'blendWithOriginalBlurMatte': json['blendWithOriginalBlurMatte'] === undefined ? undefined : json['blendWithOriginalBlurMatte'] === null ? null : json['blendWithOriginalBlurMatte'],
         'blendWithOriginalColorMatchingInvertMatch': json['blendWithOriginalColorMatchingInvertMatch'] === undefined ? undefined : json['blendWithOriginalColorMatchingInvertMatch'] === null ? null : json['blendWithOriginalColorMatchingInvertMatch'],
         'blendWithOriginalColorMatchingMatchColorUsing': json['blendWithOriginalColorMatchingMatchColorUsing'] === undefined ? undefined : json['blendWithOriginalColorMatchingMatchColorUsing'] === null ? null : json['blendWithOriginalColorMatchingMatchColorUsing'],
-        'blendWithOriginalColorMatchingMatchingColor': json['blendWithOriginalColorMatchingMatchingColor'] === undefined ? undefined : json['blendWithOriginalColorMatchingMatchingColor'] === null ? null : Color4FromJSON(json['blendWithOriginalColorMatchingMatchingColor']),
+        'blendWithOriginalColorMatchingMatchingColor': json['blendWithOriginalColorMatchingMatchingColor'] === undefined ? undefined : json['blendWithOriginalColorMatchingMatchingColor'] === null ? null : Color4FromWire(json['blendWithOriginalColorMatchingMatchingColor']),
         'blendWithOriginalColorMatchingMatchingSoftness': json['blendWithOriginalColorMatchingMatchingSoftness'] === undefined ? undefined : json['blendWithOriginalColorMatchingMatchingSoftness'] === null ? null : json['blendWithOriginalColorMatchingMatchingSoftness'],
         'blendWithOriginalColorMatchingMatchingTolerance': json['blendWithOriginalColorMatchingMatchingTolerance'] === undefined ? undefined : json['blendWithOriginalColorMatchingMatchingTolerance'] === null ? null : json['blendWithOriginalColorMatchingMatchingTolerance'],
         'blendWithOriginalCombineMatchAndMaskUsing': json['blendWithOriginalCombineMatchAndMaskUsing'] === undefined ? undefined : json['blendWithOriginalCombineMatchAndMaskUsing'] === null ? null : json['blendWithOriginalCombineMatchAndMaskUsing'],
@@ -302,10 +302,10 @@ export function CreateAddGrainRequestFromJSONTyped(json: any, ignoreDiscriminato
         'colorRedBalance': json['colorRedBalance'] === undefined ? undefined : json['colorRedBalance'] === null ? null : json['colorRedBalance'],
         'colorSaturation': json['colorSaturation'] === undefined ? undefined : json['colorSaturation'] === null ? null : json['colorSaturation'],
         'colorTintAmount': json['colorTintAmount'] === undefined ? undefined : json['colorTintAmount'] === null ? null : json['colorTintAmount'],
-        'colorTintColor': json['colorTintColor'] === undefined ? undefined : json['colorTintColor'] === null ? null : Color4FromJSON(json['colorTintColor']),
+        'colorTintColor': json['colorTintColor'] === undefined ? undefined : json['colorTintColor'] === null ? null : Color4FromWire(json['colorTintColor']),
         'preset': json['preset'] === undefined ? undefined : json['preset'] === null ? null : json['preset'],
-        'previewRegionBoxColor': json['previewRegionBoxColor'] === undefined ? undefined : json['previewRegionBoxColor'] === null ? null : Color4FromJSON(json['previewRegionBoxColor']),
-        'previewRegionCenter': json['previewRegionCenter'] === undefined ? undefined : json['previewRegionCenter'] === null ? null : Vector2FromJSON(json['previewRegionCenter']),
+        'previewRegionBoxColor': json['previewRegionBoxColor'] === undefined ? undefined : json['previewRegionBoxColor'] === null ? null : Color4FromWire(json['previewRegionBoxColor']),
+        'previewRegionCenter': json['previewRegionCenter'] === undefined ? undefined : json['previewRegionCenter'] === null ? null : Vector2FromWire(json['previewRegionCenter']),
         'previewRegionHeight': json['previewRegionHeight'] === undefined ? undefined : json['previewRegionHeight'] === null ? null : json['previewRegionHeight'],
         'previewRegionShowBox': json['previewRegionShowBox'] === undefined ? undefined : json['previewRegionShowBox'] === null ? null : json['previewRegionShowBox'],
         'previewRegionWidth': json['previewRegionWidth'] === undefined ? undefined : json['previewRegionWidth'] === null ? null : json['previewRegionWidth'],
@@ -326,14 +326,14 @@ export function CreateAddGrainRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `CreateAddGrainRequest` as JSON-compatible data.
  */
-export function CreateAddGrainRequestToJSON(json: any): CreateAddGrainRequest {
-    return CreateAddGrainRequestToJSONTyped(json, false);
+export function CreateAddGrainRequestToWire(json: any): CreateAddGrainRequest {
+    return CreateAddGrainRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateAddGrainRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateAddGrainRequestToJSONTyped(value?: CreateAddGrainRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateAddGrainRequestToWireTyped(value?: CreateAddGrainRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -361,7 +361,7 @@ export function CreateAddGrainRequestToJSONTyped(value?: CreateAddGrainRequest |
         'blendWithOriginalBlurMatte': value['blendWithOriginalBlurMatte'],
         'blendWithOriginalColorMatchingInvertMatch': value['blendWithOriginalColorMatchingInvertMatch'],
         'blendWithOriginalColorMatchingMatchColorUsing': value['blendWithOriginalColorMatchingMatchColorUsing'],
-        'blendWithOriginalColorMatchingMatchingColor': Color4ToJSON(value['blendWithOriginalColorMatchingMatchingColor']),
+        'blendWithOriginalColorMatchingMatchingColor': Color4ToWire(value['blendWithOriginalColorMatchingMatchingColor']),
         'blendWithOriginalColorMatchingMatchingSoftness': value['blendWithOriginalColorMatchingMatchingSoftness'],
         'blendWithOriginalColorMatchingMatchingTolerance': value['blendWithOriginalColorMatchingMatchingTolerance'],
         'blendWithOriginalCombineMatchAndMaskUsing': value['blendWithOriginalCombineMatchAndMaskUsing'],
@@ -374,10 +374,10 @@ export function CreateAddGrainRequestToJSONTyped(value?: CreateAddGrainRequest |
         'colorRedBalance': value['colorRedBalance'],
         'colorSaturation': value['colorSaturation'],
         'colorTintAmount': value['colorTintAmount'],
-        'colorTintColor': Color4ToJSON(value['colorTintColor']),
+        'colorTintColor': Color4ToWire(value['colorTintColor']),
         'preset': value['preset'],
-        'previewRegionBoxColor': Color4ToJSON(value['previewRegionBoxColor']),
-        'previewRegionCenter': Vector2ToJSON(value['previewRegionCenter']),
+        'previewRegionBoxColor': Color4ToWire(value['previewRegionBoxColor']),
+        'previewRegionCenter': Vector2ToWire(value['previewRegionCenter']),
         'previewRegionHeight': value['previewRegionHeight'],
         'previewRegionShowBox': value['previewRegionShowBox'],
         'previewRegionWidth': value['previewRegionWidth'],

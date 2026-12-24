@@ -46,28 +46,28 @@ export function instanceOfAssetKind(value: any): boolean {
 /**
  * Decodes JSON data into `AssetKind`.
  */
-export function AssetKindFromJSON(json: any): AssetKind {
-    return AssetKindFromJSONTyped(json, false);
+export function AssetKindFromWire(json: any): AssetKind {
+    return AssetKindFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AssetKind`, optionally ignoring discriminators.
  */
-export function AssetKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): AssetKind {
+export function AssetKindFromWireTyped(json: any, ignoreDiscriminator: boolean): AssetKind {
     return json as AssetKind;
 }
 
 /**
  * Encodes `AssetKind` as JSON-compatible data.
  */
-export function AssetKindToJSON(value?: AssetKind | null): any {
+export function AssetKindToWire(value?: AssetKind | null): any {
     return value as any;
 }
 
 /**
  * Encodes `AssetKind` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AssetKindToJSONTyped(value: any, ignoreDiscriminator: boolean): AssetKind {
+export function AssetKindToWireTyped(value: any, ignoreDiscriminator: boolean): AssetKind {
     return value as AssetKind;
 }
 

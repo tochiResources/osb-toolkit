@@ -15,38 +15,38 @@
 import { mapValues } from '../../runtime';
 import type { Color4 } from '../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../color/Color4';
 import type { HitObjectKind } from './HitObjectKind';
 import {
-    HitObjectKindFromJSON,
-    HitObjectKindFromJSONTyped,
-    HitObjectKindToJSON,
-    HitObjectKindToJSONTyped,
+    HitObjectKindFromWire,
+    HitObjectKindFromWireTyped,
+    HitObjectKindToWire,
+    HitObjectKindToWireTyped,
 } from './HitObjectKind';
 import type { SampleSet } from './SampleSet';
 import {
-    SampleSetFromJSON,
-    SampleSetFromJSONTyped,
-    SampleSetToJSON,
-    SampleSetToJSONTyped,
+    SampleSetFromWire,
+    SampleSetFromWireTyped,
+    SampleSetToWire,
+    SampleSetToWireTyped,
 } from './SampleSet';
 import type { SliderData } from './SliderData';
 import {
-    SliderDataFromJSON,
-    SliderDataFromJSONTyped,
-    SliderDataToJSON,
-    SliderDataToJSONTyped,
+    SliderDataFromWire,
+    SliderDataFromWireTyped,
+    SliderDataToWire,
+    SliderDataToWireTyped,
 } from './SliderData';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -174,36 +174,36 @@ export function instanceOfHitObject(value: object): value is HitObject {
 /**
  * Decodes JSON data into `HitObject`.
  */
-export function HitObjectFromJSON(json: any): HitObject {
-    return HitObjectFromJSONTyped(json, false);
+export function HitObjectFromWire(json: any): HitObject {
+    return HitObjectFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `HitObject`, optionally ignoring discriminators.
  */
-export function HitObjectFromJSONTyped(json: any, ignoreDiscriminator: boolean): HitObject {
+export function HitObjectFromWireTyped(json: any, ignoreDiscriminator: boolean): HitObject {
     if (json == null) {
         return json;
     }
     return {
         
         'additions': json['additions'],
-        'additionsSampleSet': SampleSetFromJSON(json['additionsSampleSet']),
-        'color': Color4FromJSON(json['color']),
+        'additionsSampleSet': SampleSetFromWire(json['additionsSampleSet']),
+        'color': Color4FromWire(json['color']),
         'colorIndex': json['colorIndex'],
         'comboIndex': json['comboIndex'],
         'comboOffset': json['comboOffset'],
         'customSampleSet': json['customSampleSet'],
-        'endPosition': Vector2FromJSON(json['endPosition']),
+        'endPosition': Vector2FromWire(json['endPosition']),
         'endTime': json['endTime'],
         'flags': json['flags'],
-        'kind': HitObjectKindFromJSON(json['kind']),
+        'kind': HitObjectKindFromWire(json['kind']),
         'newCombo': json['newCombo'],
         'samplePath': json['samplePath'],
-        'sampleSet': SampleSetFromJSON(json['sampleSet']),
-        'slider': json['slider'] === undefined ? undefined : json['slider'] === null ? null : SliderDataFromJSON(json['slider']),
+        'sampleSet': SampleSetFromWire(json['sampleSet']),
+        'slider': json['slider'] === undefined ? undefined : json['slider'] === null ? null : SliderDataFromWire(json['slider']),
         'stackHeight': json['stackHeight'],
-        'stackOffset': Vector2FromJSON(json['stackOffset']),
+        'stackOffset': Vector2FromWire(json['stackOffset']),
         'startTime': json['startTime'],
         'volume': json['volume'],
         'x': json['x'],
@@ -214,14 +214,14 @@ export function HitObjectFromJSONTyped(json: any, ignoreDiscriminator: boolean):
 /**
  * Encodes `HitObject` as JSON-compatible data.
  */
-export function HitObjectToJSON(json: any): HitObject {
-    return HitObjectToJSONTyped(json, false);
+export function HitObjectToWire(json: any): HitObject {
+    return HitObjectToWireTyped(json, false);
 }
 
 /**
  * Encodes `HitObject` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function HitObjectToJSONTyped(value?: HitObject | null, ignoreDiscriminator: boolean = false): any {
+export function HitObjectToWireTyped(value?: HitObject | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -229,22 +229,22 @@ export function HitObjectToJSONTyped(value?: HitObject | null, ignoreDiscriminat
     return {
         
         'additions': value['additions'],
-        'additionsSampleSet': SampleSetToJSON(value['additionsSampleSet']),
-        'color': Color4ToJSON(value['color']),
+        'additionsSampleSet': SampleSetToWire(value['additionsSampleSet']),
+        'color': Color4ToWire(value['color']),
         'colorIndex': value['colorIndex'],
         'comboIndex': value['comboIndex'],
         'comboOffset': value['comboOffset'],
         'customSampleSet': value['customSampleSet'],
-        'endPosition': Vector2ToJSON(value['endPosition']),
+        'endPosition': Vector2ToWire(value['endPosition']),
         'endTime': value['endTime'],
         'flags': value['flags'],
-        'kind': HitObjectKindToJSON(value['kind']),
+        'kind': HitObjectKindToWire(value['kind']),
         'newCombo': value['newCombo'],
         'samplePath': value['samplePath'],
-        'sampleSet': SampleSetToJSON(value['sampleSet']),
-        'slider': SliderDataToJSON(value['slider']),
+        'sampleSet': SampleSetToWire(value['sampleSet']),
+        'slider': SliderDataToWire(value['slider']),
         'stackHeight': value['stackHeight'],
-        'stackOffset': Vector2ToJSON(value['stackOffset']),
+        'stackOffset': Vector2ToWire(value['stackOffset']),
         'startTime': value['startTime'],
         'volume': value['volume'],
         'x': value['x'],

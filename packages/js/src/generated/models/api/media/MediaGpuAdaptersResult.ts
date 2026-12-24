@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { MediaGpuAdapter } from '../../media/MediaGpuAdapter';
 import {
-    MediaGpuAdapterFromJSON,
-    MediaGpuAdapterFromJSONTyped,
-    MediaGpuAdapterToJSON,
-    MediaGpuAdapterToJSONTyped,
+    MediaGpuAdapterFromWire,
+    MediaGpuAdapterFromWireTyped,
+    MediaGpuAdapterToWire,
+    MediaGpuAdapterToWireTyped,
 } from '../../media/MediaGpuAdapter';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfMediaGpuAdaptersResult(value: object): value is MediaG
 /**
  * Decodes JSON data into `MediaGpuAdaptersResult`.
  */
-export function MediaGpuAdaptersResultFromJSON(json: any): MediaGpuAdaptersResult {
-    return MediaGpuAdaptersResultFromJSONTyped(json, false);
+export function MediaGpuAdaptersResultFromWire(json: any): MediaGpuAdaptersResult {
+    return MediaGpuAdaptersResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MediaGpuAdaptersResult`, optionally ignoring discriminators.
  */
-export function MediaGpuAdaptersResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): MediaGpuAdaptersResult {
+export function MediaGpuAdaptersResultFromWireTyped(json: any, ignoreDiscriminator: boolean): MediaGpuAdaptersResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'adapters': ((json['adapters'] as Array<any>).map(MediaGpuAdapterFromJSON)),
+        'adapters': ((json['adapters'] as Array<any>).map(MediaGpuAdapterFromWire)),
     };
 }
 
 /**
  * Encodes `MediaGpuAdaptersResult` as JSON-compatible data.
  */
-export function MediaGpuAdaptersResultToJSON(json: any): MediaGpuAdaptersResult {
-    return MediaGpuAdaptersResultToJSONTyped(json, false);
+export function MediaGpuAdaptersResultToWire(json: any): MediaGpuAdaptersResult {
+    return MediaGpuAdaptersResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `MediaGpuAdaptersResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MediaGpuAdaptersResultToJSONTyped(value?: MediaGpuAdaptersResult | null, ignoreDiscriminator: boolean = false): any {
+export function MediaGpuAdaptersResultToWireTyped(value?: MediaGpuAdaptersResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'adapters': ((value['adapters'] as Array<any>).map(MediaGpuAdapterToJSON)),
+        'adapters': ((value['adapters'] as Array<any>).map(MediaGpuAdapterToWire)),
     };
 }
 

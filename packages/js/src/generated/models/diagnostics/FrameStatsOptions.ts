@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -57,14 +57,14 @@ export function instanceOfFrameStatsOptions(value: object): value is FrameStatsO
 /**
  * Decodes JSON data into `FrameStatsOptions`.
  */
-export function FrameStatsOptionsFromJSON(json: any): FrameStatsOptions {
-    return FrameStatsOptionsFromJSONTyped(json, false);
+export function FrameStatsOptionsFromWire(json: any): FrameStatsOptions {
+    return FrameStatsOptionsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `FrameStatsOptions`, optionally ignoring discriminators.
  */
-export function FrameStatsOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): FrameStatsOptions {
+export function FrameStatsOptionsFromWireTyped(json: any, ignoreDiscriminator: boolean): FrameStatsOptions {
     if (json == null) {
         return json;
     }
@@ -73,21 +73,21 @@ export function FrameStatsOptionsFromJSONTyped(json: any, ignoreDiscriminator: b
         'end': json['end'] === undefined ? undefined : json['end'] === null ? null : json['end'],
         'interval': json['interval'] == null ? undefined : json['interval'],
         'start': json['start'] === undefined ? undefined : json['start'] === null ? null : json['start'],
-        'textureSizes': json['textureSizes'] == null ? undefined : (mapValues(json['textureSizes'], Vector2FromJSON)),
+        'textureSizes': json['textureSizes'] == null ? undefined : (mapValues(json['textureSizes'], Vector2FromWire)),
     };
 }
 
 /**
  * Encodes `FrameStatsOptions` as JSON-compatible data.
  */
-export function FrameStatsOptionsToJSON(json: any): FrameStatsOptions {
-    return FrameStatsOptionsToJSONTyped(json, false);
+export function FrameStatsOptionsToWire(json: any): FrameStatsOptions {
+    return FrameStatsOptionsToWireTyped(json, false);
 }
 
 /**
  * Encodes `FrameStatsOptions` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function FrameStatsOptionsToJSONTyped(value?: FrameStatsOptions | null, ignoreDiscriminator: boolean = false): any {
+export function FrameStatsOptionsToWireTyped(value?: FrameStatsOptions | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -97,7 +97,7 @@ export function FrameStatsOptionsToJSONTyped(value?: FrameStatsOptions | null, i
         'end': value['end'],
         'interval': value['interval'],
         'start': value['start'],
-        'textureSizes': value['textureSizes'] == null ? undefined : (mapValues(value['textureSizes'], Vector2ToJSON)),
+        'textureSizes': value['textureSizes'] == null ? undefined : (mapValues(value['textureSizes'], Vector2ToWire)),
     };
 }
 

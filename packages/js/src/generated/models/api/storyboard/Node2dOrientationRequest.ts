@@ -15,31 +15,31 @@
 import { mapValues } from '../../../runtime';
 import type { ChannelAxis } from '../../keyframe/ChannelAxis';
 import {
-    ChannelAxisFromJSON,
-    ChannelAxisFromJSONTyped,
-    ChannelAxisToJSON,
-    ChannelAxisToJSONTyped,
+    ChannelAxisFromWire,
+    ChannelAxisFromWireTyped,
+    ChannelAxisToWire,
+    ChannelAxisToWireTyped,
 } from '../../keyframe/ChannelAxis';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingValueFromJSON,
-    EasingValueFromJSONTyped,
-    EasingValueToJSON,
-    EasingValueToJSONTyped,
+    EasingValueFromWire,
+    EasingValueFromWireTyped,
+    EasingValueToWire,
+    EasingValueToWireTyped,
 } from '../../easing/EasingValue';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
+    Object2dFromWire,
+    Object2dFromWireTyped,
+    Object2dToWire,
+    Object2dToWireTyped,
 } from '../../storyboard/Object2d';
 import type { Vector4 } from '../../core/Vector4';
 import {
-    Vector4FromJSON,
-    Vector4FromJSONTyped,
-    Vector4ToJSON,
-    Vector4ToJSONTyped,
+    Vector4FromWire,
+    Vector4FromWireTyped,
+    Vector4ToWire,
+    Vector4ToWireTyped,
 } from '../../core/Vector4';
 
 /**
@@ -89,25 +89,25 @@ export function instanceOfNode2dOrientationRequest(value: object): value is Node
 /**
  * Decodes JSON data into `Node2dOrientationRequest`.
  */
-export function Node2dOrientationRequestFromJSON(json: any): Node2dOrientationRequest {
-    return Node2dOrientationRequestFromJSONTyped(json, false);
+export function Node2dOrientationRequestFromWire(json: any): Node2dOrientationRequest {
+    return Node2dOrientationRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node2dOrientationRequest`, optionally ignoring discriminators.
  */
-export function Node2dOrientationRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node2dOrientationRequest {
+export function Node2dOrientationRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Node2dOrientationRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
-        'end': json['end'] == null ? undefined : Vector4FromJSON(json['end']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromWire(json['easing']),
+        'end': json['end'] == null ? undefined : Vector4FromWire(json['end']),
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
-        'lockedAxes': json['lockedAxes'] == null ? undefined : ((json['lockedAxes'] as Array<any>).map(ChannelAxisFromJSON)),
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromJSON(json['object']),
-        'start': json['start'] == null ? undefined : Vector4FromJSON(json['start']),
+        'lockedAxes': json['lockedAxes'] == null ? undefined : ((json['lockedAxes'] as Array<any>).map(ChannelAxisFromWire)),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromWire(json['object']),
+        'start': json['start'] == null ? undefined : Vector4FromWire(json['start']),
         'startTime': json['startTime'] == null ? undefined : json['startTime'],
     };
 }
@@ -115,26 +115,26 @@ export function Node2dOrientationRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `Node2dOrientationRequest` as JSON-compatible data.
  */
-export function Node2dOrientationRequestToJSON(json: any): Node2dOrientationRequest {
-    return Node2dOrientationRequestToJSONTyped(json, false);
+export function Node2dOrientationRequestToWire(json: any): Node2dOrientationRequest {
+    return Node2dOrientationRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node2dOrientationRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node2dOrientationRequestToJSONTyped(value?: Node2dOrientationRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Node2dOrientationRequestToWireTyped(value?: Node2dOrientationRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easing': EasingValueToJSON(value['easing']),
-        'end': Vector4ToJSON(value['end']),
+        'easing': EasingValueToWire(value['easing']),
+        'end': Vector4ToWire(value['end']),
         'endTime': value['endTime'],
-        'lockedAxes': value['lockedAxes'] == null ? undefined : ((value['lockedAxes'] as Array<any>).map(ChannelAxisToJSON)),
-        'object': Object2dToJSON(value['object']),
-        'start': Vector4ToJSON(value['start']),
+        'lockedAxes': value['lockedAxes'] == null ? undefined : ((value['lockedAxes'] as Array<any>).map(ChannelAxisToWire)),
+        'object': Object2dToWire(value['object']),
+        'start': Vector4ToWire(value['start']),
         'startTime': value['startTime'],
     };
 }

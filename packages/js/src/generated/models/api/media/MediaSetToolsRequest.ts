@@ -42,14 +42,14 @@ export function instanceOfMediaSetToolsRequest(value: object): value is MediaSet
 /**
  * Decodes JSON data into `MediaSetToolsRequest`.
  */
-export function MediaSetToolsRequestFromJSON(json: any): MediaSetToolsRequest {
-    return MediaSetToolsRequestFromJSONTyped(json, false);
+export function MediaSetToolsRequestFromWire(json: any): MediaSetToolsRequest {
+    return MediaSetToolsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MediaSetToolsRequest`, optionally ignoring discriminators.
  */
-export function MediaSetToolsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MediaSetToolsRequest {
+export function MediaSetToolsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MediaSetToolsRequest {
     if (json == null) {
         return json;
     }
@@ -63,14 +63,14 @@ export function MediaSetToolsRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `MediaSetToolsRequest` as JSON-compatible data.
  */
-export function MediaSetToolsRequestToJSON(json: any): MediaSetToolsRequest {
-    return MediaSetToolsRequestToJSONTyped(json, false);
+export function MediaSetToolsRequestToWire(json: any): MediaSetToolsRequest {
+    return MediaSetToolsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MediaSetToolsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MediaSetToolsRequestToJSONTyped(value?: MediaSetToolsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MediaSetToolsRequestToWireTyped(value?: MediaSetToolsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

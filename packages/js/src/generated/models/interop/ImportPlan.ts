@@ -15,24 +15,24 @@
 import { mapValues } from '../../runtime';
 import type { ImportAudio } from './ImportAudio';
 import {
-    ImportAudioFromJSON,
-    ImportAudioFromJSONTyped,
-    ImportAudioToJSON,
-    ImportAudioToJSONTyped,
+    ImportAudioFromWire,
+    ImportAudioFromWireTyped,
+    ImportAudioToWire,
+    ImportAudioToWireTyped,
 } from './ImportAudio';
 import type { ImportPlanLayer } from './ImportPlanLayer';
 import {
-    ImportPlanLayerFromJSON,
-    ImportPlanLayerFromJSONTyped,
-    ImportPlanLayerToJSON,
-    ImportPlanLayerToJSONTyped,
+    ImportPlanLayerFromWire,
+    ImportPlanLayerFromWireTyped,
+    ImportPlanLayerToWire,
+    ImportPlanLayerToWireTyped,
 } from './ImportPlanLayer';
 import type { ImportStructure } from './ImportStructure';
 import {
-    ImportStructureFromJSON,
-    ImportStructureFromJSONTyped,
-    ImportStructureToJSON,
-    ImportStructureToJSONTyped,
+    ImportStructureFromWire,
+    ImportStructureFromWireTyped,
+    ImportStructureToWire,
+    ImportStructureToWireTyped,
 } from './ImportStructure';
 
 /**
@@ -94,25 +94,25 @@ export function instanceOfImportPlan(value: object): value is ImportPlan {
 /**
  * Decodes JSON data into `ImportPlan`.
  */
-export function ImportPlanFromJSON(json: any): ImportPlan {
-    return ImportPlanFromJSONTyped(json, false);
+export function ImportPlanFromWire(json: any): ImportPlan {
+    return ImportPlanFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImportPlan`, optionally ignoring discriminators.
  */
-export function ImportPlanFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImportPlan {
+export function ImportPlanFromWireTyped(json: any, ignoreDiscriminator: boolean): ImportPlan {
     if (json == null) {
         return json;
     }
     return {
         
-        'audio': json['audio'] === undefined ? undefined : json['audio'] === null ? null : ImportAudioFromJSON(json['audio']),
+        'audio': json['audio'] === undefined ? undefined : json['audio'] === null ? null : ImportAudioFromWire(json['audio']),
         'composition': json['composition'],
         'duration': json['duration'],
         'height': json['height'],
-        'layers': ((json['layers'] as Array<any>).map(ImportPlanLayerFromJSON)),
-        'structure': ImportStructureFromJSON(json['structure']),
+        'layers': ((json['layers'] as Array<any>).map(ImportPlanLayerFromWire)),
+        'structure': ImportStructureFromWire(json['structure']),
         'timeOffset': json['timeOffset'],
         'width': json['width'],
     };
@@ -121,26 +121,26 @@ export function ImportPlanFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `ImportPlan` as JSON-compatible data.
  */
-export function ImportPlanToJSON(json: any): ImportPlan {
-    return ImportPlanToJSONTyped(json, false);
+export function ImportPlanToWire(json: any): ImportPlan {
+    return ImportPlanToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImportPlan` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImportPlanToJSONTyped(value?: ImportPlan | null, ignoreDiscriminator: boolean = false): any {
+export function ImportPlanToWireTyped(value?: ImportPlan | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'audio': ImportAudioToJSON(value['audio']),
+        'audio': ImportAudioToWire(value['audio']),
         'composition': value['composition'],
         'duration': value['duration'],
         'height': value['height'],
-        'layers': ((value['layers'] as Array<any>).map(ImportPlanLayerToJSON)),
-        'structure': ImportStructureToJSON(value['structure']),
+        'layers': ((value['layers'] as Array<any>).map(ImportPlanLayerToWire)),
+        'structure': ImportStructureToWire(value['structure']),
         'timeOffset': value['timeOffset'],
         'width': value['width'],
     };

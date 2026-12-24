@@ -15,98 +15,98 @@
 import * as runtime from '../../runtime';
 import {
     type CreateBallGridRequest,
-    CreateBallGridRequestFromJSON,
-    CreateBallGridRequestToJSON,
+    CreateBallGridRequestFromWire,
+    CreateBallGridRequestToWire,
 } from '../../models/index';
 import {
     type CreateBubblesRequest,
-    CreateBubblesRequestFromJSON,
-    CreateBubblesRequestToJSON,
+    CreateBubblesRequestFromWire,
+    CreateBubblesRequestToWire,
 } from '../../models/index';
 import {
     type CreateCardDanceRequest,
-    CreateCardDanceRequestFromJSON,
-    CreateCardDanceRequestToJSON,
+    CreateCardDanceRequestFromWire,
+    CreateCardDanceRequestToWire,
 } from '../../models/index';
 import {
     type CreateCausticsRequest,
-    CreateCausticsRequestFromJSON,
-    CreateCausticsRequestToJSON,
+    CreateCausticsRequestFromWire,
+    CreateCausticsRequestToWire,
 } from '../../models/index';
 import {
     type CreateFoamRequest,
-    CreateFoamRequestFromJSON,
-    CreateFoamRequestToJSON,
+    CreateFoamRequestFromWire,
+    CreateFoamRequestToWire,
 } from '../../models/index';
 import {
     type CreateLiquidParticlesRequest,
-    CreateLiquidParticlesRequestFromJSON,
-    CreateLiquidParticlesRequestToJSON,
+    CreateLiquidParticlesRequestFromWire,
+    CreateLiquidParticlesRequestToWire,
 } from '../../models/index';
 import {
     type CreateParticleEmitter2DRequest,
-    CreateParticleEmitter2DRequestFromJSON,
-    CreateParticleEmitter2DRequestToJSON,
+    CreateParticleEmitter2DRequestFromWire,
+    CreateParticleEmitter2DRequestToWire,
 } from '../../models/index';
 import {
     type CreateParticleEmitter3DRequest,
-    CreateParticleEmitter3DRequestFromJSON,
-    CreateParticleEmitter3DRequestToJSON,
+    CreateParticleEmitter3DRequestFromWire,
+    CreateParticleEmitter3DRequestToWire,
 } from '../../models/index';
 import {
     type CreateParticlePlaygroundRequest,
-    CreateParticlePlaygroundRequestFromJSON,
-    CreateParticlePlaygroundRequestToJSON,
+    CreateParticlePlaygroundRequestFromWire,
+    CreateParticlePlaygroundRequestToWire,
 } from '../../models/index';
 import {
     type CreatePixelScatterRequest,
-    CreatePixelScatterRequestFromJSON,
-    CreatePixelScatterRequestToJSON,
+    CreatePixelScatterRequestFromWire,
+    CreatePixelScatterRequestToWire,
 } from '../../models/index';
 import {
     type CreatePixelShatterRequest,
-    CreatePixelShatterRequestFromJSON,
-    CreatePixelShatterRequestToJSON,
+    CreatePixelShatterRequestFromWire,
+    CreatePixelShatterRequestToWire,
 } from '../../models/index';
 import {
     type CreateRainfallRequest,
-    CreateRainfallRequestFromJSON,
-    CreateRainfallRequestToJSON,
+    CreateRainfallRequestFromWire,
+    CreateRainfallRequestToWire,
 } from '../../models/index';
 import {
     type CreateShatterRequest,
-    CreateShatterRequestFromJSON,
-    CreateShatterRequestToJSON,
+    CreateShatterRequestFromWire,
+    CreateShatterRequestToWire,
 } from '../../models/index';
 import {
     type CreateSnowfallRequest,
-    CreateSnowfallRequestFromJSON,
-    CreateSnowfallRequestToJSON,
+    CreateSnowfallRequestFromWire,
+    CreateSnowfallRequestToWire,
 } from '../../models/index';
 import {
     type CreateStarfieldRequest,
-    CreateStarfieldRequestFromJSON,
-    CreateStarfieldRequestToJSON,
+    CreateStarfieldRequestFromWire,
+    CreateStarfieldRequestToWire,
 } from '../../models/index';
 import {
     type CreateSurfaceFibersRequest,
-    CreateSurfaceFibersRequestFromJSON,
-    CreateSurfaceFibersRequestToJSON,
+    CreateSurfaceFibersRequestFromWire,
+    CreateSurfaceFibersRequestToWire,
 } from '../../models/index';
 import {
     type CreateWaterRipplesRequest,
-    CreateWaterRipplesRequestFromJSON,
-    CreateWaterRipplesRequestToJSON,
+    CreateWaterRipplesRequestFromWire,
+    CreateWaterRipplesRequestToWire,
 } from '../../models/index';
 import {
     type CreateWaveWorldRequest,
-    CreateWaveWorldRequestFromJSON,
-    CreateWaveWorldRequestToJSON,
+    CreateWaveWorldRequestFromWire,
+    CreateWaveWorldRequestToWire,
 } from '../../models/index';
 import {
     type Effect,
-    EffectFromJSON,
-    EffectToJSON,
+    EffectFromWire,
+    EffectToWire,
 } from '../../models/index';
 
 /**
@@ -137,9 +137,10 @@ export class SimulationEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateBallGridRequestToJSON(requestParameters['createBallGridRequest']),
+            body: CreateBallGridRequestToWire(createBallGridRequest),
+            onProgress: (createBallGridRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -164,9 +165,10 @@ export class SimulationEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateBubblesRequestToJSON(requestParameters['createBubblesRequest']),
+            body: CreateBubblesRequestToWire(createBubblesRequest),
+            onProgress: (createBubblesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -191,9 +193,10 @@ export class SimulationEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateCardDanceRequestToJSON(requestParameters['createCardDanceRequest']),
+            body: CreateCardDanceRequestToWire(createCardDanceRequest),
+            onProgress: (createCardDanceRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -218,9 +221,10 @@ export class SimulationEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateCausticsRequestToJSON(requestParameters['createCausticsRequest']),
+            body: CreateCausticsRequestToWire(createCausticsRequest),
+            onProgress: (createCausticsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -245,9 +249,10 @@ export class SimulationEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateFoamRequestToJSON(requestParameters['createFoamRequest']),
+            body: CreateFoamRequestToWire(createFoamRequest),
+            onProgress: (createFoamRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -272,9 +277,10 @@ export class SimulationEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateLiquidParticlesRequestToJSON(requestParameters['createLiquidParticlesRequest']),
+            body: CreateLiquidParticlesRequestToWire(createLiquidParticlesRequest),
+            onProgress: (createLiquidParticlesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -299,9 +305,10 @@ export class SimulationEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateParticleEmitter2DRequestToJSON(requestParameters['createParticleEmitter2DRequest']),
+            body: CreateParticleEmitter2DRequestToWire(createParticleEmitter2DRequest),
+            onProgress: (createParticleEmitter2DRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -326,9 +333,10 @@ export class SimulationEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateParticleEmitter3DRequestToJSON(requestParameters['createParticleEmitter3DRequest']),
+            body: CreateParticleEmitter3DRequestToWire(createParticleEmitter3DRequest),
+            onProgress: (createParticleEmitter3DRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -353,9 +361,10 @@ export class SimulationEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateParticlePlaygroundRequestToJSON(requestParameters['createParticlePlaygroundRequest']),
+            body: CreateParticlePlaygroundRequestToWire(createParticlePlaygroundRequest),
+            onProgress: (createParticlePlaygroundRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -380,9 +389,10 @@ export class SimulationEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreatePixelScatterRequestToJSON(requestParameters['createPixelScatterRequest']),
+            body: CreatePixelScatterRequestToWire(createPixelScatterRequest),
+            onProgress: (createPixelScatterRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -407,9 +417,10 @@ export class SimulationEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreatePixelShatterRequestToJSON(requestParameters['createPixelShatterRequest']),
+            body: CreatePixelShatterRequestToWire(createPixelShatterRequest),
+            onProgress: (createPixelShatterRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -434,9 +445,10 @@ export class SimulationEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateRainfallRequestToJSON(requestParameters['createRainfallRequest']),
+            body: CreateRainfallRequestToWire(createRainfallRequest),
+            onProgress: (createRainfallRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -461,9 +473,10 @@ export class SimulationEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateShatterRequestToJSON(requestParameters['createShatterRequest']),
+            body: CreateShatterRequestToWire(createShatterRequest),
+            onProgress: (createShatterRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -488,9 +501,10 @@ export class SimulationEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateSnowfallRequestToJSON(requestParameters['createSnowfallRequest']),
+            body: CreateSnowfallRequestToWire(createSnowfallRequest),
+            onProgress: (createSnowfallRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -515,9 +529,10 @@ export class SimulationEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateStarfieldRequestToJSON(requestParameters['createStarfieldRequest']),
+            body: CreateStarfieldRequestToWire(createStarfieldRequest),
+            onProgress: (createStarfieldRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -542,9 +557,10 @@ export class SimulationEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateSurfaceFibersRequestToJSON(requestParameters['createSurfaceFibersRequest']),
+            body: CreateSurfaceFibersRequestToWire(createSurfaceFibersRequest),
+            onProgress: (createSurfaceFibersRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -569,9 +585,10 @@ export class SimulationEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateWaterRipplesRequestToJSON(requestParameters['createWaterRipplesRequest']),
+            body: CreateWaterRipplesRequestToWire(createWaterRipplesRequest),
+            onProgress: (createWaterRipplesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -596,9 +613,10 @@ export class SimulationEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateWaveWorldRequestToJSON(requestParameters['createWaveWorldRequest']),
+            body: CreateWaveWorldRequestToWire(createWaveWorldRequest),
+            onProgress: (createWaveWorldRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
 }

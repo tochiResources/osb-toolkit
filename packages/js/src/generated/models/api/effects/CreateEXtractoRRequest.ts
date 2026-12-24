@@ -65,14 +65,14 @@ export function instanceOfCreateEXtractoRRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateEXtractoRRequest`.
  */
-export function CreateEXtractoRRequestFromJSON(json: any): CreateEXtractoRRequest {
-    return CreateEXtractoRRequestFromJSONTyped(json, false);
+export function CreateEXtractoRRequestFromWire(json: any): CreateEXtractoRRequest {
+    return CreateEXtractoRRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateEXtractoRRequest`, optionally ignoring discriminators.
  */
-export function CreateEXtractoRRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateEXtractoRRequest {
+export function CreateEXtractoRRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateEXtractoRRequest {
     if (json == null) {
         return json;
     }
@@ -92,14 +92,14 @@ export function CreateEXtractoRRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateEXtractoRRequest` as JSON-compatible data.
  */
-export function CreateEXtractoRRequestToJSON(json: any): CreateEXtractoRRequest {
-    return CreateEXtractoRRequestToJSONTyped(json, false);
+export function CreateEXtractoRRequestToWire(json: any): CreateEXtractoRRequest {
+    return CreateEXtractoRRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateEXtractoRRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateEXtractoRRequestToJSONTyped(value?: CreateEXtractoRRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateEXtractoRRequestToWireTyped(value?: CreateEXtractoRRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

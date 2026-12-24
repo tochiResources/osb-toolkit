@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { OsbEasing } from '../../easing/OsbEasing';
 import {
-    OsbEasingFromJSON,
-    OsbEasingFromJSONTyped,
-    OsbEasingToJSON,
-    OsbEasingToJSONTyped,
+    OsbEasingFromWire,
+    OsbEasingFromWireTyped,
+    OsbEasingToWire,
+    OsbEasingToWireTyped,
 } from '../../easing/OsbEasing';
 
 /**
@@ -57,21 +57,21 @@ export function instanceOfEasingComposeEasingRequest(value: object): value is Ea
 /**
  * Decodes JSON data into `EasingComposeEasingRequest`.
  */
-export function EasingComposeEasingRequestFromJSON(json: any): EasingComposeEasingRequest {
-    return EasingComposeEasingRequestFromJSONTyped(json, false);
+export function EasingComposeEasingRequestFromWire(json: any): EasingComposeEasingRequest {
+    return EasingComposeEasingRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EasingComposeEasingRequest`, optionally ignoring discriminators.
  */
-export function EasingComposeEasingRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): EasingComposeEasingRequest {
+export function EasingComposeEasingRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): EasingComposeEasingRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'inner': OsbEasingFromJSON(json['inner']),
-        'outer': OsbEasingFromJSON(json['outer']),
+        'inner': OsbEasingFromWire(json['inner']),
+        'outer': OsbEasingFromWire(json['outer']),
         't': json['t'],
     };
 }
@@ -79,22 +79,22 @@ export function EasingComposeEasingRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `EasingComposeEasingRequest` as JSON-compatible data.
  */
-export function EasingComposeEasingRequestToJSON(json: any): EasingComposeEasingRequest {
-    return EasingComposeEasingRequestToJSONTyped(json, false);
+export function EasingComposeEasingRequestToWire(json: any): EasingComposeEasingRequest {
+    return EasingComposeEasingRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `EasingComposeEasingRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EasingComposeEasingRequestToJSONTyped(value?: EasingComposeEasingRequest | null, ignoreDiscriminator: boolean = false): any {
+export function EasingComposeEasingRequestToWireTyped(value?: EasingComposeEasingRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'inner': OsbEasingToJSON(value['inner']),
-        'outer': OsbEasingToJSON(value['outer']),
+        'inner': OsbEasingToWire(value['inner']),
+        'outer': OsbEasingToWire(value['outer']),
         't': value['t'],
     };
 }

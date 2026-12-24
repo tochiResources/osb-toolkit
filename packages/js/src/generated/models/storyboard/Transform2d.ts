@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { Channel2d } from '../keyframe/Channel2d';
 import {
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
-    Channel2dToJSONTyped,
+    Channel2dFromWire,
+    Channel2dFromWireTyped,
+    Channel2dToWire,
+    Channel2dToWireTyped,
 } from '../keyframe/Channel2d';
 
 /**
@@ -64,51 +64,51 @@ export function instanceOfTransform2d(value: object): value is Transform2d {
 /**
  * Decodes JSON data into `Transform2d`.
  */
-export function Transform2dFromJSON(json: any): Transform2d {
-    return Transform2dFromJSONTyped(json, false);
+export function Transform2dFromWire(json: any): Transform2d {
+    return Transform2dFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Transform2d`, optionally ignoring discriminators.
  */
-export function Transform2dFromJSONTyped(json: any, ignoreDiscriminator: boolean): Transform2d {
+export function Transform2dFromWireTyped(json: any, ignoreDiscriminator: boolean): Transform2d {
     if (json == null) {
         return json;
     }
     return {
         
-        'anchor': json['anchor'] === undefined ? undefined : json['anchor'] === null ? null : Channel2dFromJSON(json['anchor']),
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Channel2dFromJSON(json['color']),
-        'opacity': json['opacity'] === undefined ? undefined : json['opacity'] === null ? null : Channel2dFromJSON(json['opacity']),
-        'position': json['position'] === undefined ? undefined : json['position'] === null ? null : Channel2dFromJSON(json['position']),
-        'rotation': json['rotation'] === undefined ? undefined : json['rotation'] === null ? null : Channel2dFromJSON(json['rotation']),
-        'scale': json['scale'] === undefined ? undefined : json['scale'] === null ? null : Channel2dFromJSON(json['scale']),
+        'anchor': json['anchor'] === undefined ? undefined : json['anchor'] === null ? null : Channel2dFromWire(json['anchor']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Channel2dFromWire(json['color']),
+        'opacity': json['opacity'] === undefined ? undefined : json['opacity'] === null ? null : Channel2dFromWire(json['opacity']),
+        'position': json['position'] === undefined ? undefined : json['position'] === null ? null : Channel2dFromWire(json['position']),
+        'rotation': json['rotation'] === undefined ? undefined : json['rotation'] === null ? null : Channel2dFromWire(json['rotation']),
+        'scale': json['scale'] === undefined ? undefined : json['scale'] === null ? null : Channel2dFromWire(json['scale']),
     };
 }
 
 /**
  * Encodes `Transform2d` as JSON-compatible data.
  */
-export function Transform2dToJSON(json: any): Transform2d {
-    return Transform2dToJSONTyped(json, false);
+export function Transform2dToWire(json: any): Transform2d {
+    return Transform2dToWireTyped(json, false);
 }
 
 /**
  * Encodes `Transform2d` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Transform2dToJSONTyped(value?: Transform2d | null, ignoreDiscriminator: boolean = false): any {
+export function Transform2dToWireTyped(value?: Transform2d | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'anchor': Channel2dToJSON(value['anchor']),
-        'color': Channel2dToJSON(value['color']),
-        'opacity': Channel2dToJSON(value['opacity']),
-        'position': Channel2dToJSON(value['position']),
-        'rotation': Channel2dToJSON(value['rotation']),
-        'scale': Channel2dToJSON(value['scale']),
+        'anchor': Channel2dToWire(value['anchor']),
+        'color': Channel2dToWire(value['color']),
+        'opacity': Channel2dToWire(value['opacity']),
+        'position': Channel2dToWire(value['position']),
+        'rotation': Channel2dToWire(value['rotation']),
+        'scale': Channel2dToWire(value['scale']),
     };
 }
 

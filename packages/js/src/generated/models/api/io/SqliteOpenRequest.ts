@@ -47,14 +47,14 @@ export function instanceOfSqliteOpenRequest(value: object): value is SqliteOpenR
 /**
  * Decodes JSON data into `SqliteOpenRequest`.
  */
-export function SqliteOpenRequestFromJSON(json: any): SqliteOpenRequest {
-    return SqliteOpenRequestFromJSONTyped(json, false);
+export function SqliteOpenRequestFromWire(json: any): SqliteOpenRequest {
+    return SqliteOpenRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SqliteOpenRequest`, optionally ignoring discriminators.
  */
-export function SqliteOpenRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SqliteOpenRequest {
+export function SqliteOpenRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SqliteOpenRequest {
     if (json == null) {
         return json;
     }
@@ -69,14 +69,14 @@ export function SqliteOpenRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `SqliteOpenRequest` as JSON-compatible data.
  */
-export function SqliteOpenRequestToJSON(json: any): SqliteOpenRequest {
-    return SqliteOpenRequestToJSONTyped(json, false);
+export function SqliteOpenRequestToWire(json: any): SqliteOpenRequest {
+    return SqliteOpenRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SqliteOpenRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SqliteOpenRequestToJSONTyped(value?: SqliteOpenRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SqliteOpenRequestToWireTyped(value?: SqliteOpenRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

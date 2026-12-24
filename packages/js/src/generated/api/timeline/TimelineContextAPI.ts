@@ -15,58 +15,58 @@
 import * as runtime from '../../runtime';
 import {
     type OptionalBeatmapResult,
-    OptionalBeatmapResultFromJSON,
-    OptionalBeatmapResultToJSON,
+    OptionalBeatmapResultFromWire,
+    OptionalBeatmapResultToWire,
 } from '../../models/index';
 import {
     type TimelineContext,
-    TimelineContextFromJSON,
-    TimelineContextToJSON,
+    TimelineContextFromWire,
+    TimelineContextToWire,
 } from '../../models/index';
 import {
     type TimelineContextAddSceneRequest,
-    TimelineContextAddSceneRequestFromJSON,
-    TimelineContextAddSceneRequestToJSON,
+    TimelineContextAddSceneRequestFromWire,
+    TimelineContextAddSceneRequestToWire,
 } from '../../models/index';
 import {
     type TimelineContextAssignDifficultyRequest,
-    TimelineContextAssignDifficultyRequestFromJSON,
-    TimelineContextAssignDifficultyRequestToJSON,
+    TimelineContextAssignDifficultyRequestFromWire,
+    TimelineContextAssignDifficultyRequestToWire,
 } from '../../models/index';
 import {
     type TimelineContextAssignMapsetRequest,
-    TimelineContextAssignMapsetRequestFromJSON,
-    TimelineContextAssignMapsetRequestToJSON,
+    TimelineContextAssignMapsetRequestFromWire,
+    TimelineContextAssignMapsetRequestToWire,
 } from '../../models/index';
 import {
     type TimelineContextCreateRequest,
-    TimelineContextCreateRequestFromJSON,
-    TimelineContextCreateRequestToJSON,
+    TimelineContextCreateRequestFromWire,
+    TimelineContextCreateRequestToWire,
 } from '../../models/index';
 import {
     type TimelineContextInfo,
-    TimelineContextInfoFromJSON,
-    TimelineContextInfoToJSON,
+    TimelineContextInfoFromWire,
+    TimelineContextInfoToWire,
 } from '../../models/index';
 import {
     type TimelineContextRequest,
-    TimelineContextRequestFromJSON,
-    TimelineContextRequestToJSON,
+    TimelineContextRequestFromWire,
+    TimelineContextRequestToWire,
 } from '../../models/index';
 import {
     type TimelineContextSelectDifficultyRequest,
-    TimelineContextSelectDifficultyRequestFromJSON,
-    TimelineContextSelectDifficultyRequestToJSON,
+    TimelineContextSelectDifficultyRequestFromWire,
+    TimelineContextSelectDifficultyRequestToWire,
 } from '../../models/index';
 import {
     type TimelineContextSelectMapsetRequest,
-    TimelineContextSelectMapsetRequestFromJSON,
-    TimelineContextSelectMapsetRequestToJSON,
+    TimelineContextSelectMapsetRequestFromWire,
+    TimelineContextSelectMapsetRequestToWire,
 } from '../../models/index';
 import {
     type TimelineContextTimeRequest,
-    TimelineContextTimeRequestFromJSON,
-    TimelineContextTimeRequestToJSON,
+    TimelineContextTimeRequestFromWire,
+    TimelineContextTimeRequestToWire,
 } from '../../models/index';
 
 /**
@@ -97,9 +97,10 @@ export class TimelineContextAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimelineContextRequestToJSON(requestParameters['timelineContextRequest']),
+            body: TimelineContextRequestToWire(timelineContextRequest),
+            onProgress: (timelineContextRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OptionalBeatmapResultFromJSON(response.json());
+        return OptionalBeatmapResultFromWire(response.json());
     }
 
     /**
@@ -124,9 +125,10 @@ export class TimelineContextAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimelineContextAddSceneRequestToJSON(requestParameters['timelineContextAddSceneRequest']),
+            body: TimelineContextAddSceneRequestToWire(timelineContextAddSceneRequest),
+            onProgress: (timelineContextAddSceneRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimelineContextFromJSON(response.json());
+        return TimelineContextFromWire(response.json());
     }
 
     /**
@@ -151,9 +153,10 @@ export class TimelineContextAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimelineContextAssignDifficultyRequestToJSON(requestParameters['timelineContextAssignDifficultyRequest']),
+            body: TimelineContextAssignDifficultyRequestToWire(timelineContextAssignDifficultyRequest),
+            onProgress: (timelineContextAssignDifficultyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimelineContextFromJSON(response.json());
+        return TimelineContextFromWire(response.json());
     }
 
     /**
@@ -178,9 +181,10 @@ export class TimelineContextAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimelineContextAssignMapsetRequestToJSON(requestParameters['timelineContextAssignMapsetRequest']),
+            body: TimelineContextAssignMapsetRequestToWire(timelineContextAssignMapsetRequest),
+            onProgress: (timelineContextAssignMapsetRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimelineContextFromJSON(response.json());
+        return TimelineContextFromWire(response.json());
     }
 
     /**
@@ -205,9 +209,10 @@ export class TimelineContextAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimelineContextTimeRequestToJSON(requestParameters['timelineContextTimeRequest']),
+            body: TimelineContextTimeRequestToWire(timelineContextTimeRequest),
+            onProgress: (timelineContextTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimelineContextInfoFromJSON(response.json());
+        return TimelineContextInfoFromWire(response.json());
     }
 
     /**
@@ -232,9 +237,10 @@ export class TimelineContextAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimelineContextCreateRequestToJSON(requestParameters['timelineContextCreateRequest']),
+            body: TimelineContextCreateRequestToWire(timelineContextCreateRequest),
+            onProgress: (timelineContextCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimelineContextFromJSON(response.json());
+        return TimelineContextFromWire(response.json());
     }
 
     /**
@@ -259,9 +265,10 @@ export class TimelineContextAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimelineContextSelectDifficultyRequestToJSON(requestParameters['timelineContextSelectDifficultyRequest']),
+            body: TimelineContextSelectDifficultyRequestToWire(timelineContextSelectDifficultyRequest),
+            onProgress: (timelineContextSelectDifficultyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimelineContextFromJSON(response.json());
+        return TimelineContextFromWire(response.json());
     }
 
     /**
@@ -286,9 +293,10 @@ export class TimelineContextAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimelineContextSelectMapsetRequestToJSON(requestParameters['timelineContextSelectMapsetRequest']),
+            body: TimelineContextSelectMapsetRequestToWire(timelineContextSelectMapsetRequest),
+            onProgress: (timelineContextSelectMapsetRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimelineContextFromJSON(response.json());
+        return TimelineContextFromWire(response.json());
     }
 
 }

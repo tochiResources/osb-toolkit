@@ -52,14 +52,14 @@ export function instanceOfAtlasRequest(value: object): value is AtlasRequest {
 /**
  * Decodes JSON data into `AtlasRequest`.
  */
-export function AtlasRequestFromJSON(json: any): AtlasRequest {
-    return AtlasRequestFromJSONTyped(json, false);
+export function AtlasRequestFromWire(json: any): AtlasRequest {
+    return AtlasRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AtlasRequest`, optionally ignoring discriminators.
  */
-export function AtlasRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): AtlasRequest {
+export function AtlasRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): AtlasRequest {
     if (json == null) {
         return json;
     }
@@ -75,14 +75,14 @@ export function AtlasRequestFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `AtlasRequest` as JSON-compatible data.
  */
-export function AtlasRequestToJSON(json: any): AtlasRequest {
-    return AtlasRequestToJSONTyped(json, false);
+export function AtlasRequestToWire(json: any): AtlasRequest {
+    return AtlasRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `AtlasRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AtlasRequestToJSONTyped(value?: AtlasRequest | null, ignoreDiscriminator: boolean = false): any {
+export function AtlasRequestToWireTyped(value?: AtlasRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

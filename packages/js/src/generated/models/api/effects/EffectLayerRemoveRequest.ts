@@ -42,14 +42,14 @@ export function instanceOfEffectLayerRemoveRequest(value: object): value is Effe
 /**
  * Decodes JSON data into `EffectLayerRemoveRequest`.
  */
-export function EffectLayerRemoveRequestFromJSON(json: any): EffectLayerRemoveRequest {
-    return EffectLayerRemoveRequestFromJSONTyped(json, false);
+export function EffectLayerRemoveRequestFromWire(json: any): EffectLayerRemoveRequest {
+    return EffectLayerRemoveRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EffectLayerRemoveRequest`, optionally ignoring discriminators.
  */
-export function EffectLayerRemoveRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): EffectLayerRemoveRequest {
+export function EffectLayerRemoveRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): EffectLayerRemoveRequest {
     if (json == null) {
         return json;
     }
@@ -63,14 +63,14 @@ export function EffectLayerRemoveRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `EffectLayerRemoveRequest` as JSON-compatible data.
  */
-export function EffectLayerRemoveRequestToJSON(json: any): EffectLayerRemoveRequest {
-    return EffectLayerRemoveRequestToJSONTyped(json, false);
+export function EffectLayerRemoveRequestToWire(json: any): EffectLayerRemoveRequest {
+    return EffectLayerRemoveRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `EffectLayerRemoveRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EffectLayerRemoveRequestToJSONTyped(value?: EffectLayerRemoveRequest | null, ignoreDiscriminator: boolean = false): any {
+export function EffectLayerRemoveRequestToWireTyped(value?: EffectLayerRemoveRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

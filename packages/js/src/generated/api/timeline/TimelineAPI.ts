@@ -15,108 +15,108 @@
 import * as runtime from '../../runtime';
 import {
     type HelperRequest,
-    HelperRequestFromJSON,
-    HelperRequestToJSON,
+    HelperRequestFromWire,
+    HelperRequestToWire,
 } from '../../models/index';
 import {
     type HelperResult,
-    HelperResultFromJSON,
-    HelperResultToJSON,
+    HelperResultFromWire,
+    HelperResultToWire,
 } from '../../models/index';
 import {
     type OptionalTimeRangeResult,
-    OptionalTimeRangeResultFromJSON,
-    OptionalTimeRangeResultToJSON,
+    OptionalTimeRangeResultFromWire,
+    OptionalTimeRangeResultToWire,
 } from '../../models/index';
 import {
     type ScalarResult,
-    ScalarResultFromJSON,
-    ScalarResultToJSON,
+    ScalarResultFromWire,
+    ScalarResultToWire,
 } from '../../models/index';
 import {
     type TimelineAddRequest,
-    TimelineAddRequestFromJSON,
-    TimelineAddRequestToJSON,
+    TimelineAddRequestFromWire,
+    TimelineAddRequestToWire,
 } from '../../models/index';
 import {
     type TimelineAllClipsRequest,
-    TimelineAllClipsRequestFromJSON,
-    TimelineAllClipsRequestToJSON,
+    TimelineAllClipsRequestFromWire,
+    TimelineAllClipsRequestToWire,
 } from '../../models/index';
 import {
     type TimelineChildCountRequest,
-    TimelineChildCountRequestFromJSON,
-    TimelineChildCountRequestToJSON,
+    TimelineChildCountRequestFromWire,
+    TimelineChildCountRequestToWire,
 } from '../../models/index';
 import {
     type TimelineClipCountRequest,
-    TimelineClipCountRequestFromJSON,
-    TimelineClipCountRequestToJSON,
+    TimelineClipCountRequestFromWire,
+    TimelineClipCountRequestToWire,
 } from '../../models/index';
 import {
     type TimelineClipListResult,
-    TimelineClipListResultFromJSON,
-    TimelineClipListResultToJSON,
+    TimelineClipListResultFromWire,
+    TimelineClipListResultToWire,
 } from '../../models/index';
 import {
     type TimelineDurationRequest,
-    TimelineDurationRequestFromJSON,
-    TimelineDurationRequestToJSON,
+    TimelineDurationRequestFromWire,
+    TimelineDurationRequestToWire,
 } from '../../models/index';
 import {
     type TimelineFlushRequest,
-    TimelineFlushRequestFromJSON,
-    TimelineFlushRequestToJSON,
+    TimelineFlushRequestFromWire,
+    TimelineFlushRequestToWire,
 } from '../../models/index';
 import {
     type TimelineGroupRequest,
-    TimelineGroupRequestFromJSON,
-    TimelineGroupRequestToJSON,
+    TimelineGroupRequestFromWire,
+    TimelineGroupRequestToWire,
 } from '../../models/index';
 import {
     type TimelineMergeRequest,
-    TimelineMergeRequestFromJSON,
-    TimelineMergeRequestToJSON,
+    TimelineMergeRequestFromWire,
+    TimelineMergeRequestToWire,
 } from '../../models/index';
 import {
     type TimelineRepeatRequest,
-    TimelineRepeatRequestFromJSON,
-    TimelineRepeatRequestToJSON,
+    TimelineRepeatRequestFromWire,
+    TimelineRepeatRequestToWire,
 } from '../../models/index';
 import {
     type TimelineResult,
-    TimelineResultFromJSON,
-    TimelineResultToJSON,
+    TimelineResultFromWire,
+    TimelineResultToWire,
 } from '../../models/index';
 import {
     type TimelineReverseRequest,
-    TimelineReverseRequestFromJSON,
-    TimelineReverseRequestToJSON,
+    TimelineReverseRequestFromWire,
+    TimelineReverseRequestToWire,
 } from '../../models/index';
 import {
     type TimelineScaleRequest,
-    TimelineScaleRequestFromJSON,
-    TimelineScaleRequestToJSON,
+    TimelineScaleRequestFromWire,
+    TimelineScaleRequestToWire,
 } from '../../models/index';
 import {
     type TimelineShiftRequest,
-    TimelineShiftRequestFromJSON,
-    TimelineShiftRequestToJSON,
+    TimelineShiftRequestFromWire,
+    TimelineShiftRequestToWire,
 } from '../../models/index';
 import {
     type TimelineSliceRequest,
-    TimelineSliceRequestFromJSON,
-    TimelineSliceRequestToJSON,
+    TimelineSliceRequestFromWire,
+    TimelineSliceRequestToWire,
 } from '../../models/index';
 import {
     type TimelineStaggerRequest,
-    TimelineStaggerRequestFromJSON,
-    TimelineStaggerRequestToJSON,
+    TimelineStaggerRequestFromWire,
+    TimelineStaggerRequestToWire,
 } from '../../models/index';
 import {
     type TimelineTimeRangeRequest,
-    TimelineTimeRangeRequestFromJSON,
-    TimelineTimeRangeRequestToJSON,
+    TimelineTimeRangeRequestFromWire,
+    TimelineTimeRangeRequestToWire,
 } from '../../models/index';
 
 /**
@@ -147,9 +147,10 @@ export class TimelineAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: requestParameters['body'] as any,
+            body: body,
+            onProgress: (body as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimelineResultFromJSON(response.json());
+        return TimelineResultFromWire(response.json());
     }
 
     /**
@@ -174,9 +175,10 @@ export class TimelineAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimelineAddRequestToJSON(requestParameters['timelineAddRequest']),
+            body: TimelineAddRequestToWire(timelineAddRequest),
+            onProgress: (timelineAddRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimelineResultFromJSON(response.json());
+        return TimelineResultFromWire(response.json());
     }
 
     /**
@@ -201,9 +203,10 @@ export class TimelineAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimelineAllClipsRequestToJSON(requestParameters['timelineAllClipsRequest']),
+            body: TimelineAllClipsRequestToWire(timelineAllClipsRequest),
+            onProgress: (timelineAllClipsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimelineClipListResultFromJSON(response.json());
+        return TimelineClipListResultFromWire(response.json());
     }
 
     /**
@@ -228,9 +231,10 @@ export class TimelineAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: HelperRequestToJSON(requestParameters['helperRequest']),
+            body: HelperRequestToWire(helperRequest),
+            onProgress: (helperRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return HelperResultFromJSON(response.json());
+        return HelperResultFromWire(response.json());
     }
 
     /**
@@ -255,9 +259,10 @@ export class TimelineAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimelineChildCountRequestToJSON(requestParameters['timelineChildCountRequest']),
+            body: TimelineChildCountRequestToWire(timelineChildCountRequest),
+            onProgress: (timelineChildCountRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -282,9 +287,10 @@ export class TimelineAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimelineClipCountRequestToJSON(requestParameters['timelineClipCountRequest']),
+            body: TimelineClipCountRequestToWire(timelineClipCountRequest),
+            onProgress: (timelineClipCountRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -309,9 +315,10 @@ export class TimelineAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimelineDurationRequestToJSON(requestParameters['timelineDurationRequest']),
+            body: TimelineDurationRequestToWire(timelineDurationRequest),
+            onProgress: (timelineDurationRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -336,9 +343,10 @@ export class TimelineAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimelineFlushRequestToJSON(requestParameters['timelineFlushRequest']),
+            body: TimelineFlushRequestToWire(timelineFlushRequest),
+            onProgress: (timelineFlushRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimelineResultFromJSON(response.json());
+        return TimelineResultFromWire(response.json());
     }
 
     /**
@@ -363,9 +371,10 @@ export class TimelineAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimelineGroupRequestToJSON(requestParameters['timelineGroupRequest']),
+            body: TimelineGroupRequestToWire(timelineGroupRequest),
+            onProgress: (timelineGroupRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimelineResultFromJSON(response.json());
+        return TimelineResultFromWire(response.json());
     }
 
     /**
@@ -390,9 +399,10 @@ export class TimelineAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimelineMergeRequestToJSON(requestParameters['timelineMergeRequest']),
+            body: TimelineMergeRequestToWire(timelineMergeRequest),
+            onProgress: (timelineMergeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimelineResultFromJSON(response.json());
+        return TimelineResultFromWire(response.json());
     }
 
     /**
@@ -417,9 +427,10 @@ export class TimelineAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimelineRepeatRequestToJSON(requestParameters['timelineRepeatRequest']),
+            body: TimelineRepeatRequestToWire(timelineRepeatRequest),
+            onProgress: (timelineRepeatRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimelineResultFromJSON(response.json());
+        return TimelineResultFromWire(response.json());
     }
 
     /**
@@ -444,9 +455,10 @@ export class TimelineAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimelineReverseRequestToJSON(requestParameters['timelineReverseRequest']),
+            body: TimelineReverseRequestToWire(timelineReverseRequest),
+            onProgress: (timelineReverseRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimelineResultFromJSON(response.json());
+        return TimelineResultFromWire(response.json());
     }
 
     /**
@@ -471,9 +483,10 @@ export class TimelineAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimelineScaleRequestToJSON(requestParameters['timelineScaleRequest']),
+            body: TimelineScaleRequestToWire(timelineScaleRequest),
+            onProgress: (timelineScaleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimelineResultFromJSON(response.json());
+        return TimelineResultFromWire(response.json());
     }
 
     /**
@@ -498,9 +511,10 @@ export class TimelineAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimelineShiftRequestToJSON(requestParameters['timelineShiftRequest']),
+            body: TimelineShiftRequestToWire(timelineShiftRequest),
+            onProgress: (timelineShiftRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimelineResultFromJSON(response.json());
+        return TimelineResultFromWire(response.json());
     }
 
     /**
@@ -525,9 +539,10 @@ export class TimelineAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimelineSliceRequestToJSON(requestParameters['timelineSliceRequest']),
+            body: TimelineSliceRequestToWire(timelineSliceRequest),
+            onProgress: (timelineSliceRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimelineResultFromJSON(response.json());
+        return TimelineResultFromWire(response.json());
     }
 
     /**
@@ -552,9 +567,10 @@ export class TimelineAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimelineStaggerRequestToJSON(requestParameters['timelineStaggerRequest']),
+            body: TimelineStaggerRequestToWire(timelineStaggerRequest),
+            onProgress: (timelineStaggerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimelineResultFromJSON(response.json());
+        return TimelineResultFromWire(response.json());
     }
 
     /**
@@ -579,9 +595,10 @@ export class TimelineAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimelineTimeRangeRequestToJSON(requestParameters['timelineTimeRangeRequest']),
+            body: TimelineTimeRangeRequestToWire(timelineTimeRangeRequest),
+            onProgress: (timelineTimeRangeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OptionalTimeRangeResultFromJSON(response.json());
+        return OptionalTimeRangeResultFromWire(response.json());
     }
 
 }

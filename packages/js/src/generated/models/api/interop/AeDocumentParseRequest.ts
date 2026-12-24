@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { AeDocumentFormat } from '../../interop/AeDocumentFormat';
 import {
-    AeDocumentFormatFromJSON,
-    AeDocumentFormatFromJSONTyped,
-    AeDocumentFormatToJSON,
-    AeDocumentFormatToJSONTyped,
+    AeDocumentFormatFromWire,
+    AeDocumentFormatFromWireTyped,
+    AeDocumentFormatToWire,
+    AeDocumentFormatToWireTyped,
 } from '../../interop/AeDocumentFormat';
 
 /**
@@ -30,7 +30,7 @@ export interface AeDocumentParseRequest {
     /**
      * The file bytes.
      */
-    bytes?: Array<number>;
+    bytes?: Uint8Array;
     /**
      * The format; inferred from the path extension or content when absent.
      */
@@ -54,21 +54,21 @@ export function instanceOfAeDocumentParseRequest(value: object): value is AeDocu
 /**
  * Decodes JSON data into `AeDocumentParseRequest`.
  */
-export function AeDocumentParseRequestFromJSON(json: any): AeDocumentParseRequest {
-    return AeDocumentParseRequestFromJSONTyped(json, false);
+export function AeDocumentParseRequestFromWire(json: any): AeDocumentParseRequest {
+    return AeDocumentParseRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeDocumentParseRequest`, optionally ignoring discriminators.
  */
-export function AeDocumentParseRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeDocumentParseRequest {
+export function AeDocumentParseRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): AeDocumentParseRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'bytes': json['bytes'] == null ? undefined : json['bytes'],
-        'format': json['format'] === undefined ? undefined : json['format'] === null ? null : AeDocumentFormatFromJSON(json['format']),
+        'format': json['format'] === undefined ? undefined : json['format'] === null ? null : AeDocumentFormatFromWire(json['format']),
         'path': json['path'] === undefined ? undefined : json['path'] === null ? null : json['path'],
     };
 }
@@ -76,14 +76,14 @@ export function AeDocumentParseRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `AeDocumentParseRequest` as JSON-compatible data.
  */
-export function AeDocumentParseRequestToJSON(json: any): AeDocumentParseRequest {
-    return AeDocumentParseRequestToJSONTyped(json, false);
+export function AeDocumentParseRequestToWire(json: any): AeDocumentParseRequest {
+    return AeDocumentParseRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeDocumentParseRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeDocumentParseRequestToJSONTyped(value?: AeDocumentParseRequest | null, ignoreDiscriminator: boolean = false): any {
+export function AeDocumentParseRequestToWireTyped(value?: AeDocumentParseRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -91,7 +91,7 @@ export function AeDocumentParseRequestToJSONTyped(value?: AeDocumentParseRequest
     return {
         
         'bytes': value['bytes'],
-        'format': AeDocumentFormatToJSON(value['format']),
+        'format': AeDocumentFormatToWire(value['format']),
         'path': value['path'],
     };
 }

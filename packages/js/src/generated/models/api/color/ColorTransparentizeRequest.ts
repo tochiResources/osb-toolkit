@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -50,35 +50,35 @@ export function instanceOfColorTransparentizeRequest(value: object): value is Co
 /**
  * Decodes JSON data into `ColorTransparentizeRequest`.
  */
-export function ColorTransparentizeRequestFromJSON(json: any): ColorTransparentizeRequest {
-    return ColorTransparentizeRequestFromJSONTyped(json, false);
+export function ColorTransparentizeRequestFromWire(json: any): ColorTransparentizeRequest {
+    return ColorTransparentizeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorTransparentizeRequest`, optionally ignoring discriminators.
  */
-export function ColorTransparentizeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorTransparentizeRequest {
+export function ColorTransparentizeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorTransparentizeRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'amount': json['amount'],
-        'color': Color4FromJSON(json['color']),
+        'color': Color4FromWire(json['color']),
     };
 }
 
 /**
  * Encodes `ColorTransparentizeRequest` as JSON-compatible data.
  */
-export function ColorTransparentizeRequestToJSON(json: any): ColorTransparentizeRequest {
-    return ColorTransparentizeRequestToJSONTyped(json, false);
+export function ColorTransparentizeRequestToWire(json: any): ColorTransparentizeRequest {
+    return ColorTransparentizeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorTransparentizeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorTransparentizeRequestToJSONTyped(value?: ColorTransparentizeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorTransparentizeRequestToWireTyped(value?: ColorTransparentizeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -86,7 +86,7 @@ export function ColorTransparentizeRequestToJSONTyped(value?: ColorTransparentiz
     return {
         
         'amount': value['amount'],
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
     };
 }
 

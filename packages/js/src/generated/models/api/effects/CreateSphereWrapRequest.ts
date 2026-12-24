@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -127,14 +127,14 @@ export function instanceOfCreateSphereWrapRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreateSphereWrapRequest`.
  */
-export function CreateSphereWrapRequestFromJSON(json: any): CreateSphereWrapRequest {
-    return CreateSphereWrapRequestFromJSONTyped(json, false);
+export function CreateSphereWrapRequestFromWire(json: any): CreateSphereWrapRequest {
+    return CreateSphereWrapRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateSphereWrapRequest`, optionally ignoring discriminators.
  */
-export function CreateSphereWrapRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateSphereWrapRequest {
+export function CreateSphereWrapRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateSphereWrapRequest {
     if (json == null) {
         return json;
     }
@@ -143,12 +143,12 @@ export function CreateSphereWrapRequestFromJSONTyped(json: any, ignoreDiscrimina
         'ambient': json['ambient'] === undefined ? undefined : json['ambient'] === null ? null : json['ambient'],
         'diffuse': json['diffuse'] === undefined ? undefined : json['diffuse'] === null ? null : json['diffuse'],
         'internalShadows': json['internalShadows'] === undefined ? undefined : json['internalShadows'] === null ? null : json['internalShadows'],
-        'lightColor': json['lightColor'] === undefined ? undefined : json['lightColor'] === null ? null : Color4FromJSON(json['lightColor']),
+        'lightColor': json['lightColor'] === undefined ? undefined : json['lightColor'] === null ? null : Color4FromWire(json['lightColor']),
         'lightDirection': json['lightDirection'] === undefined ? undefined : json['lightDirection'] === null ? null : json['lightDirection'],
         'lightHeight': json['lightHeight'] === undefined ? undefined : json['lightHeight'] === null ? null : json['lightHeight'],
         'lightIntensity': json['lightIntensity'] === undefined ? undefined : json['lightIntensity'] === null ? null : json['lightIntensity'],
         'metal': json['metal'] === undefined ? undefined : json['metal'] === null ? null : json['metal'],
-        'offset': json['offset'] === undefined ? undefined : json['offset'] === null ? null : Vector2FromJSON(json['offset']),
+        'offset': json['offset'] === undefined ? undefined : json['offset'] === null ? null : Vector2FromWire(json['offset']),
         'radius': json['radius'] === undefined ? undefined : json['radius'] === null ? null : json['radius'],
         'reflectionMap': json['reflectionMap'] === undefined ? undefined : json['reflectionMap'] === null ? null : json['reflectionMap'],
         'reflective': json['reflective'] === undefined ? undefined : json['reflective'] === null ? null : json['reflective'],
@@ -166,14 +166,14 @@ export function CreateSphereWrapRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreateSphereWrapRequest` as JSON-compatible data.
  */
-export function CreateSphereWrapRequestToJSON(json: any): CreateSphereWrapRequest {
-    return CreateSphereWrapRequestToJSONTyped(json, false);
+export function CreateSphereWrapRequestToWire(json: any): CreateSphereWrapRequest {
+    return CreateSphereWrapRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateSphereWrapRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateSphereWrapRequestToJSONTyped(value?: CreateSphereWrapRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateSphereWrapRequestToWireTyped(value?: CreateSphereWrapRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -183,12 +183,12 @@ export function CreateSphereWrapRequestToJSONTyped(value?: CreateSphereWrapReque
         'ambient': value['ambient'],
         'diffuse': value['diffuse'],
         'internalShadows': value['internalShadows'],
-        'lightColor': Color4ToJSON(value['lightColor']),
+        'lightColor': Color4ToWire(value['lightColor']),
         'lightDirection': value['lightDirection'],
         'lightHeight': value['lightHeight'],
         'lightIntensity': value['lightIntensity'],
         'metal': value['metal'],
-        'offset': Vector2ToJSON(value['offset']),
+        'offset': Vector2ToWire(value['offset']),
         'radius': value['radius'],
         'reflectionMap': value['reflectionMap'],
         'reflective': value['reflective'],

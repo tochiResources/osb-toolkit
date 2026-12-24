@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Beatmap } from '../../beatmap/Beatmap';
 import {
-    BeatmapFromJSON,
-    BeatmapFromJSONTyped,
-    BeatmapToJSON,
-    BeatmapToJSONTyped,
+    BeatmapFromWire,
+    BeatmapFromWireTyped,
+    BeatmapToWire,
+    BeatmapToWireTyped,
 } from '../../beatmap/Beatmap';
 
 /**
@@ -55,20 +55,20 @@ export function instanceOfHitObjectPositionRequest(value: object): value is HitO
 /**
  * Decodes JSON data into `HitObjectPositionRequest`.
  */
-export function HitObjectPositionRequestFromJSON(json: any): HitObjectPositionRequest {
-    return HitObjectPositionRequestFromJSONTyped(json, false);
+export function HitObjectPositionRequestFromWire(json: any): HitObjectPositionRequest {
+    return HitObjectPositionRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `HitObjectPositionRequest`, optionally ignoring discriminators.
  */
-export function HitObjectPositionRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): HitObjectPositionRequest {
+export function HitObjectPositionRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): HitObjectPositionRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'beatmap': BeatmapFromJSON(json['beatmap']),
+        'beatmap': BeatmapFromWire(json['beatmap']),
         'index': json['index'],
         'time': json['time'],
     };
@@ -77,21 +77,21 @@ export function HitObjectPositionRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `HitObjectPositionRequest` as JSON-compatible data.
  */
-export function HitObjectPositionRequestToJSON(json: any): HitObjectPositionRequest {
-    return HitObjectPositionRequestToJSONTyped(json, false);
+export function HitObjectPositionRequestToWire(json: any): HitObjectPositionRequest {
+    return HitObjectPositionRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `HitObjectPositionRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function HitObjectPositionRequestToJSONTyped(value?: HitObjectPositionRequest | null, ignoreDiscriminator: boolean = false): any {
+export function HitObjectPositionRequestToWireTyped(value?: HitObjectPositionRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'beatmap': BeatmapToJSON(value['beatmap']),
+        'beatmap': BeatmapToWire(value['beatmap']),
         'index': value['index'],
         'time': value['time'],
     };

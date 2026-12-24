@@ -15,18 +15,18 @@
 import * as runtime from '../../runtime';
 import {
     type CommandListResult,
-    CommandListResultFromJSON,
-    CommandListResultToJSON,
+    CommandListResultFromWire,
+    CommandListResultToWire,
 } from '../../models/index';
 import {
     type HelperRequest,
-    HelperRequestFromJSON,
-    HelperRequestToJSON,
+    HelperRequestFromWire,
+    HelperRequestToWire,
 } from '../../models/index';
 import {
     type HelperResult,
-    HelperResultFromJSON,
-    HelperResultToJSON,
+    HelperResultFromWire,
+    HelperResultToWire,
 } from '../../models/index';
 
 /**
@@ -57,9 +57,10 @@ export class HelpersAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: HelperRequestToJSON(requestParameters['helperRequest']),
+            body: HelperRequestToWire(helperRequest),
+            onProgress: (helperRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return HelperResultFromJSON(response.json());
+        return HelperResultFromWire(response.json());
     }
 
     /**
@@ -84,9 +85,10 @@ export class HelpersAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: HelperRequestToJSON(requestParameters['helperRequest']),
+            body: HelperRequestToWire(helperRequest),
+            onProgress: (helperRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandListResultFromJSON(response.json());
+        return CommandListResultFromWire(response.json());
     }
 
     /**
@@ -111,9 +113,10 @@ export class HelpersAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: HelperRequestToJSON(requestParameters['helperRequest']),
+            body: HelperRequestToWire(helperRequest),
+            onProgress: (helperRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return HelperResultFromJSON(response.json());
+        return HelperResultFromWire(response.json());
     }
 
 }

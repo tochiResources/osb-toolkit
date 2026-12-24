@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -50,35 +50,35 @@ export function instanceOfResolvedSpriteOutput(value: object): value is Resolved
 /**
  * Decodes JSON data into `ResolvedSpriteOutput`.
  */
-export function ResolvedSpriteOutputFromJSON(json: any): ResolvedSpriteOutput {
-    return ResolvedSpriteOutputFromJSONTyped(json, false);
+export function ResolvedSpriteOutputFromWire(json: any): ResolvedSpriteOutput {
+    return ResolvedSpriteOutputFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ResolvedSpriteOutput`, optionally ignoring discriminators.
  */
-export function ResolvedSpriteOutputFromJSONTyped(json: any, ignoreDiscriminator: boolean): ResolvedSpriteOutput {
+export function ResolvedSpriteOutputFromWireTyped(json: any, ignoreDiscriminator: boolean): ResolvedSpriteOutput {
     if (json == null) {
         return json;
     }
     return {
         
         'rotation': json['rotation'],
-        'scale': Vector2FromJSON(json['scale']),
+        'scale': Vector2FromWire(json['scale']),
     };
 }
 
 /**
  * Encodes `ResolvedSpriteOutput` as JSON-compatible data.
  */
-export function ResolvedSpriteOutputToJSON(json: any): ResolvedSpriteOutput {
-    return ResolvedSpriteOutputToJSONTyped(json, false);
+export function ResolvedSpriteOutputToWire(json: any): ResolvedSpriteOutput {
+    return ResolvedSpriteOutputToWireTyped(json, false);
 }
 
 /**
  * Encodes `ResolvedSpriteOutput` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ResolvedSpriteOutputToJSONTyped(value?: ResolvedSpriteOutput | null, ignoreDiscriminator: boolean = false): any {
+export function ResolvedSpriteOutputToWireTyped(value?: ResolvedSpriteOutput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -86,7 +86,7 @@ export function ResolvedSpriteOutputToJSONTyped(value?: ResolvedSpriteOutput | n
     return {
         
         'rotation': value['rotation'],
-        'scale': Vector2ToJSON(value['scale']),
+        'scale': Vector2ToWire(value['scale']),
     };
 }
 

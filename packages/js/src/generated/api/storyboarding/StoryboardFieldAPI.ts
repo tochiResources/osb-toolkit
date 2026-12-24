@@ -15,13 +15,13 @@
 import * as runtime from '../../runtime';
 import {
     type Box2,
-    Box2FromJSON,
-    Box2ToJSON,
+    Box2FromWire,
+    Box2ToWire,
 } from '../../models/index';
 import {
     type Vector2,
-    Vector2FromJSON,
-    Vector2ToJSON,
+    Vector2FromWire,
+    Vector2ToWire,
 } from '../../models/index';
 
 /**
@@ -44,7 +44,7 @@ export class StoryboardFieldAPI {
                 
             },
         });
-        return Box2FromJSON(response.json());
+        return Box2FromWire(response.json());
     }
 
     /**
@@ -61,7 +61,7 @@ export class StoryboardFieldAPI {
                 
             },
         });
-        return Box2FromJSON(response.json());
+        return Box2FromWire(response.json());
     }
 
     /**
@@ -78,7 +78,7 @@ export class StoryboardFieldAPI {
                 
             },
         });
-        return Vector2FromJSON(response.json());
+        return Vector2FromWire(response.json());
     }
 
     /**
@@ -95,7 +95,7 @@ export class StoryboardFieldAPI {
                 
             },
         });
-        return Vector2FromJSON(response.json());
+        return Vector2FromWire(response.json());
     }
 
 }

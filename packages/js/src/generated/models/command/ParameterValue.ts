@@ -16,23 +16,23 @@ import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../.
 import type { ParameterValueAdditive } from './ParameterValueAdditive';
 import {
     instanceOfParameterValueAdditive,
-    ParameterValueAdditiveFromJSON,
-    ParameterValueAdditiveFromJSONTyped,
-    ParameterValueAdditiveToJSON,
+    ParameterValueAdditiveFromWire,
+    ParameterValueAdditiveFromWireTyped,
+    ParameterValueAdditiveToWire,
 } from './ParameterValueAdditive';
 import type { ParameterValueFlipHorizontal } from './ParameterValueFlipHorizontal';
 import {
     instanceOfParameterValueFlipHorizontal,
-    ParameterValueFlipHorizontalFromJSON,
-    ParameterValueFlipHorizontalFromJSONTyped,
-    ParameterValueFlipHorizontalToJSON,
+    ParameterValueFlipHorizontalFromWire,
+    ParameterValueFlipHorizontalFromWireTyped,
+    ParameterValueFlipHorizontalToWire,
 } from './ParameterValueFlipHorizontal';
 import type { ParameterValueFlipVertical } from './ParameterValueFlipVertical';
 import {
     instanceOfParameterValueFlipVertical,
-    ParameterValueFlipVerticalFromJSON,
-    ParameterValueFlipVerticalFromJSONTyped,
-    ParameterValueFlipVerticalToJSON,
+    ParameterValueFlipVerticalFromWire,
+    ParameterValueFlipVerticalFromWireTyped,
+    ParameterValueFlipVerticalToWire,
 } from './ParameterValueFlipVertical';
 
 /**
@@ -46,14 +46,14 @@ export type ParameterValue = ParameterValueAdditive | ParameterValueFlipHorizont
 /**
  * Decodes JSON data into `ParameterValue`.
  */
-export function ParameterValueFromJSON(json: any): ParameterValue {
-    return ParameterValueFromJSONTyped(json, false);
+export function ParameterValueFromWire(json: any): ParameterValue {
+    return ParameterValueFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ParameterValue`, optionally ignoring discriminators.
  */
-export function ParameterValueFromJSONTyped(json: any, ignoreDiscriminator: boolean): ParameterValue {
+export function ParameterValueFromWireTyped(json: any, ignoreDiscriminator: boolean): ParameterValue {
     if (json == null) {
         return json;
     }
@@ -61,13 +61,13 @@ export function ParameterValueFromJSONTyped(json: any, ignoreDiscriminator: bool
         return json;
     }
     if (instanceOfParameterValueAdditive(json)) {
-        return ParameterValueAdditiveFromJSONTyped(json, true);
+        return ParameterValueAdditiveFromWireTyped(json, true);
     }
     if (instanceOfParameterValueFlipHorizontal(json)) {
-        return ParameterValueFlipHorizontalFromJSONTyped(json, true);
+        return ParameterValueFlipHorizontalFromWireTyped(json, true);
     }
     if (instanceOfParameterValueFlipVertical(json)) {
-        return ParameterValueFlipVerticalFromJSONTyped(json, true);
+        return ParameterValueFlipVerticalFromWireTyped(json, true);
     }
     return {} as any;
 }
@@ -75,14 +75,14 @@ export function ParameterValueFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `ParameterValue` as JSON-compatible data.
  */
-export function ParameterValueToJSON(json: any): any {
-    return ParameterValueToJSONTyped(json, false);
+export function ParameterValueToWire(json: any): any {
+    return ParameterValueToWireTyped(json, false);
 }
 
 /**
  * Encodes `ParameterValue` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ParameterValueToJSONTyped(value?: ParameterValue | null, ignoreDiscriminator: boolean = false): any {
+export function ParameterValueToWireTyped(value?: ParameterValue | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -90,13 +90,13 @@ export function ParameterValueToJSONTyped(value?: ParameterValue | null, ignoreD
         return value;
     }
     if (instanceOfParameterValueAdditive(value)) {
-        return ParameterValueAdditiveToJSON(value as ParameterValueAdditive);
+        return ParameterValueAdditiveToWire(value as ParameterValueAdditive);
     }
     if (instanceOfParameterValueFlipHorizontal(value)) {
-        return ParameterValueFlipHorizontalToJSON(value as ParameterValueFlipHorizontal);
+        return ParameterValueFlipHorizontalToWire(value as ParameterValueFlipHorizontal);
     }
     if (instanceOfParameterValueFlipVertical(value)) {
-        return ParameterValueFlipVerticalToJSON(value as ParameterValueFlipVertical);
+        return ParameterValueFlipVerticalToWire(value as ParameterValueFlipVertical);
     }
     return {};
 }

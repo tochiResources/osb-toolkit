@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { MeshFace } from '../../storyboard/MeshFace';
 import {
-    MeshFaceFromJSON,
-    MeshFaceFromJSONTyped,
-    MeshFaceToJSON,
-    MeshFaceToJSONTyped,
+    MeshFaceFromWire,
+    MeshFaceFromWireTyped,
+    MeshFaceToWire,
+    MeshFaceToWireTyped,
 } from '../../storyboard/MeshFace';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfMeshFacesResult(value: object): value is MeshFacesResu
 /**
  * Decodes JSON data into `MeshFacesResult`.
  */
-export function MeshFacesResultFromJSON(json: any): MeshFacesResult {
-    return MeshFacesResultFromJSONTyped(json, false);
+export function MeshFacesResultFromWire(json: any): MeshFacesResult {
+    return MeshFacesResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MeshFacesResult`, optionally ignoring discriminators.
  */
-export function MeshFacesResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): MeshFacesResult {
+export function MeshFacesResultFromWireTyped(json: any, ignoreDiscriminator: boolean): MeshFacesResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'faces': ((json['faces'] as Array<any>).map(MeshFaceFromJSON)),
+        'faces': ((json['faces'] as Array<any>).map(MeshFaceFromWire)),
     };
 }
 
 /**
  * Encodes `MeshFacesResult` as JSON-compatible data.
  */
-export function MeshFacesResultToJSON(json: any): MeshFacesResult {
-    return MeshFacesResultToJSONTyped(json, false);
+export function MeshFacesResultToWire(json: any): MeshFacesResult {
+    return MeshFacesResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `MeshFacesResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MeshFacesResultToJSONTyped(value?: MeshFacesResult | null, ignoreDiscriminator: boolean = false): any {
+export function MeshFacesResultToWireTyped(value?: MeshFacesResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'faces': ((value['faces'] as Array<any>).map(MeshFaceToJSON)),
+        'faces': ((value['faces'] as Array<any>).map(MeshFaceToWire)),
     };
 }
 

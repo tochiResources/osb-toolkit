@@ -77,14 +77,14 @@ export function instanceOfAePrimitive3d(value: object): value is AePrimitive3d {
 /**
  * Decodes JSON data into `AePrimitive3d`.
  */
-export function AePrimitive3dFromJSON(json: any): AePrimitive3d {
-    return AePrimitive3dFromJSONTyped(json, false);
+export function AePrimitive3dFromWire(json: any): AePrimitive3d {
+    return AePrimitive3dFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AePrimitive3d`, optionally ignoring discriminators.
  */
-export function AePrimitive3dFromJSONTyped(json: any, ignoreDiscriminator: boolean): AePrimitive3d {
+export function AePrimitive3dFromWireTyped(json: any, ignoreDiscriminator: boolean): AePrimitive3d {
     if (json == null) {
         return json;
     }
@@ -107,14 +107,14 @@ export function AePrimitive3dFromJSONTyped(json: any, ignoreDiscriminator: boole
 /**
  * Encodes `AePrimitive3d` as JSON-compatible data.
  */
-export function AePrimitive3dToJSON(json: any): AePrimitive3d {
-    return AePrimitive3dToJSONTyped(json, false);
+export function AePrimitive3dToWire(json: any): AePrimitive3d {
+    return AePrimitive3dToWireTyped(json, false);
 }
 
 /**
  * Encodes `AePrimitive3d` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AePrimitive3dToJSONTyped(value?: AePrimitive3d | null, ignoreDiscriminator: boolean = false): any {
+export function AePrimitive3dToWireTyped(value?: AePrimitive3d | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

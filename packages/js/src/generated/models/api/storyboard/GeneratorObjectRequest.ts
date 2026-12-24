@@ -41,14 +41,14 @@ export function instanceOfGeneratorObjectRequest(value: object): value is Genera
 /**
  * Decodes JSON data into `GeneratorObjectRequest`.
  */
-export function GeneratorObjectRequestFromJSON(json: any): GeneratorObjectRequest {
-    return GeneratorObjectRequestFromJSONTyped(json, false);
+export function GeneratorObjectRequestFromWire(json: any): GeneratorObjectRequest {
+    return GeneratorObjectRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GeneratorObjectRequest`, optionally ignoring discriminators.
  */
-export function GeneratorObjectRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GeneratorObjectRequest {
+export function GeneratorObjectRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): GeneratorObjectRequest {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function GeneratorObjectRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `GeneratorObjectRequest` as JSON-compatible data.
  */
-export function GeneratorObjectRequestToJSON(json: any): GeneratorObjectRequest {
-    return GeneratorObjectRequestToJSONTyped(json, false);
+export function GeneratorObjectRequestToWire(json: any): GeneratorObjectRequest {
+    return GeneratorObjectRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `GeneratorObjectRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GeneratorObjectRequestToJSONTyped(value?: GeneratorObjectRequest | null, ignoreDiscriminator: boolean = false): any {
+export function GeneratorObjectRequestToWireTyped(value?: GeneratorObjectRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -82,14 +82,14 @@ export function instanceOfAeBakeReport(value: object): value is AeBakeReport {
 /**
  * Decodes JSON data into `AeBakeReport`.
  */
-export function AeBakeReportFromJSON(json: any): AeBakeReport {
-    return AeBakeReportFromJSONTyped(json, false);
+export function AeBakeReportFromWire(json: any): AeBakeReport {
+    return AeBakeReportFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeBakeReport`, optionally ignoring discriminators.
  */
-export function AeBakeReportFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeBakeReport {
+export function AeBakeReportFromWireTyped(json: any, ignoreDiscriminator: boolean): AeBakeReport {
     if (json == null) {
         return json;
     }
@@ -113,14 +113,14 @@ export function AeBakeReportFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `AeBakeReport` as JSON-compatible data.
  */
-export function AeBakeReportToJSON(json: any): AeBakeReport {
-    return AeBakeReportToJSONTyped(json, false);
+export function AeBakeReportToWire(json: any): AeBakeReport {
+    return AeBakeReportToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeBakeReport` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeBakeReportToJSONTyped(value?: AeBakeReport | null, ignoreDiscriminator: boolean = false): any {
+export function AeBakeReportToWireTyped(value?: AeBakeReport | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -38,14 +38,14 @@ export function instanceOfGroupDiscardResult(value: object): value is GroupDisca
 /**
  * Decodes JSON data into `GroupDiscardResult`.
  */
-export function GroupDiscardResultFromJSON(json: any): GroupDiscardResult {
-    return GroupDiscardResultFromJSONTyped(json, false);
+export function GroupDiscardResultFromWire(json: any): GroupDiscardResult {
+    return GroupDiscardResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GroupDiscardResult`, optionally ignoring discriminators.
  */
-export function GroupDiscardResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): GroupDiscardResult {
+export function GroupDiscardResultFromWireTyped(json: any, ignoreDiscriminator: boolean): GroupDiscardResult {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function GroupDiscardResultFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `GroupDiscardResult` as JSON-compatible data.
  */
-export function GroupDiscardResultToJSON(json: any): GroupDiscardResult {
-    return GroupDiscardResultToJSONTyped(json, false);
+export function GroupDiscardResultToWire(json: any): GroupDiscardResult {
+    return GroupDiscardResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `GroupDiscardResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GroupDiscardResultToJSONTyped(value?: GroupDiscardResult | null, ignoreDiscriminator: boolean = false): any {
+export function GroupDiscardResultToWireTyped(value?: GroupDiscardResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

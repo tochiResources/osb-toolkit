@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { OsbLayer } from '../../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../../core/OsbLayer';
 
 /**
@@ -54,20 +54,20 @@ export function instanceOfNode3dCreateRequest(value: object): value is Node3dCre
 /**
  * Decodes JSON data into `Node3dCreateRequest`.
  */
-export function Node3dCreateRequestFromJSON(json: any): Node3dCreateRequest {
-    return Node3dCreateRequestFromJSONTyped(json, false);
+export function Node3dCreateRequestFromWire(json: any): Node3dCreateRequest {
+    return Node3dCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node3dCreateRequest`, optionally ignoring discriminators.
  */
-export function Node3dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node3dCreateRequest {
+export function Node3dCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Node3dCreateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
+        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromWire(json['layer']),
         'layerHandle': json['layerHandle'] === undefined ? undefined : json['layerHandle'] === null ? null : json['layerHandle'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
     };
@@ -76,21 +76,21 @@ export function Node3dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `Node3dCreateRequest` as JSON-compatible data.
  */
-export function Node3dCreateRequestToJSON(json: any): Node3dCreateRequest {
-    return Node3dCreateRequestToJSONTyped(json, false);
+export function Node3dCreateRequestToWire(json: any): Node3dCreateRequest {
+    return Node3dCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node3dCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node3dCreateRequestToJSONTyped(value?: Node3dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Node3dCreateRequestToWireTyped(value?: Node3dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'layer': OsbLayerToJSON(value['layer']),
+        'layer': OsbLayerToWire(value['layer']),
         'layerHandle': value['layerHandle'],
         'name': value['name'],
     };

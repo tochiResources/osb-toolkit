@@ -16,45 +16,45 @@ import { mapValues } from '../../runtime';
 import type { Sprite2dState as ParentModel } from './Sprite2dState';
 import type { Color4 } from '../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../color/Color4';
 import type { DOFSpriteInfo } from './DOFSpriteInfo';
 import {
-    DOFSpriteInfoFromJSON,
-    DOFSpriteInfoFromJSONTyped,
-    DOFSpriteInfoToJSON,
-    DOFSpriteInfoToJSONTyped,
+    DOFSpriteInfoFromWire,
+    DOFSpriteInfoFromWireTyped,
+    DOFSpriteInfoToWire,
+    DOFSpriteInfoToWireTyped,
 } from './DOFSpriteInfo';
 import type { LODSpriteInfo } from './LODSpriteInfo';
 import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
+    LODSpriteInfoFromWire,
+    LODSpriteInfoFromWireTyped,
+    LODSpriteInfoToWire,
+    LODSpriteInfoToWireTyped,
 } from './LODSpriteInfo';
 import type { OsbOrigin } from '../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../core/OsbOrigin';
 import type { Sprite2dState } from './Sprite2dState';
 import {
-    Sprite2dStateFromJSON,
-    Sprite2dStateFromJSONTyped,
-    Sprite2dStateToJSON,
-    Sprite2dStateToJSONTyped,
+    Sprite2dStateFromWire,
+    Sprite2dStateFromWireTyped,
+    Sprite2dStateToWire,
+    Sprite2dStateToWireTyped,
 } from './Sprite2dState';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -86,39 +86,39 @@ export function instanceOfAnimation2dState(value: object): value is Animation2dS
 /**
  * Decodes JSON data into `Animation2dState`.
  */
-export function Animation2dStateFromJSON(json: any): Animation2dState {
-    return Animation2dStateFromJSONTyped(json, false);
+export function Animation2dStateFromWire(json: any): Animation2dState {
+    return Animation2dStateFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Animation2dState`, optionally ignoring discriminators.
  */
-export function Animation2dStateFromJSONTyped(json: any, ignoreDiscriminator: boolean): Animation2dState {
+export function Animation2dStateFromWireTyped(json: any, ignoreDiscriminator: boolean): Animation2dState {
     if (json == null) {
         return json;
     }
     return {
         
-        'anchor': json['anchor'] == null ? undefined : Vector2FromJSON(json['anchor']),
-        'color': json['color'] == null ? undefined : Color4FromJSON(json['color']),
+        'anchor': json['anchor'] == null ? undefined : Vector2FromWire(json['anchor']),
+        'color': json['color'] == null ? undefined : Color4FromWire(json['color']),
         'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
         'dofLevel': json['dofLevel'] == null ? undefined : json['dofLevel'],
         'lodDisabled': json['lodDisabled'] == null ? undefined : json['lodDisabled'],
         'lodLevel': json['lodLevel'] == null ? undefined : json['lodLevel'],
         'opacity': json['opacity'] == null ? undefined : json['opacity'],
-        'position': json['position'] == null ? undefined : Vector2FromJSON(json['position']),
+        'position': json['position'] == null ? undefined : Vector2FromWire(json['position']),
         'rotation': json['rotation'] == null ? undefined : json['rotation'],
-        'scale': json['scale'] == null ? undefined : Vector2FromJSON(json['scale']),
-        'origin': json['origin'] == null ? undefined : OsbOriginFromJSON(json['origin']),
-        'worldAnchor': json['worldAnchor'] == null ? undefined : Vector2FromJSON(json['worldAnchor']),
-        'worldColor': json['worldColor'] == null ? undefined : Color4FromJSON(json['worldColor']),
+        'scale': json['scale'] == null ? undefined : Vector2FromWire(json['scale']),
+        'origin': json['origin'] == null ? undefined : OsbOriginFromWire(json['origin']),
+        'worldAnchor': json['worldAnchor'] == null ? undefined : Vector2FromWire(json['worldAnchor']),
+        'worldColor': json['worldColor'] == null ? undefined : Color4FromWire(json['worldColor']),
         'worldOpacity': json['worldOpacity'] == null ? undefined : json['worldOpacity'],
-        'worldPosition': json['worldPosition'] == null ? undefined : Vector2FromJSON(json['worldPosition']),
+        'worldPosition': json['worldPosition'] == null ? undefined : Vector2FromWire(json['worldPosition']),
         'worldRotation': json['worldRotation'] == null ? undefined : json['worldRotation'],
-        'worldScale': json['worldScale'] == null ? undefined : Vector2FromJSON(json['worldScale']),
+        'worldScale': json['worldScale'] == null ? undefined : Vector2FromWire(json['worldScale']),
         'additive': json['additive'] == null ? undefined : json['additive'],
-        'dof': json['dof'] == null ? undefined : DOFSpriteInfoFromJSON(json['dof']),
-        'lod': json['lod'] == null ? undefined : LODSpriteInfoFromJSON(json['lod']),
+        'dof': json['dof'] == null ? undefined : DOFSpriteInfoFromWire(json['dof']),
+        'lod': json['lod'] == null ? undefined : LODSpriteInfoFromWire(json['lod']),
         'texturePath': json['texturePath'] == null ? undefined : json['texturePath'],
         'animationFrame': json['animationFrame'] === undefined ? undefined : json['animationFrame'] === null ? null : json['animationFrame'],
         'animationFrameTexturePath': json['animationFrameTexturePath'] === undefined ? undefined : json['animationFrameTexturePath'] === null ? null : json['animationFrameTexturePath'],
@@ -128,40 +128,40 @@ export function Animation2dStateFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `Animation2dState` as JSON-compatible data.
  */
-export function Animation2dStateToJSON(json: any): Animation2dState {
-    return Animation2dStateToJSONTyped(json, false);
+export function Animation2dStateToWire(json: any): Animation2dState {
+    return Animation2dStateToWireTyped(json, false);
 }
 
 /**
  * Encodes `Animation2dState` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Animation2dStateToJSONTyped(value?: Animation2dState | null, ignoreDiscriminator: boolean = false): any {
+export function Animation2dStateToWireTyped(value?: Animation2dState | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'anchor': Vector2ToJSON(value['anchor']),
-        'color': Color4ToJSON(value['color']),
+        'anchor': Vector2ToWire(value['anchor']),
+        'color': Color4ToWire(value['color']),
         'dofDisabled': value['dofDisabled'],
         'dofLevel': value['dofLevel'],
         'lodDisabled': value['lodDisabled'],
         'lodLevel': value['lodLevel'],
         'opacity': value['opacity'],
-        'position': Vector2ToJSON(value['position']),
+        'position': Vector2ToWire(value['position']),
         'rotation': value['rotation'],
-        'scale': Vector2ToJSON(value['scale']),
-        'origin': OsbOriginToJSON(value['origin']),
-        'worldAnchor': Vector2ToJSON(value['worldAnchor']),
-        'worldColor': Color4ToJSON(value['worldColor']),
+        'scale': Vector2ToWire(value['scale']),
+        'origin': OsbOriginToWire(value['origin']),
+        'worldAnchor': Vector2ToWire(value['worldAnchor']),
+        'worldColor': Color4ToWire(value['worldColor']),
         'worldOpacity': value['worldOpacity'],
-        'worldPosition': Vector2ToJSON(value['worldPosition']),
+        'worldPosition': Vector2ToWire(value['worldPosition']),
         'worldRotation': value['worldRotation'],
-        'worldScale': Vector2ToJSON(value['worldScale']),
+        'worldScale': Vector2ToWire(value['worldScale']),
         'additive': value['additive'],
-        'dof': DOFSpriteInfoToJSON(value['dof']),
-        'lod': LODSpriteInfoToJSON(value['lod']),
+        'dof': DOFSpriteInfoToWire(value['dof']),
+        'lod': LODSpriteInfoToWire(value['lod']),
         'texturePath': value['texturePath'],
         'animationFrame': value['animationFrame'],
         'animationFrameTexturePath': value['animationFrameTexturePath'],

@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { ImageColor } from './ImageColor';
 import {
-    ImageColorFromJSON,
-    ImageColorFromJSONTyped,
-    ImageColorToJSON,
-    ImageColorToJSONTyped,
+    ImageColorFromWire,
+    ImageColorFromWireTyped,
+    ImageColorToWire,
+    ImageColorToWireTyped,
 } from './ImageColor';
 
 /**
@@ -51,43 +51,43 @@ export function instanceOfImageGradientMap(value: object): value is ImageGradien
 /**
  * Decodes JSON data into `ImageGradientMap`.
  */
-export function ImageGradientMapFromJSON(json: any): ImageGradientMap {
-    return ImageGradientMapFromJSONTyped(json, false);
+export function ImageGradientMapFromWire(json: any): ImageGradientMap {
+    return ImageGradientMapFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImageGradientMap`, optionally ignoring discriminators.
  */
-export function ImageGradientMapFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageGradientMap {
+export function ImageGradientMapFromWireTyped(json: any, ignoreDiscriminator: boolean): ImageGradientMap {
     if (json == null) {
         return json;
     }
     return {
         
-        'black': ImageColorFromJSON(json['black']),
-        'white': ImageColorFromJSON(json['white']),
+        'black': ImageColorFromWire(json['black']),
+        'white': ImageColorFromWire(json['white']),
     };
 }
 
 /**
  * Encodes `ImageGradientMap` as JSON-compatible data.
  */
-export function ImageGradientMapToJSON(json: any): ImageGradientMap {
-    return ImageGradientMapToJSONTyped(json, false);
+export function ImageGradientMapToWire(json: any): ImageGradientMap {
+    return ImageGradientMapToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImageGradientMap` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImageGradientMapToJSONTyped(value?: ImageGradientMap | null, ignoreDiscriminator: boolean = false): any {
+export function ImageGradientMapToWireTyped(value?: ImageGradientMap | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'black': ImageColorToJSON(value['black']),
-        'white': ImageColorToJSON(value['white']),
+        'black': ImageColorToWire(value['black']),
+        'white': ImageColorToWire(value['white']),
     };
 }
 

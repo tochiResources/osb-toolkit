@@ -15,31 +15,31 @@
 import { mapValues } from '../../../runtime';
 import type { EasingBake } from '../../easing/EasingBake';
 import {
-    EasingBakeFromJSON,
-    EasingBakeFromJSONTyped,
-    EasingBakeToJSON,
-    EasingBakeToJSONTyped,
+    EasingBakeFromWire,
+    EasingBakeFromWireTyped,
+    EasingBakeToWire,
+    EasingBakeToWireTyped,
 } from '../../easing/EasingBake';
 import type { MotionSmoothing } from '../../storyboard/MotionSmoothing';
 import {
-    MotionSmoothingFromJSON,
-    MotionSmoothingFromJSONTyped,
-    MotionSmoothingToJSON,
-    MotionSmoothingToJSONTyped,
+    MotionSmoothingFromWire,
+    MotionSmoothingFromWireTyped,
+    MotionSmoothingToWire,
+    MotionSmoothingToWireTyped,
 } from '../../storyboard/MotionSmoothing';
 import type { RotateSampling } from '../../storyboard/RotateSampling';
 import {
-    RotateSamplingFromJSON,
-    RotateSamplingFromJSONTyped,
-    RotateSamplingToJSON,
-    RotateSamplingToJSONTyped,
+    RotateSamplingFromWire,
+    RotateSamplingFromWireTyped,
+    RotateSamplingToWire,
+    RotateSamplingToWireTyped,
 } from '../../storyboard/RotateSampling';
 import type { SamplingAlgorithm } from '../../storyboard/SamplingAlgorithm';
 import {
-    SamplingAlgorithmFromJSON,
-    SamplingAlgorithmFromJSONTyped,
-    SamplingAlgorithmToJSON,
-    SamplingAlgorithmToJSONTyped,
+    SamplingAlgorithmFromWire,
+    SamplingAlgorithmFromWireTyped,
+    SamplingAlgorithmToWire,
+    SamplingAlgorithmToWireTyped,
 } from '../../storyboard/SamplingAlgorithm';
 
 /**
@@ -105,25 +105,25 @@ export function instanceOfSamplingRotateRequest(value: object): value is Samplin
 /**
  * Decodes JSON data into `SamplingRotateRequest`.
  */
-export function SamplingRotateRequestFromJSON(json: any): SamplingRotateRequest {
-    return SamplingRotateRequestFromJSONTyped(json, false);
+export function SamplingRotateRequestFromWire(json: any): SamplingRotateRequest {
+    return SamplingRotateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SamplingRotateRequest`, optionally ignoring discriminators.
  */
-export function SamplingRotateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SamplingRotateRequest {
+export function SamplingRotateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SamplingRotateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'algorithm': json['algorithm'] === undefined ? undefined : json['algorithm'] === null ? null : SamplingAlgorithmFromJSON(json['algorithm']),
+        'algorithm': json['algorithm'] === undefined ? undefined : json['algorithm'] === null ? null : SamplingAlgorithmFromWire(json['algorithm']),
         'decimals': json['decimals'] === undefined ? undefined : json['decimals'] === null ? null : json['decimals'],
-        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromJSON(json['easingBake']),
+        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromWire(json['easingBake']),
         'endThreshold': json['endThreshold'] === undefined ? undefined : json['endThreshold'] === null ? null : json['endThreshold'],
-        'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : RotateSamplingFromJSON(json['sampling']),
-        'smoothing': json['smoothing'] === undefined ? undefined : json['smoothing'] === null ? null : MotionSmoothingFromJSON(json['smoothing']),
+        'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : RotateSamplingFromWire(json['sampling']),
+        'smoothing': json['smoothing'] === undefined ? undefined : json['smoothing'] === null ? null : MotionSmoothingFromWire(json['smoothing']),
         'startThreshold': json['startThreshold'] === undefined ? undefined : json['startThreshold'] === null ? null : json['startThreshold'],
         'threshold': json['threshold'] === undefined ? undefined : json['threshold'] === null ? null : json['threshold'],
         'timeStep': json['timeStep'] === undefined ? undefined : json['timeStep'] === null ? null : json['timeStep'],
@@ -134,26 +134,26 @@ export function SamplingRotateRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `SamplingRotateRequest` as JSON-compatible data.
  */
-export function SamplingRotateRequestToJSON(json: any): SamplingRotateRequest {
-    return SamplingRotateRequestToJSONTyped(json, false);
+export function SamplingRotateRequestToWire(json: any): SamplingRotateRequest {
+    return SamplingRotateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SamplingRotateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SamplingRotateRequestToJSONTyped(value?: SamplingRotateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SamplingRotateRequestToWireTyped(value?: SamplingRotateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'algorithm': SamplingAlgorithmToJSON(value['algorithm']),
+        'algorithm': SamplingAlgorithmToWire(value['algorithm']),
         'decimals': value['decimals'],
-        'easingBake': EasingBakeToJSON(value['easingBake']),
+        'easingBake': EasingBakeToWire(value['easingBake']),
         'endThreshold': value['endThreshold'],
-        'sampling': RotateSamplingToJSON(value['sampling']),
-        'smoothing': MotionSmoothingToJSON(value['smoothing']),
+        'sampling': RotateSamplingToWire(value['sampling']),
+        'smoothing': MotionSmoothingToWire(value['smoothing']),
         'startThreshold': value['startThreshold'],
         'threshold': value['threshold'],
         'timeStep': value['timeStep'],

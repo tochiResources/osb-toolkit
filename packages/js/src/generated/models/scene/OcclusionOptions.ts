@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { OcclusionMethod } from './OcclusionMethod';
 import {
-    OcclusionMethodFromJSON,
-    OcclusionMethodFromJSONTyped,
-    OcclusionMethodToJSON,
-    OcclusionMethodToJSONTyped,
+    OcclusionMethodFromWire,
+    OcclusionMethodFromWireTyped,
+    OcclusionMethodToWire,
+    OcclusionMethodToWireTyped,
 } from './OcclusionMethod';
 
 /**
@@ -109,28 +109,28 @@ export function instanceOfOcclusionOptions(value: object): value is OcclusionOpt
 /**
  * Decodes JSON data into `OcclusionOptions`.
  */
-export function OcclusionOptionsFromJSON(json: any): OcclusionOptions {
-    return OcclusionOptionsFromJSONTyped(json, false);
+export function OcclusionOptionsFromWire(json: any): OcclusionOptions {
+    return OcclusionOptionsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OcclusionOptions`, optionally ignoring discriminators.
  */
-export function OcclusionOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): OcclusionOptions {
+export function OcclusionOptionsFromWireTyped(json: any, ignoreDiscriminator: boolean): OcclusionOptions {
     if (json == null) {
         return json;
     }
     return {
         
-        '_2d': json['2d'] === undefined ? undefined : json['2d'] === null ? null : OcclusionOptionsFromJSON(json['2d']),
-        '_3d': json['3d'] === undefined ? undefined : json['3d'] === null ? null : OcclusionOptionsFromJSON(json['3d']),
+        '_2d': json['2d'] === undefined ? undefined : json['2d'] === null ? null : OcclusionOptionsFromWire(json['2d']),
+        '_3d': json['3d'] === undefined ? undefined : json['3d'] === null ? null : OcclusionOptionsFromWire(json['3d']),
         'allSprites': json['allSprites'] === undefined ? undefined : json['allSprites'] === null ? null : json['allSprites'],
         'backfaceCulling': json['backfaceCulling'] === undefined ? undefined : json['backfaceCulling'] === null ? null : json['backfaceCulling'],
         'enabled': json['enabled'] == null ? undefined : json['enabled'],
         'frontFaceCulling': json['frontFaceCulling'] === undefined ? undefined : json['frontFaceCulling'] === null ? null : json['frontFaceCulling'],
         'hiddenSurfaceRemoval': json['hiddenSurfaceRemoval'] === undefined ? undefined : json['hiddenSurfaceRemoval'] === null ? null : json['hiddenSurfaceRemoval'],
         'invertedHull': json['invertedHull'] === undefined ? undefined : json['invertedHull'] === null ? null : json['invertedHull'],
-        'method': json['method'] == null ? undefined : OcclusionMethodFromJSON(json['method']),
+        'method': json['method'] == null ? undefined : OcclusionMethodFromWire(json['method']),
         'occlusionCulling': json['occlusionCulling'] === undefined ? undefined : json['occlusionCulling'] === null ? null : json['occlusionCulling'],
         'painter': json['painter'] === undefined ? undefined : json['painter'] === null ? null : json['painter'],
         'spriteNames': json['spriteNames'] == null ? undefined : json['spriteNames'],
@@ -144,29 +144,29 @@ export function OcclusionOptionsFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `OcclusionOptions` as JSON-compatible data.
  */
-export function OcclusionOptionsToJSON(json: any): OcclusionOptions {
-    return OcclusionOptionsToJSONTyped(json, false);
+export function OcclusionOptionsToWire(json: any): OcclusionOptions {
+    return OcclusionOptionsToWireTyped(json, false);
 }
 
 /**
  * Encodes `OcclusionOptions` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OcclusionOptionsToJSONTyped(value?: OcclusionOptions | null, ignoreDiscriminator: boolean = false): any {
+export function OcclusionOptionsToWireTyped(value?: OcclusionOptions | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        '2d': OcclusionOptionsToJSON(value['_2d']),
-        '3d': OcclusionOptionsToJSON(value['_3d']),
+        '2d': OcclusionOptionsToWire(value['_2d']),
+        '3d': OcclusionOptionsToWire(value['_3d']),
         'allSprites': value['allSprites'],
         'backfaceCulling': value['backfaceCulling'],
         'enabled': value['enabled'],
         'frontFaceCulling': value['frontFaceCulling'],
         'hiddenSurfaceRemoval': value['hiddenSurfaceRemoval'],
         'invertedHull': value['invertedHull'],
-        'method': OcclusionMethodToJSON(value['method']),
+        'method': OcclusionMethodToWire(value['method']),
         'occlusionCulling': value['occlusionCulling'],
         'painter': value['painter'],
         'spriteNames': value['spriteNames'],

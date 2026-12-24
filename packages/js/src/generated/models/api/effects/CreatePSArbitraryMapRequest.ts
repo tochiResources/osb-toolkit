@@ -41,14 +41,14 @@ export function instanceOfCreatePSArbitraryMapRequest(value: object): value is C
 /**
  * Decodes JSON data into `CreatePSArbitraryMapRequest`.
  */
-export function CreatePSArbitraryMapRequestFromJSON(json: any): CreatePSArbitraryMapRequest {
-    return CreatePSArbitraryMapRequestFromJSONTyped(json, false);
+export function CreatePSArbitraryMapRequestFromWire(json: any): CreatePSArbitraryMapRequest {
+    return CreatePSArbitraryMapRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreatePSArbitraryMapRequest`, optionally ignoring discriminators.
  */
-export function CreatePSArbitraryMapRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreatePSArbitraryMapRequest {
+export function CreatePSArbitraryMapRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreatePSArbitraryMapRequest {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function CreatePSArbitraryMapRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `CreatePSArbitraryMapRequest` as JSON-compatible data.
  */
-export function CreatePSArbitraryMapRequestToJSON(json: any): CreatePSArbitraryMapRequest {
-    return CreatePSArbitraryMapRequestToJSONTyped(json, false);
+export function CreatePSArbitraryMapRequestToWire(json: any): CreatePSArbitraryMapRequest {
+    return CreatePSArbitraryMapRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreatePSArbitraryMapRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreatePSArbitraryMapRequestToJSONTyped(value?: CreatePSArbitraryMapRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreatePSArbitraryMapRequestToWireTyped(value?: CreatePSArbitraryMapRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

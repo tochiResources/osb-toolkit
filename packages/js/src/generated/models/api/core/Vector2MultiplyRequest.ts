@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -50,43 +50,43 @@ export function instanceOfVector2MultiplyRequest(value: object): value is Vector
 /**
  * Decodes JSON data into `Vector2MultiplyRequest`.
  */
-export function Vector2MultiplyRequestFromJSON(json: any): Vector2MultiplyRequest {
-    return Vector2MultiplyRequestFromJSONTyped(json, false);
+export function Vector2MultiplyRequestFromWire(json: any): Vector2MultiplyRequest {
+    return Vector2MultiplyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Vector2MultiplyRequest`, optionally ignoring discriminators.
  */
-export function Vector2MultiplyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Vector2MultiplyRequest {
+export function Vector2MultiplyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Vector2MultiplyRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'a': Vector2FromJSON(json['a']),
-        'b': Vector2FromJSON(json['b']),
+        'a': Vector2FromWire(json['a']),
+        'b': Vector2FromWire(json['b']),
     };
 }
 
 /**
  * Encodes `Vector2MultiplyRequest` as JSON-compatible data.
  */
-export function Vector2MultiplyRequestToJSON(json: any): Vector2MultiplyRequest {
-    return Vector2MultiplyRequestToJSONTyped(json, false);
+export function Vector2MultiplyRequestToWire(json: any): Vector2MultiplyRequest {
+    return Vector2MultiplyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Vector2MultiplyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Vector2MultiplyRequestToJSONTyped(value?: Vector2MultiplyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Vector2MultiplyRequestToWireTyped(value?: Vector2MultiplyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'a': Vector2ToJSON(value['a']),
-        'b': Vector2ToJSON(value['b']),
+        'a': Vector2ToWire(value['a']),
+        'b': Vector2ToWire(value['b']),
     };
 }
 

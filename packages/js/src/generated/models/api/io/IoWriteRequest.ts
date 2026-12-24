@@ -23,7 +23,7 @@ export interface IoWriteRequest {
     /**
      * The bytes to write.
      */
-    content: Array<number>;
+    content: Uint8Array;
     /**
      * The destination file path.
      */
@@ -43,14 +43,14 @@ export function instanceOfIoWriteRequest(value: object): value is IoWriteRequest
 /**
  * Decodes JSON data into `IoWriteRequest`.
  */
-export function IoWriteRequestFromJSON(json: any): IoWriteRequest {
-    return IoWriteRequestFromJSONTyped(json, false);
+export function IoWriteRequestFromWire(json: any): IoWriteRequest {
+    return IoWriteRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoWriteRequest`, optionally ignoring discriminators.
  */
-export function IoWriteRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoWriteRequest {
+export function IoWriteRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): IoWriteRequest {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function IoWriteRequestFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `IoWriteRequest` as JSON-compatible data.
  */
-export function IoWriteRequestToJSON(json: any): IoWriteRequest {
-    return IoWriteRequestToJSONTyped(json, false);
+export function IoWriteRequestToWire(json: any): IoWriteRequest {
+    return IoWriteRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoWriteRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoWriteRequestToJSONTyped(value?: IoWriteRequest | null, ignoreDiscriminator: boolean = false): any {
+export function IoWriteRequestToWireTyped(value?: IoWriteRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

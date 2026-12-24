@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Scene3d } from '../../scene/Scene3d';
 import {
-    Scene3dFromJSON,
-    Scene3dFromJSONTyped,
-    Scene3dToJSON,
-    Scene3dToJSONTyped,
+    Scene3dFromWire,
+    Scene3dFromWireTyped,
+    Scene3dToWire,
+    Scene3dToWireTyped,
 } from '../../scene/Scene3d';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfScene3dGenerateRequest(value: object): value is Scene3
 /**
  * Decodes JSON data into `Scene3dGenerateRequest`.
  */
-export function Scene3dGenerateRequestFromJSON(json: any): Scene3dGenerateRequest {
-    return Scene3dGenerateRequestFromJSONTyped(json, false);
+export function Scene3dGenerateRequestFromWire(json: any): Scene3dGenerateRequest {
+    return Scene3dGenerateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Scene3dGenerateRequest`, optionally ignoring discriminators.
  */
-export function Scene3dGenerateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene3dGenerateRequest {
+export function Scene3dGenerateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Scene3dGenerateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'input': Scene3dFromJSON(json['input']),
+        'input': Scene3dFromWire(json['input']),
     };
 }
 
 /**
  * Encodes `Scene3dGenerateRequest` as JSON-compatible data.
  */
-export function Scene3dGenerateRequestToJSON(json: any): Scene3dGenerateRequest {
-    return Scene3dGenerateRequestToJSONTyped(json, false);
+export function Scene3dGenerateRequestToWire(json: any): Scene3dGenerateRequest {
+    return Scene3dGenerateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Scene3dGenerateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Scene3dGenerateRequestToJSONTyped(value?: Scene3dGenerateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Scene3dGenerateRequestToWireTyped(value?: Scene3dGenerateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'input': Scene3dToJSON(value['input']),
+        'input': Scene3dToWire(value['input']),
     };
 }
 

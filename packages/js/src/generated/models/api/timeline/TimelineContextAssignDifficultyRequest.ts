@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Beatmap } from '../../beatmap/Beatmap';
 import {
-    BeatmapFromJSON,
-    BeatmapFromJSONTyped,
-    BeatmapToJSON,
-    BeatmapToJSONTyped,
+    BeatmapFromWire,
+    BeatmapFromWireTyped,
+    BeatmapToWire,
+    BeatmapToWireTyped,
 } from '../../beatmap/Beatmap';
 import type { TimelineContext } from '../../timeline/TimelineContext';
 import {
-    TimelineContextFromJSON,
-    TimelineContextFromJSONTyped,
-    TimelineContextToJSON,
-    TimelineContextToJSONTyped,
+    TimelineContextFromWire,
+    TimelineContextFromWireTyped,
+    TimelineContextToWire,
+    TimelineContextToWireTyped,
 } from '../../timeline/TimelineContext';
 
 /**
@@ -65,47 +65,47 @@ export function instanceOfTimelineContextAssignDifficultyRequest(value: object):
 /**
  * Decodes JSON data into `TimelineContextAssignDifficultyRequest`.
  */
-export function TimelineContextAssignDifficultyRequestFromJSON(json: any): TimelineContextAssignDifficultyRequest {
-    return TimelineContextAssignDifficultyRequestFromJSONTyped(json, false);
+export function TimelineContextAssignDifficultyRequestFromWire(json: any): TimelineContextAssignDifficultyRequest {
+    return TimelineContextAssignDifficultyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineContextAssignDifficultyRequest`, optionally ignoring discriminators.
  */
-export function TimelineContextAssignDifficultyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineContextAssignDifficultyRequest {
+export function TimelineContextAssignDifficultyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineContextAssignDifficultyRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'beatmap': BeatmapFromJSON(json['beatmap']),
+        'beatmap': BeatmapFromWire(json['beatmap']),
         'mapset': json['mapset'] === undefined ? undefined : json['mapset'] === null ? null : json['mapset'],
         'select': json['select'] === undefined ? undefined : json['select'] === null ? null : json['select'],
-        'timeline': TimelineContextFromJSON(json['timeline']),
+        'timeline': TimelineContextFromWire(json['timeline']),
     };
 }
 
 /**
  * Encodes `TimelineContextAssignDifficultyRequest` as JSON-compatible data.
  */
-export function TimelineContextAssignDifficultyRequestToJSON(json: any): TimelineContextAssignDifficultyRequest {
-    return TimelineContextAssignDifficultyRequestToJSONTyped(json, false);
+export function TimelineContextAssignDifficultyRequestToWire(json: any): TimelineContextAssignDifficultyRequest {
+    return TimelineContextAssignDifficultyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineContextAssignDifficultyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineContextAssignDifficultyRequestToJSONTyped(value?: TimelineContextAssignDifficultyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineContextAssignDifficultyRequestToWireTyped(value?: TimelineContextAssignDifficultyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'beatmap': BeatmapToJSON(value['beatmap']),
+        'beatmap': BeatmapToWire(value['beatmap']),
         'mapset': value['mapset'],
         'select': value['select'],
-        'timeline': TimelineContextToJSON(value['timeline']),
+        'timeline': TimelineContextToWire(value['timeline']),
     };
 }
 

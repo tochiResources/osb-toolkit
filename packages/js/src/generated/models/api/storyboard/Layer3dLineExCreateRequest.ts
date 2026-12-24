@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Layer3d } from '../../storyboard/Layer3d';
 import {
-    Layer3dFromJSON,
-    Layer3dFromJSONTyped,
-    Layer3dToJSON,
-    Layer3dToJSONTyped,
+    Layer3dFromWire,
+    Layer3dFromWireTyped,
+    Layer3dToWire,
+    Layer3dToWireTyped,
 } from '../../storyboard/Layer3d';
 import type { Line3dExCreateRequest } from './Line3dExCreateRequest';
 import {
-    Line3dExCreateRequestFromJSON,
-    Line3dExCreateRequestFromJSONTyped,
-    Line3dExCreateRequestToJSON,
-    Line3dExCreateRequestToJSONTyped,
+    Line3dExCreateRequestFromWire,
+    Line3dExCreateRequestFromWireTyped,
+    Line3dExCreateRequestToWire,
+    Line3dExCreateRequestToWireTyped,
 } from './Line3dExCreateRequest';
 
 /**
@@ -101,14 +101,14 @@ export function instanceOfLayer3dLineExCreateRequest(value: object): value is La
 /**
  * Decodes JSON data into `Layer3dLineExCreateRequest`.
  */
-export function Layer3dLineExCreateRequestFromJSON(json: any): Layer3dLineExCreateRequest {
-    return Layer3dLineExCreateRequestFromJSONTyped(json, false);
+export function Layer3dLineExCreateRequestFromWire(json: any): Layer3dLineExCreateRequest {
+    return Layer3dLineExCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Layer3dLineExCreateRequest`, optionally ignoring discriminators.
  */
-export function Layer3dLineExCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Layer3dLineExCreateRequest {
+export function Layer3dLineExCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Layer3dLineExCreateRequest {
     if (json == null) {
         return json;
     }
@@ -126,21 +126,21 @@ export function Layer3dLineExCreateRequestFromJSONTyped(json: any, ignoreDiscrim
         'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : json['origin'],
         'startThickness': json['startThickness'] === undefined ? undefined : json['startThickness'] === null ? null : json['startThickness'],
         'texturePath': json['texturePath'],
-        'layer': Layer3dFromJSON(json['layer']),
+        'layer': Layer3dFromWire(json['layer']),
     };
 }
 
 /**
  * Encodes `Layer3dLineExCreateRequest` as JSON-compatible data.
  */
-export function Layer3dLineExCreateRequestToJSON(json: any): Layer3dLineExCreateRequest {
-    return Layer3dLineExCreateRequestToJSONTyped(json, false);
+export function Layer3dLineExCreateRequestToWire(json: any): Layer3dLineExCreateRequest {
+    return Layer3dLineExCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Layer3dLineExCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Layer3dLineExCreateRequestToJSONTyped(value?: Layer3dLineExCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Layer3dLineExCreateRequestToWireTyped(value?: Layer3dLineExCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -159,7 +159,7 @@ export function Layer3dLineExCreateRequestToJSONTyped(value?: Layer3dLineExCreat
         'origin': value['origin'],
         'startThickness': value['startThickness'],
         'texturePath': value['texturePath'],
-        'layer': Layer3dToJSON(value['layer']),
+        'layer': Layer3dToWire(value['layer']),
     };
 }
 

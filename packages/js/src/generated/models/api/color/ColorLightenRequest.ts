@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -50,35 +50,35 @@ export function instanceOfColorLightenRequest(value: object): value is ColorLigh
 /**
  * Decodes JSON data into `ColorLightenRequest`.
  */
-export function ColorLightenRequestFromJSON(json: any): ColorLightenRequest {
-    return ColorLightenRequestFromJSONTyped(json, false);
+export function ColorLightenRequestFromWire(json: any): ColorLightenRequest {
+    return ColorLightenRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorLightenRequest`, optionally ignoring discriminators.
  */
-export function ColorLightenRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorLightenRequest {
+export function ColorLightenRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorLightenRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'amount': json['amount'],
-        'color': Color4FromJSON(json['color']),
+        'color': Color4FromWire(json['color']),
     };
 }
 
 /**
  * Encodes `ColorLightenRequest` as JSON-compatible data.
  */
-export function ColorLightenRequestToJSON(json: any): ColorLightenRequest {
-    return ColorLightenRequestToJSONTyped(json, false);
+export function ColorLightenRequestToWire(json: any): ColorLightenRequest {
+    return ColorLightenRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorLightenRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorLightenRequestToJSONTyped(value?: ColorLightenRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorLightenRequestToWireTyped(value?: ColorLightenRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -86,7 +86,7 @@ export function ColorLightenRequestToJSONTyped(value?: ColorLightenRequest | nul
     return {
         
         'amount': value['amount'],
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
     };
 }
 

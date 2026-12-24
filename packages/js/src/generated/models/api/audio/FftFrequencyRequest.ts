@@ -41,14 +41,14 @@ export function instanceOfFftFrequencyRequest(value: object): value is FftFreque
 /**
  * Decodes JSON data into `FftFrequencyRequest`.
  */
-export function FftFrequencyRequestFromJSON(json: any): FftFrequencyRequest {
-    return FftFrequencyRequestFromJSONTyped(json, false);
+export function FftFrequencyRequestFromWire(json: any): FftFrequencyRequest {
+    return FftFrequencyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `FftFrequencyRequest`, optionally ignoring discriminators.
  */
-export function FftFrequencyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): FftFrequencyRequest {
+export function FftFrequencyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): FftFrequencyRequest {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function FftFrequencyRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `FftFrequencyRequest` as JSON-compatible data.
  */
-export function FftFrequencyRequestToJSON(json: any): FftFrequencyRequest {
-    return FftFrequencyRequestToJSONTyped(json, false);
+export function FftFrequencyRequestToWire(json: any): FftFrequencyRequest {
+    return FftFrequencyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `FftFrequencyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function FftFrequencyRequestToJSONTyped(value?: FftFrequencyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function FftFrequencyRequestToWireTyped(value?: FftFrequencyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

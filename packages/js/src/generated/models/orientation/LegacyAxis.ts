@@ -45,28 +45,28 @@ export function instanceOfLegacyAxis(value: any): boolean {
 /**
  * Decodes JSON data into `LegacyAxis`.
  */
-export function LegacyAxisFromJSON(json: any): LegacyAxis {
-    return LegacyAxisFromJSONTyped(json, false);
+export function LegacyAxisFromWire(json: any): LegacyAxis {
+    return LegacyAxisFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `LegacyAxis`, optionally ignoring discriminators.
  */
-export function LegacyAxisFromJSONTyped(json: any, ignoreDiscriminator: boolean): LegacyAxis {
+export function LegacyAxisFromWireTyped(json: any, ignoreDiscriminator: boolean): LegacyAxis {
     return json as LegacyAxis;
 }
 
 /**
  * Encodes `LegacyAxis` as JSON-compatible data.
  */
-export function LegacyAxisToJSON(value?: LegacyAxis | null): any {
+export function LegacyAxisToWire(value?: LegacyAxis | null): any {
     return value as any;
 }
 
 /**
  * Encodes `LegacyAxis` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function LegacyAxisToJSONTyped(value: any, ignoreDiscriminator: boolean): LegacyAxis {
+export function LegacyAxisToWireTyped(value: any, ignoreDiscriminator: boolean): LegacyAxis {
     return value as LegacyAxis;
 }
 

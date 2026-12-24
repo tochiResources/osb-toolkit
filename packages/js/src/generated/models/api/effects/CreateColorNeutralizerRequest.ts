@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -88,14 +88,14 @@ export function instanceOfCreateColorNeutralizerRequest(value: object): value is
 /**
  * Decodes JSON data into `CreateColorNeutralizerRequest`.
  */
-export function CreateColorNeutralizerRequestFromJSON(json: any): CreateColorNeutralizerRequest {
-    return CreateColorNeutralizerRequestFromJSONTyped(json, false);
+export function CreateColorNeutralizerRequestFromWire(json: any): CreateColorNeutralizerRequest {
+    return CreateColorNeutralizerRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateColorNeutralizerRequest`, optionally ignoring discriminators.
  */
-export function CreateColorNeutralizerRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateColorNeutralizerRequest {
+export function CreateColorNeutralizerRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateColorNeutralizerRequest {
     if (json == null) {
         return json;
     }
@@ -105,13 +105,13 @@ export function CreateColorNeutralizerRequestFromJSONTyped(json: any, ignoreDisc
         'brights': json['brights'] === undefined ? undefined : json['brights'] === null ? null : json['brights'],
         'contrast': json['contrast'] === undefined ? undefined : json['contrast'] === null ? null : json['contrast'],
         'darks': json['darks'] === undefined ? undefined : json['darks'] === null ? null : json['darks'],
-        'highlightsBalance': json['highlightsBalance'] === undefined ? undefined : json['highlightsBalance'] === null ? null : Color4FromJSON(json['highlightsBalance']),
-        'highlightsUnbalance': json['highlightsUnbalance'] === undefined ? undefined : json['highlightsUnbalance'] === null ? null : Color4FromJSON(json['highlightsUnbalance']),
-        'midtonesBalance': json['midtonesBalance'] === undefined ? undefined : json['midtonesBalance'] === null ? null : Color4FromJSON(json['midtonesBalance']),
-        'midtonesUnbalance': json['midtonesUnbalance'] === undefined ? undefined : json['midtonesUnbalance'] === null ? null : Color4FromJSON(json['midtonesUnbalance']),
+        'highlightsBalance': json['highlightsBalance'] === undefined ? undefined : json['highlightsBalance'] === null ? null : Color4FromWire(json['highlightsBalance']),
+        'highlightsUnbalance': json['highlightsUnbalance'] === undefined ? undefined : json['highlightsUnbalance'] === null ? null : Color4FromWire(json['highlightsUnbalance']),
+        'midtonesBalance': json['midtonesBalance'] === undefined ? undefined : json['midtonesBalance'] === null ? null : Color4FromWire(json['midtonesBalance']),
+        'midtonesUnbalance': json['midtonesUnbalance'] === undefined ? undefined : json['midtonesUnbalance'] === null ? null : Color4FromWire(json['midtonesUnbalance']),
         'pinning': json['pinning'] === undefined ? undefined : json['pinning'] === null ? null : json['pinning'],
-        'shadowsBalance': json['shadowsBalance'] === undefined ? undefined : json['shadowsBalance'] === null ? null : Color4FromJSON(json['shadowsBalance']),
-        'shadowsUnbalance': json['shadowsUnbalance'] === undefined ? undefined : json['shadowsUnbalance'] === null ? null : Color4FromJSON(json['shadowsUnbalance']),
+        'shadowsBalance': json['shadowsBalance'] === undefined ? undefined : json['shadowsBalance'] === null ? null : Color4FromWire(json['shadowsBalance']),
+        'shadowsUnbalance': json['shadowsUnbalance'] === undefined ? undefined : json['shadowsUnbalance'] === null ? null : Color4FromWire(json['shadowsUnbalance']),
         'view': json['view'] === undefined ? undefined : json['view'] === null ? null : json['view'],
     };
 }
@@ -119,14 +119,14 @@ export function CreateColorNeutralizerRequestFromJSONTyped(json: any, ignoreDisc
 /**
  * Encodes `CreateColorNeutralizerRequest` as JSON-compatible data.
  */
-export function CreateColorNeutralizerRequestToJSON(json: any): CreateColorNeutralizerRequest {
-    return CreateColorNeutralizerRequestToJSONTyped(json, false);
+export function CreateColorNeutralizerRequestToWire(json: any): CreateColorNeutralizerRequest {
+    return CreateColorNeutralizerRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateColorNeutralizerRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateColorNeutralizerRequestToJSONTyped(value?: CreateColorNeutralizerRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateColorNeutralizerRequestToWireTyped(value?: CreateColorNeutralizerRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -137,13 +137,13 @@ export function CreateColorNeutralizerRequestToJSONTyped(value?: CreateColorNeut
         'brights': value['brights'],
         'contrast': value['contrast'],
         'darks': value['darks'],
-        'highlightsBalance': Color4ToJSON(value['highlightsBalance']),
-        'highlightsUnbalance': Color4ToJSON(value['highlightsUnbalance']),
-        'midtonesBalance': Color4ToJSON(value['midtonesBalance']),
-        'midtonesUnbalance': Color4ToJSON(value['midtonesUnbalance']),
+        'highlightsBalance': Color4ToWire(value['highlightsBalance']),
+        'highlightsUnbalance': Color4ToWire(value['highlightsUnbalance']),
+        'midtonesBalance': Color4ToWire(value['midtonesBalance']),
+        'midtonesUnbalance': Color4ToWire(value['midtonesUnbalance']),
         'pinning': value['pinning'],
-        'shadowsBalance': Color4ToJSON(value['shadowsBalance']),
-        'shadowsUnbalance': Color4ToJSON(value['shadowsUnbalance']),
+        'shadowsBalance': Color4ToWire(value['shadowsBalance']),
+        'shadowsUnbalance': Color4ToWire(value['shadowsUnbalance']),
         'view': value['view'],
     };
 }

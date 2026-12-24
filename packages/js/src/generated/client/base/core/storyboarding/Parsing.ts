@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { ParsingAPI } from '../../../../api/storyboarding/ParsingAPI';
 import type { Beatmap } from '../../../../models/beatmap/Beatmap';
 import type { Node3d } from '../../../../models/storyboard/Node3d';
@@ -29,7 +28,7 @@ export abstract class Parsing {
      *
      * @returns The parsed mesh node
      */
-    static parseGltf(bytes: number[]): Node3d;
+    static parseGltf(bytes: Uint8Array): Node3d;
     /**
      * Parse a glTF binary or text mesh into a 3D mesh node.
      *
@@ -38,7 +37,7 @@ export abstract class Parsing {
      *
      * @returns The parsed mesh node
      */
-    static parseGltf(bytes: number[], options?: Omit<ParseBytesOptions, 'bytes'>): Node3d;
+    static parseGltf(bytes: Uint8Array, options?: Omit<ParseBytesOptions, 'bytes'>): Node3d;
     /**
      * Parse a glTF binary or text mesh into a 3D mesh node.
      *
@@ -65,7 +64,7 @@ export abstract class Parsing {
             : (() => {
                   throw new TypeError(`parseGltf: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ParsingAPI(this.configuration).parseGltf(options));
+        return new ParsingAPI(this.configuration).parseGltf(options);
     }
 
     /**
@@ -111,7 +110,7 @@ export abstract class Parsing {
             : (() => {
                   throw new TypeError(`parseObj: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ParsingAPI(this.configuration).parseObj(options));
+        return new ParsingAPI(this.configuration).parseObj(options);
     }
 
     /**
@@ -146,7 +145,7 @@ export abstract class Parsing {
             : (() => {
                   throw new TypeError(`parseOsb: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ParsingAPI(this.configuration).parseOsb(options));
+        return new ParsingAPI(this.configuration).parseOsb(options);
     }
 
     /**
@@ -181,7 +180,7 @@ export abstract class Parsing {
             : (() => {
                   throw new TypeError(`parseOsu: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ParsingAPI(this.configuration).parseOsu(options));
+        return new ParsingAPI(this.configuration).parseOsu(options);
     }
 
     /**
@@ -191,7 +190,7 @@ export abstract class Parsing {
      *
      * @returns The parsed mesh node
      */
-    static parseStl(bytes: number[]): Node3d;
+    static parseStl(bytes: Uint8Array): Node3d;
     /**
      * Parse binary or text STL mesh data into a 3D mesh node.
      *
@@ -200,7 +199,7 @@ export abstract class Parsing {
      *
      * @returns The parsed mesh node
      */
-    static parseStl(bytes: number[], options?: Omit<ParseBytesOptions, 'bytes'>): Node3d;
+    static parseStl(bytes: Uint8Array, options?: Omit<ParseBytesOptions, 'bytes'>): Node3d;
     /**
      * Parse binary or text STL mesh data into a 3D mesh node.
      *
@@ -227,7 +226,7 @@ export abstract class Parsing {
             : (() => {
                   throw new TypeError(`parseStl: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ParsingAPI(this.configuration).parseStl(options));
+        return new ParsingAPI(this.configuration).parseStl(options);
     }
 
     /**
@@ -262,6 +261,6 @@ export abstract class Parsing {
             : (() => {
                   throw new TypeError(`parseStoryboard: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ParsingAPI(this.configuration).parseStoryboard(options));
+        return new ParsingAPI(this.configuration).parseStoryboard(options);
     }
 }

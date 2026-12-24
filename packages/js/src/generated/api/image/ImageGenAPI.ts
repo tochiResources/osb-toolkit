@@ -15,23 +15,23 @@
 import * as runtime from '../../runtime';
 import {
     type AtlasRequest,
-    AtlasRequestFromJSON,
-    AtlasRequestToJSON,
+    AtlasRequestFromWire,
+    AtlasRequestToWire,
 } from '../../models/index';
 import {
     type AtlasResult,
-    AtlasResultFromJSON,
-    AtlasResultToJSON,
+    AtlasResultFromWire,
+    AtlasResultToWire,
 } from '../../models/index';
 import {
     type ImageInfo,
-    ImageInfoFromJSON,
-    ImageInfoToJSON,
+    ImageInfoFromWire,
+    ImageInfoToWire,
 } from '../../models/index';
 import {
     type RenderShapesRequest,
-    RenderShapesRequestFromJSON,
-    RenderShapesRequestToJSON,
+    RenderShapesRequestFromWire,
+    RenderShapesRequestToWire,
 } from '../../models/index';
 
 /**
@@ -62,9 +62,10 @@ export class ImageGenAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: AtlasRequestToJSON(requestParameters['atlasRequest']),
+            body: AtlasRequestToWire(atlasRequest),
+            onProgress: (atlasRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return AtlasResultFromJSON(response.json());
+        return AtlasResultFromWire(response.json());
     }
 
     /**
@@ -89,9 +90,10 @@ export class ImageGenAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: RenderShapesRequestToJSON(requestParameters['renderShapesRequest']),
+            body: RenderShapesRequestToWire(renderShapesRequest),
+            onProgress: (renderShapesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImageInfoFromJSON(response.json());
+        return ImageInfoFromWire(response.json());
     }
 
 }

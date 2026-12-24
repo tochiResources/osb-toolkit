@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -60,21 +60,21 @@ export function instanceOfCreateLeaveColorRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreateLeaveColorRequest`.
  */
-export function CreateLeaveColorRequestFromJSON(json: any): CreateLeaveColorRequest {
-    return CreateLeaveColorRequestFromJSONTyped(json, false);
+export function CreateLeaveColorRequestFromWire(json: any): CreateLeaveColorRequest {
+    return CreateLeaveColorRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateLeaveColorRequest`, optionally ignoring discriminators.
  */
-export function CreateLeaveColorRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateLeaveColorRequest {
+export function CreateLeaveColorRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateLeaveColorRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'amount': json['amount'] === undefined ? undefined : json['amount'] === null ? null : json['amount'],
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
         'edgeSoftness': json['edgeSoftness'] === undefined ? undefined : json['edgeSoftness'] === null ? null : json['edgeSoftness'],
         'matchColors': json['matchColors'] === undefined ? undefined : json['matchColors'] === null ? null : json['matchColors'],
         'tolerance': json['tolerance'] === undefined ? undefined : json['tolerance'] === null ? null : json['tolerance'],
@@ -84,14 +84,14 @@ export function CreateLeaveColorRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreateLeaveColorRequest` as JSON-compatible data.
  */
-export function CreateLeaveColorRequestToJSON(json: any): CreateLeaveColorRequest {
-    return CreateLeaveColorRequestToJSONTyped(json, false);
+export function CreateLeaveColorRequestToWire(json: any): CreateLeaveColorRequest {
+    return CreateLeaveColorRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateLeaveColorRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateLeaveColorRequestToJSONTyped(value?: CreateLeaveColorRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateLeaveColorRequestToWireTyped(value?: CreateLeaveColorRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -99,7 +99,7 @@ export function CreateLeaveColorRequestToJSONTyped(value?: CreateLeaveColorReque
     return {
         
         'amount': value['amount'],
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
         'edgeSoftness': value['edgeSoftness'],
         'matchColors': value['matchColors'],
         'tolerance': value['tolerance'],

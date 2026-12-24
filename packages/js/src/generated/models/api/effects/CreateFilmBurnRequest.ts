@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -52,21 +52,21 @@ export function instanceOfCreateFilmBurnRequest(value: object): value is CreateF
 /**
  * Decodes JSON data into `CreateFilmBurnRequest`.
  */
-export function CreateFilmBurnRequestFromJSON(json: any): CreateFilmBurnRequest {
-    return CreateFilmBurnRequestFromJSONTyped(json, false);
+export function CreateFilmBurnRequestFromWire(json: any): CreateFilmBurnRequest {
+    return CreateFilmBurnRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateFilmBurnRequest`, optionally ignoring discriminators.
  */
-export function CreateFilmBurnRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateFilmBurnRequest {
+export function CreateFilmBurnRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateFilmBurnRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'burn': json['burn'] === undefined ? undefined : json['burn'] === null ? null : json['burn'],
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
         'randomSeed': json['randomSeed'] === undefined ? undefined : json['randomSeed'] === null ? null : json['randomSeed'],
     };
 }
@@ -74,14 +74,14 @@ export function CreateFilmBurnRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `CreateFilmBurnRequest` as JSON-compatible data.
  */
-export function CreateFilmBurnRequestToJSON(json: any): CreateFilmBurnRequest {
-    return CreateFilmBurnRequestToJSONTyped(json, false);
+export function CreateFilmBurnRequestToWire(json: any): CreateFilmBurnRequest {
+    return CreateFilmBurnRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateFilmBurnRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateFilmBurnRequestToJSONTyped(value?: CreateFilmBurnRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateFilmBurnRequestToWireTyped(value?: CreateFilmBurnRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -89,7 +89,7 @@ export function CreateFilmBurnRequestToJSONTyped(value?: CreateFilmBurnRequest |
     return {
         
         'burn': value['burn'],
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'randomSeed': value['randomSeed'],
     };
 }

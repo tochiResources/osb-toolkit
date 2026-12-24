@@ -16,31 +16,31 @@ import { mapValues } from '../../runtime';
 import type { Object2dInfo as ParentModel } from './Object2dInfo';
 import type { Object2dInfo } from './Object2dInfo';
 import {
-    Object2dInfoFromJSON,
-    Object2dInfoFromJSONTyped,
-    Object2dInfoToJSON,
-    Object2dInfoToJSONTyped,
+    Object2dInfoFromWire,
+    Object2dInfoFromWireTyped,
+    Object2dInfoToWire,
+    Object2dInfoToWireTyped,
 } from './Object2dInfo';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../core/OsbLayer';
 import type { OsbOrigin } from '../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../core/OsbOrigin';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -113,37 +113,37 @@ export function instanceOfNode2dInfo(value: object): value is Node2dInfo {
 /**
  * Decodes JSON data into `Node2dInfo`.
  */
-export function Node2dInfoFromJSON(json: any): Node2dInfo {
-    return Node2dInfoFromJSONTyped(json, false);
+export function Node2dInfoFromWire(json: any): Node2dInfo {
+    return Node2dInfoFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node2dInfo`, optionally ignoring discriminators.
  */
-export function Node2dInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node2dInfo {
+export function Node2dInfoFromWireTyped(json: any, ignoreDiscriminator: boolean): Node2dInfo {
     if (json == null) {
         return json;
     }
     return {
         
-        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Object2dInfoFromJSON)),
+        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Object2dInfoFromWire)),
         'commandSplitThreshold': json['commandSplitThreshold'] == null ? undefined : json['commandSplitThreshold'],
         'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
         'exclude': json['exclude'] == null ? undefined : json['exclude'],
         'index': json['index'],
-        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
+        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromWire(json['layer']),
         'lodDisabled': json['lodDisabled'] == null ? undefined : json['lodDisabled'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'anchor': json['anchor'] == null ? undefined : Vector2FromJSON(json['anchor']),
+        'anchor': json['anchor'] == null ? undefined : Vector2FromWire(json['anchor']),
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
         'flipH': json['flipH'] == null ? undefined : json['flipH'],
         'flipV': json['flipV'] == null ? undefined : json['flipV'],
         'loopCount': json['loopCount'] == null ? undefined : json['loopCount'],
         'opacity': json['opacity'] == null ? undefined : json['opacity'],
-        'origin': json['origin'] == null ? undefined : OsbOriginFromJSON(json['origin']),
-        'position': json['position'] == null ? undefined : Vector2FromJSON(json['position']),
+        'origin': json['origin'] == null ? undefined : OsbOriginFromWire(json['origin']),
+        'position': json['position'] == null ? undefined : Vector2FromWire(json['position']),
         'rotation': json['rotation'] == null ? undefined : json['rotation'],
-        'scale': json['scale'] == null ? undefined : Vector2FromJSON(json['scale']),
+        'scale': json['scale'] == null ? undefined : Vector2FromWire(json['scale']),
         'startTime': json['startTime'] == null ? undefined : json['startTime'],
         'triggerCount': json['triggerCount'] == null ? undefined : json['triggerCount'],
     };
@@ -152,38 +152,38 @@ export function Node2dInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `Node2dInfo` as JSON-compatible data.
  */
-export function Node2dInfoToJSON(json: any): Node2dInfo {
-    return Node2dInfoToJSONTyped(json, false);
+export function Node2dInfoToWire(json: any): Node2dInfo {
+    return Node2dInfoToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node2dInfo` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node2dInfoToJSONTyped(value?: Node2dInfo | null, ignoreDiscriminator: boolean = false): any {
+export function Node2dInfoToWireTyped(value?: Node2dInfo | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object2dInfoToJSON)),
+        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object2dInfoToWire)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'exclude': value['exclude'],
         'index': value['index'],
-        'layer': OsbLayerToJSON(value['layer']),
+        'layer': OsbLayerToWire(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'name': value['name'],
-        'anchor': Vector2ToJSON(value['anchor']),
+        'anchor': Vector2ToWire(value['anchor']),
         'endTime': value['endTime'],
         'flipH': value['flipH'],
         'flipV': value['flipV'],
         'loopCount': value['loopCount'],
         'opacity': value['opacity'],
-        'origin': OsbOriginToJSON(value['origin']),
-        'position': Vector2ToJSON(value['position']),
+        'origin': OsbOriginToWire(value['origin']),
+        'position': Vector2ToWire(value['position']),
         'rotation': value['rotation'],
-        'scale': Vector2ToJSON(value['scale']),
+        'scale': Vector2ToWire(value['scale']),
         'startTime': value['startTime'],
         'triggerCount': value['triggerCount'],
     };

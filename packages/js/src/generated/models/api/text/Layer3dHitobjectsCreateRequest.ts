@@ -15,31 +15,31 @@
 import { mapValues } from '../../../runtime';
 import type { Beatmap } from '../../beatmap/Beatmap';
 import {
-    BeatmapFromJSON,
-    BeatmapFromJSONTyped,
-    BeatmapToJSON,
-    BeatmapToJSONTyped,
+    BeatmapFromWire,
+    BeatmapFromWireTyped,
+    BeatmapToWire,
+    BeatmapToWireTyped,
 } from '../../beatmap/Beatmap';
 import type { GameplayCreateOptions } from '../../media/GameplayCreateOptions';
 import {
-    GameplayCreateOptionsFromJSON,
-    GameplayCreateOptionsFromJSONTyped,
-    GameplayCreateOptionsToJSON,
-    GameplayCreateOptionsToJSONTyped,
+    GameplayCreateOptionsFromWire,
+    GameplayCreateOptionsFromWireTyped,
+    GameplayCreateOptionsToWire,
+    GameplayCreateOptionsToWireTyped,
 } from '../../media/GameplayCreateOptions';
 import type { GameplayOptions } from '../../media/GameplayOptions';
 import {
-    GameplayOptionsFromJSON,
-    GameplayOptionsFromJSONTyped,
-    GameplayOptionsToJSON,
-    GameplayOptionsToJSONTyped,
+    GameplayOptionsFromWire,
+    GameplayOptionsFromWireTyped,
+    GameplayOptionsToWire,
+    GameplayOptionsToWireTyped,
 } from '../../media/GameplayOptions';
 import type { Layer3d } from '../../storyboard/Layer3d';
 import {
-    Layer3dFromJSON,
-    Layer3dFromJSONTyped,
-    Layer3dToJSON,
-    Layer3dToJSONTyped,
+    Layer3dFromWire,
+    Layer3dFromWireTyped,
+    Layer3dToWire,
+    Layer3dToWireTyped,
 } from '../../storyboard/Layer3d';
 
 /**
@@ -91,53 +91,53 @@ export function instanceOfLayer3dHitobjectsCreateRequest(value: object): value i
 /**
  * Decodes JSON data into `Layer3dHitobjectsCreateRequest`.
  */
-export function Layer3dHitobjectsCreateRequestFromJSON(json: any): Layer3dHitobjectsCreateRequest {
-    return Layer3dHitobjectsCreateRequestFromJSONTyped(json, false);
+export function Layer3dHitobjectsCreateRequestFromWire(json: any): Layer3dHitobjectsCreateRequest {
+    return Layer3dHitobjectsCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Layer3dHitobjectsCreateRequest`, optionally ignoring discriminators.
  */
-export function Layer3dHitobjectsCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Layer3dHitobjectsCreateRequest {
+export function Layer3dHitobjectsCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Layer3dHitobjectsCreateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'beatmap': json['beatmap'] === undefined ? undefined : json['beatmap'] === null ? null : BeatmapFromJSON(json['beatmap']),
+        'beatmap': json['beatmap'] === undefined ? undefined : json['beatmap'] === null ? null : BeatmapFromWire(json['beatmap']),
         'directory': json['directory'] == null ? undefined : json['directory'],
-        'gameplay': json['gameplay'] === undefined ? undefined : json['gameplay'] === null ? null : GameplayOptionsFromJSON(json['gameplay']),
+        'gameplay': json['gameplay'] === undefined ? undefined : json['gameplay'] === null ? null : GameplayOptionsFromWire(json['gameplay']),
         'mods': json['mods'] === undefined ? undefined : json['mods'] === null ? null : json['mods'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'skinPath': json['skinPath'] === undefined ? undefined : json['skinPath'] === null ? null : json['skinPath'],
-        'layer': Layer3dFromJSON(json['layer']),
+        'layer': Layer3dFromWire(json['layer']),
     };
 }
 
 /**
  * Encodes `Layer3dHitobjectsCreateRequest` as JSON-compatible data.
  */
-export function Layer3dHitobjectsCreateRequestToJSON(json: any): Layer3dHitobjectsCreateRequest {
-    return Layer3dHitobjectsCreateRequestToJSONTyped(json, false);
+export function Layer3dHitobjectsCreateRequestToWire(json: any): Layer3dHitobjectsCreateRequest {
+    return Layer3dHitobjectsCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Layer3dHitobjectsCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Layer3dHitobjectsCreateRequestToJSONTyped(value?: Layer3dHitobjectsCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Layer3dHitobjectsCreateRequestToWireTyped(value?: Layer3dHitobjectsCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'beatmap': BeatmapToJSON(value['beatmap']),
+        'beatmap': BeatmapToWire(value['beatmap']),
         'directory': value['directory'],
-        'gameplay': GameplayOptionsToJSON(value['gameplay']),
+        'gameplay': GameplayOptionsToWire(value['gameplay']),
         'mods': value['mods'],
         'name': value['name'],
         'skinPath': value['skinPath'],
-        'layer': Layer3dToJSON(value['layer']),
+        'layer': Layer3dToWire(value['layer']),
     };
 }
 

@@ -37,14 +37,14 @@ export function instanceOfCreateSliderControlRequest(value: object): value is Cr
 /**
  * Decodes JSON data into `CreateSliderControlRequest`.
  */
-export function CreateSliderControlRequestFromJSON(json: any): CreateSliderControlRequest {
-    return CreateSliderControlRequestFromJSONTyped(json, false);
+export function CreateSliderControlRequestFromWire(json: any): CreateSliderControlRequest {
+    return CreateSliderControlRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateSliderControlRequest`, optionally ignoring discriminators.
  */
-export function CreateSliderControlRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateSliderControlRequest {
+export function CreateSliderControlRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateSliderControlRequest {
     if (json == null) {
         return json;
     }
@@ -57,14 +57,14 @@ export function CreateSliderControlRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `CreateSliderControlRequest` as JSON-compatible data.
  */
-export function CreateSliderControlRequestToJSON(json: any): CreateSliderControlRequest {
-    return CreateSliderControlRequestToJSONTyped(json, false);
+export function CreateSliderControlRequestToWire(json: any): CreateSliderControlRequest {
+    return CreateSliderControlRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateSliderControlRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateSliderControlRequestToJSONTyped(value?: CreateSliderControlRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateSliderControlRequestToWireTyped(value?: CreateSliderControlRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

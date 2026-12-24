@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { TransitionEffectsAPI } from '../../../../api/effects/TransitionEffectsAPI';
 import type { Color4 } from '../../../../models/color/Color4';
 import type { Effect } from '../../../../models/effects/Effect';
@@ -57,7 +56,7 @@ export abstract class TransitionEffects {
             : (() => {
                   throw new TypeError(`createBlockDissolve: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TransitionEffectsAPI(this.configuration).createBlockDissolve(options));
+        return new TransitionEffectsAPI(this.configuration).createBlockDissolve(options);
     }
 
     /**
@@ -139,7 +138,7 @@ export abstract class TransitionEffects {
             : (() => {
                   throw new TypeError(`createCardWipe: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TransitionEffectsAPI(this.configuration).createCardWipe(options));
+        return new TransitionEffectsAPI(this.configuration).createCardWipe(options);
     }
 
     /**
@@ -178,7 +177,7 @@ export abstract class TransitionEffects {
             : (() => {
                   throw new TypeError(`createGlassWipe: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TransitionEffectsAPI(this.configuration).createGlassWipe(options));
+        return new TransitionEffectsAPI(this.configuration).createGlassWipe(options);
     }
 
     /**
@@ -217,7 +216,7 @@ export abstract class TransitionEffects {
             : (() => {
                   throw new TypeError(`createGradientWipe: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TransitionEffectsAPI(this.configuration).createGradientWipe(options));
+        return new TransitionEffectsAPI(this.configuration).createGradientWipe(options);
     }
 
     /**
@@ -258,7 +257,7 @@ export abstract class TransitionEffects {
             : (() => {
                   throw new TypeError(`createGridWipe: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TransitionEffectsAPI(this.configuration).createGridWipe(options));
+        return new TransitionEffectsAPI(this.configuration).createGridWipe(options);
     }
 
     /**
@@ -299,7 +298,7 @@ export abstract class TransitionEffects {
             : (() => {
                   throw new TypeError(`createIrisWipe: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TransitionEffectsAPI(this.configuration).createIrisWipe(options));
+        return new TransitionEffectsAPI(this.configuration).createIrisWipe(options);
     }
 
     /**
@@ -341,7 +340,7 @@ export abstract class TransitionEffects {
             : (() => {
                   throw new TypeError(`createLightWipe: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TransitionEffectsAPI(this.configuration).createLightWipe(options));
+        return new TransitionEffectsAPI(this.configuration).createLightWipe(options);
     }
 
     /**
@@ -380,7 +379,7 @@ export abstract class TransitionEffects {
             : (() => {
                   throw new TypeError(`createLineSweep: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TransitionEffectsAPI(this.configuration).createLineSweep(options));
+        return new TransitionEffectsAPI(this.configuration).createLineSweep(options);
     }
 
     /**
@@ -417,7 +416,7 @@ export abstract class TransitionEffects {
             : (() => {
                   throw new TypeError(`createLinearWipe: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TransitionEffectsAPI(this.configuration).createLinearWipe(options));
+        return new TransitionEffectsAPI(this.configuration).createLinearWipe(options);
     }
 
     /**
@@ -458,7 +457,7 @@ export abstract class TransitionEffects {
             : (() => {
                   throw new TypeError(`createLuminanceImageWipe: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TransitionEffectsAPI(this.configuration).createLuminanceImageWipe(options));
+        return new TransitionEffectsAPI(this.configuration).createLuminanceImageWipe(options);
     }
 
     /**
@@ -495,7 +494,7 @@ export abstract class TransitionEffects {
             : (() => {
                   throw new TypeError(`createRadialScaleWipe: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TransitionEffectsAPI(this.configuration).createRadialScaleWipe(options));
+        return new TransitionEffectsAPI(this.configuration).createRadialScaleWipe(options);
     }
 
     /**
@@ -534,7 +533,7 @@ export abstract class TransitionEffects {
             : (() => {
                   throw new TypeError(`createRadialWipe: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TransitionEffectsAPI(this.configuration).createRadialWipe(options));
+        return new TransitionEffectsAPI(this.configuration).createRadialWipe(options);
     }
 
     /**
@@ -571,7 +570,7 @@ export abstract class TransitionEffects {
             : (() => {
                   throw new TypeError(`createScaleWipe: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TransitionEffectsAPI(this.configuration).createScaleWipe(options));
+        return new TransitionEffectsAPI(this.configuration).createScaleWipe(options);
     }
 
     /**
@@ -611,7 +610,7 @@ export abstract class TransitionEffects {
             : (() => {
                   throw new TypeError(`createSerratedWipe: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TransitionEffectsAPI(this.configuration).createSerratedWipe(options));
+        return new TransitionEffectsAPI(this.configuration).createSerratedWipe(options);
     }
 
     /**
@@ -650,7 +649,7 @@ export abstract class TransitionEffects {
             : (() => {
                   throw new TypeError(`createTwistWipe: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TransitionEffectsAPI(this.configuration).createTwistWipe(options));
+        return new TransitionEffectsAPI(this.configuration).createTwistWipe(options);
     }
 
     /**
@@ -688,7 +687,7 @@ export abstract class TransitionEffects {
             : (() => {
                   throw new TypeError(`createVenetianBlinds: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TransitionEffectsAPI(this.configuration).createVenetianBlinds(options));
+        return new TransitionEffectsAPI(this.configuration).createVenetianBlinds(options);
     }
 
     /**
@@ -730,6 +729,6 @@ export abstract class TransitionEffects {
             : (() => {
                   throw new TypeError(`createWarpDissolve: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TransitionEffectsAPI(this.configuration).createWarpDissolve(options));
+        return new TransitionEffectsAPI(this.configuration).createWarpDissolve(options);
     }
 }

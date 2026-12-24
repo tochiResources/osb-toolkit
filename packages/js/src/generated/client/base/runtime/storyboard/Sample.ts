@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import type { Layer } from '../../../runtime/storyboard/Layer';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import type { SampleAPI } from '../../../../api/storyboard/SampleAPI';
@@ -41,7 +40,7 @@ export abstract class Sample implements Disposable {
      * @returns The configured sample information
      */
     configure(options: SampleConfigureOptions): SampleInfo {
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.configure({ layer: this.layer, sample: this.sample, ...options }));
+        return this.api.configure({ layer: this.layer, sample: this.sample, ...options });
     }
 
     /**
@@ -102,14 +101,14 @@ export abstract class Sample implements Disposable {
             : (() => {
                   throw new TypeError(`create: unsupported arguments`);
               })();
-        const handle = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.create((() => {
+        const handle = this.api.create((() => {
             const layerValue = (options as CreateSampleOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
                 const { layer: _layer, ...rest } = options as CreateSampleOptions;
                 return { ...rest, layerHandle: (layerValue as { handle?: number }).handle } as unknown as Parameters<SampleAPI['create']>[0];
             }
             return options as unknown as Parameters<SampleAPI['create']>[0];
-        })()));
+        })());
         return this.createSampleClient(handle.layer ?? this.layer, handle.sample ?? this.sample);
     }
 
@@ -154,7 +153,7 @@ export abstract class Sample implements Disposable {
             : (() => {
                   throw new TypeError(`setExclude: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.setExclude({ layer: this.layer, sample: this.sample, ...options }));
+        this.api.setExclude({ layer: this.layer, sample: this.sample, ...options });
     }
 
     /**
@@ -197,6 +196,6 @@ export abstract class Sample implements Disposable {
             : (() => {
                   throw new TypeError(`writeOsb: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.writeOsb({ layer: this.layer, sample: this.sample, ...options })).value;
+        return this.api.writeOsb({ layer: this.layer, sample: this.sample, ...options }).value;
     }
 }

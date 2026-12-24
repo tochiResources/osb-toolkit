@@ -37,14 +37,14 @@ export function instanceOfCreate3DLayerInstanceRequest(value: object): value is 
 /**
  * Decodes JSON data into `Create3DLayerInstanceRequest`.
  */
-export function Create3DLayerInstanceRequestFromJSON(json: any): Create3DLayerInstanceRequest {
-    return Create3DLayerInstanceRequestFromJSONTyped(json, false);
+export function Create3DLayerInstanceRequestFromWire(json: any): Create3DLayerInstanceRequest {
+    return Create3DLayerInstanceRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Create3DLayerInstanceRequest`, optionally ignoring discriminators.
  */
-export function Create3DLayerInstanceRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Create3DLayerInstanceRequest {
+export function Create3DLayerInstanceRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Create3DLayerInstanceRequest {
     if (json == null) {
         return json;
     }
@@ -57,14 +57,14 @@ export function Create3DLayerInstanceRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `Create3DLayerInstanceRequest` as JSON-compatible data.
  */
-export function Create3DLayerInstanceRequestToJSON(json: any): Create3DLayerInstanceRequest {
-    return Create3DLayerInstanceRequestToJSONTyped(json, false);
+export function Create3DLayerInstanceRequestToWire(json: any): Create3DLayerInstanceRequest {
+    return Create3DLayerInstanceRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Create3DLayerInstanceRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Create3DLayerInstanceRequestToJSONTyped(value?: Create3DLayerInstanceRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Create3DLayerInstanceRequestToWireTyped(value?: Create3DLayerInstanceRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

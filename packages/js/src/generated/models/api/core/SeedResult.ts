@@ -38,14 +38,14 @@ export function instanceOfSeedResult(value: object): value is SeedResult {
 /**
  * Decodes JSON data into `SeedResult`.
  */
-export function SeedResultFromJSON(json: any): SeedResult {
-    return SeedResultFromJSONTyped(json, false);
+export function SeedResultFromWire(json: any): SeedResult {
+    return SeedResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SeedResult`, optionally ignoring discriminators.
  */
-export function SeedResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): SeedResult {
+export function SeedResultFromWireTyped(json: any, ignoreDiscriminator: boolean): SeedResult {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function SeedResultFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `SeedResult` as JSON-compatible data.
  */
-export function SeedResultToJSON(json: any): SeedResult {
-    return SeedResultToJSONTyped(json, false);
+export function SeedResultToWire(json: any): SeedResult {
+    return SeedResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `SeedResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SeedResultToJSONTyped(value?: SeedResult | null, ignoreDiscriminator: boolean = false): any {
+export function SeedResultToWireTyped(value?: SeedResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

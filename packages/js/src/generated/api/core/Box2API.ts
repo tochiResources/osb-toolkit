@@ -15,38 +15,38 @@
 import * as runtime from '../../runtime';
 import {
     type BoolResult,
-    BoolResultFromJSON,
-    BoolResultToJSON,
+    BoolResultFromWire,
+    BoolResultToWire,
 } from '../../models/index';
 import {
     type Box2CenterRequest,
-    Box2CenterRequestFromJSON,
-    Box2CenterRequestToJSON,
+    Box2CenterRequestFromWire,
+    Box2CenterRequestToWire,
 } from '../../models/index';
 import {
     type Box2ContainsRequest,
-    Box2ContainsRequestFromJSON,
-    Box2ContainsRequestToJSON,
+    Box2ContainsRequestFromWire,
+    Box2ContainsRequestToWire,
 } from '../../models/index';
 import {
     type Box2FromCenterSizeRequest,
-    Box2FromCenterSizeRequestFromJSON,
-    Box2FromCenterSizeRequestToJSON,
+    Box2FromCenterSizeRequestFromWire,
+    Box2FromCenterSizeRequestToWire,
 } from '../../models/index';
 import {
     type Box2Result,
-    Box2ResultFromJSON,
-    Box2ResultToJSON,
+    Box2ResultFromWire,
+    Box2ResultToWire,
 } from '../../models/index';
 import {
     type Box2SizeRequest,
-    Box2SizeRequestFromJSON,
-    Box2SizeRequestToJSON,
+    Box2SizeRequestFromWire,
+    Box2SizeRequestToWire,
 } from '../../models/index';
 import {
     type Vector2Result,
-    Vector2ResultFromJSON,
-    Vector2ResultToJSON,
+    Vector2ResultFromWire,
+    Vector2ResultToWire,
 } from '../../models/index';
 
 /**
@@ -77,9 +77,10 @@ export class Box2API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Box2CenterRequestToJSON(requestParameters['box2CenterRequest']),
+            body: Box2CenterRequestToWire(box2CenterRequest),
+            onProgress: (box2CenterRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector2ResultFromJSON(response.json());
+        return Vector2ResultFromWire(response.json());
     }
 
     /**
@@ -104,9 +105,10 @@ export class Box2API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Box2ContainsRequestToJSON(requestParameters['box2ContainsRequest']),
+            body: Box2ContainsRequestToWire(box2ContainsRequest),
+            onProgress: (box2ContainsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -131,9 +133,10 @@ export class Box2API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Box2FromCenterSizeRequestToJSON(requestParameters['box2FromCenterSizeRequest']),
+            body: Box2FromCenterSizeRequestToWire(box2FromCenterSizeRequest),
+            onProgress: (box2FromCenterSizeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Box2ResultFromJSON(response.json());
+        return Box2ResultFromWire(response.json());
     }
 
     /**
@@ -158,9 +161,10 @@ export class Box2API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Box2SizeRequestToJSON(requestParameters['box2SizeRequest']),
+            body: Box2SizeRequestToWire(box2SizeRequest),
+            onProgress: (box2SizeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector2ResultFromJSON(response.json());
+        return Vector2ResultFromWire(response.json());
     }
 
 }

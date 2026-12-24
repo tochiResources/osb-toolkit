@@ -15,38 +15,38 @@
 import { mapValues } from '../../../runtime';
 import type { AeProject } from '../../interop/AeProject';
 import {
-    AeProjectFromJSON,
-    AeProjectFromJSONTyped,
-    AeProjectToJSON,
-    AeProjectToJSONTyped,
+    AeProjectFromWire,
+    AeProjectFromWireTyped,
+    AeProjectToWire,
+    AeProjectToWireTyped,
 } from '../../interop/AeProject';
 import type { AeStoryboardOptions } from '../../interop/AeStoryboardOptions';
 import {
-    AeStoryboardOptionsFromJSON,
-    AeStoryboardOptionsFromJSONTyped,
-    AeStoryboardOptionsToJSON,
-    AeStoryboardOptionsToJSONTyped,
+    AeStoryboardOptionsFromWire,
+    AeStoryboardOptionsFromWireTyped,
+    AeStoryboardOptionsToWire,
+    AeStoryboardOptionsToWireTyped,
 } from '../../interop/AeStoryboardOptions';
 import type { GenerateOptions } from '../../storyboard/GenerateOptions';
 import {
-    GenerateOptionsFromJSON,
-    GenerateOptionsFromJSONTyped,
-    GenerateOptionsToJSON,
-    GenerateOptionsToJSONTyped,
+    GenerateOptionsFromWire,
+    GenerateOptionsFromWireTyped,
+    GenerateOptionsToWire,
+    GenerateOptionsToWireTyped,
 } from '../../storyboard/GenerateOptions';
 import type { Storyboard } from '../../storyboard/Storyboard';
 import {
-    StoryboardFromJSON,
-    StoryboardFromJSONTyped,
-    StoryboardToJSON,
-    StoryboardToJSONTyped,
+    StoryboardFromWire,
+    StoryboardFromWireTyped,
+    StoryboardToWire,
+    StoryboardToWireTyped,
 } from '../../storyboard/Storyboard';
 import type { StorybrewScriptOptions } from '../../interop/StorybrewScriptOptions';
 import {
-    StorybrewScriptOptionsFromJSON,
-    StorybrewScriptOptionsFromJSONTyped,
-    StorybrewScriptOptionsToJSON,
-    StorybrewScriptOptionsToJSONTyped,
+    StorybrewScriptOptionsFromWire,
+    StorybrewScriptOptionsFromWireTyped,
+    StorybrewScriptOptionsToWire,
+    StorybrewScriptOptionsToWireTyped,
 } from '../../interop/StorybrewScriptOptions';
 
 /**
@@ -89,49 +89,49 @@ export function instanceOfScriptgenStorybrewRequest(value: object): value is Scr
 /**
  * Decodes JSON data into `ScriptgenStorybrewRequest`.
  */
-export function ScriptgenStorybrewRequestFromJSON(json: any): ScriptgenStorybrewRequest {
-    return ScriptgenStorybrewRequestFromJSONTyped(json, false);
+export function ScriptgenStorybrewRequestFromWire(json: any): ScriptgenStorybrewRequest {
+    return ScriptgenStorybrewRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ScriptgenStorybrewRequest`, optionally ignoring discriminators.
  */
-export function ScriptgenStorybrewRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ScriptgenStorybrewRequest {
+export function ScriptgenStorybrewRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ScriptgenStorybrewRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'bake': json['bake'] === undefined ? undefined : json['bake'] === null ? null : AeStoryboardOptionsFromJSON(json['bake']),
-        'generate': json['generate'] === undefined ? undefined : json['generate'] === null ? null : GenerateOptionsFromJSON(json['generate']),
-        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : StorybrewScriptOptionsFromJSON(json['options']),
-        'project': json['project'] === undefined ? undefined : json['project'] === null ? null : AeProjectFromJSON(json['project']),
-        'storyboard': json['storyboard'] === undefined ? undefined : json['storyboard'] === null ? null : StoryboardFromJSON(json['storyboard']),
+        'bake': json['bake'] === undefined ? undefined : json['bake'] === null ? null : AeStoryboardOptionsFromWire(json['bake']),
+        'generate': json['generate'] === undefined ? undefined : json['generate'] === null ? null : GenerateOptionsFromWire(json['generate']),
+        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : StorybrewScriptOptionsFromWire(json['options']),
+        'project': json['project'] === undefined ? undefined : json['project'] === null ? null : AeProjectFromWire(json['project']),
+        'storyboard': json['storyboard'] === undefined ? undefined : json['storyboard'] === null ? null : StoryboardFromWire(json['storyboard']),
     };
 }
 
 /**
  * Encodes `ScriptgenStorybrewRequest` as JSON-compatible data.
  */
-export function ScriptgenStorybrewRequestToJSON(json: any): ScriptgenStorybrewRequest {
-    return ScriptgenStorybrewRequestToJSONTyped(json, false);
+export function ScriptgenStorybrewRequestToWire(json: any): ScriptgenStorybrewRequest {
+    return ScriptgenStorybrewRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ScriptgenStorybrewRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ScriptgenStorybrewRequestToJSONTyped(value?: ScriptgenStorybrewRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ScriptgenStorybrewRequestToWireTyped(value?: ScriptgenStorybrewRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'bake': AeStoryboardOptionsToJSON(value['bake']),
-        'generate': GenerateOptionsToJSON(value['generate']),
-        'options': StorybrewScriptOptionsToJSON(value['options']),
-        'project': AeProjectToJSON(value['project']),
-        'storyboard': StoryboardToJSON(value['storyboard']),
+        'bake': AeStoryboardOptionsToWire(value['bake']),
+        'generate': GenerateOptionsToWire(value['generate']),
+        'options': StorybrewScriptOptionsToWire(value['options']),
+        'project': AeProjectToWire(value['project']),
+        'storyboard': StoryboardToWire(value['storyboard']),
     };
 }
 

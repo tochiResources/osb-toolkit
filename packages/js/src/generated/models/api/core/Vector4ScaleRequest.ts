@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector4 } from '../../core/Vector4';
 import {
-    Vector4FromJSON,
-    Vector4FromJSONTyped,
-    Vector4ToJSON,
-    Vector4ToJSONTyped,
+    Vector4FromWire,
+    Vector4FromWireTyped,
+    Vector4ToWire,
+    Vector4ToWireTyped,
 } from '../../core/Vector4';
 
 /**
@@ -50,35 +50,35 @@ export function instanceOfVector4ScaleRequest(value: object): value is Vector4Sc
 /**
  * Decodes JSON data into `Vector4ScaleRequest`.
  */
-export function Vector4ScaleRequestFromJSON(json: any): Vector4ScaleRequest {
-    return Vector4ScaleRequestFromJSONTyped(json, false);
+export function Vector4ScaleRequestFromWire(json: any): Vector4ScaleRequest {
+    return Vector4ScaleRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Vector4ScaleRequest`, optionally ignoring discriminators.
  */
-export function Vector4ScaleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Vector4ScaleRequest {
+export function Vector4ScaleRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Vector4ScaleRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'factor': json['factor'],
-        'value': Vector4FromJSON(json['value']),
+        'value': Vector4FromWire(json['value']),
     };
 }
 
 /**
  * Encodes `Vector4ScaleRequest` as JSON-compatible data.
  */
-export function Vector4ScaleRequestToJSON(json: any): Vector4ScaleRequest {
-    return Vector4ScaleRequestToJSONTyped(json, false);
+export function Vector4ScaleRequestToWire(json: any): Vector4ScaleRequest {
+    return Vector4ScaleRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Vector4ScaleRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Vector4ScaleRequestToJSONTyped(value?: Vector4ScaleRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Vector4ScaleRequestToWireTyped(value?: Vector4ScaleRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -86,7 +86,7 @@ export function Vector4ScaleRequestToJSONTyped(value?: Vector4ScaleRequest | nul
     return {
         
         'factor': value['factor'],
-        'value': Vector4ToJSON(value['value']),
+        'value': Vector4ToWire(value['value']),
     };
 }
 

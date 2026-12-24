@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -50,35 +50,35 @@ export function instanceOfColorFadeOutRequest(value: object): value is ColorFade
 /**
  * Decodes JSON data into `ColorFadeOutRequest`.
  */
-export function ColorFadeOutRequestFromJSON(json: any): ColorFadeOutRequest {
-    return ColorFadeOutRequestFromJSONTyped(json, false);
+export function ColorFadeOutRequestFromWire(json: any): ColorFadeOutRequest {
+    return ColorFadeOutRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorFadeOutRequest`, optionally ignoring discriminators.
  */
-export function ColorFadeOutRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorFadeOutRequest {
+export function ColorFadeOutRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorFadeOutRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'amount': json['amount'],
-        'color': Color4FromJSON(json['color']),
+        'color': Color4FromWire(json['color']),
     };
 }
 
 /**
  * Encodes `ColorFadeOutRequest` as JSON-compatible data.
  */
-export function ColorFadeOutRequestToJSON(json: any): ColorFadeOutRequest {
-    return ColorFadeOutRequestToJSONTyped(json, false);
+export function ColorFadeOutRequestToWire(json: any): ColorFadeOutRequest {
+    return ColorFadeOutRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorFadeOutRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorFadeOutRequestToJSONTyped(value?: ColorFadeOutRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorFadeOutRequestToWireTyped(value?: ColorFadeOutRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -86,7 +86,7 @@ export function ColorFadeOutRequestToJSONTyped(value?: ColorFadeOutRequest | nul
     return {
         
         'amount': value['amount'],
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
     };
 }
 

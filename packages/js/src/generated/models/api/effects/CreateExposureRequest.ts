@@ -89,14 +89,14 @@ export function instanceOfCreateExposureRequest(value: object): value is CreateE
 /**
  * Decodes JSON data into `CreateExposureRequest`.
  */
-export function CreateExposureRequestFromJSON(json: any): CreateExposureRequest {
-    return CreateExposureRequestFromJSONTyped(json, false);
+export function CreateExposureRequestFromWire(json: any): CreateExposureRequest {
+    return CreateExposureRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateExposureRequest`, optionally ignoring discriminators.
  */
-export function CreateExposureRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateExposureRequest {
+export function CreateExposureRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateExposureRequest {
     if (json == null) {
         return json;
     }
@@ -122,14 +122,14 @@ export function CreateExposureRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `CreateExposureRequest` as JSON-compatible data.
  */
-export function CreateExposureRequestToJSON(json: any): CreateExposureRequest {
-    return CreateExposureRequestToJSONTyped(json, false);
+export function CreateExposureRequestToWire(json: any): CreateExposureRequest {
+    return CreateExposureRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateExposureRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateExposureRequestToJSONTyped(value?: CreateExposureRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateExposureRequestToWireTyped(value?: CreateExposureRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

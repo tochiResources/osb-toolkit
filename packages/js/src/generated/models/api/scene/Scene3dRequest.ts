@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Scene3d } from '../../scene/Scene3d';
 import {
-    Scene3dFromJSON,
-    Scene3dFromJSONTyped,
-    Scene3dToJSON,
-    Scene3dToJSONTyped,
+    Scene3dFromWire,
+    Scene3dFromWireTyped,
+    Scene3dToWire,
+    Scene3dToWireTyped,
 } from '../../scene/Scene3d';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfScene3dRequest(value: object): value is Scene3dRequest
 /**
  * Decodes JSON data into `Scene3dRequest`.
  */
-export function Scene3dRequestFromJSON(json: any): Scene3dRequest {
-    return Scene3dRequestFromJSONTyped(json, false);
+export function Scene3dRequestFromWire(json: any): Scene3dRequest {
+    return Scene3dRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Scene3dRequest`, optionally ignoring discriminators.
  */
-export function Scene3dRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene3dRequest {
+export function Scene3dRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Scene3dRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'scene': Scene3dFromJSON(json['scene']),
+        'scene': Scene3dFromWire(json['scene']),
     };
 }
 
 /**
  * Encodes `Scene3dRequest` as JSON-compatible data.
  */
-export function Scene3dRequestToJSON(json: any): Scene3dRequest {
-    return Scene3dRequestToJSONTyped(json, false);
+export function Scene3dRequestToWire(json: any): Scene3dRequest {
+    return Scene3dRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Scene3dRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Scene3dRequestToJSONTyped(value?: Scene3dRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Scene3dRequestToWireTyped(value?: Scene3dRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'scene': Scene3dToJSON(value['scene']),
+        'scene': Scene3dToWire(value['scene']),
     };
 }
 

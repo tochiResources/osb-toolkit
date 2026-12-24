@@ -16,16 +16,16 @@ import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../.
 import type { Channel2d } from './Channel2d';
 import {
     instanceOfChannel2d,
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
+    Channel2dFromWire,
+    Channel2dFromWireTyped,
+    Channel2dToWire,
 } from './Channel2d';
 import type { StoryboardCommand } from '../command/StoryboardCommand';
 import {
     instanceOfStoryboardCommand,
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
 } from '../command/StoryboardCommand';
 
 /**
@@ -39,14 +39,14 @@ export type KeyframeTransformValue = Array<StoryboardCommand> | Channel2d;
 /**
  * Decodes JSON data into `KeyframeTransformValue`.
  */
-export function KeyframeTransformValueFromJSON(json: any): KeyframeTransformValue {
-    return KeyframeTransformValueFromJSONTyped(json, false);
+export function KeyframeTransformValueFromWire(json: any): KeyframeTransformValue {
+    return KeyframeTransformValueFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `KeyframeTransformValue`, optionally ignoring discriminators.
  */
-export function KeyframeTransformValueFromJSONTyped(json: any, ignoreDiscriminator: boolean): KeyframeTransformValue {
+export function KeyframeTransformValueFromWireTyped(json: any, ignoreDiscriminator: boolean): KeyframeTransformValue {
     if (json == null) {
         return json;
     }
@@ -54,12 +54,12 @@ export function KeyframeTransformValueFromJSONTyped(json: any, ignoreDiscriminat
         return json;
     }
     if (instanceOfChannel2d(json)) {
-        return Channel2dFromJSONTyped(json, true);
+        return Channel2dFromWireTyped(json, true);
     }
     if (Array.isArray(json)) {
         if (json.every(item => typeof item === 'object')) {
             if (json.every(item => instanceOfStoryboardCommand(item))) {
-                return json.map(value => StoryboardCommandFromJSONTyped(value, true));
+                return json.map(value => StoryboardCommandFromWireTyped(value, true));
             }
         }
     }
@@ -72,14 +72,14 @@ export function KeyframeTransformValueFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `KeyframeTransformValue` as JSON-compatible data.
  */
-export function KeyframeTransformValueToJSON(json: any): any {
-    return KeyframeTransformValueToJSONTyped(json, false);
+export function KeyframeTransformValueToWire(json: any): any {
+    return KeyframeTransformValueToWireTyped(json, false);
 }
 
 /**
  * Encodes `KeyframeTransformValue` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function KeyframeTransformValueToJSONTyped(value?: KeyframeTransformValue | null, ignoreDiscriminator: boolean = false): any {
+export function KeyframeTransformValueToWireTyped(value?: KeyframeTransformValue | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -87,12 +87,12 @@ export function KeyframeTransformValueToJSONTyped(value?: KeyframeTransformValue
         return value;
     }
     if (instanceOfChannel2d(value)) {
-        return Channel2dToJSON(value as Channel2d);
+        return Channel2dToWire(value as Channel2d);
     }
     if (Array.isArray(value)) {
         if (value.every(item => typeof item === 'object')) {
             if (value.every(item => instanceOfStoryboardCommand(item))) {
-                return value.map(value => StoryboardCommandToJSON(value as StoryboardCommand));
+                return value.map(value => StoryboardCommandToWire(value as StoryboardCommand));
             }
         }
     }

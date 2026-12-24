@@ -15,87 +15,87 @@
 import { mapValues } from '../../runtime';
 import type { ActiveSpan } from './ActiveSpan';
 import {
-    ActiveSpanFromJSON,
-    ActiveSpanFromJSONTyped,
-    ActiveSpanToJSON,
-    ActiveSpanToJSONTyped,
+    ActiveSpanFromWire,
+    ActiveSpanFromWireTyped,
+    ActiveSpanToWire,
+    ActiveSpanToWireTyped,
 } from './ActiveSpan';
 import type { DOFSpriteInfo } from './DOFSpriteInfo';
 import {
-    DOFSpriteInfoFromJSON,
-    DOFSpriteInfoFromJSONTyped,
-    DOFSpriteInfoToJSON,
-    DOFSpriteInfoToJSONTyped,
+    DOFSpriteInfoFromWire,
+    DOFSpriteInfoFromWireTyped,
+    DOFSpriteInfoToWire,
+    DOFSpriteInfoToWireTyped,
 } from './DOFSpriteInfo';
 import type { Effect } from '../effects/Effect';
 import {
-    EffectFromJSON,
-    EffectFromJSONTyped,
-    EffectToJSON,
-    EffectToJSONTyped,
+    EffectFromWire,
+    EffectFromWireTyped,
+    EffectToWire,
+    EffectToWireTyped,
 } from '../effects/Effect';
 import type { Line2d } from './Line2d';
 import {
-    Line2dFromJSON,
-    Line2dFromJSONTyped,
-    Line2dToJSON,
-    Line2dToJSONTyped,
+    Line2dFromWire,
+    Line2dFromWireTyped,
+    Line2dToWire,
+    Line2dToWireTyped,
 } from './Line2d';
 import type { LODSpriteInfo } from './LODSpriteInfo';
 import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
+    LODSpriteInfoFromWire,
+    LODSpriteInfoFromWireTyped,
+    LODSpriteInfoToWire,
+    LODSpriteInfoToWireTyped,
 } from './LODSpriteInfo';
 import type { Mesh2d } from './Mesh2d';
 import {
-    Mesh2dFromJSON,
-    Mesh2dFromJSONTyped,
-    Mesh2dToJSON,
-    Mesh2dToJSONTyped,
+    Mesh2dFromWire,
+    Mesh2dFromWireTyped,
+    Mesh2dToWire,
+    Mesh2dToWireTyped,
 } from './Mesh2d';
 import type { Node2d } from './Node2d';
 import {
-    Node2dFromJSON,
-    Node2dFromJSONTyped,
-    Node2dToJSON,
-    Node2dToJSONTyped,
+    Node2dFromWire,
+    Node2dFromWireTyped,
+    Node2dToWire,
+    Node2dToWireTyped,
 } from './Node2d';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../core/OsbLayer';
 import type { Sprite2d } from './Sprite2d';
 import {
-    Sprite2dFromJSON,
-    Sprite2dFromJSONTyped,
-    Sprite2dToJSON,
-    Sprite2dToJSONTyped,
+    Sprite2dFromWire,
+    Sprite2dFromWireTyped,
+    Sprite2dToWire,
+    Sprite2dToWireTyped,
 } from './Sprite2d';
 import type { Transform2d } from './Transform2d';
 import {
-    Transform2dFromJSON,
-    Transform2dFromJSONTyped,
-    Transform2dToJSON,
-    Transform2dToJSONTyped,
+    Transform2dFromWire,
+    Transform2dFromWireTyped,
+    Transform2dToWire,
+    Transform2dToWireTyped,
 } from './Transform2d';
 import type { TransformTimeline2d } from './TransformTimeline2d';
 import {
-    TransformTimeline2dFromJSON,
-    TransformTimeline2dFromJSONTyped,
-    TransformTimeline2dToJSON,
-    TransformTimeline2dToJSONTyped,
+    TransformTimeline2dFromWire,
+    TransformTimeline2dFromWireTyped,
+    TransformTimeline2dToWire,
+    TransformTimeline2dToWireTyped,
 } from './TransformTimeline2d';
 import type { Triangle2d } from './Triangle2d';
 import {
-    Triangle2dFromJSON,
-    Triangle2dFromJSONTyped,
-    Triangle2dToJSON,
-    Triangle2dToJSONTyped,
+    Triangle2dFromWire,
+    Triangle2dFromWireTyped,
+    Triangle2dToWire,
+    Triangle2dToWireTyped,
 } from './Triangle2d';
 
 /**
@@ -215,83 +215,83 @@ export function instanceOfObject2d(value: object): value is Object2d {
 /**
  * Decodes JSON data into `Object2d`.
  */
-export function Object2dFromJSON(json: any): Object2d {
-    return Object2dFromJSONTyped(json, false);
+export function Object2dFromWire(json: any): Object2d {
+    return Object2dFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Object2d`, optionally ignoring discriminators.
  */
-export function Object2dFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object2d {
+export function Object2dFromWireTyped(json: any, ignoreDiscriminator: boolean): Object2d {
     if (json == null) {
         return json;
     }
     return {
         
-        'activeSpans': json['activeSpans'] == null ? undefined : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromJSON)),
-        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Node2dFromJSON)),
+        'activeSpans': json['activeSpans'] == null ? undefined : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromWire)),
+        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Node2dFromWire)),
         'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
         'dofLevel': json['dofLevel'] == null ? undefined : json['dofLevel'],
-        'dofSprites': json['dofSprites'] == null ? undefined : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromJSON)),
-        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(EffectFromJSON)),
+        'dofSprites': json['dofSprites'] == null ? undefined : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromWire)),
+        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(EffectFromWire)),
         'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
         'index': json['index'],
         'inheritsColor': json['inheritsColor'] === undefined ? undefined : json['inheritsColor'] === null ? null : json['inheritsColor'],
         'inheritsOpacity': json['inheritsOpacity'] === undefined ? undefined : json['inheritsOpacity'] === null ? null : json['inheritsOpacity'],
         'inheritsTransform': json['inheritsTransform'] === undefined ? undefined : json['inheritsTransform'] === null ? null : json['inheritsTransform'],
-        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
-        'line': json['line'] === undefined ? undefined : json['line'] === null ? null : Line2dFromJSON(json['line']),
+        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromWire(json['layer']),
+        'line': json['line'] === undefined ? undefined : json['line'] === null ? null : Line2dFromWire(json['line']),
         'lodDisabled': json['lodDisabled'] == null ? undefined : json['lodDisabled'],
         'lodLevel': json['lodLevel'] == null ? undefined : json['lodLevel'],
-        'lodSprites': json['lodSprites'] == null ? undefined : ((json['lodSprites'] as Array<any>).map(LODSpriteInfoFromJSON)),
-        'mesh': json['mesh'] === undefined ? undefined : json['mesh'] === null ? null : Mesh2dFromJSON(json['mesh']),
+        'lodSprites': json['lodSprites'] == null ? undefined : ((json['lodSprites'] as Array<any>).map(LODSpriteInfoFromWire)),
+        'mesh': json['mesh'] === undefined ? undefined : json['mesh'] === null ? null : Mesh2dFromWire(json['mesh']),
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'sprite': json['sprite'] === undefined ? undefined : json['sprite'] === null ? null : Sprite2dFromJSON(json['sprite']),
-        'timeline': json['timeline'] === undefined ? undefined : json['timeline'] === null ? null : TransformTimeline2dFromJSON(json['timeline']),
-        'transform': json['transform'] === undefined ? undefined : json['transform'] === null ? null : Transform2dFromJSON(json['transform']),
-        'triangle': json['triangle'] === undefined ? undefined : json['triangle'] === null ? null : Triangle2dFromJSON(json['triangle']),
+        'sprite': json['sprite'] === undefined ? undefined : json['sprite'] === null ? null : Sprite2dFromWire(json['sprite']),
+        'timeline': json['timeline'] === undefined ? undefined : json['timeline'] === null ? null : TransformTimeline2dFromWire(json['timeline']),
+        'transform': json['transform'] === undefined ? undefined : json['transform'] === null ? null : Transform2dFromWire(json['transform']),
+        'triangle': json['triangle'] === undefined ? undefined : json['triangle'] === null ? null : Triangle2dFromWire(json['triangle']),
     };
 }
 
 /**
  * Encodes `Object2d` as JSON-compatible data.
  */
-export function Object2dToJSON(json: any): Object2d {
-    return Object2dToJSONTyped(json, false);
+export function Object2dToWire(json: any): Object2d {
+    return Object2dToWireTyped(json, false);
 }
 
 /**
  * Encodes `Object2d` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Object2dToJSONTyped(value?: Object2d | null, ignoreDiscriminator: boolean = false): any {
+export function Object2dToWireTyped(value?: Object2d | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
-        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Node2dToJSON)),
+        'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToWire)),
+        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Node2dToWire)),
         'dofDisabled': value['dofDisabled'],
         'dofLevel': value['dofLevel'],
-        'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToJSON)),
-        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToJSON)),
+        'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToWire)),
+        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToWire)),
         'id': value['id'],
         'index': value['index'],
         'inheritsColor': value['inheritsColor'],
         'inheritsOpacity': value['inheritsOpacity'],
         'inheritsTransform': value['inheritsTransform'],
-        'layer': OsbLayerToJSON(value['layer']),
-        'line': Line2dToJSON(value['line']),
+        'layer': OsbLayerToWire(value['layer']),
+        'line': Line2dToWire(value['line']),
         'lodDisabled': value['lodDisabled'],
         'lodLevel': value['lodLevel'],
-        'lodSprites': value['lodSprites'] == null ? undefined : ((value['lodSprites'] as Array<any>).map(LODSpriteInfoToJSON)),
-        'mesh': Mesh2dToJSON(value['mesh']),
+        'lodSprites': value['lodSprites'] == null ? undefined : ((value['lodSprites'] as Array<any>).map(LODSpriteInfoToWire)),
+        'mesh': Mesh2dToWire(value['mesh']),
         'name': value['name'],
-        'sprite': Sprite2dToJSON(value['sprite']),
-        'timeline': TransformTimeline2dToJSON(value['timeline']),
-        'transform': Transform2dToJSON(value['transform']),
-        'triangle': Triangle2dToJSON(value['triangle']),
+        'sprite': Sprite2dToWire(value['sprite']),
+        'timeline': TransformTimeline2dToWire(value['timeline']),
+        'transform': Transform2dToWire(value['transform']),
+        'triangle': Triangle2dToWire(value['triangle']),
     };
 }
 

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
-    Object3dFromJSON,
-    Object3dFromJSONTyped,
-    Object3dToJSON,
-    Object3dToJSONTyped,
+    Object3dFromWire,
+    Object3dFromWireTyped,
+    Object3dToWire,
+    Object3dToWireTyped,
 } from '../../storyboard/Object3d';
 
 /**
@@ -48,35 +48,35 @@ export function instanceOfNode3dNameRequest(value: object): value is Node3dNameR
 /**
  * Decodes JSON data into `Node3dNameRequest`.
  */
-export function Node3dNameRequestFromJSON(json: any): Node3dNameRequest {
-    return Node3dNameRequestFromJSONTyped(json, false);
+export function Node3dNameRequestFromWire(json: any): Node3dNameRequest {
+    return Node3dNameRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node3dNameRequest`, optionally ignoring discriminators.
  */
-export function Node3dNameRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node3dNameRequest {
+export function Node3dNameRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Node3dNameRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'name': json['name'] == null ? undefined : json['name'],
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromJSON(json['object']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromWire(json['object']),
     };
 }
 
 /**
  * Encodes `Node3dNameRequest` as JSON-compatible data.
  */
-export function Node3dNameRequestToJSON(json: any): Node3dNameRequest {
-    return Node3dNameRequestToJSONTyped(json, false);
+export function Node3dNameRequestToWire(json: any): Node3dNameRequest {
+    return Node3dNameRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node3dNameRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node3dNameRequestToJSONTyped(value?: Node3dNameRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Node3dNameRequestToWireTyped(value?: Node3dNameRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -84,7 +84,7 @@ export function Node3dNameRequestToJSONTyped(value?: Node3dNameRequest | null, i
     return {
         
         'name': value['name'],
-        'object': Object3dToJSON(value['object']),
+        'object': Object3dToWire(value['object']),
     };
 }
 

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Beatmap } from '../../beatmap/Beatmap';
 import {
-    BeatmapFromJSON,
-    BeatmapFromJSONTyped,
-    BeatmapToJSON,
-    BeatmapToJSONTyped,
+    BeatmapFromWire,
+    BeatmapFromWireTyped,
+    BeatmapToWire,
+    BeatmapToWireTyped,
 } from '../../beatmap/Beatmap';
 
 /**
@@ -64,14 +64,14 @@ export function instanceOfBeatmapConfigureRequest(value: object): value is Beatm
 /**
  * Decodes JSON data into `BeatmapConfigureRequest`.
  */
-export function BeatmapConfigureRequestFromJSON(json: any): BeatmapConfigureRequest {
-    return BeatmapConfigureRequestFromJSONTyped(json, false);
+export function BeatmapConfigureRequestFromWire(json: any): BeatmapConfigureRequest {
+    return BeatmapConfigureRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `BeatmapConfigureRequest`, optionally ignoring discriminators.
  */
-export function BeatmapConfigureRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): BeatmapConfigureRequest {
+export function BeatmapConfigureRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): BeatmapConfigureRequest {
     if (json == null) {
         return json;
     }
@@ -79,7 +79,7 @@ export function BeatmapConfigureRequestFromJSONTyped(json: any, ignoreDiscrimina
         
         'artist': json['artist'] === undefined ? undefined : json['artist'] === null ? null : json['artist'],
         'audioFilename': json['audioFilename'] === undefined ? undefined : json['audioFilename'] === null ? null : json['audioFilename'],
-        'beatmap': json['beatmap'] === undefined ? undefined : json['beatmap'] === null ? null : BeatmapFromJSON(json['beatmap']),
+        'beatmap': json['beatmap'] === undefined ? undefined : json['beatmap'] === null ? null : BeatmapFromWire(json['beatmap']),
         'creator': json['creator'] === undefined ? undefined : json['creator'] === null ? null : json['creator'],
         'title': json['title'] === undefined ? undefined : json['title'] === null ? null : json['title'],
         'version': json['version'] === undefined ? undefined : json['version'] === null ? null : json['version'],
@@ -89,14 +89,14 @@ export function BeatmapConfigureRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `BeatmapConfigureRequest` as JSON-compatible data.
  */
-export function BeatmapConfigureRequestToJSON(json: any): BeatmapConfigureRequest {
-    return BeatmapConfigureRequestToJSONTyped(json, false);
+export function BeatmapConfigureRequestToWire(json: any): BeatmapConfigureRequest {
+    return BeatmapConfigureRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `BeatmapConfigureRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function BeatmapConfigureRequestToJSONTyped(value?: BeatmapConfigureRequest | null, ignoreDiscriminator: boolean = false): any {
+export function BeatmapConfigureRequestToWireTyped(value?: BeatmapConfigureRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -105,7 +105,7 @@ export function BeatmapConfigureRequestToJSONTyped(value?: BeatmapConfigureReque
         
         'artist': value['artist'],
         'audioFilename': value['audioFilename'],
-        'beatmap': BeatmapToJSON(value['beatmap']),
+        'beatmap': BeatmapToWire(value['beatmap']),
         'creator': value['creator'],
         'title': value['title'],
         'version': value['version'],

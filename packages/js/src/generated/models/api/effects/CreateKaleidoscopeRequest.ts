@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -60,20 +60,20 @@ export function instanceOfCreateKaleidoscopeRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateKaleidoscopeRequest`.
  */
-export function CreateKaleidoscopeRequestFromJSON(json: any): CreateKaleidoscopeRequest {
-    return CreateKaleidoscopeRequestFromJSONTyped(json, false);
+export function CreateKaleidoscopeRequestFromWire(json: any): CreateKaleidoscopeRequest {
+    return CreateKaleidoscopeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateKaleidoscopeRequest`, optionally ignoring discriminators.
  */
-export function CreateKaleidoscopeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateKaleidoscopeRequest {
+export function CreateKaleidoscopeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateKaleidoscopeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
         'floatingCenter': json['floatingCenter'] === undefined ? undefined : json['floatingCenter'] === null ? null : json['floatingCenter'],
         'mirroring': json['mirroring'] === undefined ? undefined : json['mirroring'] === null ? null : json['mirroring'],
         'rotation': json['rotation'] === undefined ? undefined : json['rotation'] === null ? null : json['rotation'],
@@ -84,21 +84,21 @@ export function CreateKaleidoscopeRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateKaleidoscopeRequest` as JSON-compatible data.
  */
-export function CreateKaleidoscopeRequestToJSON(json: any): CreateKaleidoscopeRequest {
-    return CreateKaleidoscopeRequestToJSONTyped(json, false);
+export function CreateKaleidoscopeRequestToWire(json: any): CreateKaleidoscopeRequest {
+    return CreateKaleidoscopeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateKaleidoscopeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateKaleidoscopeRequestToJSONTyped(value?: CreateKaleidoscopeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateKaleidoscopeRequestToWireTyped(value?: CreateKaleidoscopeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'floatingCenter': value['floatingCenter'],
         'mirroring': value['mirroring'],
         'rotation': value['rotation'],

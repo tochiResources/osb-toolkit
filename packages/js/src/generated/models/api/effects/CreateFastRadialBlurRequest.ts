@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -52,21 +52,21 @@ export function instanceOfCreateFastRadialBlurRequest(value: object): value is C
 /**
  * Decodes JSON data into `CreateFastRadialBlurRequest`.
  */
-export function CreateFastRadialBlurRequestFromJSON(json: any): CreateFastRadialBlurRequest {
-    return CreateFastRadialBlurRequestFromJSONTyped(json, false);
+export function CreateFastRadialBlurRequestFromWire(json: any): CreateFastRadialBlurRequest {
+    return CreateFastRadialBlurRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateFastRadialBlurRequest`, optionally ignoring discriminators.
  */
-export function CreateFastRadialBlurRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateFastRadialBlurRequest {
+export function CreateFastRadialBlurRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateFastRadialBlurRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'amount': json['amount'] === undefined ? undefined : json['amount'] === null ? null : json['amount'],
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
         'zoom': json['zoom'] === undefined ? undefined : json['zoom'] === null ? null : json['zoom'],
     };
 }
@@ -74,14 +74,14 @@ export function CreateFastRadialBlurRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `CreateFastRadialBlurRequest` as JSON-compatible data.
  */
-export function CreateFastRadialBlurRequestToJSON(json: any): CreateFastRadialBlurRequest {
-    return CreateFastRadialBlurRequestToJSONTyped(json, false);
+export function CreateFastRadialBlurRequestToWire(json: any): CreateFastRadialBlurRequest {
+    return CreateFastRadialBlurRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateFastRadialBlurRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateFastRadialBlurRequestToJSONTyped(value?: CreateFastRadialBlurRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateFastRadialBlurRequestToWireTyped(value?: CreateFastRadialBlurRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -89,7 +89,7 @@ export function CreateFastRadialBlurRequestToJSONTyped(value?: CreateFastRadialB
     return {
         
         'amount': value['amount'],
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'zoom': value['zoom'],
     };
 }

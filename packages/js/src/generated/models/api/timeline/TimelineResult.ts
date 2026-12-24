@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { TimelineTree } from '../../timeline/TimelineTree';
 import {
-    TimelineTreeFromJSON,
-    TimelineTreeFromJSONTyped,
-    TimelineTreeToJSON,
-    TimelineTreeToJSONTyped,
+    TimelineTreeFromWire,
+    TimelineTreeFromWireTyped,
+    TimelineTreeToWire,
+    TimelineTreeToWireTyped,
 } from '../../timeline/TimelineTree';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfTimelineResult(value: object): value is TimelineResult
 /**
  * Decodes JSON data into `TimelineResult`.
  */
-export function TimelineResultFromJSON(json: any): TimelineResult {
-    return TimelineResultFromJSONTyped(json, false);
+export function TimelineResultFromWire(json: any): TimelineResult {
+    return TimelineResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineResult`, optionally ignoring discriminators.
  */
-export function TimelineResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineResult {
+export function TimelineResultFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'value': TimelineTreeFromJSON(json['value']),
+        'value': TimelineTreeFromWire(json['value']),
     };
 }
 
 /**
  * Encodes `TimelineResult` as JSON-compatible data.
  */
-export function TimelineResultToJSON(json: any): TimelineResult {
-    return TimelineResultToJSONTyped(json, false);
+export function TimelineResultToWire(json: any): TimelineResult {
+    return TimelineResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineResultToJSONTyped(value?: TimelineResult | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineResultToWireTyped(value?: TimelineResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'value': TimelineTreeToJSON(value['value']),
+        'value': TimelineTreeToWire(value['value']),
     };
 }
 

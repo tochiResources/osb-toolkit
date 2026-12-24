@@ -38,14 +38,14 @@ export function instanceOfIoStreamIdRequest(value: object): value is IoStreamIdR
 /**
  * Decodes JSON data into `IoStreamIdRequest`.
  */
-export function IoStreamIdRequestFromJSON(json: any): IoStreamIdRequest {
-    return IoStreamIdRequestFromJSONTyped(json, false);
+export function IoStreamIdRequestFromWire(json: any): IoStreamIdRequest {
+    return IoStreamIdRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoStreamIdRequest`, optionally ignoring discriminators.
  */
-export function IoStreamIdRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoStreamIdRequest {
+export function IoStreamIdRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): IoStreamIdRequest {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function IoStreamIdRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `IoStreamIdRequest` as JSON-compatible data.
  */
-export function IoStreamIdRequestToJSON(json: any): IoStreamIdRequest {
-    return IoStreamIdRequestToJSONTyped(json, false);
+export function IoStreamIdRequestToWire(json: any): IoStreamIdRequest {
+    return IoStreamIdRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoStreamIdRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoStreamIdRequestToJSONTyped(value?: IoStreamIdRequest | null, ignoreDiscriminator: boolean = false): any {
+export function IoStreamIdRequestToWireTyped(value?: IoStreamIdRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

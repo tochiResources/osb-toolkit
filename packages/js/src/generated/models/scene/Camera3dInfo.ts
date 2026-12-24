@@ -16,66 +16,66 @@ import { mapValues } from '../../runtime';
 import type { Node3dInfo as ParentModel } from '../storyboard/Node3dInfo';
 import type { Camera3dKind } from './Camera3dKind';
 import {
-    Camera3dKindFromJSON,
-    Camera3dKindFromJSONTyped,
-    Camera3dKindToJSON,
-    Camera3dKindToJSONTyped,
+    Camera3dKindFromWire,
+    Camera3dKindFromWireTyped,
+    Camera3dKindToWire,
+    Camera3dKindToWireTyped,
 } from './Camera3dKind';
 import type { Node3dInfo } from '../storyboard/Node3dInfo';
 import {
-    Node3dInfoFromJSON,
-    Node3dInfoFromJSONTyped,
-    Node3dInfoToJSON,
-    Node3dInfoToJSONTyped,
+    Node3dInfoFromWire,
+    Node3dInfoFromWireTyped,
+    Node3dInfoToWire,
+    Node3dInfoToWireTyped,
 } from '../storyboard/Node3dInfo';
 import type { Object3dInfo } from '../storyboard/Object3dInfo';
 import {
-    Object3dInfoFromJSON,
-    Object3dInfoFromJSONTyped,
-    Object3dInfoToJSON,
-    Object3dInfoToJSONTyped,
+    Object3dInfoFromWire,
+    Object3dInfoFromWireTyped,
+    Object3dInfoToWire,
+    Object3dInfoToWireTyped,
 } from '../storyboard/Object3dInfo';
 import type { OcclusionOptions } from './OcclusionOptions';
 import {
-    OcclusionOptionsFromJSON,
-    OcclusionOptionsFromJSONTyped,
-    OcclusionOptionsToJSON,
-    OcclusionOptionsToJSONTyped,
+    OcclusionOptionsFromWire,
+    OcclusionOptionsFromWireTyped,
+    OcclusionOptionsToWire,
+    OcclusionOptionsToWireTyped,
 } from './OcclusionOptions';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../core/OsbLayer';
 import type { SorterType } from '../storyboard/SorterType';
 import {
-    SorterTypeFromJSON,
-    SorterTypeFromJSONTyped,
-    SorterTypeToJSON,
-    SorterTypeToJSONTyped,
+    SorterTypeFromWire,
+    SorterTypeFromWireTyped,
+    SorterTypeToWire,
+    SorterTypeToWireTyped,
 } from '../storyboard/SorterType';
 import type { TransformTimeline3d } from '../storyboard/TransformTimeline3d';
 import {
-    TransformTimeline3dFromJSON,
-    TransformTimeline3dFromJSONTyped,
-    TransformTimeline3dToJSON,
-    TransformTimeline3dToJSONTyped,
+    TransformTimeline3dFromWire,
+    TransformTimeline3dFromWireTyped,
+    TransformTimeline3dToWire,
+    TransformTimeline3dToWireTyped,
 } from '../storyboard/TransformTimeline3d';
 import type { Vector3 } from '../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../core/Vector3';
 import type { Vector4 } from '../core/Vector4';
 import {
-    Vector4FromJSON,
-    Vector4FromJSONTyped,
-    Vector4ToJSON,
-    Vector4ToJSONTyped,
+    Vector4FromWire,
+    Vector4FromWireTyped,
+    Vector4ToWire,
+    Vector4ToWireTyped,
 } from '../core/Vector4';
 
 /**
@@ -172,42 +172,42 @@ export function instanceOfCamera3dInfo(value: object): value is Camera3dInfo {
 /**
  * Decodes JSON data into `Camera3dInfo`.
  */
-export function Camera3dInfoFromJSON(json: any): Camera3dInfo {
-    return Camera3dInfoFromJSONTyped(json, false);
+export function Camera3dInfoFromWire(json: any): Camera3dInfo {
+    return Camera3dInfoFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Camera3dInfo`, optionally ignoring discriminators.
  */
-export function Camera3dInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean): Camera3dInfo {
+export function Camera3dInfoFromWireTyped(json: any, ignoreDiscriminator: boolean): Camera3dInfo {
     if (json == null) {
         return json;
     }
     return {
         
-        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Object3dInfoFromJSON)),
+        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Object3dInfoFromWire)),
         'commandSplitThreshold': json['commandSplitThreshold'] == null ? undefined : json['commandSplitThreshold'],
         'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
         'exclude': json['exclude'] == null ? undefined : json['exclude'],
         'index': json['index'],
-        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
+        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromWire(json['layer']),
         'lodDisabled': json['lodDisabled'] == null ? undefined : json['lodDisabled'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'dimensions': json['dimensions'] == null ? undefined : Vector3FromJSON(json['dimensions']),
+        'dimensions': json['dimensions'] == null ? undefined : Vector3FromWire(json['dimensions']),
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
         'loopCount': json['loopCount'] == null ? undefined : json['loopCount'],
         'opacity': json['opacity'] == null ? undefined : json['opacity'],
-        'orientation': json['orientation'] == null ? undefined : Vector4FromJSON(json['orientation']),
+        'orientation': json['orientation'] == null ? undefined : Vector4FromWire(json['orientation']),
         'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : json['origin'],
-        'pivot': json['pivot'] == null ? undefined : Vector3FromJSON(json['pivot']),
-        'position': json['position'] == null ? undefined : Vector3FromJSON(json['position']),
-        'rotation': json['rotation'] == null ? undefined : Vector3FromJSON(json['rotation']),
+        'pivot': json['pivot'] == null ? undefined : Vector3FromWire(json['pivot']),
+        'position': json['position'] == null ? undefined : Vector3FromWire(json['position']),
+        'rotation': json['rotation'] == null ? undefined : Vector3FromWire(json['rotation']),
         'rotationX': json['rotationX'] == null ? undefined : json['rotationX'],
         'rotationY': json['rotationY'] == null ? undefined : json['rotationY'],
         'rotationZ': json['rotationZ'] == null ? undefined : json['rotationZ'],
-        'scale': json['scale'] == null ? undefined : Vector3FromJSON(json['scale']),
+        'scale': json['scale'] == null ? undefined : Vector3FromWire(json['scale']),
         'sortIndex': json['sortIndex'] === undefined ? undefined : json['sortIndex'] === null ? null : json['sortIndex'],
-        'sorter': json['sorter'] === undefined ? undefined : json['sorter'] === null ? null : SorterTypeFromJSON(json['sorter']),
+        'sorter': json['sorter'] === undefined ? undefined : json['sorter'] === null ? null : SorterTypeFromWire(json['sorter']),
         'startTime': json['startTime'] == null ? undefined : json['startTime'],
         'texturePath': json['texturePath'] == null ? undefined : json['texturePath'],
         'triggerCount': json['triggerCount'] == null ? undefined : json['triggerCount'],
@@ -219,15 +219,15 @@ export function Camera3dInfoFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'farClip': json['farClip'] == null ? undefined : json['farClip'],
         'farFade': json['farFade'] == null ? undefined : json['farFade'],
         'horizontalFov': json['horizontalFov'] == null ? undefined : json['horizontalFov'],
-        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : Camera3dKindFromJSON(json['kind']),
+        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : Camera3dKindFromWire(json['kind']),
         'nearClip': json['nearClip'] == null ? undefined : json['nearClip'],
         'nearFade': json['nearFade'] == null ? undefined : json['nearFade'],
-        'occlusion': json['occlusion'] === undefined ? undefined : json['occlusion'] === null ? null : OcclusionOptionsFromJSON(json['occlusion']),
+        'occlusion': json['occlusion'] === undefined ? undefined : json['occlusion'] === null ? null : OcclusionOptionsFromWire(json['occlusion']),
         'resolution': json['resolution'] === undefined ? undefined : json['resolution'] === null ? null : json['resolution'],
         'roll': json['roll'] == null ? undefined : json['roll'],
-        'target': json['target'] == null ? undefined : Vector3FromJSON(json['target']),
-        'timeline': json['timeline'] === undefined ? undefined : json['timeline'] === null ? null : TransformTimeline3dFromJSON(json['timeline']),
-        'up': json['up'] == null ? undefined : Vector3FromJSON(json['up']),
+        'target': json['target'] == null ? undefined : Vector3FromWire(json['target']),
+        'timeline': json['timeline'] === undefined ? undefined : json['timeline'] === null ? null : TransformTimeline3dFromWire(json['timeline']),
+        'up': json['up'] == null ? undefined : Vector3FromWire(json['up']),
         'verticalFov': json['verticalFov'] == null ? undefined : json['verticalFov'],
         'viewHeight': json['viewHeight'] == null ? undefined : json['viewHeight'],
     };
@@ -236,43 +236,43 @@ export function Camera3dInfoFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `Camera3dInfo` as JSON-compatible data.
  */
-export function Camera3dInfoToJSON(json: any): Camera3dInfo {
-    return Camera3dInfoToJSONTyped(json, false);
+export function Camera3dInfoToWire(json: any): Camera3dInfo {
+    return Camera3dInfoToWireTyped(json, false);
 }
 
 /**
  * Encodes `Camera3dInfo` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Camera3dInfoToJSONTyped(value?: Camera3dInfo | null, ignoreDiscriminator: boolean = false): any {
+export function Camera3dInfoToWireTyped(value?: Camera3dInfo | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object3dInfoToJSON)),
+        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object3dInfoToWire)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'exclude': value['exclude'],
         'index': value['index'],
-        'layer': OsbLayerToJSON(value['layer']),
+        'layer': OsbLayerToWire(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'name': value['name'],
-        'dimensions': Vector3ToJSON(value['dimensions']),
+        'dimensions': Vector3ToWire(value['dimensions']),
         'endTime': value['endTime'],
         'loopCount': value['loopCount'],
         'opacity': value['opacity'],
-        'orientation': Vector4ToJSON(value['orientation']),
+        'orientation': Vector4ToWire(value['orientation']),
         'origin': value['origin'],
-        'pivot': Vector3ToJSON(value['pivot']),
-        'position': Vector3ToJSON(value['position']),
-        'rotation': Vector3ToJSON(value['rotation']),
+        'pivot': Vector3ToWire(value['pivot']),
+        'position': Vector3ToWire(value['position']),
+        'rotation': Vector3ToWire(value['rotation']),
         'rotationX': value['rotationX'],
         'rotationY': value['rotationY'],
         'rotationZ': value['rotationZ'],
-        'scale': Vector3ToJSON(value['scale']),
+        'scale': Vector3ToWire(value['scale']),
         'sortIndex': value['sortIndex'],
-        'sorter': SorterTypeToJSON(value['sorter']),
+        'sorter': SorterTypeToWire(value['sorter']),
         'startTime': value['startTime'],
         'texturePath': value['texturePath'],
         'triggerCount': value['triggerCount'],
@@ -284,15 +284,15 @@ export function Camera3dInfoToJSONTyped(value?: Camera3dInfo | null, ignoreDiscr
         'farClip': value['farClip'],
         'farFade': value['farFade'],
         'horizontalFov': value['horizontalFov'],
-        'kind': Camera3dKindToJSON(value['kind']),
+        'kind': Camera3dKindToWire(value['kind']),
         'nearClip': value['nearClip'],
         'nearFade': value['nearFade'],
-        'occlusion': OcclusionOptionsToJSON(value['occlusion']),
+        'occlusion': OcclusionOptionsToWire(value['occlusion']),
         'resolution': value['resolution'],
         'roll': value['roll'],
-        'target': Vector3ToJSON(value['target']),
-        'timeline': TransformTimeline3dToJSON(value['timeline']),
-        'up': Vector3ToJSON(value['up']),
+        'target': Vector3ToWire(value['target']),
+        'timeline': TransformTimeline3dToWire(value['timeline']),
+        'up': Vector3ToWire(value['up']),
         'verticalFov': value['verticalFov'],
         'viewHeight': value['viewHeight'],
     };

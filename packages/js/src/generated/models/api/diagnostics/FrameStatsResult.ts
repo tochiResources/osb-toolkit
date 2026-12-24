@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { DiagnosticReport } from '../../diagnostics/DiagnosticReport';
 import {
-    DiagnosticReportFromJSON,
-    DiagnosticReportFromJSONTyped,
-    DiagnosticReportToJSON,
-    DiagnosticReportToJSONTyped,
+    DiagnosticReportFromWire,
+    DiagnosticReportFromWireTyped,
+    DiagnosticReportToWire,
+    DiagnosticReportToWireTyped,
 } from '../../diagnostics/DiagnosticReport';
 import type { FrameStatsReport } from '../../diagnostics/FrameStatsReport';
 import {
-    FrameStatsReportFromJSON,
-    FrameStatsReportFromJSONTyped,
-    FrameStatsReportToJSON,
-    FrameStatsReportToJSONTyped,
+    FrameStatsReportFromWire,
+    FrameStatsReportFromWireTyped,
+    FrameStatsReportToWire,
+    FrameStatsReportToWireTyped,
 } from '../../diagnostics/FrameStatsReport';
 
 /**
@@ -57,43 +57,43 @@ export function instanceOfFrameStatsResult(value: object): value is FrameStatsRe
 /**
  * Decodes JSON data into `FrameStatsResult`.
  */
-export function FrameStatsResultFromJSON(json: any): FrameStatsResult {
-    return FrameStatsResultFromJSONTyped(json, false);
+export function FrameStatsResultFromWire(json: any): FrameStatsResult {
+    return FrameStatsResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `FrameStatsResult`, optionally ignoring discriminators.
  */
-export function FrameStatsResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): FrameStatsResult {
+export function FrameStatsResultFromWireTyped(json: any, ignoreDiscriminator: boolean): FrameStatsResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'diagnostics': DiagnosticReportFromJSON(json['diagnostics']),
-        'report': FrameStatsReportFromJSON(json['report']),
+        'diagnostics': DiagnosticReportFromWire(json['diagnostics']),
+        'report': FrameStatsReportFromWire(json['report']),
     };
 }
 
 /**
  * Encodes `FrameStatsResult` as JSON-compatible data.
  */
-export function FrameStatsResultToJSON(json: any): FrameStatsResult {
-    return FrameStatsResultToJSONTyped(json, false);
+export function FrameStatsResultToWire(json: any): FrameStatsResult {
+    return FrameStatsResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `FrameStatsResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function FrameStatsResultToJSONTyped(value?: FrameStatsResult | null, ignoreDiscriminator: boolean = false): any {
+export function FrameStatsResultToWireTyped(value?: FrameStatsResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'diagnostics': DiagnosticReportToJSON(value['diagnostics']),
-        'report': FrameStatsReportToJSON(value['report']),
+        'diagnostics': DiagnosticReportToWire(value['diagnostics']),
+        'report': FrameStatsReportToWire(value['report']),
     };
 }
 

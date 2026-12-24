@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { AeHueSaturationRange } from './AeHueSaturationRange';
 import {
-    AeHueSaturationRangeFromJSON,
-    AeHueSaturationRangeFromJSONTyped,
-    AeHueSaturationRangeToJSON,
-    AeHueSaturationRangeToJSONTyped,
+    AeHueSaturationRangeFromWire,
+    AeHueSaturationRangeFromWireTyped,
+    AeHueSaturationRangeToWire,
+    AeHueSaturationRangeToWireTyped,
 } from './AeHueSaturationRange';
 
 /**
@@ -48,35 +48,35 @@ export function instanceOfAeHueSaturation(value: object): value is AeHueSaturati
 /**
  * Decodes JSON data into `AeHueSaturation`.
  */
-export function AeHueSaturationFromJSON(json: any): AeHueSaturation {
-    return AeHueSaturationFromJSONTyped(json, false);
+export function AeHueSaturationFromWire(json: any): AeHueSaturation {
+    return AeHueSaturationFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeHueSaturation`, optionally ignoring discriminators.
  */
-export function AeHueSaturationFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeHueSaturation {
+export function AeHueSaturationFromWireTyped(json: any, ignoreDiscriminator: boolean): AeHueSaturation {
     if (json == null) {
         return json;
     }
     return {
         
         'master': json['master'] == null ? undefined : json['master'],
-        'ranges': json['ranges'] == null ? undefined : ((json['ranges'] as Array<any>).map(AeHueSaturationRangeFromJSON)),
+        'ranges': json['ranges'] == null ? undefined : ((json['ranges'] as Array<any>).map(AeHueSaturationRangeFromWire)),
     };
 }
 
 /**
  * Encodes `AeHueSaturation` as JSON-compatible data.
  */
-export function AeHueSaturationToJSON(json: any): AeHueSaturation {
-    return AeHueSaturationToJSONTyped(json, false);
+export function AeHueSaturationToWire(json: any): AeHueSaturation {
+    return AeHueSaturationToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeHueSaturation` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeHueSaturationToJSONTyped(value?: AeHueSaturation | null, ignoreDiscriminator: boolean = false): any {
+export function AeHueSaturationToWireTyped(value?: AeHueSaturation | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -84,7 +84,7 @@ export function AeHueSaturationToJSONTyped(value?: AeHueSaturation | null, ignor
     return {
         
         'master': value['master'],
-        'ranges': value['ranges'] == null ? undefined : ((value['ranges'] as Array<any>).map(AeHueSaturationRangeToJSON)),
+        'ranges': value['ranges'] == null ? undefined : ((value['ranges'] as Array<any>).map(AeHueSaturationRangeToWire)),
     };
 }
 

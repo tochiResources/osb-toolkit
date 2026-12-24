@@ -38,14 +38,14 @@ export function instanceOfAudioDurationResult(value: object): value is AudioDura
 /**
  * Decodes JSON data into `AudioDurationResult`.
  */
-export function AudioDurationResultFromJSON(json: any): AudioDurationResult {
-    return AudioDurationResultFromJSONTyped(json, false);
+export function AudioDurationResultFromWire(json: any): AudioDurationResult {
+    return AudioDurationResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AudioDurationResult`, optionally ignoring discriminators.
  */
-export function AudioDurationResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): AudioDurationResult {
+export function AudioDurationResultFromWireTyped(json: any, ignoreDiscriminator: boolean): AudioDurationResult {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function AudioDurationResultFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `AudioDurationResult` as JSON-compatible data.
  */
-export function AudioDurationResultToJSON(json: any): AudioDurationResult {
-    return AudioDurationResultToJSONTyped(json, false);
+export function AudioDurationResultToWire(json: any): AudioDurationResult {
+    return AudioDurationResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `AudioDurationResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AudioDurationResultToJSONTyped(value?: AudioDurationResult | null, ignoreDiscriminator: boolean = false): any {
+export function AudioDurationResultToWireTyped(value?: AudioDurationResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

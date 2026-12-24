@@ -42,14 +42,14 @@ export function instanceOfIoSetModifiedRequest(value: object): value is IoSetMod
 /**
  * Decodes JSON data into `IoSetModifiedRequest`.
  */
-export function IoSetModifiedRequestFromJSON(json: any): IoSetModifiedRequest {
-    return IoSetModifiedRequestFromJSONTyped(json, false);
+export function IoSetModifiedRequestFromWire(json: any): IoSetModifiedRequest {
+    return IoSetModifiedRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoSetModifiedRequest`, optionally ignoring discriminators.
  */
-export function IoSetModifiedRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoSetModifiedRequest {
+export function IoSetModifiedRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): IoSetModifiedRequest {
     if (json == null) {
         return json;
     }
@@ -63,14 +63,14 @@ export function IoSetModifiedRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `IoSetModifiedRequest` as JSON-compatible data.
  */
-export function IoSetModifiedRequestToJSON(json: any): IoSetModifiedRequest {
-    return IoSetModifiedRequestToJSONTyped(json, false);
+export function IoSetModifiedRequestToWire(json: any): IoSetModifiedRequest {
+    return IoSetModifiedRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoSetModifiedRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoSetModifiedRequestToJSONTyped(value?: IoSetModifiedRequest | null, ignoreDiscriminator: boolean = false): any {
+export function IoSetModifiedRequestToWireTyped(value?: IoSetModifiedRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -41,14 +41,14 @@ export function instanceOfActiveSpan(value: object): value is ActiveSpan {
 /**
  * Decodes JSON data into `ActiveSpan`.
  */
-export function ActiveSpanFromJSON(json: any): ActiveSpan {
-    return ActiveSpanFromJSONTyped(json, false);
+export function ActiveSpanFromWire(json: any): ActiveSpan {
+    return ActiveSpanFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ActiveSpan`, optionally ignoring discriminators.
  */
-export function ActiveSpanFromJSONTyped(json: any, ignoreDiscriminator: boolean): ActiveSpan {
+export function ActiveSpanFromWireTyped(json: any, ignoreDiscriminator: boolean): ActiveSpan {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function ActiveSpanFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `ActiveSpan` as JSON-compatible data.
  */
-export function ActiveSpanToJSON(json: any): ActiveSpan {
-    return ActiveSpanToJSONTyped(json, false);
+export function ActiveSpanToWire(json: any): ActiveSpan {
+    return ActiveSpanToWireTyped(json, false);
 }
 
 /**
  * Encodes `ActiveSpan` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ActiveSpanToJSONTyped(value?: ActiveSpan | null, ignoreDiscriminator: boolean = false): any {
+export function ActiveSpanToWireTyped(value?: ActiveSpan | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

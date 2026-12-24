@@ -49,14 +49,14 @@ export function instanceOfCreateHighLowPassRequest(value: object): value is Crea
 /**
  * Decodes JSON data into `CreateHighLowPassRequest`.
  */
-export function CreateHighLowPassRequestFromJSON(json: any): CreateHighLowPassRequest {
-    return CreateHighLowPassRequestFromJSONTyped(json, false);
+export function CreateHighLowPassRequestFromWire(json: any): CreateHighLowPassRequest {
+    return CreateHighLowPassRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateHighLowPassRequest`, optionally ignoring discriminators.
  */
-export function CreateHighLowPassRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateHighLowPassRequest {
+export function CreateHighLowPassRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateHighLowPassRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function CreateHighLowPassRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `CreateHighLowPassRequest` as JSON-compatible data.
  */
-export function CreateHighLowPassRequestToJSON(json: any): CreateHighLowPassRequest {
-    return CreateHighLowPassRequestToJSONTyped(json, false);
+export function CreateHighLowPassRequestToWire(json: any): CreateHighLowPassRequest {
+    return CreateHighLowPassRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateHighLowPassRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateHighLowPassRequestToJSONTyped(value?: CreateHighLowPassRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateHighLowPassRequestToWireTyped(value?: CreateHighLowPassRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

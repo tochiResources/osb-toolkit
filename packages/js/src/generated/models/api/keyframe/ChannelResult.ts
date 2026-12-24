@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Channel2d } from '../../keyframe/Channel2d';
 import {
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
-    Channel2dToJSONTyped,
+    Channel2dFromWire,
+    Channel2dFromWireTyped,
+    Channel2dToWire,
+    Channel2dToWireTyped,
 } from '../../keyframe/Channel2d';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfChannelResult(value: object): value is ChannelResult {
 /**
  * Decodes JSON data into `ChannelResult`.
  */
-export function ChannelResultFromJSON(json: any): ChannelResult {
-    return ChannelResultFromJSONTyped(json, false);
+export function ChannelResultFromWire(json: any): ChannelResult {
+    return ChannelResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ChannelResult`, optionally ignoring discriminators.
  */
-export function ChannelResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): ChannelResult {
+export function ChannelResultFromWireTyped(json: any, ignoreDiscriminator: boolean): ChannelResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'value': Channel2dFromJSON(json['value']),
+        'value': Channel2dFromWire(json['value']),
     };
 }
 
 /**
  * Encodes `ChannelResult` as JSON-compatible data.
  */
-export function ChannelResultToJSON(json: any): ChannelResult {
-    return ChannelResultToJSONTyped(json, false);
+export function ChannelResultToWire(json: any): ChannelResult {
+    return ChannelResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `ChannelResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ChannelResultToJSONTyped(value?: ChannelResult | null, ignoreDiscriminator: boolean = false): any {
+export function ChannelResultToWireTyped(value?: ChannelResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'value': Channel2dToJSON(value['value']),
+        'value': Channel2dToWire(value['value']),
     };
 }
 

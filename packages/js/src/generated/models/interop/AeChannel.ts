@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { AeKeyframe } from './AeKeyframe';
 import {
-    AeKeyframeFromJSON,
-    AeKeyframeFromJSONTyped,
-    AeKeyframeToJSON,
-    AeKeyframeToJSONTyped,
+    AeKeyframeFromWire,
+    AeKeyframeFromWireTyped,
+    AeKeyframeToWire,
+    AeKeyframeToWireTyped,
 } from './AeKeyframe';
 
 /**
@@ -55,21 +55,21 @@ export function instanceOfAeChannel(value: object): value is AeChannel {
 /**
  * Decodes JSON data into `AeChannel`.
  */
-export function AeChannelFromJSON(json: any): AeChannel {
-    return AeChannelFromJSONTyped(json, false);
+export function AeChannelFromWire(json: any): AeChannel {
+    return AeChannelFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeChannel`, optionally ignoring discriminators.
  */
-export function AeChannelFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeChannel {
+export function AeChannelFromWireTyped(json: any, ignoreDiscriminator: boolean): AeChannel {
     if (json == null) {
         return json;
     }
     return {
         
         'axis': json['axis'] == null ? undefined : json['axis'],
-        'keyframes': ((json['keyframes'] as Array<any>).map(AeKeyframeFromJSON)),
+        'keyframes': ((json['keyframes'] as Array<any>).map(AeKeyframeFromWire)),
         'property': json['property'],
     };
 }
@@ -77,14 +77,14 @@ export function AeChannelFromJSONTyped(json: any, ignoreDiscriminator: boolean):
 /**
  * Encodes `AeChannel` as JSON-compatible data.
  */
-export function AeChannelToJSON(json: any): AeChannel {
-    return AeChannelToJSONTyped(json, false);
+export function AeChannelToWire(json: any): AeChannel {
+    return AeChannelToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeChannel` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeChannelToJSONTyped(value?: AeChannel | null, ignoreDiscriminator: boolean = false): any {
+export function AeChannelToWireTyped(value?: AeChannel | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -92,7 +92,7 @@ export function AeChannelToJSONTyped(value?: AeChannel | null, ignoreDiscriminat
     return {
         
         'axis': value['axis'],
-        'keyframes': ((value['keyframes'] as Array<any>).map(AeKeyframeToJSON)),
+        'keyframes': ((value['keyframes'] as Array<any>).map(AeKeyframeToWire)),
         'property': value['property'],
     };
 }

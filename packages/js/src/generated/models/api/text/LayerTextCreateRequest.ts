@@ -15,31 +15,31 @@
 import { mapValues } from '../../../runtime';
 import type { OsbOrigin } from '../../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../../core/OsbOrigin';
 import type { TextStyle } from '../../text/TextStyle';
 import {
-    TextStyleFromJSON,
-    TextStyleFromJSONTyped,
-    TextStyleToJSON,
-    TextStyleToJSONTyped,
+    TextStyleFromWire,
+    TextStyleFromWireTyped,
+    TextStyleToWire,
+    TextStyleToWireTyped,
 } from '../../text/TextStyle';
 import type { TextUnit } from '../../text/TextUnit';
 import {
-    TextUnitFromJSON,
-    TextUnitFromJSONTyped,
-    TextUnitToJSON,
-    TextUnitToJSONTyped,
+    TextUnitFromWire,
+    TextUnitFromWireTyped,
+    TextUnitToWire,
+    TextUnitToWireTyped,
 } from '../../text/TextUnit';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -95,53 +95,53 @@ export function instanceOfLayerTextCreateRequest(value: object): value is LayerT
 /**
  * Decodes JSON data into `LayerTextCreateRequest`.
  */
-export function LayerTextCreateRequestFromJSON(json: any): LayerTextCreateRequest {
-    return LayerTextCreateRequestFromJSONTyped(json, false);
+export function LayerTextCreateRequestFromWire(json: any): LayerTextCreateRequest {
+    return LayerTextCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `LayerTextCreateRequest`, optionally ignoring discriminators.
  */
-export function LayerTextCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): LayerTextCreateRequest {
+export function LayerTextCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): LayerTextCreateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'anchor': json['anchor'] == null ? undefined : OsbOriginFromJSON(json['anchor']),
+        'anchor': json['anchor'] == null ? undefined : OsbOriginFromWire(json['anchor']),
         'directory': json['directory'] == null ? undefined : json['directory'],
         'layer': json['layer'],
-        'position': json['position'] == null ? undefined : Vector2FromJSON(json['position']),
-        'style': json['style'] == null ? undefined : TextStyleFromJSON(json['style']),
+        'position': json['position'] == null ? undefined : Vector2FromWire(json['position']),
+        'style': json['style'] == null ? undefined : TextStyleFromWire(json['style']),
         'text': json['text'],
-        'unit': json['unit'] == null ? undefined : TextUnitFromJSON(json['unit']),
+        'unit': json['unit'] == null ? undefined : TextUnitFromWire(json['unit']),
     };
 }
 
 /**
  * Encodes `LayerTextCreateRequest` as JSON-compatible data.
  */
-export function LayerTextCreateRequestToJSON(json: any): LayerTextCreateRequest {
-    return LayerTextCreateRequestToJSONTyped(json, false);
+export function LayerTextCreateRequestToWire(json: any): LayerTextCreateRequest {
+    return LayerTextCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `LayerTextCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function LayerTextCreateRequestToJSONTyped(value?: LayerTextCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function LayerTextCreateRequestToWireTyped(value?: LayerTextCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'anchor': OsbOriginToJSON(value['anchor']),
+        'anchor': OsbOriginToWire(value['anchor']),
         'directory': value['directory'],
         'layer': value['layer'],
-        'position': Vector2ToJSON(value['position']),
-        'style': TextStyleToJSON(value['style']),
+        'position': Vector2ToWire(value['position']),
+        'style': TextStyleToWire(value['style']),
         'text': value['text'],
-        'unit': TextUnitToJSON(value['unit']),
+        'unit': TextUnitToWire(value['unit']),
     };
 }
 

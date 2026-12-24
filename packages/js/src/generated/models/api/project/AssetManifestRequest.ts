@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { AssetSource } from '../../project/AssetSource';
 import {
-    AssetSourceFromJSON,
-    AssetSourceFromJSONTyped,
-    AssetSourceToJSON,
-    AssetSourceToJSONTyped,
+    AssetSourceFromWire,
+    AssetSourceFromWireTyped,
+    AssetSourceToWire,
+    AssetSourceToWireTyped,
 } from '../../project/AssetSource';
 
 /**
@@ -49,20 +49,20 @@ export function instanceOfAssetManifestRequest(value: object): value is AssetMan
 /**
  * Decodes JSON data into `AssetManifestRequest`.
  */
-export function AssetManifestRequestFromJSON(json: any): AssetManifestRequest {
-    return AssetManifestRequestFromJSONTyped(json, false);
+export function AssetManifestRequestFromWire(json: any): AssetManifestRequest {
+    return AssetManifestRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AssetManifestRequest`, optionally ignoring discriminators.
  */
-export function AssetManifestRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): AssetManifestRequest {
+export function AssetManifestRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): AssetManifestRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'assets': ((json['assets'] as Array<any>).map(AssetSourceFromJSON)),
+        'assets': ((json['assets'] as Array<any>).map(AssetSourceFromWire)),
         'sbPrefix': json['sbPrefix'] === undefined ? undefined : json['sbPrefix'] === null ? null : json['sbPrefix'],
     };
 }
@@ -70,21 +70,21 @@ export function AssetManifestRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `AssetManifestRequest` as JSON-compatible data.
  */
-export function AssetManifestRequestToJSON(json: any): AssetManifestRequest {
-    return AssetManifestRequestToJSONTyped(json, false);
+export function AssetManifestRequestToWire(json: any): AssetManifestRequest {
+    return AssetManifestRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `AssetManifestRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AssetManifestRequestToJSONTyped(value?: AssetManifestRequest | null, ignoreDiscriminator: boolean = false): any {
+export function AssetManifestRequestToWireTyped(value?: AssetManifestRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'assets': ((value['assets'] as Array<any>).map(AssetSourceToJSON)),
+        'assets': ((value['assets'] as Array<any>).map(AssetSourceToWire)),
         'sbPrefix': value['sbPrefix'],
     };
 }

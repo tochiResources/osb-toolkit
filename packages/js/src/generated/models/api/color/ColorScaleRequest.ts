@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { ColorSpace } from '../../color/ColorSpace';
 import {
-    ColorSpaceFromJSON,
-    ColorSpaceFromJSONTyped,
-    ColorSpaceToJSON,
-    ColorSpaceToJSONTyped,
+    ColorSpaceFromWire,
+    ColorSpaceFromWireTyped,
+    ColorSpaceToWire,
+    ColorSpaceToWireTyped,
 } from '../../color/ColorSpace';
 import type { Vector4 } from '../../core/Vector4';
 import {
-    Vector4FromJSON,
-    Vector4FromJSONTyped,
-    Vector4ToJSON,
-    Vector4ToJSONTyped,
+    Vector4FromWire,
+    Vector4FromWireTyped,
+    Vector4ToWire,
+    Vector4ToWireTyped,
 } from '../../core/Vector4';
 
 /**
@@ -70,45 +70,45 @@ export function instanceOfColorScaleRequest(value: object): value is ColorScaleR
 /**
  * Decodes JSON data into `ColorScaleRequest`.
  */
-export function ColorScaleRequestFromJSON(json: any): ColorScaleRequest {
-    return ColorScaleRequestFromJSONTyped(json, false);
+export function ColorScaleRequestFromWire(json: any): ColorScaleRequest {
+    return ColorScaleRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorScaleRequest`, optionally ignoring discriminators.
  */
-export function ColorScaleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorScaleRequest {
+export function ColorScaleRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorScaleRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': Color4FromJSON(json['color']),
-        'factor': Vector4FromJSON(json['factor']),
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
+        'color': Color4FromWire(json['color']),
+        'factor': Vector4FromWire(json['factor']),
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromWire(json['space']),
     };
 }
 
 /**
  * Encodes `ColorScaleRequest` as JSON-compatible data.
  */
-export function ColorScaleRequestToJSON(json: any): ColorScaleRequest {
-    return ColorScaleRequestToJSONTyped(json, false);
+export function ColorScaleRequestToWire(json: any): ColorScaleRequest {
+    return ColorScaleRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorScaleRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorScaleRequestToJSONTyped(value?: ColorScaleRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorScaleRequestToWireTyped(value?: ColorScaleRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
-        'factor': Vector4ToJSON(value['factor']),
-        'space': ColorSpaceToJSON(value['space']),
+        'color': Color4ToWire(value['color']),
+        'factor': Vector4ToWire(value['factor']),
+        'space': ColorSpaceToWire(value['space']),
     };
 }
 

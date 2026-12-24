@@ -45,28 +45,28 @@ export function instanceOfAeItemKind(value: any): boolean {
 /**
  * Decodes JSON data into `AeItemKind`.
  */
-export function AeItemKindFromJSON(json: any): AeItemKind {
-    return AeItemKindFromJSONTyped(json, false);
+export function AeItemKindFromWire(json: any): AeItemKind {
+    return AeItemKindFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeItemKind`, optionally ignoring discriminators.
  */
-export function AeItemKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeItemKind {
+export function AeItemKindFromWireTyped(json: any, ignoreDiscriminator: boolean): AeItemKind {
     return json as AeItemKind;
 }
 
 /**
  * Encodes `AeItemKind` as JSON-compatible data.
  */
-export function AeItemKindToJSON(value?: AeItemKind | null): any {
+export function AeItemKindToWire(value?: AeItemKind | null): any {
     return value as any;
 }
 
 /**
  * Encodes `AeItemKind` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeItemKindToJSONTyped(value: any, ignoreDiscriminator: boolean): AeItemKind {
+export function AeItemKindToWireTyped(value: any, ignoreDiscriminator: boolean): AeItemKind {
     return value as AeItemKind;
 }
 

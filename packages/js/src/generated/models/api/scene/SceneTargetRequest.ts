@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { OsbLayer } from '../../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../../core/OsbLayer';
 import type { Scene2d } from '../../scene/Scene2d';
 import {
-    Scene2dFromJSON,
-    Scene2dFromJSONTyped,
-    Scene2dToJSON,
-    Scene2dToJSONTyped,
+    Scene2dFromWire,
+    Scene2dFromWireTyped,
+    Scene2dToWire,
+    Scene2dToWireTyped,
 } from '../../scene/Scene2d';
 import type { Scene3d } from '../../scene/Scene3d';
 import {
-    Scene3dFromJSON,
-    Scene3dFromJSONTyped,
-    Scene3dToJSON,
-    Scene3dToJSONTyped,
+    Scene3dFromWire,
+    Scene3dFromWireTyped,
+    Scene3dToWire,
+    Scene3dToWireTyped,
 } from '../../scene/Scene3d';
 
 /**
@@ -72,47 +72,47 @@ export function instanceOfSceneTargetRequest(value: object): value is SceneTarge
 /**
  * Decodes JSON data into `SceneTargetRequest`.
  */
-export function SceneTargetRequestFromJSON(json: any): SceneTargetRequest {
-    return SceneTargetRequestFromJSONTyped(json, false);
+export function SceneTargetRequestFromWire(json: any): SceneTargetRequest {
+    return SceneTargetRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SceneTargetRequest`, optionally ignoring discriminators.
  */
-export function SceneTargetRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SceneTargetRequest {
+export function SceneTargetRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SceneTargetRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
+        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromWire(json['layer']),
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'scene': json['scene'] === undefined ? undefined : json['scene'] === null ? null : Scene2dFromJSON(json['scene']),
-        'scene3d': json['scene3d'] === undefined ? undefined : json['scene3d'] === null ? null : Scene3dFromJSON(json['scene3d']),
+        'scene': json['scene'] === undefined ? undefined : json['scene'] === null ? null : Scene2dFromWire(json['scene']),
+        'scene3d': json['scene3d'] === undefined ? undefined : json['scene3d'] === null ? null : Scene3dFromWire(json['scene3d']),
     };
 }
 
 /**
  * Encodes `SceneTargetRequest` as JSON-compatible data.
  */
-export function SceneTargetRequestToJSON(json: any): SceneTargetRequest {
-    return SceneTargetRequestToJSONTyped(json, false);
+export function SceneTargetRequestToWire(json: any): SceneTargetRequest {
+    return SceneTargetRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SceneTargetRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SceneTargetRequestToJSONTyped(value?: SceneTargetRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SceneTargetRequestToWireTyped(value?: SceneTargetRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'layer': OsbLayerToJSON(value['layer']),
+        'layer': OsbLayerToWire(value['layer']),
         'name': value['name'],
-        'scene': Scene2dToJSON(value['scene']),
-        'scene3d': Scene3dToJSON(value['scene3d']),
+        'scene': Scene2dToWire(value['scene']),
+        'scene3d': Scene3dToWire(value['scene3d']),
     };
 }
 

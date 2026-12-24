@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Scene2d } from '../../scene/Scene2d';
 import {
-    Scene2dFromJSON,
-    Scene2dFromJSONTyped,
-    Scene2dToJSON,
-    Scene2dToJSONTyped,
+    Scene2dFromWire,
+    Scene2dFromWireTyped,
+    Scene2dToWire,
+    Scene2dToWireTyped,
 } from '../../scene/Scene2d';
 import type { Scene3d } from '../../scene/Scene3d';
 import {
-    Scene3dFromJSON,
-    Scene3dFromJSONTyped,
-    Scene3dToJSON,
-    Scene3dToJSONTyped,
+    Scene3dFromWire,
+    Scene3dFromWireTyped,
+    Scene3dToWire,
+    Scene3dToWireTyped,
 } from '../../scene/Scene3d';
 
 /**
@@ -63,14 +63,14 @@ export function instanceOfRuntimeObjectLookupRequest(value: object): value is Ru
 /**
  * Decodes JSON data into `RuntimeObjectLookupRequest`.
  */
-export function RuntimeObjectLookupRequestFromJSON(json: any): RuntimeObjectLookupRequest {
-    return RuntimeObjectLookupRequestFromJSONTyped(json, false);
+export function RuntimeObjectLookupRequestFromWire(json: any): RuntimeObjectLookupRequest {
+    return RuntimeObjectLookupRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `RuntimeObjectLookupRequest`, optionally ignoring discriminators.
  */
-export function RuntimeObjectLookupRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): RuntimeObjectLookupRequest {
+export function RuntimeObjectLookupRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): RuntimeObjectLookupRequest {
     if (json == null) {
         return json;
     }
@@ -78,22 +78,22 @@ export function RuntimeObjectLookupRequestFromJSONTyped(json: any, ignoreDiscrim
         
         'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'scene': json['scene'] === undefined ? undefined : json['scene'] === null ? null : Scene2dFromJSON(json['scene']),
-        'scene3d': json['scene3d'] === undefined ? undefined : json['scene3d'] === null ? null : Scene3dFromJSON(json['scene3d']),
+        'scene': json['scene'] === undefined ? undefined : json['scene'] === null ? null : Scene2dFromWire(json['scene']),
+        'scene3d': json['scene3d'] === undefined ? undefined : json['scene3d'] === null ? null : Scene3dFromWire(json['scene3d']),
     };
 }
 
 /**
  * Encodes `RuntimeObjectLookupRequest` as JSON-compatible data.
  */
-export function RuntimeObjectLookupRequestToJSON(json: any): RuntimeObjectLookupRequest {
-    return RuntimeObjectLookupRequestToJSONTyped(json, false);
+export function RuntimeObjectLookupRequestToWire(json: any): RuntimeObjectLookupRequest {
+    return RuntimeObjectLookupRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `RuntimeObjectLookupRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function RuntimeObjectLookupRequestToJSONTyped(value?: RuntimeObjectLookupRequest | null, ignoreDiscriminator: boolean = false): any {
+export function RuntimeObjectLookupRequestToWireTyped(value?: RuntimeObjectLookupRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -102,8 +102,8 @@ export function RuntimeObjectLookupRequestToJSONTyped(value?: RuntimeObjectLooku
         
         'index': value['index'],
         'name': value['name'],
-        'scene': Scene2dToJSON(value['scene']),
-        'scene3d': Scene3dToJSON(value['scene3d']),
+        'scene': Scene2dToWire(value['scene']),
+        'scene3d': Scene3dToWire(value['scene3d']),
     };
 }
 

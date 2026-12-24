@@ -39,14 +39,14 @@ export function instanceOfIoPickResult(value: object): value is IoPickResult {
 /**
  * Decodes JSON data into `IoPickResult`.
  */
-export function IoPickResultFromJSON(json: any): IoPickResult {
-    return IoPickResultFromJSONTyped(json, false);
+export function IoPickResultFromWire(json: any): IoPickResult {
+    return IoPickResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoPickResult`, optionally ignoring discriminators.
  */
-export function IoPickResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoPickResult {
+export function IoPickResultFromWireTyped(json: any, ignoreDiscriminator: boolean): IoPickResult {
     if (json == null) {
         return json;
     }
@@ -59,14 +59,14 @@ export function IoPickResultFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `IoPickResult` as JSON-compatible data.
  */
-export function IoPickResultToJSON(json: any): IoPickResult {
-    return IoPickResultToJSONTyped(json, false);
+export function IoPickResultToWire(json: any): IoPickResult {
+    return IoPickResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoPickResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoPickResultToJSONTyped(value?: IoPickResult | null, ignoreDiscriminator: boolean = false): any {
+export function IoPickResultToWireTyped(value?: IoPickResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -50,43 +50,43 @@ export function instanceOfVector2SubtractRequest(value: object): value is Vector
 /**
  * Decodes JSON data into `Vector2SubtractRequest`.
  */
-export function Vector2SubtractRequestFromJSON(json: any): Vector2SubtractRequest {
-    return Vector2SubtractRequestFromJSONTyped(json, false);
+export function Vector2SubtractRequestFromWire(json: any): Vector2SubtractRequest {
+    return Vector2SubtractRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Vector2SubtractRequest`, optionally ignoring discriminators.
  */
-export function Vector2SubtractRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Vector2SubtractRequest {
+export function Vector2SubtractRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Vector2SubtractRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'a': Vector2FromJSON(json['a']),
-        'b': Vector2FromJSON(json['b']),
+        'a': Vector2FromWire(json['a']),
+        'b': Vector2FromWire(json['b']),
     };
 }
 
 /**
  * Encodes `Vector2SubtractRequest` as JSON-compatible data.
  */
-export function Vector2SubtractRequestToJSON(json: any): Vector2SubtractRequest {
-    return Vector2SubtractRequestToJSONTyped(json, false);
+export function Vector2SubtractRequestToWire(json: any): Vector2SubtractRequest {
+    return Vector2SubtractRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Vector2SubtractRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Vector2SubtractRequestToJSONTyped(value?: Vector2SubtractRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Vector2SubtractRequestToWireTyped(value?: Vector2SubtractRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'a': Vector2ToJSON(value['a']),
-        'b': Vector2ToJSON(value['b']),
+        'a': Vector2ToWire(value['a']),
+        'b': Vector2ToWire(value['b']),
     };
 }
 

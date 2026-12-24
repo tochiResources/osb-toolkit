@@ -41,14 +41,14 @@ export function instanceOfCreateInvertRequest(value: object): value is CreateInv
 /**
  * Decodes JSON data into `CreateInvertRequest`.
  */
-export function CreateInvertRequestFromJSON(json: any): CreateInvertRequest {
-    return CreateInvertRequestFromJSONTyped(json, false);
+export function CreateInvertRequestFromWire(json: any): CreateInvertRequest {
+    return CreateInvertRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateInvertRequest`, optionally ignoring discriminators.
  */
-export function CreateInvertRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateInvertRequest {
+export function CreateInvertRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateInvertRequest {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function CreateInvertRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `CreateInvertRequest` as JSON-compatible data.
  */
-export function CreateInvertRequestToJSON(json: any): CreateInvertRequest {
-    return CreateInvertRequestToJSONTyped(json, false);
+export function CreateInvertRequestToWire(json: any): CreateInvertRequest {
+    return CreateInvertRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateInvertRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateInvertRequestToJSONTyped(value?: CreateInvertRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateInvertRequestToWireTyped(value?: CreateInvertRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

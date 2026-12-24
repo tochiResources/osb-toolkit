@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
-    Object3dFromJSON,
-    Object3dFromJSONTyped,
-    Object3dToJSON,
-    Object3dToJSONTyped,
+    Object3dFromWire,
+    Object3dFromWireTyped,
+    Object3dToWire,
+    Object3dToWireTyped,
 } from '../../storyboard/Object3d';
 
 /**
@@ -50,35 +50,35 @@ export function instanceOfObject3dRemoveChildrenRequest(value: object): value is
 /**
  * Decodes JSON data into `Object3dRemoveChildrenRequest`.
  */
-export function Object3dRemoveChildrenRequestFromJSON(json: any): Object3dRemoveChildrenRequest {
-    return Object3dRemoveChildrenRequestFromJSONTyped(json, false);
+export function Object3dRemoveChildrenRequestFromWire(json: any): Object3dRemoveChildrenRequest {
+    return Object3dRemoveChildrenRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Object3dRemoveChildrenRequest`, optionally ignoring discriminators.
  */
-export function Object3dRemoveChildrenRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object3dRemoveChildrenRequest {
+export function Object3dRemoveChildrenRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Object3dRemoveChildrenRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'indexes': json['indexes'],
-        'object': Object3dFromJSON(json['object']),
+        'object': Object3dFromWire(json['object']),
     };
 }
 
 /**
  * Encodes `Object3dRemoveChildrenRequest` as JSON-compatible data.
  */
-export function Object3dRemoveChildrenRequestToJSON(json: any): Object3dRemoveChildrenRequest {
-    return Object3dRemoveChildrenRequestToJSONTyped(json, false);
+export function Object3dRemoveChildrenRequestToWire(json: any): Object3dRemoveChildrenRequest {
+    return Object3dRemoveChildrenRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Object3dRemoveChildrenRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Object3dRemoveChildrenRequestToJSONTyped(value?: Object3dRemoveChildrenRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Object3dRemoveChildrenRequestToWireTyped(value?: Object3dRemoveChildrenRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -86,7 +86,7 @@ export function Object3dRemoveChildrenRequestToJSONTyped(value?: Object3dRemoveC
     return {
         
         'indexes': value['indexes'],
-        'object': Object3dToJSON(value['object']),
+        'object': Object3dToWire(value['object']),
     };
 }
 

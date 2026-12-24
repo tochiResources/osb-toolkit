@@ -38,14 +38,14 @@ export function instanceOfMathRadiansRequest(value: object): value is MathRadian
 /**
  * Decodes JSON data into `MathRadiansRequest`.
  */
-export function MathRadiansRequestFromJSON(json: any): MathRadiansRequest {
-    return MathRadiansRequestFromJSONTyped(json, false);
+export function MathRadiansRequestFromWire(json: any): MathRadiansRequest {
+    return MathRadiansRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathRadiansRequest`, optionally ignoring discriminators.
  */
-export function MathRadiansRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathRadiansRequest {
+export function MathRadiansRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathRadiansRequest {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function MathRadiansRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `MathRadiansRequest` as JSON-compatible data.
  */
-export function MathRadiansRequestToJSON(json: any): MathRadiansRequest {
-    return MathRadiansRequestToJSONTyped(json, false);
+export function MathRadiansRequestToWire(json: any): MathRadiansRequest {
+    return MathRadiansRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathRadiansRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathRadiansRequestToJSONTyped(value?: MathRadiansRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MathRadiansRequestToWireTyped(value?: MathRadiansRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

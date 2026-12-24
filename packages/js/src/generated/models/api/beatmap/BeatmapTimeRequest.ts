@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Beatmap } from '../../beatmap/Beatmap';
 import {
-    BeatmapFromJSON,
-    BeatmapFromJSONTyped,
-    BeatmapToJSON,
-    BeatmapToJSONTyped,
+    BeatmapFromWire,
+    BeatmapFromWireTyped,
+    BeatmapToWire,
+    BeatmapToWireTyped,
 } from '../../beatmap/Beatmap';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfBeatmapTimeRequest(value: object): value is BeatmapTim
 /**
  * Decodes JSON data into `BeatmapTimeRequest`.
  */
-export function BeatmapTimeRequestFromJSON(json: any): BeatmapTimeRequest {
-    return BeatmapTimeRequestFromJSONTyped(json, false);
+export function BeatmapTimeRequestFromWire(json: any): BeatmapTimeRequest {
+    return BeatmapTimeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `BeatmapTimeRequest`, optionally ignoring discriminators.
  */
-export function BeatmapTimeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): BeatmapTimeRequest {
+export function BeatmapTimeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): BeatmapTimeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'beatmap': BeatmapFromJSON(json['beatmap']),
+        'beatmap': BeatmapFromWire(json['beatmap']),
         'time': json['time'],
     };
 }
@@ -71,21 +71,21 @@ export function BeatmapTimeRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `BeatmapTimeRequest` as JSON-compatible data.
  */
-export function BeatmapTimeRequestToJSON(json: any): BeatmapTimeRequest {
-    return BeatmapTimeRequestToJSONTyped(json, false);
+export function BeatmapTimeRequestToWire(json: any): BeatmapTimeRequest {
+    return BeatmapTimeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `BeatmapTimeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function BeatmapTimeRequestToJSONTyped(value?: BeatmapTimeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function BeatmapTimeRequestToWireTyped(value?: BeatmapTimeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'beatmap': BeatmapToJSON(value['beatmap']),
+        'beatmap': BeatmapToWire(value['beatmap']),
         'time': value['time'],
     };
 }

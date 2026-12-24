@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
-    Object3dFromJSON,
-    Object3dFromJSONTyped,
-    Object3dToJSON,
-    Object3dToJSONTyped,
+    Object3dFromWire,
+    Object3dFromWireTyped,
+    Object3dToWire,
+    Object3dToWireTyped,
 } from '../../storyboard/Object3d';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfObject3dRequest(value: object): value is Object3dReque
 /**
  * Decodes JSON data into `Object3dRequest`.
  */
-export function Object3dRequestFromJSON(json: any): Object3dRequest {
-    return Object3dRequestFromJSONTyped(json, false);
+export function Object3dRequestFromWire(json: any): Object3dRequest {
+    return Object3dRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Object3dRequest`, optionally ignoring discriminators.
  */
-export function Object3dRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object3dRequest {
+export function Object3dRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Object3dRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'object': Object3dFromJSON(json['object']),
+        'object': Object3dFromWire(json['object']),
     };
 }
 
 /**
  * Encodes `Object3dRequest` as JSON-compatible data.
  */
-export function Object3dRequestToJSON(json: any): Object3dRequest {
-    return Object3dRequestToJSONTyped(json, false);
+export function Object3dRequestToWire(json: any): Object3dRequest {
+    return Object3dRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Object3dRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Object3dRequestToJSONTyped(value?: Object3dRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Object3dRequestToWireTyped(value?: Object3dRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'object': Object3dToJSON(value['object']),
+        'object': Object3dToWire(value['object']),
     };
 }
 

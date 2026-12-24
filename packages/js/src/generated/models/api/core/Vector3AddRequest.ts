@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector3 } from '../../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../../core/Vector3';
 
 /**
@@ -50,43 +50,43 @@ export function instanceOfVector3AddRequest(value: object): value is Vector3AddR
 /**
  * Decodes JSON data into `Vector3AddRequest`.
  */
-export function Vector3AddRequestFromJSON(json: any): Vector3AddRequest {
-    return Vector3AddRequestFromJSONTyped(json, false);
+export function Vector3AddRequestFromWire(json: any): Vector3AddRequest {
+    return Vector3AddRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Vector3AddRequest`, optionally ignoring discriminators.
  */
-export function Vector3AddRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Vector3AddRequest {
+export function Vector3AddRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Vector3AddRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'a': Vector3FromJSON(json['a']),
-        'b': Vector3FromJSON(json['b']),
+        'a': Vector3FromWire(json['a']),
+        'b': Vector3FromWire(json['b']),
     };
 }
 
 /**
  * Encodes `Vector3AddRequest` as JSON-compatible data.
  */
-export function Vector3AddRequestToJSON(json: any): Vector3AddRequest {
-    return Vector3AddRequestToJSONTyped(json, false);
+export function Vector3AddRequestToWire(json: any): Vector3AddRequest {
+    return Vector3AddRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Vector3AddRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Vector3AddRequestToJSONTyped(value?: Vector3AddRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Vector3AddRequestToWireTyped(value?: Vector3AddRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'a': Vector3ToJSON(value['a']),
-        'b': Vector3ToJSON(value['b']),
+        'a': Vector3ToWire(value['a']),
+        'b': Vector3ToWire(value['b']),
     };
 }
 

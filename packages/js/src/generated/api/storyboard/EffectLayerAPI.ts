@@ -15,43 +15,43 @@
 import * as runtime from '../../runtime';
 import {
     type Effect,
-    EffectFromJSON,
-    EffectToJSON,
+    EffectFromWire,
+    EffectToWire,
 } from '../../models/index';
 import {
     type EffectLayerAddEffectsRequest,
-    EffectLayerAddEffectsRequestFromJSON,
-    EffectLayerAddEffectsRequestToJSON,
+    EffectLayerAddEffectsRequestFromWire,
+    EffectLayerAddEffectsRequestToWire,
 } from '../../models/index';
 import {
     type EffectLayerAddRequest,
-    EffectLayerAddRequestFromJSON,
-    EffectLayerAddRequestToJSON,
+    EffectLayerAddRequestFromWire,
+    EffectLayerAddRequestToWire,
 } from '../../models/index';
 import {
     type EffectLayerGetEffectsRequest,
-    EffectLayerGetEffectsRequestFromJSON,
-    EffectLayerGetEffectsRequestToJSON,
+    EffectLayerGetEffectsRequestFromWire,
+    EffectLayerGetEffectsRequestToWire,
 } from '../../models/index';
 import {
     type EffectLayerGetRequest,
-    EffectLayerGetRequestFromJSON,
-    EffectLayerGetRequestToJSON,
+    EffectLayerGetRequestFromWire,
+    EffectLayerGetRequestToWire,
 } from '../../models/index';
 import {
     type EffectLayerRemoveEffectsRequest,
-    EffectLayerRemoveEffectsRequestFromJSON,
-    EffectLayerRemoveEffectsRequestToJSON,
+    EffectLayerRemoveEffectsRequestFromWire,
+    EffectLayerRemoveEffectsRequestToWire,
 } from '../../models/index';
 import {
     type EffectLayerRemoveRequest,
-    EffectLayerRemoveRequestFromJSON,
-    EffectLayerRemoveRequestToJSON,
+    EffectLayerRemoveRequestFromWire,
+    EffectLayerRemoveRequestToWire,
 } from '../../models/index';
 import {
     type EffectsResult,
-    EffectsResultFromJSON,
-    EffectsResultToJSON,
+    EffectsResultFromWire,
+    EffectsResultToWire,
 } from '../../models/index';
 
 /**
@@ -82,9 +82,10 @@ export class EffectLayerAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EffectLayerAddRequestToJSON(requestParameters['effectLayerAddRequest']),
+            body: EffectLayerAddRequestToWire(effectLayerAddRequest),
+            onProgress: (effectLayerAddRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -109,9 +110,10 @@ export class EffectLayerAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EffectLayerAddEffectsRequestToJSON(requestParameters['effectLayerAddEffectsRequest']),
+            body: EffectLayerAddEffectsRequestToWire(effectLayerAddEffectsRequest),
+            onProgress: (effectLayerAddEffectsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectsResultFromJSON(response.json());
+        return EffectsResultFromWire(response.json());
     }
 
     /**
@@ -136,9 +138,10 @@ export class EffectLayerAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EffectLayerGetRequestToJSON(requestParameters['effectLayerGetRequest']),
+            body: EffectLayerGetRequestToWire(effectLayerGetRequest),
+            onProgress: (effectLayerGetRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -163,9 +166,10 @@ export class EffectLayerAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EffectLayerGetEffectsRequestToJSON(requestParameters['effectLayerGetEffectsRequest']),
+            body: EffectLayerGetEffectsRequestToWire(effectLayerGetEffectsRequest),
+            onProgress: (effectLayerGetEffectsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectsResultFromJSON(response.json());
+        return EffectsResultFromWire(response.json());
     }
 
     /**
@@ -190,9 +194,10 @@ export class EffectLayerAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EffectLayerRemoveRequestToJSON(requestParameters['effectLayerRemoveRequest']),
+            body: EffectLayerRemoveRequestToWire(effectLayerRemoveRequest),
+            onProgress: (effectLayerRemoveRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -217,9 +222,10 @@ export class EffectLayerAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EffectLayerRemoveEffectsRequestToJSON(requestParameters['effectLayerRemoveEffectsRequest']),
+            body: EffectLayerRemoveEffectsRequestToWire(effectLayerRemoveEffectsRequest),
+            onProgress: (effectLayerRemoveEffectsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectsResultFromJSON(response.json());
+        return EffectsResultFromWire(response.json());
     }
 
 }

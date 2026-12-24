@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { AeDocument } from '../../interop/AeDocument';
 import {
-    AeDocumentFromJSON,
-    AeDocumentFromJSONTyped,
-    AeDocumentToJSON,
-    AeDocumentToJSONTyped,
+    AeDocumentFromWire,
+    AeDocumentFromWireTyped,
+    AeDocumentToWire,
+    AeDocumentToWireTyped,
 } from '../../interop/AeDocument';
 
 /**
@@ -53,21 +53,21 @@ export function instanceOfAeWriteDocumentRequest(value: object): value is AeWrit
 /**
  * Decodes JSON data into `AeWriteDocumentRequest`.
  */
-export function AeWriteDocumentRequestFromJSON(json: any): AeWriteDocumentRequest {
-    return AeWriteDocumentRequestFromJSONTyped(json, false);
+export function AeWriteDocumentRequestFromWire(json: any): AeWriteDocumentRequest {
+    return AeWriteDocumentRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeWriteDocumentRequest`, optionally ignoring discriminators.
  */
-export function AeWriteDocumentRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeWriteDocumentRequest {
+export function AeWriteDocumentRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): AeWriteDocumentRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'allowLosses': json['allowLosses'] == null ? undefined : json['allowLosses'],
-        'document': AeDocumentFromJSON(json['document']),
+        'document': AeDocumentFromWire(json['document']),
         'path': json['path'] === undefined ? undefined : json['path'] === null ? null : json['path'],
     };
 }
@@ -75,14 +75,14 @@ export function AeWriteDocumentRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `AeWriteDocumentRequest` as JSON-compatible data.
  */
-export function AeWriteDocumentRequestToJSON(json: any): AeWriteDocumentRequest {
-    return AeWriteDocumentRequestToJSONTyped(json, false);
+export function AeWriteDocumentRequestToWire(json: any): AeWriteDocumentRequest {
+    return AeWriteDocumentRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeWriteDocumentRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeWriteDocumentRequestToJSONTyped(value?: AeWriteDocumentRequest | null, ignoreDiscriminator: boolean = false): any {
+export function AeWriteDocumentRequestToWireTyped(value?: AeWriteDocumentRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -90,7 +90,7 @@ export function AeWriteDocumentRequestToJSONTyped(value?: AeWriteDocumentRequest
     return {
         
         'allowLosses': value['allowLosses'],
-        'document': AeDocumentToJSON(value['document']),
+        'document': AeDocumentToWire(value['document']),
         'path': value['path'],
     };
 }

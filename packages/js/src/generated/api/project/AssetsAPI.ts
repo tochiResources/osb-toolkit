@@ -15,33 +15,33 @@
 import * as runtime from '../../runtime';
 import {
     type AssetCopyPlan,
-    AssetCopyPlanFromJSON,
-    AssetCopyPlanToJSON,
+    AssetCopyPlanFromWire,
+    AssetCopyPlanToWire,
 } from '../../models/index';
 import {
     type AssetCopyPlanRequest,
-    AssetCopyPlanRequestFromJSON,
-    AssetCopyPlanRequestToJSON,
+    AssetCopyPlanRequestFromWire,
+    AssetCopyPlanRequestToWire,
 } from '../../models/index';
 import {
     type AssetCopyRequest,
-    AssetCopyRequestFromJSON,
-    AssetCopyRequestToJSON,
+    AssetCopyRequestFromWire,
+    AssetCopyRequestToWire,
 } from '../../models/index';
 import {
     type AssetManifest,
-    AssetManifestFromJSON,
-    AssetManifestToJSON,
+    AssetManifestFromWire,
+    AssetManifestToWire,
 } from '../../models/index';
 import {
     type AssetManifestRequest,
-    AssetManifestRequestFromJSON,
-    AssetManifestRequestToJSON,
+    AssetManifestRequestFromWire,
+    AssetManifestRequestToWire,
 } from '../../models/index';
 import {
     type IntResult,
-    IntResultFromJSON,
-    IntResultToJSON,
+    IntResultFromWire,
+    IntResultToWire,
 } from '../../models/index';
 
 /**
@@ -72,9 +72,10 @@ export class AssetsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: AssetCopyRequestToJSON(requestParameters['assetCopyRequest']),
+            body: AssetCopyRequestToWire(assetCopyRequest),
+            onProgress: (assetCopyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IntResultFromJSON(response.json());
+        return IntResultFromWire(response.json());
     }
 
     /**
@@ -99,9 +100,10 @@ export class AssetsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: AssetCopyPlanRequestToJSON(requestParameters['assetCopyPlanRequest']),
+            body: AssetCopyPlanRequestToWire(assetCopyPlanRequest),
+            onProgress: (assetCopyPlanRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return AssetCopyPlanFromJSON(response.json());
+        return AssetCopyPlanFromWire(response.json());
     }
 
     /**
@@ -126,9 +128,10 @@ export class AssetsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: AssetManifestRequestToJSON(requestParameters['assetManifestRequest']),
+            body: AssetManifestRequestToWire(assetManifestRequest),
+            onProgress: (assetManifestRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return AssetManifestFromJSON(response.json());
+        return AssetManifestFromWire(response.json());
     }
 
 }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { BakedCommand } from './BakedCommand';
 import {
-    BakedCommandFromJSON,
-    BakedCommandFromJSONTyped,
-    BakedCommandToJSON,
-    BakedCommandToJSONTyped,
+    BakedCommandFromWire,
+    BakedCommandFromWireTyped,
+    BakedCommandToWire,
+    BakedCommandToWireTyped,
 } from './BakedCommand';
 
 /**
@@ -75,21 +75,21 @@ export function instanceOfBakedSprite(value: object): value is BakedSprite {
 /**
  * Decodes JSON data into `BakedSprite`.
  */
-export function BakedSpriteFromJSON(json: any): BakedSprite {
-    return BakedSpriteFromJSONTyped(json, false);
+export function BakedSpriteFromWire(json: any): BakedSprite {
+    return BakedSpriteFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `BakedSprite`, optionally ignoring discriminators.
  */
-export function BakedSpriteFromJSONTyped(json: any, ignoreDiscriminator: boolean): BakedSprite {
+export function BakedSpriteFromWireTyped(json: any, ignoreDiscriminator: boolean): BakedSprite {
     if (json == null) {
         return json;
     }
     return {
         
         'additive': json['additive'],
-        'commands': ((json['commands'] as Array<any>).map(BakedCommandFromJSON)),
+        'commands': ((json['commands'] as Array<any>).map(BakedCommandFromWire)),
         'depth': json['depth'],
         'layer': json['layer'],
         'origin': json['origin'],
@@ -101,14 +101,14 @@ export function BakedSpriteFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `BakedSprite` as JSON-compatible data.
  */
-export function BakedSpriteToJSON(json: any): BakedSprite {
-    return BakedSpriteToJSONTyped(json, false);
+export function BakedSpriteToWire(json: any): BakedSprite {
+    return BakedSpriteToWireTyped(json, false);
 }
 
 /**
  * Encodes `BakedSprite` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function BakedSpriteToJSONTyped(value?: BakedSprite | null, ignoreDiscriminator: boolean = false): any {
+export function BakedSpriteToWireTyped(value?: BakedSprite | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -116,7 +116,7 @@ export function BakedSpriteToJSONTyped(value?: BakedSprite | null, ignoreDiscrim
     return {
         
         'additive': value['additive'],
-        'commands': ((value['commands'] as Array<any>).map(BakedCommandToJSON)),
+        'commands': ((value['commands'] as Array<any>).map(BakedCommandToWire)),
         'depth': value['depth'],
         'layer': value['layer'],
         'origin': value['origin'],

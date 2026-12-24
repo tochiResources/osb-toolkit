@@ -69,14 +69,14 @@ export function instanceOfAeLight(value: object): value is AeLight {
 /**
  * Decodes JSON data into `AeLight`.
  */
-export function AeLightFromJSON(json: any): AeLight {
-    return AeLightFromJSONTyped(json, false);
+export function AeLightFromWire(json: any): AeLight {
+    return AeLightFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeLight`, optionally ignoring discriminators.
  */
-export function AeLightFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeLight {
+export function AeLightFromWireTyped(json: any, ignoreDiscriminator: boolean): AeLight {
     if (json == null) {
         return json;
     }
@@ -97,14 +97,14 @@ export function AeLightFromJSONTyped(json: any, ignoreDiscriminator: boolean): A
 /**
  * Encodes `AeLight` as JSON-compatible data.
  */
-export function AeLightToJSON(json: any): AeLight {
-    return AeLightToJSONTyped(json, false);
+export function AeLightToWire(json: any): AeLight {
+    return AeLightToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeLight` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeLightToJSONTyped(value?: AeLight | null, ignoreDiscriminator: boolean = false): any {
+export function AeLightToWireTyped(value?: AeLight | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

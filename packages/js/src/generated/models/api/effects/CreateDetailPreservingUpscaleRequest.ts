@@ -49,14 +49,14 @@ export function instanceOfCreateDetailPreservingUpscaleRequest(value: object): v
 /**
  * Decodes JSON data into `CreateDetailPreservingUpscaleRequest`.
  */
-export function CreateDetailPreservingUpscaleRequestFromJSON(json: any): CreateDetailPreservingUpscaleRequest {
-    return CreateDetailPreservingUpscaleRequestFromJSONTyped(json, false);
+export function CreateDetailPreservingUpscaleRequestFromWire(json: any): CreateDetailPreservingUpscaleRequest {
+    return CreateDetailPreservingUpscaleRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateDetailPreservingUpscaleRequest`, optionally ignoring discriminators.
  */
-export function CreateDetailPreservingUpscaleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateDetailPreservingUpscaleRequest {
+export function CreateDetailPreservingUpscaleRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateDetailPreservingUpscaleRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function CreateDetailPreservingUpscaleRequestFromJSONTyped(json: any, ign
 /**
  * Encodes `CreateDetailPreservingUpscaleRequest` as JSON-compatible data.
  */
-export function CreateDetailPreservingUpscaleRequestToJSON(json: any): CreateDetailPreservingUpscaleRequest {
-    return CreateDetailPreservingUpscaleRequestToJSONTyped(json, false);
+export function CreateDetailPreservingUpscaleRequestToWire(json: any): CreateDetailPreservingUpscaleRequest {
+    return CreateDetailPreservingUpscaleRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateDetailPreservingUpscaleRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateDetailPreservingUpscaleRequestToJSONTyped(value?: CreateDetailPreservingUpscaleRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateDetailPreservingUpscaleRequestToWireTyped(value?: CreateDetailPreservingUpscaleRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { DiagnosticCode } from './DiagnosticCode';
 import {
-    DiagnosticCodeFromJSON,
-    DiagnosticCodeFromJSONTyped,
-    DiagnosticCodeToJSON,
-    DiagnosticCodeToJSONTyped,
+    DiagnosticCodeFromWire,
+    DiagnosticCodeFromWireTyped,
+    DiagnosticCodeToWire,
+    DiagnosticCodeToWireTyped,
 } from './DiagnosticCode';
 import type { DiagnosticSeverity } from './DiagnosticSeverity';
 import {
-    DiagnosticSeverityFromJSON,
-    DiagnosticSeverityFromJSONTyped,
-    DiagnosticSeverityToJSON,
-    DiagnosticSeverityToJSONTyped,
+    DiagnosticSeverityFromWire,
+    DiagnosticSeverityFromWireTyped,
+    DiagnosticSeverityToWire,
+    DiagnosticSeverityToWireTyped,
 } from './DiagnosticSeverity';
 
 /**
@@ -76,23 +76,23 @@ export function instanceOfDiagnostic(value: object): value is Diagnostic {
 /**
  * Decodes JSON data into `Diagnostic`.
  */
-export function DiagnosticFromJSON(json: any): Diagnostic {
-    return DiagnosticFromJSONTyped(json, false);
+export function DiagnosticFromWire(json: any): Diagnostic {
+    return DiagnosticFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Diagnostic`, optionally ignoring discriminators.
  */
-export function DiagnosticFromJSONTyped(json: any, ignoreDiscriminator: boolean): Diagnostic {
+export function DiagnosticFromWireTyped(json: any, ignoreDiscriminator: boolean): Diagnostic {
     if (json == null) {
         return json;
     }
     return {
         
-        'code': DiagnosticCodeFromJSON(json['code']),
+        'code': DiagnosticCodeFromWire(json['code']),
         'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : json['layer'],
         'message': json['message'],
-        'severity': DiagnosticSeverityFromJSON(json['severity']),
+        'severity': DiagnosticSeverityFromWire(json['severity']),
         'sprite': json['sprite'] === undefined ? undefined : json['sprite'] === null ? null : json['sprite'],
         'time': json['time'] === undefined ? undefined : json['time'] === null ? null : json['time'],
     };
@@ -101,24 +101,24 @@ export function DiagnosticFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `Diagnostic` as JSON-compatible data.
  */
-export function DiagnosticToJSON(json: any): Diagnostic {
-    return DiagnosticToJSONTyped(json, false);
+export function DiagnosticToWire(json: any): Diagnostic {
+    return DiagnosticToWireTyped(json, false);
 }
 
 /**
  * Encodes `Diagnostic` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function DiagnosticToJSONTyped(value?: Diagnostic | null, ignoreDiscriminator: boolean = false): any {
+export function DiagnosticToWireTyped(value?: Diagnostic | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'code': DiagnosticCodeToJSON(value['code']),
+        'code': DiagnosticCodeToWire(value['code']),
         'layer': value['layer'],
         'message': value['message'],
-        'severity': DiagnosticSeverityToJSON(value['severity']),
+        'severity': DiagnosticSeverityToWire(value['severity']),
         'sprite': value['sprite'],
         'time': value['time'],
     };

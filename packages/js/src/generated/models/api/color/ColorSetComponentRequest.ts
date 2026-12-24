@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { ColorSpace } from '../../color/ColorSpace';
 import {
-    ColorSpaceFromJSON,
-    ColorSpaceFromJSONTyped,
-    ColorSpaceToJSON,
-    ColorSpaceToJSONTyped,
+    ColorSpaceFromWire,
+    ColorSpaceFromWireTyped,
+    ColorSpaceToWire,
+    ColorSpaceToWireTyped,
 } from '../../color/ColorSpace';
 
 /**
@@ -68,22 +68,22 @@ export function instanceOfColorSetComponentRequest(value: object): value is Colo
 /**
  * Decodes JSON data into `ColorSetComponentRequest`.
  */
-export function ColorSetComponentRequestFromJSON(json: any): ColorSetComponentRequest {
-    return ColorSetComponentRequestFromJSONTyped(json, false);
+export function ColorSetComponentRequestFromWire(json: any): ColorSetComponentRequest {
+    return ColorSetComponentRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorSetComponentRequest`, optionally ignoring discriminators.
  */
-export function ColorSetComponentRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorSetComponentRequest {
+export function ColorSetComponentRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorSetComponentRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': Color4FromJSON(json['color']),
+        'color': Color4FromWire(json['color']),
         'component': json['component'],
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromWire(json['space']),
         'value': json['value'],
     };
 }
@@ -91,23 +91,23 @@ export function ColorSetComponentRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `ColorSetComponentRequest` as JSON-compatible data.
  */
-export function ColorSetComponentRequestToJSON(json: any): ColorSetComponentRequest {
-    return ColorSetComponentRequestToJSONTyped(json, false);
+export function ColorSetComponentRequestToWire(json: any): ColorSetComponentRequest {
+    return ColorSetComponentRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorSetComponentRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorSetComponentRequestToJSONTyped(value?: ColorSetComponentRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorSetComponentRequestToWireTyped(value?: ColorSetComponentRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
         'component': value['component'],
-        'space': ColorSpaceToJSON(value['space']),
+        'space': ColorSpaceToWire(value['space']),
         'value': value['value'],
     };
 }

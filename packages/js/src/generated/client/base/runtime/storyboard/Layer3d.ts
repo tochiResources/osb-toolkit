@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Layer3dAPI } from '../../../../api/storyboard/Layer3dAPI';
 import type { Beatmap } from '../../../../models/beatmap/Beatmap';
@@ -111,7 +110,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`createAnimation: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer3dAPI(this.configuration).createAnimation({ ...options, layer: this.value } as Parameters<Layer3dAPI['createAnimation']>[0]));
+        const value = new Layer3dAPI(this.configuration).createAnimation({ ...options, layer: this.value } as Parameters<Layer3dAPI['createAnimation']>[0]);
         return this.createValueClient('Animation3d', value) as Animation3d;
     }
 
@@ -253,7 +252,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`createGameplayCursor3d: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer3dAPI(this.configuration).createGameplayCursor3d({ ...options, layer: this.value } as Parameters<Layer3dAPI['createGameplayCursor3d']>[0]));
+        const value = new Layer3dAPI(this.configuration).createGameplayCursor3d({ ...options, layer: this.value } as Parameters<Layer3dAPI['createGameplayCursor3d']>[0]);
         return this.createValueClient('Node3d', value) as Node3d;
     }
 
@@ -362,7 +361,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`createGameplayHitobjects3d: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer3dAPI(this.configuration).createGameplayHitobjects3d({ ...options, layer: this.value } as Parameters<Layer3dAPI['createGameplayHitobjects3d']>[0]));
+        const value = new Layer3dAPI(this.configuration).createGameplayHitobjects3d({ ...options, layer: this.value } as Parameters<Layer3dAPI['createGameplayHitobjects3d']>[0]);
         return this.createValueClient('Node3d', value) as Node3d;
     }
 
@@ -471,7 +470,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`createGameplaySpinners3d: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer3dAPI(this.configuration).createGameplaySpinners3d({ ...options, layer: this.value } as Parameters<Layer3dAPI['createGameplaySpinners3d']>[0]));
+        const value = new Layer3dAPI(this.configuration).createGameplaySpinners3d({ ...options, layer: this.value } as Parameters<Layer3dAPI['createGameplaySpinners3d']>[0]);
         return this.createValueClient('Node3d', value) as Node3d;
     }
 
@@ -543,7 +542,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`createLine: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer3dAPI(this.configuration).createLine({ ...options, layer: this.value } as Parameters<Layer3dAPI['createLine']>[0]));
+        const value = new Layer3dAPI(this.configuration).createLine({ ...options, layer: this.value } as Parameters<Layer3dAPI['createLine']>[0]);
         return this.createValueClient('Line3d', value) as Line3d;
     }
 
@@ -629,7 +628,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`createLineEx: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer3dAPI(this.configuration).createLineEx({ ...options, layer: this.value } as Parameters<Layer3dAPI['createLineEx']>[0]));
+        const value = new Layer3dAPI(this.configuration).createLineEx({ ...options, layer: this.value } as Parameters<Layer3dAPI['createLineEx']>[0]);
         return this.createValueClient('Line3d', value) as Line3d;
     }
 
@@ -673,7 +672,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`createMesh: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer3dAPI(this.configuration).createMesh({ ...options, layer: this.value } as Parameters<Layer3dAPI['createMesh']>[0]));
+        const value = new Layer3dAPI(this.configuration).createMesh({ ...options, layer: this.value } as Parameters<Layer3dAPI['createMesh']>[0]);
         return this.createValueClient('Mesh3d', value) as Mesh3d;
     }
 
@@ -745,7 +744,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`createSprite: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer3dAPI(this.configuration).createSprite({ ...options, layer: this.value } as Parameters<Layer3dAPI['createSprite']>[0]));
+        const value = new Layer3dAPI(this.configuration).createSprite({ ...options, layer: this.value } as Parameters<Layer3dAPI['createSprite']>[0]);
         return this.createValueClient('Sprite3d', value) as Sprite3d;
     }
 
@@ -831,7 +830,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`createText: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer3dAPI(this.configuration).createText({ ...options, layer: this.value } as Parameters<Layer3dAPI['createText']>[0]));
+        const value = new Layer3dAPI(this.configuration).createText({ ...options, layer: this.value } as Parameters<Layer3dAPI['createText']>[0]);
         return this.createValueClient('Node3d', value) as Node3d;
     }
 
@@ -903,7 +902,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`createTriangle: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer3dAPI(this.configuration).createTriangle({ ...options, layer: this.value } as Parameters<Layer3dAPI['createTriangle']>[0]));
+        const value = new Layer3dAPI(this.configuration).createTriangle({ ...options, layer: this.value } as Parameters<Layer3dAPI['createTriangle']>[0]);
         return this.createValueClient('Triangle3d', value) as Triangle3d;
     }
 
@@ -958,7 +957,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`getAnimation: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer3dAPI(this.configuration).getAnimation({ ...options, layer: this.value } as Parameters<Layer3dAPI['getAnimation']>[0]));
+        const value = new Layer3dAPI(this.configuration).getAnimation({ ...options, layer: this.value } as Parameters<Layer3dAPI['getAnimation']>[0]);
         return this.createValueClient('Animation3d', value) as Animation3d;
     }
 
@@ -1013,7 +1012,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`getLine: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer3dAPI(this.configuration).getLine({ ...options, layer: this.value } as Parameters<Layer3dAPI['getLine']>[0]));
+        const value = new Layer3dAPI(this.configuration).getLine({ ...options, layer: this.value } as Parameters<Layer3dAPI['getLine']>[0]);
         return this.createValueClient('Line3d', value) as Line3d;
     }
 
@@ -1068,7 +1067,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`getMesh: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer3dAPI(this.configuration).getMesh({ ...options, layer: this.value } as Parameters<Layer3dAPI['getMesh']>[0]));
+        const value = new Layer3dAPI(this.configuration).getMesh({ ...options, layer: this.value } as Parameters<Layer3dAPI['getMesh']>[0]);
         return this.createValueClient('Mesh3d', value) as Mesh3d;
     }
 
@@ -1123,7 +1122,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`getSprite: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer3dAPI(this.configuration).getSprite({ ...options, layer: this.value } as Parameters<Layer3dAPI['getSprite']>[0]));
+        const value = new Layer3dAPI(this.configuration).getSprite({ ...options, layer: this.value } as Parameters<Layer3dAPI['getSprite']>[0]);
         return this.createValueClient('Sprite3d', value) as Sprite3d;
     }
 
@@ -1178,7 +1177,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`getTriangle: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Layer3dAPI(this.configuration).getTriangle({ ...options, layer: this.value } as Parameters<Layer3dAPI['getTriangle']>[0]));
+        const value = new Layer3dAPI(this.configuration).getTriangle({ ...options, layer: this.value } as Parameters<Layer3dAPI['getTriangle']>[0]);
         return this.createValueClient('Triangle3d', value) as Triangle3d;
     }
 }

@@ -48,14 +48,14 @@ export function instanceOfSpriteTimeRequest(value: object): value is SpriteTimeR
 /**
  * Decodes JSON data into `SpriteTimeRequest`.
  */
-export function SpriteTimeRequestFromJSON(json: any): SpriteTimeRequest {
-    return SpriteTimeRequestFromJSONTyped(json, false);
+export function SpriteTimeRequestFromWire(json: any): SpriteTimeRequest {
+    return SpriteTimeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SpriteTimeRequest`, optionally ignoring discriminators.
  */
-export function SpriteTimeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteTimeRequest {
+export function SpriteTimeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SpriteTimeRequest {
     if (json == null) {
         return json;
     }
@@ -70,14 +70,14 @@ export function SpriteTimeRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `SpriteTimeRequest` as JSON-compatible data.
  */
-export function SpriteTimeRequestToJSON(json: any): SpriteTimeRequest {
-    return SpriteTimeRequestToJSONTyped(json, false);
+export function SpriteTimeRequestToWire(json: any): SpriteTimeRequest {
+    return SpriteTimeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SpriteTimeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpriteTimeRequestToJSONTyped(value?: SpriteTimeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SpriteTimeRequestToWireTyped(value?: SpriteTimeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

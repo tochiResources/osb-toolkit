@@ -41,14 +41,14 @@ export function instanceOfProjectComposition(value: object): value is ProjectCom
 /**
  * Decodes JSON data into `ProjectComposition`.
  */
-export function ProjectCompositionFromJSON(json: any): ProjectComposition {
-    return ProjectCompositionFromJSONTyped(json, false);
+export function ProjectCompositionFromWire(json: any): ProjectComposition {
+    return ProjectCompositionFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ProjectComposition`, optionally ignoring discriminators.
  */
-export function ProjectCompositionFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProjectComposition {
+export function ProjectCompositionFromWireTyped(json: any, ignoreDiscriminator: boolean): ProjectComposition {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function ProjectCompositionFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `ProjectComposition` as JSON-compatible data.
  */
-export function ProjectCompositionToJSON(json: any): ProjectComposition {
-    return ProjectCompositionToJSONTyped(json, false);
+export function ProjectCompositionToWire(json: any): ProjectComposition {
+    return ProjectCompositionToWireTyped(json, false);
 }
 
 /**
  * Encodes `ProjectComposition` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ProjectCompositionToJSONTyped(value?: ProjectComposition | null, ignoreDiscriminator: boolean = false): any {
+export function ProjectCompositionToWireTyped(value?: ProjectComposition | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

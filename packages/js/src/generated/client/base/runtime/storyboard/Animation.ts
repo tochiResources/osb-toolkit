@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import type { AnimationAPI } from '../../../../api/storyboard/AnimationAPI';
 import type { AnimationInfo } from '../../../../models/storyboard/AnimationInfo';
@@ -45,7 +44,7 @@ export abstract class Animation extends Sprite implements Disposable {
      * @returns The configured animation information
      */
     configure(options: SpriteConfigureOptions): AnimationInfo {
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.animationApi.configure({ layer: this.layer, sprite: this.sprite, ...options }));
+        return this.animationApi.configure({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
     /**
@@ -89,7 +88,7 @@ export abstract class Animation extends Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`frameAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.animationApi.frameAt({ layer: this.layer, sprite: this.sprite, ...options }));
+        return this.animationApi.frameAt({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
     /**
@@ -142,7 +141,7 @@ export abstract class Animation extends Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`stateAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.animationApi.stateAt({ layer: this.layer, sprite: this.sprite, ...options }));
+        return this.animationApi.stateAt({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
     /**
@@ -177,6 +176,6 @@ export abstract class Animation extends Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`texturePathAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.animationApi.texturePathAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.animationApi.texturePathAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 }

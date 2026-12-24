@@ -43,14 +43,14 @@ export function instanceOfMaskPoint(value: object): value is MaskPoint {
 /**
  * Decodes JSON data into `MaskPoint`.
  */
-export function MaskPointFromJSON(json: any): MaskPoint {
-    return MaskPointFromJSONTyped(json, false);
+export function MaskPointFromWire(json: any): MaskPoint {
+    return MaskPointFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MaskPoint`, optionally ignoring discriminators.
  */
-export function MaskPointFromJSONTyped(json: any, ignoreDiscriminator: boolean): MaskPoint {
+export function MaskPointFromWireTyped(json: any, ignoreDiscriminator: boolean): MaskPoint {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function MaskPointFromJSONTyped(json: any, ignoreDiscriminator: boolean):
 /**
  * Encodes `MaskPoint` as JSON-compatible data.
  */
-export function MaskPointToJSON(json: any): MaskPoint {
-    return MaskPointToJSONTyped(json, false);
+export function MaskPointToWire(json: any): MaskPoint {
+    return MaskPointToWireTyped(json, false);
 }
 
 /**
  * Encodes `MaskPoint` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MaskPointToJSONTyped(value?: MaskPoint | null, ignoreDiscriminator: boolean = false): any {
+export function MaskPointToWireTyped(value?: MaskPoint | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

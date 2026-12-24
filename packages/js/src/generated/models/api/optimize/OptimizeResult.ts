@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { OptimizeStats } from '../../optimize/OptimizeStats';
 import {
-    OptimizeStatsFromJSON,
-    OptimizeStatsFromJSONTyped,
-    OptimizeStatsToJSON,
-    OptimizeStatsToJSONTyped,
+    OptimizeStatsFromWire,
+    OptimizeStatsFromWireTyped,
+    OptimizeStatsToWire,
+    OptimizeStatsToWireTyped,
 } from '../../optimize/OptimizeStats';
 
 /**
@@ -50,35 +50,35 @@ export function instanceOfOptimizeResult(value: object): value is OptimizeResult
 /**
  * Decodes JSON data into `OptimizeResult`.
  */
-export function OptimizeResultFromJSON(json: any): OptimizeResult {
-    return OptimizeResultFromJSONTyped(json, false);
+export function OptimizeResultFromWire(json: any): OptimizeResult {
+    return OptimizeResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OptimizeResult`, optionally ignoring discriminators.
  */
-export function OptimizeResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptimizeResult {
+export function OptimizeResultFromWireTyped(json: any, ignoreDiscriminator: boolean): OptimizeResult {
     if (json == null) {
         return json;
     }
     return {
         
         'osb': json['osb'],
-        'stats': OptimizeStatsFromJSON(json['stats']),
+        'stats': OptimizeStatsFromWire(json['stats']),
     };
 }
 
 /**
  * Encodes `OptimizeResult` as JSON-compatible data.
  */
-export function OptimizeResultToJSON(json: any): OptimizeResult {
-    return OptimizeResultToJSONTyped(json, false);
+export function OptimizeResultToWire(json: any): OptimizeResult {
+    return OptimizeResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `OptimizeResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OptimizeResultToJSONTyped(value?: OptimizeResult | null, ignoreDiscriminator: boolean = false): any {
+export function OptimizeResultToWireTyped(value?: OptimizeResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -86,7 +86,7 @@ export function OptimizeResultToJSONTyped(value?: OptimizeResult | null, ignoreD
     return {
         
         'osb': value['osb'],
-        'stats': OptimizeStatsToJSON(value['stats']),
+        'stats': OptimizeStatsToWire(value['stats']),
     };
 }
 

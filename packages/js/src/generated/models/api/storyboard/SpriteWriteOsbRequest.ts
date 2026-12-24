@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { ExportSettings } from '../../io/ExportSettings';
 import {
-    ExportSettingsFromJSON,
-    ExportSettingsFromJSONTyped,
-    ExportSettingsToJSON,
-    ExportSettingsToJSONTyped,
+    ExportSettingsFromWire,
+    ExportSettingsFromWireTyped,
+    ExportSettingsToWire,
+    ExportSettingsToWireTyped,
 } from '../../io/ExportSettings';
 
 /**
@@ -54,20 +54,20 @@ export function instanceOfSpriteWriteOsbRequest(value: object): value is SpriteW
 /**
  * Decodes JSON data into `SpriteWriteOsbRequest`.
  */
-export function SpriteWriteOsbRequestFromJSON(json: any): SpriteWriteOsbRequest {
-    return SpriteWriteOsbRequestFromJSONTyped(json, false);
+export function SpriteWriteOsbRequestFromWire(json: any): SpriteWriteOsbRequest {
+    return SpriteWriteOsbRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SpriteWriteOsbRequest`, optionally ignoring discriminators.
  */
-export function SpriteWriteOsbRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteWriteOsbRequest {
+export function SpriteWriteOsbRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SpriteWriteOsbRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsFromJSON(json['exportSettings']),
+        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsFromWire(json['exportSettings']),
         'layer': json['layer'],
         'sprite': json['sprite'],
     };
@@ -76,21 +76,21 @@ export function SpriteWriteOsbRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `SpriteWriteOsbRequest` as JSON-compatible data.
  */
-export function SpriteWriteOsbRequestToJSON(json: any): SpriteWriteOsbRequest {
-    return SpriteWriteOsbRequestToJSONTyped(json, false);
+export function SpriteWriteOsbRequestToWire(json: any): SpriteWriteOsbRequest {
+    return SpriteWriteOsbRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SpriteWriteOsbRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpriteWriteOsbRequestToJSONTyped(value?: SpriteWriteOsbRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SpriteWriteOsbRequestToWireTyped(value?: SpriteWriteOsbRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'exportSettings': ExportSettingsToJSON(value['exportSettings']),
+        'exportSettings': ExportSettingsToWire(value['exportSettings']),
         'layer': value['layer'],
         'sprite': value['sprite'],
     };

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { World } from '../../scene/World';
 import {
-    WorldFromJSON,
-    WorldFromJSONTyped,
-    WorldToJSON,
-    WorldToJSONTyped,
+    WorldFromWire,
+    WorldFromWireTyped,
+    WorldToWire,
+    WorldToWireTyped,
 } from '../../scene/World';
 
 /**
@@ -49,35 +49,35 @@ export function instanceOfWorldTimeRequest(value: object): value is WorldTimeReq
 /**
  * Decodes JSON data into `WorldTimeRequest`.
  */
-export function WorldTimeRequestFromJSON(json: any): WorldTimeRequest {
-    return WorldTimeRequestFromJSONTyped(json, false);
+export function WorldTimeRequestFromWire(json: any): WorldTimeRequest {
+    return WorldTimeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `WorldTimeRequest`, optionally ignoring discriminators.
  */
-export function WorldTimeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): WorldTimeRequest {
+export function WorldTimeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): WorldTimeRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'time': json['time'] === undefined ? undefined : json['time'] === null ? null : json['time'],
-        'world': WorldFromJSON(json['world']),
+        'world': WorldFromWire(json['world']),
     };
 }
 
 /**
  * Encodes `WorldTimeRequest` as JSON-compatible data.
  */
-export function WorldTimeRequestToJSON(json: any): WorldTimeRequest {
-    return WorldTimeRequestToJSONTyped(json, false);
+export function WorldTimeRequestToWire(json: any): WorldTimeRequest {
+    return WorldTimeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `WorldTimeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function WorldTimeRequestToJSONTyped(value?: WorldTimeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function WorldTimeRequestToWireTyped(value?: WorldTimeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -85,7 +85,7 @@ export function WorldTimeRequestToJSONTyped(value?: WorldTimeRequest | null, ign
     return {
         
         'time': value['time'],
-        'world': WorldToJSON(value['world']),
+        'world': WorldToWire(value['world']),
     };
 }
 

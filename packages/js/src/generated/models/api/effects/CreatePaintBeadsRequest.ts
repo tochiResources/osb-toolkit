@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -135,26 +135,26 @@ export function instanceOfCreatePaintBeadsRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreatePaintBeadsRequest`.
  */
-export function CreatePaintBeadsRequestFromJSON(json: any): CreatePaintBeadsRequest {
-    return CreatePaintBeadsRequestFromJSONTyped(json, false);
+export function CreatePaintBeadsRequestFromWire(json: any): CreatePaintBeadsRequest {
+    return CreatePaintBeadsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreatePaintBeadsRequest`, optionally ignoring discriminators.
  */
-export function CreatePaintBeadsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreatePaintBeadsRequest {
+export function CreatePaintBeadsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreatePaintBeadsRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'brushPosition': json['brushPosition'] === undefined ? undefined : json['brushPosition'] === null ? null : Vector2FromJSON(json['brushPosition']),
+        'brushPosition': json['brushPosition'] === undefined ? undefined : json['brushPosition'] === null ? null : Vector2FromWire(json['brushPosition']),
         'density': json['density'] === undefined ? undefined : json['density'] === null ? null : json['density'],
-        'lightLightColor': json['lightLightColor'] === undefined ? undefined : json['lightLightColor'] === null ? null : Color4FromJSON(json['lightLightColor']),
+        'lightLightColor': json['lightLightColor'] === undefined ? undefined : json['lightLightColor'] === null ? null : Color4FromWire(json['lightLightColor']),
         'lightLightDirection': json['lightLightDirection'] === undefined ? undefined : json['lightLightDirection'] === null ? null : json['lightLightDirection'],
         'lightLightHeight': json['lightLightHeight'] === undefined ? undefined : json['lightLightHeight'] === null ? null : json['lightLightHeight'],
         'lightLightIntensity': json['lightLightIntensity'] === undefined ? undefined : json['lightLightIntensity'] === null ? null : json['lightLightIntensity'],
-        'lightLightPosition': json['lightLightPosition'] === undefined ? undefined : json['lightLightPosition'] === null ? null : Vector2FromJSON(json['lightLightPosition']),
+        'lightLightPosition': json['lightLightPosition'] === undefined ? undefined : json['lightLightPosition'] === null ? null : Vector2FromWire(json['lightLightPosition']),
         'lightLightType': json['lightLightType'] === undefined ? undefined : json['lightLightType'] === null ? null : json['lightLightType'],
         'lightUsing': json['lightUsing'] === undefined ? undefined : json['lightUsing'] === null ? null : json['lightUsing'],
         'reflection': json['reflection'] === undefined ? undefined : json['reflection'] === null ? null : json['reflection'],
@@ -176,27 +176,27 @@ export function CreatePaintBeadsRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreatePaintBeadsRequest` as JSON-compatible data.
  */
-export function CreatePaintBeadsRequestToJSON(json: any): CreatePaintBeadsRequest {
-    return CreatePaintBeadsRequestToJSONTyped(json, false);
+export function CreatePaintBeadsRequestToWire(json: any): CreatePaintBeadsRequest {
+    return CreatePaintBeadsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreatePaintBeadsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreatePaintBeadsRequestToJSONTyped(value?: CreatePaintBeadsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreatePaintBeadsRequestToWireTyped(value?: CreatePaintBeadsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'brushPosition': Vector2ToJSON(value['brushPosition']),
+        'brushPosition': Vector2ToWire(value['brushPosition']),
         'density': value['density'],
-        'lightLightColor': Color4ToJSON(value['lightLightColor']),
+        'lightLightColor': Color4ToWire(value['lightLightColor']),
         'lightLightDirection': value['lightLightDirection'],
         'lightLightHeight': value['lightLightHeight'],
         'lightLightIntensity': value['lightLightIntensity'],
-        'lightLightPosition': Vector2ToJSON(value['lightLightPosition']),
+        'lightLightPosition': Vector2ToWire(value['lightLightPosition']),
         'lightLightType': value['lightLightType'],
         'lightUsing': value['lightUsing'],
         'reflection': value['reflection'],

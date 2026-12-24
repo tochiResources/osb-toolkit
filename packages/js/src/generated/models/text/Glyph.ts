@@ -58,14 +58,14 @@ export function instanceOfGlyph(value: object): value is Glyph {
 /**
  * Decodes JSON data into `Glyph`.
  */
-export function GlyphFromJSON(json: any): Glyph {
-    return GlyphFromJSONTyped(json, false);
+export function GlyphFromWire(json: any): Glyph {
+    return GlyphFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Glyph`, optionally ignoring discriminators.
  */
-export function GlyphFromJSONTyped(json: any, ignoreDiscriminator: boolean): Glyph {
+export function GlyphFromWireTyped(json: any, ignoreDiscriminator: boolean): Glyph {
     if (json == null) {
         return json;
     }
@@ -83,14 +83,14 @@ export function GlyphFromJSONTyped(json: any, ignoreDiscriminator: boolean): Gly
 /**
  * Encodes `Glyph` as JSON-compatible data.
  */
-export function GlyphToJSON(json: any): Glyph {
-    return GlyphToJSONTyped(json, false);
+export function GlyphToWire(json: any): Glyph {
+    return GlyphToWireTyped(json, false);
 }
 
 /**
  * Encodes `Glyph` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GlyphToJSONTyped(value?: Glyph | null, ignoreDiscriminator: boolean = false): any {
+export function GlyphToWireTyped(value?: Glyph | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

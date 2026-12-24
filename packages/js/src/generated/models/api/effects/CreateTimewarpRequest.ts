@@ -145,14 +145,14 @@ export function instanceOfCreateTimewarpRequest(value: object): value is CreateT
 /**
  * Decodes JSON data into `CreateTimewarpRequest`.
  */
-export function CreateTimewarpRequestFromJSON(json: any): CreateTimewarpRequest {
-    return CreateTimewarpRequestFromJSONTyped(json, false);
+export function CreateTimewarpRequestFromWire(json: any): CreateTimewarpRequest {
+    return CreateTimewarpRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateTimewarpRequest`, optionally ignoring discriminators.
  */
-export function CreateTimewarpRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateTimewarpRequest {
+export function CreateTimewarpRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateTimewarpRequest {
     if (json == null) {
         return json;
     }
@@ -192,14 +192,14 @@ export function CreateTimewarpRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `CreateTimewarpRequest` as JSON-compatible data.
  */
-export function CreateTimewarpRequestToJSON(json: any): CreateTimewarpRequest {
-    return CreateTimewarpRequestToJSONTyped(json, false);
+export function CreateTimewarpRequestToWire(json: any): CreateTimewarpRequest {
+    return CreateTimewarpRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateTimewarpRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateTimewarpRequestToJSONTyped(value?: CreateTimewarpRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateTimewarpRequestToWireTyped(value?: CreateTimewarpRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfVector2NormalizeRequest(value: object): value is Vecto
 /**
  * Decodes JSON data into `Vector2NormalizeRequest`.
  */
-export function Vector2NormalizeRequestFromJSON(json: any): Vector2NormalizeRequest {
-    return Vector2NormalizeRequestFromJSONTyped(json, false);
+export function Vector2NormalizeRequestFromWire(json: any): Vector2NormalizeRequest {
+    return Vector2NormalizeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Vector2NormalizeRequest`, optionally ignoring discriminators.
  */
-export function Vector2NormalizeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Vector2NormalizeRequest {
+export function Vector2NormalizeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Vector2NormalizeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'value': Vector2FromJSON(json['value']),
+        'value': Vector2FromWire(json['value']),
     };
 }
 
 /**
  * Encodes `Vector2NormalizeRequest` as JSON-compatible data.
  */
-export function Vector2NormalizeRequestToJSON(json: any): Vector2NormalizeRequest {
-    return Vector2NormalizeRequestToJSONTyped(json, false);
+export function Vector2NormalizeRequestToWire(json: any): Vector2NormalizeRequest {
+    return Vector2NormalizeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Vector2NormalizeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Vector2NormalizeRequestToJSONTyped(value?: Vector2NormalizeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Vector2NormalizeRequestToWireTyped(value?: Vector2NormalizeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'value': Vector2ToJSON(value['value']),
+        'value': Vector2ToWire(value['value']),
     };
 }
 

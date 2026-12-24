@@ -15,63 +15,63 @@
 import * as runtime from '../../runtime';
 import {
     type Camera2dConfigureRequest,
-    Camera2dConfigureRequestFromJSON,
-    Camera2dConfigureRequestToJSON,
+    Camera2dConfigureRequestFromWire,
+    Camera2dConfigureRequestToWire,
 } from '../../models/index';
 import {
     type Camera2dDistanceRequest,
-    Camera2dDistanceRequestFromJSON,
-    Camera2dDistanceRequestToJSON,
+    Camera2dDistanceRequestFromWire,
+    Camera2dDistanceRequestToWire,
 } from '../../models/index';
 import {
     type Camera2dInfo,
-    Camera2dInfoFromJSON,
-    Camera2dInfoToJSON,
+    Camera2dInfoFromWire,
+    Camera2dInfoToWire,
 } from '../../models/index';
 import {
     type Camera2dRequest,
-    Camera2dRequestFromJSON,
-    Camera2dRequestToJSON,
+    Camera2dRequestFromWire,
+    Camera2dRequestToWire,
 } from '../../models/index';
 import {
     type Camera2dState,
-    Camera2dStateFromJSON,
-    Camera2dStateToJSON,
+    Camera2dStateFromWire,
+    Camera2dStateToWire,
 } from '../../models/index';
 import {
     type Camera2dStateRequest,
-    Camera2dStateRequestFromJSON,
-    Camera2dStateRequestToJSON,
+    Camera2dStateRequestFromWire,
+    Camera2dStateRequestToWire,
 } from '../../models/index';
 import {
     type Camera2dTimeRequest,
-    Camera2dTimeRequestFromJSON,
-    Camera2dTimeRequestToJSON,
+    Camera2dTimeRequestFromWire,
+    Camera2dTimeRequestToWire,
 } from '../../models/index';
 import {
     type ColorResult,
-    ColorResultFromJSON,
-    ColorResultToJSON,
+    ColorResultFromWire,
+    ColorResultToWire,
 } from '../../models/index';
 import {
     type LodSampleResult,
-    LodSampleResultFromJSON,
-    LodSampleResultToJSON,
+    LodSampleResultFromWire,
+    LodSampleResultToWire,
 } from '../../models/index';
 import {
     type ScalarResult,
-    ScalarResultFromJSON,
-    ScalarResultToJSON,
+    ScalarResultFromWire,
+    ScalarResultToWire,
 } from '../../models/index';
 import {
     type Vector2Result,
-    Vector2ResultFromJSON,
-    Vector2ResultToJSON,
+    Vector2ResultFromWire,
+    Vector2ResultToWire,
 } from '../../models/index';
 import {
     type WorldDofResult,
-    WorldDofResultFromJSON,
-    WorldDofResultToJSON,
+    WorldDofResultFromWire,
+    WorldDofResultToWire,
 } from '../../models/index';
 
 /**
@@ -102,9 +102,10 @@ export class Camera2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera2dTimeRequestToJSON(requestParameters['camera2dTimeRequest']),
+            body: Camera2dTimeRequestToWire(camera2dTimeRequest),
+            onProgress: (camera2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector2ResultFromJSON(response.json());
+        return Vector2ResultFromWire(response.json());
     }
 
     /**
@@ -129,9 +130,10 @@ export class Camera2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera2dTimeRequestToJSON(requestParameters['camera2dTimeRequest']),
+            body: Camera2dTimeRequestToWire(camera2dTimeRequest),
+            onProgress: (camera2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -156,9 +158,10 @@ export class Camera2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera2dConfigureRequestToJSON(requestParameters['camera2dConfigureRequest']),
+            body: Camera2dConfigureRequestToWire(camera2dConfigureRequest),
+            onProgress: (camera2dConfigureRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Camera2dInfoFromJSON(response.json());
+        return Camera2dInfoFromWire(response.json());
     }
 
     /**
@@ -183,9 +186,10 @@ export class Camera2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera2dDistanceRequestToJSON(requestParameters['camera2dDistanceRequest']),
+            body: Camera2dDistanceRequestToWire(camera2dDistanceRequest),
+            onProgress: (camera2dDistanceRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return WorldDofResultFromJSON(response.json());
+        return WorldDofResultFromWire(response.json());
     }
 
     /**
@@ -210,9 +214,10 @@ export class Camera2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera2dRequestToJSON(requestParameters['camera2dRequest']),
+            body: Camera2dRequestToWire(camera2dRequest),
+            onProgress: (camera2dRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Camera2dInfoFromJSON(response.json());
+        return Camera2dInfoFromWire(response.json());
     }
 
     /**
@@ -237,9 +242,10 @@ export class Camera2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera2dDistanceRequestToJSON(requestParameters['camera2dDistanceRequest']),
+            body: Camera2dDistanceRequestToWire(camera2dDistanceRequest),
+            onProgress: (camera2dDistanceRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return LodSampleResultFromJSON(response.json());
+        return LodSampleResultFromWire(response.json());
     }
 
     /**
@@ -264,9 +270,10 @@ export class Camera2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera2dTimeRequestToJSON(requestParameters['camera2dTimeRequest']),
+            body: Camera2dTimeRequestToWire(camera2dTimeRequest),
+            onProgress: (camera2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -291,9 +298,10 @@ export class Camera2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera2dTimeRequestToJSON(requestParameters['camera2dTimeRequest']),
+            body: Camera2dTimeRequestToWire(camera2dTimeRequest),
+            onProgress: (camera2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector2ResultFromJSON(response.json());
+        return Vector2ResultFromWire(response.json());
     }
 
     /**
@@ -318,9 +326,10 @@ export class Camera2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera2dTimeRequestToJSON(requestParameters['camera2dTimeRequest']),
+            body: Camera2dTimeRequestToWire(camera2dTimeRequest),
+            onProgress: (camera2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -345,9 +354,10 @@ export class Camera2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera2dStateRequestToJSON(requestParameters['camera2dStateRequest']),
+            body: Camera2dStateRequestToWire(camera2dStateRequest),
+            onProgress: (camera2dStateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Camera2dStateFromJSON(response.json());
+        return Camera2dStateFromWire(response.json());
     }
 
     /**
@@ -372,9 +382,10 @@ export class Camera2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera2dTimeRequestToJSON(requestParameters['camera2dTimeRequest']),
+            body: Camera2dTimeRequestToWire(camera2dTimeRequest),
+            onProgress: (camera2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector2ResultFromJSON(response.json());
+        return Vector2ResultFromWire(response.json());
     }
 
     /**
@@ -399,9 +410,10 @@ export class Camera2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera2dTimeRequestToJSON(requestParameters['camera2dTimeRequest']),
+            body: Camera2dTimeRequestToWire(camera2dTimeRequest),
+            onProgress: (camera2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -426,9 +438,10 @@ export class Camera2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera2dTimeRequestToJSON(requestParameters['camera2dTimeRequest']),
+            body: Camera2dTimeRequestToWire(camera2dTimeRequest),
+            onProgress: (camera2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector2ResultFromJSON(response.json());
+        return Vector2ResultFromWire(response.json());
     }
 
 }

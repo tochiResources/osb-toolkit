@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -72,14 +72,14 @@ export function instanceOfCreateStrobeLightRequest(value: object): value is Crea
 /**
  * Decodes JSON data into `CreateStrobeLightRequest`.
  */
-export function CreateStrobeLightRequestFromJSON(json: any): CreateStrobeLightRequest {
-    return CreateStrobeLightRequestFromJSONTyped(json, false);
+export function CreateStrobeLightRequestFromWire(json: any): CreateStrobeLightRequest {
+    return CreateStrobeLightRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateStrobeLightRequest`, optionally ignoring discriminators.
  */
-export function CreateStrobeLightRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateStrobeLightRequest {
+export function CreateStrobeLightRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateStrobeLightRequest {
     if (json == null) {
         return json;
     }
@@ -89,7 +89,7 @@ export function CreateStrobeLightRequestFromJSONTyped(json: any, ignoreDiscrimin
         'randomSeed': json['randomSeed'] === undefined ? undefined : json['randomSeed'] === null ? null : json['randomSeed'],
         'randomStrobeProbability': json['randomStrobeProbability'] === undefined ? undefined : json['randomStrobeProbability'] === null ? null : json['randomStrobeProbability'],
         'strobe': json['strobe'] === undefined ? undefined : json['strobe'] === null ? null : json['strobe'],
-        'strobeColor': json['strobeColor'] === undefined ? undefined : json['strobeColor'] === null ? null : Color4FromJSON(json['strobeColor']),
+        'strobeColor': json['strobeColor'] === undefined ? undefined : json['strobeColor'] === null ? null : Color4FromWire(json['strobeColor']),
         'strobeDuration': json['strobeDuration'] === undefined ? undefined : json['strobeDuration'] === null ? null : json['strobeDuration'],
         'strobeOperator': json['strobeOperator'] === undefined ? undefined : json['strobeOperator'] === null ? null : json['strobeOperator'],
         'strobePeriod': json['strobePeriod'] === undefined ? undefined : json['strobePeriod'] === null ? null : json['strobePeriod'],
@@ -99,14 +99,14 @@ export function CreateStrobeLightRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `CreateStrobeLightRequest` as JSON-compatible data.
  */
-export function CreateStrobeLightRequestToJSON(json: any): CreateStrobeLightRequest {
-    return CreateStrobeLightRequestToJSONTyped(json, false);
+export function CreateStrobeLightRequestToWire(json: any): CreateStrobeLightRequest {
+    return CreateStrobeLightRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateStrobeLightRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateStrobeLightRequestToJSONTyped(value?: CreateStrobeLightRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateStrobeLightRequestToWireTyped(value?: CreateStrobeLightRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -117,7 +117,7 @@ export function CreateStrobeLightRequestToJSONTyped(value?: CreateStrobeLightReq
         'randomSeed': value['randomSeed'],
         'randomStrobeProbability': value['randomStrobeProbability'],
         'strobe': value['strobe'],
-        'strobeColor': Color4ToJSON(value['strobeColor']),
+        'strobeColor': Color4ToWire(value['strobeColor']),
         'strobeDuration': value['strobeDuration'],
         'strobeOperator': value['strobeOperator'],
         'strobePeriod': value['strobePeriod'],

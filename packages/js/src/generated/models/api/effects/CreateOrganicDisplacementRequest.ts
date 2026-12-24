@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -111,14 +111,14 @@ export function instanceOfCreateOrganicDisplacementRequest(value: object): value
 /**
  * Decodes JSON data into `CreateOrganicDisplacementRequest`.
  */
-export function CreateOrganicDisplacementRequestFromJSON(json: any): CreateOrganicDisplacementRequest {
-    return CreateOrganicDisplacementRequestFromJSONTyped(json, false);
+export function CreateOrganicDisplacementRequestFromWire(json: any): CreateOrganicDisplacementRequest {
+    return CreateOrganicDisplacementRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateOrganicDisplacementRequest`, optionally ignoring discriminators.
  */
-export function CreateOrganicDisplacementRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateOrganicDisplacementRequest {
+export function CreateOrganicDisplacementRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateOrganicDisplacementRequest {
     if (json == null) {
         return json;
     }
@@ -128,11 +128,11 @@ export function CreateOrganicDisplacementRequestFromJSONTyped(json: any, ignoreD
         'blobLayer': json['blobLayer'] === undefined ? undefined : json['blobLayer'] === null ? null : json['blobLayer'],
         'cutAway': json['cutAway'] === undefined ? undefined : json['cutAway'] === null ? null : json['cutAway'],
         'diffuse': json['diffuse'] === undefined ? undefined : json['diffuse'] === null ? null : json['diffuse'],
-        'lightColor': json['lightColor'] === undefined ? undefined : json['lightColor'] === null ? null : Color4FromJSON(json['lightColor']),
+        'lightColor': json['lightColor'] === undefined ? undefined : json['lightColor'] === null ? null : Color4FromWire(json['lightColor']),
         'lightDirection': json['lightDirection'] === undefined ? undefined : json['lightDirection'] === null ? null : json['lightDirection'],
         'lightHeight': json['lightHeight'] === undefined ? undefined : json['lightHeight'] === null ? null : json['lightHeight'],
         'lightIntensity': json['lightIntensity'] === undefined ? undefined : json['lightIntensity'] === null ? null : json['lightIntensity'],
-        'lightPosition': json['lightPosition'] === undefined ? undefined : json['lightPosition'] === null ? null : Vector2FromJSON(json['lightPosition']),
+        'lightPosition': json['lightPosition'] === undefined ? undefined : json['lightPosition'] === null ? null : Vector2FromWire(json['lightPosition']),
         'lightType': json['lightType'] === undefined ? undefined : json['lightType'] === null ? null : json['lightType'],
         'metal': json['metal'] === undefined ? undefined : json['metal'] === null ? null : json['metal'],
         'property': json['property'] === undefined ? undefined : json['property'] === null ? null : json['property'],
@@ -146,14 +146,14 @@ export function CreateOrganicDisplacementRequestFromJSONTyped(json: any, ignoreD
 /**
  * Encodes `CreateOrganicDisplacementRequest` as JSON-compatible data.
  */
-export function CreateOrganicDisplacementRequestToJSON(json: any): CreateOrganicDisplacementRequest {
-    return CreateOrganicDisplacementRequestToJSONTyped(json, false);
+export function CreateOrganicDisplacementRequestToWire(json: any): CreateOrganicDisplacementRequest {
+    return CreateOrganicDisplacementRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateOrganicDisplacementRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateOrganicDisplacementRequestToJSONTyped(value?: CreateOrganicDisplacementRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateOrganicDisplacementRequestToWireTyped(value?: CreateOrganicDisplacementRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -164,11 +164,11 @@ export function CreateOrganicDisplacementRequestToJSONTyped(value?: CreateOrgani
         'blobLayer': value['blobLayer'],
         'cutAway': value['cutAway'],
         'diffuse': value['diffuse'],
-        'lightColor': Color4ToJSON(value['lightColor']),
+        'lightColor': Color4ToWire(value['lightColor']),
         'lightDirection': value['lightDirection'],
         'lightHeight': value['lightHeight'],
         'lightIntensity': value['lightIntensity'],
-        'lightPosition': Vector2ToJSON(value['lightPosition']),
+        'lightPosition': Vector2ToWire(value['lightPosition']),
         'lightType': value['lightType'],
         'metal': value['metal'],
         'property': value['property'],

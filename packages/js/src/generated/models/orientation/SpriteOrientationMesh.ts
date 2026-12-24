@@ -53,14 +53,14 @@ export function instanceOfSpriteOrientationMesh(value: object): value is SpriteO
 /**
  * Decodes JSON data into `SpriteOrientationMesh`.
  */
-export function SpriteOrientationMeshFromJSON(json: any): SpriteOrientationMesh {
-    return SpriteOrientationMeshFromJSONTyped(json, false);
+export function SpriteOrientationMeshFromWire(json: any): SpriteOrientationMesh {
+    return SpriteOrientationMeshFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SpriteOrientationMesh`, optionally ignoring discriminators.
  */
-export function SpriteOrientationMeshFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteOrientationMesh {
+export function SpriteOrientationMeshFromWireTyped(json: any, ignoreDiscriminator: boolean): SpriteOrientationMesh {
     if (json == null) {
         return json;
     }
@@ -73,14 +73,14 @@ export function SpriteOrientationMeshFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `SpriteOrientationMesh` as JSON-compatible data.
  */
-export function SpriteOrientationMeshToJSON(json: any): SpriteOrientationMesh {
-    return SpriteOrientationMeshToJSONTyped(json, false);
+export function SpriteOrientationMeshToWire(json: any): SpriteOrientationMesh {
+    return SpriteOrientationMeshToWireTyped(json, false);
 }
 
 /**
  * Encodes `SpriteOrientationMesh` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpriteOrientationMeshToJSONTyped(value?: SpriteOrientationMesh | null, ignoreDiscriminator: boolean = false): any {
+export function SpriteOrientationMeshToWireTyped(value?: SpriteOrientationMesh | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

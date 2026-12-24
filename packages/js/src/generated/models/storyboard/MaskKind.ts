@@ -46,28 +46,28 @@ export function instanceOfMaskKind(value: any): boolean {
 /**
  * Decodes JSON data into `MaskKind`.
  */
-export function MaskKindFromJSON(json: any): MaskKind {
-    return MaskKindFromJSONTyped(json, false);
+export function MaskKindFromWire(json: any): MaskKind {
+    return MaskKindFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MaskKind`, optionally ignoring discriminators.
  */
-export function MaskKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): MaskKind {
+export function MaskKindFromWireTyped(json: any, ignoreDiscriminator: boolean): MaskKind {
     return json as MaskKind;
 }
 
 /**
  * Encodes `MaskKind` as JSON-compatible data.
  */
-export function MaskKindToJSON(value?: MaskKind | null): any {
+export function MaskKindToWire(value?: MaskKind | null): any {
     return value as any;
 }
 
 /**
  * Encodes `MaskKind` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MaskKindToJSONTyped(value: any, ignoreDiscriminator: boolean): MaskKind {
+export function MaskKindToWireTyped(value: any, ignoreDiscriminator: boolean): MaskKind {
     return value as MaskKind;
 }
 

@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { AssetKind } from './AssetKind';
 import {
-    AssetKindFromJSON,
-    AssetKindFromJSONTyped,
-    AssetKindToJSON,
-    AssetKindToJSONTyped,
+    AssetKindFromWire,
+    AssetKindFromWireTyped,
+    AssetKindToWire,
+    AssetKindToWireTyped,
 } from './AssetKind';
 
 /**
@@ -57,20 +57,20 @@ export function instanceOfAssetManifestEntry(value: object): value is AssetManif
 /**
  * Decodes JSON data into `AssetManifestEntry`.
  */
-export function AssetManifestEntryFromJSON(json: any): AssetManifestEntry {
-    return AssetManifestEntryFromJSONTyped(json, false);
+export function AssetManifestEntryFromWire(json: any): AssetManifestEntry {
+    return AssetManifestEntryFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AssetManifestEntry`, optionally ignoring discriminators.
  */
-export function AssetManifestEntryFromJSONTyped(json: any, ignoreDiscriminator: boolean): AssetManifestEntry {
+export function AssetManifestEntryFromWireTyped(json: any, ignoreDiscriminator: boolean): AssetManifestEntry {
     if (json == null) {
         return json;
     }
     return {
         
-        'kind': AssetKindFromJSON(json['kind']),
+        'kind': AssetKindFromWire(json['kind']),
         'source': json['source'],
         'target': json['target'],
     };
@@ -79,21 +79,21 @@ export function AssetManifestEntryFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `AssetManifestEntry` as JSON-compatible data.
  */
-export function AssetManifestEntryToJSON(json: any): AssetManifestEntry {
-    return AssetManifestEntryToJSONTyped(json, false);
+export function AssetManifestEntryToWire(json: any): AssetManifestEntry {
+    return AssetManifestEntryToWireTyped(json, false);
 }
 
 /**
  * Encodes `AssetManifestEntry` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AssetManifestEntryToJSONTyped(value?: AssetManifestEntry | null, ignoreDiscriminator: boolean = false): any {
+export function AssetManifestEntryToWireTyped(value?: AssetManifestEntry | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'kind': AssetKindToJSON(value['kind']),
+        'kind': AssetKindToWire(value['kind']),
         'source': value['source'],
         'target': value['target'],
     };

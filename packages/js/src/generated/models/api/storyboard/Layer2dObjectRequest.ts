@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Layer2d } from '../../storyboard/Layer2d';
 import {
-    Layer2dFromJSON,
-    Layer2dFromJSONTyped,
-    Layer2dToJSON,
-    Layer2dToJSONTyped,
+    Layer2dFromWire,
+    Layer2dFromWireTyped,
+    Layer2dToWire,
+    Layer2dToWireTyped,
 } from '../../storyboard/Layer2d';
 
 /**
@@ -53,21 +53,21 @@ export function instanceOfLayer2dObjectRequest(value: object): value is Layer2dO
 /**
  * Decodes JSON data into `Layer2dObjectRequest`.
  */
-export function Layer2dObjectRequestFromJSON(json: any): Layer2dObjectRequest {
-    return Layer2dObjectRequestFromJSONTyped(json, false);
+export function Layer2dObjectRequestFromWire(json: any): Layer2dObjectRequest {
+    return Layer2dObjectRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Layer2dObjectRequest`, optionally ignoring discriminators.
  */
-export function Layer2dObjectRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Layer2dObjectRequest {
+export function Layer2dObjectRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Layer2dObjectRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
-        'layer': Layer2dFromJSON(json['layer']),
+        'layer': Layer2dFromWire(json['layer']),
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
     };
 }
@@ -75,14 +75,14 @@ export function Layer2dObjectRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `Layer2dObjectRequest` as JSON-compatible data.
  */
-export function Layer2dObjectRequestToJSON(json: any): Layer2dObjectRequest {
-    return Layer2dObjectRequestToJSONTyped(json, false);
+export function Layer2dObjectRequestToWire(json: any): Layer2dObjectRequest {
+    return Layer2dObjectRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Layer2dObjectRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Layer2dObjectRequestToJSONTyped(value?: Layer2dObjectRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Layer2dObjectRequestToWireTyped(value?: Layer2dObjectRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -90,7 +90,7 @@ export function Layer2dObjectRequestToJSONTyped(value?: Layer2dObjectRequest | n
     return {
         
         'index': value['index'],
-        'layer': Layer2dToJSON(value['layer']),
+        'layer': Layer2dToWire(value['layer']),
         'name': value['name'],
     };
 }

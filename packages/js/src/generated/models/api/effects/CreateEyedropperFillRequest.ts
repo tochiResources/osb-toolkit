@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -60,14 +60,14 @@ export function instanceOfCreateEyedropperFillRequest(value: object): value is C
 /**
  * Decodes JSON data into `CreateEyedropperFillRequest`.
  */
-export function CreateEyedropperFillRequestFromJSON(json: any): CreateEyedropperFillRequest {
-    return CreateEyedropperFillRequestFromJSONTyped(json, false);
+export function CreateEyedropperFillRequestFromWire(json: any): CreateEyedropperFillRequest {
+    return CreateEyedropperFillRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateEyedropperFillRequest`, optionally ignoring discriminators.
  */
-export function CreateEyedropperFillRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateEyedropperFillRequest {
+export function CreateEyedropperFillRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateEyedropperFillRequest {
     if (json == null) {
         return json;
     }
@@ -76,7 +76,7 @@ export function CreateEyedropperFillRequestFromJSONTyped(json: any, ignoreDiscri
         'averagePixelColors': json['averagePixelColors'] === undefined ? undefined : json['averagePixelColors'] === null ? null : json['averagePixelColors'],
         'blendWithOriginal': json['blendWithOriginal'] === undefined ? undefined : json['blendWithOriginal'] === null ? null : json['blendWithOriginal'],
         'maintainOriginalAlpha': json['maintainOriginalAlpha'] === undefined ? undefined : json['maintainOriginalAlpha'] === null ? null : json['maintainOriginalAlpha'],
-        'samplePoint': json['samplePoint'] === undefined ? undefined : json['samplePoint'] === null ? null : Vector2FromJSON(json['samplePoint']),
+        'samplePoint': json['samplePoint'] === undefined ? undefined : json['samplePoint'] === null ? null : Vector2FromWire(json['samplePoint']),
         'sampleRadius': json['sampleRadius'] === undefined ? undefined : json['sampleRadius'] === null ? null : json['sampleRadius'],
     };
 }
@@ -84,14 +84,14 @@ export function CreateEyedropperFillRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `CreateEyedropperFillRequest` as JSON-compatible data.
  */
-export function CreateEyedropperFillRequestToJSON(json: any): CreateEyedropperFillRequest {
-    return CreateEyedropperFillRequestToJSONTyped(json, false);
+export function CreateEyedropperFillRequestToWire(json: any): CreateEyedropperFillRequest {
+    return CreateEyedropperFillRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateEyedropperFillRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateEyedropperFillRequestToJSONTyped(value?: CreateEyedropperFillRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateEyedropperFillRequestToWireTyped(value?: CreateEyedropperFillRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -101,7 +101,7 @@ export function CreateEyedropperFillRequestToJSONTyped(value?: CreateEyedropperF
         'averagePixelColors': value['averagePixelColors'],
         'blendWithOriginal': value['blendWithOriginal'],
         'maintainOriginalAlpha': value['maintainOriginalAlpha'],
-        'samplePoint': Vector2ToJSON(value['samplePoint']),
+        'samplePoint': Vector2ToWire(value['samplePoint']),
         'sampleRadius': value['sampleRadius'],
     };
 }

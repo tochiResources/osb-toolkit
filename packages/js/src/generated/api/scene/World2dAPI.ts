@@ -15,13 +15,13 @@
 import * as runtime from '../../runtime';
 import {
     type World,
-    WorldFromJSON,
-    WorldToJSON,
+    WorldFromWire,
+    WorldToWire,
 } from '../../models/index';
 import {
     type WorldCreateRequest,
-    WorldCreateRequestFromJSON,
-    WorldCreateRequestToJSON,
+    WorldCreateRequestFromWire,
+    WorldCreateRequestToWire,
 } from '../../models/index';
 
 /**
@@ -52,9 +52,10 @@ export class World2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: WorldCreateRequestToJSON(requestParameters['worldCreateRequest']),
+            body: WorldCreateRequestToWire(worldCreateRequest),
+            onProgress: (worldCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return WorldFromJSON(response.json());
+        return WorldFromWire(response.json());
     }
 
 }

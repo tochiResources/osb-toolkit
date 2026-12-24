@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { UpAxis } from '../orientation/UpAxis';
 import {
-    UpAxisFromJSON,
-    UpAxisFromJSONTyped,
-    UpAxisToJSON,
-    UpAxisToJSONTyped,
+    UpAxisFromWire,
+    UpAxisFromWireTyped,
+    UpAxisToWire,
+    UpAxisToWireTyped,
 } from '../orientation/UpAxis';
 
 /**
@@ -62,14 +62,14 @@ export function instanceOfObjParseOptions(value: object): value is ObjParseOptio
 /**
  * Decodes JSON data into `ObjParseOptions`.
  */
-export function ObjParseOptionsFromJSON(json: any): ObjParseOptions {
-    return ObjParseOptionsFromJSONTyped(json, false);
+export function ObjParseOptionsFromWire(json: any): ObjParseOptions {
+    return ObjParseOptionsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ObjParseOptions`, optionally ignoring discriminators.
  */
-export function ObjParseOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): ObjParseOptions {
+export function ObjParseOptionsFromWireTyped(json: any, ignoreDiscriminator: boolean): ObjParseOptions {
     if (json == null) {
         return json;
     }
@@ -79,21 +79,21 @@ export function ObjParseOptionsFromJSONTyped(json: any, ignoreDiscriminator: boo
         'materials': json['materials'] == null ? undefined : json['materials'],
         'scale': json['scale'] === undefined ? undefined : json['scale'] === null ? null : json['scale'],
         'spritePath': json['spritePath'] === undefined ? undefined : json['spritePath'] === null ? null : json['spritePath'],
-        'upAxis': json['upAxis'] === undefined ? undefined : json['upAxis'] === null ? null : UpAxisFromJSON(json['upAxis']),
+        'upAxis': json['upAxis'] === undefined ? undefined : json['upAxis'] === null ? null : UpAxisFromWire(json['upAxis']),
     };
 }
 
 /**
  * Encodes `ObjParseOptions` as JSON-compatible data.
  */
-export function ObjParseOptionsToJSON(json: any): ObjParseOptions {
-    return ObjParseOptionsToJSONTyped(json, false);
+export function ObjParseOptionsToWire(json: any): ObjParseOptions {
+    return ObjParseOptionsToWireTyped(json, false);
 }
 
 /**
  * Encodes `ObjParseOptions` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ObjParseOptionsToJSONTyped(value?: ObjParseOptions | null, ignoreDiscriminator: boolean = false): any {
+export function ObjParseOptionsToWireTyped(value?: ObjParseOptions | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -104,7 +104,7 @@ export function ObjParseOptionsToJSONTyped(value?: ObjParseOptions | null, ignor
         'materials': value['materials'],
         'scale': value['scale'],
         'spritePath': value['spritePath'],
-        'upAxis': UpAxisToJSON(value['upAxis']),
+        'upAxis': UpAxisToWire(value['upAxis']),
     };
 }
 

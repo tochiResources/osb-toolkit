@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { Effect } from './Effect';
 import {
-    EffectFromJSON,
-    EffectFromJSONTyped,
-    EffectToJSON,
-    EffectToJSONTyped,
+    EffectFromWire,
+    EffectFromWireTyped,
+    EffectToWire,
+    EffectToWireTyped,
 } from './Effect';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../core/OsbLayer';
 
 /**
@@ -66,47 +66,47 @@ export function instanceOfEffectLayer(value: object): value is EffectLayer {
 /**
  * Decodes JSON data into `EffectLayer`.
  */
-export function EffectLayerFromJSON(json: any): EffectLayer {
-    return EffectLayerFromJSONTyped(json, false);
+export function EffectLayerFromWire(json: any): EffectLayer {
+    return EffectLayerFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EffectLayer`, optionally ignoring discriminators.
  */
-export function EffectLayerFromJSONTyped(json: any, ignoreDiscriminator: boolean): EffectLayer {
+export function EffectLayerFromWireTyped(json: any, ignoreDiscriminator: boolean): EffectLayer {
     if (json == null) {
         return json;
     }
     return {
         
-        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(EffectFromJSON)),
+        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(EffectFromWire)),
         'layer': json['layer'],
         'name': json['name'] == null ? undefined : json['name'],
-        'osbLayer': json['osbLayer'] == null ? undefined : OsbLayerFromJSON(json['osbLayer']),
+        'osbLayer': json['osbLayer'] == null ? undefined : OsbLayerFromWire(json['osbLayer']),
     };
 }
 
 /**
  * Encodes `EffectLayer` as JSON-compatible data.
  */
-export function EffectLayerToJSON(json: any): EffectLayer {
-    return EffectLayerToJSONTyped(json, false);
+export function EffectLayerToWire(json: any): EffectLayer {
+    return EffectLayerToWireTyped(json, false);
 }
 
 /**
  * Encodes `EffectLayer` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EffectLayerToJSONTyped(value?: EffectLayer | null, ignoreDiscriminator: boolean = false): any {
+export function EffectLayerToWireTyped(value?: EffectLayer | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToJSON)),
+        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToWire)),
         'layer': value['layer'],
         'name': value['name'],
-        'osbLayer': OsbLayerToJSON(value['osbLayer']),
+        'osbLayer': OsbLayerToWire(value['osbLayer']),
     };
 }
 

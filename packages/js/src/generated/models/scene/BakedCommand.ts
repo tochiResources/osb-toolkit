@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { BakedValue } from './BakedValue';
 import {
-    BakedValueFromJSON,
-    BakedValueFromJSONTyped,
-    BakedValueToJSON,
-    BakedValueToJSONTyped,
+    BakedValueFromWire,
+    BakedValueFromWireTyped,
+    BakedValueToWire,
+    BakedValueToWireTyped,
 } from './BakedValue';
 import type { CommandKind } from '../command/CommandKind';
 import {
-    CommandKindFromJSON,
-    CommandKindFromJSONTyped,
-    CommandKindToJSON,
-    CommandKindToJSONTyped,
+    CommandKindFromWire,
+    CommandKindFromWireTyped,
+    CommandKindToWire,
+    CommandKindToWireTyped,
 } from '../command/CommandKind';
 
 /**
@@ -74,23 +74,23 @@ export function instanceOfBakedCommand(value: object): value is BakedCommand {
 /**
  * Decodes JSON data into `BakedCommand`.
  */
-export function BakedCommandFromJSON(json: any): BakedCommand {
-    return BakedCommandFromJSONTyped(json, false);
+export function BakedCommandFromWire(json: any): BakedCommand {
+    return BakedCommandFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `BakedCommand`, optionally ignoring discriminators.
  */
-export function BakedCommandFromJSONTyped(json: any, ignoreDiscriminator: boolean): BakedCommand {
+export function BakedCommandFromWireTyped(json: any, ignoreDiscriminator: boolean): BakedCommand {
     if (json == null) {
         return json;
     }
     return {
         
-        'end': BakedValueFromJSON(json['end']),
+        'end': BakedValueFromWire(json['end']),
         'endTime': json['endTime'],
-        'kind': CommandKindFromJSON(json['kind']),
-        'start': BakedValueFromJSON(json['start']),
+        'kind': CommandKindFromWire(json['kind']),
+        'start': BakedValueFromWire(json['start']),
         'startTime': json['startTime'],
     };
 }
@@ -98,24 +98,24 @@ export function BakedCommandFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `BakedCommand` as JSON-compatible data.
  */
-export function BakedCommandToJSON(json: any): BakedCommand {
-    return BakedCommandToJSONTyped(json, false);
+export function BakedCommandToWire(json: any): BakedCommand {
+    return BakedCommandToWireTyped(json, false);
 }
 
 /**
  * Encodes `BakedCommand` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function BakedCommandToJSONTyped(value?: BakedCommand | null, ignoreDiscriminator: boolean = false): any {
+export function BakedCommandToWireTyped(value?: BakedCommand | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'end': BakedValueToJSON(value['end']),
+        'end': BakedValueToWire(value['end']),
         'endTime': value['endTime'],
-        'kind': CommandKindToJSON(value['kind']),
-        'start': BakedValueToJSON(value['start']),
+        'kind': CommandKindToWire(value['kind']),
+        'start': BakedValueToWire(value['start']),
         'startTime': value['startTime'],
     };
 }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Effect } from '../../effects/Effect';
 import {
-    EffectFromJSON,
-    EffectFromJSONTyped,
-    EffectToJSON,
-    EffectToJSONTyped,
+    EffectFromWire,
+    EffectFromWireTyped,
+    EffectToWire,
+    EffectToWireTyped,
 } from '../../effects/Effect';
 
 /**
@@ -44,41 +44,41 @@ export function instanceOfEffectsResult(value: object): value is EffectsResult {
 /**
  * Decodes JSON data into `EffectsResult`.
  */
-export function EffectsResultFromJSON(json: any): EffectsResult {
-    return EffectsResultFromJSONTyped(json, false);
+export function EffectsResultFromWire(json: any): EffectsResult {
+    return EffectsResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EffectsResult`, optionally ignoring discriminators.
  */
-export function EffectsResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): EffectsResult {
+export function EffectsResultFromWireTyped(json: any, ignoreDiscriminator: boolean): EffectsResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(EffectFromJSON)),
+        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(EffectFromWire)),
     };
 }
 
 /**
  * Encodes `EffectsResult` as JSON-compatible data.
  */
-export function EffectsResultToJSON(json: any): EffectsResult {
-    return EffectsResultToJSONTyped(json, false);
+export function EffectsResultToWire(json: any): EffectsResult {
+    return EffectsResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `EffectsResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EffectsResultToJSONTyped(value?: EffectsResult | null, ignoreDiscriminator: boolean = false): any {
+export function EffectsResultToWireTyped(value?: EffectsResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToJSON)),
+        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToWire)),
     };
 }
 

@@ -43,14 +43,14 @@ export function instanceOfGroupAddIndexRequest(value: object): value is GroupAdd
 /**
  * Decodes JSON data into `GroupAddIndexRequest`.
  */
-export function GroupAddIndexRequestFromJSON(json: any): GroupAddIndexRequest {
-    return GroupAddIndexRequestFromJSONTyped(json, false);
+export function GroupAddIndexRequestFromWire(json: any): GroupAddIndexRequest {
+    return GroupAddIndexRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GroupAddIndexRequest`, optionally ignoring discriminators.
  */
-export function GroupAddIndexRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GroupAddIndexRequest {
+export function GroupAddIndexRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): GroupAddIndexRequest {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function GroupAddIndexRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `GroupAddIndexRequest` as JSON-compatible data.
  */
-export function GroupAddIndexRequestToJSON(json: any): GroupAddIndexRequest {
-    return GroupAddIndexRequestToJSONTyped(json, false);
+export function GroupAddIndexRequestToWire(json: any): GroupAddIndexRequest {
+    return GroupAddIndexRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `GroupAddIndexRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GroupAddIndexRequestToJSONTyped(value?: GroupAddIndexRequest | null, ignoreDiscriminator: boolean = false): any {
+export function GroupAddIndexRequestToWireTyped(value?: GroupAddIndexRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

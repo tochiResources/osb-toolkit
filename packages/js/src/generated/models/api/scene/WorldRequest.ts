@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { World } from '../../scene/World';
 import {
-    WorldFromJSON,
-    WorldFromJSONTyped,
-    WorldToJSON,
-    WorldToJSONTyped,
+    WorldFromWire,
+    WorldFromWireTyped,
+    WorldToWire,
+    WorldToWireTyped,
 } from '../../scene/World';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfWorldRequest(value: object): value is WorldRequest {
 /**
  * Decodes JSON data into `WorldRequest`.
  */
-export function WorldRequestFromJSON(json: any): WorldRequest {
-    return WorldRequestFromJSONTyped(json, false);
+export function WorldRequestFromWire(json: any): WorldRequest {
+    return WorldRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `WorldRequest`, optionally ignoring discriminators.
  */
-export function WorldRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): WorldRequest {
+export function WorldRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): WorldRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'world': WorldFromJSON(json['world']),
+        'world': WorldFromWire(json['world']),
     };
 }
 
 /**
  * Encodes `WorldRequest` as JSON-compatible data.
  */
-export function WorldRequestToJSON(json: any): WorldRequest {
-    return WorldRequestToJSONTyped(json, false);
+export function WorldRequestToWire(json: any): WorldRequest {
+    return WorldRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `WorldRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function WorldRequestToJSONTyped(value?: WorldRequest | null, ignoreDiscriminator: boolean = false): any {
+export function WorldRequestToWireTyped(value?: WorldRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'world': WorldToJSON(value['world']),
+        'world': WorldToWire(value['world']),
     };
 }
 

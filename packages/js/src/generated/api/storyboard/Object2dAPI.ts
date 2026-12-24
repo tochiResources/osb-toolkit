@@ -15,128 +15,128 @@
 import * as runtime from '../../runtime';
 import {
     type BoolResult,
-    BoolResultFromJSON,
-    BoolResultToJSON,
+    BoolResultFromWire,
+    BoolResultToWire,
 } from '../../models/index';
 import {
     type ColorResult,
-    ColorResultFromJSON,
-    ColorResultToJSON,
+    ColorResultFromWire,
+    ColorResultToWire,
 } from '../../models/index';
 import {
     type Node2d,
-    Node2dFromJSON,
-    Node2dToJSON,
+    Node2dFromWire,
+    Node2dToWire,
 } from '../../models/index';
 import {
     type Object2d,
-    Object2dFromJSON,
-    Object2dToJSON,
+    Object2dFromWire,
+    Object2dToWire,
 } from '../../models/index';
 import {
     type Object2dAddChildRequest,
-    Object2dAddChildRequestFromJSON,
-    Object2dAddChildRequestToJSON,
+    Object2dAddChildRequestFromWire,
+    Object2dAddChildRequestToWire,
 } from '../../models/index';
 import {
     type Object2dAddChildrenRequest,
-    Object2dAddChildrenRequestFromJSON,
-    Object2dAddChildrenRequestToJSON,
+    Object2dAddChildrenRequestFromWire,
+    Object2dAddChildrenRequestToWire,
 } from '../../models/index';
 import {
     type Object2dColorRequest,
-    Object2dColorRequestFromJSON,
-    Object2dColorRequestToJSON,
+    Object2dColorRequestFromWire,
+    Object2dColorRequestToWire,
 } from '../../models/index';
 import {
     type Object2dConfigureRequest,
-    Object2dConfigureRequestFromJSON,
-    Object2dConfigureRequestToJSON,
+    Object2dConfigureRequestFromWire,
+    Object2dConfigureRequestToWire,
 } from '../../models/index';
 import {
     type Object2dExcludeRequest,
-    Object2dExcludeRequestFromJSON,
-    Object2dExcludeRequestToJSON,
+    Object2dExcludeRequestFromWire,
+    Object2dExcludeRequestToWire,
 } from '../../models/index';
 import {
     type Object2dFadeRequest,
-    Object2dFadeRequestFromJSON,
-    Object2dFadeRequestToJSON,
+    Object2dFadeRequestFromWire,
+    Object2dFadeRequestToWire,
 } from '../../models/index';
 import {
     type Object2dGetChildRequest,
-    Object2dGetChildRequestFromJSON,
-    Object2dGetChildRequestToJSON,
+    Object2dGetChildRequestFromWire,
+    Object2dGetChildRequestToWire,
 } from '../../models/index';
 import {
     type Object2dInfo,
-    Object2dInfoFromJSON,
-    Object2dInfoToJSON,
+    Object2dInfoFromWire,
+    Object2dInfoToWire,
 } from '../../models/index';
 import {
     type Object2dRemoveChildRequest,
-    Object2dRemoveChildRequestFromJSON,
-    Object2dRemoveChildRequestToJSON,
+    Object2dRemoveChildRequestFromWire,
+    Object2dRemoveChildRequestToWire,
 } from '../../models/index';
 import {
     type Object2dRemoveChildrenRequest,
-    Object2dRemoveChildrenRequestFromJSON,
-    Object2dRemoveChildrenRequestToJSON,
+    Object2dRemoveChildrenRequestFromWire,
+    Object2dRemoveChildrenRequestToWire,
 } from '../../models/index';
 import {
     type Object2dRequest,
-    Object2dRequestFromJSON,
-    Object2dRequestToJSON,
+    Object2dRequestFromWire,
+    Object2dRequestToWire,
 } from '../../models/index';
 import {
     type Object2dState,
-    Object2dStateFromJSON,
-    Object2dStateToJSON,
+    Object2dStateFromWire,
+    Object2dStateToWire,
 } from '../../models/index';
 import {
     type Object2dStateRequest,
-    Object2dStateRequestFromJSON,
-    Object2dStateRequestToJSON,
+    Object2dStateRequestFromWire,
+    Object2dStateRequestToWire,
 } from '../../models/index';
 import {
     type Object2dTimeRangeRequest,
-    Object2dTimeRangeRequestFromJSON,
-    Object2dTimeRangeRequestToJSON,
+    Object2dTimeRangeRequestFromWire,
+    Object2dTimeRangeRequestToWire,
 } from '../../models/index';
 import {
     type Object2dTimeRequest,
-    Object2dTimeRequestFromJSON,
-    Object2dTimeRequestToJSON,
+    Object2dTimeRequestFromWire,
+    Object2dTimeRequestToWire,
 } from '../../models/index';
 import {
     type OkResult,
-    OkResultFromJSON,
-    OkResultToJSON,
+    OkResultFromWire,
+    OkResultToWire,
 } from '../../models/index';
 import {
     type OptionalObject2dResult,
-    OptionalObject2dResultFromJSON,
-    OptionalObject2dResultToJSON,
+    OptionalObject2dResultFromWire,
+    OptionalObject2dResultToWire,
 } from '../../models/index';
 import {
     type ParentRequest,
-    ParentRequestFromJSON,
-    ParentRequestToJSON,
+    ParentRequestFromWire,
+    ParentRequestToWire,
 } from '../../models/index';
 import {
     type ScalarResult,
-    ScalarResultFromJSON,
-    ScalarResultToJSON,
+    ScalarResultFromWire,
+    ScalarResultToWire,
 } from '../../models/index';
 import {
     type TimeRangeResult,
-    TimeRangeResultFromJSON,
-    TimeRangeResultToJSON,
+    TimeRangeResultFromWire,
+    TimeRangeResultToWire,
 } from '../../models/index';
 import {
     type Vector2Result,
-    Vector2ResultFromJSON,
-    Vector2ResultToJSON,
+    Vector2ResultFromWire,
+    Vector2ResultToWire,
 } from '../../models/index';
 
 /**
@@ -167,9 +167,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dAddChildRequestToJSON(requestParameters['object2dAddChildRequest']),
+            body: Object2dAddChildRequestToWire(object2dAddChildRequest),
+            onProgress: (object2dAddChildRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object2dFromJSON(response.json());
+        return Object2dFromWire(response.json());
     }
 
     /**
@@ -194,9 +195,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dAddChildrenRequestToJSON(requestParameters['object2dAddChildrenRequest']),
+            body: Object2dAddChildrenRequestToWire(object2dAddChildrenRequest),
+            onProgress: (object2dAddChildrenRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object2dFromJSON(response.json());
+        return Object2dFromWire(response.json());
     }
 
     /**
@@ -221,9 +223,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector2ResultFromJSON(response.json());
+        return Vector2ResultFromWire(response.json());
     }
 
     /**
@@ -248,9 +251,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -275,9 +279,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -302,9 +307,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dColorRequestToJSON(requestParameters['object2dColorRequest']),
+            body: Object2dColorRequestToWire(object2dColorRequest),
+            onProgress: (object2dColorRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -329,9 +335,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -356,9 +363,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -383,9 +391,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dColorRequestToJSON(requestParameters['object2dColorRequest']),
+            body: Object2dColorRequestToWire(object2dColorRequest),
+            onProgress: (object2dColorRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -410,9 +419,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -437,9 +447,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -464,9 +475,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dConfigureRequestToJSON(requestParameters['object2dConfigureRequest']),
+            body: Object2dConfigureRequestToWire(object2dConfigureRequest),
+            onProgress: (object2dConfigureRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object2dInfoFromJSON(response.json());
+        return Object2dInfoFromWire(response.json());
     }
 
     /**
@@ -491,9 +503,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dFadeRequestToJSON(requestParameters['object2dFadeRequest']),
+            body: Object2dFadeRequestToWire(object2dFadeRequest),
+            onProgress: (object2dFadeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -518,9 +531,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -545,9 +559,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dGetChildRequestToJSON(requestParameters['object2dGetChildRequest']),
+            body: Object2dGetChildRequestToWire(object2dGetChildRequest),
+            onProgress: (object2dGetChildRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Node2dFromJSON(response.json());
+        return Node2dFromWire(response.json());
     }
 
     /**
@@ -572,9 +587,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dRequestToJSON(requestParameters['object2dRequest']),
+            body: Object2dRequestToWire(object2dRequest),
+            onProgress: (object2dRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object2dInfoFromJSON(response.json());
+        return Object2dInfoFromWire(response.json());
     }
 
     /**
@@ -599,9 +615,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -626,9 +643,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -653,9 +671,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ParentRequestToJSON(requestParameters['parentRequest']),
+            body: ParentRequestToWire(parentRequest),
+            onProgress: (parentRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OptionalObject2dResultFromJSON(response.json());
+        return OptionalObject2dResultFromWire(response.json());
     }
 
     /**
@@ -680,9 +699,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector2ResultFromJSON(response.json());
+        return Vector2ResultFromWire(response.json());
     }
 
     /**
@@ -707,9 +727,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -734,9 +755,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -761,9 +783,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dRemoveChildRequestToJSON(requestParameters['object2dRemoveChildRequest']),
+            body: Object2dRemoveChildRequestToWire(object2dRemoveChildRequest),
+            onProgress: (object2dRemoveChildRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object2dFromJSON(response.json());
+        return Object2dFromWire(response.json());
     }
 
     /**
@@ -788,9 +811,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dRemoveChildrenRequestToJSON(requestParameters['object2dRemoveChildrenRequest']),
+            body: Object2dRemoveChildrenRequestToWire(object2dRemoveChildrenRequest),
+            onProgress: (object2dRemoveChildrenRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object2dFromJSON(response.json());
+        return Object2dFromWire(response.json());
     }
 
     /**
@@ -815,9 +839,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -842,9 +867,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -869,9 +895,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -896,9 +923,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector2ResultFromJSON(response.json());
+        return Vector2ResultFromWire(response.json());
     }
 
     /**
@@ -923,9 +951,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -950,9 +979,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -977,9 +1007,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dExcludeRequestToJSON(requestParameters['object2dExcludeRequest']),
+            body: Object2dExcludeRequestToWire(object2dExcludeRequest),
+            onProgress: (object2dExcludeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -1004,9 +1035,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dStateRequestToJSON(requestParameters['object2dStateRequest']),
+            body: Object2dStateRequestToWire(object2dStateRequest),
+            onProgress: (object2dStateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object2dStateFromJSON(response.json());
+        return Object2dStateFromWire(response.json());
     }
 
     /**
@@ -1031,9 +1063,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRangeRequestToJSON(requestParameters['object2dTimeRangeRequest']),
+            body: Object2dTimeRangeRequestToWire(object2dTimeRangeRequest),
+            onProgress: (object2dTimeRangeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimeRangeResultFromJSON(response.json());
+        return TimeRangeResultFromWire(response.json());
     }
 
     /**
@@ -1058,9 +1091,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector2ResultFromJSON(response.json());
+        return Vector2ResultFromWire(response.json());
     }
 
     /**
@@ -1085,9 +1119,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -1112,9 +1147,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -1139,9 +1175,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector2ResultFromJSON(response.json());
+        return Vector2ResultFromWire(response.json());
     }
 
     /**
@@ -1166,9 +1203,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -1193,9 +1231,10 @@ export class Object2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector2ResultFromJSON(response.json());
+        return Vector2ResultFromWire(response.json());
     }
 
 }

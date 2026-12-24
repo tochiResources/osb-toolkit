@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -80,21 +80,21 @@ export function instanceOfCreateMagnifyRequest(value: object): value is CreateMa
 /**
  * Decodes JSON data into `CreateMagnifyRequest`.
  */
-export function CreateMagnifyRequestFromJSON(json: any): CreateMagnifyRequest {
-    return CreateMagnifyRequestFromJSONTyped(json, false);
+export function CreateMagnifyRequestFromWire(json: any): CreateMagnifyRequest {
+    return CreateMagnifyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateMagnifyRequest`, optionally ignoring discriminators.
  */
-export function CreateMagnifyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateMagnifyRequest {
+export function CreateMagnifyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateMagnifyRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'blendingMode': json['blendingMode'] === undefined ? undefined : json['blendingMode'] === null ? null : json['blendingMode'],
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
         'feather': json['feather'] === undefined ? undefined : json['feather'] === null ? null : json['feather'],
         'link': json['link'] === undefined ? undefined : json['link'] === null ? null : json['link'],
         'magnification': json['magnification'] === undefined ? undefined : json['magnification'] === null ? null : json['magnification'],
@@ -109,14 +109,14 @@ export function CreateMagnifyRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `CreateMagnifyRequest` as JSON-compatible data.
  */
-export function CreateMagnifyRequestToJSON(json: any): CreateMagnifyRequest {
-    return CreateMagnifyRequestToJSONTyped(json, false);
+export function CreateMagnifyRequestToWire(json: any): CreateMagnifyRequest {
+    return CreateMagnifyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateMagnifyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateMagnifyRequestToJSONTyped(value?: CreateMagnifyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateMagnifyRequestToWireTyped(value?: CreateMagnifyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -124,7 +124,7 @@ export function CreateMagnifyRequestToJSONTyped(value?: CreateMagnifyRequest | n
     return {
         
         'blendingMode': value['blendingMode'],
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'feather': value['feather'],
         'link': value['link'],
         'magnification': value['magnification'],

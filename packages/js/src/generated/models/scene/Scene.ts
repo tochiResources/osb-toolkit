@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { Scene2d } from './Scene2d';
 import {
-    Scene2dFromJSON,
-    Scene2dFromJSONTyped,
-    Scene2dToJSON,
-    Scene2dToJSONTyped,
+    Scene2dFromWire,
+    Scene2dFromWireTyped,
+    Scene2dToWire,
+    Scene2dToWireTyped,
 } from './Scene2d';
 import type { Scene3d } from './Scene3d';
 import {
-    Scene3dFromJSON,
-    Scene3dFromJSONTyped,
-    Scene3dToJSON,
-    Scene3dToJSONTyped,
+    Scene3dFromWire,
+    Scene3dFromWireTyped,
+    Scene3dToWire,
+    Scene3dToWireTyped,
 } from './Scene3d';
 
 /**
@@ -55,43 +55,43 @@ export function instanceOfScene(value: object): value is Scene {
 /**
  * Decodes JSON data into `Scene`.
  */
-export function SceneFromJSON(json: any): Scene {
-    return SceneFromJSONTyped(json, false);
+export function SceneFromWire(json: any): Scene {
+    return SceneFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Scene`, optionally ignoring discriminators.
  */
-export function SceneFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene {
+export function SceneFromWireTyped(json: any, ignoreDiscriminator: boolean): Scene {
     if (json == null) {
         return json;
     }
     return {
         
-        'scene2d': json['scene2d'] === undefined ? undefined : json['scene2d'] === null ? null : Scene2dFromJSON(json['scene2d']),
-        'scene3d': json['scene3d'] === undefined ? undefined : json['scene3d'] === null ? null : Scene3dFromJSON(json['scene3d']),
+        'scene2d': json['scene2d'] === undefined ? undefined : json['scene2d'] === null ? null : Scene2dFromWire(json['scene2d']),
+        'scene3d': json['scene3d'] === undefined ? undefined : json['scene3d'] === null ? null : Scene3dFromWire(json['scene3d']),
     };
 }
 
 /**
  * Encodes `Scene` as JSON-compatible data.
  */
-export function SceneToJSON(json: any): Scene {
-    return SceneToJSONTyped(json, false);
+export function SceneToWire(json: any): Scene {
+    return SceneToWireTyped(json, false);
 }
 
 /**
  * Encodes `Scene` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SceneToJSONTyped(value?: Scene | null, ignoreDiscriminator: boolean = false): any {
+export function SceneToWireTyped(value?: Scene | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'scene2d': Scene2dToJSON(value['scene2d']),
-        'scene3d': Scene3dToJSON(value['scene3d']),
+        'scene2d': Scene2dToWire(value['scene2d']),
+        'scene3d': Scene3dToWire(value['scene3d']),
     };
 }
 

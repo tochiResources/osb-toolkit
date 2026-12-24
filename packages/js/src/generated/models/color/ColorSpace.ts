@@ -46,28 +46,28 @@ export function instanceOfColorSpace(value: any): boolean {
 /**
  * Decodes JSON data into `ColorSpace`.
  */
-export function ColorSpaceFromJSON(json: any): ColorSpace {
-    return ColorSpaceFromJSONTyped(json, false);
+export function ColorSpaceFromWire(json: any): ColorSpace {
+    return ColorSpaceFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorSpace`, optionally ignoring discriminators.
  */
-export function ColorSpaceFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorSpace {
+export function ColorSpaceFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorSpace {
     return json as ColorSpace;
 }
 
 /**
  * Encodes `ColorSpace` as JSON-compatible data.
  */
-export function ColorSpaceToJSON(value?: ColorSpace | null): any {
+export function ColorSpaceToWire(value?: ColorSpace | null): any {
     return value as any;
 }
 
 /**
  * Encodes `ColorSpace` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorSpaceToJSONTyped(value: any, ignoreDiscriminator: boolean): ColorSpace {
+export function ColorSpaceToWireTyped(value: any, ignoreDiscriminator: boolean): ColorSpace {
     return value as ColorSpace;
 }
 

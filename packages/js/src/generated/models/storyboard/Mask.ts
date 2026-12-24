@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { MaskKind } from './MaskKind';
 import {
-    MaskKindFromJSON,
-    MaskKindFromJSONTyped,
-    MaskKindToJSON,
-    MaskKindToJSONTyped,
+    MaskKindFromWire,
+    MaskKindFromWireTyped,
+    MaskKindToWire,
+    MaskKindToWireTyped,
 } from './MaskKind';
 import type { MaskPoint } from './MaskPoint';
 import {
-    MaskPointFromJSON,
-    MaskPointFromJSONTyped,
-    MaskPointToJSON,
-    MaskPointToJSONTyped,
+    MaskPointFromWire,
+    MaskPointFromWireTyped,
+    MaskPointToWire,
+    MaskPointToWireTyped,
 } from './MaskPoint';
 
 /**
@@ -89,14 +89,14 @@ export function instanceOfMask(value: object): value is Mask {
 /**
  * Decodes JSON data into `Mask`.
  */
-export function MaskFromJSON(json: any): Mask {
-    return MaskFromJSONTyped(json, false);
+export function MaskFromWire(json: any): Mask {
+    return MaskFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Mask`, optionally ignoring discriminators.
  */
-export function MaskFromJSONTyped(json: any, ignoreDiscriminator: boolean): Mask {
+export function MaskFromWireTyped(json: any, ignoreDiscriminator: boolean): Mask {
     if (json == null) {
         return json;
     }
@@ -106,8 +106,8 @@ export function MaskFromJSONTyped(json: any, ignoreDiscriminator: boolean): Mask
         'feather': json['feather'] == null ? undefined : json['feather'],
         'height': json['height'] == null ? undefined : json['height'],
         'inverted': json['inverted'] == null ? undefined : json['inverted'],
-        'kind': json['kind'] == null ? undefined : MaskKindFromJSON(json['kind']),
-        'points': json['points'] == null ? undefined : ((json['points'] as Array<any>).map(MaskPointFromJSON)),
+        'kind': json['kind'] == null ? undefined : MaskKindFromWire(json['kind']),
+        'points': json['points'] == null ? undefined : ((json['points'] as Array<any>).map(MaskPointFromWire)),
         'startTime': json['startTime'] === undefined ? undefined : json['startTime'] === null ? null : json['startTime'],
         'width': json['width'] == null ? undefined : json['width'],
         'x': json['x'] == null ? undefined : json['x'],
@@ -118,14 +118,14 @@ export function MaskFromJSONTyped(json: any, ignoreDiscriminator: boolean): Mask
 /**
  * Encodes `Mask` as JSON-compatible data.
  */
-export function MaskToJSON(json: any): Mask {
-    return MaskToJSONTyped(json, false);
+export function MaskToWire(json: any): Mask {
+    return MaskToWireTyped(json, false);
 }
 
 /**
  * Encodes `Mask` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MaskToJSONTyped(value?: Mask | null, ignoreDiscriminator: boolean = false): any {
+export function MaskToWireTyped(value?: Mask | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -136,8 +136,8 @@ export function MaskToJSONTyped(value?: Mask | null, ignoreDiscriminator: boolea
         'feather': value['feather'],
         'height': value['height'],
         'inverted': value['inverted'],
-        'kind': MaskKindToJSON(value['kind']),
-        'points': value['points'] == null ? undefined : ((value['points'] as Array<any>).map(MaskPointToJSON)),
+        'kind': MaskKindToWire(value['kind']),
+        'points': value['points'] == null ? undefined : ((value['points'] as Array<any>).map(MaskPointToWire)),
         'startTime': value['startTime'],
         'width': value['width'],
         'x': value['x'],

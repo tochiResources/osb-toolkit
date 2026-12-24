@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Quaternion } from '../../core/Quaternion';
 import {
-    QuaternionFromJSON,
-    QuaternionFromJSONTyped,
-    QuaternionToJSON,
-    QuaternionToJSONTyped,
+    QuaternionFromWire,
+    QuaternionFromWireTyped,
+    QuaternionToWire,
+    QuaternionToWireTyped,
 } from '../../core/Quaternion';
 
 /**
@@ -55,21 +55,21 @@ export function instanceOfQuaternionSlerpRequest(value: object): value is Quater
 /**
  * Decodes JSON data into `QuaternionSlerpRequest`.
  */
-export function QuaternionSlerpRequestFromJSON(json: any): QuaternionSlerpRequest {
-    return QuaternionSlerpRequestFromJSONTyped(json, false);
+export function QuaternionSlerpRequestFromWire(json: any): QuaternionSlerpRequest {
+    return QuaternionSlerpRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `QuaternionSlerpRequest`, optionally ignoring discriminators.
  */
-export function QuaternionSlerpRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): QuaternionSlerpRequest {
+export function QuaternionSlerpRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): QuaternionSlerpRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'a': QuaternionFromJSON(json['a']),
-        'b': QuaternionFromJSON(json['b']),
+        'a': QuaternionFromWire(json['a']),
+        'b': QuaternionFromWire(json['b']),
         't': json['t'],
     };
 }
@@ -77,22 +77,22 @@ export function QuaternionSlerpRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `QuaternionSlerpRequest` as JSON-compatible data.
  */
-export function QuaternionSlerpRequestToJSON(json: any): QuaternionSlerpRequest {
-    return QuaternionSlerpRequestToJSONTyped(json, false);
+export function QuaternionSlerpRequestToWire(json: any): QuaternionSlerpRequest {
+    return QuaternionSlerpRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `QuaternionSlerpRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function QuaternionSlerpRequestToJSONTyped(value?: QuaternionSlerpRequest | null, ignoreDiscriminator: boolean = false): any {
+export function QuaternionSlerpRequestToWireTyped(value?: QuaternionSlerpRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'a': QuaternionToJSON(value['a']),
-        'b': QuaternionToJSON(value['b']),
+        'a': QuaternionToWire(value['a']),
+        'b': QuaternionToWire(value['b']),
         't': value['t'],
     };
 }

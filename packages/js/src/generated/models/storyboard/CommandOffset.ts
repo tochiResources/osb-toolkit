@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { StoryboardCommandKind } from '../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../command/StoryboardCommandKind';
 
 /**
@@ -49,20 +49,20 @@ export function instanceOfCommandOffset(value: object): value is CommandOffset {
 /**
  * Decodes JSON data into `CommandOffset`.
  */
-export function CommandOffsetFromJSON(json: any): CommandOffset {
-    return CommandOffsetFromJSONTyped(json, false);
+export function CommandOffsetFromWire(json: any): CommandOffset {
+    return CommandOffsetFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandOffset`, optionally ignoring discriminators.
  */
-export function CommandOffsetFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandOffset {
+export function CommandOffsetFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandOffset {
     if (json == null) {
         return json;
     }
     return {
         
-        'kinds': json['kinds'] == null ? undefined : ((json['kinds'] as Array<any>).map(StoryboardCommandKindFromJSON)),
+        'kinds': json['kinds'] == null ? undefined : ((json['kinds'] as Array<any>).map(StoryboardCommandKindFromWire)),
         'offset': json['offset'],
     };
 }
@@ -70,21 +70,21 @@ export function CommandOffsetFromJSONTyped(json: any, ignoreDiscriminator: boole
 /**
  * Encodes `CommandOffset` as JSON-compatible data.
  */
-export function CommandOffsetToJSON(json: any): CommandOffset {
-    return CommandOffsetToJSONTyped(json, false);
+export function CommandOffsetToWire(json: any): CommandOffset {
+    return CommandOffsetToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandOffset` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandOffsetToJSONTyped(value?: CommandOffset | null, ignoreDiscriminator: boolean = false): any {
+export function CommandOffsetToWireTyped(value?: CommandOffset | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'kinds': value['kinds'] == null ? undefined : ((value['kinds'] as Array<any>).map(StoryboardCommandKindToJSON)),
+        'kinds': value['kinds'] == null ? undefined : ((value['kinds'] as Array<any>).map(StoryboardCommandKindToWire)),
         'offset': value['offset'],
     };
 }

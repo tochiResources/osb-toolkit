@@ -93,14 +93,14 @@ export function instanceOfGeneratorContextInfo(value: object): value is Generato
 /**
  * Decodes JSON data into `GeneratorContextInfo`.
  */
-export function GeneratorContextInfoFromJSON(json: any): GeneratorContextInfo {
-    return GeneratorContextInfoFromJSONTyped(json, false);
+export function GeneratorContextInfoFromWire(json: any): GeneratorContextInfo {
+    return GeneratorContextInfoFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GeneratorContextInfo`, optionally ignoring discriminators.
  */
-export function GeneratorContextInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean): GeneratorContextInfo {
+export function GeneratorContextInfoFromWireTyped(json: any, ignoreDiscriminator: boolean): GeneratorContextInfo {
     if (json == null) {
         return json;
     }
@@ -124,14 +124,14 @@ export function GeneratorContextInfoFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `GeneratorContextInfo` as JSON-compatible data.
  */
-export function GeneratorContextInfoToJSON(json: any): GeneratorContextInfo {
-    return GeneratorContextInfoToJSONTyped(json, false);
+export function GeneratorContextInfoToWire(json: any): GeneratorContextInfo {
+    return GeneratorContextInfoToWireTyped(json, false);
 }
 
 /**
  * Encodes `GeneratorContextInfo` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GeneratorContextInfoToJSONTyped(value?: GeneratorContextInfo | null, ignoreDiscriminator: boolean = false): any {
+export function GeneratorContextInfoToWireTyped(value?: GeneratorContextInfo | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

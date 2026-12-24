@@ -50,14 +50,14 @@ export function instanceOfGroupClearRequest(value: object): value is GroupClearR
 /**
  * Decodes JSON data into `GroupClearRequest`.
  */
-export function GroupClearRequestFromJSON(json: any): GroupClearRequest {
-    return GroupClearRequestFromJSONTyped(json, false);
+export function GroupClearRequestFromWire(json: any): GroupClearRequest {
+    return GroupClearRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GroupClearRequest`, optionally ignoring discriminators.
  */
-export function GroupClearRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GroupClearRequest {
+export function GroupClearRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): GroupClearRequest {
     if (json == null) {
         return json;
     }
@@ -73,14 +73,14 @@ export function GroupClearRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `GroupClearRequest` as JSON-compatible data.
  */
-export function GroupClearRequestToJSON(json: any): GroupClearRequest {
-    return GroupClearRequestToJSONTyped(json, false);
+export function GroupClearRequestToWire(json: any): GroupClearRequest {
+    return GroupClearRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `GroupClearRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GroupClearRequestToJSONTyped(value?: GroupClearRequest | null, ignoreDiscriminator: boolean = false): any {
+export function GroupClearRequestToWireTyped(value?: GroupClearRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

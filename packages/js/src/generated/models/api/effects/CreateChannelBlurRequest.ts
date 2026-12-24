@@ -57,14 +57,14 @@ export function instanceOfCreateChannelBlurRequest(value: object): value is Crea
 /**
  * Decodes JSON data into `CreateChannelBlurRequest`.
  */
-export function CreateChannelBlurRequestFromJSON(json: any): CreateChannelBlurRequest {
-    return CreateChannelBlurRequestFromJSONTyped(json, false);
+export function CreateChannelBlurRequestFromWire(json: any): CreateChannelBlurRequest {
+    return CreateChannelBlurRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateChannelBlurRequest`, optionally ignoring discriminators.
  */
-export function CreateChannelBlurRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateChannelBlurRequest {
+export function CreateChannelBlurRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateChannelBlurRequest {
     if (json == null) {
         return json;
     }
@@ -82,14 +82,14 @@ export function CreateChannelBlurRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `CreateChannelBlurRequest` as JSON-compatible data.
  */
-export function CreateChannelBlurRequestToJSON(json: any): CreateChannelBlurRequest {
-    return CreateChannelBlurRequestToJSONTyped(json, false);
+export function CreateChannelBlurRequestToWire(json: any): CreateChannelBlurRequest {
+    return CreateChannelBlurRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateChannelBlurRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateChannelBlurRequestToJSONTyped(value?: CreateChannelBlurRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateChannelBlurRequestToWireTyped(value?: CreateChannelBlurRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

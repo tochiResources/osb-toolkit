@@ -37,14 +37,14 @@ export function instanceOfCreateBackwardsRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateBackwardsRequest`.
  */
-export function CreateBackwardsRequestFromJSON(json: any): CreateBackwardsRequest {
-    return CreateBackwardsRequestFromJSONTyped(json, false);
+export function CreateBackwardsRequestFromWire(json: any): CreateBackwardsRequest {
+    return CreateBackwardsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateBackwardsRequest`, optionally ignoring discriminators.
  */
-export function CreateBackwardsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBackwardsRequest {
+export function CreateBackwardsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateBackwardsRequest {
     if (json == null) {
         return json;
     }
@@ -57,14 +57,14 @@ export function CreateBackwardsRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateBackwardsRequest` as JSON-compatible data.
  */
-export function CreateBackwardsRequestToJSON(json: any): CreateBackwardsRequest {
-    return CreateBackwardsRequestToJSONTyped(json, false);
+export function CreateBackwardsRequestToWire(json: any): CreateBackwardsRequest {
+    return CreateBackwardsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateBackwardsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateBackwardsRequestToJSONTyped(value?: CreateBackwardsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateBackwardsRequestToWireTyped(value?: CreateBackwardsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

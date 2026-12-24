@@ -53,14 +53,14 @@ export function instanceOfAeSolidRow(value: object): value is AeSolidRow {
 /**
  * Decodes JSON data into `AeSolidRow`.
  */
-export function AeSolidRowFromJSON(json: any): AeSolidRow {
-    return AeSolidRowFromJSONTyped(json, false);
+export function AeSolidRowFromWire(json: any): AeSolidRow {
+    return AeSolidRowFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeSolidRow`, optionally ignoring discriminators.
  */
-export function AeSolidRowFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeSolidRow {
+export function AeSolidRowFromWireTyped(json: any, ignoreDiscriminator: boolean): AeSolidRow {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function AeSolidRowFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `AeSolidRow` as JSON-compatible data.
  */
-export function AeSolidRowToJSON(json: any): AeSolidRow {
-    return AeSolidRowToJSONTyped(json, false);
+export function AeSolidRowToWire(json: any): AeSolidRow {
+    return AeSolidRowToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeSolidRow` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeSolidRowToJSONTyped(value?: AeSolidRow | null, ignoreDiscriminator: boolean = false): any {
+export function AeSolidRowToWireTyped(value?: AeSolidRow | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

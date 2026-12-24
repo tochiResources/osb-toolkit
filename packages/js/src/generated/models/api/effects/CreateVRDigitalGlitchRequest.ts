@@ -201,14 +201,14 @@ export function instanceOfCreateVRDigitalGlitchRequest(value: object): value is 
 /**
  * Decodes JSON data into `CreateVRDigitalGlitchRequest`.
  */
-export function CreateVRDigitalGlitchRequestFromJSON(json: any): CreateVRDigitalGlitchRequest {
-    return CreateVRDigitalGlitchRequestFromJSONTyped(json, false);
+export function CreateVRDigitalGlitchRequestFromWire(json: any): CreateVRDigitalGlitchRequest {
+    return CreateVRDigitalGlitchRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateVRDigitalGlitchRequest`, optionally ignoring discriminators.
  */
-export function CreateVRDigitalGlitchRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateVRDigitalGlitchRequest {
+export function CreateVRDigitalGlitchRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateVRDigitalGlitchRequest {
     if (json == null) {
         return json;
     }
@@ -262,14 +262,14 @@ export function CreateVRDigitalGlitchRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `CreateVRDigitalGlitchRequest` as JSON-compatible data.
  */
-export function CreateVRDigitalGlitchRequestToJSON(json: any): CreateVRDigitalGlitchRequest {
-    return CreateVRDigitalGlitchRequestToJSONTyped(json, false);
+export function CreateVRDigitalGlitchRequestToWire(json: any): CreateVRDigitalGlitchRequest {
+    return CreateVRDigitalGlitchRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateVRDigitalGlitchRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateVRDigitalGlitchRequestToJSONTyped(value?: CreateVRDigitalGlitchRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateVRDigitalGlitchRequestToWireTyped(value?: CreateVRDigitalGlitchRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

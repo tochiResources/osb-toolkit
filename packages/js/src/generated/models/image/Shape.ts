@@ -15,87 +15,87 @@
 import { mapValues } from '../../runtime';
 import type { BooleanOperation } from '../curve/BooleanOperation';
 import {
-    BooleanOperationFromJSON,
-    BooleanOperationFromJSONTyped,
-    BooleanOperationToJSON,
-    BooleanOperationToJSONTyped,
+    BooleanOperationFromWire,
+    BooleanOperationFromWireTyped,
+    BooleanOperationToWire,
+    BooleanOperationToWireTyped,
 } from '../curve/BooleanOperation';
 import type { CurveKind } from '../curve/CurveKind';
 import {
-    CurveKindFromJSON,
-    CurveKindFromJSONTyped,
-    CurveKindToJSON,
-    CurveKindToJSONTyped,
+    CurveKindFromWire,
+    CurveKindFromWireTyped,
+    CurveKindToWire,
+    CurveKindToWireTyped,
 } from '../curve/CurveKind';
 import type { FillRule } from './FillRule';
 import {
-    FillRuleFromJSON,
-    FillRuleFromJSONTyped,
-    FillRuleToJSON,
-    FillRuleToJSONTyped,
+    FillRuleFromWire,
+    FillRuleFromWireTyped,
+    FillRuleToWire,
+    FillRuleToWireTyped,
 } from './FillRule';
 import type { GradientFill } from './GradientFill';
 import {
-    GradientFillFromJSON,
-    GradientFillFromJSONTyped,
-    GradientFillToJSON,
-    GradientFillToJSONTyped,
+    GradientFillFromWire,
+    GradientFillFromWireTyped,
+    GradientFillToWire,
+    GradientFillToWireTyped,
 } from './GradientFill';
 import type { LinearGradient } from '../color/LinearGradient';
 import {
-    LinearGradientFromJSON,
-    LinearGradientFromJSONTyped,
-    LinearGradientToJSON,
-    LinearGradientToJSONTyped,
+    LinearGradientFromWire,
+    LinearGradientFromWireTyped,
+    LinearGradientToWire,
+    LinearGradientToWireTyped,
 } from '../color/LinearGradient';
 import type { LineCap } from './LineCap';
 import {
-    LineCapFromJSON,
-    LineCapFromJSONTyped,
-    LineCapToJSON,
-    LineCapToJSONTyped,
+    LineCapFromWire,
+    LineCapFromWireTyped,
+    LineCapToWire,
+    LineCapToWireTyped,
 } from './LineCap';
 import type { LineJoin } from './LineJoin';
 import {
-    LineJoinFromJSON,
-    LineJoinFromJSONTyped,
-    LineJoinToJSON,
-    LineJoinToJSONTyped,
+    LineJoinFromWire,
+    LineJoinFromWireTyped,
+    LineJoinToWire,
+    LineJoinToWireTyped,
 } from './LineJoin';
 import type { PatternFill } from './PatternFill';
 import {
-    PatternFillFromJSON,
-    PatternFillFromJSONTyped,
-    PatternFillToJSON,
-    PatternFillToJSONTyped,
+    PatternFillFromWire,
+    PatternFillFromWireTyped,
+    PatternFillToWire,
+    PatternFillToWireTyped,
 } from './PatternFill';
 import type { RgbaColor } from '../color/RgbaColor';
 import {
-    RgbaColorFromJSON,
-    RgbaColorFromJSONTyped,
-    RgbaColorToJSON,
-    RgbaColorToJSONTyped,
+    RgbaColorFromWire,
+    RgbaColorFromWireTyped,
+    RgbaColorToWire,
+    RgbaColorToWireTyped,
 } from '../color/RgbaColor';
 import type { ShapeKind } from './ShapeKind';
 import {
-    ShapeKindFromJSON,
-    ShapeKindFromJSONTyped,
-    ShapeKindToJSON,
-    ShapeKindToJSONTyped,
+    ShapeKindFromWire,
+    ShapeKindFromWireTyped,
+    ShapeKindToWire,
+    ShapeKindToWireTyped,
 } from './ShapeKind';
 import type { StrokeTaper } from '../curve/StrokeTaper';
 import {
-    StrokeTaperFromJSON,
-    StrokeTaperFromJSONTyped,
-    StrokeTaperToJSON,
-    StrokeTaperToJSONTyped,
+    StrokeTaperFromWire,
+    StrokeTaperFromWireTyped,
+    StrokeTaperToWire,
+    StrokeTaperToWireTyped,
 } from '../curve/StrokeTaper';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -206,38 +206,38 @@ export function instanceOfShape(value: object): value is Shape {
 /**
  * Decodes JSON data into `Shape`.
  */
-export function ShapeFromJSON(json: any): Shape {
-    return ShapeFromJSONTyped(json, false);
+export function ShapeFromWire(json: any): Shape {
+    return ShapeFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Shape`, optionally ignoring discriminators.
  */
-export function ShapeFromJSONTyped(json: any, ignoreDiscriminator: boolean): Shape {
+export function ShapeFromWireTyped(json: any, ignoreDiscriminator: boolean): Shape {
     if (json == null) {
         return json;
     }
     return {
         
-        'booleanOperation': json['booleanOperation'] === undefined ? undefined : json['booleanOperation'] === null ? null : BooleanOperationFromJSON(json['booleanOperation']),
-        'cap': json['cap'] === undefined ? undefined : json['cap'] === null ? null : LineCapFromJSON(json['cap']),
-        'center': Vector2FromJSON(json['center']),
-        'clip': json['clip'] === undefined ? undefined : json['clip'] === null ? null : ((json['clip'] as Array<any>).map(Vector2FromJSON)),
+        'booleanOperation': json['booleanOperation'] === undefined ? undefined : json['booleanOperation'] === null ? null : BooleanOperationFromWire(json['booleanOperation']),
+        'cap': json['cap'] === undefined ? undefined : json['cap'] === null ? null : LineCapFromWire(json['cap']),
+        'center': Vector2FromWire(json['center']),
+        'clip': json['clip'] === undefined ? undefined : json['clip'] === null ? null : ((json['clip'] as Array<any>).map(Vector2FromWire)),
         'cornerRadius': json['cornerRadius'] === undefined ? undefined : json['cornerRadius'] === null ? null : json['cornerRadius'],
-        'curveKind': json['curveKind'] === undefined ? undefined : json['curveKind'] === null ? null : CurveKindFromJSON(json['curveKind']),
+        'curveKind': json['curveKind'] === undefined ? undefined : json['curveKind'] === null ? null : CurveKindFromWire(json['curveKind']),
         'dash': json['dash'] === undefined ? undefined : json['dash'] === null ? null : json['dash'],
         'dashOffset': json['dashOffset'] === undefined ? undefined : json['dashOffset'] === null ? null : json['dashOffset'],
-        'fill': json['fill'] === undefined ? undefined : json['fill'] === null ? null : RgbaColorFromJSON(json['fill']),
-        'fillGradient': json['fillGradient'] === undefined ? undefined : json['fillGradient'] === null ? null : LinearGradientFromJSON(json['fillGradient']),
-        'fillMultiGradient': json['fillMultiGradient'] === undefined ? undefined : json['fillMultiGradient'] === null ? null : GradientFillFromJSON(json['fillMultiGradient']),
-        'fillPattern': json['fillPattern'] === undefined ? undefined : json['fillPattern'] === null ? null : PatternFillFromJSON(json['fillPattern']),
-        'fillRule': json['fillRule'] === undefined ? undefined : json['fillRule'] === null ? null : FillRuleFromJSON(json['fillRule']),
-        'join': json['join'] === undefined ? undefined : json['join'] === null ? null : LineJoinFromJSON(json['join']),
-        'kind': ShapeKindFromJSON(json['kind']),
-        'points': json['points'] === undefined ? undefined : json['points'] === null ? null : ((json['points'] as Array<any>).map(Vector2FromJSON)),
-        'size': Vector2FromJSON(json['size']),
-        'stroke': json['stroke'] === undefined ? undefined : json['stroke'] === null ? null : RgbaColorFromJSON(json['stroke']),
-        'strokeTaper': json['strokeTaper'] === undefined ? undefined : json['strokeTaper'] === null ? null : StrokeTaperFromJSON(json['strokeTaper']),
+        'fill': json['fill'] === undefined ? undefined : json['fill'] === null ? null : RgbaColorFromWire(json['fill']),
+        'fillGradient': json['fillGradient'] === undefined ? undefined : json['fillGradient'] === null ? null : LinearGradientFromWire(json['fillGradient']),
+        'fillMultiGradient': json['fillMultiGradient'] === undefined ? undefined : json['fillMultiGradient'] === null ? null : GradientFillFromWire(json['fillMultiGradient']),
+        'fillPattern': json['fillPattern'] === undefined ? undefined : json['fillPattern'] === null ? null : PatternFillFromWire(json['fillPattern']),
+        'fillRule': json['fillRule'] === undefined ? undefined : json['fillRule'] === null ? null : FillRuleFromWire(json['fillRule']),
+        'join': json['join'] === undefined ? undefined : json['join'] === null ? null : LineJoinFromWire(json['join']),
+        'kind': ShapeKindFromWire(json['kind']),
+        'points': json['points'] === undefined ? undefined : json['points'] === null ? null : ((json['points'] as Array<any>).map(Vector2FromWire)),
+        'size': Vector2FromWire(json['size']),
+        'stroke': json['stroke'] === undefined ? undefined : json['stroke'] === null ? null : RgbaColorFromWire(json['stroke']),
+        'strokeTaper': json['strokeTaper'] === undefined ? undefined : json['strokeTaper'] === null ? null : StrokeTaperFromWire(json['strokeTaper']),
         'strokeWidth': json['strokeWidth'] === undefined ? undefined : json['strokeWidth'] === null ? null : json['strokeWidth'],
         'text': json['text'] === undefined ? undefined : json['text'] === null ? null : json['text'],
     };
@@ -246,39 +246,39 @@ export function ShapeFromJSONTyped(json: any, ignoreDiscriminator: boolean): Sha
 /**
  * Encodes `Shape` as JSON-compatible data.
  */
-export function ShapeToJSON(json: any): Shape {
-    return ShapeToJSONTyped(json, false);
+export function ShapeToWire(json: any): Shape {
+    return ShapeToWireTyped(json, false);
 }
 
 /**
  * Encodes `Shape` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ShapeToJSONTyped(value?: Shape | null, ignoreDiscriminator: boolean = false): any {
+export function ShapeToWireTyped(value?: Shape | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'booleanOperation': BooleanOperationToJSON(value['booleanOperation']),
-        'cap': LineCapToJSON(value['cap']),
-        'center': Vector2ToJSON(value['center']),
-        'clip': value['clip'] == null ? undefined : ((value['clip'] as Array<any>).map(Vector2ToJSON)),
+        'booleanOperation': BooleanOperationToWire(value['booleanOperation']),
+        'cap': LineCapToWire(value['cap']),
+        'center': Vector2ToWire(value['center']),
+        'clip': value['clip'] == null ? undefined : ((value['clip'] as Array<any>).map(Vector2ToWire)),
         'cornerRadius': value['cornerRadius'],
-        'curveKind': CurveKindToJSON(value['curveKind']),
+        'curveKind': CurveKindToWire(value['curveKind']),
         'dash': value['dash'],
         'dashOffset': value['dashOffset'],
-        'fill': RgbaColorToJSON(value['fill']),
-        'fillGradient': LinearGradientToJSON(value['fillGradient']),
-        'fillMultiGradient': GradientFillToJSON(value['fillMultiGradient']),
-        'fillPattern': PatternFillToJSON(value['fillPattern']),
-        'fillRule': FillRuleToJSON(value['fillRule']),
-        'join': LineJoinToJSON(value['join']),
-        'kind': ShapeKindToJSON(value['kind']),
-        'points': value['points'] == null ? undefined : ((value['points'] as Array<any>).map(Vector2ToJSON)),
-        'size': Vector2ToJSON(value['size']),
-        'stroke': RgbaColorToJSON(value['stroke']),
-        'strokeTaper': StrokeTaperToJSON(value['strokeTaper']),
+        'fill': RgbaColorToWire(value['fill']),
+        'fillGradient': LinearGradientToWire(value['fillGradient']),
+        'fillMultiGradient': GradientFillToWire(value['fillMultiGradient']),
+        'fillPattern': PatternFillToWire(value['fillPattern']),
+        'fillRule': FillRuleToWire(value['fillRule']),
+        'join': LineJoinToWire(value['join']),
+        'kind': ShapeKindToWire(value['kind']),
+        'points': value['points'] == null ? undefined : ((value['points'] as Array<any>).map(Vector2ToWire)),
+        'size': Vector2ToWire(value['size']),
+        'stroke': RgbaColorToWire(value['stroke']),
+        'strokeTaper': StrokeTaperToWire(value['strokeTaper']),
         'strokeWidth': value['strokeWidth'],
         'text': value['text'],
     };

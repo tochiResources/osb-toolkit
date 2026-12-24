@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { PaintEffectsAPI } from '../../../../api/effects/PaintEffectsAPI';
 import type { Effect } from '../../../../models/effects/Effect';
 import type { CreatePaintOptions } from '../../../options';
@@ -51,6 +50,6 @@ export abstract class PaintEffects {
             : (() => {
                   throw new TypeError(`createPaint: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new PaintEffectsAPI(this.configuration).createPaint(options));
+        return new PaintEffectsAPI(this.configuration).createPaint(options);
     }
 }

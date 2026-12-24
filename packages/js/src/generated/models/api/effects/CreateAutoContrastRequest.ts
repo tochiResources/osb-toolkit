@@ -53,14 +53,14 @@ export function instanceOfCreateAutoContrastRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateAutoContrastRequest`.
  */
-export function CreateAutoContrastRequestFromJSON(json: any): CreateAutoContrastRequest {
-    return CreateAutoContrastRequestFromJSONTyped(json, false);
+export function CreateAutoContrastRequestFromWire(json: any): CreateAutoContrastRequest {
+    return CreateAutoContrastRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateAutoContrastRequest`, optionally ignoring discriminators.
  */
-export function CreateAutoContrastRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateAutoContrastRequest {
+export function CreateAutoContrastRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateAutoContrastRequest {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function CreateAutoContrastRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateAutoContrastRequest` as JSON-compatible data.
  */
-export function CreateAutoContrastRequestToJSON(json: any): CreateAutoContrastRequest {
-    return CreateAutoContrastRequestToJSONTyped(json, false);
+export function CreateAutoContrastRequestToWire(json: any): CreateAutoContrastRequest {
+    return CreateAutoContrastRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateAutoContrastRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateAutoContrastRequestToJSONTyped(value?: CreateAutoContrastRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateAutoContrastRequestToWireTyped(value?: CreateAutoContrastRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

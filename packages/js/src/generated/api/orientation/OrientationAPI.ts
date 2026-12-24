@@ -15,13 +15,13 @@
 import * as runtime from '../../runtime';
 import {
     type OrientationResolveRequest,
-    OrientationResolveRequestFromJSON,
-    OrientationResolveRequestToJSON,
+    OrientationResolveRequestFromWire,
+    OrientationResolveRequestToWire,
 } from '../../models/index';
 import {
     type ResolvedSpriteOutput,
-    ResolvedSpriteOutputFromJSON,
-    ResolvedSpriteOutputToJSON,
+    ResolvedSpriteOutputFromWire,
+    ResolvedSpriteOutputToWire,
 } from '../../models/index';
 
 /**
@@ -52,9 +52,10 @@ export class OrientationAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: OrientationResolveRequestToJSON(requestParameters['orientationResolveRequest']),
+            body: OrientationResolveRequestToWire(orientationResolveRequest),
+            onProgress: (orientationResolveRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ResolvedSpriteOutputFromJSON(response.json());
+        return ResolvedSpriteOutputFromWire(response.json());
     }
 
 }

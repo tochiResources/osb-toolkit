@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { OsbLoopType } from '../core/OsbLoopType';
 import {
-    OsbLoopTypeFromJSON,
-    OsbLoopTypeFromJSONTyped,
-    OsbLoopTypeToJSON,
-    OsbLoopTypeToJSONTyped,
+    OsbLoopTypeFromWire,
+    OsbLoopTypeFromWireTyped,
+    OsbLoopTypeToWire,
+    OsbLoopTypeToWireTyped,
 } from '../core/OsbLoopType';
 import type { StoryboardCommand } from '../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../command/StoryboardCommand';
 
 /**
@@ -74,23 +74,23 @@ export function instanceOfStoryboardLoop(value: object): value is StoryboardLoop
 /**
  * Decodes JSON data into `StoryboardLoop`.
  */
-export function StoryboardLoopFromJSON(json: any): StoryboardLoop {
-    return StoryboardLoopFromJSONTyped(json, false);
+export function StoryboardLoopFromWire(json: any): StoryboardLoop {
+    return StoryboardLoopFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `StoryboardLoop`, optionally ignoring discriminators.
  */
-export function StoryboardLoopFromJSONTyped(json: any, ignoreDiscriminator: boolean): StoryboardLoop {
+export function StoryboardLoopFromWireTyped(json: any, ignoreDiscriminator: boolean): StoryboardLoop {
     if (json == null) {
         return json;
     }
     return {
         
-        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
+        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
         'count': json['count'],
         'endTime': json['endTime'],
-        'loopType': OsbLoopTypeFromJSON(json['loopType']),
+        'loopType': OsbLoopTypeFromWire(json['loopType']),
         'startTime': json['startTime'],
     };
 }
@@ -98,24 +98,24 @@ export function StoryboardLoopFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `StoryboardLoop` as JSON-compatible data.
  */
-export function StoryboardLoopToJSON(json: any): StoryboardLoop {
-    return StoryboardLoopToJSONTyped(json, false);
+export function StoryboardLoopToWire(json: any): StoryboardLoop {
+    return StoryboardLoopToWireTyped(json, false);
 }
 
 /**
  * Encodes `StoryboardLoop` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function StoryboardLoopToJSONTyped(value?: StoryboardLoop | null, ignoreDiscriminator: boolean = false): any {
+export function StoryboardLoopToWireTyped(value?: StoryboardLoop | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
+        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
         'count': value['count'],
         'endTime': value['endTime'],
-        'loopType': OsbLoopTypeToJSON(value['loopType']),
+        'loopType': OsbLoopTypeToWire(value['loopType']),
         'startTime': value['startTime'],
     };
 }

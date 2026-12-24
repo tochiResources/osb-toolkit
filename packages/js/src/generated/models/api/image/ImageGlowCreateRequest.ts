@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { ImageColor } from '../../image/ImageColor';
 import {
-    ImageColorFromJSON,
-    ImageColorFromJSONTyped,
-    ImageColorToJSON,
-    ImageColorToJSONTyped,
+    ImageColorFromWire,
+    ImageColorFromWireTyped,
+    ImageColorToWire,
+    ImageColorToWireTyped,
 } from '../../image/ImageColor';
 import type { ImageGlow } from '../../image/ImageGlow';
 import {
-    ImageGlowFromJSON,
-    ImageGlowFromJSONTyped,
-    ImageGlowToJSON,
-    ImageGlowToJSONTyped,
+    ImageGlowFromWire,
+    ImageGlowFromWireTyped,
+    ImageGlowToWire,
+    ImageGlowToWireTyped,
 } from '../../image/ImageGlow';
 
 /**
@@ -57,20 +57,20 @@ export function instanceOfImageGlowCreateRequest(value: object): value is ImageG
 /**
  * Decodes JSON data into `ImageGlowCreateRequest`.
  */
-export function ImageGlowCreateRequestFromJSON(json: any): ImageGlowCreateRequest {
-    return ImageGlowCreateRequestFromJSONTyped(json, false);
+export function ImageGlowCreateRequestFromWire(json: any): ImageGlowCreateRequest {
+    return ImageGlowCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImageGlowCreateRequest`, optionally ignoring discriminators.
  */
-export function ImageGlowCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageGlowCreateRequest {
+export function ImageGlowCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ImageGlowCreateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': ImageColorFromJSON(json['color']),
+        'color': ImageColorFromWire(json['color']),
         'radius': json['radius'],
     };
 }
@@ -78,21 +78,21 @@ export function ImageGlowCreateRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `ImageGlowCreateRequest` as JSON-compatible data.
  */
-export function ImageGlowCreateRequestToJSON(json: any): ImageGlowCreateRequest {
-    return ImageGlowCreateRequestToJSONTyped(json, false);
+export function ImageGlowCreateRequestToWire(json: any): ImageGlowCreateRequest {
+    return ImageGlowCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImageGlowCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImageGlowCreateRequestToJSONTyped(value?: ImageGlowCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ImageGlowCreateRequestToWireTyped(value?: ImageGlowCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': ImageColorToJSON(value['color']),
+        'color': ImageColorToWire(value['color']),
         'radius': value['radius'],
     };
 }

@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { ColorSpace } from '../../color/ColorSpace';
 import {
-    ColorSpaceFromJSON,
-    ColorSpaceFromJSONTyped,
-    ColorSpaceToJSON,
-    ColorSpaceToJSONTyped,
+    ColorSpaceFromWire,
+    ColorSpaceFromWireTyped,
+    ColorSpaceToWire,
+    ColorSpaceToWireTyped,
 } from '../../color/ColorSpace';
 
 /**
@@ -62,21 +62,21 @@ export function instanceOfColorShadeRequest(value: object): value is ColorShadeR
 /**
  * Decodes JSON data into `ColorShadeRequest`.
  */
-export function ColorShadeRequestFromJSON(json: any): ColorShadeRequest {
-    return ColorShadeRequestFromJSONTyped(json, false);
+export function ColorShadeRequestFromWire(json: any): ColorShadeRequest {
+    return ColorShadeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorShadeRequest`, optionally ignoring discriminators.
  */
-export function ColorShadeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorShadeRequest {
+export function ColorShadeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorShadeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': Color4FromJSON(json['color']),
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
+        'color': Color4FromWire(json['color']),
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromWire(json['space']),
         'weight': json['weight'] === undefined ? undefined : json['weight'] === null ? null : json['weight'],
     };
 }
@@ -84,22 +84,22 @@ export function ColorShadeRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `ColorShadeRequest` as JSON-compatible data.
  */
-export function ColorShadeRequestToJSON(json: any): ColorShadeRequest {
-    return ColorShadeRequestToJSONTyped(json, false);
+export function ColorShadeRequestToWire(json: any): ColorShadeRequest {
+    return ColorShadeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorShadeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorShadeRequestToJSONTyped(value?: ColorShadeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorShadeRequestToWireTyped(value?: ColorShadeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
-        'space': ColorSpaceToJSON(value['space']),
+        'color': Color4ToWire(value['color']),
+        'space': ColorSpaceToWire(value['space']),
         'weight': value['weight'],
     };
 }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { AeReportLoss } from './AeReportLoss';
 import {
-    AeReportLossFromJSON,
-    AeReportLossFromJSONTyped,
-    AeReportLossToJSON,
-    AeReportLossToJSONTyped,
+    AeReportLossFromWire,
+    AeReportLossFromWireTyped,
+    AeReportLossToWire,
+    AeReportLossToWireTyped,
 } from './AeReportLoss';
 
 /**
@@ -62,14 +62,14 @@ export function instanceOfAeReport(value: object): value is AeReport {
 /**
  * Decodes JSON data into `AeReport`.
  */
-export function AeReportFromJSON(json: any): AeReport {
-    return AeReportFromJSONTyped(json, false);
+export function AeReportFromWire(json: any): AeReport {
+    return AeReportFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeReport`, optionally ignoring discriminators.
  */
-export function AeReportFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeReport {
+export function AeReportFromWireTyped(json: any, ignoreDiscriminator: boolean): AeReport {
     if (json == null) {
         return json;
     }
@@ -77,7 +77,7 @@ export function AeReportFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         
         'categories': json['categories'] == null ? undefined : json['categories'],
         'limitations': json['limitations'] == null ? undefined : json['limitations'],
-        'losses': json['losses'] == null ? undefined : ((json['losses'] as Array<any>).map(AeReportLossFromJSON)),
+        'losses': json['losses'] == null ? undefined : ((json['losses'] as Array<any>).map(AeReportLossFromWire)),
         'lossless': json['lossless'],
         'total': json['total'],
     };
@@ -86,14 +86,14 @@ export function AeReportFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
 /**
  * Encodes `AeReport` as JSON-compatible data.
  */
-export function AeReportToJSON(json: any): AeReport {
-    return AeReportToJSONTyped(json, false);
+export function AeReportToWire(json: any): AeReport {
+    return AeReportToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeReport` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeReportToJSONTyped(value?: AeReport | null, ignoreDiscriminator: boolean = false): any {
+export function AeReportToWireTyped(value?: AeReport | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -102,7 +102,7 @@ export function AeReportToJSONTyped(value?: AeReport | null, ignoreDiscriminator
         
         'categories': value['categories'],
         'limitations': value['limitations'],
-        'losses': value['losses'] == null ? undefined : ((value['losses'] as Array<any>).map(AeReportLossToJSON)),
+        'losses': value['losses'] == null ? undefined : ((value['losses'] as Array<any>).map(AeReportLossToWire)),
         'lossless': value['lossless'],
         'total': value['total'],
     };

@@ -57,14 +57,14 @@ export function instanceOfCreateCompoundArithmeticRequest(value: object): value 
 /**
  * Decodes JSON data into `CreateCompoundArithmeticRequest`.
  */
-export function CreateCompoundArithmeticRequestFromJSON(json: any): CreateCompoundArithmeticRequest {
-    return CreateCompoundArithmeticRequestFromJSONTyped(json, false);
+export function CreateCompoundArithmeticRequestFromWire(json: any): CreateCompoundArithmeticRequest {
+    return CreateCompoundArithmeticRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateCompoundArithmeticRequest`, optionally ignoring discriminators.
  */
-export function CreateCompoundArithmeticRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCompoundArithmeticRequest {
+export function CreateCompoundArithmeticRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateCompoundArithmeticRequest {
     if (json == null) {
         return json;
     }
@@ -82,14 +82,14 @@ export function CreateCompoundArithmeticRequestFromJSONTyped(json: any, ignoreDi
 /**
  * Encodes `CreateCompoundArithmeticRequest` as JSON-compatible data.
  */
-export function CreateCompoundArithmeticRequestToJSON(json: any): CreateCompoundArithmeticRequest {
-    return CreateCompoundArithmeticRequestToJSONTyped(json, false);
+export function CreateCompoundArithmeticRequestToWire(json: any): CreateCompoundArithmeticRequest {
+    return CreateCompoundArithmeticRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateCompoundArithmeticRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateCompoundArithmeticRequestToJSONTyped(value?: CreateCompoundArithmeticRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateCompoundArithmeticRequestToWireTyped(value?: CreateCompoundArithmeticRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

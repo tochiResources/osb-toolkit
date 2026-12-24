@@ -45,28 +45,28 @@ export function instanceOfProcessingBackend(value: any): boolean {
 /**
  * Decodes JSON data into `ProcessingBackend`.
  */
-export function ProcessingBackendFromJSON(json: any): ProcessingBackend {
-    return ProcessingBackendFromJSONTyped(json, false);
+export function ProcessingBackendFromWire(json: any): ProcessingBackend {
+    return ProcessingBackendFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ProcessingBackend`, optionally ignoring discriminators.
  */
-export function ProcessingBackendFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProcessingBackend {
+export function ProcessingBackendFromWireTyped(json: any, ignoreDiscriminator: boolean): ProcessingBackend {
     return json as ProcessingBackend;
 }
 
 /**
  * Encodes `ProcessingBackend` as JSON-compatible data.
  */
-export function ProcessingBackendToJSON(value?: ProcessingBackend | null): any {
+export function ProcessingBackendToWire(value?: ProcessingBackend | null): any {
     return value as any;
 }
 
 /**
  * Encodes `ProcessingBackend` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ProcessingBackendToJSONTyped(value: any, ignoreDiscriminator: boolean): ProcessingBackend {
+export function ProcessingBackendToWireTyped(value: any, ignoreDiscriminator: boolean): ProcessingBackend {
     return value as ProcessingBackend;
 }
 

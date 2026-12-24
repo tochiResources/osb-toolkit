@@ -53,14 +53,14 @@ export function instanceOfCreateStereoMixerRequest(value: object): value is Crea
 /**
  * Decodes JSON data into `CreateStereoMixerRequest`.
  */
-export function CreateStereoMixerRequestFromJSON(json: any): CreateStereoMixerRequest {
-    return CreateStereoMixerRequestFromJSONTyped(json, false);
+export function CreateStereoMixerRequestFromWire(json: any): CreateStereoMixerRequest {
+    return CreateStereoMixerRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateStereoMixerRequest`, optionally ignoring discriminators.
  */
-export function CreateStereoMixerRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateStereoMixerRequest {
+export function CreateStereoMixerRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateStereoMixerRequest {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function CreateStereoMixerRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `CreateStereoMixerRequest` as JSON-compatible data.
  */
-export function CreateStereoMixerRequestToJSON(json: any): CreateStereoMixerRequest {
-    return CreateStereoMixerRequestToJSONTyped(json, false);
+export function CreateStereoMixerRequestToWire(json: any): CreateStereoMixerRequest {
+    return CreateStereoMixerRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateStereoMixerRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateStereoMixerRequestToJSONTyped(value?: CreateStereoMixerRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateStereoMixerRequestToWireTyped(value?: CreateStereoMixerRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

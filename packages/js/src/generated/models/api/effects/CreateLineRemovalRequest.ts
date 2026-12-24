@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -68,14 +68,14 @@ export function instanceOfCreateLineRemovalRequest(value: object): value is Crea
 /**
  * Decodes JSON data into `CreateLineRemovalRequest`.
  */
-export function CreateLineRemovalRequestFromJSON(json: any): CreateLineRemovalRequest {
-    return CreateLineRemovalRequestFromJSONTyped(json, false);
+export function CreateLineRemovalRequestFromWire(json: any): CreateLineRemovalRequest {
+    return CreateLineRemovalRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateLineRemovalRequest`, optionally ignoring discriminators.
  */
-export function CreateLineRemovalRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateLineRemovalRequest {
+export function CreateLineRemovalRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateLineRemovalRequest {
     if (json == null) {
         return json;
     }
@@ -83,8 +83,8 @@ export function CreateLineRemovalRequestFromJSONTyped(json: any, ignoreDiscrimin
         
         'frameOffset': json['frameOffset'] === undefined ? undefined : json['frameOffset'] === null ? null : json['frameOffset'],
         'mirrorBlend': json['mirrorBlend'] === undefined ? undefined : json['mirrorBlend'] === null ? null : json['mirrorBlend'],
-        'pointA': json['pointA'] === undefined ? undefined : json['pointA'] === null ? null : Vector2FromJSON(json['pointA']),
-        'pointB': json['pointB'] === undefined ? undefined : json['pointB'] === null ? null : Vector2FromJSON(json['pointB']),
+        'pointA': json['pointA'] === undefined ? undefined : json['pointA'] === null ? null : Vector2FromWire(json['pointA']),
+        'pointB': json['pointB'] === undefined ? undefined : json['pointB'] === null ? null : Vector2FromWire(json['pointB']),
         'removalStyle': json['removalStyle'] === undefined ? undefined : json['removalStyle'] === null ? null : json['removalStyle'],
         'slope': json['slope'] === undefined ? undefined : json['slope'] === null ? null : json['slope'],
         'thickness': json['thickness'] === undefined ? undefined : json['thickness'] === null ? null : json['thickness'],
@@ -94,14 +94,14 @@ export function CreateLineRemovalRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `CreateLineRemovalRequest` as JSON-compatible data.
  */
-export function CreateLineRemovalRequestToJSON(json: any): CreateLineRemovalRequest {
-    return CreateLineRemovalRequestToJSONTyped(json, false);
+export function CreateLineRemovalRequestToWire(json: any): CreateLineRemovalRequest {
+    return CreateLineRemovalRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateLineRemovalRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateLineRemovalRequestToJSONTyped(value?: CreateLineRemovalRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateLineRemovalRequestToWireTyped(value?: CreateLineRemovalRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -110,8 +110,8 @@ export function CreateLineRemovalRequestToJSONTyped(value?: CreateLineRemovalReq
         
         'frameOffset': value['frameOffset'],
         'mirrorBlend': value['mirrorBlend'],
-        'pointA': Vector2ToJSON(value['pointA']),
-        'pointB': Vector2ToJSON(value['pointB']),
+        'pointA': Vector2ToWire(value['pointA']),
+        'pointB': Vector2ToWire(value['pointB']),
         'removalStyle': value['removalStyle'],
         'slope': value['slope'],
         'thickness': value['thickness'],

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { OsbLayer } from '../../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../../core/OsbLayer';
 
 /**
@@ -62,14 +62,14 @@ export function instanceOfLayerHandleRequest(value: object): value is LayerHandl
 /**
  * Decodes JSON data into `LayerHandleRequest`.
  */
-export function LayerHandleRequestFromJSON(json: any): LayerHandleRequest {
-    return LayerHandleRequestFromJSONTyped(json, false);
+export function LayerHandleRequestFromWire(json: any): LayerHandleRequest {
+    return LayerHandleRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `LayerHandleRequest`, optionally ignoring discriminators.
  */
-export function LayerHandleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): LayerHandleRequest {
+export function LayerHandleRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): LayerHandleRequest {
     if (json == null) {
         return json;
     }
@@ -78,21 +78,21 @@ export function LayerHandleRequestFromJSONTyped(json: any, ignoreDiscriminator: 
         'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
         'layerHandle': json['layerHandle'] === undefined ? undefined : json['layerHandle'] === null ? null : json['layerHandle'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'osbLayer': json['osbLayer'] === undefined ? undefined : json['osbLayer'] === null ? null : OsbLayerFromJSON(json['osbLayer']),
+        'osbLayer': json['osbLayer'] === undefined ? undefined : json['osbLayer'] === null ? null : OsbLayerFromWire(json['osbLayer']),
     };
 }
 
 /**
  * Encodes `LayerHandleRequest` as JSON-compatible data.
  */
-export function LayerHandleRequestToJSON(json: any): LayerHandleRequest {
-    return LayerHandleRequestToJSONTyped(json, false);
+export function LayerHandleRequestToWire(json: any): LayerHandleRequest {
+    return LayerHandleRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `LayerHandleRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function LayerHandleRequestToJSONTyped(value?: LayerHandleRequest | null, ignoreDiscriminator: boolean = false): any {
+export function LayerHandleRequestToWireTyped(value?: LayerHandleRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -102,7 +102,7 @@ export function LayerHandleRequestToJSONTyped(value?: LayerHandleRequest | null,
         'index': value['index'],
         'layerHandle': value['layerHandle'],
         'name': value['name'],
-        'osbLayer': OsbLayerToJSON(value['osbLayer']),
+        'osbLayer': OsbLayerToWire(value['osbLayer']),
     };
 }
 

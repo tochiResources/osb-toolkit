@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -91,14 +91,14 @@ export function instanceOfCreateBasicTextRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateBasicTextRequest`.
  */
-export function CreateBasicTextRequestFromJSON(json: any): CreateBasicTextRequest {
-    return CreateBasicTextRequestFromJSONTyped(json, false);
+export function CreateBasicTextRequestFromWire(json: any): CreateBasicTextRequest {
+    return CreateBasicTextRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateBasicTextRequest`, optionally ignoring discriminators.
  */
-export function CreateBasicTextRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBasicTextRequest {
+export function CreateBasicTextRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateBasicTextRequest {
     if (json == null) {
         return json;
     }
@@ -107,11 +107,11 @@ export function CreateBasicTextRequestFromJSONTyped(json: any, ignoreDiscriminat
         'alignment': json['alignment'] === undefined ? undefined : json['alignment'] === null ? null : json['alignment'],
         'compositeOnOriginal': json['compositeOnOriginal'] === undefined ? undefined : json['compositeOnOriginal'] === null ? null : json['compositeOnOriginal'],
         'fillAndStrokeDisplayOptions': json['fillAndStrokeDisplayOptions'] === undefined ? undefined : json['fillAndStrokeDisplayOptions'] === null ? null : json['fillAndStrokeDisplayOptions'],
-        'fillAndStrokeFillColor': json['fillAndStrokeFillColor'] === undefined ? undefined : json['fillAndStrokeFillColor'] === null ? null : Color4FromJSON(json['fillAndStrokeFillColor']),
-        'fillAndStrokeStrokeColor': json['fillAndStrokeStrokeColor'] === undefined ? undefined : json['fillAndStrokeStrokeColor'] === null ? null : Color4FromJSON(json['fillAndStrokeStrokeColor']),
+        'fillAndStrokeFillColor': json['fillAndStrokeFillColor'] === undefined ? undefined : json['fillAndStrokeFillColor'] === null ? null : Color4FromWire(json['fillAndStrokeFillColor']),
+        'fillAndStrokeStrokeColor': json['fillAndStrokeStrokeColor'] === undefined ? undefined : json['fillAndStrokeStrokeColor'] === null ? null : Color4FromWire(json['fillAndStrokeStrokeColor']),
         'fillAndStrokeStrokeWidth': json['fillAndStrokeStrokeWidth'] === undefined ? undefined : json['fillAndStrokeStrokeWidth'] === null ? null : json['fillAndStrokeStrokeWidth'],
         'lineSpacing': json['lineSpacing'] === undefined ? undefined : json['lineSpacing'] === null ? null : json['lineSpacing'],
-        'position': json['position'] === undefined ? undefined : json['position'] === null ? null : Vector2FromJSON(json['position']),
+        'position': json['position'] === undefined ? undefined : json['position'] === null ? null : Vector2FromWire(json['position']),
         'size': json['size'] === undefined ? undefined : json['size'] === null ? null : json['size'],
         'text': json['text'] === undefined ? undefined : json['text'] === null ? null : json['text'],
         'tracking': json['tracking'] === undefined ? undefined : json['tracking'] === null ? null : json['tracking'],
@@ -121,14 +121,14 @@ export function CreateBasicTextRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateBasicTextRequest` as JSON-compatible data.
  */
-export function CreateBasicTextRequestToJSON(json: any): CreateBasicTextRequest {
-    return CreateBasicTextRequestToJSONTyped(json, false);
+export function CreateBasicTextRequestToWire(json: any): CreateBasicTextRequest {
+    return CreateBasicTextRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateBasicTextRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateBasicTextRequestToJSONTyped(value?: CreateBasicTextRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateBasicTextRequestToWireTyped(value?: CreateBasicTextRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -138,11 +138,11 @@ export function CreateBasicTextRequestToJSONTyped(value?: CreateBasicTextRequest
         'alignment': value['alignment'],
         'compositeOnOriginal': value['compositeOnOriginal'],
         'fillAndStrokeDisplayOptions': value['fillAndStrokeDisplayOptions'],
-        'fillAndStrokeFillColor': Color4ToJSON(value['fillAndStrokeFillColor']),
-        'fillAndStrokeStrokeColor': Color4ToJSON(value['fillAndStrokeStrokeColor']),
+        'fillAndStrokeFillColor': Color4ToWire(value['fillAndStrokeFillColor']),
+        'fillAndStrokeStrokeColor': Color4ToWire(value['fillAndStrokeStrokeColor']),
         'fillAndStrokeStrokeWidth': value['fillAndStrokeStrokeWidth'],
         'lineSpacing': value['lineSpacing'],
-        'position': Vector2ToJSON(value['position']),
+        'position': Vector2ToWire(value['position']),
         'size': value['size'],
         'text': value['text'],
         'tracking': value['tracking'],

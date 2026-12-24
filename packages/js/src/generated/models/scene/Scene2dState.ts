@@ -16,24 +16,24 @@ import { mapValues } from '../../runtime';
 import type { Object2dState as ParentModel } from '../storyboard/Object2dState';
 import type { Color4 } from '../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../color/Color4';
 import type { Object2dState } from '../storyboard/Object2dState';
 import {
-    Object2dStateFromJSON,
-    Object2dStateFromJSONTyped,
-    Object2dStateToJSON,
-    Object2dStateToJSONTyped,
+    Object2dStateFromWire,
+    Object2dStateFromWireTyped,
+    Object2dStateToWire,
+    Object2dStateToWireTyped,
 } from '../storyboard/Object2dState';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -55,59 +55,59 @@ export function instanceOfScene2dState(value: object): value is Scene2dState {
 /**
  * Decodes JSON data into `Scene2dState`.
  */
-export function Scene2dStateFromJSON(json: any): Scene2dState {
-    return Scene2dStateFromJSONTyped(json, false);
+export function Scene2dStateFromWire(json: any): Scene2dState {
+    return Scene2dStateFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Scene2dState`, optionally ignoring discriminators.
  */
-export function Scene2dStateFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene2dState {
+export function Scene2dStateFromWireTyped(json: any, ignoreDiscriminator: boolean): Scene2dState {
     if (json == null) {
         return json;
     }
     return {
         
-        'anchor': json['anchor'] == null ? undefined : Vector2FromJSON(json['anchor']),
-        'color': json['color'] == null ? undefined : Color4FromJSON(json['color']),
+        'anchor': json['anchor'] == null ? undefined : Vector2FromWire(json['anchor']),
+        'color': json['color'] == null ? undefined : Color4FromWire(json['color']),
         'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
         'dofLevel': json['dofLevel'] == null ? undefined : json['dofLevel'],
         'lodDisabled': json['lodDisabled'] == null ? undefined : json['lodDisabled'],
         'lodLevel': json['lodLevel'] == null ? undefined : json['lodLevel'],
         'opacity': json['opacity'] == null ? undefined : json['opacity'],
-        'position': json['position'] == null ? undefined : Vector2FromJSON(json['position']),
+        'position': json['position'] == null ? undefined : Vector2FromWire(json['position']),
         'rotation': json['rotation'] == null ? undefined : json['rotation'],
-        'scale': json['scale'] == null ? undefined : Vector2FromJSON(json['scale']),
+        'scale': json['scale'] == null ? undefined : Vector2FromWire(json['scale']),
     };
 }
 
 /**
  * Encodes `Scene2dState` as JSON-compatible data.
  */
-export function Scene2dStateToJSON(json: any): Scene2dState {
-    return Scene2dStateToJSONTyped(json, false);
+export function Scene2dStateToWire(json: any): Scene2dState {
+    return Scene2dStateToWireTyped(json, false);
 }
 
 /**
  * Encodes `Scene2dState` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Scene2dStateToJSONTyped(value?: Scene2dState | null, ignoreDiscriminator: boolean = false): any {
+export function Scene2dStateToWireTyped(value?: Scene2dState | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'anchor': Vector2ToJSON(value['anchor']),
-        'color': Color4ToJSON(value['color']),
+        'anchor': Vector2ToWire(value['anchor']),
+        'color': Color4ToWire(value['color']),
         'dofDisabled': value['dofDisabled'],
         'dofLevel': value['dofLevel'],
         'lodDisabled': value['lodDisabled'],
         'lodLevel': value['lodLevel'],
         'opacity': value['opacity'],
-        'position': Vector2ToJSON(value['position']),
+        'position': Vector2ToWire(value['position']),
         'rotation': value['rotation'],
-        'scale': Vector2ToJSON(value['scale']),
+        'scale': Vector2ToWire(value['scale']),
     };
 }
 

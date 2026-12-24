@@ -15,73 +15,73 @@
 import * as runtime from '../../runtime';
 import {
     type CreateArithmeticRequest,
-    CreateArithmeticRequestFromJSON,
-    CreateArithmeticRequestToJSON,
+    CreateArithmeticRequestFromWire,
+    CreateArithmeticRequestToWire,
 } from '../../models/index';
 import {
     type CreateBlendRequest,
-    CreateBlendRequestFromJSON,
-    CreateBlendRequestToJSON,
+    CreateBlendRequestFromWire,
+    CreateBlendRequestToWire,
 } from '../../models/index';
 import {
     type CreateCalculationsRequest,
-    CreateCalculationsRequestFromJSON,
-    CreateCalculationsRequestToJSON,
+    CreateCalculationsRequestFromWire,
+    CreateCalculationsRequestToWire,
 } from '../../models/index';
 import {
     type CreateChannelCombinerRequest,
-    CreateChannelCombinerRequestFromJSON,
-    CreateChannelCombinerRequestToJSON,
+    CreateChannelCombinerRequestFromWire,
+    CreateChannelCombinerRequestToWire,
 } from '../../models/index';
 import {
     type CreateCompoundArithmeticRequest,
-    CreateCompoundArithmeticRequestFromJSON,
-    CreateCompoundArithmeticRequestToJSON,
+    CreateCompoundArithmeticRequestFromWire,
+    CreateCompoundArithmeticRequestToWire,
 } from '../../models/index';
 import {
     type CreateInvertRequest,
-    CreateInvertRequestFromJSON,
-    CreateInvertRequestToJSON,
+    CreateInvertRequestFromWire,
+    CreateInvertRequestToWire,
 } from '../../models/index';
 import {
     type CreateMinimaxRequest,
-    CreateMinimaxRequestFromJSON,
-    CreateMinimaxRequestToJSON,
+    CreateMinimaxRequestFromWire,
+    CreateMinimaxRequestToWire,
 } from '../../models/index';
 import {
     type CreateRemoveColorMattingRequest,
-    CreateRemoveColorMattingRequestFromJSON,
-    CreateRemoveColorMattingRequestToJSON,
+    CreateRemoveColorMattingRequestFromWire,
+    CreateRemoveColorMattingRequestToWire,
 } from '../../models/index';
 import {
     type CreateSetChannelsRequest,
-    CreateSetChannelsRequestFromJSON,
-    CreateSetChannelsRequestToJSON,
+    CreateSetChannelsRequestFromWire,
+    CreateSetChannelsRequestToWire,
 } from '../../models/index';
 import {
     type CreateSetMatteRequest,
-    CreateSetMatteRequestFromJSON,
-    CreateSetMatteRequestToJSON,
+    CreateSetMatteRequestFromWire,
+    CreateSetMatteRequestToWire,
 } from '../../models/index';
 import {
     type CreateShiftChannelsRequest,
-    CreateShiftChannelsRequestFromJSON,
-    CreateShiftChannelsRequestToJSON,
+    CreateShiftChannelsRequestFromWire,
+    CreateShiftChannelsRequestToWire,
 } from '../../models/index';
 import {
     type CreateSolidCompositeRequest,
-    CreateSolidCompositeRequestFromJSON,
-    CreateSolidCompositeRequestToJSON,
+    CreateSolidCompositeRequestFromWire,
+    CreateSolidCompositeRequestToWire,
 } from '../../models/index';
 import {
     type CreateSourceCompositeRequest,
-    CreateSourceCompositeRequestFromJSON,
-    CreateSourceCompositeRequestToJSON,
+    CreateSourceCompositeRequestFromWire,
+    CreateSourceCompositeRequestToWire,
 } from '../../models/index';
 import {
     type Effect,
-    EffectFromJSON,
-    EffectToJSON,
+    EffectFromWire,
+    EffectToWire,
 } from '../../models/index';
 
 /**
@@ -112,9 +112,10 @@ export class ChannelEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateArithmeticRequestToJSON(requestParameters['createArithmeticRequest']),
+            body: CreateArithmeticRequestToWire(createArithmeticRequest),
+            onProgress: (createArithmeticRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -139,9 +140,10 @@ export class ChannelEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateBlendRequestToJSON(requestParameters['createBlendRequest']),
+            body: CreateBlendRequestToWire(createBlendRequest),
+            onProgress: (createBlendRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -166,9 +168,10 @@ export class ChannelEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateCalculationsRequestToJSON(requestParameters['createCalculationsRequest']),
+            body: CreateCalculationsRequestToWire(createCalculationsRequest),
+            onProgress: (createCalculationsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -193,9 +196,10 @@ export class ChannelEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateChannelCombinerRequestToJSON(requestParameters['createChannelCombinerRequest']),
+            body: CreateChannelCombinerRequestToWire(createChannelCombinerRequest),
+            onProgress: (createChannelCombinerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -220,9 +224,10 @@ export class ChannelEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateCompoundArithmeticRequestToJSON(requestParameters['createCompoundArithmeticRequest']),
+            body: CreateCompoundArithmeticRequestToWire(createCompoundArithmeticRequest),
+            onProgress: (createCompoundArithmeticRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -247,9 +252,10 @@ export class ChannelEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateInvertRequestToJSON(requestParameters['createInvertRequest']),
+            body: CreateInvertRequestToWire(createInvertRequest),
+            onProgress: (createInvertRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -274,9 +280,10 @@ export class ChannelEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateMinimaxRequestToJSON(requestParameters['createMinimaxRequest']),
+            body: CreateMinimaxRequestToWire(createMinimaxRequest),
+            onProgress: (createMinimaxRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -301,9 +308,10 @@ export class ChannelEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateRemoveColorMattingRequestToJSON(requestParameters['createRemoveColorMattingRequest']),
+            body: CreateRemoveColorMattingRequestToWire(createRemoveColorMattingRequest),
+            onProgress: (createRemoveColorMattingRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -328,9 +336,10 @@ export class ChannelEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateSetChannelsRequestToJSON(requestParameters['createSetChannelsRequest']),
+            body: CreateSetChannelsRequestToWire(createSetChannelsRequest),
+            onProgress: (createSetChannelsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -355,9 +364,10 @@ export class ChannelEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateSetMatteRequestToJSON(requestParameters['createSetMatteRequest']),
+            body: CreateSetMatteRequestToWire(createSetMatteRequest),
+            onProgress: (createSetMatteRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -382,9 +392,10 @@ export class ChannelEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateShiftChannelsRequestToJSON(requestParameters['createShiftChannelsRequest']),
+            body: CreateShiftChannelsRequestToWire(createShiftChannelsRequest),
+            onProgress: (createShiftChannelsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -409,9 +420,10 @@ export class ChannelEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateSolidCompositeRequestToJSON(requestParameters['createSolidCompositeRequest']),
+            body: CreateSolidCompositeRequestToWire(createSolidCompositeRequest),
+            onProgress: (createSolidCompositeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -436,9 +448,10 @@ export class ChannelEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateSourceCompositeRequestToJSON(requestParameters['createSourceCompositeRequest']),
+            body: CreateSourceCompositeRequestToWire(createSourceCompositeRequest),
+            onProgress: (createSourceCompositeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
 }

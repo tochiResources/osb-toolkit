@@ -48,14 +48,14 @@ export function instanceOfGroupIndexesResult(value: object): value is GroupIndex
 /**
  * Decodes JSON data into `GroupIndexesResult`.
  */
-export function GroupIndexesResultFromJSON(json: any): GroupIndexesResult {
-    return GroupIndexesResultFromJSONTyped(json, false);
+export function GroupIndexesResultFromWire(json: any): GroupIndexesResult {
+    return GroupIndexesResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GroupIndexesResult`, optionally ignoring discriminators.
  */
-export function GroupIndexesResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): GroupIndexesResult {
+export function GroupIndexesResultFromWireTyped(json: any, ignoreDiscriminator: boolean): GroupIndexesResult {
     if (json == null) {
         return json;
     }
@@ -70,14 +70,14 @@ export function GroupIndexesResultFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `GroupIndexesResult` as JSON-compatible data.
  */
-export function GroupIndexesResultToJSON(json: any): GroupIndexesResult {
-    return GroupIndexesResultToJSONTyped(json, false);
+export function GroupIndexesResultToWire(json: any): GroupIndexesResult {
+    return GroupIndexesResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `GroupIndexesResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GroupIndexesResultToJSONTyped(value?: GroupIndexesResult | null, ignoreDiscriminator: boolean = false): any {
+export function GroupIndexesResultToWireTyped(value?: GroupIndexesResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

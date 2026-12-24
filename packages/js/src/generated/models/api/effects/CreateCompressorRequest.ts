@@ -65,14 +65,14 @@ export function instanceOfCreateCompressorRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreateCompressorRequest`.
  */
-export function CreateCompressorRequestFromJSON(json: any): CreateCompressorRequest {
-    return CreateCompressorRequestFromJSONTyped(json, false);
+export function CreateCompressorRequestFromWire(json: any): CreateCompressorRequest {
+    return CreateCompressorRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateCompressorRequest`, optionally ignoring discriminators.
  */
-export function CreateCompressorRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCompressorRequest {
+export function CreateCompressorRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateCompressorRequest {
     if (json == null) {
         return json;
     }
@@ -92,14 +92,14 @@ export function CreateCompressorRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreateCompressorRequest` as JSON-compatible data.
  */
-export function CreateCompressorRequestToJSON(json: any): CreateCompressorRequest {
-    return CreateCompressorRequestToJSONTyped(json, false);
+export function CreateCompressorRequestToWire(json: any): CreateCompressorRequest {
+    return CreateCompressorRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateCompressorRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateCompressorRequestToJSONTyped(value?: CreateCompressorRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateCompressorRequestToWireTyped(value?: CreateCompressorRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

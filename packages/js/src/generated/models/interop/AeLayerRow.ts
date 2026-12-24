@@ -15,24 +15,24 @@
 import { mapValues } from '../../runtime';
 import type { AeLayerType } from './AeLayerType';
 import {
-    AeLayerTypeFromJSON,
-    AeLayerTypeFromJSONTyped,
-    AeLayerTypeToJSON,
-    AeLayerTypeToJSONTyped,
+    AeLayerTypeFromWire,
+    AeLayerTypeFromWireTyped,
+    AeLayerTypeToWire,
+    AeLayerTypeToWireTyped,
 } from './AeLayerType';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../core/OsbLayer';
 import type { OsbOrigin } from '../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../core/OsbOrigin';
 
 /**
@@ -248,14 +248,14 @@ export function instanceOfAeLayerRow(value: object): value is AeLayerRow {
 /**
  * Decodes JSON data into `AeLayerRow`.
  */
-export function AeLayerRowFromJSON(json: any): AeLayerRow {
-    return AeLayerRowFromJSONTyped(json, false);
+export function AeLayerRowFromWire(json: any): AeLayerRow {
+    return AeLayerRowFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeLayerRow`, optionally ignoring discriminators.
  */
-export function AeLayerRowFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeLayerRow {
+export function AeLayerRowFromWireTyped(json: any, ignoreDiscriminator: boolean): AeLayerRow {
     if (json == null) {
         return json;
     }
@@ -286,13 +286,13 @@ export function AeLayerRowFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         'layerBitmapWidth': json['layer_bitmap_width'] === undefined ? undefined : json['layer_bitmap_width'] === null ? null : json['layer_bitmap_width'],
         'layerGroup': json['layer_group'] === undefined ? undefined : json['layer_group'] === null ? null : json['layer_group'],
         'layerIndex': json['layer_index'] == null ? undefined : json['layer_index'],
-        'layerKind': json['layer_kind'] === undefined ? undefined : json['layer_kind'] === null ? null : OsbLayerFromJSON(json['layer_kind']),
+        'layerKind': json['layer_kind'] === undefined ? undefined : json['layer_kind'] === null ? null : OsbLayerFromWire(json['layer_kind']),
         'layerName': json['layer_name'] == null ? undefined : json['layer_name'],
-        'layerType': json['layer_type'] == null ? undefined : AeLayerTypeFromJSON(json['layer_type']),
+        'layerType': json['layer_type'] == null ? undefined : AeLayerTypeFromWire(json['layer_type']),
         'locked': json['locked'] == null ? undefined : json['locked'],
         'motionBlur': json['motion_blur'] == null ? undefined : json['motion_blur'],
         'name': json['name'] == null ? undefined : json['name'],
-        'origin': json['origin'] == null ? undefined : OsbOriginFromJSON(json['origin']),
+        'origin': json['origin'] == null ? undefined : OsbOriginFromWire(json['origin']),
         'parentIndex': json['parent_index'] === undefined ? undefined : json['parent_index'] === null ? null : json['parent_index'],
         'parentLayerId': json['parent_layer_id'] === undefined ? undefined : json['parent_layer_id'] === null ? null : json['parent_layer_id'],
         'parentName': json['parent_name'] === undefined ? undefined : json['parent_name'] === null ? null : json['parent_name'],
@@ -315,14 +315,14 @@ export function AeLayerRowFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `AeLayerRow` as JSON-compatible data.
  */
-export function AeLayerRowToJSON(json: any): AeLayerRow {
-    return AeLayerRowToJSONTyped(json, false);
+export function AeLayerRowToWire(json: any): AeLayerRow {
+    return AeLayerRowToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeLayerRow` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeLayerRowToJSONTyped(value?: AeLayerRow | null, ignoreDiscriminator: boolean = false): any {
+export function AeLayerRowToWireTyped(value?: AeLayerRow | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -354,13 +354,13 @@ export function AeLayerRowToJSONTyped(value?: AeLayerRow | null, ignoreDiscrimin
         'layer_bitmap_width': value['layerBitmapWidth'],
         'layer_group': value['layerGroup'],
         'layer_index': value['layerIndex'],
-        'layer_kind': OsbLayerToJSON(value['layerKind']),
+        'layer_kind': OsbLayerToWire(value['layerKind']),
         'layer_name': value['layerName'],
-        'layer_type': AeLayerTypeToJSON(value['layerType']),
+        'layer_type': AeLayerTypeToWire(value['layerType']),
         'locked': value['locked'],
         'motion_blur': value['motionBlur'],
         'name': value['name'],
-        'origin': OsbOriginToJSON(value['origin']),
+        'origin': OsbOriginToWire(value['origin']),
         'parent_index': value['parentIndex'],
         'parent_layer_id': value['parentLayerId'],
         'parent_name': value['parentName'],

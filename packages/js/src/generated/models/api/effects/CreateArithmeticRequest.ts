@@ -53,14 +53,14 @@ export function instanceOfCreateArithmeticRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreateArithmeticRequest`.
  */
-export function CreateArithmeticRequestFromJSON(json: any): CreateArithmeticRequest {
-    return CreateArithmeticRequestFromJSONTyped(json, false);
+export function CreateArithmeticRequestFromWire(json: any): CreateArithmeticRequest {
+    return CreateArithmeticRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateArithmeticRequest`, optionally ignoring discriminators.
  */
-export function CreateArithmeticRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateArithmeticRequest {
+export function CreateArithmeticRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateArithmeticRequest {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function CreateArithmeticRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreateArithmeticRequest` as JSON-compatible data.
  */
-export function CreateArithmeticRequestToJSON(json: any): CreateArithmeticRequest {
-    return CreateArithmeticRequestToJSONTyped(json, false);
+export function CreateArithmeticRequestToWire(json: any): CreateArithmeticRequest {
+    return CreateArithmeticRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateArithmeticRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateArithmeticRequestToJSONTyped(value?: CreateArithmeticRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateArithmeticRequestToWireTyped(value?: CreateArithmeticRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

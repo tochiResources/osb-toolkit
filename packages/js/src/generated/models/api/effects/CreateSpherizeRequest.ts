@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -48,20 +48,20 @@ export function instanceOfCreateSpherizeRequest(value: object): value is CreateS
 /**
  * Decodes JSON data into `CreateSpherizeRequest`.
  */
-export function CreateSpherizeRequestFromJSON(json: any): CreateSpherizeRequest {
-    return CreateSpherizeRequestFromJSONTyped(json, false);
+export function CreateSpherizeRequestFromWire(json: any): CreateSpherizeRequest {
+    return CreateSpherizeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateSpherizeRequest`, optionally ignoring discriminators.
  */
-export function CreateSpherizeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateSpherizeRequest {
+export function CreateSpherizeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateSpherizeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
         'radius': json['radius'] === undefined ? undefined : json['radius'] === null ? null : json['radius'],
     };
 }
@@ -69,21 +69,21 @@ export function CreateSpherizeRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `CreateSpherizeRequest` as JSON-compatible data.
  */
-export function CreateSpherizeRequestToJSON(json: any): CreateSpherizeRequest {
-    return CreateSpherizeRequestToJSONTyped(json, false);
+export function CreateSpherizeRequestToWire(json: any): CreateSpherizeRequest {
+    return CreateSpherizeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateSpherizeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateSpherizeRequestToJSONTyped(value?: CreateSpherizeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateSpherizeRequestToWireTyped(value?: CreateSpherizeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'radius': value['radius'],
     };
 }

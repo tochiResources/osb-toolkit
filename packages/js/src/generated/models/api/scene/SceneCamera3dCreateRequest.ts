@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Camera3dKind } from '../../scene/Camera3dKind';
 import {
-    Camera3dKindFromJSON,
-    Camera3dKindFromJSONTyped,
-    Camera3dKindToJSON,
-    Camera3dKindToJSONTyped,
+    Camera3dKindFromWire,
+    Camera3dKindFromWireTyped,
+    Camera3dKindToWire,
+    Camera3dKindToWireTyped,
 } from '../../scene/Camera3dKind';
 import type { OcclusionOptions } from '../../scene/OcclusionOptions';
 import {
-    OcclusionOptionsFromJSON,
-    OcclusionOptionsFromJSONTyped,
-    OcclusionOptionsToJSON,
-    OcclusionOptionsToJSONTyped,
+    OcclusionOptionsFromWire,
+    OcclusionOptionsFromWireTyped,
+    OcclusionOptionsToWire,
+    OcclusionOptionsToWireTyped,
 } from '../../scene/OcclusionOptions';
 
 /**
@@ -65,37 +65,37 @@ export function instanceOfSceneCamera3dCreateRequest(value: object): value is Sc
 /**
  * Decodes JSON data into `SceneCamera3dCreateRequest`.
  */
-export function SceneCamera3dCreateRequestFromJSON(json: any): SceneCamera3dCreateRequest {
-    return SceneCamera3dCreateRequestFromJSONTyped(json, false);
+export function SceneCamera3dCreateRequestFromWire(json: any): SceneCamera3dCreateRequest {
+    return SceneCamera3dCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SceneCamera3dCreateRequest`, optionally ignoring discriminators.
  */
-export function SceneCamera3dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SceneCamera3dCreateRequest {
+export function SceneCamera3dCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SceneCamera3dCreateRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
-        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : Camera3dKindFromJSON(json['kind']),
+        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : Camera3dKindFromWire(json['kind']),
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'occlusion': json['occlusion'] === undefined ? undefined : json['occlusion'] === null ? null : OcclusionOptionsFromJSON(json['occlusion']),
+        'occlusion': json['occlusion'] === undefined ? undefined : json['occlusion'] === null ? null : OcclusionOptionsFromWire(json['occlusion']),
     };
 }
 
 /**
  * Encodes `SceneCamera3dCreateRequest` as JSON-compatible data.
  */
-export function SceneCamera3dCreateRequestToJSON(json: any): SceneCamera3dCreateRequest {
-    return SceneCamera3dCreateRequestToJSONTyped(json, false);
+export function SceneCamera3dCreateRequestToWire(json: any): SceneCamera3dCreateRequest {
+    return SceneCamera3dCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SceneCamera3dCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SceneCamera3dCreateRequestToJSONTyped(value?: SceneCamera3dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SceneCamera3dCreateRequestToWireTyped(value?: SceneCamera3dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -103,9 +103,9 @@ export function SceneCamera3dCreateRequestToJSONTyped(value?: SceneCamera3dCreat
     return {
         
         'index': value['index'],
-        'kind': Camera3dKindToJSON(value['kind']),
+        'kind': Camera3dKindToWire(value['kind']),
         'name': value['name'],
-        'occlusion': OcclusionOptionsToJSON(value['occlusion']),
+        'occlusion': OcclusionOptionsToWire(value['occlusion']),
     };
 }
 

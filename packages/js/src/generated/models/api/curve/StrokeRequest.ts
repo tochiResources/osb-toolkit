@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -54,21 +54,21 @@ export function instanceOfStrokeRequest(value: object): value is StrokeRequest {
 /**
  * Decodes JSON data into `StrokeRequest`.
  */
-export function StrokeRequestFromJSON(json: any): StrokeRequest {
-    return StrokeRequestFromJSONTyped(json, false);
+export function StrokeRequestFromWire(json: any): StrokeRequest {
+    return StrokeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `StrokeRequest`, optionally ignoring discriminators.
  */
-export function StrokeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): StrokeRequest {
+export function StrokeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): StrokeRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'closed': json['closed'] === undefined ? undefined : json['closed'] === null ? null : json['closed'],
-        'points': ((json['points'] as Array<any>).map(Vector2FromJSON)),
+        'points': ((json['points'] as Array<any>).map(Vector2FromWire)),
         'width': json['width'],
     };
 }
@@ -76,14 +76,14 @@ export function StrokeRequestFromJSONTyped(json: any, ignoreDiscriminator: boole
 /**
  * Encodes `StrokeRequest` as JSON-compatible data.
  */
-export function StrokeRequestToJSON(json: any): StrokeRequest {
-    return StrokeRequestToJSONTyped(json, false);
+export function StrokeRequestToWire(json: any): StrokeRequest {
+    return StrokeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `StrokeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function StrokeRequestToJSONTyped(value?: StrokeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function StrokeRequestToWireTyped(value?: StrokeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -91,7 +91,7 @@ export function StrokeRequestToJSONTyped(value?: StrokeRequest | null, ignoreDis
     return {
         
         'closed': value['closed'],
-        'points': ((value['points'] as Array<any>).map(Vector2ToJSON)),
+        'points': ((value['points'] as Array<any>).map(Vector2ToWire)),
         'width': value['width'],
     };
 }

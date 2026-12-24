@@ -15,31 +15,31 @@
 import { mapValues } from '../../../runtime';
 import type { Channel2d } from '../../keyframe/Channel2d';
 import {
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
-    Channel2dToJSONTyped,
+    Channel2dFromWire,
+    Channel2dFromWireTyped,
+    Channel2dToWire,
+    Channel2dToWireTyped,
 } from '../../keyframe/Channel2d';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { ColorApplyOp } from '../../color/ColorApplyOp';
 import {
-    ColorApplyOpFromJSON,
-    ColorApplyOpFromJSONTyped,
-    ColorApplyOpToJSON,
-    ColorApplyOpToJSONTyped,
+    ColorApplyOpFromWire,
+    ColorApplyOpFromWireTyped,
+    ColorApplyOpToWire,
+    ColorApplyOpToWireTyped,
 } from '../../color/ColorApplyOp';
 import type { ColorSpace } from '../../color/ColorSpace';
 import {
-    ColorSpaceFromJSON,
-    ColorSpaceFromJSONTyped,
-    ColorSpaceToJSON,
-    ColorSpaceToJSONTyped,
+    ColorSpaceFromWire,
+    ColorSpaceFromWireTyped,
+    ColorSpaceToWire,
+    ColorSpaceToWireTyped,
 } from '../../color/ColorSpace';
 
 /**
@@ -105,14 +105,14 @@ export function instanceOfColorApplyChannelRequest(value: object): value is Colo
 /**
  * Decodes JSON data into `ColorApplyChannelRequest`.
  */
-export function ColorApplyChannelRequestFromJSON(json: any): ColorApplyChannelRequest {
-    return ColorApplyChannelRequestFromJSONTyped(json, false);
+export function ColorApplyChannelRequestFromWire(json: any): ColorApplyChannelRequest {
+    return ColorApplyChannelRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorApplyChannelRequest`, optionally ignoring discriminators.
  */
-export function ColorApplyChannelRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorApplyChannelRequest {
+export function ColorApplyChannelRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorApplyChannelRequest {
     if (json == null) {
         return json;
     }
@@ -120,12 +120,12 @@ export function ColorApplyChannelRequestFromJSONTyped(json: any, ignoreDiscrimin
         
         'alpha': json['alpha'] === undefined ? undefined : json['alpha'] === null ? null : json['alpha'],
         'amount': json['amount'] === undefined ? undefined : json['amount'] === null ? null : json['amount'],
-        'channel': Channel2dFromJSON(json['channel']),
+        'channel': Channel2dFromWire(json['channel']),
         'component': json['component'] === undefined ? undefined : json['component'] === null ? null : json['component'],
         'degrees': json['degrees'] === undefined ? undefined : json['degrees'] === null ? null : json['degrees'],
-        'op': ColorApplyOpFromJSON(json['op']),
-        'other': json['other'] === undefined ? undefined : json['other'] === null ? null : Color4FromJSON(json['other']),
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
+        'op': ColorApplyOpFromWire(json['op']),
+        'other': json['other'] === undefined ? undefined : json['other'] === null ? null : Color4FromWire(json['other']),
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromWire(json['space']),
         'value': json['value'] === undefined ? undefined : json['value'] === null ? null : json['value'],
         'weight': json['weight'] === undefined ? undefined : json['weight'] === null ? null : json['weight'],
     };
@@ -134,14 +134,14 @@ export function ColorApplyChannelRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `ColorApplyChannelRequest` as JSON-compatible data.
  */
-export function ColorApplyChannelRequestToJSON(json: any): ColorApplyChannelRequest {
-    return ColorApplyChannelRequestToJSONTyped(json, false);
+export function ColorApplyChannelRequestToWire(json: any): ColorApplyChannelRequest {
+    return ColorApplyChannelRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorApplyChannelRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorApplyChannelRequestToJSONTyped(value?: ColorApplyChannelRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorApplyChannelRequestToWireTyped(value?: ColorApplyChannelRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -150,12 +150,12 @@ export function ColorApplyChannelRequestToJSONTyped(value?: ColorApplyChannelReq
         
         'alpha': value['alpha'],
         'amount': value['amount'],
-        'channel': Channel2dToJSON(value['channel']),
+        'channel': Channel2dToWire(value['channel']),
         'component': value['component'],
         'degrees': value['degrees'],
-        'op': ColorApplyOpToJSON(value['op']),
-        'other': Color4ToJSON(value['other']),
-        'space': ColorSpaceToJSON(value['space']),
+        'op': ColorApplyOpToWire(value['op']),
+        'other': Color4ToWire(value['other']),
+        'space': ColorSpaceToWire(value['space']),
         'value': value['value'],
         'weight': value['weight'],
     };

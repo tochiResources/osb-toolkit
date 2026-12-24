@@ -81,14 +81,14 @@ export function instanceOfAeTextParagraphRun(value: object): value is AeTextPara
 /**
  * Decodes JSON data into `AeTextParagraphRun`.
  */
-export function AeTextParagraphRunFromJSON(json: any): AeTextParagraphRun {
-    return AeTextParagraphRunFromJSONTyped(json, false);
+export function AeTextParagraphRunFromWire(json: any): AeTextParagraphRun {
+    return AeTextParagraphRunFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeTextParagraphRun`, optionally ignoring discriminators.
  */
-export function AeTextParagraphRunFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeTextParagraphRun {
+export function AeTextParagraphRunFromWireTyped(json: any, ignoreDiscriminator: boolean): AeTextParagraphRun {
     if (json == null) {
         return json;
     }
@@ -112,14 +112,14 @@ export function AeTextParagraphRunFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `AeTextParagraphRun` as JSON-compatible data.
  */
-export function AeTextParagraphRunToJSON(json: any): AeTextParagraphRun {
-    return AeTextParagraphRunToJSONTyped(json, false);
+export function AeTextParagraphRunToWire(json: any): AeTextParagraphRun {
+    return AeTextParagraphRunToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeTextParagraphRun` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeTextParagraphRunToJSONTyped(value?: AeTextParagraphRun | null, ignoreDiscriminator: boolean = false): any {
+export function AeTextParagraphRunToWireTyped(value?: AeTextParagraphRun | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

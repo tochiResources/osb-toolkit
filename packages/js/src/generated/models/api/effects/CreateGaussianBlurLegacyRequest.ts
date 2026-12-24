@@ -41,14 +41,14 @@ export function instanceOfCreateGaussianBlurLegacyRequest(value: object): value 
 /**
  * Decodes JSON data into `CreateGaussianBlurLegacyRequest`.
  */
-export function CreateGaussianBlurLegacyRequestFromJSON(json: any): CreateGaussianBlurLegacyRequest {
-    return CreateGaussianBlurLegacyRequestFromJSONTyped(json, false);
+export function CreateGaussianBlurLegacyRequestFromWire(json: any): CreateGaussianBlurLegacyRequest {
+    return CreateGaussianBlurLegacyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateGaussianBlurLegacyRequest`, optionally ignoring discriminators.
  */
-export function CreateGaussianBlurLegacyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateGaussianBlurLegacyRequest {
+export function CreateGaussianBlurLegacyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateGaussianBlurLegacyRequest {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function CreateGaussianBlurLegacyRequestFromJSONTyped(json: any, ignoreDi
 /**
  * Encodes `CreateGaussianBlurLegacyRequest` as JSON-compatible data.
  */
-export function CreateGaussianBlurLegacyRequestToJSON(json: any): CreateGaussianBlurLegacyRequest {
-    return CreateGaussianBlurLegacyRequestToJSONTyped(json, false);
+export function CreateGaussianBlurLegacyRequestToWire(json: any): CreateGaussianBlurLegacyRequest {
+    return CreateGaussianBlurLegacyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateGaussianBlurLegacyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateGaussianBlurLegacyRequestToJSONTyped(value?: CreateGaussianBlurLegacyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateGaussianBlurLegacyRequestToWireTyped(value?: CreateGaussianBlurLegacyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

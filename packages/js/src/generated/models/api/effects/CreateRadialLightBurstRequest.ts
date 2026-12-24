@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -75,22 +75,22 @@ export function instanceOfCreateRadialLightBurstRequest(value: object): value is
 /**
  * Decodes JSON data into `CreateRadialLightBurstRequest`.
  */
-export function CreateRadialLightBurstRequestFromJSON(json: any): CreateRadialLightBurstRequest {
-    return CreateRadialLightBurstRequestFromJSONTyped(json, false);
+export function CreateRadialLightBurstRequestFromWire(json: any): CreateRadialLightBurstRequest {
+    return CreateRadialLightBurstRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateRadialLightBurstRequest`, optionally ignoring discriminators.
  */
-export function CreateRadialLightBurstRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateRadialLightBurstRequest {
+export function CreateRadialLightBurstRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateRadialLightBurstRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'burst': json['burst'] === undefined ? undefined : json['burst'] === null ? null : json['burst'],
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
         'haloAlpha': json['haloAlpha'] === undefined ? undefined : json['haloAlpha'] === null ? null : json['haloAlpha'],
         'intensity': json['intensity'] === undefined ? undefined : json['intensity'] === null ? null : json['intensity'],
         'rayLength': json['rayLength'] === undefined ? undefined : json['rayLength'] === null ? null : json['rayLength'],
@@ -101,14 +101,14 @@ export function CreateRadialLightBurstRequestFromJSONTyped(json: any, ignoreDisc
 /**
  * Encodes `CreateRadialLightBurstRequest` as JSON-compatible data.
  */
-export function CreateRadialLightBurstRequestToJSON(json: any): CreateRadialLightBurstRequest {
-    return CreateRadialLightBurstRequestToJSONTyped(json, false);
+export function CreateRadialLightBurstRequestToWire(json: any): CreateRadialLightBurstRequest {
+    return CreateRadialLightBurstRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateRadialLightBurstRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateRadialLightBurstRequestToJSONTyped(value?: CreateRadialLightBurstRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateRadialLightBurstRequestToWireTyped(value?: CreateRadialLightBurstRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -116,8 +116,8 @@ export function CreateRadialLightBurstRequestToJSONTyped(value?: CreateRadialLig
     return {
         
         'burst': value['burst'],
-        'center': Vector2ToJSON(value['center']),
-        'color': Color4ToJSON(value['color']),
+        'center': Vector2ToWire(value['center']),
+        'color': Color4ToWire(value['color']),
         'haloAlpha': value['haloAlpha'],
         'intensity': value['intensity'],
         'rayLength': value['rayLength'],

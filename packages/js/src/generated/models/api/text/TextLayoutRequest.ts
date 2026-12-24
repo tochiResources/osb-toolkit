@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { GlyphAtlas } from '../../text/GlyphAtlas';
 import {
-    GlyphAtlasFromJSON,
-    GlyphAtlasFromJSONTyped,
-    GlyphAtlasToJSON,
-    GlyphAtlasToJSONTyped,
+    GlyphAtlasFromWire,
+    GlyphAtlasFromWireTyped,
+    GlyphAtlasToWire,
+    GlyphAtlasToWireTyped,
 } from '../../text/GlyphAtlas';
 import type { TextOptions } from '../../text/TextOptions';
 import {
-    TextOptionsFromJSON,
-    TextOptionsFromJSONTyped,
-    TextOptionsToJSON,
-    TextOptionsToJSONTyped,
+    TextOptionsFromWire,
+    TextOptionsFromWireTyped,
+    TextOptionsToWire,
+    TextOptionsToWireTyped,
 } from '../../text/TextOptions';
 
 /**
@@ -61,21 +61,21 @@ export function instanceOfTextLayoutRequest(value: object): value is TextLayoutR
 /**
  * Decodes JSON data into `TextLayoutRequest`.
  */
-export function TextLayoutRequestFromJSON(json: any): TextLayoutRequest {
-    return TextLayoutRequestFromJSONTyped(json, false);
+export function TextLayoutRequestFromWire(json: any): TextLayoutRequest {
+    return TextLayoutRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TextLayoutRequest`, optionally ignoring discriminators.
  */
-export function TextLayoutRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextLayoutRequest {
+export function TextLayoutRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TextLayoutRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'atlas': GlyphAtlasFromJSON(json['atlas']),
-        'layoutOptions': json['layoutOptions'] == null ? undefined : TextOptionsFromJSON(json['layoutOptions']),
+        'atlas': GlyphAtlasFromWire(json['atlas']),
+        'layoutOptions': json['layoutOptions'] == null ? undefined : TextOptionsFromWire(json['layoutOptions']),
         'text': json['text'],
     };
 }
@@ -83,22 +83,22 @@ export function TextLayoutRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `TextLayoutRequest` as JSON-compatible data.
  */
-export function TextLayoutRequestToJSON(json: any): TextLayoutRequest {
-    return TextLayoutRequestToJSONTyped(json, false);
+export function TextLayoutRequestToWire(json: any): TextLayoutRequest {
+    return TextLayoutRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TextLayoutRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TextLayoutRequestToJSONTyped(value?: TextLayoutRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TextLayoutRequestToWireTyped(value?: TextLayoutRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'atlas': GlyphAtlasToJSON(value['atlas']),
-        'layoutOptions': TextOptionsToJSON(value['layoutOptions']),
+        'atlas': GlyphAtlasToWire(value['atlas']),
+        'layoutOptions': TextOptionsToWire(value['layoutOptions']),
         'text': value['text'],
     };
 }

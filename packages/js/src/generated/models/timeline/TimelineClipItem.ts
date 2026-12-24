@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { Channel2d } from '../keyframe/Channel2d';
 import {
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
-    Channel2dToJSONTyped,
+    Channel2dFromWire,
+    Channel2dFromWireTyped,
+    Channel2dToWire,
+    Channel2dToWireTyped,
 } from '../keyframe/Channel2d';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfTimelineClipItem(value: object): value is TimelineClip
 /**
  * Decodes JSON data into `TimelineClipItem`.
  */
-export function TimelineClipItemFromJSON(json: any): TimelineClipItem {
-    return TimelineClipItemFromJSONTyped(json, false);
+export function TimelineClipItemFromWire(json: any): TimelineClipItem {
+    return TimelineClipItemFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineClipItem`, optionally ignoring discriminators.
  */
-export function TimelineClipItemFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineClipItem {
+export function TimelineClipItemFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineClipItem {
     if (json == null) {
         return json;
     }
     return {
         
-        'channel': Channel2dFromJSON(json['channel']),
+        'channel': Channel2dFromWire(json['channel']),
         'start': json['start'],
     };
 }
@@ -71,21 +71,21 @@ export function TimelineClipItemFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `TimelineClipItem` as JSON-compatible data.
  */
-export function TimelineClipItemToJSON(json: any): TimelineClipItem {
-    return TimelineClipItemToJSONTyped(json, false);
+export function TimelineClipItemToWire(json: any): TimelineClipItem {
+    return TimelineClipItemToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineClipItem` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineClipItemToJSONTyped(value?: TimelineClipItem | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineClipItemToWireTyped(value?: TimelineClipItem | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'channel': Channel2dToJSON(value['channel']),
+        'channel': Channel2dToWire(value['channel']),
         'start': value['start'],
     };
 }

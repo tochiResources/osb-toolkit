@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { IoBlob } from '../../io/IoBlob';
 import {
-    IoBlobFromJSON,
-    IoBlobFromJSONTyped,
-    IoBlobToJSON,
-    IoBlobToJSONTyped,
+    IoBlobFromWire,
+    IoBlobFromWireTyped,
+    IoBlobToWire,
+    IoBlobToWireTyped,
 } from '../../io/IoBlob';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfIoWriteBlobRequest(value: object): value is IoWriteBlo
 /**
  * Decodes JSON data into `IoWriteBlobRequest`.
  */
-export function IoWriteBlobRequestFromJSON(json: any): IoWriteBlobRequest {
-    return IoWriteBlobRequestFromJSONTyped(json, false);
+export function IoWriteBlobRequestFromWire(json: any): IoWriteBlobRequest {
+    return IoWriteBlobRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoWriteBlobRequest`, optionally ignoring discriminators.
  */
-export function IoWriteBlobRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoWriteBlobRequest {
+export function IoWriteBlobRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): IoWriteBlobRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'blob': IoBlobFromJSON(json['blob']),
+        'blob': IoBlobFromWire(json['blob']),
         'path': json['path'],
     };
 }
@@ -71,21 +71,21 @@ export function IoWriteBlobRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `IoWriteBlobRequest` as JSON-compatible data.
  */
-export function IoWriteBlobRequestToJSON(json: any): IoWriteBlobRequest {
-    return IoWriteBlobRequestToJSONTyped(json, false);
+export function IoWriteBlobRequestToWire(json: any): IoWriteBlobRequest {
+    return IoWriteBlobRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoWriteBlobRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoWriteBlobRequestToJSONTyped(value?: IoWriteBlobRequest | null, ignoreDiscriminator: boolean = false): any {
+export function IoWriteBlobRequestToWireTyped(value?: IoWriteBlobRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'blob': IoBlobToJSON(value['blob']),
+        'blob': IoBlobToWire(value['blob']),
         'path': value['path'],
     };
 }

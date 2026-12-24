@@ -38,14 +38,14 @@ export function instanceOfNumberListResult(value: object): value is NumberListRe
 /**
  * Decodes JSON data into `NumberListResult`.
  */
-export function NumberListResultFromJSON(json: any): NumberListResult {
-    return NumberListResultFromJSONTyped(json, false);
+export function NumberListResultFromWire(json: any): NumberListResult {
+    return NumberListResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `NumberListResult`, optionally ignoring discriminators.
  */
-export function NumberListResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): NumberListResult {
+export function NumberListResultFromWireTyped(json: any, ignoreDiscriminator: boolean): NumberListResult {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function NumberListResultFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `NumberListResult` as JSON-compatible data.
  */
-export function NumberListResultToJSON(json: any): NumberListResult {
-    return NumberListResultToJSONTyped(json, false);
+export function NumberListResultToWire(json: any): NumberListResult {
+    return NumberListResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `NumberListResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function NumberListResultToJSONTyped(value?: NumberListResult | null, ignoreDiscriminator: boolean = false): any {
+export function NumberListResultToWireTyped(value?: NumberListResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

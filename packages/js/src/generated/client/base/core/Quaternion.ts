@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../progress';
 import { QuaternionAPI } from '../../../api/core/QuaternionAPI';
 import type { Matrix4 } from '../../../models/core/Matrix4';
 import type { Quaternion as QuaternionModel } from '../../../models/core/Quaternion';
@@ -53,7 +52,7 @@ export abstract class Quaternion {
             : (() => {
                   throw new TypeError(`conjugate: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new QuaternionAPI(this.configuration).conjugate(options)).value;
+        return new QuaternionAPI(this.configuration).conjugate(options).value;
     }
 
     /**
@@ -89,7 +88,7 @@ export abstract class Quaternion {
             : (() => {
                   throw new TypeError(`dot: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new QuaternionAPI(this.configuration).dot(options)).value;
+        return new QuaternionAPI(this.configuration).dot(options).value;
     }
 
     /**
@@ -125,7 +124,7 @@ export abstract class Quaternion {
             : (() => {
                   throw new TypeError(`fromAxisAngle: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new QuaternionAPI(this.configuration).fromAxisAngle(options)).value;
+        return new QuaternionAPI(this.configuration).fromAxisAngle(options).value;
     }
 
     /**
@@ -162,7 +161,7 @@ export abstract class Quaternion {
             : (() => {
                   throw new TypeError(`fromEuler: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new QuaternionAPI(this.configuration).fromEuler(options)).value;
+        return new QuaternionAPI(this.configuration).fromEuler(options).value;
     }
 
     /**
@@ -206,7 +205,7 @@ export abstract class Quaternion {
             : (() => {
                   throw new TypeError(`length: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new QuaternionAPI(this.configuration).length(options)).value;
+        return new QuaternionAPI(this.configuration).length(options).value;
     }
 
     /**
@@ -242,7 +241,7 @@ export abstract class Quaternion {
             : (() => {
                   throw new TypeError(`multiply: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new QuaternionAPI(this.configuration).multiply(options)).value;
+        return new QuaternionAPI(this.configuration).multiply(options).value;
     }
 
     /**
@@ -277,7 +276,7 @@ export abstract class Quaternion {
             : (() => {
                   throw new TypeError(`normalize: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new QuaternionAPI(this.configuration).normalize(options)).value;
+        return new QuaternionAPI(this.configuration).normalize(options).value;
     }
 
     /**
@@ -313,7 +312,7 @@ export abstract class Quaternion {
             : (() => {
                   throw new TypeError(`rotateVector: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new QuaternionAPI(this.configuration).rotateVector(options)).value;
+        return new QuaternionAPI(this.configuration).rotateVector(options).value;
     }
 
     /**
@@ -350,7 +349,7 @@ export abstract class Quaternion {
             : (() => {
                   throw new TypeError(`slerp: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new QuaternionAPI(this.configuration).slerp(options)).value;
+        return new QuaternionAPI(this.configuration).slerp(options).value;
     }
 
     /**
@@ -385,6 +384,6 @@ export abstract class Quaternion {
             : (() => {
                   throw new TypeError(`toMatrix: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new QuaternionAPI(this.configuration).toMatrix(options)).value;
+        return new QuaternionAPI(this.configuration).toMatrix(options).value;
     }
 }

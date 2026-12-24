@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { AxisAnchor } from './AxisAnchor';
 import {
-    AxisAnchorFromJSON,
-    AxisAnchorFromJSONTyped,
-    AxisAnchorToJSON,
-    AxisAnchorToJSONTyped,
+    AxisAnchorFromWire,
+    AxisAnchorFromWireTyped,
+    AxisAnchorToWire,
+    AxisAnchorToWireTyped,
 } from './AxisAnchor';
 
 /**
@@ -68,20 +68,20 @@ export function instanceOfSpriteOrientationFree(value: object): value is SpriteO
 /**
  * Decodes JSON data into `SpriteOrientationFree`.
  */
-export function SpriteOrientationFreeFromJSON(json: any): SpriteOrientationFree {
-    return SpriteOrientationFreeFromJSONTyped(json, false);
+export function SpriteOrientationFreeFromWire(json: any): SpriteOrientationFree {
+    return SpriteOrientationFreeFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SpriteOrientationFree`, optionally ignoring discriminators.
  */
-export function SpriteOrientationFreeFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteOrientationFree {
+export function SpriteOrientationFreeFromWireTyped(json: any, ignoreDiscriminator: boolean): SpriteOrientationFree {
     if (json == null) {
         return json;
     }
     return {
         
-        'anchor': json['anchor'] == null ? undefined : AxisAnchorFromJSON(json['anchor']),
+        'anchor': json['anchor'] == null ? undefined : AxisAnchorFromWire(json['anchor']),
         'mode': json['mode'],
         'originCorrection': json['origin_correction'] == null ? undefined : json['origin_correction'],
     };
@@ -90,21 +90,21 @@ export function SpriteOrientationFreeFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `SpriteOrientationFree` as JSON-compatible data.
  */
-export function SpriteOrientationFreeToJSON(json: any): SpriteOrientationFree {
-    return SpriteOrientationFreeToJSONTyped(json, false);
+export function SpriteOrientationFreeToWire(json: any): SpriteOrientationFree {
+    return SpriteOrientationFreeToWireTyped(json, false);
 }
 
 /**
  * Encodes `SpriteOrientationFree` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpriteOrientationFreeToJSONTyped(value?: SpriteOrientationFree | null, ignoreDiscriminator: boolean = false): any {
+export function SpriteOrientationFreeToWireTyped(value?: SpriteOrientationFree | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'anchor': AxisAnchorToJSON(value['anchor']),
+        'anchor': AxisAnchorToWire(value['anchor']),
         'mode': value['mode'],
         'origin_correction': value['originCorrection'],
     };

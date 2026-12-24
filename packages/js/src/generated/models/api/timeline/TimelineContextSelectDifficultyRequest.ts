@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { TimelineContext } from '../../timeline/TimelineContext';
 import {
-    TimelineContextFromJSON,
-    TimelineContextFromJSONTyped,
-    TimelineContextToJSON,
-    TimelineContextToJSONTyped,
+    TimelineContextFromWire,
+    TimelineContextFromWireTyped,
+    TimelineContextToWire,
+    TimelineContextToWireTyped,
 } from '../../timeline/TimelineContext';
 
 /**
@@ -54,14 +54,14 @@ export function instanceOfTimelineContextSelectDifficultyRequest(value: object):
 /**
  * Decodes JSON data into `TimelineContextSelectDifficultyRequest`.
  */
-export function TimelineContextSelectDifficultyRequestFromJSON(json: any): TimelineContextSelectDifficultyRequest {
-    return TimelineContextSelectDifficultyRequestFromJSONTyped(json, false);
+export function TimelineContextSelectDifficultyRequestFromWire(json: any): TimelineContextSelectDifficultyRequest {
+    return TimelineContextSelectDifficultyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineContextSelectDifficultyRequest`, optionally ignoring discriminators.
  */
-export function TimelineContextSelectDifficultyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineContextSelectDifficultyRequest {
+export function TimelineContextSelectDifficultyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineContextSelectDifficultyRequest {
     if (json == null) {
         return json;
     }
@@ -69,21 +69,21 @@ export function TimelineContextSelectDifficultyRequestFromJSONTyped(json: any, i
         
         'difficulty': json['difficulty'],
         'mapset': json['mapset'] === undefined ? undefined : json['mapset'] === null ? null : json['mapset'],
-        'timeline': TimelineContextFromJSON(json['timeline']),
+        'timeline': TimelineContextFromWire(json['timeline']),
     };
 }
 
 /**
  * Encodes `TimelineContextSelectDifficultyRequest` as JSON-compatible data.
  */
-export function TimelineContextSelectDifficultyRequestToJSON(json: any): TimelineContextSelectDifficultyRequest {
-    return TimelineContextSelectDifficultyRequestToJSONTyped(json, false);
+export function TimelineContextSelectDifficultyRequestToWire(json: any): TimelineContextSelectDifficultyRequest {
+    return TimelineContextSelectDifficultyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineContextSelectDifficultyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineContextSelectDifficultyRequestToJSONTyped(value?: TimelineContextSelectDifficultyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineContextSelectDifficultyRequestToWireTyped(value?: TimelineContextSelectDifficultyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -92,7 +92,7 @@ export function TimelineContextSelectDifficultyRequestToJSONTyped(value?: Timeli
         
         'difficulty': value['difficulty'],
         'mapset': value['mapset'],
-        'timeline': TimelineContextToJSON(value['timeline']),
+        'timeline': TimelineContextToWire(value['timeline']),
     };
 }
 

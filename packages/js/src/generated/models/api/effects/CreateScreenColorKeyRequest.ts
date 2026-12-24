@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -264,21 +264,21 @@ export function instanceOfCreateScreenColorKeyRequest(value: object): value is C
 /**
  * Decodes JSON data into `CreateScreenColorKeyRequest`.
  */
-export function CreateScreenColorKeyRequestFromJSON(json: any): CreateScreenColorKeyRequest {
-    return CreateScreenColorKeyRequestFromJSONTyped(json, false);
+export function CreateScreenColorKeyRequestFromWire(json: any): CreateScreenColorKeyRequest {
+    return CreateScreenColorKeyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateScreenColorKeyRequest`, optionally ignoring discriminators.
  */
-export function CreateScreenColorKeyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateScreenColorKeyRequest {
+export function CreateScreenColorKeyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateScreenColorKeyRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'alphaBias': json['alphaBias'] === undefined ? undefined : json['alphaBias'] === null ? null : Color4FromJSON(json['alphaBias']),
-        'despillBias': json['despillBias'] === undefined ? undefined : json['despillBias'] === null ? null : Color4FromJSON(json['despillBias']),
+        'alphaBias': json['alphaBias'] === undefined ? undefined : json['alphaBias'] === null ? null : Color4FromWire(json['alphaBias']),
+        'despillBias': json['despillBias'] === undefined ? undefined : json['despillBias'] === null ? null : Color4FromWire(json['despillBias']),
         'edgeColourCorrectionEdgeBrightness': json['edgeColourCorrectionEdgeBrightness'] === undefined ? undefined : json['edgeColourCorrectionEdgeBrightness'] === null ? null : json['edgeColourCorrectionEdgeBrightness'],
         'edgeColourCorrectionEdgeColourBalanceHue': json['edgeColourCorrectionEdgeColourBalanceHue'] === undefined ? undefined : json['edgeColourCorrectionEdgeColourBalanceHue'] === null ? null : json['edgeColourCorrectionEdgeColourBalanceHue'],
         'edgeColourCorrectionEdgeColourBalanceSaturation': json['edgeColourCorrectionEdgeColourBalanceSaturation'] === undefined ? undefined : json['edgeColourCorrectionEdgeColourBalanceSaturation'] === null ? null : json['edgeColourCorrectionEdgeColourBalanceSaturation'],
@@ -302,7 +302,7 @@ export function CreateScreenColorKeyRequestFromJSONTyped(json: any, ignoreDiscri
         'foregroundColourCorrectionSuppressionBalance': json['foregroundColourCorrectionSuppressionBalance'] === undefined ? undefined : json['foregroundColourCorrectionSuppressionBalance'] === null ? null : json['foregroundColourCorrectionSuppressionBalance'],
         'insideMaskInsideMask': json['insideMaskInsideMask'] === undefined ? undefined : json['insideMaskInsideMask'] === null ? null : json['insideMaskInsideMask'],
         'insideMaskInsideMaskSoftness': json['insideMaskInsideMaskSoftness'] === undefined ? undefined : json['insideMaskInsideMaskSoftness'] === null ? null : json['insideMaskInsideMaskSoftness'],
-        'insideMaskInsideReplaceColour': json['insideMaskInsideReplaceColour'] === undefined ? undefined : json['insideMaskInsideReplaceColour'] === null ? null : Color4FromJSON(json['insideMaskInsideReplaceColour']),
+        'insideMaskInsideReplaceColour': json['insideMaskInsideReplaceColour'] === undefined ? undefined : json['insideMaskInsideReplaceColour'] === null ? null : Color4FromWire(json['insideMaskInsideReplaceColour']),
         'insideMaskInsideReplaceMethod': json['insideMaskInsideReplaceMethod'] === undefined ? undefined : json['insideMaskInsideReplaceMethod'] === null ? null : json['insideMaskInsideReplaceMethod'],
         'insideMaskInvertInsideMask': json['insideMaskInvertInsideMask'] === undefined ? undefined : json['insideMaskInvertInsideMask'] === null ? null : json['insideMaskInvertInsideMask'],
         'insideMaskSourceAlpha': json['insideMaskSourceAlpha'] === undefined ? undefined : json['insideMaskSourceAlpha'] === null ? null : json['insideMaskSourceAlpha'],
@@ -311,12 +311,12 @@ export function CreateScreenColorKeyRequestFromJSONTyped(json: any, ignoreDiscri
         'outsideMaskOutsideMask': json['outsideMaskOutsideMask'] === undefined ? undefined : json['outsideMaskOutsideMask'] === null ? null : json['outsideMaskOutsideMask'],
         'outsideMaskOutsideMaskSoftness': json['outsideMaskOutsideMaskSoftness'] === undefined ? undefined : json['outsideMaskOutsideMaskSoftness'] === null ? null : json['outsideMaskOutsideMaskSoftness'],
         'screenBalance': json['screenBalance'] === undefined ? undefined : json['screenBalance'] === null ? null : json['screenBalance'],
-        'screenColour': json['screenColour'] === undefined ? undefined : json['screenColour'] === null ? null : Color4FromJSON(json['screenColour']),
+        'screenColour': json['screenColour'] === undefined ? undefined : json['screenColour'] === null ? null : Color4FromWire(json['screenColour']),
         'screenGain': json['screenGain'] === undefined ? undefined : json['screenGain'] === null ? null : json['screenGain'],
         'screenMatteClipBlack': json['screenMatteClipBlack'] === undefined ? undefined : json['screenMatteClipBlack'] === null ? null : json['screenMatteClipBlack'],
         'screenMatteClipRollback': json['screenMatteClipRollback'] === undefined ? undefined : json['screenMatteClipRollback'] === null ? null : json['screenMatteClipRollback'],
         'screenMatteClipWhite': json['screenMatteClipWhite'] === undefined ? undefined : json['screenMatteClipWhite'] === null ? null : json['screenMatteClipWhite'],
-        'screenMatteReplaceColour': json['screenMatteReplaceColour'] === undefined ? undefined : json['screenMatteReplaceColour'] === null ? null : Color4FromJSON(json['screenMatteReplaceColour']),
+        'screenMatteReplaceColour': json['screenMatteReplaceColour'] === undefined ? undefined : json['screenMatteReplaceColour'] === null ? null : Color4FromWire(json['screenMatteReplaceColour']),
         'screenMatteReplaceMethod': json['screenMatteReplaceMethod'] === undefined ? undefined : json['screenMatteReplaceMethod'] === null ? null : json['screenMatteReplaceMethod'],
         'screenMatteScreenDespotBlack': json['screenMatteScreenDespotBlack'] === undefined ? undefined : json['screenMatteScreenDespotBlack'] === null ? null : json['screenMatteScreenDespotBlack'],
         'screenMatteScreenDespotWhite': json['screenMatteScreenDespotWhite'] === undefined ? undefined : json['screenMatteScreenDespotWhite'] === null ? null : json['screenMatteScreenDespotWhite'],
@@ -327,7 +327,7 @@ export function CreateScreenColorKeyRequestFromJSONTyped(json: any, ignoreDiscri
         'sourceCropsCropLeft': json['sourceCropsCropLeft'] === undefined ? undefined : json['sourceCropsCropLeft'] === null ? null : json['sourceCropsCropLeft'],
         'sourceCropsCropRight': json['sourceCropsCropRight'] === undefined ? undefined : json['sourceCropsCropRight'] === null ? null : json['sourceCropsCropRight'],
         'sourceCropsCropTop': json['sourceCropsCropTop'] === undefined ? undefined : json['sourceCropsCropTop'] === null ? null : json['sourceCropsCropTop'],
-        'sourceCropsEdgeColour': json['sourceCropsEdgeColour'] === undefined ? undefined : json['sourceCropsEdgeColour'] === null ? null : Color4FromJSON(json['sourceCropsEdgeColour']),
+        'sourceCropsEdgeColour': json['sourceCropsEdgeColour'] === undefined ? undefined : json['sourceCropsEdgeColour'] === null ? null : Color4FromWire(json['sourceCropsEdgeColour']),
         'sourceCropsEdgeColourAlpha': json['sourceCropsEdgeColourAlpha'] === undefined ? undefined : json['sourceCropsEdgeColourAlpha'] === null ? null : json['sourceCropsEdgeColourAlpha'],
         'sourceCropsXMethod': json['sourceCropsXMethod'] === undefined ? undefined : json['sourceCropsXMethod'] === null ? null : json['sourceCropsXMethod'],
         'sourceCropsYMethod': json['sourceCropsYMethod'] === undefined ? undefined : json['sourceCropsYMethod'] === null ? null : json['sourceCropsYMethod'],
@@ -339,22 +339,22 @@ export function CreateScreenColorKeyRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `CreateScreenColorKeyRequest` as JSON-compatible data.
  */
-export function CreateScreenColorKeyRequestToJSON(json: any): CreateScreenColorKeyRequest {
-    return CreateScreenColorKeyRequestToJSONTyped(json, false);
+export function CreateScreenColorKeyRequestToWire(json: any): CreateScreenColorKeyRequest {
+    return CreateScreenColorKeyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateScreenColorKeyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateScreenColorKeyRequestToJSONTyped(value?: CreateScreenColorKeyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateScreenColorKeyRequestToWireTyped(value?: CreateScreenColorKeyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'alphaBias': Color4ToJSON(value['alphaBias']),
-        'despillBias': Color4ToJSON(value['despillBias']),
+        'alphaBias': Color4ToWire(value['alphaBias']),
+        'despillBias': Color4ToWire(value['despillBias']),
         'edgeColourCorrectionEdgeBrightness': value['edgeColourCorrectionEdgeBrightness'],
         'edgeColourCorrectionEdgeColourBalanceHue': value['edgeColourCorrectionEdgeColourBalanceHue'],
         'edgeColourCorrectionEdgeColourBalanceSaturation': value['edgeColourCorrectionEdgeColourBalanceSaturation'],
@@ -378,7 +378,7 @@ export function CreateScreenColorKeyRequestToJSONTyped(value?: CreateScreenColor
         'foregroundColourCorrectionSuppressionBalance': value['foregroundColourCorrectionSuppressionBalance'],
         'insideMaskInsideMask': value['insideMaskInsideMask'],
         'insideMaskInsideMaskSoftness': value['insideMaskInsideMaskSoftness'],
-        'insideMaskInsideReplaceColour': Color4ToJSON(value['insideMaskInsideReplaceColour']),
+        'insideMaskInsideReplaceColour': Color4ToWire(value['insideMaskInsideReplaceColour']),
         'insideMaskInsideReplaceMethod': value['insideMaskInsideReplaceMethod'],
         'insideMaskInvertInsideMask': value['insideMaskInvertInsideMask'],
         'insideMaskSourceAlpha': value['insideMaskSourceAlpha'],
@@ -387,12 +387,12 @@ export function CreateScreenColorKeyRequestToJSONTyped(value?: CreateScreenColor
         'outsideMaskOutsideMask': value['outsideMaskOutsideMask'],
         'outsideMaskOutsideMaskSoftness': value['outsideMaskOutsideMaskSoftness'],
         'screenBalance': value['screenBalance'],
-        'screenColour': Color4ToJSON(value['screenColour']),
+        'screenColour': Color4ToWire(value['screenColour']),
         'screenGain': value['screenGain'],
         'screenMatteClipBlack': value['screenMatteClipBlack'],
         'screenMatteClipRollback': value['screenMatteClipRollback'],
         'screenMatteClipWhite': value['screenMatteClipWhite'],
-        'screenMatteReplaceColour': Color4ToJSON(value['screenMatteReplaceColour']),
+        'screenMatteReplaceColour': Color4ToWire(value['screenMatteReplaceColour']),
         'screenMatteReplaceMethod': value['screenMatteReplaceMethod'],
         'screenMatteScreenDespotBlack': value['screenMatteScreenDespotBlack'],
         'screenMatteScreenDespotWhite': value['screenMatteScreenDespotWhite'],
@@ -403,7 +403,7 @@ export function CreateScreenColorKeyRequestToJSONTyped(value?: CreateScreenColor
         'sourceCropsCropLeft': value['sourceCropsCropLeft'],
         'sourceCropsCropRight': value['sourceCropsCropRight'],
         'sourceCropsCropTop': value['sourceCropsCropTop'],
-        'sourceCropsEdgeColour': Color4ToJSON(value['sourceCropsEdgeColour']),
+        'sourceCropsEdgeColour': Color4ToWire(value['sourceCropsEdgeColour']),
         'sourceCropsEdgeColourAlpha': value['sourceCropsEdgeColourAlpha'],
         'sourceCropsXMethod': value['sourceCropsXMethod'],
         'sourceCropsYMethod': value['sourceCropsYMethod'],

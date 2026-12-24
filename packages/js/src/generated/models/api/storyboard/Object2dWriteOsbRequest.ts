@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { ExportSettings } from '../../io/ExportSettings';
 import {
-    ExportSettingsFromJSON,
-    ExportSettingsFromJSONTyped,
-    ExportSettingsToJSON,
-    ExportSettingsToJSONTyped,
+    ExportSettingsFromWire,
+    ExportSettingsFromWireTyped,
+    ExportSettingsToWire,
+    ExportSettingsToWireTyped,
 } from '../../io/ExportSettings';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
+    Object2dFromWire,
+    Object2dFromWireTyped,
+    Object2dToWire,
+    Object2dToWireTyped,
 } from '../../storyboard/Object2d';
 
 /**
@@ -55,43 +55,43 @@ export function instanceOfObject2dWriteOsbRequest(value: object): value is Objec
 /**
  * Decodes JSON data into `Object2dWriteOsbRequest`.
  */
-export function Object2dWriteOsbRequestFromJSON(json: any): Object2dWriteOsbRequest {
-    return Object2dWriteOsbRequestFromJSONTyped(json, false);
+export function Object2dWriteOsbRequestFromWire(json: any): Object2dWriteOsbRequest {
+    return Object2dWriteOsbRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Object2dWriteOsbRequest`, optionally ignoring discriminators.
  */
-export function Object2dWriteOsbRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object2dWriteOsbRequest {
+export function Object2dWriteOsbRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Object2dWriteOsbRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsFromJSON(json['exportSettings']),
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromJSON(json['object']),
+        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsFromWire(json['exportSettings']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromWire(json['object']),
     };
 }
 
 /**
  * Encodes `Object2dWriteOsbRequest` as JSON-compatible data.
  */
-export function Object2dWriteOsbRequestToJSON(json: any): Object2dWriteOsbRequest {
-    return Object2dWriteOsbRequestToJSONTyped(json, false);
+export function Object2dWriteOsbRequestToWire(json: any): Object2dWriteOsbRequest {
+    return Object2dWriteOsbRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Object2dWriteOsbRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Object2dWriteOsbRequestToJSONTyped(value?: Object2dWriteOsbRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Object2dWriteOsbRequestToWireTyped(value?: Object2dWriteOsbRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'exportSettings': ExportSettingsToJSON(value['exportSettings']),
-        'object': Object2dToJSON(value['object']),
+        'exportSettings': ExportSettingsToWire(value['exportSettings']),
+        'object': Object2dToWire(value['object']),
     };
 }
 

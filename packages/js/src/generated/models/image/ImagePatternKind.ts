@@ -46,28 +46,28 @@ export function instanceOfImagePatternKind(value: any): boolean {
 /**
  * Decodes JSON data into `ImagePatternKind`.
  */
-export function ImagePatternKindFromJSON(json: any): ImagePatternKind {
-    return ImagePatternKindFromJSONTyped(json, false);
+export function ImagePatternKindFromWire(json: any): ImagePatternKind {
+    return ImagePatternKindFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImagePatternKind`, optionally ignoring discriminators.
  */
-export function ImagePatternKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImagePatternKind {
+export function ImagePatternKindFromWireTyped(json: any, ignoreDiscriminator: boolean): ImagePatternKind {
     return json as ImagePatternKind;
 }
 
 /**
  * Encodes `ImagePatternKind` as JSON-compatible data.
  */
-export function ImagePatternKindToJSON(value?: ImagePatternKind | null): any {
+export function ImagePatternKindToWire(value?: ImagePatternKind | null): any {
     return value as any;
 }
 
 /**
  * Encodes `ImagePatternKind` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImagePatternKindToJSONTyped(value: any, ignoreDiscriminator: boolean): ImagePatternKind {
+export function ImagePatternKindToWireTyped(value: any, ignoreDiscriminator: boolean): ImagePatternKind {
     return value as ImagePatternKind;
 }
 

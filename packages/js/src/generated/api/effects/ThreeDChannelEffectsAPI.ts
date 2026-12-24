@@ -15,53 +15,53 @@
 import * as runtime from '../../runtime';
 import {
     type Create3DChannelExtractRequest,
-    Create3DChannelExtractRequestFromJSON,
-    Create3DChannelExtractRequestToJSON,
+    Create3DChannelExtractRequestFromWire,
+    Create3DChannelExtractRequestToWire,
 } from '../../models/index';
 import {
     type Create3DLayerInstanceRequest,
-    Create3DLayerInstanceRequestFromJSON,
-    Create3DLayerInstanceRequestToJSON,
+    Create3DLayerInstanceRequestFromWire,
+    Create3DLayerInstanceRequestToWire,
 } from '../../models/index';
 import {
     type CreateCryptomatteRequest,
-    CreateCryptomatteRequestFromJSON,
-    CreateCryptomatteRequestToJSON,
+    CreateCryptomatteRequestFromWire,
+    CreateCryptomatteRequestToWire,
 } from '../../models/index';
 import {
     type CreateDepthMatteRequest,
-    CreateDepthMatteRequestFromJSON,
-    CreateDepthMatteRequestToJSON,
+    CreateDepthMatteRequestFromWire,
+    CreateDepthMatteRequestToWire,
 } from '../../models/index';
 import {
     type CreateDepthOfFieldRequest,
-    CreateDepthOfFieldRequestFromJSON,
-    CreateDepthOfFieldRequestToJSON,
+    CreateDepthOfFieldRequestFromWire,
+    CreateDepthOfFieldRequestToWire,
 } from '../../models/index';
 import {
     type CreateEXtractoRRequest,
-    CreateEXtractoRRequestFromJSON,
-    CreateEXtractoRRequestToJSON,
+    CreateEXtractoRRequestFromWire,
+    CreateEXtractoRRequestToWire,
 } from '../../models/index';
 import {
     type CreateFog3DRequest,
-    CreateFog3DRequestFromJSON,
-    CreateFog3DRequestToJSON,
+    CreateFog3DRequestFromWire,
+    CreateFog3DRequestToWire,
 } from '../../models/index';
 import {
     type CreateIDMatteRequest,
-    CreateIDMatteRequestFromJSON,
-    CreateIDMatteRequestToJSON,
+    CreateIDMatteRequestFromWire,
+    CreateIDMatteRequestToWire,
 } from '../../models/index';
 import {
     type CreateIDentifierRequest,
-    CreateIDentifierRequestFromJSON,
-    CreateIDentifierRequestToJSON,
+    CreateIDentifierRequestFromWire,
+    CreateIDentifierRequestToWire,
 } from '../../models/index';
 import {
     type Effect,
-    EffectFromJSON,
-    EffectToJSON,
+    EffectFromWire,
+    EffectToWire,
 } from '../../models/index';
 
 /**
@@ -92,9 +92,10 @@ export class ThreeDChannelEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Create3DChannelExtractRequestToJSON(requestParameters['create3DChannelExtractRequest']),
+            body: Create3DChannelExtractRequestToWire(create3DChannelExtractRequest),
+            onProgress: (create3DChannelExtractRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -119,9 +120,10 @@ export class ThreeDChannelEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Create3DLayerInstanceRequestToJSON(requestParameters['create3DLayerInstanceRequest']),
+            body: Create3DLayerInstanceRequestToWire(create3DLayerInstanceRequest),
+            onProgress: (create3DLayerInstanceRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -146,9 +148,10 @@ export class ThreeDChannelEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateCryptomatteRequestToJSON(requestParameters['createCryptomatteRequest']),
+            body: CreateCryptomatteRequestToWire(createCryptomatteRequest),
+            onProgress: (createCryptomatteRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -173,9 +176,10 @@ export class ThreeDChannelEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateDepthMatteRequestToJSON(requestParameters['createDepthMatteRequest']),
+            body: CreateDepthMatteRequestToWire(createDepthMatteRequest),
+            onProgress: (createDepthMatteRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -200,9 +204,10 @@ export class ThreeDChannelEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateDepthOfFieldRequestToJSON(requestParameters['createDepthOfFieldRequest']),
+            body: CreateDepthOfFieldRequestToWire(createDepthOfFieldRequest),
+            onProgress: (createDepthOfFieldRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -227,9 +232,10 @@ export class ThreeDChannelEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateEXtractoRRequestToJSON(requestParameters['createEXtractoRRequest']),
+            body: CreateEXtractoRRequestToWire(createEXtractoRRequest),
+            onProgress: (createEXtractoRRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -254,9 +260,10 @@ export class ThreeDChannelEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateFog3DRequestToJSON(requestParameters['createFog3DRequest']),
+            body: CreateFog3DRequestToWire(createFog3DRequest),
+            onProgress: (createFog3DRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -281,9 +288,10 @@ export class ThreeDChannelEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateIDMatteRequestToJSON(requestParameters['createIDMatteRequest']),
+            body: CreateIDMatteRequestToWire(createIDMatteRequest),
+            onProgress: (createIDMatteRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -308,9 +316,10 @@ export class ThreeDChannelEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateIDentifierRequestToJSON(requestParameters['createIDentifierRequest']),
+            body: CreateIDentifierRequestToWire(createIDentifierRequest),
+            onProgress: (createIDentifierRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
 }

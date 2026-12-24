@@ -49,14 +49,14 @@ export function instanceOfAeSolid(value: object): value is AeSolid {
 /**
  * Decodes JSON data into `AeSolid`.
  */
-export function AeSolidFromJSON(json: any): AeSolid {
-    return AeSolidFromJSONTyped(json, false);
+export function AeSolidFromWire(json: any): AeSolid {
+    return AeSolidFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeSolid`, optionally ignoring discriminators.
  */
-export function AeSolidFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeSolid {
+export function AeSolidFromWireTyped(json: any, ignoreDiscriminator: boolean): AeSolid {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function AeSolidFromJSONTyped(json: any, ignoreDiscriminator: boolean): A
 /**
  * Encodes `AeSolid` as JSON-compatible data.
  */
-export function AeSolidToJSON(json: any): AeSolid {
-    return AeSolidToJSONTyped(json, false);
+export function AeSolidToWire(json: any): AeSolid {
+    return AeSolidToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeSolid` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeSolidToJSONTyped(value?: AeSolid | null, ignoreDiscriminator: boolean = false): any {
+export function AeSolidToWireTyped(value?: AeSolid | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

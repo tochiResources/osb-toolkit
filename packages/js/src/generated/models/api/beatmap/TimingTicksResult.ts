@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { TimingTick } from '../../beatmap/TimingTick';
 import {
-    TimingTickFromJSON,
-    TimingTickFromJSONTyped,
-    TimingTickToJSON,
-    TimingTickToJSONTyped,
+    TimingTickFromWire,
+    TimingTickFromWireTyped,
+    TimingTickToWire,
+    TimingTickToWireTyped,
 } from '../../beatmap/TimingTick';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfTimingTicksResult(value: object): value is TimingTicks
 /**
  * Decodes JSON data into `TimingTicksResult`.
  */
-export function TimingTicksResultFromJSON(json: any): TimingTicksResult {
-    return TimingTicksResultFromJSONTyped(json, false);
+export function TimingTicksResultFromWire(json: any): TimingTicksResult {
+    return TimingTicksResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimingTicksResult`, optionally ignoring discriminators.
  */
-export function TimingTicksResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimingTicksResult {
+export function TimingTicksResultFromWireTyped(json: any, ignoreDiscriminator: boolean): TimingTicksResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'ticks': ((json['ticks'] as Array<any>).map(TimingTickFromJSON)),
+        'ticks': ((json['ticks'] as Array<any>).map(TimingTickFromWire)),
     };
 }
 
 /**
  * Encodes `TimingTicksResult` as JSON-compatible data.
  */
-export function TimingTicksResultToJSON(json: any): TimingTicksResult {
-    return TimingTicksResultToJSONTyped(json, false);
+export function TimingTicksResultToWire(json: any): TimingTicksResult {
+    return TimingTicksResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimingTicksResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimingTicksResultToJSONTyped(value?: TimingTicksResult | null, ignoreDiscriminator: boolean = false): any {
+export function TimingTicksResultToWireTyped(value?: TimingTicksResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'ticks': ((value['ticks'] as Array<any>).map(TimingTickToJSON)),
+        'ticks': ((value['ticks'] as Array<any>).map(TimingTickToWire)),
     };
 }
 

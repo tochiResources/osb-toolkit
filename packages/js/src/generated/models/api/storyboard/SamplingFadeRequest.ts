@@ -15,31 +15,31 @@
 import { mapValues } from '../../../runtime';
 import type { EasingBake } from '../../easing/EasingBake';
 import {
-    EasingBakeFromJSON,
-    EasingBakeFromJSONTyped,
-    EasingBakeToJSON,
-    EasingBakeToJSONTyped,
+    EasingBakeFromWire,
+    EasingBakeFromWireTyped,
+    EasingBakeToWire,
+    EasingBakeToWireTyped,
 } from '../../easing/EasingBake';
 import type { FadeSampling } from '../../storyboard/FadeSampling';
 import {
-    FadeSamplingFromJSON,
-    FadeSamplingFromJSONTyped,
-    FadeSamplingToJSON,
-    FadeSamplingToJSONTyped,
+    FadeSamplingFromWire,
+    FadeSamplingFromWireTyped,
+    FadeSamplingToWire,
+    FadeSamplingToWireTyped,
 } from '../../storyboard/FadeSampling';
 import type { MotionSmoothing } from '../../storyboard/MotionSmoothing';
 import {
-    MotionSmoothingFromJSON,
-    MotionSmoothingFromJSONTyped,
-    MotionSmoothingToJSON,
-    MotionSmoothingToJSONTyped,
+    MotionSmoothingFromWire,
+    MotionSmoothingFromWireTyped,
+    MotionSmoothingToWire,
+    MotionSmoothingToWireTyped,
 } from '../../storyboard/MotionSmoothing';
 import type { SamplingAlgorithm } from '../../storyboard/SamplingAlgorithm';
 import {
-    SamplingAlgorithmFromJSON,
-    SamplingAlgorithmFromJSONTyped,
-    SamplingAlgorithmToJSON,
-    SamplingAlgorithmToJSONTyped,
+    SamplingAlgorithmFromWire,
+    SamplingAlgorithmFromWireTyped,
+    SamplingAlgorithmToWire,
+    SamplingAlgorithmToWireTyped,
 } from '../../storyboard/SamplingAlgorithm';
 
 /**
@@ -105,25 +105,25 @@ export function instanceOfSamplingFadeRequest(value: object): value is SamplingF
 /**
  * Decodes JSON data into `SamplingFadeRequest`.
  */
-export function SamplingFadeRequestFromJSON(json: any): SamplingFadeRequest {
-    return SamplingFadeRequestFromJSONTyped(json, false);
+export function SamplingFadeRequestFromWire(json: any): SamplingFadeRequest {
+    return SamplingFadeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SamplingFadeRequest`, optionally ignoring discriminators.
  */
-export function SamplingFadeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SamplingFadeRequest {
+export function SamplingFadeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SamplingFadeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'algorithm': json['algorithm'] === undefined ? undefined : json['algorithm'] === null ? null : SamplingAlgorithmFromJSON(json['algorithm']),
+        'algorithm': json['algorithm'] === undefined ? undefined : json['algorithm'] === null ? null : SamplingAlgorithmFromWire(json['algorithm']),
         'decimals': json['decimals'] === undefined ? undefined : json['decimals'] === null ? null : json['decimals'],
-        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromJSON(json['easingBake']),
+        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromWire(json['easingBake']),
         'endThreshold': json['endThreshold'] === undefined ? undefined : json['endThreshold'] === null ? null : json['endThreshold'],
-        'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : FadeSamplingFromJSON(json['sampling']),
-        'smoothing': json['smoothing'] === undefined ? undefined : json['smoothing'] === null ? null : MotionSmoothingFromJSON(json['smoothing']),
+        'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : FadeSamplingFromWire(json['sampling']),
+        'smoothing': json['smoothing'] === undefined ? undefined : json['smoothing'] === null ? null : MotionSmoothingFromWire(json['smoothing']),
         'startThreshold': json['startThreshold'] === undefined ? undefined : json['startThreshold'] === null ? null : json['startThreshold'],
         'threshold': json['threshold'] === undefined ? undefined : json['threshold'] === null ? null : json['threshold'],
         'timeStep': json['timeStep'] === undefined ? undefined : json['timeStep'] === null ? null : json['timeStep'],
@@ -134,26 +134,26 @@ export function SamplingFadeRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `SamplingFadeRequest` as JSON-compatible data.
  */
-export function SamplingFadeRequestToJSON(json: any): SamplingFadeRequest {
-    return SamplingFadeRequestToJSONTyped(json, false);
+export function SamplingFadeRequestToWire(json: any): SamplingFadeRequest {
+    return SamplingFadeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SamplingFadeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SamplingFadeRequestToJSONTyped(value?: SamplingFadeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SamplingFadeRequestToWireTyped(value?: SamplingFadeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'algorithm': SamplingAlgorithmToJSON(value['algorithm']),
+        'algorithm': SamplingAlgorithmToWire(value['algorithm']),
         'decimals': value['decimals'],
-        'easingBake': EasingBakeToJSON(value['easingBake']),
+        'easingBake': EasingBakeToWire(value['easingBake']),
         'endThreshold': value['endThreshold'],
-        'sampling': FadeSamplingToJSON(value['sampling']),
-        'smoothing': MotionSmoothingToJSON(value['smoothing']),
+        'sampling': FadeSamplingToWire(value['sampling']),
+        'smoothing': MotionSmoothingToWire(value['smoothing']),
         'startThreshold': value['startThreshold'],
         'threshold': value['threshold'],
         'timeStep': value['timeStep'],

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { PixelFormat } from '../../media/PixelFormat';
 import {
-    PixelFormatFromJSON,
-    PixelFormatFromJSONTyped,
-    PixelFormatToJSON,
-    PixelFormatToJSONTyped,
+    PixelFormatFromWire,
+    PixelFormatFromWireTyped,
+    PixelFormatToWire,
+    PixelFormatToWireTyped,
 } from '../../media/PixelFormat';
 
 /**
@@ -84,14 +84,14 @@ export function instanceOfExtractFramesRequest(value: object): value is ExtractF
 /**
  * Decodes JSON data into `ExtractFramesRequest`.
  */
-export function ExtractFramesRequestFromJSON(json: any): ExtractFramesRequest {
-    return ExtractFramesRequestFromJSONTyped(json, false);
+export function ExtractFramesRequestFromWire(json: any): ExtractFramesRequest {
+    return ExtractFramesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ExtractFramesRequest`, optionally ignoring discriminators.
  */
-export function ExtractFramesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ExtractFramesRequest {
+export function ExtractFramesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ExtractFramesRequest {
     if (json == null) {
         return json;
     }
@@ -104,7 +104,7 @@ export function ExtractFramesRequestFromJSONTyped(json: any, ignoreDiscriminator
         'height': json['height'] === undefined ? undefined : json['height'] === null ? null : json['height'],
         'input': json['input'],
         'outputDir': json['outputDir'],
-        'pixelFormat': json['pixelFormat'] === undefined ? undefined : json['pixelFormat'] === null ? null : PixelFormatFromJSON(json['pixelFormat']),
+        'pixelFormat': json['pixelFormat'] === undefined ? undefined : json['pixelFormat'] === null ? null : PixelFormatFromWire(json['pixelFormat']),
         'start': json['start'] === undefined ? undefined : json['start'] === null ? null : json['start'],
         'width': json['width'] === undefined ? undefined : json['width'] === null ? null : json['width'],
     };
@@ -113,14 +113,14 @@ export function ExtractFramesRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `ExtractFramesRequest` as JSON-compatible data.
  */
-export function ExtractFramesRequestToJSON(json: any): ExtractFramesRequest {
-    return ExtractFramesRequestToJSONTyped(json, false);
+export function ExtractFramesRequestToWire(json: any): ExtractFramesRequest {
+    return ExtractFramesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ExtractFramesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ExtractFramesRequestToJSONTyped(value?: ExtractFramesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ExtractFramesRequestToWireTyped(value?: ExtractFramesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -134,7 +134,7 @@ export function ExtractFramesRequestToJSONTyped(value?: ExtractFramesRequest | n
         'height': value['height'],
         'input': value['input'],
         'outputDir': value['outputDir'],
-        'pixelFormat': PixelFormatToJSON(value['pixelFormat']),
+        'pixelFormat': PixelFormatToWire(value['pixelFormat']),
         'start': value['start'],
         'width': value['width'],
     };

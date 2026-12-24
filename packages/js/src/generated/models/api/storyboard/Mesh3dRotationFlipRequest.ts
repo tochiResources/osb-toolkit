@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Object3dState } from '../../storyboard/Object3dState';
 import {
-    Object3dStateFromJSON,
-    Object3dStateFromJSONTyped,
-    Object3dStateToJSON,
-    Object3dStateToJSONTyped,
+    Object3dStateFromWire,
+    Object3dStateFromWireTyped,
+    Object3dStateToWire,
+    Object3dStateToWireTyped,
 } from '../../storyboard/Object3dState';
 
 /**
@@ -49,35 +49,35 @@ export function instanceOfMesh3dRotationFlipRequest(value: object): value is Mes
 /**
  * Decodes JSON data into `Mesh3dRotationFlipRequest`.
  */
-export function Mesh3dRotationFlipRequestFromJSON(json: any): Mesh3dRotationFlipRequest {
-    return Mesh3dRotationFlipRequestFromJSONTyped(json, false);
+export function Mesh3dRotationFlipRequestFromWire(json: any): Mesh3dRotationFlipRequest {
+    return Mesh3dRotationFlipRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Mesh3dRotationFlipRequest`, optionally ignoring discriminators.
  */
-export function Mesh3dRotationFlipRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Mesh3dRotationFlipRequest {
+export function Mesh3dRotationFlipRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Mesh3dRotationFlipRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'flip': json['flip'] === undefined ? undefined : json['flip'] === null ? null : json['flip'],
-        'state': Object3dStateFromJSON(json['state']),
+        'state': Object3dStateFromWire(json['state']),
     };
 }
 
 /**
  * Encodes `Mesh3dRotationFlipRequest` as JSON-compatible data.
  */
-export function Mesh3dRotationFlipRequestToJSON(json: any): Mesh3dRotationFlipRequest {
-    return Mesh3dRotationFlipRequestToJSONTyped(json, false);
+export function Mesh3dRotationFlipRequestToWire(json: any): Mesh3dRotationFlipRequest {
+    return Mesh3dRotationFlipRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Mesh3dRotationFlipRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Mesh3dRotationFlipRequestToJSONTyped(value?: Mesh3dRotationFlipRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Mesh3dRotationFlipRequestToWireTyped(value?: Mesh3dRotationFlipRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -85,7 +85,7 @@ export function Mesh3dRotationFlipRequestToJSONTyped(value?: Mesh3dRotationFlipR
     return {
         
         'flip': value['flip'],
-        'state': Object3dStateToJSON(value['state']),
+        'state': Object3dStateToWire(value['state']),
     };
 }
 

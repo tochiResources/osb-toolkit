@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { StoryboardLayer } from './StoryboardLayer';
 import {
-    StoryboardLayerFromJSON,
-    StoryboardLayerFromJSONTyped,
-    StoryboardLayerToJSON,
-    StoryboardLayerToJSONTyped,
+    StoryboardLayerFromWire,
+    StoryboardLayerFromWireTyped,
+    StoryboardLayerToWire,
+    StoryboardLayerToWireTyped,
 } from './StoryboardLayer';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfStoryboard(value: object): value is Storyboard {
 /**
  * Decodes JSON data into `Storyboard`.
  */
-export function StoryboardFromJSON(json: any): Storyboard {
-    return StoryboardFromJSONTyped(json, false);
+export function StoryboardFromWire(json: any): Storyboard {
+    return StoryboardFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Storyboard`, optionally ignoring discriminators.
  */
-export function StoryboardFromJSONTyped(json: any, ignoreDiscriminator: boolean): Storyboard {
+export function StoryboardFromWireTyped(json: any, ignoreDiscriminator: boolean): Storyboard {
     if (json == null) {
         return json;
     }
     return {
         
-        'layers': ((json['layers'] as Array<any>).map(StoryboardLayerFromJSON)),
+        'layers': ((json['layers'] as Array<any>).map(StoryboardLayerFromWire)),
     };
 }
 
 /**
  * Encodes `Storyboard` as JSON-compatible data.
  */
-export function StoryboardToJSON(json: any): Storyboard {
-    return StoryboardToJSONTyped(json, false);
+export function StoryboardToWire(json: any): Storyboard {
+    return StoryboardToWireTyped(json, false);
 }
 
 /**
  * Encodes `Storyboard` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function StoryboardToJSONTyped(value?: Storyboard | null, ignoreDiscriminator: boolean = false): any {
+export function StoryboardToWireTyped(value?: Storyboard | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'layers': ((value['layers'] as Array<any>).map(StoryboardLayerToJSON)),
+        'layers': ((value['layers'] as Array<any>).map(StoryboardLayerToWire)),
     };
 }
 

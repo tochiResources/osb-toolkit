@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { RgbaColor } from '../../color/RgbaColor';
 import {
-    RgbaColorFromJSON,
-    RgbaColorFromJSONTyped,
-    RgbaColorToJSON,
-    RgbaColorToJSONTyped,
+    RgbaColorFromWire,
+    RgbaColorFromWireTyped,
+    RgbaColorToWire,
+    RgbaColorToWireTyped,
 } from '../../color/RgbaColor';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfRgbaColorResult(value: object): value is RgbaColorResu
 /**
  * Decodes JSON data into `RgbaColorResult`.
  */
-export function RgbaColorResultFromJSON(json: any): RgbaColorResult {
-    return RgbaColorResultFromJSONTyped(json, false);
+export function RgbaColorResultFromWire(json: any): RgbaColorResult {
+    return RgbaColorResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `RgbaColorResult`, optionally ignoring discriminators.
  */
-export function RgbaColorResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): RgbaColorResult {
+export function RgbaColorResultFromWireTyped(json: any, ignoreDiscriminator: boolean): RgbaColorResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'value': RgbaColorFromJSON(json['value']),
+        'value': RgbaColorFromWire(json['value']),
     };
 }
 
 /**
  * Encodes `RgbaColorResult` as JSON-compatible data.
  */
-export function RgbaColorResultToJSON(json: any): RgbaColorResult {
-    return RgbaColorResultToJSONTyped(json, false);
+export function RgbaColorResultToWire(json: any): RgbaColorResult {
+    return RgbaColorResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `RgbaColorResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function RgbaColorResultToJSONTyped(value?: RgbaColorResult | null, ignoreDiscriminator: boolean = false): any {
+export function RgbaColorResultToWireTyped(value?: RgbaColorResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'value': RgbaColorToJSON(value['value']),
+        'value': RgbaColorToWire(value['value']),
     };
 }
 

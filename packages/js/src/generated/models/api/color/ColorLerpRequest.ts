@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -55,21 +55,21 @@ export function instanceOfColorLerpRequest(value: object): value is ColorLerpReq
 /**
  * Decodes JSON data into `ColorLerpRequest`.
  */
-export function ColorLerpRequestFromJSON(json: any): ColorLerpRequest {
-    return ColorLerpRequestFromJSONTyped(json, false);
+export function ColorLerpRequestFromWire(json: any): ColorLerpRequest {
+    return ColorLerpRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorLerpRequest`, optionally ignoring discriminators.
  */
-export function ColorLerpRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorLerpRequest {
+export function ColorLerpRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorLerpRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'a': Color4FromJSON(json['a']),
-        'b': Color4FromJSON(json['b']),
+        'a': Color4FromWire(json['a']),
+        'b': Color4FromWire(json['b']),
         't': json['t'],
     };
 }
@@ -77,22 +77,22 @@ export function ColorLerpRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `ColorLerpRequest` as JSON-compatible data.
  */
-export function ColorLerpRequestToJSON(json: any): ColorLerpRequest {
-    return ColorLerpRequestToJSONTyped(json, false);
+export function ColorLerpRequestToWire(json: any): ColorLerpRequest {
+    return ColorLerpRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorLerpRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorLerpRequestToJSONTyped(value?: ColorLerpRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorLerpRequestToWireTyped(value?: ColorLerpRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'a': Color4ToJSON(value['a']),
-        'b': Color4ToJSON(value['b']),
+        'a': Color4ToWire(value['a']),
+        'b': Color4ToWire(value['b']),
         't': value['t'],
     };
 }

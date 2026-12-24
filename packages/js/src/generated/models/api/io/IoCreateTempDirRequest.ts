@@ -37,14 +37,14 @@ export function instanceOfIoCreateTempDirRequest(value: object): value is IoCrea
 /**
  * Decodes JSON data into `IoCreateTempDirRequest`.
  */
-export function IoCreateTempDirRequestFromJSON(json: any): IoCreateTempDirRequest {
-    return IoCreateTempDirRequestFromJSONTyped(json, false);
+export function IoCreateTempDirRequestFromWire(json: any): IoCreateTempDirRequest {
+    return IoCreateTempDirRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoCreateTempDirRequest`, optionally ignoring discriminators.
  */
-export function IoCreateTempDirRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoCreateTempDirRequest {
+export function IoCreateTempDirRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): IoCreateTempDirRequest {
     if (json == null) {
         return json;
     }
@@ -57,14 +57,14 @@ export function IoCreateTempDirRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `IoCreateTempDirRequest` as JSON-compatible data.
  */
-export function IoCreateTempDirRequestToJSON(json: any): IoCreateTempDirRequest {
-    return IoCreateTempDirRequestToJSONTyped(json, false);
+export function IoCreateTempDirRequestToWire(json: any): IoCreateTempDirRequest {
+    return IoCreateTempDirRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoCreateTempDirRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoCreateTempDirRequestToJSONTyped(value?: IoCreateTempDirRequest | null, ignoreDiscriminator: boolean = false): any {
+export function IoCreateTempDirRequestToWireTyped(value?: IoCreateTempDirRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

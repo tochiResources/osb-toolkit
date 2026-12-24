@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Layer2d } from '../../storyboard/Layer2d';
 import {
-    Layer2dFromJSON,
-    Layer2dFromJSONTyped,
-    Layer2dToJSON,
-    Layer2dToJSONTyped,
+    Layer2dFromWire,
+    Layer2dFromWireTyped,
+    Layer2dToWire,
+    Layer2dToWireTyped,
 } from '../../storyboard/Layer2d';
 
 /**
@@ -50,35 +50,35 @@ export function instanceOfEffectLayer2dGetRequest(value: object): value is Effec
 /**
  * Decodes JSON data into `EffectLayer2dGetRequest`.
  */
-export function EffectLayer2dGetRequestFromJSON(json: any): EffectLayer2dGetRequest {
-    return EffectLayer2dGetRequestFromJSONTyped(json, false);
+export function EffectLayer2dGetRequestFromWire(json: any): EffectLayer2dGetRequest {
+    return EffectLayer2dGetRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EffectLayer2dGetRequest`, optionally ignoring discriminators.
  */
-export function EffectLayer2dGetRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): EffectLayer2dGetRequest {
+export function EffectLayer2dGetRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): EffectLayer2dGetRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'index': json['index'],
-        'layer': Layer2dFromJSON(json['layer']),
+        'layer': Layer2dFromWire(json['layer']),
     };
 }
 
 /**
  * Encodes `EffectLayer2dGetRequest` as JSON-compatible data.
  */
-export function EffectLayer2dGetRequestToJSON(json: any): EffectLayer2dGetRequest {
-    return EffectLayer2dGetRequestToJSONTyped(json, false);
+export function EffectLayer2dGetRequestToWire(json: any): EffectLayer2dGetRequest {
+    return EffectLayer2dGetRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `EffectLayer2dGetRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EffectLayer2dGetRequestToJSONTyped(value?: EffectLayer2dGetRequest | null, ignoreDiscriminator: boolean = false): any {
+export function EffectLayer2dGetRequestToWireTyped(value?: EffectLayer2dGetRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -86,7 +86,7 @@ export function EffectLayer2dGetRequestToJSONTyped(value?: EffectLayer2dGetReque
     return {
         
         'index': value['index'],
-        'layer': Layer2dToJSON(value['layer']),
+        'layer': Layer2dToWire(value['layer']),
     };
 }
 

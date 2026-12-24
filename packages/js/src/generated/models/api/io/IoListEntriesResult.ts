@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { IoEntry } from '../../io/IoEntry';
 import {
-    IoEntryFromJSON,
-    IoEntryFromJSONTyped,
-    IoEntryToJSON,
-    IoEntryToJSONTyped,
+    IoEntryFromWire,
+    IoEntryFromWireTyped,
+    IoEntryToWire,
+    IoEntryToWireTyped,
 } from '../../io/IoEntry';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfIoListEntriesResult(value: object): value is IoListEnt
 /**
  * Decodes JSON data into `IoListEntriesResult`.
  */
-export function IoListEntriesResultFromJSON(json: any): IoListEntriesResult {
-    return IoListEntriesResultFromJSONTyped(json, false);
+export function IoListEntriesResultFromWire(json: any): IoListEntriesResult {
+    return IoListEntriesResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoListEntriesResult`, optionally ignoring discriminators.
  */
-export function IoListEntriesResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoListEntriesResult {
+export function IoListEntriesResultFromWireTyped(json: any, ignoreDiscriminator: boolean): IoListEntriesResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'entries': ((json['entries'] as Array<any>).map(IoEntryFromJSON)),
+        'entries': ((json['entries'] as Array<any>).map(IoEntryFromWire)),
     };
 }
 
 /**
  * Encodes `IoListEntriesResult` as JSON-compatible data.
  */
-export function IoListEntriesResultToJSON(json: any): IoListEntriesResult {
-    return IoListEntriesResultToJSONTyped(json, false);
+export function IoListEntriesResultToWire(json: any): IoListEntriesResult {
+    return IoListEntriesResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoListEntriesResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoListEntriesResultToJSONTyped(value?: IoListEntriesResult | null, ignoreDiscriminator: boolean = false): any {
+export function IoListEntriesResultToWireTyped(value?: IoListEntriesResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'entries': ((value['entries'] as Array<any>).map(IoEntryToJSON)),
+        'entries': ((value['entries'] as Array<any>).map(IoEntryToWire)),
     };
 }
 

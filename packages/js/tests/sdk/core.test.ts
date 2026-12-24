@@ -83,7 +83,9 @@ describe('@tochii/osb-sdk-js (core)', () => {
     const saved = await client.afterEffects.writeAep({ document });
     expect(saved.report.lossless).toBe(true);
     expect(saved.bytes?.[0]).toBe(0x52);
-    const project = await client.afterEffects.parseAep({ bytes: saved.bytes ?? [] });
+    const project = await client.afterEffects.parseAep({
+      bytes: saved.bytes ?? new Uint8Array(),
+    });
     expect(project.items.some(item => item.name === '(Foreground) SDK')).toBe(true);
   });
 

@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -171,14 +171,14 @@ export function instanceOfCreateVRColorGradientsRequest(value: object): value is
 /**
  * Decodes JSON data into `CreateVRColorGradientsRequest`.
  */
-export function CreateVRColorGradientsRequestFromJSON(json: any): CreateVRColorGradientsRequest {
-    return CreateVRColorGradientsRequestFromJSONTyped(json, false);
+export function CreateVRColorGradientsRequestFromWire(json: any): CreateVRColorGradientsRequest {
+    return CreateVRColorGradientsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateVRColorGradientsRequest`, optionally ignoring discriminators.
  */
-export function CreateVRColorGradientsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateVRColorGradientsRequest {
+export function CreateVRColorGradientsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateVRColorGradientsRequest {
     if (json == null) {
         return json;
     }
@@ -186,14 +186,14 @@ export function CreateVRColorGradientsRequestFromJSONTyped(json: any, ignoreDisc
         
         'blend': json['blend'] === undefined ? undefined : json['blend'] === null ? null : json['blend'],
         'blendingMode': json['blendingMode'] === undefined ? undefined : json['blendingMode'] === null ? null : json['blendingMode'],
-        'color1': json['color1'] === undefined ? undefined : json['color1'] === null ? null : Color4FromJSON(json['color1']),
-        'color2': json['color2'] === undefined ? undefined : json['color2'] === null ? null : Color4FromJSON(json['color2']),
-        'color3': json['color3'] === undefined ? undefined : json['color3'] === null ? null : Color4FromJSON(json['color3']),
-        'color4': json['color4'] === undefined ? undefined : json['color4'] === null ? null : Color4FromJSON(json['color4']),
-        'color5': json['color5'] === undefined ? undefined : json['color5'] === null ? null : Color4FromJSON(json['color5']),
-        'color6': json['color6'] === undefined ? undefined : json['color6'] === null ? null : Color4FromJSON(json['color6']),
-        'color7': json['color7'] === undefined ? undefined : json['color7'] === null ? null : Color4FromJSON(json['color7']),
-        'color8': json['color8'] === undefined ? undefined : json['color8'] === null ? null : Color4FromJSON(json['color8']),
+        'color1': json['color1'] === undefined ? undefined : json['color1'] === null ? null : Color4FromWire(json['color1']),
+        'color2': json['color2'] === undefined ? undefined : json['color2'] === null ? null : Color4FromWire(json['color2']),
+        'color3': json['color3'] === undefined ? undefined : json['color3'] === null ? null : Color4FromWire(json['color3']),
+        'color4': json['color4'] === undefined ? undefined : json['color4'] === null ? null : Color4FromWire(json['color4']),
+        'color5': json['color5'] === undefined ? undefined : json['color5'] === null ? null : Color4FromWire(json['color5']),
+        'color6': json['color6'] === undefined ? undefined : json['color6'] === null ? null : Color4FromWire(json['color6']),
+        'color7': json['color7'] === undefined ? undefined : json['color7'] === null ? null : Color4FromWire(json['color7']),
+        'color8': json['color8'] === undefined ? undefined : json['color8'] === null ? null : Color4FromWire(json['color8']),
         'enablePoint1': json['enablePoint1'] === undefined ? undefined : json['enablePoint1'] === null ? null : json['enablePoint1'],
         'enablePoint2': json['enablePoint2'] === undefined ? undefined : json['enablePoint2'] === null ? null : json['enablePoint2'],
         'enablePoint3': json['enablePoint3'] === undefined ? undefined : json['enablePoint3'] === null ? null : json['enablePoint3'],
@@ -206,14 +206,14 @@ export function CreateVRColorGradientsRequestFromJSONTyped(json: any, ignoreDisc
         'gradientBlend': json['gradientBlend'] === undefined ? undefined : json['gradientBlend'] === null ? null : json['gradientBlend'],
         'horizontalFieldOfView': json['horizontalFieldOfView'] === undefined ? undefined : json['horizontalFieldOfView'] === null ? null : json['horizontalFieldOfView'],
         'opacity': json['opacity'] === undefined ? undefined : json['opacity'] === null ? null : json['opacity'],
-        'point1': json['point1'] === undefined ? undefined : json['point1'] === null ? null : Vector2FromJSON(json['point1']),
-        'point2': json['point2'] === undefined ? undefined : json['point2'] === null ? null : Vector2FromJSON(json['point2']),
-        'point3': json['point3'] === undefined ? undefined : json['point3'] === null ? null : Vector2FromJSON(json['point3']),
-        'point4': json['point4'] === undefined ? undefined : json['point4'] === null ? null : Vector2FromJSON(json['point4']),
-        'point5': json['point5'] === undefined ? undefined : json['point5'] === null ? null : Vector2FromJSON(json['point5']),
-        'point6': json['point6'] === undefined ? undefined : json['point6'] === null ? null : Vector2FromJSON(json['point6']),
-        'point7': json['point7'] === undefined ? undefined : json['point7'] === null ? null : Vector2FromJSON(json['point7']),
-        'point8': json['point8'] === undefined ? undefined : json['point8'] === null ? null : Vector2FromJSON(json['point8']),
+        'point1': json['point1'] === undefined ? undefined : json['point1'] === null ? null : Vector2FromWire(json['point1']),
+        'point2': json['point2'] === undefined ? undefined : json['point2'] === null ? null : Vector2FromWire(json['point2']),
+        'point3': json['point3'] === undefined ? undefined : json['point3'] === null ? null : Vector2FromWire(json['point3']),
+        'point4': json['point4'] === undefined ? undefined : json['point4'] === null ? null : Vector2FromWire(json['point4']),
+        'point5': json['point5'] === undefined ? undefined : json['point5'] === null ? null : Vector2FromWire(json['point5']),
+        'point6': json['point6'] === undefined ? undefined : json['point6'] === null ? null : Vector2FromWire(json['point6']),
+        'point7': json['point7'] === undefined ? undefined : json['point7'] === null ? null : Vector2FromWire(json['point7']),
+        'point8': json['point8'] === undefined ? undefined : json['point8'] === null ? null : Vector2FromWire(json['point8']),
         'verticalFieldOfView': json['verticalFieldOfView'] === undefined ? undefined : json['verticalFieldOfView'] === null ? null : json['verticalFieldOfView'],
     };
 }
@@ -221,14 +221,14 @@ export function CreateVRColorGradientsRequestFromJSONTyped(json: any, ignoreDisc
 /**
  * Encodes `CreateVRColorGradientsRequest` as JSON-compatible data.
  */
-export function CreateVRColorGradientsRequestToJSON(json: any): CreateVRColorGradientsRequest {
-    return CreateVRColorGradientsRequestToJSONTyped(json, false);
+export function CreateVRColorGradientsRequestToWire(json: any): CreateVRColorGradientsRequest {
+    return CreateVRColorGradientsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateVRColorGradientsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateVRColorGradientsRequestToJSONTyped(value?: CreateVRColorGradientsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateVRColorGradientsRequestToWireTyped(value?: CreateVRColorGradientsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -237,14 +237,14 @@ export function CreateVRColorGradientsRequestToJSONTyped(value?: CreateVRColorGr
         
         'blend': value['blend'],
         'blendingMode': value['blendingMode'],
-        'color1': Color4ToJSON(value['color1']),
-        'color2': Color4ToJSON(value['color2']),
-        'color3': Color4ToJSON(value['color3']),
-        'color4': Color4ToJSON(value['color4']),
-        'color5': Color4ToJSON(value['color5']),
-        'color6': Color4ToJSON(value['color6']),
-        'color7': Color4ToJSON(value['color7']),
-        'color8': Color4ToJSON(value['color8']),
+        'color1': Color4ToWire(value['color1']),
+        'color2': Color4ToWire(value['color2']),
+        'color3': Color4ToWire(value['color3']),
+        'color4': Color4ToWire(value['color4']),
+        'color5': Color4ToWire(value['color5']),
+        'color6': Color4ToWire(value['color6']),
+        'color7': Color4ToWire(value['color7']),
+        'color8': Color4ToWire(value['color8']),
         'enablePoint1': value['enablePoint1'],
         'enablePoint2': value['enablePoint2'],
         'enablePoint3': value['enablePoint3'],
@@ -257,14 +257,14 @@ export function CreateVRColorGradientsRequestToJSONTyped(value?: CreateVRColorGr
         'gradientBlend': value['gradientBlend'],
         'horizontalFieldOfView': value['horizontalFieldOfView'],
         'opacity': value['opacity'],
-        'point1': Vector2ToJSON(value['point1']),
-        'point2': Vector2ToJSON(value['point2']),
-        'point3': Vector2ToJSON(value['point3']),
-        'point4': Vector2ToJSON(value['point4']),
-        'point5': Vector2ToJSON(value['point5']),
-        'point6': Vector2ToJSON(value['point6']),
-        'point7': Vector2ToJSON(value['point7']),
-        'point8': Vector2ToJSON(value['point8']),
+        'point1': Vector2ToWire(value['point1']),
+        'point2': Vector2ToWire(value['point2']),
+        'point3': Vector2ToWire(value['point3']),
+        'point4': Vector2ToWire(value['point4']),
+        'point5': Vector2ToWire(value['point5']),
+        'point6': Vector2ToWire(value['point6']),
+        'point7': Vector2ToWire(value['point7']),
+        'point8': Vector2ToWire(value['point8']),
         'verticalFieldOfView': value['verticalFieldOfView'],
     };
 }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Beatmap } from '../../beatmap/Beatmap';
 import {
-    BeatmapFromJSON,
-    BeatmapFromJSONTyped,
-    BeatmapToJSON,
-    BeatmapToJSONTyped,
+    BeatmapFromWire,
+    BeatmapFromWireTyped,
+    BeatmapToWire,
+    BeatmapToWireTyped,
 } from '../../beatmap/Beatmap';
 
 /**
@@ -44,41 +44,41 @@ export function instanceOfOptionalBeatmapResult(value: object): value is Optiona
 /**
  * Decodes JSON data into `OptionalBeatmapResult`.
  */
-export function OptionalBeatmapResultFromJSON(json: any): OptionalBeatmapResult {
-    return OptionalBeatmapResultFromJSONTyped(json, false);
+export function OptionalBeatmapResultFromWire(json: any): OptionalBeatmapResult {
+    return OptionalBeatmapResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OptionalBeatmapResult`, optionally ignoring discriminators.
  */
-export function OptionalBeatmapResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptionalBeatmapResult {
+export function OptionalBeatmapResultFromWireTyped(json: any, ignoreDiscriminator: boolean): OptionalBeatmapResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'beatmap': json['beatmap'] === undefined ? undefined : json['beatmap'] === null ? null : BeatmapFromJSON(json['beatmap']),
+        'beatmap': json['beatmap'] === undefined ? undefined : json['beatmap'] === null ? null : BeatmapFromWire(json['beatmap']),
     };
 }
 
 /**
  * Encodes `OptionalBeatmapResult` as JSON-compatible data.
  */
-export function OptionalBeatmapResultToJSON(json: any): OptionalBeatmapResult {
-    return OptionalBeatmapResultToJSONTyped(json, false);
+export function OptionalBeatmapResultToWire(json: any): OptionalBeatmapResult {
+    return OptionalBeatmapResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `OptionalBeatmapResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OptionalBeatmapResultToJSONTyped(value?: OptionalBeatmapResult | null, ignoreDiscriminator: boolean = false): any {
+export function OptionalBeatmapResultToWireTyped(value?: OptionalBeatmapResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'beatmap': BeatmapToJSON(value['beatmap']),
+        'beatmap': BeatmapToWire(value['beatmap']),
     };
 }
 

@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { CubicBezierEasing } from '../easing/CubicBezierEasing';
 import {
-    CubicBezierEasingFromJSON,
-    CubicBezierEasingFromJSONTyped,
-    CubicBezierEasingToJSON,
-    CubicBezierEasingToJSONTyped,
+    CubicBezierEasingFromWire,
+    CubicBezierEasingFromWireTyped,
+    CubicBezierEasingToWire,
+    CubicBezierEasingToWireTyped,
 } from '../easing/CubicBezierEasing';
 import type { OsbEasing } from '../easing/OsbEasing';
 import {
-    OsbEasingFromJSON,
-    OsbEasingFromJSONTyped,
-    OsbEasingToJSON,
-    OsbEasingToJSONTyped,
+    OsbEasingFromWire,
+    OsbEasingFromWireTyped,
+    OsbEasingToWire,
+    OsbEasingToWireTyped,
 } from '../easing/OsbEasing';
 
 /**
@@ -74,21 +74,21 @@ export function instanceOfAeKeyframe(value: object): value is AeKeyframe {
 /**
  * Decodes JSON data into `AeKeyframe`.
  */
-export function AeKeyframeFromJSON(json: any): AeKeyframe {
-    return AeKeyframeFromJSONTyped(json, false);
+export function AeKeyframeFromWire(json: any): AeKeyframe {
+    return AeKeyframeFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeKeyframe`, optionally ignoring discriminators.
  */
-export function AeKeyframeFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeKeyframe {
+export function AeKeyframeFromWireTyped(json: any, ignoreDiscriminator: boolean): AeKeyframe {
     if (json == null) {
         return json;
     }
     return {
         
-        'bezier': json['bezier'] === undefined ? undefined : json['bezier'] === null ? null : CubicBezierEasingFromJSON(json['bezier']),
-        'easing': json['easing'] == null ? undefined : OsbEasingFromJSON(json['easing']),
+        'bezier': json['bezier'] === undefined ? undefined : json['bezier'] === null ? null : CubicBezierEasingFromWire(json['bezier']),
+        'easing': json['easing'] == null ? undefined : OsbEasingFromWire(json['easing']),
         'hold': json['hold'] == null ? undefined : json['hold'],
         'text': json['text'] === undefined ? undefined : json['text'] === null ? null : json['text'],
         'time': json['time'],
@@ -99,22 +99,22 @@ export function AeKeyframeFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `AeKeyframe` as JSON-compatible data.
  */
-export function AeKeyframeToJSON(json: any): AeKeyframe {
-    return AeKeyframeToJSONTyped(json, false);
+export function AeKeyframeToWire(json: any): AeKeyframe {
+    return AeKeyframeToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeKeyframe` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeKeyframeToJSONTyped(value?: AeKeyframe | null, ignoreDiscriminator: boolean = false): any {
+export function AeKeyframeToWireTyped(value?: AeKeyframe | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'bezier': CubicBezierEasingToJSON(value['bezier']),
-        'easing': OsbEasingToJSON(value['easing']),
+        'bezier': CubicBezierEasingToWire(value['bezier']),
+        'easing': OsbEasingToWire(value['easing']),
         'hold': value['hold'],
         'text': value['text'],
         'time': value['time'],

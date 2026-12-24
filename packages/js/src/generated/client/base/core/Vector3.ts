@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../progress';
 import { Vector3API } from '../../../api/core/Vector3API';
 import type { Vector3 as Vector3Model } from '../../../models/core/Vector3';
 import type { Vector3AddOptions, Vector3CrossOptions, Vector3DotOptions, Vector3LengthOptions, Vector3LerpOptions, Vector3MultiplyOptions, Vector3NegateOptions, Vector3NormalizeOptions, Vector3ScaleOptions, Vector3SubtractOptions, Vector3XyOptions } from '../../options';
@@ -52,7 +51,7 @@ export abstract class Vector3 {
             : (() => {
                   throw new TypeError(`add: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector3API(this.configuration).add(options)).value;
+        return new Vector3API(this.configuration).add(options).value;
     }
 
     /**
@@ -88,7 +87,7 @@ export abstract class Vector3 {
             : (() => {
                   throw new TypeError(`cross: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector3API(this.configuration).cross(options)).value;
+        return new Vector3API(this.configuration).cross(options).value;
     }
 
     /**
@@ -124,7 +123,7 @@ export abstract class Vector3 {
             : (() => {
                   throw new TypeError(`dot: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector3API(this.configuration).dot(options)).value;
+        return new Vector3API(this.configuration).dot(options).value;
     }
 
     /**
@@ -159,7 +158,7 @@ export abstract class Vector3 {
             : (() => {
                   throw new TypeError(`length: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector3API(this.configuration).length(options)).value;
+        return new Vector3API(this.configuration).length(options).value;
     }
 
     /**
@@ -196,7 +195,7 @@ export abstract class Vector3 {
             : (() => {
                   throw new TypeError(`lerp: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector3API(this.configuration).lerp(options)).value;
+        return new Vector3API(this.configuration).lerp(options).value;
     }
 
     /**
@@ -232,7 +231,7 @@ export abstract class Vector3 {
             : (() => {
                   throw new TypeError(`multiply: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector3API(this.configuration).multiply(options)).value;
+        return new Vector3API(this.configuration).multiply(options).value;
     }
 
     /**
@@ -267,7 +266,7 @@ export abstract class Vector3 {
             : (() => {
                   throw new TypeError(`negate: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector3API(this.configuration).negate(options)).value;
+        return new Vector3API(this.configuration).negate(options).value;
     }
 
     /**
@@ -302,7 +301,7 @@ export abstract class Vector3 {
             : (() => {
                   throw new TypeError(`normalize: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector3API(this.configuration).normalize(options)).value;
+        return new Vector3API(this.configuration).normalize(options).value;
     }
 
     /**
@@ -338,7 +337,7 @@ export abstract class Vector3 {
             : (() => {
                   throw new TypeError(`scale: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector3API(this.configuration).scale(options)).value;
+        return new Vector3API(this.configuration).scale(options).value;
     }
 
     /**
@@ -374,7 +373,7 @@ export abstract class Vector3 {
             : (() => {
                   throw new TypeError(`subtract: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector3API(this.configuration).subtract(options)).value;
+        return new Vector3API(this.configuration).subtract(options).value;
     }
 
     /**
@@ -409,6 +408,6 @@ export abstract class Vector3 {
             : (() => {
                   throw new TypeError(`xy: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Vector3API(this.configuration).xy(options)).value;
+        return new Vector3API(this.configuration).xy(options).value;
     }
 }

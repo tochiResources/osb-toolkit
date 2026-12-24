@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { RgbaColor } from '../color/RgbaColor';
 import {
-    RgbaColorFromJSON,
-    RgbaColorFromJSONTyped,
-    RgbaColorToJSON,
-    RgbaColorToJSONTyped,
+    RgbaColorFromWire,
+    RgbaColorFromWireTyped,
+    RgbaColorToWire,
+    RgbaColorToWireTyped,
 } from '../color/RgbaColor';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfGradientStop(value: object): value is GradientStop {
 /**
  * Decodes JSON data into `GradientStop`.
  */
-export function GradientStopFromJSON(json: any): GradientStop {
-    return GradientStopFromJSONTyped(json, false);
+export function GradientStopFromWire(json: any): GradientStop {
+    return GradientStopFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GradientStop`, optionally ignoring discriminators.
  */
-export function GradientStopFromJSONTyped(json: any, ignoreDiscriminator: boolean): GradientStop {
+export function GradientStopFromWireTyped(json: any, ignoreDiscriminator: boolean): GradientStop {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': RgbaColorFromJSON(json['color']),
+        'color': RgbaColorFromWire(json['color']),
         'offset': json['offset'],
     };
 }
@@ -71,21 +71,21 @@ export function GradientStopFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `GradientStop` as JSON-compatible data.
  */
-export function GradientStopToJSON(json: any): GradientStop {
-    return GradientStopToJSONTyped(json, false);
+export function GradientStopToWire(json: any): GradientStop {
+    return GradientStopToWireTyped(json, false);
 }
 
 /**
  * Encodes `GradientStop` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GradientStopToJSONTyped(value?: GradientStop | null, ignoreDiscriminator: boolean = false): any {
+export function GradientStopToWireTyped(value?: GradientStop | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': RgbaColorToJSON(value['color']),
+        'color': RgbaColorToWire(value['color']),
         'offset': value['offset'],
     };
 }

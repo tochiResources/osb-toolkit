@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { BakeFormat } from './BakeFormat';
 import {
-    BakeFormatFromJSON,
-    BakeFormatFromJSONTyped,
-    BakeFormatToJSON,
-    BakeFormatToJSONTyped,
+    BakeFormatFromWire,
+    BakeFormatFromWireTyped,
+    BakeFormatToWire,
+    BakeFormatToWireTyped,
 } from './BakeFormat';
 import type { ProcessingSettings } from './ProcessingSettings';
 import {
-    ProcessingSettingsFromJSON,
-    ProcessingSettingsFromJSONTyped,
-    ProcessingSettingsToJSON,
-    ProcessingSettingsToJSONTyped,
+    ProcessingSettingsFromWire,
+    ProcessingSettingsFromWireTyped,
+    ProcessingSettingsToWire,
+    ProcessingSettingsToWireTyped,
 } from './ProcessingSettings';
 
 /**
@@ -81,14 +81,14 @@ export function instanceOfBakePlanOptions(value: object): value is BakePlanOptio
 /**
  * Decodes JSON data into `BakePlanOptions`.
  */
-export function BakePlanOptionsFromJSON(json: any): BakePlanOptions {
-    return BakePlanOptionsFromJSONTyped(json, false);
+export function BakePlanOptionsFromWire(json: any): BakePlanOptions {
+    return BakePlanOptionsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `BakePlanOptions`, optionally ignoring discriminators.
  */
-export function BakePlanOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): BakePlanOptions {
+export function BakePlanOptionsFromWireTyped(json: any, ignoreDiscriminator: boolean): BakePlanOptions {
     if (json == null) {
         return json;
     }
@@ -97,10 +97,10 @@ export function BakePlanOptionsFromJSONTyped(json: any, ignoreDiscriminator: boo
         'assetRoot': json['assetRoot'] === undefined ? undefined : json['assetRoot'] === null ? null : json['assetRoot'],
         'bake3dModels': json['bake3dModels'] == null ? undefined : json['bake3dModels'],
         'composition': json['composition'] === undefined ? undefined : json['composition'] === null ? null : json['composition'],
-        'format': json['format'] == null ? undefined : BakeFormatFromJSON(json['format']),
+        'format': json['format'] == null ? undefined : BakeFormatFromWire(json['format']),
         'frameRate': json['frameRate'] === undefined ? undefined : json['frameRate'] === null ? null : json['frameRate'],
         'includeInvisible': json['includeInvisible'] == null ? undefined : json['includeInvisible'],
-        'processing': json['processing'] == null ? undefined : ProcessingSettingsFromJSON(json['processing']),
+        'processing': json['processing'] == null ? undefined : ProcessingSettingsFromWire(json['processing']),
         'sbPrefix': json['sbPrefix'] === undefined ? undefined : json['sbPrefix'] === null ? null : json['sbPrefix'],
     };
 }
@@ -108,14 +108,14 @@ export function BakePlanOptionsFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `BakePlanOptions` as JSON-compatible data.
  */
-export function BakePlanOptionsToJSON(json: any): BakePlanOptions {
-    return BakePlanOptionsToJSONTyped(json, false);
+export function BakePlanOptionsToWire(json: any): BakePlanOptions {
+    return BakePlanOptionsToWireTyped(json, false);
 }
 
 /**
  * Encodes `BakePlanOptions` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function BakePlanOptionsToJSONTyped(value?: BakePlanOptions | null, ignoreDiscriminator: boolean = false): any {
+export function BakePlanOptionsToWireTyped(value?: BakePlanOptions | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -125,10 +125,10 @@ export function BakePlanOptionsToJSONTyped(value?: BakePlanOptions | null, ignor
         'assetRoot': value['assetRoot'],
         'bake3dModels': value['bake3dModels'],
         'composition': value['composition'],
-        'format': BakeFormatToJSON(value['format']),
+        'format': BakeFormatToWire(value['format']),
         'frameRate': value['frameRate'],
         'includeInvisible': value['includeInvisible'],
-        'processing': ProcessingSettingsToJSON(value['processing']),
+        'processing': ProcessingSettingsToWire(value['processing']),
         'sbPrefix': value['sbPrefix'],
     };
 }

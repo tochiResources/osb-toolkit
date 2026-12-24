@@ -45,14 +45,14 @@ export function instanceOfLODSpriteInfo(value: object): value is LODSpriteInfo {
 /**
  * Decodes JSON data into `LODSpriteInfo`.
  */
-export function LODSpriteInfoFromJSON(json: any): LODSpriteInfo {
-    return LODSpriteInfoFromJSONTyped(json, false);
+export function LODSpriteInfoFromWire(json: any): LODSpriteInfo {
+    return LODSpriteInfoFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `LODSpriteInfo`, optionally ignoring discriminators.
  */
-export function LODSpriteInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean): LODSpriteInfo {
+export function LODSpriteInfoFromWireTyped(json: any, ignoreDiscriminator: boolean): LODSpriteInfo {
     if (json == null) {
         return json;
     }
@@ -67,14 +67,14 @@ export function LODSpriteInfoFromJSONTyped(json: any, ignoreDiscriminator: boole
 /**
  * Encodes `LODSpriteInfo` as JSON-compatible data.
  */
-export function LODSpriteInfoToJSON(json: any): LODSpriteInfo {
-    return LODSpriteInfoToJSONTyped(json, false);
+export function LODSpriteInfoToWire(json: any): LODSpriteInfo {
+    return LODSpriteInfoToWireTyped(json, false);
 }
 
 /**
  * Encodes `LODSpriteInfo` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function LODSpriteInfoToJSONTyped(value?: LODSpriteInfo | null, ignoreDiscriminator: boolean = false): any {
+export function LODSpriteInfoToWireTyped(value?: LODSpriteInfo | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

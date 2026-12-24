@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -44,41 +44,41 @@ export function instanceOfCreatePointControlRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreatePointControlRequest`.
  */
-export function CreatePointControlRequestFromJSON(json: any): CreatePointControlRequest {
-    return CreatePointControlRequestFromJSONTyped(json, false);
+export function CreatePointControlRequestFromWire(json: any): CreatePointControlRequest {
+    return CreatePointControlRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreatePointControlRequest`, optionally ignoring discriminators.
  */
-export function CreatePointControlRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreatePointControlRequest {
+export function CreatePointControlRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreatePointControlRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'point': json['point'] === undefined ? undefined : json['point'] === null ? null : Vector2FromJSON(json['point']),
+        'point': json['point'] === undefined ? undefined : json['point'] === null ? null : Vector2FromWire(json['point']),
     };
 }
 
 /**
  * Encodes `CreatePointControlRequest` as JSON-compatible data.
  */
-export function CreatePointControlRequestToJSON(json: any): CreatePointControlRequest {
-    return CreatePointControlRequestToJSONTyped(json, false);
+export function CreatePointControlRequestToWire(json: any): CreatePointControlRequest {
+    return CreatePointControlRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreatePointControlRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreatePointControlRequestToJSONTyped(value?: CreatePointControlRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreatePointControlRequestToWireTyped(value?: CreatePointControlRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'point': Vector2ToJSON(value['point']),
+        'point': Vector2ToWire(value['point']),
     };
 }
 

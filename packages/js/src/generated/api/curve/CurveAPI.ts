@@ -15,98 +15,98 @@
 import * as runtime from '../../runtime';
 import {
     type ArcRequest,
-    ArcRequestFromJSON,
-    ArcRequestToJSON,
+    ArcRequestFromWire,
+    ArcRequestToWire,
 } from '../../models/index';
 import {
     type BooleanRequest,
-    BooleanRequestFromJSON,
-    BooleanRequestToJSON,
+    BooleanRequestFromWire,
+    BooleanRequestToWire,
 } from '../../models/index';
 import {
     type Box2,
-    Box2FromJSON,
-    Box2ToJSON,
+    Box2FromWire,
+    Box2ToWire,
 } from '../../models/index';
 import {
     type ContourListResult,
-    ContourListResultFromJSON,
-    ContourListResultToJSON,
+    ContourListResultFromWire,
+    ContourListResultToWire,
 } from '../../models/index';
 import {
     type CurveDistanceRequest,
-    CurveDistanceRequestFromJSON,
-    CurveDistanceRequestToJSON,
+    CurveDistanceRequestFromWire,
+    CurveDistanceRequestToWire,
 } from '../../models/index';
 import {
     type CurveOffsetRequest,
-    CurveOffsetRequestFromJSON,
-    CurveOffsetRequestToJSON,
+    CurveOffsetRequestFromWire,
+    CurveOffsetRequestToWire,
 } from '../../models/index';
 import {
     type CurvePointRequest,
-    CurvePointRequestFromJSON,
-    CurvePointRequestToJSON,
+    CurvePointRequestFromWire,
+    CurvePointRequestToWire,
 } from '../../models/index';
 import {
     type CurveRequest,
-    CurveRequestFromJSON,
-    CurveRequestToJSON,
+    CurveRequestFromWire,
+    CurveRequestToWire,
 } from '../../models/index';
 import {
     type CurveSampleRequest,
-    CurveSampleRequestFromJSON,
-    CurveSampleRequestToJSON,
+    CurveSampleRequestFromWire,
+    CurveSampleRequestToWire,
 } from '../../models/index';
 import {
     type EllipseRequest,
-    EllipseRequestFromJSON,
-    EllipseRequestToJSON,
+    EllipseRequestFromWire,
+    EllipseRequestToWire,
 } from '../../models/index';
 import {
     type FitRequest,
-    FitRequestFromJSON,
-    FitRequestToJSON,
+    FitRequestFromWire,
+    FitRequestToWire,
 } from '../../models/index';
 import {
     type FitResult,
-    FitResultFromJSON,
-    FitResultToJSON,
+    FitResultFromWire,
+    FitResultToWire,
 } from '../../models/index';
 import {
     type LineIntersectRequest,
-    LineIntersectRequestFromJSON,
-    LineIntersectRequestToJSON,
+    LineIntersectRequestFromWire,
+    LineIntersectRequestToWire,
 } from '../../models/index';
 import {
     type OptionalPointResult,
-    OptionalPointResultFromJSON,
-    OptionalPointResultToJSON,
+    OptionalPointResultFromWire,
+    OptionalPointResultToWire,
 } from '../../models/index';
 import {
     type PointListResult,
-    PointListResultFromJSON,
-    PointListResultToJSON,
+    PointListResultFromWire,
+    PointListResultToWire,
 } from '../../models/index';
 import {
     type ScalarResult,
-    ScalarResultFromJSON,
-    ScalarResultToJSON,
+    ScalarResultFromWire,
+    ScalarResultToWire,
 } from '../../models/index';
 import {
     type SimplifyRequest,
-    SimplifyRequestFromJSON,
-    SimplifyRequestToJSON,
+    SimplifyRequestFromWire,
+    SimplifyRequestToWire,
 } from '../../models/index';
 import {
     type StrokeRequest,
-    StrokeRequestFromJSON,
-    StrokeRequestToJSON,
+    StrokeRequestFromWire,
+    StrokeRequestToWire,
 } from '../../models/index';
 import {
     type Vector2,
-    Vector2FromJSON,
-    Vector2ToJSON,
+    Vector2FromWire,
+    Vector2ToWire,
 } from '../../models/index';
 
 /**
@@ -137,9 +137,10 @@ export class CurveAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: BooleanRequestToJSON(requestParameters['booleanRequest']),
+            body: BooleanRequestToWire(booleanRequest),
+            onProgress: (booleanRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ContourListResultFromJSON(response.json());
+        return ContourListResultFromWire(response.json());
     }
 
     /**
@@ -164,9 +165,10 @@ export class CurveAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ArcRequestToJSON(requestParameters['arcRequest']),
+            body: ArcRequestToWire(arcRequest),
+            onProgress: (arcRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return PointListResultFromJSON(response.json());
+        return PointListResultFromWire(response.json());
     }
 
     /**
@@ -191,9 +193,10 @@ export class CurveAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CurveRequestToJSON(requestParameters['curveRequest']),
+            body: CurveRequestToWire(curveRequest),
+            onProgress: (curveRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Box2FromJSON(response.json());
+        return Box2FromWire(response.json());
     }
 
     /**
@@ -218,9 +221,10 @@ export class CurveAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CurvePointRequestToJSON(requestParameters['curvePointRequest']),
+            body: CurvePointRequestToWire(curvePointRequest),
+            onProgress: (curvePointRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -245,9 +249,10 @@ export class CurveAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CurveDistanceRequestToJSON(requestParameters['curveDistanceRequest']),
+            body: CurveDistanceRequestToWire(curveDistanceRequest),
+            onProgress: (curveDistanceRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -272,9 +277,10 @@ export class CurveAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EllipseRequestToJSON(requestParameters['ellipseRequest']),
+            body: EllipseRequestToWire(ellipseRequest),
+            onProgress: (ellipseRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return PointListResultFromJSON(response.json());
+        return PointListResultFromWire(response.json());
     }
 
     /**
@@ -299,9 +305,10 @@ export class CurveAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: FitRequestToJSON(requestParameters['fitRequest']),
+            body: FitRequestToWire(fitRequest),
+            onProgress: (fitRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return FitResultFromJSON(response.json());
+        return FitResultFromWire(response.json());
     }
 
     /**
@@ -326,9 +333,10 @@ export class CurveAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CurveRequestToJSON(requestParameters['curveRequest']),
+            body: CurveRequestToWire(curveRequest),
+            onProgress: (curveRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return PointListResultFromJSON(response.json());
+        return PointListResultFromWire(response.json());
     }
 
     /**
@@ -353,9 +361,10 @@ export class CurveAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CurveRequestToJSON(requestParameters['curveRequest']),
+            body: CurveRequestToWire(curveRequest),
+            onProgress: (curveRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -380,9 +389,10 @@ export class CurveAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: LineIntersectRequestToJSON(requestParameters['lineIntersectRequest']),
+            body: LineIntersectRequestToWire(lineIntersectRequest),
+            onProgress: (lineIntersectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OptionalPointResultFromJSON(response.json());
+        return OptionalPointResultFromWire(response.json());
     }
 
     /**
@@ -407,9 +417,10 @@ export class CurveAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CurvePointRequestToJSON(requestParameters['curvePointRequest']),
+            body: CurvePointRequestToWire(curvePointRequest),
+            onProgress: (curvePointRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector2FromJSON(response.json());
+        return Vector2FromWire(response.json());
     }
 
     /**
@@ -434,9 +445,10 @@ export class CurveAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CurveOffsetRequestToJSON(requestParameters['curveOffsetRequest']),
+            body: CurveOffsetRequestToWire(curveOffsetRequest),
+            onProgress: (curveOffsetRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return PointListResultFromJSON(response.json());
+        return PointListResultFromWire(response.json());
     }
 
     /**
@@ -461,9 +473,10 @@ export class CurveAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CurvePointRequestToJSON(requestParameters['curvePointRequest']),
+            body: CurvePointRequestToWire(curvePointRequest),
+            onProgress: (curvePointRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector2FromJSON(response.json());
+        return Vector2FromWire(response.json());
     }
 
     /**
@@ -488,9 +501,10 @@ export class CurveAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CurveSampleRequestToJSON(requestParameters['curveSampleRequest']),
+            body: CurveSampleRequestToWire(curveSampleRequest),
+            onProgress: (curveSampleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return PointListResultFromJSON(response.json());
+        return PointListResultFromWire(response.json());
     }
 
     /**
@@ -515,9 +529,10 @@ export class CurveAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SimplifyRequestToJSON(requestParameters['simplifyRequest']),
+            body: SimplifyRequestToWire(simplifyRequest),
+            onProgress: (simplifyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return PointListResultFromJSON(response.json());
+        return PointListResultFromWire(response.json());
     }
 
     /**
@@ -542,9 +557,10 @@ export class CurveAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: StrokeRequestToJSON(requestParameters['strokeRequest']),
+            body: StrokeRequestToWire(strokeRequest),
+            onProgress: (strokeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return PointListResultFromJSON(response.json());
+        return PointListResultFromWire(response.json());
     }
 
     /**
@@ -569,9 +585,10 @@ export class CurveAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CurvePointRequestToJSON(requestParameters['curvePointRequest']),
+            body: CurvePointRequestToWire(curvePointRequest),
+            onProgress: (curvePointRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector2FromJSON(response.json());
+        return Vector2FromWire(response.json());
     }
 
 }

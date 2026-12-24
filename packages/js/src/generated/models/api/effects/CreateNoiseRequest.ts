@@ -45,14 +45,14 @@ export function instanceOfCreateNoiseRequest(value: object): value is CreateNois
 /**
  * Decodes JSON data into `CreateNoiseRequest`.
  */
-export function CreateNoiseRequestFromJSON(json: any): CreateNoiseRequest {
-    return CreateNoiseRequestFromJSONTyped(json, false);
+export function CreateNoiseRequestFromWire(json: any): CreateNoiseRequest {
+    return CreateNoiseRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateNoiseRequest`, optionally ignoring discriminators.
  */
-export function CreateNoiseRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateNoiseRequest {
+export function CreateNoiseRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateNoiseRequest {
     if (json == null) {
         return json;
     }
@@ -67,14 +67,14 @@ export function CreateNoiseRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `CreateNoiseRequest` as JSON-compatible data.
  */
-export function CreateNoiseRequestToJSON(json: any): CreateNoiseRequest {
-    return CreateNoiseRequestToJSONTyped(json, false);
+export function CreateNoiseRequestToWire(json: any): CreateNoiseRequest {
+    return CreateNoiseRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateNoiseRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateNoiseRequestToJSONTyped(value?: CreateNoiseRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateNoiseRequestToWireTyped(value?: CreateNoiseRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

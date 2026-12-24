@@ -43,14 +43,14 @@ export function instanceOfRandomIntRequest(value: object): value is RandomIntReq
 /**
  * Decodes JSON data into `RandomIntRequest`.
  */
-export function RandomIntRequestFromJSON(json: any): RandomIntRequest {
-    return RandomIntRequestFromJSONTyped(json, false);
+export function RandomIntRequestFromWire(json: any): RandomIntRequest {
+    return RandomIntRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `RandomIntRequest`, optionally ignoring discriminators.
  */
-export function RandomIntRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): RandomIntRequest {
+export function RandomIntRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): RandomIntRequest {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function RandomIntRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `RandomIntRequest` as JSON-compatible data.
  */
-export function RandomIntRequestToJSON(json: any): RandomIntRequest {
-    return RandomIntRequestToJSONTyped(json, false);
+export function RandomIntRequestToWire(json: any): RandomIntRequest {
+    return RandomIntRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `RandomIntRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function RandomIntRequestToJSONTyped(value?: RandomIntRequest | null, ignoreDiscriminator: boolean = false): any {
+export function RandomIntRequestToWireTyped(value?: RandomIntRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

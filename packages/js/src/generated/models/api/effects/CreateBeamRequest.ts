@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -91,28 +91,28 @@ export function instanceOfCreateBeamRequest(value: object): value is CreateBeamR
 /**
  * Decodes JSON data into `CreateBeamRequest`.
  */
-export function CreateBeamRequestFromJSON(json: any): CreateBeamRequest {
-    return CreateBeamRequestFromJSONTyped(json, false);
+export function CreateBeamRequestFromWire(json: any): CreateBeamRequest {
+    return CreateBeamRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateBeamRequest`, optionally ignoring discriminators.
  */
-export function CreateBeamRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBeamRequest {
+export function CreateBeamRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateBeamRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'compositeOnOriginal': json['compositeOnOriginal'] === undefined ? undefined : json['compositeOnOriginal'] === null ? null : json['compositeOnOriginal'],
-        'endPoint': json['endPoint'] === undefined ? undefined : json['endPoint'] === null ? null : Vector2FromJSON(json['endPoint']),
+        'endPoint': json['endPoint'] === undefined ? undefined : json['endPoint'] === null ? null : Vector2FromWire(json['endPoint']),
         'endThickness': json['endThickness'] === undefined ? undefined : json['endThickness'] === null ? null : json['endThickness'],
-        'insideColor': json['insideColor'] === undefined ? undefined : json['insideColor'] === null ? null : Color4FromJSON(json['insideColor']),
+        'insideColor': json['insideColor'] === undefined ? undefined : json['insideColor'] === null ? null : Color4FromWire(json['insideColor']),
         'length': json['length'] === undefined ? undefined : json['length'] === null ? null : json['length'],
-        'outsideColor': json['outsideColor'] === undefined ? undefined : json['outsideColor'] === null ? null : Color4FromJSON(json['outsideColor']),
+        'outsideColor': json['outsideColor'] === undefined ? undefined : json['outsideColor'] === null ? null : Color4FromWire(json['outsideColor']),
         'perspective3d': json['perspective3d'] === undefined ? undefined : json['perspective3d'] === null ? null : json['perspective3d'],
         'softness': json['softness'] === undefined ? undefined : json['softness'] === null ? null : json['softness'],
-        'startPoint': json['startPoint'] === undefined ? undefined : json['startPoint'] === null ? null : Vector2FromJSON(json['startPoint']),
+        'startPoint': json['startPoint'] === undefined ? undefined : json['startPoint'] === null ? null : Vector2FromWire(json['startPoint']),
         'startThickness': json['startThickness'] === undefined ? undefined : json['startThickness'] === null ? null : json['startThickness'],
         'time': json['time'] === undefined ? undefined : json['time'] === null ? null : json['time'],
     };
@@ -121,14 +121,14 @@ export function CreateBeamRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `CreateBeamRequest` as JSON-compatible data.
  */
-export function CreateBeamRequestToJSON(json: any): CreateBeamRequest {
-    return CreateBeamRequestToJSONTyped(json, false);
+export function CreateBeamRequestToWire(json: any): CreateBeamRequest {
+    return CreateBeamRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateBeamRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateBeamRequestToJSONTyped(value?: CreateBeamRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateBeamRequestToWireTyped(value?: CreateBeamRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -136,14 +136,14 @@ export function CreateBeamRequestToJSONTyped(value?: CreateBeamRequest | null, i
     return {
         
         'compositeOnOriginal': value['compositeOnOriginal'],
-        'endPoint': Vector2ToJSON(value['endPoint']),
+        'endPoint': Vector2ToWire(value['endPoint']),
         'endThickness': value['endThickness'],
-        'insideColor': Color4ToJSON(value['insideColor']),
+        'insideColor': Color4ToWire(value['insideColor']),
         'length': value['length'],
-        'outsideColor': Color4ToJSON(value['outsideColor']),
+        'outsideColor': Color4ToWire(value['outsideColor']),
         'perspective3d': value['perspective3d'],
         'softness': value['softness'],
-        'startPoint': Vector2ToJSON(value['startPoint']),
+        'startPoint': Vector2ToWire(value['startPoint']),
         'startThickness': value['startThickness'],
         'time': value['time'],
     };

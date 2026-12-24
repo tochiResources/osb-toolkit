@@ -41,14 +41,14 @@ export function instanceOfGeneratorTimelineInfoRequest(value: object): value is 
 /**
  * Decodes JSON data into `GeneratorTimelineInfoRequest`.
  */
-export function GeneratorTimelineInfoRequestFromJSON(json: any): GeneratorTimelineInfoRequest {
-    return GeneratorTimelineInfoRequestFromJSONTyped(json, false);
+export function GeneratorTimelineInfoRequestFromWire(json: any): GeneratorTimelineInfoRequest {
+    return GeneratorTimelineInfoRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GeneratorTimelineInfoRequest`, optionally ignoring discriminators.
  */
-export function GeneratorTimelineInfoRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GeneratorTimelineInfoRequest {
+export function GeneratorTimelineInfoRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): GeneratorTimelineInfoRequest {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function GeneratorTimelineInfoRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `GeneratorTimelineInfoRequest` as JSON-compatible data.
  */
-export function GeneratorTimelineInfoRequestToJSON(json: any): GeneratorTimelineInfoRequest {
-    return GeneratorTimelineInfoRequestToJSONTyped(json, false);
+export function GeneratorTimelineInfoRequestToWire(json: any): GeneratorTimelineInfoRequest {
+    return GeneratorTimelineInfoRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `GeneratorTimelineInfoRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GeneratorTimelineInfoRequestToJSONTyped(value?: GeneratorTimelineInfoRequest | null, ignoreDiscriminator: boolean = false): any {
+export function GeneratorTimelineInfoRequestToWireTyped(value?: GeneratorTimelineInfoRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

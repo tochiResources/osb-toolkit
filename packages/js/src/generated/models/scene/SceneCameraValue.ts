@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { Camera2d } from './Camera2d';
 import {
-    Camera2dFromJSON,
-    Camera2dFromJSONTyped,
-    Camera2dToJSON,
-    Camera2dToJSONTyped,
+    Camera2dFromWire,
+    Camera2dFromWireTyped,
+    Camera2dToWire,
+    Camera2dToWireTyped,
 } from './Camera2d';
 import type { Camera3d } from './Camera3d';
 import {
-    Camera3dFromJSON,
-    Camera3dFromJSONTyped,
-    Camera3dToJSON,
-    Camera3dToJSONTyped,
+    Camera3dFromWire,
+    Camera3dFromWireTyped,
+    Camera3dToWire,
+    Camera3dToWireTyped,
 } from './Camera3d';
 
 /**
@@ -55,43 +55,43 @@ export function instanceOfSceneCameraValue(value: object): value is SceneCameraV
 /**
  * Decodes JSON data into `SceneCameraValue`.
  */
-export function SceneCameraValueFromJSON(json: any): SceneCameraValue {
-    return SceneCameraValueFromJSONTyped(json, false);
+export function SceneCameraValueFromWire(json: any): SceneCameraValue {
+    return SceneCameraValueFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SceneCameraValue`, optionally ignoring discriminators.
  */
-export function SceneCameraValueFromJSONTyped(json: any, ignoreDiscriminator: boolean): SceneCameraValue {
+export function SceneCameraValueFromWireTyped(json: any, ignoreDiscriminator: boolean): SceneCameraValue {
     if (json == null) {
         return json;
     }
     return {
         
-        'camera2d': json['camera2d'] === undefined ? undefined : json['camera2d'] === null ? null : Camera2dFromJSON(json['camera2d']),
-        'camera3d': json['camera3d'] === undefined ? undefined : json['camera3d'] === null ? null : Camera3dFromJSON(json['camera3d']),
+        'camera2d': json['camera2d'] === undefined ? undefined : json['camera2d'] === null ? null : Camera2dFromWire(json['camera2d']),
+        'camera3d': json['camera3d'] === undefined ? undefined : json['camera3d'] === null ? null : Camera3dFromWire(json['camera3d']),
     };
 }
 
 /**
  * Encodes `SceneCameraValue` as JSON-compatible data.
  */
-export function SceneCameraValueToJSON(json: any): SceneCameraValue {
-    return SceneCameraValueToJSONTyped(json, false);
+export function SceneCameraValueToWire(json: any): SceneCameraValue {
+    return SceneCameraValueToWireTyped(json, false);
 }
 
 /**
  * Encodes `SceneCameraValue` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SceneCameraValueToJSONTyped(value?: SceneCameraValue | null, ignoreDiscriminator: boolean = false): any {
+export function SceneCameraValueToWireTyped(value?: SceneCameraValue | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'camera2d': Camera2dToJSON(value['camera2d']),
-        'camera3d': Camera3dToJSON(value['camera3d']),
+        'camera2d': Camera2dToWire(value['camera2d']),
+        'camera3d': Camera3dToWire(value['camera3d']),
     };
 }
 

@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { ColorSpace } from '../../color/ColorSpace';
 import {
-    ColorSpaceFromJSON,
-    ColorSpaceFromJSONTyped,
-    ColorSpaceToJSON,
-    ColorSpaceToJSONTyped,
+    ColorSpaceFromWire,
+    ColorSpaceFromWireTyped,
+    ColorSpaceToWire,
+    ColorSpaceToWireTyped,
 } from '../../color/ColorSpace';
 import type { Vector4 } from '../../core/Vector4';
 import {
-    Vector4FromJSON,
-    Vector4FromJSONTyped,
-    Vector4ToJSON,
-    Vector4ToJSONTyped,
+    Vector4FromWire,
+    Vector4FromWireTyped,
+    Vector4ToWire,
+    Vector4ToWireTyped,
 } from '../../core/Vector4';
 
 /**
@@ -77,49 +77,49 @@ export function instanceOfColorRandomizeRequest(value: object): value is ColorRa
 /**
  * Decodes JSON data into `ColorRandomizeRequest`.
  */
-export function ColorRandomizeRequestFromJSON(json: any): ColorRandomizeRequest {
-    return ColorRandomizeRequestFromJSONTyped(json, false);
+export function ColorRandomizeRequestFromWire(json: any): ColorRandomizeRequest {
+    return ColorRandomizeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorRandomizeRequest`, optionally ignoring discriminators.
  */
-export function ColorRandomizeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorRandomizeRequest {
+export function ColorRandomizeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorRandomizeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': Color4FromJSON(json['color']),
-        'max': json['max'] === undefined ? undefined : json['max'] === null ? null : Vector4FromJSON(json['max']),
-        'min': json['min'] === undefined ? undefined : json['min'] === null ? null : Vector4FromJSON(json['min']),
+        'color': Color4FromWire(json['color']),
+        'max': json['max'] === undefined ? undefined : json['max'] === null ? null : Vector4FromWire(json['max']),
+        'min': json['min'] === undefined ? undefined : json['min'] === null ? null : Vector4FromWire(json['min']),
         'seed': json['seed'] === undefined ? undefined : json['seed'] === null ? null : json['seed'],
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromWire(json['space']),
     };
 }
 
 /**
  * Encodes `ColorRandomizeRequest` as JSON-compatible data.
  */
-export function ColorRandomizeRequestToJSON(json: any): ColorRandomizeRequest {
-    return ColorRandomizeRequestToJSONTyped(json, false);
+export function ColorRandomizeRequestToWire(json: any): ColorRandomizeRequest {
+    return ColorRandomizeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorRandomizeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorRandomizeRequestToJSONTyped(value?: ColorRandomizeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorRandomizeRequestToWireTyped(value?: ColorRandomizeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
-        'max': Vector4ToJSON(value['max']),
-        'min': Vector4ToJSON(value['min']),
+        'color': Color4ToWire(value['color']),
+        'max': Vector4ToWire(value['max']),
+        'min': Vector4ToWire(value['min']),
         'seed': value['seed'],
-        'space': ColorSpaceToJSON(value['space']),
+        'space': ColorSpaceToWire(value['space']),
     };
 }
 

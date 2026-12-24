@@ -43,14 +43,14 @@ export function instanceOfEasingStaggerEasingRequest(value: object): value is Ea
 /**
  * Decodes JSON data into `EasingStaggerEasingRequest`.
  */
-export function EasingStaggerEasingRequestFromJSON(json: any): EasingStaggerEasingRequest {
-    return EasingStaggerEasingRequestFromJSONTyped(json, false);
+export function EasingStaggerEasingRequestFromWire(json: any): EasingStaggerEasingRequest {
+    return EasingStaggerEasingRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EasingStaggerEasingRequest`, optionally ignoring discriminators.
  */
-export function EasingStaggerEasingRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): EasingStaggerEasingRequest {
+export function EasingStaggerEasingRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): EasingStaggerEasingRequest {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function EasingStaggerEasingRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `EasingStaggerEasingRequest` as JSON-compatible data.
  */
-export function EasingStaggerEasingRequestToJSON(json: any): EasingStaggerEasingRequest {
-    return EasingStaggerEasingRequestToJSONTyped(json, false);
+export function EasingStaggerEasingRequestToWire(json: any): EasingStaggerEasingRequest {
+    return EasingStaggerEasingRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `EasingStaggerEasingRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EasingStaggerEasingRequestToJSONTyped(value?: EasingStaggerEasingRequest | null, ignoreDiscriminator: boolean = false): any {
+export function EasingStaggerEasingRequestToWireTyped(value?: EasingStaggerEasingRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

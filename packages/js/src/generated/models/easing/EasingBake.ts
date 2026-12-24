@@ -15,24 +15,24 @@
 import { mapValues } from '../../runtime';
 import type { EasingBakeMode } from './EasingBakeMode';
 import {
-    EasingBakeModeFromJSON,
-    EasingBakeModeFromJSONTyped,
-    EasingBakeModeToJSON,
-    EasingBakeModeToJSONTyped,
+    EasingBakeModeFromWire,
+    EasingBakeModeFromWireTyped,
+    EasingBakeModeToWire,
+    EasingBakeModeToWireTyped,
 } from './EasingBakeMode';
 import type { OsbEasing } from './OsbEasing';
 import {
-    OsbEasingFromJSON,
-    OsbEasingFromJSONTyped,
-    OsbEasingToJSON,
-    OsbEasingToJSONTyped,
+    OsbEasingFromWire,
+    OsbEasingFromWireTyped,
+    OsbEasingToWire,
+    OsbEasingToWireTyped,
 } from './OsbEasing';
 import type { StoryboardCommandKind } from '../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../command/StoryboardCommandKind';
 
 /**
@@ -81,14 +81,14 @@ export function instanceOfEasingBake(value: object): value is EasingBake {
 /**
  * Decodes JSON data into `EasingBake`.
  */
-export function EasingBakeFromJSON(json: any): EasingBake {
-    return EasingBakeFromJSONTyped(json, false);
+export function EasingBakeFromWire(json: any): EasingBake {
+    return EasingBakeFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EasingBake`, optionally ignoring discriminators.
  */
-export function EasingBakeFromJSONTyped(json: any, ignoreDiscriminator: boolean): EasingBake {
+export function EasingBakeFromWireTyped(json: any, ignoreDiscriminator: boolean): EasingBake {
     if (json == null) {
         return json;
     }
@@ -96,9 +96,9 @@ export function EasingBakeFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         
         'decimals': json['decimals'] === undefined ? undefined : json['decimals'] === null ? null : json['decimals'],
         'enabled': json['enabled'] === undefined ? undefined : json['enabled'] === null ? null : json['enabled'],
-        'kinds': json['kinds'] == null ? undefined : ((json['kinds'] as Array<any>).map(StoryboardCommandKindFromJSON)),
-        'mode': json['mode'] === undefined ? undefined : json['mode'] === null ? null : EasingBakeModeFromJSON(json['mode']),
-        'namedEasings': json['namedEasings'] == null ? undefined : ((json['namedEasings'] as Array<any>).map(OsbEasingFromJSON)),
+        'kinds': json['kinds'] == null ? undefined : ((json['kinds'] as Array<any>).map(StoryboardCommandKindFromWire)),
+        'mode': json['mode'] === undefined ? undefined : json['mode'] === null ? null : EasingBakeModeFromWire(json['mode']),
+        'namedEasings': json['namedEasings'] == null ? undefined : ((json['namedEasings'] as Array<any>).map(OsbEasingFromWire)),
         'timeStep': json['timeStep'] === undefined ? undefined : json['timeStep'] === null ? null : json['timeStep'],
     };
 }
@@ -106,14 +106,14 @@ export function EasingBakeFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `EasingBake` as JSON-compatible data.
  */
-export function EasingBakeToJSON(json: any): EasingBake {
-    return EasingBakeToJSONTyped(json, false);
+export function EasingBakeToWire(json: any): EasingBake {
+    return EasingBakeToWireTyped(json, false);
 }
 
 /**
  * Encodes `EasingBake` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EasingBakeToJSONTyped(value?: EasingBake | null, ignoreDiscriminator: boolean = false): any {
+export function EasingBakeToWireTyped(value?: EasingBake | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -122,9 +122,9 @@ export function EasingBakeToJSONTyped(value?: EasingBake | null, ignoreDiscrimin
         
         'decimals': value['decimals'],
         'enabled': value['enabled'],
-        'kinds': value['kinds'] == null ? undefined : ((value['kinds'] as Array<any>).map(StoryboardCommandKindToJSON)),
-        'mode': EasingBakeModeToJSON(value['mode']),
-        'namedEasings': value['namedEasings'] == null ? undefined : ((value['namedEasings'] as Array<any>).map(OsbEasingToJSON)),
+        'kinds': value['kinds'] == null ? undefined : ((value['kinds'] as Array<any>).map(StoryboardCommandKindToWire)),
+        'mode': EasingBakeModeToWire(value['mode']),
+        'namedEasings': value['namedEasings'] == null ? undefined : ((value['namedEasings'] as Array<any>).map(OsbEasingToWire)),
         'timeStep': value['timeStep'],
     };
 }

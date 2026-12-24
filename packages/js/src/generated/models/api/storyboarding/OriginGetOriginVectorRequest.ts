@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { OsbOrigin } from '../../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../../core/OsbOrigin';
 
 /**
@@ -57,21 +57,21 @@ export function instanceOfOriginGetOriginVectorRequest(value: object): value is 
 /**
  * Decodes JSON data into `OriginGetOriginVectorRequest`.
  */
-export function OriginGetOriginVectorRequestFromJSON(json: any): OriginGetOriginVectorRequest {
-    return OriginGetOriginVectorRequestFromJSONTyped(json, false);
+export function OriginGetOriginVectorRequestFromWire(json: any): OriginGetOriginVectorRequest {
+    return OriginGetOriginVectorRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OriginGetOriginVectorRequest`, optionally ignoring discriminators.
  */
-export function OriginGetOriginVectorRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): OriginGetOriginVectorRequest {
+export function OriginGetOriginVectorRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): OriginGetOriginVectorRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'height': json['height'],
-        'origin': OsbOriginFromJSON(json['origin']),
+        'origin': OsbOriginFromWire(json['origin']),
         'width': json['width'],
     };
 }
@@ -79,14 +79,14 @@ export function OriginGetOriginVectorRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `OriginGetOriginVectorRequest` as JSON-compatible data.
  */
-export function OriginGetOriginVectorRequestToJSON(json: any): OriginGetOriginVectorRequest {
-    return OriginGetOriginVectorRequestToJSONTyped(json, false);
+export function OriginGetOriginVectorRequestToWire(json: any): OriginGetOriginVectorRequest {
+    return OriginGetOriginVectorRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `OriginGetOriginVectorRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OriginGetOriginVectorRequestToJSONTyped(value?: OriginGetOriginVectorRequest | null, ignoreDiscriminator: boolean = false): any {
+export function OriginGetOriginVectorRequestToWireTyped(value?: OriginGetOriginVectorRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -94,7 +94,7 @@ export function OriginGetOriginVectorRequestToJSONTyped(value?: OriginGetOriginV
     return {
         
         'height': value['height'],
-        'origin': OsbOriginToJSON(value['origin']),
+        'origin': OsbOriginToWire(value['origin']),
         'width': value['width'],
     };
 }

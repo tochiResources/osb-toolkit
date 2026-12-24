@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector3 } from '../../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../../core/Vector3';
 
 /**
@@ -50,43 +50,43 @@ export function instanceOfVector3SubtractRequest(value: object): value is Vector
 /**
  * Decodes JSON data into `Vector3SubtractRequest`.
  */
-export function Vector3SubtractRequestFromJSON(json: any): Vector3SubtractRequest {
-    return Vector3SubtractRequestFromJSONTyped(json, false);
+export function Vector3SubtractRequestFromWire(json: any): Vector3SubtractRequest {
+    return Vector3SubtractRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Vector3SubtractRequest`, optionally ignoring discriminators.
  */
-export function Vector3SubtractRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Vector3SubtractRequest {
+export function Vector3SubtractRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Vector3SubtractRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'a': Vector3FromJSON(json['a']),
-        'b': Vector3FromJSON(json['b']),
+        'a': Vector3FromWire(json['a']),
+        'b': Vector3FromWire(json['b']),
     };
 }
 
 /**
  * Encodes `Vector3SubtractRequest` as JSON-compatible data.
  */
-export function Vector3SubtractRequestToJSON(json: any): Vector3SubtractRequest {
-    return Vector3SubtractRequestToJSONTyped(json, false);
+export function Vector3SubtractRequestToWire(json: any): Vector3SubtractRequest {
+    return Vector3SubtractRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Vector3SubtractRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Vector3SubtractRequestToJSONTyped(value?: Vector3SubtractRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Vector3SubtractRequestToWireTyped(value?: Vector3SubtractRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'a': Vector3ToJSON(value['a']),
-        'b': Vector3ToJSON(value['b']),
+        'a': Vector3ToWire(value['a']),
+        'b': Vector3ToWire(value['b']),
     };
 }
 

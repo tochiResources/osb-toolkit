@@ -53,14 +53,14 @@ export function instanceOfCreateEchoRequest(value: object): value is CreateEchoR
 /**
  * Decodes JSON data into `CreateEchoRequest`.
  */
-export function CreateEchoRequestFromJSON(json: any): CreateEchoRequest {
-    return CreateEchoRequestFromJSONTyped(json, false);
+export function CreateEchoRequestFromWire(json: any): CreateEchoRequest {
+    return CreateEchoRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateEchoRequest`, optionally ignoring discriminators.
  */
-export function CreateEchoRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateEchoRequest {
+export function CreateEchoRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateEchoRequest {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function CreateEchoRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `CreateEchoRequest` as JSON-compatible data.
  */
-export function CreateEchoRequestToJSON(json: any): CreateEchoRequest {
-    return CreateEchoRequestToJSONTyped(json, false);
+export function CreateEchoRequestToWire(json: any): CreateEchoRequest {
+    return CreateEchoRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateEchoRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateEchoRequestToJSONTyped(value?: CreateEchoRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateEchoRequestToWireTyped(value?: CreateEchoRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

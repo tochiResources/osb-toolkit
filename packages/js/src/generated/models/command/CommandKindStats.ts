@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { StoryboardCommandKind } from './StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from './StoryboardCommandKind';
 
 /**
@@ -57,14 +57,14 @@ export function instanceOfCommandKindStats(value: object): value is CommandKindS
 /**
  * Decodes JSON data into `CommandKindStats`.
  */
-export function CommandKindStatsFromJSON(json: any): CommandKindStats {
-    return CommandKindStatsFromJSONTyped(json, false);
+export function CommandKindStatsFromWire(json: any): CommandKindStats {
+    return CommandKindStatsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandKindStats`, optionally ignoring discriminators.
  */
-export function CommandKindStatsFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandKindStats {
+export function CommandKindStatsFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandKindStats {
     if (json == null) {
         return json;
     }
@@ -72,21 +72,21 @@ export function CommandKindStatsFromJSONTyped(json: any, ignoreDiscriminator: bo
         
         'cost': json['cost'],
         'count': json['count'],
-        'kind': StoryboardCommandKindFromJSON(json['kind']),
+        'kind': StoryboardCommandKindFromWire(json['kind']),
     };
 }
 
 /**
  * Encodes `CommandKindStats` as JSON-compatible data.
  */
-export function CommandKindStatsToJSON(json: any): CommandKindStats {
-    return CommandKindStatsToJSONTyped(json, false);
+export function CommandKindStatsToWire(json: any): CommandKindStats {
+    return CommandKindStatsToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandKindStats` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandKindStatsToJSONTyped(value?: CommandKindStats | null, ignoreDiscriminator: boolean = false): any {
+export function CommandKindStatsToWireTyped(value?: CommandKindStats | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -95,7 +95,7 @@ export function CommandKindStatsToJSONTyped(value?: CommandKindStats | null, ign
         
         'cost': value['cost'],
         'count': value['count'],
-        'kind': StoryboardCommandKindToJSON(value['kind']),
+        'kind': StoryboardCommandKindToWire(value['kind']),
     };
 }
 

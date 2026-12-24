@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -128,14 +128,14 @@ export function instanceOfCreateTurbulentNoiseRequest(value: object): value is C
 /**
  * Decodes JSON data into `CreateTurbulentNoiseRequest`.
  */
-export function CreateTurbulentNoiseRequestFromJSON(json: any): CreateTurbulentNoiseRequest {
-    return CreateTurbulentNoiseRequestFromJSONTyped(json, false);
+export function CreateTurbulentNoiseRequestFromWire(json: any): CreateTurbulentNoiseRequest {
+    return CreateTurbulentNoiseRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateTurbulentNoiseRequest`, optionally ignoring discriminators.
  */
-export function CreateTurbulentNoiseRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateTurbulentNoiseRequest {
+export function CreateTurbulentNoiseRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateTurbulentNoiseRequest {
     if (json == null) {
         return json;
     }
@@ -156,7 +156,7 @@ export function CreateTurbulentNoiseRequestFromJSONTyped(json: any, ignoreDiscri
         'overflow': json['overflow'] === undefined ? undefined : json['overflow'] === null ? null : json['overflow'],
         'subSettingsSubInfluence': json['subSettingsSubInfluence'] === undefined ? undefined : json['subSettingsSubInfluence'] === null ? null : json['subSettingsSubInfluence'],
         'subSettingsSubScaling': json['subSettingsSubScaling'] === undefined ? undefined : json['subSettingsSubScaling'] === null ? null : json['subSettingsSubScaling'],
-        'transformOffset': json['transformOffset'] === undefined ? undefined : json['transformOffset'] === null ? null : Vector2FromJSON(json['transformOffset']),
+        'transformOffset': json['transformOffset'] === undefined ? undefined : json['transformOffset'] === null ? null : Vector2FromWire(json['transformOffset']),
         'transformPerspectiveOffset': json['transformPerspectiveOffset'] === undefined ? undefined : json['transformPerspectiveOffset'] === null ? null : json['transformPerspectiveOffset'],
         'transformRotation': json['transformRotation'] === undefined ? undefined : json['transformRotation'] === null ? null : json['transformRotation'],
         'transformScale': json['transformScale'] === undefined ? undefined : json['transformScale'] === null ? null : json['transformScale'],
@@ -169,14 +169,14 @@ export function CreateTurbulentNoiseRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `CreateTurbulentNoiseRequest` as JSON-compatible data.
  */
-export function CreateTurbulentNoiseRequestToJSON(json: any): CreateTurbulentNoiseRequest {
-    return CreateTurbulentNoiseRequestToJSONTyped(json, false);
+export function CreateTurbulentNoiseRequestToWire(json: any): CreateTurbulentNoiseRequest {
+    return CreateTurbulentNoiseRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateTurbulentNoiseRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateTurbulentNoiseRequestToJSONTyped(value?: CreateTurbulentNoiseRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateTurbulentNoiseRequestToWireTyped(value?: CreateTurbulentNoiseRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -198,7 +198,7 @@ export function CreateTurbulentNoiseRequestToJSONTyped(value?: CreateTurbulentNo
         'overflow': value['overflow'],
         'subSettingsSubInfluence': value['subSettingsSubInfluence'],
         'subSettingsSubScaling': value['subSettingsSubScaling'],
-        'transformOffset': Vector2ToJSON(value['transformOffset']),
+        'transformOffset': Vector2ToWire(value['transformOffset']),
         'transformPerspectiveOffset': value['transformPerspectiveOffset'],
         'transformRotation': value['transformRotation'],
         'transformScale': value['transformScale'],

@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { ColorSpace } from '../../color/ColorSpace';
 import {
-    ColorSpaceFromJSON,
-    ColorSpaceFromJSONTyped,
-    ColorSpaceToJSON,
-    ColorSpaceToJSONTyped,
+    ColorSpaceFromWire,
+    ColorSpaceFromWireTyped,
+    ColorSpaceToWire,
+    ColorSpaceToWireTyped,
 } from '../../color/ColorSpace';
 import type { ColorStop } from '../../color/ColorStop';
 import {
-    ColorStopFromJSON,
-    ColorStopFromJSONTyped,
-    ColorStopToJSON,
-    ColorStopToJSONTyped,
+    ColorStopFromWire,
+    ColorStopFromWireTyped,
+    ColorStopToWire,
+    ColorStopToWireTyped,
 } from '../../color/ColorStop';
 
 /**
@@ -67,22 +67,22 @@ export function instanceOfColorGradientRequest(value: object): value is ColorGra
 /**
  * Decodes JSON data into `ColorGradientRequest`.
  */
-export function ColorGradientRequestFromJSON(json: any): ColorGradientRequest {
-    return ColorGradientRequestFromJSONTyped(json, false);
+export function ColorGradientRequestFromWire(json: any): ColorGradientRequest {
+    return ColorGradientRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorGradientRequest`, optionally ignoring discriminators.
  */
-export function ColorGradientRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorGradientRequest {
+export function ColorGradientRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorGradientRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'repeat': json['repeat'] === undefined ? undefined : json['repeat'] === null ? null : json['repeat'],
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
-        'stops': ((json['stops'] as Array<any>).map(ColorStopFromJSON)),
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromWire(json['space']),
+        'stops': ((json['stops'] as Array<any>).map(ColorStopFromWire)),
         't': json['t'],
     };
 }
@@ -90,14 +90,14 @@ export function ColorGradientRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `ColorGradientRequest` as JSON-compatible data.
  */
-export function ColorGradientRequestToJSON(json: any): ColorGradientRequest {
-    return ColorGradientRequestToJSONTyped(json, false);
+export function ColorGradientRequestToWire(json: any): ColorGradientRequest {
+    return ColorGradientRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorGradientRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorGradientRequestToJSONTyped(value?: ColorGradientRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorGradientRequestToWireTyped(value?: ColorGradientRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -105,8 +105,8 @@ export function ColorGradientRequestToJSONTyped(value?: ColorGradientRequest | n
     return {
         
         'repeat': value['repeat'],
-        'space': ColorSpaceToJSON(value['space']),
-        'stops': ((value['stops'] as Array<any>).map(ColorStopToJSON)),
+        'space': ColorSpaceToWire(value['space']),
+        'stops': ((value['stops'] as Array<any>).map(ColorStopToWire)),
         't': value['t'],
     };
 }

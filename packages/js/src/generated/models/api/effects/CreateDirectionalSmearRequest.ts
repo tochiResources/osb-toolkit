@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -60,49 +60,49 @@ export function instanceOfCreateDirectionalSmearRequest(value: object): value is
 /**
  * Decodes JSON data into `CreateDirectionalSmearRequest`.
  */
-export function CreateDirectionalSmearRequestFromJSON(json: any): CreateDirectionalSmearRequest {
-    return CreateDirectionalSmearRequestFromJSONTyped(json, false);
+export function CreateDirectionalSmearRequestFromWire(json: any): CreateDirectionalSmearRequest {
+    return CreateDirectionalSmearRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateDirectionalSmearRequest`, optionally ignoring discriminators.
  */
-export function CreateDirectionalSmearRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateDirectionalSmearRequest {
+export function CreateDirectionalSmearRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateDirectionalSmearRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'from': json['from'] === undefined ? undefined : json['from'] === null ? null : Vector2FromJSON(json['from']),
+        'from': json['from'] === undefined ? undefined : json['from'] === null ? null : Vector2FromWire(json['from']),
         'radius': json['radius'] === undefined ? undefined : json['radius'] === null ? null : json['radius'],
         'reach': json['reach'] === undefined ? undefined : json['reach'] === null ? null : json['reach'],
         'tipType': json['tipType'] === undefined ? undefined : json['tipType'] === null ? null : json['tipType'],
-        'to': json['to'] === undefined ? undefined : json['to'] === null ? null : Vector2FromJSON(json['to']),
+        'to': json['to'] === undefined ? undefined : json['to'] === null ? null : Vector2FromWire(json['to']),
     };
 }
 
 /**
  * Encodes `CreateDirectionalSmearRequest` as JSON-compatible data.
  */
-export function CreateDirectionalSmearRequestToJSON(json: any): CreateDirectionalSmearRequest {
-    return CreateDirectionalSmearRequestToJSONTyped(json, false);
+export function CreateDirectionalSmearRequestToWire(json: any): CreateDirectionalSmearRequest {
+    return CreateDirectionalSmearRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateDirectionalSmearRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateDirectionalSmearRequestToJSONTyped(value?: CreateDirectionalSmearRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateDirectionalSmearRequestToWireTyped(value?: CreateDirectionalSmearRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'from': Vector2ToJSON(value['from']),
+        'from': Vector2ToWire(value['from']),
         'radius': value['radius'],
         'reach': value['reach'],
         'tipType': value['tipType'],
-        'to': Vector2ToJSON(value['to']),
+        'to': Vector2ToWire(value['to']),
     };
 }
 

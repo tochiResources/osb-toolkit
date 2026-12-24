@@ -57,14 +57,14 @@ export function instanceOfCreate3DChannelExtractRequest(value: object): value is
 /**
  * Decodes JSON data into `Create3DChannelExtractRequest`.
  */
-export function Create3DChannelExtractRequestFromJSON(json: any): Create3DChannelExtractRequest {
-    return Create3DChannelExtractRequestFromJSONTyped(json, false);
+export function Create3DChannelExtractRequestFromWire(json: any): Create3DChannelExtractRequest {
+    return Create3DChannelExtractRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Create3DChannelExtractRequest`, optionally ignoring discriminators.
  */
-export function Create3DChannelExtractRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Create3DChannelExtractRequest {
+export function Create3DChannelExtractRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Create3DChannelExtractRequest {
     if (json == null) {
         return json;
     }
@@ -82,14 +82,14 @@ export function Create3DChannelExtractRequestFromJSONTyped(json: any, ignoreDisc
 /**
  * Encodes `Create3DChannelExtractRequest` as JSON-compatible data.
  */
-export function Create3DChannelExtractRequestToJSON(json: any): Create3DChannelExtractRequest {
-    return Create3DChannelExtractRequestToJSONTyped(json, false);
+export function Create3DChannelExtractRequestToWire(json: any): Create3DChannelExtractRequest {
+    return Create3DChannelExtractRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Create3DChannelExtractRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Create3DChannelExtractRequestToJSONTyped(value?: Create3DChannelExtractRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Create3DChannelExtractRequestToWireTyped(value?: Create3DChannelExtractRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

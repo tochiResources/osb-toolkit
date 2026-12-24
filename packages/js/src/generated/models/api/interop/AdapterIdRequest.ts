@@ -38,14 +38,14 @@ export function instanceOfAdapterIdRequest(value: object): value is AdapterIdReq
 /**
  * Decodes JSON data into `AdapterIdRequest`.
  */
-export function AdapterIdRequestFromJSON(json: any): AdapterIdRequest {
-    return AdapterIdRequestFromJSONTyped(json, false);
+export function AdapterIdRequestFromWire(json: any): AdapterIdRequest {
+    return AdapterIdRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AdapterIdRequest`, optionally ignoring discriminators.
  */
-export function AdapterIdRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): AdapterIdRequest {
+export function AdapterIdRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): AdapterIdRequest {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function AdapterIdRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `AdapterIdRequest` as JSON-compatible data.
  */
-export function AdapterIdRequestToJSON(json: any): AdapterIdRequest {
-    return AdapterIdRequestToJSONTyped(json, false);
+export function AdapterIdRequestToWire(json: any): AdapterIdRequest {
+    return AdapterIdRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `AdapterIdRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AdapterIdRequestToJSONTyped(value?: AdapterIdRequest | null, ignoreDiscriminator: boolean = false): any {
+export function AdapterIdRequestToWireTyped(value?: AdapterIdRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

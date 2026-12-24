@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -143,14 +143,14 @@ export function instanceOfCreateParticleEmitter2DRequest(value: object): value i
 /**
  * Decodes JSON data into `CreateParticleEmitter2DRequest`.
  */
-export function CreateParticleEmitter2DRequestFromJSON(json: any): CreateParticleEmitter2DRequest {
-    return CreateParticleEmitter2DRequestFromJSONTyped(json, false);
+export function CreateParticleEmitter2DRequestFromWire(json: any): CreateParticleEmitter2DRequest {
+    return CreateParticleEmitter2DRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateParticleEmitter2DRequest`, optionally ignoring discriminators.
  */
-export function CreateParticleEmitter2DRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateParticleEmitter2DRequest {
+export function CreateParticleEmitter2DRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateParticleEmitter2DRequest {
     if (json == null) {
         return json;
     }
@@ -158,10 +158,10 @@ export function CreateParticleEmitter2DRequestFromJSONTyped(json: any, ignoreDis
         
         'birthRate': json['birthRate'] === undefined ? undefined : json['birthRate'] === null ? null : json['birthRate'],
         'longevity': json['longevity'] === undefined ? undefined : json['longevity'] === null ? null : json['longevity'],
-        'particleBirthColor': json['particleBirthColor'] === undefined ? undefined : json['particleBirthColor'] === null ? null : Color4FromJSON(json['particleBirthColor']),
+        'particleBirthColor': json['particleBirthColor'] === undefined ? undefined : json['particleBirthColor'] === null ? null : Color4FromWire(json['particleBirthColor']),
         'particleBirthSize': json['particleBirthSize'] === undefined ? undefined : json['particleBirthSize'] === null ? null : json['particleBirthSize'],
         'particleColorMap': json['particleColorMap'] === undefined ? undefined : json['particleColorMap'] === null ? null : json['particleColorMap'],
-        'particleDeathColor': json['particleDeathColor'] === undefined ? undefined : json['particleDeathColor'] === null ? null : Color4FromJSON(json['particleDeathColor']),
+        'particleDeathColor': json['particleDeathColor'] === undefined ? undefined : json['particleDeathColor'] === null ? null : Color4FromWire(json['particleDeathColor']),
         'particleDeathSize': json['particleDeathSize'] === undefined ? undefined : json['particleDeathSize'] === null ? null : json['particleDeathSize'],
         'particleMaxOpacity': json['particleMaxOpacity'] === undefined ? undefined : json['particleMaxOpacity'] === null ? null : json['particleMaxOpacity'],
         'particleOpacityMap': json['particleOpacityMap'] === undefined ? undefined : json['particleOpacityMap'] === null ? null : json['particleOpacityMap'],
@@ -176,7 +176,7 @@ export function CreateParticleEmitter2DRequestFromJSONTyped(json: any, ignoreDis
         'physicsInheritVelocity': json['physicsInheritVelocity'] === undefined ? undefined : json['physicsInheritVelocity'] === null ? null : json['physicsInheritVelocity'],
         'physicsResistance': json['physicsResistance'] === undefined ? undefined : json['physicsResistance'] === null ? null : json['physicsResistance'],
         'physicsVelocity': json['physicsVelocity'] === undefined ? undefined : json['physicsVelocity'] === null ? null : json['physicsVelocity'],
-        'producerPosition': json['producerPosition'] === undefined ? undefined : json['producerPosition'] === null ? null : Vector2FromJSON(json['producerPosition']),
+        'producerPosition': json['producerPosition'] === undefined ? undefined : json['producerPosition'] === null ? null : Vector2FromWire(json['producerPosition']),
         'producerRadiusX': json['producerRadiusX'] === undefined ? undefined : json['producerRadiusX'] === null ? null : json['producerRadiusX'],
         'producerRadiusY': json['producerRadiusY'] === undefined ? undefined : json['producerRadiusY'] === null ? null : json['producerRadiusY'],
         'randomSeed': json['randomSeed'] === undefined ? undefined : json['randomSeed'] === null ? null : json['randomSeed'],
@@ -186,14 +186,14 @@ export function CreateParticleEmitter2DRequestFromJSONTyped(json: any, ignoreDis
 /**
  * Encodes `CreateParticleEmitter2DRequest` as JSON-compatible data.
  */
-export function CreateParticleEmitter2DRequestToJSON(json: any): CreateParticleEmitter2DRequest {
-    return CreateParticleEmitter2DRequestToJSONTyped(json, false);
+export function CreateParticleEmitter2DRequestToWire(json: any): CreateParticleEmitter2DRequest {
+    return CreateParticleEmitter2DRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateParticleEmitter2DRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateParticleEmitter2DRequestToJSONTyped(value?: CreateParticleEmitter2DRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateParticleEmitter2DRequestToWireTyped(value?: CreateParticleEmitter2DRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -202,10 +202,10 @@ export function CreateParticleEmitter2DRequestToJSONTyped(value?: CreateParticle
         
         'birthRate': value['birthRate'],
         'longevity': value['longevity'],
-        'particleBirthColor': Color4ToJSON(value['particleBirthColor']),
+        'particleBirthColor': Color4ToWire(value['particleBirthColor']),
         'particleBirthSize': value['particleBirthSize'],
         'particleColorMap': value['particleColorMap'],
-        'particleDeathColor': Color4ToJSON(value['particleDeathColor']),
+        'particleDeathColor': Color4ToWire(value['particleDeathColor']),
         'particleDeathSize': value['particleDeathSize'],
         'particleMaxOpacity': value['particleMaxOpacity'],
         'particleOpacityMap': value['particleOpacityMap'],
@@ -220,7 +220,7 @@ export function CreateParticleEmitter2DRequestToJSONTyped(value?: CreateParticle
         'physicsInheritVelocity': value['physicsInheritVelocity'],
         'physicsResistance': value['physicsResistance'],
         'physicsVelocity': value['physicsVelocity'],
-        'producerPosition': Vector2ToJSON(value['producerPosition']),
+        'producerPosition': Vector2ToWire(value['producerPosition']),
         'producerRadiusX': value['producerRadiusX'],
         'producerRadiusY': value['producerRadiusY'],
         'randomSeed': value['randomSeed'],

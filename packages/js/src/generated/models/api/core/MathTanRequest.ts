@@ -38,14 +38,14 @@ export function instanceOfMathTanRequest(value: object): value is MathTanRequest
 /**
  * Decodes JSON data into `MathTanRequest`.
  */
-export function MathTanRequestFromJSON(json: any): MathTanRequest {
-    return MathTanRequestFromJSONTyped(json, false);
+export function MathTanRequestFromWire(json: any): MathTanRequest {
+    return MathTanRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathTanRequest`, optionally ignoring discriminators.
  */
-export function MathTanRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathTanRequest {
+export function MathTanRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathTanRequest {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function MathTanRequestFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `MathTanRequest` as JSON-compatible data.
  */
-export function MathTanRequestToJSON(json: any): MathTanRequest {
-    return MathTanRequestToJSONTyped(json, false);
+export function MathTanRequestToWire(json: any): MathTanRequest {
+    return MathTanRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathTanRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathTanRequestToJSONTyped(value?: MathTanRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MathTanRequestToWireTyped(value?: MathTanRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

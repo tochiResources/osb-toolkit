@@ -41,14 +41,14 @@ export function instanceOfCreateBassTrebleRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreateBassTrebleRequest`.
  */
-export function CreateBassTrebleRequestFromJSON(json: any): CreateBassTrebleRequest {
-    return CreateBassTrebleRequestFromJSONTyped(json, false);
+export function CreateBassTrebleRequestFromWire(json: any): CreateBassTrebleRequest {
+    return CreateBassTrebleRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateBassTrebleRequest`, optionally ignoring discriminators.
  */
-export function CreateBassTrebleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBassTrebleRequest {
+export function CreateBassTrebleRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateBassTrebleRequest {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function CreateBassTrebleRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreateBassTrebleRequest` as JSON-compatible data.
  */
-export function CreateBassTrebleRequestToJSON(json: any): CreateBassTrebleRequest {
-    return CreateBassTrebleRequestToJSONTyped(json, false);
+export function CreateBassTrebleRequestToWire(json: any): CreateBassTrebleRequest {
+    return CreateBassTrebleRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateBassTrebleRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateBassTrebleRequestToJSONTyped(value?: CreateBassTrebleRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateBassTrebleRequestToWireTyped(value?: CreateBassTrebleRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -81,14 +81,14 @@ export function instanceOfAeMaskRow(value: object): value is AeMaskRow {
 /**
  * Decodes JSON data into `AeMaskRow`.
  */
-export function AeMaskRowFromJSON(json: any): AeMaskRow {
-    return AeMaskRowFromJSONTyped(json, false);
+export function AeMaskRowFromWire(json: any): AeMaskRow {
+    return AeMaskRowFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeMaskRow`, optionally ignoring discriminators.
  */
-export function AeMaskRowFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeMaskRow {
+export function AeMaskRowFromWireTyped(json: any, ignoreDiscriminator: boolean): AeMaskRow {
     if (json == null) {
         return json;
     }
@@ -112,14 +112,14 @@ export function AeMaskRowFromJSONTyped(json: any, ignoreDiscriminator: boolean):
 /**
  * Encodes `AeMaskRow` as JSON-compatible data.
  */
-export function AeMaskRowToJSON(json: any): AeMaskRow {
-    return AeMaskRowToJSONTyped(json, false);
+export function AeMaskRowToWire(json: any): AeMaskRow {
+    return AeMaskRowToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeMaskRow` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeMaskRowToJSONTyped(value?: AeMaskRow | null, ignoreDiscriminator: boolean = false): any {
+export function AeMaskRowToWireTyped(value?: AeMaskRow | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

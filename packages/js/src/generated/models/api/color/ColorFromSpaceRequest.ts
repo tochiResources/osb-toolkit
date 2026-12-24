@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { ColorSpace } from '../../color/ColorSpace';
 import {
-    ColorSpaceFromJSON,
-    ColorSpaceFromJSONTyped,
-    ColorSpaceToJSON,
-    ColorSpaceToJSONTyped,
+    ColorSpaceFromWire,
+    ColorSpaceFromWireTyped,
+    ColorSpaceToWire,
+    ColorSpaceToWireTyped,
 } from '../../color/ColorSpace';
 import type { Vector4 } from '../../core/Vector4';
 import {
-    Vector4FromJSON,
-    Vector4FromJSONTyped,
-    Vector4ToJSON,
-    Vector4ToJSONTyped,
+    Vector4FromWire,
+    Vector4FromWireTyped,
+    Vector4ToWire,
+    Vector4ToWireTyped,
 } from '../../core/Vector4';
 
 /**
@@ -58,43 +58,43 @@ export function instanceOfColorFromSpaceRequest(value: object): value is ColorFr
 /**
  * Decodes JSON data into `ColorFromSpaceRequest`.
  */
-export function ColorFromSpaceRequestFromJSON(json: any): ColorFromSpaceRequest {
-    return ColorFromSpaceRequestFromJSONTyped(json, false);
+export function ColorFromSpaceRequestFromWire(json: any): ColorFromSpaceRequest {
+    return ColorFromSpaceRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorFromSpaceRequest`, optionally ignoring discriminators.
  */
-export function ColorFromSpaceRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorFromSpaceRequest {
+export function ColorFromSpaceRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorFromSpaceRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
-        'value': Vector4FromJSON(json['value']),
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromWire(json['space']),
+        'value': Vector4FromWire(json['value']),
     };
 }
 
 /**
  * Encodes `ColorFromSpaceRequest` as JSON-compatible data.
  */
-export function ColorFromSpaceRequestToJSON(json: any): ColorFromSpaceRequest {
-    return ColorFromSpaceRequestToJSONTyped(json, false);
+export function ColorFromSpaceRequestToWire(json: any): ColorFromSpaceRequest {
+    return ColorFromSpaceRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorFromSpaceRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorFromSpaceRequestToJSONTyped(value?: ColorFromSpaceRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorFromSpaceRequestToWireTyped(value?: ColorFromSpaceRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'space': ColorSpaceToJSON(value['space']),
-        'value': Vector4ToJSON(value['value']),
+        'space': ColorSpaceToWire(value['space']),
+        'value': Vector4ToWire(value['value']),
     };
 }
 

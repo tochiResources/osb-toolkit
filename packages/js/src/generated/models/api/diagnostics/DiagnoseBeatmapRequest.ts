@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Beatmap } from '../../beatmap/Beatmap';
 import {
-    BeatmapFromJSON,
-    BeatmapFromJSONTyped,
-    BeatmapToJSON,
-    BeatmapToJSONTyped,
+    BeatmapFromWire,
+    BeatmapFromWireTyped,
+    BeatmapToWire,
+    BeatmapToWireTyped,
 } from '../../beatmap/Beatmap';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfDiagnoseBeatmapRequest(value: object): value is Diagno
 /**
  * Decodes JSON data into `DiagnoseBeatmapRequest`.
  */
-export function DiagnoseBeatmapRequestFromJSON(json: any): DiagnoseBeatmapRequest {
-    return DiagnoseBeatmapRequestFromJSONTyped(json, false);
+export function DiagnoseBeatmapRequestFromWire(json: any): DiagnoseBeatmapRequest {
+    return DiagnoseBeatmapRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `DiagnoseBeatmapRequest`, optionally ignoring discriminators.
  */
-export function DiagnoseBeatmapRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): DiagnoseBeatmapRequest {
+export function DiagnoseBeatmapRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): DiagnoseBeatmapRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'beatmap': BeatmapFromJSON(json['beatmap']),
+        'beatmap': BeatmapFromWire(json['beatmap']),
     };
 }
 
 /**
  * Encodes `DiagnoseBeatmapRequest` as JSON-compatible data.
  */
-export function DiagnoseBeatmapRequestToJSON(json: any): DiagnoseBeatmapRequest {
-    return DiagnoseBeatmapRequestToJSONTyped(json, false);
+export function DiagnoseBeatmapRequestToWire(json: any): DiagnoseBeatmapRequest {
+    return DiagnoseBeatmapRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `DiagnoseBeatmapRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function DiagnoseBeatmapRequestToJSONTyped(value?: DiagnoseBeatmapRequest | null, ignoreDiscriminator: boolean = false): any {
+export function DiagnoseBeatmapRequestToWireTyped(value?: DiagnoseBeatmapRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'beatmap': BeatmapToJSON(value['beatmap']),
+        'beatmap': BeatmapToWire(value['beatmap']),
     };
 }
 

@@ -38,14 +38,14 @@ export function instanceOfMathLog2Request(value: object): value is MathLog2Reque
 /**
  * Decodes JSON data into `MathLog2Request`.
  */
-export function MathLog2RequestFromJSON(json: any): MathLog2Request {
-    return MathLog2RequestFromJSONTyped(json, false);
+export function MathLog2RequestFromWire(json: any): MathLog2Request {
+    return MathLog2RequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathLog2Request`, optionally ignoring discriminators.
  */
-export function MathLog2RequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathLog2Request {
+export function MathLog2RequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathLog2Request {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function MathLog2RequestFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `MathLog2Request` as JSON-compatible data.
  */
-export function MathLog2RequestToJSON(json: any): MathLog2Request {
-    return MathLog2RequestToJSONTyped(json, false);
+export function MathLog2RequestToWire(json: any): MathLog2Request {
+    return MathLog2RequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathLog2Request` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathLog2RequestToJSONTyped(value?: MathLog2Request | null, ignoreDiscriminator: boolean = false): any {
+export function MathLog2RequestToWireTyped(value?: MathLog2Request | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

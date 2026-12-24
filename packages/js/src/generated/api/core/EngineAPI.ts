@@ -15,8 +15,8 @@
 import * as runtime from '../../runtime';
 import {
     type VersionResult,
-    VersionResultFromJSON,
-    VersionResultToJSON,
+    VersionResultFromWire,
+    VersionResultToWire,
 } from '../../models/index';
 
 /**
@@ -39,7 +39,7 @@ export class EngineAPI {
                 
             },
         });
-        return VersionResultFromJSON(response.json());
+        return VersionResultFromWire(response.json());
     }
 
 }

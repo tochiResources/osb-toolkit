@@ -15,118 +15,118 @@
 import * as runtime from '../../runtime';
 import {
     type ChannelResult,
-    ChannelResultFromJSON,
-    ChannelResultToJSON,
+    ChannelResultFromWire,
+    ChannelResultToWire,
 } from '../../models/index';
 import {
     type HelperRequest,
-    HelperRequestFromJSON,
-    HelperRequestToJSON,
+    HelperRequestFromWire,
+    HelperRequestToWire,
 } from '../../models/index';
 import {
     type HelperResult,
-    HelperResultFromJSON,
-    HelperResultToJSON,
+    HelperResultFromWire,
+    HelperResultToWire,
 } from '../../models/index';
 import {
     type KeyframeAlignKeyframesRequest,
-    KeyframeAlignKeyframesRequestFromJSON,
-    KeyframeAlignKeyframesRequestToJSON,
+    KeyframeAlignKeyframesRequestFromWire,
+    KeyframeAlignKeyframesRequestToWire,
 } from '../../models/index';
 import {
     type KeyframeEaseKeyframesRequest,
-    KeyframeEaseKeyframesRequestFromJSON,
-    KeyframeEaseKeyframesRequestToJSON,
+    KeyframeEaseKeyframesRequestFromWire,
+    KeyframeEaseKeyframesRequestToWire,
 } from '../../models/index';
 import {
     type KeyframeFlattenRequest,
-    KeyframeFlattenRequestFromJSON,
-    KeyframeFlattenRequestToJSON,
+    KeyframeFlattenRequestFromWire,
+    KeyframeFlattenRequestToWire,
 } from '../../models/index';
 import {
     type KeyframeLoopKeyframesRequest,
-    KeyframeLoopKeyframesRequestFromJSON,
-    KeyframeLoopKeyframesRequestToJSON,
+    KeyframeLoopKeyframesRequestFromWire,
+    KeyframeLoopKeyframesRequestToWire,
 } from '../../models/index';
 import {
     type KeyframeMergeKeyframesRequest,
-    KeyframeMergeKeyframesRequestFromJSON,
-    KeyframeMergeKeyframesRequestToJSON,
+    KeyframeMergeKeyframesRequestFromWire,
+    KeyframeMergeKeyframesRequestToWire,
 } from '../../models/index';
 import {
     type KeyframeMirrorRequest,
-    KeyframeMirrorRequestFromJSON,
-    KeyframeMirrorRequestToJSON,
+    KeyframeMirrorRequestFromWire,
+    KeyframeMirrorRequestToWire,
 } from '../../models/index';
 import {
     type KeyframeOffsetKeyframesRequest,
-    KeyframeOffsetKeyframesRequestFromJSON,
-    KeyframeOffsetKeyframesRequestToJSON,
+    KeyframeOffsetKeyframesRequestFromWire,
+    KeyframeOffsetKeyframesRequestToWire,
 } from '../../models/index';
 import {
     type KeyframePulseRequest,
-    KeyframePulseRequestFromJSON,
-    KeyframePulseRequestToJSON,
+    KeyframePulseRequestFromWire,
+    KeyframePulseRequestToWire,
 } from '../../models/index';
 import {
     type KeyframeRandomizeRequest,
-    KeyframeRandomizeRequestFromJSON,
-    KeyframeRandomizeRequestToJSON,
+    KeyframeRandomizeRequestFromWire,
+    KeyframeRandomizeRequestToWire,
 } from '../../models/index';
 import {
     type KeyframeRepeatKeyframesRequest,
-    KeyframeRepeatKeyframesRequestFromJSON,
-    KeyframeRepeatKeyframesRequestToJSON,
+    KeyframeRepeatKeyframesRequestFromWire,
+    KeyframeRepeatKeyframesRequestToWire,
 } from '../../models/index';
 import {
     type KeyframeResampleKeyframesRequest,
-    KeyframeResampleKeyframesRequestFromJSON,
-    KeyframeResampleKeyframesRequestToJSON,
+    KeyframeResampleKeyframesRequestFromWire,
+    KeyframeResampleKeyframesRequestToWire,
 } from '../../models/index';
 import {
     type KeyframeReverseKeyframesRequest,
-    KeyframeReverseKeyframesRequestFromJSON,
-    KeyframeReverseKeyframesRequestToJSON,
+    KeyframeReverseKeyframesRequestFromWire,
+    KeyframeReverseKeyframesRequestToWire,
 } from '../../models/index';
 import {
     type KeyframeScaleKeyframesRequest,
-    KeyframeScaleKeyframesRequestFromJSON,
-    KeyframeScaleKeyframesRequestToJSON,
+    KeyframeScaleKeyframesRequestFromWire,
+    KeyframeScaleKeyframesRequestToWire,
 } from '../../models/index';
 import {
     type KeyframeScatterRequest,
-    KeyframeScatterRequestFromJSON,
-    KeyframeScatterRequestToJSON,
+    KeyframeScatterRequestFromWire,
+    KeyframeScatterRequestToWire,
 } from '../../models/index';
 import {
     type KeyframeSimplifyKeyframesRequest,
-    KeyframeSimplifyKeyframesRequestFromJSON,
-    KeyframeSimplifyKeyframesRequestToJSON,
+    KeyframeSimplifyKeyframesRequestFromWire,
+    KeyframeSimplifyKeyframesRequestToWire,
 } from '../../models/index';
 import {
     type KeyframeSmoothKeyframesRequest,
-    KeyframeSmoothKeyframesRequestFromJSON,
-    KeyframeSmoothKeyframesRequestToJSON,
+    KeyframeSmoothKeyframesRequestFromWire,
+    KeyframeSmoothKeyframesRequestToWire,
 } from '../../models/index';
 import {
     type KeyframeStaggerRequest,
-    KeyframeStaggerRequestFromJSON,
-    KeyframeStaggerRequestToJSON,
+    KeyframeStaggerRequestFromWire,
+    KeyframeStaggerRequestToWire,
 } from '../../models/index';
 import {
     type KeyframeTransformResult,
-    KeyframeTransformResultFromJSON,
-    KeyframeTransformResultToJSON,
+    KeyframeTransformResultFromWire,
+    KeyframeTransformResultToWire,
 } from '../../models/index';
 import {
     type ScalarResult,
-    ScalarResultFromJSON,
-    ScalarResultToJSON,
+    ScalarResultFromWire,
+    ScalarResultToWire,
 } from '../../models/index';
 import {
     type Vector3ListResult,
-    Vector3ListResultFromJSON,
-    Vector3ListResultToJSON,
+    Vector3ListResultFromWire,
+    Vector3ListResultToWire,
 } from '../../models/index';
 
 /**
@@ -157,9 +157,10 @@ export class KeyframeAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: KeyframeAlignKeyframesRequestToJSON(requestParameters['keyframeAlignKeyframesRequest']),
+            body: KeyframeAlignKeyframesRequestToWire(keyframeAlignKeyframesRequest),
+            onProgress: (keyframeAlignKeyframesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return KeyframeTransformResultFromJSON(response.json());
+        return KeyframeTransformResultFromWire(response.json());
     }
 
     /**
@@ -184,9 +185,10 @@ export class KeyframeAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: HelperRequestToJSON(requestParameters['helperRequest']),
+            body: HelperRequestToWire(helperRequest),
+            onProgress: (helperRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return HelperResultFromJSON(response.json());
+        return HelperResultFromWire(response.json());
     }
 
     /**
@@ -211,9 +213,10 @@ export class KeyframeAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: KeyframeEaseKeyframesRequestToJSON(requestParameters['keyframeEaseKeyframesRequest']),
+            body: KeyframeEaseKeyframesRequestToWire(keyframeEaseKeyframesRequest),
+            onProgress: (keyframeEaseKeyframesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return KeyframeTransformResultFromJSON(response.json());
+        return KeyframeTransformResultFromWire(response.json());
     }
 
     /**
@@ -238,9 +241,10 @@ export class KeyframeAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: KeyframeFlattenRequestToJSON(requestParameters['keyframeFlattenRequest']),
+            body: KeyframeFlattenRequestToWire(keyframeFlattenRequest),
+            onProgress: (keyframeFlattenRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return KeyframeTransformResultFromJSON(response.json());
+        return KeyframeTransformResultFromWire(response.json());
     }
 
     /**
@@ -265,9 +269,10 @@ export class KeyframeAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: KeyframeLoopKeyframesRequestToJSON(requestParameters['keyframeLoopKeyframesRequest']),
+            body: KeyframeLoopKeyframesRequestToWire(keyframeLoopKeyframesRequest),
+            onProgress: (keyframeLoopKeyframesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return KeyframeTransformResultFromJSON(response.json());
+        return KeyframeTransformResultFromWire(response.json());
     }
 
     /**
@@ -292,9 +297,10 @@ export class KeyframeAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: KeyframeMergeKeyframesRequestToJSON(requestParameters['keyframeMergeKeyframesRequest']),
+            body: KeyframeMergeKeyframesRequestToWire(keyframeMergeKeyframesRequest),
+            onProgress: (keyframeMergeKeyframesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return KeyframeTransformResultFromJSON(response.json());
+        return KeyframeTransformResultFromWire(response.json());
     }
 
     /**
@@ -319,9 +325,10 @@ export class KeyframeAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: KeyframeMirrorRequestToJSON(requestParameters['keyframeMirrorRequest']),
+            body: KeyframeMirrorRequestToWire(keyframeMirrorRequest),
+            onProgress: (keyframeMirrorRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return KeyframeTransformResultFromJSON(response.json());
+        return KeyframeTransformResultFromWire(response.json());
     }
 
     /**
@@ -346,9 +353,10 @@ export class KeyframeAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: KeyframeOffsetKeyframesRequestToJSON(requestParameters['keyframeOffsetKeyframesRequest']),
+            body: KeyframeOffsetKeyframesRequestToWire(keyframeOffsetKeyframesRequest),
+            onProgress: (keyframeOffsetKeyframesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return KeyframeTransformResultFromJSON(response.json());
+        return KeyframeTransformResultFromWire(response.json());
     }
 
     /**
@@ -373,9 +381,10 @@ export class KeyframeAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: KeyframePulseRequestToJSON(requestParameters['keyframePulseRequest']),
+            body: KeyframePulseRequestToWire(keyframePulseRequest),
+            onProgress: (keyframePulseRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ChannelResultFromJSON(response.json());
+        return ChannelResultFromWire(response.json());
     }
 
     /**
@@ -400,9 +409,10 @@ export class KeyframeAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: KeyframeRandomizeRequestToJSON(requestParameters['keyframeRandomizeRequest']),
+            body: KeyframeRandomizeRequestToWire(keyframeRandomizeRequest),
+            onProgress: (keyframeRandomizeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return KeyframeTransformResultFromJSON(response.json());
+        return KeyframeTransformResultFromWire(response.json());
     }
 
     /**
@@ -427,9 +437,10 @@ export class KeyframeAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: KeyframeRepeatKeyframesRequestToJSON(requestParameters['keyframeRepeatKeyframesRequest']),
+            body: KeyframeRepeatKeyframesRequestToWire(keyframeRepeatKeyframesRequest),
+            onProgress: (keyframeRepeatKeyframesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return KeyframeTransformResultFromJSON(response.json());
+        return KeyframeTransformResultFromWire(response.json());
     }
 
     /**
@@ -454,9 +465,10 @@ export class KeyframeAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: KeyframeResampleKeyframesRequestToJSON(requestParameters['keyframeResampleKeyframesRequest']),
+            body: KeyframeResampleKeyframesRequestToWire(keyframeResampleKeyframesRequest),
+            onProgress: (keyframeResampleKeyframesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return KeyframeTransformResultFromJSON(response.json());
+        return KeyframeTransformResultFromWire(response.json());
     }
 
     /**
@@ -481,9 +493,10 @@ export class KeyframeAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: KeyframeReverseKeyframesRequestToJSON(requestParameters['keyframeReverseKeyframesRequest']),
+            body: KeyframeReverseKeyframesRequestToWire(keyframeReverseKeyframesRequest),
+            onProgress: (keyframeReverseKeyframesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return KeyframeTransformResultFromJSON(response.json());
+        return KeyframeTransformResultFromWire(response.json());
     }
 
     /**
@@ -508,9 +521,10 @@ export class KeyframeAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: KeyframeScaleKeyframesRequestToJSON(requestParameters['keyframeScaleKeyframesRequest']),
+            body: KeyframeScaleKeyframesRequestToWire(keyframeScaleKeyframesRequest),
+            onProgress: (keyframeScaleKeyframesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return KeyframeTransformResultFromJSON(response.json());
+        return KeyframeTransformResultFromWire(response.json());
     }
 
     /**
@@ -535,9 +549,10 @@ export class KeyframeAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: KeyframeScatterRequestToJSON(requestParameters['keyframeScatterRequest']),
+            body: KeyframeScatterRequestToWire(keyframeScatterRequest),
+            onProgress: (keyframeScatterRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ListResultFromJSON(response.json());
+        return Vector3ListResultFromWire(response.json());
     }
 
     /**
@@ -562,9 +577,10 @@ export class KeyframeAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: KeyframeSimplifyKeyframesRequestToJSON(requestParameters['keyframeSimplifyKeyframesRequest']),
+            body: KeyframeSimplifyKeyframesRequestToWire(keyframeSimplifyKeyframesRequest),
+            onProgress: (keyframeSimplifyKeyframesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return KeyframeTransformResultFromJSON(response.json());
+        return KeyframeTransformResultFromWire(response.json());
     }
 
     /**
@@ -589,9 +605,10 @@ export class KeyframeAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: KeyframeSmoothKeyframesRequestToJSON(requestParameters['keyframeSmoothKeyframesRequest']),
+            body: KeyframeSmoothKeyframesRequestToWire(keyframeSmoothKeyframesRequest),
+            onProgress: (keyframeSmoothKeyframesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return KeyframeTransformResultFromJSON(response.json());
+        return KeyframeTransformResultFromWire(response.json());
     }
 
     /**
@@ -616,9 +633,10 @@ export class KeyframeAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: KeyframeStaggerRequestToJSON(requestParameters['keyframeStaggerRequest']),
+            body: KeyframeStaggerRequestToWire(keyframeStaggerRequest),
+            onProgress: (keyframeStaggerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
 }

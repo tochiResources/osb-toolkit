@@ -15,52 +15,52 @@
 import { mapValues } from '../../../runtime';
 import type { ActiveSpan } from '../../storyboard/ActiveSpan';
 import {
-    ActiveSpanFromJSON,
-    ActiveSpanFromJSONTyped,
-    ActiveSpanToJSON,
-    ActiveSpanToJSONTyped,
+    ActiveSpanFromWire,
+    ActiveSpanFromWireTyped,
+    ActiveSpanToWire,
+    ActiveSpanToWireTyped,
 } from '../../storyboard/ActiveSpan';
 import type { DOFSpriteInfo } from '../../storyboard/DOFSpriteInfo';
 import {
-    DOFSpriteInfoFromJSON,
-    DOFSpriteInfoFromJSONTyped,
-    DOFSpriteInfoToJSON,
-    DOFSpriteInfoToJSONTyped,
+    DOFSpriteInfoFromWire,
+    DOFSpriteInfoFromWireTyped,
+    DOFSpriteInfoToWire,
+    DOFSpriteInfoToWireTyped,
 } from '../../storyboard/DOFSpriteInfo';
 import type { Effect } from '../../effects/Effect';
 import {
-    EffectFromJSON,
-    EffectFromJSONTyped,
-    EffectToJSON,
-    EffectToJSONTyped,
+    EffectFromWire,
+    EffectFromWireTyped,
+    EffectToWire,
+    EffectToWireTyped,
 } from '../../effects/Effect';
 import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
 import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
+    LODSpriteInfoFromWire,
+    LODSpriteInfoFromWireTyped,
+    LODSpriteInfoToWire,
+    LODSpriteInfoToWireTyped,
 } from '../../storyboard/LODSpriteInfo';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
-    Object3dFromJSON,
-    Object3dFromJSONTyped,
-    Object3dToJSON,
-    Object3dToJSONTyped,
+    Object3dFromWire,
+    Object3dFromWireTyped,
+    Object3dToWire,
+    Object3dToWireTyped,
 } from '../../storyboard/Object3d';
 import type { Object3dConfiguration } from '../../storyboard/Object3dConfiguration';
 import {
-    Object3dConfigurationFromJSON,
-    Object3dConfigurationFromJSONTyped,
-    Object3dConfigurationToJSON,
-    Object3dConfigurationToJSONTyped,
+    Object3dConfigurationFromWire,
+    Object3dConfigurationFromWireTyped,
+    Object3dConfigurationToWire,
+    Object3dConfigurationToWireTyped,
 } from '../../storyboard/Object3dConfiguration';
 import type { OsbLayer } from '../../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../../core/OsbLayer';
 
 /**
@@ -141,65 +141,65 @@ export function instanceOfObject3dConfigureRequest(value: object): value is Obje
 /**
  * Decodes JSON data into `Object3dConfigureRequest`.
  */
-export function Object3dConfigureRequestFromJSON(json: any): Object3dConfigureRequest {
-    return Object3dConfigureRequestFromJSONTyped(json, false);
+export function Object3dConfigureRequestFromWire(json: any): Object3dConfigureRequest {
+    return Object3dConfigureRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Object3dConfigureRequest`, optionally ignoring discriminators.
  */
-export function Object3dConfigureRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object3dConfigureRequest {
+export function Object3dConfigureRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Object3dConfigureRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'activeSpans': json['activeSpans'] === undefined ? undefined : json['activeSpans'] === null ? null : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromJSON)),
+        'activeSpans': json['activeSpans'] === undefined ? undefined : json['activeSpans'] === null ? null : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromWire)),
         'commandSplitThreshold': json['commandSplitThreshold'] === undefined ? undefined : json['commandSplitThreshold'] === null ? null : json['commandSplitThreshold'],
         'dofDisabled': json['dofDisabled'] === undefined ? undefined : json['dofDisabled'] === null ? null : json['dofDisabled'],
         'dofLevel': json['dofLevel'] === undefined ? undefined : json['dofLevel'] === null ? null : json['dofLevel'],
-        'dofSprites': json['dofSprites'] === undefined ? undefined : json['dofSprites'] === null ? null : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromJSON)),
-        'effects': json['effects'] === undefined ? undefined : json['effects'] === null ? null : ((json['effects'] as Array<any>).map(EffectFromJSON)),
+        'dofSprites': json['dofSprites'] === undefined ? undefined : json['dofSprites'] === null ? null : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromWire)),
+        'effects': json['effects'] === undefined ? undefined : json['effects'] === null ? null : ((json['effects'] as Array<any>).map(EffectFromWire)),
         'exclude': json['exclude'] === undefined ? undefined : json['exclude'] === null ? null : json['exclude'],
-        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
+        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromWire(json['layer']),
         'lodDisabled': json['lodDisabled'] === undefined ? undefined : json['lodDisabled'] === null ? null : json['lodDisabled'],
         'lodLevel': json['lodLevel'] === undefined ? undefined : json['lodLevel'] === null ? null : json['lodLevel'],
-        'lodSprites': json['lodSprites'] === undefined ? undefined : json['lodSprites'] === null ? null : ((json['lodSprites'] as Array<any>).map(LODSpriteInfoFromJSON)),
+        'lodSprites': json['lodSprites'] === undefined ? undefined : json['lodSprites'] === null ? null : ((json['lodSprites'] as Array<any>).map(LODSpriteInfoFromWire)),
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromJSON(json['object']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromWire(json['object']),
     };
 }
 
 /**
  * Encodes `Object3dConfigureRequest` as JSON-compatible data.
  */
-export function Object3dConfigureRequestToJSON(json: any): Object3dConfigureRequest {
-    return Object3dConfigureRequestToJSONTyped(json, false);
+export function Object3dConfigureRequestToWire(json: any): Object3dConfigureRequest {
+    return Object3dConfigureRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Object3dConfigureRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Object3dConfigureRequestToJSONTyped(value?: Object3dConfigureRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Object3dConfigureRequestToWireTyped(value?: Object3dConfigureRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
+        'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToWire)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'dofLevel': value['dofLevel'],
-        'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToJSON)),
-        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToJSON)),
+        'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToWire)),
+        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToWire)),
         'exclude': value['exclude'],
-        'layer': OsbLayerToJSON(value['layer']),
+        'layer': OsbLayerToWire(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'lodLevel': value['lodLevel'],
-        'lodSprites': value['lodSprites'] == null ? undefined : ((value['lodSprites'] as Array<any>).map(LODSpriteInfoToJSON)),
+        'lodSprites': value['lodSprites'] == null ? undefined : ((value['lodSprites'] as Array<any>).map(LODSpriteInfoToWire)),
         'name': value['name'],
-        'object': Object3dToJSON(value['object']),
+        'object': Object3dToWire(value['object']),
     };
 }
 

@@ -37,14 +37,14 @@ export function instanceOfCreatePuppetRequest(value: object): value is CreatePup
 /**
  * Decodes JSON data into `CreatePuppetRequest`.
  */
-export function CreatePuppetRequestFromJSON(json: any): CreatePuppetRequest {
-    return CreatePuppetRequestFromJSONTyped(json, false);
+export function CreatePuppetRequestFromWire(json: any): CreatePuppetRequest {
+    return CreatePuppetRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreatePuppetRequest`, optionally ignoring discriminators.
  */
-export function CreatePuppetRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreatePuppetRequest {
+export function CreatePuppetRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreatePuppetRequest {
     if (json == null) {
         return json;
     }
@@ -57,14 +57,14 @@ export function CreatePuppetRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `CreatePuppetRequest` as JSON-compatible data.
  */
-export function CreatePuppetRequestToJSON(json: any): CreatePuppetRequest {
-    return CreatePuppetRequestToJSONTyped(json, false);
+export function CreatePuppetRequestToWire(json: any): CreatePuppetRequest {
+    return CreatePuppetRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreatePuppetRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreatePuppetRequestToJSONTyped(value?: CreatePuppetRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreatePuppetRequestToWireTyped(value?: CreatePuppetRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

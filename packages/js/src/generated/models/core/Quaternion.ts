@@ -53,14 +53,14 @@ export function instanceOfQuaternion(value: object): value is Quaternion {
 /**
  * Decodes JSON data into `Quaternion`.
  */
-export function QuaternionFromJSON(json: any): Quaternion {
-    return QuaternionFromJSONTyped(json, false);
+export function QuaternionFromWire(json: any): Quaternion {
+    return QuaternionFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Quaternion`, optionally ignoring discriminators.
  */
-export function QuaternionFromJSONTyped(json: any, ignoreDiscriminator: boolean): Quaternion {
+export function QuaternionFromWireTyped(json: any, ignoreDiscriminator: boolean): Quaternion {
     if (json == null) {
         return json;
     }
@@ -76,14 +76,14 @@ export function QuaternionFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `Quaternion` as JSON-compatible data.
  */
-export function QuaternionToJSON(json: any): Quaternion {
-    return QuaternionToJSONTyped(json, false);
+export function QuaternionToWire(json: any): Quaternion {
+    return QuaternionToWireTyped(json, false);
 }
 
 /**
  * Encodes `Quaternion` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function QuaternionToJSONTyped(value?: Quaternion | null, ignoreDiscriminator: boolean = false): any {
+export function QuaternionToWireTyped(value?: Quaternion | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

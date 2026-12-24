@@ -57,28 +57,28 @@ export function instanceOfVideoCodec(value: any): boolean {
 /**
  * Decodes JSON data into `VideoCodec`.
  */
-export function VideoCodecFromJSON(json: any): VideoCodec {
-    return VideoCodecFromJSONTyped(json, false);
+export function VideoCodecFromWire(json: any): VideoCodec {
+    return VideoCodecFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `VideoCodec`, optionally ignoring discriminators.
  */
-export function VideoCodecFromJSONTyped(json: any, ignoreDiscriminator: boolean): VideoCodec {
+export function VideoCodecFromWireTyped(json: any, ignoreDiscriminator: boolean): VideoCodec {
     return json as VideoCodec;
 }
 
 /**
  * Encodes `VideoCodec` as JSON-compatible data.
  */
-export function VideoCodecToJSON(value?: VideoCodec | null): any {
+export function VideoCodecToWire(value?: VideoCodec | null): any {
     return value as any;
 }
 
 /**
  * Encodes `VideoCodec` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function VideoCodecToJSONTyped(value: any, ignoreDiscriminator: boolean): VideoCodec {
+export function VideoCodecToWireTyped(value: any, ignoreDiscriminator: boolean): VideoCodec {
     return value as VideoCodec;
 }
 

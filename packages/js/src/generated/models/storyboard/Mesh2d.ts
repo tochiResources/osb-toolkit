@@ -15,24 +15,24 @@
 import { mapValues } from '../../runtime';
 import type { MeshFace } from './MeshFace';
 import {
-    MeshFaceFromJSON,
-    MeshFaceFromJSONTyped,
-    MeshFaceToJSON,
-    MeshFaceToJSONTyped,
+    MeshFaceFromWire,
+    MeshFaceFromWireTyped,
+    MeshFaceToWire,
+    MeshFaceToWireTyped,
 } from './MeshFace';
 import type { OsbOrigin } from '../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../core/OsbOrigin';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -81,39 +81,39 @@ export function instanceOfMesh2d(value: object): value is Mesh2d {
 /**
  * Decodes JSON data into `Mesh2d`.
  */
-export function Mesh2dFromJSON(json: any): Mesh2d {
-    return Mesh2dFromJSONTyped(json, false);
+export function Mesh2dFromWire(json: any): Mesh2d {
+    return Mesh2dFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Mesh2d`, optionally ignoring discriminators.
  */
-export function Mesh2dFromJSONTyped(json: any, ignoreDiscriminator: boolean): Mesh2d {
+export function Mesh2dFromWireTyped(json: any, ignoreDiscriminator: boolean): Mesh2d {
     if (json == null) {
         return json;
     }
     return {
         
         'bitmapSize': json['bitmapSize'] === undefined ? undefined : json['bitmapSize'] === null ? null : json['bitmapSize'],
-        'faces': json['faces'] == null ? undefined : ((json['faces'] as Array<any>).map(MeshFaceFromJSON)),
+        'faces': json['faces'] == null ? undefined : ((json['faces'] as Array<any>).map(MeshFaceFromWire)),
         'materials': json['materials'] == null ? undefined : json['materials'],
-        'origin': OsbOriginFromJSON(json['origin']),
+        'origin': OsbOriginFromWire(json['origin']),
         'texturePath': json['texturePath'] == null ? undefined : json['texturePath'],
-        'vertices': json['vertices'] == null ? undefined : ((json['vertices'] as Array<any>).map(Vector2FromJSON)),
+        'vertices': json['vertices'] == null ? undefined : ((json['vertices'] as Array<any>).map(Vector2FromWire)),
     };
 }
 
 /**
  * Encodes `Mesh2d` as JSON-compatible data.
  */
-export function Mesh2dToJSON(json: any): Mesh2d {
-    return Mesh2dToJSONTyped(json, false);
+export function Mesh2dToWire(json: any): Mesh2d {
+    return Mesh2dToWireTyped(json, false);
 }
 
 /**
  * Encodes `Mesh2d` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Mesh2dToJSONTyped(value?: Mesh2d | null, ignoreDiscriminator: boolean = false): any {
+export function Mesh2dToWireTyped(value?: Mesh2d | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -121,11 +121,11 @@ export function Mesh2dToJSONTyped(value?: Mesh2d | null, ignoreDiscriminator: bo
     return {
         
         'bitmapSize': value['bitmapSize'],
-        'faces': value['faces'] == null ? undefined : ((value['faces'] as Array<any>).map(MeshFaceToJSON)),
+        'faces': value['faces'] == null ? undefined : ((value['faces'] as Array<any>).map(MeshFaceToWire)),
         'materials': value['materials'],
-        'origin': OsbOriginToJSON(value['origin']),
+        'origin': OsbOriginToWire(value['origin']),
         'texturePath': value['texturePath'],
-        'vertices': value['vertices'] == null ? undefined : ((value['vertices'] as Array<any>).map(Vector2ToJSON)),
+        'vertices': value['vertices'] == null ? undefined : ((value['vertices'] as Array<any>).map(Vector2ToWire)),
     };
 }
 

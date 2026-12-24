@@ -15,38 +15,38 @@
 import * as runtime from '../../runtime';
 import {
     type Vector4AddRequest,
-    Vector4AddRequestFromJSON,
-    Vector4AddRequestToJSON,
+    Vector4AddRequestFromWire,
+    Vector4AddRequestToWire,
 } from '../../models/index';
 import {
     type Vector4DotRequest,
-    Vector4DotRequestFromJSON,
-    Vector4DotRequestToJSON,
+    Vector4DotRequestFromWire,
+    Vector4DotRequestToWire,
 } from '../../models/index';
 import {
     type Vector4LengthRequest,
-    Vector4LengthRequestFromJSON,
-    Vector4LengthRequestToJSON,
+    Vector4LengthRequestFromWire,
+    Vector4LengthRequestToWire,
 } from '../../models/index';
 import {
     type Vector4NormalizeRequest,
-    Vector4NormalizeRequestFromJSON,
-    Vector4NormalizeRequestToJSON,
+    Vector4NormalizeRequestFromWire,
+    Vector4NormalizeRequestToWire,
 } from '../../models/index';
 import {
     type Vector4Result,
-    Vector4ResultFromJSON,
-    Vector4ResultToJSON,
+    Vector4ResultFromWire,
+    Vector4ResultToWire,
 } from '../../models/index';
 import {
     type Vector4ScaleRequest,
-    Vector4ScaleRequestFromJSON,
-    Vector4ScaleRequestToJSON,
+    Vector4ScaleRequestFromWire,
+    Vector4ScaleRequestToWire,
 } from '../../models/index';
 import {
     type Vector4SubtractRequest,
-    Vector4SubtractRequestFromJSON,
-    Vector4SubtractRequestToJSON,
+    Vector4SubtractRequestFromWire,
+    Vector4SubtractRequestToWire,
 } from '../../models/index';
 
 /**
@@ -77,9 +77,10 @@ export class Vector4API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Vector4AddRequestToJSON(requestParameters['vector4AddRequest']),
+            body: Vector4AddRequestToWire(vector4AddRequest),
+            onProgress: (vector4AddRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector4ResultFromJSON(response.json());
+        return Vector4ResultFromWire(response.json());
     }
 
     /**
@@ -104,9 +105,10 @@ export class Vector4API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Vector4DotRequestToJSON(requestParameters['vector4DotRequest']),
+            body: Vector4DotRequestToWire(vector4DotRequest),
+            onProgress: (vector4DotRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector4ResultFromJSON(response.json());
+        return Vector4ResultFromWire(response.json());
     }
 
     /**
@@ -131,9 +133,10 @@ export class Vector4API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Vector4LengthRequestToJSON(requestParameters['vector4LengthRequest']),
+            body: Vector4LengthRequestToWire(vector4LengthRequest),
+            onProgress: (vector4LengthRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector4ResultFromJSON(response.json());
+        return Vector4ResultFromWire(response.json());
     }
 
     /**
@@ -158,9 +161,10 @@ export class Vector4API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Vector4NormalizeRequestToJSON(requestParameters['vector4NormalizeRequest']),
+            body: Vector4NormalizeRequestToWire(vector4NormalizeRequest),
+            onProgress: (vector4NormalizeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector4ResultFromJSON(response.json());
+        return Vector4ResultFromWire(response.json());
     }
 
     /**
@@ -185,9 +189,10 @@ export class Vector4API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Vector4ScaleRequestToJSON(requestParameters['vector4ScaleRequest']),
+            body: Vector4ScaleRequestToWire(vector4ScaleRequest),
+            onProgress: (vector4ScaleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector4ResultFromJSON(response.json());
+        return Vector4ResultFromWire(response.json());
     }
 
     /**
@@ -212,9 +217,10 @@ export class Vector4API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Vector4SubtractRequestToJSON(requestParameters['vector4SubtractRequest']),
+            body: Vector4SubtractRequestToWire(vector4SubtractRequest),
+            onProgress: (vector4SubtractRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector4ResultFromJSON(response.json());
+        return Vector4ResultFromWire(response.json());
     }
 
 }

@@ -45,28 +45,28 @@ export function instanceOfReplayMode(value: any): boolean {
 /**
  * Decodes JSON data into `ReplayMode`.
  */
-export function ReplayModeFromJSON(json: any): ReplayMode {
-    return ReplayModeFromJSONTyped(json, false);
+export function ReplayModeFromWire(json: any): ReplayMode {
+    return ReplayModeFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ReplayMode`, optionally ignoring discriminators.
  */
-export function ReplayModeFromJSONTyped(json: any, ignoreDiscriminator: boolean): ReplayMode {
+export function ReplayModeFromWireTyped(json: any, ignoreDiscriminator: boolean): ReplayMode {
     return json as ReplayMode;
 }
 
 /**
  * Encodes `ReplayMode` as JSON-compatible data.
  */
-export function ReplayModeToJSON(value?: ReplayMode | null): any {
+export function ReplayModeToWire(value?: ReplayMode | null): any {
     return value as any;
 }
 
 /**
  * Encodes `ReplayMode` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ReplayModeToJSONTyped(value: any, ignoreDiscriminator: boolean): ReplayMode {
+export function ReplayModeToWireTyped(value: any, ignoreDiscriminator: boolean): ReplayMode {
     return value as ReplayMode;
 }
 

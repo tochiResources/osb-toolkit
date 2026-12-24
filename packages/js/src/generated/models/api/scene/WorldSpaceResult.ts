@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Matrix4 } from '../../core/Matrix4';
 import {
-    Matrix4FromJSON,
-    Matrix4FromJSONTyped,
-    Matrix4ToJSON,
-    Matrix4ToJSONTyped,
+    Matrix4FromWire,
+    Matrix4FromWireTyped,
+    Matrix4ToWire,
+    Matrix4ToWireTyped,
 } from '../../core/Matrix4';
 import type { Vector3 } from '../../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../../core/Vector3';
 
 /**
@@ -67,47 +67,47 @@ export function instanceOfWorldSpaceResult(value: object): value is WorldSpaceRe
 /**
  * Decodes JSON data into `WorldSpaceResult`.
  */
-export function WorldSpaceResultFromJSON(json: any): WorldSpaceResult {
-    return WorldSpaceResultFromJSONTyped(json, false);
+export function WorldSpaceResultFromWire(json: any): WorldSpaceResult {
+    return WorldSpaceResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `WorldSpaceResult`, optionally ignoring discriminators.
  */
-export function WorldSpaceResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): WorldSpaceResult {
+export function WorldSpaceResultFromWireTyped(json: any, ignoreDiscriminator: boolean): WorldSpaceResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'identity': Matrix4FromJSON(json['identity']),
-        'matrix': Matrix4FromJSON(json['matrix']),
+        'identity': Matrix4FromWire(json['identity']),
+        'matrix': Matrix4FromWire(json['matrix']),
         'scale': json['scale'],
-        'size': Vector3FromJSON(json['size']),
+        'size': Vector3FromWire(json['size']),
     };
 }
 
 /**
  * Encodes `WorldSpaceResult` as JSON-compatible data.
  */
-export function WorldSpaceResultToJSON(json: any): WorldSpaceResult {
-    return WorldSpaceResultToJSONTyped(json, false);
+export function WorldSpaceResultToWire(json: any): WorldSpaceResult {
+    return WorldSpaceResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `WorldSpaceResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function WorldSpaceResultToJSONTyped(value?: WorldSpaceResult | null, ignoreDiscriminator: boolean = false): any {
+export function WorldSpaceResultToWireTyped(value?: WorldSpaceResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'identity': Matrix4ToJSON(value['identity']),
-        'matrix': Matrix4ToJSON(value['matrix']),
+        'identity': Matrix4ToWire(value['identity']),
+        'matrix': Matrix4ToWire(value['matrix']),
         'scale': value['scale'],
-        'size': Vector3ToJSON(value['size']),
+        'size': Vector3ToWire(value['size']),
     };
 }
 

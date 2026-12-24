@@ -37,14 +37,14 @@ export function instanceOfCreateApplyColorLUTRequest(value: object): value is Cr
 /**
  * Decodes JSON data into `CreateApplyColorLUTRequest`.
  */
-export function CreateApplyColorLUTRequestFromJSON(json: any): CreateApplyColorLUTRequest {
-    return CreateApplyColorLUTRequestFromJSONTyped(json, false);
+export function CreateApplyColorLUTRequestFromWire(json: any): CreateApplyColorLUTRequest {
+    return CreateApplyColorLUTRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateApplyColorLUTRequest`, optionally ignoring discriminators.
  */
-export function CreateApplyColorLUTRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateApplyColorLUTRequest {
+export function CreateApplyColorLUTRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateApplyColorLUTRequest {
     if (json == null) {
         return json;
     }
@@ -57,14 +57,14 @@ export function CreateApplyColorLUTRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `CreateApplyColorLUTRequest` as JSON-compatible data.
  */
-export function CreateApplyColorLUTRequestToJSON(json: any): CreateApplyColorLUTRequest {
-    return CreateApplyColorLUTRequestToJSONTyped(json, false);
+export function CreateApplyColorLUTRequestToWire(json: any): CreateApplyColorLUTRequest {
+    return CreateApplyColorLUTRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateApplyColorLUTRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateApplyColorLUTRequestToJSONTyped(value?: CreateApplyColorLUTRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateApplyColorLUTRequestToWireTyped(value?: CreateApplyColorLUTRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

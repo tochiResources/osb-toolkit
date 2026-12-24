@@ -15,31 +15,31 @@
 import { mapValues } from '../../runtime';
 import type { Effect } from '../effects/Effect';
 import {
-    EffectFromJSON,
-    EffectFromJSONTyped,
-    EffectToJSON,
-    EffectToJSONTyped,
+    EffectFromWire,
+    EffectFromWireTyped,
+    EffectToWire,
+    EffectToWireTyped,
 } from '../effects/Effect';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../core/OsbLayer';
 import type { StoryboardSample } from './StoryboardSample';
 import {
-    StoryboardSampleFromJSON,
-    StoryboardSampleFromJSONTyped,
-    StoryboardSampleToJSON,
-    StoryboardSampleToJSONTyped,
+    StoryboardSampleFromWire,
+    StoryboardSampleFromWireTyped,
+    StoryboardSampleToWire,
+    StoryboardSampleToWireTyped,
 } from './StoryboardSample';
 import type { StoryboardSprite } from './StoryboardSprite';
 import {
-    StoryboardSpriteFromJSON,
-    StoryboardSpriteFromJSONTyped,
-    StoryboardSpriteToJSON,
-    StoryboardSpriteToJSONTyped,
+    StoryboardSpriteFromWire,
+    StoryboardSpriteFromWireTyped,
+    StoryboardSpriteToWire,
+    StoryboardSpriteToWireTyped,
 } from './StoryboardSprite';
 
 /**
@@ -98,53 +98,53 @@ export function instanceOfStoryboardLayer(value: object): value is StoryboardLay
 /**
  * Decodes JSON data into `StoryboardLayer`.
  */
-export function StoryboardLayerFromJSON(json: any): StoryboardLayer {
-    return StoryboardLayerFromJSONTyped(json, false);
+export function StoryboardLayerFromWire(json: any): StoryboardLayer {
+    return StoryboardLayerFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `StoryboardLayer`, optionally ignoring discriminators.
  */
-export function StoryboardLayerFromJSONTyped(json: any, ignoreDiscriminator: boolean): StoryboardLayer {
+export function StoryboardLayerFromWireTyped(json: any, ignoreDiscriminator: boolean): StoryboardLayer {
     if (json == null) {
         return json;
     }
     return {
         
-        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(EffectFromJSON)),
+        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(EffectFromWire)),
         'identifier': json['identifier'],
         'index': json['index'],
-        'osbLayer': OsbLayerFromJSON(json['osbLayer']),
+        'osbLayer': OsbLayerFromWire(json['osbLayer']),
         'reverseDepth': json['reverseDepth'],
-        'samples': ((json['samples'] as Array<any>).map(StoryboardSampleFromJSON)),
-        'sprites': ((json['sprites'] as Array<any>).map(StoryboardSpriteFromJSON)),
+        'samples': ((json['samples'] as Array<any>).map(StoryboardSampleFromWire)),
+        'sprites': ((json['sprites'] as Array<any>).map(StoryboardSpriteFromWire)),
     };
 }
 
 /**
  * Encodes `StoryboardLayer` as JSON-compatible data.
  */
-export function StoryboardLayerToJSON(json: any): StoryboardLayer {
-    return StoryboardLayerToJSONTyped(json, false);
+export function StoryboardLayerToWire(json: any): StoryboardLayer {
+    return StoryboardLayerToWireTyped(json, false);
 }
 
 /**
  * Encodes `StoryboardLayer` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function StoryboardLayerToJSONTyped(value?: StoryboardLayer | null, ignoreDiscriminator: boolean = false): any {
+export function StoryboardLayerToWireTyped(value?: StoryboardLayer | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToJSON)),
+        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToWire)),
         'identifier': value['identifier'],
         'index': value['index'],
-        'osbLayer': OsbLayerToJSON(value['osbLayer']),
+        'osbLayer': OsbLayerToWire(value['osbLayer']),
         'reverseDepth': value['reverseDepth'],
-        'samples': ((value['samples'] as Array<any>).map(StoryboardSampleToJSON)),
-        'sprites': ((value['sprites'] as Array<any>).map(StoryboardSpriteToJSON)),
+        'samples': ((value['samples'] as Array<any>).map(StoryboardSampleToWire)),
+        'sprites': ((value['sprites'] as Array<any>).map(StoryboardSpriteToWire)),
     };
 }
 

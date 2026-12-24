@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Quaternion } from '../../core/Quaternion';
 import {
-    QuaternionFromJSON,
-    QuaternionFromJSONTyped,
-    QuaternionToJSON,
-    QuaternionToJSONTyped,
+    QuaternionFromWire,
+    QuaternionFromWireTyped,
+    QuaternionToWire,
+    QuaternionToWireTyped,
 } from '../../core/Quaternion';
 
 /**
@@ -50,43 +50,43 @@ export function instanceOfQuaternionDotRequest(value: object): value is Quaterni
 /**
  * Decodes JSON data into `QuaternionDotRequest`.
  */
-export function QuaternionDotRequestFromJSON(json: any): QuaternionDotRequest {
-    return QuaternionDotRequestFromJSONTyped(json, false);
+export function QuaternionDotRequestFromWire(json: any): QuaternionDotRequest {
+    return QuaternionDotRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `QuaternionDotRequest`, optionally ignoring discriminators.
  */
-export function QuaternionDotRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): QuaternionDotRequest {
+export function QuaternionDotRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): QuaternionDotRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'a': QuaternionFromJSON(json['a']),
-        'b': QuaternionFromJSON(json['b']),
+        'a': QuaternionFromWire(json['a']),
+        'b': QuaternionFromWire(json['b']),
     };
 }
 
 /**
  * Encodes `QuaternionDotRequest` as JSON-compatible data.
  */
-export function QuaternionDotRequestToJSON(json: any): QuaternionDotRequest {
-    return QuaternionDotRequestToJSONTyped(json, false);
+export function QuaternionDotRequestToWire(json: any): QuaternionDotRequest {
+    return QuaternionDotRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `QuaternionDotRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function QuaternionDotRequestToJSONTyped(value?: QuaternionDotRequest | null, ignoreDiscriminator: boolean = false): any {
+export function QuaternionDotRequestToWireTyped(value?: QuaternionDotRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'a': QuaternionToJSON(value['a']),
-        'b': QuaternionToJSON(value['b']),
+        'a': QuaternionToWire(value['a']),
+        'b': QuaternionToWire(value['b']),
     };
 }
 

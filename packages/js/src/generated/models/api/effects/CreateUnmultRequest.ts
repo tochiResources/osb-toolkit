@@ -57,14 +57,14 @@ export function instanceOfCreateUnmultRequest(value: object): value is CreateUnm
 /**
  * Decodes JSON data into `CreateUnmultRequest`.
  */
-export function CreateUnmultRequestFromJSON(json: any): CreateUnmultRequest {
-    return CreateUnmultRequestFromJSONTyped(json, false);
+export function CreateUnmultRequestFromWire(json: any): CreateUnmultRequest {
+    return CreateUnmultRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateUnmultRequest`, optionally ignoring discriminators.
  */
-export function CreateUnmultRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateUnmultRequest {
+export function CreateUnmultRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateUnmultRequest {
     if (json == null) {
         return json;
     }
@@ -82,14 +82,14 @@ export function CreateUnmultRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `CreateUnmultRequest` as JSON-compatible data.
  */
-export function CreateUnmultRequestToJSON(json: any): CreateUnmultRequest {
-    return CreateUnmultRequestToJSONTyped(json, false);
+export function CreateUnmultRequestToWire(json: any): CreateUnmultRequest {
+    return CreateUnmultRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateUnmultRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateUnmultRequestToJSONTyped(value?: CreateUnmultRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateUnmultRequestToWireTyped(value?: CreateUnmultRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

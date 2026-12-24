@@ -38,14 +38,14 @@ export function instanceOfParameterValueFlipHorizontal(value: object): value is 
 /**
  * Decodes JSON data into `ParameterValueFlipHorizontal`.
  */
-export function ParameterValueFlipHorizontalFromJSON(json: any): ParameterValueFlipHorizontal {
-    return ParameterValueFlipHorizontalFromJSONTyped(json, false);
+export function ParameterValueFlipHorizontalFromWire(json: any): ParameterValueFlipHorizontal {
+    return ParameterValueFlipHorizontalFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ParameterValueFlipHorizontal`, optionally ignoring discriminators.
  */
-export function ParameterValueFlipHorizontalFromJSONTyped(json: any, ignoreDiscriminator: boolean): ParameterValueFlipHorizontal {
+export function ParameterValueFlipHorizontalFromWireTyped(json: any, ignoreDiscriminator: boolean): ParameterValueFlipHorizontal {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function ParameterValueFlipHorizontalFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `ParameterValueFlipHorizontal` as JSON-compatible data.
  */
-export function ParameterValueFlipHorizontalToJSON(json: any): ParameterValueFlipHorizontal {
-    return ParameterValueFlipHorizontalToJSONTyped(json, false);
+export function ParameterValueFlipHorizontalToWire(json: any): ParameterValueFlipHorizontal {
+    return ParameterValueFlipHorizontalToWireTyped(json, false);
 }
 
 /**
  * Encodes `ParameterValueFlipHorizontal` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ParameterValueFlipHorizontalToJSONTyped(value?: ParameterValueFlipHorizontal | null, ignoreDiscriminator: boolean = false): any {
+export function ParameterValueFlipHorizontalToWireTyped(value?: ParameterValueFlipHorizontal | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

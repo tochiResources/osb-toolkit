@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -75,14 +75,14 @@ export function instanceOfSubSpriteOutput(value: object): value is SubSpriteOutp
 /**
  * Decodes JSON data into `SubSpriteOutput`.
  */
-export function SubSpriteOutputFromJSON(json: any): SubSpriteOutput {
-    return SubSpriteOutputFromJSONTyped(json, false);
+export function SubSpriteOutputFromWire(json: any): SubSpriteOutput {
+    return SubSpriteOutputFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SubSpriteOutput`, optionally ignoring discriminators.
  */
-export function SubSpriteOutputFromJSONTyped(json: any, ignoreDiscriminator: boolean): SubSpriteOutput {
+export function SubSpriteOutputFromWireTyped(json: any, ignoreDiscriminator: boolean): SubSpriteOutput {
     if (json == null) {
         return json;
     }
@@ -91,9 +91,9 @@ export function SubSpriteOutputFromJSONTyped(json: any, ignoreDiscriminator: boo
         'depth': json['depth'],
         'index': json['index'],
         'origin': json['origin'],
-        'position': Vector2FromJSON(json['position']),
+        'position': Vector2FromWire(json['position']),
         'rotation': json['rotation'],
-        'scale': Vector2FromJSON(json['scale']),
+        'scale': Vector2FromWire(json['scale']),
         'uv': json['uv'],
     };
 }
@@ -101,14 +101,14 @@ export function SubSpriteOutputFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `SubSpriteOutput` as JSON-compatible data.
  */
-export function SubSpriteOutputToJSON(json: any): SubSpriteOutput {
-    return SubSpriteOutputToJSONTyped(json, false);
+export function SubSpriteOutputToWire(json: any): SubSpriteOutput {
+    return SubSpriteOutputToWireTyped(json, false);
 }
 
 /**
  * Encodes `SubSpriteOutput` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SubSpriteOutputToJSONTyped(value?: SubSpriteOutput | null, ignoreDiscriminator: boolean = false): any {
+export function SubSpriteOutputToWireTyped(value?: SubSpriteOutput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -118,9 +118,9 @@ export function SubSpriteOutputToJSONTyped(value?: SubSpriteOutput | null, ignor
         'depth': value['depth'],
         'index': value['index'],
         'origin': value['origin'],
-        'position': Vector2ToJSON(value['position']),
+        'position': Vector2ToWire(value['position']),
         'rotation': value['rotation'],
-        'scale': Vector2ToJSON(value['scale']),
+        'scale': Vector2ToWire(value['scale']),
         'uv': value['uv'],
     };
 }

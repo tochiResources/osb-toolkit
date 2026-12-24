@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { TimelineTree } from '../../timeline/TimelineTree';
 import {
-    TimelineTreeFromJSON,
-    TimelineTreeFromJSONTyped,
-    TimelineTreeToJSON,
-    TimelineTreeToJSONTyped,
+    TimelineTreeFromWire,
+    TimelineTreeFromWireTyped,
+    TimelineTreeToWire,
+    TimelineTreeToWireTyped,
 } from '../../timeline/TimelineTree';
 
 /**
@@ -50,35 +50,35 @@ export function instanceOfTimelineStaggerRequest(value: object): value is Timeli
 /**
  * Decodes JSON data into `TimelineStaggerRequest`.
  */
-export function TimelineStaggerRequestFromJSON(json: any): TimelineStaggerRequest {
-    return TimelineStaggerRequestFromJSONTyped(json, false);
+export function TimelineStaggerRequestFromWire(json: any): TimelineStaggerRequest {
+    return TimelineStaggerRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineStaggerRequest`, optionally ignoring discriminators.
  */
-export function TimelineStaggerRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineStaggerRequest {
+export function TimelineStaggerRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineStaggerRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'step': json['step'],
-        'timeline': TimelineTreeFromJSON(json['timeline']),
+        'timeline': TimelineTreeFromWire(json['timeline']),
     };
 }
 
 /**
  * Encodes `TimelineStaggerRequest` as JSON-compatible data.
  */
-export function TimelineStaggerRequestToJSON(json: any): TimelineStaggerRequest {
-    return TimelineStaggerRequestToJSONTyped(json, false);
+export function TimelineStaggerRequestToWire(json: any): TimelineStaggerRequest {
+    return TimelineStaggerRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineStaggerRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineStaggerRequestToJSONTyped(value?: TimelineStaggerRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineStaggerRequestToWireTyped(value?: TimelineStaggerRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -86,7 +86,7 @@ export function TimelineStaggerRequestToJSONTyped(value?: TimelineStaggerRequest
     return {
         
         'step': value['step'],
-        'timeline': TimelineTreeToJSON(value['timeline']),
+        'timeline': TimelineTreeToWire(value['timeline']),
     };
 }
 

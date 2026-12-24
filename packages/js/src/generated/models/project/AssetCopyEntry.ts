@@ -43,14 +43,14 @@ export function instanceOfAssetCopyEntry(value: object): value is AssetCopyEntry
 /**
  * Decodes JSON data into `AssetCopyEntry`.
  */
-export function AssetCopyEntryFromJSON(json: any): AssetCopyEntry {
-    return AssetCopyEntryFromJSONTyped(json, false);
+export function AssetCopyEntryFromWire(json: any): AssetCopyEntry {
+    return AssetCopyEntryFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AssetCopyEntry`, optionally ignoring discriminators.
  */
-export function AssetCopyEntryFromJSONTyped(json: any, ignoreDiscriminator: boolean): AssetCopyEntry {
+export function AssetCopyEntryFromWireTyped(json: any, ignoreDiscriminator: boolean): AssetCopyEntry {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function AssetCopyEntryFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `AssetCopyEntry` as JSON-compatible data.
  */
-export function AssetCopyEntryToJSON(json: any): AssetCopyEntry {
-    return AssetCopyEntryToJSONTyped(json, false);
+export function AssetCopyEntryToWire(json: any): AssetCopyEntry {
+    return AssetCopyEntryToWireTyped(json, false);
 }
 
 /**
  * Encodes `AssetCopyEntry` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AssetCopyEntryToJSONTyped(value?: AssetCopyEntry | null, ignoreDiscriminator: boolean = false): any {
+export function AssetCopyEntryToWireTyped(value?: AssetCopyEntry | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

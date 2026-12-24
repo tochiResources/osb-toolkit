@@ -15,53 +15,53 @@
 import * as runtime from '../../runtime';
 import {
     type Animation3dConfigureRequest,
-    Animation3dConfigureRequestFromJSON,
-    Animation3dConfigureRequestToJSON,
+    Animation3dConfigureRequestFromWire,
+    Animation3dConfigureRequestToWire,
 } from '../../models/index';
 import {
     type Animation3dInfo,
-    Animation3dInfoFromJSON,
-    Animation3dInfoToJSON,
+    Animation3dInfoFromWire,
+    Animation3dInfoToWire,
 } from '../../models/index';
 import {
     type Animation3dState,
-    Animation3dStateFromJSON,
-    Animation3dStateToJSON,
+    Animation3dStateFromWire,
+    Animation3dStateToWire,
 } from '../../models/index';
 import {
     type IntResult,
-    IntResultFromJSON,
-    IntResultToJSON,
+    IntResultFromWire,
+    IntResultToWire,
 } from '../../models/index';
 import {
     type Object3dRequest,
-    Object3dRequestFromJSON,
-    Object3dRequestToJSON,
+    Object3dRequestFromWire,
+    Object3dRequestToWire,
 } from '../../models/index';
 import {
     type Object3dStateRequest,
-    Object3dStateRequestFromJSON,
-    Object3dStateRequestToJSON,
+    Object3dStateRequestFromWire,
+    Object3dStateRequestToWire,
 } from '../../models/index';
 import {
     type Object3dTimeRequest,
-    Object3dTimeRequestFromJSON,
-    Object3dTimeRequestToJSON,
+    Object3dTimeRequestFromWire,
+    Object3dTimeRequestToWire,
 } from '../../models/index';
 import {
     type OptionalStringResult,
-    OptionalStringResultFromJSON,
-    OptionalStringResultToJSON,
+    OptionalStringResultFromWire,
+    OptionalStringResultToWire,
 } from '../../models/index';
 import {
     type ScalarResult,
-    ScalarResultFromJSON,
-    ScalarResultToJSON,
+    ScalarResultFromWire,
+    ScalarResultToWire,
 } from '../../models/index';
 import {
     type StringResult,
-    StringResultFromJSON,
-    StringResultToJSON,
+    StringResultFromWire,
+    StringResultToWire,
 } from '../../models/index';
 
 /**
@@ -92,9 +92,10 @@ export class Animation3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IntResultFromJSON(response.json());
+        return IntResultFromWire(response.json());
     }
 
     /**
@@ -119,9 +120,10 @@ export class Animation3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OptionalStringResultFromJSON(response.json());
+        return OptionalStringResultFromWire(response.json());
     }
 
     /**
@@ -146,9 +148,10 @@ export class Animation3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Animation3dConfigureRequestToJSON(requestParameters['animation3dConfigureRequest']),
+            body: Animation3dConfigureRequestToWire(animation3dConfigureRequest),
+            onProgress: (animation3dConfigureRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Animation3dInfoFromJSON(response.json());
+        return Animation3dInfoFromWire(response.json());
     }
 
     /**
@@ -173,9 +176,10 @@ export class Animation3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dRequestToJSON(requestParameters['object3dRequest']),
+            body: Object3dRequestToWire(object3dRequest),
+            onProgress: (object3dRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -200,9 +204,10 @@ export class Animation3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IntResultFromJSON(response.json());
+        return IntResultFromWire(response.json());
     }
 
     /**
@@ -227,9 +232,10 @@ export class Animation3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dRequestToJSON(requestParameters['object3dRequest']),
+            body: Object3dRequestToWire(object3dRequest),
+            onProgress: (object3dRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Animation3dInfoFromJSON(response.json());
+        return Animation3dInfoFromWire(response.json());
     }
 
     /**
@@ -254,9 +260,10 @@ export class Animation3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dRequestToJSON(requestParameters['object3dRequest']),
+            body: Object3dRequestToWire(object3dRequest),
+            onProgress: (object3dRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -281,9 +288,10 @@ export class Animation3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dStateRequestToJSON(requestParameters['object3dStateRequest']),
+            body: Object3dStateRequestToWire(object3dStateRequest),
+            onProgress: (object3dStateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Animation3dStateFromJSON(response.json());
+        return Animation3dStateFromWire(response.json());
     }
 
     /**
@@ -308,9 +316,10 @@ export class Animation3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
 }

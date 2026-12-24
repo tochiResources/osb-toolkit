@@ -15,63 +15,63 @@
 import * as runtime from '../../runtime';
 import {
     type EncodeVideoRequest,
-    EncodeVideoRequestFromJSON,
-    EncodeVideoRequestToJSON,
+    EncodeVideoRequestFromWire,
+    EncodeVideoRequestToWire,
 } from '../../models/index';
 import {
     type ExtractAudioRequest,
-    ExtractAudioRequestFromJSON,
-    ExtractAudioRequestToJSON,
+    ExtractAudioRequestFromWire,
+    ExtractAudioRequestToWire,
 } from '../../models/index';
 import {
     type ExtractFramesRequest,
-    ExtractFramesRequestFromJSON,
-    ExtractFramesRequestToJSON,
+    ExtractFramesRequestFromWire,
+    ExtractFramesRequestToWire,
 } from '../../models/index';
 import {
     type FrameResult,
-    FrameResultFromJSON,
-    FrameResultToJSON,
+    FrameResultFromWire,
+    FrameResultToWire,
 } from '../../models/index';
 import {
     type MediaGpuAdaptersResult,
-    MediaGpuAdaptersResultFromJSON,
-    MediaGpuAdaptersResultToJSON,
+    MediaGpuAdaptersResultFromWire,
+    MediaGpuAdaptersResultToWire,
 } from '../../models/index';
 import {
     type MediaInfo,
-    MediaInfoFromJSON,
-    MediaInfoToJSON,
+    MediaInfoFromWire,
+    MediaInfoToWire,
 } from '../../models/index';
 import {
     type MediaInfoRequest,
-    MediaInfoRequestFromJSON,
-    MediaInfoRequestToJSON,
+    MediaInfoRequestFromWire,
+    MediaInfoRequestToWire,
 } from '../../models/index';
 import {
     type MediaSetToolsRequest,
-    MediaSetToolsRequestFromJSON,
-    MediaSetToolsRequestToJSON,
+    MediaSetToolsRequestFromWire,
+    MediaSetToolsRequestToWire,
 } from '../../models/index';
 import {
     type MediaTools,
-    MediaToolsFromJSON,
-    MediaToolsToJSON,
+    MediaToolsFromWire,
+    MediaToolsToWire,
 } from '../../models/index';
 import {
     type OkResult,
-    OkResultFromJSON,
-    OkResultToJSON,
+    OkResultFromWire,
+    OkResultToWire,
 } from '../../models/index';
 import {
     type ResolvedMediaTools,
-    ResolvedMediaToolsFromJSON,
-    ResolvedMediaToolsToJSON,
+    ResolvedMediaToolsFromWire,
+    ResolvedMediaToolsToWire,
 } from '../../models/index';
 import {
     type StoryboardVideoRequest,
-    StoryboardVideoRequestFromJSON,
-    StoryboardVideoRequestToJSON,
+    StoryboardVideoRequestFromWire,
+    StoryboardVideoRequestToWire,
 } from '../../models/index';
 
 /**
@@ -102,9 +102,10 @@ export class MediaAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EncodeVideoRequestToJSON(requestParameters['encodeVideoRequest']),
+            body: EncodeVideoRequestToWire(encodeVideoRequest),
+            onProgress: (encodeVideoRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return MediaInfoFromJSON(response.json());
+        return MediaInfoFromWire(response.json());
     }
 
     /**
@@ -129,9 +130,10 @@ export class MediaAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: StoryboardVideoRequestToJSON(requestParameters['storyboardVideoRequest']),
+            body: StoryboardVideoRequestToWire(storyboardVideoRequest),
+            onProgress: (storyboardVideoRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return FrameResultFromJSON(response.json());
+        return FrameResultFromWire(response.json());
     }
 
     /**
@@ -156,9 +158,10 @@ export class MediaAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: StoryboardVideoRequestToJSON(requestParameters['storyboardVideoRequest']),
+            body: StoryboardVideoRequestToWire(storyboardVideoRequest),
+            onProgress: (storyboardVideoRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return MediaInfoFromJSON(response.json());
+        return MediaInfoFromWire(response.json());
     }
 
     /**
@@ -183,9 +186,10 @@ export class MediaAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: StoryboardVideoRequestToJSON(requestParameters['storyboardVideoRequest']),
+            body: StoryboardVideoRequestToWire(storyboardVideoRequest),
+            onProgress: (storyboardVideoRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return MediaInfoFromJSON(response.json());
+        return MediaInfoFromWire(response.json());
     }
 
     /**
@@ -210,9 +214,10 @@ export class MediaAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ExtractAudioRequestToJSON(requestParameters['extractAudioRequest']),
+            body: ExtractAudioRequestToWire(extractAudioRequest),
+            onProgress: (extractAudioRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -237,9 +242,10 @@ export class MediaAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ExtractFramesRequestToJSON(requestParameters['extractFramesRequest']),
+            body: ExtractFramesRequestToWire(extractFramesRequest),
+            onProgress: (extractFramesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return FrameResultFromJSON(response.json());
+        return FrameResultFromWire(response.json());
     }
 
     /**
@@ -256,7 +262,7 @@ export class MediaAPI {
                 
             },
         });
-        return ResolvedMediaToolsFromJSON(response.json());
+        return ResolvedMediaToolsFromWire(response.json());
     }
 
     /**
@@ -273,7 +279,7 @@ export class MediaAPI {
                 
             },
         });
-        return MediaGpuAdaptersResultFromJSON(response.json());
+        return MediaGpuAdaptersResultFromWire(response.json());
     }
 
     /**
@@ -298,9 +304,10 @@ export class MediaAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MediaInfoRequestToJSON(requestParameters['mediaInfoRequest']),
+            body: MediaInfoRequestToWire(mediaInfoRequest),
+            onProgress: (mediaInfoRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return MediaInfoFromJSON(response.json());
+        return MediaInfoFromWire(response.json());
     }
 
     /**
@@ -317,7 +324,7 @@ export class MediaAPI {
                 
             },
         });
-        return MediaToolsFromJSON(response.json());
+        return MediaToolsFromWire(response.json());
     }
 
     /**
@@ -342,9 +349,10 @@ export class MediaAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MediaSetToolsRequestToJSON(requestParameters['mediaSetToolsRequest']),
+            body: MediaSetToolsRequestToWire(mediaSetToolsRequest),
+            onProgress: (mediaSetToolsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return MediaToolsFromJSON(response.json());
+        return MediaToolsFromWire(response.json());
     }
 
     /**
@@ -361,7 +369,7 @@ export class MediaAPI {
                 
             },
         });
-        return MediaToolsFromJSON(response.json());
+        return MediaToolsFromWire(response.json());
     }
 
 }

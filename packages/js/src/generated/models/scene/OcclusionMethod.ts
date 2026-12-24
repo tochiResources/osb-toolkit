@@ -48,28 +48,28 @@ export function instanceOfOcclusionMethod(value: any): boolean {
 /**
  * Decodes JSON data into `OcclusionMethod`.
  */
-export function OcclusionMethodFromJSON(json: any): OcclusionMethod {
-    return OcclusionMethodFromJSONTyped(json, false);
+export function OcclusionMethodFromWire(json: any): OcclusionMethod {
+    return OcclusionMethodFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OcclusionMethod`, optionally ignoring discriminators.
  */
-export function OcclusionMethodFromJSONTyped(json: any, ignoreDiscriminator: boolean): OcclusionMethod {
+export function OcclusionMethodFromWireTyped(json: any, ignoreDiscriminator: boolean): OcclusionMethod {
     return json as OcclusionMethod;
 }
 
 /**
  * Encodes `OcclusionMethod` as JSON-compatible data.
  */
-export function OcclusionMethodToJSON(value?: OcclusionMethod | null): any {
+export function OcclusionMethodToWire(value?: OcclusionMethod | null): any {
     return value as any;
 }
 
 /**
  * Encodes `OcclusionMethod` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OcclusionMethodToJSONTyped(value: any, ignoreDiscriminator: boolean): OcclusionMethod {
+export function OcclusionMethodToWireTyped(value: any, ignoreDiscriminator: boolean): OcclusionMethod {
     return value as OcclusionMethod;
 }
 

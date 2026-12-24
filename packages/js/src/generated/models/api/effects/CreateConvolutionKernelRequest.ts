@@ -85,14 +85,14 @@ export function instanceOfCreateConvolutionKernelRequest(value: object): value i
 /**
  * Decodes JSON data into `CreateConvolutionKernelRequest`.
  */
-export function CreateConvolutionKernelRequestFromJSON(json: any): CreateConvolutionKernelRequest {
-    return CreateConvolutionKernelRequestFromJSONTyped(json, false);
+export function CreateConvolutionKernelRequestFromWire(json: any): CreateConvolutionKernelRequest {
+    return CreateConvolutionKernelRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateConvolutionKernelRequest`, optionally ignoring discriminators.
  */
-export function CreateConvolutionKernelRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateConvolutionKernelRequest {
+export function CreateConvolutionKernelRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateConvolutionKernelRequest {
     if (json == null) {
         return json;
     }
@@ -117,14 +117,14 @@ export function CreateConvolutionKernelRequestFromJSONTyped(json: any, ignoreDis
 /**
  * Encodes `CreateConvolutionKernelRequest` as JSON-compatible data.
  */
-export function CreateConvolutionKernelRequestToJSON(json: any): CreateConvolutionKernelRequest {
-    return CreateConvolutionKernelRequestToJSONTyped(json, false);
+export function CreateConvolutionKernelRequestToWire(json: any): CreateConvolutionKernelRequest {
+    return CreateConvolutionKernelRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateConvolutionKernelRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateConvolutionKernelRequestToJSONTyped(value?: CreateConvolutionKernelRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateConvolutionKernelRequestToWireTyped(value?: CreateConvolutionKernelRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

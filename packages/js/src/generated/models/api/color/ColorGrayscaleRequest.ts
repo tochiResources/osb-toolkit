@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfColorGrayscaleRequest(value: object): value is ColorGr
 /**
  * Decodes JSON data into `ColorGrayscaleRequest`.
  */
-export function ColorGrayscaleRequestFromJSON(json: any): ColorGrayscaleRequest {
-    return ColorGrayscaleRequestFromJSONTyped(json, false);
+export function ColorGrayscaleRequestFromWire(json: any): ColorGrayscaleRequest {
+    return ColorGrayscaleRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorGrayscaleRequest`, optionally ignoring discriminators.
  */
-export function ColorGrayscaleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorGrayscaleRequest {
+export function ColorGrayscaleRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorGrayscaleRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': Color4FromJSON(json['color']),
+        'color': Color4FromWire(json['color']),
     };
 }
 
 /**
  * Encodes `ColorGrayscaleRequest` as JSON-compatible data.
  */
-export function ColorGrayscaleRequestToJSON(json: any): ColorGrayscaleRequest {
-    return ColorGrayscaleRequestToJSONTyped(json, false);
+export function ColorGrayscaleRequestToWire(json: any): ColorGrayscaleRequest {
+    return ColorGrayscaleRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorGrayscaleRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorGrayscaleRequestToJSONTyped(value?: ColorGrayscaleRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorGrayscaleRequestToWireTyped(value?: ColorGrayscaleRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
     };
 }
 

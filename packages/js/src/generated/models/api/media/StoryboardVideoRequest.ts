@@ -15,66 +15,66 @@
 import { mapValues } from '../../../runtime';
 import type { AudioCodec } from '../../media/AudioCodec';
 import {
-    AudioCodecFromJSON,
-    AudioCodecFromJSONTyped,
-    AudioCodecToJSON,
-    AudioCodecToJSONTyped,
+    AudioCodecFromWire,
+    AudioCodecFromWireTyped,
+    AudioCodecToWire,
+    AudioCodecToWireTyped,
 } from '../../media/AudioCodec';
 import type { Beatmap } from '../../beatmap/Beatmap';
 import {
-    BeatmapFromJSON,
-    BeatmapFromJSONTyped,
-    BeatmapToJSON,
-    BeatmapToJSONTyped,
+    BeatmapFromWire,
+    BeatmapFromWireTyped,
+    BeatmapToWire,
+    BeatmapToWireTyped,
 } from '../../beatmap/Beatmap';
 import type { FrameImageFormat } from '../../media/FrameImageFormat';
 import {
-    FrameImageFormatFromJSON,
-    FrameImageFormatFromJSONTyped,
-    FrameImageFormatToJSON,
-    FrameImageFormatToJSONTyped,
+    FrameImageFormatFromWire,
+    FrameImageFormatFromWireTyped,
+    FrameImageFormatToWire,
+    FrameImageFormatToWireTyped,
 } from '../../media/FrameImageFormat';
 import type { GameplayOptions } from '../../media/GameplayOptions';
 import {
-    GameplayOptionsFromJSON,
-    GameplayOptionsFromJSONTyped,
-    GameplayOptionsToJSON,
-    GameplayOptionsToJSONTyped,
+    GameplayOptionsFromWire,
+    GameplayOptionsFromWireTyped,
+    GameplayOptionsToWire,
+    GameplayOptionsToWireTyped,
 } from '../../media/GameplayOptions';
 import type { PixelFormat } from '../../media/PixelFormat';
 import {
-    PixelFormatFromJSON,
-    PixelFormatFromJSONTyped,
-    PixelFormatToJSON,
-    PixelFormatToJSONTyped,
+    PixelFormatFromWire,
+    PixelFormatFromWireTyped,
+    PixelFormatToWire,
+    PixelFormatToWireTyped,
 } from '../../media/PixelFormat';
 import type { ProcessingBackend } from '../../interop/ProcessingBackend';
 import {
-    ProcessingBackendFromJSON,
-    ProcessingBackendFromJSONTyped,
-    ProcessingBackendToJSON,
-    ProcessingBackendToJSONTyped,
+    ProcessingBackendFromWire,
+    ProcessingBackendFromWireTyped,
+    ProcessingBackendToWire,
+    ProcessingBackendToWireTyped,
 } from '../../interop/ProcessingBackend';
 import type { ReplayMode } from '../../media/ReplayMode';
 import {
-    ReplayModeFromJSON,
-    ReplayModeFromJSONTyped,
-    ReplayModeToJSON,
-    ReplayModeToJSONTyped,
+    ReplayModeFromWire,
+    ReplayModeFromWireTyped,
+    ReplayModeToWire,
+    ReplayModeToWireTyped,
 } from '../../media/ReplayMode';
 import type { VideoCodec } from '../../media/VideoCodec';
 import {
-    VideoCodecFromJSON,
-    VideoCodecFromJSONTyped,
-    VideoCodecToJSON,
-    VideoCodecToJSONTyped,
+    VideoCodecFromWire,
+    VideoCodecFromWireTyped,
+    VideoCodecToWire,
+    VideoCodecToWireTyped,
 } from '../../media/VideoCodec';
 import type { VideoPreset } from '../../media/VideoPreset';
 import {
-    VideoPresetFromJSON,
-    VideoPresetFromJSONTyped,
-    VideoPresetToJSON,
-    VideoPresetToJSONTyped,
+    VideoPresetFromWire,
+    VideoPresetFromWireTyped,
+    VideoPresetToWire,
+    VideoPresetToWireTyped,
 } from '../../media/VideoPreset';
 
 /**
@@ -314,25 +314,25 @@ export function instanceOfStoryboardVideoRequest(value: object): value is Storyb
 /**
  * Decodes JSON data into `StoryboardVideoRequest`.
  */
-export function StoryboardVideoRequestFromJSON(json: any): StoryboardVideoRequest {
-    return StoryboardVideoRequestFromJSONTyped(json, false);
+export function StoryboardVideoRequestFromWire(json: any): StoryboardVideoRequest {
+    return StoryboardVideoRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `StoryboardVideoRequest`, optionally ignoring discriminators.
  */
-export function StoryboardVideoRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): StoryboardVideoRequest {
+export function StoryboardVideoRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): StoryboardVideoRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'audioBitrate': json['audioBitrate'] === undefined ? undefined : json['audioBitrate'] === null ? null : json['audioBitrate'],
-        'audioCodec': json['audioCodec'] === undefined ? undefined : json['audioCodec'] === null ? null : AudioCodecFromJSON(json['audioCodec']),
+        'audioCodec': json['audioCodec'] === undefined ? undefined : json['audioCodec'] === null ? null : AudioCodecFromWire(json['audioCodec']),
         'audioPath': json['audioPath'] === undefined ? undefined : json['audioPath'] === null ? null : json['audioPath'],
-        'backend': json['backend'] == null ? undefined : ProcessingBackendFromJSON(json['backend']),
-        'beatmap': json['beatmap'] === undefined ? undefined : json['beatmap'] === null ? null : BeatmapFromJSON(json['beatmap']),
-        'codec': json['codec'] === undefined ? undefined : json['codec'] === null ? null : VideoCodecFromJSON(json['codec']),
+        'backend': json['backend'] == null ? undefined : ProcessingBackendFromWire(json['backend']),
+        'beatmap': json['beatmap'] === undefined ? undefined : json['beatmap'] === null ? null : BeatmapFromWire(json['beatmap']),
+        'codec': json['codec'] === undefined ? undefined : json['codec'] === null ? null : VideoCodecFromWire(json['codec']),
         'cpuCores': json['cpuCores'] == null ? undefined : json['cpuCores'],
         'crf': json['crf'] === undefined ? undefined : json['crf'] === null ? null : json['crf'],
         'embedMetadata': json['embedMetadata'] === undefined ? undefined : json['embedMetadata'] === null ? null : json['embedMetadata'],
@@ -340,9 +340,9 @@ export function StoryboardVideoRequestFromJSONTyped(json: any, ignoreDiscriminat
         'end': json['end'] === undefined ? undefined : json['end'] === null ? null : json['end'],
         'ffmpegPath': json['ffmpegPath'] === undefined ? undefined : json['ffmpegPath'] === null ? null : json['ffmpegPath'],
         'ffprobePath': json['ffprobePath'] === undefined ? undefined : json['ffprobePath'] === null ? null : json['ffprobePath'],
-        'format': json['format'] === undefined ? undefined : json['format'] === null ? null : FrameImageFormatFromJSON(json['format']),
+        'format': json['format'] === undefined ? undefined : json['format'] === null ? null : FrameImageFormatFromWire(json['format']),
         'fps': json['fps'] === undefined ? undefined : json['fps'] === null ? null : json['fps'],
-        'gameplay': json['gameplay'] === undefined ? undefined : json['gameplay'] === null ? null : GameplayOptionsFromJSON(json['gameplay']),
+        'gameplay': json['gameplay'] === undefined ? undefined : json['gameplay'] === null ? null : GameplayOptionsFromWire(json['gameplay']),
         'gpuAdapter': json['gpuAdapter'] === undefined ? undefined : json['gpuAdapter'] === null ? null : json['gpuAdapter'],
         'gpuIndex': json['gpuIndex'] === undefined ? undefined : json['gpuIndex'] === null ? null : json['gpuIndex'],
         'hardwareAcceleration': json['hardwareAcceleration'] == null ? undefined : json['hardwareAcceleration'],
@@ -358,9 +358,9 @@ export function StoryboardVideoRequestFromJSONTyped(json: any, ignoreDiscriminat
         'mods': json['mods'] === undefined ? undefined : json['mods'] === null ? null : json['mods'],
         'output': json['output'],
         'outputDir': json['outputDir'] === undefined ? undefined : json['outputDir'] === null ? null : json['outputDir'],
-        'pixelFormat': json['pixelFormat'] === undefined ? undefined : json['pixelFormat'] === null ? null : PixelFormatFromJSON(json['pixelFormat']),
-        'preset': json['preset'] === undefined ? undefined : json['preset'] === null ? null : VideoPresetFromJSON(json['preset']),
-        'replayMode': json['replayMode'] === undefined ? undefined : json['replayMode'] === null ? null : ReplayModeFromJSON(json['replayMode']),
+        'pixelFormat': json['pixelFormat'] === undefined ? undefined : json['pixelFormat'] === null ? null : PixelFormatFromWire(json['pixelFormat']),
+        'preset': json['preset'] === undefined ? undefined : json['preset'] === null ? null : VideoPresetFromWire(json['preset']),
+        'replayMode': json['replayMode'] === undefined ? undefined : json['replayMode'] === null ? null : ReplayModeFromWire(json['replayMode']),
         'replayPath': json['replayPath'] === undefined ? undefined : json['replayPath'] === null ? null : json['replayPath'],
         'resolutionX': json['resolutionX'] === undefined ? undefined : json['resolutionX'] === null ? null : json['resolutionX'],
         'resolutionY': json['resolutionY'] === undefined ? undefined : json['resolutionY'] === null ? null : json['resolutionY'],
@@ -380,14 +380,14 @@ export function StoryboardVideoRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `StoryboardVideoRequest` as JSON-compatible data.
  */
-export function StoryboardVideoRequestToJSON(json: any): StoryboardVideoRequest {
-    return StoryboardVideoRequestToJSONTyped(json, false);
+export function StoryboardVideoRequestToWire(json: any): StoryboardVideoRequest {
+    return StoryboardVideoRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `StoryboardVideoRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function StoryboardVideoRequestToJSONTyped(value?: StoryboardVideoRequest | null, ignoreDiscriminator: boolean = false): any {
+export function StoryboardVideoRequestToWireTyped(value?: StoryboardVideoRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -395,11 +395,11 @@ export function StoryboardVideoRequestToJSONTyped(value?: StoryboardVideoRequest
     return {
         
         'audioBitrate': value['audioBitrate'],
-        'audioCodec': AudioCodecToJSON(value['audioCodec']),
+        'audioCodec': AudioCodecToWire(value['audioCodec']),
         'audioPath': value['audioPath'],
-        'backend': ProcessingBackendToJSON(value['backend']),
-        'beatmap': BeatmapToJSON(value['beatmap']),
-        'codec': VideoCodecToJSON(value['codec']),
+        'backend': ProcessingBackendToWire(value['backend']),
+        'beatmap': BeatmapToWire(value['beatmap']),
+        'codec': VideoCodecToWire(value['codec']),
         'cpuCores': value['cpuCores'],
         'crf': value['crf'],
         'embedMetadata': value['embedMetadata'],
@@ -407,9 +407,9 @@ export function StoryboardVideoRequestToJSONTyped(value?: StoryboardVideoRequest
         'end': value['end'],
         'ffmpegPath': value['ffmpegPath'],
         'ffprobePath': value['ffprobePath'],
-        'format': FrameImageFormatToJSON(value['format']),
+        'format': FrameImageFormatToWire(value['format']),
         'fps': value['fps'],
-        'gameplay': GameplayOptionsToJSON(value['gameplay']),
+        'gameplay': GameplayOptionsToWire(value['gameplay']),
         'gpuAdapter': value['gpuAdapter'],
         'gpuIndex': value['gpuIndex'],
         'hardwareAcceleration': value['hardwareAcceleration'],
@@ -425,9 +425,9 @@ export function StoryboardVideoRequestToJSONTyped(value?: StoryboardVideoRequest
         'mods': value['mods'],
         'output': value['output'],
         'outputDir': value['outputDir'],
-        'pixelFormat': PixelFormatToJSON(value['pixelFormat']),
-        'preset': VideoPresetToJSON(value['preset']),
-        'replayMode': ReplayModeToJSON(value['replayMode']),
+        'pixelFormat': PixelFormatToWire(value['pixelFormat']),
+        'preset': VideoPresetToWire(value['preset']),
+        'replayMode': ReplayModeToWire(value['replayMode']),
         'replayPath': value['replayPath'],
         'resolutionX': value['resolutionX'],
         'resolutionY': value['resolutionY'],

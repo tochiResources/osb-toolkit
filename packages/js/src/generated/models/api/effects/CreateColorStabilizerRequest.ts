@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -64,51 +64,51 @@ export function instanceOfCreateColorStabilizerRequest(value: object): value is 
 /**
  * Decodes JSON data into `CreateColorStabilizerRequest`.
  */
-export function CreateColorStabilizerRequestFromJSON(json: any): CreateColorStabilizerRequest {
-    return CreateColorStabilizerRequestFromJSONTyped(json, false);
+export function CreateColorStabilizerRequestFromWire(json: any): CreateColorStabilizerRequest {
+    return CreateColorStabilizerRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateColorStabilizerRequest`, optionally ignoring discriminators.
  */
-export function CreateColorStabilizerRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateColorStabilizerRequest {
+export function CreateColorStabilizerRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateColorStabilizerRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'blackPoint': json['blackPoint'] === undefined ? undefined : json['blackPoint'] === null ? null : Vector2FromJSON(json['blackPoint']),
-        'midPoint': json['midPoint'] === undefined ? undefined : json['midPoint'] === null ? null : Vector2FromJSON(json['midPoint']),
+        'blackPoint': json['blackPoint'] === undefined ? undefined : json['blackPoint'] === null ? null : Vector2FromWire(json['blackPoint']),
+        'midPoint': json['midPoint'] === undefined ? undefined : json['midPoint'] === null ? null : Vector2FromWire(json['midPoint']),
         'referenceFrame': json['referenceFrame'] === undefined ? undefined : json['referenceFrame'] === null ? null : json['referenceFrame'],
         'sampleSize': json['sampleSize'] === undefined ? undefined : json['sampleSize'] === null ? null : json['sampleSize'],
         'stabilize': json['stabilize'] === undefined ? undefined : json['stabilize'] === null ? null : json['stabilize'],
-        'whitePoint': json['whitePoint'] === undefined ? undefined : json['whitePoint'] === null ? null : Vector2FromJSON(json['whitePoint']),
+        'whitePoint': json['whitePoint'] === undefined ? undefined : json['whitePoint'] === null ? null : Vector2FromWire(json['whitePoint']),
     };
 }
 
 /**
  * Encodes `CreateColorStabilizerRequest` as JSON-compatible data.
  */
-export function CreateColorStabilizerRequestToJSON(json: any): CreateColorStabilizerRequest {
-    return CreateColorStabilizerRequestToJSONTyped(json, false);
+export function CreateColorStabilizerRequestToWire(json: any): CreateColorStabilizerRequest {
+    return CreateColorStabilizerRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateColorStabilizerRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateColorStabilizerRequestToJSONTyped(value?: CreateColorStabilizerRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateColorStabilizerRequestToWireTyped(value?: CreateColorStabilizerRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'blackPoint': Vector2ToJSON(value['blackPoint']),
-        'midPoint': Vector2ToJSON(value['midPoint']),
+        'blackPoint': Vector2ToWire(value['blackPoint']),
+        'midPoint': Vector2ToWire(value['midPoint']),
         'referenceFrame': value['referenceFrame'],
         'sampleSize': value['sampleSize'],
         'stabilize': value['stabilize'],
-        'whitePoint': Vector2ToJSON(value['whitePoint']),
+        'whitePoint': Vector2ToWire(value['whitePoint']),
     };
 }
 

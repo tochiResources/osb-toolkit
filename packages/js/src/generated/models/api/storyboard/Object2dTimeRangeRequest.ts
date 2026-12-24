@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
+    Object2dFromWire,
+    Object2dFromWireTyped,
+    Object2dToWire,
+    Object2dToWireTyped,
 } from '../../storyboard/Object2d';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfObject2dTimeRangeRequest(value: object): value is Obje
 /**
  * Decodes JSON data into `Object2dTimeRangeRequest`.
  */
-export function Object2dTimeRangeRequestFromJSON(json: any): Object2dTimeRangeRequest {
-    return Object2dTimeRangeRequestFromJSONTyped(json, false);
+export function Object2dTimeRangeRequestFromWire(json: any): Object2dTimeRangeRequest {
+    return Object2dTimeRangeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Object2dTimeRangeRequest`, optionally ignoring discriminators.
  */
-export function Object2dTimeRangeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object2dTimeRangeRequest {
+export function Object2dTimeRangeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Object2dTimeRangeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'object': Object2dFromJSON(json['object']),
+        'object': Object2dFromWire(json['object']),
     };
 }
 
 /**
  * Encodes `Object2dTimeRangeRequest` as JSON-compatible data.
  */
-export function Object2dTimeRangeRequestToJSON(json: any): Object2dTimeRangeRequest {
-    return Object2dTimeRangeRequestToJSONTyped(json, false);
+export function Object2dTimeRangeRequestToWire(json: any): Object2dTimeRangeRequest {
+    return Object2dTimeRangeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Object2dTimeRangeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Object2dTimeRangeRequestToJSONTyped(value?: Object2dTimeRangeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Object2dTimeRangeRequestToWireTyped(value?: Object2dTimeRangeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'object': Object2dToJSON(value['object']),
+        'object': Object2dToWire(value['object']),
     };
 }
 

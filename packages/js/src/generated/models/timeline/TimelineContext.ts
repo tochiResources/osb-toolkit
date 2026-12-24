@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { Mapset } from './Mapset';
 import {
-    MapsetFromJSON,
-    MapsetFromJSONTyped,
-    MapsetToJSON,
-    MapsetToJSONTyped,
+    MapsetFromWire,
+    MapsetFromWireTyped,
+    MapsetToWire,
+    MapsetToWireTyped,
 } from './Mapset';
 import type { Scene } from '../scene/Scene';
 import {
-    SceneFromJSON,
-    SceneFromJSONTyped,
-    SceneToJSON,
-    SceneToJSONTyped,
+    SceneFromWire,
+    SceneFromWireTyped,
+    SceneToWire,
+    SceneToWireTyped,
 } from '../scene/Scene';
 
 /**
@@ -80,14 +80,14 @@ export function instanceOfTimelineContext(value: object): value is TimelineConte
 /**
  * Decodes JSON data into `TimelineContext`.
  */
-export function TimelineContextFromJSON(json: any): TimelineContext {
-    return TimelineContextFromJSONTyped(json, false);
+export function TimelineContextFromWire(json: any): TimelineContext {
+    return TimelineContextFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineContext`, optionally ignoring discriminators.
  */
-export function TimelineContextFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineContext {
+export function TimelineContextFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineContext {
     if (json == null) {
         return json;
     }
@@ -97,9 +97,9 @@ export function TimelineContextFromJSONTyped(json: any, ignoreDiscriminator: boo
         'activeMapset': json['activeMapset'] === undefined ? undefined : json['activeMapset'] === null ? null : json['activeMapset'],
         'endTime': json['endTime'] === undefined ? undefined : json['endTime'] === null ? null : json['endTime'],
         'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
-        'mapsets': json['mapsets'] == null ? undefined : ((json['mapsets'] as Array<any>).map(MapsetFromJSON)),
+        'mapsets': json['mapsets'] == null ? undefined : ((json['mapsets'] as Array<any>).map(MapsetFromWire)),
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'scenes': json['scenes'] == null ? undefined : ((json['scenes'] as Array<any>).map(SceneFromJSON)),
+        'scenes': json['scenes'] == null ? undefined : ((json['scenes'] as Array<any>).map(SceneFromWire)),
         'startTime': json['startTime'] === undefined ? undefined : json['startTime'] === null ? null : json['startTime'],
     };
 }
@@ -107,14 +107,14 @@ export function TimelineContextFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `TimelineContext` as JSON-compatible data.
  */
-export function TimelineContextToJSON(json: any): TimelineContext {
-    return TimelineContextToJSONTyped(json, false);
+export function TimelineContextToWire(json: any): TimelineContext {
+    return TimelineContextToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineContext` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineContextToJSONTyped(value?: TimelineContext | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineContextToWireTyped(value?: TimelineContext | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -125,9 +125,9 @@ export function TimelineContextToJSONTyped(value?: TimelineContext | null, ignor
         'activeMapset': value['activeMapset'],
         'endTime': value['endTime'],
         'index': value['index'],
-        'mapsets': value['mapsets'] == null ? undefined : ((value['mapsets'] as Array<any>).map(MapsetToJSON)),
+        'mapsets': value['mapsets'] == null ? undefined : ((value['mapsets'] as Array<any>).map(MapsetToWire)),
         'name': value['name'],
-        'scenes': value['scenes'] == null ? undefined : ((value['scenes'] as Array<any>).map(SceneToJSON)),
+        'scenes': value['scenes'] == null ? undefined : ((value['scenes'] as Array<any>).map(SceneToWire)),
         'startTime': value['startTime'],
     };
 }

@@ -15,24 +15,24 @@
 import { mapValues } from '../../runtime';
 import type { EasingBake } from '../easing/EasingBake';
 import {
-    EasingBakeFromJSON,
-    EasingBakeFromJSONTyped,
-    EasingBakeToJSON,
-    EasingBakeToJSONTyped,
+    EasingBakeFromWire,
+    EasingBakeFromWireTyped,
+    EasingBakeToWire,
+    EasingBakeToWireTyped,
 } from '../easing/EasingBake';
 import type { MotionSmoothing } from './MotionSmoothing';
 import {
-    MotionSmoothingFromJSON,
-    MotionSmoothingFromJSONTyped,
-    MotionSmoothingToJSON,
-    MotionSmoothingToJSONTyped,
+    MotionSmoothingFromWire,
+    MotionSmoothingFromWireTyped,
+    MotionSmoothingToWire,
+    MotionSmoothingToWireTyped,
 } from './MotionSmoothing';
 import type { SamplingAlgorithm } from './SamplingAlgorithm';
 import {
-    SamplingAlgorithmFromJSON,
-    SamplingAlgorithmFromJSONTyped,
-    SamplingAlgorithmToJSON,
-    SamplingAlgorithmToJSONTyped,
+    SamplingAlgorithmFromWire,
+    SamplingAlgorithmFromWireTyped,
+    SamplingAlgorithmToWire,
+    SamplingAlgorithmToWireTyped,
 } from './SamplingAlgorithm';
 
 /**
@@ -96,24 +96,24 @@ export function instanceOfMoveXSampling(value: object): value is MoveXSampling {
 /**
  * Decodes JSON data into `MoveXSampling`.
  */
-export function MoveXSamplingFromJSON(json: any): MoveXSampling {
-    return MoveXSamplingFromJSONTyped(json, false);
+export function MoveXSamplingFromWire(json: any): MoveXSampling {
+    return MoveXSamplingFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MoveXSampling`, optionally ignoring discriminators.
  */
-export function MoveXSamplingFromJSONTyped(json: any, ignoreDiscriminator: boolean): MoveXSampling {
+export function MoveXSamplingFromWireTyped(json: any, ignoreDiscriminator: boolean): MoveXSampling {
     if (json == null) {
         return json;
     }
     return {
         
-        'algorithm': json['algorithm'] === undefined ? undefined : json['algorithm'] === null ? null : SamplingAlgorithmFromJSON(json['algorithm']),
+        'algorithm': json['algorithm'] === undefined ? undefined : json['algorithm'] === null ? null : SamplingAlgorithmFromWire(json['algorithm']),
         'decimals': json['decimals'] === undefined ? undefined : json['decimals'] === null ? null : json['decimals'],
-        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromJSON(json['easingBake']),
+        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromWire(json['easingBake']),
         'endThreshold': json['endThreshold'] === undefined ? undefined : json['endThreshold'] === null ? null : json['endThreshold'],
-        'smoothing': json['smoothing'] === undefined ? undefined : json['smoothing'] === null ? null : MotionSmoothingFromJSON(json['smoothing']),
+        'smoothing': json['smoothing'] === undefined ? undefined : json['smoothing'] === null ? null : MotionSmoothingFromWire(json['smoothing']),
         'startThreshold': json['startThreshold'] === undefined ? undefined : json['startThreshold'] === null ? null : json['startThreshold'],
         'threshold': json['threshold'] === undefined ? undefined : json['threshold'] === null ? null : json['threshold'],
         'timeStep': json['timeStep'] === undefined ? undefined : json['timeStep'] === null ? null : json['timeStep'],
@@ -124,25 +124,25 @@ export function MoveXSamplingFromJSONTyped(json: any, ignoreDiscriminator: boole
 /**
  * Encodes `MoveXSampling` as JSON-compatible data.
  */
-export function MoveXSamplingToJSON(json: any): MoveXSampling {
-    return MoveXSamplingToJSONTyped(json, false);
+export function MoveXSamplingToWire(json: any): MoveXSampling {
+    return MoveXSamplingToWireTyped(json, false);
 }
 
 /**
  * Encodes `MoveXSampling` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MoveXSamplingToJSONTyped(value?: MoveXSampling | null, ignoreDiscriminator: boolean = false): any {
+export function MoveXSamplingToWireTyped(value?: MoveXSampling | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'algorithm': SamplingAlgorithmToJSON(value['algorithm']),
+        'algorithm': SamplingAlgorithmToWire(value['algorithm']),
         'decimals': value['decimals'],
-        'easingBake': EasingBakeToJSON(value['easingBake']),
+        'easingBake': EasingBakeToWire(value['easingBake']),
         'endThreshold': value['endThreshold'],
-        'smoothing': MotionSmoothingToJSON(value['smoothing']),
+        'smoothing': MotionSmoothingToWire(value['smoothing']),
         'startThreshold': value['startThreshold'],
         'threshold': value['threshold'],
         'timeStep': value['timeStep'],

@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { AePuppetPin } from './AePuppetPin';
 import {
-    AePuppetPinFromJSON,
-    AePuppetPinFromJSONTyped,
-    AePuppetPinToJSON,
-    AePuppetPinToJSONTyped,
+    AePuppetPinFromWire,
+    AePuppetPinFromWireTyped,
+    AePuppetPinToWire,
+    AePuppetPinToWireTyped,
 } from './AePuppetPin';
 
 /**
@@ -52,14 +52,14 @@ export function instanceOfAePuppet(value: object): value is AePuppet {
 /**
  * Decodes JSON data into `AePuppet`.
  */
-export function AePuppetFromJSON(json: any): AePuppet {
-    return AePuppetFromJSONTyped(json, false);
+export function AePuppetFromWire(json: any): AePuppet {
+    return AePuppetFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AePuppet`, optionally ignoring discriminators.
  */
-export function AePuppetFromJSONTyped(json: any, ignoreDiscriminator: boolean): AePuppet {
+export function AePuppetFromWireTyped(json: any, ignoreDiscriminator: boolean): AePuppet {
     if (json == null) {
         return json;
     }
@@ -67,21 +67,21 @@ export function AePuppetFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         
         'enabled': json['enabled'] == null ? undefined : json['enabled'],
         'mesh': json['mesh'] === undefined ? undefined : json['mesh'] === null ? null : json['mesh'],
-        'pins': json['pins'] == null ? undefined : ((json['pins'] as Array<any>).map(AePuppetPinFromJSON)),
+        'pins': json['pins'] == null ? undefined : ((json['pins'] as Array<any>).map(AePuppetPinFromWire)),
     };
 }
 
 /**
  * Encodes `AePuppet` as JSON-compatible data.
  */
-export function AePuppetToJSON(json: any): AePuppet {
-    return AePuppetToJSONTyped(json, false);
+export function AePuppetToWire(json: any): AePuppet {
+    return AePuppetToWireTyped(json, false);
 }
 
 /**
  * Encodes `AePuppet` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AePuppetToJSONTyped(value?: AePuppet | null, ignoreDiscriminator: boolean = false): any {
+export function AePuppetToWireTyped(value?: AePuppet | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -90,7 +90,7 @@ export function AePuppetToJSONTyped(value?: AePuppet | null, ignoreDiscriminator
         
         'enabled': value['enabled'],
         'mesh': value['mesh'],
-        'pins': value['pins'] == null ? undefined : ((value['pins'] as Array<any>).map(AePuppetPinToJSON)),
+        'pins': value['pins'] == null ? undefined : ((value['pins'] as Array<any>).map(AePuppetPinToWire)),
     };
 }
 

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { AssetCopyEntry } from '../../project/AssetCopyEntry';
 import {
-    AssetCopyEntryFromJSON,
-    AssetCopyEntryFromJSONTyped,
-    AssetCopyEntryToJSON,
-    AssetCopyEntryToJSONTyped,
+    AssetCopyEntryFromWire,
+    AssetCopyEntryFromWireTyped,
+    AssetCopyEntryToWire,
+    AssetCopyEntryToWireTyped,
 } from '../../project/AssetCopyEntry';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfAssetCopyRequest(value: object): value is AssetCopyReq
 /**
  * Decodes JSON data into `AssetCopyRequest`.
  */
-export function AssetCopyRequestFromJSON(json: any): AssetCopyRequest {
-    return AssetCopyRequestFromJSONTyped(json, false);
+export function AssetCopyRequestFromWire(json: any): AssetCopyRequest {
+    return AssetCopyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AssetCopyRequest`, optionally ignoring discriminators.
  */
-export function AssetCopyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): AssetCopyRequest {
+export function AssetCopyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): AssetCopyRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'entries': ((json['entries'] as Array<any>).map(AssetCopyEntryFromJSON)),
+        'entries': ((json['entries'] as Array<any>).map(AssetCopyEntryFromWire)),
     };
 }
 
 /**
  * Encodes `AssetCopyRequest` as JSON-compatible data.
  */
-export function AssetCopyRequestToJSON(json: any): AssetCopyRequest {
-    return AssetCopyRequestToJSONTyped(json, false);
+export function AssetCopyRequestToWire(json: any): AssetCopyRequest {
+    return AssetCopyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `AssetCopyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AssetCopyRequestToJSONTyped(value?: AssetCopyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function AssetCopyRequestToWireTyped(value?: AssetCopyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'entries': ((value['entries'] as Array<any>).map(AssetCopyEntryToJSON)),
+        'entries': ((value['entries'] as Array<any>).map(AssetCopyEntryToWire)),
     };
 }
 

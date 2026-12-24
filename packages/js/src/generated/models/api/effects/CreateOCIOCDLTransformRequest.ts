@@ -89,14 +89,14 @@ export function instanceOfCreateOCIOCDLTransformRequest(value: object): value is
 /**
  * Decodes JSON data into `CreateOCIOCDLTransformRequest`.
  */
-export function CreateOCIOCDLTransformRequestFromJSON(json: any): CreateOCIOCDLTransformRequest {
-    return CreateOCIOCDLTransformRequestFromJSONTyped(json, false);
+export function CreateOCIOCDLTransformRequestFromWire(json: any): CreateOCIOCDLTransformRequest {
+    return CreateOCIOCDLTransformRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateOCIOCDLTransformRequest`, optionally ignoring discriminators.
  */
-export function CreateOCIOCDLTransformRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateOCIOCDLTransformRequest {
+export function CreateOCIOCDLTransformRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateOCIOCDLTransformRequest {
     if (json == null) {
         return json;
     }
@@ -122,14 +122,14 @@ export function CreateOCIOCDLTransformRequestFromJSONTyped(json: any, ignoreDisc
 /**
  * Encodes `CreateOCIOCDLTransformRequest` as JSON-compatible data.
  */
-export function CreateOCIOCDLTransformRequestToJSON(json: any): CreateOCIOCDLTransformRequest {
-    return CreateOCIOCDLTransformRequestToJSONTyped(json, false);
+export function CreateOCIOCDLTransformRequestToWire(json: any): CreateOCIOCDLTransformRequest {
+    return CreateOCIOCDLTransformRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateOCIOCDLTransformRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateOCIOCDLTransformRequestToJSONTyped(value?: CreateOCIOCDLTransformRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateOCIOCDLTransformRequestToWireTyped(value?: CreateOCIOCDLTransformRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

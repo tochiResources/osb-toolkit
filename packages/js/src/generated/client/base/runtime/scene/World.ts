@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { WorldAPI } from '../../../../api/scene/WorldAPI';
 import { StoryboardObjectGenerator as StoryboardObjectGeneratorBase } from '../storyboard/StoryboardObjectGenerator';
@@ -85,7 +84,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
             : (() => {
                   throw new TypeError(`activeCamera: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new WorldAPI(this.configuration).activeCamera({ ...options, world: this.value } as Parameters<WorldAPI['activeCamera']>[0]));
+        return new WorldAPI(this.configuration).activeCamera({ ...options, world: this.value } as Parameters<WorldAPI['activeCamera']>[0]);
     }
 
     /**
@@ -128,7 +127,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
             : (() => {
                   throw new TypeError(`activeScene: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new WorldAPI(this.configuration).activeScene({ ...options, world: this.value } as Parameters<WorldAPI['activeScene']>[0]));
+        return new WorldAPI(this.configuration).activeScene({ ...options, world: this.value } as Parameters<WorldAPI['activeScene']>[0]);
     }
 
     /**
@@ -171,7 +170,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
             : (() => {
                   throw new TypeError(`activeTimeline: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new WorldAPI(this.configuration).activeTimeline({ ...options, world: this.value } as Parameters<WorldAPI['activeTimeline']>[0]));
+        return new WorldAPI(this.configuration).activeTimeline({ ...options, world: this.value } as Parameters<WorldAPI['activeTimeline']>[0]);
     }
 
     /**
@@ -206,7 +205,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
             : (() => {
                   throw new TypeError(`addCamera: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new WorldAPI(this.configuration).addCamera({ ...options, world: this.value } as Parameters<WorldAPI['addCamera']>[0]));
+        const value = new WorldAPI(this.configuration).addCamera({ ...options, world: this.value } as Parameters<WorldAPI['addCamera']>[0]);
         return this.createValueClient('World', value) as WorldRuntime;
     }
 
@@ -242,7 +241,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
             : (() => {
                   throw new TypeError(`addScene: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new WorldAPI(this.configuration).addScene({ ...options, world: this.value } as Parameters<WorldAPI['addScene']>[0]));
+        const value = new WorldAPI(this.configuration).addScene({ ...options, world: this.value } as Parameters<WorldAPI['addScene']>[0]);
         return this.createValueClient('World', value) as WorldRuntime;
     }
 
@@ -278,7 +277,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
             : (() => {
                   throw new TypeError(`addTimeline: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new WorldAPI(this.configuration).addTimeline({ ...options, world: this.value } as Parameters<WorldAPI['addTimeline']>[0]));
+        const value = new WorldAPI(this.configuration).addTimeline({ ...options, world: this.value } as Parameters<WorldAPI['addTimeline']>[0]);
         return this.createValueClient('World', value) as WorldRuntime;
     }
 
@@ -322,7 +321,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
             : (() => {
                   throw new TypeError(`generate: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new WorldAPI(this.configuration).generate({ ...options, world: this.value } as Parameters<WorldAPI['generate']>[0]));
+        return new WorldAPI(this.configuration).generate({ ...options, world: this.value } as Parameters<WorldAPI['generate']>[0]);
     }
 
     /**

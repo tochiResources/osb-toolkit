@@ -44,28 +44,28 @@ export function instanceOfAeDocumentFormat(value: any): boolean {
 /**
  * Decodes JSON data into `AeDocumentFormat`.
  */
-export function AeDocumentFormatFromJSON(json: any): AeDocumentFormat {
-    return AeDocumentFormatFromJSONTyped(json, false);
+export function AeDocumentFormatFromWire(json: any): AeDocumentFormat {
+    return AeDocumentFormatFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeDocumentFormat`, optionally ignoring discriminators.
  */
-export function AeDocumentFormatFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeDocumentFormat {
+export function AeDocumentFormatFromWireTyped(json: any, ignoreDiscriminator: boolean): AeDocumentFormat {
     return json as AeDocumentFormat;
 }
 
 /**
  * Encodes `AeDocumentFormat` as JSON-compatible data.
  */
-export function AeDocumentFormatToJSON(value?: AeDocumentFormat | null): any {
+export function AeDocumentFormatToWire(value?: AeDocumentFormat | null): any {
     return value as any;
 }
 
 /**
  * Encodes `AeDocumentFormat` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeDocumentFormatToJSONTyped(value: any, ignoreDiscriminator: boolean): AeDocumentFormat {
+export function AeDocumentFormatToWireTyped(value: any, ignoreDiscriminator: boolean): AeDocumentFormat {
     return value as AeDocumentFormat;
 }
 

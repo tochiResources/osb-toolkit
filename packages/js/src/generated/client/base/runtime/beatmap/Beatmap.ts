@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { BeatmapAPI } from '../../../../api/beatmap/BeatmapAPI';
 import type { Beatmap as BeatmapModel } from '../../../../models/beatmap/Beatmap';
@@ -71,7 +70,7 @@ export abstract class Beatmap implements Disposable {
             : (() => {
                   throw new TypeError(`beatDurationAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BeatmapAPI(this.configuration).beatDurationAt({ ...options, beatmap: this.value } as Parameters<BeatmapAPI['beatDurationAt']>[0])).value;
+        return new BeatmapAPI(this.configuration).beatDurationAt({ ...options, beatmap: this.value } as Parameters<BeatmapAPI['beatDurationAt']>[0]).value;
     }
 
     /**
@@ -106,7 +105,7 @@ export abstract class Beatmap implements Disposable {
             : (() => {
                   throw new TypeError(`bpmAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BeatmapAPI(this.configuration).bpmAt({ ...options, beatmap: this.value } as Parameters<BeatmapAPI['bpmAt']>[0])).value;
+        return new BeatmapAPI(this.configuration).bpmAt({ ...options, beatmap: this.value } as Parameters<BeatmapAPI['bpmAt']>[0]).value;
     }
 
     /**
@@ -141,7 +140,7 @@ export abstract class Beatmap implements Disposable {
             : (() => {
                   throw new TypeError(`controlPointAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BeatmapAPI(this.configuration).controlPointAt({ ...options, beatmap: this.value } as Parameters<BeatmapAPI['controlPointAt']>[0]));
+        return new BeatmapAPI(this.configuration).controlPointAt({ ...options, beatmap: this.value } as Parameters<BeatmapAPI['controlPointAt']>[0]);
     }
 
     /**
@@ -188,7 +187,7 @@ export abstract class Beatmap implements Disposable {
             : (() => {
                   throw new TypeError(`difficultyRange: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BeatmapAPI(this.configuration).difficultyRange(options)).value;
+        return new BeatmapAPI(this.configuration).difficultyRange(options).value;
     }
 
     /**
@@ -233,7 +232,7 @@ export abstract class Beatmap implements Disposable {
             : (() => {
                   throw new TypeError(`hitObjectPositionAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BeatmapAPI(this.configuration).hitObjectPositionAt({ ...options, beatmap: this.value } as Parameters<BeatmapAPI['hitObjectPositionAt']>[0]));
+        return new BeatmapAPI(this.configuration).hitObjectPositionAt({ ...options, beatmap: this.value } as Parameters<BeatmapAPI['hitObjectPositionAt']>[0]);
     }
 
     /**
@@ -287,7 +286,7 @@ export abstract class Beatmap implements Disposable {
             : (() => {
                   throw new TypeError(`timingPointAt: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BeatmapAPI(this.configuration).timingPointAt({ ...options, beatmap: this.value } as Parameters<BeatmapAPI['timingPointAt']>[0]));
+        const value = new BeatmapAPI(this.configuration).timingPointAt({ ...options, beatmap: this.value } as Parameters<BeatmapAPI['timingPointAt']>[0]);
         return this.createValueClient('ControlPoint', value) as ControlPoint;
     }
 
@@ -334,7 +333,7 @@ export abstract class Beatmap implements Disposable {
             : (() => {
                   throw new TypeError(`timingTicks: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BeatmapAPI(this.configuration).timingTicks({ ...options, beatmap: this.value } as Parameters<BeatmapAPI['timingTicks']>[0]));
+        return new BeatmapAPI(this.configuration).timingTicks({ ...options, beatmap: this.value } as Parameters<BeatmapAPI['timingTicks']>[0]);
     }
 
     /**
@@ -343,7 +342,7 @@ export abstract class Beatmap implements Disposable {
      * @returns Update the beatmap runtime value's metadata fields and return it.
      */
     configure(options: BeatmapConfigureOptions): BeatmapRuntime {
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BeatmapAPI(this.configuration).configure({ ...options, beatmap: this.value } as Parameters<BeatmapAPI['configure']>[0]));
+        const value = new BeatmapAPI(this.configuration).configure({ ...options, beatmap: this.value } as Parameters<BeatmapAPI['configure']>[0]);
         return this.createValueClient('Beatmap', value) as BeatmapRuntime;
     }
 }

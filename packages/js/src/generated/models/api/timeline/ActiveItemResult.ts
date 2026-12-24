@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { DimensionKind } from '../../scene/DimensionKind';
 import {
-    DimensionKindFromJSON,
-    DimensionKindFromJSONTyped,
-    DimensionKindToJSON,
-    DimensionKindToJSONTyped,
+    DimensionKindFromWire,
+    DimensionKindFromWireTyped,
+    DimensionKindToWire,
+    DimensionKindToWireTyped,
 } from '../../scene/DimensionKind';
 
 /**
@@ -77,21 +77,21 @@ export function instanceOfActiveItemResult(value: object): value is ActiveItemRe
 /**
  * Decodes JSON data into `ActiveItemResult`.
  */
-export function ActiveItemResultFromJSON(json: any): ActiveItemResult {
-    return ActiveItemResultFromJSONTyped(json, false);
+export function ActiveItemResultFromWire(json: any): ActiveItemResult {
+    return ActiveItemResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ActiveItemResult`, optionally ignoring discriminators.
  */
-export function ActiveItemResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): ActiveItemResult {
+export function ActiveItemResultFromWireTyped(json: any, ignoreDiscriminator: boolean): ActiveItemResult {
     if (json == null) {
         return json;
     }
     return {
         
         'activeCommands': json['activeCommands'],
-        'dimension': json['dimension'] === undefined ? undefined : json['dimension'] === null ? null : DimensionKindFromJSON(json['dimension']),
+        'dimension': json['dimension'] === undefined ? undefined : json['dimension'] === null ? null : DimensionKindFromWire(json['dimension']),
         'found': json['found'],
         'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
         'kind': json['kind'],
@@ -104,14 +104,14 @@ export function ActiveItemResultFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `ActiveItemResult` as JSON-compatible data.
  */
-export function ActiveItemResultToJSON(json: any): ActiveItemResult {
-    return ActiveItemResultToJSONTyped(json, false);
+export function ActiveItemResultToWire(json: any): ActiveItemResult {
+    return ActiveItemResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `ActiveItemResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ActiveItemResultToJSONTyped(value?: ActiveItemResult | null, ignoreDiscriminator: boolean = false): any {
+export function ActiveItemResultToWireTyped(value?: ActiveItemResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -119,7 +119,7 @@ export function ActiveItemResultToJSONTyped(value?: ActiveItemResult | null, ign
     return {
         
         'activeCommands': value['activeCommands'],
-        'dimension': DimensionKindToJSON(value['dimension']),
+        'dimension': DimensionKindToWire(value['dimension']),
         'found': value['found'],
         'index': value['index'],
         'kind': value['kind'],

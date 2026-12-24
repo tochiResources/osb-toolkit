@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -68,14 +68,14 @@ export function instanceOfCreatePaletteMapRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreatePaletteMapRequest`.
  */
-export function CreatePaletteMapRequestFromJSON(json: any): CreatePaletteMapRequest {
-    return CreatePaletteMapRequestFromJSONTyped(json, false);
+export function CreatePaletteMapRequestFromWire(json: any): CreatePaletteMapRequest {
+    return CreatePaletteMapRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreatePaletteMapRequest`, optionally ignoring discriminators.
  */
-export function CreatePaletteMapRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreatePaletteMapRequest {
+export function CreatePaletteMapRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreatePaletteMapRequest {
     if (json == null) {
         return json;
     }
@@ -85,8 +85,8 @@ export function CreatePaletteMapRequestFromJSONTyped(json: any, ignoreDiscrimina
         'flowLayer': json['flowLayer'] === undefined ? undefined : json['flowLayer'] === null ? null : json['flowLayer'],
         'phase': json['phase'] === undefined ? undefined : json['phase'] === null ? null : json['phase'],
         'property': json['property'] === undefined ? undefined : json['property'] === null ? null : json['property'],
-        'sampleA': json['sampleA'] === undefined ? undefined : json['sampleA'] === null ? null : Vector2FromJSON(json['sampleA']),
-        'sampleB': json['sampleB'] === undefined ? undefined : json['sampleB'] === null ? null : Vector2FromJSON(json['sampleB']),
+        'sampleA': json['sampleA'] === undefined ? undefined : json['sampleA'] === null ? null : Vector2FromWire(json['sampleA']),
+        'sampleB': json['sampleB'] === undefined ? undefined : json['sampleB'] === null ? null : Vector2FromWire(json['sampleB']),
         'smoothness': json['smoothness'] === undefined ? undefined : json['smoothness'] === null ? null : json['smoothness'],
     };
 }
@@ -94,14 +94,14 @@ export function CreatePaletteMapRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreatePaletteMapRequest` as JSON-compatible data.
  */
-export function CreatePaletteMapRequestToJSON(json: any): CreatePaletteMapRequest {
-    return CreatePaletteMapRequestToJSONTyped(json, false);
+export function CreatePaletteMapRequestToWire(json: any): CreatePaletteMapRequest {
+    return CreatePaletteMapRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreatePaletteMapRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreatePaletteMapRequestToJSONTyped(value?: CreatePaletteMapRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreatePaletteMapRequestToWireTyped(value?: CreatePaletteMapRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -112,8 +112,8 @@ export function CreatePaletteMapRequestToJSONTyped(value?: CreatePaletteMapReque
         'flowLayer': value['flowLayer'],
         'phase': value['phase'],
         'property': value['property'],
-        'sampleA': Vector2ToJSON(value['sampleA']),
-        'sampleB': Vector2ToJSON(value['sampleB']),
+        'sampleA': Vector2ToWire(value['sampleA']),
+        'sampleB': Vector2ToWire(value['sampleB']),
         'smoothness': value['smoothness'],
     };
 }

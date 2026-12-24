@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { CurveSpec } from '../../curve/CurveSpec';
 import {
-    CurveSpecFromJSON,
-    CurveSpecFromJSONTyped,
-    CurveSpecToJSON,
-    CurveSpecToJSONTyped,
+    CurveSpecFromWire,
+    CurveSpecFromWireTyped,
+    CurveSpecToWire,
+    CurveSpecToWireTyped,
 } from '../../curve/CurveSpec';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfCurveOffsetRequest(value: object): value is CurveOffse
 /**
  * Decodes JSON data into `CurveOffsetRequest`.
  */
-export function CurveOffsetRequestFromJSON(json: any): CurveOffsetRequest {
-    return CurveOffsetRequestFromJSONTyped(json, false);
+export function CurveOffsetRequestFromWire(json: any): CurveOffsetRequest {
+    return CurveOffsetRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CurveOffsetRequest`, optionally ignoring discriminators.
  */
-export function CurveOffsetRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CurveOffsetRequest {
+export function CurveOffsetRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CurveOffsetRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'curve': CurveSpecFromJSON(json['curve']),
+        'curve': CurveSpecFromWire(json['curve']),
         'distance': json['distance'],
     };
 }
@@ -71,21 +71,21 @@ export function CurveOffsetRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `CurveOffsetRequest` as JSON-compatible data.
  */
-export function CurveOffsetRequestToJSON(json: any): CurveOffsetRequest {
-    return CurveOffsetRequestToJSONTyped(json, false);
+export function CurveOffsetRequestToWire(json: any): CurveOffsetRequest {
+    return CurveOffsetRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CurveOffsetRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CurveOffsetRequestToJSONTyped(value?: CurveOffsetRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CurveOffsetRequestToWireTyped(value?: CurveOffsetRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'curve': CurveSpecToJSON(value['curve']),
+        'curve': CurveSpecToWire(value['curve']),
         'distance': value['distance'],
     };
 }

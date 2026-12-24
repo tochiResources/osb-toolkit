@@ -81,14 +81,14 @@ export function instanceOfCreateVRConverterRequest(value: object): value is Crea
 /**
  * Decodes JSON data into `CreateVRConverterRequest`.
  */
-export function CreateVRConverterRequestFromJSON(json: any): CreateVRConverterRequest {
-    return CreateVRConverterRequestFromJSONTyped(json, false);
+export function CreateVRConverterRequestFromWire(json: any): CreateVRConverterRequest {
+    return CreateVRConverterRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateVRConverterRequest`, optionally ignoring discriminators.
  */
-export function CreateVRConverterRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateVRConverterRequest {
+export function CreateVRConverterRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateVRConverterRequest {
     if (json == null) {
         return json;
     }
@@ -112,14 +112,14 @@ export function CreateVRConverterRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `CreateVRConverterRequest` as JSON-compatible data.
  */
-export function CreateVRConverterRequestToJSON(json: any): CreateVRConverterRequest {
-    return CreateVRConverterRequestToJSONTyped(json, false);
+export function CreateVRConverterRequestToWire(json: any): CreateVRConverterRequest {
+    return CreateVRConverterRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateVRConverterRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateVRConverterRequestToJSONTyped(value?: CreateVRConverterRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateVRConverterRequestToWireTyped(value?: CreateVRConverterRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

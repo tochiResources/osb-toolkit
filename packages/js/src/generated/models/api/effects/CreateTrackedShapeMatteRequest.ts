@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -64,14 +64,14 @@ export function instanceOfCreateTrackedShapeMatteRequest(value: object): value i
 /**
  * Decodes JSON data into `CreateTrackedShapeMatteRequest`.
  */
-export function CreateTrackedShapeMatteRequestFromJSON(json: any): CreateTrackedShapeMatteRequest {
-    return CreateTrackedShapeMatteRequestFromJSONTyped(json, false);
+export function CreateTrackedShapeMatteRequestFromWire(json: any): CreateTrackedShapeMatteRequest {
+    return CreateTrackedShapeMatteRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateTrackedShapeMatteRequest`, optionally ignoring discriminators.
  */
-export function CreateTrackedShapeMatteRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateTrackedShapeMatteRequest {
+export function CreateTrackedShapeMatteRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateTrackedShapeMatteRequest {
     if (json == null) {
         return json;
     }
@@ -82,21 +82,21 @@ export function CreateTrackedShapeMatteRequestFromJSONTyped(json: any, ignoreDis
         'opacity': json['opacity'] === undefined ? undefined : json['opacity'] === null ? null : json['opacity'],
         'renderEdgeWidth': json['renderEdgeWidth'] === undefined ? undefined : json['renderEdgeWidth'] === null ? null : json['renderEdgeWidth'],
         'renderType': json['renderType'] === undefined ? undefined : json['renderType'] === null ? null : json['renderType'],
-        'shapeColour': json['shapeColour'] === undefined ? undefined : json['shapeColour'] === null ? null : Color4FromJSON(json['shapeColour']),
+        'shapeColour': json['shapeColour'] === undefined ? undefined : json['shapeColour'] === null ? null : Color4FromWire(json['shapeColour']),
     };
 }
 
 /**
  * Encodes `CreateTrackedShapeMatteRequest` as JSON-compatible data.
  */
-export function CreateTrackedShapeMatteRequestToJSON(json: any): CreateTrackedShapeMatteRequest {
-    return CreateTrackedShapeMatteRequestToJSONTyped(json, false);
+export function CreateTrackedShapeMatteRequestToWire(json: any): CreateTrackedShapeMatteRequest {
+    return CreateTrackedShapeMatteRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateTrackedShapeMatteRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateTrackedShapeMatteRequestToJSONTyped(value?: CreateTrackedShapeMatteRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateTrackedShapeMatteRequestToWireTyped(value?: CreateTrackedShapeMatteRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -108,7 +108,7 @@ export function CreateTrackedShapeMatteRequestToJSONTyped(value?: CreateTrackedS
         'opacity': value['opacity'],
         'renderEdgeWidth': value['renderEdgeWidth'],
         'renderType': value['renderType'],
-        'shapeColour': Color4ToJSON(value['shapeColour']),
+        'shapeColour': Color4ToWire(value['shapeColour']),
     };
 }
 

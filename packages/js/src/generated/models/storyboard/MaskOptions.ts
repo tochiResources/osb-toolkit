@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { MaskPoint } from './MaskPoint';
 import {
-    MaskPointFromJSON,
-    MaskPointFromJSONTyped,
-    MaskPointToJSON,
-    MaskPointToJSONTyped,
+    MaskPointFromWire,
+    MaskPointFromWireTyped,
+    MaskPointToWire,
+    MaskPointToWireTyped,
 } from './MaskPoint';
 import type { MaskTest } from './MaskTest';
 import {
-    MaskTestFromJSON,
-    MaskTestFromJSONTyped,
-    MaskTestToJSON,
-    MaskTestToJSONTyped,
+    MaskTestFromWire,
+    MaskTestFromWireTyped,
+    MaskTestToWire,
+    MaskTestToWireTyped,
 } from './MaskTest';
 
 /**
@@ -65,22 +65,22 @@ export function instanceOfMaskOptions(value: object): value is MaskOptions {
 /**
  * Decodes JSON data into `MaskOptions`.
  */
-export function MaskOptionsFromJSON(json: any): MaskOptions {
-    return MaskOptionsFromJSONTyped(json, false);
+export function MaskOptionsFromWire(json: any): MaskOptions {
+    return MaskOptionsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MaskOptions`, optionally ignoring discriminators.
  */
-export function MaskOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): MaskOptions {
+export function MaskOptionsFromWireTyped(json: any, ignoreDiscriminator: boolean): MaskOptions {
     if (json == null) {
         return json;
     }
     return {
         
         'step': json['step'] === undefined ? undefined : json['step'] === null ? null : json['step'],
-        'test': json['test'] == null ? undefined : MaskTestFromJSON(json['test']),
-        'textureSize': json['textureSize'] === undefined ? undefined : json['textureSize'] === null ? null : MaskPointFromJSON(json['textureSize']),
+        'test': json['test'] == null ? undefined : MaskTestFromWire(json['test']),
+        'textureSize': json['textureSize'] === undefined ? undefined : json['textureSize'] === null ? null : MaskPointFromWire(json['textureSize']),
         'tolerance': json['tolerance'] === undefined ? undefined : json['tolerance'] === null ? null : json['tolerance'],
     };
 }
@@ -88,14 +88,14 @@ export function MaskOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `MaskOptions` as JSON-compatible data.
  */
-export function MaskOptionsToJSON(json: any): MaskOptions {
-    return MaskOptionsToJSONTyped(json, false);
+export function MaskOptionsToWire(json: any): MaskOptions {
+    return MaskOptionsToWireTyped(json, false);
 }
 
 /**
  * Encodes `MaskOptions` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MaskOptionsToJSONTyped(value?: MaskOptions | null, ignoreDiscriminator: boolean = false): any {
+export function MaskOptionsToWireTyped(value?: MaskOptions | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -103,8 +103,8 @@ export function MaskOptionsToJSONTyped(value?: MaskOptions | null, ignoreDiscrim
     return {
         
         'step': value['step'],
-        'test': MaskTestToJSON(value['test']),
-        'textureSize': MaskPointToJSON(value['textureSize']),
+        'test': MaskTestToWire(value['test']),
+        'textureSize': MaskPointToWire(value['textureSize']),
         'tolerance': value['tolerance'],
     };
 }

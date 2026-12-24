@@ -43,14 +43,14 @@ export function instanceOfAeBrewComposition(value: object): value is AeBrewCompo
 /**
  * Decodes JSON data into `AeBrewComposition`.
  */
-export function AeBrewCompositionFromJSON(json: any): AeBrewComposition {
-    return AeBrewCompositionFromJSONTyped(json, false);
+export function AeBrewCompositionFromWire(json: any): AeBrewComposition {
+    return AeBrewCompositionFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeBrewComposition`, optionally ignoring discriminators.
  */
-export function AeBrewCompositionFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeBrewComposition {
+export function AeBrewCompositionFromWireTyped(json: any, ignoreDiscriminator: boolean): AeBrewComposition {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function AeBrewCompositionFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `AeBrewComposition` as JSON-compatible data.
  */
-export function AeBrewCompositionToJSON(json: any): AeBrewComposition {
-    return AeBrewCompositionToJSONTyped(json, false);
+export function AeBrewCompositionToWire(json: any): AeBrewComposition {
+    return AeBrewCompositionToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeBrewComposition` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeBrewCompositionToJSONTyped(value?: AeBrewComposition | null, ignoreDiscriminator: boolean = false): any {
+export function AeBrewCompositionToWireTyped(value?: AeBrewComposition | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

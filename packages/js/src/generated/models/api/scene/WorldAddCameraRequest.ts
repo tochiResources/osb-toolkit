@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { SceneCameraValue } from '../../scene/SceneCameraValue';
 import {
-    SceneCameraValueFromJSON,
-    SceneCameraValueFromJSONTyped,
-    SceneCameraValueToJSON,
-    SceneCameraValueToJSONTyped,
+    SceneCameraValueFromWire,
+    SceneCameraValueFromWireTyped,
+    SceneCameraValueToWire,
+    SceneCameraValueToWireTyped,
 } from '../../scene/SceneCameraValue';
 import type { World } from '../../scene/World';
 import {
-    WorldFromJSON,
-    WorldFromJSONTyped,
-    WorldToJSON,
-    WorldToJSONTyped,
+    WorldFromWire,
+    WorldFromWireTyped,
+    WorldToWire,
+    WorldToWireTyped,
 } from '../../scene/World';
 
 /**
@@ -57,43 +57,43 @@ export function instanceOfWorldAddCameraRequest(value: object): value is WorldAd
 /**
  * Decodes JSON data into `WorldAddCameraRequest`.
  */
-export function WorldAddCameraRequestFromJSON(json: any): WorldAddCameraRequest {
-    return WorldAddCameraRequestFromJSONTyped(json, false);
+export function WorldAddCameraRequestFromWire(json: any): WorldAddCameraRequest {
+    return WorldAddCameraRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `WorldAddCameraRequest`, optionally ignoring discriminators.
  */
-export function WorldAddCameraRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): WorldAddCameraRequest {
+export function WorldAddCameraRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): WorldAddCameraRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'camera': SceneCameraValueFromJSON(json['camera']),
-        'world': WorldFromJSON(json['world']),
+        'camera': SceneCameraValueFromWire(json['camera']),
+        'world': WorldFromWire(json['world']),
     };
 }
 
 /**
  * Encodes `WorldAddCameraRequest` as JSON-compatible data.
  */
-export function WorldAddCameraRequestToJSON(json: any): WorldAddCameraRequest {
-    return WorldAddCameraRequestToJSONTyped(json, false);
+export function WorldAddCameraRequestToWire(json: any): WorldAddCameraRequest {
+    return WorldAddCameraRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `WorldAddCameraRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function WorldAddCameraRequestToJSONTyped(value?: WorldAddCameraRequest | null, ignoreDiscriminator: boolean = false): any {
+export function WorldAddCameraRequestToWireTyped(value?: WorldAddCameraRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'camera': SceneCameraValueToJSON(value['camera']),
-        'world': WorldToJSON(value['world']),
+        'camera': SceneCameraValueToWire(value['camera']),
+        'world': WorldToWire(value['world']),
     };
 }
 

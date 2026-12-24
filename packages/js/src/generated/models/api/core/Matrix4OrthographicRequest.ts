@@ -63,14 +63,14 @@ export function instanceOfMatrix4OrthographicRequest(value: object): value is Ma
 /**
  * Decodes JSON data into `Matrix4OrthographicRequest`.
  */
-export function Matrix4OrthographicRequestFromJSON(json: any): Matrix4OrthographicRequest {
-    return Matrix4OrthographicRequestFromJSONTyped(json, false);
+export function Matrix4OrthographicRequestFromWire(json: any): Matrix4OrthographicRequest {
+    return Matrix4OrthographicRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Matrix4OrthographicRequest`, optionally ignoring discriminators.
  */
-export function Matrix4OrthographicRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Matrix4OrthographicRequest {
+export function Matrix4OrthographicRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Matrix4OrthographicRequest {
     if (json == null) {
         return json;
     }
@@ -88,14 +88,14 @@ export function Matrix4OrthographicRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `Matrix4OrthographicRequest` as JSON-compatible data.
  */
-export function Matrix4OrthographicRequestToJSON(json: any): Matrix4OrthographicRequest {
-    return Matrix4OrthographicRequestToJSONTyped(json, false);
+export function Matrix4OrthographicRequestToWire(json: any): Matrix4OrthographicRequest {
+    return Matrix4OrthographicRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Matrix4OrthographicRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Matrix4OrthographicRequestToJSONTyped(value?: Matrix4OrthographicRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Matrix4OrthographicRequestToWireTyped(value?: Matrix4OrthographicRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

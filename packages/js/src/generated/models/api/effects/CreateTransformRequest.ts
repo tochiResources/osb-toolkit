@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -88,22 +88,22 @@ export function instanceOfCreateTransformRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateTransformRequest`.
  */
-export function CreateTransformRequestFromJSON(json: any): CreateTransformRequest {
-    return CreateTransformRequestFromJSONTyped(json, false);
+export function CreateTransformRequestFromWire(json: any): CreateTransformRequest {
+    return CreateTransformRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateTransformRequest`, optionally ignoring discriminators.
  */
-export function CreateTransformRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateTransformRequest {
+export function CreateTransformRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateTransformRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'anchor': json['anchor'] === undefined ? undefined : json['anchor'] === null ? null : Vector2FromJSON(json['anchor']),
+        'anchor': json['anchor'] === undefined ? undefined : json['anchor'] === null ? null : Vector2FromWire(json['anchor']),
         'opacity': json['opacity'] === undefined ? undefined : json['opacity'] === null ? null : json['opacity'],
-        'position': json['position'] === undefined ? undefined : json['position'] === null ? null : Vector2FromJSON(json['position']),
+        'position': json['position'] === undefined ? undefined : json['position'] === null ? null : Vector2FromWire(json['position']),
         'rotation': json['rotation'] === undefined ? undefined : json['rotation'] === null ? null : json['rotation'],
         'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : json['sampling'],
         'scaleHeight': json['scaleHeight'] === undefined ? undefined : json['scaleHeight'] === null ? null : json['scaleHeight'],
@@ -119,23 +119,23 @@ export function CreateTransformRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateTransformRequest` as JSON-compatible data.
  */
-export function CreateTransformRequestToJSON(json: any): CreateTransformRequest {
-    return CreateTransformRequestToJSONTyped(json, false);
+export function CreateTransformRequestToWire(json: any): CreateTransformRequest {
+    return CreateTransformRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateTransformRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateTransformRequestToJSONTyped(value?: CreateTransformRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateTransformRequestToWireTyped(value?: CreateTransformRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'anchor': Vector2ToJSON(value['anchor']),
+        'anchor': Vector2ToWire(value['anchor']),
         'opacity': value['opacity'],
-        'position': Vector2ToJSON(value['position']),
+        'position': Vector2ToWire(value['position']),
         'rotation': value['rotation'],
         'sampling': value['sampling'],
         'scaleHeight': value['scaleHeight'],

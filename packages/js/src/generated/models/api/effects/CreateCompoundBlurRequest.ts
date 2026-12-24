@@ -49,14 +49,14 @@ export function instanceOfCreateCompoundBlurRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateCompoundBlurRequest`.
  */
-export function CreateCompoundBlurRequestFromJSON(json: any): CreateCompoundBlurRequest {
-    return CreateCompoundBlurRequestFromJSONTyped(json, false);
+export function CreateCompoundBlurRequestFromWire(json: any): CreateCompoundBlurRequest {
+    return CreateCompoundBlurRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateCompoundBlurRequest`, optionally ignoring discriminators.
  */
-export function CreateCompoundBlurRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCompoundBlurRequest {
+export function CreateCompoundBlurRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateCompoundBlurRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function CreateCompoundBlurRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateCompoundBlurRequest` as JSON-compatible data.
  */
-export function CreateCompoundBlurRequestToJSON(json: any): CreateCompoundBlurRequest {
-    return CreateCompoundBlurRequestToJSONTyped(json, false);
+export function CreateCompoundBlurRequestToWire(json: any): CreateCompoundBlurRequest {
+    return CreateCompoundBlurRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateCompoundBlurRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateCompoundBlurRequestToJSONTyped(value?: CreateCompoundBlurRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateCompoundBlurRequestToWireTyped(value?: CreateCompoundBlurRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

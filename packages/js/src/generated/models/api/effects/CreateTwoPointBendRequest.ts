@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -60,14 +60,14 @@ export function instanceOfCreateTwoPointBendRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateTwoPointBendRequest`.
  */
-export function CreateTwoPointBendRequestFromJSON(json: any): CreateTwoPointBendRequest {
-    return CreateTwoPointBendRequestFromJSONTyped(json, false);
+export function CreateTwoPointBendRequestFromWire(json: any): CreateTwoPointBendRequest {
+    return CreateTwoPointBendRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateTwoPointBendRequest`, optionally ignoring discriminators.
  */
-export function CreateTwoPointBendRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateTwoPointBendRequest {
+export function CreateTwoPointBendRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateTwoPointBendRequest {
     if (json == null) {
         return json;
     }
@@ -75,23 +75,23 @@ export function CreateTwoPointBendRequestFromJSONTyped(json: any, ignoreDiscrimi
         
         'bend': json['bend'] === undefined ? undefined : json['bend'] === null ? null : json['bend'],
         'distort': json['distort'] === undefined ? undefined : json['distort'] === null ? null : json['distort'],
-        'end': json['end'] === undefined ? undefined : json['end'] === null ? null : Vector2FromJSON(json['end']),
+        'end': json['end'] === undefined ? undefined : json['end'] === null ? null : Vector2FromWire(json['end']),
         'renderPrestart': json['renderPrestart'] === undefined ? undefined : json['renderPrestart'] === null ? null : json['renderPrestart'],
-        'start': json['start'] === undefined ? undefined : json['start'] === null ? null : Vector2FromJSON(json['start']),
+        'start': json['start'] === undefined ? undefined : json['start'] === null ? null : Vector2FromWire(json['start']),
     };
 }
 
 /**
  * Encodes `CreateTwoPointBendRequest` as JSON-compatible data.
  */
-export function CreateTwoPointBendRequestToJSON(json: any): CreateTwoPointBendRequest {
-    return CreateTwoPointBendRequestToJSONTyped(json, false);
+export function CreateTwoPointBendRequestToWire(json: any): CreateTwoPointBendRequest {
+    return CreateTwoPointBendRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateTwoPointBendRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateTwoPointBendRequestToJSONTyped(value?: CreateTwoPointBendRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateTwoPointBendRequestToWireTyped(value?: CreateTwoPointBendRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -100,9 +100,9 @@ export function CreateTwoPointBendRequestToJSONTyped(value?: CreateTwoPointBendR
         
         'bend': value['bend'],
         'distort': value['distort'],
-        'end': Vector2ToJSON(value['end']),
+        'end': Vector2ToWire(value['end']),
         'renderPrestart': value['renderPrestart'],
-        'start': Vector2ToJSON(value['start']),
+        'start': Vector2ToWire(value['start']),
     };
 }
 

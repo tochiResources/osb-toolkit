@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { CurveSpec } from '../../curve/CurveSpec';
 import {
-    CurveSpecFromJSON,
-    CurveSpecFromJSONTyped,
-    CurveSpecToJSON,
-    CurveSpecToJSONTyped,
+    CurveSpecFromWire,
+    CurveSpecFromWireTyped,
+    CurveSpecToWire,
+    CurveSpecToWireTyped,
 } from '../../curve/CurveSpec';
 
 /**
@@ -54,21 +54,21 @@ export function instanceOfCurvePointRequest(value: object): value is CurvePointR
 /**
  * Decodes JSON data into `CurvePointRequest`.
  */
-export function CurvePointRequestFromJSON(json: any): CurvePointRequest {
-    return CurvePointRequestFromJSONTyped(json, false);
+export function CurvePointRequestFromWire(json: any): CurvePointRequest {
+    return CurvePointRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CurvePointRequest`, optionally ignoring discriminators.
  */
-export function CurvePointRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CurvePointRequest {
+export function CurvePointRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CurvePointRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'byArcLength': json['byArcLength'] === undefined ? undefined : json['byArcLength'] === null ? null : json['byArcLength'],
-        'curve': CurveSpecFromJSON(json['curve']),
+        'curve': CurveSpecFromWire(json['curve']),
         't': json['t'],
     };
 }
@@ -76,14 +76,14 @@ export function CurvePointRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `CurvePointRequest` as JSON-compatible data.
  */
-export function CurvePointRequestToJSON(json: any): CurvePointRequest {
-    return CurvePointRequestToJSONTyped(json, false);
+export function CurvePointRequestToWire(json: any): CurvePointRequest {
+    return CurvePointRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CurvePointRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CurvePointRequestToJSONTyped(value?: CurvePointRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CurvePointRequestToWireTyped(value?: CurvePointRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -91,7 +91,7 @@ export function CurvePointRequestToJSONTyped(value?: CurvePointRequest | null, i
     return {
         
         'byArcLength': value['byArcLength'],
-        'curve': CurveSpecToJSON(value['curve']),
+        'curve': CurveSpecToWire(value['curve']),
         't': value['t'],
     };
 }

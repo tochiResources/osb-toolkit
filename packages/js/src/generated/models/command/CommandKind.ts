@@ -49,28 +49,28 @@ export function instanceOfCommandKind(value: any): boolean {
 /**
  * Decodes JSON data into `CommandKind`.
  */
-export function CommandKindFromJSON(json: any): CommandKind {
-    return CommandKindFromJSONTyped(json, false);
+export function CommandKindFromWire(json: any): CommandKind {
+    return CommandKindFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandKind`, optionally ignoring discriminators.
  */
-export function CommandKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandKind {
+export function CommandKindFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandKind {
     return json as CommandKind;
 }
 
 /**
  * Encodes `CommandKind` as JSON-compatible data.
  */
-export function CommandKindToJSON(value?: CommandKind | null): any {
+export function CommandKindToWire(value?: CommandKind | null): any {
     return value as any;
 }
 
 /**
  * Encodes `CommandKind` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandKindToJSONTyped(value: any, ignoreDiscriminator: boolean): CommandKind {
+export function CommandKindToWireTyped(value: any, ignoreDiscriminator: boolean): CommandKind {
     return value as CommandKind;
 }
 

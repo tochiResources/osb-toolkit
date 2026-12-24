@@ -57,14 +57,14 @@ export function instanceOfCreateVRDeNoiseRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateVRDeNoiseRequest`.
  */
-export function CreateVRDeNoiseRequestFromJSON(json: any): CreateVRDeNoiseRequest {
-    return CreateVRDeNoiseRequestFromJSONTyped(json, false);
+export function CreateVRDeNoiseRequestFromWire(json: any): CreateVRDeNoiseRequest {
+    return CreateVRDeNoiseRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateVRDeNoiseRequest`, optionally ignoring discriminators.
  */
-export function CreateVRDeNoiseRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateVRDeNoiseRequest {
+export function CreateVRDeNoiseRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateVRDeNoiseRequest {
     if (json == null) {
         return json;
     }
@@ -82,14 +82,14 @@ export function CreateVRDeNoiseRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateVRDeNoiseRequest` as JSON-compatible data.
  */
-export function CreateVRDeNoiseRequestToJSON(json: any): CreateVRDeNoiseRequest {
-    return CreateVRDeNoiseRequestToJSONTyped(json, false);
+export function CreateVRDeNoiseRequestToWire(json: any): CreateVRDeNoiseRequest {
+    return CreateVRDeNoiseRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateVRDeNoiseRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateVRDeNoiseRequestToJSONTyped(value?: CreateVRDeNoiseRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateVRDeNoiseRequestToWireTyped(value?: CreateVRDeNoiseRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

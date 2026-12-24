@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
-    Object3dFromJSON,
-    Object3dFromJSONTyped,
-    Object3dToJSON,
-    Object3dToJSONTyped,
+    Object3dFromWire,
+    Object3dFromWireTyped,
+    Object3dToWire,
+    Object3dToWireTyped,
 } from '../../storyboard/Object3d';
 
 /**
@@ -60,14 +60,14 @@ export function instanceOfNode3dTriggerRequest(value: object): value is Node3dTr
 /**
  * Decodes JSON data into `Node3dTriggerRequest`.
  */
-export function Node3dTriggerRequestFromJSON(json: any): Node3dTriggerRequest {
-    return Node3dTriggerRequestFromJSONTyped(json, false);
+export function Node3dTriggerRequestFromWire(json: any): Node3dTriggerRequest {
+    return Node3dTriggerRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node3dTriggerRequest`, optionally ignoring discriminators.
  */
-export function Node3dTriggerRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node3dTriggerRequest {
+export function Node3dTriggerRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Node3dTriggerRequest {
     if (json == null) {
         return json;
     }
@@ -76,7 +76,7 @@ export function Node3dTriggerRequestFromJSONTyped(json: any, ignoreDiscriminator
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
         'group': json['group'] == null ? undefined : json['group'],
         'name': json['name'] == null ? undefined : json['name'],
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromJSON(json['object']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromWire(json['object']),
         'startTime': json['startTime'] == null ? undefined : json['startTime'],
     };
 }
@@ -84,14 +84,14 @@ export function Node3dTriggerRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `Node3dTriggerRequest` as JSON-compatible data.
  */
-export function Node3dTriggerRequestToJSON(json: any): Node3dTriggerRequest {
-    return Node3dTriggerRequestToJSONTyped(json, false);
+export function Node3dTriggerRequestToWire(json: any): Node3dTriggerRequest {
+    return Node3dTriggerRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node3dTriggerRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node3dTriggerRequestToJSONTyped(value?: Node3dTriggerRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Node3dTriggerRequestToWireTyped(value?: Node3dTriggerRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -101,7 +101,7 @@ export function Node3dTriggerRequestToJSONTyped(value?: Node3dTriggerRequest | n
         'endTime': value['endTime'],
         'group': value['group'],
         'name': value['name'],
-        'object': Object3dToJSON(value['object']),
+        'object': Object3dToWire(value['object']),
         'startTime': value['startTime'],
     };
 }

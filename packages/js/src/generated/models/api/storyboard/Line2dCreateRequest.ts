@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { OsbOrigin } from '../../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../../core/OsbOrigin';
 
 /**
@@ -59,14 +59,14 @@ export function instanceOfLine2dCreateRequest(value: object): value is Line2dCre
 /**
  * Decodes JSON data into `Line2dCreateRequest`.
  */
-export function Line2dCreateRequestFromJSON(json: any): Line2dCreateRequest {
-    return Line2dCreateRequestFromJSONTyped(json, false);
+export function Line2dCreateRequestFromWire(json: any): Line2dCreateRequest {
+    return Line2dCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Line2dCreateRequest`, optionally ignoring discriminators.
  */
-export function Line2dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Line2dCreateRequest {
+export function Line2dCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Line2dCreateRequest {
     if (json == null) {
         return json;
     }
@@ -74,7 +74,7 @@ export function Line2dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator:
         
         'bitmapSize': json['bitmapSize'] === undefined ? undefined : json['bitmapSize'] === null ? null : json['bitmapSize'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : OsbOriginFromJSON(json['origin']),
+        'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : OsbOriginFromWire(json['origin']),
         'texturePath': json['texturePath'],
     };
 }
@@ -82,14 +82,14 @@ export function Line2dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `Line2dCreateRequest` as JSON-compatible data.
  */
-export function Line2dCreateRequestToJSON(json: any): Line2dCreateRequest {
-    return Line2dCreateRequestToJSONTyped(json, false);
+export function Line2dCreateRequestToWire(json: any): Line2dCreateRequest {
+    return Line2dCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Line2dCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Line2dCreateRequestToJSONTyped(value?: Line2dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Line2dCreateRequestToWireTyped(value?: Line2dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -98,7 +98,7 @@ export function Line2dCreateRequestToJSONTyped(value?: Line2dCreateRequest | nul
         
         'bitmapSize': value['bitmapSize'],
         'name': value['name'],
-        'origin': OsbOriginToJSON(value['origin']),
+        'origin': OsbOriginToWire(value['origin']),
         'texturePath': value['texturePath'],
     };
 }

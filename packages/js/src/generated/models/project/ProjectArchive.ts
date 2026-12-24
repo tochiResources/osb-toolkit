@@ -23,7 +23,7 @@ export interface ProjectArchive {
     /**
      * The archive bytes (empty when written to `path`).
      */
-    bytes?: Array<number>;
+    bytes?: Uint8Array;
     /**
      * The file the archive was written to.
      */
@@ -41,14 +41,14 @@ export function instanceOfProjectArchive(value: object): value is ProjectArchive
 /**
  * Decodes JSON data into `ProjectArchive`.
  */
-export function ProjectArchiveFromJSON(json: any): ProjectArchive {
-    return ProjectArchiveFromJSONTyped(json, false);
+export function ProjectArchiveFromWire(json: any): ProjectArchive {
+    return ProjectArchiveFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ProjectArchive`, optionally ignoring discriminators.
  */
-export function ProjectArchiveFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProjectArchive {
+export function ProjectArchiveFromWireTyped(json: any, ignoreDiscriminator: boolean): ProjectArchive {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function ProjectArchiveFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `ProjectArchive` as JSON-compatible data.
  */
-export function ProjectArchiveToJSON(json: any): ProjectArchive {
-    return ProjectArchiveToJSONTyped(json, false);
+export function ProjectArchiveToWire(json: any): ProjectArchive {
+    return ProjectArchiveToWireTyped(json, false);
 }
 
 /**
  * Encodes `ProjectArchive` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ProjectArchiveToJSONTyped(value?: ProjectArchive | null, ignoreDiscriminator: boolean = false): any {
+export function ProjectArchiveToWireTyped(value?: ProjectArchive | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

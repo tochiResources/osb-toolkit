@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { OsbEasing } from '../../easing/OsbEasing';
 import {
-    OsbEasingFromJSON,
-    OsbEasingFromJSONTyped,
-    OsbEasingToJSON,
-    OsbEasingToJSONTyped,
+    OsbEasingFromWire,
+    OsbEasingFromWireTyped,
+    OsbEasingToWire,
+    OsbEasingToWireTyped,
 } from '../../easing/OsbEasing';
 
 /**
@@ -52,20 +52,20 @@ export function instanceOfEasingPingPongEasingRequest(value: object): value is E
 /**
  * Decodes JSON data into `EasingPingPongEasingRequest`.
  */
-export function EasingPingPongEasingRequestFromJSON(json: any): EasingPingPongEasingRequest {
-    return EasingPingPongEasingRequestFromJSONTyped(json, false);
+export function EasingPingPongEasingRequestFromWire(json: any): EasingPingPongEasingRequest {
+    return EasingPingPongEasingRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EasingPingPongEasingRequest`, optionally ignoring discriminators.
  */
-export function EasingPingPongEasingRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): EasingPingPongEasingRequest {
+export function EasingPingPongEasingRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): EasingPingPongEasingRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'easing': OsbEasingFromJSON(json['easing']),
+        'easing': OsbEasingFromWire(json['easing']),
         't': json['t'],
     };
 }
@@ -73,21 +73,21 @@ export function EasingPingPongEasingRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `EasingPingPongEasingRequest` as JSON-compatible data.
  */
-export function EasingPingPongEasingRequestToJSON(json: any): EasingPingPongEasingRequest {
-    return EasingPingPongEasingRequestToJSONTyped(json, false);
+export function EasingPingPongEasingRequestToWire(json: any): EasingPingPongEasingRequest {
+    return EasingPingPongEasingRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `EasingPingPongEasingRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EasingPingPongEasingRequestToJSONTyped(value?: EasingPingPongEasingRequest | null, ignoreDiscriminator: boolean = false): any {
+export function EasingPingPongEasingRequestToWireTyped(value?: EasingPingPongEasingRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easing': OsbEasingToJSON(value['easing']),
+        'easing': OsbEasingToWire(value['easing']),
         't': value['t'],
     };
 }

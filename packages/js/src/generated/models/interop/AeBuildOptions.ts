@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { ImportPlanOptions } from './ImportPlanOptions';
 import {
-    ImportPlanOptionsFromJSON,
-    ImportPlanOptionsFromJSONTyped,
-    ImportPlanOptionsToJSON,
-    ImportPlanOptionsToJSONTyped,
+    ImportPlanOptionsFromWire,
+    ImportPlanOptionsFromWireTyped,
+    ImportPlanOptionsToWire,
+    ImportPlanOptionsToWireTyped,
 } from './ImportPlanOptions';
 
 /**
@@ -65,14 +65,14 @@ export function instanceOfAeBuildOptions(value: object): value is AeBuildOptions
 /**
  * Decodes JSON data into `AeBuildOptions`.
  */
-export function AeBuildOptionsFromJSON(json: any): AeBuildOptions {
-    return AeBuildOptionsFromJSONTyped(json, false);
+export function AeBuildOptionsFromWire(json: any): AeBuildOptions {
+    return AeBuildOptionsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeBuildOptions`, optionally ignoring discriminators.
  */
-export function AeBuildOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeBuildOptions {
+export function AeBuildOptionsFromWireTyped(json: any, ignoreDiscriminator: boolean): AeBuildOptions {
     if (json == null) {
         return json;
     }
@@ -82,21 +82,21 @@ export function AeBuildOptionsFromJSONTyped(json: any, ignoreDiscriminator: bool
         'keyframeOffsetMs': json['keyframeOffsetMs'] === undefined ? undefined : json['keyframeOffsetMs'] === null ? null : json['keyframeOffsetMs'],
         'mapsetPath': json['mapsetPath'] === undefined ? undefined : json['mapsetPath'] === null ? null : json['mapsetPath'],
         'maxLayersPerComp': json['maxLayersPerComp'] === undefined ? undefined : json['maxLayersPerComp'] === null ? null : json['maxLayersPerComp'],
-        'planOptions': json['planOptions'] === undefined ? undefined : json['planOptions'] === null ? null : ImportPlanOptionsFromJSON(json['planOptions']),
+        'planOptions': json['planOptions'] === undefined ? undefined : json['planOptions'] === null ? null : ImportPlanOptionsFromWire(json['planOptions']),
     };
 }
 
 /**
  * Encodes `AeBuildOptions` as JSON-compatible data.
  */
-export function AeBuildOptionsToJSON(json: any): AeBuildOptions {
-    return AeBuildOptionsToJSONTyped(json, false);
+export function AeBuildOptionsToWire(json: any): AeBuildOptions {
+    return AeBuildOptionsToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeBuildOptions` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeBuildOptionsToJSONTyped(value?: AeBuildOptions | null, ignoreDiscriminator: boolean = false): any {
+export function AeBuildOptionsToWireTyped(value?: AeBuildOptions | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -107,7 +107,7 @@ export function AeBuildOptionsToJSONTyped(value?: AeBuildOptions | null, ignoreD
         'keyframeOffsetMs': value['keyframeOffsetMs'],
         'mapsetPath': value['mapsetPath'],
         'maxLayersPerComp': value['maxLayersPerComp'],
-        'planOptions': ImportPlanOptionsToJSON(value['planOptions']),
+        'planOptions': ImportPlanOptionsToWire(value['planOptions']),
     };
 }
 

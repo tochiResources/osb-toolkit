@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -50,35 +50,35 @@ export function instanceOfColorOpacifyRequest(value: object): value is ColorOpac
 /**
  * Decodes JSON data into `ColorOpacifyRequest`.
  */
-export function ColorOpacifyRequestFromJSON(json: any): ColorOpacifyRequest {
-    return ColorOpacifyRequestFromJSONTyped(json, false);
+export function ColorOpacifyRequestFromWire(json: any): ColorOpacifyRequest {
+    return ColorOpacifyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorOpacifyRequest`, optionally ignoring discriminators.
  */
-export function ColorOpacifyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorOpacifyRequest {
+export function ColorOpacifyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorOpacifyRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'amount': json['amount'],
-        'color': Color4FromJSON(json['color']),
+        'color': Color4FromWire(json['color']),
     };
 }
 
 /**
  * Encodes `ColorOpacifyRequest` as JSON-compatible data.
  */
-export function ColorOpacifyRequestToJSON(json: any): ColorOpacifyRequest {
-    return ColorOpacifyRequestToJSONTyped(json, false);
+export function ColorOpacifyRequestToWire(json: any): ColorOpacifyRequest {
+    return ColorOpacifyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorOpacifyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorOpacifyRequestToJSONTyped(value?: ColorOpacifyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorOpacifyRequestToWireTyped(value?: ColorOpacifyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -86,7 +86,7 @@ export function ColorOpacifyRequestToJSONTyped(value?: ColorOpacifyRequest | nul
     return {
         
         'amount': value['amount'],
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
     };
 }
 

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -88,14 +88,14 @@ export function instanceOfCreateTurbulentDisplaceRequest(value: object): value i
 /**
  * Decodes JSON data into `CreateTurbulentDisplaceRequest`.
  */
-export function CreateTurbulentDisplaceRequestFromJSON(json: any): CreateTurbulentDisplaceRequest {
-    return CreateTurbulentDisplaceRequestFromJSONTyped(json, false);
+export function CreateTurbulentDisplaceRequestFromWire(json: any): CreateTurbulentDisplaceRequest {
+    return CreateTurbulentDisplaceRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateTurbulentDisplaceRequest`, optionally ignoring discriminators.
  */
-export function CreateTurbulentDisplaceRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateTurbulentDisplaceRequest {
+export function CreateTurbulentDisplaceRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateTurbulentDisplaceRequest {
     if (json == null) {
         return json;
     }
@@ -109,7 +109,7 @@ export function CreateTurbulentDisplaceRequestFromJSONTyped(json: any, ignoreDis
         'evolutionOptionsCycle': json['evolutionOptionsCycle'] === undefined ? undefined : json['evolutionOptionsCycle'] === null ? null : json['evolutionOptionsCycle'],
         'evolutionOptionsCycleEvolution': json['evolutionOptionsCycleEvolution'] === undefined ? undefined : json['evolutionOptionsCycleEvolution'] === null ? null : json['evolutionOptionsCycleEvolution'],
         'evolutionOptionsRandomSeed': json['evolutionOptionsRandomSeed'] === undefined ? undefined : json['evolutionOptionsRandomSeed'] === null ? null : json['evolutionOptionsRandomSeed'],
-        'offset': json['offset'] === undefined ? undefined : json['offset'] === null ? null : Vector2FromJSON(json['offset']),
+        'offset': json['offset'] === undefined ? undefined : json['offset'] === null ? null : Vector2FromWire(json['offset']),
         'pinning': json['pinning'] === undefined ? undefined : json['pinning'] === null ? null : json['pinning'],
         'resizeLayer': json['resizeLayer'] === undefined ? undefined : json['resizeLayer'] === null ? null : json['resizeLayer'],
         'size': json['size'] === undefined ? undefined : json['size'] === null ? null : json['size'],
@@ -119,14 +119,14 @@ export function CreateTurbulentDisplaceRequestFromJSONTyped(json: any, ignoreDis
 /**
  * Encodes `CreateTurbulentDisplaceRequest` as JSON-compatible data.
  */
-export function CreateTurbulentDisplaceRequestToJSON(json: any): CreateTurbulentDisplaceRequest {
-    return CreateTurbulentDisplaceRequestToJSONTyped(json, false);
+export function CreateTurbulentDisplaceRequestToWire(json: any): CreateTurbulentDisplaceRequest {
+    return CreateTurbulentDisplaceRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateTurbulentDisplaceRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateTurbulentDisplaceRequestToJSONTyped(value?: CreateTurbulentDisplaceRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateTurbulentDisplaceRequestToWireTyped(value?: CreateTurbulentDisplaceRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -141,7 +141,7 @@ export function CreateTurbulentDisplaceRequestToJSONTyped(value?: CreateTurbulen
         'evolutionOptionsCycle': value['evolutionOptionsCycle'],
         'evolutionOptionsCycleEvolution': value['evolutionOptionsCycleEvolution'],
         'evolutionOptionsRandomSeed': value['evolutionOptionsRandomSeed'],
-        'offset': Vector2ToJSON(value['offset']),
+        'offset': Vector2ToWire(value['offset']),
         'pinning': value['pinning'],
         'resizeLayer': value['resizeLayer'],
         'size': value['size'],

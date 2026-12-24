@@ -37,14 +37,14 @@ export function instanceOfMesh3dCreateRequest(value: object): value is Mesh3dCre
 /**
  * Decodes JSON data into `Mesh3dCreateRequest`.
  */
-export function Mesh3dCreateRequestFromJSON(json: any): Mesh3dCreateRequest {
-    return Mesh3dCreateRequestFromJSONTyped(json, false);
+export function Mesh3dCreateRequestFromWire(json: any): Mesh3dCreateRequest {
+    return Mesh3dCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Mesh3dCreateRequest`, optionally ignoring discriminators.
  */
-export function Mesh3dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Mesh3dCreateRequest {
+export function Mesh3dCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Mesh3dCreateRequest {
     if (json == null) {
         return json;
     }
@@ -57,14 +57,14 @@ export function Mesh3dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `Mesh3dCreateRequest` as JSON-compatible data.
  */
-export function Mesh3dCreateRequestToJSON(json: any): Mesh3dCreateRequest {
-    return Mesh3dCreateRequestToJSONTyped(json, false);
+export function Mesh3dCreateRequestToWire(json: any): Mesh3dCreateRequest {
+    return Mesh3dCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Mesh3dCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Mesh3dCreateRequestToJSONTyped(value?: Mesh3dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Mesh3dCreateRequestToWireTyped(value?: Mesh3dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

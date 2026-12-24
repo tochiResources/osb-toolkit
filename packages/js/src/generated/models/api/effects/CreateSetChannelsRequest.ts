@@ -69,14 +69,14 @@ export function instanceOfCreateSetChannelsRequest(value: object): value is Crea
 /**
  * Decodes JSON data into `CreateSetChannelsRequest`.
  */
-export function CreateSetChannelsRequestFromJSON(json: any): CreateSetChannelsRequest {
-    return CreateSetChannelsRequestFromJSONTyped(json, false);
+export function CreateSetChannelsRequestFromWire(json: any): CreateSetChannelsRequest {
+    return CreateSetChannelsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateSetChannelsRequest`, optionally ignoring discriminators.
  */
-export function CreateSetChannelsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateSetChannelsRequest {
+export function CreateSetChannelsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateSetChannelsRequest {
     if (json == null) {
         return json;
     }
@@ -97,14 +97,14 @@ export function CreateSetChannelsRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `CreateSetChannelsRequest` as JSON-compatible data.
  */
-export function CreateSetChannelsRequestToJSON(json: any): CreateSetChannelsRequest {
-    return CreateSetChannelsRequestToJSONTyped(json, false);
+export function CreateSetChannelsRequestToWire(json: any): CreateSetChannelsRequest {
+    return CreateSetChannelsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateSetChannelsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateSetChannelsRequestToJSONTyped(value?: CreateSetChannelsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateSetChannelsRequestToWireTyped(value?: CreateSetChannelsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { Diagnostic } from './Diagnostic';
 import {
-    DiagnosticFromJSON,
-    DiagnosticFromJSONTyped,
-    DiagnosticToJSON,
-    DiagnosticToJSONTyped,
+    DiagnosticFromWire,
+    DiagnosticFromWireTyped,
+    DiagnosticToWire,
+    DiagnosticToWireTyped,
 } from './Diagnostic';
 
 /**
@@ -60,20 +60,20 @@ export function instanceOfDiagnosticReport(value: object): value is DiagnosticRe
 /**
  * Decodes JSON data into `DiagnosticReport`.
  */
-export function DiagnosticReportFromJSON(json: any): DiagnosticReport {
-    return DiagnosticReportFromJSONTyped(json, false);
+export function DiagnosticReportFromWire(json: any): DiagnosticReport {
+    return DiagnosticReportFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `DiagnosticReport`, optionally ignoring discriminators.
  */
-export function DiagnosticReportFromJSONTyped(json: any, ignoreDiscriminator: boolean): DiagnosticReport {
+export function DiagnosticReportFromWireTyped(json: any, ignoreDiscriminator: boolean): DiagnosticReport {
     if (json == null) {
         return json;
     }
     return {
         
-        'diagnostics': ((json['diagnostics'] as Array<any>).map(DiagnosticFromJSON)),
+        'diagnostics': ((json['diagnostics'] as Array<any>).map(DiagnosticFromWire)),
         'errorCount': json['errorCount'],
         'infoCount': json['infoCount'],
         'warningCount': json['warningCount'],
@@ -83,21 +83,21 @@ export function DiagnosticReportFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `DiagnosticReport` as JSON-compatible data.
  */
-export function DiagnosticReportToJSON(json: any): DiagnosticReport {
-    return DiagnosticReportToJSONTyped(json, false);
+export function DiagnosticReportToWire(json: any): DiagnosticReport {
+    return DiagnosticReportToWireTyped(json, false);
 }
 
 /**
  * Encodes `DiagnosticReport` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function DiagnosticReportToJSONTyped(value?: DiagnosticReport | null, ignoreDiscriminator: boolean = false): any {
+export function DiagnosticReportToWireTyped(value?: DiagnosticReport | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'diagnostics': ((value['diagnostics'] as Array<any>).map(DiagnosticToJSON)),
+        'diagnostics': ((value['diagnostics'] as Array<any>).map(DiagnosticToWire)),
         'errorCount': value['errorCount'],
         'infoCount': value['infoCount'],
         'warningCount': value['warningCount'],

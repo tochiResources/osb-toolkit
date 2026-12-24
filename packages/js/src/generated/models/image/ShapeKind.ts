@@ -50,28 +50,28 @@ export function instanceOfShapeKind(value: any): boolean {
 /**
  * Decodes JSON data into `ShapeKind`.
  */
-export function ShapeKindFromJSON(json: any): ShapeKind {
-    return ShapeKindFromJSONTyped(json, false);
+export function ShapeKindFromWire(json: any): ShapeKind {
+    return ShapeKindFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ShapeKind`, optionally ignoring discriminators.
  */
-export function ShapeKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): ShapeKind {
+export function ShapeKindFromWireTyped(json: any, ignoreDiscriminator: boolean): ShapeKind {
     return json as ShapeKind;
 }
 
 /**
  * Encodes `ShapeKind` as JSON-compatible data.
  */
-export function ShapeKindToJSON(value?: ShapeKind | null): any {
+export function ShapeKindToWire(value?: ShapeKind | null): any {
     return value as any;
 }
 
 /**
  * Encodes `ShapeKind` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ShapeKindToJSONTyped(value: any, ignoreDiscriminator: boolean): ShapeKind {
+export function ShapeKindToWireTyped(value: any, ignoreDiscriminator: boolean): ShapeKind {
     return value as ShapeKind;
 }
 

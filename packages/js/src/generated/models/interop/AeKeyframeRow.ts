@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { OsbEasing } from '../easing/OsbEasing';
 import {
-    OsbEasingFromJSON,
-    OsbEasingFromJSONTyped,
-    OsbEasingToJSON,
-    OsbEasingToJSONTyped,
+    OsbEasingFromWire,
+    OsbEasingFromWireTyped,
+    OsbEasingToWire,
+    OsbEasingToWireTyped,
 } from '../easing/OsbEasing';
 
 /**
@@ -102,14 +102,14 @@ export function instanceOfAeKeyframeRow(value: object): value is AeKeyframeRow {
 /**
  * Decodes JSON data into `AeKeyframeRow`.
  */
-export function AeKeyframeRowFromJSON(json: any): AeKeyframeRow {
-    return AeKeyframeRowFromJSONTyped(json, false);
+export function AeKeyframeRowFromWire(json: any): AeKeyframeRow {
+    return AeKeyframeRowFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeKeyframeRow`, optionally ignoring discriminators.
  */
-export function AeKeyframeRowFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeKeyframeRow {
+export function AeKeyframeRowFromWireTyped(json: any, ignoreDiscriminator: boolean): AeKeyframeRow {
     if (json == null) {
         return json;
     }
@@ -120,7 +120,7 @@ export function AeKeyframeRowFromJSONTyped(json: any, ignoreDiscriminator: boole
         'aeEasingY1': json['ae_easing_y1'] === undefined ? undefined : json['ae_easing_y1'] === null ? null : json['ae_easing_y1'],
         'aeEasingY2': json['ae_easing_y2'] === undefined ? undefined : json['ae_easing_y2'] === null ? null : json['ae_easing_y2'],
         'axis': json['axis'] == null ? undefined : json['axis'],
-        'easing': json['easing'] == null ? undefined : OsbEasingFromJSON(json['easing']),
+        'easing': json['easing'] == null ? undefined : OsbEasingFromWire(json['easing']),
         'effectId': json['effect_id'] === undefined ? undefined : json['effect_id'] === null ? null : json['effect_id'],
         'hold': json['hold'] == null ? undefined : json['hold'],
         'id': json['id'] == null ? undefined : json['id'],
@@ -136,14 +136,14 @@ export function AeKeyframeRowFromJSONTyped(json: any, ignoreDiscriminator: boole
 /**
  * Encodes `AeKeyframeRow` as JSON-compatible data.
  */
-export function AeKeyframeRowToJSON(json: any): AeKeyframeRow {
-    return AeKeyframeRowToJSONTyped(json, false);
+export function AeKeyframeRowToWire(json: any): AeKeyframeRow {
+    return AeKeyframeRowToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeKeyframeRow` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeKeyframeRowToJSONTyped(value?: AeKeyframeRow | null, ignoreDiscriminator: boolean = false): any {
+export function AeKeyframeRowToWireTyped(value?: AeKeyframeRow | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -155,7 +155,7 @@ export function AeKeyframeRowToJSONTyped(value?: AeKeyframeRow | null, ignoreDis
         'ae_easing_y1': value['aeEasingY1'],
         'ae_easing_y2': value['aeEasingY2'],
         'axis': value['axis'],
-        'easing': OsbEasingToJSON(value['easing']),
+        'easing': OsbEasingToWire(value['easing']),
         'effect_id': value['effectId'],
         'hold': value['hold'],
         'id': value['id'],

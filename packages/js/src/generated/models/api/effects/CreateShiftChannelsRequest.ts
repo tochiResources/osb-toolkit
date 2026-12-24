@@ -49,14 +49,14 @@ export function instanceOfCreateShiftChannelsRequest(value: object): value is Cr
 /**
  * Decodes JSON data into `CreateShiftChannelsRequest`.
  */
-export function CreateShiftChannelsRequestFromJSON(json: any): CreateShiftChannelsRequest {
-    return CreateShiftChannelsRequestFromJSONTyped(json, false);
+export function CreateShiftChannelsRequestFromWire(json: any): CreateShiftChannelsRequest {
+    return CreateShiftChannelsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateShiftChannelsRequest`, optionally ignoring discriminators.
  */
-export function CreateShiftChannelsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateShiftChannelsRequest {
+export function CreateShiftChannelsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateShiftChannelsRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function CreateShiftChannelsRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `CreateShiftChannelsRequest` as JSON-compatible data.
  */
-export function CreateShiftChannelsRequestToJSON(json: any): CreateShiftChannelsRequest {
-    return CreateShiftChannelsRequestToJSONTyped(json, false);
+export function CreateShiftChannelsRequestToWire(json: any): CreateShiftChannelsRequest {
+    return CreateShiftChannelsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateShiftChannelsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateShiftChannelsRequestToJSONTyped(value?: CreateShiftChannelsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateShiftChannelsRequestToWireTyped(value?: CreateShiftChannelsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

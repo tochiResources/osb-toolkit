@@ -42,14 +42,14 @@ export function instanceOfHelperRequest(value: object): value is HelperRequest {
 /**
  * Decodes JSON data into `HelperRequest`.
  */
-export function HelperRequestFromJSON(json: any): HelperRequest {
-    return HelperRequestFromJSONTyped(json, false);
+export function HelperRequestFromWire(json: any): HelperRequest {
+    return HelperRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `HelperRequest`, optionally ignoring discriminators.
  */
-export function HelperRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): HelperRequest {
+export function HelperRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): HelperRequest {
     if (json == null) {
         return json;
     }
@@ -63,14 +63,14 @@ export function HelperRequestFromJSONTyped(json: any, ignoreDiscriminator: boole
 /**
  * Encodes `HelperRequest` as JSON-compatible data.
  */
-export function HelperRequestToJSON(json: any): HelperRequest {
-    return HelperRequestToJSONTyped(json, false);
+export function HelperRequestToWire(json: any): HelperRequest {
+    return HelperRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `HelperRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function HelperRequestToJSONTyped(value?: HelperRequest | null, ignoreDiscriminator: boolean = false): any {
+export function HelperRequestToWireTyped(value?: HelperRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

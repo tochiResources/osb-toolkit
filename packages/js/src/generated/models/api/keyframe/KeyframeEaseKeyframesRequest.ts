@@ -15,31 +15,31 @@
 import { mapValues } from '../../../runtime';
 import type { Channel2d } from '../../keyframe/Channel2d';
 import {
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
-    Channel2dToJSONTyped,
+    Channel2dFromWire,
+    Channel2dFromWireTyped,
+    Channel2dToWire,
+    Channel2dToWireTyped,
 } from '../../keyframe/Channel2d';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingValueFromJSON,
-    EasingValueFromJSONTyped,
-    EasingValueToJSON,
-    EasingValueToJSONTyped,
+    EasingValueFromWire,
+    EasingValueFromWireTyped,
+    EasingValueToWire,
+    EasingValueToWireTyped,
 } from '../../easing/EasingValue';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../../command/StoryboardCommandKind';
 
 /**
@@ -84,23 +84,23 @@ export function instanceOfKeyframeEaseKeyframesRequest(value: object): value is 
 /**
  * Decodes JSON data into `KeyframeEaseKeyframesRequest`.
  */
-export function KeyframeEaseKeyframesRequestFromJSON(json: any): KeyframeEaseKeyframesRequest {
-    return KeyframeEaseKeyframesRequestFromJSONTyped(json, false);
+export function KeyframeEaseKeyframesRequestFromWire(json: any): KeyframeEaseKeyframesRequest {
+    return KeyframeEaseKeyframesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `KeyframeEaseKeyframesRequest`, optionally ignoring discriminators.
  */
-export function KeyframeEaseKeyframesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): KeyframeEaseKeyframesRequest {
+export function KeyframeEaseKeyframesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): KeyframeEaseKeyframesRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromJSON(json['channel']),
-        'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
-        'easing': EasingValueFromJSON(json['easing']),
-        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromJSON(json['kind']),
+        'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromWire(json['channel']),
+        'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
+        'easing': EasingValueFromWire(json['easing']),
+        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromWire(json['kind']),
         'samples': json['samples'] === undefined ? undefined : json['samples'] === null ? null : json['samples'],
     };
 }
@@ -108,24 +108,24 @@ export function KeyframeEaseKeyframesRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `KeyframeEaseKeyframesRequest` as JSON-compatible data.
  */
-export function KeyframeEaseKeyframesRequestToJSON(json: any): KeyframeEaseKeyframesRequest {
-    return KeyframeEaseKeyframesRequestToJSONTyped(json, false);
+export function KeyframeEaseKeyframesRequestToWire(json: any): KeyframeEaseKeyframesRequest {
+    return KeyframeEaseKeyframesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `KeyframeEaseKeyframesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function KeyframeEaseKeyframesRequestToJSONTyped(value?: KeyframeEaseKeyframesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function KeyframeEaseKeyframesRequestToWireTyped(value?: KeyframeEaseKeyframesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'channel': Channel2dToJSON(value['channel']),
-        'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
-        'easing': EasingValueToJSON(value['easing']),
-        'kind': StoryboardCommandKindToJSON(value['kind']),
+        'channel': Channel2dToWire(value['channel']),
+        'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
+        'easing': EasingValueToWire(value['easing']),
+        'kind': StoryboardCommandKindToWire(value['kind']),
         'samples': value['samples'],
     };
 }

@@ -81,14 +81,14 @@ export function instanceOfCreateParametricEQRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateParametricEQRequest`.
  */
-export function CreateParametricEQRequestFromJSON(json: any): CreateParametricEQRequest {
-    return CreateParametricEQRequestFromJSONTyped(json, false);
+export function CreateParametricEQRequestFromWire(json: any): CreateParametricEQRequest {
+    return CreateParametricEQRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateParametricEQRequest`, optionally ignoring discriminators.
  */
-export function CreateParametricEQRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateParametricEQRequest {
+export function CreateParametricEQRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateParametricEQRequest {
     if (json == null) {
         return json;
     }
@@ -112,14 +112,14 @@ export function CreateParametricEQRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateParametricEQRequest` as JSON-compatible data.
  */
-export function CreateParametricEQRequestToJSON(json: any): CreateParametricEQRequest {
-    return CreateParametricEQRequestToJSONTyped(json, false);
+export function CreateParametricEQRequestToWire(json: any): CreateParametricEQRequest {
+    return CreateParametricEQRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateParametricEQRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateParametricEQRequestToJSONTyped(value?: CreateParametricEQRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateParametricEQRequestToWireTyped(value?: CreateParametricEQRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

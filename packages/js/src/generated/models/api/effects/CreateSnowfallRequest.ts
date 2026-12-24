@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -151,14 +151,14 @@ export function instanceOfCreateSnowfallRequest(value: object): value is CreateS
 /**
  * Decodes JSON data into `CreateSnowfallRequest`.
  */
-export function CreateSnowfallRequestFromJSON(json: any): CreateSnowfallRequest {
-    return CreateSnowfallRequestFromJSONTyped(json, false);
+export function CreateSnowfallRequestFromWire(json: any): CreateSnowfallRequest {
+    return CreateSnowfallRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateSnowfallRequest`, optionally ignoring discriminators.
  */
-export function CreateSnowfallRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateSnowfallRequest {
+export function CreateSnowfallRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateSnowfallRequest {
     if (json == null) {
         return json;
     }
@@ -167,11 +167,11 @@ export function CreateSnowfallRequestFromJSONTyped(json: any, ignoreDiscriminato
         'backgroundIlluminationInfluence': json['backgroundIlluminationInfluence'] === undefined ? undefined : json['backgroundIlluminationInfluence'] === null ? null : json['backgroundIlluminationInfluence'],
         'backgroundIlluminationSpreadHeight': json['backgroundIlluminationSpreadHeight'] === undefined ? undefined : json['backgroundIlluminationSpreadHeight'] === null ? null : json['backgroundIlluminationSpreadHeight'],
         'backgroundIlluminationSpreadWidth': json['backgroundIlluminationSpreadWidth'] === undefined ? undefined : json['backgroundIlluminationSpreadWidth'] === null ? null : json['backgroundIlluminationSpreadWidth'],
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
         'compositeWithOriginal': json['compositeWithOriginal'] === undefined ? undefined : json['compositeWithOriginal'] === null ? null : json['compositeWithOriginal'],
         'extrasEmbedDepth': json['extrasEmbedDepth'] === undefined ? undefined : json['extrasEmbedDepth'] === null ? null : json['extrasEmbedDepth'],
         'extrasGroundLevel': json['extrasGroundLevel'] === undefined ? undefined : json['extrasGroundLevel'] === null ? null : json['extrasGroundLevel'],
-        'extrasOffset': json['extrasOffset'] === undefined ? undefined : json['extrasOffset'] === null ? null : Vector2FromJSON(json['extrasOffset']),
+        'extrasOffset': json['extrasOffset'] === undefined ? undefined : json['extrasOffset'] === null ? null : Vector2FromWire(json['extrasOffset']),
         'extrasRandomSeed': json['extrasRandomSeed'] === undefined ? undefined : json['extrasRandomSeed'] === null ? null : json['extrasRandomSeed'],
         'flakes': json['flakes'] === undefined ? undefined : json['flakes'] === null ? null : json['flakes'],
         'opacity': json['opacity'] === undefined ? undefined : json['opacity'] === null ? null : json['opacity'],
@@ -196,14 +196,14 @@ export function CreateSnowfallRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `CreateSnowfallRequest` as JSON-compatible data.
  */
-export function CreateSnowfallRequestToJSON(json: any): CreateSnowfallRequest {
-    return CreateSnowfallRequestToJSONTyped(json, false);
+export function CreateSnowfallRequestToWire(json: any): CreateSnowfallRequest {
+    return CreateSnowfallRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateSnowfallRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateSnowfallRequestToJSONTyped(value?: CreateSnowfallRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateSnowfallRequestToWireTyped(value?: CreateSnowfallRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -213,11 +213,11 @@ export function CreateSnowfallRequestToJSONTyped(value?: CreateSnowfallRequest |
         'backgroundIlluminationInfluence': value['backgroundIlluminationInfluence'],
         'backgroundIlluminationSpreadHeight': value['backgroundIlluminationSpreadHeight'],
         'backgroundIlluminationSpreadWidth': value['backgroundIlluminationSpreadWidth'],
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
         'compositeWithOriginal': value['compositeWithOriginal'],
         'extrasEmbedDepth': value['extrasEmbedDepth'],
         'extrasGroundLevel': value['extrasGroundLevel'],
-        'extrasOffset': Vector2ToJSON(value['extrasOffset']),
+        'extrasOffset': Vector2ToWire(value['extrasOffset']),
         'extrasRandomSeed': value['extrasRandomSeed'],
         'flakes': value['flakes'],
         'opacity': value['opacity'],

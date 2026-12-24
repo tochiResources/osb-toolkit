@@ -49,14 +49,14 @@ export function instanceOfSqliteFileColumns(value: object): value is SqliteFileC
 /**
  * Decodes JSON data into `SqliteFileColumns`.
  */
-export function SqliteFileColumnsFromJSON(json: any): SqliteFileColumns {
-    return SqliteFileColumnsFromJSONTyped(json, false);
+export function SqliteFileColumnsFromWire(json: any): SqliteFileColumns {
+    return SqliteFileColumnsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SqliteFileColumns`, optionally ignoring discriminators.
  */
-export function SqliteFileColumnsFromJSONTyped(json: any, ignoreDiscriminator: boolean): SqliteFileColumns {
+export function SqliteFileColumnsFromWireTyped(json: any, ignoreDiscriminator: boolean): SqliteFileColumns {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function SqliteFileColumnsFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `SqliteFileColumns` as JSON-compatible data.
  */
-export function SqliteFileColumnsToJSON(json: any): SqliteFileColumns {
-    return SqliteFileColumnsToJSONTyped(json, false);
+export function SqliteFileColumnsToWire(json: any): SqliteFileColumns {
+    return SqliteFileColumnsToWireTyped(json, false);
 }
 
 /**
  * Encodes `SqliteFileColumns` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SqliteFileColumnsToJSONTyped(value?: SqliteFileColumns | null, ignoreDiscriminator: boolean = false): any {
+export function SqliteFileColumnsToWireTyped(value?: SqliteFileColumns | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

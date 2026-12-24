@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { ObjParseOptions } from '../../parsing/ObjParseOptions';
 import {
-    ObjParseOptionsFromJSON,
-    ObjParseOptionsFromJSONTyped,
-    ObjParseOptionsToJSON,
-    ObjParseOptionsToJSONTyped,
+    ObjParseOptionsFromWire,
+    ObjParseOptionsFromWireTyped,
+    ObjParseOptionsToWire,
+    ObjParseOptionsToWireTyped,
 } from '../../parsing/ObjParseOptions';
 
 /**
@@ -30,7 +30,7 @@ export interface ParseBytesRequest {
     /**
      * The file bytes.
      */
-    bytes: Array<number>;
+    bytes: Uint8Array;
     /**
      * Parsing/material options.
      */
@@ -49,35 +49,35 @@ export function instanceOfParseBytesRequest(value: object): value is ParseBytesR
 /**
  * Decodes JSON data into `ParseBytesRequest`.
  */
-export function ParseBytesRequestFromJSON(json: any): ParseBytesRequest {
-    return ParseBytesRequestFromJSONTyped(json, false);
+export function ParseBytesRequestFromWire(json: any): ParseBytesRequest {
+    return ParseBytesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ParseBytesRequest`, optionally ignoring discriminators.
  */
-export function ParseBytesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ParseBytesRequest {
+export function ParseBytesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ParseBytesRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'bytes': json['bytes'],
-        'parseOptions': json['parseOptions'] == null ? undefined : ObjParseOptionsFromJSON(json['parseOptions']),
+        'parseOptions': json['parseOptions'] == null ? undefined : ObjParseOptionsFromWire(json['parseOptions']),
     };
 }
 
 /**
  * Encodes `ParseBytesRequest` as JSON-compatible data.
  */
-export function ParseBytesRequestToJSON(json: any): ParseBytesRequest {
-    return ParseBytesRequestToJSONTyped(json, false);
+export function ParseBytesRequestToWire(json: any): ParseBytesRequest {
+    return ParseBytesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ParseBytesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ParseBytesRequestToJSONTyped(value?: ParseBytesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ParseBytesRequestToWireTyped(value?: ParseBytesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -85,7 +85,7 @@ export function ParseBytesRequestToJSONTyped(value?: ParseBytesRequest | null, i
     return {
         
         'bytes': value['bytes'],
-        'parseOptions': ObjParseOptionsToJSON(value['parseOptions']),
+        'parseOptions': ObjParseOptionsToWire(value['parseOptions']),
     };
 }
 

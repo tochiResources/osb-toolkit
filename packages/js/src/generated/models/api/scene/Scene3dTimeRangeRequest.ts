@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Scene3d } from '../../scene/Scene3d';
 import {
-    Scene3dFromJSON,
-    Scene3dFromJSONTyped,
-    Scene3dToJSON,
-    Scene3dToJSONTyped,
+    Scene3dFromWire,
+    Scene3dFromWireTyped,
+    Scene3dToWire,
+    Scene3dToWireTyped,
 } from '../../scene/Scene3d';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfScene3dTimeRangeRequest(value: object): value is Scene
 /**
  * Decodes JSON data into `Scene3dTimeRangeRequest`.
  */
-export function Scene3dTimeRangeRequestFromJSON(json: any): Scene3dTimeRangeRequest {
-    return Scene3dTimeRangeRequestFromJSONTyped(json, false);
+export function Scene3dTimeRangeRequestFromWire(json: any): Scene3dTimeRangeRequest {
+    return Scene3dTimeRangeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Scene3dTimeRangeRequest`, optionally ignoring discriminators.
  */
-export function Scene3dTimeRangeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene3dTimeRangeRequest {
+export function Scene3dTimeRangeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Scene3dTimeRangeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'scene': Scene3dFromJSON(json['scene']),
+        'scene': Scene3dFromWire(json['scene']),
     };
 }
 
 /**
  * Encodes `Scene3dTimeRangeRequest` as JSON-compatible data.
  */
-export function Scene3dTimeRangeRequestToJSON(json: any): Scene3dTimeRangeRequest {
-    return Scene3dTimeRangeRequestToJSONTyped(json, false);
+export function Scene3dTimeRangeRequestToWire(json: any): Scene3dTimeRangeRequest {
+    return Scene3dTimeRangeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Scene3dTimeRangeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Scene3dTimeRangeRequestToJSONTyped(value?: Scene3dTimeRangeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Scene3dTimeRangeRequestToWireTyped(value?: Scene3dTimeRangeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'scene': Scene3dToJSON(value['scene']),
+        'scene': Scene3dToWire(value['scene']),
     };
 }
 

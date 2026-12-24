@@ -37,14 +37,14 @@ export function instanceOfCreateLayerControlRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateLayerControlRequest`.
  */
-export function CreateLayerControlRequestFromJSON(json: any): CreateLayerControlRequest {
-    return CreateLayerControlRequestFromJSONTyped(json, false);
+export function CreateLayerControlRequestFromWire(json: any): CreateLayerControlRequest {
+    return CreateLayerControlRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateLayerControlRequest`, optionally ignoring discriminators.
  */
-export function CreateLayerControlRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateLayerControlRequest {
+export function CreateLayerControlRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateLayerControlRequest {
     if (json == null) {
         return json;
     }
@@ -57,14 +57,14 @@ export function CreateLayerControlRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateLayerControlRequest` as JSON-compatible data.
  */
-export function CreateLayerControlRequestToJSON(json: any): CreateLayerControlRequest {
-    return CreateLayerControlRequestToJSONTyped(json, false);
+export function CreateLayerControlRequestToWire(json: any): CreateLayerControlRequest {
+    return CreateLayerControlRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateLayerControlRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateLayerControlRequestToJSONTyped(value?: CreateLayerControlRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateLayerControlRequestToWireTyped(value?: CreateLayerControlRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

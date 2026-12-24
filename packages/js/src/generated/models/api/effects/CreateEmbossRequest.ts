@@ -49,14 +49,14 @@ export function instanceOfCreateEmbossRequest(value: object): value is CreateEmb
 /**
  * Decodes JSON data into `CreateEmbossRequest`.
  */
-export function CreateEmbossRequestFromJSON(json: any): CreateEmbossRequest {
-    return CreateEmbossRequestFromJSONTyped(json, false);
+export function CreateEmbossRequestFromWire(json: any): CreateEmbossRequest {
+    return CreateEmbossRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateEmbossRequest`, optionally ignoring discriminators.
  */
-export function CreateEmbossRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateEmbossRequest {
+export function CreateEmbossRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateEmbossRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function CreateEmbossRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `CreateEmbossRequest` as JSON-compatible data.
  */
-export function CreateEmbossRequestToJSON(json: any): CreateEmbossRequest {
-    return CreateEmbossRequestToJSONTyped(json, false);
+export function CreateEmbossRequestToWire(json: any): CreateEmbossRequest {
+    return CreateEmbossRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateEmbossRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateEmbossRequestToJSONTyped(value?: CreateEmbossRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateEmbossRequestToWireTyped(value?: CreateEmbossRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

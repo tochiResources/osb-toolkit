@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { OsbEasing } from './OsbEasing';
 import {
-    OsbEasingFromJSON,
-    OsbEasingFromJSONTyped,
-    OsbEasingToJSON,
-    OsbEasingToJSONTyped,
+    OsbEasingFromWire,
+    OsbEasingFromWireTyped,
+    OsbEasingToWire,
+    OsbEasingToWireTyped,
 } from './OsbEasing';
 
 /**
@@ -66,20 +66,20 @@ export function instanceOfEasingSegment(value: object): value is EasingSegment {
 /**
  * Decodes JSON data into `EasingSegment`.
  */
-export function EasingSegmentFromJSON(json: any): EasingSegment {
-    return EasingSegmentFromJSONTyped(json, false);
+export function EasingSegmentFromWire(json: any): EasingSegment {
+    return EasingSegmentFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EasingSegment`, optionally ignoring discriminators.
  */
-export function EasingSegmentFromJSONTyped(json: any, ignoreDiscriminator: boolean): EasingSegment {
+export function EasingSegmentFromWireTyped(json: any, ignoreDiscriminator: boolean): EasingSegment {
     if (json == null) {
         return json;
     }
     return {
         
-        'easing': json['easing'] === undefined ? undefined : json['easing'] === null ? null : OsbEasingFromJSON(json['easing']),
+        'easing': json['easing'] === undefined ? undefined : json['easing'] === null ? null : OsbEasingFromWire(json['easing']),
         'end': json['end'],
         'from': json['from'],
         'start': json['start'],
@@ -90,21 +90,21 @@ export function EasingSegmentFromJSONTyped(json: any, ignoreDiscriminator: boole
 /**
  * Encodes `EasingSegment` as JSON-compatible data.
  */
-export function EasingSegmentToJSON(json: any): EasingSegment {
-    return EasingSegmentToJSONTyped(json, false);
+export function EasingSegmentToWire(json: any): EasingSegment {
+    return EasingSegmentToWireTyped(json, false);
 }
 
 /**
  * Encodes `EasingSegment` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EasingSegmentToJSONTyped(value?: EasingSegment | null, ignoreDiscriminator: boolean = false): any {
+export function EasingSegmentToWireTyped(value?: EasingSegment | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easing': OsbEasingToJSON(value['easing']),
+        'easing': OsbEasingToWire(value['easing']),
         'end': value['end'],
         'from': value['from'],
         'start': value['start'],

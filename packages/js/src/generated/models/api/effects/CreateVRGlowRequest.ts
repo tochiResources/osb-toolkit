@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -76,14 +76,14 @@ export function instanceOfCreateVRGlowRequest(value: object): value is CreateVRG
 /**
  * Decodes JSON data into `CreateVRGlowRequest`.
  */
-export function CreateVRGlowRequestFromJSON(json: any): CreateVRGlowRequest {
-    return CreateVRGlowRequestFromJSONTyped(json, false);
+export function CreateVRGlowRequestFromWire(json: any): CreateVRGlowRequest {
+    return CreateVRGlowRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateVRGlowRequest`, optionally ignoring discriminators.
  */
-export function CreateVRGlowRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateVRGlowRequest {
+export function CreateVRGlowRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateVRGlowRequest {
     if (json == null) {
         return json;
     }
@@ -95,7 +95,7 @@ export function CreateVRGlowRequestFromJSONTyped(json: any, ignoreDiscriminator:
         'glowSaturation': json['glowSaturation'] === undefined ? undefined : json['glowSaturation'] === null ? null : json['glowSaturation'],
         'horizontalFieldOfView': json['horizontalFieldOfView'] === undefined ? undefined : json['horizontalFieldOfView'] === null ? null : json['horizontalFieldOfView'],
         'luminanceThreshold': json['luminanceThreshold'] === undefined ? undefined : json['luminanceThreshold'] === null ? null : json['luminanceThreshold'],
-        'tintColor': json['tintColor'] === undefined ? undefined : json['tintColor'] === null ? null : Color4FromJSON(json['tintColor']),
+        'tintColor': json['tintColor'] === undefined ? undefined : json['tintColor'] === null ? null : Color4FromWire(json['tintColor']),
         'useTintColor': json['useTintColor'] === undefined ? undefined : json['useTintColor'] === null ? null : json['useTintColor'],
         'verticalFieldOfView': json['verticalFieldOfView'] === undefined ? undefined : json['verticalFieldOfView'] === null ? null : json['verticalFieldOfView'],
     };
@@ -104,14 +104,14 @@ export function CreateVRGlowRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `CreateVRGlowRequest` as JSON-compatible data.
  */
-export function CreateVRGlowRequestToJSON(json: any): CreateVRGlowRequest {
-    return CreateVRGlowRequestToJSONTyped(json, false);
+export function CreateVRGlowRequestToWire(json: any): CreateVRGlowRequest {
+    return CreateVRGlowRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateVRGlowRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateVRGlowRequestToJSONTyped(value?: CreateVRGlowRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateVRGlowRequestToWireTyped(value?: CreateVRGlowRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -124,7 +124,7 @@ export function CreateVRGlowRequestToJSONTyped(value?: CreateVRGlowRequest | nul
         'glowSaturation': value['glowSaturation'],
         'horizontalFieldOfView': value['horizontalFieldOfView'],
         'luminanceThreshold': value['luminanceThreshold'],
-        'tintColor': Color4ToJSON(value['tintColor']),
+        'tintColor': Color4ToWire(value['tintColor']),
         'useTintColor': value['useTintColor'],
         'verticalFieldOfView': value['verticalFieldOfView'],
     };

@@ -15,13 +15,13 @@
 import * as runtime from '../../runtime';
 import {
     type BakePlan,
-    BakePlanFromJSON,
-    BakePlanToJSON,
+    BakePlanFromWire,
+    BakePlanToWire,
 } from '../../models/index';
 import {
     type RenderPlanBakesRequest,
-    RenderPlanBakesRequestFromJSON,
-    RenderPlanBakesRequestToJSON,
+    RenderPlanBakesRequestFromWire,
+    RenderPlanBakesRequestToWire,
 } from '../../models/index';
 
 /**
@@ -52,9 +52,10 @@ export class RenderAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: RenderPlanBakesRequestToJSON(requestParameters['renderPlanBakesRequest']),
+            body: RenderPlanBakesRequestToWire(renderPlanBakesRequest),
+            onProgress: (renderPlanBakesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BakePlanFromJSON(response.json());
+        return BakePlanFromWire(response.json());
     }
 
 }

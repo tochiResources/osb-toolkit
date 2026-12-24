@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { ImageColor } from './ImageColor';
 import {
-    ImageColorFromJSON,
-    ImageColorFromJSONTyped,
-    ImageColorToJSON,
-    ImageColorToJSONTyped,
+    ImageColorFromWire,
+    ImageColorFromWireTyped,
+    ImageColorToWire,
+    ImageColorToWireTyped,
 } from './ImageColor';
 
 /**
@@ -55,21 +55,21 @@ export function instanceOfImageBevel(value: object): value is ImageBevel {
 /**
  * Decodes JSON data into `ImageBevel`.
  */
-export function ImageBevelFromJSON(json: any): ImageBevel {
-    return ImageBevelFromJSONTyped(json, false);
+export function ImageBevelFromWire(json: any): ImageBevel {
+    return ImageBevelFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImageBevel`, optionally ignoring discriminators.
  */
-export function ImageBevelFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageBevel {
+export function ImageBevelFromWireTyped(json: any, ignoreDiscriminator: boolean): ImageBevel {
     if (json == null) {
         return json;
     }
     return {
         
-        'highlight': ImageColorFromJSON(json['highlight']),
-        'shadow': ImageColorFromJSON(json['shadow']),
+        'highlight': ImageColorFromWire(json['highlight']),
+        'shadow': ImageColorFromWire(json['shadow']),
         'strength': json['strength'],
     };
 }
@@ -77,22 +77,22 @@ export function ImageBevelFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `ImageBevel` as JSON-compatible data.
  */
-export function ImageBevelToJSON(json: any): ImageBevel {
-    return ImageBevelToJSONTyped(json, false);
+export function ImageBevelToWire(json: any): ImageBevel {
+    return ImageBevelToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImageBevel` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImageBevelToJSONTyped(value?: ImageBevel | null, ignoreDiscriminator: boolean = false): any {
+export function ImageBevelToWireTyped(value?: ImageBevel | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'highlight': ImageColorToJSON(value['highlight']),
-        'shadow': ImageColorToJSON(value['shadow']),
+        'highlight': ImageColorToWire(value['highlight']),
+        'shadow': ImageColorToWire(value['shadow']),
         'strength': value['strength'],
     };
 }

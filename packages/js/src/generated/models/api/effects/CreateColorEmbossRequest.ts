@@ -49,14 +49,14 @@ export function instanceOfCreateColorEmbossRequest(value: object): value is Crea
 /**
  * Decodes JSON data into `CreateColorEmbossRequest`.
  */
-export function CreateColorEmbossRequestFromJSON(json: any): CreateColorEmbossRequest {
-    return CreateColorEmbossRequestFromJSONTyped(json, false);
+export function CreateColorEmbossRequestFromWire(json: any): CreateColorEmbossRequest {
+    return CreateColorEmbossRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateColorEmbossRequest`, optionally ignoring discriminators.
  */
-export function CreateColorEmbossRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateColorEmbossRequest {
+export function CreateColorEmbossRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateColorEmbossRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function CreateColorEmbossRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `CreateColorEmbossRequest` as JSON-compatible data.
  */
-export function CreateColorEmbossRequestToJSON(json: any): CreateColorEmbossRequest {
-    return CreateColorEmbossRequestToJSONTyped(json, false);
+export function CreateColorEmbossRequestToWire(json: any): CreateColorEmbossRequest {
+    return CreateColorEmbossRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateColorEmbossRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateColorEmbossRequestToJSONTyped(value?: CreateColorEmbossRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateColorEmbossRequestToWireTyped(value?: CreateColorEmbossRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

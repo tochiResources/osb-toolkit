@@ -15,48 +15,48 @@
 import * as runtime from '../../runtime';
 import {
     type AeBakeResult,
-    AeBakeResultFromJSON,
-    AeBakeResultToJSON,
+    AeBakeResultFromWire,
+    AeBakeResultToWire,
 } from '../../models/index';
 import {
     type ImportEstimate,
-    ImportEstimateFromJSON,
-    ImportEstimateToJSON,
+    ImportEstimateFromWire,
+    ImportEstimateToWire,
 } from '../../models/index';
 import {
     type ImportPlan,
-    ImportPlanFromJSON,
-    ImportPlanToJSON,
+    ImportPlanFromWire,
+    ImportPlanToWire,
 } from '../../models/index';
 import {
     type ImportPlanBaseNameRequest,
-    ImportPlanBaseNameRequestFromJSON,
-    ImportPlanBaseNameRequestToJSON,
+    ImportPlanBaseNameRequestFromWire,
+    ImportPlanBaseNameRequestToWire,
 } from '../../models/index';
 import {
     type ImportPlanCreateRequest,
-    ImportPlanCreateRequestFromJSON,
-    ImportPlanCreateRequestToJSON,
+    ImportPlanCreateRequestFromWire,
+    ImportPlanCreateRequestToWire,
 } from '../../models/index';
 import {
     type ImportPlanEstimateRequest,
-    ImportPlanEstimateRequestFromJSON,
-    ImportPlanEstimateRequestToJSON,
+    ImportPlanEstimateRequestFromWire,
+    ImportPlanEstimateRequestToWire,
 } from '../../models/index';
 import {
     type ImportPlanFromAeProjectRequest,
-    ImportPlanFromAeProjectRequestFromJSON,
-    ImportPlanFromAeProjectRequestToJSON,
+    ImportPlanFromAeProjectRequestFromWire,
+    ImportPlanFromAeProjectRequestToWire,
 } from '../../models/index';
 import {
     type Storyboard,
-    StoryboardFromJSON,
-    StoryboardToJSON,
+    StoryboardFromWire,
+    StoryboardToWire,
 } from '../../models/index';
 import {
     type StringResult,
-    StringResultFromJSON,
-    StringResultToJSON,
+    StringResultFromWire,
+    StringResultToWire,
 } from '../../models/index';
 
 /**
@@ -87,9 +87,10 @@ export class ImportPlanAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImportPlanFromAeProjectRequestToJSON(requestParameters['importPlanFromAeProjectRequest']),
+            body: ImportPlanFromAeProjectRequestToWire(importPlanFromAeProjectRequest),
+            onProgress: (importPlanFromAeProjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return AeBakeResultFromJSON(response.json());
+        return AeBakeResultFromWire(response.json());
     }
 
     /**
@@ -114,9 +115,10 @@ export class ImportPlanAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImportPlanBaseNameRequestToJSON(requestParameters['importPlanBaseNameRequest']),
+            body: ImportPlanBaseNameRequestToWire(importPlanBaseNameRequest),
+            onProgress: (importPlanBaseNameRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
     /**
@@ -141,9 +143,10 @@ export class ImportPlanAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImportPlanCreateRequestToJSON(requestParameters['importPlanCreateRequest']),
+            body: ImportPlanCreateRequestToWire(importPlanCreateRequest),
+            onProgress: (importPlanCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImportPlanFromJSON(response.json());
+        return ImportPlanFromWire(response.json());
     }
 
     /**
@@ -168,9 +171,10 @@ export class ImportPlanAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImportPlanEstimateRequestToJSON(requestParameters['importPlanEstimateRequest']),
+            body: ImportPlanEstimateRequestToWire(importPlanEstimateRequest),
+            onProgress: (importPlanEstimateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImportEstimateFromJSON(response.json());
+        return ImportEstimateFromWire(response.json());
     }
 
     /**
@@ -195,9 +199,10 @@ export class ImportPlanAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImportPlanFromAeProjectRequestToJSON(requestParameters['importPlanFromAeProjectRequest']),
+            body: ImportPlanFromAeProjectRequestToWire(importPlanFromAeProjectRequest),
+            onProgress: (importPlanFromAeProjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StoryboardFromJSON(response.json());
+        return StoryboardFromWire(response.json());
     }
 
 }

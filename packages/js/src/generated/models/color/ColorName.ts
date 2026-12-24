@@ -72,28 +72,28 @@ export function instanceOfColorName(value: any): boolean {
 /**
  * Decodes JSON data into `ColorName`.
  */
-export function ColorNameFromJSON(json: any): ColorName {
-    return ColorNameFromJSONTyped(json, false);
+export function ColorNameFromWire(json: any): ColorName {
+    return ColorNameFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorName`, optionally ignoring discriminators.
  */
-export function ColorNameFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorName {
+export function ColorNameFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorName {
     return json as ColorName;
 }
 
 /**
  * Encodes `ColorName` as JSON-compatible data.
  */
-export function ColorNameToJSON(value?: ColorName | null): any {
+export function ColorNameToWire(value?: ColorName | null): any {
     return value as any;
 }
 
 /**
  * Encodes `ColorName` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorNameToJSONTyped(value: any, ignoreDiscriminator: boolean): ColorName {
+export function ColorNameToWireTyped(value: any, ignoreDiscriminator: boolean): ColorName {
     return value as ColorName;
 }
 

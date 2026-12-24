@@ -43,14 +43,14 @@ export function instanceOfIoPickerFilter(value: object): value is IoPickerFilter
 /**
  * Decodes JSON data into `IoPickerFilter`.
  */
-export function IoPickerFilterFromJSON(json: any): IoPickerFilter {
-    return IoPickerFilterFromJSONTyped(json, false);
+export function IoPickerFilterFromWire(json: any): IoPickerFilter {
+    return IoPickerFilterFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoPickerFilter`, optionally ignoring discriminators.
  */
-export function IoPickerFilterFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoPickerFilter {
+export function IoPickerFilterFromWireTyped(json: any, ignoreDiscriminator: boolean): IoPickerFilter {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function IoPickerFilterFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `IoPickerFilter` as JSON-compatible data.
  */
-export function IoPickerFilterToJSON(json: any): IoPickerFilter {
-    return IoPickerFilterToJSONTyped(json, false);
+export function IoPickerFilterToWire(json: any): IoPickerFilter {
+    return IoPickerFilterToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoPickerFilter` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoPickerFilterToJSONTyped(value?: IoPickerFilter | null, ignoreDiscriminator: boolean = false): any {
+export function IoPickerFilterToWireTyped(value?: IoPickerFilter | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

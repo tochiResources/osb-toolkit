@@ -37,14 +37,14 @@ export function instanceOfCreateSharpenRequest(value: object): value is CreateSh
 /**
  * Decodes JSON data into `CreateSharpenRequest`.
  */
-export function CreateSharpenRequestFromJSON(json: any): CreateSharpenRequest {
-    return CreateSharpenRequestFromJSONTyped(json, false);
+export function CreateSharpenRequestFromWire(json: any): CreateSharpenRequest {
+    return CreateSharpenRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateSharpenRequest`, optionally ignoring discriminators.
  */
-export function CreateSharpenRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateSharpenRequest {
+export function CreateSharpenRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateSharpenRequest {
     if (json == null) {
         return json;
     }
@@ -57,14 +57,14 @@ export function CreateSharpenRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `CreateSharpenRequest` as JSON-compatible data.
  */
-export function CreateSharpenRequestToJSON(json: any): CreateSharpenRequest {
-    return CreateSharpenRequestToJSONTyped(json, false);
+export function CreateSharpenRequestToWire(json: any): CreateSharpenRequest {
+    return CreateSharpenRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateSharpenRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateSharpenRequestToJSONTyped(value?: CreateSharpenRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateSharpenRequestToWireTyped(value?: CreateSharpenRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

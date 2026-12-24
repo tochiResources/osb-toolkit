@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { Camera3dState } from '../../scene/Camera3dState';
 import {
-    Camera3dStateFromJSON,
-    Camera3dStateFromJSONTyped,
-    Camera3dStateToJSON,
-    Camera3dStateToJSONTyped,
+    Camera3dStateFromWire,
+    Camera3dStateFromWireTyped,
+    Camera3dStateToWire,
+    Camera3dStateToWireTyped,
 } from '../../scene/Camera3dState';
 import type { Matrix4 } from '../../core/Matrix4';
 import {
-    Matrix4FromJSON,
-    Matrix4FromJSONTyped,
-    Matrix4ToJSON,
-    Matrix4ToJSONTyped,
+    Matrix4FromWire,
+    Matrix4FromWireTyped,
+    Matrix4ToWire,
+    Matrix4ToWireTyped,
 } from '../../core/Matrix4';
 import type { Vector3 } from '../../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../../core/Vector3';
 
 /**
@@ -69,45 +69,45 @@ export function instanceOfCamera3dToScreenSpaceRequest(value: object): value is 
 /**
  * Decodes JSON data into `Camera3dToScreenSpaceRequest`.
  */
-export function Camera3dToScreenSpaceRequestFromJSON(json: any): Camera3dToScreenSpaceRequest {
-    return Camera3dToScreenSpaceRequestFromJSONTyped(json, false);
+export function Camera3dToScreenSpaceRequestFromWire(json: any): Camera3dToScreenSpaceRequest {
+    return Camera3dToScreenSpaceRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Camera3dToScreenSpaceRequest`, optionally ignoring discriminators.
  */
-export function Camera3dToScreenSpaceRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Camera3dToScreenSpaceRequest {
+export function Camera3dToScreenSpaceRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Camera3dToScreenSpaceRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'camera': Camera3dStateFromJSON(json['camera']),
-        'point': Vector3FromJSON(json['point']),
-        'transform': Matrix4FromJSON(json['transform']),
+        'camera': Camera3dStateFromWire(json['camera']),
+        'point': Vector3FromWire(json['point']),
+        'transform': Matrix4FromWire(json['transform']),
     };
 }
 
 /**
  * Encodes `Camera3dToScreenSpaceRequest` as JSON-compatible data.
  */
-export function Camera3dToScreenSpaceRequestToJSON(json: any): Camera3dToScreenSpaceRequest {
-    return Camera3dToScreenSpaceRequestToJSONTyped(json, false);
+export function Camera3dToScreenSpaceRequestToWire(json: any): Camera3dToScreenSpaceRequest {
+    return Camera3dToScreenSpaceRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Camera3dToScreenSpaceRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Camera3dToScreenSpaceRequestToJSONTyped(value?: Camera3dToScreenSpaceRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Camera3dToScreenSpaceRequestToWireTyped(value?: Camera3dToScreenSpaceRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'camera': Camera3dStateToJSON(value['camera']),
-        'point': Vector3ToJSON(value['point']),
-        'transform': Matrix4ToJSON(value['transform']),
+        'camera': Camera3dStateToWire(value['camera']),
+        'point': Vector3ToWire(value['point']),
+        'transform': Matrix4ToWire(value['transform']),
     };
 }
 

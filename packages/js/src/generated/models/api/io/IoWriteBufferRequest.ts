@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { IoBuffer } from '../../io/IoBuffer';
 import {
-    IoBufferFromJSON,
-    IoBufferFromJSONTyped,
-    IoBufferToJSON,
-    IoBufferToJSONTyped,
+    IoBufferFromWire,
+    IoBufferFromWireTyped,
+    IoBufferToWire,
+    IoBufferToWireTyped,
 } from '../../io/IoBuffer';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfIoWriteBufferRequest(value: object): value is IoWriteB
 /**
  * Decodes JSON data into `IoWriteBufferRequest`.
  */
-export function IoWriteBufferRequestFromJSON(json: any): IoWriteBufferRequest {
-    return IoWriteBufferRequestFromJSONTyped(json, false);
+export function IoWriteBufferRequestFromWire(json: any): IoWriteBufferRequest {
+    return IoWriteBufferRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoWriteBufferRequest`, optionally ignoring discriminators.
  */
-export function IoWriteBufferRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoWriteBufferRequest {
+export function IoWriteBufferRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): IoWriteBufferRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'buffer': IoBufferFromJSON(json['buffer']),
+        'buffer': IoBufferFromWire(json['buffer']),
         'path': json['path'],
     };
 }
@@ -71,21 +71,21 @@ export function IoWriteBufferRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `IoWriteBufferRequest` as JSON-compatible data.
  */
-export function IoWriteBufferRequestToJSON(json: any): IoWriteBufferRequest {
-    return IoWriteBufferRequestToJSONTyped(json, false);
+export function IoWriteBufferRequestToWire(json: any): IoWriteBufferRequest {
+    return IoWriteBufferRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoWriteBufferRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoWriteBufferRequestToJSONTyped(value?: IoWriteBufferRequest | null, ignoreDiscriminator: boolean = false): any {
+export function IoWriteBufferRequestToWireTyped(value?: IoWriteBufferRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'buffer': IoBufferToJSON(value['buffer']),
+        'buffer': IoBufferToWire(value['buffer']),
         'path': value['path'],
     };
 }

@@ -47,28 +47,28 @@ export function instanceOfSorterType(value: any): boolean {
 /**
  * Decodes JSON data into `SorterType`.
  */
-export function SorterTypeFromJSON(json: any): SorterType {
-    return SorterTypeFromJSONTyped(json, false);
+export function SorterTypeFromWire(json: any): SorterType {
+    return SorterTypeFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SorterType`, optionally ignoring discriminators.
  */
-export function SorterTypeFromJSONTyped(json: any, ignoreDiscriminator: boolean): SorterType {
+export function SorterTypeFromWireTyped(json: any, ignoreDiscriminator: boolean): SorterType {
     return json as SorterType;
 }
 
 /**
  * Encodes `SorterType` as JSON-compatible data.
  */
-export function SorterTypeToJSON(value?: SorterType | null): any {
+export function SorterTypeToWire(value?: SorterType | null): any {
     return value as any;
 }
 
 /**
  * Encodes `SorterType` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SorterTypeToJSONTyped(value: any, ignoreDiscriminator: boolean): SorterType {
+export function SorterTypeToWireTyped(value: any, ignoreDiscriminator: boolean): SorterType {
     return value as SorterType;
 }
 

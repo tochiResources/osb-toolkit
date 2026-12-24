@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { TextStyle } from '../../text/TextStyle';
 import {
-    TextStyleFromJSON,
-    TextStyleFromJSONTyped,
-    TextStyleToJSON,
-    TextStyleToJSONTyped,
+    TextStyleFromWire,
+    TextStyleFromWireTyped,
+    TextStyleToWire,
+    TextStyleToWireTyped,
 } from '../../text/TextStyle';
 
 /**
@@ -49,20 +49,20 @@ export function instanceOfTextMeasureRequest(value: object): value is TextMeasur
 /**
  * Decodes JSON data into `TextMeasureRequest`.
  */
-export function TextMeasureRequestFromJSON(json: any): TextMeasureRequest {
-    return TextMeasureRequestFromJSONTyped(json, false);
+export function TextMeasureRequestFromWire(json: any): TextMeasureRequest {
+    return TextMeasureRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TextMeasureRequest`, optionally ignoring discriminators.
  */
-export function TextMeasureRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextMeasureRequest {
+export function TextMeasureRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TextMeasureRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'style': json['style'] == null ? undefined : TextStyleFromJSON(json['style']),
+        'style': json['style'] == null ? undefined : TextStyleFromWire(json['style']),
         'text': json['text'],
     };
 }
@@ -70,21 +70,21 @@ export function TextMeasureRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `TextMeasureRequest` as JSON-compatible data.
  */
-export function TextMeasureRequestToJSON(json: any): TextMeasureRequest {
-    return TextMeasureRequestToJSONTyped(json, false);
+export function TextMeasureRequestToWire(json: any): TextMeasureRequest {
+    return TextMeasureRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TextMeasureRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TextMeasureRequestToJSONTyped(value?: TextMeasureRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TextMeasureRequestToWireTyped(value?: TextMeasureRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'style': TextStyleToJSON(value['style']),
+        'style': TextStyleToWire(value['style']),
         'text': value['text'],
     };
 }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { CurveSpec } from '../../curve/CurveSpec';
 import {
-    CurveSpecFromJSON,
-    CurveSpecFromJSONTyped,
-    CurveSpecToJSON,
-    CurveSpecToJSONTyped,
+    CurveSpecFromWire,
+    CurveSpecFromWireTyped,
+    CurveSpecToWire,
+    CurveSpecToWireTyped,
 } from '../../curve/CurveSpec';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfFitResult(value: object): value is FitResult {
 /**
  * Decodes JSON data into `FitResult`.
  */
-export function FitResultFromJSON(json: any): FitResult {
-    return FitResultFromJSONTyped(json, false);
+export function FitResultFromWire(json: any): FitResult {
+    return FitResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `FitResult`, optionally ignoring discriminators.
  */
-export function FitResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): FitResult {
+export function FitResultFromWireTyped(json: any, ignoreDiscriminator: boolean): FitResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'curves': ((json['curves'] as Array<any>).map(CurveSpecFromJSON)),
+        'curves': ((json['curves'] as Array<any>).map(CurveSpecFromWire)),
     };
 }
 
 /**
  * Encodes `FitResult` as JSON-compatible data.
  */
-export function FitResultToJSON(json: any): FitResult {
-    return FitResultToJSONTyped(json, false);
+export function FitResultToWire(json: any): FitResult {
+    return FitResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `FitResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function FitResultToJSONTyped(value?: FitResult | null, ignoreDiscriminator: boolean = false): any {
+export function FitResultToWireTyped(value?: FitResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'curves': ((value['curves'] as Array<any>).map(CurveSpecToJSON)),
+        'curves': ((value['curves'] as Array<any>).map(CurveSpecToWire)),
     };
 }
 

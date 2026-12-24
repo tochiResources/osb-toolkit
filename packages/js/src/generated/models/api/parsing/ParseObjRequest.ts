@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { ObjParseOptions } from '../../parsing/ObjParseOptions';
 import {
-    ObjParseOptionsFromJSON,
-    ObjParseOptionsFromJSONTyped,
-    ObjParseOptionsToJSON,
-    ObjParseOptionsToJSONTyped,
+    ObjParseOptionsFromWire,
+    ObjParseOptionsFromWireTyped,
+    ObjParseOptionsToWire,
+    ObjParseOptionsToWireTyped,
 } from '../../parsing/ObjParseOptions';
 
 /**
@@ -49,20 +49,20 @@ export function instanceOfParseObjRequest(value: object): value is ParseObjReque
 /**
  * Decodes JSON data into `ParseObjRequest`.
  */
-export function ParseObjRequestFromJSON(json: any): ParseObjRequest {
-    return ParseObjRequestFromJSONTyped(json, false);
+export function ParseObjRequestFromWire(json: any): ParseObjRequest {
+    return ParseObjRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ParseObjRequest`, optionally ignoring discriminators.
  */
-export function ParseObjRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ParseObjRequest {
+export function ParseObjRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ParseObjRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'parseOptions': json['parseOptions'] == null ? undefined : ObjParseOptionsFromJSON(json['parseOptions']),
+        'parseOptions': json['parseOptions'] == null ? undefined : ObjParseOptionsFromWire(json['parseOptions']),
         'text': json['text'],
     };
 }
@@ -70,21 +70,21 @@ export function ParseObjRequestFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `ParseObjRequest` as JSON-compatible data.
  */
-export function ParseObjRequestToJSON(json: any): ParseObjRequest {
-    return ParseObjRequestToJSONTyped(json, false);
+export function ParseObjRequestToWire(json: any): ParseObjRequest {
+    return ParseObjRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ParseObjRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ParseObjRequestToJSONTyped(value?: ParseObjRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ParseObjRequestToWireTyped(value?: ParseObjRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'parseOptions': ObjParseOptionsToJSON(value['parseOptions']),
+        'parseOptions': ObjParseOptionsToWire(value['parseOptions']),
         'text': value['text'],
     };
 }

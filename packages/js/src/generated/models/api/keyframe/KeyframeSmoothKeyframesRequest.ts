@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { Channel2d } from '../../keyframe/Channel2d';
 import {
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
-    Channel2dToJSONTyped,
+    Channel2dFromWire,
+    Channel2dFromWireTyped,
+    Channel2dToWire,
+    Channel2dToWireTyped,
 } from '../../keyframe/Channel2d';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../../command/StoryboardCommandKind';
 
 /**
@@ -72,22 +72,22 @@ export function instanceOfKeyframeSmoothKeyframesRequest(value: object): value i
 /**
  * Decodes JSON data into `KeyframeSmoothKeyframesRequest`.
  */
-export function KeyframeSmoothKeyframesRequestFromJSON(json: any): KeyframeSmoothKeyframesRequest {
-    return KeyframeSmoothKeyframesRequestFromJSONTyped(json, false);
+export function KeyframeSmoothKeyframesRequestFromWire(json: any): KeyframeSmoothKeyframesRequest {
+    return KeyframeSmoothKeyframesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `KeyframeSmoothKeyframesRequest`, optionally ignoring discriminators.
  */
-export function KeyframeSmoothKeyframesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): KeyframeSmoothKeyframesRequest {
+export function KeyframeSmoothKeyframesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): KeyframeSmoothKeyframesRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromJSON(json['channel']),
-        'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
-        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromJSON(json['kind']),
+        'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromWire(json['channel']),
+        'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
+        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromWire(json['kind']),
         'window': json['window'] === undefined ? undefined : json['window'] === null ? null : json['window'],
     };
 }
@@ -95,23 +95,23 @@ export function KeyframeSmoothKeyframesRequestFromJSONTyped(json: any, ignoreDis
 /**
  * Encodes `KeyframeSmoothKeyframesRequest` as JSON-compatible data.
  */
-export function KeyframeSmoothKeyframesRequestToJSON(json: any): KeyframeSmoothKeyframesRequest {
-    return KeyframeSmoothKeyframesRequestToJSONTyped(json, false);
+export function KeyframeSmoothKeyframesRequestToWire(json: any): KeyframeSmoothKeyframesRequest {
+    return KeyframeSmoothKeyframesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `KeyframeSmoothKeyframesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function KeyframeSmoothKeyframesRequestToJSONTyped(value?: KeyframeSmoothKeyframesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function KeyframeSmoothKeyframesRequestToWireTyped(value?: KeyframeSmoothKeyframesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'channel': Channel2dToJSON(value['channel']),
-        'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
-        'kind': StoryboardCommandKindToJSON(value['kind']),
+        'channel': Channel2dToWire(value['channel']),
+        'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
+        'kind': StoryboardCommandKindToWire(value['kind']),
         'window': value['window'],
     };
 }

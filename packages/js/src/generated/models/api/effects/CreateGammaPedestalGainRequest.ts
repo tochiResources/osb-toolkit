@@ -73,14 +73,14 @@ export function instanceOfCreateGammaPedestalGainRequest(value: object): value i
 /**
  * Decodes JSON data into `CreateGammaPedestalGainRequest`.
  */
-export function CreateGammaPedestalGainRequestFromJSON(json: any): CreateGammaPedestalGainRequest {
-    return CreateGammaPedestalGainRequestFromJSONTyped(json, false);
+export function CreateGammaPedestalGainRequestFromWire(json: any): CreateGammaPedestalGainRequest {
+    return CreateGammaPedestalGainRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateGammaPedestalGainRequest`, optionally ignoring discriminators.
  */
-export function CreateGammaPedestalGainRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateGammaPedestalGainRequest {
+export function CreateGammaPedestalGainRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateGammaPedestalGainRequest {
     if (json == null) {
         return json;
     }
@@ -102,14 +102,14 @@ export function CreateGammaPedestalGainRequestFromJSONTyped(json: any, ignoreDis
 /**
  * Encodes `CreateGammaPedestalGainRequest` as JSON-compatible data.
  */
-export function CreateGammaPedestalGainRequestToJSON(json: any): CreateGammaPedestalGainRequest {
-    return CreateGammaPedestalGainRequestToJSONTyped(json, false);
+export function CreateGammaPedestalGainRequestToWire(json: any): CreateGammaPedestalGainRequest {
+    return CreateGammaPedestalGainRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateGammaPedestalGainRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateGammaPedestalGainRequestToJSONTyped(value?: CreateGammaPedestalGainRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateGammaPedestalGainRequestToWireTyped(value?: CreateGammaPedestalGainRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

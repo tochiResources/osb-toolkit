@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { ImageColor } from '../../image/ImageColor';
 import {
-    ImageColorFromJSON,
-    ImageColorFromJSONTyped,
-    ImageColorToJSON,
-    ImageColorToJSONTyped,
+    ImageColorFromWire,
+    ImageColorFromWireTyped,
+    ImageColorToWire,
+    ImageColorToWireTyped,
 } from '../../image/ImageColor';
 import type { ImageDropShadow } from '../../image/ImageDropShadow';
 import {
-    ImageDropShadowFromJSON,
-    ImageDropShadowFromJSONTyped,
-    ImageDropShadowToJSON,
-    ImageDropShadowToJSONTyped,
+    ImageDropShadowFromWire,
+    ImageDropShadowFromWireTyped,
+    ImageDropShadowToWire,
+    ImageDropShadowToWireTyped,
 } from '../../image/ImageDropShadow';
 
 /**
@@ -67,21 +67,21 @@ export function instanceOfImageDropShadowCreateRequest(value: object): value is 
 /**
  * Decodes JSON data into `ImageDropShadowCreateRequest`.
  */
-export function ImageDropShadowCreateRequestFromJSON(json: any): ImageDropShadowCreateRequest {
-    return ImageDropShadowCreateRequestFromJSONTyped(json, false);
+export function ImageDropShadowCreateRequestFromWire(json: any): ImageDropShadowCreateRequest {
+    return ImageDropShadowCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImageDropShadowCreateRequest`, optionally ignoring discriminators.
  */
-export function ImageDropShadowCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageDropShadowCreateRequest {
+export function ImageDropShadowCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ImageDropShadowCreateRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'blur': json['blur'],
-        'color': ImageColorFromJSON(json['color']),
+        'color': ImageColorFromWire(json['color']),
         'offsetX': json['offsetX'],
         'offsetY': json['offsetY'],
     };
@@ -90,14 +90,14 @@ export function ImageDropShadowCreateRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `ImageDropShadowCreateRequest` as JSON-compatible data.
  */
-export function ImageDropShadowCreateRequestToJSON(json: any): ImageDropShadowCreateRequest {
-    return ImageDropShadowCreateRequestToJSONTyped(json, false);
+export function ImageDropShadowCreateRequestToWire(json: any): ImageDropShadowCreateRequest {
+    return ImageDropShadowCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImageDropShadowCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImageDropShadowCreateRequestToJSONTyped(value?: ImageDropShadowCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ImageDropShadowCreateRequestToWireTyped(value?: ImageDropShadowCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -105,7 +105,7 @@ export function ImageDropShadowCreateRequestToJSONTyped(value?: ImageDropShadowC
     return {
         
         'blur': value['blur'],
-        'color': ImageColorToJSON(value['color']),
+        'color': ImageColorToWire(value['color']),
         'offsetX': value['offsetX'],
         'offsetY': value['offsetY'],
     };

@@ -45,14 +45,14 @@ export function instanceOfCreateLinearWipeRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreateLinearWipeRequest`.
  */
-export function CreateLinearWipeRequestFromJSON(json: any): CreateLinearWipeRequest {
-    return CreateLinearWipeRequestFromJSONTyped(json, false);
+export function CreateLinearWipeRequestFromWire(json: any): CreateLinearWipeRequest {
+    return CreateLinearWipeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateLinearWipeRequest`, optionally ignoring discriminators.
  */
-export function CreateLinearWipeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateLinearWipeRequest {
+export function CreateLinearWipeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateLinearWipeRequest {
     if (json == null) {
         return json;
     }
@@ -67,14 +67,14 @@ export function CreateLinearWipeRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreateLinearWipeRequest` as JSON-compatible data.
  */
-export function CreateLinearWipeRequestToJSON(json: any): CreateLinearWipeRequest {
-    return CreateLinearWipeRequestToJSONTyped(json, false);
+export function CreateLinearWipeRequestToWire(json: any): CreateLinearWipeRequest {
+    return CreateLinearWipeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateLinearWipeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateLinearWipeRequestToJSONTyped(value?: CreateLinearWipeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateLinearWipeRequestToWireTyped(value?: CreateLinearWipeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

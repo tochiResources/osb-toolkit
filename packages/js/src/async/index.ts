@@ -33,3 +33,5 @@ export async function createClient(
 
 /** Alias for {@link createClient}. */
 export const createClientAsync = createClient;
+
+export { RawClient, RawGenerator, RawSession, TypedSession } from '@tochii/osb-sdk-wasm/runtime';

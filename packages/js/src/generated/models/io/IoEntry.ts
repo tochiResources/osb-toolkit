@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { IoStat } from './IoStat';
 import {
-    IoStatFromJSON,
-    IoStatFromJSONTyped,
-    IoStatToJSON,
-    IoStatToJSONTyped,
+    IoStatFromWire,
+    IoStatFromWireTyped,
+    IoStatToWire,
+    IoStatToWireTyped,
 } from './IoStat';
 
 /**
@@ -55,14 +55,14 @@ export function instanceOfIoEntry(value: object): value is IoEntry {
 /**
  * Decodes JSON data into `IoEntry`.
  */
-export function IoEntryFromJSON(json: any): IoEntry {
-    return IoEntryFromJSONTyped(json, false);
+export function IoEntryFromWire(json: any): IoEntry {
+    return IoEntryFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoEntry`, optionally ignoring discriminators.
  */
-export function IoEntryFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoEntry {
+export function IoEntryFromWireTyped(json: any, ignoreDiscriminator: boolean): IoEntry {
     if (json == null) {
         return json;
     }
@@ -70,21 +70,21 @@ export function IoEntryFromJSONTyped(json: any, ignoreDiscriminator: boolean): I
         
         'name': json['name'],
         'path': json['path'],
-        'stat': IoStatFromJSON(json['stat']),
+        'stat': IoStatFromWire(json['stat']),
     };
 }
 
 /**
  * Encodes `IoEntry` as JSON-compatible data.
  */
-export function IoEntryToJSON(json: any): IoEntry {
-    return IoEntryToJSONTyped(json, false);
+export function IoEntryToWire(json: any): IoEntry {
+    return IoEntryToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoEntry` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoEntryToJSONTyped(value?: IoEntry | null, ignoreDiscriminator: boolean = false): any {
+export function IoEntryToWireTyped(value?: IoEntry | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -93,7 +93,7 @@ export function IoEntryToJSONTyped(value?: IoEntry | null, ignoreDiscriminator: 
         
         'name': value['name'],
         'path': value['path'],
-        'stat': IoStatToJSON(value['stat']),
+        'stat': IoStatToWire(value['stat']),
     };
 }
 

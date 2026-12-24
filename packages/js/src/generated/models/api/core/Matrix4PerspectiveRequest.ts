@@ -53,14 +53,14 @@ export function instanceOfMatrix4PerspectiveRequest(value: object): value is Mat
 /**
  * Decodes JSON data into `Matrix4PerspectiveRequest`.
  */
-export function Matrix4PerspectiveRequestFromJSON(json: any): Matrix4PerspectiveRequest {
-    return Matrix4PerspectiveRequestFromJSONTyped(json, false);
+export function Matrix4PerspectiveRequestFromWire(json: any): Matrix4PerspectiveRequest {
+    return Matrix4PerspectiveRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Matrix4PerspectiveRequest`, optionally ignoring discriminators.
  */
-export function Matrix4PerspectiveRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Matrix4PerspectiveRequest {
+export function Matrix4PerspectiveRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Matrix4PerspectiveRequest {
     if (json == null) {
         return json;
     }
@@ -76,14 +76,14 @@ export function Matrix4PerspectiveRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `Matrix4PerspectiveRequest` as JSON-compatible data.
  */
-export function Matrix4PerspectiveRequestToJSON(json: any): Matrix4PerspectiveRequest {
-    return Matrix4PerspectiveRequestToJSONTyped(json, false);
+export function Matrix4PerspectiveRequestToWire(json: any): Matrix4PerspectiveRequest {
+    return Matrix4PerspectiveRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Matrix4PerspectiveRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Matrix4PerspectiveRequestToJSONTyped(value?: Matrix4PerspectiveRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Matrix4PerspectiveRequestToWireTyped(value?: Matrix4PerspectiveRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

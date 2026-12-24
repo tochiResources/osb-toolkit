@@ -43,14 +43,14 @@ export function instanceOfSqliteMigration(value: object): value is SqliteMigrati
 /**
  * Decodes JSON data into `SqliteMigration`.
  */
-export function SqliteMigrationFromJSON(json: any): SqliteMigration {
-    return SqliteMigrationFromJSONTyped(json, false);
+export function SqliteMigrationFromWire(json: any): SqliteMigration {
+    return SqliteMigrationFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SqliteMigration`, optionally ignoring discriminators.
  */
-export function SqliteMigrationFromJSONTyped(json: any, ignoreDiscriminator: boolean): SqliteMigration {
+export function SqliteMigrationFromWireTyped(json: any, ignoreDiscriminator: boolean): SqliteMigration {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function SqliteMigrationFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `SqliteMigration` as JSON-compatible data.
  */
-export function SqliteMigrationToJSON(json: any): SqliteMigration {
-    return SqliteMigrationToJSONTyped(json, false);
+export function SqliteMigrationToWire(json: any): SqliteMigration {
+    return SqliteMigrationToWireTyped(json, false);
 }
 
 /**
  * Encodes `SqliteMigration` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SqliteMigrationToJSONTyped(value?: SqliteMigration | null, ignoreDiscriminator: boolean = false): any {
+export function SqliteMigrationToWireTyped(value?: SqliteMigration | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -64,20 +64,20 @@ export function instanceOfCreateHexagonalTilesRequest(value: object): value is C
 /**
  * Decodes JSON data into `CreateHexagonalTilesRequest`.
  */
-export function CreateHexagonalTilesRequestFromJSON(json: any): CreateHexagonalTilesRequest {
-    return CreateHexagonalTilesRequestFromJSONTyped(json, false);
+export function CreateHexagonalTilesRequestFromWire(json: any): CreateHexagonalTilesRequest {
+    return CreateHexagonalTilesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateHexagonalTilesRequest`, optionally ignoring discriminators.
  */
-export function CreateHexagonalTilesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateHexagonalTilesRequest {
+export function CreateHexagonalTilesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateHexagonalTilesRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
         'lockCenterTile': json['lockCenterTile'] === undefined ? undefined : json['lockCenterTile'] === null ? null : json['lockCenterTile'],
         'radius': json['radius'] === undefined ? undefined : json['radius'] === null ? null : json['radius'],
         'render': json['render'] === undefined ? undefined : json['render'] === null ? null : json['render'],
@@ -89,21 +89,21 @@ export function CreateHexagonalTilesRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `CreateHexagonalTilesRequest` as JSON-compatible data.
  */
-export function CreateHexagonalTilesRequestToJSON(json: any): CreateHexagonalTilesRequest {
-    return CreateHexagonalTilesRequestToJSONTyped(json, false);
+export function CreateHexagonalTilesRequestToWire(json: any): CreateHexagonalTilesRequest {
+    return CreateHexagonalTilesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateHexagonalTilesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateHexagonalTilesRequestToJSONTyped(value?: CreateHexagonalTilesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateHexagonalTilesRequestToWireTyped(value?: CreateHexagonalTilesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'lockCenterTile': value['lockCenterTile'],
         'radius': value['radius'],
         'render': value['render'],

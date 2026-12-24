@@ -88,14 +88,14 @@ export function instanceOfOptimizeStats(value: object): value is OptimizeStats {
 /**
  * Decodes JSON data into `OptimizeStats`.
  */
-export function OptimizeStatsFromJSON(json: any): OptimizeStats {
-    return OptimizeStatsFromJSONTyped(json, false);
+export function OptimizeStatsFromWire(json: any): OptimizeStats {
+    return OptimizeStatsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OptimizeStats`, optionally ignoring discriminators.
  */
-export function OptimizeStatsFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptimizeStats {
+export function OptimizeStatsFromWireTyped(json: any, ignoreDiscriminator: boolean): OptimizeStats {
     if (json == null) {
         return json;
     }
@@ -118,14 +118,14 @@ export function OptimizeStatsFromJSONTyped(json: any, ignoreDiscriminator: boole
 /**
  * Encodes `OptimizeStats` as JSON-compatible data.
  */
-export function OptimizeStatsToJSON(json: any): OptimizeStats {
-    return OptimizeStatsToJSONTyped(json, false);
+export function OptimizeStatsToWire(json: any): OptimizeStats {
+    return OptimizeStatsToWireTyped(json, false);
 }
 
 /**
  * Encodes `OptimizeStats` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OptimizeStatsToJSONTyped(value?: OptimizeStats | null, ignoreDiscriminator: boolean = false): any {
+export function OptimizeStatsToWireTyped(value?: OptimizeStats | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

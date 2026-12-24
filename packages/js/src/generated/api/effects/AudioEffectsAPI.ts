@@ -15,73 +15,73 @@
 import * as runtime from '../../runtime';
 import {
     type CreateBackwardsRequest,
-    CreateBackwardsRequestFromJSON,
-    CreateBackwardsRequestToJSON,
+    CreateBackwardsRequestFromWire,
+    CreateBackwardsRequestToWire,
 } from '../../models/index';
 import {
     type CreateBassTrebleRequest,
-    CreateBassTrebleRequestFromJSON,
-    CreateBassTrebleRequestToJSON,
+    CreateBassTrebleRequestFromWire,
+    CreateBassTrebleRequestToWire,
 } from '../../models/index';
 import {
     type CreateCompressorRequest,
-    CreateCompressorRequestFromJSON,
-    CreateCompressorRequestToJSON,
+    CreateCompressorRequestFromWire,
+    CreateCompressorRequestToWire,
 } from '../../models/index';
 import {
     type CreateDelayRequest,
-    CreateDelayRequestFromJSON,
-    CreateDelayRequestToJSON,
+    CreateDelayRequestFromWire,
+    CreateDelayRequestToWire,
 } from '../../models/index';
 import {
     type CreateDistortionRequest,
-    CreateDistortionRequestFromJSON,
-    CreateDistortionRequestToJSON,
+    CreateDistortionRequestFromWire,
+    CreateDistortionRequestToWire,
 } from '../../models/index';
 import {
     type CreateFlangeChorusRequest,
-    CreateFlangeChorusRequestFromJSON,
-    CreateFlangeChorusRequestToJSON,
+    CreateFlangeChorusRequestFromWire,
+    CreateFlangeChorusRequestToWire,
 } from '../../models/index';
 import {
     type CreateGateRequest,
-    CreateGateRequestFromJSON,
-    CreateGateRequestToJSON,
+    CreateGateRequestFromWire,
+    CreateGateRequestToWire,
 } from '../../models/index';
 import {
     type CreateHighLowPassRequest,
-    CreateHighLowPassRequestFromJSON,
-    CreateHighLowPassRequestToJSON,
+    CreateHighLowPassRequestFromWire,
+    CreateHighLowPassRequestToWire,
 } from '../../models/index';
 import {
     type CreateModulatorRequest,
-    CreateModulatorRequestFromJSON,
-    CreateModulatorRequestToJSON,
+    CreateModulatorRequestFromWire,
+    CreateModulatorRequestToWire,
 } from '../../models/index';
 import {
     type CreateParametricEQRequest,
-    CreateParametricEQRequestFromJSON,
-    CreateParametricEQRequestToJSON,
+    CreateParametricEQRequestFromWire,
+    CreateParametricEQRequestToWire,
 } from '../../models/index';
 import {
     type CreateReverbRequest,
-    CreateReverbRequestFromJSON,
-    CreateReverbRequestToJSON,
+    CreateReverbRequestFromWire,
+    CreateReverbRequestToWire,
 } from '../../models/index';
 import {
     type CreateStereoMixerRequest,
-    CreateStereoMixerRequestFromJSON,
-    CreateStereoMixerRequestToJSON,
+    CreateStereoMixerRequestFromWire,
+    CreateStereoMixerRequestToWire,
 } from '../../models/index';
 import {
     type CreateToneRequest,
-    CreateToneRequestFromJSON,
-    CreateToneRequestToJSON,
+    CreateToneRequestFromWire,
+    CreateToneRequestToWire,
 } from '../../models/index';
 import {
     type Effect,
-    EffectFromJSON,
-    EffectToJSON,
+    EffectFromWire,
+    EffectToWire,
 } from '../../models/index';
 
 /**
@@ -112,9 +112,10 @@ export class AudioEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateBackwardsRequestToJSON(requestParameters['createBackwardsRequest']),
+            body: CreateBackwardsRequestToWire(createBackwardsRequest),
+            onProgress: (createBackwardsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -139,9 +140,10 @@ export class AudioEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateBassTrebleRequestToJSON(requestParameters['createBassTrebleRequest']),
+            body: CreateBassTrebleRequestToWire(createBassTrebleRequest),
+            onProgress: (createBassTrebleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -166,9 +168,10 @@ export class AudioEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateCompressorRequestToJSON(requestParameters['createCompressorRequest']),
+            body: CreateCompressorRequestToWire(createCompressorRequest),
+            onProgress: (createCompressorRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -193,9 +196,10 @@ export class AudioEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateDelayRequestToJSON(requestParameters['createDelayRequest']),
+            body: CreateDelayRequestToWire(createDelayRequest),
+            onProgress: (createDelayRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -220,9 +224,10 @@ export class AudioEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateDistortionRequestToJSON(requestParameters['createDistortionRequest']),
+            body: CreateDistortionRequestToWire(createDistortionRequest),
+            onProgress: (createDistortionRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -247,9 +252,10 @@ export class AudioEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateFlangeChorusRequestToJSON(requestParameters['createFlangeChorusRequest']),
+            body: CreateFlangeChorusRequestToWire(createFlangeChorusRequest),
+            onProgress: (createFlangeChorusRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -274,9 +280,10 @@ export class AudioEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateGateRequestToJSON(requestParameters['createGateRequest']),
+            body: CreateGateRequestToWire(createGateRequest),
+            onProgress: (createGateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -301,9 +308,10 @@ export class AudioEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateHighLowPassRequestToJSON(requestParameters['createHighLowPassRequest']),
+            body: CreateHighLowPassRequestToWire(createHighLowPassRequest),
+            onProgress: (createHighLowPassRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -328,9 +336,10 @@ export class AudioEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateModulatorRequestToJSON(requestParameters['createModulatorRequest']),
+            body: CreateModulatorRequestToWire(createModulatorRequest),
+            onProgress: (createModulatorRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -355,9 +364,10 @@ export class AudioEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateParametricEQRequestToJSON(requestParameters['createParametricEQRequest']),
+            body: CreateParametricEQRequestToWire(createParametricEQRequest),
+            onProgress: (createParametricEQRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -382,9 +392,10 @@ export class AudioEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateReverbRequestToJSON(requestParameters['createReverbRequest']),
+            body: CreateReverbRequestToWire(createReverbRequest),
+            onProgress: (createReverbRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -409,9 +420,10 @@ export class AudioEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateStereoMixerRequestToJSON(requestParameters['createStereoMixerRequest']),
+            body: CreateStereoMixerRequestToWire(createStereoMixerRequest),
+            onProgress: (createStereoMixerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -436,9 +448,10 @@ export class AudioEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateToneRequestToJSON(requestParameters['createToneRequest']),
+            body: CreateToneRequestToWire(createToneRequest),
+            onProgress: (createToneRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
 }

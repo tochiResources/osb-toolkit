@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -65,35 +65,35 @@ export function instanceOfCommandValueVector2(value: object): value is CommandVa
 /**
  * Decodes JSON data into `CommandValueVector2`.
  */
-export function CommandValueVector2FromJSON(json: any): CommandValueVector2 {
-    return CommandValueVector2FromJSONTyped(json, false);
+export function CommandValueVector2FromWire(json: any): CommandValueVector2 {
+    return CommandValueVector2FromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandValueVector2`, optionally ignoring discriminators.
  */
-export function CommandValueVector2FromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandValueVector2 {
+export function CommandValueVector2FromWireTyped(json: any, ignoreDiscriminator: boolean): CommandValueVector2 {
     if (json == null) {
         return json;
     }
     return {
         
         'kind': json['kind'],
-        'value': Vector2FromJSON(json['value']),
+        'value': Vector2FromWire(json['value']),
     };
 }
 
 /**
  * Encodes `CommandValueVector2` as JSON-compatible data.
  */
-export function CommandValueVector2ToJSON(json: any): CommandValueVector2 {
-    return CommandValueVector2ToJSONTyped(json, false);
+export function CommandValueVector2ToWire(json: any): CommandValueVector2 {
+    return CommandValueVector2ToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandValueVector2` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandValueVector2ToJSONTyped(value?: CommandValueVector2 | null, ignoreDiscriminator: boolean = false): any {
+export function CommandValueVector2ToWireTyped(value?: CommandValueVector2 | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -101,7 +101,7 @@ export function CommandValueVector2ToJSONTyped(value?: CommandValueVector2 | nul
     return {
         
         'kind': value['kind'],
-        'value': Vector2ToJSON(value['value']),
+        'value': Vector2ToWire(value['value']),
     };
 }
 

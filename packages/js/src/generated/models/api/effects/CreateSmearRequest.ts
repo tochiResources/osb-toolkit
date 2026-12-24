@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -72,14 +72,14 @@ export function instanceOfCreateSmearRequest(value: object): value is CreateSmea
 /**
  * Decodes JSON data into `CreateSmearRequest`.
  */
-export function CreateSmearRequestFromJSON(json: any): CreateSmearRequest {
-    return CreateSmearRequestFromJSONTyped(json, false);
+export function CreateSmearRequestFromWire(json: any): CreateSmearRequest {
+    return CreateSmearRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateSmearRequest`, optionally ignoring discriminators.
  */
-export function CreateSmearRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateSmearRequest {
+export function CreateSmearRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateSmearRequest {
     if (json == null) {
         return json;
     }
@@ -88,7 +88,7 @@ export function CreateSmearRequestFromJSONTyped(json: any, ignoreDiscriminator: 
         'boundaryMask': json['boundaryMask'] === undefined ? undefined : json['boundaryMask'] === null ? null : json['boundaryMask'],
         'elasticity': json['elasticity'] === undefined ? undefined : json['elasticity'] === null ? null : json['elasticity'],
         'interpolation': json['interpolation'] === undefined ? undefined : json['interpolation'] === null ? null : json['interpolation'],
-        'maskOffset': json['maskOffset'] === undefined ? undefined : json['maskOffset'] === null ? null : Vector2FromJSON(json['maskOffset']),
+        'maskOffset': json['maskOffset'] === undefined ? undefined : json['maskOffset'] === null ? null : Vector2FromWire(json['maskOffset']),
         'maskRotation': json['maskRotation'] === undefined ? undefined : json['maskRotation'] === null ? null : json['maskRotation'],
         'maskScale': json['maskScale'] === undefined ? undefined : json['maskScale'] === null ? null : json['maskScale'],
         'percent': json['percent'] === undefined ? undefined : json['percent'] === null ? null : json['percent'],
@@ -99,14 +99,14 @@ export function CreateSmearRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `CreateSmearRequest` as JSON-compatible data.
  */
-export function CreateSmearRequestToJSON(json: any): CreateSmearRequest {
-    return CreateSmearRequestToJSONTyped(json, false);
+export function CreateSmearRequestToWire(json: any): CreateSmearRequest {
+    return CreateSmearRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateSmearRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateSmearRequestToJSONTyped(value?: CreateSmearRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateSmearRequestToWireTyped(value?: CreateSmearRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -116,7 +116,7 @@ export function CreateSmearRequestToJSONTyped(value?: CreateSmearRequest | null,
         'boundaryMask': value['boundaryMask'],
         'elasticity': value['elasticity'],
         'interpolation': value['interpolation'],
-        'maskOffset': Vector2ToJSON(value['maskOffset']),
+        'maskOffset': Vector2ToWire(value['maskOffset']),
         'maskRotation': value['maskRotation'],
         'maskScale': value['maskScale'],
         'percent': value['percent'],

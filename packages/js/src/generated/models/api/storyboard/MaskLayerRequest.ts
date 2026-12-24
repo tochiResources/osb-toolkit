@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { Mask } from '../../storyboard/Mask';
 import {
-    MaskFromJSON,
-    MaskFromJSONTyped,
-    MaskToJSON,
-    MaskToJSONTyped,
+    MaskFromWire,
+    MaskFromWireTyped,
+    MaskToWire,
+    MaskToWireTyped,
 } from '../../storyboard/Mask';
 import type { MaskOptions } from '../../storyboard/MaskOptions';
 import {
-    MaskOptionsFromJSON,
-    MaskOptionsFromJSONTyped,
-    MaskOptionsToJSON,
-    MaskOptionsToJSONTyped,
+    MaskOptionsFromWire,
+    MaskOptionsFromWireTyped,
+    MaskOptionsToWire,
+    MaskOptionsToWireTyped,
 } from '../../storyboard/MaskOptions';
 import type { Storyboard } from '../../storyboard/Storyboard';
 import {
-    StoryboardFromJSON,
-    StoryboardFromJSONTyped,
-    StoryboardToJSON,
-    StoryboardToJSONTyped,
+    StoryboardFromWire,
+    StoryboardFromWireTyped,
+    StoryboardToWire,
+    StoryboardToWireTyped,
 } from '../../storyboard/Storyboard';
 
 /**
@@ -73,37 +73,37 @@ export function instanceOfMaskLayerRequest(value: object): value is MaskLayerReq
 /**
  * Decodes JSON data into `MaskLayerRequest`.
  */
-export function MaskLayerRequestFromJSON(json: any): MaskLayerRequest {
-    return MaskLayerRequestFromJSONTyped(json, false);
+export function MaskLayerRequestFromWire(json: any): MaskLayerRequest {
+    return MaskLayerRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MaskLayerRequest`, optionally ignoring discriminators.
  */
-export function MaskLayerRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MaskLayerRequest {
+export function MaskLayerRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MaskLayerRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'layer': json['layer'],
-        'mask': MaskFromJSON(json['mask']),
-        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : MaskOptionsFromJSON(json['options']),
-        'storyboard': StoryboardFromJSON(json['storyboard']),
+        'mask': MaskFromWire(json['mask']),
+        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : MaskOptionsFromWire(json['options']),
+        'storyboard': StoryboardFromWire(json['storyboard']),
     };
 }
 
 /**
  * Encodes `MaskLayerRequest` as JSON-compatible data.
  */
-export function MaskLayerRequestToJSON(json: any): MaskLayerRequest {
-    return MaskLayerRequestToJSONTyped(json, false);
+export function MaskLayerRequestToWire(json: any): MaskLayerRequest {
+    return MaskLayerRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MaskLayerRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MaskLayerRequestToJSONTyped(value?: MaskLayerRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MaskLayerRequestToWireTyped(value?: MaskLayerRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -111,9 +111,9 @@ export function MaskLayerRequestToJSONTyped(value?: MaskLayerRequest | null, ign
     return {
         
         'layer': value['layer'],
-        'mask': MaskToJSON(value['mask']),
-        'options': MaskOptionsToJSON(value['options']),
-        'storyboard': StoryboardToJSON(value['storyboard']),
+        'mask': MaskToWire(value['mask']),
+        'options': MaskOptionsToWire(value['options']),
+        'storyboard': StoryboardToWire(value['storyboard']),
     };
 }
 

@@ -41,14 +41,14 @@ export function instanceOfCreateDirectionalBlurRequest(value: object): value is 
 /**
  * Decodes JSON data into `CreateDirectionalBlurRequest`.
  */
-export function CreateDirectionalBlurRequestFromJSON(json: any): CreateDirectionalBlurRequest {
-    return CreateDirectionalBlurRequestFromJSONTyped(json, false);
+export function CreateDirectionalBlurRequestFromWire(json: any): CreateDirectionalBlurRequest {
+    return CreateDirectionalBlurRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateDirectionalBlurRequest`, optionally ignoring discriminators.
  */
-export function CreateDirectionalBlurRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateDirectionalBlurRequest {
+export function CreateDirectionalBlurRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateDirectionalBlurRequest {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function CreateDirectionalBlurRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `CreateDirectionalBlurRequest` as JSON-compatible data.
  */
-export function CreateDirectionalBlurRequestToJSON(json: any): CreateDirectionalBlurRequest {
-    return CreateDirectionalBlurRequestToJSONTyped(json, false);
+export function CreateDirectionalBlurRequestToWire(json: any): CreateDirectionalBlurRequest {
+    return CreateDirectionalBlurRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateDirectionalBlurRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateDirectionalBlurRequestToJSONTyped(value?: CreateDirectionalBlurRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateDirectionalBlurRequestToWireTyped(value?: CreateDirectionalBlurRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

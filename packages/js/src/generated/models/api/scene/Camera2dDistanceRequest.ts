@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Camera2d } from '../../scene/Camera2d';
 import {
-    Camera2dFromJSON,
-    Camera2dFromJSONTyped,
-    Camera2dToJSON,
-    Camera2dToJSONTyped,
+    Camera2dFromWire,
+    Camera2dFromWireTyped,
+    Camera2dToWire,
+    Camera2dToWireTyped,
 } from '../../scene/Camera2d';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfCamera2dDistanceRequest(value: object): value is Camer
 /**
  * Decodes JSON data into `Camera2dDistanceRequest`.
  */
-export function Camera2dDistanceRequestFromJSON(json: any): Camera2dDistanceRequest {
-    return Camera2dDistanceRequestFromJSONTyped(json, false);
+export function Camera2dDistanceRequestFromWire(json: any): Camera2dDistanceRequest {
+    return Camera2dDistanceRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Camera2dDistanceRequest`, optionally ignoring discriminators.
  */
-export function Camera2dDistanceRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Camera2dDistanceRequest {
+export function Camera2dDistanceRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Camera2dDistanceRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'camera': Camera2dFromJSON(json['camera']),
+        'camera': Camera2dFromWire(json['camera']),
         'distance': json['distance'],
     };
 }
@@ -71,21 +71,21 @@ export function Camera2dDistanceRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `Camera2dDistanceRequest` as JSON-compatible data.
  */
-export function Camera2dDistanceRequestToJSON(json: any): Camera2dDistanceRequest {
-    return Camera2dDistanceRequestToJSONTyped(json, false);
+export function Camera2dDistanceRequestToWire(json: any): Camera2dDistanceRequest {
+    return Camera2dDistanceRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Camera2dDistanceRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Camera2dDistanceRequestToJSONTyped(value?: Camera2dDistanceRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Camera2dDistanceRequestToWireTyped(value?: Camera2dDistanceRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'camera': Camera2dToJSON(value['camera']),
+        'camera': Camera2dToWire(value['camera']),
         'distance': value['distance'],
     };
 }

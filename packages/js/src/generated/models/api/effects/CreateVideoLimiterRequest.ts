@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -60,14 +60,14 @@ export function instanceOfCreateVideoLimiterRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateVideoLimiterRequest`.
  */
-export function CreateVideoLimiterRequestFromJSON(json: any): CreateVideoLimiterRequest {
-    return CreateVideoLimiterRequestFromJSONTyped(json, false);
+export function CreateVideoLimiterRequestFromWire(json: any): CreateVideoLimiterRequest {
+    return CreateVideoLimiterRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateVideoLimiterRequest`, optionally ignoring discriminators.
  */
-export function CreateVideoLimiterRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateVideoLimiterRequest {
+export function CreateVideoLimiterRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateVideoLimiterRequest {
     if (json == null) {
         return json;
     }
@@ -77,21 +77,21 @@ export function CreateVideoLimiterRequestFromJSONTyped(json: any, ignoreDiscrimi
         'clipMethod': json['clipMethod'] === undefined ? undefined : json['clipMethod'] === null ? null : json['clipMethod'],
         'compressionBeforeClipping': json['compressionBeforeClipping'] === undefined ? undefined : json['compressionBeforeClipping'] === null ? null : json['compressionBeforeClipping'],
         'gamutWarning': json['gamutWarning'] === undefined ? undefined : json['gamutWarning'] === null ? null : json['gamutWarning'],
-        'gamutWarningColor': json['gamutWarningColor'] === undefined ? undefined : json['gamutWarningColor'] === null ? null : Color4FromJSON(json['gamutWarningColor']),
+        'gamutWarningColor': json['gamutWarningColor'] === undefined ? undefined : json['gamutWarningColor'] === null ? null : Color4FromWire(json['gamutWarningColor']),
     };
 }
 
 /**
  * Encodes `CreateVideoLimiterRequest` as JSON-compatible data.
  */
-export function CreateVideoLimiterRequestToJSON(json: any): CreateVideoLimiterRequest {
-    return CreateVideoLimiterRequestToJSONTyped(json, false);
+export function CreateVideoLimiterRequestToWire(json: any): CreateVideoLimiterRequest {
+    return CreateVideoLimiterRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateVideoLimiterRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateVideoLimiterRequestToJSONTyped(value?: CreateVideoLimiterRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateVideoLimiterRequestToWireTyped(value?: CreateVideoLimiterRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -102,7 +102,7 @@ export function CreateVideoLimiterRequestToJSONTyped(value?: CreateVideoLimiterR
         'clipMethod': value['clipMethod'],
         'compressionBeforeClipping': value['compressionBeforeClipping'],
         'gamutWarning': value['gamutWarning'],
-        'gamutWarningColor': Color4ToJSON(value['gamutWarningColor']),
+        'gamutWarningColor': Color4ToWire(value['gamutWarningColor']),
     };
 }
 

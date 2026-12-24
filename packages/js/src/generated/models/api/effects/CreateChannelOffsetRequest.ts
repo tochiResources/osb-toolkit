@@ -49,14 +49,14 @@ export function instanceOfCreateChannelOffsetRequest(value: object): value is Cr
 /**
  * Decodes JSON data into `CreateChannelOffsetRequest`.
  */
-export function CreateChannelOffsetRequestFromJSON(json: any): CreateChannelOffsetRequest {
-    return CreateChannelOffsetRequestFromJSONTyped(json, false);
+export function CreateChannelOffsetRequestFromWire(json: any): CreateChannelOffsetRequest {
+    return CreateChannelOffsetRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateChannelOffsetRequest`, optionally ignoring discriminators.
  */
-export function CreateChannelOffsetRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateChannelOffsetRequest {
+export function CreateChannelOffsetRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateChannelOffsetRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function CreateChannelOffsetRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `CreateChannelOffsetRequest` as JSON-compatible data.
  */
-export function CreateChannelOffsetRequestToJSON(json: any): CreateChannelOffsetRequest {
-    return CreateChannelOffsetRequestToJSONTyped(json, false);
+export function CreateChannelOffsetRequestToWire(json: any): CreateChannelOffsetRequest {
+    return CreateChannelOffsetRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateChannelOffsetRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateChannelOffsetRequestToJSONTyped(value?: CreateChannelOffsetRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateChannelOffsetRequestToWireTyped(value?: CreateChannelOffsetRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

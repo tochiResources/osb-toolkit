@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 
 /**
@@ -49,20 +49,20 @@ export function instanceOfCommandMergeCommandsRequest(value: object): value is C
 /**
  * Decodes JSON data into `CommandMergeCommandsRequest`.
  */
-export function CommandMergeCommandsRequestFromJSON(json: any): CommandMergeCommandsRequest {
-    return CommandMergeCommandsRequestFromJSONTyped(json, false);
+export function CommandMergeCommandsRequestFromWire(json: any): CommandMergeCommandsRequest {
+    return CommandMergeCommandsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandMergeCommandsRequest`, optionally ignoring discriminators.
  */
-export function CommandMergeCommandsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandMergeCommandsRequest {
+export function CommandMergeCommandsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandMergeCommandsRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
+        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
         'tolerance': json['tolerance'] === undefined ? undefined : json['tolerance'] === null ? null : json['tolerance'],
     };
 }
@@ -70,21 +70,21 @@ export function CommandMergeCommandsRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `CommandMergeCommandsRequest` as JSON-compatible data.
  */
-export function CommandMergeCommandsRequestToJSON(json: any): CommandMergeCommandsRequest {
-    return CommandMergeCommandsRequestToJSONTyped(json, false);
+export function CommandMergeCommandsRequestToWire(json: any): CommandMergeCommandsRequest {
+    return CommandMergeCommandsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandMergeCommandsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandMergeCommandsRequestToJSONTyped(value?: CommandMergeCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CommandMergeCommandsRequestToWireTyped(value?: CommandMergeCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
+        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
         'tolerance': value['tolerance'],
     };
 }

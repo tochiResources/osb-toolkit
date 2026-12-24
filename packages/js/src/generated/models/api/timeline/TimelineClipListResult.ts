@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { TimelineClipItem } from '../../timeline/TimelineClipItem';
 import {
-    TimelineClipItemFromJSON,
-    TimelineClipItemFromJSONTyped,
-    TimelineClipItemToJSON,
-    TimelineClipItemToJSONTyped,
+    TimelineClipItemFromWire,
+    TimelineClipItemFromWireTyped,
+    TimelineClipItemToWire,
+    TimelineClipItemToWireTyped,
 } from '../../timeline/TimelineClipItem';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfTimelineClipListResult(value: object): value is Timeli
 /**
  * Decodes JSON data into `TimelineClipListResult`.
  */
-export function TimelineClipListResultFromJSON(json: any): TimelineClipListResult {
-    return TimelineClipListResultFromJSONTyped(json, false);
+export function TimelineClipListResultFromWire(json: any): TimelineClipListResult {
+    return TimelineClipListResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineClipListResult`, optionally ignoring discriminators.
  */
-export function TimelineClipListResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineClipListResult {
+export function TimelineClipListResultFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineClipListResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'value': ((json['value'] as Array<any>).map(TimelineClipItemFromJSON)),
+        'value': ((json['value'] as Array<any>).map(TimelineClipItemFromWire)),
     };
 }
 
 /**
  * Encodes `TimelineClipListResult` as JSON-compatible data.
  */
-export function TimelineClipListResultToJSON(json: any): TimelineClipListResult {
-    return TimelineClipListResultToJSONTyped(json, false);
+export function TimelineClipListResultToWire(json: any): TimelineClipListResult {
+    return TimelineClipListResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineClipListResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineClipListResultToJSONTyped(value?: TimelineClipListResult | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineClipListResultToWireTyped(value?: TimelineClipListResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'value': ((value['value'] as Array<any>).map(TimelineClipItemToJSON)),
+        'value': ((value['value'] as Array<any>).map(TimelineClipItemToWire)),
     };
 }
 

@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { ImageColor } from './ImageColor';
 import {
-    ImageColorFromJSON,
-    ImageColorFromJSONTyped,
-    ImageColorToJSON,
-    ImageColorToJSONTyped,
+    ImageColorFromWire,
+    ImageColorFromWireTyped,
+    ImageColorToWire,
+    ImageColorToWireTyped,
 } from './ImageColor';
 
 /**
@@ -60,21 +60,21 @@ export function instanceOfImageDropShadow(value: object): value is ImageDropShad
 /**
  * Decodes JSON data into `ImageDropShadow`.
  */
-export function ImageDropShadowFromJSON(json: any): ImageDropShadow {
-    return ImageDropShadowFromJSONTyped(json, false);
+export function ImageDropShadowFromWire(json: any): ImageDropShadow {
+    return ImageDropShadowFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImageDropShadow`, optionally ignoring discriminators.
  */
-export function ImageDropShadowFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageDropShadow {
+export function ImageDropShadowFromWireTyped(json: any, ignoreDiscriminator: boolean): ImageDropShadow {
     if (json == null) {
         return json;
     }
     return {
         
         'blur': json['blur'],
-        'color': ImageColorFromJSON(json['color']),
+        'color': ImageColorFromWire(json['color']),
         'offsetX': json['offsetX'],
         'offsetY': json['offsetY'],
     };
@@ -83,14 +83,14 @@ export function ImageDropShadowFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `ImageDropShadow` as JSON-compatible data.
  */
-export function ImageDropShadowToJSON(json: any): ImageDropShadow {
-    return ImageDropShadowToJSONTyped(json, false);
+export function ImageDropShadowToWire(json: any): ImageDropShadow {
+    return ImageDropShadowToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImageDropShadow` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImageDropShadowToJSONTyped(value?: ImageDropShadow | null, ignoreDiscriminator: boolean = false): any {
+export function ImageDropShadowToWireTyped(value?: ImageDropShadow | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -98,7 +98,7 @@ export function ImageDropShadowToJSONTyped(value?: ImageDropShadow | null, ignor
     return {
         
         'blur': value['blur'],
-        'color': ImageColorToJSON(value['color']),
+        'color': ImageColorToWire(value['color']),
         'offsetX': value['offsetX'],
         'offsetY': value['offsetY'],
     };

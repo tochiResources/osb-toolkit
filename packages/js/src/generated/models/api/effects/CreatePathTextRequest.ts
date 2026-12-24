@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -175,14 +175,14 @@ export function instanceOfCreatePathTextRequest(value: object): value is CreateP
 /**
  * Decodes JSON data into `CreatePathTextRequest`.
  */
-export function CreatePathTextRequestFromJSON(json: any): CreatePathTextRequest {
-    return CreatePathTextRequestFromJSONTyped(json, false);
+export function CreatePathTextRequestFromWire(json: any): CreatePathTextRequest {
+    return CreatePathTextRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreatePathTextRequest`, optionally ignoring discriminators.
  */
-export function CreatePathTextRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreatePathTextRequest {
+export function CreatePathTextRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreatePathTextRequest {
     if (json == null) {
         return json;
     }
@@ -204,18 +204,18 @@ export function CreatePathTextRequestFromJSONTyped(json: any, ignoreDiscriminato
         'characterVerticalScale': json['characterVerticalScale'] === undefined ? undefined : json['characterVerticalScale'] === null ? null : json['characterVerticalScale'],
         'compositeOnOriginal': json['compositeOnOriginal'] === undefined ? undefined : json['compositeOnOriginal'] === null ? null : json['compositeOnOriginal'],
         'fillAndStrokeDisplayOptions': json['fillAndStrokeDisplayOptions'] === undefined ? undefined : json['fillAndStrokeDisplayOptions'] === null ? null : json['fillAndStrokeDisplayOptions'],
-        'fillAndStrokeFillColor': json['fillAndStrokeFillColor'] === undefined ? undefined : json['fillAndStrokeFillColor'] === null ? null : Color4FromJSON(json['fillAndStrokeFillColor']),
-        'fillAndStrokeStrokeColor': json['fillAndStrokeStrokeColor'] === undefined ? undefined : json['fillAndStrokeStrokeColor'] === null ? null : Color4FromJSON(json['fillAndStrokeStrokeColor']),
+        'fillAndStrokeFillColor': json['fillAndStrokeFillColor'] === undefined ? undefined : json['fillAndStrokeFillColor'] === null ? null : Color4FromWire(json['fillAndStrokeFillColor']),
+        'fillAndStrokeStrokeColor': json['fillAndStrokeStrokeColor'] === undefined ? undefined : json['fillAndStrokeStrokeColor'] === null ? null : Color4FromWire(json['fillAndStrokeStrokeColor']),
         'fillAndStrokeStrokeWidth': json['fillAndStrokeStrokeWidth'] === undefined ? undefined : json['fillAndStrokeStrokeWidth'] === null ? null : json['fillAndStrokeStrokeWidth'],
         'paragraphAlignment': json['paragraphAlignment'] === undefined ? undefined : json['paragraphAlignment'] === null ? null : json['paragraphAlignment'],
         'paragraphBaselineShift': json['paragraphBaselineShift'] === undefined ? undefined : json['paragraphBaselineShift'] === null ? null : json['paragraphBaselineShift'],
         'paragraphLeftMargin': json['paragraphLeftMargin'] === undefined ? undefined : json['paragraphLeftMargin'] === null ? null : json['paragraphLeftMargin'],
         'paragraphLineSpacing': json['paragraphLineSpacing'] === undefined ? undefined : json['paragraphLineSpacing'] === null ? null : json['paragraphLineSpacing'],
         'paragraphRightMargin': json['paragraphRightMargin'] === undefined ? undefined : json['paragraphRightMargin'] === null ? null : json['paragraphRightMargin'],
-        'pathOptionsControlPointsTangent1': json['pathOptionsControlPointsTangent1'] === undefined ? undefined : json['pathOptionsControlPointsTangent1'] === null ? null : Vector2FromJSON(json['pathOptionsControlPointsTangent1']),
-        'pathOptionsControlPointsTangent2': json['pathOptionsControlPointsTangent2'] === undefined ? undefined : json['pathOptionsControlPointsTangent2'] === null ? null : Vector2FromJSON(json['pathOptionsControlPointsTangent2']),
-        'pathOptionsControlPointsVertex1': json['pathOptionsControlPointsVertex1'] === undefined ? undefined : json['pathOptionsControlPointsVertex1'] === null ? null : Vector2FromJSON(json['pathOptionsControlPointsVertex1']),
-        'pathOptionsControlPointsVertex2': json['pathOptionsControlPointsVertex2'] === undefined ? undefined : json['pathOptionsControlPointsVertex2'] === null ? null : Vector2FromJSON(json['pathOptionsControlPointsVertex2']),
+        'pathOptionsControlPointsTangent1': json['pathOptionsControlPointsTangent1'] === undefined ? undefined : json['pathOptionsControlPointsTangent1'] === null ? null : Vector2FromWire(json['pathOptionsControlPointsTangent1']),
+        'pathOptionsControlPointsTangent2': json['pathOptionsControlPointsTangent2'] === undefined ? undefined : json['pathOptionsControlPointsTangent2'] === null ? null : Vector2FromWire(json['pathOptionsControlPointsTangent2']),
+        'pathOptionsControlPointsVertex1': json['pathOptionsControlPointsVertex1'] === undefined ? undefined : json['pathOptionsControlPointsVertex1'] === null ? null : Vector2FromWire(json['pathOptionsControlPointsVertex1']),
+        'pathOptionsControlPointsVertex2': json['pathOptionsControlPointsVertex2'] === undefined ? undefined : json['pathOptionsControlPointsVertex2'] === null ? null : Vector2FromWire(json['pathOptionsControlPointsVertex2']),
         'pathOptionsCustomPath': json['pathOptionsCustomPath'] === undefined ? undefined : json['pathOptionsCustomPath'] === null ? null : json['pathOptionsCustomPath'],
         'pathOptionsReversePath': json['pathOptionsReversePath'] === undefined ? undefined : json['pathOptionsReversePath'] === null ? null : json['pathOptionsReversePath'],
         'pathOptionsShapeType': json['pathOptionsShapeType'] === undefined ? undefined : json['pathOptionsShapeType'] === null ? null : json['pathOptionsShapeType'],
@@ -226,14 +226,14 @@ export function CreatePathTextRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `CreatePathTextRequest` as JSON-compatible data.
  */
-export function CreatePathTextRequestToJSON(json: any): CreatePathTextRequest {
-    return CreatePathTextRequestToJSONTyped(json, false);
+export function CreatePathTextRequestToWire(json: any): CreatePathTextRequest {
+    return CreatePathTextRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreatePathTextRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreatePathTextRequestToJSONTyped(value?: CreatePathTextRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreatePathTextRequestToWireTyped(value?: CreatePathTextRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -256,18 +256,18 @@ export function CreatePathTextRequestToJSONTyped(value?: CreatePathTextRequest |
         'characterVerticalScale': value['characterVerticalScale'],
         'compositeOnOriginal': value['compositeOnOriginal'],
         'fillAndStrokeDisplayOptions': value['fillAndStrokeDisplayOptions'],
-        'fillAndStrokeFillColor': Color4ToJSON(value['fillAndStrokeFillColor']),
-        'fillAndStrokeStrokeColor': Color4ToJSON(value['fillAndStrokeStrokeColor']),
+        'fillAndStrokeFillColor': Color4ToWire(value['fillAndStrokeFillColor']),
+        'fillAndStrokeStrokeColor': Color4ToWire(value['fillAndStrokeStrokeColor']),
         'fillAndStrokeStrokeWidth': value['fillAndStrokeStrokeWidth'],
         'paragraphAlignment': value['paragraphAlignment'],
         'paragraphBaselineShift': value['paragraphBaselineShift'],
         'paragraphLeftMargin': value['paragraphLeftMargin'],
         'paragraphLineSpacing': value['paragraphLineSpacing'],
         'paragraphRightMargin': value['paragraphRightMargin'],
-        'pathOptionsControlPointsTangent1': Vector2ToJSON(value['pathOptionsControlPointsTangent1']),
-        'pathOptionsControlPointsTangent2': Vector2ToJSON(value['pathOptionsControlPointsTangent2']),
-        'pathOptionsControlPointsVertex1': Vector2ToJSON(value['pathOptionsControlPointsVertex1']),
-        'pathOptionsControlPointsVertex2': Vector2ToJSON(value['pathOptionsControlPointsVertex2']),
+        'pathOptionsControlPointsTangent1': Vector2ToWire(value['pathOptionsControlPointsTangent1']),
+        'pathOptionsControlPointsTangent2': Vector2ToWire(value['pathOptionsControlPointsTangent2']),
+        'pathOptionsControlPointsVertex1': Vector2ToWire(value['pathOptionsControlPointsVertex1']),
+        'pathOptionsControlPointsVertex2': Vector2ToWire(value['pathOptionsControlPointsVertex2']),
         'pathOptionsCustomPath': value['pathOptionsCustomPath'],
         'pathOptionsReversePath': value['pathOptionsReversePath'],
         'pathOptionsShapeType': value['pathOptionsShapeType'],

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Camera3dKind } from '../../scene/Camera3dKind';
 import {
-    Camera3dKindFromJSON,
-    Camera3dKindFromJSONTyped,
-    Camera3dKindToJSON,
-    Camera3dKindToJSONTyped,
+    Camera3dKindFromWire,
+    Camera3dKindFromWireTyped,
+    Camera3dKindToWire,
+    Camera3dKindToWireTyped,
 } from '../../scene/Camera3dKind';
 
 /**
@@ -46,41 +46,41 @@ export function instanceOfCamera3dCreateRequest(value: object): value is Camera3
 /**
  * Decodes JSON data into `Camera3dCreateRequest`.
  */
-export function Camera3dCreateRequestFromJSON(json: any): Camera3dCreateRequest {
-    return Camera3dCreateRequestFromJSONTyped(json, false);
+export function Camera3dCreateRequestFromWire(json: any): Camera3dCreateRequest {
+    return Camera3dCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Camera3dCreateRequest`, optionally ignoring discriminators.
  */
-export function Camera3dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Camera3dCreateRequest {
+export function Camera3dCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Camera3dCreateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : Camera3dKindFromJSON(json['kind']),
+        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : Camera3dKindFromWire(json['kind']),
     };
 }
 
 /**
  * Encodes `Camera3dCreateRequest` as JSON-compatible data.
  */
-export function Camera3dCreateRequestToJSON(json: any): Camera3dCreateRequest {
-    return Camera3dCreateRequestToJSONTyped(json, false);
+export function Camera3dCreateRequestToWire(json: any): Camera3dCreateRequest {
+    return Camera3dCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Camera3dCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Camera3dCreateRequestToJSONTyped(value?: Camera3dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Camera3dCreateRequestToWireTyped(value?: Camera3dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'kind': Camera3dKindToJSON(value['kind']),
+        'kind': Camera3dKindToWire(value['kind']),
     };
 }
 

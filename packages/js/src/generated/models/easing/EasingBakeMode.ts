@@ -45,28 +45,28 @@ export function instanceOfEasingBakeMode(value: any): boolean {
 /**
  * Decodes JSON data into `EasingBakeMode`.
  */
-export function EasingBakeModeFromJSON(json: any): EasingBakeMode {
-    return EasingBakeModeFromJSONTyped(json, false);
+export function EasingBakeModeFromWire(json: any): EasingBakeMode {
+    return EasingBakeModeFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EasingBakeMode`, optionally ignoring discriminators.
  */
-export function EasingBakeModeFromJSONTyped(json: any, ignoreDiscriminator: boolean): EasingBakeMode {
+export function EasingBakeModeFromWireTyped(json: any, ignoreDiscriminator: boolean): EasingBakeMode {
     return json as EasingBakeMode;
 }
 
 /**
  * Encodes `EasingBakeMode` as JSON-compatible data.
  */
-export function EasingBakeModeToJSON(value?: EasingBakeMode | null): any {
+export function EasingBakeModeToWire(value?: EasingBakeMode | null): any {
     return value as any;
 }
 
 /**
  * Encodes `EasingBakeMode` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EasingBakeModeToJSONTyped(value: any, ignoreDiscriminator: boolean): EasingBakeMode {
+export function EasingBakeModeToWireTyped(value: any, ignoreDiscriminator: boolean): EasingBakeMode {
     return value as EasingBakeMode;
 }
 

@@ -23,7 +23,7 @@ export interface ArchiveEntry {
     /**
      * The file bytes.
      */
-    bytes: Array<number>;
+    bytes: Uint8Array;
     /**
      * The relative path inside the archive (forward slashes).
      */
@@ -43,14 +43,14 @@ export function instanceOfArchiveEntry(value: object): value is ArchiveEntry {
 /**
  * Decodes JSON data into `ArchiveEntry`.
  */
-export function ArchiveEntryFromJSON(json: any): ArchiveEntry {
-    return ArchiveEntryFromJSONTyped(json, false);
+export function ArchiveEntryFromWire(json: any): ArchiveEntry {
+    return ArchiveEntryFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ArchiveEntry`, optionally ignoring discriminators.
  */
-export function ArchiveEntryFromJSONTyped(json: any, ignoreDiscriminator: boolean): ArchiveEntry {
+export function ArchiveEntryFromWireTyped(json: any, ignoreDiscriminator: boolean): ArchiveEntry {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function ArchiveEntryFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `ArchiveEntry` as JSON-compatible data.
  */
-export function ArchiveEntryToJSON(json: any): ArchiveEntry {
-    return ArchiveEntryToJSONTyped(json, false);
+export function ArchiveEntryToWire(json: any): ArchiveEntry {
+    return ArchiveEntryToWireTyped(json, false);
 }
 
 /**
  * Encodes `ArchiveEntry` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ArchiveEntryToJSONTyped(value?: ArchiveEntry | null, ignoreDiscriminator: boolean = false): any {
+export function ArchiveEntryToWireTyped(value?: ArchiveEntry | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

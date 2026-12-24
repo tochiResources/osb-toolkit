@@ -53,14 +53,14 @@ export function instanceOfCreateDelayRequest(value: object): value is CreateDela
 /**
  * Decodes JSON data into `CreateDelayRequest`.
  */
-export function CreateDelayRequestFromJSON(json: any): CreateDelayRequest {
-    return CreateDelayRequestFromJSONTyped(json, false);
+export function CreateDelayRequestFromWire(json: any): CreateDelayRequest {
+    return CreateDelayRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateDelayRequest`, optionally ignoring discriminators.
  */
-export function CreateDelayRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateDelayRequest {
+export function CreateDelayRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateDelayRequest {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function CreateDelayRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `CreateDelayRequest` as JSON-compatible data.
  */
-export function CreateDelayRequestToJSON(json: any): CreateDelayRequest {
-    return CreateDelayRequestToJSONTyped(json, false);
+export function CreateDelayRequestToWire(json: any): CreateDelayRequest {
+    return CreateDelayRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateDelayRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateDelayRequestToJSONTyped(value?: CreateDelayRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateDelayRequestToWireTyped(value?: CreateDelayRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

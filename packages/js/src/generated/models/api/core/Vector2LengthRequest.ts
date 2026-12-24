@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfVector2LengthRequest(value: object): value is Vector2L
 /**
  * Decodes JSON data into `Vector2LengthRequest`.
  */
-export function Vector2LengthRequestFromJSON(json: any): Vector2LengthRequest {
-    return Vector2LengthRequestFromJSONTyped(json, false);
+export function Vector2LengthRequestFromWire(json: any): Vector2LengthRequest {
+    return Vector2LengthRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Vector2LengthRequest`, optionally ignoring discriminators.
  */
-export function Vector2LengthRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Vector2LengthRequest {
+export function Vector2LengthRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Vector2LengthRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'value': Vector2FromJSON(json['value']),
+        'value': Vector2FromWire(json['value']),
     };
 }
 
 /**
  * Encodes `Vector2LengthRequest` as JSON-compatible data.
  */
-export function Vector2LengthRequestToJSON(json: any): Vector2LengthRequest {
-    return Vector2LengthRequestToJSONTyped(json, false);
+export function Vector2LengthRequestToWire(json: any): Vector2LengthRequest {
+    return Vector2LengthRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Vector2LengthRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Vector2LengthRequestToJSONTyped(value?: Vector2LengthRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Vector2LengthRequestToWireTyped(value?: Vector2LengthRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'value': Vector2ToJSON(value['value']),
+        'value': Vector2ToWire(value['value']),
     };
 }
 

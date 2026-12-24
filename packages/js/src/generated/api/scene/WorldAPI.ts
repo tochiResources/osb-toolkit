@@ -15,58 +15,58 @@
 import * as runtime from '../../runtime';
 import {
     type ActiveItemResult,
-    ActiveItemResultFromJSON,
-    ActiveItemResultToJSON,
+    ActiveItemResultFromWire,
+    ActiveItemResultToWire,
 } from '../../models/index';
 import {
     type Storyboard,
-    StoryboardFromJSON,
-    StoryboardToJSON,
+    StoryboardFromWire,
+    StoryboardToWire,
 } from '../../models/index';
 import {
     type TimeRangeResult,
-    TimeRangeResultFromJSON,
-    TimeRangeResultToJSON,
+    TimeRangeResultFromWire,
+    TimeRangeResultToWire,
 } from '../../models/index';
 import {
     type World,
-    WorldFromJSON,
-    WorldToJSON,
+    WorldFromWire,
+    WorldToWire,
 } from '../../models/index';
 import {
     type WorldAddCameraRequest,
-    WorldAddCameraRequestFromJSON,
-    WorldAddCameraRequestToJSON,
+    WorldAddCameraRequestFromWire,
+    WorldAddCameraRequestToWire,
 } from '../../models/index';
 import {
     type WorldAddSceneRequest,
-    WorldAddSceneRequestFromJSON,
-    WorldAddSceneRequestToJSON,
+    WorldAddSceneRequestFromWire,
+    WorldAddSceneRequestToWire,
 } from '../../models/index';
 import {
     type WorldAddTimelineRequest,
-    WorldAddTimelineRequestFromJSON,
-    WorldAddTimelineRequestToJSON,
+    WorldAddTimelineRequestFromWire,
+    WorldAddTimelineRequestToWire,
 } from '../../models/index';
 import {
     type WorldGenerateRequest,
-    WorldGenerateRequestFromJSON,
-    WorldGenerateRequestToJSON,
+    WorldGenerateRequestFromWire,
+    WorldGenerateRequestToWire,
 } from '../../models/index';
 import {
     type WorldRequest,
-    WorldRequestFromJSON,
-    WorldRequestToJSON,
+    WorldRequestFromWire,
+    WorldRequestToWire,
 } from '../../models/index';
 import {
     type WorldSpaceResult,
-    WorldSpaceResultFromJSON,
-    WorldSpaceResultToJSON,
+    WorldSpaceResultFromWire,
+    WorldSpaceResultToWire,
 } from '../../models/index';
 import {
     type WorldTimeRequest,
-    WorldTimeRequestFromJSON,
-    WorldTimeRequestToJSON,
+    WorldTimeRequestFromWire,
+    WorldTimeRequestToWire,
 } from '../../models/index';
 
 /**
@@ -97,9 +97,10 @@ export class WorldAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: WorldTimeRequestToJSON(requestParameters['worldTimeRequest']),
+            body: WorldTimeRequestToWire(worldTimeRequest),
+            onProgress: (worldTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ActiveItemResultFromJSON(response.json());
+        return ActiveItemResultFromWire(response.json());
     }
 
     /**
@@ -124,9 +125,10 @@ export class WorldAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: WorldTimeRequestToJSON(requestParameters['worldTimeRequest']),
+            body: WorldTimeRequestToWire(worldTimeRequest),
+            onProgress: (worldTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ActiveItemResultFromJSON(response.json());
+        return ActiveItemResultFromWire(response.json());
     }
 
     /**
@@ -151,9 +153,10 @@ export class WorldAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: WorldTimeRequestToJSON(requestParameters['worldTimeRequest']),
+            body: WorldTimeRequestToWire(worldTimeRequest),
+            onProgress: (worldTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ActiveItemResultFromJSON(response.json());
+        return ActiveItemResultFromWire(response.json());
     }
 
     /**
@@ -178,9 +181,10 @@ export class WorldAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: WorldAddCameraRequestToJSON(requestParameters['worldAddCameraRequest']),
+            body: WorldAddCameraRequestToWire(worldAddCameraRequest),
+            onProgress: (worldAddCameraRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return WorldFromJSON(response.json());
+        return WorldFromWire(response.json());
     }
 
     /**
@@ -205,9 +209,10 @@ export class WorldAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: WorldAddSceneRequestToJSON(requestParameters['worldAddSceneRequest']),
+            body: WorldAddSceneRequestToWire(worldAddSceneRequest),
+            onProgress: (worldAddSceneRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return WorldFromJSON(response.json());
+        return WorldFromWire(response.json());
     }
 
     /**
@@ -232,9 +237,10 @@ export class WorldAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: WorldAddTimelineRequestToJSON(requestParameters['worldAddTimelineRequest']),
+            body: WorldAddTimelineRequestToWire(worldAddTimelineRequest),
+            onProgress: (worldAddTimelineRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return WorldFromJSON(response.json());
+        return WorldFromWire(response.json());
     }
 
     /**
@@ -259,9 +265,10 @@ export class WorldAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: WorldGenerateRequestToJSON(requestParameters['worldGenerateRequest']),
+            body: WorldGenerateRequestToWire(worldGenerateRequest),
+            onProgress: (worldGenerateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StoryboardFromJSON(response.json());
+        return StoryboardFromWire(response.json());
     }
 
     /**
@@ -286,9 +293,10 @@ export class WorldAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: WorldRequestToJSON(requestParameters['worldRequest']),
+            body: WorldRequestToWire(worldRequest),
+            onProgress: (worldRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return WorldSpaceResultFromJSON(response.json());
+        return WorldSpaceResultFromWire(response.json());
     }
 
     /**
@@ -313,9 +321,10 @@ export class WorldAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: WorldRequestToJSON(requestParameters['worldRequest']),
+            body: WorldRequestToWire(worldRequest),
+            onProgress: (worldRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimeRangeResultFromJSON(response.json());
+        return TimeRangeResultFromWire(response.json());
     }
 
 }

@@ -117,14 +117,14 @@ export function instanceOfCreateFractalRequest(value: object): value is CreateFr
 /**
  * Decodes JSON data into `CreateFractalRequest`.
  */
-export function CreateFractalRequestFromJSON(json: any): CreateFractalRequest {
-    return CreateFractalRequestFromJSONTyped(json, false);
+export function CreateFractalRequestFromWire(json: any): CreateFractalRequest {
+    return CreateFractalRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateFractalRequest`, optionally ignoring discriminators.
  */
-export function CreateFractalRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateFractalRequest {
+export function CreateFractalRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateFractalRequest {
     if (json == null) {
         return json;
     }
@@ -157,14 +157,14 @@ export function CreateFractalRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `CreateFractalRequest` as JSON-compatible data.
  */
-export function CreateFractalRequestToJSON(json: any): CreateFractalRequest {
-    return CreateFractalRequestToJSONTyped(json, false);
+export function CreateFractalRequestToWire(json: any): CreateFractalRequest {
+    return CreateFractalRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateFractalRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateFractalRequestToJSONTyped(value?: CreateFractalRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateFractalRequestToWireTyped(value?: CreateFractalRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

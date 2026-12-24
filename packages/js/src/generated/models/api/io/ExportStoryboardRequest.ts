@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { ExportSettings } from '../../io/ExportSettings';
 import {
-    ExportSettingsFromJSON,
-    ExportSettingsFromJSONTyped,
-    ExportSettingsToJSON,
-    ExportSettingsToJSONTyped,
+    ExportSettingsFromWire,
+    ExportSettingsFromWireTyped,
+    ExportSettingsToWire,
+    ExportSettingsToWireTyped,
 } from '../../io/ExportSettings';
 import type { Storyboard } from '../../storyboard/Storyboard';
 import {
-    StoryboardFromJSON,
-    StoryboardFromJSONTyped,
-    StoryboardToJSON,
-    StoryboardToJSONTyped,
+    StoryboardFromWire,
+    StoryboardFromWireTyped,
+    StoryboardToWire,
+    StoryboardToWireTyped,
 } from '../../storyboard/Storyboard';
 
 /**
@@ -56,43 +56,43 @@ export function instanceOfExportStoryboardRequest(value: object): value is Expor
 /**
  * Decodes JSON data into `ExportStoryboardRequest`.
  */
-export function ExportStoryboardRequestFromJSON(json: any): ExportStoryboardRequest {
-    return ExportStoryboardRequestFromJSONTyped(json, false);
+export function ExportStoryboardRequestFromWire(json: any): ExportStoryboardRequest {
+    return ExportStoryboardRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ExportStoryboardRequest`, optionally ignoring discriminators.
  */
-export function ExportStoryboardRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ExportStoryboardRequest {
+export function ExportStoryboardRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ExportStoryboardRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsFromJSON(json['exportSettings']),
-        'storyboard': StoryboardFromJSON(json['storyboard']),
+        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsFromWire(json['exportSettings']),
+        'storyboard': StoryboardFromWire(json['storyboard']),
     };
 }
 
 /**
  * Encodes `ExportStoryboardRequest` as JSON-compatible data.
  */
-export function ExportStoryboardRequestToJSON(json: any): ExportStoryboardRequest {
-    return ExportStoryboardRequestToJSONTyped(json, false);
+export function ExportStoryboardRequestToWire(json: any): ExportStoryboardRequest {
+    return ExportStoryboardRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ExportStoryboardRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ExportStoryboardRequestToJSONTyped(value?: ExportStoryboardRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ExportStoryboardRequestToWireTyped(value?: ExportStoryboardRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'exportSettings': ExportSettingsToJSON(value['exportSettings']),
-        'storyboard': StoryboardToJSON(value['storyboard']),
+        'exportSettings': ExportSettingsToWire(value['exportSettings']),
+        'storyboard': StoryboardToWire(value['storyboard']),
     };
 }
 

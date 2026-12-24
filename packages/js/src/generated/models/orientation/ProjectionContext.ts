@@ -15,31 +15,31 @@
 import { mapValues } from '../../runtime';
 import type { Camera3dState } from '../scene/Camera3dState';
 import {
-    Camera3dStateFromJSON,
-    Camera3dStateFromJSONTyped,
-    Camera3dStateToJSON,
-    Camera3dStateToJSONTyped,
+    Camera3dStateFromWire,
+    Camera3dStateFromWireTyped,
+    Camera3dStateToWire,
+    Camera3dStateToWireTyped,
 } from '../scene/Camera3dState';
 import type { Matrix4 } from '../core/Matrix4';
 import {
-    Matrix4FromJSON,
-    Matrix4FromJSONTyped,
-    Matrix4ToJSON,
-    Matrix4ToJSONTyped,
+    Matrix4FromWire,
+    Matrix4FromWireTyped,
+    Matrix4ToWire,
+    Matrix4ToWireTyped,
 } from '../core/Matrix4';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 import type { Vector3 } from '../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../core/Vector3';
 
 /**
@@ -91,51 +91,51 @@ export function instanceOfProjectionContext(value: object): value is ProjectionC
 /**
  * Decodes JSON data into `ProjectionContext`.
  */
-export function ProjectionContextFromJSON(json: any): ProjectionContext {
-    return ProjectionContextFromJSONTyped(json, false);
+export function ProjectionContextFromWire(json: any): ProjectionContext {
+    return ProjectionContextFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ProjectionContext`, optionally ignoring discriminators.
  */
-export function ProjectionContextFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProjectionContext {
+export function ProjectionContextFromWireTyped(json: any, ignoreDiscriminator: boolean): ProjectionContext {
     if (json == null) {
         return json;
     }
     return {
         
-        'camera': Camera3dStateFromJSON(json['camera']),
-        'rotationXyz': Vector3FromJSON(json['rotationXyz']),
-        'spriteScale': Vector2FromJSON(json['spriteScale']),
+        'camera': Camera3dStateFromWire(json['camera']),
+        'rotationXyz': Vector3FromWire(json['rotationXyz']),
+        'spriteScale': Vector2FromWire(json['spriteScale']),
         'w': json['w'],
-        'worldScale': Vector3FromJSON(json['worldScale']),
-        'wvp': Matrix4FromJSON(json['wvp']),
+        'worldScale': Vector3FromWire(json['worldScale']),
+        'wvp': Matrix4FromWire(json['wvp']),
     };
 }
 
 /**
  * Encodes `ProjectionContext` as JSON-compatible data.
  */
-export function ProjectionContextToJSON(json: any): ProjectionContext {
-    return ProjectionContextToJSONTyped(json, false);
+export function ProjectionContextToWire(json: any): ProjectionContext {
+    return ProjectionContextToWireTyped(json, false);
 }
 
 /**
  * Encodes `ProjectionContext` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ProjectionContextToJSONTyped(value?: ProjectionContext | null, ignoreDiscriminator: boolean = false): any {
+export function ProjectionContextToWireTyped(value?: ProjectionContext | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'camera': Camera3dStateToJSON(value['camera']),
-        'rotationXyz': Vector3ToJSON(value['rotationXyz']),
-        'spriteScale': Vector2ToJSON(value['spriteScale']),
+        'camera': Camera3dStateToWire(value['camera']),
+        'rotationXyz': Vector3ToWire(value['rotationXyz']),
+        'spriteScale': Vector2ToWire(value['spriteScale']),
         'w': value['w'],
-        'worldScale': Vector3ToJSON(value['worldScale']),
-        'wvp': Matrix4ToJSON(value['wvp']),
+        'worldScale': Vector3ToWire(value['worldScale']),
+        'wvp': Matrix4ToWire(value['wvp']),
     };
 }
 

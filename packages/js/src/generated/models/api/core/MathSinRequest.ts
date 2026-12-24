@@ -38,14 +38,14 @@ export function instanceOfMathSinRequest(value: object): value is MathSinRequest
 /**
  * Decodes JSON data into `MathSinRequest`.
  */
-export function MathSinRequestFromJSON(json: any): MathSinRequest {
-    return MathSinRequestFromJSONTyped(json, false);
+export function MathSinRequestFromWire(json: any): MathSinRequest {
+    return MathSinRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathSinRequest`, optionally ignoring discriminators.
  */
-export function MathSinRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathSinRequest {
+export function MathSinRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathSinRequest {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function MathSinRequestFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `MathSinRequest` as JSON-compatible data.
  */
-export function MathSinRequestToJSON(json: any): MathSinRequest {
-    return MathSinRequestToJSONTyped(json, false);
+export function MathSinRequestToWire(json: any): MathSinRequest {
+    return MathSinRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathSinRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathSinRequestToJSONTyped(value?: MathSinRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MathSinRequestToWireTyped(value?: MathSinRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

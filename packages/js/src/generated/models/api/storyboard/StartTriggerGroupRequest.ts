@@ -63,14 +63,14 @@ export function instanceOfStartTriggerGroupRequest(value: object): value is Star
 /**
  * Decodes JSON data into `StartTriggerGroupRequest`.
  */
-export function StartTriggerGroupRequestFromJSON(json: any): StartTriggerGroupRequest {
-    return StartTriggerGroupRequestFromJSONTyped(json, false);
+export function StartTriggerGroupRequestFromWire(json: any): StartTriggerGroupRequest {
+    return StartTriggerGroupRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `StartTriggerGroupRequest`, optionally ignoring discriminators.
  */
-export function StartTriggerGroupRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): StartTriggerGroupRequest {
+export function StartTriggerGroupRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): StartTriggerGroupRequest {
     if (json == null) {
         return json;
     }
@@ -88,14 +88,14 @@ export function StartTriggerGroupRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `StartTriggerGroupRequest` as JSON-compatible data.
  */
-export function StartTriggerGroupRequestToJSON(json: any): StartTriggerGroupRequest {
-    return StartTriggerGroupRequestToJSONTyped(json, false);
+export function StartTriggerGroupRequestToWire(json: any): StartTriggerGroupRequest {
+    return StartTriggerGroupRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `StartTriggerGroupRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function StartTriggerGroupRequestToJSONTyped(value?: StartTriggerGroupRequest | null, ignoreDiscriminator: boolean = false): any {
+export function StartTriggerGroupRequestToWireTyped(value?: StartTriggerGroupRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

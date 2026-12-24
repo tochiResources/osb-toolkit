@@ -37,14 +37,14 @@ export function instanceOfCreateThresholdRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateThresholdRequest`.
  */
-export function CreateThresholdRequestFromJSON(json: any): CreateThresholdRequest {
-    return CreateThresholdRequestFromJSONTyped(json, false);
+export function CreateThresholdRequestFromWire(json: any): CreateThresholdRequest {
+    return CreateThresholdRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateThresholdRequest`, optionally ignoring discriminators.
  */
-export function CreateThresholdRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateThresholdRequest {
+export function CreateThresholdRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateThresholdRequest {
     if (json == null) {
         return json;
     }
@@ -57,14 +57,14 @@ export function CreateThresholdRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateThresholdRequest` as JSON-compatible data.
  */
-export function CreateThresholdRequestToJSON(json: any): CreateThresholdRequest {
-    return CreateThresholdRequestToJSONTyped(json, false);
+export function CreateThresholdRequestToWire(json: any): CreateThresholdRequest {
+    return CreateThresholdRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateThresholdRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateThresholdRequestToJSONTyped(value?: CreateThresholdRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateThresholdRequestToWireTyped(value?: CreateThresholdRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

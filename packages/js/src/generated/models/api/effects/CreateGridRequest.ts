@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -95,24 +95,24 @@ export function instanceOfCreateGridRequest(value: object): value is CreateGridR
 /**
  * Decodes JSON data into `CreateGridRequest`.
  */
-export function CreateGridRequestFromJSON(json: any): CreateGridRequest {
-    return CreateGridRequestFromJSONTyped(json, false);
+export function CreateGridRequestFromWire(json: any): CreateGridRequest {
+    return CreateGridRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateGridRequest`, optionally ignoring discriminators.
  */
-export function CreateGridRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateGridRequest {
+export function CreateGridRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateGridRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'anchor': json['anchor'] === undefined ? undefined : json['anchor'] === null ? null : Vector2FromJSON(json['anchor']),
+        'anchor': json['anchor'] === undefined ? undefined : json['anchor'] === null ? null : Vector2FromWire(json['anchor']),
         'blendingMode': json['blendingMode'] === undefined ? undefined : json['blendingMode'] === null ? null : json['blendingMode'],
         'border': json['border'] === undefined ? undefined : json['border'] === null ? null : json['border'],
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
-        'corner': json['corner'] === undefined ? undefined : json['corner'] === null ? null : Vector2FromJSON(json['corner']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
+        'corner': json['corner'] === undefined ? undefined : json['corner'] === null ? null : Vector2FromWire(json['corner']),
         'featherFeatherHeight': json['featherFeatherHeight'] === undefined ? undefined : json['featherFeatherHeight'] === null ? null : json['featherFeatherHeight'],
         'featherFeatherWidth': json['featherFeatherWidth'] === undefined ? undefined : json['featherFeatherWidth'] === null ? null : json['featherFeatherWidth'],
         'height': json['height'] === undefined ? undefined : json['height'] === null ? null : json['height'],
@@ -126,25 +126,25 @@ export function CreateGridRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `CreateGridRequest` as JSON-compatible data.
  */
-export function CreateGridRequestToJSON(json: any): CreateGridRequest {
-    return CreateGridRequestToJSONTyped(json, false);
+export function CreateGridRequestToWire(json: any): CreateGridRequest {
+    return CreateGridRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateGridRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateGridRequestToJSONTyped(value?: CreateGridRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateGridRequestToWireTyped(value?: CreateGridRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'anchor': Vector2ToJSON(value['anchor']),
+        'anchor': Vector2ToWire(value['anchor']),
         'blendingMode': value['blendingMode'],
         'border': value['border'],
-        'color': Color4ToJSON(value['color']),
-        'corner': Vector2ToJSON(value['corner']),
+        'color': Color4ToWire(value['color']),
+        'corner': Vector2ToWire(value['corner']),
         'featherFeatherHeight': value['featherFeatherHeight'],
         'featherFeatherWidth': value['featherFeatherWidth'],
         'height': value['height'],

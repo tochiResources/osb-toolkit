@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -84,14 +84,14 @@ export function instanceOfCreateScreenKeyRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateScreenKeyRequest`.
  */
-export function CreateScreenKeyRequestFromJSON(json: any): CreateScreenKeyRequest {
-    return CreateScreenKeyRequestFromJSONTyped(json, false);
+export function CreateScreenKeyRequestFromWire(json: any): CreateScreenKeyRequest {
+    return CreateScreenKeyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateScreenKeyRequest`, optionally ignoring discriminators.
  */
-export function CreateScreenKeyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateScreenKeyRequest {
+export function CreateScreenKeyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateScreenKeyRequest {
     if (json == null) {
         return json;
     }
@@ -102,7 +102,7 @@ export function CreateScreenKeyRequestFromJSONTyped(json: any, ignoreDiscriminat
         'despill': json['despill'] === undefined ? undefined : json['despill'] === null ? null : json['despill'],
         'edgeColor': json['edgeColor'] === undefined ? undefined : json['edgeColor'] === null ? null : json['edgeColor'],
         'screenBalance': json['screenBalance'] === undefined ? undefined : json['screenBalance'] === null ? null : json['screenBalance'],
-        'screenColor': json['screenColor'] === undefined ? undefined : json['screenColor'] === null ? null : Color4FromJSON(json['screenColor']),
+        'screenColor': json['screenColor'] === undefined ? undefined : json['screenColor'] === null ? null : Color4FromWire(json['screenColor']),
         'screenGain': json['screenGain'] === undefined ? undefined : json['screenGain'] === null ? null : json['screenGain'],
         'screenPreblur': json['screenPreblur'] === undefined ? undefined : json['screenPreblur'] === null ? null : json['screenPreblur'],
         'screenShrinkGrow': json['screenShrinkGrow'] === undefined ? undefined : json['screenShrinkGrow'] === null ? null : json['screenShrinkGrow'],
@@ -114,14 +114,14 @@ export function CreateScreenKeyRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateScreenKeyRequest` as JSON-compatible data.
  */
-export function CreateScreenKeyRequestToJSON(json: any): CreateScreenKeyRequest {
-    return CreateScreenKeyRequestToJSONTyped(json, false);
+export function CreateScreenKeyRequestToWire(json: any): CreateScreenKeyRequest {
+    return CreateScreenKeyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateScreenKeyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateScreenKeyRequestToJSONTyped(value?: CreateScreenKeyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateScreenKeyRequestToWireTyped(value?: CreateScreenKeyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -133,7 +133,7 @@ export function CreateScreenKeyRequestToJSONTyped(value?: CreateScreenKeyRequest
         'despill': value['despill'],
         'edgeColor': value['edgeColor'],
         'screenBalance': value['screenBalance'],
-        'screenColor': Color4ToJSON(value['screenColor']),
+        'screenColor': Color4ToWire(value['screenColor']),
         'screenGain': value['screenGain'],
         'screenPreblur': value['screenPreblur'],
         'screenShrinkGrow': value['screenShrinkGrow'],

@@ -43,14 +43,14 @@ export function instanceOfKeyframe2(value: object): value is Keyframe2 {
 /**
  * Decodes JSON data into `Keyframe2`.
  */
-export function Keyframe2FromJSON(json: any): Keyframe2 {
-    return Keyframe2FromJSONTyped(json, false);
+export function Keyframe2FromWire(json: any): Keyframe2 {
+    return Keyframe2FromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Keyframe2`, optionally ignoring discriminators.
  */
-export function Keyframe2FromJSONTyped(json: any, ignoreDiscriminator: boolean): Keyframe2 {
+export function Keyframe2FromWireTyped(json: any, ignoreDiscriminator: boolean): Keyframe2 {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function Keyframe2FromJSONTyped(json: any, ignoreDiscriminator: boolean):
 /**
  * Encodes `Keyframe2` as JSON-compatible data.
  */
-export function Keyframe2ToJSON(json: any): Keyframe2 {
-    return Keyframe2ToJSONTyped(json, false);
+export function Keyframe2ToWire(json: any): Keyframe2 {
+    return Keyframe2ToWireTyped(json, false);
 }
 
 /**
  * Encodes `Keyframe2` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Keyframe2ToJSONTyped(value?: Keyframe2 | null, ignoreDiscriminator: boolean = false): any {
+export function Keyframe2ToWireTyped(value?: Keyframe2 | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

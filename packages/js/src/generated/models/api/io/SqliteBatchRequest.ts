@@ -43,14 +43,14 @@ export function instanceOfSqliteBatchRequest(value: object): value is SqliteBatc
 /**
  * Decodes JSON data into `SqliteBatchRequest`.
  */
-export function SqliteBatchRequestFromJSON(json: any): SqliteBatchRequest {
-    return SqliteBatchRequestFromJSONTyped(json, false);
+export function SqliteBatchRequestFromWire(json: any): SqliteBatchRequest {
+    return SqliteBatchRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SqliteBatchRequest`, optionally ignoring discriminators.
  */
-export function SqliteBatchRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SqliteBatchRequest {
+export function SqliteBatchRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SqliteBatchRequest {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function SqliteBatchRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `SqliteBatchRequest` as JSON-compatible data.
  */
-export function SqliteBatchRequestToJSON(json: any): SqliteBatchRequest {
-    return SqliteBatchRequestToJSONTyped(json, false);
+export function SqliteBatchRequestToWire(json: any): SqliteBatchRequest {
+    return SqliteBatchRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SqliteBatchRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SqliteBatchRequestToJSONTyped(value?: SqliteBatchRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SqliteBatchRequestToWireTyped(value?: SqliteBatchRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

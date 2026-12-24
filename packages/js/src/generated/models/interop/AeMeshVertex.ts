@@ -53,14 +53,14 @@ export function instanceOfAeMeshVertex(value: object): value is AeMeshVertex {
 /**
  * Decodes JSON data into `AeMeshVertex`.
  */
-export function AeMeshVertexFromJSON(json: any): AeMeshVertex {
-    return AeMeshVertexFromJSONTyped(json, false);
+export function AeMeshVertexFromWire(json: any): AeMeshVertex {
+    return AeMeshVertexFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeMeshVertex`, optionally ignoring discriminators.
  */
-export function AeMeshVertexFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeMeshVertex {
+export function AeMeshVertexFromWireTyped(json: any, ignoreDiscriminator: boolean): AeMeshVertex {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function AeMeshVertexFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `AeMeshVertex` as JSON-compatible data.
  */
-export function AeMeshVertexToJSON(json: any): AeMeshVertex {
-    return AeMeshVertexToJSONTyped(json, false);
+export function AeMeshVertexToWire(json: any): AeMeshVertex {
+    return AeMeshVertexToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeMeshVertex` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeMeshVertexToJSONTyped(value?: AeMeshVertex | null, ignoreDiscriminator: boolean = false): any {
+export function AeMeshVertexToWireTyped(value?: AeMeshVertex | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

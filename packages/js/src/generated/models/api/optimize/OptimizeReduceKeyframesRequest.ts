@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { ChannelKeyframe } from '../../keyframe/ChannelKeyframe';
 import {
-    ChannelKeyframeFromJSON,
-    ChannelKeyframeFromJSONTyped,
-    ChannelKeyframeToJSON,
-    ChannelKeyframeToJSONTyped,
+    ChannelKeyframeFromWire,
+    ChannelKeyframeFromWireTyped,
+    ChannelKeyframeToWire,
+    ChannelKeyframeToWireTyped,
 } from '../../keyframe/ChannelKeyframe';
 import type { EasingBake } from '../../easing/EasingBake';
 import {
-    EasingBakeFromJSON,
-    EasingBakeFromJSONTyped,
-    EasingBakeToJSON,
-    EasingBakeToJSONTyped,
+    EasingBakeFromWire,
+    EasingBakeFromWireTyped,
+    EasingBakeToWire,
+    EasingBakeToWireTyped,
 } from '../../easing/EasingBake';
 import type { KeyframeSampling } from '../../optimize/KeyframeSampling';
 import {
-    KeyframeSamplingFromJSON,
-    KeyframeSamplingFromJSONTyped,
-    KeyframeSamplingToJSON,
-    KeyframeSamplingToJSONTyped,
+    KeyframeSamplingFromWire,
+    KeyframeSamplingFromWireTyped,
+    KeyframeSamplingToWire,
+    KeyframeSamplingToWireTyped,
 } from '../../optimize/KeyframeSampling';
 
 /**
@@ -67,45 +67,45 @@ export function instanceOfOptimizeReduceKeyframesRequest(value: object): value i
 /**
  * Decodes JSON data into `OptimizeReduceKeyframesRequest`.
  */
-export function OptimizeReduceKeyframesRequestFromJSON(json: any): OptimizeReduceKeyframesRequest {
-    return OptimizeReduceKeyframesRequestFromJSONTyped(json, false);
+export function OptimizeReduceKeyframesRequestFromWire(json: any): OptimizeReduceKeyframesRequest {
+    return OptimizeReduceKeyframesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OptimizeReduceKeyframesRequest`, optionally ignoring discriminators.
  */
-export function OptimizeReduceKeyframesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptimizeReduceKeyframesRequest {
+export function OptimizeReduceKeyframesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): OptimizeReduceKeyframesRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromJSON(json['easingBake']),
-        'keyframes': ((json['keyframes'] as Array<any>).map(ChannelKeyframeFromJSON)),
-        'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : KeyframeSamplingFromJSON(json['sampling']),
+        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromWire(json['easingBake']),
+        'keyframes': ((json['keyframes'] as Array<any>).map(ChannelKeyframeFromWire)),
+        'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : KeyframeSamplingFromWire(json['sampling']),
     };
 }
 
 /**
  * Encodes `OptimizeReduceKeyframesRequest` as JSON-compatible data.
  */
-export function OptimizeReduceKeyframesRequestToJSON(json: any): OptimizeReduceKeyframesRequest {
-    return OptimizeReduceKeyframesRequestToJSONTyped(json, false);
+export function OptimizeReduceKeyframesRequestToWire(json: any): OptimizeReduceKeyframesRequest {
+    return OptimizeReduceKeyframesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `OptimizeReduceKeyframesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OptimizeReduceKeyframesRequestToJSONTyped(value?: OptimizeReduceKeyframesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function OptimizeReduceKeyframesRequestToWireTyped(value?: OptimizeReduceKeyframesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easingBake': EasingBakeToJSON(value['easingBake']),
-        'keyframes': ((value['keyframes'] as Array<any>).map(ChannelKeyframeToJSON)),
-        'sampling': KeyframeSamplingToJSON(value['sampling']),
+        'easingBake': EasingBakeToWire(value['easingBake']),
+        'keyframes': ((value['keyframes'] as Array<any>).map(ChannelKeyframeToWire)),
+        'sampling': KeyframeSamplingToWire(value['sampling']),
     };
 }
 

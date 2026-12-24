@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { Channel2d } from '../../keyframe/Channel2d';
 import {
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
-    Channel2dToJSONTyped,
+    Channel2dFromWire,
+    Channel2dFromWireTyped,
+    Channel2dToWire,
+    Channel2dToWireTyped,
 } from '../../keyframe/Channel2d';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../../command/StoryboardCommandKind';
 
 /**
@@ -84,24 +84,24 @@ export function instanceOfKeyframeLoopKeyframesRequest(value: object): value is 
 /**
  * Decodes JSON data into `KeyframeLoopKeyframesRequest`.
  */
-export function KeyframeLoopKeyframesRequestFromJSON(json: any): KeyframeLoopKeyframesRequest {
-    return KeyframeLoopKeyframesRequestFromJSONTyped(json, false);
+export function KeyframeLoopKeyframesRequestFromWire(json: any): KeyframeLoopKeyframesRequest {
+    return KeyframeLoopKeyframesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `KeyframeLoopKeyframesRequest`, optionally ignoring discriminators.
  */
-export function KeyframeLoopKeyframesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): KeyframeLoopKeyframesRequest {
+export function KeyframeLoopKeyframesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): KeyframeLoopKeyframesRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromJSON(json['channel']),
-        'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
+        'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromWire(json['channel']),
+        'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
         'count': json['count'] === undefined ? undefined : json['count'] === null ? null : json['count'],
         'end': json['end'] === undefined ? undefined : json['end'] === null ? null : json['end'],
-        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromJSON(json['kind']),
+        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromWire(json['kind']),
         'pingPong': json['pingPong'] === undefined ? undefined : json['pingPong'] === null ? null : json['pingPong'],
         'start': json['start'] === undefined ? undefined : json['start'] === null ? null : json['start'],
     };
@@ -110,25 +110,25 @@ export function KeyframeLoopKeyframesRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `KeyframeLoopKeyframesRequest` as JSON-compatible data.
  */
-export function KeyframeLoopKeyframesRequestToJSON(json: any): KeyframeLoopKeyframesRequest {
-    return KeyframeLoopKeyframesRequestToJSONTyped(json, false);
+export function KeyframeLoopKeyframesRequestToWire(json: any): KeyframeLoopKeyframesRequest {
+    return KeyframeLoopKeyframesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `KeyframeLoopKeyframesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function KeyframeLoopKeyframesRequestToJSONTyped(value?: KeyframeLoopKeyframesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function KeyframeLoopKeyframesRequestToWireTyped(value?: KeyframeLoopKeyframesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'channel': Channel2dToJSON(value['channel']),
-        'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
+        'channel': Channel2dToWire(value['channel']),
+        'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
         'count': value['count'],
         'end': value['end'],
-        'kind': StoryboardCommandKindToJSON(value['kind']),
+        'kind': StoryboardCommandKindToWire(value['kind']),
         'pingPong': value['pingPong'],
         'start': value['start'],
     };

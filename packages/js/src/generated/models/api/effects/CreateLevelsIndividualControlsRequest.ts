@@ -141,14 +141,14 @@ export function instanceOfCreateLevelsIndividualControlsRequest(value: object): 
 /**
  * Decodes JSON data into `CreateLevelsIndividualControlsRequest`.
  */
-export function CreateLevelsIndividualControlsRequestFromJSON(json: any): CreateLevelsIndividualControlsRequest {
-    return CreateLevelsIndividualControlsRequestFromJSONTyped(json, false);
+export function CreateLevelsIndividualControlsRequestFromWire(json: any): CreateLevelsIndividualControlsRequest {
+    return CreateLevelsIndividualControlsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateLevelsIndividualControlsRequest`, optionally ignoring discriminators.
  */
-export function CreateLevelsIndividualControlsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateLevelsIndividualControlsRequest {
+export function CreateLevelsIndividualControlsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateLevelsIndividualControlsRequest {
     if (json == null) {
         return json;
     }
@@ -187,14 +187,14 @@ export function CreateLevelsIndividualControlsRequestFromJSONTyped(json: any, ig
 /**
  * Encodes `CreateLevelsIndividualControlsRequest` as JSON-compatible data.
  */
-export function CreateLevelsIndividualControlsRequestToJSON(json: any): CreateLevelsIndividualControlsRequest {
-    return CreateLevelsIndividualControlsRequestToJSONTyped(json, false);
+export function CreateLevelsIndividualControlsRequestToWire(json: any): CreateLevelsIndividualControlsRequest {
+    return CreateLevelsIndividualControlsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateLevelsIndividualControlsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateLevelsIndividualControlsRequestToJSONTyped(value?: CreateLevelsIndividualControlsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateLevelsIndividualControlsRequestToWireTyped(value?: CreateLevelsIndividualControlsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

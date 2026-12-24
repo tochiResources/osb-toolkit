@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { OsbOrigin } from '../../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../../core/OsbOrigin';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -71,14 +71,14 @@ export function instanceOfCreateSpriteRequest(value: object): value is CreateSpr
 /**
  * Decodes JSON data into `CreateSpriteRequest`.
  */
-export function CreateSpriteRequestFromJSON(json: any): CreateSpriteRequest {
-    return CreateSpriteRequestFromJSONTyped(json, false);
+export function CreateSpriteRequestFromWire(json: any): CreateSpriteRequest {
+    return CreateSpriteRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateSpriteRequest`, optionally ignoring discriminators.
  */
-export function CreateSpriteRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateSpriteRequest {
+export function CreateSpriteRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateSpriteRequest {
     if (json == null) {
         return json;
     }
@@ -86,23 +86,23 @@ export function CreateSpriteRequestFromJSONTyped(json: any, ignoreDiscriminator:
         
         'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : json['layer'],
         'layerHandle': json['layerHandle'] === undefined ? undefined : json['layerHandle'] === null ? null : json['layerHandle'],
-        'origin': OsbOriginFromJSON(json['origin']),
+        'origin': OsbOriginFromWire(json['origin']),
         'path': json['path'],
-        'position': json['position'] === undefined ? undefined : json['position'] === null ? null : Vector2FromJSON(json['position']),
+        'position': json['position'] === undefined ? undefined : json['position'] === null ? null : Vector2FromWire(json['position']),
     };
 }
 
 /**
  * Encodes `CreateSpriteRequest` as JSON-compatible data.
  */
-export function CreateSpriteRequestToJSON(json: any): CreateSpriteRequest {
-    return CreateSpriteRequestToJSONTyped(json, false);
+export function CreateSpriteRequestToWire(json: any): CreateSpriteRequest {
+    return CreateSpriteRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateSpriteRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateSpriteRequestToJSONTyped(value?: CreateSpriteRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateSpriteRequestToWireTyped(value?: CreateSpriteRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -111,9 +111,9 @@ export function CreateSpriteRequestToJSONTyped(value?: CreateSpriteRequest | nul
         
         'layer': value['layer'],
         'layerHandle': value['layerHandle'],
-        'origin': OsbOriginToJSON(value['origin']),
+        'origin': OsbOriginToWire(value['origin']),
         'path': value['path'],
-        'position': Vector2ToJSON(value['position']),
+        'position': Vector2ToWire(value['position']),
     };
 }
 

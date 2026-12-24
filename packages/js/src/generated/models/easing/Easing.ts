@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { OsbEasing } from './OsbEasing';
 import {
-    OsbEasingFromJSON,
-    OsbEasingFromJSONTyped,
-    OsbEasingToJSON,
-    OsbEasingToJSONTyped,
+    OsbEasingFromWire,
+    OsbEasingFromWireTyped,
+    OsbEasingToWire,
+    OsbEasingToWireTyped,
 } from './OsbEasing';
 
 /**
@@ -52,35 +52,35 @@ export function instanceOfEasing(value: object): value is Easing {
 /**
  * Decodes JSON data into `Easing`.
  */
-export function EasingFromJSON(json: any): Easing {
-    return EasingFromJSONTyped(json, false);
+export function EasingFromWire(json: any): Easing {
+    return EasingFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Easing`, optionally ignoring discriminators.
  */
-export function EasingFromJSONTyped(json: any, ignoreDiscriminator: boolean): Easing {
+export function EasingFromWireTyped(json: any, ignoreDiscriminator: boolean): Easing {
     if (json == null) {
         return json;
     }
     return {
         
         'intensity': json['intensity'] == null ? undefined : json['intensity'],
-        'value': OsbEasingFromJSON(json['value']),
+        'value': OsbEasingFromWire(json['value']),
     };
 }
 
 /**
  * Encodes `Easing` as JSON-compatible data.
  */
-export function EasingToJSON(json: any): Easing {
-    return EasingToJSONTyped(json, false);
+export function EasingToWire(json: any): Easing {
+    return EasingToWireTyped(json, false);
 }
 
 /**
  * Encodes `Easing` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EasingToJSONTyped(value?: Easing | null, ignoreDiscriminator: boolean = false): any {
+export function EasingToWireTyped(value?: Easing | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -88,7 +88,7 @@ export function EasingToJSONTyped(value?: Easing | null, ignoreDiscriminator: bo
     return {
         
         'intensity': value['intensity'],
-        'value': OsbEasingToJSON(value['value']),
+        'value': OsbEasingToWire(value['value']),
     };
 }
 

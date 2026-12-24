@@ -15,94 +15,94 @@
 import { mapValues } from '../../runtime';
 import type { AeCameraRow } from './AeCameraRow';
 import {
-    AeCameraRowFromJSON,
-    AeCameraRowFromJSONTyped,
-    AeCameraRowToJSON,
-    AeCameraRowToJSONTyped,
+    AeCameraRowFromWire,
+    AeCameraRowFromWireTyped,
+    AeCameraRowToWire,
+    AeCameraRowToWireTyped,
 } from './AeCameraRow';
 import type { AeCompositionRow } from './AeCompositionRow';
 import {
-    AeCompositionRowFromJSON,
-    AeCompositionRowFromJSONTyped,
-    AeCompositionRowToJSON,
-    AeCompositionRowToJSONTyped,
+    AeCompositionRowFromWire,
+    AeCompositionRowFromWireTyped,
+    AeCompositionRowToWire,
+    AeCompositionRowToWireTyped,
 } from './AeCompositionRow';
 import type { AeEffectRow } from './AeEffectRow';
 import {
-    AeEffectRowFromJSON,
-    AeEffectRowFromJSONTyped,
-    AeEffectRowToJSON,
-    AeEffectRowToJSONTyped,
+    AeEffectRowFromWire,
+    AeEffectRowFromWireTyped,
+    AeEffectRowToWire,
+    AeEffectRowToWireTyped,
 } from './AeEffectRow';
 import type { AeExpressionRow } from './AeExpressionRow';
 import {
-    AeExpressionRowFromJSON,
-    AeExpressionRowFromJSONTyped,
-    AeExpressionRowToJSON,
-    AeExpressionRowToJSONTyped,
+    AeExpressionRowFromWire,
+    AeExpressionRowFromWireTyped,
+    AeExpressionRowToWire,
+    AeExpressionRowToWireTyped,
 } from './AeExpressionRow';
 import type { AeKeyframeRow } from './AeKeyframeRow';
 import {
-    AeKeyframeRowFromJSON,
-    AeKeyframeRowFromJSONTyped,
-    AeKeyframeRowToJSON,
-    AeKeyframeRowToJSONTyped,
+    AeKeyframeRowFromWire,
+    AeKeyframeRowFromWireTyped,
+    AeKeyframeRowToWire,
+    AeKeyframeRowToWireTyped,
 } from './AeKeyframeRow';
 import type { AeLayerRow } from './AeLayerRow';
 import {
-    AeLayerRowFromJSON,
-    AeLayerRowFromJSONTyped,
-    AeLayerRowToJSON,
-    AeLayerRowToJSONTyped,
+    AeLayerRowFromWire,
+    AeLayerRowFromWireTyped,
+    AeLayerRowToWire,
+    AeLayerRowToWireTyped,
 } from './AeLayerRow';
 import type { AeLightRow } from './AeLightRow';
 import {
-    AeLightRowFromJSON,
-    AeLightRowFromJSONTyped,
-    AeLightRowToJSON,
-    AeLightRowToJSONTyped,
+    AeLightRowFromWire,
+    AeLightRowFromWireTyped,
+    AeLightRowToWire,
+    AeLightRowToWireTyped,
 } from './AeLightRow';
 import type { AeMarkerRow } from './AeMarkerRow';
 import {
-    AeMarkerRowFromJSON,
-    AeMarkerRowFromJSONTyped,
-    AeMarkerRowToJSON,
-    AeMarkerRowToJSONTyped,
+    AeMarkerRowFromWire,
+    AeMarkerRowFromWireTyped,
+    AeMarkerRowToWire,
+    AeMarkerRowToWireTyped,
 } from './AeMarkerRow';
 import type { AeMaskRow } from './AeMaskRow';
 import {
-    AeMaskRowFromJSON,
-    AeMaskRowFromJSONTyped,
-    AeMaskRowToJSON,
-    AeMaskRowToJSONTyped,
+    AeMaskRowFromWire,
+    AeMaskRowFromWireTyped,
+    AeMaskRowToWire,
+    AeMaskRowToWireTyped,
 } from './AeMaskRow';
 import type { AeMatteRow } from './AeMatteRow';
 import {
-    AeMatteRowFromJSON,
-    AeMatteRowFromJSONTyped,
-    AeMatteRowToJSON,
-    AeMatteRowToJSONTyped,
+    AeMatteRowFromWire,
+    AeMatteRowFromWireTyped,
+    AeMatteRowToWire,
+    AeMatteRowToWireTyped,
 } from './AeMatteRow';
 import type { AeShapeRow } from './AeShapeRow';
 import {
-    AeShapeRowFromJSON,
-    AeShapeRowFromJSONTyped,
-    AeShapeRowToJSON,
-    AeShapeRowToJSONTyped,
+    AeShapeRowFromWire,
+    AeShapeRowFromWireTyped,
+    AeShapeRowToWire,
+    AeShapeRowToWireTyped,
 } from './AeShapeRow';
 import type { AeSolidRow } from './AeSolidRow';
 import {
-    AeSolidRowFromJSON,
-    AeSolidRowFromJSONTyped,
-    AeSolidRowToJSON,
-    AeSolidRowToJSONTyped,
+    AeSolidRowFromWire,
+    AeSolidRowFromWireTyped,
+    AeSolidRowToWire,
+    AeSolidRowToWireTyped,
 } from './AeSolidRow';
 import type { AeTextRow } from './AeTextRow';
 import {
-    AeTextRowFromJSON,
-    AeTextRowFromJSONTyped,
-    AeTextRowToJSON,
-    AeTextRowToJSONTyped,
+    AeTextRowFromWire,
+    AeTextRowFromWireTyped,
+    AeTextRowToWire,
+    AeTextRowToWireTyped,
 } from './AeTextRow';
 
 /**
@@ -196,75 +196,75 @@ export function instanceOfAeLiveSnapshot(value: object): value is AeLiveSnapshot
 /**
  * Decodes JSON data into `AeLiveSnapshot`.
  */
-export function AeLiveSnapshotFromJSON(json: any): AeLiveSnapshot {
-    return AeLiveSnapshotFromJSONTyped(json, false);
+export function AeLiveSnapshotFromWire(json: any): AeLiveSnapshot {
+    return AeLiveSnapshotFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeLiveSnapshot`, optionally ignoring discriminators.
  */
-export function AeLiveSnapshotFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeLiveSnapshot {
+export function AeLiveSnapshotFromWireTyped(json: any, ignoreDiscriminator: boolean): AeLiveSnapshot {
     if (json == null) {
         return json;
     }
     return {
         
-        'cameras': json['cameras'] == null ? undefined : ((json['cameras'] as Array<any>).map(AeCameraRowFromJSON)),
-        'compositions': json['compositions'] == null ? undefined : ((json['compositions'] as Array<any>).map(AeCompositionRowFromJSON)),
-        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(AeEffectRowFromJSON)),
-        'expressions': json['expressions'] == null ? undefined : ((json['expressions'] as Array<any>).map(AeExpressionRowFromJSON)),
-        'keyframes': json['keyframes'] == null ? undefined : ((json['keyframes'] as Array<any>).map(AeKeyframeRowFromJSON)),
-        'layers': json['layers'] == null ? undefined : ((json['layers'] as Array<any>).map(AeLayerRowFromJSON)),
-        'lights': json['lights'] == null ? undefined : ((json['lights'] as Array<any>).map(AeLightRowFromJSON)),
-        'markers': json['markers'] == null ? undefined : ((json['markers'] as Array<any>).map(AeMarkerRowFromJSON)),
-        'masks': json['masks'] == null ? undefined : ((json['masks'] as Array<any>).map(AeMaskRowFromJSON)),
-        'mattes': json['mattes'] == null ? undefined : ((json['mattes'] as Array<any>).map(AeMatteRowFromJSON)),
+        'cameras': json['cameras'] == null ? undefined : ((json['cameras'] as Array<any>).map(AeCameraRowFromWire)),
+        'compositions': json['compositions'] == null ? undefined : ((json['compositions'] as Array<any>).map(AeCompositionRowFromWire)),
+        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(AeEffectRowFromWire)),
+        'expressions': json['expressions'] == null ? undefined : ((json['expressions'] as Array<any>).map(AeExpressionRowFromWire)),
+        'keyframes': json['keyframes'] == null ? undefined : ((json['keyframes'] as Array<any>).map(AeKeyframeRowFromWire)),
+        'layers': json['layers'] == null ? undefined : ((json['layers'] as Array<any>).map(AeLayerRowFromWire)),
+        'lights': json['lights'] == null ? undefined : ((json['lights'] as Array<any>).map(AeLightRowFromWire)),
+        'markers': json['markers'] == null ? undefined : ((json['markers'] as Array<any>).map(AeMarkerRowFromWire)),
+        'masks': json['masks'] == null ? undefined : ((json['masks'] as Array<any>).map(AeMaskRowFromWire)),
+        'mattes': json['mattes'] == null ? undefined : ((json['mattes'] as Array<any>).map(AeMatteRowFromWire)),
         'schemaVersion': json['schemaVersion'] === undefined ? undefined : json['schemaVersion'] === null ? null : json['schemaVersion'],
-        'shape': json['shape'] == null ? undefined : ((json['shape'] as Array<any>).map(AeShapeRowFromJSON)),
-        'solid': json['solid'] == null ? undefined : ((json['solid'] as Array<any>).map(AeSolidRowFromJSON)),
+        'shape': json['shape'] == null ? undefined : ((json['shape'] as Array<any>).map(AeShapeRowFromWire)),
+        'solid': json['solid'] == null ? undefined : ((json['solid'] as Array<any>).map(AeSolidRowFromWire)),
         'sourceChecksum': json['sourceChecksum'] === undefined ? undefined : json['sourceChecksum'] === null ? null : json['sourceChecksum'],
         'sourceFile': json['sourceFile'] === undefined ? undefined : json['sourceFile'] === null ? null : json['sourceFile'],
         'sourceMtimeMs': json['sourceMtimeMs'] === undefined ? undefined : json['sourceMtimeMs'] === null ? null : json['sourceMtimeMs'],
         'sourceVersion': json['sourceVersion'] === undefined ? undefined : json['sourceVersion'] === null ? null : json['sourceVersion'],
-        'text': json['text'] == null ? undefined : ((json['text'] as Array<any>).map(AeTextRowFromJSON)),
+        'text': json['text'] == null ? undefined : ((json['text'] as Array<any>).map(AeTextRowFromWire)),
     };
 }
 
 /**
  * Encodes `AeLiveSnapshot` as JSON-compatible data.
  */
-export function AeLiveSnapshotToJSON(json: any): AeLiveSnapshot {
-    return AeLiveSnapshotToJSONTyped(json, false);
+export function AeLiveSnapshotToWire(json: any): AeLiveSnapshot {
+    return AeLiveSnapshotToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeLiveSnapshot` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeLiveSnapshotToJSONTyped(value?: AeLiveSnapshot | null, ignoreDiscriminator: boolean = false): any {
+export function AeLiveSnapshotToWireTyped(value?: AeLiveSnapshot | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'cameras': value['cameras'] == null ? undefined : ((value['cameras'] as Array<any>).map(AeCameraRowToJSON)),
-        'compositions': value['compositions'] == null ? undefined : ((value['compositions'] as Array<any>).map(AeCompositionRowToJSON)),
-        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(AeEffectRowToJSON)),
-        'expressions': value['expressions'] == null ? undefined : ((value['expressions'] as Array<any>).map(AeExpressionRowToJSON)),
-        'keyframes': value['keyframes'] == null ? undefined : ((value['keyframes'] as Array<any>).map(AeKeyframeRowToJSON)),
-        'layers': value['layers'] == null ? undefined : ((value['layers'] as Array<any>).map(AeLayerRowToJSON)),
-        'lights': value['lights'] == null ? undefined : ((value['lights'] as Array<any>).map(AeLightRowToJSON)),
-        'markers': value['markers'] == null ? undefined : ((value['markers'] as Array<any>).map(AeMarkerRowToJSON)),
-        'masks': value['masks'] == null ? undefined : ((value['masks'] as Array<any>).map(AeMaskRowToJSON)),
-        'mattes': value['mattes'] == null ? undefined : ((value['mattes'] as Array<any>).map(AeMatteRowToJSON)),
+        'cameras': value['cameras'] == null ? undefined : ((value['cameras'] as Array<any>).map(AeCameraRowToWire)),
+        'compositions': value['compositions'] == null ? undefined : ((value['compositions'] as Array<any>).map(AeCompositionRowToWire)),
+        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(AeEffectRowToWire)),
+        'expressions': value['expressions'] == null ? undefined : ((value['expressions'] as Array<any>).map(AeExpressionRowToWire)),
+        'keyframes': value['keyframes'] == null ? undefined : ((value['keyframes'] as Array<any>).map(AeKeyframeRowToWire)),
+        'layers': value['layers'] == null ? undefined : ((value['layers'] as Array<any>).map(AeLayerRowToWire)),
+        'lights': value['lights'] == null ? undefined : ((value['lights'] as Array<any>).map(AeLightRowToWire)),
+        'markers': value['markers'] == null ? undefined : ((value['markers'] as Array<any>).map(AeMarkerRowToWire)),
+        'masks': value['masks'] == null ? undefined : ((value['masks'] as Array<any>).map(AeMaskRowToWire)),
+        'mattes': value['mattes'] == null ? undefined : ((value['mattes'] as Array<any>).map(AeMatteRowToWire)),
         'schemaVersion': value['schemaVersion'],
-        'shape': value['shape'] == null ? undefined : ((value['shape'] as Array<any>).map(AeShapeRowToJSON)),
-        'solid': value['solid'] == null ? undefined : ((value['solid'] as Array<any>).map(AeSolidRowToJSON)),
+        'shape': value['shape'] == null ? undefined : ((value['shape'] as Array<any>).map(AeShapeRowToWire)),
+        'solid': value['solid'] == null ? undefined : ((value['solid'] as Array<any>).map(AeSolidRowToWire)),
         'sourceChecksum': value['sourceChecksum'],
         'sourceFile': value['sourceFile'],
         'sourceMtimeMs': value['sourceMtimeMs'],
         'sourceVersion': value['sourceVersion'],
-        'text': value['text'] == null ? undefined : ((value['text'] as Array<any>).map(AeTextRowToJSON)),
+        'text': value['text'] == null ? undefined : ((value['text'] as Array<any>).map(AeTextRowToWire)),
     };
 }
 

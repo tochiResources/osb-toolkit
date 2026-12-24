@@ -16,45 +16,45 @@ import { mapValues } from '../../runtime';
 import type { Node3dState as ParentModel } from '../storyboard/Node3dState';
 import type { Color4 } from '../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../color/Color4';
 import type { Matrix4 } from '../core/Matrix4';
 import {
-    Matrix4FromJSON,
-    Matrix4FromJSONTyped,
-    Matrix4ToJSON,
-    Matrix4ToJSONTyped,
+    Matrix4FromWire,
+    Matrix4FromWireTyped,
+    Matrix4ToWire,
+    Matrix4ToWireTyped,
 } from '../core/Matrix4';
 import type { Node3dState } from '../storyboard/Node3dState';
 import {
-    Node3dStateFromJSON,
-    Node3dStateFromJSONTyped,
-    Node3dStateToJSON,
-    Node3dStateToJSONTyped,
+    Node3dStateFromWire,
+    Node3dStateFromWireTyped,
+    Node3dStateToWire,
+    Node3dStateToWireTyped,
 } from '../storyboard/Node3dState';
 import type { OcclusionOptions } from './OcclusionOptions';
 import {
-    OcclusionOptionsFromJSON,
-    OcclusionOptionsFromJSONTyped,
-    OcclusionOptionsToJSON,
-    OcclusionOptionsToJSONTyped,
+    OcclusionOptionsFromWire,
+    OcclusionOptionsFromWireTyped,
+    OcclusionOptionsToWire,
+    OcclusionOptionsToWireTyped,
 } from './OcclusionOptions';
 import type { SorterType } from '../storyboard/SorterType';
 import {
-    SorterTypeFromJSON,
-    SorterTypeFromJSONTyped,
-    SorterTypeToJSON,
-    SorterTypeToJSONTyped,
+    SorterTypeFromWire,
+    SorterTypeFromWireTyped,
+    SorterTypeToWire,
+    SorterTypeToWireTyped,
 } from '../storyboard/SorterType';
 import type { Vector3 } from '../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../core/Vector3';
 
 /**
@@ -126,41 +126,41 @@ export function instanceOfCamera3dState(value: object): value is Camera3dState {
 /**
  * Decodes JSON data into `Camera3dState`.
  */
-export function Camera3dStateFromJSON(json: any): Camera3dState {
-    return Camera3dStateFromJSONTyped(json, false);
+export function Camera3dStateFromWire(json: any): Camera3dState {
+    return Camera3dStateFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Camera3dState`, optionally ignoring discriminators.
  */
-export function Camera3dStateFromJSONTyped(json: any, ignoreDiscriminator: boolean): Camera3dState {
+export function Camera3dStateFromWireTyped(json: any, ignoreDiscriminator: boolean): Camera3dState {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': json['color'] == null ? undefined : Color4FromJSON(json['color']),
+        'color': json['color'] == null ? undefined : Color4FromWire(json['color']),
         'determinant': json['determinant'] == null ? undefined : json['determinant'],
         'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
         'dofLevel': json['dofLevel'] == null ? undefined : json['dofLevel'],
         'lodDisabled': json['lodDisabled'] == null ? undefined : json['lodDisabled'],
         'lodLevel': json['lodLevel'] == null ? undefined : json['lodLevel'],
         'opacity': json['opacity'] == null ? undefined : json['opacity'],
-        'position': json['position'] == null ? undefined : Vector3FromJSON(json['position']),
-        'rotation': json['rotation'] == null ? undefined : Vector3FromJSON(json['rotation']),
-        'rotationBefore': json['rotationBefore'] == null ? undefined : Vector3FromJSON(json['rotationBefore']),
-        'rotationXyz': json['rotationXyz'] == null ? undefined : Vector3FromJSON(json['rotationXyz']),
-        'scale': json['scale'] == null ? undefined : Vector3FromJSON(json['scale']),
+        'position': json['position'] == null ? undefined : Vector3FromWire(json['position']),
+        'rotation': json['rotation'] == null ? undefined : Vector3FromWire(json['rotation']),
+        'rotationBefore': json['rotationBefore'] == null ? undefined : Vector3FromWire(json['rotationBefore']),
+        'rotationXyz': json['rotationXyz'] == null ? undefined : Vector3FromWire(json['rotationXyz']),
+        'scale': json['scale'] == null ? undefined : Vector3FromWire(json['scale']),
         'time': json['time'] == null ? undefined : json['time'],
-        'worldTransform': json['worldTransform'] == null ? undefined : Matrix4FromJSON(json['worldTransform']),
+        'worldTransform': json['worldTransform'] == null ? undefined : Matrix4FromWire(json['worldTransform']),
         'zDepth': json['zDepth'] == null ? undefined : json['zDepth'],
-        'dimensions': json['dimensions'] == null ? undefined : Vector3FromJSON(json['dimensions']),
+        'dimensions': json['dimensions'] == null ? undefined : Vector3FromWire(json['dimensions']),
         'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : json['origin'],
         'sortIndex': json['sortIndex'] === undefined ? undefined : json['sortIndex'] === null ? null : json['sortIndex'],
-        'sorter': json['sorter'] === undefined ? undefined : json['sorter'] === null ? null : SorterTypeFromJSON(json['sorter']),
-        'worldPosition': json['worldPosition'] == null ? undefined : Vector3FromJSON(json['worldPosition']),
-        'worldRotation': json['worldRotation'] == null ? undefined : Vector3FromJSON(json['worldRotation']),
-        'worldScale': json['worldScale'] == null ? undefined : Vector3FromJSON(json['worldScale']),
+        'sorter': json['sorter'] === undefined ? undefined : json['sorter'] === null ? null : SorterTypeFromWire(json['sorter']),
+        'worldPosition': json['worldPosition'] == null ? undefined : Vector3FromWire(json['worldPosition']),
+        'worldRotation': json['worldRotation'] == null ? undefined : Vector3FromWire(json['worldRotation']),
+        'worldScale': json['worldScale'] == null ? undefined : Vector3FromWire(json['worldScale']),
         'aspectRatio': json['aspectRatio'] == null ? undefined : json['aspectRatio'],
         'dofFocus': json['dofFocus'] == null ? undefined : json['dofFocus'],
         'dofMaxBlur': json['dofMaxBlur'] == null ? undefined : json['dofMaxBlur'],
@@ -170,51 +170,51 @@ export function Camera3dStateFromJSONTyped(json: any, ignoreDiscriminator: boole
         'focusDistance': json['focusDistance'] == null ? undefined : json['focusDistance'],
         'nearClip': json['nearClip'] == null ? undefined : json['nearClip'],
         'nearFade': json['nearFade'] == null ? undefined : json['nearFade'],
-        'occlusion': json['occlusion'] === undefined ? undefined : json['occlusion'] === null ? null : OcclusionOptionsFromJSON(json['occlusion']),
+        'occlusion': json['occlusion'] === undefined ? undefined : json['occlusion'] === null ? null : OcclusionOptionsFromWire(json['occlusion']),
         'resolutionScale': json['resolutionScale'] == null ? undefined : json['resolutionScale'],
-        'viewProjection': json['viewProjection'] == null ? undefined : Matrix4FromJSON(json['viewProjection']),
+        'viewProjection': json['viewProjection'] == null ? undefined : Matrix4FromWire(json['viewProjection']),
     };
 }
 
 /**
  * Encodes `Camera3dState` as JSON-compatible data.
  */
-export function Camera3dStateToJSON(json: any): Camera3dState {
-    return Camera3dStateToJSONTyped(json, false);
+export function Camera3dStateToWire(json: any): Camera3dState {
+    return Camera3dStateToWireTyped(json, false);
 }
 
 /**
  * Encodes `Camera3dState` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Camera3dStateToJSONTyped(value?: Camera3dState | null, ignoreDiscriminator: boolean = false): any {
+export function Camera3dStateToWireTyped(value?: Camera3dState | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
         'determinant': value['determinant'],
         'dofDisabled': value['dofDisabled'],
         'dofLevel': value['dofLevel'],
         'lodDisabled': value['lodDisabled'],
         'lodLevel': value['lodLevel'],
         'opacity': value['opacity'],
-        'position': Vector3ToJSON(value['position']),
-        'rotation': Vector3ToJSON(value['rotation']),
-        'rotationBefore': Vector3ToJSON(value['rotationBefore']),
-        'rotationXyz': Vector3ToJSON(value['rotationXyz']),
-        'scale': Vector3ToJSON(value['scale']),
+        'position': Vector3ToWire(value['position']),
+        'rotation': Vector3ToWire(value['rotation']),
+        'rotationBefore': Vector3ToWire(value['rotationBefore']),
+        'rotationXyz': Vector3ToWire(value['rotationXyz']),
+        'scale': Vector3ToWire(value['scale']),
         'time': value['time'],
-        'worldTransform': Matrix4ToJSON(value['worldTransform']),
+        'worldTransform': Matrix4ToWire(value['worldTransform']),
         'zDepth': value['zDepth'],
-        'dimensions': Vector3ToJSON(value['dimensions']),
+        'dimensions': Vector3ToWire(value['dimensions']),
         'origin': value['origin'],
         'sortIndex': value['sortIndex'],
-        'sorter': SorterTypeToJSON(value['sorter']),
-        'worldPosition': Vector3ToJSON(value['worldPosition']),
-        'worldRotation': Vector3ToJSON(value['worldRotation']),
-        'worldScale': Vector3ToJSON(value['worldScale']),
+        'sorter': SorterTypeToWire(value['sorter']),
+        'worldPosition': Vector3ToWire(value['worldPosition']),
+        'worldRotation': Vector3ToWire(value['worldRotation']),
+        'worldScale': Vector3ToWire(value['worldScale']),
         'aspectRatio': value['aspectRatio'],
         'dofFocus': value['dofFocus'],
         'dofMaxBlur': value['dofMaxBlur'],
@@ -224,9 +224,9 @@ export function Camera3dStateToJSONTyped(value?: Camera3dState | null, ignoreDis
         'focusDistance': value['focusDistance'],
         'nearClip': value['nearClip'],
         'nearFade': value['nearFade'],
-        'occlusion': OcclusionOptionsToJSON(value['occlusion']),
+        'occlusion': OcclusionOptionsToWire(value['occlusion']),
         'resolutionScale': value['resolutionScale'],
-        'viewProjection': Matrix4ToJSON(value['viewProjection']),
+        'viewProjection': Matrix4ToWire(value['viewProjection']),
     };
 }
 

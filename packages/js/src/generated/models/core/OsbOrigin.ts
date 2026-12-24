@@ -51,28 +51,28 @@ export function instanceOfOsbOrigin(value: any): boolean {
 /**
  * Decodes JSON data into `OsbOrigin`.
  */
-export function OsbOriginFromJSON(json: any): OsbOrigin {
-    return OsbOriginFromJSONTyped(json, false);
+export function OsbOriginFromWire(json: any): OsbOrigin {
+    return OsbOriginFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OsbOrigin`, optionally ignoring discriminators.
  */
-export function OsbOriginFromJSONTyped(json: any, ignoreDiscriminator: boolean): OsbOrigin {
+export function OsbOriginFromWireTyped(json: any, ignoreDiscriminator: boolean): OsbOrigin {
     return json as OsbOrigin;
 }
 
 /**
  * Encodes `OsbOrigin` as JSON-compatible data.
  */
-export function OsbOriginToJSON(value?: OsbOrigin | null): any {
+export function OsbOriginToWire(value?: OsbOrigin | null): any {
     return value as any;
 }
 
 /**
  * Encodes `OsbOrigin` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OsbOriginToJSONTyped(value: any, ignoreDiscriminator: boolean): OsbOrigin {
+export function OsbOriginToWireTyped(value: any, ignoreDiscriminator: boolean): OsbOrigin {
     return value as OsbOrigin;
 }
 

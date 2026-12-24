@@ -48,14 +48,14 @@ export function instanceOfTimingTickSpanRequest(value: object): value is TimingT
 /**
  * Decodes JSON data into `TimingTickSpanRequest`.
  */
-export function TimingTickSpanRequestFromJSON(json: any): TimingTickSpanRequest {
-    return TimingTickSpanRequestFromJSONTyped(json, false);
+export function TimingTickSpanRequestFromWire(json: any): TimingTickSpanRequest {
+    return TimingTickSpanRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimingTickSpanRequest`, optionally ignoring discriminators.
  */
-export function TimingTickSpanRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimingTickSpanRequest {
+export function TimingTickSpanRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TimingTickSpanRequest {
     if (json == null) {
         return json;
     }
@@ -70,14 +70,14 @@ export function TimingTickSpanRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `TimingTickSpanRequest` as JSON-compatible data.
  */
-export function TimingTickSpanRequestToJSON(json: any): TimingTickSpanRequest {
-    return TimingTickSpanRequestToJSONTyped(json, false);
+export function TimingTickSpanRequestToWire(json: any): TimingTickSpanRequest {
+    return TimingTickSpanRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimingTickSpanRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimingTickSpanRequestToJSONTyped(value?: TimingTickSpanRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TimingTickSpanRequestToWireTyped(value?: TimingTickSpanRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

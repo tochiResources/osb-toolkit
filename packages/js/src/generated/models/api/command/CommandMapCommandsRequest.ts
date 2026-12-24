@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 
 /**
@@ -53,20 +53,20 @@ export function instanceOfCommandMapCommandsRequest(value: object): value is Com
 /**
  * Decodes JSON data into `CommandMapCommandsRequest`.
  */
-export function CommandMapCommandsRequestFromJSON(json: any): CommandMapCommandsRequest {
-    return CommandMapCommandsRequestFromJSONTyped(json, false);
+export function CommandMapCommandsRequestFromWire(json: any): CommandMapCommandsRequest {
+    return CommandMapCommandsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandMapCommandsRequest`, optionally ignoring discriminators.
  */
-export function CommandMapCommandsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandMapCommandsRequest {
+export function CommandMapCommandsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandMapCommandsRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
+        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
         'valueOffset': json['valueOffset'] === undefined ? undefined : json['valueOffset'] === null ? null : json['valueOffset'],
         'valueScale': json['valueScale'] === undefined ? undefined : json['valueScale'] === null ? null : json['valueScale'],
     };
@@ -75,21 +75,21 @@ export function CommandMapCommandsRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CommandMapCommandsRequest` as JSON-compatible data.
  */
-export function CommandMapCommandsRequestToJSON(json: any): CommandMapCommandsRequest {
-    return CommandMapCommandsRequestToJSONTyped(json, false);
+export function CommandMapCommandsRequestToWire(json: any): CommandMapCommandsRequest {
+    return CommandMapCommandsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandMapCommandsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandMapCommandsRequestToJSONTyped(value?: CommandMapCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CommandMapCommandsRequestToWireTyped(value?: CommandMapCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
+        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
         'valueOffset': value['valueOffset'],
         'valueScale': value['valueScale'],
     };

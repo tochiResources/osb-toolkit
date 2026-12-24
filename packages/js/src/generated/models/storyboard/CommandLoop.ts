@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { StoryboardCommandKind } from '../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../command/StoryboardCommandKind';
 
 /**
@@ -54,21 +54,21 @@ export function instanceOfCommandLoop(value: object): value is CommandLoop {
 /**
  * Decodes JSON data into `CommandLoop`.
  */
-export function CommandLoopFromJSON(json: any): CommandLoop {
-    return CommandLoopFromJSONTyped(json, false);
+export function CommandLoopFromWire(json: any): CommandLoop {
+    return CommandLoopFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandLoop`, optionally ignoring discriminators.
  */
-export function CommandLoopFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandLoop {
+export function CommandLoopFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandLoop {
     if (json == null) {
         return json;
     }
     return {
         
         'count': json['count'],
-        'kinds': json['kinds'] == null ? undefined : ((json['kinds'] as Array<any>).map(StoryboardCommandKindFromJSON)),
+        'kinds': json['kinds'] == null ? undefined : ((json['kinds'] as Array<any>).map(StoryboardCommandKindFromWire)),
         'startTime': json['startTime'] === undefined ? undefined : json['startTime'] === null ? null : json['startTime'],
     };
 }
@@ -76,14 +76,14 @@ export function CommandLoopFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `CommandLoop` as JSON-compatible data.
  */
-export function CommandLoopToJSON(json: any): CommandLoop {
-    return CommandLoopToJSONTyped(json, false);
+export function CommandLoopToWire(json: any): CommandLoop {
+    return CommandLoopToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandLoop` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandLoopToJSONTyped(value?: CommandLoop | null, ignoreDiscriminator: boolean = false): any {
+export function CommandLoopToWireTyped(value?: CommandLoop | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -91,7 +91,7 @@ export function CommandLoopToJSONTyped(value?: CommandLoop | null, ignoreDiscrim
     return {
         
         'count': value['count'],
-        'kinds': value['kinds'] == null ? undefined : ((value['kinds'] as Array<any>).map(StoryboardCommandKindToJSON)),
+        'kinds': value['kinds'] == null ? undefined : ((value['kinds'] as Array<any>).map(StoryboardCommandKindToWire)),
         'startTime': value['startTime'],
     };
 }

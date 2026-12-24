@@ -15,133 +15,133 @@
 import * as runtime from '../../runtime';
 import {
     type ImageAdjustRequest,
-    ImageAdjustRequestFromJSON,
-    ImageAdjustRequestToJSON,
+    ImageAdjustRequestFromWire,
+    ImageAdjustRequestToWire,
 } from '../../models/index';
 import {
     type ImageBevel,
-    ImageBevelFromJSON,
-    ImageBevelToJSON,
+    ImageBevelFromWire,
+    ImageBevelToWire,
 } from '../../models/index';
 import {
     type ImageBevelCreateRequest,
-    ImageBevelCreateRequestFromJSON,
-    ImageBevelCreateRequestToJSON,
+    ImageBevelCreateRequestFromWire,
+    ImageBevelCreateRequestToWire,
 } from '../../models/index';
 import {
     type ImageBevelRequest,
-    ImageBevelRequestFromJSON,
-    ImageBevelRequestToJSON,
+    ImageBevelRequestFromWire,
+    ImageBevelRequestToWire,
 } from '../../models/index';
 import {
     type ImageColor,
-    ImageColorFromJSON,
-    ImageColorToJSON,
+    ImageColorFromWire,
+    ImageColorToWire,
 } from '../../models/index';
 import {
     type ImageColorCreateRequest,
-    ImageColorCreateRequestFromJSON,
-    ImageColorCreateRequestToJSON,
+    ImageColorCreateRequestFromWire,
+    ImageColorCreateRequestToWire,
 } from '../../models/index';
 import {
     type ImageDropShadow,
-    ImageDropShadowFromJSON,
-    ImageDropShadowToJSON,
+    ImageDropShadowFromWire,
+    ImageDropShadowToWire,
 } from '../../models/index';
 import {
     type ImageDropShadowCreateRequest,
-    ImageDropShadowCreateRequestFromJSON,
-    ImageDropShadowCreateRequestToJSON,
+    ImageDropShadowCreateRequestFromWire,
+    ImageDropShadowCreateRequestToWire,
 } from '../../models/index';
 import {
     type ImageDropShadowRequest,
-    ImageDropShadowRequestFromJSON,
-    ImageDropShadowRequestToJSON,
+    ImageDropShadowRequestFromWire,
+    ImageDropShadowRequestToWire,
 } from '../../models/index';
 import {
     type ImageFilterRequest,
-    ImageFilterRequestFromJSON,
-    ImageFilterRequestToJSON,
+    ImageFilterRequestFromWire,
+    ImageFilterRequestToWire,
 } from '../../models/index';
 import {
     type ImageGlow,
-    ImageGlowFromJSON,
-    ImageGlowToJSON,
+    ImageGlowFromWire,
+    ImageGlowToWire,
 } from '../../models/index';
 import {
     type ImageGlowCreateRequest,
-    ImageGlowCreateRequestFromJSON,
-    ImageGlowCreateRequestToJSON,
+    ImageGlowCreateRequestFromWire,
+    ImageGlowCreateRequestToWire,
 } from '../../models/index';
 import {
     type ImageGlowRequest,
-    ImageGlowRequestFromJSON,
-    ImageGlowRequestToJSON,
+    ImageGlowRequestFromWire,
+    ImageGlowRequestToWire,
 } from '../../models/index';
 import {
     type ImageGradientMap,
-    ImageGradientMapFromJSON,
-    ImageGradientMapToJSON,
+    ImageGradientMapFromWire,
+    ImageGradientMapToWire,
 } from '../../models/index';
 import {
     type ImageGradientMapCreateRequest,
-    ImageGradientMapCreateRequestFromJSON,
-    ImageGradientMapCreateRequestToJSON,
+    ImageGradientMapCreateRequestFromWire,
+    ImageGradientMapCreateRequestToWire,
 } from '../../models/index';
 import {
     type ImageGradientMapRequest,
-    ImageGradientMapRequestFromJSON,
-    ImageGradientMapRequestToJSON,
+    ImageGradientMapRequestFromWire,
+    ImageGradientMapRequestToWire,
 } from '../../models/index';
 import {
     type ImageInfo,
-    ImageInfoFromJSON,
-    ImageInfoToJSON,
+    ImageInfoFromWire,
+    ImageInfoToWire,
 } from '../../models/index';
 import {
     type ImageOutline,
-    ImageOutlineFromJSON,
-    ImageOutlineToJSON,
+    ImageOutlineFromWire,
+    ImageOutlineToWire,
 } from '../../models/index';
 import {
     type ImageOutlineCreateRequest,
-    ImageOutlineCreateRequestFromJSON,
-    ImageOutlineCreateRequestToJSON,
+    ImageOutlineCreateRequestFromWire,
+    ImageOutlineCreateRequestToWire,
 } from '../../models/index';
 import {
     type ImageOutlineRequest,
-    ImageOutlineRequestFromJSON,
-    ImageOutlineRequestToJSON,
+    ImageOutlineRequestFromWire,
+    ImageOutlineRequestToWire,
 } from '../../models/index';
 import {
     type ImagePattern,
-    ImagePatternFromJSON,
-    ImagePatternToJSON,
+    ImagePatternFromWire,
+    ImagePatternToWire,
 } from '../../models/index';
 import {
     type ImagePatternCreateRequest,
-    ImagePatternCreateRequestFromJSON,
-    ImagePatternCreateRequestToJSON,
+    ImagePatternCreateRequestFromWire,
+    ImagePatternCreateRequestToWire,
 } from '../../models/index';
 import {
     type ImagePatternRequest,
-    ImagePatternRequestFromJSON,
-    ImagePatternRequestToJSON,
+    ImagePatternRequestFromWire,
+    ImagePatternRequestToWire,
 } from '../../models/index';
 import {
     type ImageProcessRequest,
-    ImageProcessRequestFromJSON,
-    ImageProcessRequestToJSON,
+    ImageProcessRequestFromWire,
+    ImageProcessRequestToWire,
 } from '../../models/index';
 import {
     type ImageResizeRequest,
-    ImageResizeRequestFromJSON,
-    ImageResizeRequestToJSON,
+    ImageResizeRequestFromWire,
+    ImageResizeRequestToWire,
 } from '../../models/index';
 import {
     type PathRequest,
-    PathRequestFromJSON,
-    PathRequestToJSON,
+    PathRequestFromWire,
+    PathRequestToWire,
 } from '../../models/index';
 
 /**
@@ -172,9 +172,10 @@ export class ImageAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImageBevelRequestToJSON(requestParameters['imageBevelRequest']),
+            body: ImageBevelRequestToWire(imageBevelRequest),
+            onProgress: (imageBevelRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImageInfoFromJSON(response.json());
+        return ImageInfoFromWire(response.json());
     }
 
     /**
@@ -199,9 +200,10 @@ export class ImageAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImageAdjustRequestToJSON(requestParameters['imageAdjustRequest']),
+            body: ImageAdjustRequestToWire(imageAdjustRequest),
+            onProgress: (imageAdjustRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImageInfoFromJSON(response.json());
+        return ImageInfoFromWire(response.json());
     }
 
     /**
@@ -226,9 +228,10 @@ export class ImageAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImageAdjustRequestToJSON(requestParameters['imageAdjustRequest']),
+            body: ImageAdjustRequestToWire(imageAdjustRequest),
+            onProgress: (imageAdjustRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImageInfoFromJSON(response.json());
+        return ImageInfoFromWire(response.json());
     }
 
     /**
@@ -253,9 +256,10 @@ export class ImageAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImageAdjustRequestToJSON(requestParameters['imageAdjustRequest']),
+            body: ImageAdjustRequestToWire(imageAdjustRequest),
+            onProgress: (imageAdjustRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImageInfoFromJSON(response.json());
+        return ImageInfoFromWire(response.json());
     }
 
     /**
@@ -280,9 +284,10 @@ export class ImageAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImageBevelCreateRequestToJSON(requestParameters['imageBevelCreateRequest']),
+            body: ImageBevelCreateRequestToWire(imageBevelCreateRequest),
+            onProgress: (imageBevelCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImageBevelFromJSON(response.json());
+        return ImageBevelFromWire(response.json());
     }
 
     /**
@@ -307,9 +312,10 @@ export class ImageAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImageColorCreateRequestToJSON(requestParameters['imageColorCreateRequest']),
+            body: ImageColorCreateRequestToWire(imageColorCreateRequest),
+            onProgress: (imageColorCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImageColorFromJSON(response.json());
+        return ImageColorFromWire(response.json());
     }
 
     /**
@@ -334,9 +340,10 @@ export class ImageAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImageDropShadowCreateRequestToJSON(requestParameters['imageDropShadowCreateRequest']),
+            body: ImageDropShadowCreateRequestToWire(imageDropShadowCreateRequest),
+            onProgress: (imageDropShadowCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImageDropShadowFromJSON(response.json());
+        return ImageDropShadowFromWire(response.json());
     }
 
     /**
@@ -361,9 +368,10 @@ export class ImageAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImageGlowCreateRequestToJSON(requestParameters['imageGlowCreateRequest']),
+            body: ImageGlowCreateRequestToWire(imageGlowCreateRequest),
+            onProgress: (imageGlowCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImageGlowFromJSON(response.json());
+        return ImageGlowFromWire(response.json());
     }
 
     /**
@@ -388,9 +396,10 @@ export class ImageAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImageGradientMapCreateRequestToJSON(requestParameters['imageGradientMapCreateRequest']),
+            body: ImageGradientMapCreateRequestToWire(imageGradientMapCreateRequest),
+            onProgress: (imageGradientMapCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImageGradientMapFromJSON(response.json());
+        return ImageGradientMapFromWire(response.json());
     }
 
     /**
@@ -415,9 +424,10 @@ export class ImageAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImageOutlineCreateRequestToJSON(requestParameters['imageOutlineCreateRequest']),
+            body: ImageOutlineCreateRequestToWire(imageOutlineCreateRequest),
+            onProgress: (imageOutlineCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImageOutlineFromJSON(response.json());
+        return ImageOutlineFromWire(response.json());
     }
 
     /**
@@ -442,9 +452,10 @@ export class ImageAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImagePatternCreateRequestToJSON(requestParameters['imagePatternCreateRequest']),
+            body: ImagePatternCreateRequestToWire(imagePatternCreateRequest),
+            onProgress: (imagePatternCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImagePatternFromJSON(response.json());
+        return ImagePatternFromWire(response.json());
     }
 
     /**
@@ -469,9 +480,10 @@ export class ImageAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImageDropShadowRequestToJSON(requestParameters['imageDropShadowRequest']),
+            body: ImageDropShadowRequestToWire(imageDropShadowRequest),
+            onProgress: (imageDropShadowRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImageInfoFromJSON(response.json());
+        return ImageInfoFromWire(response.json());
     }
 
     /**
@@ -496,9 +508,10 @@ export class ImageAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImageGlowRequestToJSON(requestParameters['imageGlowRequest']),
+            body: ImageGlowRequestToWire(imageGlowRequest),
+            onProgress: (imageGlowRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImageInfoFromJSON(response.json());
+        return ImageInfoFromWire(response.json());
     }
 
     /**
@@ -523,9 +536,10 @@ export class ImageAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImageGradientMapRequestToJSON(requestParameters['imageGradientMapRequest']),
+            body: ImageGradientMapRequestToWire(imageGradientMapRequest),
+            onProgress: (imageGradientMapRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImageInfoFromJSON(response.json());
+        return ImageInfoFromWire(response.json());
     }
 
     /**
@@ -550,9 +564,10 @@ export class ImageAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImageFilterRequestToJSON(requestParameters['imageFilterRequest']),
+            body: ImageFilterRequestToWire(imageFilterRequest),
+            onProgress: (imageFilterRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImageInfoFromJSON(response.json());
+        return ImageInfoFromWire(response.json());
     }
 
     /**
@@ -577,9 +592,10 @@ export class ImageAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: PathRequestToWire(pathRequest),
+            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImageInfoFromJSON(response.json());
+        return ImageInfoFromWire(response.json());
     }
 
     /**
@@ -604,9 +620,10 @@ export class ImageAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImageFilterRequestToJSON(requestParameters['imageFilterRequest']),
+            body: ImageFilterRequestToWire(imageFilterRequest),
+            onProgress: (imageFilterRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImageInfoFromJSON(response.json());
+        return ImageInfoFromWire(response.json());
     }
 
     /**
@@ -631,9 +648,10 @@ export class ImageAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImageOutlineRequestToJSON(requestParameters['imageOutlineRequest']),
+            body: ImageOutlineRequestToWire(imageOutlineRequest),
+            onProgress: (imageOutlineRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImageInfoFromJSON(response.json());
+        return ImageInfoFromWire(response.json());
     }
 
     /**
@@ -658,9 +676,10 @@ export class ImageAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImagePatternRequestToJSON(requestParameters['imagePatternRequest']),
+            body: ImagePatternRequestToWire(imagePatternRequest),
+            onProgress: (imagePatternRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImageInfoFromJSON(response.json());
+        return ImageInfoFromWire(response.json());
     }
 
     /**
@@ -685,9 +704,10 @@ export class ImageAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImageAdjustRequestToJSON(requestParameters['imageAdjustRequest']),
+            body: ImageAdjustRequestToWire(imageAdjustRequest),
+            onProgress: (imageAdjustRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImageInfoFromJSON(response.json());
+        return ImageInfoFromWire(response.json());
     }
 
     /**
@@ -712,9 +732,10 @@ export class ImageAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImageProcessRequestToJSON(requestParameters['imageProcessRequest']),
+            body: ImageProcessRequestToWire(imageProcessRequest),
+            onProgress: (imageProcessRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImageInfoFromJSON(response.json());
+        return ImageInfoFromWire(response.json());
     }
 
     /**
@@ -739,9 +760,10 @@ export class ImageAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImageResizeRequestToJSON(requestParameters['imageResizeRequest']),
+            body: ImageResizeRequestToWire(imageResizeRequest),
+            onProgress: (imageResizeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImageInfoFromJSON(response.json());
+        return ImageInfoFromWire(response.json());
     }
 
     /**
@@ -766,9 +788,10 @@ export class ImageAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ImageAdjustRequestToJSON(requestParameters['imageAdjustRequest']),
+            body: ImageAdjustRequestToWire(imageAdjustRequest),
+            onProgress: (imageAdjustRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ImageInfoFromJSON(response.json());
+        return ImageInfoFromWire(response.json());
     }
 
 }

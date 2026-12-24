@@ -73,14 +73,14 @@ export function instanceOfAeLightRow(value: object): value is AeLightRow {
 /**
  * Decodes JSON data into `AeLightRow`.
  */
-export function AeLightRowFromJSON(json: any): AeLightRow {
-    return AeLightRowFromJSONTyped(json, false);
+export function AeLightRowFromWire(json: any): AeLightRow {
+    return AeLightRowFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeLightRow`, optionally ignoring discriminators.
  */
-export function AeLightRowFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeLightRow {
+export function AeLightRowFromWireTyped(json: any, ignoreDiscriminator: boolean): AeLightRow {
     if (json == null) {
         return json;
     }
@@ -102,14 +102,14 @@ export function AeLightRowFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `AeLightRow` as JSON-compatible data.
  */
-export function AeLightRowToJSON(json: any): AeLightRow {
-    return AeLightRowToJSONTyped(json, false);
+export function AeLightRowToWire(json: any): AeLightRow {
+    return AeLightRowToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeLightRow` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeLightRowToJSONTyped(value?: AeLightRow | null, ignoreDiscriminator: boolean = false): any {
+export function AeLightRowToWireTyped(value?: AeLightRow | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -41,14 +41,14 @@ export function instanceOfAeLevels(value: object): value is AeLevels {
 /**
  * Decodes JSON data into `AeLevels`.
  */
-export function AeLevelsFromJSON(json: any): AeLevels {
-    return AeLevelsFromJSONTyped(json, false);
+export function AeLevelsFromWire(json: any): AeLevels {
+    return AeLevelsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeLevels`, optionally ignoring discriminators.
  */
-export function AeLevelsFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeLevels {
+export function AeLevelsFromWireTyped(json: any, ignoreDiscriminator: boolean): AeLevels {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function AeLevelsFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
 /**
  * Encodes `AeLevels` as JSON-compatible data.
  */
-export function AeLevelsToJSON(json: any): AeLevels {
-    return AeLevelsToJSONTyped(json, false);
+export function AeLevelsToWire(json: any): AeLevels {
+    return AeLevelsToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeLevels` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeLevelsToJSONTyped(value?: AeLevels | null, ignoreDiscriminator: boolean = false): any {
+export function AeLevelsToWireTyped(value?: AeLevels | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

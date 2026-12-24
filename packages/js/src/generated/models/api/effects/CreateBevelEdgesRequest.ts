@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -56,14 +56,14 @@ export function instanceOfCreateBevelEdgesRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreateBevelEdgesRequest`.
  */
-export function CreateBevelEdgesRequestFromJSON(json: any): CreateBevelEdgesRequest {
-    return CreateBevelEdgesRequestFromJSONTyped(json, false);
+export function CreateBevelEdgesRequestFromWire(json: any): CreateBevelEdgesRequest {
+    return CreateBevelEdgesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateBevelEdgesRequest`, optionally ignoring discriminators.
  */
-export function CreateBevelEdgesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBevelEdgesRequest {
+export function CreateBevelEdgesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateBevelEdgesRequest {
     if (json == null) {
         return json;
     }
@@ -71,7 +71,7 @@ export function CreateBevelEdgesRequestFromJSONTyped(json: any, ignoreDiscrimina
         
         'edgeThickness': json['edgeThickness'] === undefined ? undefined : json['edgeThickness'] === null ? null : json['edgeThickness'],
         'lightAngle': json['lightAngle'] === undefined ? undefined : json['lightAngle'] === null ? null : json['lightAngle'],
-        'lightColor': json['lightColor'] === undefined ? undefined : json['lightColor'] === null ? null : Color4FromJSON(json['lightColor']),
+        'lightColor': json['lightColor'] === undefined ? undefined : json['lightColor'] === null ? null : Color4FromWire(json['lightColor']),
         'lightIntensity': json['lightIntensity'] === undefined ? undefined : json['lightIntensity'] === null ? null : json['lightIntensity'],
     };
 }
@@ -79,14 +79,14 @@ export function CreateBevelEdgesRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreateBevelEdgesRequest` as JSON-compatible data.
  */
-export function CreateBevelEdgesRequestToJSON(json: any): CreateBevelEdgesRequest {
-    return CreateBevelEdgesRequestToJSONTyped(json, false);
+export function CreateBevelEdgesRequestToWire(json: any): CreateBevelEdgesRequest {
+    return CreateBevelEdgesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateBevelEdgesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateBevelEdgesRequestToJSONTyped(value?: CreateBevelEdgesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateBevelEdgesRequestToWireTyped(value?: CreateBevelEdgesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -95,7 +95,7 @@ export function CreateBevelEdgesRequestToJSONTyped(value?: CreateBevelEdgesReque
         
         'edgeThickness': value['edgeThickness'],
         'lightAngle': value['lightAngle'],
-        'lightColor': Color4ToJSON(value['lightColor']),
+        'lightColor': Color4ToWire(value['lightColor']),
         'lightIntensity': value['lightIntensity'],
     };
 }

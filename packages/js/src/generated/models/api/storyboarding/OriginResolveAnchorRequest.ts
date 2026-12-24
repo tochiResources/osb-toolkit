@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { OsbOrigin } from '../../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../../core/OsbOrigin';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -69,22 +69,22 @@ export function instanceOfOriginResolveAnchorRequest(value: object): value is Or
 /**
  * Decodes JSON data into `OriginResolveAnchorRequest`.
  */
-export function OriginResolveAnchorRequestFromJSON(json: any): OriginResolveAnchorRequest {
-    return OriginResolveAnchorRequestFromJSONTyped(json, false);
+export function OriginResolveAnchorRequestFromWire(json: any): OriginResolveAnchorRequest {
+    return OriginResolveAnchorRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OriginResolveAnchorRequest`, optionally ignoring discriminators.
  */
-export function OriginResolveAnchorRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): OriginResolveAnchorRequest {
+export function OriginResolveAnchorRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): OriginResolveAnchorRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'anchor': Vector2FromJSON(json['anchor']),
+        'anchor': Vector2FromWire(json['anchor']),
         'height': json['height'],
-        'origin': OsbOriginFromJSON(json['origin']),
+        'origin': OsbOriginFromWire(json['origin']),
         'width': json['width'],
     };
 }
@@ -92,23 +92,23 @@ export function OriginResolveAnchorRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `OriginResolveAnchorRequest` as JSON-compatible data.
  */
-export function OriginResolveAnchorRequestToJSON(json: any): OriginResolveAnchorRequest {
-    return OriginResolveAnchorRequestToJSONTyped(json, false);
+export function OriginResolveAnchorRequestToWire(json: any): OriginResolveAnchorRequest {
+    return OriginResolveAnchorRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `OriginResolveAnchorRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OriginResolveAnchorRequestToJSONTyped(value?: OriginResolveAnchorRequest | null, ignoreDiscriminator: boolean = false): any {
+export function OriginResolveAnchorRequestToWireTyped(value?: OriginResolveAnchorRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'anchor': Vector2ToJSON(value['anchor']),
+        'anchor': Vector2ToWire(value['anchor']),
         'height': value['height'],
-        'origin': OsbOriginToJSON(value['origin']),
+        'origin': OsbOriginToWire(value['origin']),
         'width': value['width'],
     };
 }

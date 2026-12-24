@@ -44,14 +44,14 @@ export function instanceOfTextKernRun(value: object): value is TextKernRun {
 /**
  * Decodes JSON data into `TextKernRun`.
  */
-export function TextKernRunFromJSON(json: any): TextKernRun {
-    return TextKernRunFromJSONTyped(json, false);
+export function TextKernRunFromWire(json: any): TextKernRun {
+    return TextKernRunFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TextKernRun`, optionally ignoring discriminators.
  */
-export function TextKernRunFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextKernRun {
+export function TextKernRunFromWireTyped(json: any, ignoreDiscriminator: boolean): TextKernRun {
     if (json == null) {
         return json;
     }
@@ -65,14 +65,14 @@ export function TextKernRunFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `TextKernRun` as JSON-compatible data.
  */
-export function TextKernRunToJSON(json: any): TextKernRun {
-    return TextKernRunToJSONTyped(json, false);
+export function TextKernRunToWire(json: any): TextKernRun {
+    return TextKernRunToWireTyped(json, false);
 }
 
 /**
  * Encodes `TextKernRun` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TextKernRunToJSONTyped(value?: TextKernRun | null, ignoreDiscriminator: boolean = false): any {
+export function TextKernRunToWireTyped(value?: TextKernRun | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

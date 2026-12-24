@@ -15,52 +15,52 @@
 import { mapValues } from '../../runtime';
 import type { ImageBevel } from './ImageBevel';
 import {
-    ImageBevelFromJSON,
-    ImageBevelFromJSONTyped,
-    ImageBevelToJSON,
-    ImageBevelToJSONTyped,
+    ImageBevelFromWire,
+    ImageBevelFromWireTyped,
+    ImageBevelToWire,
+    ImageBevelToWireTyped,
 } from './ImageBevel';
 import type { ImageCrop } from './ImageCrop';
 import {
-    ImageCropFromJSON,
-    ImageCropFromJSONTyped,
-    ImageCropToJSON,
-    ImageCropToJSONTyped,
+    ImageCropFromWire,
+    ImageCropFromWireTyped,
+    ImageCropToWire,
+    ImageCropToWireTyped,
 } from './ImageCrop';
 import type { ImageDropShadow } from './ImageDropShadow';
 import {
-    ImageDropShadowFromJSON,
-    ImageDropShadowFromJSONTyped,
-    ImageDropShadowToJSON,
-    ImageDropShadowToJSONTyped,
+    ImageDropShadowFromWire,
+    ImageDropShadowFromWireTyped,
+    ImageDropShadowToWire,
+    ImageDropShadowToWireTyped,
 } from './ImageDropShadow';
 import type { ImageGlow } from './ImageGlow';
 import {
-    ImageGlowFromJSON,
-    ImageGlowFromJSONTyped,
-    ImageGlowToJSON,
-    ImageGlowToJSONTyped,
+    ImageGlowFromWire,
+    ImageGlowFromWireTyped,
+    ImageGlowToWire,
+    ImageGlowToWireTyped,
 } from './ImageGlow';
 import type { ImageGradientMap } from './ImageGradientMap';
 import {
-    ImageGradientMapFromJSON,
-    ImageGradientMapFromJSONTyped,
-    ImageGradientMapToJSON,
-    ImageGradientMapToJSONTyped,
+    ImageGradientMapFromWire,
+    ImageGradientMapFromWireTyped,
+    ImageGradientMapToWire,
+    ImageGradientMapToWireTyped,
 } from './ImageGradientMap';
 import type { ImageOutline } from './ImageOutline';
 import {
-    ImageOutlineFromJSON,
-    ImageOutlineFromJSONTyped,
-    ImageOutlineToJSON,
-    ImageOutlineToJSONTyped,
+    ImageOutlineFromWire,
+    ImageOutlineFromWireTyped,
+    ImageOutlineToWire,
+    ImageOutlineToWireTyped,
 } from './ImageOutline';
 import type { ImagePattern } from './ImagePattern';
 import {
-    ImagePatternFromJSON,
-    ImagePatternFromJSONTyped,
-    ImagePatternToJSON,
-    ImagePatternToJSONTyped,
+    ImagePatternFromWire,
+    ImagePatternFromWireTyped,
+    ImagePatternToWire,
+    ImagePatternToWireTyped,
 } from './ImagePattern';
 
 /**
@@ -190,39 +190,39 @@ export function instanceOfImageOptions(value: object): value is ImageOptions {
 /**
  * Decodes JSON data into `ImageOptions`.
  */
-export function ImageOptionsFromJSON(json: any): ImageOptions {
-    return ImageOptionsFromJSONTyped(json, false);
+export function ImageOptionsFromWire(json: any): ImageOptions {
+    return ImageOptionsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImageOptions`, optionally ignoring discriminators.
  */
-export function ImageOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageOptions {
+export function ImageOptionsFromWireTyped(json: any, ignoreDiscriminator: boolean): ImageOptions {
     if (json == null) {
         return json;
     }
     return {
         
-        'bevel': json['bevel'] === undefined ? undefined : json['bevel'] === null ? null : ImageBevelFromJSON(json['bevel']),
+        'bevel': json['bevel'] === undefined ? undefined : json['bevel'] === null ? null : ImageBevelFromWire(json['bevel']),
         'blur': json['blur'] === undefined ? undefined : json['blur'] === null ? null : json['blur'],
         'brightness': json['brightness'] === undefined ? undefined : json['brightness'] === null ? null : json['brightness'],
         'contrast': json['contrast'] === undefined ? undefined : json['contrast'] === null ? null : json['contrast'],
-        'crop': json['crop'] === undefined ? undefined : json['crop'] === null ? null : ImageCropFromJSON(json['crop']),
+        'crop': json['crop'] === undefined ? undefined : json['crop'] === null ? null : ImageCropFromWire(json['crop']),
         'dilate': json['dilate'] === undefined ? undefined : json['dilate'] === null ? null : json['dilate'],
-        'dropShadow': json['dropShadow'] === undefined ? undefined : json['dropShadow'] === null ? null : ImageDropShadowFromJSON(json['dropShadow']),
+        'dropShadow': json['dropShadow'] === undefined ? undefined : json['dropShadow'] === null ? null : ImageDropShadowFromWire(json['dropShadow']),
         'edge': json['edge'] === undefined ? undefined : json['edge'] === null ? null : json['edge'],
         'erode': json['erode'] === undefined ? undefined : json['erode'] === null ? null : json['erode'],
         'flipHorizontal': json['flipHorizontal'] === undefined ? undefined : json['flipHorizontal'] === null ? null : json['flipHorizontal'],
         'flipVertical': json['flipVertical'] === undefined ? undefined : json['flipVertical'] === null ? null : json['flipVertical'],
         'gamma': json['gamma'] === undefined ? undefined : json['gamma'] === null ? null : json['gamma'],
-        'glow': json['glow'] === undefined ? undefined : json['glow'] === null ? null : ImageGlowFromJSON(json['glow']),
-        'gradientMap': json['gradientMap'] === undefined ? undefined : json['gradientMap'] === null ? null : ImageGradientMapFromJSON(json['gradientMap']),
+        'glow': json['glow'] === undefined ? undefined : json['glow'] === null ? null : ImageGlowFromWire(json['glow']),
+        'gradientMap': json['gradientMap'] === undefined ? undefined : json['gradientMap'] === null ? null : ImageGradientMapFromWire(json['gradientMap']),
         'grayscale': json['grayscale'] === undefined ? undefined : json['grayscale'] === null ? null : json['grayscale'],
         'invert': json['invert'] === undefined ? undefined : json['invert'] === null ? null : json['invert'],
         'median': json['median'] === undefined ? undefined : json['median'] === null ? null : json['median'],
         'noise': json['noise'] === undefined ? undefined : json['noise'] === null ? null : json['noise'],
-        'outline': json['outline'] === undefined ? undefined : json['outline'] === null ? null : ImageOutlineFromJSON(json['outline']),
-        'pattern': json['pattern'] === undefined ? undefined : json['pattern'] === null ? null : ImagePatternFromJSON(json['pattern']),
+        'outline': json['outline'] === undefined ? undefined : json['outline'] === null ? null : ImageOutlineFromWire(json['outline']),
+        'pattern': json['pattern'] === undefined ? undefined : json['pattern'] === null ? null : ImagePatternFromWire(json['pattern']),
         'pixelate': json['pixelate'] === undefined ? undefined : json['pixelate'] === null ? null : json['pixelate'],
         'posterize': json['posterize'] === undefined ? undefined : json['posterize'] === null ? null : json['posterize'],
         'resizeHeight': json['resizeHeight'] === undefined ? undefined : json['resizeHeight'] === null ? null : json['resizeHeight'],
@@ -236,40 +236,40 @@ export function ImageOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `ImageOptions` as JSON-compatible data.
  */
-export function ImageOptionsToJSON(json: any): ImageOptions {
-    return ImageOptionsToJSONTyped(json, false);
+export function ImageOptionsToWire(json: any): ImageOptions {
+    return ImageOptionsToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImageOptions` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImageOptionsToJSONTyped(value?: ImageOptions | null, ignoreDiscriminator: boolean = false): any {
+export function ImageOptionsToWireTyped(value?: ImageOptions | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'bevel': ImageBevelToJSON(value['bevel']),
+        'bevel': ImageBevelToWire(value['bevel']),
         'blur': value['blur'],
         'brightness': value['brightness'],
         'contrast': value['contrast'],
-        'crop': ImageCropToJSON(value['crop']),
+        'crop': ImageCropToWire(value['crop']),
         'dilate': value['dilate'],
-        'dropShadow': ImageDropShadowToJSON(value['dropShadow']),
+        'dropShadow': ImageDropShadowToWire(value['dropShadow']),
         'edge': value['edge'],
         'erode': value['erode'],
         'flipHorizontal': value['flipHorizontal'],
         'flipVertical': value['flipVertical'],
         'gamma': value['gamma'],
-        'glow': ImageGlowToJSON(value['glow']),
-        'gradientMap': ImageGradientMapToJSON(value['gradientMap']),
+        'glow': ImageGlowToWire(value['glow']),
+        'gradientMap': ImageGradientMapToWire(value['gradientMap']),
         'grayscale': value['grayscale'],
         'invert': value['invert'],
         'median': value['median'],
         'noise': value['noise'],
-        'outline': ImageOutlineToJSON(value['outline']),
-        'pattern': ImagePatternToJSON(value['pattern']),
+        'outline': ImageOutlineToWire(value['outline']),
+        'pattern': ImagePatternToWire(value['pattern']),
         'pixelate': value['pixelate'],
         'posterize': value['posterize'],
         'resizeHeight': value['resizeHeight'],

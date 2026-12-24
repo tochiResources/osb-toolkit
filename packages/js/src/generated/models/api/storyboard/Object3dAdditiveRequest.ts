@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingValueFromJSON,
-    EasingValueFromJSONTyped,
-    EasingValueToJSON,
-    EasingValueToJSONTyped,
+    EasingValueFromWire,
+    EasingValueFromWireTyped,
+    EasingValueToWire,
+    EasingValueToWireTyped,
 } from '../../easing/EasingValue';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
-    Object3dFromJSON,
-    Object3dFromJSONTyped,
-    Object3dToJSON,
-    Object3dToJSONTyped,
+    Object3dFromWire,
+    Object3dFromWireTyped,
+    Object3dToWire,
+    Object3dToWireTyped,
 } from '../../storyboard/Object3d';
 
 /**
@@ -67,23 +67,23 @@ export function instanceOfObject3dAdditiveRequest(value: object): value is Objec
 /**
  * Decodes JSON data into `Object3dAdditiveRequest`.
  */
-export function Object3dAdditiveRequestFromJSON(json: any): Object3dAdditiveRequest {
-    return Object3dAdditiveRequestFromJSONTyped(json, false);
+export function Object3dAdditiveRequestFromWire(json: any): Object3dAdditiveRequest {
+    return Object3dAdditiveRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Object3dAdditiveRequest`, optionally ignoring discriminators.
  */
-export function Object3dAdditiveRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object3dAdditiveRequest {
+export function Object3dAdditiveRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Object3dAdditiveRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'additive': json['additive'] === undefined ? undefined : json['additive'] === null ? null : json['additive'],
-        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromWire(json['easing']),
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromJSON(json['object']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromWire(json['object']),
         'startTime': json['startTime'] == null ? undefined : json['startTime'],
     };
 }
@@ -91,14 +91,14 @@ export function Object3dAdditiveRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `Object3dAdditiveRequest` as JSON-compatible data.
  */
-export function Object3dAdditiveRequestToJSON(json: any): Object3dAdditiveRequest {
-    return Object3dAdditiveRequestToJSONTyped(json, false);
+export function Object3dAdditiveRequestToWire(json: any): Object3dAdditiveRequest {
+    return Object3dAdditiveRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Object3dAdditiveRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Object3dAdditiveRequestToJSONTyped(value?: Object3dAdditiveRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Object3dAdditiveRequestToWireTyped(value?: Object3dAdditiveRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -106,9 +106,9 @@ export function Object3dAdditiveRequestToJSONTyped(value?: Object3dAdditiveReque
     return {
         
         'additive': value['additive'],
-        'easing': EasingValueToJSON(value['easing']),
+        'easing': EasingValueToWire(value['easing']),
         'endTime': value['endTime'],
-        'object': Object3dToJSON(value['object']),
+        'object': Object3dToWire(value['object']),
         'startTime': value['startTime'],
     };
 }

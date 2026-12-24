@@ -45,14 +45,14 @@ export function instanceOfCreateGaussianBlurRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateGaussianBlurRequest`.
  */
-export function CreateGaussianBlurRequestFromJSON(json: any): CreateGaussianBlurRequest {
-    return CreateGaussianBlurRequestFromJSONTyped(json, false);
+export function CreateGaussianBlurRequestFromWire(json: any): CreateGaussianBlurRequest {
+    return CreateGaussianBlurRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateGaussianBlurRequest`, optionally ignoring discriminators.
  */
-export function CreateGaussianBlurRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateGaussianBlurRequest {
+export function CreateGaussianBlurRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateGaussianBlurRequest {
     if (json == null) {
         return json;
     }
@@ -67,14 +67,14 @@ export function CreateGaussianBlurRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateGaussianBlurRequest` as JSON-compatible data.
  */
-export function CreateGaussianBlurRequestToJSON(json: any): CreateGaussianBlurRequest {
-    return CreateGaussianBlurRequestToJSONTyped(json, false);
+export function CreateGaussianBlurRequestToWire(json: any): CreateGaussianBlurRequest {
+    return CreateGaussianBlurRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateGaussianBlurRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateGaussianBlurRequestToJSONTyped(value?: CreateGaussianBlurRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateGaussianBlurRequestToWireTyped(value?: CreateGaussianBlurRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

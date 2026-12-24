@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -139,14 +139,14 @@ export function instanceOfCreateAudioSpectrumRequest(value: object): value is Cr
 /**
  * Decodes JSON data into `CreateAudioSpectrumRequest`.
  */
-export function CreateAudioSpectrumRequestFromJSON(json: any): CreateAudioSpectrumRequest {
-    return CreateAudioSpectrumRequestFromJSONTyped(json, false);
+export function CreateAudioSpectrumRequestFromWire(json: any): CreateAudioSpectrumRequest {
+    return CreateAudioSpectrumRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateAudioSpectrumRequest`, optionally ignoring discriminators.
  */
-export function CreateAudioSpectrumRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateAudioSpectrumRequest {
+export function CreateAudioSpectrumRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateAudioSpectrumRequest {
     if (json == null) {
         return json;
     }
@@ -162,17 +162,17 @@ export function CreateAudioSpectrumRequestFromJSONTyped(json: any, ignoreDiscrim
         'durationAveraging': json['durationAveraging'] === undefined ? undefined : json['durationAveraging'] === null ? null : json['durationAveraging'],
         'dynamicHuePhase': json['dynamicHuePhase'] === undefined ? undefined : json['dynamicHuePhase'] === null ? null : json['dynamicHuePhase'],
         'endFrequency': json['endFrequency'] === undefined ? undefined : json['endFrequency'] === null ? null : json['endFrequency'],
-        'endPoint': json['endPoint'] === undefined ? undefined : json['endPoint'] === null ? null : Vector2FromJSON(json['endPoint']),
+        'endPoint': json['endPoint'] === undefined ? undefined : json['endPoint'] === null ? null : Vector2FromWire(json['endPoint']),
         'frequencyBands': json['frequencyBands'] === undefined ? undefined : json['frequencyBands'] === null ? null : json['frequencyBands'],
         'hueInterpolation': json['hueInterpolation'] === undefined ? undefined : json['hueInterpolation'] === null ? null : json['hueInterpolation'],
-        'insideColor': json['insideColor'] === undefined ? undefined : json['insideColor'] === null ? null : Color4FromJSON(json['insideColor']),
+        'insideColor': json['insideColor'] === undefined ? undefined : json['insideColor'] === null ? null : Color4FromWire(json['insideColor']),
         'maximumHeight': json['maximumHeight'] === undefined ? undefined : json['maximumHeight'] === null ? null : json['maximumHeight'],
-        'outsideColor': json['outsideColor'] === undefined ? undefined : json['outsideColor'] === null ? null : Color4FromJSON(json['outsideColor']),
+        'outsideColor': json['outsideColor'] === undefined ? undefined : json['outsideColor'] === null ? null : Color4FromWire(json['outsideColor']),
         'path': json['path'] === undefined ? undefined : json['path'] === null ? null : json['path'],
         'sideOptions': json['sideOptions'] === undefined ? undefined : json['sideOptions'] === null ? null : json['sideOptions'],
         'softness': json['softness'] === undefined ? undefined : json['softness'] === null ? null : json['softness'],
         'startFrequency': json['startFrequency'] === undefined ? undefined : json['startFrequency'] === null ? null : json['startFrequency'],
-        'startPoint': json['startPoint'] === undefined ? undefined : json['startPoint'] === null ? null : Vector2FromJSON(json['startPoint']),
+        'startPoint': json['startPoint'] === undefined ? undefined : json['startPoint'] === null ? null : Vector2FromWire(json['startPoint']),
         'thickness': json['thickness'] === undefined ? undefined : json['thickness'] === null ? null : json['thickness'],
         'usePolarPath': json['usePolarPath'] === undefined ? undefined : json['usePolarPath'] === null ? null : json['usePolarPath'],
     };
@@ -181,14 +181,14 @@ export function CreateAudioSpectrumRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `CreateAudioSpectrumRequest` as JSON-compatible data.
  */
-export function CreateAudioSpectrumRequestToJSON(json: any): CreateAudioSpectrumRequest {
-    return CreateAudioSpectrumRequestToJSONTyped(json, false);
+export function CreateAudioSpectrumRequestToWire(json: any): CreateAudioSpectrumRequest {
+    return CreateAudioSpectrumRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateAudioSpectrumRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateAudioSpectrumRequestToJSONTyped(value?: CreateAudioSpectrumRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateAudioSpectrumRequestToWireTyped(value?: CreateAudioSpectrumRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -205,17 +205,17 @@ export function CreateAudioSpectrumRequestToJSONTyped(value?: CreateAudioSpectru
         'durationAveraging': value['durationAveraging'],
         'dynamicHuePhase': value['dynamicHuePhase'],
         'endFrequency': value['endFrequency'],
-        'endPoint': Vector2ToJSON(value['endPoint']),
+        'endPoint': Vector2ToWire(value['endPoint']),
         'frequencyBands': value['frequencyBands'],
         'hueInterpolation': value['hueInterpolation'],
-        'insideColor': Color4ToJSON(value['insideColor']),
+        'insideColor': Color4ToWire(value['insideColor']),
         'maximumHeight': value['maximumHeight'],
-        'outsideColor': Color4ToJSON(value['outsideColor']),
+        'outsideColor': Color4ToWire(value['outsideColor']),
         'path': value['path'],
         'sideOptions': value['sideOptions'],
         'softness': value['softness'],
         'startFrequency': value['startFrequency'],
-        'startPoint': Vector2ToJSON(value['startPoint']),
+        'startPoint': Vector2ToWire(value['startPoint']),
         'thickness': value['thickness'],
         'usePolarPath': value['usePolarPath'],
     };

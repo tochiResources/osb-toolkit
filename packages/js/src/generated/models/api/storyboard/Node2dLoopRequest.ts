@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
+    Object2dFromWire,
+    Object2dFromWireTyped,
+    Object2dToWire,
+    Object2dToWireTyped,
 } from '../../storyboard/Object2d';
 
 /**
@@ -52,21 +52,21 @@ export function instanceOfNode2dLoopRequest(value: object): value is Node2dLoopR
 /**
  * Decodes JSON data into `Node2dLoopRequest`.
  */
-export function Node2dLoopRequestFromJSON(json: any): Node2dLoopRequest {
-    return Node2dLoopRequestFromJSONTyped(json, false);
+export function Node2dLoopRequestFromWire(json: any): Node2dLoopRequest {
+    return Node2dLoopRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node2dLoopRequest`, optionally ignoring discriminators.
  */
-export function Node2dLoopRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node2dLoopRequest {
+export function Node2dLoopRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Node2dLoopRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'count': json['count'] == null ? undefined : json['count'],
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromJSON(json['object']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromWire(json['object']),
         'startTime': json['startTime'] == null ? undefined : json['startTime'],
     };
 }
@@ -74,14 +74,14 @@ export function Node2dLoopRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `Node2dLoopRequest` as JSON-compatible data.
  */
-export function Node2dLoopRequestToJSON(json: any): Node2dLoopRequest {
-    return Node2dLoopRequestToJSONTyped(json, false);
+export function Node2dLoopRequestToWire(json: any): Node2dLoopRequest {
+    return Node2dLoopRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node2dLoopRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node2dLoopRequestToJSONTyped(value?: Node2dLoopRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Node2dLoopRequestToWireTyped(value?: Node2dLoopRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -89,7 +89,7 @@ export function Node2dLoopRequestToJSONTyped(value?: Node2dLoopRequest | null, i
     return {
         
         'count': value['count'],
-        'object': Object2dToJSON(value['object']),
+        'object': Object2dToWire(value['object']),
         'startTime': value['startTime'],
     };
 }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { OsbLoopType } from '../core/OsbLoopType';
 import {
-    OsbLoopTypeFromJSON,
-    OsbLoopTypeFromJSONTyped,
-    OsbLoopTypeToJSON,
-    OsbLoopTypeToJSONTyped,
+    OsbLoopTypeFromWire,
+    OsbLoopTypeFromWireTyped,
+    OsbLoopTypeToWire,
+    OsbLoopTypeToWireTyped,
 } from '../core/OsbLoopType';
 
 /**
@@ -57,14 +57,14 @@ export function instanceOfAnimationMeta(value: object): value is AnimationMeta {
 /**
  * Decodes JSON data into `AnimationMeta`.
  */
-export function AnimationMetaFromJSON(json: any): AnimationMeta {
-    return AnimationMetaFromJSONTyped(json, false);
+export function AnimationMetaFromWire(json: any): AnimationMeta {
+    return AnimationMetaFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AnimationMeta`, optionally ignoring discriminators.
  */
-export function AnimationMetaFromJSONTyped(json: any, ignoreDiscriminator: boolean): AnimationMeta {
+export function AnimationMetaFromWireTyped(json: any, ignoreDiscriminator: boolean): AnimationMeta {
     if (json == null) {
         return json;
     }
@@ -72,21 +72,21 @@ export function AnimationMetaFromJSONTyped(json: any, ignoreDiscriminator: boole
         
         'frameDelay': json['frameDelay'],
         'frames': json['frames'],
-        'loopType': OsbLoopTypeFromJSON(json['loopType']),
+        'loopType': OsbLoopTypeFromWire(json['loopType']),
     };
 }
 
 /**
  * Encodes `AnimationMeta` as JSON-compatible data.
  */
-export function AnimationMetaToJSON(json: any): AnimationMeta {
-    return AnimationMetaToJSONTyped(json, false);
+export function AnimationMetaToWire(json: any): AnimationMeta {
+    return AnimationMetaToWireTyped(json, false);
 }
 
 /**
  * Encodes `AnimationMeta` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AnimationMetaToJSONTyped(value?: AnimationMeta | null, ignoreDiscriminator: boolean = false): any {
+export function AnimationMetaToWireTyped(value?: AnimationMeta | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -95,7 +95,7 @@ export function AnimationMetaToJSONTyped(value?: AnimationMeta | null, ignoreDis
         
         'frameDelay': value['frameDelay'],
         'frames': value['frames'],
-        'loopType': OsbLoopTypeToJSON(value['loopType']),
+        'loopType': OsbLoopTypeToWire(value['loopType']),
     };
 }
 

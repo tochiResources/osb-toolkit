@@ -57,14 +57,14 @@ export function instanceOfCreateEdgeTileRepeatRequest(value: object): value is C
 /**
  * Decodes JSON data into `CreateEdgeTileRepeatRequest`.
  */
-export function CreateEdgeTileRepeatRequestFromJSON(json: any): CreateEdgeTileRepeatRequest {
-    return CreateEdgeTileRepeatRequestFromJSONTyped(json, false);
+export function CreateEdgeTileRepeatRequestFromWire(json: any): CreateEdgeTileRepeatRequest {
+    return CreateEdgeTileRepeatRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateEdgeTileRepeatRequest`, optionally ignoring discriminators.
  */
-export function CreateEdgeTileRepeatRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateEdgeTileRepeatRequest {
+export function CreateEdgeTileRepeatRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateEdgeTileRepeatRequest {
     if (json == null) {
         return json;
     }
@@ -82,14 +82,14 @@ export function CreateEdgeTileRepeatRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `CreateEdgeTileRepeatRequest` as JSON-compatible data.
  */
-export function CreateEdgeTileRepeatRequestToJSON(json: any): CreateEdgeTileRepeatRequest {
-    return CreateEdgeTileRepeatRequestToJSONTyped(json, false);
+export function CreateEdgeTileRepeatRequestToWire(json: any): CreateEdgeTileRepeatRequest {
+    return CreateEdgeTileRepeatRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateEdgeTileRepeatRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateEdgeTileRepeatRequestToJSONTyped(value?: CreateEdgeTileRepeatRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateEdgeTileRepeatRequestToWireTyped(value?: CreateEdgeTileRepeatRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

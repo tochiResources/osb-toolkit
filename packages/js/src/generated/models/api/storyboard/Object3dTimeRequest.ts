@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
-    Object3dFromJSON,
-    Object3dFromJSONTyped,
-    Object3dToJSON,
-    Object3dToJSONTyped,
+    Object3dFromWire,
+    Object3dFromWireTyped,
+    Object3dToWire,
+    Object3dToWireTyped,
 } from '../../storyboard/Object3d';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfObject3dTimeRequest(value: object): value is Object3dT
 /**
  * Decodes JSON data into `Object3dTimeRequest`.
  */
-export function Object3dTimeRequestFromJSON(json: any): Object3dTimeRequest {
-    return Object3dTimeRequestFromJSONTyped(json, false);
+export function Object3dTimeRequestFromWire(json: any): Object3dTimeRequest {
+    return Object3dTimeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Object3dTimeRequest`, optionally ignoring discriminators.
  */
-export function Object3dTimeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object3dTimeRequest {
+export function Object3dTimeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Object3dTimeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'object': Object3dFromJSON(json['object']),
+        'object': Object3dFromWire(json['object']),
         'time': json['time'],
     };
 }
@@ -71,21 +71,21 @@ export function Object3dTimeRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `Object3dTimeRequest` as JSON-compatible data.
  */
-export function Object3dTimeRequestToJSON(json: any): Object3dTimeRequest {
-    return Object3dTimeRequestToJSONTyped(json, false);
+export function Object3dTimeRequestToWire(json: any): Object3dTimeRequest {
+    return Object3dTimeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Object3dTimeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Object3dTimeRequestToJSONTyped(value?: Object3dTimeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Object3dTimeRequestToWireTyped(value?: Object3dTimeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'object': Object3dToJSON(value['object']),
+        'object': Object3dToWire(value['object']),
         'time': value['time'],
     };
 }

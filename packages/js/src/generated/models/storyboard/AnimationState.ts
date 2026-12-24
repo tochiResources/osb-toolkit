@@ -16,24 +16,24 @@ import { mapValues } from '../../runtime';
 import type { SpriteState as ParentModel } from './SpriteState';
 import type { Color4 } from '../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../color/Color4';
 import type { SpriteState } from './SpriteState';
 import {
-    SpriteStateFromJSON,
-    SpriteStateFromJSONTyped,
-    SpriteStateToJSON,
-    SpriteStateToJSONTyped,
+    SpriteStateFromWire,
+    SpriteStateFromWireTyped,
+    SpriteStateToWire,
+    SpriteStateToWireTyped,
 } from './SpriteState';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -72,28 +72,28 @@ export function instanceOfAnimationState(value: object): value is AnimationState
 /**
  * Decodes JSON data into `AnimationState`.
  */
-export function AnimationStateFromJSON(json: any): AnimationState {
-    return AnimationStateFromJSONTyped(json, false);
+export function AnimationStateFromWire(json: any): AnimationState {
+    return AnimationStateFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AnimationState`, optionally ignoring discriminators.
  */
-export function AnimationStateFromJSONTyped(json: any, ignoreDiscriminator: boolean): AnimationState {
+export function AnimationStateFromWireTyped(json: any, ignoreDiscriminator: boolean): AnimationState {
     if (json == null) {
         return json;
     }
     return {
         
         'additive': json['additive'],
-        'anchor': Vector2FromJSON(json['anchor']),
-        'color': Color4FromJSON(json['color']),
+        'anchor': Vector2FromWire(json['anchor']),
+        'color': Color4FromWire(json['color']),
         'flipH': json['flipH'],
         'flipV': json['flipV'],
         'opacity': json['opacity'],
-        'position': Vector2FromJSON(json['position']),
+        'position': Vector2FromWire(json['position']),
         'rotation': json['rotation'],
-        'scale': Vector2FromJSON(json['scale']),
+        'scale': Vector2FromWire(json['scale']),
         'animationFrame': json['animation_frame'] === undefined ? undefined : json['animation_frame'] === null ? null : json['animation_frame'],
         'animationFrameTexturePath': json['animation_frame_texture_path'] === undefined ? undefined : json['animation_frame_texture_path'] === null ? null : json['animation_frame_texture_path'],
     };
@@ -102,14 +102,14 @@ export function AnimationStateFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `AnimationState` as JSON-compatible data.
  */
-export function AnimationStateToJSON(json: any): AnimationState {
-    return AnimationStateToJSONTyped(json, false);
+export function AnimationStateToWire(json: any): AnimationState {
+    return AnimationStateToWireTyped(json, false);
 }
 
 /**
  * Encodes `AnimationState` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AnimationStateToJSONTyped(value?: AnimationState | null, ignoreDiscriminator: boolean = false): any {
+export function AnimationStateToWireTyped(value?: AnimationState | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -117,14 +117,14 @@ export function AnimationStateToJSONTyped(value?: AnimationState | null, ignoreD
     return {
         
         'additive': value['additive'],
-        'anchor': Vector2ToJSON(value['anchor']),
-        'color': Color4ToJSON(value['color']),
+        'anchor': Vector2ToWire(value['anchor']),
+        'color': Color4ToWire(value['color']),
         'flipH': value['flipH'],
         'flipV': value['flipV'],
         'opacity': value['opacity'],
-        'position': Vector2ToJSON(value['position']),
+        'position': Vector2ToWire(value['position']),
         'rotation': value['rotation'],
-        'scale': Vector2ToJSON(value['scale']),
+        'scale': Vector2ToWire(value['scale']),
         'animation_frame': value['animationFrame'],
         'animation_frame_texture_path': value['animationFrameTexturePath'],
     };

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { OsbOrigin } from '../../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../../core/OsbOrigin';
 
 /**
@@ -59,14 +59,14 @@ export function instanceOfTriangle2dCreateRequest(value: object): value is Trian
 /**
  * Decodes JSON data into `Triangle2dCreateRequest`.
  */
-export function Triangle2dCreateRequestFromJSON(json: any): Triangle2dCreateRequest {
-    return Triangle2dCreateRequestFromJSONTyped(json, false);
+export function Triangle2dCreateRequestFromWire(json: any): Triangle2dCreateRequest {
+    return Triangle2dCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Triangle2dCreateRequest`, optionally ignoring discriminators.
  */
-export function Triangle2dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Triangle2dCreateRequest {
+export function Triangle2dCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Triangle2dCreateRequest {
     if (json == null) {
         return json;
     }
@@ -74,7 +74,7 @@ export function Triangle2dCreateRequestFromJSONTyped(json: any, ignoreDiscrimina
         
         'bitmapSize': json['bitmapSize'] === undefined ? undefined : json['bitmapSize'] === null ? null : json['bitmapSize'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : OsbOriginFromJSON(json['origin']),
+        'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : OsbOriginFromWire(json['origin']),
         'texturePath': json['texturePath'],
     };
 }
@@ -82,14 +82,14 @@ export function Triangle2dCreateRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `Triangle2dCreateRequest` as JSON-compatible data.
  */
-export function Triangle2dCreateRequestToJSON(json: any): Triangle2dCreateRequest {
-    return Triangle2dCreateRequestToJSONTyped(json, false);
+export function Triangle2dCreateRequestToWire(json: any): Triangle2dCreateRequest {
+    return Triangle2dCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Triangle2dCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Triangle2dCreateRequestToJSONTyped(value?: Triangle2dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Triangle2dCreateRequestToWireTyped(value?: Triangle2dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -98,7 +98,7 @@ export function Triangle2dCreateRequestToJSONTyped(value?: Triangle2dCreateReque
         
         'bitmapSize': value['bitmapSize'],
         'name': value['name'],
-        'origin': OsbOriginToJSON(value['origin']),
+        'origin': OsbOriginToWire(value['origin']),
         'texturePath': value['texturePath'],
     };
 }

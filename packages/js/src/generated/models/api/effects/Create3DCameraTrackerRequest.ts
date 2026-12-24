@@ -81,14 +81,14 @@ export function instanceOfCreate3DCameraTrackerRequest(value: object): value is 
 /**
  * Decodes JSON data into `Create3DCameraTrackerRequest`.
  */
-export function Create3DCameraTrackerRequestFromJSON(json: any): Create3DCameraTrackerRequest {
-    return Create3DCameraTrackerRequestFromJSONTyped(json, false);
+export function Create3DCameraTrackerRequestFromWire(json: any): Create3DCameraTrackerRequest {
+    return Create3DCameraTrackerRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Create3DCameraTrackerRequest`, optionally ignoring discriminators.
  */
-export function Create3DCameraTrackerRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Create3DCameraTrackerRequest {
+export function Create3DCameraTrackerRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Create3DCameraTrackerRequest {
     if (json == null) {
         return json;
     }
@@ -112,14 +112,14 @@ export function Create3DCameraTrackerRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `Create3DCameraTrackerRequest` as JSON-compatible data.
  */
-export function Create3DCameraTrackerRequestToJSON(json: any): Create3DCameraTrackerRequest {
-    return Create3DCameraTrackerRequestToJSONTyped(json, false);
+export function Create3DCameraTrackerRequestToWire(json: any): Create3DCameraTrackerRequest {
+    return Create3DCameraTrackerRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Create3DCameraTrackerRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Create3DCameraTrackerRequestToJSONTyped(value?: Create3DCameraTrackerRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Create3DCameraTrackerRequestToWireTyped(value?: Create3DCameraTrackerRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -52,21 +52,21 @@ export function instanceOfCreateScaledTilesRequest(value: object): value is Crea
 /**
  * Decodes JSON data into `CreateScaledTilesRequest`.
  */
-export function CreateScaledTilesRequestFromJSON(json: any): CreateScaledTilesRequest {
-    return CreateScaledTilesRequestFromJSONTyped(json, false);
+export function CreateScaledTilesRequestFromWire(json: any): CreateScaledTilesRequest {
+    return CreateScaledTilesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateScaledTilesRequest`, optionally ignoring discriminators.
  */
-export function CreateScaledTilesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateScaledTilesRequest {
+export function CreateScaledTilesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateScaledTilesRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'blendWithOriginal': json['blendWithOriginal'] === undefined ? undefined : json['blendWithOriginal'] === null ? null : json['blendWithOriginal'],
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
         'scale': json['scale'] === undefined ? undefined : json['scale'] === null ? null : json['scale'],
     };
 }
@@ -74,14 +74,14 @@ export function CreateScaledTilesRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `CreateScaledTilesRequest` as JSON-compatible data.
  */
-export function CreateScaledTilesRequestToJSON(json: any): CreateScaledTilesRequest {
-    return CreateScaledTilesRequestToJSONTyped(json, false);
+export function CreateScaledTilesRequestToWire(json: any): CreateScaledTilesRequest {
+    return CreateScaledTilesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateScaledTilesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateScaledTilesRequestToJSONTyped(value?: CreateScaledTilesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateScaledTilesRequestToWireTyped(value?: CreateScaledTilesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -89,7 +89,7 @@ export function CreateScaledTilesRequestToJSONTyped(value?: CreateScaledTilesReq
     return {
         
         'blendWithOriginal': value['blendWithOriginal'],
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'scale': value['scale'],
     };
 }

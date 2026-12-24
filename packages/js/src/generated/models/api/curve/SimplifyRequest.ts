@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfSimplifyRequest(value: object): value is SimplifyReque
 /**
  * Decodes JSON data into `SimplifyRequest`.
  */
-export function SimplifyRequestFromJSON(json: any): SimplifyRequest {
-    return SimplifyRequestFromJSONTyped(json, false);
+export function SimplifyRequestFromWire(json: any): SimplifyRequest {
+    return SimplifyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SimplifyRequest`, optionally ignoring discriminators.
  */
-export function SimplifyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SimplifyRequest {
+export function SimplifyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SimplifyRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'points': ((json['points'] as Array<any>).map(Vector2FromJSON)),
+        'points': ((json['points'] as Array<any>).map(Vector2FromWire)),
         'tolerance': json['tolerance'],
     };
 }
@@ -71,21 +71,21 @@ export function SimplifyRequestFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `SimplifyRequest` as JSON-compatible data.
  */
-export function SimplifyRequestToJSON(json: any): SimplifyRequest {
-    return SimplifyRequestToJSONTyped(json, false);
+export function SimplifyRequestToWire(json: any): SimplifyRequest {
+    return SimplifyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SimplifyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SimplifyRequestToJSONTyped(value?: SimplifyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SimplifyRequestToWireTyped(value?: SimplifyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'points': ((value['points'] as Array<any>).map(Vector2ToJSON)),
+        'points': ((value['points'] as Array<any>).map(Vector2ToWire)),
         'tolerance': value['tolerance'],
     };
 }

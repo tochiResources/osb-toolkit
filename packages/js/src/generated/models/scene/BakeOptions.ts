@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { OcclusionOptions } from './OcclusionOptions';
 import {
-    OcclusionOptionsFromJSON,
-    OcclusionOptionsFromJSONTyped,
-    OcclusionOptionsToJSON,
-    OcclusionOptionsToJSONTyped,
+    OcclusionOptionsFromWire,
+    OcclusionOptionsFromWireTyped,
+    OcclusionOptionsToWire,
+    OcclusionOptionsToWireTyped,
 } from './OcclusionOptions';
 
 /**
@@ -88,14 +88,14 @@ export function instanceOfBakeOptions(value: object): value is BakeOptions {
 /**
  * Decodes JSON data into `BakeOptions`.
  */
-export function BakeOptionsFromJSON(json: any): BakeOptions {
-    return BakeOptionsFromJSONTyped(json, false);
+export function BakeOptionsFromWire(json: any): BakeOptions {
+    return BakeOptionsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `BakeOptions`, optionally ignoring discriminators.
  */
-export function BakeOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): BakeOptions {
+export function BakeOptionsFromWireTyped(json: any, ignoreDiscriminator: boolean): BakeOptions {
     if (json == null) {
         return json;
     }
@@ -108,7 +108,7 @@ export function BakeOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'depthSort': json['depthSort'] === undefined ? undefined : json['depthSort'] === null ? null : json['depthSort'],
         'endTime': json['endTime'] === undefined ? undefined : json['endTime'] === null ? null : json['endTime'],
         'multithreaded': json['multithreaded'] === undefined ? undefined : json['multithreaded'] === null ? null : json['multithreaded'],
-        'occlusion': json['occlusion'] === undefined ? undefined : json['occlusion'] === null ? null : OcclusionOptionsFromJSON(json['occlusion']),
+        'occlusion': json['occlusion'] === undefined ? undefined : json['occlusion'] === null ? null : OcclusionOptionsFromWire(json['occlusion']),
         'startTime': json['startTime'] === undefined ? undefined : json['startTime'] === null ? null : json['startTime'],
         'timeStep': json['timeStep'] === undefined ? undefined : json['timeStep'] === null ? null : json['timeStep'],
         'tolerance1d': json['tolerance1d'] === undefined ? undefined : json['tolerance1d'] === null ? null : json['tolerance1d'],
@@ -119,14 +119,14 @@ export function BakeOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `BakeOptions` as JSON-compatible data.
  */
-export function BakeOptionsToJSON(json: any): BakeOptions {
-    return BakeOptionsToJSONTyped(json, false);
+export function BakeOptionsToWire(json: any): BakeOptions {
+    return BakeOptionsToWireTyped(json, false);
 }
 
 /**
  * Encodes `BakeOptions` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function BakeOptionsToJSONTyped(value?: BakeOptions | null, ignoreDiscriminator: boolean = false): any {
+export function BakeOptionsToWireTyped(value?: BakeOptions | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -140,7 +140,7 @@ export function BakeOptionsToJSONTyped(value?: BakeOptions | null, ignoreDiscrim
         'depthSort': value['depthSort'],
         'endTime': value['endTime'],
         'multithreaded': value['multithreaded'],
-        'occlusion': OcclusionOptionsToJSON(value['occlusion']),
+        'occlusion': OcclusionOptionsToWire(value['occlusion']),
         'startTime': value['startTime'],
         'timeStep': value['timeStep'],
         'tolerance1d': value['tolerance1d'],

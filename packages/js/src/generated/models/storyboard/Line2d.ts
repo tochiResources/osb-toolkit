@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { Channel2d } from '../keyframe/Channel2d';
 import {
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
-    Channel2dToJSONTyped,
+    Channel2dFromWire,
+    Channel2dFromWireTyped,
+    Channel2dToWire,
+    Channel2dToWireTyped,
 } from '../keyframe/Channel2d';
 import type { OsbOrigin } from '../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../core/OsbOrigin';
 
 /**
@@ -75,39 +75,39 @@ export function instanceOfLine2d(value: object): value is Line2d {
 /**
  * Decodes JSON data into `Line2d`.
  */
-export function Line2dFromJSON(json: any): Line2d {
-    return Line2dFromJSONTyped(json, false);
+export function Line2dFromWire(json: any): Line2d {
+    return Line2dFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Line2d`, optionally ignoring discriminators.
  */
-export function Line2dFromJSONTyped(json: any, ignoreDiscriminator: boolean): Line2d {
+export function Line2dFromWireTyped(json: any, ignoreDiscriminator: boolean): Line2d {
     if (json == null) {
         return json;
     }
     return {
         
         'bitmapSize': json['bitmapSize'] === undefined ? undefined : json['bitmapSize'] === null ? null : json['bitmapSize'],
-        'end': json['end'] === undefined ? undefined : json['end'] === null ? null : Channel2dFromJSON(json['end']),
-        'origin': OsbOriginFromJSON(json['origin']),
-        'start': json['start'] === undefined ? undefined : json['start'] === null ? null : Channel2dFromJSON(json['start']),
+        'end': json['end'] === undefined ? undefined : json['end'] === null ? null : Channel2dFromWire(json['end']),
+        'origin': OsbOriginFromWire(json['origin']),
+        'start': json['start'] === undefined ? undefined : json['start'] === null ? null : Channel2dFromWire(json['start']),
         'texturePath': json['texturePath'],
-        'thickness': json['thickness'] === undefined ? undefined : json['thickness'] === null ? null : Channel2dFromJSON(json['thickness']),
+        'thickness': json['thickness'] === undefined ? undefined : json['thickness'] === null ? null : Channel2dFromWire(json['thickness']),
     };
 }
 
 /**
  * Encodes `Line2d` as JSON-compatible data.
  */
-export function Line2dToJSON(json: any): Line2d {
-    return Line2dToJSONTyped(json, false);
+export function Line2dToWire(json: any): Line2d {
+    return Line2dToWireTyped(json, false);
 }
 
 /**
  * Encodes `Line2d` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Line2dToJSONTyped(value?: Line2d | null, ignoreDiscriminator: boolean = false): any {
+export function Line2dToWireTyped(value?: Line2d | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -115,11 +115,11 @@ export function Line2dToJSONTyped(value?: Line2d | null, ignoreDiscriminator: bo
     return {
         
         'bitmapSize': value['bitmapSize'],
-        'end': Channel2dToJSON(value['end']),
-        'origin': OsbOriginToJSON(value['origin']),
-        'start': Channel2dToJSON(value['start']),
+        'end': Channel2dToWire(value['end']),
+        'origin': OsbOriginToWire(value['origin']),
+        'start': Channel2dToWire(value['start']),
         'texturePath': value['texturePath'],
-        'thickness': Channel2dToJSON(value['thickness']),
+        'thickness': Channel2dToWire(value['thickness']),
     };
 }
 

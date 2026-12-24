@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Triangle3dAPI } from '../../../../api/storyboard/Triangle3dAPI';
 import { Sprite3d as Sprite3dBase } from './Sprite3d';
@@ -46,7 +45,7 @@ export abstract class Triangle3d extends Sprite3dBase implements Disposable {
      * @returns Set the 3d triangle's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     configure(options: Triangle3dConfigureOptions): Triangle3dInfo {
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Triangle3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Triangle3dAPI['configure']>[0]));
+        return new Triangle3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Triangle3dAPI['configure']>[0]);
     }
 
     /**
@@ -90,7 +89,7 @@ export abstract class Triangle3d extends Sprite3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`pointsAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Triangle3dAPI(this.configuration).pointsAt({ ...options, object: this.value } as Parameters<Triangle3dAPI['pointsAt']>[0]));
+        return new Triangle3dAPI(this.configuration).pointsAt({ ...options, object: this.value } as Parameters<Triangle3dAPI['pointsAt']>[0]);
     }
 
     /**
@@ -125,6 +124,6 @@ export abstract class Triangle3d extends Sprite3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`stateAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Triangle3dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Triangle3dAPI['stateAt']>[0]));
+        return new Triangle3dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Triangle3dAPI['stateAt']>[0]);
     }
 }

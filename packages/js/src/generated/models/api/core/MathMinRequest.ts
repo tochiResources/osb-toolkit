@@ -43,14 +43,14 @@ export function instanceOfMathMinRequest(value: object): value is MathMinRequest
 /**
  * Decodes JSON data into `MathMinRequest`.
  */
-export function MathMinRequestFromJSON(json: any): MathMinRequest {
-    return MathMinRequestFromJSONTyped(json, false);
+export function MathMinRequestFromWire(json: any): MathMinRequest {
+    return MathMinRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathMinRequest`, optionally ignoring discriminators.
  */
-export function MathMinRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathMinRequest {
+export function MathMinRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathMinRequest {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function MathMinRequestFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `MathMinRequest` as JSON-compatible data.
  */
-export function MathMinRequestToJSON(json: any): MathMinRequest {
-    return MathMinRequestToJSONTyped(json, false);
+export function MathMinRequestToWire(json: any): MathMinRequest {
+    return MathMinRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathMinRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathMinRequestToJSONTyped(value?: MathMinRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MathMinRequestToWireTyped(value?: MathMinRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

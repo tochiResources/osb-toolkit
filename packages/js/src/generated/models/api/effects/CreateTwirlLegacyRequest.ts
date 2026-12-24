@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -52,21 +52,21 @@ export function instanceOfCreateTwirlLegacyRequest(value: object): value is Crea
 /**
  * Decodes JSON data into `CreateTwirlLegacyRequest`.
  */
-export function CreateTwirlLegacyRequestFromJSON(json: any): CreateTwirlLegacyRequest {
-    return CreateTwirlLegacyRequestFromJSONTyped(json, false);
+export function CreateTwirlLegacyRequestFromWire(json: any): CreateTwirlLegacyRequest {
+    return CreateTwirlLegacyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateTwirlLegacyRequest`, optionally ignoring discriminators.
  */
-export function CreateTwirlLegacyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateTwirlLegacyRequest {
+export function CreateTwirlLegacyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateTwirlLegacyRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'angle': json['angle'] === undefined ? undefined : json['angle'] === null ? null : json['angle'],
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
         'radius': json['radius'] === undefined ? undefined : json['radius'] === null ? null : json['radius'],
     };
 }
@@ -74,14 +74,14 @@ export function CreateTwirlLegacyRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `CreateTwirlLegacyRequest` as JSON-compatible data.
  */
-export function CreateTwirlLegacyRequestToJSON(json: any): CreateTwirlLegacyRequest {
-    return CreateTwirlLegacyRequestToJSONTyped(json, false);
+export function CreateTwirlLegacyRequestToWire(json: any): CreateTwirlLegacyRequest {
+    return CreateTwirlLegacyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateTwirlLegacyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateTwirlLegacyRequestToJSONTyped(value?: CreateTwirlLegacyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateTwirlLegacyRequestToWireTyped(value?: CreateTwirlLegacyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -89,7 +89,7 @@ export function CreateTwirlLegacyRequestToJSONTyped(value?: CreateTwirlLegacyReq
     return {
         
         'angle': value['angle'],
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'radius': value['radius'],
     };
 }

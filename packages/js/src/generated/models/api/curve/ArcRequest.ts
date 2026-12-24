@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -64,20 +64,20 @@ export function instanceOfArcRequest(value: object): value is ArcRequest {
 /**
  * Decodes JSON data into `ArcRequest`.
  */
-export function ArcRequestFromJSON(json: any): ArcRequest {
-    return ArcRequestFromJSONTyped(json, false);
+export function ArcRequestFromWire(json: any): ArcRequest {
+    return ArcRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ArcRequest`, optionally ignoring discriminators.
  */
-export function ArcRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ArcRequest {
+export function ArcRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ArcRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'center': Vector2FromJSON(json['center']),
+        'center': Vector2FromWire(json['center']),
         'count': json['count'] === undefined ? undefined : json['count'] === null ? null : json['count'],
         'radius': json['radius'],
         'startAngle': json['startAngle'],
@@ -88,21 +88,21 @@ export function ArcRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `ArcRequest` as JSON-compatible data.
  */
-export function ArcRequestToJSON(json: any): ArcRequest {
-    return ArcRequestToJSONTyped(json, false);
+export function ArcRequestToWire(json: any): ArcRequest {
+    return ArcRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ArcRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ArcRequestToJSONTyped(value?: ArcRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ArcRequestToWireTyped(value?: ArcRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'count': value['count'],
         'radius': value['radius'],
         'startAngle': value['startAngle'],

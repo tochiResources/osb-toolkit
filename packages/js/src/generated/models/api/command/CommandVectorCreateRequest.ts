@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingValueFromJSON,
-    EasingValueFromJSONTyped,
-    EasingValueToJSON,
-    EasingValueToJSONTyped,
+    EasingValueFromWire,
+    EasingValueFromWireTyped,
+    EasingValueToWire,
+    EasingValueToWireTyped,
 } from '../../easing/EasingValue';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -69,23 +69,23 @@ export function instanceOfCommandVectorCreateRequest(value: object): value is Co
 /**
  * Decodes JSON data into `CommandVectorCreateRequest`.
  */
-export function CommandVectorCreateRequestFromJSON(json: any): CommandVectorCreateRequest {
-    return CommandVectorCreateRequestFromJSONTyped(json, false);
+export function CommandVectorCreateRequestFromWire(json: any): CommandVectorCreateRequest {
+    return CommandVectorCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandVectorCreateRequest`, optionally ignoring discriminators.
  */
-export function CommandVectorCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandVectorCreateRequest {
+export function CommandVectorCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandVectorCreateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
-        'end': json['end'] === undefined ? undefined : json['end'] === null ? null : Vector2FromJSON(json['end']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromWire(json['easing']),
+        'end': json['end'] === undefined ? undefined : json['end'] === null ? null : Vector2FromWire(json['end']),
         'endTime': json['endTime'] === undefined ? undefined : json['endTime'] === null ? null : json['endTime'],
-        'start': Vector2FromJSON(json['start']),
+        'start': Vector2FromWire(json['start']),
         'startTime': json['startTime'],
     };
 }
@@ -93,24 +93,24 @@ export function CommandVectorCreateRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `CommandVectorCreateRequest` as JSON-compatible data.
  */
-export function CommandVectorCreateRequestToJSON(json: any): CommandVectorCreateRequest {
-    return CommandVectorCreateRequestToJSONTyped(json, false);
+export function CommandVectorCreateRequestToWire(json: any): CommandVectorCreateRequest {
+    return CommandVectorCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandVectorCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandVectorCreateRequestToJSONTyped(value?: CommandVectorCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CommandVectorCreateRequestToWireTyped(value?: CommandVectorCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easing': EasingValueToJSON(value['easing']),
-        'end': Vector2ToJSON(value['end']),
+        'easing': EasingValueToWire(value['easing']),
+        'end': Vector2ToWire(value['end']),
         'endTime': value['endTime'],
-        'start': Vector2ToJSON(value['start']),
+        'start': Vector2ToWire(value['start']),
         'startTime': value['startTime'],
     };
 }

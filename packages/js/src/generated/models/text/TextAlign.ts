@@ -45,28 +45,28 @@ export function instanceOfTextAlign(value: any): boolean {
 /**
  * Decodes JSON data into `TextAlign`.
  */
-export function TextAlignFromJSON(json: any): TextAlign {
-    return TextAlignFromJSONTyped(json, false);
+export function TextAlignFromWire(json: any): TextAlign {
+    return TextAlignFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TextAlign`, optionally ignoring discriminators.
  */
-export function TextAlignFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextAlign {
+export function TextAlignFromWireTyped(json: any, ignoreDiscriminator: boolean): TextAlign {
     return json as TextAlign;
 }
 
 /**
  * Encodes `TextAlign` as JSON-compatible data.
  */
-export function TextAlignToJSON(value?: TextAlign | null): any {
+export function TextAlignToWire(value?: TextAlign | null): any {
     return value as any;
 }
 
 /**
  * Encodes `TextAlign` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TextAlignToJSONTyped(value: any, ignoreDiscriminator: boolean): TextAlign {
+export function TextAlignToWireTyped(value: any, ignoreDiscriminator: boolean): TextAlign {
     return value as TextAlign;
 }
 

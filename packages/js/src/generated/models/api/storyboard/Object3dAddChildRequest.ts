@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Node3dChild } from '../../storyboard/Node3dChild';
 import {
-    Node3dChildFromJSON,
-    Node3dChildFromJSONTyped,
-    Node3dChildToJSON,
-    Node3dChildToJSONTyped,
+    Node3dChildFromWire,
+    Node3dChildFromWireTyped,
+    Node3dChildToWire,
+    Node3dChildToWireTyped,
 } from '../../storyboard/Node3dChild';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
-    Object3dFromJSON,
-    Object3dFromJSONTyped,
-    Object3dToJSON,
-    Object3dToJSONTyped,
+    Object3dFromWire,
+    Object3dFromWireTyped,
+    Object3dToWire,
+    Object3dToWireTyped,
 } from '../../storyboard/Object3d';
 
 /**
@@ -57,43 +57,43 @@ export function instanceOfObject3dAddChildRequest(value: object): value is Objec
 /**
  * Decodes JSON data into `Object3dAddChildRequest`.
  */
-export function Object3dAddChildRequestFromJSON(json: any): Object3dAddChildRequest {
-    return Object3dAddChildRequestFromJSONTyped(json, false);
+export function Object3dAddChildRequestFromWire(json: any): Object3dAddChildRequest {
+    return Object3dAddChildRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Object3dAddChildRequest`, optionally ignoring discriminators.
  */
-export function Object3dAddChildRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object3dAddChildRequest {
+export function Object3dAddChildRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Object3dAddChildRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'child': Node3dChildFromJSON(json['child']),
-        'object': Object3dFromJSON(json['object']),
+        'child': Node3dChildFromWire(json['child']),
+        'object': Object3dFromWire(json['object']),
     };
 }
 
 /**
  * Encodes `Object3dAddChildRequest` as JSON-compatible data.
  */
-export function Object3dAddChildRequestToJSON(json: any): Object3dAddChildRequest {
-    return Object3dAddChildRequestToJSONTyped(json, false);
+export function Object3dAddChildRequestToWire(json: any): Object3dAddChildRequest {
+    return Object3dAddChildRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Object3dAddChildRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Object3dAddChildRequestToJSONTyped(value?: Object3dAddChildRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Object3dAddChildRequestToWireTyped(value?: Object3dAddChildRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'child': Node3dChildToJSON(value['child']),
-        'object': Object3dToJSON(value['object']),
+        'child': Node3dChildToWire(value['child']),
+        'object': Object3dToWire(value['object']),
     };
 }
 

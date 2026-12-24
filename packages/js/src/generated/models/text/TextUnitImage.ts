@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -75,25 +75,25 @@ export function instanceOfTextUnitImage(value: object): value is TextUnitImage {
 /**
  * Decodes JSON data into `TextUnitImage`.
  */
-export function TextUnitImageFromJSON(json: any): TextUnitImage {
-    return TextUnitImageFromJSONTyped(json, false);
+export function TextUnitImageFromWire(json: any): TextUnitImage {
+    return TextUnitImageFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TextUnitImage`, optionally ignoring discriminators.
  */
-export function TextUnitImageFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextUnitImage {
+export function TextUnitImageFromWireTyped(json: any, ignoreDiscriminator: boolean): TextUnitImage {
     if (json == null) {
         return json;
     }
     return {
         
-        'center': Vector2FromJSON(json['center']),
+        'center': Vector2FromWire(json['center']),
         'glyphs': json['glyphs'],
-        'imageSize': Vector2FromJSON(json['imageSize']),
+        'imageSize': Vector2FromWire(json['imageSize']),
         'index': json['index'],
         'path': json['path'],
-        'size': Vector2FromJSON(json['size']),
+        'size': Vector2FromWire(json['size']),
         'text': json['text'],
     };
 }
@@ -101,26 +101,26 @@ export function TextUnitImageFromJSONTyped(json: any, ignoreDiscriminator: boole
 /**
  * Encodes `TextUnitImage` as JSON-compatible data.
  */
-export function TextUnitImageToJSON(json: any): TextUnitImage {
-    return TextUnitImageToJSONTyped(json, false);
+export function TextUnitImageToWire(json: any): TextUnitImage {
+    return TextUnitImageToWireTyped(json, false);
 }
 
 /**
  * Encodes `TextUnitImage` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TextUnitImageToJSONTyped(value?: TextUnitImage | null, ignoreDiscriminator: boolean = false): any {
+export function TextUnitImageToWireTyped(value?: TextUnitImage | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'glyphs': value['glyphs'],
-        'imageSize': Vector2ToJSON(value['imageSize']),
+        'imageSize': Vector2ToWire(value['imageSize']),
         'index': value['index'],
         'path': value['path'],
-        'size': Vector2ToJSON(value['size']),
+        'size': Vector2ToWire(value['size']),
         'text': value['text'],
     };
 }

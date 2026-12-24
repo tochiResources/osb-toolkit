@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { SqliteAPI } from '../../../../api/io/SqliteAPI';
 import type { IoReadResult } from '../../../../models/api/io/IoReadResult';
 import type { SqliteDefaults } from '../../../../models/io/SqliteDefaults';
@@ -58,7 +57,7 @@ export abstract class Sqlite {
             : (() => {
                   throw new TypeError(`close: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SqliteAPI(this.configuration).close(options));
+        new SqliteAPI(this.configuration).close(options);
     }
 
     /**
@@ -115,7 +114,7 @@ export abstract class Sqlite {
             : (() => {
                   throw new TypeError(`execute: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SqliteAPI(this.configuration).execute(options));
+        return new SqliteAPI(this.configuration).execute(options);
     }
 
     /**
@@ -151,7 +150,7 @@ export abstract class Sqlite {
             : (() => {
                   throw new TypeError(`executeBatch: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SqliteAPI(this.configuration).executeBatch(options));
+        new SqliteAPI(this.configuration).executeBatch(options);
     }
 
     /**
@@ -199,7 +198,7 @@ export abstract class Sqlite {
             : (() => {
                   throw new TypeError(`migrate: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SqliteAPI(this.configuration).migrate(options));
+        return new SqliteAPI(this.configuration).migrate(options);
     }
 
     /**
@@ -245,7 +244,7 @@ export abstract class Sqlite {
             : (() => {
                   throw new TypeError(`mount: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SqliteAPI(this.configuration).mount(options));
+        new SqliteAPI(this.configuration).mount(options);
     }
 
     /**
@@ -299,7 +298,7 @@ export abstract class Sqlite {
             : (() => {
                   throw new TypeError(`open: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SqliteAPI(this.configuration).open(options));
+        return new SqliteAPI(this.configuration).open(options);
     }
 
     /**
@@ -347,7 +346,7 @@ export abstract class Sqlite {
             : (() => {
                   throw new TypeError(`query: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SqliteAPI(this.configuration).query(options));
+        return new SqliteAPI(this.configuration).query(options);
     }
 
     /**
@@ -391,7 +390,7 @@ export abstract class Sqlite {
             : (() => {
                   throw new TypeError(`save: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SqliteAPI(this.configuration).save(options)).value;
+        return new SqliteAPI(this.configuration).save(options).value;
     }
 
     /**
@@ -426,7 +425,7 @@ export abstract class Sqlite {
             : (() => {
                   throw new TypeError(`serialize: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SqliteAPI(this.configuration).serialize(options));
+        return new SqliteAPI(this.configuration).serialize(options);
     }
 
     /**
@@ -480,7 +479,7 @@ export abstract class Sqlite {
             : (() => {
                   throw new TypeError(`setDefaults: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SqliteAPI(this.configuration).setDefaults(options));
+        return new SqliteAPI(this.configuration).setDefaults(options);
     }
 
     /**
@@ -516,7 +515,7 @@ export abstract class Sqlite {
             : (() => {
                   throw new TypeError(`setUserVersion: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SqliteAPI(this.configuration).setUserVersion(options));
+        new SqliteAPI(this.configuration).setUserVersion(options);
     }
 
     /**
@@ -560,7 +559,7 @@ export abstract class Sqlite {
             : (() => {
                   throw new TypeError(`userVersion: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SqliteAPI(this.configuration).userVersion(options)).value;
+        return new SqliteAPI(this.configuration).userVersion(options).value;
     }
 
     /**

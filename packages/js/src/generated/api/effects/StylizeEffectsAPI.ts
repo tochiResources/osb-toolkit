@@ -15,133 +15,133 @@
 import * as runtime from '../../runtime';
 import {
     type CreateBlockRevealRequest,
-    CreateBlockRevealRequestFromJSON,
-    CreateBlockRevealRequestToJSON,
+    CreateBlockRevealRequestFromWire,
+    CreateBlockRevealRequestToWire,
 } from '../../models/index';
 import {
     type CreateBrushStrokesRequest,
-    CreateBrushStrokesRequestFromJSON,
-    CreateBrushStrokesRequestToJSON,
+    CreateBrushStrokesRequestFromWire,
+    CreateBrushStrokesRequestToWire,
 } from '../../models/index';
 import {
     type CreateCartoonRequest,
-    CreateCartoonRequestFromJSON,
-    CreateCartoonRequestToJSON,
+    CreateCartoonRequestFromWire,
+    CreateCartoonRequestToWire,
 } from '../../models/index';
 import {
     type CreateChannelThresholdRequest,
-    CreateChannelThresholdRequestFromJSON,
-    CreateChannelThresholdRequestToJSON,
+    CreateChannelThresholdRequestFromWire,
+    CreateChannelThresholdRequestToWire,
 } from '../../models/index';
 import {
     type CreateColorEmbossRequest,
-    CreateColorEmbossRequestFromJSON,
-    CreateColorEmbossRequestToJSON,
+    CreateColorEmbossRequestFromWire,
+    CreateColorEmbossRequestToWire,
 } from '../../models/index';
 import {
     type CreateEdgeTileRepeatRequest,
-    CreateEdgeTileRepeatRequestFromJSON,
-    CreateEdgeTileRepeatRequestToJSON,
+    CreateEdgeTileRepeatRequestFromWire,
+    CreateEdgeTileRepeatRequestToWire,
 } from '../../models/index';
 import {
     type CreateEmbossRequest,
-    CreateEmbossRequestFromJSON,
-    CreateEmbossRequestToJSON,
+    CreateEmbossRequestFromWire,
+    CreateEmbossRequestToWire,
 } from '../../models/index';
 import {
     type CreateFilmBurnRequest,
-    CreateFilmBurnRequestFromJSON,
-    CreateFilmBurnRequestToJSON,
+    CreateFilmBurnRequestFromWire,
+    CreateFilmBurnRequestToWire,
 } from '../../models/index';
 import {
     type CreateFindEdgesRequest,
-    CreateFindEdgesRequestFromJSON,
-    CreateFindEdgesRequestToJSON,
+    CreateFindEdgesRequestFromWire,
+    CreateFindEdgesRequestToWire,
 } from '../../models/index';
 import {
     type CreateGlassReliefRequest,
-    CreateGlassReliefRequestFromJSON,
-    CreateGlassReliefRequestToJSON,
+    CreateGlassReliefRequestFromWire,
+    CreateGlassReliefRequestToWire,
 } from '../../models/index';
 import {
     type CreateGlowRequest,
-    CreateGlowRequestFromJSON,
-    CreateGlowRequestToJSON,
+    CreateGlowRequestFromWire,
+    CreateGlowRequestToWire,
 } from '../../models/index';
 import {
     type CreateHexagonalTilesRequest,
-    CreateHexagonalTilesRequestFromJSON,
-    CreateHexagonalTilesRequestToJSON,
+    CreateHexagonalTilesRequestFromWire,
+    CreateHexagonalTilesRequestToWire,
 } from '../../models/index';
 import {
     type CreateKaleidoscopeRequest,
-    CreateKaleidoscopeRequestFromJSON,
-    CreateKaleidoscopeRequestToJSON,
+    CreateKaleidoscopeRequestFromWire,
+    CreateKaleidoscopeRequestToWire,
 } from '../../models/index';
 import {
     type CreateMosaicRequest,
-    CreateMosaicRequestFromJSON,
-    CreateMosaicRequestToJSON,
+    CreateMosaicRequestFromWire,
+    CreateMosaicRequestToWire,
 } from '../../models/index';
 import {
     type CreateMotionTileRequest,
-    CreateMotionTileRequestFromJSON,
-    CreateMotionTileRequestToJSON,
+    CreateMotionTileRequestFromWire,
+    CreateMotionTileRequestToWire,
 } from '../../models/index';
 import {
     type CreatePaletteMapRequest,
-    CreatePaletteMapRequestFromJSON,
-    CreatePaletteMapRequestToJSON,
+    CreatePaletteMapRequestFromWire,
+    CreatePaletteMapRequestToWire,
 } from '../../models/index';
 import {
     type CreatePlasticShadingRequest,
-    CreatePlasticShadingRequestFromJSON,
-    CreatePlasticShadingRequestToJSON,
+    CreatePlasticShadingRequestFromWire,
+    CreatePlasticShadingRequestToWire,
 } from '../../models/index';
 import {
     type CreatePosterizeRequest,
-    CreatePosterizeRequestFromJSON,
-    CreatePosterizeRequestToJSON,
+    CreatePosterizeRequestFromWire,
+    CreatePosterizeRequestToWire,
 } from '../../models/index';
 import {
     type CreateRGBThresholdRequest,
-    CreateRGBThresholdRequestFromJSON,
-    CreateRGBThresholdRequestToJSON,
+    CreateRGBThresholdRequestFromWire,
+    CreateRGBThresholdRequestToWire,
 } from '../../models/index';
 import {
     type CreateRoughenEdgesRequest,
-    CreateRoughenEdgesRequestFromJSON,
-    CreateRoughenEdgesRequestToJSON,
+    CreateRoughenEdgesRequestFromWire,
+    CreateRoughenEdgesRequestToWire,
 } from '../../models/index';
 import {
     type CreateScatterRequest,
-    CreateScatterRequestFromJSON,
-    CreateScatterRequestToJSON,
+    CreateScatterRequestFromWire,
+    CreateScatterRequestToWire,
 } from '../../models/index';
 import {
     type CreateStrobeLightRequest,
-    CreateStrobeLightRequestFromJSON,
-    CreateStrobeLightRequestToJSON,
+    CreateStrobeLightRequestFromWire,
+    CreateStrobeLightRequestToWire,
 } from '../../models/index';
 import {
     type CreateTexturizeRequest,
-    CreateTexturizeRequestFromJSON,
-    CreateTexturizeRequestToJSON,
+    CreateTexturizeRequestFromWire,
+    CreateTexturizeRequestToWire,
 } from '../../models/index';
 import {
     type CreateThresholdRequest,
-    CreateThresholdRequestFromJSON,
-    CreateThresholdRequestToJSON,
+    CreateThresholdRequestFromWire,
+    CreateThresholdRequestToWire,
 } from '../../models/index';
 import {
     type CreateVignetteRequest,
-    CreateVignetteRequestFromJSON,
-    CreateVignetteRequestToJSON,
+    CreateVignetteRequestFromWire,
+    CreateVignetteRequestToWire,
 } from '../../models/index';
 import {
     type Effect,
-    EffectFromJSON,
-    EffectToJSON,
+    EffectFromWire,
+    EffectToWire,
 } from '../../models/index';
 
 /**
@@ -172,9 +172,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateBlockRevealRequestToJSON(requestParameters['createBlockRevealRequest']),
+            body: CreateBlockRevealRequestToWire(createBlockRevealRequest),
+            onProgress: (createBlockRevealRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -199,9 +200,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateBrushStrokesRequestToJSON(requestParameters['createBrushStrokesRequest']),
+            body: CreateBrushStrokesRequestToWire(createBrushStrokesRequest),
+            onProgress: (createBrushStrokesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -226,9 +228,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateCartoonRequestToJSON(requestParameters['createCartoonRequest']),
+            body: CreateCartoonRequestToWire(createCartoonRequest),
+            onProgress: (createCartoonRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -253,9 +256,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateChannelThresholdRequestToJSON(requestParameters['createChannelThresholdRequest']),
+            body: CreateChannelThresholdRequestToWire(createChannelThresholdRequest),
+            onProgress: (createChannelThresholdRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -280,9 +284,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateColorEmbossRequestToJSON(requestParameters['createColorEmbossRequest']),
+            body: CreateColorEmbossRequestToWire(createColorEmbossRequest),
+            onProgress: (createColorEmbossRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -307,9 +312,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateEdgeTileRepeatRequestToJSON(requestParameters['createEdgeTileRepeatRequest']),
+            body: CreateEdgeTileRepeatRequestToWire(createEdgeTileRepeatRequest),
+            onProgress: (createEdgeTileRepeatRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -334,9 +340,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateEmbossRequestToJSON(requestParameters['createEmbossRequest']),
+            body: CreateEmbossRequestToWire(createEmbossRequest),
+            onProgress: (createEmbossRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -361,9 +368,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateFilmBurnRequestToJSON(requestParameters['createFilmBurnRequest']),
+            body: CreateFilmBurnRequestToWire(createFilmBurnRequest),
+            onProgress: (createFilmBurnRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -388,9 +396,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateFindEdgesRequestToJSON(requestParameters['createFindEdgesRequest']),
+            body: CreateFindEdgesRequestToWire(createFindEdgesRequest),
+            onProgress: (createFindEdgesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -415,9 +424,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateGlassReliefRequestToJSON(requestParameters['createGlassReliefRequest']),
+            body: CreateGlassReliefRequestToWire(createGlassReliefRequest),
+            onProgress: (createGlassReliefRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -442,9 +452,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateGlowRequestToJSON(requestParameters['createGlowRequest']),
+            body: CreateGlowRequestToWire(createGlowRequest),
+            onProgress: (createGlowRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -469,9 +480,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateHexagonalTilesRequestToJSON(requestParameters['createHexagonalTilesRequest']),
+            body: CreateHexagonalTilesRequestToWire(createHexagonalTilesRequest),
+            onProgress: (createHexagonalTilesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -496,9 +508,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateKaleidoscopeRequestToJSON(requestParameters['createKaleidoscopeRequest']),
+            body: CreateKaleidoscopeRequestToWire(createKaleidoscopeRequest),
+            onProgress: (createKaleidoscopeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -523,9 +536,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateMosaicRequestToJSON(requestParameters['createMosaicRequest']),
+            body: CreateMosaicRequestToWire(createMosaicRequest),
+            onProgress: (createMosaicRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -550,9 +564,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateMotionTileRequestToJSON(requestParameters['createMotionTileRequest']),
+            body: CreateMotionTileRequestToWire(createMotionTileRequest),
+            onProgress: (createMotionTileRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -577,9 +592,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreatePaletteMapRequestToJSON(requestParameters['createPaletteMapRequest']),
+            body: CreatePaletteMapRequestToWire(createPaletteMapRequest),
+            onProgress: (createPaletteMapRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -604,9 +620,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreatePlasticShadingRequestToJSON(requestParameters['createPlasticShadingRequest']),
+            body: CreatePlasticShadingRequestToWire(createPlasticShadingRequest),
+            onProgress: (createPlasticShadingRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -631,9 +648,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreatePosterizeRequestToJSON(requestParameters['createPosterizeRequest']),
+            body: CreatePosterizeRequestToWire(createPosterizeRequest),
+            onProgress: (createPosterizeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -658,9 +676,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateRGBThresholdRequestToJSON(requestParameters['createRGBThresholdRequest']),
+            body: CreateRGBThresholdRequestToWire(createRGBThresholdRequest),
+            onProgress: (createRGBThresholdRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -685,9 +704,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateRoughenEdgesRequestToJSON(requestParameters['createRoughenEdgesRequest']),
+            body: CreateRoughenEdgesRequestToWire(createRoughenEdgesRequest),
+            onProgress: (createRoughenEdgesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -712,9 +732,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateScatterRequestToJSON(requestParameters['createScatterRequest']),
+            body: CreateScatterRequestToWire(createScatterRequest),
+            onProgress: (createScatterRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -739,9 +760,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateStrobeLightRequestToJSON(requestParameters['createStrobeLightRequest']),
+            body: CreateStrobeLightRequestToWire(createStrobeLightRequest),
+            onProgress: (createStrobeLightRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -766,9 +788,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateTexturizeRequestToJSON(requestParameters['createTexturizeRequest']),
+            body: CreateTexturizeRequestToWire(createTexturizeRequest),
+            onProgress: (createTexturizeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -793,9 +816,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateThresholdRequestToJSON(requestParameters['createThresholdRequest']),
+            body: CreateThresholdRequestToWire(createThresholdRequest),
+            onProgress: (createThresholdRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -820,9 +844,10 @@ export class StylizeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateVignetteRequestToJSON(requestParameters['createVignetteRequest']),
+            body: CreateVignetteRequestToWire(createVignetteRequest),
+            onProgress: (createVignetteRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
 }

@@ -89,14 +89,14 @@ export function instanceOfGameplayElementToggles(value: object): value is Gamepl
 /**
  * Decodes JSON data into `GameplayElementToggles`.
  */
-export function GameplayElementTogglesFromJSON(json: any): GameplayElementToggles {
-    return GameplayElementTogglesFromJSONTyped(json, false);
+export function GameplayElementTogglesFromWire(json: any): GameplayElementToggles {
+    return GameplayElementTogglesFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GameplayElementToggles`, optionally ignoring discriminators.
  */
-export function GameplayElementTogglesFromJSONTyped(json: any, ignoreDiscriminator: boolean): GameplayElementToggles {
+export function GameplayElementTogglesFromWireTyped(json: any, ignoreDiscriminator: boolean): GameplayElementToggles {
     if (json == null) {
         return json;
     }
@@ -122,14 +122,14 @@ export function GameplayElementTogglesFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `GameplayElementToggles` as JSON-compatible data.
  */
-export function GameplayElementTogglesToJSON(json: any): GameplayElementToggles {
-    return GameplayElementTogglesToJSONTyped(json, false);
+export function GameplayElementTogglesToWire(json: any): GameplayElementToggles {
+    return GameplayElementTogglesToWireTyped(json, false);
 }
 
 /**
  * Encodes `GameplayElementToggles` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GameplayElementTogglesToJSONTyped(value?: GameplayElementToggles | null, ignoreDiscriminator: boolean = false): any {
+export function GameplayElementTogglesToWireTyped(value?: GameplayElementToggles | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

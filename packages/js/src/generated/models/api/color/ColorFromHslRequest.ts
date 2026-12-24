@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector4 } from '../../core/Vector4';
 import {
-    Vector4FromJSON,
-    Vector4FromJSONTyped,
-    Vector4ToJSON,
-    Vector4ToJSONTyped,
+    Vector4FromWire,
+    Vector4FromWireTyped,
+    Vector4ToWire,
+    Vector4ToWireTyped,
 } from '../../core/Vector4';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfColorFromHslRequest(value: object): value is ColorFrom
 /**
  * Decodes JSON data into `ColorFromHslRequest`.
  */
-export function ColorFromHslRequestFromJSON(json: any): ColorFromHslRequest {
-    return ColorFromHslRequestFromJSONTyped(json, false);
+export function ColorFromHslRequestFromWire(json: any): ColorFromHslRequest {
+    return ColorFromHslRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorFromHslRequest`, optionally ignoring discriminators.
  */
-export function ColorFromHslRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorFromHslRequest {
+export function ColorFromHslRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorFromHslRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'hsl': Vector4FromJSON(json['hsl']),
+        'hsl': Vector4FromWire(json['hsl']),
     };
 }
 
 /**
  * Encodes `ColorFromHslRequest` as JSON-compatible data.
  */
-export function ColorFromHslRequestToJSON(json: any): ColorFromHslRequest {
-    return ColorFromHslRequestToJSONTyped(json, false);
+export function ColorFromHslRequestToWire(json: any): ColorFromHslRequest {
+    return ColorFromHslRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorFromHslRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorFromHslRequestToJSONTyped(value?: ColorFromHslRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorFromHslRequestToWireTyped(value?: ColorFromHslRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'hsl': Vector4ToJSON(value['hsl']),
+        'hsl': Vector4ToWire(value['hsl']),
     };
 }
 

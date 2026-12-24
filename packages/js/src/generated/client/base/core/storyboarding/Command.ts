@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { CommandAPI } from '../../../../api/storyboarding/CommandAPI';
 import type { Color4 } from '../../../../models/color/Color4';
 import type { CommandValue } from '../../../../models/command/CommandValue';
@@ -69,7 +68,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`alignCommands: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).alignCommands(options)).value;
+        return new CommandAPI(this.configuration).alignCommands(options).value;
     }
 
     /**
@@ -125,7 +124,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`applyBezier: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).applyBezier(options)).value;
+        return new CommandAPI(this.configuration).applyBezier(options).value;
     }
 
     /**
@@ -175,7 +174,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`applyEasing: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).applyEasing(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['applyEasing']>[0])).value;
+        return new CommandAPI(this.configuration).applyEasing(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['applyEasing']>[0]).value;
     }
 
     /**
@@ -221,7 +220,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`call: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).call(options)).value;
+        return new CommandAPI(this.configuration).call(options).value;
     }
 
     /**
@@ -284,7 +283,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`createAnchor: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).createAnchor(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['createAnchor']>[0]));
+        return new CommandAPI(this.configuration).createAnchor(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['createAnchor']>[0]);
     }
 
     /**
@@ -347,7 +346,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`createColor: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).createColor(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['createColor']>[0]));
+        return new CommandAPI(this.configuration).createColor(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['createColor']>[0]);
     }
 
     /**
@@ -410,7 +409,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`createColorHsb: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).createColorHsb(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['createColorHsb']>[0]));
+        return new CommandAPI(this.configuration).createColorHsb(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['createColorHsb']>[0]);
     }
 
     /**
@@ -476,7 +475,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`createCommand: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).createCommand(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['createCommand']>[0]));
+        return new CommandAPI(this.configuration).createCommand(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['createCommand']>[0]);
     }
 
     /**
@@ -539,7 +538,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`createFade: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).createFade(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['createFade']>[0]));
+        return new CommandAPI(this.configuration).createFade(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['createFade']>[0]);
     }
 
     /**
@@ -602,7 +601,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`createMove: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).createMove(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['createMove']>[0]));
+        return new CommandAPI(this.configuration).createMove(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['createMove']>[0]);
     }
 
     /**
@@ -665,7 +664,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`createMoveX: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).createMoveX(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['createMoveX']>[0]));
+        return new CommandAPI(this.configuration).createMoveX(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['createMoveX']>[0]);
     }
 
     /**
@@ -728,7 +727,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`createMoveY: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).createMoveY(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['createMoveY']>[0]));
+        return new CommandAPI(this.configuration).createMoveY(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['createMoveY']>[0]);
     }
 
     /**
@@ -789,7 +788,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`createParameter: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).createParameter(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['createParameter']>[0]));
+        return new CommandAPI(this.configuration).createParameter(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['createParameter']>[0]);
     }
 
     /**
@@ -852,7 +851,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`createRotate: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).createRotate(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['createRotate']>[0]));
+        return new CommandAPI(this.configuration).createRotate(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['createRotate']>[0]);
     }
 
     /**
@@ -915,7 +914,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`createScale: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).createScale(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['createScale']>[0]));
+        return new CommandAPI(this.configuration).createScale(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['createScale']>[0]);
     }
 
     /**
@@ -978,7 +977,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`createScaleVec: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).createScaleVec(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['createScaleVec']>[0]));
+        return new CommandAPI(this.configuration).createScaleVec(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['createScaleVec']>[0]);
     }
 
     /**
@@ -1024,7 +1023,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`duplicateCommands: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).duplicateCommands(options)).value;
+        return new CommandAPI(this.configuration).duplicateCommands(options).value;
     }
 
     /**
@@ -1070,7 +1069,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`filterCommands: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).filterCommands(options)).value;
+        return new CommandAPI(this.configuration).filterCommands(options).value;
     }
 
     /**
@@ -1116,7 +1115,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`flattenCommands: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).flattenCommands(options)).value;
+        return new CommandAPI(this.configuration).flattenCommands(options).value;
     }
 
     /**
@@ -1162,7 +1161,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`mapCommands: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).mapCommands(options)).value;
+        return new CommandAPI(this.configuration).mapCommands(options).value;
     }
 
     /**
@@ -1208,7 +1207,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`mergeCommands: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).mergeCommands(options)).value;
+        return new CommandAPI(this.configuration).mergeCommands(options).value;
     }
 
     /**
@@ -1254,7 +1253,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`quantizeCommands: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).quantizeCommands(options)).value;
+        return new CommandAPI(this.configuration).quantizeCommands(options).value;
     }
 
     /**
@@ -1300,7 +1299,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`randomizeCommands: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).randomizeCommands(options)).value;
+        return new CommandAPI(this.configuration).randomizeCommands(options).value;
     }
 
     /**
@@ -1346,7 +1345,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`removeCommands: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).removeCommands(options)).value;
+        return new CommandAPI(this.configuration).removeCommands(options).value;
     }
 
     /**
@@ -1383,7 +1382,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`reverseCommands: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).reverseCommands(options)).value;
+        return new CommandAPI(this.configuration).reverseCommands(options).value;
     }
 
     /**
@@ -1431,7 +1430,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`scaleCommands: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).scaleCommands(options)).value;
+        return new CommandAPI(this.configuration).scaleCommands(options).value;
     }
 
     /**
@@ -1477,7 +1476,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`selectCommands: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).selectCommands(options)).value;
+        return new CommandAPI(this.configuration).selectCommands(options).value;
     }
 
     /**
@@ -1513,7 +1512,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`setEasing: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).setEasing(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['setEasing']>[0])).value;
+        return new CommandAPI(this.configuration).setEasing(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['setEasing']>[0]).value;
     }
 
     /**
@@ -1549,7 +1548,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`shiftCommands: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).shiftCommands(options)).value;
+        return new CommandAPI(this.configuration).shiftCommands(options).value;
     }
 
     /**
@@ -1585,6 +1584,6 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`splitCommands: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new CommandAPI(this.configuration).splitCommands(options)).value;
+        return new CommandAPI(this.configuration).splitCommands(options).value;
     }
 }

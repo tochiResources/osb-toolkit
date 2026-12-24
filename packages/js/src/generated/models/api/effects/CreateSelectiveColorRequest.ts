@@ -185,14 +185,14 @@ export function instanceOfCreateSelectiveColorRequest(value: object): value is C
 /**
  * Decodes JSON data into `CreateSelectiveColorRequest`.
  */
-export function CreateSelectiveColorRequestFromJSON(json: any): CreateSelectiveColorRequest {
-    return CreateSelectiveColorRequestFromJSONTyped(json, false);
+export function CreateSelectiveColorRequestFromWire(json: any): CreateSelectiveColorRequest {
+    return CreateSelectiveColorRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateSelectiveColorRequest`, optionally ignoring discriminators.
  */
-export function CreateSelectiveColorRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateSelectiveColorRequest {
+export function CreateSelectiveColorRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateSelectiveColorRequest {
     if (json == null) {
         return json;
     }
@@ -242,14 +242,14 @@ export function CreateSelectiveColorRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `CreateSelectiveColorRequest` as JSON-compatible data.
  */
-export function CreateSelectiveColorRequestToJSON(json: any): CreateSelectiveColorRequest {
-    return CreateSelectiveColorRequestToJSONTyped(json, false);
+export function CreateSelectiveColorRequestToWire(json: any): CreateSelectiveColorRequest {
+    return CreateSelectiveColorRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateSelectiveColorRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateSelectiveColorRequestToJSONTyped(value?: CreateSelectiveColorRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateSelectiveColorRequestToWireTyped(value?: CreateSelectiveColorRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

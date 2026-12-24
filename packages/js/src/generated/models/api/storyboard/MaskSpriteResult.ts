@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { MaskReport } from '../../storyboard/MaskReport';
 import {
-    MaskReportFromJSON,
-    MaskReportFromJSONTyped,
-    MaskReportToJSON,
-    MaskReportToJSONTyped,
+    MaskReportFromWire,
+    MaskReportFromWireTyped,
+    MaskReportToWire,
+    MaskReportToWireTyped,
 } from '../../storyboard/MaskReport';
 import type { StoryboardSprite } from '../../storyboard/StoryboardSprite';
 import {
-    StoryboardSpriteFromJSON,
-    StoryboardSpriteFromJSONTyped,
-    StoryboardSpriteToJSON,
-    StoryboardSpriteToJSONTyped,
+    StoryboardSpriteFromWire,
+    StoryboardSpriteFromWireTyped,
+    StoryboardSpriteToWire,
+    StoryboardSpriteToWireTyped,
 } from '../../storyboard/StoryboardSprite';
 
 /**
@@ -57,43 +57,43 @@ export function instanceOfMaskSpriteResult(value: object): value is MaskSpriteRe
 /**
  * Decodes JSON data into `MaskSpriteResult`.
  */
-export function MaskSpriteResultFromJSON(json: any): MaskSpriteResult {
-    return MaskSpriteResultFromJSONTyped(json, false);
+export function MaskSpriteResultFromWire(json: any): MaskSpriteResult {
+    return MaskSpriteResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MaskSpriteResult`, optionally ignoring discriminators.
  */
-export function MaskSpriteResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): MaskSpriteResult {
+export function MaskSpriteResultFromWireTyped(json: any, ignoreDiscriminator: boolean): MaskSpriteResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'report': MaskReportFromJSON(json['report']),
-        'sprite': StoryboardSpriteFromJSON(json['sprite']),
+        'report': MaskReportFromWire(json['report']),
+        'sprite': StoryboardSpriteFromWire(json['sprite']),
     };
 }
 
 /**
  * Encodes `MaskSpriteResult` as JSON-compatible data.
  */
-export function MaskSpriteResultToJSON(json: any): MaskSpriteResult {
-    return MaskSpriteResultToJSONTyped(json, false);
+export function MaskSpriteResultToWire(json: any): MaskSpriteResult {
+    return MaskSpriteResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `MaskSpriteResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MaskSpriteResultToJSONTyped(value?: MaskSpriteResult | null, ignoreDiscriminator: boolean = false): any {
+export function MaskSpriteResultToWireTyped(value?: MaskSpriteResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'report': MaskReportToJSON(value['report']),
-        'sprite': StoryboardSpriteToJSON(value['sprite']),
+        'report': MaskReportToWire(value['report']),
+        'sprite': StoryboardSpriteToWire(value['sprite']),
     };
 }
 

@@ -38,14 +38,14 @@ export function instanceOfMathTruncRequest(value: object): value is MathTruncReq
 /**
  * Decodes JSON data into `MathTruncRequest`.
  */
-export function MathTruncRequestFromJSON(json: any): MathTruncRequest {
-    return MathTruncRequestFromJSONTyped(json, false);
+export function MathTruncRequestFromWire(json: any): MathTruncRequest {
+    return MathTruncRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathTruncRequest`, optionally ignoring discriminators.
  */
-export function MathTruncRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathTruncRequest {
+export function MathTruncRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathTruncRequest {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function MathTruncRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `MathTruncRequest` as JSON-compatible data.
  */
-export function MathTruncRequestToJSON(json: any): MathTruncRequest {
-    return MathTruncRequestToJSONTyped(json, false);
+export function MathTruncRequestToWire(json: any): MathTruncRequest {
+    return MathTruncRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathTruncRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathTruncRequestToJSONTyped(value?: MathTruncRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MathTruncRequestToWireTyped(value?: MathTruncRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

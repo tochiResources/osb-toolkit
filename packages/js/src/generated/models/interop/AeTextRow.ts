@@ -173,14 +173,14 @@ export function instanceOfAeTextRow(value: object): value is AeTextRow {
 /**
  * Decodes JSON data into `AeTextRow`.
  */
-export function AeTextRowFromJSON(json: any): AeTextRow {
-    return AeTextRowFromJSONTyped(json, false);
+export function AeTextRowFromWire(json: any): AeTextRow {
+    return AeTextRowFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeTextRow`, optionally ignoring discriminators.
  */
-export function AeTextRowFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeTextRow {
+export function AeTextRowFromWireTyped(json: any, ignoreDiscriminator: boolean): AeTextRow {
     if (json == null) {
         return json;
     }
@@ -227,14 +227,14 @@ export function AeTextRowFromJSONTyped(json: any, ignoreDiscriminator: boolean):
 /**
  * Encodes `AeTextRow` as JSON-compatible data.
  */
-export function AeTextRowToJSON(json: any): AeTextRow {
-    return AeTextRowToJSONTyped(json, false);
+export function AeTextRowToWire(json: any): AeTextRow {
+    return AeTextRowToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeTextRow` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeTextRowToJSONTyped(value?: AeTextRow | null, ignoreDiscriminator: boolean = false): any {
+export function AeTextRowToWireTyped(value?: AeTextRow | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

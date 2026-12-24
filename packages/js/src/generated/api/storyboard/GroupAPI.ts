@@ -15,153 +15,153 @@
 import * as runtime from '../../runtime';
 import {
     type BoolResult,
-    BoolResultFromJSON,
-    BoolResultToJSON,
+    BoolResultFromWire,
+    BoolResultToWire,
 } from '../../models/index';
 import {
     type CreateAnimationRequest,
-    CreateAnimationRequestFromJSON,
-    CreateAnimationRequestToJSON,
+    CreateAnimationRequestFromWire,
+    CreateAnimationRequestToWire,
 } from '../../models/index';
 import {
     type CreateSampleRequest,
-    CreateSampleRequestFromJSON,
-    CreateSampleRequestToJSON,
+    CreateSampleRequestFromWire,
+    CreateSampleRequestToWire,
 } from '../../models/index';
 import {
     type CreateSpriteRequest,
-    CreateSpriteRequestFromJSON,
-    CreateSpriteRequestToJSON,
+    CreateSpriteRequestFromWire,
+    CreateSpriteRequestToWire,
 } from '../../models/index';
 import {
     type GroupAddIndexRequest,
-    GroupAddIndexRequestFromJSON,
-    GroupAddIndexRequestToJSON,
+    GroupAddIndexRequestFromWire,
+    GroupAddIndexRequestToWire,
 } from '../../models/index';
 import {
     type GroupBoundsRequest,
-    GroupBoundsRequestFromJSON,
-    GroupBoundsRequestToJSON,
+    GroupBoundsRequestFromWire,
+    GroupBoundsRequestToWire,
 } from '../../models/index';
 import {
     type GroupChangePositionRequest,
-    GroupChangePositionRequestFromJSON,
-    GroupChangePositionRequestToJSON,
+    GroupChangePositionRequestFromWire,
+    GroupChangePositionRequestToWire,
 } from '../../models/index';
 import {
     type GroupClearCommandsRequest,
-    GroupClearCommandsRequestFromJSON,
-    GroupClearCommandsRequestToJSON,
+    GroupClearCommandsRequestFromWire,
+    GroupClearCommandsRequestToWire,
 } from '../../models/index';
 import {
     type GroupClearRequest,
-    GroupClearRequestFromJSON,
-    GroupClearRequestToJSON,
+    GroupClearRequestFromWire,
+    GroupClearRequestToWire,
 } from '../../models/index';
 import {
     type GroupCommandRequest,
-    GroupCommandRequestFromJSON,
-    GroupCommandRequestToJSON,
+    GroupCommandRequestFromWire,
+    GroupCommandRequestToWire,
 } from '../../models/index';
 import {
     type GroupDiscardResult,
-    GroupDiscardResultFromJSON,
-    GroupDiscardResultToJSON,
+    GroupDiscardResultFromWire,
+    GroupDiscardResultToWire,
 } from '../../models/index';
 import {
     type GroupFlushResult,
-    GroupFlushResultFromJSON,
-    GroupFlushResultToJSON,
+    GroupFlushResultFromWire,
+    GroupFlushResultToWire,
 } from '../../models/index';
 import {
     type GroupIndexesResult,
-    GroupIndexesResultFromJSON,
-    GroupIndexesResultToJSON,
+    GroupIndexesResultFromWire,
+    GroupIndexesResultToWire,
 } from '../../models/index';
 import {
     type GroupInitialStateRequest,
-    GroupInitialStateRequestFromJSON,
-    GroupInitialStateRequestToJSON,
+    GroupInitialStateRequestFromWire,
+    GroupInitialStateRequestToWire,
 } from '../../models/index';
 import {
     type GroupRequest,
-    GroupRequestFromJSON,
-    GroupRequestToJSON,
+    GroupRequestFromWire,
+    GroupRequestToWire,
 } from '../../models/index';
 import {
     type GroupReverseDepthRequest,
-    GroupReverseDepthRequestFromJSON,
-    GroupReverseDepthRequestToJSON,
+    GroupReverseDepthRequestFromWire,
+    GroupReverseDepthRequestToWire,
 } from '../../models/index';
 import {
     type GroupTimeRequest,
-    GroupTimeRequestFromJSON,
-    GroupTimeRequestToJSON,
+    GroupTimeRequestFromWire,
+    GroupTimeRequestToWire,
 } from '../../models/index';
 import {
     type Handle,
-    HandleFromJSON,
-    HandleToJSON,
+    HandleFromWire,
+    HandleToWire,
 } from '../../models/index';
 import {
     type HandleRequest,
-    HandleRequestFromJSON,
-    HandleRequestToJSON,
+    HandleRequestFromWire,
+    HandleRequestToWire,
 } from '../../models/index';
 import {
     type LayerHandle,
-    LayerHandleFromJSON,
-    LayerHandleToJSON,
+    LayerHandleFromWire,
+    LayerHandleToWire,
 } from '../../models/index';
 import {
     type LayerObjectRequest,
-    LayerObjectRequestFromJSON,
-    LayerObjectRequestToJSON,
+    LayerObjectRequestFromWire,
+    LayerObjectRequestToWire,
 } from '../../models/index';
 import {
     type LayerTextCreateRequest,
-    LayerTextCreateRequestFromJSON,
-    LayerTextCreateRequestToJSON,
+    LayerTextCreateRequestFromWire,
+    LayerTextCreateRequestToWire,
 } from '../../models/index';
 import {
     type OkResult,
-    OkResultFromJSON,
-    OkResultToJSON,
+    OkResultFromWire,
+    OkResultToWire,
 } from '../../models/index';
 import {
     type SampleHandle,
-    SampleHandleFromJSON,
-    SampleHandleToJSON,
+    SampleHandleFromWire,
+    SampleHandleToWire,
 } from '../../models/index';
 import {
     type SamplesResult,
-    SamplesResultFromJSON,
-    SamplesResultToJSON,
+    SamplesResultFromWire,
+    SamplesResultToWire,
 } from '../../models/index';
 import {
     type SpriteCommandStats,
-    SpriteCommandStatsFromJSON,
-    SpriteCommandStatsToJSON,
+    SpriteCommandStatsFromWire,
+    SpriteCommandStatsToWire,
 } from '../../models/index';
 import {
     type SpriteCommandsResult,
-    SpriteCommandsResultFromJSON,
-    SpriteCommandsResultToJSON,
+    SpriteCommandsResultFromWire,
+    SpriteCommandsResultToWire,
 } from '../../models/index';
 import {
     type SpriteState,
-    SpriteStateFromJSON,
-    SpriteStateToJSON,
+    SpriteStateFromWire,
+    SpriteStateToWire,
 } from '../../models/index';
 import {
     type SpritesResult,
-    SpritesResultFromJSON,
-    SpritesResultToJSON,
+    SpritesResultFromWire,
+    SpritesResultToWire,
 } from '../../models/index';
 import {
     type TimeRangeResult,
-    TimeRangeResultFromJSON,
-    TimeRangeResultToJSON,
+    TimeRangeResultFromWire,
+    TimeRangeResultToWire,
 } from '../../models/index';
 
 /**
@@ -192,9 +192,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GroupAddIndexRequestToJSON(requestParameters['groupAddIndexRequest']),
+            body: GroupAddIndexRequestToWire(groupAddIndexRequest),
+            onProgress: (groupAddIndexRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -219,9 +220,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GroupChangePositionRequestToJSON(requestParameters['groupChangePositionRequest']),
+            body: GroupChangePositionRequestToWire(groupChangePositionRequest),
+            onProgress: (groupChangePositionRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -246,9 +248,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GroupClearRequestToJSON(requestParameters['groupClearRequest']),
+            body: GroupClearRequestToWire(groupClearRequest),
+            onProgress: (groupClearRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -273,9 +276,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GroupClearCommandsRequestToJSON(requestParameters['groupClearCommandsRequest']),
+            body: GroupClearCommandsRequestToWire(groupClearCommandsRequest),
+            onProgress: (groupClearCommandsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -300,9 +304,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GroupCommandRequestToJSON(requestParameters['groupCommandRequest']),
+            body: GroupCommandRequestToWire(groupCommandRequest),
+            onProgress: (groupCommandRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -327,9 +332,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GroupRequestToJSON(requestParameters['groupRequest']),
+            body: GroupRequestToWire(groupRequest),
+            onProgress: (groupRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SpriteCommandStatsFromJSON(response.json());
+        return SpriteCommandStatsFromWire(response.json());
     }
 
     /**
@@ -354,9 +360,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GroupRequestToJSON(requestParameters['groupRequest']),
+            body: GroupRequestToWire(groupRequest),
+            onProgress: (groupRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SpriteCommandsResultFromJSON(response.json());
+        return SpriteCommandsResultFromWire(response.json());
     }
 
     /**
@@ -381,9 +388,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateAnimationRequestToJSON(requestParameters['createAnimationRequest']),
+            body: CreateAnimationRequestToWire(createAnimationRequest),
+            onProgress: (createAnimationRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return HandleFromJSON(response.json());
+        return HandleFromWire(response.json());
     }
 
     /**
@@ -408,9 +416,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GroupRequestToJSON(requestParameters['groupRequest']),
+            body: GroupRequestToWire(groupRequest),
+            onProgress: (groupRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return LayerHandleFromJSON(response.json());
+        return LayerHandleFromWire(response.json());
     }
 
     /**
@@ -435,9 +444,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateSampleRequestToJSON(requestParameters['createSampleRequest']),
+            body: CreateSampleRequestToWire(createSampleRequest),
+            onProgress: (createSampleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SampleHandleFromJSON(response.json());
+        return SampleHandleFromWire(response.json());
     }
 
     /**
@@ -462,9 +472,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateSpriteRequestToJSON(requestParameters['createSpriteRequest']),
+            body: CreateSpriteRequestToWire(createSpriteRequest),
+            onProgress: (createSpriteRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return HandleFromJSON(response.json());
+        return HandleFromWire(response.json());
     }
 
     /**
@@ -489,9 +500,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: LayerTextCreateRequestToJSON(requestParameters['layerTextCreateRequest']),
+            body: LayerTextCreateRequestToWire(layerTextCreateRequest),
+            onProgress: (layerTextCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return LayerHandleFromJSON(response.json());
+        return LayerHandleFromWire(response.json());
     }
 
     /**
@@ -516,9 +528,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GroupRequestToJSON(requestParameters['groupRequest']),
+            body: GroupRequestToWire(groupRequest),
+            onProgress: (groupRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return GroupDiscardResultFromJSON(response.json());
+        return GroupDiscardResultFromWire(response.json());
     }
 
     /**
@@ -543,9 +556,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: HandleRequestToJSON(requestParameters['handleRequest']),
+            body: HandleRequestToWire(handleRequest),
+            onProgress: (handleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -570,9 +584,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GroupRequestToJSON(requestParameters['groupRequest']),
+            body: GroupRequestToWire(groupRequest),
+            onProgress: (groupRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return GroupFlushResultFromJSON(response.json());
+        return GroupFlushResultFromWire(response.json());
     }
 
     /**
@@ -597,9 +612,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: LayerObjectRequestToJSON(requestParameters['layerObjectRequest']),
+            body: LayerObjectRequestToWire(layerObjectRequest),
+            onProgress: (layerObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return HandleFromJSON(response.json());
+        return HandleFromWire(response.json());
     }
 
     /**
@@ -624,9 +640,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: LayerObjectRequestToJSON(requestParameters['layerObjectRequest']),
+            body: LayerObjectRequestToWire(layerObjectRequest),
+            onProgress: (layerObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SampleHandleFromJSON(response.json());
+        return SampleHandleFromWire(response.json());
     }
 
     /**
@@ -651,9 +668,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: LayerObjectRequestToJSON(requestParameters['layerObjectRequest']),
+            body: LayerObjectRequestToWire(layerObjectRequest),
+            onProgress: (layerObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return HandleFromJSON(response.json());
+        return HandleFromWire(response.json());
     }
 
     /**
@@ -678,9 +696,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GroupBoundsRequestToJSON(requestParameters['groupBoundsRequest']),
+            body: GroupBoundsRequestToWire(groupBoundsRequest),
+            onProgress: (groupBoundsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -705,9 +724,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GroupRequestToJSON(requestParameters['groupRequest']),
+            body: GroupRequestToWire(groupRequest),
+            onProgress: (groupRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return GroupIndexesResultFromJSON(response.json());
+        return GroupIndexesResultFromWire(response.json());
     }
 
     /**
@@ -732,9 +752,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GroupTimeRequestToJSON(requestParameters['groupTimeRequest']),
+            body: GroupTimeRequestToWire(groupTimeRequest),
+            onProgress: (groupTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -759,9 +780,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GroupRequestToJSON(requestParameters['groupRequest']),
+            body: GroupRequestToWire(groupRequest),
+            onProgress: (groupRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -786,9 +808,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GroupRequestToJSON(requestParameters['groupRequest']),
+            body: GroupRequestToWire(groupRequest),
+            onProgress: (groupRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -813,9 +836,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GroupReverseDepthRequestToJSON(requestParameters['groupReverseDepthRequest']),
+            body: GroupReverseDepthRequestToWire(groupReverseDepthRequest),
+            onProgress: (groupReverseDepthRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -840,9 +864,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GroupRequestToJSON(requestParameters['groupRequest']),
+            body: GroupRequestToWire(groupRequest),
+            onProgress: (groupRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SamplesResultFromJSON(response.json());
+        return SamplesResultFromWire(response.json());
     }
 
     /**
@@ -867,9 +892,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GroupInitialStateRequestToJSON(requestParameters['groupInitialStateRequest']),
+            body: GroupInitialStateRequestToWire(groupInitialStateRequest),
+            onProgress: (groupInitialStateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SpriteStateFromJSON(response.json());
+        return SpriteStateFromWire(response.json());
     }
 
     /**
@@ -894,9 +920,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GroupRequestToJSON(requestParameters['groupRequest']),
+            body: GroupRequestToWire(groupRequest),
+            onProgress: (groupRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SpritesResultFromJSON(response.json());
+        return SpritesResultFromWire(response.json());
     }
 
     /**
@@ -921,9 +948,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GroupTimeRequestToJSON(requestParameters['groupTimeRequest']),
+            body: GroupTimeRequestToWire(groupTimeRequest),
+            onProgress: (groupTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SpriteStateFromJSON(response.json());
+        return SpriteStateFromWire(response.json());
     }
 
     /**
@@ -948,9 +976,10 @@ export class GroupAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: GroupRequestToJSON(requestParameters['groupRequest']),
+            body: GroupRequestToWire(groupRequest),
+            onProgress: (groupRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimeRangeResultFromJSON(response.json());
+        return TimeRangeResultFromWire(response.json());
     }
 
 }

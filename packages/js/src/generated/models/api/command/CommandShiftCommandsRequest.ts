@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfCommandShiftCommandsRequest(value: object): value is C
 /**
  * Decodes JSON data into `CommandShiftCommandsRequest`.
  */
-export function CommandShiftCommandsRequestFromJSON(json: any): CommandShiftCommandsRequest {
-    return CommandShiftCommandsRequestFromJSONTyped(json, false);
+export function CommandShiftCommandsRequestFromWire(json: any): CommandShiftCommandsRequest {
+    return CommandShiftCommandsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandShiftCommandsRequest`, optionally ignoring discriminators.
  */
-export function CommandShiftCommandsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandShiftCommandsRequest {
+export function CommandShiftCommandsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandShiftCommandsRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
+        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
         'delta': json['delta'],
     };
 }
@@ -71,21 +71,21 @@ export function CommandShiftCommandsRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `CommandShiftCommandsRequest` as JSON-compatible data.
  */
-export function CommandShiftCommandsRequestToJSON(json: any): CommandShiftCommandsRequest {
-    return CommandShiftCommandsRequestToJSONTyped(json, false);
+export function CommandShiftCommandsRequestToWire(json: any): CommandShiftCommandsRequest {
+    return CommandShiftCommandsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandShiftCommandsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandShiftCommandsRequestToJSONTyped(value?: CommandShiftCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CommandShiftCommandsRequestToWireTyped(value?: CommandShiftCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
+        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
         'delta': value['delta'],
     };
 }

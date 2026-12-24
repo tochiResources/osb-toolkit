@@ -47,14 +47,14 @@ export function instanceOfAeParseOptions(value: object): value is AeParseOptions
 /**
  * Decodes JSON data into `AeParseOptions`.
  */
-export function AeParseOptionsFromJSON(json: any): AeParseOptions {
-    return AeParseOptionsFromJSONTyped(json, false);
+export function AeParseOptionsFromWire(json: any): AeParseOptions {
+    return AeParseOptionsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeParseOptions`, optionally ignoring discriminators.
  */
-export function AeParseOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeParseOptions {
+export function AeParseOptionsFromWireTyped(json: any, ignoreDiscriminator: boolean): AeParseOptions {
     if (json == null) {
         return json;
     }
@@ -69,14 +69,14 @@ export function AeParseOptionsFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `AeParseOptions` as JSON-compatible data.
  */
-export function AeParseOptionsToJSON(json: any): AeParseOptions {
-    return AeParseOptionsToJSONTyped(json, false);
+export function AeParseOptionsToWire(json: any): AeParseOptions {
+    return AeParseOptionsToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeParseOptions` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeParseOptionsToJSONTyped(value?: AeParseOptions | null, ignoreDiscriminator: boolean = false): any {
+export function AeParseOptionsToWireTyped(value?: AeParseOptions | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 
 /**
@@ -54,21 +54,21 @@ export function instanceOfCommandScaleCommandsRequest(value: object): value is C
 /**
  * Decodes JSON data into `CommandScaleCommandsRequest`.
  */
-export function CommandScaleCommandsRequestFromJSON(json: any): CommandScaleCommandsRequest {
-    return CommandScaleCommandsRequestFromJSONTyped(json, false);
+export function CommandScaleCommandsRequestFromWire(json: any): CommandScaleCommandsRequest {
+    return CommandScaleCommandsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandScaleCommandsRequest`, optionally ignoring discriminators.
  */
-export function CommandScaleCommandsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandScaleCommandsRequest {
+export function CommandScaleCommandsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandScaleCommandsRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'anchor': json['anchor'] === undefined ? undefined : json['anchor'] === null ? null : json['anchor'],
-        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
+        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
         'factor': json['factor'],
     };
 }
@@ -76,14 +76,14 @@ export function CommandScaleCommandsRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `CommandScaleCommandsRequest` as JSON-compatible data.
  */
-export function CommandScaleCommandsRequestToJSON(json: any): CommandScaleCommandsRequest {
-    return CommandScaleCommandsRequestToJSONTyped(json, false);
+export function CommandScaleCommandsRequestToWire(json: any): CommandScaleCommandsRequest {
+    return CommandScaleCommandsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandScaleCommandsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandScaleCommandsRequestToJSONTyped(value?: CommandScaleCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CommandScaleCommandsRequestToWireTyped(value?: CommandScaleCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -91,7 +91,7 @@ export function CommandScaleCommandsRequestToJSONTyped(value?: CommandScaleComma
     return {
         
         'anchor': value['anchor'],
-        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
+        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
         'factor': value['factor'],
     };
 }

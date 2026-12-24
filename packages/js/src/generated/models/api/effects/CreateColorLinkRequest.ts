@@ -57,14 +57,14 @@ export function instanceOfCreateColorLinkRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateColorLinkRequest`.
  */
-export function CreateColorLinkRequestFromJSON(json: any): CreateColorLinkRequest {
-    return CreateColorLinkRequestFromJSONTyped(json, false);
+export function CreateColorLinkRequestFromWire(json: any): CreateColorLinkRequest {
+    return CreateColorLinkRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateColorLinkRequest`, optionally ignoring discriminators.
  */
-export function CreateColorLinkRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateColorLinkRequest {
+export function CreateColorLinkRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateColorLinkRequest {
     if (json == null) {
         return json;
     }
@@ -82,14 +82,14 @@ export function CreateColorLinkRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateColorLinkRequest` as JSON-compatible data.
  */
-export function CreateColorLinkRequestToJSON(json: any): CreateColorLinkRequest {
-    return CreateColorLinkRequestToJSONTyped(json, false);
+export function CreateColorLinkRequestToWire(json: any): CreateColorLinkRequest {
+    return CreateColorLinkRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateColorLinkRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateColorLinkRequestToJSONTyped(value?: CreateColorLinkRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateColorLinkRequestToWireTyped(value?: CreateColorLinkRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

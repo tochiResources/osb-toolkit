@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -92,65 +92,65 @@ export function instanceOfCreateBezierWarpRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreateBezierWarpRequest`.
  */
-export function CreateBezierWarpRequestFromJSON(json: any): CreateBezierWarpRequest {
-    return CreateBezierWarpRequestFromJSONTyped(json, false);
+export function CreateBezierWarpRequestFromWire(json: any): CreateBezierWarpRequest {
+    return CreateBezierWarpRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateBezierWarpRequest`, optionally ignoring discriminators.
  */
-export function CreateBezierWarpRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBezierWarpRequest {
+export function CreateBezierWarpRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateBezierWarpRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'bottomLeftTangent': json['bottomLeftTangent'] === undefined ? undefined : json['bottomLeftTangent'] === null ? null : Vector2FromJSON(json['bottomLeftTangent']),
-        'bottomRightTangent': json['bottomRightTangent'] === undefined ? undefined : json['bottomRightTangent'] === null ? null : Vector2FromJSON(json['bottomRightTangent']),
-        'bottomRightVertex': json['bottomRightVertex'] === undefined ? undefined : json['bottomRightVertex'] === null ? null : Vector2FromJSON(json['bottomRightVertex']),
-        'leftBottomTangent': json['leftBottomTangent'] === undefined ? undefined : json['leftBottomTangent'] === null ? null : Vector2FromJSON(json['leftBottomTangent']),
-        'leftBottomVertex': json['leftBottomVertex'] === undefined ? undefined : json['leftBottomVertex'] === null ? null : Vector2FromJSON(json['leftBottomVertex']),
-        'leftTopTangent': json['leftTopTangent'] === undefined ? undefined : json['leftTopTangent'] === null ? null : Vector2FromJSON(json['leftTopTangent']),
+        'bottomLeftTangent': json['bottomLeftTangent'] === undefined ? undefined : json['bottomLeftTangent'] === null ? null : Vector2FromWire(json['bottomLeftTangent']),
+        'bottomRightTangent': json['bottomRightTangent'] === undefined ? undefined : json['bottomRightTangent'] === null ? null : Vector2FromWire(json['bottomRightTangent']),
+        'bottomRightVertex': json['bottomRightVertex'] === undefined ? undefined : json['bottomRightVertex'] === null ? null : Vector2FromWire(json['bottomRightVertex']),
+        'leftBottomTangent': json['leftBottomTangent'] === undefined ? undefined : json['leftBottomTangent'] === null ? null : Vector2FromWire(json['leftBottomTangent']),
+        'leftBottomVertex': json['leftBottomVertex'] === undefined ? undefined : json['leftBottomVertex'] === null ? null : Vector2FromWire(json['leftBottomVertex']),
+        'leftTopTangent': json['leftTopTangent'] === undefined ? undefined : json['leftTopTangent'] === null ? null : Vector2FromWire(json['leftTopTangent']),
         'quality': json['quality'] === undefined ? undefined : json['quality'] === null ? null : json['quality'],
-        'rightBottomTangent': json['rightBottomTangent'] === undefined ? undefined : json['rightBottomTangent'] === null ? null : Vector2FromJSON(json['rightBottomTangent']),
-        'rightTopTangent': json['rightTopTangent'] === undefined ? undefined : json['rightTopTangent'] === null ? null : Vector2FromJSON(json['rightTopTangent']),
-        'rightTopVertex': json['rightTopVertex'] === undefined ? undefined : json['rightTopVertex'] === null ? null : Vector2FromJSON(json['rightTopVertex']),
-        'topLeftTangent': json['topLeftTangent'] === undefined ? undefined : json['topLeftTangent'] === null ? null : Vector2FromJSON(json['topLeftTangent']),
-        'topLeftVertex': json['topLeftVertex'] === undefined ? undefined : json['topLeftVertex'] === null ? null : Vector2FromJSON(json['topLeftVertex']),
-        'topRightTangent': json['topRightTangent'] === undefined ? undefined : json['topRightTangent'] === null ? null : Vector2FromJSON(json['topRightTangent']),
+        'rightBottomTangent': json['rightBottomTangent'] === undefined ? undefined : json['rightBottomTangent'] === null ? null : Vector2FromWire(json['rightBottomTangent']),
+        'rightTopTangent': json['rightTopTangent'] === undefined ? undefined : json['rightTopTangent'] === null ? null : Vector2FromWire(json['rightTopTangent']),
+        'rightTopVertex': json['rightTopVertex'] === undefined ? undefined : json['rightTopVertex'] === null ? null : Vector2FromWire(json['rightTopVertex']),
+        'topLeftTangent': json['topLeftTangent'] === undefined ? undefined : json['topLeftTangent'] === null ? null : Vector2FromWire(json['topLeftTangent']),
+        'topLeftVertex': json['topLeftVertex'] === undefined ? undefined : json['topLeftVertex'] === null ? null : Vector2FromWire(json['topLeftVertex']),
+        'topRightTangent': json['topRightTangent'] === undefined ? undefined : json['topRightTangent'] === null ? null : Vector2FromWire(json['topRightTangent']),
     };
 }
 
 /**
  * Encodes `CreateBezierWarpRequest` as JSON-compatible data.
  */
-export function CreateBezierWarpRequestToJSON(json: any): CreateBezierWarpRequest {
-    return CreateBezierWarpRequestToJSONTyped(json, false);
+export function CreateBezierWarpRequestToWire(json: any): CreateBezierWarpRequest {
+    return CreateBezierWarpRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateBezierWarpRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateBezierWarpRequestToJSONTyped(value?: CreateBezierWarpRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateBezierWarpRequestToWireTyped(value?: CreateBezierWarpRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'bottomLeftTangent': Vector2ToJSON(value['bottomLeftTangent']),
-        'bottomRightTangent': Vector2ToJSON(value['bottomRightTangent']),
-        'bottomRightVertex': Vector2ToJSON(value['bottomRightVertex']),
-        'leftBottomTangent': Vector2ToJSON(value['leftBottomTangent']),
-        'leftBottomVertex': Vector2ToJSON(value['leftBottomVertex']),
-        'leftTopTangent': Vector2ToJSON(value['leftTopTangent']),
+        'bottomLeftTangent': Vector2ToWire(value['bottomLeftTangent']),
+        'bottomRightTangent': Vector2ToWire(value['bottomRightTangent']),
+        'bottomRightVertex': Vector2ToWire(value['bottomRightVertex']),
+        'leftBottomTangent': Vector2ToWire(value['leftBottomTangent']),
+        'leftBottomVertex': Vector2ToWire(value['leftBottomVertex']),
+        'leftTopTangent': Vector2ToWire(value['leftTopTangent']),
         'quality': value['quality'],
-        'rightBottomTangent': Vector2ToJSON(value['rightBottomTangent']),
-        'rightTopTangent': Vector2ToJSON(value['rightTopTangent']),
-        'rightTopVertex': Vector2ToJSON(value['rightTopVertex']),
-        'topLeftTangent': Vector2ToJSON(value['topLeftTangent']),
-        'topLeftVertex': Vector2ToJSON(value['topLeftVertex']),
-        'topRightTangent': Vector2ToJSON(value['topRightTangent']),
+        'rightBottomTangent': Vector2ToWire(value['rightBottomTangent']),
+        'rightTopTangent': Vector2ToWire(value['rightTopTangent']),
+        'rightTopVertex': Vector2ToWire(value['rightTopVertex']),
+        'topLeftTangent': Vector2ToWire(value['topLeftTangent']),
+        'topLeftVertex': Vector2ToWire(value['topLeftVertex']),
+        'topRightTangent': Vector2ToWire(value['topRightTangent']),
     };
 }
 

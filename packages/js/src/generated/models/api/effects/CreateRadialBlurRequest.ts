@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -60,14 +60,14 @@ export function instanceOfCreateRadialBlurRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreateRadialBlurRequest`.
  */
-export function CreateRadialBlurRequestFromJSON(json: any): CreateRadialBlurRequest {
-    return CreateRadialBlurRequestFromJSONTyped(json, false);
+export function CreateRadialBlurRequestFromWire(json: any): CreateRadialBlurRequest {
+    return CreateRadialBlurRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateRadialBlurRequest`, optionally ignoring discriminators.
  */
-export function CreateRadialBlurRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateRadialBlurRequest {
+export function CreateRadialBlurRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateRadialBlurRequest {
     if (json == null) {
         return json;
     }
@@ -75,7 +75,7 @@ export function CreateRadialBlurRequestFromJSONTyped(json: any, ignoreDiscrimina
         
         'amount': json['amount'] === undefined ? undefined : json['amount'] === null ? null : json['amount'],
         'antialiasing': json['antialiasing'] === undefined ? undefined : json['antialiasing'] === null ? null : json['antialiasing'],
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
         'randomSeed': json['randomSeed'] === undefined ? undefined : json['randomSeed'] === null ? null : json['randomSeed'],
         'type': json['type'] === undefined ? undefined : json['type'] === null ? null : json['type'],
     };
@@ -84,14 +84,14 @@ export function CreateRadialBlurRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreateRadialBlurRequest` as JSON-compatible data.
  */
-export function CreateRadialBlurRequestToJSON(json: any): CreateRadialBlurRequest {
-    return CreateRadialBlurRequestToJSONTyped(json, false);
+export function CreateRadialBlurRequestToWire(json: any): CreateRadialBlurRequest {
+    return CreateRadialBlurRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateRadialBlurRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateRadialBlurRequestToJSONTyped(value?: CreateRadialBlurRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateRadialBlurRequestToWireTyped(value?: CreateRadialBlurRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -100,7 +100,7 @@ export function CreateRadialBlurRequestToJSONTyped(value?: CreateRadialBlurReque
         
         'amount': value['amount'],
         'antialiasing': value['antialiasing'],
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'randomSeed': value['randomSeed'],
         'type': value['type'],
     };

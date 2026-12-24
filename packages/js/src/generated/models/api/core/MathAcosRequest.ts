@@ -38,14 +38,14 @@ export function instanceOfMathAcosRequest(value: object): value is MathAcosReque
 /**
  * Decodes JSON data into `MathAcosRequest`.
  */
-export function MathAcosRequestFromJSON(json: any): MathAcosRequest {
-    return MathAcosRequestFromJSONTyped(json, false);
+export function MathAcosRequestFromWire(json: any): MathAcosRequest {
+    return MathAcosRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathAcosRequest`, optionally ignoring discriminators.
  */
-export function MathAcosRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathAcosRequest {
+export function MathAcosRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathAcosRequest {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function MathAcosRequestFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `MathAcosRequest` as JSON-compatible data.
  */
-export function MathAcosRequestToJSON(json: any): MathAcosRequest {
-    return MathAcosRequestToJSONTyped(json, false);
+export function MathAcosRequestToWire(json: any): MathAcosRequest {
+    return MathAcosRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathAcosRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathAcosRequestToJSONTyped(value?: MathAcosRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MathAcosRequestToWireTyped(value?: MathAcosRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

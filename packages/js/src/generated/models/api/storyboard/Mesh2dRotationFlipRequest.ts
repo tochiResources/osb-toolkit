@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Object2dState } from '../../storyboard/Object2dState';
 import {
-    Object2dStateFromJSON,
-    Object2dStateFromJSONTyped,
-    Object2dStateToJSON,
-    Object2dStateToJSONTyped,
+    Object2dStateFromWire,
+    Object2dStateFromWireTyped,
+    Object2dStateToWire,
+    Object2dStateToWireTyped,
 } from '../../storyboard/Object2dState';
 
 /**
@@ -49,35 +49,35 @@ export function instanceOfMesh2dRotationFlipRequest(value: object): value is Mes
 /**
  * Decodes JSON data into `Mesh2dRotationFlipRequest`.
  */
-export function Mesh2dRotationFlipRequestFromJSON(json: any): Mesh2dRotationFlipRequest {
-    return Mesh2dRotationFlipRequestFromJSONTyped(json, false);
+export function Mesh2dRotationFlipRequestFromWire(json: any): Mesh2dRotationFlipRequest {
+    return Mesh2dRotationFlipRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Mesh2dRotationFlipRequest`, optionally ignoring discriminators.
  */
-export function Mesh2dRotationFlipRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Mesh2dRotationFlipRequest {
+export function Mesh2dRotationFlipRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Mesh2dRotationFlipRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'flip': json['flip'] === undefined ? undefined : json['flip'] === null ? null : json['flip'],
-        'state': Object2dStateFromJSON(json['state']),
+        'state': Object2dStateFromWire(json['state']),
     };
 }
 
 /**
  * Encodes `Mesh2dRotationFlipRequest` as JSON-compatible data.
  */
-export function Mesh2dRotationFlipRequestToJSON(json: any): Mesh2dRotationFlipRequest {
-    return Mesh2dRotationFlipRequestToJSONTyped(json, false);
+export function Mesh2dRotationFlipRequestToWire(json: any): Mesh2dRotationFlipRequest {
+    return Mesh2dRotationFlipRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Mesh2dRotationFlipRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Mesh2dRotationFlipRequestToJSONTyped(value?: Mesh2dRotationFlipRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Mesh2dRotationFlipRequestToWireTyped(value?: Mesh2dRotationFlipRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -85,7 +85,7 @@ export function Mesh2dRotationFlipRequestToJSONTyped(value?: Mesh2dRotationFlipR
     return {
         
         'flip': value['flip'],
-        'state': Object2dStateToJSON(value['state']),
+        'state': Object2dStateToWire(value['state']),
     };
 }
 

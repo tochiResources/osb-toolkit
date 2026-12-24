@@ -45,28 +45,28 @@ export function instanceOfTextCaps(value: any): boolean {
 /**
  * Decodes JSON data into `TextCaps`.
  */
-export function TextCapsFromJSON(json: any): TextCaps {
-    return TextCapsFromJSONTyped(json, false);
+export function TextCapsFromWire(json: any): TextCaps {
+    return TextCapsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TextCaps`, optionally ignoring discriminators.
  */
-export function TextCapsFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextCaps {
+export function TextCapsFromWireTyped(json: any, ignoreDiscriminator: boolean): TextCaps {
     return json as TextCaps;
 }
 
 /**
  * Encodes `TextCaps` as JSON-compatible data.
  */
-export function TextCapsToJSON(value?: TextCaps | null): any {
+export function TextCapsToWire(value?: TextCaps | null): any {
     return value as any;
 }
 
 /**
  * Encodes `TextCaps` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TextCapsToJSONTyped(value: any, ignoreDiscriminator: boolean): TextCaps {
+export function TextCapsToWireTyped(value: any, ignoreDiscriminator: boolean): TextCaps {
     return value as TextCaps;
 }
 

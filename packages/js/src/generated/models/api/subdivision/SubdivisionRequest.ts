@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { ProjectionContext } from '../../orientation/ProjectionContext';
 import {
-    ProjectionContextFromJSON,
-    ProjectionContextFromJSONTyped,
-    ProjectionContextToJSON,
-    ProjectionContextToJSONTyped,
+    ProjectionContextFromWire,
+    ProjectionContextFromWireTyped,
+    ProjectionContextToWire,
+    ProjectionContextToWireTyped,
 } from '../../orientation/ProjectionContext';
 import type { SpriteProjection } from '../../orientation/SpriteProjection';
 import {
-    SpriteProjectionFromJSON,
-    SpriteProjectionFromJSONTyped,
-    SpriteProjectionToJSON,
-    SpriteProjectionToJSONTyped,
+    SpriteProjectionFromWire,
+    SpriteProjectionFromWireTyped,
+    SpriteProjectionToWire,
+    SpriteProjectionToWireTyped,
 } from '../../orientation/SpriteProjection';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -74,37 +74,37 @@ export function instanceOfSubdivisionRequest(value: object): value is Subdivisio
 /**
  * Decodes JSON data into `SubdivisionRequest`.
  */
-export function SubdivisionRequestFromJSON(json: any): SubdivisionRequest {
-    return SubdivisionRequestFromJSONTyped(json, false);
+export function SubdivisionRequestFromWire(json: any): SubdivisionRequest {
+    return SubdivisionRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SubdivisionRequest`, optionally ignoring discriminators.
  */
-export function SubdivisionRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SubdivisionRequest {
+export function SubdivisionRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SubdivisionRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'anchor': json['anchor'],
-        'bitmapSize': Vector2FromJSON(json['bitmapSize']),
-        'context': ProjectionContextFromJSON(json['context']),
-        'projection': SpriteProjectionFromJSON(json['projection']),
+        'bitmapSize': Vector2FromWire(json['bitmapSize']),
+        'context': ProjectionContextFromWire(json['context']),
+        'projection': SpriteProjectionFromWire(json['projection']),
     };
 }
 
 /**
  * Encodes `SubdivisionRequest` as JSON-compatible data.
  */
-export function SubdivisionRequestToJSON(json: any): SubdivisionRequest {
-    return SubdivisionRequestToJSONTyped(json, false);
+export function SubdivisionRequestToWire(json: any): SubdivisionRequest {
+    return SubdivisionRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SubdivisionRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SubdivisionRequestToJSONTyped(value?: SubdivisionRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SubdivisionRequestToWireTyped(value?: SubdivisionRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -112,9 +112,9 @@ export function SubdivisionRequestToJSONTyped(value?: SubdivisionRequest | null,
     return {
         
         'anchor': value['anchor'],
-        'bitmapSize': Vector2ToJSON(value['bitmapSize']),
-        'context': ProjectionContextToJSON(value['context']),
-        'projection': SpriteProjectionToJSON(value['projection']),
+        'bitmapSize': Vector2ToWire(value['bitmapSize']),
+        'context': ProjectionContextToWire(value['context']),
+        'projection': SpriteProjectionToWire(value['projection']),
     };
 }
 

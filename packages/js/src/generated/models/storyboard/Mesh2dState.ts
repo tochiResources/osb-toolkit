@@ -16,52 +16,52 @@ import { mapValues } from '../../runtime';
 import type { Sprite2dState as ParentModel } from './Sprite2dState';
 import type { Color4 } from '../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../color/Color4';
 import type { DOFSpriteInfo } from './DOFSpriteInfo';
 import {
-    DOFSpriteInfoFromJSON,
-    DOFSpriteInfoFromJSONTyped,
-    DOFSpriteInfoToJSON,
-    DOFSpriteInfoToJSONTyped,
+    DOFSpriteInfoFromWire,
+    DOFSpriteInfoFromWireTyped,
+    DOFSpriteInfoToWire,
+    DOFSpriteInfoToWireTyped,
 } from './DOFSpriteInfo';
 import type { LODSpriteInfo } from './LODSpriteInfo';
 import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
+    LODSpriteInfoFromWire,
+    LODSpriteInfoFromWireTyped,
+    LODSpriteInfoToWire,
+    LODSpriteInfoToWireTyped,
 } from './LODSpriteInfo';
 import type { MeshFace } from './MeshFace';
 import {
-    MeshFaceFromJSON,
-    MeshFaceFromJSONTyped,
-    MeshFaceToJSON,
-    MeshFaceToJSONTyped,
+    MeshFaceFromWire,
+    MeshFaceFromWireTyped,
+    MeshFaceToWire,
+    MeshFaceToWireTyped,
 } from './MeshFace';
 import type { OsbOrigin } from '../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../core/OsbOrigin';
 import type { Sprite2dState } from './Sprite2dState';
 import {
-    Sprite2dStateFromJSON,
-    Sprite2dStateFromJSONTyped,
-    Sprite2dStateToJSON,
-    Sprite2dStateToJSONTyped,
+    Sprite2dStateFromWire,
+    Sprite2dStateFromWireTyped,
+    Sprite2dStateToWire,
+    Sprite2dStateToWireTyped,
 } from './Sprite2dState';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -121,99 +121,99 @@ export function instanceOfMesh2dState(value: object): value is Mesh2dState {
 /**
  * Decodes JSON data into `Mesh2dState`.
  */
-export function Mesh2dStateFromJSON(json: any): Mesh2dState {
-    return Mesh2dStateFromJSONTyped(json, false);
+export function Mesh2dStateFromWire(json: any): Mesh2dState {
+    return Mesh2dStateFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Mesh2dState`, optionally ignoring discriminators.
  */
-export function Mesh2dStateFromJSONTyped(json: any, ignoreDiscriminator: boolean): Mesh2dState {
+export function Mesh2dStateFromWireTyped(json: any, ignoreDiscriminator: boolean): Mesh2dState {
     if (json == null) {
         return json;
     }
     return {
         
-        'anchor': json['anchor'] == null ? undefined : Vector2FromJSON(json['anchor']),
-        'color': json['color'] == null ? undefined : Color4FromJSON(json['color']),
+        'anchor': json['anchor'] == null ? undefined : Vector2FromWire(json['anchor']),
+        'color': json['color'] == null ? undefined : Color4FromWire(json['color']),
         'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
         'dofLevel': json['dofLevel'] == null ? undefined : json['dofLevel'],
         'lodDisabled': json['lodDisabled'] == null ? undefined : json['lodDisabled'],
         'lodLevel': json['lodLevel'] == null ? undefined : json['lodLevel'],
         'opacity': json['opacity'] == null ? undefined : json['opacity'],
-        'position': json['position'] == null ? undefined : Vector2FromJSON(json['position']),
+        'position': json['position'] == null ? undefined : Vector2FromWire(json['position']),
         'rotation': json['rotation'] == null ? undefined : json['rotation'],
-        'scale': json['scale'] == null ? undefined : Vector2FromJSON(json['scale']),
-        'origin': json['origin'] == null ? undefined : OsbOriginFromJSON(json['origin']),
-        'worldAnchor': json['worldAnchor'] == null ? undefined : Vector2FromJSON(json['worldAnchor']),
-        'worldColor': json['worldColor'] == null ? undefined : Color4FromJSON(json['worldColor']),
+        'scale': json['scale'] == null ? undefined : Vector2FromWire(json['scale']),
+        'origin': json['origin'] == null ? undefined : OsbOriginFromWire(json['origin']),
+        'worldAnchor': json['worldAnchor'] == null ? undefined : Vector2FromWire(json['worldAnchor']),
+        'worldColor': json['worldColor'] == null ? undefined : Color4FromWire(json['worldColor']),
         'worldOpacity': json['worldOpacity'] == null ? undefined : json['worldOpacity'],
-        'worldPosition': json['worldPosition'] == null ? undefined : Vector2FromJSON(json['worldPosition']),
+        'worldPosition': json['worldPosition'] == null ? undefined : Vector2FromWire(json['worldPosition']),
         'worldRotation': json['worldRotation'] == null ? undefined : json['worldRotation'],
-        'worldScale': json['worldScale'] == null ? undefined : Vector2FromJSON(json['worldScale']),
+        'worldScale': json['worldScale'] == null ? undefined : Vector2FromWire(json['worldScale']),
         'additive': json['additive'] == null ? undefined : json['additive'],
-        'dof': json['dof'] == null ? undefined : DOFSpriteInfoFromJSON(json['dof']),
-        'lod': json['lod'] == null ? undefined : LODSpriteInfoFromJSON(json['lod']),
+        'dof': json['dof'] == null ? undefined : DOFSpriteInfoFromWire(json['dof']),
+        'lod': json['lod'] == null ? undefined : LODSpriteInfoFromWire(json['lod']),
         'texturePath': json['texturePath'] == null ? undefined : json['texturePath'],
         'bitmapSize': json['bitmapSize'] === undefined ? undefined : json['bitmapSize'] === null ? null : json['bitmapSize'],
-        'faces': json['faces'] == null ? undefined : ((json['faces'] as Array<any>).map(MeshFaceFromJSON)),
+        'faces': json['faces'] == null ? undefined : ((json['faces'] as Array<any>).map(MeshFaceFromWire)),
         'fileType': json['fileType'] == null ? undefined : json['fileType'],
         'maps': json['maps'] == null ? undefined : json['maps'],
         'materials': json['materials'] == null ? undefined : json['materials'],
-        'points': json['points'] == null ? undefined : ((json['points'] as Array<any>).map(Vector2FromJSON)),
+        'points': json['points'] == null ? undefined : ((json['points'] as Array<any>).map(Vector2FromWire)),
         'shaders': json['shaders'] == null ? undefined : json['shaders'],
         'textures': json['textures'] == null ? undefined : json['textures'],
-        'vertices': json['vertices'] == null ? undefined : ((json['vertices'] as Array<any>).map(Vector2FromJSON)),
+        'vertices': json['vertices'] == null ? undefined : ((json['vertices'] as Array<any>).map(Vector2FromWire)),
     };
 }
 
 /**
  * Encodes `Mesh2dState` as JSON-compatible data.
  */
-export function Mesh2dStateToJSON(json: any): Mesh2dState {
-    return Mesh2dStateToJSONTyped(json, false);
+export function Mesh2dStateToWire(json: any): Mesh2dState {
+    return Mesh2dStateToWireTyped(json, false);
 }
 
 /**
  * Encodes `Mesh2dState` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Mesh2dStateToJSONTyped(value?: Mesh2dState | null, ignoreDiscriminator: boolean = false): any {
+export function Mesh2dStateToWireTyped(value?: Mesh2dState | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'anchor': Vector2ToJSON(value['anchor']),
-        'color': Color4ToJSON(value['color']),
+        'anchor': Vector2ToWire(value['anchor']),
+        'color': Color4ToWire(value['color']),
         'dofDisabled': value['dofDisabled'],
         'dofLevel': value['dofLevel'],
         'lodDisabled': value['lodDisabled'],
         'lodLevel': value['lodLevel'],
         'opacity': value['opacity'],
-        'position': Vector2ToJSON(value['position']),
+        'position': Vector2ToWire(value['position']),
         'rotation': value['rotation'],
-        'scale': Vector2ToJSON(value['scale']),
-        'origin': OsbOriginToJSON(value['origin']),
-        'worldAnchor': Vector2ToJSON(value['worldAnchor']),
-        'worldColor': Color4ToJSON(value['worldColor']),
+        'scale': Vector2ToWire(value['scale']),
+        'origin': OsbOriginToWire(value['origin']),
+        'worldAnchor': Vector2ToWire(value['worldAnchor']),
+        'worldColor': Color4ToWire(value['worldColor']),
         'worldOpacity': value['worldOpacity'],
-        'worldPosition': Vector2ToJSON(value['worldPosition']),
+        'worldPosition': Vector2ToWire(value['worldPosition']),
         'worldRotation': value['worldRotation'],
-        'worldScale': Vector2ToJSON(value['worldScale']),
+        'worldScale': Vector2ToWire(value['worldScale']),
         'additive': value['additive'],
-        'dof': DOFSpriteInfoToJSON(value['dof']),
-        'lod': LODSpriteInfoToJSON(value['lod']),
+        'dof': DOFSpriteInfoToWire(value['dof']),
+        'lod': LODSpriteInfoToWire(value['lod']),
         'texturePath': value['texturePath'],
         'bitmapSize': value['bitmapSize'],
-        'faces': value['faces'] == null ? undefined : ((value['faces'] as Array<any>).map(MeshFaceToJSON)),
+        'faces': value['faces'] == null ? undefined : ((value['faces'] as Array<any>).map(MeshFaceToWire)),
         'fileType': value['fileType'],
         'maps': value['maps'],
         'materials': value['materials'],
-        'points': value['points'] == null ? undefined : ((value['points'] as Array<any>).map(Vector2ToJSON)),
+        'points': value['points'] == null ? undefined : ((value['points'] as Array<any>).map(Vector2ToWire)),
         'shaders': value['shaders'],
         'textures': value['textures'],
-        'vertices': value['vertices'] == null ? undefined : ((value['vertices'] as Array<any>).map(Vector2ToJSON)),
+        'vertices': value['vertices'] == null ? undefined : ((value['vertices'] as Array<any>).map(Vector2ToWire)),
     };
 }
 

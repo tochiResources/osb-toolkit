@@ -38,14 +38,14 @@ export function instanceOfMatrix4RotationYRequest(value: object): value is Matri
 /**
  * Decodes JSON data into `Matrix4RotationYRequest`.
  */
-export function Matrix4RotationYRequestFromJSON(json: any): Matrix4RotationYRequest {
-    return Matrix4RotationYRequestFromJSONTyped(json, false);
+export function Matrix4RotationYRequestFromWire(json: any): Matrix4RotationYRequest {
+    return Matrix4RotationYRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Matrix4RotationYRequest`, optionally ignoring discriminators.
  */
-export function Matrix4RotationYRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Matrix4RotationYRequest {
+export function Matrix4RotationYRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Matrix4RotationYRequest {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function Matrix4RotationYRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `Matrix4RotationYRequest` as JSON-compatible data.
  */
-export function Matrix4RotationYRequestToJSON(json: any): Matrix4RotationYRequest {
-    return Matrix4RotationYRequestToJSONTyped(json, false);
+export function Matrix4RotationYRequestToWire(json: any): Matrix4RotationYRequest {
+    return Matrix4RotationYRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Matrix4RotationYRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Matrix4RotationYRequestToJSONTyped(value?: Matrix4RotationYRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Matrix4RotationYRequestToWireTyped(value?: Matrix4RotationYRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

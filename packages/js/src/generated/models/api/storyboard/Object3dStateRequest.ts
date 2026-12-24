@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Node3d } from '../../storyboard/Node3d';
 import {
-    Node3dFromJSON,
-    Node3dFromJSONTyped,
-    Node3dToJSON,
-    Node3dToJSONTyped,
+    Node3dFromWire,
+    Node3dFromWireTyped,
+    Node3dToWire,
+    Node3dToWireTyped,
 } from '../../storyboard/Node3d';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfObject3dStateRequest(value: object): value is Object3d
 /**
  * Decodes JSON data into `Object3dStateRequest`.
  */
-export function Object3dStateRequestFromJSON(json: any): Object3dStateRequest {
-    return Object3dStateRequestFromJSONTyped(json, false);
+export function Object3dStateRequestFromWire(json: any): Object3dStateRequest {
+    return Object3dStateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Object3dStateRequest`, optionally ignoring discriminators.
  */
-export function Object3dStateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object3dStateRequest {
+export function Object3dStateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Object3dStateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'node': Node3dFromJSON(json['node']),
+        'node': Node3dFromWire(json['node']),
         'time': json['time'],
     };
 }
@@ -71,21 +71,21 @@ export function Object3dStateRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `Object3dStateRequest` as JSON-compatible data.
  */
-export function Object3dStateRequestToJSON(json: any): Object3dStateRequest {
-    return Object3dStateRequestToJSONTyped(json, false);
+export function Object3dStateRequestToWire(json: any): Object3dStateRequest {
+    return Object3dStateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Object3dStateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Object3dStateRequestToJSONTyped(value?: Object3dStateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Object3dStateRequestToWireTyped(value?: Object3dStateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'node': Node3dToJSON(value['node']),
+        'node': Node3dToWire(value['node']),
         'time': value['time'],
     };
 }

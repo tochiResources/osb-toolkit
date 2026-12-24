@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { TextStyle } from '../../text/TextStyle';
 import {
-    TextStyleFromJSON,
-    TextStyleFromJSONTyped,
-    TextStyleToJSON,
-    TextStyleToJSONTyped,
+    TextStyleFromWire,
+    TextStyleFromWireTyped,
+    TextStyleToWire,
+    TextStyleToWireTyped,
 } from '../../text/TextStyle';
 
 /**
@@ -54,21 +54,21 @@ export function instanceOfTextRenderRequest(value: object): value is TextRenderR
 /**
  * Decodes JSON data into `TextRenderRequest`.
  */
-export function TextRenderRequestFromJSON(json: any): TextRenderRequest {
-    return TextRenderRequestFromJSONTyped(json, false);
+export function TextRenderRequestFromWire(json: any): TextRenderRequest {
+    return TextRenderRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TextRenderRequest`, optionally ignoring discriminators.
  */
-export function TextRenderRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextRenderRequest {
+export function TextRenderRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TextRenderRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'output': json['output'],
-        'style': json['style'] == null ? undefined : TextStyleFromJSON(json['style']),
+        'style': json['style'] == null ? undefined : TextStyleFromWire(json['style']),
         'text': json['text'],
     };
 }
@@ -76,14 +76,14 @@ export function TextRenderRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `TextRenderRequest` as JSON-compatible data.
  */
-export function TextRenderRequestToJSON(json: any): TextRenderRequest {
-    return TextRenderRequestToJSONTyped(json, false);
+export function TextRenderRequestToWire(json: any): TextRenderRequest {
+    return TextRenderRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TextRenderRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TextRenderRequestToJSONTyped(value?: TextRenderRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TextRenderRequestToWireTyped(value?: TextRenderRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -91,7 +91,7 @@ export function TextRenderRequestToJSONTyped(value?: TextRenderRequest | null, i
     return {
         
         'output': value['output'],
-        'style': TextStyleToJSON(value['style']),
+        'style': TextStyleToWire(value['style']),
         'text': value['text'],
     };
 }

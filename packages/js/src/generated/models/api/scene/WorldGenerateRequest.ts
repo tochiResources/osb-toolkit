@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { BakeOptions } from '../../scene/BakeOptions';
 import {
-    BakeOptionsFromJSON,
-    BakeOptionsFromJSONTyped,
-    BakeOptionsToJSON,
-    BakeOptionsToJSONTyped,
+    BakeOptionsFromWire,
+    BakeOptionsFromWireTyped,
+    BakeOptionsToWire,
+    BakeOptionsToWireTyped,
 } from '../../scene/BakeOptions';
 import type { World } from '../../scene/World';
 import {
-    WorldFromJSON,
-    WorldFromJSONTyped,
-    WorldToJSON,
-    WorldToJSONTyped,
+    WorldFromWire,
+    WorldFromWireTyped,
+    WorldToWire,
+    WorldToWireTyped,
 } from '../../scene/World';
 
 /**
@@ -56,43 +56,43 @@ export function instanceOfWorldGenerateRequest(value: object): value is WorldGen
 /**
  * Decodes JSON data into `WorldGenerateRequest`.
  */
-export function WorldGenerateRequestFromJSON(json: any): WorldGenerateRequest {
-    return WorldGenerateRequestFromJSONTyped(json, false);
+export function WorldGenerateRequestFromWire(json: any): WorldGenerateRequest {
+    return WorldGenerateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `WorldGenerateRequest`, optionally ignoring discriminators.
  */
-export function WorldGenerateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): WorldGenerateRequest {
+export function WorldGenerateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): WorldGenerateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'options': json['options'] == null ? undefined : BakeOptionsFromJSON(json['options']),
-        'world': WorldFromJSON(json['world']),
+        'options': json['options'] == null ? undefined : BakeOptionsFromWire(json['options']),
+        'world': WorldFromWire(json['world']),
     };
 }
 
 /**
  * Encodes `WorldGenerateRequest` as JSON-compatible data.
  */
-export function WorldGenerateRequestToJSON(json: any): WorldGenerateRequest {
-    return WorldGenerateRequestToJSONTyped(json, false);
+export function WorldGenerateRequestToWire(json: any): WorldGenerateRequest {
+    return WorldGenerateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `WorldGenerateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function WorldGenerateRequestToJSONTyped(value?: WorldGenerateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function WorldGenerateRequestToWireTyped(value?: WorldGenerateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'options': BakeOptionsToJSON(value['options']),
-        'world': WorldToJSON(value['world']),
+        'options': BakeOptionsToWire(value['options']),
+        'world': WorldToWire(value['world']),
     };
 }
 

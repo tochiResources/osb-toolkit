@@ -45,14 +45,14 @@ export function instanceOfCreateDustScratchesRequest(value: object): value is Cr
 /**
  * Decodes JSON data into `CreateDustScratchesRequest`.
  */
-export function CreateDustScratchesRequestFromJSON(json: any): CreateDustScratchesRequest {
-    return CreateDustScratchesRequestFromJSONTyped(json, false);
+export function CreateDustScratchesRequestFromWire(json: any): CreateDustScratchesRequest {
+    return CreateDustScratchesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateDustScratchesRequest`, optionally ignoring discriminators.
  */
-export function CreateDustScratchesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateDustScratchesRequest {
+export function CreateDustScratchesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateDustScratchesRequest {
     if (json == null) {
         return json;
     }
@@ -67,14 +67,14 @@ export function CreateDustScratchesRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `CreateDustScratchesRequest` as JSON-compatible data.
  */
-export function CreateDustScratchesRequestToJSON(json: any): CreateDustScratchesRequest {
-    return CreateDustScratchesRequestToJSONTyped(json, false);
+export function CreateDustScratchesRequestToWire(json: any): CreateDustScratchesRequest {
+    return CreateDustScratchesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateDustScratchesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateDustScratchesRequestToJSONTyped(value?: CreateDustScratchesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateDustScratchesRequestToWireTyped(value?: CreateDustScratchesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

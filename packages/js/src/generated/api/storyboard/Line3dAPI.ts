@@ -15,68 +15,68 @@
 import * as runtime from '../../runtime';
 import {
     type BoolResult,
-    BoolResultFromJSON,
-    BoolResultToJSON,
+    BoolResultFromWire,
+    BoolResultToWire,
 } from '../../models/index';
 import {
     type ColorResult,
-    ColorResultFromJSON,
-    ColorResultToJSON,
+    ColorResultFromWire,
+    ColorResultToWire,
 } from '../../models/index';
 import {
     type DOFSpriteInfo,
-    DOFSpriteInfoFromJSON,
-    DOFSpriteInfoToJSON,
+    DOFSpriteInfoFromWire,
+    DOFSpriteInfoToWire,
 } from '../../models/index';
 import {
     type LODSpriteInfo,
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoToJSON,
+    LODSpriteInfoFromWire,
+    LODSpriteInfoToWire,
 } from '../../models/index';
 import {
     type Line3dConfigureRequest,
-    Line3dConfigureRequestFromJSON,
-    Line3dConfigureRequestToJSON,
+    Line3dConfigureRequestFromWire,
+    Line3dConfigureRequestToWire,
 } from '../../models/index';
 import {
     type Line3dInfo,
-    Line3dInfoFromJSON,
-    Line3dInfoToJSON,
+    Line3dInfoFromWire,
+    Line3dInfoToWire,
 } from '../../models/index';
 import {
     type Line3dState,
-    Line3dStateFromJSON,
-    Line3dStateToJSON,
+    Line3dStateFromWire,
+    Line3dStateToWire,
 } from '../../models/index';
 import {
     type Object3dRequest,
-    Object3dRequestFromJSON,
-    Object3dRequestToJSON,
+    Object3dRequestFromWire,
+    Object3dRequestToWire,
 } from '../../models/index';
 import {
     type Object3dStateRequest,
-    Object3dStateRequestFromJSON,
-    Object3dStateRequestToJSON,
+    Object3dStateRequestFromWire,
+    Object3dStateRequestToWire,
 } from '../../models/index';
 import {
     type Object3dTimeRequest,
-    Object3dTimeRequestFromJSON,
-    Object3dTimeRequestToJSON,
+    Object3dTimeRequestFromWire,
+    Object3dTimeRequestToWire,
 } from '../../models/index';
 import {
     type ScalarResult,
-    ScalarResultFromJSON,
-    ScalarResultToJSON,
+    ScalarResultFromWire,
+    ScalarResultToWire,
 } from '../../models/index';
 import {
     type StringResult,
-    StringResultFromJSON,
-    StringResultToJSON,
+    StringResultFromWire,
+    StringResultToWire,
 } from '../../models/index';
 import {
     type Vector3Result,
-    Vector3ResultFromJSON,
-    Vector3ResultToJSON,
+    Vector3ResultFromWire,
+    Vector3ResultToWire,
 } from '../../models/index';
 
 /**
@@ -107,9 +107,10 @@ export class Line3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -134,9 +135,10 @@ export class Line3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -161,9 +163,10 @@ export class Line3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -188,9 +191,10 @@ export class Line3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Line3dConfigureRequestToJSON(requestParameters['line3dConfigureRequest']),
+            body: Line3dConfigureRequestToWire(line3dConfigureRequest),
+            onProgress: (line3dConfigureRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Line3dInfoFromJSON(response.json());
+        return Line3dInfoFromWire(response.json());
     }
 
     /**
@@ -215,9 +219,10 @@ export class Line3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return DOFSpriteInfoFromJSON(response.json());
+        return DOFSpriteInfoFromWire(response.json());
     }
 
     /**
@@ -242,9 +247,10 @@ export class Line3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -269,9 +275,10 @@ export class Line3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dRequestToJSON(requestParameters['object3dRequest']),
+            body: Object3dRequestToWire(object3dRequest),
+            onProgress: (object3dRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Line3dInfoFromJSON(response.json());
+        return Line3dInfoFromWire(response.json());
     }
 
     /**
@@ -296,9 +303,10 @@ export class Line3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return LODSpriteInfoFromJSON(response.json());
+        return LODSpriteInfoFromWire(response.json());
     }
 
     /**
@@ -323,9 +331,10 @@ export class Line3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -350,9 +359,10 @@ export class Line3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -377,9 +387,10 @@ export class Line3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -404,9 +415,10 @@ export class Line3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -431,9 +443,10 @@ export class Line3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -458,9 +471,10 @@ export class Line3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dStateRequestToJSON(requestParameters['object3dStateRequest']),
+            body: Object3dStateRequestToWire(object3dStateRequest),
+            onProgress: (object3dStateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Line3dStateFromJSON(response.json());
+        return Line3dStateFromWire(response.json());
     }
 
     /**
@@ -485,9 +499,10 @@ export class Line3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
     /**
@@ -512,9 +527,10 @@ export class Line3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
 }

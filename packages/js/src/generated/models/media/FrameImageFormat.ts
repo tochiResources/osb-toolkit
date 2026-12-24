@@ -44,28 +44,28 @@ export function instanceOfFrameImageFormat(value: any): boolean {
 /**
  * Decodes JSON data into `FrameImageFormat`.
  */
-export function FrameImageFormatFromJSON(json: any): FrameImageFormat {
-    return FrameImageFormatFromJSONTyped(json, false);
+export function FrameImageFormatFromWire(json: any): FrameImageFormat {
+    return FrameImageFormatFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `FrameImageFormat`, optionally ignoring discriminators.
  */
-export function FrameImageFormatFromJSONTyped(json: any, ignoreDiscriminator: boolean): FrameImageFormat {
+export function FrameImageFormatFromWireTyped(json: any, ignoreDiscriminator: boolean): FrameImageFormat {
     return json as FrameImageFormat;
 }
 
 /**
  * Encodes `FrameImageFormat` as JSON-compatible data.
  */
-export function FrameImageFormatToJSON(value?: FrameImageFormat | null): any {
+export function FrameImageFormatToWire(value?: FrameImageFormat | null): any {
     return value as any;
 }
 
 /**
  * Encodes `FrameImageFormat` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function FrameImageFormatToJSONTyped(value: any, ignoreDiscriminator: boolean): FrameImageFormat {
+export function FrameImageFormatToWireTyped(value: any, ignoreDiscriminator: boolean): FrameImageFormat {
     return value as FrameImageFormat;
 }
 

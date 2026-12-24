@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../core/OsbLayer';
 
 /**
@@ -75,25 +75,25 @@ export function instanceOfObject2dInfo(value: object): value is Object2dInfo {
 /**
  * Decodes JSON data into `Object2dInfo`.
  */
-export function Object2dInfoFromJSON(json: any): Object2dInfo {
-    return Object2dInfoFromJSONTyped(json, false);
+export function Object2dInfoFromWire(json: any): Object2dInfo {
+    return Object2dInfoFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Object2dInfo`, optionally ignoring discriminators.
  */
-export function Object2dInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object2dInfo {
+export function Object2dInfoFromWireTyped(json: any, ignoreDiscriminator: boolean): Object2dInfo {
     if (json == null) {
         return json;
     }
     return {
         
-        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Object2dInfoFromJSON)),
+        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Object2dInfoFromWire)),
         'commandSplitThreshold': json['commandSplitThreshold'] == null ? undefined : json['commandSplitThreshold'],
         'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
         'exclude': json['exclude'] == null ? undefined : json['exclude'],
         'index': json['index'],
-        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
+        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromWire(json['layer']),
         'lodDisabled': json['lodDisabled'] == null ? undefined : json['lodDisabled'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
     };
@@ -102,26 +102,26 @@ export function Object2dInfoFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `Object2dInfo` as JSON-compatible data.
  */
-export function Object2dInfoToJSON(json: any): Object2dInfo {
-    return Object2dInfoToJSONTyped(json, false);
+export function Object2dInfoToWire(json: any): Object2dInfo {
+    return Object2dInfoToWireTyped(json, false);
 }
 
 /**
  * Encodes `Object2dInfo` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Object2dInfoToJSONTyped(value?: Object2dInfo | null, ignoreDiscriminator: boolean = false): any {
+export function Object2dInfoToWireTyped(value?: Object2dInfo | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object2dInfoToJSON)),
+        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object2dInfoToWire)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'exclude': value['exclude'],
         'index': value['index'],
-        'layer': OsbLayerToJSON(value['layer']),
+        'layer': OsbLayerToWire(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'name': value['name'],
     };

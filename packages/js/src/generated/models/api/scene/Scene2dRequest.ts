@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Scene2d } from '../../scene/Scene2d';
 import {
-    Scene2dFromJSON,
-    Scene2dFromJSONTyped,
-    Scene2dToJSON,
-    Scene2dToJSONTyped,
+    Scene2dFromWire,
+    Scene2dFromWireTyped,
+    Scene2dToWire,
+    Scene2dToWireTyped,
 } from '../../scene/Scene2d';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfScene2dRequest(value: object): value is Scene2dRequest
 /**
  * Decodes JSON data into `Scene2dRequest`.
  */
-export function Scene2dRequestFromJSON(json: any): Scene2dRequest {
-    return Scene2dRequestFromJSONTyped(json, false);
+export function Scene2dRequestFromWire(json: any): Scene2dRequest {
+    return Scene2dRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Scene2dRequest`, optionally ignoring discriminators.
  */
-export function Scene2dRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene2dRequest {
+export function Scene2dRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Scene2dRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'scene': Scene2dFromJSON(json['scene']),
+        'scene': Scene2dFromWire(json['scene']),
     };
 }
 
 /**
  * Encodes `Scene2dRequest` as JSON-compatible data.
  */
-export function Scene2dRequestToJSON(json: any): Scene2dRequest {
-    return Scene2dRequestToJSONTyped(json, false);
+export function Scene2dRequestToWire(json: any): Scene2dRequest {
+    return Scene2dRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Scene2dRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Scene2dRequestToJSONTyped(value?: Scene2dRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Scene2dRequestToWireTyped(value?: Scene2dRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'scene': Scene2dToJSON(value['scene']),
+        'scene': Scene2dToWire(value['scene']),
     };
 }
 

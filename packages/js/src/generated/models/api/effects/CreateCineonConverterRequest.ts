@@ -61,14 +61,14 @@ export function instanceOfCreateCineonConverterRequest(value: object): value is 
 /**
  * Decodes JSON data into `CreateCineonConverterRequest`.
  */
-export function CreateCineonConverterRequestFromJSON(json: any): CreateCineonConverterRequest {
-    return CreateCineonConverterRequestFromJSONTyped(json, false);
+export function CreateCineonConverterRequestFromWire(json: any): CreateCineonConverterRequest {
+    return CreateCineonConverterRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateCineonConverterRequest`, optionally ignoring discriminators.
  */
-export function CreateCineonConverterRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCineonConverterRequest {
+export function CreateCineonConverterRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateCineonConverterRequest {
     if (json == null) {
         return json;
     }
@@ -87,14 +87,14 @@ export function CreateCineonConverterRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `CreateCineonConverterRequest` as JSON-compatible data.
  */
-export function CreateCineonConverterRequestToJSON(json: any): CreateCineonConverterRequest {
-    return CreateCineonConverterRequestToJSONTyped(json, false);
+export function CreateCineonConverterRequestToWire(json: any): CreateCineonConverterRequest {
+    return CreateCineonConverterRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateCineonConverterRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateCineonConverterRequestToJSONTyped(value?: CreateCineonConverterRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateCineonConverterRequestToWireTyped(value?: CreateCineonConverterRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../../command/StoryboardCommandKind';
 
 /**
@@ -49,20 +49,20 @@ export function instanceOfCommandOffsetCreateRequest(value: object): value is Co
 /**
  * Decodes JSON data into `CommandOffsetCreateRequest`.
  */
-export function CommandOffsetCreateRequestFromJSON(json: any): CommandOffsetCreateRequest {
-    return CommandOffsetCreateRequestFromJSONTyped(json, false);
+export function CommandOffsetCreateRequestFromWire(json: any): CommandOffsetCreateRequest {
+    return CommandOffsetCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandOffsetCreateRequest`, optionally ignoring discriminators.
  */
-export function CommandOffsetCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandOffsetCreateRequest {
+export function CommandOffsetCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandOffsetCreateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'kinds': json['kinds'] == null ? undefined : ((json['kinds'] as Array<any>).map(StoryboardCommandKindFromJSON)),
+        'kinds': json['kinds'] == null ? undefined : ((json['kinds'] as Array<any>).map(StoryboardCommandKindFromWire)),
         'offset': json['offset'],
     };
 }
@@ -70,21 +70,21 @@ export function CommandOffsetCreateRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `CommandOffsetCreateRequest` as JSON-compatible data.
  */
-export function CommandOffsetCreateRequestToJSON(json: any): CommandOffsetCreateRequest {
-    return CommandOffsetCreateRequestToJSONTyped(json, false);
+export function CommandOffsetCreateRequestToWire(json: any): CommandOffsetCreateRequest {
+    return CommandOffsetCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandOffsetCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandOffsetCreateRequestToJSONTyped(value?: CommandOffsetCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CommandOffsetCreateRequestToWireTyped(value?: CommandOffsetCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'kinds': value['kinds'] == null ? undefined : ((value['kinds'] as Array<any>).map(StoryboardCommandKindToJSON)),
+        'kinds': value['kinds'] == null ? undefined : ((value['kinds'] as Array<any>).map(StoryboardCommandKindToWire)),
         'offset': value['offset'],
     };
 }

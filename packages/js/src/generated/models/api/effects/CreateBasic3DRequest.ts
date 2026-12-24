@@ -53,14 +53,14 @@ export function instanceOfCreateBasic3DRequest(value: object): value is CreateBa
 /**
  * Decodes JSON data into `CreateBasic3DRequest`.
  */
-export function CreateBasic3DRequestFromJSON(json: any): CreateBasic3DRequest {
-    return CreateBasic3DRequestFromJSONTyped(json, false);
+export function CreateBasic3DRequestFromWire(json: any): CreateBasic3DRequest {
+    return CreateBasic3DRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateBasic3DRequest`, optionally ignoring discriminators.
  */
-export function CreateBasic3DRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBasic3DRequest {
+export function CreateBasic3DRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateBasic3DRequest {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function CreateBasic3DRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `CreateBasic3DRequest` as JSON-compatible data.
  */
-export function CreateBasic3DRequestToJSON(json: any): CreateBasic3DRequest {
-    return CreateBasic3DRequestToJSONTyped(json, false);
+export function CreateBasic3DRequestToWire(json: any): CreateBasic3DRequest {
+    return CreateBasic3DRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateBasic3DRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateBasic3DRequestToJSONTyped(value?: CreateBasic3DRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateBasic3DRequestToWireTyped(value?: CreateBasic3DRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

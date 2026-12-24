@@ -15,122 +15,122 @@
 import { mapValues } from '../../runtime';
 import type { AeCamera } from './AeCamera';
 import {
-    AeCameraFromJSON,
-    AeCameraFromJSONTyped,
-    AeCameraToJSON,
-    AeCameraToJSONTyped,
+    AeCameraFromWire,
+    AeCameraFromWireTyped,
+    AeCameraToWire,
+    AeCameraToWireTyped,
 } from './AeCamera';
 import type { AeChannel } from './AeChannel';
 import {
-    AeChannelFromJSON,
-    AeChannelFromJSONTyped,
-    AeChannelToJSON,
-    AeChannelToJSONTyped,
+    AeChannelFromWire,
+    AeChannelFromWireTyped,
+    AeChannelToWire,
+    AeChannelToWireTyped,
 } from './AeChannel';
 import type { AeEffect } from './AeEffect';
 import {
-    AeEffectFromJSON,
-    AeEffectFromJSONTyped,
-    AeEffectToJSON,
-    AeEffectToJSONTyped,
+    AeEffectFromWire,
+    AeEffectFromWireTyped,
+    AeEffectToWire,
+    AeEffectToWireTyped,
 } from './AeEffect';
 import type { AeExpression } from './AeExpression';
 import {
-    AeExpressionFromJSON,
-    AeExpressionFromJSONTyped,
-    AeExpressionToJSON,
-    AeExpressionToJSONTyped,
+    AeExpressionFromWire,
+    AeExpressionFromWireTyped,
+    AeExpressionToWire,
+    AeExpressionToWireTyped,
 } from './AeExpression';
 import type { AeLayerStyle } from './AeLayerStyle';
 import {
-    AeLayerStyleFromJSON,
-    AeLayerStyleFromJSONTyped,
-    AeLayerStyleToJSON,
-    AeLayerStyleToJSONTyped,
+    AeLayerStyleFromWire,
+    AeLayerStyleFromWireTyped,
+    AeLayerStyleToWire,
+    AeLayerStyleToWireTyped,
 } from './AeLayerStyle';
 import type { AeLayerType } from './AeLayerType';
 import {
-    AeLayerTypeFromJSON,
-    AeLayerTypeFromJSONTyped,
-    AeLayerTypeToJSON,
-    AeLayerTypeToJSONTyped,
+    AeLayerTypeFromWire,
+    AeLayerTypeFromWireTyped,
+    AeLayerTypeToWire,
+    AeLayerTypeToWireTyped,
 } from './AeLayerType';
 import type { AeLight } from './AeLight';
 import {
-    AeLightFromJSON,
-    AeLightFromJSONTyped,
-    AeLightToJSON,
-    AeLightToJSONTyped,
+    AeLightFromWire,
+    AeLightFromWireTyped,
+    AeLightToWire,
+    AeLightToWireTyped,
 } from './AeLight';
 import type { AeMarker } from './AeMarker';
 import {
-    AeMarkerFromJSON,
-    AeMarkerFromJSONTyped,
-    AeMarkerToJSON,
-    AeMarkerToJSONTyped,
+    AeMarkerFromWire,
+    AeMarkerFromWireTyped,
+    AeMarkerToWire,
+    AeMarkerToWireTyped,
 } from './AeMarker';
 import type { AeMask } from './AeMask';
 import {
-    AeMaskFromJSON,
-    AeMaskFromJSONTyped,
-    AeMaskToJSON,
-    AeMaskToJSONTyped,
+    AeMaskFromWire,
+    AeMaskFromWireTyped,
+    AeMaskToWire,
+    AeMaskToWireTyped,
 } from './AeMask';
 import type { AePrimitive3d } from './AePrimitive3d';
 import {
-    AePrimitive3dFromJSON,
-    AePrimitive3dFromJSONTyped,
-    AePrimitive3dToJSON,
-    AePrimitive3dToJSONTyped,
+    AePrimitive3dFromWire,
+    AePrimitive3dFromWireTyped,
+    AePrimitive3dToWire,
+    AePrimitive3dToWireTyped,
 } from './AePrimitive3d';
 import type { AePuppet } from './AePuppet';
 import {
-    AePuppetFromJSON,
-    AePuppetFromJSONTyped,
-    AePuppetToJSON,
-    AePuppetToJSONTyped,
+    AePuppetFromWire,
+    AePuppetFromWireTyped,
+    AePuppetToWire,
+    AePuppetToWireTyped,
 } from './AePuppet';
 import type { AeShape } from './AeShape';
 import {
-    AeShapeFromJSON,
-    AeShapeFromJSONTyped,
-    AeShapeToJSON,
-    AeShapeToJSONTyped,
+    AeShapeFromWire,
+    AeShapeFromWireTyped,
+    AeShapeToWire,
+    AeShapeToWireTyped,
 } from './AeShape';
 import type { AeSolid } from './AeSolid';
 import {
-    AeSolidFromJSON,
-    AeSolidFromJSONTyped,
-    AeSolidToJSON,
-    AeSolidToJSONTyped,
+    AeSolidFromWire,
+    AeSolidFromWireTyped,
+    AeSolidToWire,
+    AeSolidToWireTyped,
 } from './AeSolid';
 import type { AeText } from './AeText';
 import {
-    AeTextFromJSON,
-    AeTextFromJSONTyped,
-    AeTextToJSON,
-    AeTextToJSONTyped,
+    AeTextFromWire,
+    AeTextFromWireTyped,
+    AeTextToWire,
+    AeTextToWireTyped,
 } from './AeText';
 import type { AeTrackMatte } from './AeTrackMatte';
 import {
-    AeTrackMatteFromJSON,
-    AeTrackMatteFromJSONTyped,
-    AeTrackMatteToJSON,
-    AeTrackMatteToJSONTyped,
+    AeTrackMatteFromWire,
+    AeTrackMatteFromWireTyped,
+    AeTrackMatteToWire,
+    AeTrackMatteToWireTyped,
 } from './AeTrackMatte';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../core/OsbLayer';
 import type { OsbOrigin } from '../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../core/OsbOrigin';
 
 /**
@@ -372,14 +372,14 @@ export function instanceOfAeLayer(value: object): value is AeLayer {
 /**
  * Decodes JSON data into `AeLayer`.
  */
-export function AeLayerFromJSON(json: any): AeLayer {
-    return AeLayerFromJSONTyped(json, false);
+export function AeLayerFromWire(json: any): AeLayer {
+    return AeLayerFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeLayer`, optionally ignoring discriminators.
  */
-export function AeLayerFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeLayer {
+export function AeLayerFromWireTyped(json: any, ignoreDiscriminator: boolean): AeLayer {
     if (json == null) {
         return json;
     }
@@ -393,14 +393,14 @@ export function AeLayerFromJSONTyped(json: any, ignoreDiscriminator: boolean): A
         'audioLevelRight': json['audioLevelRight'] === undefined ? undefined : json['audioLevelRight'] === null ? null : json['audioLevelRight'],
         'autoGen': json['autoGen'] == null ? undefined : json['autoGen'],
         'blendingMode': json['blendingMode'] == null ? undefined : json['blendingMode'],
-        'camera': json['camera'] === undefined ? undefined : json['camera'] === null ? null : AeCameraFromJSON(json['camera']),
-        'channels': json['channels'] == null ? undefined : ((json['channels'] as Array<any>).map(AeChannelFromJSON)),
+        'camera': json['camera'] === undefined ? undefined : json['camera'] === null ? null : AeCameraFromWire(json['camera']),
+        'channels': json['channels'] == null ? undefined : ((json['channels'] as Array<any>).map(AeChannelFromWire)),
         'collapseTransformations': json['collapseTransformations'] == null ? undefined : json['collapseTransformations'],
         'comment': json['comment'] === undefined ? undefined : json['comment'] === null ? null : json['comment'],
-        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(AeEffectFromJSON)),
+        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(AeEffectFromWire)),
         'effectsEnabled': json['effectsEnabled'] == null ? undefined : json['effectsEnabled'],
         'endTime': json['endTime'],
-        'expressions': json['expressions'] == null ? undefined : ((json['expressions'] as Array<any>).map(AeExpressionFromJSON)),
+        'expressions': json['expressions'] == null ? undefined : ((json['expressions'] as Array<any>).map(AeExpressionFromWire)),
         'frameBlending': json['frameBlending'] === undefined ? undefined : json['frameBlending'] === null ? null : json['frameBlending'],
         'frameRate': json['frameRate'] === undefined ? undefined : json['frameRate'] === null ? null : json['frameRate'],
         'guide': json['guide'] == null ? undefined : json['guide'],
@@ -409,32 +409,32 @@ export function AeLayerFromJSONTyped(json: any, ignoreDiscriminator: boolean): A
         'index': json['index'],
         'label': json['label'] === undefined ? undefined : json['label'] === null ? null : json['label'],
         'layerGroup': json['layerGroup'] === undefined ? undefined : json['layerGroup'] === null ? null : json['layerGroup'],
-        'layerStyles': json['layerStyles'] == null ? undefined : ((json['layerStyles'] as Array<any>).map(AeLayerStyleFromJSON)),
-        'layerType': AeLayerTypeFromJSON(json['layerType']),
-        'light': json['light'] === undefined ? undefined : json['light'] === null ? null : AeLightFromJSON(json['light']),
+        'layerStyles': json['layerStyles'] == null ? undefined : ((json['layerStyles'] as Array<any>).map(AeLayerStyleFromWire)),
+        'layerType': AeLayerTypeFromWire(json['layerType']),
+        'light': json['light'] === undefined ? undefined : json['light'] === null ? null : AeLightFromWire(json['light']),
         'locked': json['locked'] == null ? undefined : json['locked'],
-        'markers': json['markers'] == null ? undefined : ((json['markers'] as Array<any>).map(AeMarkerFromJSON)),
-        'masks': json['masks'] == null ? undefined : ((json['masks'] as Array<any>).map(AeMaskFromJSON)),
-        'matte': json['matte'] === undefined ? undefined : json['matte'] === null ? null : AeTrackMatteFromJSON(json['matte']),
+        'markers': json['markers'] == null ? undefined : ((json['markers'] as Array<any>).map(AeMarkerFromWire)),
+        'masks': json['masks'] == null ? undefined : ((json['masks'] as Array<any>).map(AeMaskFromWire)),
+        'matte': json['matte'] === undefined ? undefined : json['matte'] === null ? null : AeTrackMatteFromWire(json['matte']),
         'motionBlur': json['motionBlur'] == null ? undefined : json['motionBlur'],
         'name': json['name'],
-        'origin': json['origin'] == null ? undefined : OsbOriginFromJSON(json['origin']),
-        'osbLayer': json['osbLayer'] === undefined ? undefined : json['osbLayer'] === null ? null : OsbLayerFromJSON(json['osbLayer']),
+        'origin': json['origin'] == null ? undefined : OsbOriginFromWire(json['origin']),
+        'osbLayer': json['osbLayer'] === undefined ? undefined : json['osbLayer'] === null ? null : OsbLayerFromWire(json['osbLayer']),
         'parentId': json['parentId'] === undefined ? undefined : json['parentId'] === null ? null : json['parentId'],
         'path': json['path'] === undefined ? undefined : json['path'] === null ? null : json['path'],
-        'primitive': json['primitive'] === undefined ? undefined : json['primitive'] === null ? null : AePrimitive3dFromJSON(json['primitive']),
-        'puppet': json['puppet'] === undefined ? undefined : json['puppet'] === null ? null : AePuppetFromJSON(json['puppet']),
+        'primitive': json['primitive'] === undefined ? undefined : json['primitive'] === null ? null : AePrimitive3dFromWire(json['primitive']),
+        'puppet': json['puppet'] === undefined ? undefined : json['puppet'] === null ? null : AePuppetFromWire(json['puppet']),
         'quality': json['quality'] === undefined ? undefined : json['quality'] === null ? null : json['quality'],
         'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : json['sampling'],
-        'shapes': json['shapes'] == null ? undefined : ((json['shapes'] as Array<any>).map(AeShapeFromJSON)),
+        'shapes': json['shapes'] == null ? undefined : ((json['shapes'] as Array<any>).map(AeShapeFromWire)),
         'shy': json['shy'] == null ? undefined : json['shy'],
-        'solid': json['solid'] === undefined ? undefined : json['solid'] === null ? null : AeSolidFromJSON(json['solid']),
+        'solid': json['solid'] === undefined ? undefined : json['solid'] === null ? null : AeSolidFromWire(json['solid']),
         'solo': json['solo'] == null ? undefined : json['solo'],
         'sourceAeItemId': json['sourceAeItemId'] === undefined ? undefined : json['sourceAeItemId'] === null ? null : json['sourceAeItemId'],
         'sourceId': json['sourceId'] === undefined ? undefined : json['sourceId'] === null ? null : json['sourceId'],
         'startTime': json['startTime'],
         'stretch': json['stretch'] === undefined ? undefined : json['stretch'] === null ? null : json['stretch'],
-        'text': json['text'] === undefined ? undefined : json['text'] === null ? null : AeTextFromJSON(json['text']),
+        'text': json['text'] === undefined ? undefined : json['text'] === null ? null : AeTextFromWire(json['text']),
         'threeD': json['threeD'] == null ? undefined : json['threeD'],
         'timeRemap': json['timeRemap'] === undefined ? undefined : json['timeRemap'] === null ? null : json['timeRemap'],
         'visible': json['visible'] == null ? undefined : json['visible'],
@@ -444,14 +444,14 @@ export function AeLayerFromJSONTyped(json: any, ignoreDiscriminator: boolean): A
 /**
  * Encodes `AeLayer` as JSON-compatible data.
  */
-export function AeLayerToJSON(json: any): AeLayer {
-    return AeLayerToJSONTyped(json, false);
+export function AeLayerToWire(json: any): AeLayer {
+    return AeLayerToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeLayer` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeLayerToJSONTyped(value?: AeLayer | null, ignoreDiscriminator: boolean = false): any {
+export function AeLayerToWireTyped(value?: AeLayer | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -466,14 +466,14 @@ export function AeLayerToJSONTyped(value?: AeLayer | null, ignoreDiscriminator: 
         'audioLevelRight': value['audioLevelRight'],
         'autoGen': value['autoGen'],
         'blendingMode': value['blendingMode'],
-        'camera': AeCameraToJSON(value['camera']),
-        'channels': value['channels'] == null ? undefined : ((value['channels'] as Array<any>).map(AeChannelToJSON)),
+        'camera': AeCameraToWire(value['camera']),
+        'channels': value['channels'] == null ? undefined : ((value['channels'] as Array<any>).map(AeChannelToWire)),
         'collapseTransformations': value['collapseTransformations'],
         'comment': value['comment'],
-        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(AeEffectToJSON)),
+        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(AeEffectToWire)),
         'effectsEnabled': value['effectsEnabled'],
         'endTime': value['endTime'],
-        'expressions': value['expressions'] == null ? undefined : ((value['expressions'] as Array<any>).map(AeExpressionToJSON)),
+        'expressions': value['expressions'] == null ? undefined : ((value['expressions'] as Array<any>).map(AeExpressionToWire)),
         'frameBlending': value['frameBlending'],
         'frameRate': value['frameRate'],
         'guide': value['guide'],
@@ -482,32 +482,32 @@ export function AeLayerToJSONTyped(value?: AeLayer | null, ignoreDiscriminator: 
         'index': value['index'],
         'label': value['label'],
         'layerGroup': value['layerGroup'],
-        'layerStyles': value['layerStyles'] == null ? undefined : ((value['layerStyles'] as Array<any>).map(AeLayerStyleToJSON)),
-        'layerType': AeLayerTypeToJSON(value['layerType']),
-        'light': AeLightToJSON(value['light']),
+        'layerStyles': value['layerStyles'] == null ? undefined : ((value['layerStyles'] as Array<any>).map(AeLayerStyleToWire)),
+        'layerType': AeLayerTypeToWire(value['layerType']),
+        'light': AeLightToWire(value['light']),
         'locked': value['locked'],
-        'markers': value['markers'] == null ? undefined : ((value['markers'] as Array<any>).map(AeMarkerToJSON)),
-        'masks': value['masks'] == null ? undefined : ((value['masks'] as Array<any>).map(AeMaskToJSON)),
-        'matte': AeTrackMatteToJSON(value['matte']),
+        'markers': value['markers'] == null ? undefined : ((value['markers'] as Array<any>).map(AeMarkerToWire)),
+        'masks': value['masks'] == null ? undefined : ((value['masks'] as Array<any>).map(AeMaskToWire)),
+        'matte': AeTrackMatteToWire(value['matte']),
         'motionBlur': value['motionBlur'],
         'name': value['name'],
-        'origin': OsbOriginToJSON(value['origin']),
-        'osbLayer': OsbLayerToJSON(value['osbLayer']),
+        'origin': OsbOriginToWire(value['origin']),
+        'osbLayer': OsbLayerToWire(value['osbLayer']),
         'parentId': value['parentId'],
         'path': value['path'],
-        'primitive': AePrimitive3dToJSON(value['primitive']),
-        'puppet': AePuppetToJSON(value['puppet']),
+        'primitive': AePrimitive3dToWire(value['primitive']),
+        'puppet': AePuppetToWire(value['puppet']),
         'quality': value['quality'],
         'sampling': value['sampling'],
-        'shapes': value['shapes'] == null ? undefined : ((value['shapes'] as Array<any>).map(AeShapeToJSON)),
+        'shapes': value['shapes'] == null ? undefined : ((value['shapes'] as Array<any>).map(AeShapeToWire)),
         'shy': value['shy'],
-        'solid': AeSolidToJSON(value['solid']),
+        'solid': AeSolidToWire(value['solid']),
         'solo': value['solo'],
         'sourceAeItemId': value['sourceAeItemId'],
         'sourceId': value['sourceId'],
         'startTime': value['startTime'],
         'stretch': value['stretch'],
-        'text': AeTextToJSON(value['text']),
+        'text': AeTextToWire(value['text']),
         'threeD': value['threeD'],
         'timeRemap': value['timeRemap'],
         'visible': value['visible'],

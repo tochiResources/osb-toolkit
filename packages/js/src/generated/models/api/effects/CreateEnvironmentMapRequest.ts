@@ -53,14 +53,14 @@ export function instanceOfCreateEnvironmentMapRequest(value: object): value is C
 /**
  * Decodes JSON data into `CreateEnvironmentMapRequest`.
  */
-export function CreateEnvironmentMapRequestFromJSON(json: any): CreateEnvironmentMapRequest {
-    return CreateEnvironmentMapRequestFromJSONTyped(json, false);
+export function CreateEnvironmentMapRequestFromWire(json: any): CreateEnvironmentMapRequest {
+    return CreateEnvironmentMapRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateEnvironmentMapRequest`, optionally ignoring discriminators.
  */
-export function CreateEnvironmentMapRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateEnvironmentMapRequest {
+export function CreateEnvironmentMapRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateEnvironmentMapRequest {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function CreateEnvironmentMapRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `CreateEnvironmentMapRequest` as JSON-compatible data.
  */
-export function CreateEnvironmentMapRequestToJSON(json: any): CreateEnvironmentMapRequest {
-    return CreateEnvironmentMapRequestToJSONTyped(json, false);
+export function CreateEnvironmentMapRequestToWire(json: any): CreateEnvironmentMapRequest {
+    return CreateEnvironmentMapRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateEnvironmentMapRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateEnvironmentMapRequestToJSONTyped(value?: CreateEnvironmentMapRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateEnvironmentMapRequestToWireTyped(value?: CreateEnvironmentMapRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

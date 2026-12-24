@@ -47,28 +47,28 @@ export function instanceOfBillboardKind(value: any): boolean {
 /**
  * Decodes JSON data into `BillboardKind`.
  */
-export function BillboardKindFromJSON(json: any): BillboardKind {
-    return BillboardKindFromJSONTyped(json, false);
+export function BillboardKindFromWire(json: any): BillboardKind {
+    return BillboardKindFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `BillboardKind`, optionally ignoring discriminators.
  */
-export function BillboardKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): BillboardKind {
+export function BillboardKindFromWireTyped(json: any, ignoreDiscriminator: boolean): BillboardKind {
     return json as BillboardKind;
 }
 
 /**
  * Encodes `BillboardKind` as JSON-compatible data.
  */
-export function BillboardKindToJSON(value?: BillboardKind | null): any {
+export function BillboardKindToWire(value?: BillboardKind | null): any {
     return value as any;
 }
 
 /**
  * Encodes `BillboardKind` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function BillboardKindToJSONTyped(value: any, ignoreDiscriminator: boolean): BillboardKind {
+export function BillboardKindToWireTyped(value: any, ignoreDiscriminator: boolean): BillboardKind {
     return value as BillboardKind;
 }
 

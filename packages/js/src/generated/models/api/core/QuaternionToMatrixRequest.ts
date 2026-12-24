@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Quaternion } from '../../core/Quaternion';
 import {
-    QuaternionFromJSON,
-    QuaternionFromJSONTyped,
-    QuaternionToJSON,
-    QuaternionToJSONTyped,
+    QuaternionFromWire,
+    QuaternionFromWireTyped,
+    QuaternionToWire,
+    QuaternionToWireTyped,
 } from '../../core/Quaternion';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfQuaternionToMatrixRequest(value: object): value is Qua
 /**
  * Decodes JSON data into `QuaternionToMatrixRequest`.
  */
-export function QuaternionToMatrixRequestFromJSON(json: any): QuaternionToMatrixRequest {
-    return QuaternionToMatrixRequestFromJSONTyped(json, false);
+export function QuaternionToMatrixRequestFromWire(json: any): QuaternionToMatrixRequest {
+    return QuaternionToMatrixRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `QuaternionToMatrixRequest`, optionally ignoring discriminators.
  */
-export function QuaternionToMatrixRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): QuaternionToMatrixRequest {
+export function QuaternionToMatrixRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): QuaternionToMatrixRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'quaternion': QuaternionFromJSON(json['quaternion']),
+        'quaternion': QuaternionFromWire(json['quaternion']),
     };
 }
 
 /**
  * Encodes `QuaternionToMatrixRequest` as JSON-compatible data.
  */
-export function QuaternionToMatrixRequestToJSON(json: any): QuaternionToMatrixRequest {
-    return QuaternionToMatrixRequestToJSONTyped(json, false);
+export function QuaternionToMatrixRequestToWire(json: any): QuaternionToMatrixRequest {
+    return QuaternionToMatrixRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `QuaternionToMatrixRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function QuaternionToMatrixRequestToJSONTyped(value?: QuaternionToMatrixRequest | null, ignoreDiscriminator: boolean = false): any {
+export function QuaternionToMatrixRequestToWireTyped(value?: QuaternionToMatrixRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'quaternion': QuaternionToJSON(value['quaternion']),
+        'quaternion': QuaternionToWire(value['quaternion']),
     };
 }
 

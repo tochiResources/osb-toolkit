@@ -15,28 +15,28 @@
 import * as runtime from '../../runtime';
 import {
     type BoolResult,
-    BoolResultFromJSON,
-    BoolResultToJSON,
+    BoolResultFromWire,
+    BoolResultToWire,
 } from '../../models/index';
 import {
     type ControlPoint,
-    ControlPointFromJSON,
-    ControlPointToJSON,
+    ControlPointFromWire,
+    ControlPointToWire,
 } from '../../models/index';
 import {
     type ControlPointConfigureRequest,
-    ControlPointConfigureRequestFromJSON,
-    ControlPointConfigureRequestToJSON,
+    ControlPointConfigureRequestFromWire,
+    ControlPointConfigureRequestToWire,
 } from '../../models/index';
 import {
     type ControlPointValueRequest,
-    ControlPointValueRequestFromJSON,
-    ControlPointValueRequestToJSON,
+    ControlPointValueRequestFromWire,
+    ControlPointValueRequestToWire,
 } from '../../models/index';
 import {
     type ScalarResult,
-    ScalarResultFromJSON,
-    ScalarResultToJSON,
+    ScalarResultFromWire,
+    ScalarResultToWire,
 } from '../../models/index';
 
 /**
@@ -67,9 +67,10 @@ export class ControlPointAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ControlPointValueRequestToJSON(requestParameters['controlPointValueRequest']),
+            body: ControlPointValueRequestToWire(controlPointValueRequest),
+            onProgress: (controlPointValueRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -94,9 +95,10 @@ export class ControlPointAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ControlPointConfigureRequestToJSON(requestParameters['controlPointConfigureRequest']),
+            body: ControlPointConfigureRequestToWire(controlPointConfigureRequest),
+            onProgress: (controlPointConfigureRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ControlPointFromJSON(response.json());
+        return ControlPointFromWire(response.json());
     }
 
     /**
@@ -121,9 +123,10 @@ export class ControlPointAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ControlPointValueRequestToJSON(requestParameters['controlPointValueRequest']),
+            body: ControlPointValueRequestToWire(controlPointValueRequest),
+            onProgress: (controlPointValueRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
 }

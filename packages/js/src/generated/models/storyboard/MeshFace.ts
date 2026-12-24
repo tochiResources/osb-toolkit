@@ -41,14 +41,14 @@ export function instanceOfMeshFace(value: object): value is MeshFace {
 /**
  * Decodes JSON data into `MeshFace`.
  */
-export function MeshFaceFromJSON(json: any): MeshFace {
-    return MeshFaceFromJSONTyped(json, false);
+export function MeshFaceFromWire(json: any): MeshFace {
+    return MeshFaceFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MeshFace`, optionally ignoring discriminators.
  */
-export function MeshFaceFromJSONTyped(json: any, ignoreDiscriminator: boolean): MeshFace {
+export function MeshFaceFromWireTyped(json: any, ignoreDiscriminator: boolean): MeshFace {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function MeshFaceFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
 /**
  * Encodes `MeshFace` as JSON-compatible data.
  */
-export function MeshFaceToJSON(json: any): MeshFace {
-    return MeshFaceToJSONTyped(json, false);
+export function MeshFaceToWire(json: any): MeshFace {
+    return MeshFaceToWireTyped(json, false);
 }
 
 /**
  * Encodes `MeshFace` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MeshFaceToJSONTyped(value?: MeshFace | null, ignoreDiscriminator: boolean = false): any {
+export function MeshFaceToWireTyped(value?: MeshFace | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

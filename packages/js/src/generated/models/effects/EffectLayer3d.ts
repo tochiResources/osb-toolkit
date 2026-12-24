@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { Effect } from './Effect';
 import {
-    EffectFromJSON,
-    EffectFromJSONTyped,
-    EffectToJSON,
-    EffectToJSONTyped,
+    EffectFromWire,
+    EffectFromWireTyped,
+    EffectToWire,
+    EffectToWireTyped,
 } from './Effect';
 import type { Layer3d } from '../storyboard/Layer3d';
 import {
-    Layer3dFromJSON,
-    Layer3dFromJSONTyped,
-    Layer3dToJSON,
-    Layer3dToJSONTyped,
+    Layer3dFromWire,
+    Layer3dFromWireTyped,
+    Layer3dToWire,
+    Layer3dToWireTyped,
 } from '../storyboard/Layer3d';
 
 /**
@@ -56,43 +56,43 @@ export function instanceOfEffectLayer3d(value: object): value is EffectLayer3d {
 /**
  * Decodes JSON data into `EffectLayer3d`.
  */
-export function EffectLayer3dFromJSON(json: any): EffectLayer3d {
-    return EffectLayer3dFromJSONTyped(json, false);
+export function EffectLayer3dFromWire(json: any): EffectLayer3d {
+    return EffectLayer3dFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EffectLayer3d`, optionally ignoring discriminators.
  */
-export function EffectLayer3dFromJSONTyped(json: any, ignoreDiscriminator: boolean): EffectLayer3d {
+export function EffectLayer3dFromWireTyped(json: any, ignoreDiscriminator: boolean): EffectLayer3d {
     if (json == null) {
         return json;
     }
     return {
         
-        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(EffectFromJSON)),
-        'layer': Layer3dFromJSON(json['layer']),
+        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(EffectFromWire)),
+        'layer': Layer3dFromWire(json['layer']),
     };
 }
 
 /**
  * Encodes `EffectLayer3d` as JSON-compatible data.
  */
-export function EffectLayer3dToJSON(json: any): EffectLayer3d {
-    return EffectLayer3dToJSONTyped(json, false);
+export function EffectLayer3dToWire(json: any): EffectLayer3d {
+    return EffectLayer3dToWireTyped(json, false);
 }
 
 /**
  * Encodes `EffectLayer3d` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EffectLayer3dToJSONTyped(value?: EffectLayer3d | null, ignoreDiscriminator: boolean = false): any {
+export function EffectLayer3dToWireTyped(value?: EffectLayer3d | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToJSON)),
-        'layer': Layer3dToJSON(value['layer']),
+        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToWire)),
+        'layer': Layer3dToWire(value['layer']),
     };
 }
 

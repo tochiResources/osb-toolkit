@@ -43,14 +43,14 @@ export function instanceOfVector2(value: object): value is Vector2 {
 /**
  * Decodes JSON data into `Vector2`.
  */
-export function Vector2FromJSON(json: any): Vector2 {
-    return Vector2FromJSONTyped(json, false);
+export function Vector2FromWire(json: any): Vector2 {
+    return Vector2FromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Vector2`, optionally ignoring discriminators.
  */
-export function Vector2FromJSONTyped(json: any, ignoreDiscriminator: boolean): Vector2 {
+export function Vector2FromWireTyped(json: any, ignoreDiscriminator: boolean): Vector2 {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function Vector2FromJSONTyped(json: any, ignoreDiscriminator: boolean): V
 /**
  * Encodes `Vector2` as JSON-compatible data.
  */
-export function Vector2ToJSON(json: any): Vector2 {
-    return Vector2ToJSONTyped(json, false);
+export function Vector2ToWire(json: any): Vector2 {
+    return Vector2ToWireTyped(json, false);
 }
 
 /**
  * Encodes `Vector2` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Vector2ToJSONTyped(value?: Vector2 | null, ignoreDiscriminator: boolean = false): any {
+export function Vector2ToWireTyped(value?: Vector2 | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

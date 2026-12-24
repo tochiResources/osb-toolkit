@@ -44,28 +44,28 @@ export function instanceOfFilesystemContext(value: any): boolean {
 /**
  * Decodes JSON data into `FilesystemContext`.
  */
-export function FilesystemContextFromJSON(json: any): FilesystemContext {
-    return FilesystemContextFromJSONTyped(json, false);
+export function FilesystemContextFromWire(json: any): FilesystemContext {
+    return FilesystemContextFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `FilesystemContext`, optionally ignoring discriminators.
  */
-export function FilesystemContextFromJSONTyped(json: any, ignoreDiscriminator: boolean): FilesystemContext {
+export function FilesystemContextFromWireTyped(json: any, ignoreDiscriminator: boolean): FilesystemContext {
     return json as FilesystemContext;
 }
 
 /**
  * Encodes `FilesystemContext` as JSON-compatible data.
  */
-export function FilesystemContextToJSON(value?: FilesystemContext | null): any {
+export function FilesystemContextToWire(value?: FilesystemContext | null): any {
     return value as any;
 }
 
 /**
  * Encodes `FilesystemContext` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function FilesystemContextToJSONTyped(value: any, ignoreDiscriminator: boolean): FilesystemContext {
+export function FilesystemContextToWireTyped(value: any, ignoreDiscriminator: boolean): FilesystemContext {
     return value as FilesystemContext;
 }
 

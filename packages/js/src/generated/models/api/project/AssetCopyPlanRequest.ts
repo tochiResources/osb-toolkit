@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { AssetManifestEntry } from '../../project/AssetManifestEntry';
 import {
-    AssetManifestEntryFromJSON,
-    AssetManifestEntryFromJSONTyped,
-    AssetManifestEntryToJSON,
-    AssetManifestEntryToJSONTyped,
+    AssetManifestEntryFromWire,
+    AssetManifestEntryFromWireTyped,
+    AssetManifestEntryToWire,
+    AssetManifestEntryToWireTyped,
 } from '../../project/AssetManifestEntry';
 
 /**
@@ -55,20 +55,20 @@ export function instanceOfAssetCopyPlanRequest(value: object): value is AssetCop
 /**
  * Decodes JSON data into `AssetCopyPlanRequest`.
  */
-export function AssetCopyPlanRequestFromJSON(json: any): AssetCopyPlanRequest {
-    return AssetCopyPlanRequestFromJSONTyped(json, false);
+export function AssetCopyPlanRequestFromWire(json: any): AssetCopyPlanRequest {
+    return AssetCopyPlanRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AssetCopyPlanRequest`, optionally ignoring discriminators.
  */
-export function AssetCopyPlanRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): AssetCopyPlanRequest {
+export function AssetCopyPlanRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): AssetCopyPlanRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'entries': ((json['entries'] as Array<any>).map(AssetManifestEntryFromJSON)),
+        'entries': ((json['entries'] as Array<any>).map(AssetManifestEntryFromWire)),
         'mapsetRoot': json['mapsetRoot'],
         'projectRoot': json['projectRoot'],
     };
@@ -77,21 +77,21 @@ export function AssetCopyPlanRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `AssetCopyPlanRequest` as JSON-compatible data.
  */
-export function AssetCopyPlanRequestToJSON(json: any): AssetCopyPlanRequest {
-    return AssetCopyPlanRequestToJSONTyped(json, false);
+export function AssetCopyPlanRequestToWire(json: any): AssetCopyPlanRequest {
+    return AssetCopyPlanRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `AssetCopyPlanRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AssetCopyPlanRequestToJSONTyped(value?: AssetCopyPlanRequest | null, ignoreDiscriminator: boolean = false): any {
+export function AssetCopyPlanRequestToWireTyped(value?: AssetCopyPlanRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'entries': ((value['entries'] as Array<any>).map(AssetManifestEntryToJSON)),
+        'entries': ((value['entries'] as Array<any>).map(AssetManifestEntryToWire)),
         'mapsetRoot': value['mapsetRoot'],
         'projectRoot': value['projectRoot'],
     };

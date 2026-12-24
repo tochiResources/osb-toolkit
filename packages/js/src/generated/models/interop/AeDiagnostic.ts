@@ -49,14 +49,14 @@ export function instanceOfAeDiagnostic(value: object): value is AeDiagnostic {
 /**
  * Decodes JSON data into `AeDiagnostic`.
  */
-export function AeDiagnosticFromJSON(json: any): AeDiagnostic {
-    return AeDiagnosticFromJSONTyped(json, false);
+export function AeDiagnosticFromWire(json: any): AeDiagnostic {
+    return AeDiagnosticFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeDiagnostic`, optionally ignoring discriminators.
  */
-export function AeDiagnosticFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeDiagnostic {
+export function AeDiagnosticFromWireTyped(json: any, ignoreDiscriminator: boolean): AeDiagnostic {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function AeDiagnosticFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `AeDiagnostic` as JSON-compatible data.
  */
-export function AeDiagnosticToJSON(json: any): AeDiagnostic {
-    return AeDiagnosticToJSONTyped(json, false);
+export function AeDiagnosticToWire(json: any): AeDiagnostic {
+    return AeDiagnosticToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeDiagnostic` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeDiagnosticToJSONTyped(value?: AeDiagnostic | null, ignoreDiscriminator: boolean = false): any {
+export function AeDiagnosticToWireTyped(value?: AeDiagnostic | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

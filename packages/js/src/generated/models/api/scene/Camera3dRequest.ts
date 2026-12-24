@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Camera3d } from '../../scene/Camera3d';
 import {
-    Camera3dFromJSON,
-    Camera3dFromJSONTyped,
-    Camera3dToJSON,
-    Camera3dToJSONTyped,
+    Camera3dFromWire,
+    Camera3dFromWireTyped,
+    Camera3dToWire,
+    Camera3dToWireTyped,
 } from '../../scene/Camera3d';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfCamera3dRequest(value: object): value is Camera3dReque
 /**
  * Decodes JSON data into `Camera3dRequest`.
  */
-export function Camera3dRequestFromJSON(json: any): Camera3dRequest {
-    return Camera3dRequestFromJSONTyped(json, false);
+export function Camera3dRequestFromWire(json: any): Camera3dRequest {
+    return Camera3dRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Camera3dRequest`, optionally ignoring discriminators.
  */
-export function Camera3dRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Camera3dRequest {
+export function Camera3dRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Camera3dRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'camera': Camera3dFromJSON(json['camera']),
+        'camera': Camera3dFromWire(json['camera']),
     };
 }
 
 /**
  * Encodes `Camera3dRequest` as JSON-compatible data.
  */
-export function Camera3dRequestToJSON(json: any): Camera3dRequest {
-    return Camera3dRequestToJSONTyped(json, false);
+export function Camera3dRequestToWire(json: any): Camera3dRequest {
+    return Camera3dRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Camera3dRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Camera3dRequestToJSONTyped(value?: Camera3dRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Camera3dRequestToWireTyped(value?: Camera3dRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'camera': Camera3dToJSON(value['camera']),
+        'camera': Camera3dToWire(value['camera']),
     };
 }
 

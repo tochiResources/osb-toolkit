@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
-    Object3dFromJSON,
-    Object3dFromJSONTyped,
-    Object3dToJSON,
-    Object3dToJSONTyped,
+    Object3dFromWire,
+    Object3dFromWireTyped,
+    Object3dToWire,
+    Object3dToWireTyped,
 } from '../../storyboard/Object3d';
 
 /**
@@ -53,21 +53,21 @@ export function instanceOfNode3dToggleCommandRequest(value: object): value is No
 /**
  * Decodes JSON data into `Node3dToggleCommandRequest`.
  */
-export function Node3dToggleCommandRequestFromJSON(json: any): Node3dToggleCommandRequest {
-    return Node3dToggleCommandRequestFromJSONTyped(json, false);
+export function Node3dToggleCommandRequestFromWire(json: any): Node3dToggleCommandRequest {
+    return Node3dToggleCommandRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node3dToggleCommandRequest`, optionally ignoring discriminators.
  */
-export function Node3dToggleCommandRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node3dToggleCommandRequest {
+export function Node3dToggleCommandRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Node3dToggleCommandRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromJSON(json['object']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromWire(json['object']),
         'startTime': json['startTime'],
     };
 }
@@ -75,14 +75,14 @@ export function Node3dToggleCommandRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `Node3dToggleCommandRequest` as JSON-compatible data.
  */
-export function Node3dToggleCommandRequestToJSON(json: any): Node3dToggleCommandRequest {
-    return Node3dToggleCommandRequestToJSONTyped(json, false);
+export function Node3dToggleCommandRequestToWire(json: any): Node3dToggleCommandRequest {
+    return Node3dToggleCommandRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node3dToggleCommandRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node3dToggleCommandRequestToJSONTyped(value?: Node3dToggleCommandRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Node3dToggleCommandRequestToWireTyped(value?: Node3dToggleCommandRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -90,7 +90,7 @@ export function Node3dToggleCommandRequestToJSONTyped(value?: Node3dToggleComman
     return {
         
         'endTime': value['endTime'],
-        'object': Object3dToJSON(value['object']),
+        'object': Object3dToWire(value['object']),
         'startTime': value['startTime'],
     };
 }

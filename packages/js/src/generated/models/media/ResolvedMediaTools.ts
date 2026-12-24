@@ -41,14 +41,14 @@ export function instanceOfResolvedMediaTools(value: object): value is ResolvedMe
 /**
  * Decodes JSON data into `ResolvedMediaTools`.
  */
-export function ResolvedMediaToolsFromJSON(json: any): ResolvedMediaTools {
-    return ResolvedMediaToolsFromJSONTyped(json, false);
+export function ResolvedMediaToolsFromWire(json: any): ResolvedMediaTools {
+    return ResolvedMediaToolsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ResolvedMediaTools`, optionally ignoring discriminators.
  */
-export function ResolvedMediaToolsFromJSONTyped(json: any, ignoreDiscriminator: boolean): ResolvedMediaTools {
+export function ResolvedMediaToolsFromWireTyped(json: any, ignoreDiscriminator: boolean): ResolvedMediaTools {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function ResolvedMediaToolsFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `ResolvedMediaTools` as JSON-compatible data.
  */
-export function ResolvedMediaToolsToJSON(json: any): ResolvedMediaTools {
-    return ResolvedMediaToolsToJSONTyped(json, false);
+export function ResolvedMediaToolsToWire(json: any): ResolvedMediaTools {
+    return ResolvedMediaToolsToWireTyped(json, false);
 }
 
 /**
  * Encodes `ResolvedMediaTools` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ResolvedMediaToolsToJSONTyped(value?: ResolvedMediaTools | null, ignoreDiscriminator: boolean = false): any {
+export function ResolvedMediaToolsToWireTyped(value?: ResolvedMediaTools | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

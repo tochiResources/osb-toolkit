@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -180,14 +180,14 @@ export function instanceOfCreateWaveWorldRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateWaveWorldRequest`.
  */
-export function CreateWaveWorldRequestFromJSON(json: any): CreateWaveWorldRequest {
-    return CreateWaveWorldRequestFromJSONTyped(json, false);
+export function CreateWaveWorldRequestFromWire(json: any): CreateWaveWorldRequest {
+    return CreateWaveWorldRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateWaveWorldRequest`, optionally ignoring discriminators.
  */
-export function CreateWaveWorldRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateWaveWorldRequest {
+export function CreateWaveWorldRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateWaveWorldRequest {
     if (json == null) {
         return json;
     }
@@ -207,7 +207,7 @@ export function CreateWaveWorldRequestFromJSONTyped(json: any, ignoreDiscriminat
         'producer1Producer1Frequency': json['producer1Producer1Frequency'] === undefined ? undefined : json['producer1Producer1Frequency'] === null ? null : json['producer1Producer1Frequency'],
         'producer1Producer1Length': json['producer1Producer1Length'] === undefined ? undefined : json['producer1Producer1Length'] === null ? null : json['producer1Producer1Length'],
         'producer1Producer1Phase': json['producer1Producer1Phase'] === undefined ? undefined : json['producer1Producer1Phase'] === null ? null : json['producer1Producer1Phase'],
-        'producer1Producer1Position': json['producer1Producer1Position'] === undefined ? undefined : json['producer1Producer1Position'] === null ? null : Vector2FromJSON(json['producer1Producer1Position']),
+        'producer1Producer1Position': json['producer1Producer1Position'] === undefined ? undefined : json['producer1Producer1Position'] === null ? null : Vector2FromWire(json['producer1Producer1Position']),
         'producer1Producer1Type': json['producer1Producer1Type'] === undefined ? undefined : json['producer1Producer1Type'] === null ? null : json['producer1Producer1Type'],
         'producer1Producer1Width': json['producer1Producer1Width'] === undefined ? undefined : json['producer1Producer1Width'] === null ? null : json['producer1Producer1Width'],
         'producer2Producer2Amplitude': json['producer2Producer2Amplitude'] === undefined ? undefined : json['producer2Producer2Amplitude'] === null ? null : json['producer2Producer2Amplitude'],
@@ -215,7 +215,7 @@ export function CreateWaveWorldRequestFromJSONTyped(json: any, ignoreDiscriminat
         'producer2Producer2Frequency': json['producer2Producer2Frequency'] === undefined ? undefined : json['producer2Producer2Frequency'] === null ? null : json['producer2Producer2Frequency'],
         'producer2Producer2Length': json['producer2Producer2Length'] === undefined ? undefined : json['producer2Producer2Length'] === null ? null : json['producer2Producer2Length'],
         'producer2Producer2Phase': json['producer2Producer2Phase'] === undefined ? undefined : json['producer2Producer2Phase'] === null ? null : json['producer2Producer2Phase'],
-        'producer2Producer2Position': json['producer2Producer2Position'] === undefined ? undefined : json['producer2Producer2Position'] === null ? null : Vector2FromJSON(json['producer2Producer2Position']),
+        'producer2Producer2Position': json['producer2Producer2Position'] === undefined ? undefined : json['producer2Producer2Position'] === null ? null : Vector2FromWire(json['producer2Producer2Position']),
         'producer2Producer2Type': json['producer2Producer2Type'] === undefined ? undefined : json['producer2Producer2Type'] === null ? null : json['producer2Producer2Type'],
         'producer2Producer2Width': json['producer2Producer2Width'] === undefined ? undefined : json['producer2Producer2Width'] === null ? null : json['producer2Producer2Width'],
         'simulationDamping': json['simulationDamping'] === undefined ? undefined : json['simulationDamping'] === null ? null : json['simulationDamping'],
@@ -234,14 +234,14 @@ export function CreateWaveWorldRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateWaveWorldRequest` as JSON-compatible data.
  */
-export function CreateWaveWorldRequestToJSON(json: any): CreateWaveWorldRequest {
-    return CreateWaveWorldRequestToJSONTyped(json, false);
+export function CreateWaveWorldRequestToWire(json: any): CreateWaveWorldRequest {
+    return CreateWaveWorldRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateWaveWorldRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateWaveWorldRequestToJSONTyped(value?: CreateWaveWorldRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateWaveWorldRequestToWireTyped(value?: CreateWaveWorldRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -262,7 +262,7 @@ export function CreateWaveWorldRequestToJSONTyped(value?: CreateWaveWorldRequest
         'producer1Producer1Frequency': value['producer1Producer1Frequency'],
         'producer1Producer1Length': value['producer1Producer1Length'],
         'producer1Producer1Phase': value['producer1Producer1Phase'],
-        'producer1Producer1Position': Vector2ToJSON(value['producer1Producer1Position']),
+        'producer1Producer1Position': Vector2ToWire(value['producer1Producer1Position']),
         'producer1Producer1Type': value['producer1Producer1Type'],
         'producer1Producer1Width': value['producer1Producer1Width'],
         'producer2Producer2Amplitude': value['producer2Producer2Amplitude'],
@@ -270,7 +270,7 @@ export function CreateWaveWorldRequestToJSONTyped(value?: CreateWaveWorldRequest
         'producer2Producer2Frequency': value['producer2Producer2Frequency'],
         'producer2Producer2Length': value['producer2Producer2Length'],
         'producer2Producer2Phase': value['producer2Producer2Phase'],
-        'producer2Producer2Position': Vector2ToJSON(value['producer2Producer2Position']),
+        'producer2Producer2Position': Vector2ToWire(value['producer2Producer2Position']),
         'producer2Producer2Type': value['producer2Producer2Type'],
         'producer2Producer2Width': value['producer2Producer2Width'],
         'simulationDamping': value['simulationDamping'],

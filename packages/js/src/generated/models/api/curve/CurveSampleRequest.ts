@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { CurveSpec } from '../../curve/CurveSpec';
 import {
-    CurveSpecFromJSON,
-    CurveSpecFromJSONTyped,
-    CurveSpecToJSON,
-    CurveSpecToJSONTyped,
+    CurveSpecFromWire,
+    CurveSpecFromWireTyped,
+    CurveSpecToWire,
+    CurveSpecToWireTyped,
 } from '../../curve/CurveSpec';
 
 /**
@@ -54,14 +54,14 @@ export function instanceOfCurveSampleRequest(value: object): value is CurveSampl
 /**
  * Decodes JSON data into `CurveSampleRequest`.
  */
-export function CurveSampleRequestFromJSON(json: any): CurveSampleRequest {
-    return CurveSampleRequestFromJSONTyped(json, false);
+export function CurveSampleRequestFromWire(json: any): CurveSampleRequest {
+    return CurveSampleRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CurveSampleRequest`, optionally ignoring discriminators.
  */
-export function CurveSampleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CurveSampleRequest {
+export function CurveSampleRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CurveSampleRequest {
     if (json == null) {
         return json;
     }
@@ -69,21 +69,21 @@ export function CurveSampleRequestFromJSONTyped(json: any, ignoreDiscriminator: 
         
         'byArcLength': json['byArcLength'] === undefined ? undefined : json['byArcLength'] === null ? null : json['byArcLength'],
         'count': json['count'],
-        'curve': CurveSpecFromJSON(json['curve']),
+        'curve': CurveSpecFromWire(json['curve']),
     };
 }
 
 /**
  * Encodes `CurveSampleRequest` as JSON-compatible data.
  */
-export function CurveSampleRequestToJSON(json: any): CurveSampleRequest {
-    return CurveSampleRequestToJSONTyped(json, false);
+export function CurveSampleRequestToWire(json: any): CurveSampleRequest {
+    return CurveSampleRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CurveSampleRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CurveSampleRequestToJSONTyped(value?: CurveSampleRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CurveSampleRequestToWireTyped(value?: CurveSampleRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -92,7 +92,7 @@ export function CurveSampleRequestToJSONTyped(value?: CurveSampleRequest | null,
         
         'byArcLength': value['byArcLength'],
         'count': value['count'],
-        'curve': CurveSpecToJSON(value['curve']),
+        'curve': CurveSpecToWire(value['curve']),
     };
 }
 

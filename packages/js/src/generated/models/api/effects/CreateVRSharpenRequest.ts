@@ -49,14 +49,14 @@ export function instanceOfCreateVRSharpenRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateVRSharpenRequest`.
  */
-export function CreateVRSharpenRequestFromJSON(json: any): CreateVRSharpenRequest {
-    return CreateVRSharpenRequestFromJSONTyped(json, false);
+export function CreateVRSharpenRequestFromWire(json: any): CreateVRSharpenRequest {
+    return CreateVRSharpenRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateVRSharpenRequest`, optionally ignoring discriminators.
  */
-export function CreateVRSharpenRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateVRSharpenRequest {
+export function CreateVRSharpenRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateVRSharpenRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function CreateVRSharpenRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateVRSharpenRequest` as JSON-compatible data.
  */
-export function CreateVRSharpenRequestToJSON(json: any): CreateVRSharpenRequest {
-    return CreateVRSharpenRequestToJSONTyped(json, false);
+export function CreateVRSharpenRequestToWire(json: any): CreateVRSharpenRequest {
+    return CreateVRSharpenRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateVRSharpenRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateVRSharpenRequestToJSONTyped(value?: CreateVRSharpenRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateVRSharpenRequestToWireTyped(value?: CreateVRSharpenRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

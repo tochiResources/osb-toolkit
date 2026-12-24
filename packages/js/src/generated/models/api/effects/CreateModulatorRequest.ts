@@ -49,14 +49,14 @@ export function instanceOfCreateModulatorRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateModulatorRequest`.
  */
-export function CreateModulatorRequestFromJSON(json: any): CreateModulatorRequest {
-    return CreateModulatorRequestFromJSONTyped(json, false);
+export function CreateModulatorRequestFromWire(json: any): CreateModulatorRequest {
+    return CreateModulatorRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateModulatorRequest`, optionally ignoring discriminators.
  */
-export function CreateModulatorRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateModulatorRequest {
+export function CreateModulatorRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateModulatorRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function CreateModulatorRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateModulatorRequest` as JSON-compatible data.
  */
-export function CreateModulatorRequestToJSON(json: any): CreateModulatorRequest {
-    return CreateModulatorRequestToJSONTyped(json, false);
+export function CreateModulatorRequestToWire(json: any): CreateModulatorRequest {
+    return CreateModulatorRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateModulatorRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateModulatorRequestToJSONTyped(value?: CreateModulatorRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateModulatorRequestToWireTyped(value?: CreateModulatorRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

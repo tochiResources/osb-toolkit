@@ -57,14 +57,14 @@ export function instanceOfCreateBlockRevealRequest(value: object): value is Crea
 /**
  * Decodes JSON data into `CreateBlockRevealRequest`.
  */
-export function CreateBlockRevealRequestFromJSON(json: any): CreateBlockRevealRequest {
-    return CreateBlockRevealRequestFromJSONTyped(json, false);
+export function CreateBlockRevealRequestFromWire(json: any): CreateBlockRevealRequest {
+    return CreateBlockRevealRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateBlockRevealRequest`, optionally ignoring discriminators.
  */
-export function CreateBlockRevealRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBlockRevealRequest {
+export function CreateBlockRevealRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateBlockRevealRequest {
     if (json == null) {
         return json;
     }
@@ -82,14 +82,14 @@ export function CreateBlockRevealRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `CreateBlockRevealRequest` as JSON-compatible data.
  */
-export function CreateBlockRevealRequestToJSON(json: any): CreateBlockRevealRequest {
-    return CreateBlockRevealRequestToJSONTyped(json, false);
+export function CreateBlockRevealRequestToWire(json: any): CreateBlockRevealRequest {
+    return CreateBlockRevealRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateBlockRevealRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateBlockRevealRequestToJSONTyped(value?: CreateBlockRevealRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateBlockRevealRequestToWireTyped(value?: CreateBlockRevealRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Scene } from '../../scene/Scene';
 import {
-    SceneFromJSON,
-    SceneFromJSONTyped,
-    SceneToJSON,
-    SceneToJSONTyped,
+    SceneFromWire,
+    SceneFromWireTyped,
+    SceneToWire,
+    SceneToWireTyped,
 } from '../../scene/Scene';
 import type { World } from '../../scene/World';
 import {
-    WorldFromJSON,
-    WorldFromJSONTyped,
-    WorldToJSON,
-    WorldToJSONTyped,
+    WorldFromWire,
+    WorldFromWireTyped,
+    WorldToWire,
+    WorldToWireTyped,
 } from '../../scene/World';
 
 /**
@@ -57,43 +57,43 @@ export function instanceOfWorldAddSceneRequest(value: object): value is WorldAdd
 /**
  * Decodes JSON data into `WorldAddSceneRequest`.
  */
-export function WorldAddSceneRequestFromJSON(json: any): WorldAddSceneRequest {
-    return WorldAddSceneRequestFromJSONTyped(json, false);
+export function WorldAddSceneRequestFromWire(json: any): WorldAddSceneRequest {
+    return WorldAddSceneRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `WorldAddSceneRequest`, optionally ignoring discriminators.
  */
-export function WorldAddSceneRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): WorldAddSceneRequest {
+export function WorldAddSceneRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): WorldAddSceneRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'scene': SceneFromJSON(json['scene']),
-        'world': WorldFromJSON(json['world']),
+        'scene': SceneFromWire(json['scene']),
+        'world': WorldFromWire(json['world']),
     };
 }
 
 /**
  * Encodes `WorldAddSceneRequest` as JSON-compatible data.
  */
-export function WorldAddSceneRequestToJSON(json: any): WorldAddSceneRequest {
-    return WorldAddSceneRequestToJSONTyped(json, false);
+export function WorldAddSceneRequestToWire(json: any): WorldAddSceneRequest {
+    return WorldAddSceneRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `WorldAddSceneRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function WorldAddSceneRequestToJSONTyped(value?: WorldAddSceneRequest | null, ignoreDiscriminator: boolean = false): any {
+export function WorldAddSceneRequestToWireTyped(value?: WorldAddSceneRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'scene': SceneToJSON(value['scene']),
-        'world': WorldToJSON(value['world']),
+        'scene': SceneToWire(value['scene']),
+        'world': WorldToWire(value['world']),
     };
 }
 

@@ -43,14 +43,14 @@ export function instanceOfMathHypotRequest(value: object): value is MathHypotReq
 /**
  * Decodes JSON data into `MathHypotRequest`.
  */
-export function MathHypotRequestFromJSON(json: any): MathHypotRequest {
-    return MathHypotRequestFromJSONTyped(json, false);
+export function MathHypotRequestFromWire(json: any): MathHypotRequest {
+    return MathHypotRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathHypotRequest`, optionally ignoring discriminators.
  */
-export function MathHypotRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathHypotRequest {
+export function MathHypotRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathHypotRequest {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function MathHypotRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `MathHypotRequest` as JSON-compatible data.
  */
-export function MathHypotRequestToJSON(json: any): MathHypotRequest {
-    return MathHypotRequestToJSONTyped(json, false);
+export function MathHypotRequestToWire(json: any): MathHypotRequest {
+    return MathHypotRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathHypotRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathHypotRequestToJSONTyped(value?: MathHypotRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MathHypotRequestToWireTyped(value?: MathHypotRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { OsbEasing } from '../easing/OsbEasing';
 import {
-    OsbEasingFromJSON,
-    OsbEasingFromJSONTyped,
-    OsbEasingToJSON,
-    OsbEasingToJSONTyped,
+    OsbEasingFromWire,
+    OsbEasingFromWireTyped,
+    OsbEasingToWire,
+    OsbEasingToWireTyped,
 } from '../easing/OsbEasing';
 
 /**
@@ -56,20 +56,20 @@ export function instanceOfChannelKeyframe(value: object): value is ChannelKeyfra
 /**
  * Decodes JSON data into `ChannelKeyframe`.
  */
-export function ChannelKeyframeFromJSON(json: any): ChannelKeyframe {
-    return ChannelKeyframeFromJSONTyped(json, false);
+export function ChannelKeyframeFromWire(json: any): ChannelKeyframe {
+    return ChannelKeyframeFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ChannelKeyframe`, optionally ignoring discriminators.
  */
-export function ChannelKeyframeFromJSONTyped(json: any, ignoreDiscriminator: boolean): ChannelKeyframe {
+export function ChannelKeyframeFromWireTyped(json: any, ignoreDiscriminator: boolean): ChannelKeyframe {
     if (json == null) {
         return json;
     }
     return {
         
-        'easing': json['easing'] === undefined ? undefined : json['easing'] === null ? null : OsbEasingFromJSON(json['easing']),
+        'easing': json['easing'] === undefined ? undefined : json['easing'] === null ? null : OsbEasingFromWire(json['easing']),
         'time': json['time'],
         'value': json['value'],
     };
@@ -78,21 +78,21 @@ export function ChannelKeyframeFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `ChannelKeyframe` as JSON-compatible data.
  */
-export function ChannelKeyframeToJSON(json: any): ChannelKeyframe {
-    return ChannelKeyframeToJSONTyped(json, false);
+export function ChannelKeyframeToWire(json: any): ChannelKeyframe {
+    return ChannelKeyframeToWireTyped(json, false);
 }
 
 /**
  * Encodes `ChannelKeyframe` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ChannelKeyframeToJSONTyped(value?: ChannelKeyframe | null, ignoreDiscriminator: boolean = false): any {
+export function ChannelKeyframeToWireTyped(value?: ChannelKeyframe | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easing': OsbEasingToJSON(value['easing']),
+        'easing': OsbEasingToWire(value['easing']),
         'time': value['time'],
         'value': value['value'],
     };

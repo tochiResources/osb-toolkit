@@ -53,14 +53,14 @@ export function instanceOfCreateGradientWipeRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateGradientWipeRequest`.
  */
-export function CreateGradientWipeRequestFromJSON(json: any): CreateGradientWipeRequest {
-    return CreateGradientWipeRequestFromJSONTyped(json, false);
+export function CreateGradientWipeRequestFromWire(json: any): CreateGradientWipeRequest {
+    return CreateGradientWipeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateGradientWipeRequest`, optionally ignoring discriminators.
  */
-export function CreateGradientWipeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateGradientWipeRequest {
+export function CreateGradientWipeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateGradientWipeRequest {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function CreateGradientWipeRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateGradientWipeRequest` as JSON-compatible data.
  */
-export function CreateGradientWipeRequestToJSON(json: any): CreateGradientWipeRequest {
-    return CreateGradientWipeRequestToJSONTyped(json, false);
+export function CreateGradientWipeRequestToWire(json: any): CreateGradientWipeRequest {
+    return CreateGradientWipeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateGradientWipeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateGradientWipeRequestToJSONTyped(value?: CreateGradientWipeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateGradientWipeRequestToWireTyped(value?: CreateGradientWipeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

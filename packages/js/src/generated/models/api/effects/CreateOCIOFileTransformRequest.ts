@@ -49,14 +49,14 @@ export function instanceOfCreateOCIOFileTransformRequest(value: object): value i
 /**
  * Decodes JSON data into `CreateOCIOFileTransformRequest`.
  */
-export function CreateOCIOFileTransformRequestFromJSON(json: any): CreateOCIOFileTransformRequest {
-    return CreateOCIOFileTransformRequestFromJSONTyped(json, false);
+export function CreateOCIOFileTransformRequestFromWire(json: any): CreateOCIOFileTransformRequest {
+    return CreateOCIOFileTransformRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateOCIOFileTransformRequest`, optionally ignoring discriminators.
  */
-export function CreateOCIOFileTransformRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateOCIOFileTransformRequest {
+export function CreateOCIOFileTransformRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateOCIOFileTransformRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function CreateOCIOFileTransformRequestFromJSONTyped(json: any, ignoreDis
 /**
  * Encodes `CreateOCIOFileTransformRequest` as JSON-compatible data.
  */
-export function CreateOCIOFileTransformRequestToJSON(json: any): CreateOCIOFileTransformRequest {
-    return CreateOCIOFileTransformRequestToJSONTyped(json, false);
+export function CreateOCIOFileTransformRequestToWire(json: any): CreateOCIOFileTransformRequest {
+    return CreateOCIOFileTransformRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateOCIOFileTransformRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateOCIOFileTransformRequestToJSONTyped(value?: CreateOCIOFileTransformRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateOCIOFileTransformRequestToWireTyped(value?: CreateOCIOFileTransformRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

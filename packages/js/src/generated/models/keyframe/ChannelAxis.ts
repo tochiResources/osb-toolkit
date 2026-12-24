@@ -46,28 +46,28 @@ export function instanceOfChannelAxis(value: any): boolean {
 /**
  * Decodes JSON data into `ChannelAxis`.
  */
-export function ChannelAxisFromJSON(json: any): ChannelAxis {
-    return ChannelAxisFromJSONTyped(json, false);
+export function ChannelAxisFromWire(json: any): ChannelAxis {
+    return ChannelAxisFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ChannelAxis`, optionally ignoring discriminators.
  */
-export function ChannelAxisFromJSONTyped(json: any, ignoreDiscriminator: boolean): ChannelAxis {
+export function ChannelAxisFromWireTyped(json: any, ignoreDiscriminator: boolean): ChannelAxis {
     return json as ChannelAxis;
 }
 
 /**
  * Encodes `ChannelAxis` as JSON-compatible data.
  */
-export function ChannelAxisToJSON(value?: ChannelAxis | null): any {
+export function ChannelAxisToWire(value?: ChannelAxis | null): any {
     return value as any;
 }
 
 /**
  * Encodes `ChannelAxis` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ChannelAxisToJSONTyped(value: any, ignoreDiscriminator: boolean): ChannelAxis {
+export function ChannelAxisToWireTyped(value: any, ignoreDiscriminator: boolean): ChannelAxis {
     return value as ChannelAxis;
 }
 

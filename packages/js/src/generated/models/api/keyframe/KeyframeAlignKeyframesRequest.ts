@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { Channel2d } from '../../keyframe/Channel2d';
 import {
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
-    Channel2dToJSONTyped,
+    Channel2dFromWire,
+    Channel2dFromWireTyped,
+    Channel2dToWire,
+    Channel2dToWireTyped,
 } from '../../keyframe/Channel2d';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../../command/StoryboardCommandKind';
 
 /**
@@ -80,23 +80,23 @@ export function instanceOfKeyframeAlignKeyframesRequest(value: object): value is
 /**
  * Decodes JSON data into `KeyframeAlignKeyframesRequest`.
  */
-export function KeyframeAlignKeyframesRequestFromJSON(json: any): KeyframeAlignKeyframesRequest {
-    return KeyframeAlignKeyframesRequestFromJSONTyped(json, false);
+export function KeyframeAlignKeyframesRequestFromWire(json: any): KeyframeAlignKeyframesRequest {
+    return KeyframeAlignKeyframesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `KeyframeAlignKeyframesRequest`, optionally ignoring discriminators.
  */
-export function KeyframeAlignKeyframesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): KeyframeAlignKeyframesRequest {
+export function KeyframeAlignKeyframesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): KeyframeAlignKeyframesRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'beat': json['beat'] === undefined ? undefined : json['beat'] === null ? null : json['beat'],
-        'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromJSON(json['channel']),
-        'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
-        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromJSON(json['kind']),
+        'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromWire(json['channel']),
+        'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
+        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromWire(json['kind']),
         'offset': json['offset'] === undefined ? undefined : json['offset'] === null ? null : json['offset'],
         'subdivision': json['subdivision'] === undefined ? undefined : json['subdivision'] === null ? null : json['subdivision'],
     };
@@ -105,14 +105,14 @@ export function KeyframeAlignKeyframesRequestFromJSONTyped(json: any, ignoreDisc
 /**
  * Encodes `KeyframeAlignKeyframesRequest` as JSON-compatible data.
  */
-export function KeyframeAlignKeyframesRequestToJSON(json: any): KeyframeAlignKeyframesRequest {
-    return KeyframeAlignKeyframesRequestToJSONTyped(json, false);
+export function KeyframeAlignKeyframesRequestToWire(json: any): KeyframeAlignKeyframesRequest {
+    return KeyframeAlignKeyframesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `KeyframeAlignKeyframesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function KeyframeAlignKeyframesRequestToJSONTyped(value?: KeyframeAlignKeyframesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function KeyframeAlignKeyframesRequestToWireTyped(value?: KeyframeAlignKeyframesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -120,9 +120,9 @@ export function KeyframeAlignKeyframesRequestToJSONTyped(value?: KeyframeAlignKe
     return {
         
         'beat': value['beat'],
-        'channel': Channel2dToJSON(value['channel']),
-        'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
-        'kind': StoryboardCommandKindToJSON(value['kind']),
+        'channel': Channel2dToWire(value['channel']),
+        'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
+        'kind': StoryboardCommandKindToWire(value['kind']),
         'offset': value['offset'],
         'subdivision': value['subdivision'],
     };

@@ -15,48 +15,48 @@
 import * as runtime from '../../runtime';
 import {
     type BoolResult,
-    BoolResultFromJSON,
-    BoolResultToJSON,
+    BoolResultFromWire,
+    BoolResultToWire,
 } from '../../models/index';
 import {
     type HelperRequest,
-    HelperRequestFromJSON,
-    HelperRequestToJSON,
+    HelperRequestFromWire,
+    HelperRequestToWire,
 } from '../../models/index';
 import {
     type HelperResult,
-    HelperResultFromJSON,
-    HelperResultToJSON,
+    HelperResultFromWire,
+    HelperResultToWire,
 } from '../../models/index';
 import {
     type OriginGetOriginVectorRequest,
-    OriginGetOriginVectorRequestFromJSON,
-    OriginGetOriginVectorRequestToJSON,
+    OriginGetOriginVectorRequestFromWire,
+    OriginGetOriginVectorRequestToWire,
 } from '../../models/index';
 import {
     type OriginInScreenBoundsRequest,
-    OriginInScreenBoundsRequestFromJSON,
-    OriginInScreenBoundsRequestToJSON,
+    OriginInScreenBoundsRequestFromWire,
+    OriginInScreenBoundsRequestToWire,
 } from '../../models/index';
 import {
     type OriginResolveAnchor3dRequest,
-    OriginResolveAnchor3dRequestFromJSON,
-    OriginResolveAnchor3dRequestToJSON,
+    OriginResolveAnchor3dRequestFromWire,
+    OriginResolveAnchor3dRequestToWire,
 } from '../../models/index';
 import {
     type OriginResolveAnchorRequest,
-    OriginResolveAnchorRequestFromJSON,
-    OriginResolveAnchorRequestToJSON,
+    OriginResolveAnchorRequestFromWire,
+    OriginResolveAnchorRequestToWire,
 } from '../../models/index';
 import {
     type Vector2Result,
-    Vector2ResultFromJSON,
-    Vector2ResultToJSON,
+    Vector2ResultFromWire,
+    Vector2ResultToWire,
 } from '../../models/index';
 import {
     type Vector3Result,
-    Vector3ResultFromJSON,
-    Vector3ResultToJSON,
+    Vector3ResultFromWire,
+    Vector3ResultToWire,
 } from '../../models/index';
 
 /**
@@ -87,9 +87,10 @@ export class OriginAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: HelperRequestToJSON(requestParameters['helperRequest']),
+            body: HelperRequestToWire(helperRequest),
+            onProgress: (helperRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return HelperResultFromJSON(response.json());
+        return HelperResultFromWire(response.json());
     }
 
     /**
@@ -114,9 +115,10 @@ export class OriginAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: OriginGetOriginVectorRequestToJSON(requestParameters['originGetOriginVectorRequest']),
+            body: OriginGetOriginVectorRequestToWire(originGetOriginVectorRequest),
+            onProgress: (originGetOriginVectorRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector2ResultFromJSON(response.json());
+        return Vector2ResultFromWire(response.json());
     }
 
     /**
@@ -141,9 +143,10 @@ export class OriginAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: OriginInScreenBoundsRequestToJSON(requestParameters['originInScreenBoundsRequest']),
+            body: OriginInScreenBoundsRequestToWire(originInScreenBoundsRequest),
+            onProgress: (originInScreenBoundsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -168,9 +171,10 @@ export class OriginAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: OriginResolveAnchorRequestToJSON(requestParameters['originResolveAnchorRequest']),
+            body: OriginResolveAnchorRequestToWire(originResolveAnchorRequest),
+            onProgress: (originResolveAnchorRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector2ResultFromJSON(response.json());
+        return Vector2ResultFromWire(response.json());
     }
 
     /**
@@ -195,9 +199,10 @@ export class OriginAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: OriginResolveAnchor3dRequestToJSON(requestParameters['originResolveAnchor3dRequest']),
+            body: OriginResolveAnchor3dRequestToWire(originResolveAnchor3dRequest),
+            onProgress: (originResolveAnchor3dRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
 }

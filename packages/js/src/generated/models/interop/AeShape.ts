@@ -281,14 +281,14 @@ export function instanceOfAeShape(value: object): value is AeShape {
 /**
  * Decodes JSON data into `AeShape`.
  */
-export function AeShapeFromJSON(json: any): AeShape {
-    return AeShapeFromJSONTyped(json, false);
+export function AeShapeFromWire(json: any): AeShape {
+    return AeShapeFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeShape`, optionally ignoring discriminators.
  */
-export function AeShapeFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeShape {
+export function AeShapeFromWireTyped(json: any, ignoreDiscriminator: boolean): AeShape {
     if (json == null) {
         return json;
     }
@@ -362,14 +362,14 @@ export function AeShapeFromJSONTyped(json: any, ignoreDiscriminator: boolean): A
 /**
  * Encodes `AeShape` as JSON-compatible data.
  */
-export function AeShapeToJSON(json: any): AeShape {
-    return AeShapeToJSONTyped(json, false);
+export function AeShapeToWire(json: any): AeShape {
+    return AeShapeToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeShape` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeShapeToJSONTyped(value?: AeShape | null, ignoreDiscriminator: boolean = false): any {
+export function AeShapeToWireTyped(value?: AeShape | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

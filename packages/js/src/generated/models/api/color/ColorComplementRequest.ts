@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfColorComplementRequest(value: object): value is ColorC
 /**
  * Decodes JSON data into `ColorComplementRequest`.
  */
-export function ColorComplementRequestFromJSON(json: any): ColorComplementRequest {
-    return ColorComplementRequestFromJSONTyped(json, false);
+export function ColorComplementRequestFromWire(json: any): ColorComplementRequest {
+    return ColorComplementRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorComplementRequest`, optionally ignoring discriminators.
  */
-export function ColorComplementRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorComplementRequest {
+export function ColorComplementRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorComplementRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': Color4FromJSON(json['color']),
+        'color': Color4FromWire(json['color']),
     };
 }
 
 /**
  * Encodes `ColorComplementRequest` as JSON-compatible data.
  */
-export function ColorComplementRequestToJSON(json: any): ColorComplementRequest {
-    return ColorComplementRequestToJSONTyped(json, false);
+export function ColorComplementRequestToWire(json: any): ColorComplementRequest {
+    return ColorComplementRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorComplementRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorComplementRequestToJSONTyped(value?: ColorComplementRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorComplementRequestToWireTyped(value?: ColorComplementRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
     };
 }
 

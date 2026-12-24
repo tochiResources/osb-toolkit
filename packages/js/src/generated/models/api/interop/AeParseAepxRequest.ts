@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { AeParseOptions } from '../../interop/AeParseOptions';
 import {
-    AeParseOptionsFromJSON,
-    AeParseOptionsFromJSONTyped,
-    AeParseOptionsToJSON,
-    AeParseOptionsToJSONTyped,
+    AeParseOptionsFromWire,
+    AeParseOptionsFromWireTyped,
+    AeParseOptionsToWire,
+    AeParseOptionsToWireTyped,
 } from '../../interop/AeParseOptions';
 
 /**
@@ -52,20 +52,20 @@ export function instanceOfAeParseAepxRequest(value: object): value is AeParseAep
 /**
  * Decodes JSON data into `AeParseAepxRequest`.
  */
-export function AeParseAepxRequestFromJSON(json: any): AeParseAepxRequest {
-    return AeParseAepxRequestFromJSONTyped(json, false);
+export function AeParseAepxRequestFromWire(json: any): AeParseAepxRequest {
+    return AeParseAepxRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeParseAepxRequest`, optionally ignoring discriminators.
  */
-export function AeParseAepxRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeParseAepxRequest {
+export function AeParseAepxRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): AeParseAepxRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : AeParseOptionsFromJSON(json['options']),
+        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : AeParseOptionsFromWire(json['options']),
         'path': json['path'] === undefined ? undefined : json['path'] === null ? null : json['path'],
         'text': json['text'] === undefined ? undefined : json['text'] === null ? null : json['text'],
     };
@@ -74,21 +74,21 @@ export function AeParseAepxRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `AeParseAepxRequest` as JSON-compatible data.
  */
-export function AeParseAepxRequestToJSON(json: any): AeParseAepxRequest {
-    return AeParseAepxRequestToJSONTyped(json, false);
+export function AeParseAepxRequestToWire(json: any): AeParseAepxRequest {
+    return AeParseAepxRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeParseAepxRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeParseAepxRequestToJSONTyped(value?: AeParseAepxRequest | null, ignoreDiscriminator: boolean = false): any {
+export function AeParseAepxRequestToWireTyped(value?: AeParseAepxRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'options': AeParseOptionsToJSON(value['options']),
+        'options': AeParseOptionsToWire(value['options']),
         'path': value['path'],
         'text': value['text'],
     };

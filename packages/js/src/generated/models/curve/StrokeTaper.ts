@@ -52,14 +52,14 @@ export function instanceOfStrokeTaper(value: object): value is StrokeTaper {
 /**
  * Decodes JSON data into `StrokeTaper`.
  */
-export function StrokeTaperFromJSON(json: any): StrokeTaper {
-    return StrokeTaperFromJSONTyped(json, false);
+export function StrokeTaperFromWire(json: any): StrokeTaper {
+    return StrokeTaperFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `StrokeTaper`, optionally ignoring discriminators.
  */
-export function StrokeTaperFromJSONTyped(json: any, ignoreDiscriminator: boolean): StrokeTaper {
+export function StrokeTaperFromWireTyped(json: any, ignoreDiscriminator: boolean): StrokeTaper {
     if (json == null) {
         return json;
     }
@@ -75,14 +75,14 @@ export function StrokeTaperFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `StrokeTaper` as JSON-compatible data.
  */
-export function StrokeTaperToJSON(json: any): StrokeTaper {
-    return StrokeTaperToJSONTyped(json, false);
+export function StrokeTaperToWire(json: any): StrokeTaper {
+    return StrokeTaperToWireTyped(json, false);
 }
 
 /**
  * Encodes `StrokeTaper` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function StrokeTaperToJSONTyped(value?: StrokeTaper | null, ignoreDiscriminator: boolean = false): any {
+export function StrokeTaperToWireTyped(value?: StrokeTaper | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

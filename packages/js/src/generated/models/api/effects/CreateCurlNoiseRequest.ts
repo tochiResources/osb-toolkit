@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -80,14 +80,14 @@ export function instanceOfCreateCurlNoiseRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateCurlNoiseRequest`.
  */
-export function CreateCurlNoiseRequestFromJSON(json: any): CreateCurlNoiseRequest {
-    return CreateCurlNoiseRequestFromJSONTyped(json, false);
+export function CreateCurlNoiseRequestFromWire(json: any): CreateCurlNoiseRequest {
+    return CreateCurlNoiseRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateCurlNoiseRequest`, optionally ignoring discriminators.
  */
-export function CreateCurlNoiseRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCurlNoiseRequest {
+export function CreateCurlNoiseRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateCurlNoiseRequest {
     if (json == null) {
         return json;
     }
@@ -97,7 +97,7 @@ export function CreateCurlNoiseRequestFromJSONTyped(json: any, ignoreDiscriminat
         'displacementAmount': json['displacementAmount'] === undefined ? undefined : json['displacementAmount'] === null ? null : json['displacementAmount'],
         'edgeBehavior': json['edgeBehavior'] === undefined ? undefined : json['edgeBehavior'] === null ? null : json['edgeBehavior'],
         'evolution': json['evolution'] === undefined ? undefined : json['evolution'] === null ? null : json['evolution'],
-        'offset': json['offset'] === undefined ? undefined : json['offset'] === null ? null : Vector2FromJSON(json['offset']),
+        'offset': json['offset'] === undefined ? undefined : json['offset'] === null ? null : Vector2FromWire(json['offset']),
         'randomSeed': json['randomSeed'] === undefined ? undefined : json['randomSeed'] === null ? null : json['randomSeed'],
         'rotation': json['rotation'] === undefined ? undefined : json['rotation'] === null ? null : json['rotation'],
         'scale': json['scale'] === undefined ? undefined : json['scale'] === null ? null : json['scale'],
@@ -109,14 +109,14 @@ export function CreateCurlNoiseRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateCurlNoiseRequest` as JSON-compatible data.
  */
-export function CreateCurlNoiseRequestToJSON(json: any): CreateCurlNoiseRequest {
-    return CreateCurlNoiseRequestToJSONTyped(json, false);
+export function CreateCurlNoiseRequestToWire(json: any): CreateCurlNoiseRequest {
+    return CreateCurlNoiseRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateCurlNoiseRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateCurlNoiseRequestToJSONTyped(value?: CreateCurlNoiseRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateCurlNoiseRequestToWireTyped(value?: CreateCurlNoiseRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -127,7 +127,7 @@ export function CreateCurlNoiseRequestToJSONTyped(value?: CreateCurlNoiseRequest
         'displacementAmount': value['displacementAmount'],
         'edgeBehavior': value['edgeBehavior'],
         'evolution': value['evolution'],
-        'offset': Vector2ToJSON(value['offset']),
+        'offset': Vector2ToWire(value['offset']),
         'randomSeed': value['randomSeed'],
         'rotation': value['rotation'],
         'scale': value['scale'],

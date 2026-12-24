@@ -44,28 +44,28 @@ export function instanceOfBakeFormat(value: any): boolean {
 /**
  * Decodes JSON data into `BakeFormat`.
  */
-export function BakeFormatFromJSON(json: any): BakeFormat {
-    return BakeFormatFromJSONTyped(json, false);
+export function BakeFormatFromWire(json: any): BakeFormat {
+    return BakeFormatFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `BakeFormat`, optionally ignoring discriminators.
  */
-export function BakeFormatFromJSONTyped(json: any, ignoreDiscriminator: boolean): BakeFormat {
+export function BakeFormatFromWireTyped(json: any, ignoreDiscriminator: boolean): BakeFormat {
     return json as BakeFormat;
 }
 
 /**
  * Encodes `BakeFormat` as JSON-compatible data.
  */
-export function BakeFormatToJSON(value?: BakeFormat | null): any {
+export function BakeFormatToWire(value?: BakeFormat | null): any {
     return value as any;
 }
 
 /**
  * Encodes `BakeFormat` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function BakeFormatToJSONTyped(value: any, ignoreDiscriminator: boolean): BakeFormat {
+export function BakeFormatToWireTyped(value: any, ignoreDiscriminator: boolean): BakeFormat {
     return value as BakeFormat;
 }
 

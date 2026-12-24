@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -59,20 +59,20 @@ export function instanceOfEllipseRequest(value: object): value is EllipseRequest
 /**
  * Decodes JSON data into `EllipseRequest`.
  */
-export function EllipseRequestFromJSON(json: any): EllipseRequest {
-    return EllipseRequestFromJSONTyped(json, false);
+export function EllipseRequestFromWire(json: any): EllipseRequest {
+    return EllipseRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EllipseRequest`, optionally ignoring discriminators.
  */
-export function EllipseRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): EllipseRequest {
+export function EllipseRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): EllipseRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'center': Vector2FromJSON(json['center']),
+        'center': Vector2FromWire(json['center']),
         'count': json['count'] === undefined ? undefined : json['count'] === null ? null : json['count'],
         'radiusX': json['radiusX'],
         'radiusY': json['radiusY'],
@@ -82,21 +82,21 @@ export function EllipseRequestFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `EllipseRequest` as JSON-compatible data.
  */
-export function EllipseRequestToJSON(json: any): EllipseRequest {
-    return EllipseRequestToJSONTyped(json, false);
+export function EllipseRequestToWire(json: any): EllipseRequest {
+    return EllipseRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `EllipseRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EllipseRequestToJSONTyped(value?: EllipseRequest | null, ignoreDiscriminator: boolean = false): any {
+export function EllipseRequestToWireTyped(value?: EllipseRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'count': value['count'],
         'radiusX': value['radiusX'],
         'radiusY': value['radiusY'],

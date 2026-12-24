@@ -37,14 +37,14 @@ export function instanceOfOptionalStringResult(value: object): value is Optional
 /**
  * Decodes JSON data into `OptionalStringResult`.
  */
-export function OptionalStringResultFromJSON(json: any): OptionalStringResult {
-    return OptionalStringResultFromJSONTyped(json, false);
+export function OptionalStringResultFromWire(json: any): OptionalStringResult {
+    return OptionalStringResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OptionalStringResult`, optionally ignoring discriminators.
  */
-export function OptionalStringResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptionalStringResult {
+export function OptionalStringResultFromWireTyped(json: any, ignoreDiscriminator: boolean): OptionalStringResult {
     if (json == null) {
         return json;
     }
@@ -57,14 +57,14 @@ export function OptionalStringResultFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `OptionalStringResult` as JSON-compatible data.
  */
-export function OptionalStringResultToJSON(json: any): OptionalStringResult {
-    return OptionalStringResultToJSONTyped(json, false);
+export function OptionalStringResultToWire(json: any): OptionalStringResult {
+    return OptionalStringResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `OptionalStringResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OptionalStringResultToJSONTyped(value?: OptionalStringResult | null, ignoreDiscriminator: boolean = false): any {
+export function OptionalStringResultToWireTyped(value?: OptionalStringResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

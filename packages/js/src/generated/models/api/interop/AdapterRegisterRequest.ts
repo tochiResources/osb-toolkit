@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { AdapterDescriptor } from '../../interop/AdapterDescriptor';
 import {
-    AdapterDescriptorFromJSON,
-    AdapterDescriptorFromJSONTyped,
-    AdapterDescriptorToJSON,
-    AdapterDescriptorToJSONTyped,
+    AdapterDescriptorFromWire,
+    AdapterDescriptorFromWireTyped,
+    AdapterDescriptorToWire,
+    AdapterDescriptorToWireTyped,
 } from '../../interop/AdapterDescriptor';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfAdapterRegisterRequest(value: object): value is Adapte
 /**
  * Decodes JSON data into `AdapterRegisterRequest`.
  */
-export function AdapterRegisterRequestFromJSON(json: any): AdapterRegisterRequest {
-    return AdapterRegisterRequestFromJSONTyped(json, false);
+export function AdapterRegisterRequestFromWire(json: any): AdapterRegisterRequest {
+    return AdapterRegisterRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AdapterRegisterRequest`, optionally ignoring discriminators.
  */
-export function AdapterRegisterRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): AdapterRegisterRequest {
+export function AdapterRegisterRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): AdapterRegisterRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'adapter': AdapterDescriptorFromJSON(json['adapter']),
+        'adapter': AdapterDescriptorFromWire(json['adapter']),
     };
 }
 
 /**
  * Encodes `AdapterRegisterRequest` as JSON-compatible data.
  */
-export function AdapterRegisterRequestToJSON(json: any): AdapterRegisterRequest {
-    return AdapterRegisterRequestToJSONTyped(json, false);
+export function AdapterRegisterRequestToWire(json: any): AdapterRegisterRequest {
+    return AdapterRegisterRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `AdapterRegisterRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AdapterRegisterRequestToJSONTyped(value?: AdapterRegisterRequest | null, ignoreDiscriminator: boolean = false): any {
+export function AdapterRegisterRequestToWireTyped(value?: AdapterRegisterRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'adapter': AdapterDescriptorToJSON(value['adapter']),
+        'adapter': AdapterDescriptorToWire(value['adapter']),
     };
 }
 

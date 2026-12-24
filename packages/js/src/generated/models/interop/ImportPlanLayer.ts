@@ -15,38 +15,38 @@
 import { mapValues } from '../../runtime';
 import type { ImportLayerKind } from './ImportLayerKind';
 import {
-    ImportLayerKindFromJSON,
-    ImportLayerKindFromJSONTyped,
-    ImportLayerKindToJSON,
-    ImportLayerKindToJSONTyped,
+    ImportLayerKindFromWire,
+    ImportLayerKindFromWireTyped,
+    ImportLayerKindToWire,
+    ImportLayerKindToWireTyped,
 } from './ImportLayerKind';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../core/OsbLayer';
 import type { StoryboardSample } from '../storyboard/StoryboardSample';
 import {
-    StoryboardSampleFromJSON,
-    StoryboardSampleFromJSONTyped,
-    StoryboardSampleToJSON,
-    StoryboardSampleToJSONTyped,
+    StoryboardSampleFromWire,
+    StoryboardSampleFromWireTyped,
+    StoryboardSampleToWire,
+    StoryboardSampleToWireTyped,
 } from '../storyboard/StoryboardSample';
 import type { StoryboardSprite } from '../storyboard/StoryboardSprite';
 import {
-    StoryboardSpriteFromJSON,
-    StoryboardSpriteFromJSONTyped,
-    StoryboardSpriteToJSON,
-    StoryboardSpriteToJSONTyped,
+    StoryboardSpriteFromWire,
+    StoryboardSpriteFromWireTyped,
+    StoryboardSpriteToWire,
+    StoryboardSpriteToWireTyped,
 } from '../storyboard/StoryboardSprite';
 import type { VisibilityWindow } from './VisibilityWindow';
 import {
-    VisibilityWindowFromJSON,
-    VisibilityWindowFromJSONTyped,
-    VisibilityWindowToJSON,
-    VisibilityWindowToJSONTyped,
+    VisibilityWindowFromWire,
+    VisibilityWindowFromWireTyped,
+    VisibilityWindowToWire,
+    VisibilityWindowToWireTyped,
 } from './VisibilityWindow';
 
 /**
@@ -98,51 +98,51 @@ export function instanceOfImportPlanLayer(value: object): value is ImportPlanLay
 /**
  * Decodes JSON data into `ImportPlanLayer`.
  */
-export function ImportPlanLayerFromJSON(json: any): ImportPlanLayer {
-    return ImportPlanLayerFromJSONTyped(json, false);
+export function ImportPlanLayerFromWire(json: any): ImportPlanLayer {
+    return ImportPlanLayerFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImportPlanLayer`, optionally ignoring discriminators.
  */
-export function ImportPlanLayerFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImportPlanLayer {
+export function ImportPlanLayerFromWireTyped(json: any, ignoreDiscriminator: boolean): ImportPlanLayer {
     if (json == null) {
         return json;
     }
     return {
         
-        'kind': ImportLayerKindFromJSON(json['kind']),
+        'kind': ImportLayerKindFromWire(json['kind']),
         'name': json['name'],
-        'osbLayer': OsbLayerFromJSON(json['osbLayer']),
-        'sample': json['sample'] === undefined ? undefined : json['sample'] === null ? null : StoryboardSampleFromJSON(json['sample']),
-        'sprite': json['sprite'] === undefined ? undefined : json['sprite'] === null ? null : StoryboardSpriteFromJSON(json['sprite']),
-        'visibility': VisibilityWindowFromJSON(json['visibility']),
+        'osbLayer': OsbLayerFromWire(json['osbLayer']),
+        'sample': json['sample'] === undefined ? undefined : json['sample'] === null ? null : StoryboardSampleFromWire(json['sample']),
+        'sprite': json['sprite'] === undefined ? undefined : json['sprite'] === null ? null : StoryboardSpriteFromWire(json['sprite']),
+        'visibility': VisibilityWindowFromWire(json['visibility']),
     };
 }
 
 /**
  * Encodes `ImportPlanLayer` as JSON-compatible data.
  */
-export function ImportPlanLayerToJSON(json: any): ImportPlanLayer {
-    return ImportPlanLayerToJSONTyped(json, false);
+export function ImportPlanLayerToWire(json: any): ImportPlanLayer {
+    return ImportPlanLayerToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImportPlanLayer` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImportPlanLayerToJSONTyped(value?: ImportPlanLayer | null, ignoreDiscriminator: boolean = false): any {
+export function ImportPlanLayerToWireTyped(value?: ImportPlanLayer | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'kind': ImportLayerKindToJSON(value['kind']),
+        'kind': ImportLayerKindToWire(value['kind']),
         'name': value['name'],
-        'osbLayer': OsbLayerToJSON(value['osbLayer']),
-        'sample': StoryboardSampleToJSON(value['sample']),
-        'sprite': StoryboardSpriteToJSON(value['sprite']),
-        'visibility': VisibilityWindowToJSON(value['visibility']),
+        'osbLayer': OsbLayerToWire(value['osbLayer']),
+        'sample': StoryboardSampleToWire(value['sample']),
+        'sprite': StoryboardSpriteToWire(value['sprite']),
+        'visibility': VisibilityWindowToWire(value['visibility']),
     };
 }
 

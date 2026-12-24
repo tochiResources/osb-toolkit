@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { LegacyAxis } from './LegacyAxis';
 import {
-    LegacyAxisFromJSON,
-    LegacyAxisFromJSONTyped,
-    LegacyAxisToJSON,
-    LegacyAxisToJSONTyped,
+    LegacyAxisFromWire,
+    LegacyAxisFromWireTyped,
+    LegacyAxisToWire,
+    LegacyAxisToWireTyped,
 } from './LegacyAxis';
 
 /**
@@ -64,20 +64,20 @@ export function instanceOfSpriteOrientationLegacy(value: object): value is Sprit
 /**
  * Decodes JSON data into `SpriteOrientationLegacy`.
  */
-export function SpriteOrientationLegacyFromJSON(json: any): SpriteOrientationLegacy {
-    return SpriteOrientationLegacyFromJSONTyped(json, false);
+export function SpriteOrientationLegacyFromWire(json: any): SpriteOrientationLegacy {
+    return SpriteOrientationLegacyFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SpriteOrientationLegacy`, optionally ignoring discriminators.
  */
-export function SpriteOrientationLegacyFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteOrientationLegacy {
+export function SpriteOrientationLegacyFromWireTyped(json: any, ignoreDiscriminator: boolean): SpriteOrientationLegacy {
     if (json == null) {
         return json;
     }
     return {
         
-        'axis': json['axis'] == null ? undefined : LegacyAxisFromJSON(json['axis']),
+        'axis': json['axis'] == null ? undefined : LegacyAxisFromWire(json['axis']),
         'mode': json['mode'],
     };
 }
@@ -85,21 +85,21 @@ export function SpriteOrientationLegacyFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `SpriteOrientationLegacy` as JSON-compatible data.
  */
-export function SpriteOrientationLegacyToJSON(json: any): SpriteOrientationLegacy {
-    return SpriteOrientationLegacyToJSONTyped(json, false);
+export function SpriteOrientationLegacyToWire(json: any): SpriteOrientationLegacy {
+    return SpriteOrientationLegacyToWireTyped(json, false);
 }
 
 /**
  * Encodes `SpriteOrientationLegacy` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpriteOrientationLegacyToJSONTyped(value?: SpriteOrientationLegacy | null, ignoreDiscriminator: boolean = false): any {
+export function SpriteOrientationLegacyToWireTyped(value?: SpriteOrientationLegacy | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'axis': LegacyAxisToJSON(value['axis']),
+        'axis': LegacyAxisToWire(value['axis']),
         'mode': value['mode'],
     };
 }

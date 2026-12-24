@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -56,37 +56,37 @@ export function instanceOfCreateTritoneRequest(value: object): value is CreateTr
 /**
  * Decodes JSON data into `CreateTritoneRequest`.
  */
-export function CreateTritoneRequestFromJSON(json: any): CreateTritoneRequest {
-    return CreateTritoneRequestFromJSONTyped(json, false);
+export function CreateTritoneRequestFromWire(json: any): CreateTritoneRequest {
+    return CreateTritoneRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateTritoneRequest`, optionally ignoring discriminators.
  */
-export function CreateTritoneRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateTritoneRequest {
+export function CreateTritoneRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateTritoneRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'blend': json['blend'] === undefined ? undefined : json['blend'] === null ? null : json['blend'],
-        'highlights': json['highlights'] === undefined ? undefined : json['highlights'] === null ? null : Color4FromJSON(json['highlights']),
-        'midtones': json['midtones'] === undefined ? undefined : json['midtones'] === null ? null : Color4FromJSON(json['midtones']),
-        'shadows': json['shadows'] === undefined ? undefined : json['shadows'] === null ? null : Color4FromJSON(json['shadows']),
+        'highlights': json['highlights'] === undefined ? undefined : json['highlights'] === null ? null : Color4FromWire(json['highlights']),
+        'midtones': json['midtones'] === undefined ? undefined : json['midtones'] === null ? null : Color4FromWire(json['midtones']),
+        'shadows': json['shadows'] === undefined ? undefined : json['shadows'] === null ? null : Color4FromWire(json['shadows']),
     };
 }
 
 /**
  * Encodes `CreateTritoneRequest` as JSON-compatible data.
  */
-export function CreateTritoneRequestToJSON(json: any): CreateTritoneRequest {
-    return CreateTritoneRequestToJSONTyped(json, false);
+export function CreateTritoneRequestToWire(json: any): CreateTritoneRequest {
+    return CreateTritoneRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateTritoneRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateTritoneRequestToJSONTyped(value?: CreateTritoneRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateTritoneRequestToWireTyped(value?: CreateTritoneRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -94,9 +94,9 @@ export function CreateTritoneRequestToJSONTyped(value?: CreateTritoneRequest | n
     return {
         
         'blend': value['blend'],
-        'highlights': Color4ToJSON(value['highlights']),
-        'midtones': Color4ToJSON(value['midtones']),
-        'shadows': Color4ToJSON(value['shadows']),
+        'highlights': Color4ToWire(value['highlights']),
+        'midtones': Color4ToWire(value['midtones']),
+        'shadows': Color4ToWire(value['shadows']),
     };
 }
 

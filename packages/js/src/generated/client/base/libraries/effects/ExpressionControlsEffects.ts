@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { ExpressionControlsEffectsAPI } from '../../../../api/effects/ExpressionControlsEffectsAPI';
 import type { Color4 } from '../../../../models/color/Color4';
 import type { Effect } from '../../../../models/effects/Effect';
@@ -54,7 +53,7 @@ export abstract class ExpressionControlsEffects {
             : (() => {
                   throw new TypeError(`create3DPointControl: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ExpressionControlsEffectsAPI(this.configuration).create3DPointControl(options));
+        return new ExpressionControlsEffectsAPI(this.configuration).create3DPointControl(options);
     }
 
     /**
@@ -89,7 +88,7 @@ export abstract class ExpressionControlsEffects {
             : (() => {
                   throw new TypeError(`createAngleControl: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ExpressionControlsEffectsAPI(this.configuration).createAngleControl(options));
+        return new ExpressionControlsEffectsAPI(this.configuration).createAngleControl(options);
     }
 
     /**
@@ -124,7 +123,7 @@ export abstract class ExpressionControlsEffects {
             : (() => {
                   throw new TypeError(`createCheckboxControl: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ExpressionControlsEffectsAPI(this.configuration).createCheckboxControl(options));
+        return new ExpressionControlsEffectsAPI(this.configuration).createCheckboxControl(options);
     }
 
     /**
@@ -159,7 +158,7 @@ export abstract class ExpressionControlsEffects {
             : (() => {
                   throw new TypeError(`createColorControl: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ExpressionControlsEffectsAPI(this.configuration).createColorControl(options));
+        return new ExpressionControlsEffectsAPI(this.configuration).createColorControl(options);
     }
 
     /**
@@ -194,7 +193,7 @@ export abstract class ExpressionControlsEffects {
             : (() => {
                   throw new TypeError(`createDropdownMenuControl: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ExpressionControlsEffectsAPI(this.configuration).createDropdownMenuControl(options));
+        return new ExpressionControlsEffectsAPI(this.configuration).createDropdownMenuControl(options);
     }
 
     /**
@@ -229,7 +228,7 @@ export abstract class ExpressionControlsEffects {
             : (() => {
                   throw new TypeError(`createLayerControl: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ExpressionControlsEffectsAPI(this.configuration).createLayerControl(options));
+        return new ExpressionControlsEffectsAPI(this.configuration).createLayerControl(options);
     }
 
     /**
@@ -264,7 +263,7 @@ export abstract class ExpressionControlsEffects {
             : (() => {
                   throw new TypeError(`createPointControl: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ExpressionControlsEffectsAPI(this.configuration).createPointControl(options));
+        return new ExpressionControlsEffectsAPI(this.configuration).createPointControl(options);
     }
 
     /**
@@ -299,7 +298,7 @@ export abstract class ExpressionControlsEffects {
             : (() => {
                   throw new TypeError(`createSliderControl: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ExpressionControlsEffectsAPI(this.configuration).createSliderControl(options));
+        return new ExpressionControlsEffectsAPI(this.configuration).createSliderControl(options);
     }
 
     /**
@@ -338,6 +337,6 @@ export abstract class ExpressionControlsEffects {
             : (() => {
                   throw new TypeError(`createStereo3DControls: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ExpressionControlsEffectsAPI(this.configuration).createStereo3DControls(options));
+        return new ExpressionControlsEffectsAPI(this.configuration).createStereo3DControls(options);
     }
 }

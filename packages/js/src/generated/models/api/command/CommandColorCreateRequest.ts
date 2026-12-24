@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingValueFromJSON,
-    EasingValueFromJSONTyped,
-    EasingValueToJSON,
-    EasingValueToJSONTyped,
+    EasingValueFromWire,
+    EasingValueFromWireTyped,
+    EasingValueToWire,
+    EasingValueToWireTyped,
 } from '../../easing/EasingValue';
 
 /**
@@ -69,23 +69,23 @@ export function instanceOfCommandColorCreateRequest(value: object): value is Com
 /**
  * Decodes JSON data into `CommandColorCreateRequest`.
  */
-export function CommandColorCreateRequestFromJSON(json: any): CommandColorCreateRequest {
-    return CommandColorCreateRequestFromJSONTyped(json, false);
+export function CommandColorCreateRequestFromWire(json: any): CommandColorCreateRequest {
+    return CommandColorCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandColorCreateRequest`, optionally ignoring discriminators.
  */
-export function CommandColorCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandColorCreateRequest {
+export function CommandColorCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandColorCreateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
-        'end': json['end'] === undefined ? undefined : json['end'] === null ? null : Color4FromJSON(json['end']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromWire(json['easing']),
+        'end': json['end'] === undefined ? undefined : json['end'] === null ? null : Color4FromWire(json['end']),
         'endTime': json['endTime'] === undefined ? undefined : json['endTime'] === null ? null : json['endTime'],
-        'start': Color4FromJSON(json['start']),
+        'start': Color4FromWire(json['start']),
         'startTime': json['startTime'],
     };
 }
@@ -93,24 +93,24 @@ export function CommandColorCreateRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CommandColorCreateRequest` as JSON-compatible data.
  */
-export function CommandColorCreateRequestToJSON(json: any): CommandColorCreateRequest {
-    return CommandColorCreateRequestToJSONTyped(json, false);
+export function CommandColorCreateRequestToWire(json: any): CommandColorCreateRequest {
+    return CommandColorCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandColorCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandColorCreateRequestToJSONTyped(value?: CommandColorCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CommandColorCreateRequestToWireTyped(value?: CommandColorCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easing': EasingValueToJSON(value['easing']),
-        'end': Color4ToJSON(value['end']),
+        'easing': EasingValueToWire(value['easing']),
+        'end': Color4ToWire(value['end']),
         'endTime': value['endTime'],
-        'start': Color4ToJSON(value['start']),
+        'start': Color4ToWire(value['start']),
         'startTime': value['startTime'],
     };
 }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { TimelineClipItem } from './TimelineClipItem';
 import {
-    TimelineClipItemFromJSON,
-    TimelineClipItemFromJSONTyped,
-    TimelineClipItemToJSON,
-    TimelineClipItemToJSONTyped,
+    TimelineClipItemFromWire,
+    TimelineClipItemFromWireTyped,
+    TimelineClipItemToWire,
+    TimelineClipItemToWireTyped,
 } from './TimelineClipItem';
 
 /**
@@ -48,43 +48,43 @@ export function instanceOfTimelineTree(value: object): value is TimelineTree {
 /**
  * Decodes JSON data into `TimelineTree`.
  */
-export function TimelineTreeFromJSON(json: any): TimelineTree {
-    return TimelineTreeFromJSONTyped(json, false);
+export function TimelineTreeFromWire(json: any): TimelineTree {
+    return TimelineTreeFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineTree`, optionally ignoring discriminators.
  */
-export function TimelineTreeFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineTree {
+export function TimelineTreeFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineTree {
     if (json == null) {
         return json;
     }
     return {
         
-        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(TimelineTreeFromJSON)),
-        'clips': json['clips'] == null ? undefined : ((json['clips'] as Array<any>).map(TimelineClipItemFromJSON)),
+        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(TimelineTreeFromWire)),
+        'clips': json['clips'] == null ? undefined : ((json['clips'] as Array<any>).map(TimelineClipItemFromWire)),
     };
 }
 
 /**
  * Encodes `TimelineTree` as JSON-compatible data.
  */
-export function TimelineTreeToJSON(json: any): TimelineTree {
-    return TimelineTreeToJSONTyped(json, false);
+export function TimelineTreeToWire(json: any): TimelineTree {
+    return TimelineTreeToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineTree` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineTreeToJSONTyped(value?: TimelineTree | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineTreeToWireTyped(value?: TimelineTree | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(TimelineTreeToJSON)),
-        'clips': value['clips'] == null ? undefined : ((value['clips'] as Array<any>).map(TimelineClipItemToJSON)),
+        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(TimelineTreeToWire)),
+        'clips': value['clips'] == null ? undefined : ((value['clips'] as Array<any>).map(TimelineClipItemToWire)),
     };
 }
 

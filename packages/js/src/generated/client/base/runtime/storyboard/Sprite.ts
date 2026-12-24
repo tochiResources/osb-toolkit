@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import type { SpriteAPI } from '../../../../api/storyboard/SpriteAPI';
 import type { CommandRequestKind } from '../../../../models/command/CommandRequestKind';
@@ -73,7 +72,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`additiveEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.additiveEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.additiveEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -108,7 +107,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`anchorEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.anchorEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.anchorEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -162,7 +161,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`clearAllCommands: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.clearAllCommands({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.clearAllCommands({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -208,7 +207,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`clearCommands: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.clearCommands({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.clearCommands({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -243,7 +242,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`colorEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.colorEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.colorEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -278,7 +277,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`colorHsbEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.colorHsbEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.colorHsbEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -360,7 +359,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`command: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.command(({ layer: this.layer, sprite: this.sprite, ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<SpriteAPI['command']>[0]));
+        this.api.command(({ layer: this.layer, sprite: this.sprite, ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<SpriteAPI['command']>[0]);
     }
 
     /**
@@ -387,7 +386,7 @@ export abstract class Sprite implements Disposable {
      * @returns The configured sprite information
      */
     configure(options: SpriteConfigureOptions): SpriteInfo {
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.configure({ layer: this.layer, sprite: this.sprite, ...options }));
+        return this.api.configure({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
     /**
@@ -431,7 +430,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`fadeEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.fadeEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.fadeEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -466,7 +465,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`flipHEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.flipHEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.flipHEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -501,7 +500,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`flipVEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.flipVEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.flipVEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -549,7 +548,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`inScreenBounds: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.inScreenBounds({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.inScreenBounds({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -593,7 +592,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`isActive: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.isActive({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.isActive({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -628,7 +627,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`moveEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.moveEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.moveEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -663,7 +662,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`moveXEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.moveXEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.moveXEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -698,7 +697,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`moveYEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.moveYEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.moveYEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -733,7 +732,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`parameterEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.parameterEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.parameterEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -768,7 +767,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`rotateEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.rotateEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.rotateEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -803,7 +802,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`scaleEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.scaleEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.scaleEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -838,7 +837,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`scaleVecEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.scaleVecEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.scaleVecEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -873,7 +872,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`setExclude: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.setExclude({ layer: this.layer, sprite: this.sprite, ...options }));
+        this.api.setExclude({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
     /**
@@ -927,7 +926,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`setInitialState: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.setInitialState({ layer: this.layer, sprite: this.sprite, ...options }));
+        return this.api.setInitialState({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
     /**
@@ -962,7 +961,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`setName: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.setName({ layer: this.layer, sprite: this.sprite, ...options }));
+        this.api.setName({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
     /**
@@ -998,7 +997,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`startLoopGroup: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.startLoopGroup({ layer: this.layer, sprite: this.sprite, ...options }));
+        this.api.startLoopGroup({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
     /**
@@ -1036,7 +1035,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`startTriggerGroup: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.startTriggerGroup({ layer: this.layer, sprite: this.sprite, ...options }));
+        this.api.startTriggerGroup({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
     /**
@@ -1071,7 +1070,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`stateAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.stateAt({ layer: this.layer, sprite: this.sprite, ...options }));
+        return this.api.stateAt({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
     /**
@@ -1119,7 +1118,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`switchTexture: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.switchTexture({ layer: this.layer, sprite: this.sprite, ...options }));
+        return this.api.switchTexture({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
     /**
@@ -1171,7 +1170,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`writeOsb: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.writeOsb({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.writeOsb({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**

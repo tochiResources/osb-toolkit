@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { TimelineTree } from '../../timeline/TimelineTree';
 import {
-    TimelineTreeFromJSON,
-    TimelineTreeFromJSONTyped,
-    TimelineTreeToJSON,
-    TimelineTreeToJSONTyped,
+    TimelineTreeFromWire,
+    TimelineTreeFromWireTyped,
+    TimelineTreeToWire,
+    TimelineTreeToWireTyped,
 } from '../../timeline/TimelineTree';
 
 /**
@@ -49,43 +49,43 @@ export function instanceOfTimelineGroupRequest(value: object): value is Timeline
 /**
  * Decodes JSON data into `TimelineGroupRequest`.
  */
-export function TimelineGroupRequestFromJSON(json: any): TimelineGroupRequest {
-    return TimelineGroupRequestFromJSONTyped(json, false);
+export function TimelineGroupRequestFromWire(json: any): TimelineGroupRequest {
+    return TimelineGroupRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineGroupRequest`, optionally ignoring discriminators.
  */
-export function TimelineGroupRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineGroupRequest {
+export function TimelineGroupRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineGroupRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'child': json['child'] === undefined ? undefined : json['child'] === null ? null : TimelineTreeFromJSON(json['child']),
-        'timeline': TimelineTreeFromJSON(json['timeline']),
+        'child': json['child'] === undefined ? undefined : json['child'] === null ? null : TimelineTreeFromWire(json['child']),
+        'timeline': TimelineTreeFromWire(json['timeline']),
     };
 }
 
 /**
  * Encodes `TimelineGroupRequest` as JSON-compatible data.
  */
-export function TimelineGroupRequestToJSON(json: any): TimelineGroupRequest {
-    return TimelineGroupRequestToJSONTyped(json, false);
+export function TimelineGroupRequestToWire(json: any): TimelineGroupRequest {
+    return TimelineGroupRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineGroupRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineGroupRequestToJSONTyped(value?: TimelineGroupRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineGroupRequestToWireTyped(value?: TimelineGroupRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'child': TimelineTreeToJSON(value['child']),
-        'timeline': TimelineTreeToJSON(value['timeline']),
+        'child': TimelineTreeToWire(value['child']),
+        'timeline': TimelineTreeToWire(value['timeline']),
     };
 }
 

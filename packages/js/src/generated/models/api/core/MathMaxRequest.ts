@@ -43,14 +43,14 @@ export function instanceOfMathMaxRequest(value: object): value is MathMaxRequest
 /**
  * Decodes JSON data into `MathMaxRequest`.
  */
-export function MathMaxRequestFromJSON(json: any): MathMaxRequest {
-    return MathMaxRequestFromJSONTyped(json, false);
+export function MathMaxRequestFromWire(json: any): MathMaxRequest {
+    return MathMaxRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathMaxRequest`, optionally ignoring discriminators.
  */
-export function MathMaxRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathMaxRequest {
+export function MathMaxRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathMaxRequest {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function MathMaxRequestFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `MathMaxRequest` as JSON-compatible data.
  */
-export function MathMaxRequestToJSON(json: any): MathMaxRequest {
-    return MathMaxRequestToJSONTyped(json, false);
+export function MathMaxRequestToWire(json: any): MathMaxRequest {
+    return MathMaxRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathMaxRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathMaxRequestToJSONTyped(value?: MathMaxRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MathMaxRequestToWireTyped(value?: MathMaxRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

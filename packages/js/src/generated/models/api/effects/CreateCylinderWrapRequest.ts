@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -119,14 +119,14 @@ export function instanceOfCreateCylinderWrapRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateCylinderWrapRequest`.
  */
-export function CreateCylinderWrapRequestFromJSON(json: any): CreateCylinderWrapRequest {
-    return CreateCylinderWrapRequestFromJSONTyped(json, false);
+export function CreateCylinderWrapRequestFromWire(json: any): CreateCylinderWrapRequest {
+    return CreateCylinderWrapRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateCylinderWrapRequest`, optionally ignoring discriminators.
  */
-export function CreateCylinderWrapRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCylinderWrapRequest {
+export function CreateCylinderWrapRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateCylinderWrapRequest {
     if (json == null) {
         return json;
     }
@@ -134,12 +134,12 @@ export function CreateCylinderWrapRequestFromJSONTyped(json: any, ignoreDiscrimi
         
         'ambient': json['ambient'] === undefined ? undefined : json['ambient'] === null ? null : json['ambient'],
         'diffuse': json['diffuse'] === undefined ? undefined : json['diffuse'] === null ? null : json['diffuse'],
-        'lightColor': json['lightColor'] === undefined ? undefined : json['lightColor'] === null ? null : Color4FromJSON(json['lightColor']),
+        'lightColor': json['lightColor'] === undefined ? undefined : json['lightColor'] === null ? null : Color4FromWire(json['lightColor']),
         'lightDirection': json['lightDirection'] === undefined ? undefined : json['lightDirection'] === null ? null : json['lightDirection'],
         'lightHeight': json['lightHeight'] === undefined ? undefined : json['lightHeight'] === null ? null : json['lightHeight'],
         'lightIntensity': json['lightIntensity'] === undefined ? undefined : json['lightIntensity'] === null ? null : json['lightIntensity'],
         'metal': json['metal'] === undefined ? undefined : json['metal'] === null ? null : json['metal'],
-        'position': json['position'] === undefined ? undefined : json['position'] === null ? null : Vector2FromJSON(json['position']),
+        'position': json['position'] === undefined ? undefined : json['position'] === null ? null : Vector2FromWire(json['position']),
         'positionZ': json['positionZ'] === undefined ? undefined : json['positionZ'] === null ? null : json['positionZ'],
         'radius': json['radius'] === undefined ? undefined : json['radius'] === null ? null : json['radius'],
         'render': json['render'] === undefined ? undefined : json['render'] === null ? null : json['render'],
@@ -156,14 +156,14 @@ export function CreateCylinderWrapRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateCylinderWrapRequest` as JSON-compatible data.
  */
-export function CreateCylinderWrapRequestToJSON(json: any): CreateCylinderWrapRequest {
-    return CreateCylinderWrapRequestToJSONTyped(json, false);
+export function CreateCylinderWrapRequestToWire(json: any): CreateCylinderWrapRequest {
+    return CreateCylinderWrapRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateCylinderWrapRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateCylinderWrapRequestToJSONTyped(value?: CreateCylinderWrapRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateCylinderWrapRequestToWireTyped(value?: CreateCylinderWrapRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -172,12 +172,12 @@ export function CreateCylinderWrapRequestToJSONTyped(value?: CreateCylinderWrapR
         
         'ambient': value['ambient'],
         'diffuse': value['diffuse'],
-        'lightColor': Color4ToJSON(value['lightColor']),
+        'lightColor': Color4ToWire(value['lightColor']),
         'lightDirection': value['lightDirection'],
         'lightHeight': value['lightHeight'],
         'lightIntensity': value['lightIntensity'],
         'metal': value['metal'],
-        'position': Vector2ToJSON(value['position']),
+        'position': Vector2ToWire(value['position']),
         'positionZ': value['positionZ'],
         'radius': value['radius'],
         'render': value['render'],

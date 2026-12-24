@@ -15,13 +15,13 @@
 import * as runtime from '../../runtime';
 import {
     type SubdivisionRequest,
-    SubdivisionRequestFromJSON,
-    SubdivisionRequestToJSON,
+    SubdivisionRequestFromWire,
+    SubdivisionRequestToWire,
 } from '../../models/index';
 import {
     type SubdivisionResult,
-    SubdivisionResultFromJSON,
-    SubdivisionResultToJSON,
+    SubdivisionResultFromWire,
+    SubdivisionResultToWire,
 } from '../../models/index';
 
 /**
@@ -52,9 +52,10 @@ export class SubdivisionAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SubdivisionRequestToJSON(requestParameters['subdivisionRequest']),
+            body: SubdivisionRequestToWire(subdivisionRequest),
+            onProgress: (subdivisionRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SubdivisionResultFromJSON(response.json());
+        return SubdivisionResultFromWire(response.json());
     }
 
 }

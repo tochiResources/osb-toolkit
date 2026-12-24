@@ -23,7 +23,7 @@ export interface IoBlob {
     /**
      * The blob's bytes.
      */
-    content: Array<number>;
+    content: Uint8Array;
     /**
      * The blob's media type (`application/octet-stream` when omitted).
      */
@@ -42,14 +42,14 @@ export function instanceOfIoBlob(value: object): value is IoBlob {
 /**
  * Decodes JSON data into `IoBlob`.
  */
-export function IoBlobFromJSON(json: any): IoBlob {
-    return IoBlobFromJSONTyped(json, false);
+export function IoBlobFromWire(json: any): IoBlob {
+    return IoBlobFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoBlob`, optionally ignoring discriminators.
  */
-export function IoBlobFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoBlob {
+export function IoBlobFromWireTyped(json: any, ignoreDiscriminator: boolean): IoBlob {
     if (json == null) {
         return json;
     }
@@ -63,14 +63,14 @@ export function IoBlobFromJSONTyped(json: any, ignoreDiscriminator: boolean): Io
 /**
  * Encodes `IoBlob` as JSON-compatible data.
  */
-export function IoBlobToJSON(json: any): IoBlob {
-    return IoBlobToJSONTyped(json, false);
+export function IoBlobToWire(json: any): IoBlob {
+    return IoBlobToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoBlob` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoBlobToJSONTyped(value?: IoBlob | null, ignoreDiscriminator: boolean = false): any {
+export function IoBlobToWireTyped(value?: IoBlob | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

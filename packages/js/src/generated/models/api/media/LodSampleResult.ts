@@ -57,14 +57,14 @@ export function instanceOfLodSampleResult(value: object): value is LodSampleResu
 /**
  * Decodes JSON data into `LodSampleResult`.
  */
-export function LodSampleResultFromJSON(json: any): LodSampleResult {
-    return LodSampleResultFromJSONTyped(json, false);
+export function LodSampleResultFromWire(json: any): LodSampleResult {
+    return LodSampleResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `LodSampleResult`, optionally ignoring discriminators.
  */
-export function LodSampleResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): LodSampleResult {
+export function LodSampleResultFromWireTyped(json: any, ignoreDiscriminator: boolean): LodSampleResult {
     if (json == null) {
         return json;
     }
@@ -81,14 +81,14 @@ export function LodSampleResultFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `LodSampleResult` as JSON-compatible data.
  */
-export function LodSampleResultToJSON(json: any): LodSampleResult {
-    return LodSampleResultToJSONTyped(json, false);
+export function LodSampleResultToWire(json: any): LodSampleResult {
+    return LodSampleResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `LodSampleResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function LodSampleResultToJSONTyped(value?: LodSampleResult | null, ignoreDiscriminator: boolean = false): any {
+export function LodSampleResultToWireTyped(value?: LodSampleResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

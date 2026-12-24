@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -127,32 +127,32 @@ export function instanceOfCreatePlasticShadingRequest(value: object): value is C
 /**
  * Decodes JSON data into `CreatePlasticShadingRequest`.
  */
-export function CreatePlasticShadingRequestFromJSON(json: any): CreatePlasticShadingRequest {
-    return CreatePlasticShadingRequestFromJSONTyped(json, false);
+export function CreatePlasticShadingRequestFromWire(json: any): CreatePlasticShadingRequest {
+    return CreatePlasticShadingRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreatePlasticShadingRequest`, optionally ignoring discriminators.
  */
-export function CreatePlasticShadingRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreatePlasticShadingRequest {
+export function CreatePlasticShadingRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreatePlasticShadingRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'ambient': json['ambient'] === undefined ? undefined : json['ambient'] === null ? null : json['ambient'],
-        'ambientLightColor': json['ambientLightColor'] === undefined ? undefined : json['ambientLightColor'] === null ? null : Color4FromJSON(json['ambientLightColor']),
+        'ambientLightColor': json['ambientLightColor'] === undefined ? undefined : json['ambientLightColor'] === null ? null : Color4FromWire(json['ambientLightColor']),
         'bumpLayer': json['bumpLayer'] === undefined ? undefined : json['bumpLayer'] === null ? null : json['bumpLayer'],
         'cutMax': json['cutMax'] === undefined ? undefined : json['cutMax'] === null ? null : json['cutMax'],
         'cutMin': json['cutMin'] === undefined ? undefined : json['cutMin'] === null ? null : json['cutMin'],
         'diffuse': json['diffuse'] === undefined ? undefined : json['diffuse'] === null ? null : json['diffuse'],
         'dust': json['dust'] === undefined ? undefined : json['dust'] === null ? null : json['dust'],
         'height': json['height'] === undefined ? undefined : json['height'] === null ? null : json['height'],
-        'lightColor': json['lightColor'] === undefined ? undefined : json['lightColor'] === null ? null : Color4FromJSON(json['lightColor']),
+        'lightColor': json['lightColor'] === undefined ? undefined : json['lightColor'] === null ? null : Color4FromWire(json['lightColor']),
         'lightDirection': json['lightDirection'] === undefined ? undefined : json['lightDirection'] === null ? null : json['lightDirection'],
         'lightHeight': json['lightHeight'] === undefined ? undefined : json['lightHeight'] === null ? null : json['lightHeight'],
         'lightIntensity': json['lightIntensity'] === undefined ? undefined : json['lightIntensity'] === null ? null : json['lightIntensity'],
-        'lightPosition': json['lightPosition'] === undefined ? undefined : json['lightPosition'] === null ? null : Vector2FromJSON(json['lightPosition']),
+        'lightPosition': json['lightPosition'] === undefined ? undefined : json['lightPosition'] === null ? null : Vector2FromWire(json['lightPosition']),
         'lightType': json['lightType'] === undefined ? undefined : json['lightType'] === null ? null : json['lightType'],
         'metal': json['metal'] === undefined ? undefined : json['metal'] === null ? null : json['metal'],
         'property': json['property'] === undefined ? undefined : json['property'] === null ? null : json['property'],
@@ -166,14 +166,14 @@ export function CreatePlasticShadingRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `CreatePlasticShadingRequest` as JSON-compatible data.
  */
-export function CreatePlasticShadingRequestToJSON(json: any): CreatePlasticShadingRequest {
-    return CreatePlasticShadingRequestToJSONTyped(json, false);
+export function CreatePlasticShadingRequestToWire(json: any): CreatePlasticShadingRequest {
+    return CreatePlasticShadingRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreatePlasticShadingRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreatePlasticShadingRequestToJSONTyped(value?: CreatePlasticShadingRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreatePlasticShadingRequestToWireTyped(value?: CreatePlasticShadingRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -181,18 +181,18 @@ export function CreatePlasticShadingRequestToJSONTyped(value?: CreatePlasticShad
     return {
         
         'ambient': value['ambient'],
-        'ambientLightColor': Color4ToJSON(value['ambientLightColor']),
+        'ambientLightColor': Color4ToWire(value['ambientLightColor']),
         'bumpLayer': value['bumpLayer'],
         'cutMax': value['cutMax'],
         'cutMin': value['cutMin'],
         'diffuse': value['diffuse'],
         'dust': value['dust'],
         'height': value['height'],
-        'lightColor': Color4ToJSON(value['lightColor']),
+        'lightColor': Color4ToWire(value['lightColor']),
         'lightDirection': value['lightDirection'],
         'lightHeight': value['lightHeight'],
         'lightIntensity': value['lightIntensity'],
-        'lightPosition': Vector2ToJSON(value['lightPosition']),
+        'lightPosition': Vector2ToWire(value['lightPosition']),
         'lightType': value['lightType'],
         'metal': value['metal'],
         'property': value['property'],

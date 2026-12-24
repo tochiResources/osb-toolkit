@@ -49,14 +49,14 @@ export function instanceOfCreateGateRequest(value: object): value is CreateGateR
 /**
  * Decodes JSON data into `CreateGateRequest`.
  */
-export function CreateGateRequestFromJSON(json: any): CreateGateRequest {
-    return CreateGateRequestFromJSONTyped(json, false);
+export function CreateGateRequestFromWire(json: any): CreateGateRequest {
+    return CreateGateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateGateRequest`, optionally ignoring discriminators.
  */
-export function CreateGateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateGateRequest {
+export function CreateGateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateGateRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function CreateGateRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `CreateGateRequest` as JSON-compatible data.
  */
-export function CreateGateRequestToJSON(json: any): CreateGateRequest {
-    return CreateGateRequestToJSONTyped(json, false);
+export function CreateGateRequestToWire(json: any): CreateGateRequest {
+    return CreateGateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateGateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateGateRequestToJSONTyped(value?: CreateGateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateGateRequestToWireTyped(value?: CreateGateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

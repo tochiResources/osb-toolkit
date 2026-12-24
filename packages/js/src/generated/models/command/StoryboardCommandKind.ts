@@ -53,28 +53,28 @@ export function instanceOfStoryboardCommandKind(value: any): boolean {
 /**
  * Decodes JSON data into `StoryboardCommandKind`.
  */
-export function StoryboardCommandKindFromJSON(json: any): StoryboardCommandKind {
-    return StoryboardCommandKindFromJSONTyped(json, false);
+export function StoryboardCommandKindFromWire(json: any): StoryboardCommandKind {
+    return StoryboardCommandKindFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `StoryboardCommandKind`, optionally ignoring discriminators.
  */
-export function StoryboardCommandKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): StoryboardCommandKind {
+export function StoryboardCommandKindFromWireTyped(json: any, ignoreDiscriminator: boolean): StoryboardCommandKind {
     return json as StoryboardCommandKind;
 }
 
 /**
  * Encodes `StoryboardCommandKind` as JSON-compatible data.
  */
-export function StoryboardCommandKindToJSON(value?: StoryboardCommandKind | null): any {
+export function StoryboardCommandKindToWire(value?: StoryboardCommandKind | null): any {
     return value as any;
 }
 
 /**
  * Encodes `StoryboardCommandKind` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function StoryboardCommandKindToJSONTyped(value: any, ignoreDiscriminator: boolean): StoryboardCommandKind {
+export function StoryboardCommandKindToWireTyped(value: any, ignoreDiscriminator: boolean): StoryboardCommandKind {
     return value as StoryboardCommandKind;
 }
 

@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { AssetCopyEntry } from './AssetCopyEntry';
 import {
-    AssetCopyEntryFromJSON,
-    AssetCopyEntryFromJSONTyped,
-    AssetCopyEntryToJSON,
-    AssetCopyEntryToJSONTyped,
+    AssetCopyEntryFromWire,
+    AssetCopyEntryFromWireTyped,
+    AssetCopyEntryToWire,
+    AssetCopyEntryToWireTyped,
 } from './AssetCopyEntry';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfAssetCopyPlan(value: object): value is AssetCopyPlan {
 /**
  * Decodes JSON data into `AssetCopyPlan`.
  */
-export function AssetCopyPlanFromJSON(json: any): AssetCopyPlan {
-    return AssetCopyPlanFromJSONTyped(json, false);
+export function AssetCopyPlanFromWire(json: any): AssetCopyPlan {
+    return AssetCopyPlanFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AssetCopyPlan`, optionally ignoring discriminators.
  */
-export function AssetCopyPlanFromJSONTyped(json: any, ignoreDiscriminator: boolean): AssetCopyPlan {
+export function AssetCopyPlanFromWireTyped(json: any, ignoreDiscriminator: boolean): AssetCopyPlan {
     if (json == null) {
         return json;
     }
     return {
         
-        'entries': ((json['entries'] as Array<any>).map(AssetCopyEntryFromJSON)),
+        'entries': ((json['entries'] as Array<any>).map(AssetCopyEntryFromWire)),
     };
 }
 
 /**
  * Encodes `AssetCopyPlan` as JSON-compatible data.
  */
-export function AssetCopyPlanToJSON(json: any): AssetCopyPlan {
-    return AssetCopyPlanToJSONTyped(json, false);
+export function AssetCopyPlanToWire(json: any): AssetCopyPlan {
+    return AssetCopyPlanToWireTyped(json, false);
 }
 
 /**
  * Encodes `AssetCopyPlan` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AssetCopyPlanToJSONTyped(value?: AssetCopyPlan | null, ignoreDiscriminator: boolean = false): any {
+export function AssetCopyPlanToWireTyped(value?: AssetCopyPlan | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'entries': ((value['entries'] as Array<any>).map(AssetCopyEntryToJSON)),
+        'entries': ((value['entries'] as Array<any>).map(AssetCopyEntryToWire)),
     };
 }
 

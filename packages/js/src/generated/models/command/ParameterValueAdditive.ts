@@ -38,14 +38,14 @@ export function instanceOfParameterValueAdditive(value: object): value is Parame
 /**
  * Decodes JSON data into `ParameterValueAdditive`.
  */
-export function ParameterValueAdditiveFromJSON(json: any): ParameterValueAdditive {
-    return ParameterValueAdditiveFromJSONTyped(json, false);
+export function ParameterValueAdditiveFromWire(json: any): ParameterValueAdditive {
+    return ParameterValueAdditiveFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ParameterValueAdditive`, optionally ignoring discriminators.
  */
-export function ParameterValueAdditiveFromJSONTyped(json: any, ignoreDiscriminator: boolean): ParameterValueAdditive {
+export function ParameterValueAdditiveFromWireTyped(json: any, ignoreDiscriminator: boolean): ParameterValueAdditive {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function ParameterValueAdditiveFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `ParameterValueAdditive` as JSON-compatible data.
  */
-export function ParameterValueAdditiveToJSON(json: any): ParameterValueAdditive {
-    return ParameterValueAdditiveToJSONTyped(json, false);
+export function ParameterValueAdditiveToWire(json: any): ParameterValueAdditive {
+    return ParameterValueAdditiveToWireTyped(json, false);
 }
 
 /**
  * Encodes `ParameterValueAdditive` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ParameterValueAdditiveToJSONTyped(value?: ParameterValueAdditive | null, ignoreDiscriminator: boolean = false): any {
+export function ParameterValueAdditiveToWireTyped(value?: ParameterValueAdditive | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

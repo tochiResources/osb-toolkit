@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Quaternion } from '../../core/Quaternion';
 import {
-    QuaternionFromJSON,
-    QuaternionFromJSONTyped,
-    QuaternionToJSON,
-    QuaternionToJSONTyped,
+    QuaternionFromWire,
+    QuaternionFromWireTyped,
+    QuaternionToWire,
+    QuaternionToWireTyped,
 } from '../../core/Quaternion';
 
 /**
@@ -50,43 +50,43 @@ export function instanceOfQuaternionMultiplyRequest(value: object): value is Qua
 /**
  * Decodes JSON data into `QuaternionMultiplyRequest`.
  */
-export function QuaternionMultiplyRequestFromJSON(json: any): QuaternionMultiplyRequest {
-    return QuaternionMultiplyRequestFromJSONTyped(json, false);
+export function QuaternionMultiplyRequestFromWire(json: any): QuaternionMultiplyRequest {
+    return QuaternionMultiplyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `QuaternionMultiplyRequest`, optionally ignoring discriminators.
  */
-export function QuaternionMultiplyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): QuaternionMultiplyRequest {
+export function QuaternionMultiplyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): QuaternionMultiplyRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'a': QuaternionFromJSON(json['a']),
-        'b': QuaternionFromJSON(json['b']),
+        'a': QuaternionFromWire(json['a']),
+        'b': QuaternionFromWire(json['b']),
     };
 }
 
 /**
  * Encodes `QuaternionMultiplyRequest` as JSON-compatible data.
  */
-export function QuaternionMultiplyRequestToJSON(json: any): QuaternionMultiplyRequest {
-    return QuaternionMultiplyRequestToJSONTyped(json, false);
+export function QuaternionMultiplyRequestToWire(json: any): QuaternionMultiplyRequest {
+    return QuaternionMultiplyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `QuaternionMultiplyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function QuaternionMultiplyRequestToJSONTyped(value?: QuaternionMultiplyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function QuaternionMultiplyRequestToWireTyped(value?: QuaternionMultiplyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'a': QuaternionToJSON(value['a']),
-        'b': QuaternionToJSON(value['b']),
+        'a': QuaternionToWire(value['a']),
+        'b': QuaternionToWire(value['b']),
     };
 }
 

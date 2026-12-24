@@ -46,14 +46,14 @@ export function instanceOfTextFont(value: object): value is TextFont {
 /**
  * Decodes JSON data into `TextFont`.
  */
-export function TextFontFromJSON(json: any): TextFont {
-    return TextFontFromJSONTyped(json, false);
+export function TextFontFromWire(json: any): TextFont {
+    return TextFontFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TextFont`, optionally ignoring discriminators.
  */
-export function TextFontFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextFont {
+export function TextFontFromWireTyped(json: any, ignoreDiscriminator: boolean): TextFont {
     if (json == null) {
         return json;
     }
@@ -68,14 +68,14 @@ export function TextFontFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
 /**
  * Encodes `TextFont` as JSON-compatible data.
  */
-export function TextFontToJSON(json: any): TextFont {
-    return TextFontToJSONTyped(json, false);
+export function TextFontToWire(json: any): TextFont {
+    return TextFontToWireTyped(json, false);
 }
 
 /**
  * Encodes `TextFont` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TextFontToJSONTyped(value?: TextFont | null, ignoreDiscriminator: boolean = false): any {
+export function TextFontToWireTyped(value?: TextFont | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

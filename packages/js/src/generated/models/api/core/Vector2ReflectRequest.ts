@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -50,43 +50,43 @@ export function instanceOfVector2ReflectRequest(value: object): value is Vector2
 /**
  * Decodes JSON data into `Vector2ReflectRequest`.
  */
-export function Vector2ReflectRequestFromJSON(json: any): Vector2ReflectRequest {
-    return Vector2ReflectRequestFromJSONTyped(json, false);
+export function Vector2ReflectRequestFromWire(json: any): Vector2ReflectRequest {
+    return Vector2ReflectRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Vector2ReflectRequest`, optionally ignoring discriminators.
  */
-export function Vector2ReflectRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Vector2ReflectRequest {
+export function Vector2ReflectRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Vector2ReflectRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'normal': Vector2FromJSON(json['normal']),
-        'vector': Vector2FromJSON(json['vector']),
+        'normal': Vector2FromWire(json['normal']),
+        'vector': Vector2FromWire(json['vector']),
     };
 }
 
 /**
  * Encodes `Vector2ReflectRequest` as JSON-compatible data.
  */
-export function Vector2ReflectRequestToJSON(json: any): Vector2ReflectRequest {
-    return Vector2ReflectRequestToJSONTyped(json, false);
+export function Vector2ReflectRequestToWire(json: any): Vector2ReflectRequest {
+    return Vector2ReflectRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Vector2ReflectRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Vector2ReflectRequestToJSONTyped(value?: Vector2ReflectRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Vector2ReflectRequestToWireTyped(value?: Vector2ReflectRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'normal': Vector2ToJSON(value['normal']),
-        'vector': Vector2ToJSON(value['vector']),
+        'normal': Vector2ToWire(value['normal']),
+        'vector': Vector2ToWire(value['vector']),
     };
 }
 

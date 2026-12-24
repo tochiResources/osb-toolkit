@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
+    Object2dFromWire,
+    Object2dFromWireTyped,
+    Object2dToWire,
+    Object2dToWireTyped,
 } from '../../storyboard/Object2d';
 
 /**
@@ -60,14 +60,14 @@ export function instanceOfNode2dTriggerRequest(value: object): value is Node2dTr
 /**
  * Decodes JSON data into `Node2dTriggerRequest`.
  */
-export function Node2dTriggerRequestFromJSON(json: any): Node2dTriggerRequest {
-    return Node2dTriggerRequestFromJSONTyped(json, false);
+export function Node2dTriggerRequestFromWire(json: any): Node2dTriggerRequest {
+    return Node2dTriggerRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node2dTriggerRequest`, optionally ignoring discriminators.
  */
-export function Node2dTriggerRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node2dTriggerRequest {
+export function Node2dTriggerRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Node2dTriggerRequest {
     if (json == null) {
         return json;
     }
@@ -76,7 +76,7 @@ export function Node2dTriggerRequestFromJSONTyped(json: any, ignoreDiscriminator
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
         'group': json['group'] == null ? undefined : json['group'],
         'name': json['name'] == null ? undefined : json['name'],
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromJSON(json['object']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromWire(json['object']),
         'startTime': json['startTime'] == null ? undefined : json['startTime'],
     };
 }
@@ -84,14 +84,14 @@ export function Node2dTriggerRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `Node2dTriggerRequest` as JSON-compatible data.
  */
-export function Node2dTriggerRequestToJSON(json: any): Node2dTriggerRequest {
-    return Node2dTriggerRequestToJSONTyped(json, false);
+export function Node2dTriggerRequestToWire(json: any): Node2dTriggerRequest {
+    return Node2dTriggerRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node2dTriggerRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node2dTriggerRequestToJSONTyped(value?: Node2dTriggerRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Node2dTriggerRequestToWireTyped(value?: Node2dTriggerRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -101,7 +101,7 @@ export function Node2dTriggerRequestToJSONTyped(value?: Node2dTriggerRequest | n
         'endTime': value['endTime'],
         'group': value['group'],
         'name': value['name'],
-        'object': Object2dToJSON(value['object']),
+        'object': Object2dToWire(value['object']),
         'startTime': value['startTime'],
     };
 }

@@ -49,14 +49,14 @@ export function instanceOfCreateChannelThresholdRequest(value: object): value is
 /**
  * Decodes JSON data into `CreateChannelThresholdRequest`.
  */
-export function CreateChannelThresholdRequestFromJSON(json: any): CreateChannelThresholdRequest {
-    return CreateChannelThresholdRequestFromJSONTyped(json, false);
+export function CreateChannelThresholdRequestFromWire(json: any): CreateChannelThresholdRequest {
+    return CreateChannelThresholdRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateChannelThresholdRequest`, optionally ignoring discriminators.
  */
-export function CreateChannelThresholdRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateChannelThresholdRequest {
+export function CreateChannelThresholdRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateChannelThresholdRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function CreateChannelThresholdRequestFromJSONTyped(json: any, ignoreDisc
 /**
  * Encodes `CreateChannelThresholdRequest` as JSON-compatible data.
  */
-export function CreateChannelThresholdRequestToJSON(json: any): CreateChannelThresholdRequest {
-    return CreateChannelThresholdRequestToJSONTyped(json, false);
+export function CreateChannelThresholdRequestToWire(json: any): CreateChannelThresholdRequest {
+    return CreateChannelThresholdRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateChannelThresholdRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateChannelThresholdRequestToJSONTyped(value?: CreateChannelThresholdRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateChannelThresholdRequestToWireTyped(value?: CreateChannelThresholdRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

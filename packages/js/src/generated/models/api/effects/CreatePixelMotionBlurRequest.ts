@@ -49,14 +49,14 @@ export function instanceOfCreatePixelMotionBlurRequest(value: object): value is 
 /**
  * Decodes JSON data into `CreatePixelMotionBlurRequest`.
  */
-export function CreatePixelMotionBlurRequestFromJSON(json: any): CreatePixelMotionBlurRequest {
-    return CreatePixelMotionBlurRequestFromJSONTyped(json, false);
+export function CreatePixelMotionBlurRequestFromWire(json: any): CreatePixelMotionBlurRequest {
+    return CreatePixelMotionBlurRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreatePixelMotionBlurRequest`, optionally ignoring discriminators.
  */
-export function CreatePixelMotionBlurRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreatePixelMotionBlurRequest {
+export function CreatePixelMotionBlurRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreatePixelMotionBlurRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function CreatePixelMotionBlurRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `CreatePixelMotionBlurRequest` as JSON-compatible data.
  */
-export function CreatePixelMotionBlurRequestToJSON(json: any): CreatePixelMotionBlurRequest {
-    return CreatePixelMotionBlurRequestToJSONTyped(json, false);
+export function CreatePixelMotionBlurRequestToWire(json: any): CreatePixelMotionBlurRequest {
+    return CreatePixelMotionBlurRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreatePixelMotionBlurRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreatePixelMotionBlurRequestToJSONTyped(value?: CreatePixelMotionBlurRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreatePixelMotionBlurRequestToWireTyped(value?: CreatePixelMotionBlurRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

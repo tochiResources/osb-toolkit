@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { BakedSprite } from './BakedSprite';
 import {
-    BakedSpriteFromJSON,
-    BakedSpriteFromJSONTyped,
-    BakedSpriteToJSON,
-    BakedSpriteToJSONTyped,
+    BakedSpriteFromWire,
+    BakedSpriteFromWireTyped,
+    BakedSpriteToWire,
+    BakedSpriteToWireTyped,
 } from './BakedSprite';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfBakedStoryboard(value: object): value is BakedStoryboa
 /**
  * Decodes JSON data into `BakedStoryboard`.
  */
-export function BakedStoryboardFromJSON(json: any): BakedStoryboard {
-    return BakedStoryboardFromJSONTyped(json, false);
+export function BakedStoryboardFromWire(json: any): BakedStoryboard {
+    return BakedStoryboardFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `BakedStoryboard`, optionally ignoring discriminators.
  */
-export function BakedStoryboardFromJSONTyped(json: any, ignoreDiscriminator: boolean): BakedStoryboard {
+export function BakedStoryboardFromWireTyped(json: any, ignoreDiscriminator: boolean): BakedStoryboard {
     if (json == null) {
         return json;
     }
     return {
         
-        'sprites': ((json['sprites'] as Array<any>).map(BakedSpriteFromJSON)),
+        'sprites': ((json['sprites'] as Array<any>).map(BakedSpriteFromWire)),
     };
 }
 
 /**
  * Encodes `BakedStoryboard` as JSON-compatible data.
  */
-export function BakedStoryboardToJSON(json: any): BakedStoryboard {
-    return BakedStoryboardToJSONTyped(json, false);
+export function BakedStoryboardToWire(json: any): BakedStoryboard {
+    return BakedStoryboardToWireTyped(json, false);
 }
 
 /**
  * Encodes `BakedStoryboard` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function BakedStoryboardToJSONTyped(value?: BakedStoryboard | null, ignoreDiscriminator: boolean = false): any {
+export function BakedStoryboardToWireTyped(value?: BakedStoryboard | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'sprites': ((value['sprites'] as Array<any>).map(BakedSpriteToJSON)),
+        'sprites': ((value['sprites'] as Array<any>).map(BakedSpriteToWire)),
     };
 }
 

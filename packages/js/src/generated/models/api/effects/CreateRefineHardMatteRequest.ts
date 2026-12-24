@@ -97,14 +97,14 @@ export function instanceOfCreateRefineHardMatteRequest(value: object): value is 
 /**
  * Decodes JSON data into `CreateRefineHardMatteRequest`.
  */
-export function CreateRefineHardMatteRequestFromJSON(json: any): CreateRefineHardMatteRequest {
-    return CreateRefineHardMatteRequestFromJSONTyped(json, false);
+export function CreateRefineHardMatteRequestFromWire(json: any): CreateRefineHardMatteRequest {
+    return CreateRefineHardMatteRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateRefineHardMatteRequest`, optionally ignoring discriminators.
  */
-export function CreateRefineHardMatteRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateRefineHardMatteRequest {
+export function CreateRefineHardMatteRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateRefineHardMatteRequest {
     if (json == null) {
         return json;
     }
@@ -132,14 +132,14 @@ export function CreateRefineHardMatteRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `CreateRefineHardMatteRequest` as JSON-compatible data.
  */
-export function CreateRefineHardMatteRequestToJSON(json: any): CreateRefineHardMatteRequest {
-    return CreateRefineHardMatteRequestToJSONTyped(json, false);
+export function CreateRefineHardMatteRequestToWire(json: any): CreateRefineHardMatteRequest {
+    return CreateRefineHardMatteRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateRefineHardMatteRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateRefineHardMatteRequestToJSONTyped(value?: CreateRefineHardMatteRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateRefineHardMatteRequestToWireTyped(value?: CreateRefineHardMatteRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { TextMetrics } from './TextMetrics';
 import {
-    TextMetricsFromJSON,
-    TextMetricsFromJSONTyped,
-    TextMetricsToJSON,
-    TextMetricsToJSONTyped,
+    TextMetricsFromWire,
+    TextMetricsFromWireTyped,
+    TextMetricsToWire,
+    TextMetricsToWireTyped,
 } from './TextMetrics';
 
 /**
@@ -60,21 +60,21 @@ export function instanceOfTextImage(value: object): value is TextImage {
 /**
  * Decodes JSON data into `TextImage`.
  */
-export function TextImageFromJSON(json: any): TextImage {
-    return TextImageFromJSONTyped(json, false);
+export function TextImageFromWire(json: any): TextImage {
+    return TextImageFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TextImage`, optionally ignoring discriminators.
  */
-export function TextImageFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextImage {
+export function TextImageFromWireTyped(json: any, ignoreDiscriminator: boolean): TextImage {
     if (json == null) {
         return json;
     }
     return {
         
         'height': json['height'],
-        'metrics': TextMetricsFromJSON(json['metrics']),
+        'metrics': TextMetricsFromWire(json['metrics']),
         'path': json['path'],
         'width': json['width'],
     };
@@ -83,14 +83,14 @@ export function TextImageFromJSONTyped(json: any, ignoreDiscriminator: boolean):
 /**
  * Encodes `TextImage` as JSON-compatible data.
  */
-export function TextImageToJSON(json: any): TextImage {
-    return TextImageToJSONTyped(json, false);
+export function TextImageToWire(json: any): TextImage {
+    return TextImageToWireTyped(json, false);
 }
 
 /**
  * Encodes `TextImage` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TextImageToJSONTyped(value?: TextImage | null, ignoreDiscriminator: boolean = false): any {
+export function TextImageToWireTyped(value?: TextImage | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -98,7 +98,7 @@ export function TextImageToJSONTyped(value?: TextImage | null, ignoreDiscriminat
     return {
         
         'height': value['height'],
-        'metrics': TextMetricsToJSON(value['metrics']),
+        'metrics': TextMetricsToWire(value['metrics']),
         'path': value['path'],
         'width': value['width'],
     };

@@ -53,14 +53,14 @@ export function instanceOfCreateAutoLevelsRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreateAutoLevelsRequest`.
  */
-export function CreateAutoLevelsRequestFromJSON(json: any): CreateAutoLevelsRequest {
-    return CreateAutoLevelsRequestFromJSONTyped(json, false);
+export function CreateAutoLevelsRequestFromWire(json: any): CreateAutoLevelsRequest {
+    return CreateAutoLevelsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateAutoLevelsRequest`, optionally ignoring discriminators.
  */
-export function CreateAutoLevelsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateAutoLevelsRequest {
+export function CreateAutoLevelsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateAutoLevelsRequest {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function CreateAutoLevelsRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreateAutoLevelsRequest` as JSON-compatible data.
  */
-export function CreateAutoLevelsRequestToJSON(json: any): CreateAutoLevelsRequest {
-    return CreateAutoLevelsRequestToJSONTyped(json, false);
+export function CreateAutoLevelsRequestToWire(json: any): CreateAutoLevelsRequest {
+    return CreateAutoLevelsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateAutoLevelsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateAutoLevelsRequestToJSONTyped(value?: CreateAutoLevelsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateAutoLevelsRequestToWireTyped(value?: CreateAutoLevelsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,24 +15,24 @@
 import { mapValues } from '../../runtime';
 import type { AeLayerType } from './AeLayerType';
 import {
-    AeLayerTypeFromJSON,
-    AeLayerTypeFromJSONTyped,
-    AeLayerTypeToJSON,
-    AeLayerTypeToJSONTyped,
+    AeLayerTypeFromWire,
+    AeLayerTypeFromWireTyped,
+    AeLayerTypeToWire,
+    AeLayerTypeToWireTyped,
 } from './AeLayerType';
 import type { BakeOutput } from './BakeOutput';
 import {
-    BakeOutputFromJSON,
-    BakeOutputFromJSONTyped,
-    BakeOutputToJSON,
-    BakeOutputToJSONTyped,
+    BakeOutputFromWire,
+    BakeOutputFromWireTyped,
+    BakeOutputToWire,
+    BakeOutputToWireTyped,
 } from './BakeOutput';
 import type { LayerTreatment } from './LayerTreatment';
 import {
-    LayerTreatmentFromJSON,
-    LayerTreatmentFromJSONTyped,
-    LayerTreatmentToJSON,
-    LayerTreatmentToJSONTyped,
+    LayerTreatmentFromWire,
+    LayerTreatmentFromWireTyped,
+    LayerTreatmentToWire,
+    LayerTreatmentToWireTyped,
 } from './LayerTreatment';
 
 /**
@@ -107,14 +107,14 @@ export function instanceOfBakePlanLayer(value: object): value is BakePlanLayer {
 /**
  * Decodes JSON data into `BakePlanLayer`.
  */
-export function BakePlanLayerFromJSON(json: any): BakePlanLayer {
-    return BakePlanLayerFromJSONTyped(json, false);
+export function BakePlanLayerFromWire(json: any): BakePlanLayer {
+    return BakePlanLayerFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `BakePlanLayer`, optionally ignoring discriminators.
  */
-export function BakePlanLayerFromJSONTyped(json: any, ignoreDiscriminator: boolean): BakePlanLayer {
+export function BakePlanLayerFromWireTyped(json: any, ignoreDiscriminator: boolean): BakePlanLayer {
     if (json == null) {
         return json;
     }
@@ -125,26 +125,26 @@ export function BakePlanLayerFromJSONTyped(json: any, ignoreDiscriminator: boole
         'endFrame': json['endFrame'] === undefined ? undefined : json['endFrame'] === null ? null : json['endFrame'],
         'layerId': json['layerId'],
         'layerName': json['layerName'],
-        'layerType': AeLayerTypeFromJSON(json['layerType']),
-        'output': json['output'] === undefined ? undefined : json['output'] === null ? null : BakeOutputFromJSON(json['output']),
+        'layerType': AeLayerTypeFromWire(json['layerType']),
+        'output': json['output'] === undefined ? undefined : json['output'] === null ? null : BakeOutputFromWire(json['output']),
         'outputPath': json['outputPath'] === undefined ? undefined : json['outputPath'] === null ? null : json['outputPath'],
         'reasons': json['reasons'],
         'startFrame': json['startFrame'] === undefined ? undefined : json['startFrame'] === null ? null : json['startFrame'],
-        'treatment': LayerTreatmentFromJSON(json['treatment']),
+        'treatment': LayerTreatmentFromWire(json['treatment']),
     };
 }
 
 /**
  * Encodes `BakePlanLayer` as JSON-compatible data.
  */
-export function BakePlanLayerToJSON(json: any): BakePlanLayer {
-    return BakePlanLayerToJSONTyped(json, false);
+export function BakePlanLayerToWire(json: any): BakePlanLayer {
+    return BakePlanLayerToWireTyped(json, false);
 }
 
 /**
  * Encodes `BakePlanLayer` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function BakePlanLayerToJSONTyped(value?: BakePlanLayer | null, ignoreDiscriminator: boolean = false): any {
+export function BakePlanLayerToWireTyped(value?: BakePlanLayer | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -156,12 +156,12 @@ export function BakePlanLayerToJSONTyped(value?: BakePlanLayer | null, ignoreDis
         'endFrame': value['endFrame'],
         'layerId': value['layerId'],
         'layerName': value['layerName'],
-        'layerType': AeLayerTypeToJSON(value['layerType']),
-        'output': BakeOutputToJSON(value['output']),
+        'layerType': AeLayerTypeToWire(value['layerType']),
+        'output': BakeOutputToWire(value['output']),
         'outputPath': value['outputPath'],
         'reasons': value['reasons'],
         'startFrame': value['startFrame'],
-        'treatment': LayerTreatmentToJSON(value['treatment']),
+        'treatment': LayerTreatmentToWire(value['treatment']),
     };
 }
 

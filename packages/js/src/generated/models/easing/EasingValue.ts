@@ -16,23 +16,23 @@ import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../.
 import type { CubicBezierEasing } from './CubicBezierEasing';
 import {
     instanceOfCubicBezierEasing,
-    CubicBezierEasingFromJSON,
-    CubicBezierEasingFromJSONTyped,
-    CubicBezierEasingToJSON,
+    CubicBezierEasingFromWire,
+    CubicBezierEasingFromWireTyped,
+    CubicBezierEasingToWire,
 } from './CubicBezierEasing';
 import type { Easing } from './Easing';
 import {
     instanceOfEasing,
-    EasingFromJSON,
-    EasingFromJSONTyped,
-    EasingToJSON,
+    EasingFromWire,
+    EasingFromWireTyped,
+    EasingToWire,
 } from './Easing';
 import type { OsbEasing } from './OsbEasing';
 import {
     instanceOfOsbEasing,
-    OsbEasingFromJSON,
-    OsbEasingFromJSONTyped,
-    OsbEasingToJSON,
+    OsbEasingFromWire,
+    OsbEasingFromWireTyped,
+    OsbEasingToWire,
 } from './OsbEasing';
 
 /**
@@ -47,14 +47,14 @@ export type EasingValue = CubicBezierEasing | Easing | OsbEasing;
 /**
  * Decodes JSON data into `EasingValue`.
  */
-export function EasingValueFromJSON(json: any): EasingValue {
-    return EasingValueFromJSONTyped(json, false);
+export function EasingValueFromWire(json: any): EasingValue {
+    return EasingValueFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EasingValue`, optionally ignoring discriminators.
  */
-export function EasingValueFromJSONTyped(json: any, ignoreDiscriminator: boolean): EasingValue {
+export function EasingValueFromWireTyped(json: any, ignoreDiscriminator: boolean): EasingValue {
     if (json == null) {
         return json;
     }
@@ -62,13 +62,13 @@ export function EasingValueFromJSONTyped(json: any, ignoreDiscriminator: boolean
         return json;
     }
     if (instanceOfCubicBezierEasing(json)) {
-        return CubicBezierEasingFromJSONTyped(json, true);
+        return CubicBezierEasingFromWireTyped(json, true);
     }
     if (instanceOfEasing(json)) {
-        return EasingFromJSONTyped(json, true);
+        return EasingFromWireTyped(json, true);
     }
     if (instanceOfOsbEasing(json)) {
-        return OsbEasingFromJSONTyped(json, true);
+        return OsbEasingFromWireTyped(json, true);
     }
     return {} as any;
 }
@@ -76,14 +76,14 @@ export function EasingValueFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `EasingValue` as JSON-compatible data.
  */
-export function EasingValueToJSON(json: any): any {
-    return EasingValueToJSONTyped(json, false);
+export function EasingValueToWire(json: any): any {
+    return EasingValueToWireTyped(json, false);
 }
 
 /**
  * Encodes `EasingValue` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EasingValueToJSONTyped(value?: EasingValue | null, ignoreDiscriminator: boolean = false): any {
+export function EasingValueToWireTyped(value?: EasingValue | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -91,13 +91,13 @@ export function EasingValueToJSONTyped(value?: EasingValue | null, ignoreDiscrim
         return value;
     }
     if (instanceOfCubicBezierEasing(value)) {
-        return CubicBezierEasingToJSON(value as CubicBezierEasing);
+        return CubicBezierEasingToWire(value as CubicBezierEasing);
     }
     if (instanceOfEasing(value)) {
-        return EasingToJSON(value as Easing);
+        return EasingToWire(value as Easing);
     }
     if (instanceOfOsbEasing(value)) {
-        return OsbEasingToJSON(value as OsbEasing);
+        return OsbEasingToWire(value as OsbEasing);
     }
     return {};
 }

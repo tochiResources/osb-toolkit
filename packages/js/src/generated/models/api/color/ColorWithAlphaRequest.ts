@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -50,35 +50,35 @@ export function instanceOfColorWithAlphaRequest(value: object): value is ColorWi
 /**
  * Decodes JSON data into `ColorWithAlphaRequest`.
  */
-export function ColorWithAlphaRequestFromJSON(json: any): ColorWithAlphaRequest {
-    return ColorWithAlphaRequestFromJSONTyped(json, false);
+export function ColorWithAlphaRequestFromWire(json: any): ColorWithAlphaRequest {
+    return ColorWithAlphaRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorWithAlphaRequest`, optionally ignoring discriminators.
  */
-export function ColorWithAlphaRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorWithAlphaRequest {
+export function ColorWithAlphaRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorWithAlphaRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'alpha': json['alpha'],
-        'color': Color4FromJSON(json['color']),
+        'color': Color4FromWire(json['color']),
     };
 }
 
 /**
  * Encodes `ColorWithAlphaRequest` as JSON-compatible data.
  */
-export function ColorWithAlphaRequestToJSON(json: any): ColorWithAlphaRequest {
-    return ColorWithAlphaRequestToJSONTyped(json, false);
+export function ColorWithAlphaRequestToWire(json: any): ColorWithAlphaRequest {
+    return ColorWithAlphaRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorWithAlphaRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorWithAlphaRequestToJSONTyped(value?: ColorWithAlphaRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorWithAlphaRequestToWireTyped(value?: ColorWithAlphaRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -86,7 +86,7 @@ export function ColorWithAlphaRequestToJSONTyped(value?: ColorWithAlphaRequest |
     return {
         
         'alpha': value['alpha'],
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
     };
 }
 

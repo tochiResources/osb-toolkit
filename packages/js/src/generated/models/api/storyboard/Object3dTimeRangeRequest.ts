@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
-    Object3dFromJSON,
-    Object3dFromJSONTyped,
-    Object3dToJSON,
-    Object3dToJSONTyped,
+    Object3dFromWire,
+    Object3dFromWireTyped,
+    Object3dToWire,
+    Object3dToWireTyped,
 } from '../../storyboard/Object3d';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfObject3dTimeRangeRequest(value: object): value is Obje
 /**
  * Decodes JSON data into `Object3dTimeRangeRequest`.
  */
-export function Object3dTimeRangeRequestFromJSON(json: any): Object3dTimeRangeRequest {
-    return Object3dTimeRangeRequestFromJSONTyped(json, false);
+export function Object3dTimeRangeRequestFromWire(json: any): Object3dTimeRangeRequest {
+    return Object3dTimeRangeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Object3dTimeRangeRequest`, optionally ignoring discriminators.
  */
-export function Object3dTimeRangeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object3dTimeRangeRequest {
+export function Object3dTimeRangeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Object3dTimeRangeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'object': Object3dFromJSON(json['object']),
+        'object': Object3dFromWire(json['object']),
     };
 }
 
 /**
  * Encodes `Object3dTimeRangeRequest` as JSON-compatible data.
  */
-export function Object3dTimeRangeRequestToJSON(json: any): Object3dTimeRangeRequest {
-    return Object3dTimeRangeRequestToJSONTyped(json, false);
+export function Object3dTimeRangeRequestToWire(json: any): Object3dTimeRangeRequest {
+    return Object3dTimeRangeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Object3dTimeRangeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Object3dTimeRangeRequestToJSONTyped(value?: Object3dTimeRangeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Object3dTimeRangeRequestToWireTyped(value?: Object3dTimeRangeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'object': Object3dToJSON(value['object']),
+        'object': Object3dToWire(value['object']),
     };
 }
 

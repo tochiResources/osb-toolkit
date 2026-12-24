@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { ArchiveEntry } from '../../project/ArchiveEntry';
 import {
-    ArchiveEntryFromJSON,
-    ArchiveEntryFromJSONTyped,
-    ArchiveEntryToJSON,
-    ArchiveEntryToJSONTyped,
+    ArchiveEntryFromWire,
+    ArchiveEntryFromWireTyped,
+    ArchiveEntryToWire,
+    ArchiveEntryToWireTyped,
 } from '../../project/ArchiveEntry';
 
 /**
@@ -62,20 +62,20 @@ export function instanceOfProjectPackFolderRequest(value: object): value is Proj
 /**
  * Decodes JSON data into `ProjectPackFolderRequest`.
  */
-export function ProjectPackFolderRequestFromJSON(json: any): ProjectPackFolderRequest {
-    return ProjectPackFolderRequestFromJSONTyped(json, false);
+export function ProjectPackFolderRequestFromWire(json: any): ProjectPackFolderRequest {
+    return ProjectPackFolderRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ProjectPackFolderRequest`, optionally ignoring discriminators.
  */
-export function ProjectPackFolderRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProjectPackFolderRequest {
+export function ProjectPackFolderRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ProjectPackFolderRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'extraEntries': json['extraEntries'] == null ? undefined : ((json['extraEntries'] as Array<any>).map(ArchiveEntryFromJSON)),
+        'extraEntries': json['extraEntries'] == null ? undefined : ((json['extraEntries'] as Array<any>).map(ArchiveEntryFromWire)),
         'level': json['level'] === undefined ? undefined : json['level'] === null ? null : json['level'],
         'manifestFile': json['manifestFile'] === undefined ? undefined : json['manifestFile'] === null ? null : json['manifestFile'],
         'output': json['output'] === undefined ? undefined : json['output'] === null ? null : json['output'],
@@ -86,21 +86,21 @@ export function ProjectPackFolderRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `ProjectPackFolderRequest` as JSON-compatible data.
  */
-export function ProjectPackFolderRequestToJSON(json: any): ProjectPackFolderRequest {
-    return ProjectPackFolderRequestToJSONTyped(json, false);
+export function ProjectPackFolderRequestToWire(json: any): ProjectPackFolderRequest {
+    return ProjectPackFolderRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ProjectPackFolderRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ProjectPackFolderRequestToJSONTyped(value?: ProjectPackFolderRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ProjectPackFolderRequestToWireTyped(value?: ProjectPackFolderRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'extraEntries': value['extraEntries'] == null ? undefined : ((value['extraEntries'] as Array<any>).map(ArchiveEntryToJSON)),
+        'extraEntries': value['extraEntries'] == null ? undefined : ((value['extraEntries'] as Array<any>).map(ArchiveEntryToWire)),
         'level': value['level'],
         'manifestFile': value['manifestFile'],
         'output': value['output'],

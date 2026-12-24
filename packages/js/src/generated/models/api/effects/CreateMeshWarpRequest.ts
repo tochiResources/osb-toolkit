@@ -45,14 +45,14 @@ export function instanceOfCreateMeshWarpRequest(value: object): value is CreateM
 /**
  * Decodes JSON data into `CreateMeshWarpRequest`.
  */
-export function CreateMeshWarpRequestFromJSON(json: any): CreateMeshWarpRequest {
-    return CreateMeshWarpRequestFromJSONTyped(json, false);
+export function CreateMeshWarpRequestFromWire(json: any): CreateMeshWarpRequest {
+    return CreateMeshWarpRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateMeshWarpRequest`, optionally ignoring discriminators.
  */
-export function CreateMeshWarpRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateMeshWarpRequest {
+export function CreateMeshWarpRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateMeshWarpRequest {
     if (json == null) {
         return json;
     }
@@ -67,14 +67,14 @@ export function CreateMeshWarpRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `CreateMeshWarpRequest` as JSON-compatible data.
  */
-export function CreateMeshWarpRequestToJSON(json: any): CreateMeshWarpRequest {
-    return CreateMeshWarpRequestToJSONTyped(json, false);
+export function CreateMeshWarpRequestToWire(json: any): CreateMeshWarpRequest {
+    return CreateMeshWarpRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateMeshWarpRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateMeshWarpRequestToJSONTyped(value?: CreateMeshWarpRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateMeshWarpRequestToWireTyped(value?: CreateMeshWarpRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

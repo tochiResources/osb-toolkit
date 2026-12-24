@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { AeBuildOptions } from '../../interop/AeBuildOptions';
 import {
-    AeBuildOptionsFromJSON,
-    AeBuildOptionsFromJSONTyped,
-    AeBuildOptionsToJSON,
-    AeBuildOptionsToJSONTyped,
+    AeBuildOptionsFromWire,
+    AeBuildOptionsFromWireTyped,
+    AeBuildOptionsToWire,
+    AeBuildOptionsToWireTyped,
 } from '../../interop/AeBuildOptions';
 import type { ImportPlan } from '../../interop/ImportPlan';
 import {
-    ImportPlanFromJSON,
-    ImportPlanFromJSONTyped,
-    ImportPlanToJSON,
-    ImportPlanToJSONTyped,
+    ImportPlanFromWire,
+    ImportPlanFromWireTyped,
+    ImportPlanToWire,
+    ImportPlanToWireTyped,
 } from '../../interop/ImportPlan';
 import type { Storyboard } from '../../storyboard/Storyboard';
 import {
-    StoryboardFromJSON,
-    StoryboardFromJSONTyped,
-    StoryboardToJSON,
-    StoryboardToJSONTyped,
+    StoryboardFromWire,
+    StoryboardFromWireTyped,
+    StoryboardToWire,
+    StoryboardToWireTyped,
 } from '../../storyboard/Storyboard';
 
 /**
@@ -67,45 +67,45 @@ export function instanceOfAeBuildAepRequest(value: object): value is AeBuildAepR
 /**
  * Decodes JSON data into `AeBuildAepRequest`.
  */
-export function AeBuildAepRequestFromJSON(json: any): AeBuildAepRequest {
-    return AeBuildAepRequestFromJSONTyped(json, false);
+export function AeBuildAepRequestFromWire(json: any): AeBuildAepRequest {
+    return AeBuildAepRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeBuildAepRequest`, optionally ignoring discriminators.
  */
-export function AeBuildAepRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeBuildAepRequest {
+export function AeBuildAepRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): AeBuildAepRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : AeBuildOptionsFromJSON(json['options']),
-        'plan': json['plan'] === undefined ? undefined : json['plan'] === null ? null : ImportPlanFromJSON(json['plan']),
-        'storyboard': json['storyboard'] === undefined ? undefined : json['storyboard'] === null ? null : StoryboardFromJSON(json['storyboard']),
+        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : AeBuildOptionsFromWire(json['options']),
+        'plan': json['plan'] === undefined ? undefined : json['plan'] === null ? null : ImportPlanFromWire(json['plan']),
+        'storyboard': json['storyboard'] === undefined ? undefined : json['storyboard'] === null ? null : StoryboardFromWire(json['storyboard']),
     };
 }
 
 /**
  * Encodes `AeBuildAepRequest` as JSON-compatible data.
  */
-export function AeBuildAepRequestToJSON(json: any): AeBuildAepRequest {
-    return AeBuildAepRequestToJSONTyped(json, false);
+export function AeBuildAepRequestToWire(json: any): AeBuildAepRequest {
+    return AeBuildAepRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeBuildAepRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeBuildAepRequestToJSONTyped(value?: AeBuildAepRequest | null, ignoreDiscriminator: boolean = false): any {
+export function AeBuildAepRequestToWireTyped(value?: AeBuildAepRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'options': AeBuildOptionsToJSON(value['options']),
-        'plan': ImportPlanToJSON(value['plan']),
-        'storyboard': StoryboardToJSON(value['storyboard']),
+        'options': AeBuildOptionsToWire(value['options']),
+        'plan': ImportPlanToWire(value['plan']),
+        'storyboard': StoryboardToWire(value['storyboard']),
     };
 }
 

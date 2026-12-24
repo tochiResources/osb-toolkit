@@ -45,28 +45,28 @@ export function instanceOfDiagnosticSeverity(value: any): boolean {
 /**
  * Decodes JSON data into `DiagnosticSeverity`.
  */
-export function DiagnosticSeverityFromJSON(json: any): DiagnosticSeverity {
-    return DiagnosticSeverityFromJSONTyped(json, false);
+export function DiagnosticSeverityFromWire(json: any): DiagnosticSeverity {
+    return DiagnosticSeverityFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `DiagnosticSeverity`, optionally ignoring discriminators.
  */
-export function DiagnosticSeverityFromJSONTyped(json: any, ignoreDiscriminator: boolean): DiagnosticSeverity {
+export function DiagnosticSeverityFromWireTyped(json: any, ignoreDiscriminator: boolean): DiagnosticSeverity {
     return json as DiagnosticSeverity;
 }
 
 /**
  * Encodes `DiagnosticSeverity` as JSON-compatible data.
  */
-export function DiagnosticSeverityToJSON(value?: DiagnosticSeverity | null): any {
+export function DiagnosticSeverityToWire(value?: DiagnosticSeverity | null): any {
     return value as any;
 }
 
 /**
  * Encodes `DiagnosticSeverity` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function DiagnosticSeverityToJSONTyped(value: any, ignoreDiscriminator: boolean): DiagnosticSeverity {
+export function DiagnosticSeverityToWireTyped(value: any, ignoreDiscriminator: boolean): DiagnosticSeverity {
     return value as DiagnosticSeverity;
 }
 

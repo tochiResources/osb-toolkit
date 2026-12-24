@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingValueFromJSON,
-    EasingValueFromJSONTyped,
-    EasingValueToJSON,
-    EasingValueToJSONTyped,
+    EasingValueFromWire,
+    EasingValueFromWireTyped,
+    EasingValueToWire,
+    EasingValueToWireTyped,
 } from '../../easing/EasingValue';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
+    Object2dFromWire,
+    Object2dFromWireTyped,
+    Object2dToWire,
+    Object2dToWireTyped,
 } from '../../storyboard/Object2d';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -80,24 +80,24 @@ export function instanceOfNode2dVectorCommandRequest(value: object): value is No
 /**
  * Decodes JSON data into `Node2dVectorCommandRequest`.
  */
-export function Node2dVectorCommandRequestFromJSON(json: any): Node2dVectorCommandRequest {
-    return Node2dVectorCommandRequestFromJSONTyped(json, false);
+export function Node2dVectorCommandRequestFromWire(json: any): Node2dVectorCommandRequest {
+    return Node2dVectorCommandRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node2dVectorCommandRequest`, optionally ignoring discriminators.
  */
-export function Node2dVectorCommandRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node2dVectorCommandRequest {
+export function Node2dVectorCommandRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Node2dVectorCommandRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
-        'end': json['end'] == null ? undefined : Vector2FromJSON(json['end']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromWire(json['easing']),
+        'end': json['end'] == null ? undefined : Vector2FromWire(json['end']),
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromJSON(json['object']),
-        'start': Vector2FromJSON(json['start']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromWire(json['object']),
+        'start': Vector2FromWire(json['start']),
         'startTime': json['startTime'],
     };
 }
@@ -105,25 +105,25 @@ export function Node2dVectorCommandRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `Node2dVectorCommandRequest` as JSON-compatible data.
  */
-export function Node2dVectorCommandRequestToJSON(json: any): Node2dVectorCommandRequest {
-    return Node2dVectorCommandRequestToJSONTyped(json, false);
+export function Node2dVectorCommandRequestToWire(json: any): Node2dVectorCommandRequest {
+    return Node2dVectorCommandRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node2dVectorCommandRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node2dVectorCommandRequestToJSONTyped(value?: Node2dVectorCommandRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Node2dVectorCommandRequestToWireTyped(value?: Node2dVectorCommandRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easing': EasingValueToJSON(value['easing']),
-        'end': Vector2ToJSON(value['end']),
+        'easing': EasingValueToWire(value['easing']),
+        'end': Vector2ToWire(value['end']),
         'endTime': value['endTime'],
-        'object': Object2dToJSON(value['object']),
-        'start': Vector2ToJSON(value['start']),
+        'object': Object2dToWire(value['object']),
+        'start': Vector2ToWire(value['start']),
         'startTime': value['startTime'],
     };
 }

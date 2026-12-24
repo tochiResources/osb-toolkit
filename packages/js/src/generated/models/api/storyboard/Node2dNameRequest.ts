@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
+    Object2dFromWire,
+    Object2dFromWireTyped,
+    Object2dToWire,
+    Object2dToWireTyped,
 } from '../../storyboard/Object2d';
 
 /**
@@ -48,35 +48,35 @@ export function instanceOfNode2dNameRequest(value: object): value is Node2dNameR
 /**
  * Decodes JSON data into `Node2dNameRequest`.
  */
-export function Node2dNameRequestFromJSON(json: any): Node2dNameRequest {
-    return Node2dNameRequestFromJSONTyped(json, false);
+export function Node2dNameRequestFromWire(json: any): Node2dNameRequest {
+    return Node2dNameRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node2dNameRequest`, optionally ignoring discriminators.
  */
-export function Node2dNameRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node2dNameRequest {
+export function Node2dNameRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Node2dNameRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'name': json['name'] == null ? undefined : json['name'],
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromJSON(json['object']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromWire(json['object']),
     };
 }
 
 /**
  * Encodes `Node2dNameRequest` as JSON-compatible data.
  */
-export function Node2dNameRequestToJSON(json: any): Node2dNameRequest {
-    return Node2dNameRequestToJSONTyped(json, false);
+export function Node2dNameRequestToWire(json: any): Node2dNameRequest {
+    return Node2dNameRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node2dNameRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node2dNameRequestToJSONTyped(value?: Node2dNameRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Node2dNameRequestToWireTyped(value?: Node2dNameRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -84,7 +84,7 @@ export function Node2dNameRequestToJSONTyped(value?: Node2dNameRequest | null, i
     return {
         
         'name': value['name'],
-        'object': Object2dToJSON(value['object']),
+        'object': Object2dToWire(value['object']),
     };
 }
 

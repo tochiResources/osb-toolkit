@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { AfterEffectsAPI } from '../../../../api/interop/AfterEffectsAPI';
 import type { AeBuildOptions } from '../../../../models/interop/AeBuildOptions';
 import type { AeDocument } from '../../../../models/interop/AeDocument';
@@ -75,7 +74,7 @@ export abstract class AfterEffects {
             : (() => {
                   throw new TypeError(`buildAep: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AfterEffectsAPI(this.configuration).buildAep(options));
+        return new AfterEffectsAPI(this.configuration).buildAep(options);
     }
 
     /**
@@ -100,7 +99,7 @@ export abstract class AfterEffects {
      *
      * @returns The project
      */
-    static parseAep(bytes: number[]): AeProject;
+    static parseAep(bytes: Uint8Array): AeProject;
     /**
      * Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
      *
@@ -109,7 +108,7 @@ export abstract class AfterEffects {
      *
      * @returns The project
      */
-    static parseAep(bytes: number[], options?: Omit<AeParseAepOptions, 'bytes'>): AeProject;
+    static parseAep(bytes: Uint8Array, options?: Omit<AeParseAepOptions, 'bytes'>): AeProject;
     /**
      * Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
      *
@@ -138,7 +137,7 @@ export abstract class AfterEffects {
             : (() => {
                   throw new TypeError(`parseAep: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AfterEffectsAPI(this.configuration).parseAep(options));
+        return new AfterEffectsAPI(this.configuration).parseAep(options);
     }
 
     /**
@@ -192,7 +191,7 @@ export abstract class AfterEffects {
             : (() => {
                   throw new TypeError(`parseAepx: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AfterEffectsAPI(this.configuration).parseAepx(options));
+        return new AfterEffectsAPI(this.configuration).parseAepx(options);
     }
 
     /**
@@ -208,7 +207,7 @@ export abstract class AfterEffects {
      *
      * @returns The lossless document
      */
-    static parseDocument(bytes: number[]): AeDocument;
+    static parseDocument(bytes: Uint8Array): AeDocument;
     /**
      * Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
      *
@@ -217,7 +216,7 @@ export abstract class AfterEffects {
      *
      * @returns The lossless document
      */
-    static parseDocument(bytes: number[], options?: Omit<AeDocumentParseOptions, 'bytes'>): AeDocument;
+    static parseDocument(bytes: Uint8Array, options?: Omit<AeDocumentParseOptions, 'bytes'>): AeDocument;
     /**
      * Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
      *
@@ -246,7 +245,7 @@ export abstract class AfterEffects {
             : (() => {
                   throw new TypeError(`parseDocument: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AfterEffectsAPI(this.configuration).parseDocument(options));
+        return new AfterEffectsAPI(this.configuration).parseDocument(options);
     }
 
     /**
@@ -292,7 +291,7 @@ export abstract class AfterEffects {
             : (() => {
                   throw new TypeError(`parseLive: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AfterEffectsAPI(this.configuration).parseLive(options));
+        return new AfterEffectsAPI(this.configuration).parseLive(options);
     }
 
     /**
@@ -338,7 +337,7 @@ export abstract class AfterEffects {
             : (() => {
                   throw new TypeError(`writeAep: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AfterEffectsAPI(this.configuration).writeAep(options));
+        return new AfterEffectsAPI(this.configuration).writeAep(options);
     }
 
     /**
@@ -384,6 +383,6 @@ export abstract class AfterEffects {
             : (() => {
                   throw new TypeError(`writeAepx: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AfterEffectsAPI(this.configuration).writeAepx(options));
+        return new AfterEffectsAPI(this.configuration).writeAepx(options);
     }
 }

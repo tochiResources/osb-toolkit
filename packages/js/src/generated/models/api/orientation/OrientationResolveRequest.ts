@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { ProjectionContext } from '../../orientation/ProjectionContext';
 import {
-    ProjectionContextFromJSON,
-    ProjectionContextFromJSONTyped,
-    ProjectionContextToJSON,
-    ProjectionContextToJSONTyped,
+    ProjectionContextFromWire,
+    ProjectionContextFromWireTyped,
+    ProjectionContextToWire,
+    ProjectionContextToWireTyped,
 } from '../../orientation/ProjectionContext';
 import type { SpriteOrientation } from '../../orientation/SpriteOrientation';
 import {
-    SpriteOrientationFromJSON,
-    SpriteOrientationFromJSONTyped,
-    SpriteOrientationToJSON,
-    SpriteOrientationToJSONTyped,
+    SpriteOrientationFromWire,
+    SpriteOrientationFromWireTyped,
+    SpriteOrientationToWire,
+    SpriteOrientationToWireTyped,
 } from '../../orientation/SpriteOrientation';
 
 /**
@@ -57,43 +57,43 @@ export function instanceOfOrientationResolveRequest(value: object): value is Ori
 /**
  * Decodes JSON data into `OrientationResolveRequest`.
  */
-export function OrientationResolveRequestFromJSON(json: any): OrientationResolveRequest {
-    return OrientationResolveRequestFromJSONTyped(json, false);
+export function OrientationResolveRequestFromWire(json: any): OrientationResolveRequest {
+    return OrientationResolveRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OrientationResolveRequest`, optionally ignoring discriminators.
  */
-export function OrientationResolveRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): OrientationResolveRequest {
+export function OrientationResolveRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): OrientationResolveRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'context': ProjectionContextFromJSON(json['context']),
-        'orientation': SpriteOrientationFromJSON(json['orientation']),
+        'context': ProjectionContextFromWire(json['context']),
+        'orientation': SpriteOrientationFromWire(json['orientation']),
     };
 }
 
 /**
  * Encodes `OrientationResolveRequest` as JSON-compatible data.
  */
-export function OrientationResolveRequestToJSON(json: any): OrientationResolveRequest {
-    return OrientationResolveRequestToJSONTyped(json, false);
+export function OrientationResolveRequestToWire(json: any): OrientationResolveRequest {
+    return OrientationResolveRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `OrientationResolveRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OrientationResolveRequestToJSONTyped(value?: OrientationResolveRequest | null, ignoreDiscriminator: boolean = false): any {
+export function OrientationResolveRequestToWireTyped(value?: OrientationResolveRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'context': ProjectionContextToJSON(value['context']),
-        'orientation': SpriteOrientationToJSON(value['orientation']),
+        'context': ProjectionContextToWire(value['context']),
+        'orientation': SpriteOrientationToWire(value['orientation']),
     };
 }
 

@@ -186,8 +186,7 @@ describe('native library loader', () => {
       const error = caught as Error & { code?: string };
       expect(error.code).toBe('OSBTK_NATIVE_ADDON_INVALID');
       expect(error.message).toContain('globalThis.__osbtk_native');
-      expect(error.message).toContain('exec');
-      expect(error.message).toContain('execBlob');
+      expect(error.message).toContain('execBinary');
       expect(error.message).toContain('createRuntime');
       expect(error.message).toContain('runtimeExec');
       expect(error.message).toContain('runtimeFree');
@@ -201,8 +200,7 @@ describe('native library loader', () => {
     withEnvironment({}, () => {
       const fake = {
         version: () => 'preloaded',
-        exec: () => '{}',
-        execBlob: () => ({ meta: '{}', bytes: new Uint8Array() }),
+        execBinary: () => new Uint8Array(),
         createRuntime: () => ({}),
         runtimeExec: () => '{}',
         runtimeFree: () => {},

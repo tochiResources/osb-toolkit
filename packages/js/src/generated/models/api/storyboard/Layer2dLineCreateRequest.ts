@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { Layer2d } from '../../storyboard/Layer2d';
 import {
-    Layer2dFromJSON,
-    Layer2dFromJSONTyped,
-    Layer2dToJSON,
-    Layer2dToJSONTyped,
+    Layer2dFromWire,
+    Layer2dFromWireTyped,
+    Layer2dToWire,
+    Layer2dToWireTyped,
 } from '../../storyboard/Layer2d';
 import type { Line2dCreateRequest } from './Line2dCreateRequest';
 import {
-    Line2dCreateRequestFromJSON,
-    Line2dCreateRequestFromJSONTyped,
-    Line2dCreateRequestToJSON,
-    Line2dCreateRequestToJSONTyped,
+    Line2dCreateRequestFromWire,
+    Line2dCreateRequestFromWireTyped,
+    Line2dCreateRequestToWire,
+    Line2dCreateRequestToWireTyped,
 } from './Line2dCreateRequest';
 import type { OsbOrigin } from '../../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../../core/OsbOrigin';
 
 /**
@@ -78,14 +78,14 @@ export function instanceOfLayer2dLineCreateRequest(value: object): value is Laye
 /**
  * Decodes JSON data into `Layer2dLineCreateRequest`.
  */
-export function Layer2dLineCreateRequestFromJSON(json: any): Layer2dLineCreateRequest {
-    return Layer2dLineCreateRequestFromJSONTyped(json, false);
+export function Layer2dLineCreateRequestFromWire(json: any): Layer2dLineCreateRequest {
+    return Layer2dLineCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Layer2dLineCreateRequest`, optionally ignoring discriminators.
  */
-export function Layer2dLineCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Layer2dLineCreateRequest {
+export function Layer2dLineCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Layer2dLineCreateRequest {
     if (json == null) {
         return json;
     }
@@ -93,23 +93,23 @@ export function Layer2dLineCreateRequestFromJSONTyped(json: any, ignoreDiscrimin
         
         'bitmapSize': json['bitmapSize'] === undefined ? undefined : json['bitmapSize'] === null ? null : json['bitmapSize'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : OsbOriginFromJSON(json['origin']),
+        'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : OsbOriginFromWire(json['origin']),
         'texturePath': json['texturePath'],
-        'layer': Layer2dFromJSON(json['layer']),
+        'layer': Layer2dFromWire(json['layer']),
     };
 }
 
 /**
  * Encodes `Layer2dLineCreateRequest` as JSON-compatible data.
  */
-export function Layer2dLineCreateRequestToJSON(json: any): Layer2dLineCreateRequest {
-    return Layer2dLineCreateRequestToJSONTyped(json, false);
+export function Layer2dLineCreateRequestToWire(json: any): Layer2dLineCreateRequest {
+    return Layer2dLineCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Layer2dLineCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Layer2dLineCreateRequestToJSONTyped(value?: Layer2dLineCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Layer2dLineCreateRequestToWireTyped(value?: Layer2dLineCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -118,9 +118,9 @@ export function Layer2dLineCreateRequestToJSONTyped(value?: Layer2dLineCreateReq
         
         'bitmapSize': value['bitmapSize'],
         'name': value['name'],
-        'origin': OsbOriginToJSON(value['origin']),
+        'origin': OsbOriginToWire(value['origin']),
         'texturePath': value['texturePath'],
-        'layer': Layer2dToJSON(value['layer']),
+        'layer': Layer2dToWire(value['layer']),
     };
 }
 

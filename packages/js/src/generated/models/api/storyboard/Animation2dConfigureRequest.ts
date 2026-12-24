@@ -15,59 +15,59 @@
 import { mapValues } from '../../../runtime';
 import type { ActiveSpan } from '../../storyboard/ActiveSpan';
 import {
-    ActiveSpanFromJSON,
-    ActiveSpanFromJSONTyped,
-    ActiveSpanToJSON,
-    ActiveSpanToJSONTyped,
+    ActiveSpanFromWire,
+    ActiveSpanFromWireTyped,
+    ActiveSpanToWire,
+    ActiveSpanToWireTyped,
 } from '../../storyboard/ActiveSpan';
 import type { DOFSpriteInfo } from '../../storyboard/DOFSpriteInfo';
 import {
-    DOFSpriteInfoFromJSON,
-    DOFSpriteInfoFromJSONTyped,
-    DOFSpriteInfoToJSON,
-    DOFSpriteInfoToJSONTyped,
+    DOFSpriteInfoFromWire,
+    DOFSpriteInfoFromWireTyped,
+    DOFSpriteInfoToWire,
+    DOFSpriteInfoToWireTyped,
 } from '../../storyboard/DOFSpriteInfo';
 import type { Effect } from '../../effects/Effect';
 import {
-    EffectFromJSON,
-    EffectFromJSONTyped,
-    EffectToJSON,
-    EffectToJSONTyped,
+    EffectFromWire,
+    EffectFromWireTyped,
+    EffectToWire,
+    EffectToWireTyped,
 } from '../../effects/Effect';
 import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
 import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
+    LODSpriteInfoFromWire,
+    LODSpriteInfoFromWireTyped,
+    LODSpriteInfoToWire,
+    LODSpriteInfoToWireTyped,
 } from '../../storyboard/LODSpriteInfo';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
+    Object2dFromWire,
+    Object2dFromWireTyped,
+    Object2dToWire,
+    Object2dToWireTyped,
 } from '../../storyboard/Object2d';
 import type { OsbLayer } from '../../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../../core/OsbLayer';
 import type { OsbOrigin } from '../../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../../core/OsbOrigin';
 import type { Sprite2dConfigureRequest } from './Sprite2dConfigureRequest';
 import {
-    Sprite2dConfigureRequestFromJSON,
-    Sprite2dConfigureRequestFromJSONTyped,
-    Sprite2dConfigureRequestToJSON,
-    Sprite2dConfigureRequestToJSONTyped,
+    Sprite2dConfigureRequestFromWire,
+    Sprite2dConfigureRequestFromWireTyped,
+    Sprite2dConfigureRequestToWire,
+    Sprite2dConfigureRequestToWireTyped,
 } from './Sprite2dConfigureRequest';
 
 /**
@@ -154,33 +154,33 @@ export function instanceOfAnimation2dConfigureRequest(value: object): value is A
 /**
  * Decodes JSON data into `Animation2dConfigureRequest`.
  */
-export function Animation2dConfigureRequestFromJSON(json: any): Animation2dConfigureRequest {
-    return Animation2dConfigureRequestFromJSONTyped(json, false);
+export function Animation2dConfigureRequestFromWire(json: any): Animation2dConfigureRequest {
+    return Animation2dConfigureRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Animation2dConfigureRequest`, optionally ignoring discriminators.
  */
-export function Animation2dConfigureRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Animation2dConfigureRequest {
+export function Animation2dConfigureRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Animation2dConfigureRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'activeSpans': json['activeSpans'] === undefined ? undefined : json['activeSpans'] === null ? null : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromJSON)),
+        'activeSpans': json['activeSpans'] === undefined ? undefined : json['activeSpans'] === null ? null : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromWire)),
         'commandSplitThreshold': json['commandSplitThreshold'] === undefined ? undefined : json['commandSplitThreshold'] === null ? null : json['commandSplitThreshold'],
         'dofDisabled': json['dofDisabled'] === undefined ? undefined : json['dofDisabled'] === null ? null : json['dofDisabled'],
         'dofLevel': json['dofLevel'] === undefined ? undefined : json['dofLevel'] === null ? null : json['dofLevel'],
-        'dofSprites': json['dofSprites'] === undefined ? undefined : json['dofSprites'] === null ? null : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromJSON)),
-        'effects': json['effects'] === undefined ? undefined : json['effects'] === null ? null : ((json['effects'] as Array<any>).map(EffectFromJSON)),
+        'dofSprites': json['dofSprites'] === undefined ? undefined : json['dofSprites'] === null ? null : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromWire)),
+        'effects': json['effects'] === undefined ? undefined : json['effects'] === null ? null : ((json['effects'] as Array<any>).map(EffectFromWire)),
         'exclude': json['exclude'] === undefined ? undefined : json['exclude'] === null ? null : json['exclude'],
-        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
+        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromWire(json['layer']),
         'lodDisabled': json['lodDisabled'] === undefined ? undefined : json['lodDisabled'] === null ? null : json['lodDisabled'],
         'lodLevel': json['lodLevel'] === undefined ? undefined : json['lodLevel'] === null ? null : json['lodLevel'],
-        'lodSprites': json['lodSprites'] === undefined ? undefined : json['lodSprites'] === null ? null : ((json['lodSprites'] as Array<any>).map(LODSpriteInfoFromJSON)),
+        'lodSprites': json['lodSprites'] === undefined ? undefined : json['lodSprites'] === null ? null : ((json['lodSprites'] as Array<any>).map(LODSpriteInfoFromWire)),
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromJSON(json['object']),
-        'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : OsbOriginFromJSON(json['origin']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromWire(json['object']),
+        'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : OsbOriginFromWire(json['origin']),
         'texturePath': json['texturePath'] === undefined ? undefined : json['texturePath'] === null ? null : json['texturePath'],
     };
 }
@@ -188,34 +188,34 @@ export function Animation2dConfigureRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `Animation2dConfigureRequest` as JSON-compatible data.
  */
-export function Animation2dConfigureRequestToJSON(json: any): Animation2dConfigureRequest {
-    return Animation2dConfigureRequestToJSONTyped(json, false);
+export function Animation2dConfigureRequestToWire(json: any): Animation2dConfigureRequest {
+    return Animation2dConfigureRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Animation2dConfigureRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Animation2dConfigureRequestToJSONTyped(value?: Animation2dConfigureRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Animation2dConfigureRequestToWireTyped(value?: Animation2dConfigureRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
+        'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToWire)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'dofLevel': value['dofLevel'],
-        'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToJSON)),
-        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToJSON)),
+        'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToWire)),
+        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToWire)),
         'exclude': value['exclude'],
-        'layer': OsbLayerToJSON(value['layer']),
+        'layer': OsbLayerToWire(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'lodLevel': value['lodLevel'],
-        'lodSprites': value['lodSprites'] == null ? undefined : ((value['lodSprites'] as Array<any>).map(LODSpriteInfoToJSON)),
+        'lodSprites': value['lodSprites'] == null ? undefined : ((value['lodSprites'] as Array<any>).map(LODSpriteInfoToWire)),
         'name': value['name'],
-        'object': Object2dToJSON(value['object']),
-        'origin': OsbOriginToJSON(value['origin']),
+        'object': Object2dToWire(value['object']),
+        'origin': OsbOriginToWire(value['origin']),
         'texturePath': value['texturePath'],
     };
 }

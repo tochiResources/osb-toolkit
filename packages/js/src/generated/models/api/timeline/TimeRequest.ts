@@ -38,14 +38,14 @@ export function instanceOfTimeRequest(value: object): value is TimeRequest {
 /**
  * Decodes JSON data into `TimeRequest`.
  */
-export function TimeRequestFromJSON(json: any): TimeRequest {
-    return TimeRequestFromJSONTyped(json, false);
+export function TimeRequestFromWire(json: any): TimeRequest {
+    return TimeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimeRequest`, optionally ignoring discriminators.
  */
-export function TimeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimeRequest {
+export function TimeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TimeRequest {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function TimeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `TimeRequest` as JSON-compatible data.
  */
-export function TimeRequestToJSON(json: any): TimeRequest {
-    return TimeRequestToJSONTyped(json, false);
+export function TimeRequestToWire(json: any): TimeRequest {
+    return TimeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimeRequestToJSONTyped(value?: TimeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TimeRequestToWireTyped(value?: TimeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

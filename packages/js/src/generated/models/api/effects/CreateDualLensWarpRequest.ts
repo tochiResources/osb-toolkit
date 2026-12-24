@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -72,14 +72,14 @@ export function instanceOfCreateDualLensWarpRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateDualLensWarpRequest`.
  */
-export function CreateDualLensWarpRequestFromJSON(json: any): CreateDualLensWarpRequest {
-    return CreateDualLensWarpRequestFromJSONTyped(json, false);
+export function CreateDualLensWarpRequestFromWire(json: any): CreateDualLensWarpRequest {
+    return CreateDualLensWarpRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateDualLensWarpRequest`, optionally ignoring discriminators.
  */
-export function CreateDualLensWarpRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateDualLensWarpRequest {
+export function CreateDualLensWarpRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateDualLensWarpRequest {
     if (json == null) {
         return json;
     }
@@ -90,8 +90,8 @@ export function CreateDualLensWarpRequestFromJSONTyped(json: any, ignoreDiscrimi
         'antialiasing': json['antialiasing'] === undefined ? undefined : json['antialiasing'] === null ? null : json['antialiasing'],
         'falloff': json['falloff'] === undefined ? undefined : json['falloff'] === null ? null : json['falloff'],
         'finerControls': json['finerControls'] === undefined ? undefined : json['finerControls'] === null ? null : json['finerControls'],
-        'knot1': json['knot1'] === undefined ? undefined : json['knot1'] === null ? null : Vector2FromJSON(json['knot1']),
-        'knot2': json['knot2'] === undefined ? undefined : json['knot2'] === null ? null : Vector2FromJSON(json['knot2']),
+        'knot1': json['knot1'] === undefined ? undefined : json['knot1'] === null ? null : Vector2FromWire(json['knot1']),
+        'knot2': json['knot2'] === undefined ? undefined : json['knot2'] === null ? null : Vector2FromWire(json['knot2']),
         'tileEdges': json['tileEdges'] === undefined ? undefined : json['tileEdges'] === null ? null : json['tileEdges'],
     };
 }
@@ -99,14 +99,14 @@ export function CreateDualLensWarpRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateDualLensWarpRequest` as JSON-compatible data.
  */
-export function CreateDualLensWarpRequestToJSON(json: any): CreateDualLensWarpRequest {
-    return CreateDualLensWarpRequestToJSONTyped(json, false);
+export function CreateDualLensWarpRequestToWire(json: any): CreateDualLensWarpRequest {
+    return CreateDualLensWarpRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateDualLensWarpRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateDualLensWarpRequestToJSONTyped(value?: CreateDualLensWarpRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateDualLensWarpRequestToWireTyped(value?: CreateDualLensWarpRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -118,8 +118,8 @@ export function CreateDualLensWarpRequestToJSONTyped(value?: CreateDualLensWarpR
         'antialiasing': value['antialiasing'],
         'falloff': value['falloff'],
         'finerControls': value['finerControls'],
-        'knot1': Vector2ToJSON(value['knot1']),
-        'knot2': Vector2ToJSON(value['knot2']),
+        'knot1': Vector2ToWire(value['knot1']),
+        'knot2': Vector2ToWire(value['knot2']),
         'tileEdges': value['tileEdges'],
     };
 }

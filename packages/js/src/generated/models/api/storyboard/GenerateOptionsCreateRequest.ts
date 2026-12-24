@@ -15,66 +15,66 @@
 import { mapValues } from '../../../runtime';
 import type { AeProjectionMode } from '../../interop/AeProjectionMode';
 import {
-    AeProjectionModeFromJSON,
-    AeProjectionModeFromJSONTyped,
-    AeProjectionModeToJSON,
-    AeProjectionModeToJSONTyped,
+    AeProjectionModeFromWire,
+    AeProjectionModeFromWireTyped,
+    AeProjectionModeToWire,
+    AeProjectionModeToWireTyped,
 } from '../../interop/AeProjectionMode';
 import type { CommandLoop } from '../../storyboard/CommandLoop';
 import {
-    CommandLoopFromJSON,
-    CommandLoopFromJSONTyped,
-    CommandLoopToJSON,
-    CommandLoopToJSONTyped,
+    CommandLoopFromWire,
+    CommandLoopFromWireTyped,
+    CommandLoopToWire,
+    CommandLoopToWireTyped,
 } from '../../storyboard/CommandLoop';
 import type { CommandOffset } from '../../storyboard/CommandOffset';
 import {
-    CommandOffsetFromJSON,
-    CommandOffsetFromJSONTyped,
-    CommandOffsetToJSON,
-    CommandOffsetToJSONTyped,
+    CommandOffsetFromWire,
+    CommandOffsetFromWireTyped,
+    CommandOffsetToWire,
+    CommandOffsetToWireTyped,
 } from '../../storyboard/CommandOffset';
 import type { CommandSampling } from '../../storyboard/CommandSampling';
 import {
-    CommandSamplingFromJSON,
-    CommandSamplingFromJSONTyped,
-    CommandSamplingToJSON,
-    CommandSamplingToJSONTyped,
+    CommandSamplingFromWire,
+    CommandSamplingFromWireTyped,
+    CommandSamplingToWire,
+    CommandSamplingToWireTyped,
 } from '../../storyboard/CommandSampling';
 import type { EasingBake } from '../../easing/EasingBake';
 import {
-    EasingBakeFromJSON,
-    EasingBakeFromJSONTyped,
-    EasingBakeToJSON,
-    EasingBakeToJSONTyped,
+    EasingBakeFromWire,
+    EasingBakeFromWireTyped,
+    EasingBakeToWire,
+    EasingBakeToWireTyped,
 } from '../../easing/EasingBake';
 import type { EasingIntensity } from '../../storyboard/EasingIntensity';
 import {
-    EasingIntensityFromJSON,
-    EasingIntensityFromJSONTyped,
-    EasingIntensityToJSON,
-    EasingIntensityToJSONTyped,
+    EasingIntensityFromWire,
+    EasingIntensityFromWireTyped,
+    EasingIntensityToWire,
+    EasingIntensityToWireTyped,
 } from '../../storyboard/EasingIntensity';
 import type { GenerateFilter } from '../../storyboard/GenerateFilter';
 import {
-    GenerateFilterFromJSON,
-    GenerateFilterFromJSONTyped,
-    GenerateFilterToJSON,
-    GenerateFilterToJSONTyped,
+    GenerateFilterFromWire,
+    GenerateFilterFromWireTyped,
+    GenerateFilterToWire,
+    GenerateFilterToWireTyped,
 } from '../../storyboard/GenerateFilter';
 import type { OcclusionOptions } from '../../scene/OcclusionOptions';
 import {
-    OcclusionOptionsFromJSON,
-    OcclusionOptionsFromJSONTyped,
-    OcclusionOptionsToJSON,
-    OcclusionOptionsToJSONTyped,
+    OcclusionOptionsFromWire,
+    OcclusionOptionsFromWireTyped,
+    OcclusionOptionsToWire,
+    OcclusionOptionsToWireTyped,
 } from '../../scene/OcclusionOptions';
 import type { ProcessingBackend } from '../../interop/ProcessingBackend';
 import {
-    ProcessingBackendFromJSON,
-    ProcessingBackendFromJSONTyped,
-    ProcessingBackendToJSON,
-    ProcessingBackendToJSONTyped,
+    ProcessingBackendFromWire,
+    ProcessingBackendFromWireTyped,
+    ProcessingBackendToWire,
+    ProcessingBackendToWireTyped,
 } from '../../interop/ProcessingBackend';
 
 /**
@@ -223,14 +223,14 @@ export function instanceOfGenerateOptionsCreateRequest(value: object): value is 
 /**
  * Decodes JSON data into `GenerateOptionsCreateRequest`.
  */
-export function GenerateOptionsCreateRequestFromJSON(json: any): GenerateOptionsCreateRequest {
-    return GenerateOptionsCreateRequestFromJSONTyped(json, false);
+export function GenerateOptionsCreateRequestFromWire(json: any): GenerateOptionsCreateRequest {
+    return GenerateOptionsCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GenerateOptionsCreateRequest`, optionally ignoring discriminators.
  */
-export function GenerateOptionsCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GenerateOptionsCreateRequest {
+export function GenerateOptionsCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): GenerateOptionsCreateRequest {
     if (json == null) {
         return json;
     }
@@ -240,30 +240,30 @@ export function GenerateOptionsCreateRequestFromJSONTyped(json: any, ignoreDiscr
         'adobeDiskCacheDirectories': json['adobeDiskCacheDirectories'] == null ? undefined : json['adobeDiskCacheDirectories'],
         'adobeDiskCacheDirectory': json['adobeDiskCacheDirectory'] === undefined ? undefined : json['adobeDiskCacheDirectory'] === null ? null : json['adobeDiskCacheDirectory'],
         'animationScale': json['animationScale'] === undefined ? undefined : json['animationScale'] === null ? null : json['animationScale'],
-        'backend': json['backend'] == null ? undefined : ProcessingBackendFromJSON(json['backend']),
+        'backend': json['backend'] == null ? undefined : ProcessingBackendFromWire(json['backend']),
         'cache': json['cache'] == null ? undefined : json['cache'],
         'cacheDirectories': json['cacheDirectories'] == null ? undefined : json['cacheDirectories'],
         'cpuCores': json['cpuCores'] == null ? undefined : json['cpuCores'],
         'diskCache': json['diskCache'] == null ? undefined : json['diskCache'],
-        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromJSON(json['easingBake']),
-        'easingIntensities': json['easingIntensities'] == null ? undefined : ((json['easingIntensities'] as Array<any>).map(EasingIntensityFromJSON)),
-        'exclude': json['exclude'] === undefined ? undefined : json['exclude'] === null ? null : GenerateFilterFromJSON(json['exclude']),
+        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromWire(json['easingBake']),
+        'easingIntensities': json['easingIntensities'] == null ? undefined : ((json['easingIntensities'] as Array<any>).map(EasingIntensityFromWire)),
+        'exclude': json['exclude'] === undefined ? undefined : json['exclude'] === null ? null : GenerateFilterFromWire(json['exclude']),
         'gpuAdapter': json['gpuAdapter'] === undefined ? undefined : json['gpuAdapter'] === null ? null : json['gpuAdapter'],
         'gpuIndex': json['gpuIndex'] === undefined ? undefined : json['gpuIndex'] === null ? null : json['gpuIndex'],
         'hardwareAcceleration': json['hardwareAcceleration'] == null ? undefined : json['hardwareAcceleration'],
-        'include': json['include'] === undefined ? undefined : json['include'] === null ? null : GenerateFilterFromJSON(json['include']),
-        'loops': json['loops'] == null ? undefined : ((json['loops'] as Array<any>).map(CommandLoopFromJSON)),
+        'include': json['include'] === undefined ? undefined : json['include'] === null ? null : GenerateFilterFromWire(json['include']),
+        'loops': json['loops'] == null ? undefined : ((json['loops'] as Array<any>).map(CommandLoopFromWire)),
         'maxCpuCores': json['maxCpuCores'] === undefined ? undefined : json['maxCpuCores'] === null ? null : json['maxCpuCores'],
         'maxGpuFrames': json['maxGpuFrames'] === undefined ? undefined : json['maxGpuFrames'] === null ? null : json['maxGpuFrames'],
         'maxGpuVramMb': json['maxGpuVramMb'] === undefined ? undefined : json['maxGpuVramMb'] === null ? null : json['maxGpuVramMb'],
         'maxMemoryMb': json['maxMemoryMb'] === undefined ? undefined : json['maxMemoryMb'] === null ? null : json['maxMemoryMb'],
         'multithreaded': json['multithreaded'] == null ? undefined : json['multithreaded'],
-        'occlusion': json['occlusion'] === undefined ? undefined : json['occlusion'] === null ? null : OcclusionOptionsFromJSON(json['occlusion']),
-        'offsets': json['offsets'] == null ? undefined : ((json['offsets'] as Array<any>).map(CommandOffsetFromJSON)),
-        'projection': json['projection'] == null ? undefined : AeProjectionModeFromJSON(json['projection']),
+        'occlusion': json['occlusion'] === undefined ? undefined : json['occlusion'] === null ? null : OcclusionOptionsFromWire(json['occlusion']),
+        'offsets': json['offsets'] == null ? undefined : ((json['offsets'] as Array<any>).map(CommandOffsetFromWire)),
+        'projection': json['projection'] == null ? undefined : AeProjectionModeFromWire(json['projection']),
         'projectionDepthFade': json['projectionDepthFade'] == null ? undefined : json['projectionDepthFade'],
         'projectionWarp': json['projectionWarp'] == null ? undefined : json['projectionWarp'],
-        'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : CommandSamplingFromJSON(json['sampling']),
+        'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : CommandSamplingFromWire(json['sampling']),
         'spriteScale': json['spriteScale'] === undefined ? undefined : json['spriteScale'] === null ? null : json['spriteScale'],
         'timeStep': json['timeStep'] === undefined ? undefined : json['timeStep'] === null ? null : json['timeStep'],
     };
@@ -272,14 +272,14 @@ export function GenerateOptionsCreateRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `GenerateOptionsCreateRequest` as JSON-compatible data.
  */
-export function GenerateOptionsCreateRequestToJSON(json: any): GenerateOptionsCreateRequest {
-    return GenerateOptionsCreateRequestToJSONTyped(json, false);
+export function GenerateOptionsCreateRequestToWire(json: any): GenerateOptionsCreateRequest {
+    return GenerateOptionsCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `GenerateOptionsCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GenerateOptionsCreateRequestToJSONTyped(value?: GenerateOptionsCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function GenerateOptionsCreateRequestToWireTyped(value?: GenerateOptionsCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -290,30 +290,30 @@ export function GenerateOptionsCreateRequestToJSONTyped(value?: GenerateOptionsC
         'adobeDiskCacheDirectories': value['adobeDiskCacheDirectories'],
         'adobeDiskCacheDirectory': value['adobeDiskCacheDirectory'],
         'animationScale': value['animationScale'],
-        'backend': ProcessingBackendToJSON(value['backend']),
+        'backend': ProcessingBackendToWire(value['backend']),
         'cache': value['cache'],
         'cacheDirectories': value['cacheDirectories'],
         'cpuCores': value['cpuCores'],
         'diskCache': value['diskCache'],
-        'easingBake': EasingBakeToJSON(value['easingBake']),
-        'easingIntensities': value['easingIntensities'] == null ? undefined : ((value['easingIntensities'] as Array<any>).map(EasingIntensityToJSON)),
-        'exclude': GenerateFilterToJSON(value['exclude']),
+        'easingBake': EasingBakeToWire(value['easingBake']),
+        'easingIntensities': value['easingIntensities'] == null ? undefined : ((value['easingIntensities'] as Array<any>).map(EasingIntensityToWire)),
+        'exclude': GenerateFilterToWire(value['exclude']),
         'gpuAdapter': value['gpuAdapter'],
         'gpuIndex': value['gpuIndex'],
         'hardwareAcceleration': value['hardwareAcceleration'],
-        'include': GenerateFilterToJSON(value['include']),
-        'loops': value['loops'] == null ? undefined : ((value['loops'] as Array<any>).map(CommandLoopToJSON)),
+        'include': GenerateFilterToWire(value['include']),
+        'loops': value['loops'] == null ? undefined : ((value['loops'] as Array<any>).map(CommandLoopToWire)),
         'maxCpuCores': value['maxCpuCores'],
         'maxGpuFrames': value['maxGpuFrames'],
         'maxGpuVramMb': value['maxGpuVramMb'],
         'maxMemoryMb': value['maxMemoryMb'],
         'multithreaded': value['multithreaded'],
-        'occlusion': OcclusionOptionsToJSON(value['occlusion']),
-        'offsets': value['offsets'] == null ? undefined : ((value['offsets'] as Array<any>).map(CommandOffsetToJSON)),
-        'projection': AeProjectionModeToJSON(value['projection']),
+        'occlusion': OcclusionOptionsToWire(value['occlusion']),
+        'offsets': value['offsets'] == null ? undefined : ((value['offsets'] as Array<any>).map(CommandOffsetToWire)),
+        'projection': AeProjectionModeToWire(value['projection']),
         'projectionDepthFade': value['projectionDepthFade'],
         'projectionWarp': value['projectionWarp'],
-        'sampling': CommandSamplingToJSON(value['sampling']),
+        'sampling': CommandSamplingToWire(value['sampling']),
         'spriteScale': value['spriteScale'],
         'timeStep': value['timeStep'],
     };

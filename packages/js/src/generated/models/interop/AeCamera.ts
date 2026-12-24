@@ -73,14 +73,14 @@ export function instanceOfAeCamera(value: object): value is AeCamera {
 /**
  * Decodes JSON data into `AeCamera`.
  */
-export function AeCameraFromJSON(json: any): AeCamera {
-    return AeCameraFromJSONTyped(json, false);
+export function AeCameraFromWire(json: any): AeCamera {
+    return AeCameraFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeCamera`, optionally ignoring discriminators.
  */
-export function AeCameraFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeCamera {
+export function AeCameraFromWireTyped(json: any, ignoreDiscriminator: boolean): AeCamera {
     if (json == null) {
         return json;
     }
@@ -102,14 +102,14 @@ export function AeCameraFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
 /**
  * Encodes `AeCamera` as JSON-compatible data.
  */
-export function AeCameraToJSON(json: any): AeCamera {
-    return AeCameraToJSONTyped(json, false);
+export function AeCameraToWire(json: any): AeCamera {
+    return AeCameraToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeCamera` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeCameraToJSONTyped(value?: AeCamera | null, ignoreDiscriminator: boolean = false): any {
+export function AeCameraToWireTyped(value?: AeCamera | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

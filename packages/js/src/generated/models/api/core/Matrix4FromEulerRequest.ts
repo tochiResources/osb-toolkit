@@ -48,14 +48,14 @@ export function instanceOfMatrix4FromEulerRequest(value: object): value is Matri
 /**
  * Decodes JSON data into `Matrix4FromEulerRequest`.
  */
-export function Matrix4FromEulerRequestFromJSON(json: any): Matrix4FromEulerRequest {
-    return Matrix4FromEulerRequestFromJSONTyped(json, false);
+export function Matrix4FromEulerRequestFromWire(json: any): Matrix4FromEulerRequest {
+    return Matrix4FromEulerRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Matrix4FromEulerRequest`, optionally ignoring discriminators.
  */
-export function Matrix4FromEulerRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Matrix4FromEulerRequest {
+export function Matrix4FromEulerRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Matrix4FromEulerRequest {
     if (json == null) {
         return json;
     }
@@ -70,14 +70,14 @@ export function Matrix4FromEulerRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `Matrix4FromEulerRequest` as JSON-compatible data.
  */
-export function Matrix4FromEulerRequestToJSON(json: any): Matrix4FromEulerRequest {
-    return Matrix4FromEulerRequestToJSONTyped(json, false);
+export function Matrix4FromEulerRequestToWire(json: any): Matrix4FromEulerRequest {
+    return Matrix4FromEulerRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Matrix4FromEulerRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Matrix4FromEulerRequestToJSONTyped(value?: Matrix4FromEulerRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Matrix4FromEulerRequestToWireTyped(value?: Matrix4FromEulerRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

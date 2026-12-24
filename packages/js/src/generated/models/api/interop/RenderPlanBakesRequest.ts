@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { AeProject } from '../../interop/AeProject';
 import {
-    AeProjectFromJSON,
-    AeProjectFromJSONTyped,
-    AeProjectToJSON,
-    AeProjectToJSONTyped,
+    AeProjectFromWire,
+    AeProjectFromWireTyped,
+    AeProjectToWire,
+    AeProjectToWireTyped,
 } from '../../interop/AeProject';
 import type { BakePlanOptions } from '../../interop/BakePlanOptions';
 import {
-    BakePlanOptionsFromJSON,
-    BakePlanOptionsFromJSONTyped,
-    BakePlanOptionsToJSON,
-    BakePlanOptionsToJSONTyped,
+    BakePlanOptionsFromWire,
+    BakePlanOptionsFromWireTyped,
+    BakePlanOptionsToWire,
+    BakePlanOptionsToWireTyped,
 } from '../../interop/BakePlanOptions';
 
 /**
@@ -56,43 +56,43 @@ export function instanceOfRenderPlanBakesRequest(value: object): value is Render
 /**
  * Decodes JSON data into `RenderPlanBakesRequest`.
  */
-export function RenderPlanBakesRequestFromJSON(json: any): RenderPlanBakesRequest {
-    return RenderPlanBakesRequestFromJSONTyped(json, false);
+export function RenderPlanBakesRequestFromWire(json: any): RenderPlanBakesRequest {
+    return RenderPlanBakesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `RenderPlanBakesRequest`, optionally ignoring discriminators.
  */
-export function RenderPlanBakesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): RenderPlanBakesRequest {
+export function RenderPlanBakesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): RenderPlanBakesRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : BakePlanOptionsFromJSON(json['options']),
-        'project': AeProjectFromJSON(json['project']),
+        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : BakePlanOptionsFromWire(json['options']),
+        'project': AeProjectFromWire(json['project']),
     };
 }
 
 /**
  * Encodes `RenderPlanBakesRequest` as JSON-compatible data.
  */
-export function RenderPlanBakesRequestToJSON(json: any): RenderPlanBakesRequest {
-    return RenderPlanBakesRequestToJSONTyped(json, false);
+export function RenderPlanBakesRequestToWire(json: any): RenderPlanBakesRequest {
+    return RenderPlanBakesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `RenderPlanBakesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function RenderPlanBakesRequestToJSONTyped(value?: RenderPlanBakesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function RenderPlanBakesRequestToWireTyped(value?: RenderPlanBakesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'options': BakePlanOptionsToJSON(value['options']),
-        'project': AeProjectToJSON(value['project']),
+        'options': BakePlanOptionsToWire(value['options']),
+        'project': AeProjectToWire(value['project']),
     };
 }
 

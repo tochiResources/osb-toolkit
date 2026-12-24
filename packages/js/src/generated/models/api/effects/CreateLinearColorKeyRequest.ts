@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -64,20 +64,20 @@ export function instanceOfCreateLinearColorKeyRequest(value: object): value is C
 /**
  * Decodes JSON data into `CreateLinearColorKeyRequest`.
  */
-export function CreateLinearColorKeyRequestFromJSON(json: any): CreateLinearColorKeyRequest {
-    return CreateLinearColorKeyRequestFromJSONTyped(json, false);
+export function CreateLinearColorKeyRequestFromWire(json: any): CreateLinearColorKeyRequest {
+    return CreateLinearColorKeyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateLinearColorKeyRequest`, optionally ignoring discriminators.
  */
-export function CreateLinearColorKeyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateLinearColorKeyRequest {
+export function CreateLinearColorKeyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateLinearColorKeyRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'keyColor': json['keyColor'] === undefined ? undefined : json['keyColor'] === null ? null : Color4FromJSON(json['keyColor']),
+        'keyColor': json['keyColor'] === undefined ? undefined : json['keyColor'] === null ? null : Color4FromWire(json['keyColor']),
         'keyOperation': json['keyOperation'] === undefined ? undefined : json['keyOperation'] === null ? null : json['keyOperation'],
         'matchColors': json['matchColors'] === undefined ? undefined : json['matchColors'] === null ? null : json['matchColors'],
         'softness': json['softness'] === undefined ? undefined : json['softness'] === null ? null : json['softness'],
@@ -89,21 +89,21 @@ export function CreateLinearColorKeyRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `CreateLinearColorKeyRequest` as JSON-compatible data.
  */
-export function CreateLinearColorKeyRequestToJSON(json: any): CreateLinearColorKeyRequest {
-    return CreateLinearColorKeyRequestToJSONTyped(json, false);
+export function CreateLinearColorKeyRequestToWire(json: any): CreateLinearColorKeyRequest {
+    return CreateLinearColorKeyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateLinearColorKeyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateLinearColorKeyRequestToJSONTyped(value?: CreateLinearColorKeyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateLinearColorKeyRequestToWireTyped(value?: CreateLinearColorKeyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'keyColor': Color4ToJSON(value['keyColor']),
+        'keyColor': Color4ToWire(value['keyColor']),
         'keyOperation': value['keyOperation'],
         'matchColors': value['matchColors'],
         'softness': value['softness'],

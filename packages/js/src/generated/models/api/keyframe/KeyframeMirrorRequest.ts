@@ -15,31 +15,31 @@
 import { mapValues } from '../../../runtime';
 import type { Channel2d } from '../../keyframe/Channel2d';
 import {
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
-    Channel2dToJSONTyped,
+    Channel2dFromWire,
+    Channel2dFromWireTyped,
+    Channel2dToWire,
+    Channel2dToWireTyped,
 } from '../../keyframe/Channel2d';
 import type { ChannelAxis } from '../../keyframe/ChannelAxis';
 import {
-    ChannelAxisFromJSON,
-    ChannelAxisFromJSONTyped,
-    ChannelAxisToJSON,
-    ChannelAxisToJSONTyped,
+    ChannelAxisFromWire,
+    ChannelAxisFromWireTyped,
+    ChannelAxisToWire,
+    ChannelAxisToWireTyped,
 } from '../../keyframe/ChannelAxis';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../../command/StoryboardCommandKind';
 
 /**
@@ -83,23 +83,23 @@ export function instanceOfKeyframeMirrorRequest(value: object): value is Keyfram
 /**
  * Decodes JSON data into `KeyframeMirrorRequest`.
  */
-export function KeyframeMirrorRequestFromJSON(json: any): KeyframeMirrorRequest {
-    return KeyframeMirrorRequestFromJSONTyped(json, false);
+export function KeyframeMirrorRequestFromWire(json: any): KeyframeMirrorRequest {
+    return KeyframeMirrorRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `KeyframeMirrorRequest`, optionally ignoring discriminators.
  */
-export function KeyframeMirrorRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): KeyframeMirrorRequest {
+export function KeyframeMirrorRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): KeyframeMirrorRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'axis': json['axis'] === undefined ? undefined : json['axis'] === null ? null : ChannelAxisFromJSON(json['axis']),
-        'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromJSON(json['channel']),
-        'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
-        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromJSON(json['kind']),
+        'axis': json['axis'] === undefined ? undefined : json['axis'] === null ? null : ChannelAxisFromWire(json['axis']),
+        'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromWire(json['channel']),
+        'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
+        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromWire(json['kind']),
         'pivot': json['pivot'] === undefined ? undefined : json['pivot'] === null ? null : json['pivot'],
     };
 }
@@ -107,24 +107,24 @@ export function KeyframeMirrorRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `KeyframeMirrorRequest` as JSON-compatible data.
  */
-export function KeyframeMirrorRequestToJSON(json: any): KeyframeMirrorRequest {
-    return KeyframeMirrorRequestToJSONTyped(json, false);
+export function KeyframeMirrorRequestToWire(json: any): KeyframeMirrorRequest {
+    return KeyframeMirrorRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `KeyframeMirrorRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function KeyframeMirrorRequestToJSONTyped(value?: KeyframeMirrorRequest | null, ignoreDiscriminator: boolean = false): any {
+export function KeyframeMirrorRequestToWireTyped(value?: KeyframeMirrorRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'axis': ChannelAxisToJSON(value['axis']),
-        'channel': Channel2dToJSON(value['channel']),
-        'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
-        'kind': StoryboardCommandKindToJSON(value['kind']),
+        'axis': ChannelAxisToWire(value['axis']),
+        'channel': Channel2dToWire(value['channel']),
+        'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
+        'kind': StoryboardCommandKindToWire(value['kind']),
         'pivot': value['pivot'],
     };
 }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { ProjectManifest } from '../../project/ProjectManifest';
 import {
-    ProjectManifestFromJSON,
-    ProjectManifestFromJSONTyped,
-    ProjectManifestToJSON,
-    ProjectManifestToJSONTyped,
+    ProjectManifestFromWire,
+    ProjectManifestFromWireTyped,
+    ProjectManifestToWire,
+    ProjectManifestToWireTyped,
 } from '../../project/ProjectManifest';
 
 /**
@@ -55,21 +55,21 @@ export function instanceOfProjectSetExtensionRequest(value: object): value is Pr
 /**
  * Decodes JSON data into `ProjectSetExtensionRequest`.
  */
-export function ProjectSetExtensionRequestFromJSON(json: any): ProjectSetExtensionRequest {
-    return ProjectSetExtensionRequestFromJSONTyped(json, false);
+export function ProjectSetExtensionRequestFromWire(json: any): ProjectSetExtensionRequest {
+    return ProjectSetExtensionRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ProjectSetExtensionRequest`, optionally ignoring discriminators.
  */
-export function ProjectSetExtensionRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProjectSetExtensionRequest {
+export function ProjectSetExtensionRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ProjectSetExtensionRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'adapterId': json['adapterId'],
-        'manifest': ProjectManifestFromJSON(json['manifest']),
+        'manifest': ProjectManifestFromWire(json['manifest']),
         'value': json['value'],
     };
 }
@@ -77,14 +77,14 @@ export function ProjectSetExtensionRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `ProjectSetExtensionRequest` as JSON-compatible data.
  */
-export function ProjectSetExtensionRequestToJSON(json: any): ProjectSetExtensionRequest {
-    return ProjectSetExtensionRequestToJSONTyped(json, false);
+export function ProjectSetExtensionRequestToWire(json: any): ProjectSetExtensionRequest {
+    return ProjectSetExtensionRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ProjectSetExtensionRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ProjectSetExtensionRequestToJSONTyped(value?: ProjectSetExtensionRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ProjectSetExtensionRequestToWireTyped(value?: ProjectSetExtensionRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -92,7 +92,7 @@ export function ProjectSetExtensionRequestToJSONTyped(value?: ProjectSetExtensio
     return {
         
         'adapterId': value['adapterId'],
-        'manifest': ProjectManifestToJSON(value['manifest']),
+        'manifest': ProjectManifestToWire(value['manifest']),
         'value': value['value'],
     };
 }

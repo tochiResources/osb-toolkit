@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { ImageColor } from '../../image/ImageColor';
 import {
-    ImageColorFromJSON,
-    ImageColorFromJSONTyped,
-    ImageColorToJSON,
-    ImageColorToJSONTyped,
+    ImageColorFromWire,
+    ImageColorFromWireTyped,
+    ImageColorToWire,
+    ImageColorToWireTyped,
 } from '../../image/ImageColor';
 import type { ImagePattern } from '../../image/ImagePattern';
 import {
-    ImagePatternFromJSON,
-    ImagePatternFromJSONTyped,
-    ImagePatternToJSON,
-    ImagePatternToJSONTyped,
+    ImagePatternFromWire,
+    ImagePatternFromWireTyped,
+    ImagePatternToWire,
+    ImagePatternToWireTyped,
 } from '../../image/ImagePattern';
 import type { ImagePatternKind } from '../../image/ImagePatternKind';
 import {
-    ImagePatternKindFromJSON,
-    ImagePatternKindFromJSONTyped,
-    ImagePatternKindToJSON,
-    ImagePatternKindToJSONTyped,
+    ImagePatternKindFromWire,
+    ImagePatternKindFromWireTyped,
+    ImagePatternKindToWire,
+    ImagePatternKindToWireTyped,
 } from '../../image/ImagePatternKind';
 
 /**
@@ -76,21 +76,21 @@ export function instanceOfImagePatternCreateRequest(value: object): value is Ima
 /**
  * Decodes JSON data into `ImagePatternCreateRequest`.
  */
-export function ImagePatternCreateRequestFromJSON(json: any): ImagePatternCreateRequest {
-    return ImagePatternCreateRequestFromJSONTyped(json, false);
+export function ImagePatternCreateRequestFromWire(json: any): ImagePatternCreateRequest {
+    return ImagePatternCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImagePatternCreateRequest`, optionally ignoring discriminators.
  */
-export function ImagePatternCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImagePatternCreateRequest {
+export function ImagePatternCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ImagePatternCreateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': ImageColorFromJSON(json['color']),
-        'kind': ImagePatternKindFromJSON(json['kind']),
+        'color': ImageColorFromWire(json['color']),
+        'kind': ImagePatternKindFromWire(json['kind']),
         'opacity': json['opacity'],
         'size': json['size'],
     };
@@ -99,22 +99,22 @@ export function ImagePatternCreateRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `ImagePatternCreateRequest` as JSON-compatible data.
  */
-export function ImagePatternCreateRequestToJSON(json: any): ImagePatternCreateRequest {
-    return ImagePatternCreateRequestToJSONTyped(json, false);
+export function ImagePatternCreateRequestToWire(json: any): ImagePatternCreateRequest {
+    return ImagePatternCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImagePatternCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImagePatternCreateRequestToJSONTyped(value?: ImagePatternCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ImagePatternCreateRequestToWireTyped(value?: ImagePatternCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': ImageColorToJSON(value['color']),
-        'kind': ImagePatternKindToJSON(value['kind']),
+        'color': ImageColorToWire(value['color']),
+        'kind': ImagePatternKindToWire(value['kind']),
         'opacity': value['opacity'],
         'size': value['size'],
     };

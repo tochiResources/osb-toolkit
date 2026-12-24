@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { GenerateOptions } from '../../storyboard/GenerateOptions';
 import {
-    GenerateOptionsFromJSON,
-    GenerateOptionsFromJSONTyped,
-    GenerateOptionsToJSON,
-    GenerateOptionsToJSONTyped,
+    GenerateOptionsFromWire,
+    GenerateOptionsFromWireTyped,
+    GenerateOptionsToWire,
+    GenerateOptionsToWireTyped,
 } from '../../storyboard/GenerateOptions';
 import type { Scene } from '../../scene/Scene';
 import {
-    SceneFromJSON,
-    SceneFromJSONTyped,
-    SceneToJSON,
-    SceneToJSONTyped,
+    SceneFromWire,
+    SceneFromWireTyped,
+    SceneToWire,
+    SceneToWireTyped,
 } from '../../scene/Scene';
 
 /**
@@ -57,43 +57,43 @@ export function instanceOfSceneGenerateRequest(value: object): value is SceneGen
 /**
  * Decodes JSON data into `SceneGenerateRequest`.
  */
-export function SceneGenerateRequestFromJSON(json: any): SceneGenerateRequest {
-    return SceneGenerateRequestFromJSONTyped(json, false);
+export function SceneGenerateRequestFromWire(json: any): SceneGenerateRequest {
+    return SceneGenerateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SceneGenerateRequest`, optionally ignoring discriminators.
  */
-export function SceneGenerateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SceneGenerateRequest {
+export function SceneGenerateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SceneGenerateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : GenerateOptionsFromJSON(json['options']),
-        'scene': SceneFromJSON(json['scene']),
+        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : GenerateOptionsFromWire(json['options']),
+        'scene': SceneFromWire(json['scene']),
     };
 }
 
 /**
  * Encodes `SceneGenerateRequest` as JSON-compatible data.
  */
-export function SceneGenerateRequestToJSON(json: any): SceneGenerateRequest {
-    return SceneGenerateRequestToJSONTyped(json, false);
+export function SceneGenerateRequestToWire(json: any): SceneGenerateRequest {
+    return SceneGenerateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SceneGenerateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SceneGenerateRequestToJSONTyped(value?: SceneGenerateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SceneGenerateRequestToWireTyped(value?: SceneGenerateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'options': GenerateOptionsToJSON(value['options']),
-        'scene': SceneToJSON(value['scene']),
+        'options': GenerateOptionsToWire(value['options']),
+        'scene': SceneToWire(value['scene']),
     };
 }
 

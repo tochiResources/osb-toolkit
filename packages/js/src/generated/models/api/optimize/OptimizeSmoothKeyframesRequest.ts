@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { ChannelKeyframe } from '../../keyframe/ChannelKeyframe';
 import {
-    ChannelKeyframeFromJSON,
-    ChannelKeyframeFromJSONTyped,
-    ChannelKeyframeToJSON,
-    ChannelKeyframeToJSONTyped,
+    ChannelKeyframeFromWire,
+    ChannelKeyframeFromWireTyped,
+    ChannelKeyframeToWire,
+    ChannelKeyframeToWireTyped,
 } from '../../keyframe/ChannelKeyframe';
 import type { EasingBake } from '../../easing/EasingBake';
 import {
-    EasingBakeFromJSON,
-    EasingBakeFromJSONTyped,
-    EasingBakeToJSON,
-    EasingBakeToJSONTyped,
+    EasingBakeFromWire,
+    EasingBakeFromWireTyped,
+    EasingBakeToWire,
+    EasingBakeToWireTyped,
 } from '../../easing/EasingBake';
 import type { MotionSmoothing } from '../../storyboard/MotionSmoothing';
 import {
-    MotionSmoothingFromJSON,
-    MotionSmoothingFromJSONTyped,
-    MotionSmoothingToJSON,
-    MotionSmoothingToJSONTyped,
+    MotionSmoothingFromWire,
+    MotionSmoothingFromWireTyped,
+    MotionSmoothingToWire,
+    MotionSmoothingToWireTyped,
 } from '../../storyboard/MotionSmoothing';
 
 /**
@@ -68,45 +68,45 @@ export function instanceOfOptimizeSmoothKeyframesRequest(value: object): value i
 /**
  * Decodes JSON data into `OptimizeSmoothKeyframesRequest`.
  */
-export function OptimizeSmoothKeyframesRequestFromJSON(json: any): OptimizeSmoothKeyframesRequest {
-    return OptimizeSmoothKeyframesRequestFromJSONTyped(json, false);
+export function OptimizeSmoothKeyframesRequestFromWire(json: any): OptimizeSmoothKeyframesRequest {
+    return OptimizeSmoothKeyframesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OptimizeSmoothKeyframesRequest`, optionally ignoring discriminators.
  */
-export function OptimizeSmoothKeyframesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptimizeSmoothKeyframesRequest {
+export function OptimizeSmoothKeyframesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): OptimizeSmoothKeyframesRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromJSON(json['easingBake']),
-        'keyframes': ((json['keyframes'] as Array<any>).map(ChannelKeyframeFromJSON)),
-        'smoothing': json['smoothing'] === undefined ? undefined : json['smoothing'] === null ? null : MotionSmoothingFromJSON(json['smoothing']),
+        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromWire(json['easingBake']),
+        'keyframes': ((json['keyframes'] as Array<any>).map(ChannelKeyframeFromWire)),
+        'smoothing': json['smoothing'] === undefined ? undefined : json['smoothing'] === null ? null : MotionSmoothingFromWire(json['smoothing']),
     };
 }
 
 /**
  * Encodes `OptimizeSmoothKeyframesRequest` as JSON-compatible data.
  */
-export function OptimizeSmoothKeyframesRequestToJSON(json: any): OptimizeSmoothKeyframesRequest {
-    return OptimizeSmoothKeyframesRequestToJSONTyped(json, false);
+export function OptimizeSmoothKeyframesRequestToWire(json: any): OptimizeSmoothKeyframesRequest {
+    return OptimizeSmoothKeyframesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `OptimizeSmoothKeyframesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OptimizeSmoothKeyframesRequestToJSONTyped(value?: OptimizeSmoothKeyframesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function OptimizeSmoothKeyframesRequestToWireTyped(value?: OptimizeSmoothKeyframesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easingBake': EasingBakeToJSON(value['easingBake']),
-        'keyframes': ((value['keyframes'] as Array<any>).map(ChannelKeyframeToJSON)),
-        'smoothing': MotionSmoothingToJSON(value['smoothing']),
+        'easingBake': EasingBakeToWire(value['easingBake']),
+        'keyframes': ((value['keyframes'] as Array<any>).map(ChannelKeyframeToWire)),
+        'smoothing': MotionSmoothingToWire(value['smoothing']),
     };
 }
 

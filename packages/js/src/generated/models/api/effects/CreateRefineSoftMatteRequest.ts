@@ -109,14 +109,14 @@ export function instanceOfCreateRefineSoftMatteRequest(value: object): value is 
 /**
  * Decodes JSON data into `CreateRefineSoftMatteRequest`.
  */
-export function CreateRefineSoftMatteRequestFromJSON(json: any): CreateRefineSoftMatteRequest {
-    return CreateRefineSoftMatteRequestFromJSONTyped(json, false);
+export function CreateRefineSoftMatteRequestFromWire(json: any): CreateRefineSoftMatteRequest {
+    return CreateRefineSoftMatteRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateRefineSoftMatteRequest`, optionally ignoring discriminators.
  */
-export function CreateRefineSoftMatteRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateRefineSoftMatteRequest {
+export function CreateRefineSoftMatteRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateRefineSoftMatteRequest {
     if (json == null) {
         return json;
     }
@@ -147,14 +147,14 @@ export function CreateRefineSoftMatteRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `CreateRefineSoftMatteRequest` as JSON-compatible data.
  */
-export function CreateRefineSoftMatteRequestToJSON(json: any): CreateRefineSoftMatteRequest {
-    return CreateRefineSoftMatteRequestToJSONTyped(json, false);
+export function CreateRefineSoftMatteRequestToWire(json: any): CreateRefineSoftMatteRequest {
+    return CreateRefineSoftMatteRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateRefineSoftMatteRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateRefineSoftMatteRequestToJSONTyped(value?: CreateRefineSoftMatteRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateRefineSoftMatteRequestToWireTyped(value?: CreateRefineSoftMatteRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -49,14 +49,14 @@ export function instanceOfCreateVenetianBlindsRequest(value: object): value is C
 /**
  * Decodes JSON data into `CreateVenetianBlindsRequest`.
  */
-export function CreateVenetianBlindsRequestFromJSON(json: any): CreateVenetianBlindsRequest {
-    return CreateVenetianBlindsRequestFromJSONTyped(json, false);
+export function CreateVenetianBlindsRequestFromWire(json: any): CreateVenetianBlindsRequest {
+    return CreateVenetianBlindsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateVenetianBlindsRequest`, optionally ignoring discriminators.
  */
-export function CreateVenetianBlindsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateVenetianBlindsRequest {
+export function CreateVenetianBlindsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateVenetianBlindsRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function CreateVenetianBlindsRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `CreateVenetianBlindsRequest` as JSON-compatible data.
  */
-export function CreateVenetianBlindsRequestToJSON(json: any): CreateVenetianBlindsRequest {
-    return CreateVenetianBlindsRequestToJSONTyped(json, false);
+export function CreateVenetianBlindsRequestToWire(json: any): CreateVenetianBlindsRequest {
+    return CreateVenetianBlindsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateVenetianBlindsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateVenetianBlindsRequestToJSONTyped(value?: CreateVenetianBlindsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateVenetianBlindsRequestToWireTyped(value?: CreateVenetianBlindsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,13 +15,13 @@
 import * as runtime from '../../runtime';
 import {
     type CreatePaintRequest,
-    CreatePaintRequestFromJSON,
-    CreatePaintRequestToJSON,
+    CreatePaintRequestFromWire,
+    CreatePaintRequestToWire,
 } from '../../models/index';
 import {
     type Effect,
-    EffectFromJSON,
-    EffectToJSON,
+    EffectFromWire,
+    EffectToWire,
 } from '../../models/index';
 
 /**
@@ -52,9 +52,10 @@ export class PaintEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreatePaintRequestToJSON(requestParameters['createPaintRequest']),
+            body: CreatePaintRequestToWire(createPaintRequest),
+            onProgress: (createPaintRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
 }

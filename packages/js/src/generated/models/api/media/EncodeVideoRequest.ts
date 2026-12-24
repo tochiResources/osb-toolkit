@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { PixelFormat } from '../../media/PixelFormat';
 import {
-    PixelFormatFromJSON,
-    PixelFormatFromJSONTyped,
-    PixelFormatToJSON,
-    PixelFormatToJSONTyped,
+    PixelFormatFromWire,
+    PixelFormatFromWireTyped,
+    PixelFormatToWire,
+    PixelFormatToWireTyped,
 } from '../../media/PixelFormat';
 import type { VideoCodec } from '../../media/VideoCodec';
 import {
-    VideoCodecFromJSON,
-    VideoCodecFromJSONTyped,
-    VideoCodecToJSON,
-    VideoCodecToJSONTyped,
+    VideoCodecFromWire,
+    VideoCodecFromWireTyped,
+    VideoCodecToWire,
+    VideoCodecToWireTyped,
 } from '../../media/VideoCodec';
 
 /**
@@ -85,55 +85,55 @@ export function instanceOfEncodeVideoRequest(value: object): value is EncodeVide
 /**
  * Decodes JSON data into `EncodeVideoRequest`.
  */
-export function EncodeVideoRequestFromJSON(json: any): EncodeVideoRequest {
-    return EncodeVideoRequestFromJSONTyped(json, false);
+export function EncodeVideoRequestFromWire(json: any): EncodeVideoRequest {
+    return EncodeVideoRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EncodeVideoRequest`, optionally ignoring discriminators.
  */
-export function EncodeVideoRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): EncodeVideoRequest {
+export function EncodeVideoRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): EncodeVideoRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'codec': json['codec'] === undefined ? undefined : json['codec'] === null ? null : VideoCodecFromJSON(json['codec']),
+        'codec': json['codec'] === undefined ? undefined : json['codec'] === null ? null : VideoCodecFromWire(json['codec']),
         'crf': json['crf'] === undefined ? undefined : json['crf'] === null ? null : json['crf'],
         'ffmpegPath': json['ffmpegPath'] === undefined ? undefined : json['ffmpegPath'] === null ? null : json['ffmpegPath'],
         'ffprobePath': json['ffprobePath'] === undefined ? undefined : json['ffprobePath'] === null ? null : json['ffprobePath'],
         'fps': json['fps'],
         'inputPattern': json['inputPattern'],
         'output': json['output'],
-        'pixelFormat': json['pixelFormat'] === undefined ? undefined : json['pixelFormat'] === null ? null : PixelFormatFromJSON(json['pixelFormat']),
+        'pixelFormat': json['pixelFormat'] === undefined ? undefined : json['pixelFormat'] === null ? null : PixelFormatFromWire(json['pixelFormat']),
     };
 }
 
 /**
  * Encodes `EncodeVideoRequest` as JSON-compatible data.
  */
-export function EncodeVideoRequestToJSON(json: any): EncodeVideoRequest {
-    return EncodeVideoRequestToJSONTyped(json, false);
+export function EncodeVideoRequestToWire(json: any): EncodeVideoRequest {
+    return EncodeVideoRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `EncodeVideoRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EncodeVideoRequestToJSONTyped(value?: EncodeVideoRequest | null, ignoreDiscriminator: boolean = false): any {
+export function EncodeVideoRequestToWireTyped(value?: EncodeVideoRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'codec': VideoCodecToJSON(value['codec']),
+        'codec': VideoCodecToWire(value['codec']),
         'crf': value['crf'],
         'ffmpegPath': value['ffmpegPath'],
         'ffprobePath': value['ffprobePath'],
         'fps': value['fps'],
         'inputPattern': value['inputPattern'],
         'output': value['output'],
-        'pixelFormat': PixelFormatToJSON(value['pixelFormat']),
+        'pixelFormat': PixelFormatToWire(value['pixelFormat']),
     };
 }
 

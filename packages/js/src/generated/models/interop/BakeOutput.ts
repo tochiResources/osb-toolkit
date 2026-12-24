@@ -15,24 +15,24 @@
 import { mapValues } from '../../runtime';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../core/OsbLayer';
 import type { OsbLoopType } from '../core/OsbLoopType';
 import {
-    OsbLoopTypeFromJSON,
-    OsbLoopTypeFromJSONTyped,
-    OsbLoopTypeToJSON,
-    OsbLoopTypeToJSONTyped,
+    OsbLoopTypeFromWire,
+    OsbLoopTypeFromWireTyped,
+    OsbLoopTypeToWire,
+    OsbLoopTypeToWireTyped,
 } from '../core/OsbLoopType';
 import type { OsbOrigin } from '../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../core/OsbOrigin';
 
 /**
@@ -86,14 +86,14 @@ export function instanceOfBakeOutput(value: object): value is BakeOutput {
 /**
  * Decodes JSON data into `BakeOutput`.
  */
-export function BakeOutputFromJSON(json: any): BakeOutput {
-    return BakeOutputFromJSONTyped(json, false);
+export function BakeOutputFromWire(json: any): BakeOutput {
+    return BakeOutputFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `BakeOutput`, optionally ignoring discriminators.
  */
-export function BakeOutputFromJSONTyped(json: any, ignoreDiscriminator: boolean): BakeOutput {
+export function BakeOutputFromWireTyped(json: any, ignoreDiscriminator: boolean): BakeOutput {
     if (json == null) {
         return json;
     }
@@ -101,9 +101,9 @@ export function BakeOutputFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         
         'frameCount': json['frameCount'],
         'frameDelay': json['frameDelay'],
-        'loopType': OsbLoopTypeFromJSON(json['loopType']),
-        'origin': OsbOriginFromJSON(json['origin']),
-        'osbLayer': OsbLayerFromJSON(json['osbLayer']),
+        'loopType': OsbLoopTypeFromWire(json['loopType']),
+        'origin': OsbOriginFromWire(json['origin']),
+        'osbLayer': OsbLayerFromWire(json['osbLayer']),
         'texturePath': json['texturePath'],
     };
 }
@@ -111,14 +111,14 @@ export function BakeOutputFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `BakeOutput` as JSON-compatible data.
  */
-export function BakeOutputToJSON(json: any): BakeOutput {
-    return BakeOutputToJSONTyped(json, false);
+export function BakeOutputToWire(json: any): BakeOutput {
+    return BakeOutputToWireTyped(json, false);
 }
 
 /**
  * Encodes `BakeOutput` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function BakeOutputToJSONTyped(value?: BakeOutput | null, ignoreDiscriminator: boolean = false): any {
+export function BakeOutputToWireTyped(value?: BakeOutput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -127,9 +127,9 @@ export function BakeOutputToJSONTyped(value?: BakeOutput | null, ignoreDiscrimin
         
         'frameCount': value['frameCount'],
         'frameDelay': value['frameDelay'],
-        'loopType': OsbLoopTypeToJSON(value['loopType']),
-        'origin': OsbOriginToJSON(value['origin']),
-        'osbLayer': OsbLayerToJSON(value['osbLayer']),
+        'loopType': OsbLoopTypeToWire(value['loopType']),
+        'origin': OsbOriginToWire(value['origin']),
+        'osbLayer': OsbLayerToWire(value['osbLayer']),
         'texturePath': value['texturePath'],
     };
 }

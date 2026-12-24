@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { AdapterDescriptor } from './AdapterDescriptor';
 import {
-    AdapterDescriptorFromJSON,
-    AdapterDescriptorFromJSONTyped,
-    AdapterDescriptorToJSON,
-    AdapterDescriptorToJSONTyped,
+    AdapterDescriptorFromWire,
+    AdapterDescriptorFromWireTyped,
+    AdapterDescriptorToWire,
+    AdapterDescriptorToWireTyped,
 } from './AdapterDescriptor';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfAdapterList(value: object): value is AdapterList {
 /**
  * Decodes JSON data into `AdapterList`.
  */
-export function AdapterListFromJSON(json: any): AdapterList {
-    return AdapterListFromJSONTyped(json, false);
+export function AdapterListFromWire(json: any): AdapterList {
+    return AdapterListFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AdapterList`, optionally ignoring discriminators.
  */
-export function AdapterListFromJSONTyped(json: any, ignoreDiscriminator: boolean): AdapterList {
+export function AdapterListFromWireTyped(json: any, ignoreDiscriminator: boolean): AdapterList {
     if (json == null) {
         return json;
     }
     return {
         
-        'adapters': ((json['adapters'] as Array<any>).map(AdapterDescriptorFromJSON)),
+        'adapters': ((json['adapters'] as Array<any>).map(AdapterDescriptorFromWire)),
     };
 }
 
 /**
  * Encodes `AdapterList` as JSON-compatible data.
  */
-export function AdapterListToJSON(json: any): AdapterList {
-    return AdapterListToJSONTyped(json, false);
+export function AdapterListToWire(json: any): AdapterList {
+    return AdapterListToWireTyped(json, false);
 }
 
 /**
  * Encodes `AdapterList` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AdapterListToJSONTyped(value?: AdapterList | null, ignoreDiscriminator: boolean = false): any {
+export function AdapterListToWireTyped(value?: AdapterList | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'adapters': ((value['adapters'] as Array<any>).map(AdapterDescriptorToJSON)),
+        'adapters': ((value['adapters'] as Array<any>).map(AdapterDescriptorToWire)),
     };
 }
 

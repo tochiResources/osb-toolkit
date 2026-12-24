@@ -50,14 +50,14 @@ export function instanceOfSqliteStatementRequest(value: object): value is Sqlite
 /**
  * Decodes JSON data into `SqliteStatementRequest`.
  */
-export function SqliteStatementRequestFromJSON(json: any): SqliteStatementRequest {
-    return SqliteStatementRequestFromJSONTyped(json, false);
+export function SqliteStatementRequestFromWire(json: any): SqliteStatementRequest {
+    return SqliteStatementRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SqliteStatementRequest`, optionally ignoring discriminators.
  */
-export function SqliteStatementRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SqliteStatementRequest {
+export function SqliteStatementRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SqliteStatementRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function SqliteStatementRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `SqliteStatementRequest` as JSON-compatible data.
  */
-export function SqliteStatementRequestToJSON(json: any): SqliteStatementRequest {
-    return SqliteStatementRequestToJSONTyped(json, false);
+export function SqliteStatementRequestToWire(json: any): SqliteStatementRequest {
+    return SqliteStatementRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SqliteStatementRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SqliteStatementRequestToJSONTyped(value?: SqliteStatementRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SqliteStatementRequestToWireTyped(value?: SqliteStatementRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

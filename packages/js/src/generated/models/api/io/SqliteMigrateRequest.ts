@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { SqliteMigration } from '../../io/SqliteMigration';
 import {
-    SqliteMigrationFromJSON,
-    SqliteMigrationFromJSONTyped,
-    SqliteMigrationToJSON,
-    SqliteMigrationToJSONTyped,
+    SqliteMigrationFromWire,
+    SqliteMigrationFromWireTyped,
+    SqliteMigrationToWire,
+    SqliteMigrationToWireTyped,
 } from '../../io/SqliteMigration';
 
 /**
@@ -55,21 +55,21 @@ export function instanceOfSqliteMigrateRequest(value: object): value is SqliteMi
 /**
  * Decodes JSON data into `SqliteMigrateRequest`.
  */
-export function SqliteMigrateRequestFromJSON(json: any): SqliteMigrateRequest {
-    return SqliteMigrateRequestFromJSONTyped(json, false);
+export function SqliteMigrateRequestFromWire(json: any): SqliteMigrateRequest {
+    return SqliteMigrateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SqliteMigrateRequest`, optionally ignoring discriminators.
  */
-export function SqliteMigrateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SqliteMigrateRequest {
+export function SqliteMigrateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SqliteMigrateRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'handle': json['handle'],
-        'migrations': ((json['migrations'] as Array<any>).map(SqliteMigrationFromJSON)),
+        'migrations': ((json['migrations'] as Array<any>).map(SqliteMigrationFromWire)),
         'targetVersion': json['targetVersion'] === undefined ? undefined : json['targetVersion'] === null ? null : json['targetVersion'],
     };
 }
@@ -77,14 +77,14 @@ export function SqliteMigrateRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `SqliteMigrateRequest` as JSON-compatible data.
  */
-export function SqliteMigrateRequestToJSON(json: any): SqliteMigrateRequest {
-    return SqliteMigrateRequestToJSONTyped(json, false);
+export function SqliteMigrateRequestToWire(json: any): SqliteMigrateRequest {
+    return SqliteMigrateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SqliteMigrateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SqliteMigrateRequestToJSONTyped(value?: SqliteMigrateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SqliteMigrateRequestToWireTyped(value?: SqliteMigrateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -92,7 +92,7 @@ export function SqliteMigrateRequestToJSONTyped(value?: SqliteMigrateRequest | n
     return {
         
         'handle': value['handle'],
-        'migrations': ((value['migrations'] as Array<any>).map(SqliteMigrationToJSON)),
+        'migrations': ((value['migrations'] as Array<any>).map(SqliteMigrationToWire)),
         'targetVersion': value['targetVersion'],
     };
 }

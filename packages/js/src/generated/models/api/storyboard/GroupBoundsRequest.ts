@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Box2 } from '../../core/Box2';
 import {
-    Box2FromJSON,
-    Box2FromJSONTyped,
-    Box2ToJSON,
-    Box2ToJSONTyped,
+    Box2FromWire,
+    Box2FromWireTyped,
+    Box2ToWire,
+    Box2ToWireTyped,
 } from '../../core/Box2';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -70,23 +70,23 @@ export function instanceOfGroupBoundsRequest(value: object): value is GroupBound
 /**
  * Decodes JSON data into `GroupBoundsRequest`.
  */
-export function GroupBoundsRequestFromJSON(json: any): GroupBoundsRequest {
-    return GroupBoundsRequestFromJSONTyped(json, false);
+export function GroupBoundsRequestFromWire(json: any): GroupBoundsRequest {
+    return GroupBoundsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GroupBoundsRequest`, optionally ignoring discriminators.
  */
-export function GroupBoundsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GroupBoundsRequest {
+export function GroupBoundsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): GroupBoundsRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'bounds': json['bounds'] === undefined ? undefined : json['bounds'] === null ? null : Box2FromJSON(json['bounds']),
+        'bounds': json['bounds'] === undefined ? undefined : json['bounds'] === null ? null : Box2FromWire(json['bounds']),
         'layer': json['layer'],
-        'originOffset': json['originOffset'] === undefined ? undefined : json['originOffset'] === null ? null : Vector2FromJSON(json['originOffset']),
-        'size': Vector2FromJSON(json['size']),
+        'originOffset': json['originOffset'] === undefined ? undefined : json['originOffset'] === null ? null : Vector2FromWire(json['originOffset']),
+        'size': Vector2FromWire(json['size']),
         'time': json['time'],
     };
 }
@@ -94,24 +94,24 @@ export function GroupBoundsRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `GroupBoundsRequest` as JSON-compatible data.
  */
-export function GroupBoundsRequestToJSON(json: any): GroupBoundsRequest {
-    return GroupBoundsRequestToJSONTyped(json, false);
+export function GroupBoundsRequestToWire(json: any): GroupBoundsRequest {
+    return GroupBoundsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `GroupBoundsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GroupBoundsRequestToJSONTyped(value?: GroupBoundsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function GroupBoundsRequestToWireTyped(value?: GroupBoundsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'bounds': Box2ToJSON(value['bounds']),
+        'bounds': Box2ToWire(value['bounds']),
         'layer': value['layer'],
-        'originOffset': Vector2ToJSON(value['originOffset']),
-        'size': Vector2ToJSON(value['size']),
+        'originOffset': Vector2ToWire(value['originOffset']),
+        'size': Vector2ToWire(value['size']),
         'time': value['time'],
     };
 }

@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { ExportSettings } from '../../io/ExportSettings';
 import {
-    ExportSettingsFromJSON,
-    ExportSettingsFromJSONTyped,
-    ExportSettingsToJSON,
-    ExportSettingsToJSONTyped,
+    ExportSettingsFromWire,
+    ExportSettingsFromWireTyped,
+    ExportSettingsToWire,
+    ExportSettingsToWireTyped,
 } from '../../io/ExportSettings';
 import type { OsbLayer } from '../../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../../core/OsbLayer';
 import type { Storyboard } from '../../storyboard/Storyboard';
 import {
-    StoryboardFromJSON,
-    StoryboardFromJSONTyped,
-    StoryboardToJSON,
-    StoryboardToJSONTyped,
+    StoryboardFromWire,
+    StoryboardFromWireTyped,
+    StoryboardToWire,
+    StoryboardToWireTyped,
 } from '../../storyboard/Storyboard';
 
 /**
@@ -73,47 +73,47 @@ export function instanceOfInjectOsuEventsRequest(value: object): value is Inject
 /**
  * Decodes JSON data into `InjectOsuEventsRequest`.
  */
-export function InjectOsuEventsRequestFromJSON(json: any): InjectOsuEventsRequest {
-    return InjectOsuEventsRequestFromJSONTyped(json, false);
+export function InjectOsuEventsRequestFromWire(json: any): InjectOsuEventsRequest {
+    return InjectOsuEventsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `InjectOsuEventsRequest`, optionally ignoring discriminators.
  */
-export function InjectOsuEventsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): InjectOsuEventsRequest {
+export function InjectOsuEventsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): InjectOsuEventsRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsFromJSON(json['exportSettings']),
-        'layers': json['layers'] == null ? undefined : ((json['layers'] as Array<any>).map(OsbLayerFromJSON)),
+        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsFromWire(json['exportSettings']),
+        'layers': json['layers'] == null ? undefined : ((json['layers'] as Array<any>).map(OsbLayerFromWire)),
         'osu': json['osu'],
-        'storyboard': StoryboardFromJSON(json['storyboard']),
+        'storyboard': StoryboardFromWire(json['storyboard']),
     };
 }
 
 /**
  * Encodes `InjectOsuEventsRequest` as JSON-compatible data.
  */
-export function InjectOsuEventsRequestToJSON(json: any): InjectOsuEventsRequest {
-    return InjectOsuEventsRequestToJSONTyped(json, false);
+export function InjectOsuEventsRequestToWire(json: any): InjectOsuEventsRequest {
+    return InjectOsuEventsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `InjectOsuEventsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function InjectOsuEventsRequestToJSONTyped(value?: InjectOsuEventsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function InjectOsuEventsRequestToWireTyped(value?: InjectOsuEventsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'exportSettings': ExportSettingsToJSON(value['exportSettings']),
-        'layers': value['layers'] == null ? undefined : ((value['layers'] as Array<any>).map(OsbLayerToJSON)),
+        'exportSettings': ExportSettingsToWire(value['exportSettings']),
+        'layers': value['layers'] == null ? undefined : ((value['layers'] as Array<any>).map(OsbLayerToWire)),
         'osu': value['osu'],
-        'storyboard': StoryboardToJSON(value['storyboard']),
+        'storyboard': StoryboardToWire(value['storyboard']),
     };
 }
 

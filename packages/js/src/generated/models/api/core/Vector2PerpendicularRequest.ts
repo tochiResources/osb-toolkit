@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfVector2PerpendicularRequest(value: object): value is V
 /**
  * Decodes JSON data into `Vector2PerpendicularRequest`.
  */
-export function Vector2PerpendicularRequestFromJSON(json: any): Vector2PerpendicularRequest {
-    return Vector2PerpendicularRequestFromJSONTyped(json, false);
+export function Vector2PerpendicularRequestFromWire(json: any): Vector2PerpendicularRequest {
+    return Vector2PerpendicularRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Vector2PerpendicularRequest`, optionally ignoring discriminators.
  */
-export function Vector2PerpendicularRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Vector2PerpendicularRequest {
+export function Vector2PerpendicularRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Vector2PerpendicularRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'value': Vector2FromJSON(json['value']),
+        'value': Vector2FromWire(json['value']),
     };
 }
 
 /**
  * Encodes `Vector2PerpendicularRequest` as JSON-compatible data.
  */
-export function Vector2PerpendicularRequestToJSON(json: any): Vector2PerpendicularRequest {
-    return Vector2PerpendicularRequestToJSONTyped(json, false);
+export function Vector2PerpendicularRequestToWire(json: any): Vector2PerpendicularRequest {
+    return Vector2PerpendicularRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Vector2PerpendicularRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Vector2PerpendicularRequestToJSONTyped(value?: Vector2PerpendicularRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Vector2PerpendicularRequestToWireTyped(value?: Vector2PerpendicularRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'value': Vector2ToJSON(value['value']),
+        'value': Vector2ToWire(value['value']),
     };
 }
 

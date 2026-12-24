@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -45,14 +45,14 @@ export function instanceOfContourListResult(value: object): value is ContourList
 /**
  * Decodes JSON data into `ContourListResult`.
  */
-export function ContourListResultFromJSON(json: any): ContourListResult {
-    return ContourListResultFromJSONTyped(json, false);
+export function ContourListResultFromWire(json: any): ContourListResult {
+    return ContourListResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ContourListResult`, optionally ignoring discriminators.
  */
-export function ContourListResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): ContourListResult {
+export function ContourListResultFromWireTyped(json: any, ignoreDiscriminator: boolean): ContourListResult {
     if (json == null) {
         return json;
     }
@@ -65,14 +65,14 @@ export function ContourListResultFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `ContourListResult` as JSON-compatible data.
  */
-export function ContourListResultToJSON(json: any): ContourListResult {
-    return ContourListResultToJSONTyped(json, false);
+export function ContourListResultToWire(json: any): ContourListResult {
+    return ContourListResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `ContourListResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ContourListResultToJSONTyped(value?: ContourListResult | null, ignoreDiscriminator: boolean = false): any {
+export function ContourListResultToWireTyped(value?: ContourListResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

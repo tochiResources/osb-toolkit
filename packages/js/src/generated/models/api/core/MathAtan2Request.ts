@@ -43,14 +43,14 @@ export function instanceOfMathAtan2Request(value: object): value is MathAtan2Req
 /**
  * Decodes JSON data into `MathAtan2Request`.
  */
-export function MathAtan2RequestFromJSON(json: any): MathAtan2Request {
-    return MathAtan2RequestFromJSONTyped(json, false);
+export function MathAtan2RequestFromWire(json: any): MathAtan2Request {
+    return MathAtan2RequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathAtan2Request`, optionally ignoring discriminators.
  */
-export function MathAtan2RequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathAtan2Request {
+export function MathAtan2RequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathAtan2Request {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function MathAtan2RequestFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `MathAtan2Request` as JSON-compatible data.
  */
-export function MathAtan2RequestToJSON(json: any): MathAtan2Request {
-    return MathAtan2RequestToJSONTyped(json, false);
+export function MathAtan2RequestToWire(json: any): MathAtan2Request {
+    return MathAtan2RequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathAtan2Request` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathAtan2RequestToJSONTyped(value?: MathAtan2Request | null, ignoreDiscriminator: boolean = false): any {
+export function MathAtan2RequestToWireTyped(value?: MathAtan2Request | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,31 +15,31 @@
 import { mapValues } from '../../../runtime';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
+    Object2dFromWire,
+    Object2dFromWireTyped,
+    Object2dToWire,
+    Object2dToWireTyped,
 } from '../../storyboard/Object2d';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
-    Object3dFromJSON,
-    Object3dFromJSONTyped,
-    Object3dToJSON,
-    Object3dToJSONTyped,
+    Object3dFromWire,
+    Object3dFromWireTyped,
+    Object3dToWire,
+    Object3dToWireTyped,
 } from '../../storyboard/Object3d';
 import type { Scene2d } from '../../scene/Scene2d';
 import {
-    Scene2dFromJSON,
-    Scene2dFromJSONTyped,
-    Scene2dToJSON,
-    Scene2dToJSONTyped,
+    Scene2dFromWire,
+    Scene2dFromWireTyped,
+    Scene2dToWire,
+    Scene2dToWireTyped,
 } from '../../scene/Scene2d';
 import type { Scene3d } from '../../scene/Scene3d';
 import {
-    Scene3dFromJSON,
-    Scene3dFromJSONTyped,
-    Scene3dToJSON,
-    Scene3dToJSONTyped,
+    Scene3dFromWire,
+    Scene3dFromWireTyped,
+    Scene3dToWire,
+    Scene3dToWireTyped,
 } from '../../scene/Scene3d';
 
 /**
@@ -77,47 +77,47 @@ export function instanceOfParentRequest(value: object): value is ParentRequest {
 /**
  * Decodes JSON data into `ParentRequest`.
  */
-export function ParentRequestFromJSON(json: any): ParentRequest {
-    return ParentRequestFromJSONTyped(json, false);
+export function ParentRequestFromWire(json: any): ParentRequest {
+    return ParentRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ParentRequest`, optionally ignoring discriminators.
  */
-export function ParentRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ParentRequest {
+export function ParentRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ParentRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'child': json['child'] === undefined ? undefined : json['child'] === null ? null : Object2dFromJSON(json['child']),
-        'child3d': json['child3d'] === undefined ? undefined : json['child3d'] === null ? null : Object3dFromJSON(json['child3d']),
-        'scene': json['scene'] === undefined ? undefined : json['scene'] === null ? null : Scene2dFromJSON(json['scene']),
-        'scene3d': json['scene3d'] === undefined ? undefined : json['scene3d'] === null ? null : Scene3dFromJSON(json['scene3d']),
+        'child': json['child'] === undefined ? undefined : json['child'] === null ? null : Object2dFromWire(json['child']),
+        'child3d': json['child3d'] === undefined ? undefined : json['child3d'] === null ? null : Object3dFromWire(json['child3d']),
+        'scene': json['scene'] === undefined ? undefined : json['scene'] === null ? null : Scene2dFromWire(json['scene']),
+        'scene3d': json['scene3d'] === undefined ? undefined : json['scene3d'] === null ? null : Scene3dFromWire(json['scene3d']),
     };
 }
 
 /**
  * Encodes `ParentRequest` as JSON-compatible data.
  */
-export function ParentRequestToJSON(json: any): ParentRequest {
-    return ParentRequestToJSONTyped(json, false);
+export function ParentRequestToWire(json: any): ParentRequest {
+    return ParentRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ParentRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ParentRequestToJSONTyped(value?: ParentRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ParentRequestToWireTyped(value?: ParentRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'child': Object2dToJSON(value['child']),
-        'child3d': Object3dToJSON(value['child3d']),
-        'scene': Scene2dToJSON(value['scene']),
-        'scene3d': Scene3dToJSON(value['scene3d']),
+        'child': Object2dToWire(value['child']),
+        'child3d': Object3dToWire(value['child3d']),
+        'scene': Scene2dToWire(value['scene']),
+        'scene3d': Scene3dToWire(value['scene3d']),
     };
 }
 

@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { AeProject } from '../../interop/AeProject';
 import {
-    AeProjectFromJSON,
-    AeProjectFromJSONTyped,
-    AeProjectToJSON,
-    AeProjectToJSONTyped,
+    AeProjectFromWire,
+    AeProjectFromWireTyped,
+    AeProjectToWire,
+    AeProjectToWireTyped,
 } from '../../interop/AeProject';
 import type { SdkLanguage } from '../../interop/SdkLanguage';
 import {
-    SdkLanguageFromJSON,
-    SdkLanguageFromJSONTyped,
-    SdkLanguageToJSON,
-    SdkLanguageToJSONTyped,
+    SdkLanguageFromWire,
+    SdkLanguageFromWireTyped,
+    SdkLanguageToWire,
+    SdkLanguageToWireTyped,
 } from '../../interop/SdkLanguage';
 
 /**
@@ -62,45 +62,45 @@ export function instanceOfScriptgenSdkRequest(value: object): value is Scriptgen
 /**
  * Decodes JSON data into `ScriptgenSdkRequest`.
  */
-export function ScriptgenSdkRequestFromJSON(json: any): ScriptgenSdkRequest {
-    return ScriptgenSdkRequestFromJSONTyped(json, false);
+export function ScriptgenSdkRequestFromWire(json: any): ScriptgenSdkRequest {
+    return ScriptgenSdkRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ScriptgenSdkRequest`, optionally ignoring discriminators.
  */
-export function ScriptgenSdkRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ScriptgenSdkRequest {
+export function ScriptgenSdkRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ScriptgenSdkRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'language': json['language'] == null ? undefined : SdkLanguageFromJSON(json['language']),
+        'language': json['language'] == null ? undefined : SdkLanguageFromWire(json['language']),
         'module': json['module'] === undefined ? undefined : json['module'] === null ? null : json['module'],
-        'project': AeProjectFromJSON(json['project']),
+        'project': AeProjectFromWire(json['project']),
     };
 }
 
 /**
  * Encodes `ScriptgenSdkRequest` as JSON-compatible data.
  */
-export function ScriptgenSdkRequestToJSON(json: any): ScriptgenSdkRequest {
-    return ScriptgenSdkRequestToJSONTyped(json, false);
+export function ScriptgenSdkRequestToWire(json: any): ScriptgenSdkRequest {
+    return ScriptgenSdkRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ScriptgenSdkRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ScriptgenSdkRequestToJSONTyped(value?: ScriptgenSdkRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ScriptgenSdkRequestToWireTyped(value?: ScriptgenSdkRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'language': SdkLanguageToJSON(value['language']),
+        'language': SdkLanguageToWire(value['language']),
         'module': value['module'],
-        'project': AeProjectToJSON(value['project']),
+        'project': AeProjectToWire(value['project']),
     };
 }
 

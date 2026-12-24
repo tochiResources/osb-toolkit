@@ -77,28 +77,28 @@ export function instanceOfOsbEasing(value: any): boolean {
 /**
  * Decodes JSON data into `OsbEasing`.
  */
-export function OsbEasingFromJSON(json: any): OsbEasing {
-    return OsbEasingFromJSONTyped(json, false);
+export function OsbEasingFromWire(json: any): OsbEasing {
+    return OsbEasingFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OsbEasing`, optionally ignoring discriminators.
  */
-export function OsbEasingFromJSONTyped(json: any, ignoreDiscriminator: boolean): OsbEasing {
+export function OsbEasingFromWireTyped(json: any, ignoreDiscriminator: boolean): OsbEasing {
     return json as OsbEasing;
 }
 
 /**
  * Encodes `OsbEasing` as JSON-compatible data.
  */
-export function OsbEasingToJSON(value?: OsbEasing | null): any {
+export function OsbEasingToWire(value?: OsbEasing | null): any {
     return value as any;
 }
 
 /**
  * Encodes `OsbEasing` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OsbEasingToJSONTyped(value: any, ignoreDiscriminator: boolean): OsbEasing {
+export function OsbEasingToWireTyped(value: any, ignoreDiscriminator: boolean): OsbEasing {
     return value as OsbEasing;
 }
 

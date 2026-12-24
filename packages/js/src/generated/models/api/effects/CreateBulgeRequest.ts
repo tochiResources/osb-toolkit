@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -68,21 +68,21 @@ export function instanceOfCreateBulgeRequest(value: object): value is CreateBulg
 /**
  * Decodes JSON data into `CreateBulgeRequest`.
  */
-export function CreateBulgeRequestFromJSON(json: any): CreateBulgeRequest {
-    return CreateBulgeRequestFromJSONTyped(json, false);
+export function CreateBulgeRequestFromWire(json: any): CreateBulgeRequest {
+    return CreateBulgeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateBulgeRequest`, optionally ignoring discriminators.
  */
-export function CreateBulgeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBulgeRequest {
+export function CreateBulgeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateBulgeRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'antialiasing': json['antialiasing'] === undefined ? undefined : json['antialiasing'] === null ? null : json['antialiasing'],
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
         'height': json['height'] === undefined ? undefined : json['height'] === null ? null : json['height'],
         'hradius': json['hradius'] === undefined ? undefined : json['hradius'] === null ? null : json['hradius'],
         'pinAllEdges': json['pinAllEdges'] === undefined ? undefined : json['pinAllEdges'] === null ? null : json['pinAllEdges'],
@@ -94,14 +94,14 @@ export function CreateBulgeRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `CreateBulgeRequest` as JSON-compatible data.
  */
-export function CreateBulgeRequestToJSON(json: any): CreateBulgeRequest {
-    return CreateBulgeRequestToJSONTyped(json, false);
+export function CreateBulgeRequestToWire(json: any): CreateBulgeRequest {
+    return CreateBulgeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateBulgeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateBulgeRequestToJSONTyped(value?: CreateBulgeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateBulgeRequestToWireTyped(value?: CreateBulgeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -109,7 +109,7 @@ export function CreateBulgeRequestToJSONTyped(value?: CreateBulgeRequest | null,
     return {
         
         'antialiasing': value['antialiasing'],
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'height': value['height'],
         'hradius': value['hradius'],
         'pinAllEdges': value['pinAllEdges'],

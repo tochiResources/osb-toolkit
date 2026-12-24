@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { ChannelEffectsAPI } from '../../../../api/effects/ChannelEffectsAPI';
 import type { Color4 } from '../../../../models/color/Color4';
 import type { Effect } from '../../../../models/effects/Effect';
@@ -56,7 +55,7 @@ export abstract class ChannelEffects {
             : (() => {
                   throw new TypeError(`createArithmetic: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ChannelEffectsAPI(this.configuration).createArithmetic(options));
+        return new ChannelEffectsAPI(this.configuration).createArithmetic(options);
     }
 
     /**
@@ -94,7 +93,7 @@ export abstract class ChannelEffects {
             : (() => {
                   throw new TypeError(`createBlend: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ChannelEffectsAPI(this.configuration).createBlend(options));
+        return new ChannelEffectsAPI(this.configuration).createBlend(options);
     }
 
     /**
@@ -137,7 +136,7 @@ export abstract class ChannelEffects {
             : (() => {
                   throw new TypeError(`createCalculations: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ChannelEffectsAPI(this.configuration).createCalculations(options));
+        return new ChannelEffectsAPI(this.configuration).createCalculations(options);
     }
 
     /**
@@ -177,7 +176,7 @@ export abstract class ChannelEffects {
             : (() => {
                   throw new TypeError(`createChannelCombiner: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ChannelEffectsAPI(this.configuration).createChannelCombiner(options));
+        return new ChannelEffectsAPI(this.configuration).createChannelCombiner(options);
     }
 
     /**
@@ -217,7 +216,7 @@ export abstract class ChannelEffects {
             : (() => {
                   throw new TypeError(`createCompoundArithmetic: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ChannelEffectsAPI(this.configuration).createCompoundArithmetic(options));
+        return new ChannelEffectsAPI(this.configuration).createCompoundArithmetic(options);
     }
 
     /**
@@ -253,7 +252,7 @@ export abstract class ChannelEffects {
             : (() => {
                   throw new TypeError(`createInvert: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ChannelEffectsAPI(this.configuration).createInvert(options));
+        return new ChannelEffectsAPI(this.configuration).createInvert(options);
     }
 
     /**
@@ -292,7 +291,7 @@ export abstract class ChannelEffects {
             : (() => {
                   throw new TypeError(`createMinimax: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ChannelEffectsAPI(this.configuration).createMinimax(options));
+        return new ChannelEffectsAPI(this.configuration).createMinimax(options);
     }
 
     /**
@@ -328,7 +327,7 @@ export abstract class ChannelEffects {
             : (() => {
                   throw new TypeError(`createRemoveColorMatting: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ChannelEffectsAPI(this.configuration).createRemoveColorMatting(options));
+        return new ChannelEffectsAPI(this.configuration).createRemoveColorMatting(options);
     }
 
     /**
@@ -371,7 +370,7 @@ export abstract class ChannelEffects {
             : (() => {
                   throw new TypeError(`createSetChannels: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ChannelEffectsAPI(this.configuration).createSetChannels(options));
+        return new ChannelEffectsAPI(this.configuration).createSetChannels(options);
     }
 
     /**
@@ -411,7 +410,7 @@ export abstract class ChannelEffects {
             : (() => {
                   throw new TypeError(`createSetMatte: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ChannelEffectsAPI(this.configuration).createSetMatte(options));
+        return new ChannelEffectsAPI(this.configuration).createSetMatte(options);
     }
 
     /**
@@ -449,7 +448,7 @@ export abstract class ChannelEffects {
             : (() => {
                   throw new TypeError(`createShiftChannels: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ChannelEffectsAPI(this.configuration).createShiftChannels(options));
+        return new ChannelEffectsAPI(this.configuration).createShiftChannels(options);
     }
 
     /**
@@ -487,7 +486,7 @@ export abstract class ChannelEffects {
             : (() => {
                   throw new TypeError(`createSolidComposite: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ChannelEffectsAPI(this.configuration).createSolidComposite(options));
+        return new ChannelEffectsAPI(this.configuration).createSolidComposite(options);
     }
 
     /**
@@ -525,6 +524,6 @@ export abstract class ChannelEffects {
             : (() => {
                   throw new TypeError(`createSourceComposite: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ChannelEffectsAPI(this.configuration).createSourceComposite(options));
+        return new ChannelEffectsAPI(this.configuration).createSourceComposite(options);
     }
 }

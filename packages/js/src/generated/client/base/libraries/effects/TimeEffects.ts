@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { TimeEffectsAPI } from '../../../../api/effects/TimeEffectsAPI';
 import type { Effect } from '../../../../models/effects/Effect';
 import type { CreateEchoOptions, CreatePixelMotionBlurOptions, CreatePosterizeTimeOptions, CreateTemporalBlendOptions, CreateTemporalMotionBlurOptions, CreateTimeDifferenceOptions, CreateTimeDisplacementOptions, CreateTimewarpOptions } from '../../../options';
@@ -55,7 +54,7 @@ export abstract class TimeEffects {
             : (() => {
                   throw new TypeError(`createEcho: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimeEffectsAPI(this.configuration).createEcho(options));
+        return new TimeEffectsAPI(this.configuration).createEcho(options);
     }
 
     /**
@@ -93,7 +92,7 @@ export abstract class TimeEffects {
             : (() => {
                   throw new TypeError(`createPixelMotionBlur: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimeEffectsAPI(this.configuration).createPixelMotionBlur(options));
+        return new TimeEffectsAPI(this.configuration).createPixelMotionBlur(options);
     }
 
     /**
@@ -128,7 +127,7 @@ export abstract class TimeEffects {
             : (() => {
                   throw new TypeError(`createPosterizeTime: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimeEffectsAPI(this.configuration).createPosterizeTime(options));
+        return new TimeEffectsAPI(this.configuration).createPosterizeTime(options);
     }
 
     /**
@@ -165,7 +164,7 @@ export abstract class TimeEffects {
             : (() => {
                   throw new TypeError(`createTemporalBlend: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimeEffectsAPI(this.configuration).createTemporalBlend(options));
+        return new TimeEffectsAPI(this.configuration).createTemporalBlend(options);
     }
 
     /**
@@ -204,7 +203,7 @@ export abstract class TimeEffects {
             : (() => {
                   throw new TypeError(`createTemporalMotionBlur: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimeEffectsAPI(this.configuration).createTemporalMotionBlur(options));
+        return new TimeEffectsAPI(this.configuration).createTemporalMotionBlur(options);
     }
 
     /**
@@ -243,7 +242,7 @@ export abstract class TimeEffects {
             : (() => {
                   throw new TypeError(`createTimeDifference: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimeEffectsAPI(this.configuration).createTimeDifference(options));
+        return new TimeEffectsAPI(this.configuration).createTimeDifference(options);
     }
 
     /**
@@ -281,7 +280,7 @@ export abstract class TimeEffects {
             : (() => {
                   throw new TypeError(`createTimeDisplacement: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimeEffectsAPI(this.configuration).createTimeDisplacement(options));
+        return new TimeEffectsAPI(this.configuration).createTimeDisplacement(options);
     }
 
     /**
@@ -343,6 +342,6 @@ export abstract class TimeEffects {
             : (() => {
                   throw new TypeError(`createTimewarp: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimeEffectsAPI(this.configuration).createTimewarp(options));
+        return new TimeEffectsAPI(this.configuration).createTimewarp(options);
     }
 }

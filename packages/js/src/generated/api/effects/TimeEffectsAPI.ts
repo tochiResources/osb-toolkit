@@ -15,48 +15,48 @@
 import * as runtime from '../../runtime';
 import {
     type CreateEchoRequest,
-    CreateEchoRequestFromJSON,
-    CreateEchoRequestToJSON,
+    CreateEchoRequestFromWire,
+    CreateEchoRequestToWire,
 } from '../../models/index';
 import {
     type CreatePixelMotionBlurRequest,
-    CreatePixelMotionBlurRequestFromJSON,
-    CreatePixelMotionBlurRequestToJSON,
+    CreatePixelMotionBlurRequestFromWire,
+    CreatePixelMotionBlurRequestToWire,
 } from '../../models/index';
 import {
     type CreatePosterizeTimeRequest,
-    CreatePosterizeTimeRequestFromJSON,
-    CreatePosterizeTimeRequestToJSON,
+    CreatePosterizeTimeRequestFromWire,
+    CreatePosterizeTimeRequestToWire,
 } from '../../models/index';
 import {
     type CreateTemporalBlendRequest,
-    CreateTemporalBlendRequestFromJSON,
-    CreateTemporalBlendRequestToJSON,
+    CreateTemporalBlendRequestFromWire,
+    CreateTemporalBlendRequestToWire,
 } from '../../models/index';
 import {
     type CreateTemporalMotionBlurRequest,
-    CreateTemporalMotionBlurRequestFromJSON,
-    CreateTemporalMotionBlurRequestToJSON,
+    CreateTemporalMotionBlurRequestFromWire,
+    CreateTemporalMotionBlurRequestToWire,
 } from '../../models/index';
 import {
     type CreateTimeDifferenceRequest,
-    CreateTimeDifferenceRequestFromJSON,
-    CreateTimeDifferenceRequestToJSON,
+    CreateTimeDifferenceRequestFromWire,
+    CreateTimeDifferenceRequestToWire,
 } from '../../models/index';
 import {
     type CreateTimeDisplacementRequest,
-    CreateTimeDisplacementRequestFromJSON,
-    CreateTimeDisplacementRequestToJSON,
+    CreateTimeDisplacementRequestFromWire,
+    CreateTimeDisplacementRequestToWire,
 } from '../../models/index';
 import {
     type CreateTimewarpRequest,
-    CreateTimewarpRequestFromJSON,
-    CreateTimewarpRequestToJSON,
+    CreateTimewarpRequestFromWire,
+    CreateTimewarpRequestToWire,
 } from '../../models/index';
 import {
     type Effect,
-    EffectFromJSON,
-    EffectToJSON,
+    EffectFromWire,
+    EffectToWire,
 } from '../../models/index';
 
 /**
@@ -87,9 +87,10 @@ export class TimeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateEchoRequestToJSON(requestParameters['createEchoRequest']),
+            body: CreateEchoRequestToWire(createEchoRequest),
+            onProgress: (createEchoRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -114,9 +115,10 @@ export class TimeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreatePixelMotionBlurRequestToJSON(requestParameters['createPixelMotionBlurRequest']),
+            body: CreatePixelMotionBlurRequestToWire(createPixelMotionBlurRequest),
+            onProgress: (createPixelMotionBlurRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -141,9 +143,10 @@ export class TimeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreatePosterizeTimeRequestToJSON(requestParameters['createPosterizeTimeRequest']),
+            body: CreatePosterizeTimeRequestToWire(createPosterizeTimeRequest),
+            onProgress: (createPosterizeTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -168,9 +171,10 @@ export class TimeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateTemporalBlendRequestToJSON(requestParameters['createTemporalBlendRequest']),
+            body: CreateTemporalBlendRequestToWire(createTemporalBlendRequest),
+            onProgress: (createTemporalBlendRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -195,9 +199,10 @@ export class TimeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateTemporalMotionBlurRequestToJSON(requestParameters['createTemporalMotionBlurRequest']),
+            body: CreateTemporalMotionBlurRequestToWire(createTemporalMotionBlurRequest),
+            onProgress: (createTemporalMotionBlurRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -222,9 +227,10 @@ export class TimeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateTimeDifferenceRequestToJSON(requestParameters['createTimeDifferenceRequest']),
+            body: CreateTimeDifferenceRequestToWire(createTimeDifferenceRequest),
+            onProgress: (createTimeDifferenceRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -249,9 +255,10 @@ export class TimeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateTimeDisplacementRequestToJSON(requestParameters['createTimeDisplacementRequest']),
+            body: CreateTimeDisplacementRequestToWire(createTimeDisplacementRequest),
+            onProgress: (createTimeDisplacementRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -276,9 +283,10 @@ export class TimeEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateTimewarpRequestToJSON(requestParameters['createTimewarpRequest']),
+            body: CreateTimewarpRequestToWire(createTimewarpRequest),
+            onProgress: (createTimewarpRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
 }

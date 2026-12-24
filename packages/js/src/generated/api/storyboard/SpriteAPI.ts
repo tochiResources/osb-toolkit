@@ -15,123 +15,123 @@
 import * as runtime from '../../runtime';
 import {
     type BoolResult,
-    BoolResultFromJSON,
-    BoolResultToJSON,
+    BoolResultFromWire,
+    BoolResultToWire,
 } from '../../models/index';
 import {
     type CommandRequest,
-    CommandRequestFromJSON,
-    CommandRequestToJSON,
+    CommandRequestFromWire,
+    CommandRequestToWire,
 } from '../../models/index';
 import {
     type Handle,
-    HandleFromJSON,
-    HandleToJSON,
+    HandleFromWire,
+    HandleToWire,
 } from '../../models/index';
 import {
     type HandleRequest,
-    HandleRequestFromJSON,
-    HandleRequestToJSON,
+    HandleRequestFromWire,
+    HandleRequestToWire,
 } from '../../models/index';
 import {
     type OkResult,
-    OkResultFromJSON,
-    OkResultToJSON,
+    OkResultFromWire,
+    OkResultToWire,
 } from '../../models/index';
 import {
     type ScalarResult,
-    ScalarResultFromJSON,
-    ScalarResultToJSON,
+    ScalarResultFromWire,
+    ScalarResultToWire,
 } from '../../models/index';
 import {
     type SpriteBoundsRequest,
-    SpriteBoundsRequestFromJSON,
-    SpriteBoundsRequestToJSON,
+    SpriteBoundsRequestFromWire,
+    SpriteBoundsRequestToWire,
 } from '../../models/index';
 import {
     type SpriteClearCommandsRequest,
-    SpriteClearCommandsRequestFromJSON,
-    SpriteClearCommandsRequestToJSON,
+    SpriteClearCommandsRequestFromWire,
+    SpriteClearCommandsRequestToWire,
 } from '../../models/index';
 import {
     type SpriteClearRequest,
-    SpriteClearRequestFromJSON,
-    SpriteClearRequestToJSON,
+    SpriteClearRequestFromWire,
+    SpriteClearRequestToWire,
 } from '../../models/index';
 import {
     type SpriteCommandStats,
-    SpriteCommandStatsFromJSON,
-    SpriteCommandStatsToJSON,
+    SpriteCommandStatsFromWire,
+    SpriteCommandStatsToWire,
 } from '../../models/index';
 import {
     type SpriteCommandsResult,
-    SpriteCommandsResultFromJSON,
-    SpriteCommandsResultToJSON,
+    SpriteCommandsResultFromWire,
+    SpriteCommandsResultToWire,
 } from '../../models/index';
 import {
     type SpriteConfigureRequest,
-    SpriteConfigureRequestFromJSON,
-    SpriteConfigureRequestToJSON,
+    SpriteConfigureRequestFromWire,
+    SpriteConfigureRequestToWire,
 } from '../../models/index';
 import {
     type SpriteExcludeRequest,
-    SpriteExcludeRequestFromJSON,
-    SpriteExcludeRequestToJSON,
+    SpriteExcludeRequestFromWire,
+    SpriteExcludeRequestToWire,
 } from '../../models/index';
 import {
     type SpriteInfo,
-    SpriteInfoFromJSON,
-    SpriteInfoToJSON,
+    SpriteInfoFromWire,
+    SpriteInfoToWire,
 } from '../../models/index';
 import {
     type SpriteInitialStateRequest,
-    SpriteInitialStateRequestFromJSON,
-    SpriteInitialStateRequestToJSON,
+    SpriteInitialStateRequestFromWire,
+    SpriteInitialStateRequestToWire,
 } from '../../models/index';
 import {
     type SpriteNameRequest,
-    SpriteNameRequestFromJSON,
-    SpriteNameRequestToJSON,
+    SpriteNameRequestFromWire,
+    SpriteNameRequestToWire,
 } from '../../models/index';
 import {
     type SpriteState,
-    SpriteStateFromJSON,
-    SpriteStateToJSON,
+    SpriteStateFromWire,
+    SpriteStateToWire,
 } from '../../models/index';
 import {
     type SpriteSwitchTextureRequest,
-    SpriteSwitchTextureRequestFromJSON,
-    SpriteSwitchTextureRequestToJSON,
+    SpriteSwitchTextureRequestFromWire,
+    SpriteSwitchTextureRequestToWire,
 } from '../../models/index';
 import {
     type SpriteTimeRequest,
-    SpriteTimeRequestFromJSON,
-    SpriteTimeRequestToJSON,
+    SpriteTimeRequestFromWire,
+    SpriteTimeRequestToWire,
 } from '../../models/index';
 import {
     type SpriteWriteOsbRequest,
-    SpriteWriteOsbRequestFromJSON,
-    SpriteWriteOsbRequestToJSON,
+    SpriteWriteOsbRequestFromWire,
+    SpriteWriteOsbRequestToWire,
 } from '../../models/index';
 import {
     type StartLoopGroupRequest,
-    StartLoopGroupRequestFromJSON,
-    StartLoopGroupRequestToJSON,
+    StartLoopGroupRequestFromWire,
+    StartLoopGroupRequestToWire,
 } from '../../models/index';
 import {
     type StartTriggerGroupRequest,
-    StartTriggerGroupRequestFromJSON,
-    StartTriggerGroupRequestToJSON,
+    StartTriggerGroupRequestFromWire,
+    StartTriggerGroupRequestToWire,
 } from '../../models/index';
 import {
     type StringResult,
-    StringResultFromJSON,
-    StringResultToJSON,
+    StringResultFromWire,
+    StringResultToWire,
 } from '../../models/index';
 import {
     type TimeRangeResult,
-    TimeRangeResultFromJSON,
-    TimeRangeResultToJSON,
+    TimeRangeResultFromWire,
+    TimeRangeResultToWire,
 } from '../../models/index';
 
 /**
@@ -162,9 +162,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+            body: SpriteTimeRequestToWire(spriteTimeRequest),
+            onProgress: (spriteTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -189,9 +190,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+            body: SpriteTimeRequestToWire(spriteTimeRequest),
+            onProgress: (spriteTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -216,9 +218,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteClearRequestToJSON(requestParameters['spriteClearRequest']),
+            body: SpriteClearRequestToWire(spriteClearRequest),
+            onProgress: (spriteClearRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -243,9 +246,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteClearCommandsRequestToJSON(requestParameters['spriteClearCommandsRequest']),
+            body: SpriteClearCommandsRequestToWire(spriteClearCommandsRequest),
+            onProgress: (spriteClearCommandsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -270,9 +274,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+            body: SpriteTimeRequestToWire(spriteTimeRequest),
+            onProgress: (spriteTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -297,9 +302,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+            body: SpriteTimeRequestToWire(spriteTimeRequest),
+            onProgress: (spriteTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -324,9 +330,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandRequestToJSON(requestParameters['commandRequest']),
+            body: CommandRequestToWire(commandRequest),
+            onProgress: (commandRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -351,9 +358,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: HandleRequestToJSON(requestParameters['handleRequest']),
+            body: HandleRequestToWire(handleRequest),
+            onProgress: (handleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SpriteCommandStatsFromJSON(response.json());
+        return SpriteCommandStatsFromWire(response.json());
     }
 
     /**
@@ -378,9 +386,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: HandleRequestToJSON(requestParameters['handleRequest']),
+            body: HandleRequestToWire(handleRequest),
+            onProgress: (handleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SpriteCommandsResultFromJSON(response.json());
+        return SpriteCommandsResultFromWire(response.json());
     }
 
     /**
@@ -405,9 +414,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteConfigureRequestToJSON(requestParameters['spriteConfigureRequest']),
+            body: SpriteConfigureRequestToWire(spriteConfigureRequest),
+            onProgress: (spriteConfigureRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SpriteInfoFromJSON(response.json());
+        return SpriteInfoFromWire(response.json());
     }
 
     /**
@@ -432,9 +442,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: HandleRequestToJSON(requestParameters['handleRequest']),
+            body: HandleRequestToWire(handleRequest),
+            onProgress: (handleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -459,9 +470,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+            body: SpriteTimeRequestToWire(spriteTimeRequest),
+            onProgress: (spriteTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -486,9 +498,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+            body: SpriteTimeRequestToWire(spriteTimeRequest),
+            onProgress: (spriteTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -513,9 +526,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+            body: SpriteTimeRequestToWire(spriteTimeRequest),
+            onProgress: (spriteTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -540,9 +554,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteBoundsRequestToJSON(requestParameters['spriteBoundsRequest']),
+            body: SpriteBoundsRequestToWire(spriteBoundsRequest),
+            onProgress: (spriteBoundsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -567,9 +582,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: HandleRequestToJSON(requestParameters['handleRequest']),
+            body: HandleRequestToWire(handleRequest),
+            onProgress: (handleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SpriteInfoFromJSON(response.json());
+        return SpriteInfoFromWire(response.json());
     }
 
     /**
@@ -594,9 +610,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+            body: SpriteTimeRequestToWire(spriteTimeRequest),
+            onProgress: (spriteTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -621,9 +638,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+            body: SpriteTimeRequestToWire(spriteTimeRequest),
+            onProgress: (spriteTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -648,9 +666,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+            body: SpriteTimeRequestToWire(spriteTimeRequest),
+            onProgress: (spriteTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -675,9 +694,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+            body: SpriteTimeRequestToWire(spriteTimeRequest),
+            onProgress: (spriteTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -702,9 +722,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+            body: SpriteTimeRequestToWire(spriteTimeRequest),
+            onProgress: (spriteTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -729,9 +750,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+            body: SpriteTimeRequestToWire(spriteTimeRequest),
+            onProgress: (spriteTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -756,9 +778,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+            body: SpriteTimeRequestToWire(spriteTimeRequest),
+            onProgress: (spriteTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -783,9 +806,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+            body: SpriteTimeRequestToWire(spriteTimeRequest),
+            onProgress: (spriteTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -810,9 +834,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteExcludeRequestToJSON(requestParameters['spriteExcludeRequest']),
+            body: SpriteExcludeRequestToWire(spriteExcludeRequest),
+            onProgress: (spriteExcludeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -837,9 +862,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteInitialStateRequestToJSON(requestParameters['spriteInitialStateRequest']),
+            body: SpriteInitialStateRequestToWire(spriteInitialStateRequest),
+            onProgress: (spriteInitialStateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SpriteInfoFromJSON(response.json());
+        return SpriteInfoFromWire(response.json());
     }
 
     /**
@@ -864,9 +890,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteNameRequestToJSON(requestParameters['spriteNameRequest']),
+            body: SpriteNameRequestToWire(spriteNameRequest),
+            onProgress: (spriteNameRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -891,9 +918,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: StartLoopGroupRequestToJSON(requestParameters['startLoopGroupRequest']),
+            body: StartLoopGroupRequestToWire(startLoopGroupRequest),
+            onProgress: (startLoopGroupRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -918,9 +946,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: StartTriggerGroupRequestToJSON(requestParameters['startTriggerGroupRequest']),
+            body: StartTriggerGroupRequestToWire(startTriggerGroupRequest),
+            onProgress: (startTriggerGroupRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -945,9 +974,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+            body: SpriteTimeRequestToWire(spriteTimeRequest),
+            onProgress: (spriteTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SpriteStateFromJSON(response.json());
+        return SpriteStateFromWire(response.json());
     }
 
     /**
@@ -972,9 +1002,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteSwitchTextureRequestToJSON(requestParameters['spriteSwitchTextureRequest']),
+            body: SpriteSwitchTextureRequestToWire(spriteSwitchTextureRequest),
+            onProgress: (spriteSwitchTextureRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return HandleFromJSON(response.json());
+        return HandleFromWire(response.json());
     }
 
     /**
@@ -999,9 +1030,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: HandleRequestToJSON(requestParameters['handleRequest']),
+            body: HandleRequestToWire(handleRequest),
+            onProgress: (handleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimeRangeResultFromJSON(response.json());
+        return TimeRangeResultFromWire(response.json());
     }
 
     /**
@@ -1026,9 +1058,10 @@ export class SpriteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteWriteOsbRequestToJSON(requestParameters['spriteWriteOsbRequest']),
+            body: SpriteWriteOsbRequestToWire(spriteWriteOsbRequest),
+            onProgress: (spriteWriteOsbRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
 }

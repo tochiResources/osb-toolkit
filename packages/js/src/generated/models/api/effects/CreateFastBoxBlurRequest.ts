@@ -49,14 +49,14 @@ export function instanceOfCreateFastBoxBlurRequest(value: object): value is Crea
 /**
  * Decodes JSON data into `CreateFastBoxBlurRequest`.
  */
-export function CreateFastBoxBlurRequestFromJSON(json: any): CreateFastBoxBlurRequest {
-    return CreateFastBoxBlurRequestFromJSONTyped(json, false);
+export function CreateFastBoxBlurRequestFromWire(json: any): CreateFastBoxBlurRequest {
+    return CreateFastBoxBlurRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateFastBoxBlurRequest`, optionally ignoring discriminators.
  */
-export function CreateFastBoxBlurRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateFastBoxBlurRequest {
+export function CreateFastBoxBlurRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateFastBoxBlurRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function CreateFastBoxBlurRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `CreateFastBoxBlurRequest` as JSON-compatible data.
  */
-export function CreateFastBoxBlurRequestToJSON(json: any): CreateFastBoxBlurRequest {
-    return CreateFastBoxBlurRequestToJSONTyped(json, false);
+export function CreateFastBoxBlurRequestToWire(json: any): CreateFastBoxBlurRequest {
+    return CreateFastBoxBlurRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateFastBoxBlurRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateFastBoxBlurRequestToJSONTyped(value?: CreateFastBoxBlurRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateFastBoxBlurRequestToWireTyped(value?: CreateFastBoxBlurRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

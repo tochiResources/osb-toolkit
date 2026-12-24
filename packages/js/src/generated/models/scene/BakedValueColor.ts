@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { Color4 } from '../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../color/Color4';
 
 /**
@@ -65,35 +65,35 @@ export function instanceOfBakedValueColor(value: object): value is BakedValueCol
 /**
  * Decodes JSON data into `BakedValueColor`.
  */
-export function BakedValueColorFromJSON(json: any): BakedValueColor {
-    return BakedValueColorFromJSONTyped(json, false);
+export function BakedValueColorFromWire(json: any): BakedValueColor {
+    return BakedValueColorFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `BakedValueColor`, optionally ignoring discriminators.
  */
-export function BakedValueColorFromJSONTyped(json: any, ignoreDiscriminator: boolean): BakedValueColor {
+export function BakedValueColorFromWireTyped(json: any, ignoreDiscriminator: boolean): BakedValueColor {
     if (json == null) {
         return json;
     }
     return {
         
         'kind': json['kind'],
-        'value': Color4FromJSON(json['value']),
+        'value': Color4FromWire(json['value']),
     };
 }
 
 /**
  * Encodes `BakedValueColor` as JSON-compatible data.
  */
-export function BakedValueColorToJSON(json: any): BakedValueColor {
-    return BakedValueColorToJSONTyped(json, false);
+export function BakedValueColorToWire(json: any): BakedValueColor {
+    return BakedValueColorToWireTyped(json, false);
 }
 
 /**
  * Encodes `BakedValueColor` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function BakedValueColorToJSONTyped(value?: BakedValueColor | null, ignoreDiscriminator: boolean = false): any {
+export function BakedValueColorToWireTyped(value?: BakedValueColor | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -101,7 +101,7 @@ export function BakedValueColorToJSONTyped(value?: BakedValueColor | null, ignor
     return {
         
         'kind': value['kind'],
-        'value': Color4ToJSON(value['value']),
+        'value': Color4ToWire(value['value']),
     };
 }
 

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -60,47 +60,47 @@ export function instanceOfLineIntersectRequest(value: object): value is LineInte
 /**
  * Decodes JSON data into `LineIntersectRequest`.
  */
-export function LineIntersectRequestFromJSON(json: any): LineIntersectRequest {
-    return LineIntersectRequestFromJSONTyped(json, false);
+export function LineIntersectRequestFromWire(json: any): LineIntersectRequest {
+    return LineIntersectRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `LineIntersectRequest`, optionally ignoring discriminators.
  */
-export function LineIntersectRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): LineIntersectRequest {
+export function LineIntersectRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): LineIntersectRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'a1': Vector2FromJSON(json['a1']),
-        'a2': Vector2FromJSON(json['a2']),
-        'b1': Vector2FromJSON(json['b1']),
-        'b2': Vector2FromJSON(json['b2']),
+        'a1': Vector2FromWire(json['a1']),
+        'a2': Vector2FromWire(json['a2']),
+        'b1': Vector2FromWire(json['b1']),
+        'b2': Vector2FromWire(json['b2']),
     };
 }
 
 /**
  * Encodes `LineIntersectRequest` as JSON-compatible data.
  */
-export function LineIntersectRequestToJSON(json: any): LineIntersectRequest {
-    return LineIntersectRequestToJSONTyped(json, false);
+export function LineIntersectRequestToWire(json: any): LineIntersectRequest {
+    return LineIntersectRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `LineIntersectRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function LineIntersectRequestToJSONTyped(value?: LineIntersectRequest | null, ignoreDiscriminator: boolean = false): any {
+export function LineIntersectRequestToWireTyped(value?: LineIntersectRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'a1': Vector2ToJSON(value['a1']),
-        'a2': Vector2ToJSON(value['a2']),
-        'b1': Vector2ToJSON(value['b1']),
-        'b2': Vector2ToJSON(value['b2']),
+        'a1': Vector2ToWire(value['a1']),
+        'a2': Vector2ToWire(value['a2']),
+        'b1': Vector2ToWire(value['b1']),
+        'b2': Vector2ToWire(value['b2']),
     };
 }
 

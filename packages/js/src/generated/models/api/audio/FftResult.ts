@@ -38,14 +38,14 @@ export function instanceOfFftResult(value: object): value is FftResult {
 /**
  * Decodes JSON data into `FftResult`.
  */
-export function FftResultFromJSON(json: any): FftResult {
-    return FftResultFromJSONTyped(json, false);
+export function FftResultFromWire(json: any): FftResult {
+    return FftResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `FftResult`, optionally ignoring discriminators.
  */
-export function FftResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): FftResult {
+export function FftResultFromWireTyped(json: any, ignoreDiscriminator: boolean): FftResult {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function FftResultFromJSONTyped(json: any, ignoreDiscriminator: boolean):
 /**
  * Encodes `FftResult` as JSON-compatible data.
  */
-export function FftResultToJSON(json: any): FftResult {
-    return FftResultToJSONTyped(json, false);
+export function FftResultToWire(json: any): FftResult {
+    return FftResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `FftResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function FftResultToJSONTyped(value?: FftResult | null, ignoreDiscriminator: boolean = false): any {
+export function FftResultToWireTyped(value?: FftResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

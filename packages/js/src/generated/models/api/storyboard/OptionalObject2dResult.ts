@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
+    Object2dFromWire,
+    Object2dFromWireTyped,
+    Object2dToWire,
+    Object2dToWireTyped,
 } from '../../storyboard/Object2d';
 
 /**
@@ -44,41 +44,41 @@ export function instanceOfOptionalObject2dResult(value: object): value is Option
 /**
  * Decodes JSON data into `OptionalObject2dResult`.
  */
-export function OptionalObject2dResultFromJSON(json: any): OptionalObject2dResult {
-    return OptionalObject2dResultFromJSONTyped(json, false);
+export function OptionalObject2dResultFromWire(json: any): OptionalObject2dResult {
+    return OptionalObject2dResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OptionalObject2dResult`, optionally ignoring discriminators.
  */
-export function OptionalObject2dResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptionalObject2dResult {
+export function OptionalObject2dResultFromWireTyped(json: any, ignoreDiscriminator: boolean): OptionalObject2dResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromJSON(json['object']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromWire(json['object']),
     };
 }
 
 /**
  * Encodes `OptionalObject2dResult` as JSON-compatible data.
  */
-export function OptionalObject2dResultToJSON(json: any): OptionalObject2dResult {
-    return OptionalObject2dResultToJSONTyped(json, false);
+export function OptionalObject2dResultToWire(json: any): OptionalObject2dResult {
+    return OptionalObject2dResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `OptionalObject2dResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OptionalObject2dResultToJSONTyped(value?: OptionalObject2dResult | null, ignoreDiscriminator: boolean = false): any {
+export function OptionalObject2dResultToWireTyped(value?: OptionalObject2dResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'object': Object2dToJSON(value['object']),
+        'object': Object2dToWire(value['object']),
     };
 }
 

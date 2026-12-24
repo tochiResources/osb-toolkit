@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { FilesystemContext } from '../../core/FilesystemContext';
 import {
-    FilesystemContextFromJSON,
-    FilesystemContextFromJSONTyped,
-    FilesystemContextToJSON,
-    FilesystemContextToJSONTyped,
+    FilesystemContextFromWire,
+    FilesystemContextFromWireTyped,
+    FilesystemContextToWire,
+    FilesystemContextToWireTyped,
 } from '../../core/FilesystemContext';
 
 /**
@@ -82,21 +82,21 @@ export function instanceOfGeneratorContextRequest(value: object): value is Gener
 /**
  * Decodes JSON data into `GeneratorContextRequest`.
  */
-export function GeneratorContextRequestFromJSON(json: any): GeneratorContextRequest {
-    return GeneratorContextRequestFromJSONTyped(json, false);
+export function GeneratorContextRequestFromWire(json: any): GeneratorContextRequest {
+    return GeneratorContextRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GeneratorContextRequest`, optionally ignoring discriminators.
  */
-export function GeneratorContextRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GeneratorContextRequest {
+export function GeneratorContextRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): GeneratorContextRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'baseName': json['baseName'] === undefined ? undefined : json['baseName'] === null ? null : json['baseName'],
-        'filesystem': json['filesystem'] === undefined ? undefined : json['filesystem'] === null ? null : FilesystemContextFromJSON(json['filesystem']),
+        'filesystem': json['filesystem'] === undefined ? undefined : json['filesystem'] === null ? null : FilesystemContextFromWire(json['filesystem']),
         'height': json['height'] === undefined ? undefined : json['height'] === null ? null : json['height'],
         'mapsetPath': json['mapsetPath'] === undefined ? undefined : json['mapsetPath'] === null ? null : json['mapsetPath'],
         'multithreaded': json['multithreaded'] === undefined ? undefined : json['multithreaded'] === null ? null : json['multithreaded'],
@@ -111,14 +111,14 @@ export function GeneratorContextRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `GeneratorContextRequest` as JSON-compatible data.
  */
-export function GeneratorContextRequestToJSON(json: any): GeneratorContextRequest {
-    return GeneratorContextRequestToJSONTyped(json, false);
+export function GeneratorContextRequestToWire(json: any): GeneratorContextRequest {
+    return GeneratorContextRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `GeneratorContextRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GeneratorContextRequestToJSONTyped(value?: GeneratorContextRequest | null, ignoreDiscriminator: boolean = false): any {
+export function GeneratorContextRequestToWireTyped(value?: GeneratorContextRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -126,7 +126,7 @@ export function GeneratorContextRequestToJSONTyped(value?: GeneratorContextReque
     return {
         
         'baseName': value['baseName'],
-        'filesystem': FilesystemContextToJSON(value['filesystem']),
+        'filesystem': FilesystemContextToWire(value['filesystem']),
         'height': value['height'],
         'mapsetPath': value['mapsetPath'],
         'multithreaded': value['multithreaded'],

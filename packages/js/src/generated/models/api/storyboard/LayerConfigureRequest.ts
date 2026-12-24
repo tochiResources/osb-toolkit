@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { ActiveSpan } from '../../storyboard/ActiveSpan';
 import {
-    ActiveSpanFromJSON,
-    ActiveSpanFromJSONTyped,
-    ActiveSpanToJSON,
-    ActiveSpanToJSONTyped,
+    ActiveSpanFromWire,
+    ActiveSpanFromWireTyped,
+    ActiveSpanToWire,
+    ActiveSpanToWireTyped,
 } from '../../storyboard/ActiveSpan';
 
 /**
@@ -57,20 +57,20 @@ export function instanceOfLayerConfigureRequest(value: object): value is LayerCo
 /**
  * Decodes JSON data into `LayerConfigureRequest`.
  */
-export function LayerConfigureRequestFromJSON(json: any): LayerConfigureRequest {
-    return LayerConfigureRequestFromJSONTyped(json, false);
+export function LayerConfigureRequestFromWire(json: any): LayerConfigureRequest {
+    return LayerConfigureRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `LayerConfigureRequest`, optionally ignoring discriminators.
  */
-export function LayerConfigureRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): LayerConfigureRequest {
+export function LayerConfigureRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): LayerConfigureRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'activeSpans': json['activeSpans'] === undefined ? undefined : json['activeSpans'] === null ? null : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromJSON)),
+        'activeSpans': json['activeSpans'] === undefined ? undefined : json['activeSpans'] === null ? null : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromWire)),
         'layer': json['layer'],
         'reverseDepth': json['reverseDepth'] === undefined ? undefined : json['reverseDepth'] === null ? null : json['reverseDepth'],
     };
@@ -79,21 +79,21 @@ export function LayerConfigureRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `LayerConfigureRequest` as JSON-compatible data.
  */
-export function LayerConfigureRequestToJSON(json: any): LayerConfigureRequest {
-    return LayerConfigureRequestToJSONTyped(json, false);
+export function LayerConfigureRequestToWire(json: any): LayerConfigureRequest {
+    return LayerConfigureRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `LayerConfigureRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function LayerConfigureRequestToJSONTyped(value?: LayerConfigureRequest | null, ignoreDiscriminator: boolean = false): any {
+export function LayerConfigureRequestToWireTyped(value?: LayerConfigureRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
+        'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToWire)),
         'layer': value['layer'],
         'reverseDepth': value['reverseDepth'],
     };

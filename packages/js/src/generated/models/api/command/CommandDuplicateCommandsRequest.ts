@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 
 /**
@@ -53,20 +53,20 @@ export function instanceOfCommandDuplicateCommandsRequest(value: object): value 
 /**
  * Decodes JSON data into `CommandDuplicateCommandsRequest`.
  */
-export function CommandDuplicateCommandsRequestFromJSON(json: any): CommandDuplicateCommandsRequest {
-    return CommandDuplicateCommandsRequestFromJSONTyped(json, false);
+export function CommandDuplicateCommandsRequestFromWire(json: any): CommandDuplicateCommandsRequest {
+    return CommandDuplicateCommandsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandDuplicateCommandsRequest`, optionally ignoring discriminators.
  */
-export function CommandDuplicateCommandsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandDuplicateCommandsRequest {
+export function CommandDuplicateCommandsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandDuplicateCommandsRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
+        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
         'count': json['count'] === undefined ? undefined : json['count'] === null ? null : json['count'],
         'offset': json['offset'] === undefined ? undefined : json['offset'] === null ? null : json['offset'],
     };
@@ -75,21 +75,21 @@ export function CommandDuplicateCommandsRequestFromJSONTyped(json: any, ignoreDi
 /**
  * Encodes `CommandDuplicateCommandsRequest` as JSON-compatible data.
  */
-export function CommandDuplicateCommandsRequestToJSON(json: any): CommandDuplicateCommandsRequest {
-    return CommandDuplicateCommandsRequestToJSONTyped(json, false);
+export function CommandDuplicateCommandsRequestToWire(json: any): CommandDuplicateCommandsRequest {
+    return CommandDuplicateCommandsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandDuplicateCommandsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandDuplicateCommandsRequestToJSONTyped(value?: CommandDuplicateCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CommandDuplicateCommandsRequestToWireTyped(value?: CommandDuplicateCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
+        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
         'count': value['count'],
         'offset': value['offset'],
     };

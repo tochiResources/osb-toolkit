@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { ActiveSpan } from '../../storyboard/ActiveSpan';
 import {
-    ActiveSpanFromJSON,
-    ActiveSpanFromJSONTyped,
-    ActiveSpanToJSON,
-    ActiveSpanToJSONTyped,
+    ActiveSpanFromWire,
+    ActiveSpanFromWireTyped,
+    ActiveSpanToWire,
+    ActiveSpanToWireTyped,
 } from '../../storyboard/ActiveSpan';
 
 /**
@@ -62,20 +62,20 @@ export function instanceOfSampleConfigureRequest(value: object): value is Sample
 /**
  * Decodes JSON data into `SampleConfigureRequest`.
  */
-export function SampleConfigureRequestFromJSON(json: any): SampleConfigureRequest {
-    return SampleConfigureRequestFromJSONTyped(json, false);
+export function SampleConfigureRequestFromWire(json: any): SampleConfigureRequest {
+    return SampleConfigureRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SampleConfigureRequest`, optionally ignoring discriminators.
  */
-export function SampleConfigureRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SampleConfigureRequest {
+export function SampleConfigureRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SampleConfigureRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'activeSpans': json['activeSpans'] === undefined ? undefined : json['activeSpans'] === null ? null : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromJSON)),
+        'activeSpans': json['activeSpans'] === undefined ? undefined : json['activeSpans'] === null ? null : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromWire)),
         'exclude': json['exclude'] === undefined ? undefined : json['exclude'] === null ? null : json['exclude'],
         'layer': json['layer'],
         'sample': json['sample'],
@@ -85,21 +85,21 @@ export function SampleConfigureRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `SampleConfigureRequest` as JSON-compatible data.
  */
-export function SampleConfigureRequestToJSON(json: any): SampleConfigureRequest {
-    return SampleConfigureRequestToJSONTyped(json, false);
+export function SampleConfigureRequestToWire(json: any): SampleConfigureRequest {
+    return SampleConfigureRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SampleConfigureRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SampleConfigureRequestToJSONTyped(value?: SampleConfigureRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SampleConfigureRequestToWireTyped(value?: SampleConfigureRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
+        'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToWire)),
         'exclude': value['exclude'],
         'layer': value['layer'],
         'sample': value['sample'],

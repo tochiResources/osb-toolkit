@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { Beatmap } from '../beatmap/Beatmap';
 import {
-    BeatmapFromJSON,
-    BeatmapFromJSONTyped,
-    BeatmapToJSON,
-    BeatmapToJSONTyped,
+    BeatmapFromWire,
+    BeatmapFromWireTyped,
+    BeatmapToWire,
+    BeatmapToWireTyped,
 } from '../beatmap/Beatmap';
 import type { GameplayOptions } from './GameplayOptions';
 import {
-    GameplayOptionsFromJSON,
-    GameplayOptionsFromJSONTyped,
-    GameplayOptionsToJSON,
-    GameplayOptionsToJSONTyped,
+    GameplayOptionsFromWire,
+    GameplayOptionsFromWireTyped,
+    GameplayOptionsToWire,
+    GameplayOptionsToWireTyped,
 } from './GameplayOptions';
 
 /**
@@ -72,22 +72,22 @@ export function instanceOfGameplayCreateOptions(value: object): value is Gamepla
 /**
  * Decodes JSON data into `GameplayCreateOptions`.
  */
-export function GameplayCreateOptionsFromJSON(json: any): GameplayCreateOptions {
-    return GameplayCreateOptionsFromJSONTyped(json, false);
+export function GameplayCreateOptionsFromWire(json: any): GameplayCreateOptions {
+    return GameplayCreateOptionsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GameplayCreateOptions`, optionally ignoring discriminators.
  */
-export function GameplayCreateOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): GameplayCreateOptions {
+export function GameplayCreateOptionsFromWireTyped(json: any, ignoreDiscriminator: boolean): GameplayCreateOptions {
     if (json == null) {
         return json;
     }
     return {
         
-        'beatmap': json['beatmap'] === undefined ? undefined : json['beatmap'] === null ? null : BeatmapFromJSON(json['beatmap']),
+        'beatmap': json['beatmap'] === undefined ? undefined : json['beatmap'] === null ? null : BeatmapFromWire(json['beatmap']),
         'directory': json['directory'] == null ? undefined : json['directory'],
-        'gameplay': json['gameplay'] === undefined ? undefined : json['gameplay'] === null ? null : GameplayOptionsFromJSON(json['gameplay']),
+        'gameplay': json['gameplay'] === undefined ? undefined : json['gameplay'] === null ? null : GameplayOptionsFromWire(json['gameplay']),
         'mods': json['mods'] === undefined ? undefined : json['mods'] === null ? null : json['mods'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'skinPath': json['skinPath'] === undefined ? undefined : json['skinPath'] === null ? null : json['skinPath'],
@@ -97,23 +97,23 @@ export function GameplayCreateOptionsFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `GameplayCreateOptions` as JSON-compatible data.
  */
-export function GameplayCreateOptionsToJSON(json: any): GameplayCreateOptions {
-    return GameplayCreateOptionsToJSONTyped(json, false);
+export function GameplayCreateOptionsToWire(json: any): GameplayCreateOptions {
+    return GameplayCreateOptionsToWireTyped(json, false);
 }
 
 /**
  * Encodes `GameplayCreateOptions` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GameplayCreateOptionsToJSONTyped(value?: GameplayCreateOptions | null, ignoreDiscriminator: boolean = false): any {
+export function GameplayCreateOptionsToWireTyped(value?: GameplayCreateOptions | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'beatmap': BeatmapToJSON(value['beatmap']),
+        'beatmap': BeatmapToWire(value['beatmap']),
         'directory': value['directory'],
-        'gameplay': GameplayOptionsToJSON(value['gameplay']),
+        'gameplay': GameplayOptionsToWire(value['gameplay']),
         'mods': value['mods'],
         'name': value['name'],
         'skinPath': value['skinPath'],

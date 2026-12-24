@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { ExportSettings } from '../../io/ExportSettings';
 import {
-    ExportSettingsFromJSON,
-    ExportSettingsFromJSONTyped,
-    ExportSettingsToJSON,
-    ExportSettingsToJSONTyped,
+    ExportSettingsFromWire,
+    ExportSettingsFromWireTyped,
+    ExportSettingsToWire,
+    ExportSettingsToWireTyped,
 } from '../../io/ExportSettings';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
-    Object3dFromJSON,
-    Object3dFromJSONTyped,
-    Object3dToJSON,
-    Object3dToJSONTyped,
+    Object3dFromWire,
+    Object3dFromWireTyped,
+    Object3dToWire,
+    Object3dToWireTyped,
 } from '../../storyboard/Object3d';
 
 /**
@@ -55,43 +55,43 @@ export function instanceOfObject3dWriteOsbRequest(value: object): value is Objec
 /**
  * Decodes JSON data into `Object3dWriteOsbRequest`.
  */
-export function Object3dWriteOsbRequestFromJSON(json: any): Object3dWriteOsbRequest {
-    return Object3dWriteOsbRequestFromJSONTyped(json, false);
+export function Object3dWriteOsbRequestFromWire(json: any): Object3dWriteOsbRequest {
+    return Object3dWriteOsbRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Object3dWriteOsbRequest`, optionally ignoring discriminators.
  */
-export function Object3dWriteOsbRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object3dWriteOsbRequest {
+export function Object3dWriteOsbRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Object3dWriteOsbRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsFromJSON(json['exportSettings']),
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromJSON(json['object']),
+        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsFromWire(json['exportSettings']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromWire(json['object']),
     };
 }
 
 /**
  * Encodes `Object3dWriteOsbRequest` as JSON-compatible data.
  */
-export function Object3dWriteOsbRequestToJSON(json: any): Object3dWriteOsbRequest {
-    return Object3dWriteOsbRequestToJSONTyped(json, false);
+export function Object3dWriteOsbRequestToWire(json: any): Object3dWriteOsbRequest {
+    return Object3dWriteOsbRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Object3dWriteOsbRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Object3dWriteOsbRequestToJSONTyped(value?: Object3dWriteOsbRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Object3dWriteOsbRequestToWireTyped(value?: Object3dWriteOsbRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'exportSettings': ExportSettingsToJSON(value['exportSettings']),
-        'object': Object3dToJSON(value['object']),
+        'exportSettings': ExportSettingsToWire(value['exportSettings']),
+        'object': Object3dToWire(value['object']),
     };
 }
 

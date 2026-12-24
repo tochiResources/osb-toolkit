@@ -49,14 +49,14 @@ export function instanceOfAeMarker(value: object): value is AeMarker {
 /**
  * Decodes JSON data into `AeMarker`.
  */
-export function AeMarkerFromJSON(json: any): AeMarker {
-    return AeMarkerFromJSONTyped(json, false);
+export function AeMarkerFromWire(json: any): AeMarker {
+    return AeMarkerFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeMarker`, optionally ignoring discriminators.
  */
-export function AeMarkerFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeMarker {
+export function AeMarkerFromWireTyped(json: any, ignoreDiscriminator: boolean): AeMarker {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function AeMarkerFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
 /**
  * Encodes `AeMarker` as JSON-compatible data.
  */
-export function AeMarkerToJSON(json: any): AeMarker {
-    return AeMarkerToJSONTyped(json, false);
+export function AeMarkerToWire(json: any): AeMarker {
+    return AeMarkerToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeMarker` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeMarkerToJSONTyped(value?: AeMarker | null, ignoreDiscriminator: boolean = false): any {
+export function AeMarkerToWireTyped(value?: AeMarker | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

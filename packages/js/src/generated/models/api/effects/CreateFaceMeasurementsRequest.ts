@@ -89,14 +89,14 @@ export function instanceOfCreateFaceMeasurementsRequest(value: object): value is
 /**
  * Decodes JSON data into `CreateFaceMeasurementsRequest`.
  */
-export function CreateFaceMeasurementsRequestFromJSON(json: any): CreateFaceMeasurementsRequest {
-    return CreateFaceMeasurementsRequestFromJSONTyped(json, false);
+export function CreateFaceMeasurementsRequestFromWire(json: any): CreateFaceMeasurementsRequest {
+    return CreateFaceMeasurementsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateFaceMeasurementsRequest`, optionally ignoring discriminators.
  */
-export function CreateFaceMeasurementsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateFaceMeasurementsRequest {
+export function CreateFaceMeasurementsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateFaceMeasurementsRequest {
     if (json == null) {
         return json;
     }
@@ -122,14 +122,14 @@ export function CreateFaceMeasurementsRequestFromJSONTyped(json: any, ignoreDisc
 /**
  * Encodes `CreateFaceMeasurementsRequest` as JSON-compatible data.
  */
-export function CreateFaceMeasurementsRequestToJSON(json: any): CreateFaceMeasurementsRequest {
-    return CreateFaceMeasurementsRequestToJSONTyped(json, false);
+export function CreateFaceMeasurementsRequestToWire(json: any): CreateFaceMeasurementsRequest {
+    return CreateFaceMeasurementsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateFaceMeasurementsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateFaceMeasurementsRequestToJSONTyped(value?: CreateFaceMeasurementsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateFaceMeasurementsRequestToWireTyped(value?: CreateFaceMeasurementsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

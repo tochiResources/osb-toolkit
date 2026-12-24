@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { ActiveSpan } from '../../storyboard/ActiveSpan';
 import {
-    ActiveSpanFromJSON,
-    ActiveSpanFromJSONTyped,
-    ActiveSpanToJSON,
-    ActiveSpanToJSONTyped,
+    ActiveSpanFromWire,
+    ActiveSpanFromWireTyped,
+    ActiveSpanToWire,
+    ActiveSpanToWireTyped,
 } from '../../storyboard/ActiveSpan';
 
 /**
@@ -72,20 +72,20 @@ export function instanceOfSpriteConfigureRequest(value: object): value is Sprite
 /**
  * Decodes JSON data into `SpriteConfigureRequest`.
  */
-export function SpriteConfigureRequestFromJSON(json: any): SpriteConfigureRequest {
-    return SpriteConfigureRequestFromJSONTyped(json, false);
+export function SpriteConfigureRequestFromWire(json: any): SpriteConfigureRequest {
+    return SpriteConfigureRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SpriteConfigureRequest`, optionally ignoring discriminators.
  */
-export function SpriteConfigureRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteConfigureRequest {
+export function SpriteConfigureRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SpriteConfigureRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'activeSpans': json['activeSpans'] === undefined ? undefined : json['activeSpans'] === null ? null : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromJSON)),
+        'activeSpans': json['activeSpans'] === undefined ? undefined : json['activeSpans'] === null ? null : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromWire)),
         'commandSplitThreshold': json['commandSplitThreshold'] === undefined ? undefined : json['commandSplitThreshold'] === null ? null : json['commandSplitThreshold'],
         'exclude': json['exclude'] === undefined ? undefined : json['exclude'] === null ? null : json['exclude'],
         'layer': json['layer'],
@@ -97,21 +97,21 @@ export function SpriteConfigureRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `SpriteConfigureRequest` as JSON-compatible data.
  */
-export function SpriteConfigureRequestToJSON(json: any): SpriteConfigureRequest {
-    return SpriteConfigureRequestToJSONTyped(json, false);
+export function SpriteConfigureRequestToWire(json: any): SpriteConfigureRequest {
+    return SpriteConfigureRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SpriteConfigureRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpriteConfigureRequestToJSONTyped(value?: SpriteConfigureRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SpriteConfigureRequestToWireTyped(value?: SpriteConfigureRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
+        'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToWire)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'exclude': value['exclude'],
         'layer': value['layer'],

@@ -15,68 +15,68 @@
 import * as runtime from '../../runtime';
 import {
     type CreateAdvancedSpillSuppressorRequest,
-    CreateAdvancedSpillSuppressorRequestFromJSON,
-    CreateAdvancedSpillSuppressorRequestToJSON,
+    CreateAdvancedSpillSuppressorRequestFromWire,
+    CreateAdvancedSpillSuppressorRequestToWire,
 } from '../../models/index';
 import {
     type CreateColorDifferenceKeyRequest,
-    CreateColorDifferenceKeyRequestFromJSON,
-    CreateColorDifferenceKeyRequestToJSON,
+    CreateColorDifferenceKeyRequestFromWire,
+    CreateColorDifferenceKeyRequestToWire,
 } from '../../models/index';
 import {
     type CreateColorRangeRequest,
-    CreateColorRangeRequestFromJSON,
-    CreateColorRangeRequestToJSON,
+    CreateColorRangeRequestFromWire,
+    CreateColorRangeRequestToWire,
 } from '../../models/index';
 import {
     type CreateDifferenceMatteRequest,
-    CreateDifferenceMatteRequestFromJSON,
-    CreateDifferenceMatteRequestToJSON,
+    CreateDifferenceMatteRequestFromWire,
+    CreateDifferenceMatteRequestToWire,
 } from '../../models/index';
 import {
     type CreateExtractRequest,
-    CreateExtractRequestFromJSON,
-    CreateExtractRequestToJSON,
+    CreateExtractRequestFromWire,
+    CreateExtractRequestToWire,
 } from '../../models/index';
 import {
     type CreateInnerOuterKeyRequest,
-    CreateInnerOuterKeyRequestFromJSON,
-    CreateInnerOuterKeyRequestToJSON,
+    CreateInnerOuterKeyRequestFromWire,
+    CreateInnerOuterKeyRequestToWire,
 } from '../../models/index';
 import {
     type CreateKeyCleanerRequest,
-    CreateKeyCleanerRequestFromJSON,
-    CreateKeyCleanerRequestToJSON,
+    CreateKeyCleanerRequestFromWire,
+    CreateKeyCleanerRequestToWire,
 } from '../../models/index';
 import {
     type CreateLineRemovalRequest,
-    CreateLineRemovalRequestFromJSON,
-    CreateLineRemovalRequestToJSON,
+    CreateLineRemovalRequestFromWire,
+    CreateLineRemovalRequestToWire,
 } from '../../models/index';
 import {
     type CreateLinearColorKeyRequest,
-    CreateLinearColorKeyRequestFromJSON,
-    CreateLinearColorKeyRequestToJSON,
+    CreateLinearColorKeyRequestFromWire,
+    CreateLinearColorKeyRequestToWire,
 } from '../../models/index';
 import {
     type CreateScreenColorKeyRequest,
-    CreateScreenColorKeyRequestFromJSON,
-    CreateScreenColorKeyRequestToJSON,
+    CreateScreenColorKeyRequestFromWire,
+    CreateScreenColorKeyRequestToWire,
 } from '../../models/index';
 import {
     type CreateScreenKeyRequest,
-    CreateScreenKeyRequestFromJSON,
-    CreateScreenKeyRequestToJSON,
+    CreateScreenKeyRequestFromWire,
+    CreateScreenKeyRequestToWire,
 } from '../../models/index';
 import {
     type CreateUnmultRequest,
-    CreateUnmultRequestFromJSON,
-    CreateUnmultRequestToJSON,
+    CreateUnmultRequestFromWire,
+    CreateUnmultRequestToWire,
 } from '../../models/index';
 import {
     type Effect,
-    EffectFromJSON,
-    EffectToJSON,
+    EffectFromWire,
+    EffectToWire,
 } from '../../models/index';
 
 /**
@@ -107,9 +107,10 @@ export class KeyingEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateAdvancedSpillSuppressorRequestToJSON(requestParameters['createAdvancedSpillSuppressorRequest']),
+            body: CreateAdvancedSpillSuppressorRequestToWire(createAdvancedSpillSuppressorRequest),
+            onProgress: (createAdvancedSpillSuppressorRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -134,9 +135,10 @@ export class KeyingEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateColorDifferenceKeyRequestToJSON(requestParameters['createColorDifferenceKeyRequest']),
+            body: CreateColorDifferenceKeyRequestToWire(createColorDifferenceKeyRequest),
+            onProgress: (createColorDifferenceKeyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -161,9 +163,10 @@ export class KeyingEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateColorRangeRequestToJSON(requestParameters['createColorRangeRequest']),
+            body: CreateColorRangeRequestToWire(createColorRangeRequest),
+            onProgress: (createColorRangeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -188,9 +191,10 @@ export class KeyingEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateDifferenceMatteRequestToJSON(requestParameters['createDifferenceMatteRequest']),
+            body: CreateDifferenceMatteRequestToWire(createDifferenceMatteRequest),
+            onProgress: (createDifferenceMatteRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -215,9 +219,10 @@ export class KeyingEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateExtractRequestToJSON(requestParameters['createExtractRequest']),
+            body: CreateExtractRequestToWire(createExtractRequest),
+            onProgress: (createExtractRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -242,9 +247,10 @@ export class KeyingEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateInnerOuterKeyRequestToJSON(requestParameters['createInnerOuterKeyRequest']),
+            body: CreateInnerOuterKeyRequestToWire(createInnerOuterKeyRequest),
+            onProgress: (createInnerOuterKeyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -269,9 +275,10 @@ export class KeyingEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateKeyCleanerRequestToJSON(requestParameters['createKeyCleanerRequest']),
+            body: CreateKeyCleanerRequestToWire(createKeyCleanerRequest),
+            onProgress: (createKeyCleanerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -296,9 +303,10 @@ export class KeyingEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateLineRemovalRequestToJSON(requestParameters['createLineRemovalRequest']),
+            body: CreateLineRemovalRequestToWire(createLineRemovalRequest),
+            onProgress: (createLineRemovalRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -323,9 +331,10 @@ export class KeyingEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateLinearColorKeyRequestToJSON(requestParameters['createLinearColorKeyRequest']),
+            body: CreateLinearColorKeyRequestToWire(createLinearColorKeyRequest),
+            onProgress: (createLinearColorKeyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -350,9 +359,10 @@ export class KeyingEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateScreenColorKeyRequestToJSON(requestParameters['createScreenColorKeyRequest']),
+            body: CreateScreenColorKeyRequestToWire(createScreenColorKeyRequest),
+            onProgress: (createScreenColorKeyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -377,9 +387,10 @@ export class KeyingEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateScreenKeyRequestToJSON(requestParameters['createScreenKeyRequest']),
+            body: CreateScreenKeyRequestToWire(createScreenKeyRequest),
+            onProgress: (createScreenKeyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -404,9 +415,10 @@ export class KeyingEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateUnmultRequestToJSON(requestParameters['createUnmultRequest']),
+            body: CreateUnmultRequestToWire(createUnmultRequest),
+            onProgress: (createUnmultRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
 }

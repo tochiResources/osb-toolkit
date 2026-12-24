@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Box2 } from '../../core/Box2';
 import {
-    Box2FromJSON,
-    Box2FromJSONTyped,
-    Box2ToJSON,
-    Box2ToJSONTyped,
+    Box2FromWire,
+    Box2FromWireTyped,
+    Box2ToWire,
+    Box2ToWireTyped,
 } from '../../core/Box2';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfBox2SizeRequest(value: object): value is Box2SizeReque
 /**
  * Decodes JSON data into `Box2SizeRequest`.
  */
-export function Box2SizeRequestFromJSON(json: any): Box2SizeRequest {
-    return Box2SizeRequestFromJSONTyped(json, false);
+export function Box2SizeRequestFromWire(json: any): Box2SizeRequest {
+    return Box2SizeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Box2SizeRequest`, optionally ignoring discriminators.
  */
-export function Box2SizeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Box2SizeRequest {
+export function Box2SizeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Box2SizeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'value': Box2FromJSON(json['value']),
+        'value': Box2FromWire(json['value']),
     };
 }
 
 /**
  * Encodes `Box2SizeRequest` as JSON-compatible data.
  */
-export function Box2SizeRequestToJSON(json: any): Box2SizeRequest {
-    return Box2SizeRequestToJSONTyped(json, false);
+export function Box2SizeRequestToWire(json: any): Box2SizeRequest {
+    return Box2SizeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Box2SizeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Box2SizeRequestToJSONTyped(value?: Box2SizeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Box2SizeRequestToWireTyped(value?: Box2SizeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'value': Box2ToJSON(value['value']),
+        'value': Box2ToWire(value['value']),
     };
 }
 

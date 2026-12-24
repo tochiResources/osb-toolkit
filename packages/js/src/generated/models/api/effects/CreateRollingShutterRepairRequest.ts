@@ -53,14 +53,14 @@ export function instanceOfCreateRollingShutterRepairRequest(value: object): valu
 /**
  * Decodes JSON data into `CreateRollingShutterRepairRequest`.
  */
-export function CreateRollingShutterRepairRequestFromJSON(json: any): CreateRollingShutterRepairRequest {
-    return CreateRollingShutterRepairRequestFromJSONTyped(json, false);
+export function CreateRollingShutterRepairRequestFromWire(json: any): CreateRollingShutterRepairRequest {
+    return CreateRollingShutterRepairRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateRollingShutterRepairRequest`, optionally ignoring discriminators.
  */
-export function CreateRollingShutterRepairRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateRollingShutterRepairRequest {
+export function CreateRollingShutterRepairRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateRollingShutterRepairRequest {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function CreateRollingShutterRepairRequestFromJSONTyped(json: any, ignore
 /**
  * Encodes `CreateRollingShutterRepairRequest` as JSON-compatible data.
  */
-export function CreateRollingShutterRepairRequestToJSON(json: any): CreateRollingShutterRepairRequest {
-    return CreateRollingShutterRepairRequestToJSONTyped(json, false);
+export function CreateRollingShutterRepairRequestToWire(json: any): CreateRollingShutterRepairRequest {
+    return CreateRollingShutterRepairRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateRollingShutterRepairRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateRollingShutterRepairRequestToJSONTyped(value?: CreateRollingShutterRepairRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateRollingShutterRepairRequestToWireTyped(value?: CreateRollingShutterRepairRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

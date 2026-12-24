@@ -49,14 +49,14 @@ export function instanceOfCreateVRBlurRequest(value: object): value is CreateVRB
 /**
  * Decodes JSON data into `CreateVRBlurRequest`.
  */
-export function CreateVRBlurRequestFromJSON(json: any): CreateVRBlurRequest {
-    return CreateVRBlurRequestFromJSONTyped(json, false);
+export function CreateVRBlurRequestFromWire(json: any): CreateVRBlurRequest {
+    return CreateVRBlurRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateVRBlurRequest`, optionally ignoring discriminators.
  */
-export function CreateVRBlurRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateVRBlurRequest {
+export function CreateVRBlurRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateVRBlurRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function CreateVRBlurRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `CreateVRBlurRequest` as JSON-compatible data.
  */
-export function CreateVRBlurRequestToJSON(json: any): CreateVRBlurRequest {
-    return CreateVRBlurRequestToJSONTyped(json, false);
+export function CreateVRBlurRequestToWire(json: any): CreateVRBlurRequest {
+    return CreateVRBlurRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateVRBlurRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateVRBlurRequestToJSONTyped(value?: CreateVRBlurRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateVRBlurRequestToWireTyped(value?: CreateVRBlurRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

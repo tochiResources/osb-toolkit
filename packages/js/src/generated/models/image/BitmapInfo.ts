@@ -48,14 +48,14 @@ export function instanceOfBitmapInfo(value: object): value is BitmapInfo {
 /**
  * Decodes JSON data into `BitmapInfo`.
  */
-export function BitmapInfoFromJSON(json: any): BitmapInfo {
-    return BitmapInfoFromJSONTyped(json, false);
+export function BitmapInfoFromWire(json: any): BitmapInfo {
+    return BitmapInfoFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `BitmapInfo`, optionally ignoring discriminators.
  */
-export function BitmapInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean): BitmapInfo {
+export function BitmapInfoFromWireTyped(json: any, ignoreDiscriminator: boolean): BitmapInfo {
     if (json == null) {
         return json;
     }
@@ -70,14 +70,14 @@ export function BitmapInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `BitmapInfo` as JSON-compatible data.
  */
-export function BitmapInfoToJSON(json: any): BitmapInfo {
-    return BitmapInfoToJSONTyped(json, false);
+export function BitmapInfoToWire(json: any): BitmapInfo {
+    return BitmapInfoToWireTyped(json, false);
 }
 
 /**
  * Encodes `BitmapInfo` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function BitmapInfoToJSONTyped(value?: BitmapInfo | null, ignoreDiscriminator: boolean = false): any {
+export function BitmapInfoToWireTyped(value?: BitmapInfo | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { UtilityEffectsAPI } from '../../../../api/effects/UtilityEffectsAPI';
 import type { Color4 } from '../../../../models/color/Color4';
 import type { Effect } from '../../../../models/effects/Effect';
@@ -53,7 +52,7 @@ export abstract class UtilityEffects {
             : (() => {
                   throw new TypeError(`createApplyColorLUT: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new UtilityEffectsAPI(this.configuration).createApplyColorLUT(options));
+        return new UtilityEffectsAPI(this.configuration).createApplyColorLUT(options);
     }
 
     /**
@@ -94,7 +93,7 @@ export abstract class UtilityEffects {
             : (() => {
                   throw new TypeError(`createCineonConverter: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new UtilityEffectsAPI(this.configuration).createCineonConverter(options));
+        return new UtilityEffectsAPI(this.configuration).createCineonConverter(options);
     }
 
     /**
@@ -135,7 +134,7 @@ export abstract class UtilityEffects {
             : (() => {
                   throw new TypeError(`createColorProfileConverter: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new UtilityEffectsAPI(this.configuration).createColorProfileConverter(options));
+        return new UtilityEffectsAPI(this.configuration).createColorProfileConverter(options);
     }
 
     /**
@@ -183,7 +182,7 @@ export abstract class UtilityEffects {
             : (() => {
                   throw new TypeError(`createFaceMeasurements: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new UtilityEffectsAPI(this.configuration).createFaceMeasurements(options));
+        return new UtilityEffectsAPI(this.configuration).createFaceMeasurements(options);
     }
 
     /**
@@ -243,7 +242,7 @@ export abstract class UtilityEffects {
             : (() => {
                   throw new TypeError(`createFaceTrackPoints: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new UtilityEffectsAPI(this.configuration).createFaceTrackPoints(options));
+        return new UtilityEffectsAPI(this.configuration).createFaceTrackPoints(options);
     }
 
     /**
@@ -278,7 +277,7 @@ export abstract class UtilityEffects {
             : (() => {
                   throw new TypeError(`createGrowBounds: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new UtilityEffectsAPI(this.configuration).createGrowBounds(options));
+        return new UtilityEffectsAPI(this.configuration).createGrowBounds(options);
     }
 
     /**
@@ -315,7 +314,7 @@ export abstract class UtilityEffects {
             : (() => {
                   throw new TypeError(`createHDRCompander: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new UtilityEffectsAPI(this.configuration).createHDRCompander(options));
+        return new UtilityEffectsAPI(this.configuration).createHDRCompander(options);
     }
 
     /**
@@ -350,7 +349,7 @@ export abstract class UtilityEffects {
             : (() => {
                   throw new TypeError(`createHDRHighlightCompression: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new UtilityEffectsAPI(this.configuration).createHDRHighlightCompression(options));
+        return new UtilityEffectsAPI(this.configuration).createHDRHighlightCompression(options);
     }
 
     /**
@@ -386,6 +385,6 @@ export abstract class UtilityEffects {
             : (() => {
                   throw new TypeError(`createOutOfRangeDisplay: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new UtilityEffectsAPI(this.configuration).createOutOfRangeDisplay(options));
+        return new UtilityEffectsAPI(this.configuration).createOutOfRangeDisplay(options);
     }
 }

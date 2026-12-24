@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { SampleSet } from './SampleSet';
 import {
-    SampleSetFromJSON,
-    SampleSetFromJSONTyped,
-    SampleSetToJSON,
-    SampleSetToJSONTyped,
+    SampleSetFromWire,
+    SampleSetFromWireTyped,
+    SampleSetToWire,
+    SampleSetToWireTyped,
 } from './SampleSet';
 
 /**
@@ -102,14 +102,14 @@ export function instanceOfControlPoint(value: object): value is ControlPoint {
 /**
  * Decodes JSON data into `ControlPoint`.
  */
-export function ControlPointFromJSON(json: any): ControlPoint {
-    return ControlPointFromJSONTyped(json, false);
+export function ControlPointFromWire(json: any): ControlPoint {
+    return ControlPointFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ControlPoint`, optionally ignoring discriminators.
  */
-export function ControlPointFromJSONTyped(json: any, ignoreDiscriminator: boolean): ControlPoint {
+export function ControlPointFromWireTyped(json: any, ignoreDiscriminator: boolean): ControlPoint {
     if (json == null) {
         return json;
     }
@@ -122,7 +122,7 @@ export function ControlPointFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'effectFlags': json['effectFlags'],
         'isKiai': json['isKiai'],
         'omitFirstBarLine': json['omitFirstBarLine'],
-        'sampleSet': SampleSetFromJSON(json['sampleSet']),
+        'sampleSet': SampleSetFromWire(json['sampleSet']),
         'speedMultiplier': json['speedMultiplier'],
         'time': json['time'],
         'timingChange': json['timingChange'],
@@ -133,14 +133,14 @@ export function ControlPointFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `ControlPoint` as JSON-compatible data.
  */
-export function ControlPointToJSON(json: any): ControlPoint {
-    return ControlPointToJSONTyped(json, false);
+export function ControlPointToWire(json: any): ControlPoint {
+    return ControlPointToWireTyped(json, false);
 }
 
 /**
  * Encodes `ControlPoint` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ControlPointToJSONTyped(value?: ControlPoint | null, ignoreDiscriminator: boolean = false): any {
+export function ControlPointToWireTyped(value?: ControlPoint | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -154,7 +154,7 @@ export function ControlPointToJSONTyped(value?: ControlPoint | null, ignoreDiscr
         'effectFlags': value['effectFlags'],
         'isKiai': value['isKiai'],
         'omitFirstBarLine': value['omitFirstBarLine'],
-        'sampleSet': SampleSetToJSON(value['sampleSet']),
+        'sampleSet': SampleSetToWire(value['sampleSet']),
         'speedMultiplier': value['speedMultiplier'],
         'time': value['time'],
         'timingChange': value['timingChange'],

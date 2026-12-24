@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -52,21 +52,21 @@ export function instanceOfCreateSplitWarpRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateSplitWarpRequest`.
  */
-export function CreateSplitWarpRequestFromJSON(json: any): CreateSplitWarpRequest {
-    return CreateSplitWarpRequestFromJSONTyped(json, false);
+export function CreateSplitWarpRequestFromWire(json: any): CreateSplitWarpRequest {
+    return CreateSplitWarpRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateSplitWarpRequest`, optionally ignoring discriminators.
  */
-export function CreateSplitWarpRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateSplitWarpRequest {
+export function CreateSplitWarpRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateSplitWarpRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'pointA': json['pointA'] === undefined ? undefined : json['pointA'] === null ? null : Vector2FromJSON(json['pointA']),
-        'pointB': json['pointB'] === undefined ? undefined : json['pointB'] === null ? null : Vector2FromJSON(json['pointB']),
+        'pointA': json['pointA'] === undefined ? undefined : json['pointA'] === null ? null : Vector2FromWire(json['pointA']),
+        'pointB': json['pointB'] === undefined ? undefined : json['pointB'] === null ? null : Vector2FromWire(json['pointB']),
         'split': json['split'] === undefined ? undefined : json['split'] === null ? null : json['split'],
     };
 }
@@ -74,22 +74,22 @@ export function CreateSplitWarpRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateSplitWarpRequest` as JSON-compatible data.
  */
-export function CreateSplitWarpRequestToJSON(json: any): CreateSplitWarpRequest {
-    return CreateSplitWarpRequestToJSONTyped(json, false);
+export function CreateSplitWarpRequestToWire(json: any): CreateSplitWarpRequest {
+    return CreateSplitWarpRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateSplitWarpRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateSplitWarpRequestToJSONTyped(value?: CreateSplitWarpRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateSplitWarpRequestToWireTyped(value?: CreateSplitWarpRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'pointA': Vector2ToJSON(value['pointA']),
-        'pointB': Vector2ToJSON(value['pointB']),
+        'pointA': Vector2ToWire(value['pointA']),
+        'pointB': Vector2ToWire(value['pointB']),
         'split': value['split'],
     };
 }

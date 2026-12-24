@@ -49,14 +49,14 @@ export function instanceOfCreateCrossBlurRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateCrossBlurRequest`.
  */
-export function CreateCrossBlurRequestFromJSON(json: any): CreateCrossBlurRequest {
-    return CreateCrossBlurRequestFromJSONTyped(json, false);
+export function CreateCrossBlurRequestFromWire(json: any): CreateCrossBlurRequest {
+    return CreateCrossBlurRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateCrossBlurRequest`, optionally ignoring discriminators.
  */
-export function CreateCrossBlurRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCrossBlurRequest {
+export function CreateCrossBlurRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateCrossBlurRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function CreateCrossBlurRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateCrossBlurRequest` as JSON-compatible data.
  */
-export function CreateCrossBlurRequestToJSON(json: any): CreateCrossBlurRequest {
-    return CreateCrossBlurRequestToJSONTyped(json, false);
+export function CreateCrossBlurRequestToWire(json: any): CreateCrossBlurRequest {
+    return CreateCrossBlurRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateCrossBlurRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateCrossBlurRequestToJSONTyped(value?: CreateCrossBlurRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateCrossBlurRequestToWireTyped(value?: CreateCrossBlurRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

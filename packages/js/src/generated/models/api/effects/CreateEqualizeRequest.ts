@@ -41,14 +41,14 @@ export function instanceOfCreateEqualizeRequest(value: object): value is CreateE
 /**
  * Decodes JSON data into `CreateEqualizeRequest`.
  */
-export function CreateEqualizeRequestFromJSON(json: any): CreateEqualizeRequest {
-    return CreateEqualizeRequestFromJSONTyped(json, false);
+export function CreateEqualizeRequestFromWire(json: any): CreateEqualizeRequest {
+    return CreateEqualizeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateEqualizeRequest`, optionally ignoring discriminators.
  */
-export function CreateEqualizeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateEqualizeRequest {
+export function CreateEqualizeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateEqualizeRequest {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function CreateEqualizeRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `CreateEqualizeRequest` as JSON-compatible data.
  */
-export function CreateEqualizeRequestToJSON(json: any): CreateEqualizeRequest {
-    return CreateEqualizeRequestToJSONTyped(json, false);
+export function CreateEqualizeRequestToWire(json: any): CreateEqualizeRequest {
+    return CreateEqualizeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateEqualizeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateEqualizeRequestToJSONTyped(value?: CreateEqualizeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateEqualizeRequestToWireTyped(value?: CreateEqualizeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

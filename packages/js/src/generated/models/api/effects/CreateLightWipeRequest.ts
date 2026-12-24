@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -79,21 +79,21 @@ export function instanceOfCreateLightWipeRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateLightWipeRequest`.
  */
-export function CreateLightWipeRequestFromJSON(json: any): CreateLightWipeRequest {
-    return CreateLightWipeRequestFromJSONTyped(json, false);
+export function CreateLightWipeRequestFromWire(json: any): CreateLightWipeRequest {
+    return CreateLightWipeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateLightWipeRequest`, optionally ignoring discriminators.
  */
-export function CreateLightWipeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateLightWipeRequest {
+export function CreateLightWipeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateLightWipeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
         'colorFromSource': json['colorFromSource'] === undefined ? undefined : json['colorFromSource'] === null ? null : json['colorFromSource'],
         'completion': json['completion'] === undefined ? undefined : json['completion'] === null ? null : json['completion'],
         'direction': json['direction'] === undefined ? undefined : json['direction'] === null ? null : json['direction'],
@@ -106,22 +106,22 @@ export function CreateLightWipeRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateLightWipeRequest` as JSON-compatible data.
  */
-export function CreateLightWipeRequestToJSON(json: any): CreateLightWipeRequest {
-    return CreateLightWipeRequestToJSONTyped(json, false);
+export function CreateLightWipeRequestToWire(json: any): CreateLightWipeRequest {
+    return CreateLightWipeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateLightWipeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateLightWipeRequestToJSONTyped(value?: CreateLightWipeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateLightWipeRequestToWireTyped(value?: CreateLightWipeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'center': Vector2ToJSON(value['center']),
-        'color': Color4ToJSON(value['color']),
+        'center': Vector2ToWire(value['center']),
+        'color': Color4ToWire(value['color']),
         'colorFromSource': value['colorFromSource'],
         'completion': value['completion'],
         'direction': value['direction'],

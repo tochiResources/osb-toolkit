@@ -45,14 +45,14 @@ export function instanceOfCreateHDRCompanderRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateHDRCompanderRequest`.
  */
-export function CreateHDRCompanderRequestFromJSON(json: any): CreateHDRCompanderRequest {
-    return CreateHDRCompanderRequestFromJSONTyped(json, false);
+export function CreateHDRCompanderRequestFromWire(json: any): CreateHDRCompanderRequest {
+    return CreateHDRCompanderRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateHDRCompanderRequest`, optionally ignoring discriminators.
  */
-export function CreateHDRCompanderRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateHDRCompanderRequest {
+export function CreateHDRCompanderRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateHDRCompanderRequest {
     if (json == null) {
         return json;
     }
@@ -67,14 +67,14 @@ export function CreateHDRCompanderRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateHDRCompanderRequest` as JSON-compatible data.
  */
-export function CreateHDRCompanderRequestToJSON(json: any): CreateHDRCompanderRequest {
-    return CreateHDRCompanderRequestToJSONTyped(json, false);
+export function CreateHDRCompanderRequestToWire(json: any): CreateHDRCompanderRequest {
+    return CreateHDRCompanderRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateHDRCompanderRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateHDRCompanderRequestToJSONTyped(value?: CreateHDRCompanderRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateHDRCompanderRequestToWireTyped(value?: CreateHDRCompanderRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

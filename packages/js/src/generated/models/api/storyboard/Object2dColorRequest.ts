@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingValueFromJSON,
-    EasingValueFromJSONTyped,
-    EasingValueToJSON,
-    EasingValueToJSONTyped,
+    EasingValueFromWire,
+    EasingValueFromWireTyped,
+    EasingValueToWire,
+    EasingValueToWireTyped,
 } from '../../easing/EasingValue';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
+    Object2dFromWire,
+    Object2dFromWireTyped,
+    Object2dToWire,
+    Object2dToWireTyped,
 } from '../../storyboard/Object2d';
 
 /**
@@ -83,25 +83,25 @@ export function instanceOfObject2dColorRequest(value: object): value is Object2d
 /**
  * Decodes JSON data into `Object2dColorRequest`.
  */
-export function Object2dColorRequestFromJSON(json: any): Object2dColorRequest {
-    return Object2dColorRequestFromJSONTyped(json, false);
+export function Object2dColorRequestFromWire(json: any): Object2dColorRequest {
+    return Object2dColorRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Object2dColorRequest`, optionally ignoring discriminators.
  */
-export function Object2dColorRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object2dColorRequest {
+export function Object2dColorRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Object2dColorRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
-        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
-        'end': json['end'] === undefined ? undefined : json['end'] === null ? null : Color4FromJSON(json['end']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromWire(json['easing']),
+        'end': json['end'] === undefined ? undefined : json['end'] === null ? null : Color4FromWire(json['end']),
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromJSON(json['object']),
-        'start': json['start'] === undefined ? undefined : json['start'] === null ? null : Color4FromJSON(json['start']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromWire(json['object']),
+        'start': json['start'] === undefined ? undefined : json['start'] === null ? null : Color4FromWire(json['start']),
         'startTime': json['startTime'],
     };
 }
@@ -109,26 +109,26 @@ export function Object2dColorRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `Object2dColorRequest` as JSON-compatible data.
  */
-export function Object2dColorRequestToJSON(json: any): Object2dColorRequest {
-    return Object2dColorRequestToJSONTyped(json, false);
+export function Object2dColorRequestToWire(json: any): Object2dColorRequest {
+    return Object2dColorRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Object2dColorRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Object2dColorRequestToJSONTyped(value?: Object2dColorRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Object2dColorRequestToWireTyped(value?: Object2dColorRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
-        'easing': EasingValueToJSON(value['easing']),
-        'end': Color4ToJSON(value['end']),
+        'color': Color4ToWire(value['color']),
+        'easing': EasingValueToWire(value['easing']),
+        'end': Color4ToWire(value['end']),
         'endTime': value['endTime'],
-        'object': Object2dToJSON(value['object']),
-        'start': Color4ToJSON(value['start']),
+        'object': Object2dToWire(value['object']),
+        'start': Color4ToWire(value['start']),
         'startTime': value['startTime'],
     };
 }

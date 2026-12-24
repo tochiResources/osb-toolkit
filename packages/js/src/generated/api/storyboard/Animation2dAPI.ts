@@ -15,53 +15,53 @@
 import * as runtime from '../../runtime';
 import {
     type Animation2dConfigureRequest,
-    Animation2dConfigureRequestFromJSON,
-    Animation2dConfigureRequestToJSON,
+    Animation2dConfigureRequestFromWire,
+    Animation2dConfigureRequestToWire,
 } from '../../models/index';
 import {
     type Animation2dInfo,
-    Animation2dInfoFromJSON,
-    Animation2dInfoToJSON,
+    Animation2dInfoFromWire,
+    Animation2dInfoToWire,
 } from '../../models/index';
 import {
     type Animation2dState,
-    Animation2dStateFromJSON,
-    Animation2dStateToJSON,
+    Animation2dStateFromWire,
+    Animation2dStateToWire,
 } from '../../models/index';
 import {
     type IntResult,
-    IntResultFromJSON,
-    IntResultToJSON,
+    IntResultFromWire,
+    IntResultToWire,
 } from '../../models/index';
 import {
     type Object2dRequest,
-    Object2dRequestFromJSON,
-    Object2dRequestToJSON,
+    Object2dRequestFromWire,
+    Object2dRequestToWire,
 } from '../../models/index';
 import {
     type Object2dStateRequest,
-    Object2dStateRequestFromJSON,
-    Object2dStateRequestToJSON,
+    Object2dStateRequestFromWire,
+    Object2dStateRequestToWire,
 } from '../../models/index';
 import {
     type Object2dTimeRequest,
-    Object2dTimeRequestFromJSON,
-    Object2dTimeRequestToJSON,
+    Object2dTimeRequestFromWire,
+    Object2dTimeRequestToWire,
 } from '../../models/index';
 import {
     type OptionalStringResult,
-    OptionalStringResultFromJSON,
-    OptionalStringResultToJSON,
+    OptionalStringResultFromWire,
+    OptionalStringResultToWire,
 } from '../../models/index';
 import {
     type ScalarResult,
-    ScalarResultFromJSON,
-    ScalarResultToJSON,
+    ScalarResultFromWire,
+    ScalarResultToWire,
 } from '../../models/index';
 import {
     type StringResult,
-    StringResultFromJSON,
-    StringResultToJSON,
+    StringResultFromWire,
+    StringResultToWire,
 } from '../../models/index';
 
 /**
@@ -92,9 +92,10 @@ export class Animation2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IntResultFromJSON(response.json());
+        return IntResultFromWire(response.json());
     }
 
     /**
@@ -119,9 +120,10 @@ export class Animation2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OptionalStringResultFromJSON(response.json());
+        return OptionalStringResultFromWire(response.json());
     }
 
     /**
@@ -146,9 +148,10 @@ export class Animation2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Animation2dConfigureRequestToJSON(requestParameters['animation2dConfigureRequest']),
+            body: Animation2dConfigureRequestToWire(animation2dConfigureRequest),
+            onProgress: (animation2dConfigureRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Animation2dInfoFromJSON(response.json());
+        return Animation2dInfoFromWire(response.json());
     }
 
     /**
@@ -173,9 +176,10 @@ export class Animation2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dRequestToJSON(requestParameters['object2dRequest']),
+            body: Object2dRequestToWire(object2dRequest),
+            onProgress: (object2dRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -200,9 +204,10 @@ export class Animation2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IntResultFromJSON(response.json());
+        return IntResultFromWire(response.json());
     }
 
     /**
@@ -227,9 +232,10 @@ export class Animation2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dRequestToJSON(requestParameters['object2dRequest']),
+            body: Object2dRequestToWire(object2dRequest),
+            onProgress: (object2dRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Animation2dInfoFromJSON(response.json());
+        return Animation2dInfoFromWire(response.json());
     }
 
     /**
@@ -254,9 +260,10 @@ export class Animation2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dRequestToJSON(requestParameters['object2dRequest']),
+            body: Object2dRequestToWire(object2dRequest),
+            onProgress: (object2dRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -281,9 +288,10 @@ export class Animation2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dStateRequestToJSON(requestParameters['object2dStateRequest']),
+            body: Object2dStateRequestToWire(object2dStateRequest),
+            onProgress: (object2dStateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Animation2dStateFromJSON(response.json());
+        return Animation2dStateFromWire(response.json());
     }
 
     /**
@@ -308,9 +316,10 @@ export class Animation2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
 }

@@ -38,14 +38,14 @@ export function instanceOfMathCosRequest(value: object): value is MathCosRequest
 /**
  * Decodes JSON data into `MathCosRequest`.
  */
-export function MathCosRequestFromJSON(json: any): MathCosRequest {
-    return MathCosRequestFromJSONTyped(json, false);
+export function MathCosRequestFromWire(json: any): MathCosRequest {
+    return MathCosRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathCosRequest`, optionally ignoring discriminators.
  */
-export function MathCosRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathCosRequest {
+export function MathCosRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathCosRequest {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function MathCosRequestFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `MathCosRequest` as JSON-compatible data.
  */
-export function MathCosRequestToJSON(json: any): MathCosRequest {
-    return MathCosRequestToJSONTyped(json, false);
+export function MathCosRequestToWire(json: any): MathCosRequest {
+    return MathCosRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathCosRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathCosRequestToJSONTyped(value?: MathCosRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MathCosRequestToWireTyped(value?: MathCosRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

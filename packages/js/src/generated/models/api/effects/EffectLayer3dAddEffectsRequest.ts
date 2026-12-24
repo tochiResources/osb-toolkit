@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Effect } from '../../effects/Effect';
 import {
-    EffectFromJSON,
-    EffectFromJSONTyped,
-    EffectToJSON,
-    EffectToJSONTyped,
+    EffectFromWire,
+    EffectFromWireTyped,
+    EffectToWire,
+    EffectToWireTyped,
 } from '../../effects/Effect';
 import type { Layer3d } from '../../storyboard/Layer3d';
 import {
-    Layer3dFromJSON,
-    Layer3dFromJSONTyped,
-    Layer3dToJSON,
-    Layer3dToJSONTyped,
+    Layer3dFromWire,
+    Layer3dFromWireTyped,
+    Layer3dToWire,
+    Layer3dToWireTyped,
 } from '../../storyboard/Layer3d';
 
 /**
@@ -57,43 +57,43 @@ export function instanceOfEffectLayer3dAddEffectsRequest(value: object): value i
 /**
  * Decodes JSON data into `EffectLayer3dAddEffectsRequest`.
  */
-export function EffectLayer3dAddEffectsRequestFromJSON(json: any): EffectLayer3dAddEffectsRequest {
-    return EffectLayer3dAddEffectsRequestFromJSONTyped(json, false);
+export function EffectLayer3dAddEffectsRequestFromWire(json: any): EffectLayer3dAddEffectsRequest {
+    return EffectLayer3dAddEffectsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EffectLayer3dAddEffectsRequest`, optionally ignoring discriminators.
  */
-export function EffectLayer3dAddEffectsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): EffectLayer3dAddEffectsRequest {
+export function EffectLayer3dAddEffectsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): EffectLayer3dAddEffectsRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'effects': ((json['effects'] as Array<any>).map(EffectFromJSON)),
-        'layer': Layer3dFromJSON(json['layer']),
+        'effects': ((json['effects'] as Array<any>).map(EffectFromWire)),
+        'layer': Layer3dFromWire(json['layer']),
     };
 }
 
 /**
  * Encodes `EffectLayer3dAddEffectsRequest` as JSON-compatible data.
  */
-export function EffectLayer3dAddEffectsRequestToJSON(json: any): EffectLayer3dAddEffectsRequest {
-    return EffectLayer3dAddEffectsRequestToJSONTyped(json, false);
+export function EffectLayer3dAddEffectsRequestToWire(json: any): EffectLayer3dAddEffectsRequest {
+    return EffectLayer3dAddEffectsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `EffectLayer3dAddEffectsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EffectLayer3dAddEffectsRequestToJSONTyped(value?: EffectLayer3dAddEffectsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function EffectLayer3dAddEffectsRequestToWireTyped(value?: EffectLayer3dAddEffectsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'effects': ((value['effects'] as Array<any>).map(EffectToJSON)),
-        'layer': Layer3dToJSON(value['layer']),
+        'effects': ((value['effects'] as Array<any>).map(EffectToWire)),
+        'layer': Layer3dToWire(value['layer']),
     };
 }
 

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { GeneratedSpriteOutput } from '../../procedural/GeneratedSpriteOutput';
 import {
-    GeneratedSpriteOutputFromJSON,
-    GeneratedSpriteOutputFromJSONTyped,
-    GeneratedSpriteOutputToJSON,
-    GeneratedSpriteOutputToJSONTyped,
+    GeneratedSpriteOutputFromWire,
+    GeneratedSpriteOutputFromWireTyped,
+    GeneratedSpriteOutputToWire,
+    GeneratedSpriteOutputToWireTyped,
 } from '../../procedural/GeneratedSpriteOutput';
 
 /**
@@ -60,21 +60,21 @@ export function instanceOfSpriteManifestResult(value: object): value is SpriteMa
 /**
  * Decodes JSON data into `SpriteManifestResult`.
  */
-export function SpriteManifestResultFromJSON(json: any): SpriteManifestResult {
-    return SpriteManifestResultFromJSONTyped(json, false);
+export function SpriteManifestResultFromWire(json: any): SpriteManifestResult {
+    return SpriteManifestResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SpriteManifestResult`, optionally ignoring discriminators.
  */
-export function SpriteManifestResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteManifestResult {
+export function SpriteManifestResultFromWireTyped(json: any, ignoreDiscriminator: boolean): SpriteManifestResult {
     if (json == null) {
         return json;
     }
     return {
         
         'cacheKey': json['cacheKey'],
-        'cells': ((json['cells'] as Array<any>).map(GeneratedSpriteOutputFromJSON)),
+        'cells': ((json['cells'] as Array<any>).map(GeneratedSpriteOutputFromWire)),
         'sourcePath': json['sourcePath'],
         'subdivided': json['subdivided'],
     };
@@ -83,14 +83,14 @@ export function SpriteManifestResultFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `SpriteManifestResult` as JSON-compatible data.
  */
-export function SpriteManifestResultToJSON(json: any): SpriteManifestResult {
-    return SpriteManifestResultToJSONTyped(json, false);
+export function SpriteManifestResultToWire(json: any): SpriteManifestResult {
+    return SpriteManifestResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `SpriteManifestResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpriteManifestResultToJSONTyped(value?: SpriteManifestResult | null, ignoreDiscriminator: boolean = false): any {
+export function SpriteManifestResultToWireTyped(value?: SpriteManifestResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -98,7 +98,7 @@ export function SpriteManifestResultToJSONTyped(value?: SpriteManifestResult | n
     return {
         
         'cacheKey': value['cacheKey'],
-        'cells': ((value['cells'] as Array<any>).map(GeneratedSpriteOutputToJSON)),
+        'cells': ((value['cells'] as Array<any>).map(GeneratedSpriteOutputToWire)),
         'sourcePath': value['sourcePath'],
         'subdivided': value['subdivided'],
     };

@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingValueFromJSON,
-    EasingValueFromJSONTyped,
-    EasingValueToJSON,
-    EasingValueToJSONTyped,
+    EasingValueFromWire,
+    EasingValueFromWireTyped,
+    EasingValueToWire,
+    EasingValueToWireTyped,
 } from '../../easing/EasingValue';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
+    Object2dFromWire,
+    Object2dFromWireTyped,
+    Object2dToWire,
+    Object2dToWireTyped,
 } from '../../storyboard/Object2d';
 
 /**
@@ -67,23 +67,23 @@ export function instanceOfObject2dAdditiveRequest(value: object): value is Objec
 /**
  * Decodes JSON data into `Object2dAdditiveRequest`.
  */
-export function Object2dAdditiveRequestFromJSON(json: any): Object2dAdditiveRequest {
-    return Object2dAdditiveRequestFromJSONTyped(json, false);
+export function Object2dAdditiveRequestFromWire(json: any): Object2dAdditiveRequest {
+    return Object2dAdditiveRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Object2dAdditiveRequest`, optionally ignoring discriminators.
  */
-export function Object2dAdditiveRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object2dAdditiveRequest {
+export function Object2dAdditiveRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Object2dAdditiveRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'additive': json['additive'] === undefined ? undefined : json['additive'] === null ? null : json['additive'],
-        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromWire(json['easing']),
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromJSON(json['object']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromWire(json['object']),
         'startTime': json['startTime'] == null ? undefined : json['startTime'],
     };
 }
@@ -91,14 +91,14 @@ export function Object2dAdditiveRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `Object2dAdditiveRequest` as JSON-compatible data.
  */
-export function Object2dAdditiveRequestToJSON(json: any): Object2dAdditiveRequest {
-    return Object2dAdditiveRequestToJSONTyped(json, false);
+export function Object2dAdditiveRequestToWire(json: any): Object2dAdditiveRequest {
+    return Object2dAdditiveRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Object2dAdditiveRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Object2dAdditiveRequestToJSONTyped(value?: Object2dAdditiveRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Object2dAdditiveRequestToWireTyped(value?: Object2dAdditiveRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -106,9 +106,9 @@ export function Object2dAdditiveRequestToJSONTyped(value?: Object2dAdditiveReque
     return {
         
         'additive': value['additive'],
-        'easing': EasingValueToJSON(value['easing']),
+        'easing': EasingValueToWire(value['easing']),
         'endTime': value['endTime'],
-        'object': Object2dToJSON(value['object']),
+        'object': Object2dToWire(value['object']),
         'startTime': value['startTime'],
     };
 }

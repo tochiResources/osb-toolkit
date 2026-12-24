@@ -41,14 +41,14 @@ export function instanceOfSceneCreateRequest(value: object): value is SceneCreat
 /**
  * Decodes JSON data into `SceneCreateRequest`.
  */
-export function SceneCreateRequestFromJSON(json: any): SceneCreateRequest {
-    return SceneCreateRequestFromJSONTyped(json, false);
+export function SceneCreateRequestFromWire(json: any): SceneCreateRequest {
+    return SceneCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SceneCreateRequest`, optionally ignoring discriminators.
  */
-export function SceneCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SceneCreateRequest {
+export function SceneCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SceneCreateRequest {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function SceneCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `SceneCreateRequest` as JSON-compatible data.
  */
-export function SceneCreateRequestToJSON(json: any): SceneCreateRequest {
-    return SceneCreateRequestToJSONTyped(json, false);
+export function SceneCreateRequestToWire(json: any): SceneCreateRequest {
+    return SceneCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SceneCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SceneCreateRequestToJSONTyped(value?: SceneCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SceneCreateRequestToWireTyped(value?: SceneCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

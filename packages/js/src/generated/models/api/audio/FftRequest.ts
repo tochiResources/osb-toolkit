@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { OsbEasing } from '../../easing/OsbEasing';
 import {
-    OsbEasingFromJSON,
-    OsbEasingFromJSONTyped,
-    OsbEasingToJSON,
-    OsbEasingToJSONTyped,
+    OsbEasingFromWire,
+    OsbEasingFromWireTyped,
+    OsbEasingToWire,
+    OsbEasingToWireTyped,
 } from '../../easing/OsbEasing';
 
 /**
@@ -83,21 +83,21 @@ export function instanceOfFftRequest(value: object): value is FftRequest {
 /**
  * Decodes JSON data into `FftRequest`.
  */
-export function FftRequestFromJSON(json: any): FftRequest {
-    return FftRequestFromJSONTyped(json, false);
+export function FftRequestFromWire(json: any): FftRequest {
+    return FftRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `FftRequest`, optionally ignoring discriminators.
  */
-export function FftRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): FftRequest {
+export function FftRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): FftRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'cutoff': json['cutoff'] === undefined ? undefined : json['cutoff'] === null ? null : json['cutoff'],
-        'easing': json['easing'] === undefined ? undefined : json['easing'] === null ? null : OsbEasingFromJSON(json['easing']),
+        'easing': json['easing'] === undefined ? undefined : json['easing'] === null ? null : OsbEasingFromWire(json['easing']),
         'floatingPointValues': json['floatingPointValues'] === undefined ? undefined : json['floatingPointValues'] === null ? null : json['floatingPointValues'],
         'frequencyCutoff': json['frequencyCutoff'] === undefined ? undefined : json['frequencyCutoff'] === null ? null : json['frequencyCutoff'],
         'lengthMultiplier': json['lengthMultiplier'] === undefined ? undefined : json['lengthMultiplier'] === null ? null : json['lengthMultiplier'],
@@ -112,14 +112,14 @@ export function FftRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `FftRequest` as JSON-compatible data.
  */
-export function FftRequestToJSON(json: any): FftRequest {
-    return FftRequestToJSONTyped(json, false);
+export function FftRequestToWire(json: any): FftRequest {
+    return FftRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `FftRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function FftRequestToJSONTyped(value?: FftRequest | null, ignoreDiscriminator: boolean = false): any {
+export function FftRequestToWireTyped(value?: FftRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -127,7 +127,7 @@ export function FftRequestToJSONTyped(value?: FftRequest | null, ignoreDiscrimin
     return {
         
         'cutoff': value['cutoff'],
-        'easing': OsbEasingToJSON(value['easing']),
+        'easing': OsbEasingToWire(value['easing']),
         'floatingPointValues': value['floatingPointValues'],
         'frequencyCutoff': value['frequencyCutoff'],
         'lengthMultiplier': value['lengthMultiplier'],

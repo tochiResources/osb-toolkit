@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { ImportPlanAPI } from '../../../../api/interop/ImportPlanAPI';
 import type { AeBakeResult } from '../../../../models/api/interop/AeBakeResult';
 import type { AeProject } from '../../../../models/interop/AeProject';
@@ -80,7 +79,7 @@ export abstract class ImportPlan {
             : (() => {
                   throw new TypeError(`bakeAeProject: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImportPlanAPI(this.configuration).bakeAeProject(options));
+        return new ImportPlanAPI(this.configuration).bakeAeProject(options);
     }
 
     /**
@@ -126,7 +125,7 @@ export abstract class ImportPlan {
             : (() => {
                   throw new TypeError(`baseName: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImportPlanAPI(this.configuration).baseName(options)).value;
+        return new ImportPlanAPI(this.configuration).baseName(options).value;
     }
 
     /**
@@ -172,7 +171,7 @@ export abstract class ImportPlan {
             : (() => {
                   throw new TypeError(`create: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImportPlanAPI(this.configuration).create(options));
+        return new ImportPlanAPI(this.configuration).create(options);
     }
 
     /**
@@ -218,7 +217,7 @@ export abstract class ImportPlan {
             : (() => {
                   throw new TypeError(`estimate: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImportPlanAPI(this.configuration).estimate(options));
+        return new ImportPlanAPI(this.configuration).estimate(options);
     }
 
     /**
@@ -276,6 +275,6 @@ export abstract class ImportPlan {
             : (() => {
                   throw new TypeError(`fromAeProject: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ImportPlanAPI(this.configuration).fromAeProject(options));
+        return new ImportPlanAPI(this.configuration).fromAeProject(options);
     }
 }

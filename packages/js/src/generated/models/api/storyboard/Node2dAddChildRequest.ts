@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Node2d } from '../../storyboard/Node2d';
 import {
-    Node2dFromJSON,
-    Node2dFromJSONTyped,
-    Node2dToJSON,
-    Node2dToJSONTyped,
+    Node2dFromWire,
+    Node2dFromWireTyped,
+    Node2dToWire,
+    Node2dToWireTyped,
 } from '../../storyboard/Node2d';
 import type { Node2dChild } from '../../storyboard/Node2dChild';
 import {
-    Node2dChildFromJSON,
-    Node2dChildFromJSONTyped,
-    Node2dChildToJSON,
-    Node2dChildToJSONTyped,
+    Node2dChildFromWire,
+    Node2dChildFromWireTyped,
+    Node2dChildToWire,
+    Node2dChildToWireTyped,
 } from '../../storyboard/Node2dChild';
 
 /**
@@ -58,43 +58,43 @@ export function instanceOfNode2dAddChildRequest(value: object): value is Node2dA
 /**
  * Decodes JSON data into `Node2dAddChildRequest`.
  */
-export function Node2dAddChildRequestFromJSON(json: any): Node2dAddChildRequest {
-    return Node2dAddChildRequestFromJSONTyped(json, false);
+export function Node2dAddChildRequestFromWire(json: any): Node2dAddChildRequest {
+    return Node2dAddChildRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node2dAddChildRequest`, optionally ignoring discriminators.
  */
-export function Node2dAddChildRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node2dAddChildRequest {
+export function Node2dAddChildRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Node2dAddChildRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'child': Node2dChildFromJSON(json['child']),
-        'node': Node2dFromJSON(json['node']),
+        'child': Node2dChildFromWire(json['child']),
+        'node': Node2dFromWire(json['node']),
     };
 }
 
 /**
  * Encodes `Node2dAddChildRequest` as JSON-compatible data.
  */
-export function Node2dAddChildRequestToJSON(json: any): Node2dAddChildRequest {
-    return Node2dAddChildRequestToJSONTyped(json, false);
+export function Node2dAddChildRequestToWire(json: any): Node2dAddChildRequest {
+    return Node2dAddChildRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node2dAddChildRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node2dAddChildRequestToJSONTyped(value?: Node2dAddChildRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Node2dAddChildRequestToWireTyped(value?: Node2dAddChildRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'child': Node2dChildToJSON(value['child']),
-        'node': Node2dToJSON(value['node']),
+        'child': Node2dChildToWire(value['child']),
+        'node': Node2dToWire(value['node']),
     };
 }
 

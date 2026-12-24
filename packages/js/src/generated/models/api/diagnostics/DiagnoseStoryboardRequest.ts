@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Storyboard } from '../../storyboard/Storyboard';
 import {
-    StoryboardFromJSON,
-    StoryboardFromJSONTyped,
-    StoryboardToJSON,
-    StoryboardToJSONTyped,
+    StoryboardFromWire,
+    StoryboardFromWireTyped,
+    StoryboardToWire,
+    StoryboardToWireTyped,
 } from '../../storyboard/Storyboard';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfDiagnoseStoryboardRequest(value: object): value is Dia
 /**
  * Decodes JSON data into `DiagnoseStoryboardRequest`.
  */
-export function DiagnoseStoryboardRequestFromJSON(json: any): DiagnoseStoryboardRequest {
-    return DiagnoseStoryboardRequestFromJSONTyped(json, false);
+export function DiagnoseStoryboardRequestFromWire(json: any): DiagnoseStoryboardRequest {
+    return DiagnoseStoryboardRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `DiagnoseStoryboardRequest`, optionally ignoring discriminators.
  */
-export function DiagnoseStoryboardRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): DiagnoseStoryboardRequest {
+export function DiagnoseStoryboardRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): DiagnoseStoryboardRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'storyboard': StoryboardFromJSON(json['storyboard']),
+        'storyboard': StoryboardFromWire(json['storyboard']),
     };
 }
 
 /**
  * Encodes `DiagnoseStoryboardRequest` as JSON-compatible data.
  */
-export function DiagnoseStoryboardRequestToJSON(json: any): DiagnoseStoryboardRequest {
-    return DiagnoseStoryboardRequestToJSONTyped(json, false);
+export function DiagnoseStoryboardRequestToWire(json: any): DiagnoseStoryboardRequest {
+    return DiagnoseStoryboardRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `DiagnoseStoryboardRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function DiagnoseStoryboardRequestToJSONTyped(value?: DiagnoseStoryboardRequest | null, ignoreDiscriminator: boolean = false): any {
+export function DiagnoseStoryboardRequestToWireTyped(value?: DiagnoseStoryboardRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'storyboard': StoryboardToJSON(value['storyboard']),
+        'storyboard': StoryboardToWire(value['storyboard']),
     };
 }
 

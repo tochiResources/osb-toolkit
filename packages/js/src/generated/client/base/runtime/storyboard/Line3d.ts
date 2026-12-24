@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Line3dAPI } from '../../../../api/storyboard/Line3dAPI';
 import { Sprite3d as Sprite3dBase } from './Sprite3d';
@@ -46,7 +45,7 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
      * @returns Set the 3d line's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     configure(options: Line3dConfigureOptions): Line3dInfo {
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Line3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Line3dAPI['configure']>[0]));
+        return new Line3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Line3dAPI['configure']>[0]);
     }
 
     /**
@@ -81,7 +80,7 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`endAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Line3dAPI(this.configuration).endAt({ ...options, object: this.value } as Parameters<Line3dAPI['endAt']>[0])).value;
+        return new Line3dAPI(this.configuration).endAt({ ...options, object: this.value } as Parameters<Line3dAPI['endAt']>[0]).value;
     }
 
     /**
@@ -125,7 +124,7 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`startAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Line3dAPI(this.configuration).startAt({ ...options, object: this.value } as Parameters<Line3dAPI['startAt']>[0])).value;
+        return new Line3dAPI(this.configuration).startAt({ ...options, object: this.value } as Parameters<Line3dAPI['startAt']>[0]).value;
     }
 
     /**
@@ -160,7 +159,7 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`stateAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Line3dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Line3dAPI['stateAt']>[0]));
+        return new Line3dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Line3dAPI['stateAt']>[0]);
     }
 
     /**
@@ -195,6 +194,6 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`thicknessAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Line3dAPI(this.configuration).thicknessAt({ ...options, object: this.value } as Parameters<Line3dAPI['thicknessAt']>[0])).value;
+        return new Line3dAPI(this.configuration).thicknessAt({ ...options, object: this.value } as Parameters<Line3dAPI['thicknessAt']>[0]).value;
     }
 }

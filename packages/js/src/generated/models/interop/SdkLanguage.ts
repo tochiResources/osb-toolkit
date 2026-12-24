@@ -45,28 +45,28 @@ export function instanceOfSdkLanguage(value: any): boolean {
 /**
  * Decodes JSON data into `SdkLanguage`.
  */
-export function SdkLanguageFromJSON(json: any): SdkLanguage {
-    return SdkLanguageFromJSONTyped(json, false);
+export function SdkLanguageFromWire(json: any): SdkLanguage {
+    return SdkLanguageFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SdkLanguage`, optionally ignoring discriminators.
  */
-export function SdkLanguageFromJSONTyped(json: any, ignoreDiscriminator: boolean): SdkLanguage {
+export function SdkLanguageFromWireTyped(json: any, ignoreDiscriminator: boolean): SdkLanguage {
     return json as SdkLanguage;
 }
 
 /**
  * Encodes `SdkLanguage` as JSON-compatible data.
  */
-export function SdkLanguageToJSON(value?: SdkLanguage | null): any {
+export function SdkLanguageToWire(value?: SdkLanguage | null): any {
     return value as any;
 }
 
 /**
  * Encodes `SdkLanguage` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SdkLanguageToJSONTyped(value: any, ignoreDiscriminator: boolean): SdkLanguage {
+export function SdkLanguageToWireTyped(value: any, ignoreDiscriminator: boolean): SdkLanguage {
     return value as SdkLanguage;
 }
 

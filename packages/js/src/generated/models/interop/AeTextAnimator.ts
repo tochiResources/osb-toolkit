@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { AeTextSelector } from './AeTextSelector';
 import {
-    AeTextSelectorFromJSON,
-    AeTextSelectorFromJSONTyped,
-    AeTextSelectorToJSON,
-    AeTextSelectorToJSONTyped,
+    AeTextSelectorFromWire,
+    AeTextSelectorFromWireTyped,
+    AeTextSelectorToWire,
+    AeTextSelectorToWireTyped,
 } from './AeTextSelector';
 
 /**
@@ -53,14 +53,14 @@ export function instanceOfAeTextAnimator(value: object): value is AeTextAnimator
 /**
  * Decodes JSON data into `AeTextAnimator`.
  */
-export function AeTextAnimatorFromJSON(json: any): AeTextAnimator {
-    return AeTextAnimatorFromJSONTyped(json, false);
+export function AeTextAnimatorFromWire(json: any): AeTextAnimator {
+    return AeTextAnimatorFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeTextAnimator`, optionally ignoring discriminators.
  */
-export function AeTextAnimatorFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeTextAnimator {
+export function AeTextAnimatorFromWireTyped(json: any, ignoreDiscriminator: boolean): AeTextAnimator {
     if (json == null) {
         return json;
     }
@@ -68,21 +68,21 @@ export function AeTextAnimatorFromJSONTyped(json: any, ignoreDiscriminator: bool
         
         'name': json['name'] == null ? undefined : json['name'],
         'properties': json['properties'] === undefined ? undefined : json['properties'] === null ? null : json['properties'],
-        'selectors': json['selectors'] == null ? undefined : ((json['selectors'] as Array<any>).map(AeTextSelectorFromJSON)),
+        'selectors': json['selectors'] == null ? undefined : ((json['selectors'] as Array<any>).map(AeTextSelectorFromWire)),
     };
 }
 
 /**
  * Encodes `AeTextAnimator` as JSON-compatible data.
  */
-export function AeTextAnimatorToJSON(json: any): AeTextAnimator {
-    return AeTextAnimatorToJSONTyped(json, false);
+export function AeTextAnimatorToWire(json: any): AeTextAnimator {
+    return AeTextAnimatorToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeTextAnimator` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeTextAnimatorToJSONTyped(value?: AeTextAnimator | null, ignoreDiscriminator: boolean = false): any {
+export function AeTextAnimatorToWireTyped(value?: AeTextAnimator | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -91,7 +91,7 @@ export function AeTextAnimatorToJSONTyped(value?: AeTextAnimator | null, ignoreD
         
         'name': value['name'],
         'properties': value['properties'],
-        'selectors': value['selectors'] == null ? undefined : ((value['selectors'] as Array<any>).map(AeTextSelectorToJSON)),
+        'selectors': value['selectors'] == null ? undefined : ((value['selectors'] as Array<any>).map(AeTextSelectorToWire)),
     };
 }
 

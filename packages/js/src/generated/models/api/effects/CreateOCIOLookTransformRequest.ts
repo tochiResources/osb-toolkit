@@ -57,14 +57,14 @@ export function instanceOfCreateOCIOLookTransformRequest(value: object): value i
 /**
  * Decodes JSON data into `CreateOCIOLookTransformRequest`.
  */
-export function CreateOCIOLookTransformRequestFromJSON(json: any): CreateOCIOLookTransformRequest {
-    return CreateOCIOLookTransformRequestFromJSONTyped(json, false);
+export function CreateOCIOLookTransformRequestFromWire(json: any): CreateOCIOLookTransformRequest {
+    return CreateOCIOLookTransformRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateOCIOLookTransformRequest`, optionally ignoring discriminators.
  */
-export function CreateOCIOLookTransformRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateOCIOLookTransformRequest {
+export function CreateOCIOLookTransformRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateOCIOLookTransformRequest {
     if (json == null) {
         return json;
     }
@@ -82,14 +82,14 @@ export function CreateOCIOLookTransformRequestFromJSONTyped(json: any, ignoreDis
 /**
  * Encodes `CreateOCIOLookTransformRequest` as JSON-compatible data.
  */
-export function CreateOCIOLookTransformRequestToJSON(json: any): CreateOCIOLookTransformRequest {
-    return CreateOCIOLookTransformRequestToJSONTyped(json, false);
+export function CreateOCIOLookTransformRequestToWire(json: any): CreateOCIOLookTransformRequest {
+    return CreateOCIOLookTransformRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateOCIOLookTransformRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateOCIOLookTransformRequestToJSONTyped(value?: CreateOCIOLookTransformRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateOCIOLookTransformRequestToWireTyped(value?: CreateOCIOLookTransformRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

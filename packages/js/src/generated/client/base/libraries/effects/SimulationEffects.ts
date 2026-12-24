@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { SimulationEffectsAPI } from '../../../../api/effects/SimulationEffectsAPI';
 import type { Color4 } from '../../../../models/color/Color4';
 import type { Effect } from '../../../../models/effects/Effect';
@@ -64,7 +63,7 @@ export abstract class SimulationEffects {
             : (() => {
                   throw new TypeError(`createBallGrid: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SimulationEffectsAPI(this.configuration).createBallGrid(options));
+        return new SimulationEffectsAPI(this.configuration).createBallGrid(options);
     }
 
     /**
@@ -105,7 +104,7 @@ export abstract class SimulationEffects {
             : (() => {
                   throw new TypeError(`createBubbles: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SimulationEffectsAPI(this.configuration).createBubbles(options));
+        return new SimulationEffectsAPI(this.configuration).createBubbles(options);
     }
 
     /**
@@ -194,7 +193,7 @@ export abstract class SimulationEffects {
             : (() => {
                   throw new TypeError(`createCardDance: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SimulationEffectsAPI(this.configuration).createCardDance(options));
+        return new SimulationEffectsAPI(this.configuration).createCardDance(options);
     }
 
     /**
@@ -256,7 +255,7 @@ export abstract class SimulationEffects {
             : (() => {
                   throw new TypeError(`createCaustics: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SimulationEffectsAPI(this.configuration).createCaustics(options));
+        return new SimulationEffectsAPI(this.configuration).createCaustics(options);
     }
 
     /**
@@ -326,7 +325,7 @@ export abstract class SimulationEffects {
             : (() => {
                   throw new TypeError(`createFoam: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SimulationEffectsAPI(this.configuration).createFoam(options));
+        return new SimulationEffectsAPI(this.configuration).createFoam(options);
     }
 
     /**
@@ -388,7 +387,7 @@ export abstract class SimulationEffects {
             : (() => {
                   throw new TypeError(`createLiquidParticles: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SimulationEffectsAPI(this.configuration).createLiquidParticles(options));
+        return new SimulationEffectsAPI(this.configuration).createLiquidParticles(options);
     }
 
     /**
@@ -446,7 +445,7 @@ export abstract class SimulationEffects {
             : (() => {
                   throw new TypeError(`createParticleEmitter2D: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SimulationEffectsAPI(this.configuration).createParticleEmitter2D(options));
+        return new SimulationEffectsAPI(this.configuration).createParticleEmitter2D(options);
     }
 
     /**
@@ -547,7 +546,7 @@ export abstract class SimulationEffects {
             : (() => {
                   throw new TypeError(`createParticleEmitter3D: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SimulationEffectsAPI(this.configuration).createParticleEmitter3D(options));
+        return new SimulationEffectsAPI(this.configuration).createParticleEmitter3D(options);
     }
 
     /**
@@ -678,7 +677,7 @@ export abstract class SimulationEffects {
             : (() => {
                   throw new TypeError(`createParticlePlayground: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SimulationEffectsAPI(this.configuration).createParticlePlayground(options));
+        return new SimulationEffectsAPI(this.configuration).createParticlePlayground(options);
     }
 
     /**
@@ -716,7 +715,7 @@ export abstract class SimulationEffects {
             : (() => {
                   throw new TypeError(`createPixelScatter: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SimulationEffectsAPI(this.configuration).createPixelScatter(options));
+        return new SimulationEffectsAPI(this.configuration).createPixelScatter(options);
     }
 
     /**
@@ -760,7 +759,7 @@ export abstract class SimulationEffects {
             : (() => {
                   throw new TypeError(`createPixelShatter: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SimulationEffectsAPI(this.configuration).createPixelShatter(options));
+        return new SimulationEffectsAPI(this.configuration).createPixelShatter(options);
     }
 
     /**
@@ -813,7 +812,7 @@ export abstract class SimulationEffects {
             : (() => {
                   throw new TypeError(`createRainfall: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SimulationEffectsAPI(this.configuration).createRainfall(options));
+        return new SimulationEffectsAPI(this.configuration).createRainfall(options);
     }
 
     /**
@@ -907,7 +906,7 @@ export abstract class SimulationEffects {
             : (() => {
                   throw new TypeError(`createShatter: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SimulationEffectsAPI(this.configuration).createShatter(options));
+        return new SimulationEffectsAPI(this.configuration).createShatter(options);
     }
 
     /**
@@ -967,7 +966,7 @@ export abstract class SimulationEffects {
             : (() => {
                   throw new TypeError(`createSnowfall: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SimulationEffectsAPI(this.configuration).createSnowfall(options));
+        return new SimulationEffectsAPI(this.configuration).createSnowfall(options);
     }
 
     /**
@@ -1008,7 +1007,7 @@ export abstract class SimulationEffects {
             : (() => {
                   throw new TypeError(`createStarfield: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SimulationEffectsAPI(this.configuration).createStarfield(options));
+        return new SimulationEffectsAPI(this.configuration).createStarfield(options);
     }
 
     /**
@@ -1063,7 +1062,7 @@ export abstract class SimulationEffects {
             : (() => {
                   throw new TypeError(`createSurfaceFibers: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SimulationEffectsAPI(this.configuration).createSurfaceFibers(options));
+        return new SimulationEffectsAPI(this.configuration).createSurfaceFibers(options);
     }
 
     /**
@@ -1115,7 +1114,7 @@ export abstract class SimulationEffects {
             : (() => {
                   throw new TypeError(`createWaterRipples: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SimulationEffectsAPI(this.configuration).createWaterRipples(options));
+        return new SimulationEffectsAPI(this.configuration).createWaterRipples(options);
     }
 
     /**
@@ -1184,6 +1183,6 @@ export abstract class SimulationEffects {
             : (() => {
                   throw new TypeError(`createWaveWorld: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new SimulationEffectsAPI(this.configuration).createWaveWorld(options));
+        return new SimulationEffectsAPI(this.configuration).createWaveWorld(options);
     }
 }

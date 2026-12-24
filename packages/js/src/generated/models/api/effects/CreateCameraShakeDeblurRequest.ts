@@ -65,14 +65,14 @@ export function instanceOfCreateCameraShakeDeblurRequest(value: object): value i
 /**
  * Decodes JSON data into `CreateCameraShakeDeblurRequest`.
  */
-export function CreateCameraShakeDeblurRequestFromJSON(json: any): CreateCameraShakeDeblurRequest {
-    return CreateCameraShakeDeblurRequestFromJSONTyped(json, false);
+export function CreateCameraShakeDeblurRequestFromWire(json: any): CreateCameraShakeDeblurRequest {
+    return CreateCameraShakeDeblurRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateCameraShakeDeblurRequest`, optionally ignoring discriminators.
  */
-export function CreateCameraShakeDeblurRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCameraShakeDeblurRequest {
+export function CreateCameraShakeDeblurRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateCameraShakeDeblurRequest {
     if (json == null) {
         return json;
     }
@@ -92,14 +92,14 @@ export function CreateCameraShakeDeblurRequestFromJSONTyped(json: any, ignoreDis
 /**
  * Encodes `CreateCameraShakeDeblurRequest` as JSON-compatible data.
  */
-export function CreateCameraShakeDeblurRequestToJSON(json: any): CreateCameraShakeDeblurRequest {
-    return CreateCameraShakeDeblurRequestToJSONTyped(json, false);
+export function CreateCameraShakeDeblurRequestToWire(json: any): CreateCameraShakeDeblurRequest {
+    return CreateCameraShakeDeblurRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateCameraShakeDeblurRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateCameraShakeDeblurRequestToJSONTyped(value?: CreateCameraShakeDeblurRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateCameraShakeDeblurRequestToWireTyped(value?: CreateCameraShakeDeblurRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

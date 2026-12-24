@@ -61,14 +61,14 @@ export function instanceOfCreateBrushStrokesRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateBrushStrokesRequest`.
  */
-export function CreateBrushStrokesRequestFromJSON(json: any): CreateBrushStrokesRequest {
-    return CreateBrushStrokesRequestFromJSONTyped(json, false);
+export function CreateBrushStrokesRequestFromWire(json: any): CreateBrushStrokesRequest {
+    return CreateBrushStrokesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateBrushStrokesRequest`, optionally ignoring discriminators.
  */
-export function CreateBrushStrokesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBrushStrokesRequest {
+export function CreateBrushStrokesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateBrushStrokesRequest {
     if (json == null) {
         return json;
     }
@@ -87,14 +87,14 @@ export function CreateBrushStrokesRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateBrushStrokesRequest` as JSON-compatible data.
  */
-export function CreateBrushStrokesRequestToJSON(json: any): CreateBrushStrokesRequest {
-    return CreateBrushStrokesRequestToJSONTyped(json, false);
+export function CreateBrushStrokesRequestToWire(json: any): CreateBrushStrokesRequest {
+    return CreateBrushStrokesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateBrushStrokesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateBrushStrokesRequestToJSONTyped(value?: CreateBrushStrokesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateBrushStrokesRequestToWireTyped(value?: CreateBrushStrokesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

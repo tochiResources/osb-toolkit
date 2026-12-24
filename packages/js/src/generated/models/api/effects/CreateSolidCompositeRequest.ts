@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -56,21 +56,21 @@ export function instanceOfCreateSolidCompositeRequest(value: object): value is C
 /**
  * Decodes JSON data into `CreateSolidCompositeRequest`.
  */
-export function CreateSolidCompositeRequestFromJSON(json: any): CreateSolidCompositeRequest {
-    return CreateSolidCompositeRequestFromJSONTyped(json, false);
+export function CreateSolidCompositeRequestFromWire(json: any): CreateSolidCompositeRequest {
+    return CreateSolidCompositeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateSolidCompositeRequest`, optionally ignoring discriminators.
  */
-export function CreateSolidCompositeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateSolidCompositeRequest {
+export function CreateSolidCompositeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateSolidCompositeRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'blendingMode': json['blendingMode'] === undefined ? undefined : json['blendingMode'] === null ? null : json['blendingMode'],
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
         'opacity': json['opacity'] === undefined ? undefined : json['opacity'] === null ? null : json['opacity'],
         'sourceOpacity': json['sourceOpacity'] === undefined ? undefined : json['sourceOpacity'] === null ? null : json['sourceOpacity'],
     };
@@ -79,14 +79,14 @@ export function CreateSolidCompositeRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `CreateSolidCompositeRequest` as JSON-compatible data.
  */
-export function CreateSolidCompositeRequestToJSON(json: any): CreateSolidCompositeRequest {
-    return CreateSolidCompositeRequestToJSONTyped(json, false);
+export function CreateSolidCompositeRequestToWire(json: any): CreateSolidCompositeRequest {
+    return CreateSolidCompositeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateSolidCompositeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateSolidCompositeRequestToJSONTyped(value?: CreateSolidCompositeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateSolidCompositeRequestToWireTyped(value?: CreateSolidCompositeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -94,7 +94,7 @@ export function CreateSolidCompositeRequestToJSONTyped(value?: CreateSolidCompos
     return {
         
         'blendingMode': value['blendingMode'],
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
         'opacity': value['opacity'],
         'sourceOpacity': value['sourceOpacity'],
     };

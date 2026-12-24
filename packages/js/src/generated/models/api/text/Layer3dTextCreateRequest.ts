@@ -15,38 +15,38 @@
 import { mapValues } from '../../../runtime';
 import type { Layer3d } from '../../storyboard/Layer3d';
 import {
-    Layer3dFromJSON,
-    Layer3dFromJSONTyped,
-    Layer3dToJSON,
-    Layer3dToJSONTyped,
+    Layer3dFromWire,
+    Layer3dFromWireTyped,
+    Layer3dToWire,
+    Layer3dToWireTyped,
 } from '../../storyboard/Layer3d';
 import type { OsbOrigin } from '../../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../../core/OsbOrigin';
 import type { TextStyle } from '../../text/TextStyle';
 import {
-    TextStyleFromJSON,
-    TextStyleFromJSONTyped,
-    TextStyleToJSON,
-    TextStyleToJSONTyped,
+    TextStyleFromWire,
+    TextStyleFromWireTyped,
+    TextStyleToWire,
+    TextStyleToWireTyped,
 } from '../../text/TextStyle';
 import type { TextUnit } from '../../text/TextUnit';
 import {
-    TextUnitFromJSON,
-    TextUnitFromJSONTyped,
-    TextUnitToJSON,
-    TextUnitToJSONTyped,
+    TextUnitFromWire,
+    TextUnitFromWireTyped,
+    TextUnitToWire,
+    TextUnitToWireTyped,
 } from '../../text/TextUnit';
 import type { Vector3 } from '../../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../../core/Vector3';
 
 /**
@@ -106,55 +106,55 @@ export function instanceOfLayer3dTextCreateRequest(value: object): value is Laye
 /**
  * Decodes JSON data into `Layer3dTextCreateRequest`.
  */
-export function Layer3dTextCreateRequestFromJSON(json: any): Layer3dTextCreateRequest {
-    return Layer3dTextCreateRequestFromJSONTyped(json, false);
+export function Layer3dTextCreateRequestFromWire(json: any): Layer3dTextCreateRequest {
+    return Layer3dTextCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Layer3dTextCreateRequest`, optionally ignoring discriminators.
  */
-export function Layer3dTextCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Layer3dTextCreateRequest {
+export function Layer3dTextCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Layer3dTextCreateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'anchor': json['anchor'] == null ? undefined : OsbOriginFromJSON(json['anchor']),
+        'anchor': json['anchor'] == null ? undefined : OsbOriginFromWire(json['anchor']),
         'directory': json['directory'] == null ? undefined : json['directory'],
-        'layer': Layer3dFromJSON(json['layer']),
+        'layer': Layer3dFromWire(json['layer']),
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'position': json['position'] == null ? undefined : Vector3FromJSON(json['position']),
-        'style': json['style'] == null ? undefined : TextStyleFromJSON(json['style']),
+        'position': json['position'] == null ? undefined : Vector3FromWire(json['position']),
+        'style': json['style'] == null ? undefined : TextStyleFromWire(json['style']),
         'text': json['text'],
-        'unit': json['unit'] == null ? undefined : TextUnitFromJSON(json['unit']),
+        'unit': json['unit'] == null ? undefined : TextUnitFromWire(json['unit']),
     };
 }
 
 /**
  * Encodes `Layer3dTextCreateRequest` as JSON-compatible data.
  */
-export function Layer3dTextCreateRequestToJSON(json: any): Layer3dTextCreateRequest {
-    return Layer3dTextCreateRequestToJSONTyped(json, false);
+export function Layer3dTextCreateRequestToWire(json: any): Layer3dTextCreateRequest {
+    return Layer3dTextCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Layer3dTextCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Layer3dTextCreateRequestToJSONTyped(value?: Layer3dTextCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Layer3dTextCreateRequestToWireTyped(value?: Layer3dTextCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'anchor': OsbOriginToJSON(value['anchor']),
+        'anchor': OsbOriginToWire(value['anchor']),
         'directory': value['directory'],
-        'layer': Layer3dToJSON(value['layer']),
+        'layer': Layer3dToWire(value['layer']),
         'name': value['name'],
-        'position': Vector3ToJSON(value['position']),
-        'style': TextStyleToJSON(value['style']),
+        'position': Vector3ToWire(value['position']),
+        'style': TextStyleToWire(value['style']),
         'text': value['text'],
-        'unit': TextUnitToJSON(value['unit']),
+        'unit': TextUnitToWire(value['unit']),
     };
 }
 

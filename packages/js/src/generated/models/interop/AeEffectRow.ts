@@ -85,14 +85,14 @@ export function instanceOfAeEffectRow(value: object): value is AeEffectRow {
 /**
  * Decodes JSON data into `AeEffectRow`.
  */
-export function AeEffectRowFromJSON(json: any): AeEffectRow {
-    return AeEffectRowFromJSONTyped(json, false);
+export function AeEffectRowFromWire(json: any): AeEffectRow {
+    return AeEffectRowFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeEffectRow`, optionally ignoring discriminators.
  */
-export function AeEffectRowFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeEffectRow {
+export function AeEffectRowFromWireTyped(json: any, ignoreDiscriminator: boolean): AeEffectRow {
     if (json == null) {
         return json;
     }
@@ -117,14 +117,14 @@ export function AeEffectRowFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `AeEffectRow` as JSON-compatible data.
  */
-export function AeEffectRowToJSON(json: any): AeEffectRow {
-    return AeEffectRowToJSONTyped(json, false);
+export function AeEffectRowToWire(json: any): AeEffectRow {
+    return AeEffectRowToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeEffectRow` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeEffectRowToJSONTyped(value?: AeEffectRow | null, ignoreDiscriminator: boolean = false): any {
+export function AeEffectRowToWireTyped(value?: AeEffectRow | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

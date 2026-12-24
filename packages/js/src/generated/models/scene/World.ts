@@ -15,66 +15,66 @@
 import { mapValues } from '../../runtime';
 import type { Keyframe1 } from '../keyframe/Keyframe1';
 import {
-    Keyframe1FromJSON,
-    Keyframe1FromJSONTyped,
-    Keyframe1ToJSON,
-    Keyframe1ToJSONTyped,
+    Keyframe1FromWire,
+    Keyframe1FromWireTyped,
+    Keyframe1ToWire,
+    Keyframe1ToWireTyped,
 } from '../keyframe/Keyframe1';
 import type { Keyframe3 } from '../keyframe/Keyframe3';
 import {
-    Keyframe3FromJSON,
-    Keyframe3FromJSONTyped,
-    Keyframe3ToJSON,
-    Keyframe3ToJSONTyped,
+    Keyframe3FromWire,
+    Keyframe3FromWireTyped,
+    Keyframe3ToWire,
+    Keyframe3ToWireTyped,
 } from '../keyframe/Keyframe3';
 import type { Keyframe4 } from '../keyframe/Keyframe4';
 import {
-    Keyframe4FromJSON,
-    Keyframe4FromJSONTyped,
-    Keyframe4ToJSON,
-    Keyframe4ToJSONTyped,
+    Keyframe4FromWire,
+    Keyframe4FromWireTyped,
+    Keyframe4ToWire,
+    Keyframe4ToWireTyped,
 } from '../keyframe/Keyframe4';
 import type { Node3d } from '../storyboard/Node3d';
 import {
-    Node3dFromJSON,
-    Node3dFromJSONTyped,
-    Node3dToJSON,
-    Node3dToJSONTyped,
+    Node3dFromWire,
+    Node3dFromWireTyped,
+    Node3dToWire,
+    Node3dToWireTyped,
 } from '../storyboard/Node3d';
 import type { Scene } from './Scene';
 import {
-    SceneFromJSON,
-    SceneFromJSONTyped,
-    SceneToJSON,
-    SceneToJSONTyped,
+    SceneFromWire,
+    SceneFromWireTyped,
+    SceneToWire,
+    SceneToWireTyped,
 } from './Scene';
 import type { SceneCameraValue } from './SceneCameraValue';
 import {
-    SceneCameraValueFromJSON,
-    SceneCameraValueFromJSONTyped,
-    SceneCameraValueToJSON,
-    SceneCameraValueToJSONTyped,
+    SceneCameraValueFromWire,
+    SceneCameraValueFromWireTyped,
+    SceneCameraValueToWire,
+    SceneCameraValueToWireTyped,
 } from './SceneCameraValue';
 import type { TimelineContext } from '../timeline/TimelineContext';
 import {
-    TimelineContextFromJSON,
-    TimelineContextFromJSONTyped,
-    TimelineContextToJSON,
-    TimelineContextToJSONTyped,
+    TimelineContextFromWire,
+    TimelineContextFromWireTyped,
+    TimelineContextToWire,
+    TimelineContextToWireTyped,
 } from '../timeline/TimelineContext';
 import type { TransformTimeline3d } from '../storyboard/TransformTimeline3d';
 import {
-    TransformTimeline3dFromJSON,
-    TransformTimeline3dFromJSONTyped,
-    TransformTimeline3dToJSON,
-    TransformTimeline3dToJSONTyped,
+    TransformTimeline3dFromWire,
+    TransformTimeline3dFromWireTyped,
+    TransformTimeline3dToWire,
+    TransformTimeline3dToWireTyped,
 } from '../storyboard/TransformTimeline3d';
 import type { WorldSpace } from './WorldSpace';
 import {
-    WorldSpaceFromJSON,
-    WorldSpaceFromJSONTyped,
-    WorldSpaceToJSON,
-    WorldSpaceToJSONTyped,
+    WorldSpaceFromWire,
+    WorldSpaceFromWireTyped,
+    WorldSpaceToWire,
+    WorldSpaceToWireTyped,
 } from './WorldSpace';
 
 /**
@@ -178,79 +178,79 @@ export function instanceOfWorld(value: object): value is World {
 /**
  * Decodes JSON data into `World`.
  */
-export function WorldFromJSON(json: any): World {
-    return WorldFromJSONTyped(json, false);
+export function WorldFromWire(json: any): World {
+    return WorldFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `World`, optionally ignoring discriminators.
  */
-export function WorldFromJSONTyped(json: any, ignoreDiscriminator: boolean): World {
+export function WorldFromWireTyped(json: any, ignoreDiscriminator: boolean): World {
     if (json == null) {
         return json;
     }
     return {
         
-        'cameras': json['cameras'] == null ? undefined : ((json['cameras'] as Array<any>).map(SceneCameraValueFromJSON)),
-        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Node3dFromJSON)),
-        'color': json['color'] == null ? undefined : ((json['color'] as Array<any>).map(Keyframe4FromJSON)),
+        'cameras': json['cameras'] == null ? undefined : ((json['cameras'] as Array<any>).map(SceneCameraValueFromWire)),
+        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Node3dFromWire)),
+        'color': json['color'] == null ? undefined : ((json['color'] as Array<any>).map(Keyframe4FromWire)),
         'endTime': json['endTime'] === undefined ? undefined : json['endTime'] === null ? null : json['endTime'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'opacity': json['opacity'] == null ? undefined : ((json['opacity'] as Array<any>).map(Keyframe1FromJSON)),
-        'orientation': json['orientation'] == null ? undefined : ((json['orientation'] as Array<any>).map(Keyframe4FromJSON)),
-        'pivot': json['pivot'] == null ? undefined : ((json['pivot'] as Array<any>).map(Keyframe3FromJSON)),
-        'position': json['position'] == null ? undefined : ((json['position'] as Array<any>).map(Keyframe3FromJSON)),
-        'rotation': json['rotation'] == null ? undefined : ((json['rotation'] as Array<any>).map(Keyframe3FromJSON)),
-        'rotationX': json['rotationX'] == null ? undefined : ((json['rotationX'] as Array<any>).map(Keyframe1FromJSON)),
-        'rotationY': json['rotationY'] == null ? undefined : ((json['rotationY'] as Array<any>).map(Keyframe1FromJSON)),
-        'rotationZ': json['rotationZ'] == null ? undefined : ((json['rotationZ'] as Array<any>).map(Keyframe1FromJSON)),
-        'scale': json['scale'] == null ? undefined : ((json['scale'] as Array<any>).map(Keyframe3FromJSON)),
-        'scenes': json['scenes'] == null ? undefined : ((json['scenes'] as Array<any>).map(SceneFromJSON)),
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : WorldSpaceFromJSON(json['space']),
+        'opacity': json['opacity'] == null ? undefined : ((json['opacity'] as Array<any>).map(Keyframe1FromWire)),
+        'orientation': json['orientation'] == null ? undefined : ((json['orientation'] as Array<any>).map(Keyframe4FromWire)),
+        'pivot': json['pivot'] == null ? undefined : ((json['pivot'] as Array<any>).map(Keyframe3FromWire)),
+        'position': json['position'] == null ? undefined : ((json['position'] as Array<any>).map(Keyframe3FromWire)),
+        'rotation': json['rotation'] == null ? undefined : ((json['rotation'] as Array<any>).map(Keyframe3FromWire)),
+        'rotationX': json['rotationX'] == null ? undefined : ((json['rotationX'] as Array<any>).map(Keyframe1FromWire)),
+        'rotationY': json['rotationY'] == null ? undefined : ((json['rotationY'] as Array<any>).map(Keyframe1FromWire)),
+        'rotationZ': json['rotationZ'] == null ? undefined : ((json['rotationZ'] as Array<any>).map(Keyframe1FromWire)),
+        'scale': json['scale'] == null ? undefined : ((json['scale'] as Array<any>).map(Keyframe3FromWire)),
+        'scenes': json['scenes'] == null ? undefined : ((json['scenes'] as Array<any>).map(SceneFromWire)),
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : WorldSpaceFromWire(json['space']),
         'startTime': json['startTime'] === undefined ? undefined : json['startTime'] === null ? null : json['startTime'],
-        'timeline': json['timeline'] === undefined ? undefined : json['timeline'] === null ? null : TransformTimeline3dFromJSON(json['timeline']),
-        'timelines': json['timelines'] == null ? undefined : ((json['timelines'] as Array<any>).map(TimelineContextFromJSON)),
-        'zDepth': json['zDepth'] == null ? undefined : ((json['zDepth'] as Array<any>).map(Keyframe1FromJSON)),
+        'timeline': json['timeline'] === undefined ? undefined : json['timeline'] === null ? null : TransformTimeline3dFromWire(json['timeline']),
+        'timelines': json['timelines'] == null ? undefined : ((json['timelines'] as Array<any>).map(TimelineContextFromWire)),
+        'zDepth': json['zDepth'] == null ? undefined : ((json['zDepth'] as Array<any>).map(Keyframe1FromWire)),
     };
 }
 
 /**
  * Encodes `World` as JSON-compatible data.
  */
-export function WorldToJSON(json: any): World {
-    return WorldToJSONTyped(json, false);
+export function WorldToWire(json: any): World {
+    return WorldToWireTyped(json, false);
 }
 
 /**
  * Encodes `World` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function WorldToJSONTyped(value?: World | null, ignoreDiscriminator: boolean = false): any {
+export function WorldToWireTyped(value?: World | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'cameras': value['cameras'] == null ? undefined : ((value['cameras'] as Array<any>).map(SceneCameraValueToJSON)),
-        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Node3dToJSON)),
-        'color': value['color'] == null ? undefined : ((value['color'] as Array<any>).map(Keyframe4ToJSON)),
+        'cameras': value['cameras'] == null ? undefined : ((value['cameras'] as Array<any>).map(SceneCameraValueToWire)),
+        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Node3dToWire)),
+        'color': value['color'] == null ? undefined : ((value['color'] as Array<any>).map(Keyframe4ToWire)),
         'endTime': value['endTime'],
         'name': value['name'],
-        'opacity': value['opacity'] == null ? undefined : ((value['opacity'] as Array<any>).map(Keyframe1ToJSON)),
-        'orientation': value['orientation'] == null ? undefined : ((value['orientation'] as Array<any>).map(Keyframe4ToJSON)),
-        'pivot': value['pivot'] == null ? undefined : ((value['pivot'] as Array<any>).map(Keyframe3ToJSON)),
-        'position': value['position'] == null ? undefined : ((value['position'] as Array<any>).map(Keyframe3ToJSON)),
-        'rotation': value['rotation'] == null ? undefined : ((value['rotation'] as Array<any>).map(Keyframe3ToJSON)),
-        'rotationX': value['rotationX'] == null ? undefined : ((value['rotationX'] as Array<any>).map(Keyframe1ToJSON)),
-        'rotationY': value['rotationY'] == null ? undefined : ((value['rotationY'] as Array<any>).map(Keyframe1ToJSON)),
-        'rotationZ': value['rotationZ'] == null ? undefined : ((value['rotationZ'] as Array<any>).map(Keyframe1ToJSON)),
-        'scale': value['scale'] == null ? undefined : ((value['scale'] as Array<any>).map(Keyframe3ToJSON)),
-        'scenes': value['scenes'] == null ? undefined : ((value['scenes'] as Array<any>).map(SceneToJSON)),
-        'space': WorldSpaceToJSON(value['space']),
+        'opacity': value['opacity'] == null ? undefined : ((value['opacity'] as Array<any>).map(Keyframe1ToWire)),
+        'orientation': value['orientation'] == null ? undefined : ((value['orientation'] as Array<any>).map(Keyframe4ToWire)),
+        'pivot': value['pivot'] == null ? undefined : ((value['pivot'] as Array<any>).map(Keyframe3ToWire)),
+        'position': value['position'] == null ? undefined : ((value['position'] as Array<any>).map(Keyframe3ToWire)),
+        'rotation': value['rotation'] == null ? undefined : ((value['rotation'] as Array<any>).map(Keyframe3ToWire)),
+        'rotationX': value['rotationX'] == null ? undefined : ((value['rotationX'] as Array<any>).map(Keyframe1ToWire)),
+        'rotationY': value['rotationY'] == null ? undefined : ((value['rotationY'] as Array<any>).map(Keyframe1ToWire)),
+        'rotationZ': value['rotationZ'] == null ? undefined : ((value['rotationZ'] as Array<any>).map(Keyframe1ToWire)),
+        'scale': value['scale'] == null ? undefined : ((value['scale'] as Array<any>).map(Keyframe3ToWire)),
+        'scenes': value['scenes'] == null ? undefined : ((value['scenes'] as Array<any>).map(SceneToWire)),
+        'space': WorldSpaceToWire(value['space']),
         'startTime': value['startTime'],
-        'timeline': TransformTimeline3dToJSON(value['timeline']),
-        'timelines': value['timelines'] == null ? undefined : ((value['timelines'] as Array<any>).map(TimelineContextToJSON)),
-        'zDepth': value['zDepth'] == null ? undefined : ((value['zDepth'] as Array<any>).map(Keyframe1ToJSON)),
+        'timeline': TransformTimeline3dToWire(value['timeline']),
+        'timelines': value['timelines'] == null ? undefined : ((value['timelines'] as Array<any>).map(TimelineContextToWire)),
+        'zDepth': value['zDepth'] == null ? undefined : ((value['zDepth'] as Array<any>).map(Keyframe1ToWire)),
     };
 }
 

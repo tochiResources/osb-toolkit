@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { RgbaColor } from '../../color/RgbaColor';
 import {
-    RgbaColorFromJSON,
-    RgbaColorFromJSONTyped,
-    RgbaColorToJSON,
-    RgbaColorToJSONTyped,
+    RgbaColorFromWire,
+    RgbaColorFromWireTyped,
+    RgbaColorToWire,
+    RgbaColorToWireTyped,
 } from '../../color/RgbaColor';
 import type { Shape } from '../../image/Shape';
 import {
-    ShapeFromJSON,
-    ShapeFromJSONTyped,
-    ShapeToJSON,
-    ShapeToJSONTyped,
+    ShapeFromWire,
+    ShapeFromWireTyped,
+    ShapeToWire,
+    ShapeToWireTyped,
 } from '../../image/Shape';
 
 /**
@@ -75,23 +75,23 @@ export function instanceOfRenderShapesRequest(value: object): value is RenderSha
 /**
  * Decodes JSON data into `RenderShapesRequest`.
  */
-export function RenderShapesRequestFromJSON(json: any): RenderShapesRequest {
-    return RenderShapesRequestFromJSONTyped(json, false);
+export function RenderShapesRequestFromWire(json: any): RenderShapesRequest {
+    return RenderShapesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `RenderShapesRequest`, optionally ignoring discriminators.
  */
-export function RenderShapesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): RenderShapesRequest {
+export function RenderShapesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): RenderShapesRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'background': json['background'] === undefined ? undefined : json['background'] === null ? null : RgbaColorFromJSON(json['background']),
+        'background': json['background'] === undefined ? undefined : json['background'] === null ? null : RgbaColorFromWire(json['background']),
         'height': json['height'],
         'output': json['output'],
-        'shapes': ((json['shapes'] as Array<any>).map(ShapeFromJSON)),
+        'shapes': ((json['shapes'] as Array<any>).map(ShapeFromWire)),
         'supersample': json['supersample'] === undefined ? undefined : json['supersample'] === null ? null : json['supersample'],
         'width': json['width'],
     };
@@ -100,24 +100,24 @@ export function RenderShapesRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `RenderShapesRequest` as JSON-compatible data.
  */
-export function RenderShapesRequestToJSON(json: any): RenderShapesRequest {
-    return RenderShapesRequestToJSONTyped(json, false);
+export function RenderShapesRequestToWire(json: any): RenderShapesRequest {
+    return RenderShapesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `RenderShapesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function RenderShapesRequestToJSONTyped(value?: RenderShapesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function RenderShapesRequestToWireTyped(value?: RenderShapesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'background': RgbaColorToJSON(value['background']),
+        'background': RgbaColorToWire(value['background']),
         'height': value['height'],
         'output': value['output'],
-        'shapes': ((value['shapes'] as Array<any>).map(ShapeToJSON)),
+        'shapes': ((value['shapes'] as Array<any>).map(ShapeToWire)),
         'supersample': value['supersample'],
         'width': value['width'],
     };

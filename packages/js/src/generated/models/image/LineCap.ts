@@ -45,28 +45,28 @@ export function instanceOfLineCap(value: any): boolean {
 /**
  * Decodes JSON data into `LineCap`.
  */
-export function LineCapFromJSON(json: any): LineCap {
-    return LineCapFromJSONTyped(json, false);
+export function LineCapFromWire(json: any): LineCap {
+    return LineCapFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `LineCap`, optionally ignoring discriminators.
  */
-export function LineCapFromJSONTyped(json: any, ignoreDiscriminator: boolean): LineCap {
+export function LineCapFromWireTyped(json: any, ignoreDiscriminator: boolean): LineCap {
     return json as LineCap;
 }
 
 /**
  * Encodes `LineCap` as JSON-compatible data.
  */
-export function LineCapToJSON(value?: LineCap | null): any {
+export function LineCapToWire(value?: LineCap | null): any {
     return value as any;
 }
 
 /**
  * Encodes `LineCap` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function LineCapToJSONTyped(value: any, ignoreDiscriminator: boolean): LineCap {
+export function LineCapToWireTyped(value: any, ignoreDiscriminator: boolean): LineCap {
     return value as LineCap;
 }
 

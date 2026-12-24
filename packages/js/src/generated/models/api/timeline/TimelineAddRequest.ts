@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Channel2d } from '../../keyframe/Channel2d';
 import {
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
-    Channel2dToJSONTyped,
+    Channel2dFromWire,
+    Channel2dFromWireTyped,
+    Channel2dToWire,
+    Channel2dToWireTyped,
 } from '../../keyframe/Channel2d';
 import type { TimelineTree } from '../../timeline/TimelineTree';
 import {
-    TimelineTreeFromJSON,
-    TimelineTreeFromJSONTyped,
-    TimelineTreeToJSON,
-    TimelineTreeToJSONTyped,
+    TimelineTreeFromWire,
+    TimelineTreeFromWireTyped,
+    TimelineTreeToWire,
+    TimelineTreeToWireTyped,
 } from '../../timeline/TimelineTree';
 
 /**
@@ -61,45 +61,45 @@ export function instanceOfTimelineAddRequest(value: object): value is TimelineAd
 /**
  * Decodes JSON data into `TimelineAddRequest`.
  */
-export function TimelineAddRequestFromJSON(json: any): TimelineAddRequest {
-    return TimelineAddRequestFromJSONTyped(json, false);
+export function TimelineAddRequestFromWire(json: any): TimelineAddRequest {
+    return TimelineAddRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineAddRequest`, optionally ignoring discriminators.
  */
-export function TimelineAddRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineAddRequest {
+export function TimelineAddRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineAddRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'channel': Channel2dFromJSON(json['channel']),
+        'channel': Channel2dFromWire(json['channel']),
         'start': json['start'] === undefined ? undefined : json['start'] === null ? null : json['start'],
-        'timeline': TimelineTreeFromJSON(json['timeline']),
+        'timeline': TimelineTreeFromWire(json['timeline']),
     };
 }
 
 /**
  * Encodes `TimelineAddRequest` as JSON-compatible data.
  */
-export function TimelineAddRequestToJSON(json: any): TimelineAddRequest {
-    return TimelineAddRequestToJSONTyped(json, false);
+export function TimelineAddRequestToWire(json: any): TimelineAddRequest {
+    return TimelineAddRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineAddRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineAddRequestToJSONTyped(value?: TimelineAddRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineAddRequestToWireTyped(value?: TimelineAddRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'channel': Channel2dToJSON(value['channel']),
+        'channel': Channel2dToWire(value['channel']),
         'start': value['start'],
-        'timeline': TimelineTreeToJSON(value['timeline']),
+        'timeline': TimelineTreeToWire(value['timeline']),
     };
 }
 

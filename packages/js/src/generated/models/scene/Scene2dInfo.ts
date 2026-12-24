@@ -16,24 +16,24 @@ import { mapValues } from '../../runtime';
 import type { Object2dInfo as ParentModel } from '../storyboard/Object2dInfo';
 import type { Node2dInfo } from '../storyboard/Node2dInfo';
 import {
-    Node2dInfoFromJSON,
-    Node2dInfoFromJSONTyped,
-    Node2dInfoToJSON,
-    Node2dInfoToJSONTyped,
+    Node2dInfoFromWire,
+    Node2dInfoFromWireTyped,
+    Node2dInfoToWire,
+    Node2dInfoToWireTyped,
 } from '../storyboard/Node2dInfo';
 import type { Object2dInfo } from '../storyboard/Object2dInfo';
 import {
-    Object2dInfoFromJSON,
-    Object2dInfoFromJSONTyped,
-    Object2dInfoToJSON,
-    Object2dInfoToJSONTyped,
+    Object2dInfoFromWire,
+    Object2dInfoFromWireTyped,
+    Object2dInfoToWire,
+    Object2dInfoToWireTyped,
 } from '../storyboard/Object2dInfo';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../core/OsbLayer';
 
 /**
@@ -78,29 +78,29 @@ export function instanceOfScene2dInfo(value: object): value is Scene2dInfo {
 /**
  * Decodes JSON data into `Scene2dInfo`.
  */
-export function Scene2dInfoFromJSON(json: any): Scene2dInfo {
-    return Scene2dInfoFromJSONTyped(json, false);
+export function Scene2dInfoFromWire(json: any): Scene2dInfo {
+    return Scene2dInfoFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Scene2dInfo`, optionally ignoring discriminators.
  */
-export function Scene2dInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene2dInfo {
+export function Scene2dInfoFromWireTyped(json: any, ignoreDiscriminator: boolean): Scene2dInfo {
     if (json == null) {
         return json;
     }
     return {
         
-        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Object2dInfoFromJSON)),
+        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Object2dInfoFromWire)),
         'commandSplitThreshold': json['commandSplitThreshold'] == null ? undefined : json['commandSplitThreshold'],
         'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
         'exclude': json['exclude'] == null ? undefined : json['exclude'],
         'index': json['index'],
-        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
+        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromWire(json['layer']),
         'lodDisabled': json['lodDisabled'] == null ? undefined : json['lodDisabled'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'endTime': json['endTime'] === undefined ? undefined : json['endTime'] === null ? null : json['endTime'],
-        'root': json['root'] === undefined ? undefined : json['root'] === null ? null : Node2dInfoFromJSON(json['root']),
+        'root': json['root'] === undefined ? undefined : json['root'] === null ? null : Node2dInfoFromWire(json['root']),
         'sceneIndex': json['sceneIndex'] === undefined ? undefined : json['sceneIndex'] === null ? null : json['sceneIndex'],
         'startTime': json['startTime'] === undefined ? undefined : json['startTime'] === null ? null : json['startTime'],
         'timelineCount': json['timelineCount'] == null ? undefined : json['timelineCount'],
@@ -110,30 +110,30 @@ export function Scene2dInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `Scene2dInfo` as JSON-compatible data.
  */
-export function Scene2dInfoToJSON(json: any): Scene2dInfo {
-    return Scene2dInfoToJSONTyped(json, false);
+export function Scene2dInfoToWire(json: any): Scene2dInfo {
+    return Scene2dInfoToWireTyped(json, false);
 }
 
 /**
  * Encodes `Scene2dInfo` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Scene2dInfoToJSONTyped(value?: Scene2dInfo | null, ignoreDiscriminator: boolean = false): any {
+export function Scene2dInfoToWireTyped(value?: Scene2dInfo | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object2dInfoToJSON)),
+        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object2dInfoToWire)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'exclude': value['exclude'],
         'index': value['index'],
-        'layer': OsbLayerToJSON(value['layer']),
+        'layer': OsbLayerToWire(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'name': value['name'],
         'endTime': value['endTime'],
-        'root': Node2dInfoToJSON(value['root']),
+        'root': Node2dInfoToWire(value['root']),
         'sceneIndex': value['sceneIndex'],
         'startTime': value['startTime'],
         'timelineCount': value['timelineCount'],

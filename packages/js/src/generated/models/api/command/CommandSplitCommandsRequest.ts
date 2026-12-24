@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 
 /**
@@ -50,35 +50,35 @@ export function instanceOfCommandSplitCommandsRequest(value: object): value is C
 /**
  * Decodes JSON data into `CommandSplitCommandsRequest`.
  */
-export function CommandSplitCommandsRequestFromJSON(json: any): CommandSplitCommandsRequest {
-    return CommandSplitCommandsRequestFromJSONTyped(json, false);
+export function CommandSplitCommandsRequestFromWire(json: any): CommandSplitCommandsRequest {
+    return CommandSplitCommandsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandSplitCommandsRequest`, optionally ignoring discriminators.
  */
-export function CommandSplitCommandsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandSplitCommandsRequest {
+export function CommandSplitCommandsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandSplitCommandsRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'at': json['at'],
-        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
+        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
     };
 }
 
 /**
  * Encodes `CommandSplitCommandsRequest` as JSON-compatible data.
  */
-export function CommandSplitCommandsRequestToJSON(json: any): CommandSplitCommandsRequest {
-    return CommandSplitCommandsRequestToJSONTyped(json, false);
+export function CommandSplitCommandsRequestToWire(json: any): CommandSplitCommandsRequest {
+    return CommandSplitCommandsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandSplitCommandsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandSplitCommandsRequestToJSONTyped(value?: CommandSplitCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CommandSplitCommandsRequestToWireTyped(value?: CommandSplitCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -86,7 +86,7 @@ export function CommandSplitCommandsRequestToJSONTyped(value?: CommandSplitComma
     return {
         
         'at': value['at'],
-        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
+        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
     };
 }
 

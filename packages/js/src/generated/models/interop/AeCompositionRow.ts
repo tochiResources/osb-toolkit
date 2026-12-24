@@ -129,14 +129,14 @@ export function instanceOfAeCompositionRow(value: object): value is AeCompositio
 /**
  * Decodes JSON data into `AeCompositionRow`.
  */
-export function AeCompositionRowFromJSON(json: any): AeCompositionRow {
-    return AeCompositionRowFromJSONTyped(json, false);
+export function AeCompositionRowFromWire(json: any): AeCompositionRow {
+    return AeCompositionRowFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeCompositionRow`, optionally ignoring discriminators.
  */
-export function AeCompositionRowFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeCompositionRow {
+export function AeCompositionRowFromWireTyped(json: any, ignoreDiscriminator: boolean): AeCompositionRow {
     if (json == null) {
         return json;
     }
@@ -172,14 +172,14 @@ export function AeCompositionRowFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `AeCompositionRow` as JSON-compatible data.
  */
-export function AeCompositionRowToJSON(json: any): AeCompositionRow {
-    return AeCompositionRowToJSONTyped(json, false);
+export function AeCompositionRowToWire(json: any): AeCompositionRow {
+    return AeCompositionRowToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeCompositionRow` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeCompositionRowToJSONTyped(value?: AeCompositionRow | null, ignoreDiscriminator: boolean = false): any {
+export function AeCompositionRowToWireTyped(value?: AeCompositionRow | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

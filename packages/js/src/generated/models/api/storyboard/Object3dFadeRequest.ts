@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingValueFromJSON,
-    EasingValueFromJSONTyped,
-    EasingValueToJSON,
-    EasingValueToJSONTyped,
+    EasingValueFromWire,
+    EasingValueFromWireTyped,
+    EasingValueToWire,
+    EasingValueToWireTyped,
 } from '../../easing/EasingValue';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
-    Object3dFromJSON,
-    Object3dFromJSONTyped,
-    Object3dToJSON,
-    Object3dToJSONTyped,
+    Object3dFromWire,
+    Object3dFromWireTyped,
+    Object3dToWire,
+    Object3dToWireTyped,
 } from '../../storyboard/Object3d';
 
 /**
@@ -76,23 +76,23 @@ export function instanceOfObject3dFadeRequest(value: object): value is Object3dF
 /**
  * Decodes JSON data into `Object3dFadeRequest`.
  */
-export function Object3dFadeRequestFromJSON(json: any): Object3dFadeRequest {
-    return Object3dFadeRequestFromJSONTyped(json, false);
+export function Object3dFadeRequestFromWire(json: any): Object3dFadeRequest {
+    return Object3dFadeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Object3dFadeRequest`, optionally ignoring discriminators.
  */
-export function Object3dFadeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object3dFadeRequest {
+export function Object3dFadeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Object3dFadeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromWire(json['easing']),
         'end': json['end'] === undefined ? undefined : json['end'] === null ? null : json['end'],
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromJSON(json['object']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromWire(json['object']),
         'opacity': json['opacity'] === undefined ? undefined : json['opacity'] === null ? null : json['opacity'],
         'start': json['start'] === undefined ? undefined : json['start'] === null ? null : json['start'],
         'startTime': json['startTime'],
@@ -102,24 +102,24 @@ export function Object3dFadeRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `Object3dFadeRequest` as JSON-compatible data.
  */
-export function Object3dFadeRequestToJSON(json: any): Object3dFadeRequest {
-    return Object3dFadeRequestToJSONTyped(json, false);
+export function Object3dFadeRequestToWire(json: any): Object3dFadeRequest {
+    return Object3dFadeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Object3dFadeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Object3dFadeRequestToJSONTyped(value?: Object3dFadeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Object3dFadeRequestToWireTyped(value?: Object3dFadeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easing': EasingValueToJSON(value['easing']),
+        'easing': EasingValueToWire(value['easing']),
         'end': value['end'],
         'endTime': value['endTime'],
-        'object': Object3dToJSON(value['object']),
+        'object': Object3dToWire(value['object']),
         'opacity': value['opacity'],
         'start': value['start'],
         'startTime': value['startTime'],

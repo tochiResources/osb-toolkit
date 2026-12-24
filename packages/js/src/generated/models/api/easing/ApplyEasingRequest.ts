@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { OsbEasing } from '../../easing/OsbEasing';
 import {
-    OsbEasingFromJSON,
-    OsbEasingFromJSONTyped,
-    OsbEasingToJSON,
-    OsbEasingToJSONTyped,
+    OsbEasingFromWire,
+    OsbEasingFromWireTyped,
+    OsbEasingToWire,
+    OsbEasingToWireTyped,
 } from '../../easing/OsbEasing';
 
 /**
@@ -52,20 +52,20 @@ export function instanceOfApplyEasingRequest(value: object): value is ApplyEasin
 /**
  * Decodes JSON data into `ApplyEasingRequest`.
  */
-export function ApplyEasingRequestFromJSON(json: any): ApplyEasingRequest {
-    return ApplyEasingRequestFromJSONTyped(json, false);
+export function ApplyEasingRequestFromWire(json: any): ApplyEasingRequest {
+    return ApplyEasingRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ApplyEasingRequest`, optionally ignoring discriminators.
  */
-export function ApplyEasingRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ApplyEasingRequest {
+export function ApplyEasingRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ApplyEasingRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'easing': OsbEasingFromJSON(json['easing']),
+        'easing': OsbEasingFromWire(json['easing']),
         't': json['t'],
     };
 }
@@ -73,21 +73,21 @@ export function ApplyEasingRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `ApplyEasingRequest` as JSON-compatible data.
  */
-export function ApplyEasingRequestToJSON(json: any): ApplyEasingRequest {
-    return ApplyEasingRequestToJSONTyped(json, false);
+export function ApplyEasingRequestToWire(json: any): ApplyEasingRequest {
+    return ApplyEasingRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ApplyEasingRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ApplyEasingRequestToJSONTyped(value?: ApplyEasingRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ApplyEasingRequestToWireTyped(value?: ApplyEasingRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easing': OsbEasingToJSON(value['easing']),
+        'easing': OsbEasingToWire(value['easing']),
         't': value['t'],
     };
 }

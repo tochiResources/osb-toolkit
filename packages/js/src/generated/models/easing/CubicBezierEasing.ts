@@ -62,14 +62,14 @@ export function instanceOfCubicBezierEasing(value: object): value is CubicBezier
 /**
  * Decodes JSON data into `CubicBezierEasing`.
  */
-export function CubicBezierEasingFromJSON(json: any): CubicBezierEasing {
-    return CubicBezierEasingFromJSONTyped(json, false);
+export function CubicBezierEasingFromWire(json: any): CubicBezierEasing {
+    return CubicBezierEasingFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CubicBezierEasing`, optionally ignoring discriminators.
  */
-export function CubicBezierEasingFromJSONTyped(json: any, ignoreDiscriminator: boolean): CubicBezierEasing {
+export function CubicBezierEasingFromWireTyped(json: any, ignoreDiscriminator: boolean): CubicBezierEasing {
     if (json == null) {
         return json;
     }
@@ -86,14 +86,14 @@ export function CubicBezierEasingFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `CubicBezierEasing` as JSON-compatible data.
  */
-export function CubicBezierEasingToJSON(json: any): CubicBezierEasing {
-    return CubicBezierEasingToJSONTyped(json, false);
+export function CubicBezierEasingToWire(json: any): CubicBezierEasing {
+    return CubicBezierEasingToWireTyped(json, false);
 }
 
 /**
  * Encodes `CubicBezierEasing` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CubicBezierEasingToJSONTyped(value?: CubicBezierEasing | null, ignoreDiscriminator: boolean = false): any {
+export function CubicBezierEasingToWireTyped(value?: CubicBezierEasing | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

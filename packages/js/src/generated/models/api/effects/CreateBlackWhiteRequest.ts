@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -72,14 +72,14 @@ export function instanceOfCreateBlackWhiteRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreateBlackWhiteRequest`.
  */
-export function CreateBlackWhiteRequestFromJSON(json: any): CreateBlackWhiteRequest {
-    return CreateBlackWhiteRequestFromJSONTyped(json, false);
+export function CreateBlackWhiteRequestFromWire(json: any): CreateBlackWhiteRequest {
+    return CreateBlackWhiteRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateBlackWhiteRequest`, optionally ignoring discriminators.
  */
-export function CreateBlackWhiteRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBlackWhiteRequest {
+export function CreateBlackWhiteRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateBlackWhiteRequest {
     if (json == null) {
         return json;
     }
@@ -91,7 +91,7 @@ export function CreateBlackWhiteRequestFromJSONTyped(json: any, ignoreDiscrimina
         'magentas': json['magentas'] === undefined ? undefined : json['magentas'] === null ? null : json['magentas'],
         'reds': json['reds'] === undefined ? undefined : json['reds'] === null ? null : json['reds'],
         'tint': json['tint'] === undefined ? undefined : json['tint'] === null ? null : json['tint'],
-        'tintColor': json['tintColor'] === undefined ? undefined : json['tintColor'] === null ? null : Color4FromJSON(json['tintColor']),
+        'tintColor': json['tintColor'] === undefined ? undefined : json['tintColor'] === null ? null : Color4FromWire(json['tintColor']),
         'yellows': json['yellows'] === undefined ? undefined : json['yellows'] === null ? null : json['yellows'],
     };
 }
@@ -99,14 +99,14 @@ export function CreateBlackWhiteRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreateBlackWhiteRequest` as JSON-compatible data.
  */
-export function CreateBlackWhiteRequestToJSON(json: any): CreateBlackWhiteRequest {
-    return CreateBlackWhiteRequestToJSONTyped(json, false);
+export function CreateBlackWhiteRequestToWire(json: any): CreateBlackWhiteRequest {
+    return CreateBlackWhiteRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateBlackWhiteRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateBlackWhiteRequestToJSONTyped(value?: CreateBlackWhiteRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateBlackWhiteRequestToWireTyped(value?: CreateBlackWhiteRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -119,7 +119,7 @@ export function CreateBlackWhiteRequestToJSONTyped(value?: CreateBlackWhiteReque
         'magentas': value['magentas'],
         'reds': value['reds'],
         'tint': value['tint'],
-        'tintColor': Color4ToJSON(value['tintColor']),
+        'tintColor': Color4ToWire(value['tintColor']),
         'yellows': value['yellows'],
     };
 }

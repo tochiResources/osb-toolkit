@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector4 } from '../../core/Vector4';
 import {
-    Vector4FromJSON,
-    Vector4FromJSONTyped,
-    Vector4ToJSON,
-    Vector4ToJSONTyped,
+    Vector4FromWire,
+    Vector4FromWireTyped,
+    Vector4ToWire,
+    Vector4ToWireTyped,
 } from '../../core/Vector4';
 
 /**
@@ -60,22 +60,22 @@ export function instanceOfKeyframeScatterRequest(value: object): value is Keyfra
 /**
  * Decodes JSON data into `KeyframeScatterRequest`.
  */
-export function KeyframeScatterRequestFromJSON(json: any): KeyframeScatterRequest {
-    return KeyframeScatterRequestFromJSONTyped(json, false);
+export function KeyframeScatterRequestFromWire(json: any): KeyframeScatterRequest {
+    return KeyframeScatterRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `KeyframeScatterRequest`, optionally ignoring discriminators.
  */
-export function KeyframeScatterRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): KeyframeScatterRequest {
+export function KeyframeScatterRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): KeyframeScatterRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'count': json['count'] === undefined ? undefined : json['count'] === null ? null : json['count'],
-        'max': json['max'] === undefined ? undefined : json['max'] === null ? null : Vector4FromJSON(json['max']),
-        'min': json['min'] === undefined ? undefined : json['min'] === null ? null : Vector4FromJSON(json['min']),
+        'max': json['max'] === undefined ? undefined : json['max'] === null ? null : Vector4FromWire(json['max']),
+        'min': json['min'] === undefined ? undefined : json['min'] === null ? null : Vector4FromWire(json['min']),
         'seed': json['seed'] === undefined ? undefined : json['seed'] === null ? null : json['seed'],
         'spread': json['spread'] === undefined ? undefined : json['spread'] === null ? null : json['spread'],
     };
@@ -84,14 +84,14 @@ export function KeyframeScatterRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `KeyframeScatterRequest` as JSON-compatible data.
  */
-export function KeyframeScatterRequestToJSON(json: any): KeyframeScatterRequest {
-    return KeyframeScatterRequestToJSONTyped(json, false);
+export function KeyframeScatterRequestToWire(json: any): KeyframeScatterRequest {
+    return KeyframeScatterRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `KeyframeScatterRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function KeyframeScatterRequestToJSONTyped(value?: KeyframeScatterRequest | null, ignoreDiscriminator: boolean = false): any {
+export function KeyframeScatterRequestToWireTyped(value?: KeyframeScatterRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -99,8 +99,8 @@ export function KeyframeScatterRequestToJSONTyped(value?: KeyframeScatterRequest
     return {
         
         'count': value['count'],
-        'max': Vector4ToJSON(value['max']),
-        'min': Vector4ToJSON(value['min']),
+        'max': Vector4ToWire(value['max']),
+        'min': Vector4ToWire(value['min']),
         'seed': value['seed'],
         'spread': value['spread'],
     };

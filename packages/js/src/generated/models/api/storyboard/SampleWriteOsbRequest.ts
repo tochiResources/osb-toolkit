@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { ExportSettings } from '../../io/ExportSettings';
 import {
-    ExportSettingsFromJSON,
-    ExportSettingsFromJSONTyped,
-    ExportSettingsToJSON,
-    ExportSettingsToJSONTyped,
+    ExportSettingsFromWire,
+    ExportSettingsFromWireTyped,
+    ExportSettingsToWire,
+    ExportSettingsToWireTyped,
 } from '../../io/ExportSettings';
 
 /**
@@ -54,20 +54,20 @@ export function instanceOfSampleWriteOsbRequest(value: object): value is SampleW
 /**
  * Decodes JSON data into `SampleWriteOsbRequest`.
  */
-export function SampleWriteOsbRequestFromJSON(json: any): SampleWriteOsbRequest {
-    return SampleWriteOsbRequestFromJSONTyped(json, false);
+export function SampleWriteOsbRequestFromWire(json: any): SampleWriteOsbRequest {
+    return SampleWriteOsbRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SampleWriteOsbRequest`, optionally ignoring discriminators.
  */
-export function SampleWriteOsbRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SampleWriteOsbRequest {
+export function SampleWriteOsbRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SampleWriteOsbRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsFromJSON(json['exportSettings']),
+        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsFromWire(json['exportSettings']),
         'layer': json['layer'],
         'sample': json['sample'],
     };
@@ -76,21 +76,21 @@ export function SampleWriteOsbRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `SampleWriteOsbRequest` as JSON-compatible data.
  */
-export function SampleWriteOsbRequestToJSON(json: any): SampleWriteOsbRequest {
-    return SampleWriteOsbRequestToJSONTyped(json, false);
+export function SampleWriteOsbRequestToWire(json: any): SampleWriteOsbRequest {
+    return SampleWriteOsbRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SampleWriteOsbRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SampleWriteOsbRequestToJSONTyped(value?: SampleWriteOsbRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SampleWriteOsbRequestToWireTyped(value?: SampleWriteOsbRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'exportSettings': ExportSettingsToJSON(value['exportSettings']),
+        'exportSettings': ExportSettingsToWire(value['exportSettings']),
         'layer': value['layer'],
         'sample': value['sample'],
     };

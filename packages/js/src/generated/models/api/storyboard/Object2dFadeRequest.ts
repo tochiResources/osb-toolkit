@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingValueFromJSON,
-    EasingValueFromJSONTyped,
-    EasingValueToJSON,
-    EasingValueToJSONTyped,
+    EasingValueFromWire,
+    EasingValueFromWireTyped,
+    EasingValueToWire,
+    EasingValueToWireTyped,
 } from '../../easing/EasingValue';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
+    Object2dFromWire,
+    Object2dFromWireTyped,
+    Object2dToWire,
+    Object2dToWireTyped,
 } from '../../storyboard/Object2d';
 
 /**
@@ -76,23 +76,23 @@ export function instanceOfObject2dFadeRequest(value: object): value is Object2dF
 /**
  * Decodes JSON data into `Object2dFadeRequest`.
  */
-export function Object2dFadeRequestFromJSON(json: any): Object2dFadeRequest {
-    return Object2dFadeRequestFromJSONTyped(json, false);
+export function Object2dFadeRequestFromWire(json: any): Object2dFadeRequest {
+    return Object2dFadeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Object2dFadeRequest`, optionally ignoring discriminators.
  */
-export function Object2dFadeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object2dFadeRequest {
+export function Object2dFadeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Object2dFadeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromWire(json['easing']),
         'end': json['end'] === undefined ? undefined : json['end'] === null ? null : json['end'],
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromJSON(json['object']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromWire(json['object']),
         'opacity': json['opacity'] === undefined ? undefined : json['opacity'] === null ? null : json['opacity'],
         'start': json['start'] === undefined ? undefined : json['start'] === null ? null : json['start'],
         'startTime': json['startTime'],
@@ -102,24 +102,24 @@ export function Object2dFadeRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `Object2dFadeRequest` as JSON-compatible data.
  */
-export function Object2dFadeRequestToJSON(json: any): Object2dFadeRequest {
-    return Object2dFadeRequestToJSONTyped(json, false);
+export function Object2dFadeRequestToWire(json: any): Object2dFadeRequest {
+    return Object2dFadeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Object2dFadeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Object2dFadeRequestToJSONTyped(value?: Object2dFadeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Object2dFadeRequestToWireTyped(value?: Object2dFadeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easing': EasingValueToJSON(value['easing']),
+        'easing': EasingValueToWire(value['easing']),
         'end': value['end'],
         'endTime': value['endTime'],
-        'object': Object2dToJSON(value['object']),
+        'object': Object2dToWire(value['object']),
         'opacity': value['opacity'],
         'start': value['start'],
         'startTime': value['startTime'],

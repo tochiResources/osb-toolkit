@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { StoryboardCommand } from '../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../command/StoryboardCommand';
 
 /**
@@ -65,20 +65,20 @@ export function instanceOfStoryboardTrigger(value: object): value is StoryboardT
 /**
  * Decodes JSON data into `StoryboardTrigger`.
  */
-export function StoryboardTriggerFromJSON(json: any): StoryboardTrigger {
-    return StoryboardTriggerFromJSONTyped(json, false);
+export function StoryboardTriggerFromWire(json: any): StoryboardTrigger {
+    return StoryboardTriggerFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `StoryboardTrigger`, optionally ignoring discriminators.
  */
-export function StoryboardTriggerFromJSONTyped(json: any, ignoreDiscriminator: boolean): StoryboardTrigger {
+export function StoryboardTriggerFromWireTyped(json: any, ignoreDiscriminator: boolean): StoryboardTrigger {
     if (json == null) {
         return json;
     }
     return {
         
-        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
+        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
         'endTime': json['endTime'],
         'group': json['group'],
         'name': json['name'],
@@ -89,21 +89,21 @@ export function StoryboardTriggerFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `StoryboardTrigger` as JSON-compatible data.
  */
-export function StoryboardTriggerToJSON(json: any): StoryboardTrigger {
-    return StoryboardTriggerToJSONTyped(json, false);
+export function StoryboardTriggerToWire(json: any): StoryboardTrigger {
+    return StoryboardTriggerToWireTyped(json, false);
 }
 
 /**
  * Encodes `StoryboardTrigger` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function StoryboardTriggerToJSONTyped(value?: StoryboardTrigger | null, ignoreDiscriminator: boolean = false): any {
+export function StoryboardTriggerToWireTyped(value?: StoryboardTrigger | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
+        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
         'endTime': value['endTime'],
         'group': value['group'],
         'name': value['name'],

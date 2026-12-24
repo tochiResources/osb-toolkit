@@ -61,14 +61,14 @@ export function instanceOfCreateStarfieldRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateStarfieldRequest`.
  */
-export function CreateStarfieldRequestFromJSON(json: any): CreateStarfieldRequest {
-    return CreateStarfieldRequestFromJSONTyped(json, false);
+export function CreateStarfieldRequestFromWire(json: any): CreateStarfieldRequest {
+    return CreateStarfieldRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateStarfieldRequest`, optionally ignoring discriminators.
  */
-export function CreateStarfieldRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateStarfieldRequest {
+export function CreateStarfieldRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateStarfieldRequest {
     if (json == null) {
         return json;
     }
@@ -87,14 +87,14 @@ export function CreateStarfieldRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateStarfieldRequest` as JSON-compatible data.
  */
-export function CreateStarfieldRequestToJSON(json: any): CreateStarfieldRequest {
-    return CreateStarfieldRequestToJSONTyped(json, false);
+export function CreateStarfieldRequestToWire(json: any): CreateStarfieldRequest {
+    return CreateStarfieldRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateStarfieldRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateStarfieldRequestToJSONTyped(value?: CreateStarfieldRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateStarfieldRequestToWireTyped(value?: CreateStarfieldRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

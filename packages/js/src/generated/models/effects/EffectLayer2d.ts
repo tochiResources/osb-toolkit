@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { Effect } from './Effect';
 import {
-    EffectFromJSON,
-    EffectFromJSONTyped,
-    EffectToJSON,
-    EffectToJSONTyped,
+    EffectFromWire,
+    EffectFromWireTyped,
+    EffectToWire,
+    EffectToWireTyped,
 } from './Effect';
 import type { Layer2d } from '../storyboard/Layer2d';
 import {
-    Layer2dFromJSON,
-    Layer2dFromJSONTyped,
-    Layer2dToJSON,
-    Layer2dToJSONTyped,
+    Layer2dFromWire,
+    Layer2dFromWireTyped,
+    Layer2dToWire,
+    Layer2dToWireTyped,
 } from '../storyboard/Layer2d';
 
 /**
@@ -56,43 +56,43 @@ export function instanceOfEffectLayer2d(value: object): value is EffectLayer2d {
 /**
  * Decodes JSON data into `EffectLayer2d`.
  */
-export function EffectLayer2dFromJSON(json: any): EffectLayer2d {
-    return EffectLayer2dFromJSONTyped(json, false);
+export function EffectLayer2dFromWire(json: any): EffectLayer2d {
+    return EffectLayer2dFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EffectLayer2d`, optionally ignoring discriminators.
  */
-export function EffectLayer2dFromJSONTyped(json: any, ignoreDiscriminator: boolean): EffectLayer2d {
+export function EffectLayer2dFromWireTyped(json: any, ignoreDiscriminator: boolean): EffectLayer2d {
     if (json == null) {
         return json;
     }
     return {
         
-        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(EffectFromJSON)),
-        'layer': Layer2dFromJSON(json['layer']),
+        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(EffectFromWire)),
+        'layer': Layer2dFromWire(json['layer']),
     };
 }
 
 /**
  * Encodes `EffectLayer2d` as JSON-compatible data.
  */
-export function EffectLayer2dToJSON(json: any): EffectLayer2d {
-    return EffectLayer2dToJSONTyped(json, false);
+export function EffectLayer2dToWire(json: any): EffectLayer2d {
+    return EffectLayer2dToWireTyped(json, false);
 }
 
 /**
  * Encodes `EffectLayer2d` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EffectLayer2dToJSONTyped(value?: EffectLayer2d | null, ignoreDiscriminator: boolean = false): any {
+export function EffectLayer2dToWireTyped(value?: EffectLayer2d | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToJSON)),
-        'layer': Layer2dToJSON(value['layer']),
+        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToWire)),
+        'layer': Layer2dToWire(value['layer']),
     };
 }
 

@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../progress';
 import { KeyframeAPI } from '../../../api/keyframe/KeyframeAPI';
 import type { Channel2d } from '../../../models/keyframe/Channel2d';
 import type { ChannelAxis } from '../../../models/keyframe/ChannelAxis';
@@ -75,7 +74,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`alignKeyframes: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyframeAPI(this.configuration).alignKeyframes(options)).value;
+        return new KeyframeAPI(this.configuration).alignKeyframes(options).value;
     }
 
     /**
@@ -121,7 +120,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`call: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyframeAPI(this.configuration).call(options)).value;
+        return new KeyframeAPI(this.configuration).call(options).value;
     }
 
     /**
@@ -167,7 +166,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`easeKeyframes: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyframeAPI(this.configuration).easeKeyframes(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<KeyframeAPI['easeKeyframes']>[0])).value;
+        return new KeyframeAPI(this.configuration).easeKeyframes(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<KeyframeAPI['easeKeyframes']>[0]).value;
     }
 
     /**
@@ -221,7 +220,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`flatten: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyframeAPI(this.configuration).flatten(options)).value;
+        return new KeyframeAPI(this.configuration).flatten(options).value;
     }
 
     /**
@@ -275,7 +274,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`loopKeyframes: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyframeAPI(this.configuration).loopKeyframes(options)).value;
+        return new KeyframeAPI(this.configuration).loopKeyframes(options).value;
     }
 
     /**
@@ -321,7 +320,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`mergeKeyframes: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyframeAPI(this.configuration).mergeKeyframes(options)).value;
+        return new KeyframeAPI(this.configuration).mergeKeyframes(options).value;
     }
 
     /**
@@ -375,7 +374,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`mirror: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyframeAPI(this.configuration).mirror(options)).value;
+        return new KeyframeAPI(this.configuration).mirror(options).value;
     }
 
     /**
@@ -429,7 +428,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`offsetKeyframes: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyframeAPI(this.configuration).offsetKeyframes(options)).value;
+        return new KeyframeAPI(this.configuration).offsetKeyframes(options).value;
     }
 
     /**
@@ -483,7 +482,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`pulse: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyframeAPI(this.configuration).pulse(options)).value;
+        return new KeyframeAPI(this.configuration).pulse(options).value;
     }
 
     /**
@@ -537,7 +536,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`randomize: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyframeAPI(this.configuration).randomize(options)).value;
+        return new KeyframeAPI(this.configuration).randomize(options).value;
     }
 
     /**
@@ -591,7 +590,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`repeatKeyframes: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyframeAPI(this.configuration).repeatKeyframes(options)).value;
+        return new KeyframeAPI(this.configuration).repeatKeyframes(options).value;
     }
 
     /**
@@ -645,7 +644,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`resampleKeyframes: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyframeAPI(this.configuration).resampleKeyframes(options)).value;
+        return new KeyframeAPI(this.configuration).resampleKeyframes(options).value;
     }
 
     /**
@@ -699,7 +698,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`reverseKeyframes: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyframeAPI(this.configuration).reverseKeyframes(options)).value;
+        return new KeyframeAPI(this.configuration).reverseKeyframes(options).value;
     }
 
     /**
@@ -745,7 +744,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`scaleKeyframes: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyframeAPI(this.configuration).scaleKeyframes(options)).value;
+        return new KeyframeAPI(this.configuration).scaleKeyframes(options).value;
     }
 
     /**
@@ -799,7 +798,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`scatter: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyframeAPI(this.configuration).scatter(options)).value;
+        return new KeyframeAPI(this.configuration).scatter(options).value;
     }
 
     /**
@@ -853,7 +852,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`simplifyKeyframes: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyframeAPI(this.configuration).simplifyKeyframes(options)).value;
+        return new KeyframeAPI(this.configuration).simplifyKeyframes(options).value;
     }
 
     /**
@@ -907,7 +906,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`smoothKeyframes: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyframeAPI(this.configuration).smoothKeyframes(options)).value;
+        return new KeyframeAPI(this.configuration).smoothKeyframes(options).value;
     }
 
     /**
@@ -943,6 +942,6 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`stagger: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyframeAPI(this.configuration).stagger(options)).value;
+        return new KeyframeAPI(this.configuration).stagger(options).value;
     }
 }

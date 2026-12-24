@@ -65,14 +65,14 @@ export function instanceOfCreateWaveWarpRequest(value: object): value is CreateW
 /**
  * Decodes JSON data into `CreateWaveWarpRequest`.
  */
-export function CreateWaveWarpRequestFromJSON(json: any): CreateWaveWarpRequest {
-    return CreateWaveWarpRequestFromJSONTyped(json, false);
+export function CreateWaveWarpRequestFromWire(json: any): CreateWaveWarpRequest {
+    return CreateWaveWarpRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateWaveWarpRequest`, optionally ignoring discriminators.
  */
-export function CreateWaveWarpRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateWaveWarpRequest {
+export function CreateWaveWarpRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateWaveWarpRequest {
     if (json == null) {
         return json;
     }
@@ -92,14 +92,14 @@ export function CreateWaveWarpRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `CreateWaveWarpRequest` as JSON-compatible data.
  */
-export function CreateWaveWarpRequestToJSON(json: any): CreateWaveWarpRequest {
-    return CreateWaveWarpRequestToJSONTyped(json, false);
+export function CreateWaveWarpRequestToWire(json: any): CreateWaveWarpRequest {
+    return CreateWaveWarpRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateWaveWarpRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateWaveWarpRequestToJSONTyped(value?: CreateWaveWarpRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateWaveWarpRequestToWireTyped(value?: CreateWaveWarpRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

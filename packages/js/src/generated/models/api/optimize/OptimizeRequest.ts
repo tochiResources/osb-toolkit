@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { ExportSettings } from '../../io/ExportSettings';
 import {
-    ExportSettingsFromJSON,
-    ExportSettingsFromJSONTyped,
-    ExportSettingsToJSON,
-    ExportSettingsToJSONTyped,
+    ExportSettingsFromWire,
+    ExportSettingsFromWireTyped,
+    ExportSettingsToWire,
+    ExportSettingsToWireTyped,
 } from '../../io/ExportSettings';
 import type { OptimizeOptions } from '../../optimize/OptimizeOptions';
 import {
-    OptimizeOptionsFromJSON,
-    OptimizeOptionsFromJSONTyped,
-    OptimizeOptionsToJSON,
-    OptimizeOptionsToJSONTyped,
+    OptimizeOptionsFromWire,
+    OptimizeOptionsFromWireTyped,
+    OptimizeOptionsToWire,
+    OptimizeOptionsToWireTyped,
 } from '../../optimize/OptimizeOptions';
 
 /**
@@ -61,21 +61,21 @@ export function instanceOfOptimizeRequest(value: object): value is OptimizeReque
 /**
  * Decodes JSON data into `OptimizeRequest`.
  */
-export function OptimizeRequestFromJSON(json: any): OptimizeRequest {
-    return OptimizeRequestFromJSONTyped(json, false);
+export function OptimizeRequestFromWire(json: any): OptimizeRequest {
+    return OptimizeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OptimizeRequest`, optionally ignoring discriminators.
  */
-export function OptimizeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptimizeRequest {
+export function OptimizeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): OptimizeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsFromJSON(json['exportSettings']),
-        'options': OptimizeOptionsFromJSON(json['options']),
+        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsFromWire(json['exportSettings']),
+        'options': OptimizeOptionsFromWire(json['options']),
         'text': json['text'],
     };
 }
@@ -83,22 +83,22 @@ export function OptimizeRequestFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `OptimizeRequest` as JSON-compatible data.
  */
-export function OptimizeRequestToJSON(json: any): OptimizeRequest {
-    return OptimizeRequestToJSONTyped(json, false);
+export function OptimizeRequestToWire(json: any): OptimizeRequest {
+    return OptimizeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `OptimizeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OptimizeRequestToJSONTyped(value?: OptimizeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function OptimizeRequestToWireTyped(value?: OptimizeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'exportSettings': ExportSettingsToJSON(value['exportSettings']),
-        'options': OptimizeOptionsToJSON(value['options']),
+        'exportSettings': ExportSettingsToWire(value['exportSettings']),
+        'options': OptimizeOptionsToWire(value['options']),
         'text': value['text'],
     };
 }

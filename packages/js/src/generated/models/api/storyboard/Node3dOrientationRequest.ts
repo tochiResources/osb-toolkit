@@ -15,31 +15,31 @@
 import { mapValues } from '../../../runtime';
 import type { ChannelAxis } from '../../keyframe/ChannelAxis';
 import {
-    ChannelAxisFromJSON,
-    ChannelAxisFromJSONTyped,
-    ChannelAxisToJSON,
-    ChannelAxisToJSONTyped,
+    ChannelAxisFromWire,
+    ChannelAxisFromWireTyped,
+    ChannelAxisToWire,
+    ChannelAxisToWireTyped,
 } from '../../keyframe/ChannelAxis';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingValueFromJSON,
-    EasingValueFromJSONTyped,
-    EasingValueToJSON,
-    EasingValueToJSONTyped,
+    EasingValueFromWire,
+    EasingValueFromWireTyped,
+    EasingValueToWire,
+    EasingValueToWireTyped,
 } from '../../easing/EasingValue';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
-    Object3dFromJSON,
-    Object3dFromJSONTyped,
-    Object3dToJSON,
-    Object3dToJSONTyped,
+    Object3dFromWire,
+    Object3dFromWireTyped,
+    Object3dToWire,
+    Object3dToWireTyped,
 } from '../../storyboard/Object3d';
 import type { Vector4 } from '../../core/Vector4';
 import {
-    Vector4FromJSON,
-    Vector4FromJSONTyped,
-    Vector4ToJSON,
-    Vector4ToJSONTyped,
+    Vector4FromWire,
+    Vector4FromWireTyped,
+    Vector4ToWire,
+    Vector4ToWireTyped,
 } from '../../core/Vector4';
 
 /**
@@ -89,25 +89,25 @@ export function instanceOfNode3dOrientationRequest(value: object): value is Node
 /**
  * Decodes JSON data into `Node3dOrientationRequest`.
  */
-export function Node3dOrientationRequestFromJSON(json: any): Node3dOrientationRequest {
-    return Node3dOrientationRequestFromJSONTyped(json, false);
+export function Node3dOrientationRequestFromWire(json: any): Node3dOrientationRequest {
+    return Node3dOrientationRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node3dOrientationRequest`, optionally ignoring discriminators.
  */
-export function Node3dOrientationRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node3dOrientationRequest {
+export function Node3dOrientationRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Node3dOrientationRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
-        'end': json['end'] == null ? undefined : Vector4FromJSON(json['end']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromWire(json['easing']),
+        'end': json['end'] == null ? undefined : Vector4FromWire(json['end']),
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
-        'lockedAxes': json['lockedAxes'] == null ? undefined : ((json['lockedAxes'] as Array<any>).map(ChannelAxisFromJSON)),
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromJSON(json['object']),
-        'start': json['start'] == null ? undefined : Vector4FromJSON(json['start']),
+        'lockedAxes': json['lockedAxes'] == null ? undefined : ((json['lockedAxes'] as Array<any>).map(ChannelAxisFromWire)),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromWire(json['object']),
+        'start': json['start'] == null ? undefined : Vector4FromWire(json['start']),
         'startTime': json['startTime'] == null ? undefined : json['startTime'],
     };
 }
@@ -115,26 +115,26 @@ export function Node3dOrientationRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `Node3dOrientationRequest` as JSON-compatible data.
  */
-export function Node3dOrientationRequestToJSON(json: any): Node3dOrientationRequest {
-    return Node3dOrientationRequestToJSONTyped(json, false);
+export function Node3dOrientationRequestToWire(json: any): Node3dOrientationRequest {
+    return Node3dOrientationRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node3dOrientationRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node3dOrientationRequestToJSONTyped(value?: Node3dOrientationRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Node3dOrientationRequestToWireTyped(value?: Node3dOrientationRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easing': EasingValueToJSON(value['easing']),
-        'end': Vector4ToJSON(value['end']),
+        'easing': EasingValueToWire(value['easing']),
+        'end': Vector4ToWire(value['end']),
         'endTime': value['endTime'],
-        'lockedAxes': value['lockedAxes'] == null ? undefined : ((value['lockedAxes'] as Array<any>).map(ChannelAxisToJSON)),
-        'object': Object3dToJSON(value['object']),
-        'start': Vector4ToJSON(value['start']),
+        'lockedAxes': value['lockedAxes'] == null ? undefined : ((value['lockedAxes'] as Array<any>).map(ChannelAxisToWire)),
+        'object': Object3dToWire(value['object']),
+        'start': Vector4ToWire(value['start']),
         'startTime': value['startTime'],
     };
 }

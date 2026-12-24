@@ -43,14 +43,14 @@ export function instanceOfIoWriteTextRequest(value: object): value is IoWriteTex
 /**
  * Decodes JSON data into `IoWriteTextRequest`.
  */
-export function IoWriteTextRequestFromJSON(json: any): IoWriteTextRequest {
-    return IoWriteTextRequestFromJSONTyped(json, false);
+export function IoWriteTextRequestFromWire(json: any): IoWriteTextRequest {
+    return IoWriteTextRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoWriteTextRequest`, optionally ignoring discriminators.
  */
-export function IoWriteTextRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoWriteTextRequest {
+export function IoWriteTextRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): IoWriteTextRequest {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function IoWriteTextRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `IoWriteTextRequest` as JSON-compatible data.
  */
-export function IoWriteTextRequestToJSON(json: any): IoWriteTextRequest {
-    return IoWriteTextRequestToJSONTyped(json, false);
+export function IoWriteTextRequestToWire(json: any): IoWriteTextRequest {
+    return IoWriteTextRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoWriteTextRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoWriteTextRequestToJSONTyped(value?: IoWriteTextRequest | null, ignoreDiscriminator: boolean = false): any {
+export function IoWriteTextRequestToWireTyped(value?: IoWriteTextRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

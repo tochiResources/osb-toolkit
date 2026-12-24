@@ -46,14 +46,14 @@ export function instanceOfGeneratorSelectDifficultyRequest(value: object): value
 /**
  * Decodes JSON data into `GeneratorSelectDifficultyRequest`.
  */
-export function GeneratorSelectDifficultyRequestFromJSON(json: any): GeneratorSelectDifficultyRequest {
-    return GeneratorSelectDifficultyRequestFromJSONTyped(json, false);
+export function GeneratorSelectDifficultyRequestFromWire(json: any): GeneratorSelectDifficultyRequest {
+    return GeneratorSelectDifficultyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GeneratorSelectDifficultyRequest`, optionally ignoring discriminators.
  */
-export function GeneratorSelectDifficultyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GeneratorSelectDifficultyRequest {
+export function GeneratorSelectDifficultyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): GeneratorSelectDifficultyRequest {
     if (json == null) {
         return json;
     }
@@ -68,14 +68,14 @@ export function GeneratorSelectDifficultyRequestFromJSONTyped(json: any, ignoreD
 /**
  * Encodes `GeneratorSelectDifficultyRequest` as JSON-compatible data.
  */
-export function GeneratorSelectDifficultyRequestToJSON(json: any): GeneratorSelectDifficultyRequest {
-    return GeneratorSelectDifficultyRequestToJSONTyped(json, false);
+export function GeneratorSelectDifficultyRequestToWire(json: any): GeneratorSelectDifficultyRequest {
+    return GeneratorSelectDifficultyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `GeneratorSelectDifficultyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GeneratorSelectDifficultyRequestToJSONTyped(value?: GeneratorSelectDifficultyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function GeneratorSelectDifficultyRequestToWireTyped(value?: GeneratorSelectDifficultyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

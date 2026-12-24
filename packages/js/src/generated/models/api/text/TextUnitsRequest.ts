@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { TextStyle } from '../../text/TextStyle';
 import {
-    TextStyleFromJSON,
-    TextStyleFromJSONTyped,
-    TextStyleToJSON,
-    TextStyleToJSONTyped,
+    TextStyleFromWire,
+    TextStyleFromWireTyped,
+    TextStyleToWire,
+    TextStyleToWireTyped,
 } from '../../text/TextStyle';
 import type { TextUnit } from '../../text/TextUnit';
 import {
-    TextUnitFromJSON,
-    TextUnitFromJSONTyped,
-    TextUnitToJSON,
-    TextUnitToJSONTyped,
+    TextUnitFromWire,
+    TextUnitFromWireTyped,
+    TextUnitToWire,
+    TextUnitToWireTyped,
 } from '../../text/TextUnit';
 
 /**
@@ -79,14 +79,14 @@ export function instanceOfTextUnitsRequest(value: object): value is TextUnitsReq
 /**
  * Decodes JSON data into `TextUnitsRequest`.
  */
-export function TextUnitsRequestFromJSON(json: any): TextUnitsRequest {
-    return TextUnitsRequestFromJSONTyped(json, false);
+export function TextUnitsRequestFromWire(json: any): TextUnitsRequest {
+    return TextUnitsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TextUnitsRequest`, optionally ignoring discriminators.
  */
-export function TextUnitsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextUnitsRequest {
+export function TextUnitsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TextUnitsRequest {
     if (json == null) {
         return json;
     }
@@ -96,23 +96,23 @@ export function TextUnitsRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
         'cleanup': json['cleanup'] == null ? undefined : json['cleanup'],
         'directory': json['directory'],
         'prefix': json['prefix'] == null ? undefined : json['prefix'],
-        'style': json['style'] == null ? undefined : TextStyleFromJSON(json['style']),
+        'style': json['style'] == null ? undefined : TextStyleFromWire(json['style']),
         'text': json['text'],
-        'unit': json['unit'] == null ? undefined : TextUnitFromJSON(json['unit']),
+        'unit': json['unit'] == null ? undefined : TextUnitFromWire(json['unit']),
     };
 }
 
 /**
  * Encodes `TextUnitsRequest` as JSON-compatible data.
  */
-export function TextUnitsRequestToJSON(json: any): TextUnitsRequest {
-    return TextUnitsRequestToJSONTyped(json, false);
+export function TextUnitsRequestToWire(json: any): TextUnitsRequest {
+    return TextUnitsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TextUnitsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TextUnitsRequestToJSONTyped(value?: TextUnitsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TextUnitsRequestToWireTyped(value?: TextUnitsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -123,9 +123,9 @@ export function TextUnitsRequestToJSONTyped(value?: TextUnitsRequest | null, ign
         'cleanup': value['cleanup'],
         'directory': value['directory'],
         'prefix': value['prefix'],
-        'style': TextStyleToJSON(value['style']),
+        'style': TextStyleToWire(value['style']),
         'text': value['text'],
-        'unit': TextUnitToJSON(value['unit']),
+        'unit': TextUnitToWire(value['unit']),
     };
 }
 

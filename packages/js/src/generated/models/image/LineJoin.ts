@@ -45,28 +45,28 @@ export function instanceOfLineJoin(value: any): boolean {
 /**
  * Decodes JSON data into `LineJoin`.
  */
-export function LineJoinFromJSON(json: any): LineJoin {
-    return LineJoinFromJSONTyped(json, false);
+export function LineJoinFromWire(json: any): LineJoin {
+    return LineJoinFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `LineJoin`, optionally ignoring discriminators.
  */
-export function LineJoinFromJSONTyped(json: any, ignoreDiscriminator: boolean): LineJoin {
+export function LineJoinFromWireTyped(json: any, ignoreDiscriminator: boolean): LineJoin {
     return json as LineJoin;
 }
 
 /**
  * Encodes `LineJoin` as JSON-compatible data.
  */
-export function LineJoinToJSON(value?: LineJoin | null): any {
+export function LineJoinToWire(value?: LineJoin | null): any {
     return value as any;
 }
 
 /**
  * Encodes `LineJoin` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function LineJoinToJSONTyped(value: any, ignoreDiscriminator: boolean): LineJoin {
+export function LineJoinToWireTyped(value: any, ignoreDiscriminator: boolean): LineJoin {
     return value as LineJoin;
 }
 

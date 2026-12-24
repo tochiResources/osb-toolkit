@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -80,28 +80,28 @@ export function instanceOfCreatePerspectivePinRequest(value: object): value is C
 /**
  * Decodes JSON data into `CreatePerspectivePinRequest`.
  */
-export function CreatePerspectivePinRequestFromJSON(json: any): CreatePerspectivePinRequest {
-    return CreatePerspectivePinRequestFromJSONTyped(json, false);
+export function CreatePerspectivePinRequestFromWire(json: any): CreatePerspectivePinRequest {
+    return CreatePerspectivePinRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreatePerspectivePinRequest`, optionally ignoring discriminators.
  */
-export function CreatePerspectivePinRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreatePerspectivePinRequest {
+export function CreatePerspectivePinRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreatePerspectivePinRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'bottomLeft': json['bottomLeft'] === undefined ? undefined : json['bottomLeft'] === null ? null : Vector2FromJSON(json['bottomLeft']),
-        'bottomRight': json['bottomRight'] === undefined ? undefined : json['bottomRight'] === null ? null : Vector2FromJSON(json['bottomRight']),
+        'bottomLeft': json['bottomLeft'] === undefined ? undefined : json['bottomLeft'] === null ? null : Vector2FromWire(json['bottomLeft']),
+        'bottomRight': json['bottomRight'] === undefined ? undefined : json['bottomRight'] === null ? null : Vector2FromWire(json['bottomRight']),
         'expandBottom': json['expandBottom'] === undefined ? undefined : json['expandBottom'] === null ? null : json['expandBottom'],
         'expandLeft': json['expandLeft'] === undefined ? undefined : json['expandLeft'] === null ? null : json['expandLeft'],
         'expandRight': json['expandRight'] === undefined ? undefined : json['expandRight'] === null ? null : json['expandRight'],
         'expandTop': json['expandTop'] === undefined ? undefined : json['expandTop'] === null ? null : json['expandTop'],
         'perspective': json['perspective'] === undefined ? undefined : json['perspective'] === null ? null : json['perspective'],
-        'topLeft': json['topLeft'] === undefined ? undefined : json['topLeft'] === null ? null : Vector2FromJSON(json['topLeft']),
-        'topRight': json['topRight'] === undefined ? undefined : json['topRight'] === null ? null : Vector2FromJSON(json['topRight']),
+        'topLeft': json['topLeft'] === undefined ? undefined : json['topLeft'] === null ? null : Vector2FromWire(json['topLeft']),
+        'topRight': json['topRight'] === undefined ? undefined : json['topRight'] === null ? null : Vector2FromWire(json['topRight']),
         'unstretch': json['unstretch'] === undefined ? undefined : json['unstretch'] === null ? null : json['unstretch'],
     };
 }
@@ -109,29 +109,29 @@ export function CreatePerspectivePinRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `CreatePerspectivePinRequest` as JSON-compatible data.
  */
-export function CreatePerspectivePinRequestToJSON(json: any): CreatePerspectivePinRequest {
-    return CreatePerspectivePinRequestToJSONTyped(json, false);
+export function CreatePerspectivePinRequestToWire(json: any): CreatePerspectivePinRequest {
+    return CreatePerspectivePinRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreatePerspectivePinRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreatePerspectivePinRequestToJSONTyped(value?: CreatePerspectivePinRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreatePerspectivePinRequestToWireTyped(value?: CreatePerspectivePinRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'bottomLeft': Vector2ToJSON(value['bottomLeft']),
-        'bottomRight': Vector2ToJSON(value['bottomRight']),
+        'bottomLeft': Vector2ToWire(value['bottomLeft']),
+        'bottomRight': Vector2ToWire(value['bottomRight']),
         'expandBottom': value['expandBottom'],
         'expandLeft': value['expandLeft'],
         'expandRight': value['expandRight'],
         'expandTop': value['expandTop'],
         'perspective': value['perspective'],
-        'topLeft': Vector2ToJSON(value['topLeft']),
-        'topRight': Vector2ToJSON(value['topRight']),
+        'topLeft': Vector2ToWire(value['topLeft']),
+        'topRight': Vector2ToWire(value['topRight']),
         'unstretch': value['unstretch'],
     };
 }

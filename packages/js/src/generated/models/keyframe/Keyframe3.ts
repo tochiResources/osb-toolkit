@@ -43,14 +43,14 @@ export function instanceOfKeyframe3(value: object): value is Keyframe3 {
 /**
  * Decodes JSON data into `Keyframe3`.
  */
-export function Keyframe3FromJSON(json: any): Keyframe3 {
-    return Keyframe3FromJSONTyped(json, false);
+export function Keyframe3FromWire(json: any): Keyframe3 {
+    return Keyframe3FromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Keyframe3`, optionally ignoring discriminators.
  */
-export function Keyframe3FromJSONTyped(json: any, ignoreDiscriminator: boolean): Keyframe3 {
+export function Keyframe3FromWireTyped(json: any, ignoreDiscriminator: boolean): Keyframe3 {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function Keyframe3FromJSONTyped(json: any, ignoreDiscriminator: boolean):
 /**
  * Encodes `Keyframe3` as JSON-compatible data.
  */
-export function Keyframe3ToJSON(json: any): Keyframe3 {
-    return Keyframe3ToJSONTyped(json, false);
+export function Keyframe3ToWire(json: any): Keyframe3 {
+    return Keyframe3ToWireTyped(json, false);
 }
 
 /**
  * Encodes `Keyframe3` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Keyframe3ToJSONTyped(value?: Keyframe3 | null, ignoreDiscriminator: boolean = false): any {
+export function Keyframe3ToWireTyped(value?: Keyframe3 | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { SubSpriteOutput } from '../../procedural/SubSpriteOutput';
 import {
-    SubSpriteOutputFromJSON,
-    SubSpriteOutputFromJSONTyped,
-    SubSpriteOutputToJSON,
-    SubSpriteOutputToJSONTyped,
+    SubSpriteOutputFromWire,
+    SubSpriteOutputFromWireTyped,
+    SubSpriteOutputToWire,
+    SubSpriteOutputToWireTyped,
 } from '../../procedural/SubSpriteOutput';
 
 /**
@@ -55,20 +55,20 @@ export function instanceOfSubdivisionResult(value: object): value is Subdivision
 /**
  * Decodes JSON data into `SubdivisionResult`.
  */
-export function SubdivisionResultFromJSON(json: any): SubdivisionResult {
-    return SubdivisionResultFromJSONTyped(json, false);
+export function SubdivisionResultFromWire(json: any): SubdivisionResult {
+    return SubdivisionResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SubdivisionResult`, optionally ignoring discriminators.
  */
-export function SubdivisionResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): SubdivisionResult {
+export function SubdivisionResultFromWireTyped(json: any, ignoreDiscriminator: boolean): SubdivisionResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'cells': ((json['cells'] as Array<any>).map(SubSpriteOutputFromJSON)),
+        'cells': ((json['cells'] as Array<any>).map(SubSpriteOutputFromWire)),
         'reason': json['reason'],
         'subdivided': json['subdivided'],
     };
@@ -77,21 +77,21 @@ export function SubdivisionResultFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `SubdivisionResult` as JSON-compatible data.
  */
-export function SubdivisionResultToJSON(json: any): SubdivisionResult {
-    return SubdivisionResultToJSONTyped(json, false);
+export function SubdivisionResultToWire(json: any): SubdivisionResult {
+    return SubdivisionResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `SubdivisionResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SubdivisionResultToJSONTyped(value?: SubdivisionResult | null, ignoreDiscriminator: boolean = false): any {
+export function SubdivisionResultToWireTyped(value?: SubdivisionResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'cells': ((value['cells'] as Array<any>).map(SubSpriteOutputToJSON)),
+        'cells': ((value['cells'] as Array<any>).map(SubSpriteOutputToWire)),
         'reason': value['reason'],
         'subdivided': value['subdivided'],
     };

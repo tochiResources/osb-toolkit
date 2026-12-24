@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -99,14 +99,14 @@ export function instanceOfCreateLiquifyRequest(value: object): value is CreateLi
 /**
  * Decodes JSON data into `CreateLiquifyRequest`.
  */
-export function CreateLiquifyRequestFromJSON(json: any): CreateLiquifyRequest {
-    return CreateLiquifyRequestFromJSONTyped(json, false);
+export function CreateLiquifyRequestFromWire(json: any): CreateLiquifyRequest {
+    return CreateLiquifyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateLiquifyRequest`, optionally ignoring discriminators.
  */
-export function CreateLiquifyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateLiquifyRequest {
+export function CreateLiquifyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateLiquifyRequest {
     if (json == null) {
         return json;
     }
@@ -115,10 +115,10 @@ export function CreateLiquifyRequestFromJSONTyped(json: any, ignoreDiscriminator
         'brushPressure': json['brushPressure'] === undefined ? undefined : json['brushPressure'] === null ? null : json['brushPressure'],
         'brushSize': json['brushSize'] === undefined ? undefined : json['brushSize'] === null ? null : json['brushSize'],
         'distortionDisplayQuality': json['distortionDisplayQuality'] === undefined ? undefined : json['distortionDisplayQuality'] === null ? null : json['distortionDisplayQuality'],
-        'distortionMeshOffset': json['distortionMeshOffset'] === undefined ? undefined : json['distortionMeshOffset'] === null ? null : Vector2FromJSON(json['distortionMeshOffset']),
+        'distortionMeshOffset': json['distortionMeshOffset'] === undefined ? undefined : json['distortionMeshOffset'] === null ? null : Vector2FromWire(json['distortionMeshOffset']),
         'distortionPercentage': json['distortionPercentage'] === undefined ? undefined : json['distortionPercentage'] === null ? null : json['distortionPercentage'],
         'freezeAreaMask': json['freezeAreaMask'] === undefined ? undefined : json['freezeAreaMask'] === null ? null : json['freezeAreaMask'],
-        'meshColor': json['meshColor'] === undefined ? undefined : json['meshColor'] === null ? null : Color4FromJSON(json['meshColor']),
+        'meshColor': json['meshColor'] === undefined ? undefined : json['meshColor'] === null ? null : Color4FromWire(json['meshColor']),
         'meshSize': json['meshSize'] === undefined ? undefined : json['meshSize'] === null ? null : json['meshSize'],
         'reconstructionMode': json['reconstructionMode'] === undefined ? undefined : json['reconstructionMode'] === null ? null : json['reconstructionMode'],
         'tool': json['tool'] === undefined ? undefined : json['tool'] === null ? null : json['tool'],
@@ -131,14 +131,14 @@ export function CreateLiquifyRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `CreateLiquifyRequest` as JSON-compatible data.
  */
-export function CreateLiquifyRequestToJSON(json: any): CreateLiquifyRequest {
-    return CreateLiquifyRequestToJSONTyped(json, false);
+export function CreateLiquifyRequestToWire(json: any): CreateLiquifyRequest {
+    return CreateLiquifyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateLiquifyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateLiquifyRequestToJSONTyped(value?: CreateLiquifyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateLiquifyRequestToWireTyped(value?: CreateLiquifyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -148,10 +148,10 @@ export function CreateLiquifyRequestToJSONTyped(value?: CreateLiquifyRequest | n
         'brushPressure': value['brushPressure'],
         'brushSize': value['brushSize'],
         'distortionDisplayQuality': value['distortionDisplayQuality'],
-        'distortionMeshOffset': Vector2ToJSON(value['distortionMeshOffset']),
+        'distortionMeshOffset': Vector2ToWire(value['distortionMeshOffset']),
         'distortionPercentage': value['distortionPercentage'],
         'freezeAreaMask': value['freezeAreaMask'],
-        'meshColor': Color4ToJSON(value['meshColor']),
+        'meshColor': Color4ToWire(value['meshColor']),
         'meshSize': value['meshSize'],
         'reconstructionMode': value['reconstructionMode'],
         'tool': value['tool'],

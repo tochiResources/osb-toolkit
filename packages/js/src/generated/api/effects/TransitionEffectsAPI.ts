@@ -15,93 +15,93 @@
 import * as runtime from '../../runtime';
 import {
     type CreateBlockDissolveRequest,
-    CreateBlockDissolveRequestFromJSON,
-    CreateBlockDissolveRequestToJSON,
+    CreateBlockDissolveRequestFromWire,
+    CreateBlockDissolveRequestToWire,
 } from '../../models/index';
 import {
     type CreateCardWipeRequest,
-    CreateCardWipeRequestFromJSON,
-    CreateCardWipeRequestToJSON,
+    CreateCardWipeRequestFromWire,
+    CreateCardWipeRequestToWire,
 } from '../../models/index';
 import {
     type CreateGlassWipeRequest,
-    CreateGlassWipeRequestFromJSON,
-    CreateGlassWipeRequestToJSON,
+    CreateGlassWipeRequestFromWire,
+    CreateGlassWipeRequestToWire,
 } from '../../models/index';
 import {
     type CreateGradientWipeRequest,
-    CreateGradientWipeRequestFromJSON,
-    CreateGradientWipeRequestToJSON,
+    CreateGradientWipeRequestFromWire,
+    CreateGradientWipeRequestToWire,
 } from '../../models/index';
 import {
     type CreateGridWipeRequest,
-    CreateGridWipeRequestFromJSON,
-    CreateGridWipeRequestToJSON,
+    CreateGridWipeRequestFromWire,
+    CreateGridWipeRequestToWire,
 } from '../../models/index';
 import {
     type CreateIrisWipeRequest,
-    CreateIrisWipeRequestFromJSON,
-    CreateIrisWipeRequestToJSON,
+    CreateIrisWipeRequestFromWire,
+    CreateIrisWipeRequestToWire,
 } from '../../models/index';
 import {
     type CreateLightWipeRequest,
-    CreateLightWipeRequestFromJSON,
-    CreateLightWipeRequestToJSON,
+    CreateLightWipeRequestFromWire,
+    CreateLightWipeRequestToWire,
 } from '../../models/index';
 import {
     type CreateLineSweepRequest,
-    CreateLineSweepRequestFromJSON,
-    CreateLineSweepRequestToJSON,
+    CreateLineSweepRequestFromWire,
+    CreateLineSweepRequestToWire,
 } from '../../models/index';
 import {
     type CreateLinearWipeRequest,
-    CreateLinearWipeRequestFromJSON,
-    CreateLinearWipeRequestToJSON,
+    CreateLinearWipeRequestFromWire,
+    CreateLinearWipeRequestToWire,
 } from '../../models/index';
 import {
     type CreateLuminanceImageWipeRequest,
-    CreateLuminanceImageWipeRequestFromJSON,
-    CreateLuminanceImageWipeRequestToJSON,
+    CreateLuminanceImageWipeRequestFromWire,
+    CreateLuminanceImageWipeRequestToWire,
 } from '../../models/index';
 import {
     type CreateRadialScaleWipeRequest,
-    CreateRadialScaleWipeRequestFromJSON,
-    CreateRadialScaleWipeRequestToJSON,
+    CreateRadialScaleWipeRequestFromWire,
+    CreateRadialScaleWipeRequestToWire,
 } from '../../models/index';
 import {
     type CreateRadialWipeRequest,
-    CreateRadialWipeRequestFromJSON,
-    CreateRadialWipeRequestToJSON,
+    CreateRadialWipeRequestFromWire,
+    CreateRadialWipeRequestToWire,
 } from '../../models/index';
 import {
     type CreateScaleWipeRequest,
-    CreateScaleWipeRequestFromJSON,
-    CreateScaleWipeRequestToJSON,
+    CreateScaleWipeRequestFromWire,
+    CreateScaleWipeRequestToWire,
 } from '../../models/index';
 import {
     type CreateSerratedWipeRequest,
-    CreateSerratedWipeRequestFromJSON,
-    CreateSerratedWipeRequestToJSON,
+    CreateSerratedWipeRequestFromWire,
+    CreateSerratedWipeRequestToWire,
 } from '../../models/index';
 import {
     type CreateTwistWipeRequest,
-    CreateTwistWipeRequestFromJSON,
-    CreateTwistWipeRequestToJSON,
+    CreateTwistWipeRequestFromWire,
+    CreateTwistWipeRequestToWire,
 } from '../../models/index';
 import {
     type CreateVenetianBlindsRequest,
-    CreateVenetianBlindsRequestFromJSON,
-    CreateVenetianBlindsRequestToJSON,
+    CreateVenetianBlindsRequestFromWire,
+    CreateVenetianBlindsRequestToWire,
 } from '../../models/index';
 import {
     type CreateWarpDissolveRequest,
-    CreateWarpDissolveRequestFromJSON,
-    CreateWarpDissolveRequestToJSON,
+    CreateWarpDissolveRequestFromWire,
+    CreateWarpDissolveRequestToWire,
 } from '../../models/index';
 import {
     type Effect,
-    EffectFromJSON,
-    EffectToJSON,
+    EffectFromWire,
+    EffectToWire,
 } from '../../models/index';
 
 /**
@@ -132,9 +132,10 @@ export class TransitionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateBlockDissolveRequestToJSON(requestParameters['createBlockDissolveRequest']),
+            body: CreateBlockDissolveRequestToWire(createBlockDissolveRequest),
+            onProgress: (createBlockDissolveRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -159,9 +160,10 @@ export class TransitionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateCardWipeRequestToJSON(requestParameters['createCardWipeRequest']),
+            body: CreateCardWipeRequestToWire(createCardWipeRequest),
+            onProgress: (createCardWipeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -186,9 +188,10 @@ export class TransitionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateGlassWipeRequestToJSON(requestParameters['createGlassWipeRequest']),
+            body: CreateGlassWipeRequestToWire(createGlassWipeRequest),
+            onProgress: (createGlassWipeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -213,9 +216,10 @@ export class TransitionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateGradientWipeRequestToJSON(requestParameters['createGradientWipeRequest']),
+            body: CreateGradientWipeRequestToWire(createGradientWipeRequest),
+            onProgress: (createGradientWipeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -240,9 +244,10 @@ export class TransitionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateGridWipeRequestToJSON(requestParameters['createGridWipeRequest']),
+            body: CreateGridWipeRequestToWire(createGridWipeRequest),
+            onProgress: (createGridWipeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -267,9 +272,10 @@ export class TransitionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateIrisWipeRequestToJSON(requestParameters['createIrisWipeRequest']),
+            body: CreateIrisWipeRequestToWire(createIrisWipeRequest),
+            onProgress: (createIrisWipeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -294,9 +300,10 @@ export class TransitionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateLightWipeRequestToJSON(requestParameters['createLightWipeRequest']),
+            body: CreateLightWipeRequestToWire(createLightWipeRequest),
+            onProgress: (createLightWipeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -321,9 +328,10 @@ export class TransitionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateLineSweepRequestToJSON(requestParameters['createLineSweepRequest']),
+            body: CreateLineSweepRequestToWire(createLineSweepRequest),
+            onProgress: (createLineSweepRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -348,9 +356,10 @@ export class TransitionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateLinearWipeRequestToJSON(requestParameters['createLinearWipeRequest']),
+            body: CreateLinearWipeRequestToWire(createLinearWipeRequest),
+            onProgress: (createLinearWipeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -375,9 +384,10 @@ export class TransitionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateLuminanceImageWipeRequestToJSON(requestParameters['createLuminanceImageWipeRequest']),
+            body: CreateLuminanceImageWipeRequestToWire(createLuminanceImageWipeRequest),
+            onProgress: (createLuminanceImageWipeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -402,9 +412,10 @@ export class TransitionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateRadialScaleWipeRequestToJSON(requestParameters['createRadialScaleWipeRequest']),
+            body: CreateRadialScaleWipeRequestToWire(createRadialScaleWipeRequest),
+            onProgress: (createRadialScaleWipeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -429,9 +440,10 @@ export class TransitionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateRadialWipeRequestToJSON(requestParameters['createRadialWipeRequest']),
+            body: CreateRadialWipeRequestToWire(createRadialWipeRequest),
+            onProgress: (createRadialWipeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -456,9 +468,10 @@ export class TransitionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateScaleWipeRequestToJSON(requestParameters['createScaleWipeRequest']),
+            body: CreateScaleWipeRequestToWire(createScaleWipeRequest),
+            onProgress: (createScaleWipeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -483,9 +496,10 @@ export class TransitionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateSerratedWipeRequestToJSON(requestParameters['createSerratedWipeRequest']),
+            body: CreateSerratedWipeRequestToWire(createSerratedWipeRequest),
+            onProgress: (createSerratedWipeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -510,9 +524,10 @@ export class TransitionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateTwistWipeRequestToJSON(requestParameters['createTwistWipeRequest']),
+            body: CreateTwistWipeRequestToWire(createTwistWipeRequest),
+            onProgress: (createTwistWipeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -537,9 +552,10 @@ export class TransitionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateVenetianBlindsRequestToJSON(requestParameters['createVenetianBlindsRequest']),
+            body: CreateVenetianBlindsRequestToWire(createVenetianBlindsRequest),
+            onProgress: (createVenetianBlindsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -564,9 +580,10 @@ export class TransitionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateWarpDissolveRequestToJSON(requestParameters['createWarpDissolveRequest']),
+            body: CreateWarpDissolveRequestToWire(createWarpDissolveRequest),
+            onProgress: (createWarpDissolveRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
 }

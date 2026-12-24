@@ -37,14 +37,14 @@ export function instanceOfCreateCheckboxControlRequest(value: object): value is 
 /**
  * Decodes JSON data into `CreateCheckboxControlRequest`.
  */
-export function CreateCheckboxControlRequestFromJSON(json: any): CreateCheckboxControlRequest {
-    return CreateCheckboxControlRequestFromJSONTyped(json, false);
+export function CreateCheckboxControlRequestFromWire(json: any): CreateCheckboxControlRequest {
+    return CreateCheckboxControlRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateCheckboxControlRequest`, optionally ignoring discriminators.
  */
-export function CreateCheckboxControlRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCheckboxControlRequest {
+export function CreateCheckboxControlRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateCheckboxControlRequest {
     if (json == null) {
         return json;
     }
@@ -57,14 +57,14 @@ export function CreateCheckboxControlRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `CreateCheckboxControlRequest` as JSON-compatible data.
  */
-export function CreateCheckboxControlRequestToJSON(json: any): CreateCheckboxControlRequest {
-    return CreateCheckboxControlRequestToJSONTyped(json, false);
+export function CreateCheckboxControlRequestToWire(json: any): CreateCheckboxControlRequest {
+    return CreateCheckboxControlRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateCheckboxControlRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateCheckboxControlRequestToJSONTyped(value?: CreateCheckboxControlRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateCheckboxControlRequestToWireTyped(value?: CreateCheckboxControlRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

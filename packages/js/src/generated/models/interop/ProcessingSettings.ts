@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { ProcessingBackend } from './ProcessingBackend';
 import {
-    ProcessingBackendFromJSON,
-    ProcessingBackendFromJSONTyped,
-    ProcessingBackendToJSON,
-    ProcessingBackendToJSONTyped,
+    ProcessingBackendFromWire,
+    ProcessingBackendFromWireTyped,
+    ProcessingBackendToWire,
+    ProcessingBackendToWireTyped,
 } from './ProcessingBackend';
 
 /**
@@ -89,20 +89,20 @@ export function instanceOfProcessingSettings(value: object): value is Processing
 /**
  * Decodes JSON data into `ProcessingSettings`.
  */
-export function ProcessingSettingsFromJSON(json: any): ProcessingSettings {
-    return ProcessingSettingsFromJSONTyped(json, false);
+export function ProcessingSettingsFromWire(json: any): ProcessingSettings {
+    return ProcessingSettingsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ProcessingSettings`, optionally ignoring discriminators.
  */
-export function ProcessingSettingsFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProcessingSettings {
+export function ProcessingSettingsFromWireTyped(json: any, ignoreDiscriminator: boolean): ProcessingSettings {
     if (json == null) {
         return json;
     }
     return {
         
-        'backend': json['backend'] == null ? undefined : ProcessingBackendFromJSON(json['backend']),
+        'backend': json['backend'] == null ? undefined : ProcessingBackendFromWire(json['backend']),
         'cacheDirectories': json['cacheDirectories'] == null ? undefined : json['cacheDirectories'],
         'cpuCores': json['cpuCores'] == null ? undefined : json['cpuCores'],
         'diskCache': json['diskCache'] == null ? undefined : json['diskCache'],
@@ -119,21 +119,21 @@ export function ProcessingSettingsFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `ProcessingSettings` as JSON-compatible data.
  */
-export function ProcessingSettingsToJSON(json: any): ProcessingSettings {
-    return ProcessingSettingsToJSONTyped(json, false);
+export function ProcessingSettingsToWire(json: any): ProcessingSettings {
+    return ProcessingSettingsToWireTyped(json, false);
 }
 
 /**
  * Encodes `ProcessingSettings` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ProcessingSettingsToJSONTyped(value?: ProcessingSettings | null, ignoreDiscriminator: boolean = false): any {
+export function ProcessingSettingsToWireTyped(value?: ProcessingSettings | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'backend': ProcessingBackendToJSON(value['backend']),
+        'backend': ProcessingBackendToWire(value['backend']),
         'cacheDirectories': value['cacheDirectories'],
         'cpuCores': value['cpuCores'],
         'diskCache': value['diskCache'],

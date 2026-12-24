@@ -57,14 +57,14 @@ export function instanceOfCreateSetMatteRequest(value: object): value is CreateS
 /**
  * Decodes JSON data into `CreateSetMatteRequest`.
  */
-export function CreateSetMatteRequestFromJSON(json: any): CreateSetMatteRequest {
-    return CreateSetMatteRequestFromJSONTyped(json, false);
+export function CreateSetMatteRequestFromWire(json: any): CreateSetMatteRequest {
+    return CreateSetMatteRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateSetMatteRequest`, optionally ignoring discriminators.
  */
-export function CreateSetMatteRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateSetMatteRequest {
+export function CreateSetMatteRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateSetMatteRequest {
     if (json == null) {
         return json;
     }
@@ -82,14 +82,14 @@ export function CreateSetMatteRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `CreateSetMatteRequest` as JSON-compatible data.
  */
-export function CreateSetMatteRequestToJSON(json: any): CreateSetMatteRequest {
-    return CreateSetMatteRequestToJSONTyped(json, false);
+export function CreateSetMatteRequestToWire(json: any): CreateSetMatteRequest {
+    return CreateSetMatteRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateSetMatteRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateSetMatteRequestToJSONTyped(value?: CreateSetMatteRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateSetMatteRequestToWireTyped(value?: CreateSetMatteRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

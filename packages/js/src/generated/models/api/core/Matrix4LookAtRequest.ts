@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector3 } from '../../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../../core/Vector3';
 
 /**
@@ -55,45 +55,45 @@ export function instanceOfMatrix4LookAtRequest(value: object): value is Matrix4L
 /**
  * Decodes JSON data into `Matrix4LookAtRequest`.
  */
-export function Matrix4LookAtRequestFromJSON(json: any): Matrix4LookAtRequest {
-    return Matrix4LookAtRequestFromJSONTyped(json, false);
+export function Matrix4LookAtRequestFromWire(json: any): Matrix4LookAtRequest {
+    return Matrix4LookAtRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Matrix4LookAtRequest`, optionally ignoring discriminators.
  */
-export function Matrix4LookAtRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Matrix4LookAtRequest {
+export function Matrix4LookAtRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Matrix4LookAtRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'eye': Vector3FromJSON(json['eye']),
-        'target': Vector3FromJSON(json['target']),
-        'up': Vector3FromJSON(json['up']),
+        'eye': Vector3FromWire(json['eye']),
+        'target': Vector3FromWire(json['target']),
+        'up': Vector3FromWire(json['up']),
     };
 }
 
 /**
  * Encodes `Matrix4LookAtRequest` as JSON-compatible data.
  */
-export function Matrix4LookAtRequestToJSON(json: any): Matrix4LookAtRequest {
-    return Matrix4LookAtRequestToJSONTyped(json, false);
+export function Matrix4LookAtRequestToWire(json: any): Matrix4LookAtRequest {
+    return Matrix4LookAtRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Matrix4LookAtRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Matrix4LookAtRequestToJSONTyped(value?: Matrix4LookAtRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Matrix4LookAtRequestToWireTyped(value?: Matrix4LookAtRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'eye': Vector3ToJSON(value['eye']),
-        'target': Vector3ToJSON(value['target']),
-        'up': Vector3ToJSON(value['up']),
+        'eye': Vector3ToWire(value['eye']),
+        'target': Vector3ToWire(value['target']),
+        'up': Vector3ToWire(value['up']),
     };
 }
 

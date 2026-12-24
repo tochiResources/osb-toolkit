@@ -15,43 +15,43 @@
 import * as runtime from '../../runtime';
 import {
     type CreateMatteChokerRequest,
-    CreateMatteChokerRequestFromJSON,
-    CreateMatteChokerRequestToJSON,
+    CreateMatteChokerRequestFromWire,
+    CreateMatteChokerRequestToWire,
 } from '../../models/index';
 import {
     type CreateObjectMatteRequest,
-    CreateObjectMatteRequestFromJSON,
-    CreateObjectMatteRequestToJSON,
+    CreateObjectMatteRequestFromWire,
+    CreateObjectMatteRequestToWire,
 } from '../../models/index';
 import {
     type CreateRefineHardMatteRequest,
-    CreateRefineHardMatteRequestFromJSON,
-    CreateRefineHardMatteRequestToJSON,
+    CreateRefineHardMatteRequestFromWire,
+    CreateRefineHardMatteRequestToWire,
 } from '../../models/index';
 import {
     type CreateRefineSoftMatteRequest,
-    CreateRefineSoftMatteRequestFromJSON,
-    CreateRefineSoftMatteRequestToJSON,
+    CreateRefineSoftMatteRequestFromWire,
+    CreateRefineSoftMatteRequestToWire,
 } from '../../models/index';
 import {
     type CreateRotoBrushRefineEdgeRequest,
-    CreateRotoBrushRefineEdgeRequestFromJSON,
-    CreateRotoBrushRefineEdgeRequestToJSON,
+    CreateRotoBrushRefineEdgeRequestFromWire,
+    CreateRotoBrushRefineEdgeRequestToWire,
 } from '../../models/index';
 import {
     type CreateSimpleChokerRequest,
-    CreateSimpleChokerRequestFromJSON,
-    CreateSimpleChokerRequestToJSON,
+    CreateSimpleChokerRequestFromWire,
+    CreateSimpleChokerRequestToWire,
 } from '../../models/index';
 import {
     type CreateTrackedShapeMatteRequest,
-    CreateTrackedShapeMatteRequestFromJSON,
-    CreateTrackedShapeMatteRequestToJSON,
+    CreateTrackedShapeMatteRequestFromWire,
+    CreateTrackedShapeMatteRequestToWire,
 } from '../../models/index';
 import {
     type Effect,
-    EffectFromJSON,
-    EffectToJSON,
+    EffectFromWire,
+    EffectToWire,
 } from '../../models/index';
 
 /**
@@ -82,9 +82,10 @@ export class MatteEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateMatteChokerRequestToJSON(requestParameters['createMatteChokerRequest']),
+            body: CreateMatteChokerRequestToWire(createMatteChokerRequest),
+            onProgress: (createMatteChokerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -109,9 +110,10 @@ export class MatteEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateObjectMatteRequestToJSON(requestParameters['createObjectMatteRequest']),
+            body: CreateObjectMatteRequestToWire(createObjectMatteRequest),
+            onProgress: (createObjectMatteRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -136,9 +138,10 @@ export class MatteEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateRefineHardMatteRequestToJSON(requestParameters['createRefineHardMatteRequest']),
+            body: CreateRefineHardMatteRequestToWire(createRefineHardMatteRequest),
+            onProgress: (createRefineHardMatteRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -163,9 +166,10 @@ export class MatteEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateRefineSoftMatteRequestToJSON(requestParameters['createRefineSoftMatteRequest']),
+            body: CreateRefineSoftMatteRequestToWire(createRefineSoftMatteRequest),
+            onProgress: (createRefineSoftMatteRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -190,9 +194,10 @@ export class MatteEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateRotoBrushRefineEdgeRequestToJSON(requestParameters['createRotoBrushRefineEdgeRequest']),
+            body: CreateRotoBrushRefineEdgeRequestToWire(createRotoBrushRefineEdgeRequest),
+            onProgress: (createRotoBrushRefineEdgeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -217,9 +222,10 @@ export class MatteEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateSimpleChokerRequestToJSON(requestParameters['createSimpleChokerRequest']),
+            body: CreateSimpleChokerRequestToWire(createSimpleChokerRequest),
+            onProgress: (createSimpleChokerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -244,9 +250,10 @@ export class MatteEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateTrackedShapeMatteRequestToJSON(requestParameters['createTrackedShapeMatteRequest']),
+            body: CreateTrackedShapeMatteRequestToWire(createTrackedShapeMatteRequest),
+            onProgress: (createTrackedShapeMatteRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
 }

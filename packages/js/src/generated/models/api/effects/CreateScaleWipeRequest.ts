@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -52,20 +52,20 @@ export function instanceOfCreateScaleWipeRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateScaleWipeRequest`.
  */
-export function CreateScaleWipeRequestFromJSON(json: any): CreateScaleWipeRequest {
-    return CreateScaleWipeRequestFromJSONTyped(json, false);
+export function CreateScaleWipeRequestFromWire(json: any): CreateScaleWipeRequest {
+    return CreateScaleWipeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateScaleWipeRequest`, optionally ignoring discriminators.
  */
-export function CreateScaleWipeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateScaleWipeRequest {
+export function CreateScaleWipeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateScaleWipeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
         'direction': json['direction'] === undefined ? undefined : json['direction'] === null ? null : json['direction'],
         'stretch': json['stretch'] === undefined ? undefined : json['stretch'] === null ? null : json['stretch'],
     };
@@ -74,21 +74,21 @@ export function CreateScaleWipeRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateScaleWipeRequest` as JSON-compatible data.
  */
-export function CreateScaleWipeRequestToJSON(json: any): CreateScaleWipeRequest {
-    return CreateScaleWipeRequestToJSONTyped(json, false);
+export function CreateScaleWipeRequestToWire(json: any): CreateScaleWipeRequest {
+    return CreateScaleWipeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateScaleWipeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateScaleWipeRequestToJSONTyped(value?: CreateScaleWipeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateScaleWipeRequestToWireTyped(value?: CreateScaleWipeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'direction': value['direction'],
         'stretch': value['stretch'],
     };

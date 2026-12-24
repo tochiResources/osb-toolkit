@@ -65,14 +65,14 @@ export function instanceOfCreateColorRangeRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreateColorRangeRequest`.
  */
-export function CreateColorRangeRequestFromJSON(json: any): CreateColorRangeRequest {
-    return CreateColorRangeRequestFromJSONTyped(json, false);
+export function CreateColorRangeRequestFromWire(json: any): CreateColorRangeRequest {
+    return CreateColorRangeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateColorRangeRequest`, optionally ignoring discriminators.
  */
-export function CreateColorRangeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateColorRangeRequest {
+export function CreateColorRangeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateColorRangeRequest {
     if (json == null) {
         return json;
     }
@@ -92,14 +92,14 @@ export function CreateColorRangeRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreateColorRangeRequest` as JSON-compatible data.
  */
-export function CreateColorRangeRequestToJSON(json: any): CreateColorRangeRequest {
-    return CreateColorRangeRequestToJSONTyped(json, false);
+export function CreateColorRangeRequestToWire(json: any): CreateColorRangeRequest {
+    return CreateColorRangeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateColorRangeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateColorRangeRequestToJSONTyped(value?: CreateColorRangeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateColorRangeRequestToWireTyped(value?: CreateColorRangeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

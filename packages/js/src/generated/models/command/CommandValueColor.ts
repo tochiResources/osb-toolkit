@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { Color4 } from '../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../color/Color4';
 
 /**
@@ -65,35 +65,35 @@ export function instanceOfCommandValueColor(value: object): value is CommandValu
 /**
  * Decodes JSON data into `CommandValueColor`.
  */
-export function CommandValueColorFromJSON(json: any): CommandValueColor {
-    return CommandValueColorFromJSONTyped(json, false);
+export function CommandValueColorFromWire(json: any): CommandValueColor {
+    return CommandValueColorFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandValueColor`, optionally ignoring discriminators.
  */
-export function CommandValueColorFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandValueColor {
+export function CommandValueColorFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandValueColor {
     if (json == null) {
         return json;
     }
     return {
         
         'kind': json['kind'],
-        'value': Color4FromJSON(json['value']),
+        'value': Color4FromWire(json['value']),
     };
 }
 
 /**
  * Encodes `CommandValueColor` as JSON-compatible data.
  */
-export function CommandValueColorToJSON(json: any): CommandValueColor {
-    return CommandValueColorToJSONTyped(json, false);
+export function CommandValueColorToWire(json: any): CommandValueColor {
+    return CommandValueColorToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandValueColor` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandValueColorToJSONTyped(value?: CommandValueColor | null, ignoreDiscriminator: boolean = false): any {
+export function CommandValueColorToWireTyped(value?: CommandValueColor | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -101,7 +101,7 @@ export function CommandValueColorToJSONTyped(value?: CommandValueColor | null, i
     return {
         
         'kind': value['kind'],
-        'value': Color4ToJSON(value['value']),
+        'value': Color4ToWire(value['value']),
     };
 }
 

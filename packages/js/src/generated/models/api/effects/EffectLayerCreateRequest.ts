@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { OsbLayer } from '../../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../../core/OsbLayer';
 
 /**
@@ -60,14 +60,14 @@ export function instanceOfEffectLayerCreateRequest(value: object): value is Effe
 /**
  * Decodes JSON data into `EffectLayerCreateRequest`.
  */
-export function EffectLayerCreateRequestFromJSON(json: any): EffectLayerCreateRequest {
-    return EffectLayerCreateRequestFromJSONTyped(json, false);
+export function EffectLayerCreateRequestFromWire(json: any): EffectLayerCreateRequest {
+    return EffectLayerCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EffectLayerCreateRequest`, optionally ignoring discriminators.
  */
-export function EffectLayerCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): EffectLayerCreateRequest {
+export function EffectLayerCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): EffectLayerCreateRequest {
     if (json == null) {
         return json;
     }
@@ -76,21 +76,21 @@ export function EffectLayerCreateRequestFromJSONTyped(json: any, ignoreDiscrimin
         'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
         'layerHandle': json['layerHandle'] === undefined ? undefined : json['layerHandle'] === null ? null : json['layerHandle'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'osbLayer': json['osbLayer'] === undefined ? undefined : json['osbLayer'] === null ? null : OsbLayerFromJSON(json['osbLayer']),
+        'osbLayer': json['osbLayer'] === undefined ? undefined : json['osbLayer'] === null ? null : OsbLayerFromWire(json['osbLayer']),
     };
 }
 
 /**
  * Encodes `EffectLayerCreateRequest` as JSON-compatible data.
  */
-export function EffectLayerCreateRequestToJSON(json: any): EffectLayerCreateRequest {
-    return EffectLayerCreateRequestToJSONTyped(json, false);
+export function EffectLayerCreateRequestToWire(json: any): EffectLayerCreateRequest {
+    return EffectLayerCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `EffectLayerCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EffectLayerCreateRequestToJSONTyped(value?: EffectLayerCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function EffectLayerCreateRequestToWireTyped(value?: EffectLayerCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -100,7 +100,7 @@ export function EffectLayerCreateRequestToJSONTyped(value?: EffectLayerCreateReq
         'index': value['index'],
         'layerHandle': value['layerHandle'],
         'name': value['name'],
-        'osbLayer': OsbLayerToJSON(value['osbLayer']),
+        'osbLayer': OsbLayerToWire(value['osbLayer']),
     };
 }
 

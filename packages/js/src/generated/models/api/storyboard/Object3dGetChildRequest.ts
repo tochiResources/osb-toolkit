@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
-    Object3dFromJSON,
-    Object3dFromJSONTyped,
-    Object3dToJSON,
-    Object3dToJSONTyped,
+    Object3dFromWire,
+    Object3dFromWireTyped,
+    Object3dToWire,
+    Object3dToWireTyped,
 } from '../../storyboard/Object3d';
 
 /**
@@ -50,35 +50,35 @@ export function instanceOfObject3dGetChildRequest(value: object): value is Objec
 /**
  * Decodes JSON data into `Object3dGetChildRequest`.
  */
-export function Object3dGetChildRequestFromJSON(json: any): Object3dGetChildRequest {
-    return Object3dGetChildRequestFromJSONTyped(json, false);
+export function Object3dGetChildRequestFromWire(json: any): Object3dGetChildRequest {
+    return Object3dGetChildRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Object3dGetChildRequest`, optionally ignoring discriminators.
  */
-export function Object3dGetChildRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object3dGetChildRequest {
+export function Object3dGetChildRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Object3dGetChildRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'index': json['index'],
-        'object': Object3dFromJSON(json['object']),
+        'object': Object3dFromWire(json['object']),
     };
 }
 
 /**
  * Encodes `Object3dGetChildRequest` as JSON-compatible data.
  */
-export function Object3dGetChildRequestToJSON(json: any): Object3dGetChildRequest {
-    return Object3dGetChildRequestToJSONTyped(json, false);
+export function Object3dGetChildRequestToWire(json: any): Object3dGetChildRequest {
+    return Object3dGetChildRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Object3dGetChildRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Object3dGetChildRequestToJSONTyped(value?: Object3dGetChildRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Object3dGetChildRequestToWireTyped(value?: Object3dGetChildRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -86,7 +86,7 @@ export function Object3dGetChildRequestToJSONTyped(value?: Object3dGetChildReque
     return {
         
         'index': value['index'],
-        'object': Object3dToJSON(value['object']),
+        'object': Object3dToWire(value['object']),
     };
 }
 

@@ -44,28 +44,28 @@ export function instanceOfAdapterDirection(value: any): boolean {
 /**
  * Decodes JSON data into `AdapterDirection`.
  */
-export function AdapterDirectionFromJSON(json: any): AdapterDirection {
-    return AdapterDirectionFromJSONTyped(json, false);
+export function AdapterDirectionFromWire(json: any): AdapterDirection {
+    return AdapterDirectionFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AdapterDirection`, optionally ignoring discriminators.
  */
-export function AdapterDirectionFromJSONTyped(json: any, ignoreDiscriminator: boolean): AdapterDirection {
+export function AdapterDirectionFromWireTyped(json: any, ignoreDiscriminator: boolean): AdapterDirection {
     return json as AdapterDirection;
 }
 
 /**
  * Encodes `AdapterDirection` as JSON-compatible data.
  */
-export function AdapterDirectionToJSON(value?: AdapterDirection | null): any {
+export function AdapterDirectionToWire(value?: AdapterDirection | null): any {
     return value as any;
 }
 
 /**
  * Encodes `AdapterDirection` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AdapterDirectionToJSONTyped(value: any, ignoreDiscriminator: boolean): AdapterDirection {
+export function AdapterDirectionToWireTyped(value: any, ignoreDiscriminator: boolean): AdapterDirection {
     return value as AdapterDirection;
 }
 

@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { ParameterValue } from './ParameterValue';
 import {
-    ParameterValueFromJSON,
-    ParameterValueFromJSONTyped,
-    ParameterValueToJSON,
-    ParameterValueToJSONTyped,
+    ParameterValueFromWire,
+    ParameterValueFromWireTyped,
+    ParameterValueToWire,
+    ParameterValueToWireTyped,
 } from './ParameterValue';
 
 /**
@@ -65,35 +65,35 @@ export function instanceOfCommandValueParameter(value: object): value is Command
 /**
  * Decodes JSON data into `CommandValueParameter`.
  */
-export function CommandValueParameterFromJSON(json: any): CommandValueParameter {
-    return CommandValueParameterFromJSONTyped(json, false);
+export function CommandValueParameterFromWire(json: any): CommandValueParameter {
+    return CommandValueParameterFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandValueParameter`, optionally ignoring discriminators.
  */
-export function CommandValueParameterFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandValueParameter {
+export function CommandValueParameterFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandValueParameter {
     if (json == null) {
         return json;
     }
     return {
         
         'kind': json['kind'],
-        'value': ParameterValueFromJSON(json['value']),
+        'value': ParameterValueFromWire(json['value']),
     };
 }
 
 /**
  * Encodes `CommandValueParameter` as JSON-compatible data.
  */
-export function CommandValueParameterToJSON(json: any): CommandValueParameter {
-    return CommandValueParameterToJSONTyped(json, false);
+export function CommandValueParameterToWire(json: any): CommandValueParameter {
+    return CommandValueParameterToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandValueParameter` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandValueParameterToJSONTyped(value?: CommandValueParameter | null, ignoreDiscriminator: boolean = false): any {
+export function CommandValueParameterToWireTyped(value?: CommandValueParameter | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -101,7 +101,7 @@ export function CommandValueParameterToJSONTyped(value?: CommandValueParameter |
     return {
         
         'kind': value['kind'],
-        'value': ParameterValueToJSON(value['value']),
+        'value': ParameterValueToWire(value['value']),
     };
 }
 

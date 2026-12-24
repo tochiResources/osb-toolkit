@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { MaskReport } from '../../storyboard/MaskReport';
 import {
-    MaskReportFromJSON,
-    MaskReportFromJSONTyped,
-    MaskReportToJSON,
-    MaskReportToJSONTyped,
+    MaskReportFromWire,
+    MaskReportFromWireTyped,
+    MaskReportToWire,
+    MaskReportToWireTyped,
 } from '../../storyboard/MaskReport';
 import type { Storyboard } from '../../storyboard/Storyboard';
 import {
-    StoryboardFromJSON,
-    StoryboardFromJSONTyped,
-    StoryboardToJSON,
-    StoryboardToJSONTyped,
+    StoryboardFromWire,
+    StoryboardFromWireTyped,
+    StoryboardToWire,
+    StoryboardToWireTyped,
 } from '../../storyboard/Storyboard';
 
 /**
@@ -57,43 +57,43 @@ export function instanceOfMaskLayerResult(value: object): value is MaskLayerResu
 /**
  * Decodes JSON data into `MaskLayerResult`.
  */
-export function MaskLayerResultFromJSON(json: any): MaskLayerResult {
-    return MaskLayerResultFromJSONTyped(json, false);
+export function MaskLayerResultFromWire(json: any): MaskLayerResult {
+    return MaskLayerResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MaskLayerResult`, optionally ignoring discriminators.
  */
-export function MaskLayerResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): MaskLayerResult {
+export function MaskLayerResultFromWireTyped(json: any, ignoreDiscriminator: boolean): MaskLayerResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'reports': ((json['reports'] as Array<any>).map(MaskReportFromJSON)),
-        'storyboard': StoryboardFromJSON(json['storyboard']),
+        'reports': ((json['reports'] as Array<any>).map(MaskReportFromWire)),
+        'storyboard': StoryboardFromWire(json['storyboard']),
     };
 }
 
 /**
  * Encodes `MaskLayerResult` as JSON-compatible data.
  */
-export function MaskLayerResultToJSON(json: any): MaskLayerResult {
-    return MaskLayerResultToJSONTyped(json, false);
+export function MaskLayerResultToWire(json: any): MaskLayerResult {
+    return MaskLayerResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `MaskLayerResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MaskLayerResultToJSONTyped(value?: MaskLayerResult | null, ignoreDiscriminator: boolean = false): any {
+export function MaskLayerResultToWireTyped(value?: MaskLayerResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'reports': ((value['reports'] as Array<any>).map(MaskReportToJSON)),
-        'storyboard': StoryboardToJSON(value['storyboard']),
+        'reports': ((value['reports'] as Array<any>).map(MaskReportToWire)),
+        'storyboard': StoryboardToWire(value['storyboard']),
     };
 }
 

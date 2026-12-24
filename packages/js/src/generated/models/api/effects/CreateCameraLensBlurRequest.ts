@@ -97,14 +97,14 @@ export function instanceOfCreateCameraLensBlurRequest(value: object): value is C
 /**
  * Decodes JSON data into `CreateCameraLensBlurRequest`.
  */
-export function CreateCameraLensBlurRequestFromJSON(json: any): CreateCameraLensBlurRequest {
-    return CreateCameraLensBlurRequestFromJSONTyped(json, false);
+export function CreateCameraLensBlurRequestFromWire(json: any): CreateCameraLensBlurRequest {
+    return CreateCameraLensBlurRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateCameraLensBlurRequest`, optionally ignoring discriminators.
  */
-export function CreateCameraLensBlurRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCameraLensBlurRequest {
+export function CreateCameraLensBlurRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateCameraLensBlurRequest {
     if (json == null) {
         return json;
     }
@@ -132,14 +132,14 @@ export function CreateCameraLensBlurRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `CreateCameraLensBlurRequest` as JSON-compatible data.
  */
-export function CreateCameraLensBlurRequestToJSON(json: any): CreateCameraLensBlurRequest {
-    return CreateCameraLensBlurRequestToJSONTyped(json, false);
+export function CreateCameraLensBlurRequestToWire(json: any): CreateCameraLensBlurRequest {
+    return CreateCameraLensBlurRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateCameraLensBlurRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateCameraLensBlurRequestToJSONTyped(value?: CreateCameraLensBlurRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateCameraLensBlurRequestToWireTyped(value?: CreateCameraLensBlurRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

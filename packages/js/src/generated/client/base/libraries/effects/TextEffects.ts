@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { TextEffectsAPI } from '../../../../api/effects/TextEffectsAPI';
 import type { Color4 } from '../../../../models/color/Color4';
 import type { Effect } from '../../../../models/effects/Effect';
@@ -66,7 +65,7 @@ export abstract class TextEffects {
             : (() => {
                   throw new TypeError(`createNumbers: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TextEffectsAPI(this.configuration).createNumbers(options));
+        return new TextEffectsAPI(this.configuration).createNumbers(options);
     }
 
     /**
@@ -112,6 +111,6 @@ export abstract class TextEffects {
             : (() => {
                   throw new TypeError(`createTimecode: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TextEffectsAPI(this.configuration).createTimecode(options));
+        return new TextEffectsAPI(this.configuration).createTimecode(options);
     }
 }

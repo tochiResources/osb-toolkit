@@ -41,14 +41,14 @@ export function instanceOfMediaTools(value: object): value is MediaTools {
 /**
  * Decodes JSON data into `MediaTools`.
  */
-export function MediaToolsFromJSON(json: any): MediaTools {
-    return MediaToolsFromJSONTyped(json, false);
+export function MediaToolsFromWire(json: any): MediaTools {
+    return MediaToolsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MediaTools`, optionally ignoring discriminators.
  */
-export function MediaToolsFromJSONTyped(json: any, ignoreDiscriminator: boolean): MediaTools {
+export function MediaToolsFromWireTyped(json: any, ignoreDiscriminator: boolean): MediaTools {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function MediaToolsFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `MediaTools` as JSON-compatible data.
  */
-export function MediaToolsToJSON(json: any): MediaTools {
-    return MediaToolsToJSONTyped(json, false);
+export function MediaToolsToWire(json: any): MediaTools {
+    return MediaToolsToWireTyped(json, false);
 }
 
 /**
  * Encodes `MediaTools` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MediaToolsToJSONTyped(value?: MediaTools | null, ignoreDiscriminator: boolean = false): any {
+export function MediaToolsToWireTyped(value?: MediaTools | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

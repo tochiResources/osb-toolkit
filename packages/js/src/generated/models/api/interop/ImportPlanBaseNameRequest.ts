@@ -46,14 +46,14 @@ export function instanceOfImportPlanBaseNameRequest(value: object): value is Imp
 /**
  * Decodes JSON data into `ImportPlanBaseNameRequest`.
  */
-export function ImportPlanBaseNameRequestFromJSON(json: any): ImportPlanBaseNameRequest {
-    return ImportPlanBaseNameRequestFromJSONTyped(json, false);
+export function ImportPlanBaseNameRequestFromWire(json: any): ImportPlanBaseNameRequest {
+    return ImportPlanBaseNameRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImportPlanBaseNameRequest`, optionally ignoring discriminators.
  */
-export function ImportPlanBaseNameRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImportPlanBaseNameRequest {
+export function ImportPlanBaseNameRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ImportPlanBaseNameRequest {
     if (json == null) {
         return json;
     }
@@ -68,14 +68,14 @@ export function ImportPlanBaseNameRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `ImportPlanBaseNameRequest` as JSON-compatible data.
  */
-export function ImportPlanBaseNameRequestToJSON(json: any): ImportPlanBaseNameRequest {
-    return ImportPlanBaseNameRequestToJSONTyped(json, false);
+export function ImportPlanBaseNameRequestToWire(json: any): ImportPlanBaseNameRequest {
+    return ImportPlanBaseNameRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImportPlanBaseNameRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImportPlanBaseNameRequestToJSONTyped(value?: ImportPlanBaseNameRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ImportPlanBaseNameRequestToWireTyped(value?: ImportPlanBaseNameRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

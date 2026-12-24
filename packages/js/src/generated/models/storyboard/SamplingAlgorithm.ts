@@ -47,28 +47,28 @@ export function instanceOfSamplingAlgorithm(value: any): boolean {
 /**
  * Decodes JSON data into `SamplingAlgorithm`.
  */
-export function SamplingAlgorithmFromJSON(json: any): SamplingAlgorithm {
-    return SamplingAlgorithmFromJSONTyped(json, false);
+export function SamplingAlgorithmFromWire(json: any): SamplingAlgorithm {
+    return SamplingAlgorithmFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SamplingAlgorithm`, optionally ignoring discriminators.
  */
-export function SamplingAlgorithmFromJSONTyped(json: any, ignoreDiscriminator: boolean): SamplingAlgorithm {
+export function SamplingAlgorithmFromWireTyped(json: any, ignoreDiscriminator: boolean): SamplingAlgorithm {
     return json as SamplingAlgorithm;
 }
 
 /**
  * Encodes `SamplingAlgorithm` as JSON-compatible data.
  */
-export function SamplingAlgorithmToJSON(value?: SamplingAlgorithm | null): any {
+export function SamplingAlgorithmToWire(value?: SamplingAlgorithm | null): any {
     return value as any;
 }
 
 /**
  * Encodes `SamplingAlgorithm` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SamplingAlgorithmToJSONTyped(value: any, ignoreDiscriminator: boolean): SamplingAlgorithm {
+export function SamplingAlgorithmToWireTyped(value: any, ignoreDiscriminator: boolean): SamplingAlgorithm {
     return value as SamplingAlgorithm;
 }
 

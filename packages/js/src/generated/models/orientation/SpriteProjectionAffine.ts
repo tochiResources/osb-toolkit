@@ -53,14 +53,14 @@ export function instanceOfSpriteProjectionAffine(value: object): value is Sprite
 /**
  * Decodes JSON data into `SpriteProjectionAffine`.
  */
-export function SpriteProjectionAffineFromJSON(json: any): SpriteProjectionAffine {
-    return SpriteProjectionAffineFromJSONTyped(json, false);
+export function SpriteProjectionAffineFromWire(json: any): SpriteProjectionAffine {
+    return SpriteProjectionAffineFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SpriteProjectionAffine`, optionally ignoring discriminators.
  */
-export function SpriteProjectionAffineFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteProjectionAffine {
+export function SpriteProjectionAffineFromWireTyped(json: any, ignoreDiscriminator: boolean): SpriteProjectionAffine {
     if (json == null) {
         return json;
     }
@@ -73,14 +73,14 @@ export function SpriteProjectionAffineFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `SpriteProjectionAffine` as JSON-compatible data.
  */
-export function SpriteProjectionAffineToJSON(json: any): SpriteProjectionAffine {
-    return SpriteProjectionAffineToJSONTyped(json, false);
+export function SpriteProjectionAffineToWire(json: any): SpriteProjectionAffine {
+    return SpriteProjectionAffineToWireTyped(json, false);
 }
 
 /**
  * Encodes `SpriteProjectionAffine` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpriteProjectionAffineToJSONTyped(value?: SpriteProjectionAffine | null, ignoreDiscriminator: boolean = false): any {
+export function SpriteProjectionAffineToWireTyped(value?: SpriteProjectionAffine | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

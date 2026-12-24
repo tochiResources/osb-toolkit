@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -56,14 +56,14 @@ export function instanceOfCreateColorKeyRequest(value: object): value is CreateC
 /**
  * Decodes JSON data into `CreateColorKeyRequest`.
  */
-export function CreateColorKeyRequestFromJSON(json: any): CreateColorKeyRequest {
-    return CreateColorKeyRequestFromJSONTyped(json, false);
+export function CreateColorKeyRequestFromWire(json: any): CreateColorKeyRequest {
+    return CreateColorKeyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateColorKeyRequest`, optionally ignoring discriminators.
  */
-export function CreateColorKeyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateColorKeyRequest {
+export function CreateColorKeyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateColorKeyRequest {
     if (json == null) {
         return json;
     }
@@ -72,21 +72,21 @@ export function CreateColorKeyRequestFromJSONTyped(json: any, ignoreDiscriminato
         'colorTolerance': json['colorTolerance'] === undefined ? undefined : json['colorTolerance'] === null ? null : json['colorTolerance'],
         'edgeFeather': json['edgeFeather'] === undefined ? undefined : json['edgeFeather'] === null ? null : json['edgeFeather'],
         'edgeThin': json['edgeThin'] === undefined ? undefined : json['edgeThin'] === null ? null : json['edgeThin'],
-        'keyColor': json['keyColor'] === undefined ? undefined : json['keyColor'] === null ? null : Color4FromJSON(json['keyColor']),
+        'keyColor': json['keyColor'] === undefined ? undefined : json['keyColor'] === null ? null : Color4FromWire(json['keyColor']),
     };
 }
 
 /**
  * Encodes `CreateColorKeyRequest` as JSON-compatible data.
  */
-export function CreateColorKeyRequestToJSON(json: any): CreateColorKeyRequest {
-    return CreateColorKeyRequestToJSONTyped(json, false);
+export function CreateColorKeyRequestToWire(json: any): CreateColorKeyRequest {
+    return CreateColorKeyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateColorKeyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateColorKeyRequestToJSONTyped(value?: CreateColorKeyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateColorKeyRequestToWireTyped(value?: CreateColorKeyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -96,7 +96,7 @@ export function CreateColorKeyRequestToJSONTyped(value?: CreateColorKeyRequest |
         'colorTolerance': value['colorTolerance'],
         'edgeFeather': value['edgeFeather'],
         'edgeThin': value['edgeThin'],
-        'keyColor': Color4ToJSON(value['keyColor']),
+        'keyColor': Color4ToWire(value['keyColor']),
     };
 }
 

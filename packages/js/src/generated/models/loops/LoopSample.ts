@@ -43,14 +43,14 @@ export function instanceOfLoopSample(value: object): value is LoopSample {
 /**
  * Decodes JSON data into `LoopSample`.
  */
-export function LoopSampleFromJSON(json: any): LoopSample {
-    return LoopSampleFromJSONTyped(json, false);
+export function LoopSampleFromWire(json: any): LoopSample {
+    return LoopSampleFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `LoopSample`, optionally ignoring discriminators.
  */
-export function LoopSampleFromJSONTyped(json: any, ignoreDiscriminator: boolean): LoopSample {
+export function LoopSampleFromWireTyped(json: any, ignoreDiscriminator: boolean): LoopSample {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function LoopSampleFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `LoopSample` as JSON-compatible data.
  */
-export function LoopSampleToJSON(json: any): LoopSample {
-    return LoopSampleToJSONTyped(json, false);
+export function LoopSampleToWire(json: any): LoopSample {
+    return LoopSampleToWireTyped(json, false);
 }
 
 /**
  * Encodes `LoopSample` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function LoopSampleToJSONTyped(value?: LoopSample | null, ignoreDiscriminator: boolean = false): any {
+export function LoopSampleToWireTyped(value?: LoopSample | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -50,35 +50,35 @@ export function instanceOfColorFadeRequest(value: object): value is ColorFadeReq
 /**
  * Decodes JSON data into `ColorFadeRequest`.
  */
-export function ColorFadeRequestFromJSON(json: any): ColorFadeRequest {
-    return ColorFadeRequestFromJSONTyped(json, false);
+export function ColorFadeRequestFromWire(json: any): ColorFadeRequest {
+    return ColorFadeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorFadeRequest`, optionally ignoring discriminators.
  */
-export function ColorFadeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorFadeRequest {
+export function ColorFadeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorFadeRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'alpha': json['alpha'],
-        'color': Color4FromJSON(json['color']),
+        'color': Color4FromWire(json['color']),
     };
 }
 
 /**
  * Encodes `ColorFadeRequest` as JSON-compatible data.
  */
-export function ColorFadeRequestToJSON(json: any): ColorFadeRequest {
-    return ColorFadeRequestToJSONTyped(json, false);
+export function ColorFadeRequestToWire(json: any): ColorFadeRequest {
+    return ColorFadeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorFadeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorFadeRequestToJSONTyped(value?: ColorFadeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorFadeRequestToWireTyped(value?: ColorFadeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -86,7 +86,7 @@ export function ColorFadeRequestToJSONTyped(value?: ColorFadeRequest | null, ign
     return {
         
         'alpha': value['alpha'],
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
     };
 }
 

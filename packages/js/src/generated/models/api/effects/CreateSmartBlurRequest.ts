@@ -45,14 +45,14 @@ export function instanceOfCreateSmartBlurRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateSmartBlurRequest`.
  */
-export function CreateSmartBlurRequestFromJSON(json: any): CreateSmartBlurRequest {
-    return CreateSmartBlurRequestFromJSONTyped(json, false);
+export function CreateSmartBlurRequestFromWire(json: any): CreateSmartBlurRequest {
+    return CreateSmartBlurRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateSmartBlurRequest`, optionally ignoring discriminators.
  */
-export function CreateSmartBlurRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateSmartBlurRequest {
+export function CreateSmartBlurRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateSmartBlurRequest {
     if (json == null) {
         return json;
     }
@@ -67,14 +67,14 @@ export function CreateSmartBlurRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateSmartBlurRequest` as JSON-compatible data.
  */
-export function CreateSmartBlurRequestToJSON(json: any): CreateSmartBlurRequest {
-    return CreateSmartBlurRequestToJSONTyped(json, false);
+export function CreateSmartBlurRequestToWire(json: any): CreateSmartBlurRequest {
+    return CreateSmartBlurRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateSmartBlurRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateSmartBlurRequestToJSONTyped(value?: CreateSmartBlurRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateSmartBlurRequestToWireTyped(value?: CreateSmartBlurRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

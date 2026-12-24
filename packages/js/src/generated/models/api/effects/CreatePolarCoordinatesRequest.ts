@@ -41,14 +41,14 @@ export function instanceOfCreatePolarCoordinatesRequest(value: object): value is
 /**
  * Decodes JSON data into `CreatePolarCoordinatesRequest`.
  */
-export function CreatePolarCoordinatesRequestFromJSON(json: any): CreatePolarCoordinatesRequest {
-    return CreatePolarCoordinatesRequestFromJSONTyped(json, false);
+export function CreatePolarCoordinatesRequestFromWire(json: any): CreatePolarCoordinatesRequest {
+    return CreatePolarCoordinatesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreatePolarCoordinatesRequest`, optionally ignoring discriminators.
  */
-export function CreatePolarCoordinatesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreatePolarCoordinatesRequest {
+export function CreatePolarCoordinatesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreatePolarCoordinatesRequest {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function CreatePolarCoordinatesRequestFromJSONTyped(json: any, ignoreDisc
 /**
  * Encodes `CreatePolarCoordinatesRequest` as JSON-compatible data.
  */
-export function CreatePolarCoordinatesRequestToJSON(json: any): CreatePolarCoordinatesRequest {
-    return CreatePolarCoordinatesRequestToJSONTyped(json, false);
+export function CreatePolarCoordinatesRequestToWire(json: any): CreatePolarCoordinatesRequest {
+    return CreatePolarCoordinatesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreatePolarCoordinatesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreatePolarCoordinatesRequestToJSONTyped(value?: CreatePolarCoordinatesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreatePolarCoordinatesRequestToWireTyped(value?: CreatePolarCoordinatesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { TimelineContext } from '../../timeline/TimelineContext';
 import {
-    TimelineContextFromJSON,
-    TimelineContextFromJSONTyped,
-    TimelineContextToJSON,
-    TimelineContextToJSONTyped,
+    TimelineContextFromWire,
+    TimelineContextFromWireTyped,
+    TimelineContextToWire,
+    TimelineContextToWireTyped,
 } from '../../timeline/TimelineContext';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfTimelineContextRequest(value: object): value is Timeli
 /**
  * Decodes JSON data into `TimelineContextRequest`.
  */
-export function TimelineContextRequestFromJSON(json: any): TimelineContextRequest {
-    return TimelineContextRequestFromJSONTyped(json, false);
+export function TimelineContextRequestFromWire(json: any): TimelineContextRequest {
+    return TimelineContextRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineContextRequest`, optionally ignoring discriminators.
  */
-export function TimelineContextRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineContextRequest {
+export function TimelineContextRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineContextRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'timeline': TimelineContextFromJSON(json['timeline']),
+        'timeline': TimelineContextFromWire(json['timeline']),
     };
 }
 
 /**
  * Encodes `TimelineContextRequest` as JSON-compatible data.
  */
-export function TimelineContextRequestToJSON(json: any): TimelineContextRequest {
-    return TimelineContextRequestToJSONTyped(json, false);
+export function TimelineContextRequestToWire(json: any): TimelineContextRequest {
+    return TimelineContextRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineContextRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineContextRequestToJSONTyped(value?: TimelineContextRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineContextRequestToWireTyped(value?: TimelineContextRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'timeline': TimelineContextToJSON(value['timeline']),
+        'timeline': TimelineContextToWire(value['timeline']),
     };
 }
 

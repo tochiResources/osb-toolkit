@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { Glyph } from './Glyph';
 import {
-    GlyphFromJSON,
-    GlyphFromJSONTyped,
-    GlyphToJSON,
-    GlyphToJSONTyped,
+    GlyphFromWire,
+    GlyphFromWireTyped,
+    GlyphToWire,
+    GlyphToWireTyped,
 } from './Glyph';
 
 /**
@@ -48,20 +48,20 @@ export function instanceOfGlyphAtlas(value: object): value is GlyphAtlas {
 /**
  * Decodes JSON data into `GlyphAtlas`.
  */
-export function GlyphAtlasFromJSON(json: any): GlyphAtlas {
-    return GlyphAtlasFromJSONTyped(json, false);
+export function GlyphAtlasFromWire(json: any): GlyphAtlas {
+    return GlyphAtlasFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GlyphAtlas`, optionally ignoring discriminators.
  */
-export function GlyphAtlasFromJSONTyped(json: any, ignoreDiscriminator: boolean): GlyphAtlas {
+export function GlyphAtlasFromWireTyped(json: any, ignoreDiscriminator: boolean): GlyphAtlas {
     if (json == null) {
         return json;
     }
     return {
         
-        'glyphs': json['glyphs'] == null ? undefined : (mapValues(json['glyphs'], GlyphFromJSON)),
+        'glyphs': json['glyphs'] == null ? undefined : (mapValues(json['glyphs'], GlyphFromWire)),
         'lineHeight': json['lineHeight'] == null ? undefined : json['lineHeight'],
     };
 }
@@ -69,21 +69,21 @@ export function GlyphAtlasFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `GlyphAtlas` as JSON-compatible data.
  */
-export function GlyphAtlasToJSON(json: any): GlyphAtlas {
-    return GlyphAtlasToJSONTyped(json, false);
+export function GlyphAtlasToWire(json: any): GlyphAtlas {
+    return GlyphAtlasToWireTyped(json, false);
 }
 
 /**
  * Encodes `GlyphAtlas` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GlyphAtlasToJSONTyped(value?: GlyphAtlas | null, ignoreDiscriminator: boolean = false): any {
+export function GlyphAtlasToWireTyped(value?: GlyphAtlas | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'glyphs': value['glyphs'] == null ? undefined : (mapValues(value['glyphs'], GlyphToJSON)),
+        'glyphs': value['glyphs'] == null ? undefined : (mapValues(value['glyphs'], GlyphToWire)),
         'lineHeight': value['lineHeight'],
     };
 }

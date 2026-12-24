@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -50,43 +50,43 @@ export function instanceOfVector2DistanceRequest(value: object): value is Vector
 /**
  * Decodes JSON data into `Vector2DistanceRequest`.
  */
-export function Vector2DistanceRequestFromJSON(json: any): Vector2DistanceRequest {
-    return Vector2DistanceRequestFromJSONTyped(json, false);
+export function Vector2DistanceRequestFromWire(json: any): Vector2DistanceRequest {
+    return Vector2DistanceRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Vector2DistanceRequest`, optionally ignoring discriminators.
  */
-export function Vector2DistanceRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Vector2DistanceRequest {
+export function Vector2DistanceRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Vector2DistanceRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'a': Vector2FromJSON(json['a']),
-        'b': Vector2FromJSON(json['b']),
+        'a': Vector2FromWire(json['a']),
+        'b': Vector2FromWire(json['b']),
     };
 }
 
 /**
  * Encodes `Vector2DistanceRequest` as JSON-compatible data.
  */
-export function Vector2DistanceRequestToJSON(json: any): Vector2DistanceRequest {
-    return Vector2DistanceRequestToJSONTyped(json, false);
+export function Vector2DistanceRequestToWire(json: any): Vector2DistanceRequest {
+    return Vector2DistanceRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Vector2DistanceRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Vector2DistanceRequestToJSONTyped(value?: Vector2DistanceRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Vector2DistanceRequestToWireTyped(value?: Vector2DistanceRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'a': Vector2ToJSON(value['a']),
-        'b': Vector2ToJSON(value['b']),
+        'a': Vector2ToWire(value['a']),
+        'b': Vector2ToWire(value['b']),
     };
 }
 

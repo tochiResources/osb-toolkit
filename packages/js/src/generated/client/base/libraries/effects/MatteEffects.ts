@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { MatteEffectsAPI } from '../../../../api/effects/MatteEffectsAPI';
 import type { Color4 } from '../../../../models/color/Color4';
 import type { Effect } from '../../../../models/effects/Effect';
@@ -59,7 +58,7 @@ export abstract class MatteEffects {
             : (() => {
                   throw new TypeError(`createMatteChoker: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MatteEffectsAPI(this.configuration).createMatteChoker(options));
+        return new MatteEffectsAPI(this.configuration).createMatteChoker(options);
     }
 
     /**
@@ -106,7 +105,7 @@ export abstract class MatteEffects {
             : (() => {
                   throw new TypeError(`createObjectMatte: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MatteEffectsAPI(this.configuration).createObjectMatte(options));
+        return new MatteEffectsAPI(this.configuration).createObjectMatte(options);
     }
 
     /**
@@ -156,7 +155,7 @@ export abstract class MatteEffects {
             : (() => {
                   throw new TypeError(`createRefineHardMatte: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MatteEffectsAPI(this.configuration).createRefineHardMatte(options));
+        return new MatteEffectsAPI(this.configuration).createRefineHardMatte(options);
     }
 
     /**
@@ -209,7 +208,7 @@ export abstract class MatteEffects {
             : (() => {
                   throw new TypeError(`createRefineSoftMatte: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MatteEffectsAPI(this.configuration).createRefineSoftMatte(options));
+        return new MatteEffectsAPI(this.configuration).createRefineSoftMatte(options);
     }
 
     /**
@@ -268,7 +267,7 @@ export abstract class MatteEffects {
             : (() => {
                   throw new TypeError(`createRotoBrushRefineEdge: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MatteEffectsAPI(this.configuration).createRotoBrushRefineEdge(options));
+        return new MatteEffectsAPI(this.configuration).createRotoBrushRefineEdge(options);
     }
 
     /**
@@ -304,7 +303,7 @@ export abstract class MatteEffects {
             : (() => {
                   throw new TypeError(`createSimpleChoker: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MatteEffectsAPI(this.configuration).createSimpleChoker(options));
+        return new MatteEffectsAPI(this.configuration).createSimpleChoker(options);
     }
 
     /**
@@ -344,6 +343,6 @@ export abstract class MatteEffects {
             : (() => {
                   throw new TypeError(`createTrackedShapeMatte: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MatteEffectsAPI(this.configuration).createTrackedShapeMatte(options));
+        return new MatteEffectsAPI(this.configuration).createTrackedShapeMatte(options);
     }
 }

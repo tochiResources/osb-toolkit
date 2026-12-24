@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { Beatmap } from '../beatmap/Beatmap';
 import {
-    BeatmapFromJSON,
-    BeatmapFromJSONTyped,
-    BeatmapToJSON,
-    BeatmapToJSONTyped,
+    BeatmapFromWire,
+    BeatmapFromWireTyped,
+    BeatmapToWire,
+    BeatmapToWireTyped,
 } from '../beatmap/Beatmap';
 
 /**
@@ -74,14 +74,14 @@ export function instanceOfTimelineContextInfo(value: object): value is TimelineC
 /**
  * Decodes JSON data into `TimelineContextInfo`.
  */
-export function TimelineContextInfoFromJSON(json: any): TimelineContextInfo {
-    return TimelineContextInfoFromJSONTyped(json, false);
+export function TimelineContextInfoFromWire(json: any): TimelineContextInfo {
+    return TimelineContextInfoFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineContextInfo`, optionally ignoring discriminators.
  */
-export function TimelineContextInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineContextInfo {
+export function TimelineContextInfoFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineContextInfo {
     if (json == null) {
         return json;
     }
@@ -89,7 +89,7 @@ export function TimelineContextInfoFromJSONTyped(json: any, ignoreDiscriminator:
         
         'activeDifficulty': json['activeDifficulty'] === undefined ? undefined : json['activeDifficulty'] === null ? null : json['activeDifficulty'],
         'activeMapset': json['activeMapset'] === undefined ? undefined : json['activeMapset'] === null ? null : json['activeMapset'],
-        'beatmap': json['beatmap'] === undefined ? undefined : json['beatmap'] === null ? null : BeatmapFromJSON(json['beatmap']),
+        'beatmap': json['beatmap'] === undefined ? undefined : json['beatmap'] === null ? null : BeatmapFromWire(json['beatmap']),
         'bpm': json['bpm'] === undefined ? undefined : json['bpm'] === null ? null : json['bpm'],
         'difficultyCount': json['difficultyCount'],
         'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
@@ -101,14 +101,14 @@ export function TimelineContextInfoFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `TimelineContextInfo` as JSON-compatible data.
  */
-export function TimelineContextInfoToJSON(json: any): TimelineContextInfo {
-    return TimelineContextInfoToJSONTyped(json, false);
+export function TimelineContextInfoToWire(json: any): TimelineContextInfo {
+    return TimelineContextInfoToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineContextInfo` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineContextInfoToJSONTyped(value?: TimelineContextInfo | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineContextInfoToWireTyped(value?: TimelineContextInfo | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -117,7 +117,7 @@ export function TimelineContextInfoToJSONTyped(value?: TimelineContextInfo | nul
         
         'activeDifficulty': value['activeDifficulty'],
         'activeMapset': value['activeMapset'],
-        'beatmap': BeatmapToJSON(value['beatmap']),
+        'beatmap': BeatmapToWire(value['beatmap']),
         'bpm': value['bpm'],
         'difficultyCount': value['difficultyCount'],
         'index': value['index'],

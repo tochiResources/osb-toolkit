@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -184,14 +184,14 @@ export function instanceOfCreateFoamRequest(value: object): value is CreateFoamR
 /**
  * Decodes JSON data into `CreateFoamRequest`.
  */
-export function CreateFoamRequestFromJSON(json: any): CreateFoamRequest {
-    return CreateFoamRequestFromJSONTyped(json, false);
+export function CreateFoamRequestFromWire(json: any): CreateFoamRequest {
+    return CreateFoamRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateFoamRequest`, optionally ignoring discriminators.
  */
-export function CreateFoamRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateFoamRequest {
+export function CreateFoamRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateFoamRequest {
     if (json == null) {
         return json;
     }
@@ -217,7 +217,7 @@ export function CreateFoamRequestFromJSONTyped(json: any, ignoreDiscriminator: b
         'physicsWindSpeed': json['physicsWindSpeed'] === undefined ? undefined : json['physicsWindSpeed'] === null ? null : json['physicsWindSpeed'],
         'physicsWobbleAmount': json['physicsWobbleAmount'] === undefined ? undefined : json['physicsWobbleAmount'] === null ? null : json['physicsWobbleAmount'],
         'producerProducerOrientation': json['producerProducerOrientation'] === undefined ? undefined : json['producerProducerOrientation'] === null ? null : json['producerProducerOrientation'],
-        'producerProducerPoint': json['producerProducerPoint'] === undefined ? undefined : json['producerProducerPoint'] === null ? null : Vector2FromJSON(json['producerProducerPoint']),
+        'producerProducerPoint': json['producerProducerPoint'] === undefined ? undefined : json['producerProducerPoint'] === null ? null : Vector2FromWire(json['producerProducerPoint']),
         'producerProducerXSize': json['producerProducerXSize'] === undefined ? undefined : json['producerProducerXSize'] === null ? null : json['producerProducerXSize'],
         'producerProducerYSize': json['producerProducerYSize'] === undefined ? undefined : json['producerProducerYSize'] === null ? null : json['producerProducerYSize'],
         'producerProductionRate': json['producerProductionRate'] === undefined ? undefined : json['producerProductionRate'] === null ? null : json['producerProductionRate'],
@@ -239,14 +239,14 @@ export function CreateFoamRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `CreateFoamRequest` as JSON-compatible data.
  */
-export function CreateFoamRequestToJSON(json: any): CreateFoamRequest {
-    return CreateFoamRequestToJSONTyped(json, false);
+export function CreateFoamRequestToWire(json: any): CreateFoamRequest {
+    return CreateFoamRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateFoamRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateFoamRequestToJSONTyped(value?: CreateFoamRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateFoamRequestToWireTyped(value?: CreateFoamRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -273,7 +273,7 @@ export function CreateFoamRequestToJSONTyped(value?: CreateFoamRequest | null, i
         'physicsWindSpeed': value['physicsWindSpeed'],
         'physicsWobbleAmount': value['physicsWobbleAmount'],
         'producerProducerOrientation': value['producerProducerOrientation'],
-        'producerProducerPoint': Vector2ToJSON(value['producerProducerPoint']),
+        'producerProducerPoint': Vector2ToWire(value['producerProducerPoint']),
         'producerProducerXSize': value['producerProducerXSize'],
         'producerProducerYSize': value['producerProducerYSize'],
         'producerProductionRate': value['producerProductionRate'],

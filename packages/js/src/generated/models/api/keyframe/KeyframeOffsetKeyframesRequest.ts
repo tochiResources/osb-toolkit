@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { Channel2d } from '../../keyframe/Channel2d';
 import {
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
-    Channel2dToJSONTyped,
+    Channel2dFromWire,
+    Channel2dFromWireTyped,
+    Channel2dToWire,
+    Channel2dToWireTyped,
 } from '../../keyframe/Channel2d';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../../command/StoryboardCommandKind';
 
 /**
@@ -76,49 +76,49 @@ export function instanceOfKeyframeOffsetKeyframesRequest(value: object): value i
 /**
  * Decodes JSON data into `KeyframeOffsetKeyframesRequest`.
  */
-export function KeyframeOffsetKeyframesRequestFromJSON(json: any): KeyframeOffsetKeyframesRequest {
-    return KeyframeOffsetKeyframesRequestFromJSONTyped(json, false);
+export function KeyframeOffsetKeyframesRequestFromWire(json: any): KeyframeOffsetKeyframesRequest {
+    return KeyframeOffsetKeyframesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `KeyframeOffsetKeyframesRequest`, optionally ignoring discriminators.
  */
-export function KeyframeOffsetKeyframesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): KeyframeOffsetKeyframesRequest {
+export function KeyframeOffsetKeyframesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): KeyframeOffsetKeyframesRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromJSON(json['channel']),
-        'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
+        'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromWire(json['channel']),
+        'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
         'delta': json['delta'] === undefined ? undefined : json['delta'] === null ? null : json['delta'],
-        'deltaChannel': json['deltaChannel'] === undefined ? undefined : json['deltaChannel'] === null ? null : Channel2dFromJSON(json['deltaChannel']),
-        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromJSON(json['kind']),
+        'deltaChannel': json['deltaChannel'] === undefined ? undefined : json['deltaChannel'] === null ? null : Channel2dFromWire(json['deltaChannel']),
+        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromWire(json['kind']),
     };
 }
 
 /**
  * Encodes `KeyframeOffsetKeyframesRequest` as JSON-compatible data.
  */
-export function KeyframeOffsetKeyframesRequestToJSON(json: any): KeyframeOffsetKeyframesRequest {
-    return KeyframeOffsetKeyframesRequestToJSONTyped(json, false);
+export function KeyframeOffsetKeyframesRequestToWire(json: any): KeyframeOffsetKeyframesRequest {
+    return KeyframeOffsetKeyframesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `KeyframeOffsetKeyframesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function KeyframeOffsetKeyframesRequestToJSONTyped(value?: KeyframeOffsetKeyframesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function KeyframeOffsetKeyframesRequestToWireTyped(value?: KeyframeOffsetKeyframesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'channel': Channel2dToJSON(value['channel']),
-        'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
+        'channel': Channel2dToWire(value['channel']),
+        'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
         'delta': value['delta'],
-        'deltaChannel': Channel2dToJSON(value['deltaChannel']),
-        'kind': StoryboardCommandKindToJSON(value['kind']),
+        'deltaChannel': Channel2dToWire(value['deltaChannel']),
+        'kind': StoryboardCommandKindToWire(value['kind']),
     };
 }
 

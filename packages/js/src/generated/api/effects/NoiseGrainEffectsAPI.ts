@@ -15,73 +15,73 @@
 import * as runtime from '../../runtime';
 import {
     type CreateAddGrainRequest,
-    CreateAddGrainRequestFromJSON,
-    CreateAddGrainRequestToJSON,
+    CreateAddGrainRequestFromWire,
+    CreateAddGrainRequestToWire,
 } from '../../models/index';
 import {
     type CreateCurlNoiseRequest,
-    CreateCurlNoiseRequestFromJSON,
-    CreateCurlNoiseRequestToJSON,
+    CreateCurlNoiseRequestFromWire,
+    CreateCurlNoiseRequestToWire,
 } from '../../models/index';
 import {
     type CreateDustScratchesRequest,
-    CreateDustScratchesRequestFromJSON,
-    CreateDustScratchesRequestToJSON,
+    CreateDustScratchesRequestFromWire,
+    CreateDustScratchesRequestToWire,
 } from '../../models/index';
 import {
     type CreateFractalNoiseRequest,
-    CreateFractalNoiseRequestFromJSON,
-    CreateFractalNoiseRequestToJSON,
+    CreateFractalNoiseRequestFromWire,
+    CreateFractalNoiseRequestToWire,
 } from '../../models/index';
 import {
     type CreateMatchGrainRequest,
-    CreateMatchGrainRequestFromJSON,
-    CreateMatchGrainRequestToJSON,
+    CreateMatchGrainRequestFromWire,
+    CreateMatchGrainRequestToWire,
 } from '../../models/index';
 import {
     type CreateMedianLegacyRequest,
-    CreateMedianLegacyRequestFromJSON,
-    CreateMedianLegacyRequestToJSON,
+    CreateMedianLegacyRequestFromWire,
+    CreateMedianLegacyRequestToWire,
 } from '../../models/index';
 import {
     type CreateMedianRequest,
-    CreateMedianRequestFromJSON,
-    CreateMedianRequestToJSON,
+    CreateMedianRequestFromWire,
+    CreateMedianRequestToWire,
 } from '../../models/index';
 import {
     type CreateNoiseAlphaRequest,
-    CreateNoiseAlphaRequestFromJSON,
-    CreateNoiseAlphaRequestToJSON,
+    CreateNoiseAlphaRequestFromWire,
+    CreateNoiseAlphaRequestToWire,
 } from '../../models/index';
 import {
     type CreateNoiseHLSAutoRequest,
-    CreateNoiseHLSAutoRequestFromJSON,
-    CreateNoiseHLSAutoRequestToJSON,
+    CreateNoiseHLSAutoRequestFromWire,
+    CreateNoiseHLSAutoRequestToWire,
 } from '../../models/index';
 import {
     type CreateNoiseHLSRequest,
-    CreateNoiseHLSRequestFromJSON,
-    CreateNoiseHLSRequestToJSON,
+    CreateNoiseHLSRequestFromWire,
+    CreateNoiseHLSRequestToWire,
 } from '../../models/index';
 import {
     type CreateNoiseRequest,
-    CreateNoiseRequestFromJSON,
-    CreateNoiseRequestToJSON,
+    CreateNoiseRequestFromWire,
+    CreateNoiseRequestToWire,
 } from '../../models/index';
 import {
     type CreateRemoveGrainRequest,
-    CreateRemoveGrainRequestFromJSON,
-    CreateRemoveGrainRequestToJSON,
+    CreateRemoveGrainRequestFromWire,
+    CreateRemoveGrainRequestToWire,
 } from '../../models/index';
 import {
     type CreateTurbulentNoiseRequest,
-    CreateTurbulentNoiseRequestFromJSON,
-    CreateTurbulentNoiseRequestToJSON,
+    CreateTurbulentNoiseRequestFromWire,
+    CreateTurbulentNoiseRequestToWire,
 } from '../../models/index';
 import {
     type Effect,
-    EffectFromJSON,
-    EffectToJSON,
+    EffectFromWire,
+    EffectToWire,
 } from '../../models/index';
 
 /**
@@ -112,9 +112,10 @@ export class NoiseGrainEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateAddGrainRequestToJSON(requestParameters['createAddGrainRequest']),
+            body: CreateAddGrainRequestToWire(createAddGrainRequest),
+            onProgress: (createAddGrainRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -139,9 +140,10 @@ export class NoiseGrainEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateCurlNoiseRequestToJSON(requestParameters['createCurlNoiseRequest']),
+            body: CreateCurlNoiseRequestToWire(createCurlNoiseRequest),
+            onProgress: (createCurlNoiseRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -166,9 +168,10 @@ export class NoiseGrainEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateDustScratchesRequestToJSON(requestParameters['createDustScratchesRequest']),
+            body: CreateDustScratchesRequestToWire(createDustScratchesRequest),
+            onProgress: (createDustScratchesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -193,9 +196,10 @@ export class NoiseGrainEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateFractalNoiseRequestToJSON(requestParameters['createFractalNoiseRequest']),
+            body: CreateFractalNoiseRequestToWire(createFractalNoiseRequest),
+            onProgress: (createFractalNoiseRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -220,9 +224,10 @@ export class NoiseGrainEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateMatchGrainRequestToJSON(requestParameters['createMatchGrainRequest']),
+            body: CreateMatchGrainRequestToWire(createMatchGrainRequest),
+            onProgress: (createMatchGrainRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -247,9 +252,10 @@ export class NoiseGrainEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateMedianRequestToJSON(requestParameters['createMedianRequest']),
+            body: CreateMedianRequestToWire(createMedianRequest),
+            onProgress: (createMedianRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -274,9 +280,10 @@ export class NoiseGrainEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateMedianLegacyRequestToJSON(requestParameters['createMedianLegacyRequest']),
+            body: CreateMedianLegacyRequestToWire(createMedianLegacyRequest),
+            onProgress: (createMedianLegacyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -301,9 +308,10 @@ export class NoiseGrainEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateNoiseRequestToJSON(requestParameters['createNoiseRequest']),
+            body: CreateNoiseRequestToWire(createNoiseRequest),
+            onProgress: (createNoiseRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -328,9 +336,10 @@ export class NoiseGrainEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateNoiseAlphaRequestToJSON(requestParameters['createNoiseAlphaRequest']),
+            body: CreateNoiseAlphaRequestToWire(createNoiseAlphaRequest),
+            onProgress: (createNoiseAlphaRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -355,9 +364,10 @@ export class NoiseGrainEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateNoiseHLSRequestToJSON(requestParameters['createNoiseHLSRequest']),
+            body: CreateNoiseHLSRequestToWire(createNoiseHLSRequest),
+            onProgress: (createNoiseHLSRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -382,9 +392,10 @@ export class NoiseGrainEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateNoiseHLSAutoRequestToJSON(requestParameters['createNoiseHLSAutoRequest']),
+            body: CreateNoiseHLSAutoRequestToWire(createNoiseHLSAutoRequest),
+            onProgress: (createNoiseHLSAutoRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -409,9 +420,10 @@ export class NoiseGrainEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateRemoveGrainRequestToJSON(requestParameters['createRemoveGrainRequest']),
+            body: CreateRemoveGrainRequestToWire(createRemoveGrainRequest),
+            onProgress: (createRemoveGrainRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -436,9 +448,10 @@ export class NoiseGrainEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateTurbulentNoiseRequestToJSON(requestParameters['createTurbulentNoiseRequest']),
+            body: CreateTurbulentNoiseRequestToWire(createTurbulentNoiseRequest),
+            onProgress: (createTurbulentNoiseRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
 }

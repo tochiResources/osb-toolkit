@@ -53,14 +53,14 @@ export function instanceOfCreateTimeDifferenceRequest(value: object): value is C
 /**
  * Decodes JSON data into `CreateTimeDifferenceRequest`.
  */
-export function CreateTimeDifferenceRequestFromJSON(json: any): CreateTimeDifferenceRequest {
-    return CreateTimeDifferenceRequestFromJSONTyped(json, false);
+export function CreateTimeDifferenceRequestFromWire(json: any): CreateTimeDifferenceRequest {
+    return CreateTimeDifferenceRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateTimeDifferenceRequest`, optionally ignoring discriminators.
  */
-export function CreateTimeDifferenceRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateTimeDifferenceRequest {
+export function CreateTimeDifferenceRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateTimeDifferenceRequest {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function CreateTimeDifferenceRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `CreateTimeDifferenceRequest` as JSON-compatible data.
  */
-export function CreateTimeDifferenceRequestToJSON(json: any): CreateTimeDifferenceRequest {
-    return CreateTimeDifferenceRequestToJSONTyped(json, false);
+export function CreateTimeDifferenceRequestToWire(json: any): CreateTimeDifferenceRequest {
+    return CreateTimeDifferenceRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateTimeDifferenceRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateTimeDifferenceRequestToJSONTyped(value?: CreateTimeDifferenceRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateTimeDifferenceRequestToWireTyped(value?: CreateTimeDifferenceRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

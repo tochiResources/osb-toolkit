@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector3 } from '../../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../../core/Vector3';
 
 /**
@@ -44,41 +44,41 @@ export function instanceOfCreate3DPointControlRequest(value: object): value is C
 /**
  * Decodes JSON data into `Create3DPointControlRequest`.
  */
-export function Create3DPointControlRequestFromJSON(json: any): Create3DPointControlRequest {
-    return Create3DPointControlRequestFromJSONTyped(json, false);
+export function Create3DPointControlRequestFromWire(json: any): Create3DPointControlRequest {
+    return Create3DPointControlRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Create3DPointControlRequest`, optionally ignoring discriminators.
  */
-export function Create3DPointControlRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Create3DPointControlRequest {
+export function Create3DPointControlRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Create3DPointControlRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'point': json['point'] === undefined ? undefined : json['point'] === null ? null : Vector3FromJSON(json['point']),
+        'point': json['point'] === undefined ? undefined : json['point'] === null ? null : Vector3FromWire(json['point']),
     };
 }
 
 /**
  * Encodes `Create3DPointControlRequest` as JSON-compatible data.
  */
-export function Create3DPointControlRequestToJSON(json: any): Create3DPointControlRequest {
-    return Create3DPointControlRequestToJSONTyped(json, false);
+export function Create3DPointControlRequestToWire(json: any): Create3DPointControlRequest {
+    return Create3DPointControlRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Create3DPointControlRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Create3DPointControlRequestToJSONTyped(value?: Create3DPointControlRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Create3DPointControlRequestToWireTyped(value?: Create3DPointControlRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'point': Vector3ToJSON(value['point']),
+        'point': Vector3ToWire(value['point']),
     };
 }
 

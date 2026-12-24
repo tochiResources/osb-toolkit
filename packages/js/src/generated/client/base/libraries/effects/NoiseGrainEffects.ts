@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { NoiseGrainEffectsAPI } from '../../../../api/effects/NoiseGrainEffectsAPI';
 import type { Color4 } from '../../../../models/color/Color4';
 import type { Effect } from '../../../../models/effects/Effect';
@@ -104,7 +103,7 @@ export abstract class NoiseGrainEffects {
             : (() => {
                   throw new TypeError(`createAddGrain: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new NoiseGrainEffectsAPI(this.configuration).createAddGrain(options));
+        return new NoiseGrainEffectsAPI(this.configuration).createAddGrain(options);
     }
 
     /**
@@ -148,7 +147,7 @@ export abstract class NoiseGrainEffects {
             : (() => {
                   throw new TypeError(`createCurlNoise: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new NoiseGrainEffectsAPI(this.configuration).createCurlNoise(options));
+        return new NoiseGrainEffectsAPI(this.configuration).createCurlNoise(options);
     }
 
     /**
@@ -185,7 +184,7 @@ export abstract class NoiseGrainEffects {
             : (() => {
                   throw new TypeError(`createDustScratches: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new NoiseGrainEffectsAPI(this.configuration).createDustScratches(options));
+        return new NoiseGrainEffectsAPI(this.configuration).createDustScratches(options);
     }
 
     /**
@@ -245,7 +244,7 @@ export abstract class NoiseGrainEffects {
             : (() => {
                   throw new TypeError(`createFractalNoise: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new NoiseGrainEffectsAPI(this.configuration).createFractalNoise(options));
+        return new NoiseGrainEffectsAPI(this.configuration).createFractalNoise(options);
     }
 
     /**
@@ -357,7 +356,7 @@ export abstract class NoiseGrainEffects {
             : (() => {
                   throw new TypeError(`createMatchGrain: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new NoiseGrainEffectsAPI(this.configuration).createMatchGrain(options));
+        return new NoiseGrainEffectsAPI(this.configuration).createMatchGrain(options);
     }
 
     /**
@@ -393,7 +392,7 @@ export abstract class NoiseGrainEffects {
             : (() => {
                   throw new TypeError(`createMedian: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new NoiseGrainEffectsAPI(this.configuration).createMedian(options));
+        return new NoiseGrainEffectsAPI(this.configuration).createMedian(options);
     }
 
     /**
@@ -429,7 +428,7 @@ export abstract class NoiseGrainEffects {
             : (() => {
                   throw new TypeError(`createMedianLegacy: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new NoiseGrainEffectsAPI(this.configuration).createMedianLegacy(options));
+        return new NoiseGrainEffectsAPI(this.configuration).createMedianLegacy(options);
     }
 
     /**
@@ -466,7 +465,7 @@ export abstract class NoiseGrainEffects {
             : (() => {
                   throw new TypeError(`createNoise: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new NoiseGrainEffectsAPI(this.configuration).createNoise(options));
+        return new NoiseGrainEffectsAPI(this.configuration).createNoise(options);
     }
 
     /**
@@ -508,7 +507,7 @@ export abstract class NoiseGrainEffects {
             : (() => {
                   throw new TypeError(`createNoiseAlpha: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new NoiseGrainEffectsAPI(this.configuration).createNoiseAlpha(options));
+        return new NoiseGrainEffectsAPI(this.configuration).createNoiseAlpha(options);
     }
 
     /**
@@ -548,7 +547,7 @@ export abstract class NoiseGrainEffects {
             : (() => {
                   throw new TypeError(`createNoiseHLS: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new NoiseGrainEffectsAPI(this.configuration).createNoiseHLS(options));
+        return new NoiseGrainEffectsAPI(this.configuration).createNoiseHLS(options);
     }
 
     /**
@@ -588,7 +587,7 @@ export abstract class NoiseGrainEffects {
             : (() => {
                   throw new TypeError(`createNoiseHLSAuto: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new NoiseGrainEffectsAPI(this.configuration).createNoiseHLSAuto(options));
+        return new NoiseGrainEffectsAPI(this.configuration).createNoiseHLSAuto(options);
     }
 
     /**
@@ -670,7 +669,7 @@ export abstract class NoiseGrainEffects {
             : (() => {
                   throw new TypeError(`createRemoveGrain: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new NoiseGrainEffectsAPI(this.configuration).createRemoveGrain(options));
+        return new NoiseGrainEffectsAPI(this.configuration).createRemoveGrain(options);
     }
 
     /**
@@ -726,6 +725,6 @@ export abstract class NoiseGrainEffects {
             : (() => {
                   throw new TypeError(`createTurbulentNoise: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new NoiseGrainEffectsAPI(this.configuration).createTurbulentNoise(options));
+        return new NoiseGrainEffectsAPI(this.configuration).createTurbulentNoise(options);
     }
 }

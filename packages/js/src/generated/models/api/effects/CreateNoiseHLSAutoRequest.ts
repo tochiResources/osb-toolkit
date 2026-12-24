@@ -57,14 +57,14 @@ export function instanceOfCreateNoiseHLSAutoRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateNoiseHLSAutoRequest`.
  */
-export function CreateNoiseHLSAutoRequestFromJSON(json: any): CreateNoiseHLSAutoRequest {
-    return CreateNoiseHLSAutoRequestFromJSONTyped(json, false);
+export function CreateNoiseHLSAutoRequestFromWire(json: any): CreateNoiseHLSAutoRequest {
+    return CreateNoiseHLSAutoRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateNoiseHLSAutoRequest`, optionally ignoring discriminators.
  */
-export function CreateNoiseHLSAutoRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateNoiseHLSAutoRequest {
+export function CreateNoiseHLSAutoRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateNoiseHLSAutoRequest {
     if (json == null) {
         return json;
     }
@@ -82,14 +82,14 @@ export function CreateNoiseHLSAutoRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateNoiseHLSAutoRequest` as JSON-compatible data.
  */
-export function CreateNoiseHLSAutoRequestToJSON(json: any): CreateNoiseHLSAutoRequest {
-    return CreateNoiseHLSAutoRequestToJSONTyped(json, false);
+export function CreateNoiseHLSAutoRequestToWire(json: any): CreateNoiseHLSAutoRequest {
+    return CreateNoiseHLSAutoRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateNoiseHLSAutoRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateNoiseHLSAutoRequestToJSONTyped(value?: CreateNoiseHLSAutoRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateNoiseHLSAutoRequestToWireTyped(value?: CreateNoiseHLSAutoRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,24 +15,24 @@
 import { mapValues } from '../../runtime';
 import type { Channel2d } from '../keyframe/Channel2d';
 import {
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
-    Channel2dToJSONTyped,
+    Channel2dFromWire,
+    Channel2dFromWireTyped,
+    Channel2dToWire,
+    Channel2dToWireTyped,
 } from '../keyframe/Channel2d';
 import type { Node2d } from '../storyboard/Node2d';
 import {
-    Node2dFromJSON,
-    Node2dFromJSONTyped,
-    Node2dToJSON,
-    Node2dToJSONTyped,
+    Node2dFromWire,
+    Node2dFromWireTyped,
+    Node2dToWire,
+    Node2dToWireTyped,
 } from '../storyboard/Node2d';
 import type { TransformTimeline2d } from '../storyboard/TransformTimeline2d';
 import {
-    TransformTimeline2dFromJSON,
-    TransformTimeline2dFromJSONTyped,
-    TransformTimeline2dToJSON,
-    TransformTimeline2dToJSONTyped,
+    TransformTimeline2dFromWire,
+    TransformTimeline2dFromWireTyped,
+    TransformTimeline2dToWire,
+    TransformTimeline2dToWireTyped,
 } from '../storyboard/TransformTimeline2d';
 
 /**
@@ -97,59 +97,59 @@ export function instanceOfCamera2d(value: object): value is Camera2d {
 /**
  * Decodes JSON data into `Camera2d`.
  */
-export function Camera2dFromJSON(json: any): Camera2d {
-    return Camera2dFromJSONTyped(json, false);
+export function Camera2dFromWire(json: any): Camera2d {
+    return Camera2dFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Camera2d`, optionally ignoring discriminators.
  */
-export function Camera2dFromJSONTyped(json: any, ignoreDiscriminator: boolean): Camera2d {
+export function Camera2dFromWireTyped(json: any, ignoreDiscriminator: boolean): Camera2d {
     if (json == null) {
         return json;
     }
     return {
         
-        'anchor': json['anchor'] === undefined ? undefined : json['anchor'] === null ? null : Channel2dFromJSON(json['anchor']),
-        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Node2dFromJSON)),
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Channel2dFromJSON(json['color']),
+        'anchor': json['anchor'] === undefined ? undefined : json['anchor'] === null ? null : Channel2dFromWire(json['anchor']),
+        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Node2dFromWire)),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Channel2dFromWire(json['color']),
         'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'opacity': json['opacity'] === undefined ? undefined : json['opacity'] === null ? null : Channel2dFromJSON(json['opacity']),
-        'position': json['position'] === undefined ? undefined : json['position'] === null ? null : Channel2dFromJSON(json['position']),
-        'rotation': json['rotation'] === undefined ? undefined : json['rotation'] === null ? null : Channel2dFromJSON(json['rotation']),
-        'timeline': json['timeline'] === undefined ? undefined : json['timeline'] === null ? null : TransformTimeline2dFromJSON(json['timeline']),
-        'zoom': json['zoom'] === undefined ? undefined : json['zoom'] === null ? null : Channel2dFromJSON(json['zoom']),
+        'opacity': json['opacity'] === undefined ? undefined : json['opacity'] === null ? null : Channel2dFromWire(json['opacity']),
+        'position': json['position'] === undefined ? undefined : json['position'] === null ? null : Channel2dFromWire(json['position']),
+        'rotation': json['rotation'] === undefined ? undefined : json['rotation'] === null ? null : Channel2dFromWire(json['rotation']),
+        'timeline': json['timeline'] === undefined ? undefined : json['timeline'] === null ? null : TransformTimeline2dFromWire(json['timeline']),
+        'zoom': json['zoom'] === undefined ? undefined : json['zoom'] === null ? null : Channel2dFromWire(json['zoom']),
     };
 }
 
 /**
  * Encodes `Camera2d` as JSON-compatible data.
  */
-export function Camera2dToJSON(json: any): Camera2d {
-    return Camera2dToJSONTyped(json, false);
+export function Camera2dToWire(json: any): Camera2d {
+    return Camera2dToWireTyped(json, false);
 }
 
 /**
  * Encodes `Camera2d` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Camera2dToJSONTyped(value?: Camera2d | null, ignoreDiscriminator: boolean = false): any {
+export function Camera2dToWireTyped(value?: Camera2d | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'anchor': Channel2dToJSON(value['anchor']),
-        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Node2dToJSON)),
-        'color': Channel2dToJSON(value['color']),
+        'anchor': Channel2dToWire(value['anchor']),
+        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Node2dToWire)),
+        'color': Channel2dToWire(value['color']),
         'index': value['index'],
         'name': value['name'],
-        'opacity': Channel2dToJSON(value['opacity']),
-        'position': Channel2dToJSON(value['position']),
-        'rotation': Channel2dToJSON(value['rotation']),
-        'timeline': TransformTimeline2dToJSON(value['timeline']),
-        'zoom': Channel2dToJSON(value['zoom']),
+        'opacity': Channel2dToWire(value['opacity']),
+        'position': Channel2dToWire(value['position']),
+        'rotation': Channel2dToWire(value['rotation']),
+        'timeline': TransformTimeline2dToWire(value['timeline']),
+        'zoom': Channel2dToWire(value['zoom']),
     };
 }
 

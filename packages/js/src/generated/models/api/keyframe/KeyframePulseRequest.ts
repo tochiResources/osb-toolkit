@@ -57,14 +57,14 @@ export function instanceOfKeyframePulseRequest(value: object): value is Keyframe
 /**
  * Decodes JSON data into `KeyframePulseRequest`.
  */
-export function KeyframePulseRequestFromJSON(json: any): KeyframePulseRequest {
-    return KeyframePulseRequestFromJSONTyped(json, false);
+export function KeyframePulseRequestFromWire(json: any): KeyframePulseRequest {
+    return KeyframePulseRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `KeyframePulseRequest`, optionally ignoring discriminators.
  */
-export function KeyframePulseRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): KeyframePulseRequest {
+export function KeyframePulseRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): KeyframePulseRequest {
     if (json == null) {
         return json;
     }
@@ -82,14 +82,14 @@ export function KeyframePulseRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `KeyframePulseRequest` as JSON-compatible data.
  */
-export function KeyframePulseRequestToJSON(json: any): KeyframePulseRequest {
-    return KeyframePulseRequestToJSONTyped(json, false);
+export function KeyframePulseRequestToWire(json: any): KeyframePulseRequest {
+    return KeyframePulseRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `KeyframePulseRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function KeyframePulseRequestToJSONTyped(value?: KeyframePulseRequest | null, ignoreDiscriminator: boolean = false): any {
+export function KeyframePulseRequestToWireTyped(value?: KeyframePulseRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

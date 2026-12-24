@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -72,14 +72,14 @@ export function instanceOfCreateMotionTileRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreateMotionTileRequest`.
  */
-export function CreateMotionTileRequestFromJSON(json: any): CreateMotionTileRequest {
-    return CreateMotionTileRequestFromJSONTyped(json, false);
+export function CreateMotionTileRequestFromWire(json: any): CreateMotionTileRequest {
+    return CreateMotionTileRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateMotionTileRequest`, optionally ignoring discriminators.
  */
-export function CreateMotionTileRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateMotionTileRequest {
+export function CreateMotionTileRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateMotionTileRequest {
     if (json == null) {
         return json;
     }
@@ -90,7 +90,7 @@ export function CreateMotionTileRequestFromJSONTyped(json: any, ignoreDiscrimina
         'outputHeight': json['outputHeight'] === undefined ? undefined : json['outputHeight'] === null ? null : json['outputHeight'],
         'outputWidth': json['outputWidth'] === undefined ? undefined : json['outputWidth'] === null ? null : json['outputWidth'],
         'phase': json['phase'] === undefined ? undefined : json['phase'] === null ? null : json['phase'],
-        'tileCenter': json['tileCenter'] === undefined ? undefined : json['tileCenter'] === null ? null : Vector2FromJSON(json['tileCenter']),
+        'tileCenter': json['tileCenter'] === undefined ? undefined : json['tileCenter'] === null ? null : Vector2FromWire(json['tileCenter']),
         'tileHeight': json['tileHeight'] === undefined ? undefined : json['tileHeight'] === null ? null : json['tileHeight'],
         'tileWidth': json['tileWidth'] === undefined ? undefined : json['tileWidth'] === null ? null : json['tileWidth'],
     };
@@ -99,14 +99,14 @@ export function CreateMotionTileRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreateMotionTileRequest` as JSON-compatible data.
  */
-export function CreateMotionTileRequestToJSON(json: any): CreateMotionTileRequest {
-    return CreateMotionTileRequestToJSONTyped(json, false);
+export function CreateMotionTileRequestToWire(json: any): CreateMotionTileRequest {
+    return CreateMotionTileRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateMotionTileRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateMotionTileRequestToJSONTyped(value?: CreateMotionTileRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateMotionTileRequestToWireTyped(value?: CreateMotionTileRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -118,7 +118,7 @@ export function CreateMotionTileRequestToJSONTyped(value?: CreateMotionTileReque
         'outputHeight': value['outputHeight'],
         'outputWidth': value['outputWidth'],
         'phase': value['phase'],
-        'tileCenter': Vector2ToJSON(value['tileCenter']),
+        'tileCenter': Vector2ToWire(value['tileCenter']),
         'tileHeight': value['tileHeight'],
         'tileWidth': value['tileWidth'],
     };

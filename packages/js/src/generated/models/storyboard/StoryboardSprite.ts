@@ -15,66 +15,66 @@
 import { mapValues } from '../../runtime';
 import type { AnimationMeta } from './AnimationMeta';
 import {
-    AnimationMetaFromJSON,
-    AnimationMetaFromJSONTyped,
-    AnimationMetaToJSON,
-    AnimationMetaToJSONTyped,
+    AnimationMetaFromWire,
+    AnimationMetaFromWireTyped,
+    AnimationMetaToWire,
+    AnimationMetaToWireTyped,
 } from './AnimationMeta';
 import type { Color4 } from '../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../color/Color4';
 import type { Effect } from '../effects/Effect';
 import {
-    EffectFromJSON,
-    EffectFromJSONTyped,
-    EffectToJSON,
-    EffectToJSONTyped,
+    EffectFromWire,
+    EffectFromWireTyped,
+    EffectToWire,
+    EffectToWireTyped,
 } from '../effects/Effect';
 import type { OsbOrigin } from '../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../core/OsbOrigin';
 import type { SpriteState } from './SpriteState';
 import {
-    SpriteStateFromJSON,
-    SpriteStateFromJSONTyped,
-    SpriteStateToJSON,
-    SpriteStateToJSONTyped,
+    SpriteStateFromWire,
+    SpriteStateFromWireTyped,
+    SpriteStateToWire,
+    SpriteStateToWireTyped,
 } from './SpriteState';
 import type { StoryboardCommand } from '../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../command/StoryboardCommand';
 import type { StoryboardLoop } from './StoryboardLoop';
 import {
-    StoryboardLoopFromJSON,
-    StoryboardLoopFromJSONTyped,
-    StoryboardLoopToJSON,
-    StoryboardLoopToJSONTyped,
+    StoryboardLoopFromWire,
+    StoryboardLoopFromWireTyped,
+    StoryboardLoopToWire,
+    StoryboardLoopToWireTyped,
 } from './StoryboardLoop';
 import type { StoryboardTrigger } from './StoryboardTrigger';
 import {
-    StoryboardTriggerFromJSON,
-    StoryboardTriggerFromJSONTyped,
-    StoryboardTriggerToJSON,
-    StoryboardTriggerToJSONTyped,
+    StoryboardTriggerFromWire,
+    StoryboardTriggerFromWireTyped,
+    StoryboardTriggerToWire,
+    StoryboardTriggerToWireTyped,
 } from './StoryboardTrigger';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -198,53 +198,53 @@ export function instanceOfStoryboardSprite(value: object): value is StoryboardSp
 /**
  * Decodes JSON data into `StoryboardSprite`.
  */
-export function StoryboardSpriteFromJSON(json: any): StoryboardSprite {
-    return StoryboardSpriteFromJSONTyped(json, false);
+export function StoryboardSpriteFromWire(json: any): StoryboardSprite {
+    return StoryboardSpriteFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `StoryboardSprite`, optionally ignoring discriminators.
  */
-export function StoryboardSpriteFromJSONTyped(json: any, ignoreDiscriminator: boolean): StoryboardSprite {
+export function StoryboardSpriteFromWireTyped(json: any, ignoreDiscriminator: boolean): StoryboardSprite {
     if (json == null) {
         return json;
     }
     return {
         
         'additive': json['additive'],
-        'anchor': Vector2FromJSON(json['anchor']),
-        'color': Color4FromJSON(json['color']),
+        'anchor': Vector2FromWire(json['anchor']),
+        'color': Color4FromWire(json['color']),
         'flipH': json['flipH'],
         'flipV': json['flipV'],
         'opacity': json['opacity'],
-        'position': Vector2FromJSON(json['position']),
+        'position': Vector2FromWire(json['position']),
         'rotation': json['rotation'],
-        'scale': Vector2FromJSON(json['scale']),
-        'animation': json['animation'] === undefined ? undefined : json['animation'] === null ? null : AnimationMetaFromJSON(json['animation']),
+        'scale': Vector2FromWire(json['scale']),
+        'animation': json['animation'] === undefined ? undefined : json['animation'] === null ? null : AnimationMetaFromWire(json['animation']),
         'commandSplitThreshold': json['commandSplitThreshold'],
-        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
-        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(EffectFromJSON)),
+        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
+        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(EffectFromWire)),
         'exclude': json['exclude'],
         'index': json['index'],
-        'loops': ((json['loops'] as Array<any>).map(StoryboardLoopFromJSON)),
+        'loops': ((json['loops'] as Array<any>).map(StoryboardLoopFromWire)),
         'name': json['name'],
-        'origin': OsbOriginFromJSON(json['origin']),
+        'origin': OsbOriginFromWire(json['origin']),
         'texturePath': json['texturePath'],
-        'triggers': ((json['triggers'] as Array<any>).map(StoryboardTriggerFromJSON)),
+        'triggers': ((json['triggers'] as Array<any>).map(StoryboardTriggerFromWire)),
     };
 }
 
 /**
  * Encodes `StoryboardSprite` as JSON-compatible data.
  */
-export function StoryboardSpriteToJSON(json: any): StoryboardSprite {
-    return StoryboardSpriteToJSONTyped(json, false);
+export function StoryboardSpriteToWire(json: any): StoryboardSprite {
+    return StoryboardSpriteToWireTyped(json, false);
 }
 
 /**
  * Encodes `StoryboardSprite` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function StoryboardSpriteToJSONTyped(value?: StoryboardSprite | null, ignoreDiscriminator: boolean = false): any {
+export function StoryboardSpriteToWireTyped(value?: StoryboardSprite | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -252,25 +252,25 @@ export function StoryboardSpriteToJSONTyped(value?: StoryboardSprite | null, ign
     return {
         
         'additive': value['additive'],
-        'anchor': Vector2ToJSON(value['anchor']),
-        'color': Color4ToJSON(value['color']),
+        'anchor': Vector2ToWire(value['anchor']),
+        'color': Color4ToWire(value['color']),
         'flipH': value['flipH'],
         'flipV': value['flipV'],
         'opacity': value['opacity'],
-        'position': Vector2ToJSON(value['position']),
+        'position': Vector2ToWire(value['position']),
         'rotation': value['rotation'],
-        'scale': Vector2ToJSON(value['scale']),
-        'animation': AnimationMetaToJSON(value['animation']),
+        'scale': Vector2ToWire(value['scale']),
+        'animation': AnimationMetaToWire(value['animation']),
         'commandSplitThreshold': value['commandSplitThreshold'],
-        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
-        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToJSON)),
+        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
+        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToWire)),
         'exclude': value['exclude'],
         'index': value['index'],
-        'loops': ((value['loops'] as Array<any>).map(StoryboardLoopToJSON)),
+        'loops': ((value['loops'] as Array<any>).map(StoryboardLoopToWire)),
         'name': value['name'],
-        'origin': OsbOriginToJSON(value['origin']),
+        'origin': OsbOriginToWire(value['origin']),
         'texturePath': value['texturePath'],
-        'triggers': ((value['triggers'] as Array<any>).map(StoryboardTriggerToJSON)),
+        'triggers': ((value['triggers'] as Array<any>).map(StoryboardTriggerToWire)),
     };
 }
 

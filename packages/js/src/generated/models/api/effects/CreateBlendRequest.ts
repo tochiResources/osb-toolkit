@@ -49,14 +49,14 @@ export function instanceOfCreateBlendRequest(value: object): value is CreateBlen
 /**
  * Decodes JSON data into `CreateBlendRequest`.
  */
-export function CreateBlendRequestFromJSON(json: any): CreateBlendRequest {
-    return CreateBlendRequestFromJSONTyped(json, false);
+export function CreateBlendRequestFromWire(json: any): CreateBlendRequest {
+    return CreateBlendRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateBlendRequest`, optionally ignoring discriminators.
  */
-export function CreateBlendRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBlendRequest {
+export function CreateBlendRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateBlendRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function CreateBlendRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `CreateBlendRequest` as JSON-compatible data.
  */
-export function CreateBlendRequestToJSON(json: any): CreateBlendRequest {
-    return CreateBlendRequestToJSONTyped(json, false);
+export function CreateBlendRequestToWire(json: any): CreateBlendRequest {
+    return CreateBlendRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateBlendRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateBlendRequestToJSONTyped(value?: CreateBlendRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateBlendRequestToWireTyped(value?: CreateBlendRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

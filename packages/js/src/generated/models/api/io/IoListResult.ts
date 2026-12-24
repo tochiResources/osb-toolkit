@@ -38,14 +38,14 @@ export function instanceOfIoListResult(value: object): value is IoListResult {
 /**
  * Decodes JSON data into `IoListResult`.
  */
-export function IoListResultFromJSON(json: any): IoListResult {
-    return IoListResultFromJSONTyped(json, false);
+export function IoListResultFromWire(json: any): IoListResult {
+    return IoListResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoListResult`, optionally ignoring discriminators.
  */
-export function IoListResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoListResult {
+export function IoListResultFromWireTyped(json: any, ignoreDiscriminator: boolean): IoListResult {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function IoListResultFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `IoListResult` as JSON-compatible data.
  */
-export function IoListResultToJSON(json: any): IoListResult {
-    return IoListResultToJSONTyped(json, false);
+export function IoListResultToWire(json: any): IoListResult {
+    return IoListResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoListResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoListResultToJSONTyped(value?: IoListResult | null, ignoreDiscriminator: boolean = false): any {
+export function IoListResultToWireTyped(value?: IoListResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

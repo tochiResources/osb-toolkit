@@ -37,14 +37,14 @@ export function instanceOfCreateGrowBoundsRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreateGrowBoundsRequest`.
  */
-export function CreateGrowBoundsRequestFromJSON(json: any): CreateGrowBoundsRequest {
-    return CreateGrowBoundsRequestFromJSONTyped(json, false);
+export function CreateGrowBoundsRequestFromWire(json: any): CreateGrowBoundsRequest {
+    return CreateGrowBoundsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateGrowBoundsRequest`, optionally ignoring discriminators.
  */
-export function CreateGrowBoundsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateGrowBoundsRequest {
+export function CreateGrowBoundsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateGrowBoundsRequest {
     if (json == null) {
         return json;
     }
@@ -57,14 +57,14 @@ export function CreateGrowBoundsRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreateGrowBoundsRequest` as JSON-compatible data.
  */
-export function CreateGrowBoundsRequestToJSON(json: any): CreateGrowBoundsRequest {
-    return CreateGrowBoundsRequestToJSONTyped(json, false);
+export function CreateGrowBoundsRequestToWire(json: any): CreateGrowBoundsRequest {
+    return CreateGrowBoundsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateGrowBoundsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateGrowBoundsRequestToJSONTyped(value?: CreateGrowBoundsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateGrowBoundsRequestToWireTyped(value?: CreateGrowBoundsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

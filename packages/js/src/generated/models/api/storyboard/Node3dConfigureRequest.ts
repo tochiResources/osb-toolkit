@@ -15,66 +15,66 @@
 import { mapValues } from '../../../runtime';
 import type { ActiveSpan } from '../../storyboard/ActiveSpan';
 import {
-    ActiveSpanFromJSON,
-    ActiveSpanFromJSONTyped,
-    ActiveSpanToJSON,
-    ActiveSpanToJSONTyped,
+    ActiveSpanFromWire,
+    ActiveSpanFromWireTyped,
+    ActiveSpanToWire,
+    ActiveSpanToWireTyped,
 } from '../../storyboard/ActiveSpan';
 import type { DOFSpriteInfo } from '../../storyboard/DOFSpriteInfo';
 import {
-    DOFSpriteInfoFromJSON,
-    DOFSpriteInfoFromJSONTyped,
-    DOFSpriteInfoToJSON,
-    DOFSpriteInfoToJSONTyped,
+    DOFSpriteInfoFromWire,
+    DOFSpriteInfoFromWireTyped,
+    DOFSpriteInfoToWire,
+    DOFSpriteInfoToWireTyped,
 } from '../../storyboard/DOFSpriteInfo';
 import type { Effect } from '../../effects/Effect';
 import {
-    EffectFromJSON,
-    EffectFromJSONTyped,
-    EffectToJSON,
-    EffectToJSONTyped,
+    EffectFromWire,
+    EffectFromWireTyped,
+    EffectToWire,
+    EffectToWireTyped,
 } from '../../effects/Effect';
 import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
 import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
+    LODSpriteInfoFromWire,
+    LODSpriteInfoFromWireTyped,
+    LODSpriteInfoToWire,
+    LODSpriteInfoToWireTyped,
 } from '../../storyboard/LODSpriteInfo';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
-    Object3dFromJSON,
-    Object3dFromJSONTyped,
-    Object3dToJSON,
-    Object3dToJSONTyped,
+    Object3dFromWire,
+    Object3dFromWireTyped,
+    Object3dToWire,
+    Object3dToWireTyped,
 } from '../../storyboard/Object3d';
 import type { Object3dConfigureRequest } from './Object3dConfigureRequest';
 import {
-    Object3dConfigureRequestFromJSON,
-    Object3dConfigureRequestFromJSONTyped,
-    Object3dConfigureRequestToJSON,
-    Object3dConfigureRequestToJSONTyped,
+    Object3dConfigureRequestFromWire,
+    Object3dConfigureRequestFromWireTyped,
+    Object3dConfigureRequestToWire,
+    Object3dConfigureRequestToWireTyped,
 } from './Object3dConfigureRequest';
 import type { OsbLayer } from '../../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../../core/OsbLayer';
 import type { SorterType } from '../../storyboard/SorterType';
 import {
-    SorterTypeFromJSON,
-    SorterTypeFromJSONTyped,
-    SorterTypeToJSON,
-    SorterTypeToJSONTyped,
+    SorterTypeFromWire,
+    SorterTypeFromWireTyped,
+    SorterTypeToWire,
+    SorterTypeToWireTyped,
 } from '../../storyboard/SorterType';
 import type { Vector3 } from '../../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../../core/Vector3';
 
 /**
@@ -173,36 +173,36 @@ export function instanceOfNode3dConfigureRequest(value: object): value is Node3d
 /**
  * Decodes JSON data into `Node3dConfigureRequest`.
  */
-export function Node3dConfigureRequestFromJSON(json: any): Node3dConfigureRequest {
-    return Node3dConfigureRequestFromJSONTyped(json, false);
+export function Node3dConfigureRequestFromWire(json: any): Node3dConfigureRequest {
+    return Node3dConfigureRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node3dConfigureRequest`, optionally ignoring discriminators.
  */
-export function Node3dConfigureRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node3dConfigureRequest {
+export function Node3dConfigureRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Node3dConfigureRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'activeSpans': json['activeSpans'] === undefined ? undefined : json['activeSpans'] === null ? null : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromJSON)),
+        'activeSpans': json['activeSpans'] === undefined ? undefined : json['activeSpans'] === null ? null : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromWire)),
         'commandSplitThreshold': json['commandSplitThreshold'] === undefined ? undefined : json['commandSplitThreshold'] === null ? null : json['commandSplitThreshold'],
         'dofDisabled': json['dofDisabled'] === undefined ? undefined : json['dofDisabled'] === null ? null : json['dofDisabled'],
         'dofLevel': json['dofLevel'] === undefined ? undefined : json['dofLevel'] === null ? null : json['dofLevel'],
-        'dofSprites': json['dofSprites'] === undefined ? undefined : json['dofSprites'] === null ? null : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromJSON)),
-        'effects': json['effects'] === undefined ? undefined : json['effects'] === null ? null : ((json['effects'] as Array<any>).map(EffectFromJSON)),
+        'dofSprites': json['dofSprites'] === undefined ? undefined : json['dofSprites'] === null ? null : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromWire)),
+        'effects': json['effects'] === undefined ? undefined : json['effects'] === null ? null : ((json['effects'] as Array<any>).map(EffectFromWire)),
         'exclude': json['exclude'] === undefined ? undefined : json['exclude'] === null ? null : json['exclude'],
-        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
+        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromWire(json['layer']),
         'lodDisabled': json['lodDisabled'] === undefined ? undefined : json['lodDisabled'] === null ? null : json['lodDisabled'],
         'lodLevel': json['lodLevel'] === undefined ? undefined : json['lodLevel'] === null ? null : json['lodLevel'],
-        'lodSprites': json['lodSprites'] === undefined ? undefined : json['lodSprites'] === null ? null : ((json['lodSprites'] as Array<any>).map(LODSpriteInfoFromJSON)),
+        'lodSprites': json['lodSprites'] === undefined ? undefined : json['lodSprites'] === null ? null : ((json['lodSprites'] as Array<any>).map(LODSpriteInfoFromWire)),
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromJSON(json['object']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromWire(json['object']),
         'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : json['origin'],
-        'pivot': json['pivot'] === undefined ? undefined : json['pivot'] === null ? null : Vector3FromJSON(json['pivot']),
+        'pivot': json['pivot'] === undefined ? undefined : json['pivot'] === null ? null : Vector3FromWire(json['pivot']),
         'sortIndex': json['sortIndex'] === undefined ? undefined : json['sortIndex'] === null ? null : json['sortIndex'],
-        'sorter': json['sorter'] === undefined ? undefined : json['sorter'] === null ? null : SorterTypeFromJSON(json['sorter']),
+        'sorter': json['sorter'] === undefined ? undefined : json['sorter'] === null ? null : SorterTypeFromWire(json['sorter']),
         'zDepth': json['zDepth'] === undefined ? undefined : json['zDepth'] === null ? null : json['zDepth'],
     };
 }
@@ -210,37 +210,37 @@ export function Node3dConfigureRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `Node3dConfigureRequest` as JSON-compatible data.
  */
-export function Node3dConfigureRequestToJSON(json: any): Node3dConfigureRequest {
-    return Node3dConfigureRequestToJSONTyped(json, false);
+export function Node3dConfigureRequestToWire(json: any): Node3dConfigureRequest {
+    return Node3dConfigureRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node3dConfigureRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node3dConfigureRequestToJSONTyped(value?: Node3dConfigureRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Node3dConfigureRequestToWireTyped(value?: Node3dConfigureRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
+        'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToWire)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'dofLevel': value['dofLevel'],
-        'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToJSON)),
-        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToJSON)),
+        'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToWire)),
+        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToWire)),
         'exclude': value['exclude'],
-        'layer': OsbLayerToJSON(value['layer']),
+        'layer': OsbLayerToWire(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'lodLevel': value['lodLevel'],
-        'lodSprites': value['lodSprites'] == null ? undefined : ((value['lodSprites'] as Array<any>).map(LODSpriteInfoToJSON)),
+        'lodSprites': value['lodSprites'] == null ? undefined : ((value['lodSprites'] as Array<any>).map(LODSpriteInfoToWire)),
         'name': value['name'],
-        'object': Object3dToJSON(value['object']),
+        'object': Object3dToWire(value['object']),
         'origin': value['origin'],
-        'pivot': Vector3ToJSON(value['pivot']),
+        'pivot': Vector3ToWire(value['pivot']),
         'sortIndex': value['sortIndex'],
-        'sorter': SorterTypeToJSON(value['sorter']),
+        'sorter': SorterTypeToWire(value['sorter']),
         'zDepth': value['zDepth'],
     };
 }

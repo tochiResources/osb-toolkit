@@ -38,14 +38,14 @@ export function instanceOfStringResult(value: object): value is StringResult {
 /**
  * Decodes JSON data into `StringResult`.
  */
-export function StringResultFromJSON(json: any): StringResult {
-    return StringResultFromJSONTyped(json, false);
+export function StringResultFromWire(json: any): StringResult {
+    return StringResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `StringResult`, optionally ignoring discriminators.
  */
-export function StringResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): StringResult {
+export function StringResultFromWireTyped(json: any, ignoreDiscriminator: boolean): StringResult {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function StringResultFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `StringResult` as JSON-compatible data.
  */
-export function StringResultToJSON(json: any): StringResult {
-    return StringResultToJSONTyped(json, false);
+export function StringResultToWire(json: any): StringResult {
+    return StringResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `StringResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function StringResultToJSONTyped(value?: StringResult | null, ignoreDiscriminator: boolean = false): any {
+export function StringResultToWireTyped(value?: StringResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,38 +15,38 @@
 import { mapValues } from '../../runtime';
 import type { AeKernRun } from './AeKernRun';
 import {
-    AeKernRunFromJSON,
-    AeKernRunFromJSONTyped,
-    AeKernRunToJSON,
-    AeKernRunToJSONTyped,
+    AeKernRunFromWire,
+    AeKernRunFromWireTyped,
+    AeKernRunToWire,
+    AeKernRunToWireTyped,
 } from './AeKernRun';
 import type { AeTextAnimator } from './AeTextAnimator';
 import {
-    AeTextAnimatorFromJSON,
-    AeTextAnimatorFromJSONTyped,
-    AeTextAnimatorToJSON,
-    AeTextAnimatorToJSONTyped,
+    AeTextAnimatorFromWire,
+    AeTextAnimatorFromWireTyped,
+    AeTextAnimatorToWire,
+    AeTextAnimatorToWireTyped,
 } from './AeTextAnimator';
 import type { AeTextBox } from './AeTextBox';
 import {
-    AeTextBoxFromJSON,
-    AeTextBoxFromJSONTyped,
-    AeTextBoxToJSON,
-    AeTextBoxToJSONTyped,
+    AeTextBoxFromWire,
+    AeTextBoxFromWireTyped,
+    AeTextBoxToWire,
+    AeTextBoxToWireTyped,
 } from './AeTextBox';
 import type { AeTextParagraphRun } from './AeTextParagraphRun';
 import {
-    AeTextParagraphRunFromJSON,
-    AeTextParagraphRunFromJSONTyped,
-    AeTextParagraphRunToJSON,
-    AeTextParagraphRunToJSONTyped,
+    AeTextParagraphRunFromWire,
+    AeTextParagraphRunFromWireTyped,
+    AeTextParagraphRunToWire,
+    AeTextParagraphRunToWireTyped,
 } from './AeTextParagraphRun';
 import type { AeTextStyleRun } from './AeTextStyleRun';
 import {
-    AeTextStyleRunFromJSON,
-    AeTextStyleRunFromJSONTyped,
-    AeTextStyleRunToJSON,
-    AeTextStyleRunToJSONTyped,
+    AeTextStyleRunFromWire,
+    AeTextStyleRunFromWireTyped,
+    AeTextStyleRunToWire,
+    AeTextStyleRunToWireTyped,
 } from './AeTextStyleRun';
 
 /**
@@ -208,26 +208,26 @@ export function instanceOfAeText(value: object): value is AeText {
 /**
  * Decodes JSON data into `AeText`.
  */
-export function AeTextFromJSON(json: any): AeText {
-    return AeTextFromJSONTyped(json, false);
+export function AeTextFromWire(json: any): AeText {
+    return AeTextFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeText`, optionally ignoring discriminators.
  */
-export function AeTextFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeText {
+export function AeTextFromWireTyped(json: any, ignoreDiscriminator: boolean): AeText {
     if (json == null) {
         return json;
     }
     return {
         
         'allCaps': json['allCaps'] == null ? undefined : json['allCaps'],
-        'animators': json['animators'] == null ? undefined : ((json['animators'] as Array<any>).map(AeTextAnimatorFromJSON)),
+        'animators': json['animators'] == null ? undefined : ((json['animators'] as Array<any>).map(AeTextAnimatorFromWire)),
         'applyFill': json['applyFill'] == null ? undefined : json['applyFill'],
         'applyStroke': json['applyStroke'] == null ? undefined : json['applyStroke'],
         'baselineLocs': json['baselineLocs'] === undefined ? undefined : json['baselineLocs'] === null ? null : json['baselineLocs'],
         'baselineShift': json['baselineShift'] === undefined ? undefined : json['baselineShift'] === null ? null : json['baselineShift'],
-        'boxFrame': json['boxFrame'] === undefined ? undefined : json['boxFrame'] === null ? null : AeTextBoxFromJSON(json['boxFrame']),
+        'boxFrame': json['boxFrame'] === undefined ? undefined : json['boxFrame'] === null ? null : AeTextBoxFromWire(json['boxFrame']),
         'color': json['color'] === undefined ? undefined : json['color'] === null ? null : json['color'],
         'fauxBold': json['fauxBold'] == null ? undefined : json['fauxBold'],
         'fauxItalic': json['fauxItalic'] == null ? undefined : json['fauxItalic'],
@@ -243,16 +243,16 @@ export function AeTextFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ae
         'horizontal': json['horizontal'] == null ? undefined : json['horizontal'],
         'input': json['input'] == null ? undefined : json['input'],
         'justification': json['justification'] === undefined ? undefined : json['justification'] === null ? null : json['justification'],
-        'kerning': json['kerning'] == null ? undefined : ((json['kerning'] as Array<any>).map(AeKernRunFromJSON)),
+        'kerning': json['kerning'] == null ? undefined : ((json['kerning'] as Array<any>).map(AeKernRunFromWire)),
         'lineHeight': json['lineHeight'] === undefined ? undefined : json['lineHeight'] === null ? null : json['lineHeight'],
         'lineOrientation': json['lineOrientation'] === undefined ? undefined : json['lineOrientation'] === null ? null : json['lineOrientation'],
-        'paragraphRuns': json['paragraphRuns'] == null ? undefined : ((json['paragraphRuns'] as Array<any>).map(AeTextParagraphRunFromJSON)),
+        'paragraphRuns': json['paragraphRuns'] == null ? undefined : ((json['paragraphRuns'] as Array<any>).map(AeTextParagraphRunFromWire)),
         'scaleX': json['scaleX'] === undefined ? undefined : json['scaleX'] === null ? null : json['scaleX'],
         'scaleY': json['scaleY'] === undefined ? undefined : json['scaleY'] === null ? null : json['scaleY'],
         'strokeColor': json['strokeColor'] === undefined ? undefined : json['strokeColor'] === null ? null : json['strokeColor'],
         'strokeOverFill': json['strokeOverFill'] == null ? undefined : json['strokeOverFill'],
         'strokeThickness': json['strokeThickness'] === undefined ? undefined : json['strokeThickness'] === null ? null : json['strokeThickness'],
-        'styleRuns': json['styleRuns'] == null ? undefined : ((json['styleRuns'] as Array<any>).map(AeTextStyleRunFromJSON)),
+        'styleRuns': json['styleRuns'] == null ? undefined : ((json['styleRuns'] as Array<any>).map(AeTextStyleRunFromWire)),
         'textComposer': json['textComposer'] === undefined ? undefined : json['textComposer'] === null ? null : json['textComposer'],
         'tracking': json['tracking'] === undefined ? undefined : json['tracking'] === null ? null : json['tracking'],
         'tsume': json['tsume'] === undefined ? undefined : json['tsume'] === null ? null : json['tsume'],
@@ -262,14 +262,14 @@ export function AeTextFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ae
 /**
  * Encodes `AeText` as JSON-compatible data.
  */
-export function AeTextToJSON(json: any): AeText {
-    return AeTextToJSONTyped(json, false);
+export function AeTextToWire(json: any): AeText {
+    return AeTextToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeText` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeTextToJSONTyped(value?: AeText | null, ignoreDiscriminator: boolean = false): any {
+export function AeTextToWireTyped(value?: AeText | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -277,12 +277,12 @@ export function AeTextToJSONTyped(value?: AeText | null, ignoreDiscriminator: bo
     return {
         
         'allCaps': value['allCaps'],
-        'animators': value['animators'] == null ? undefined : ((value['animators'] as Array<any>).map(AeTextAnimatorToJSON)),
+        'animators': value['animators'] == null ? undefined : ((value['animators'] as Array<any>).map(AeTextAnimatorToWire)),
         'applyFill': value['applyFill'],
         'applyStroke': value['applyStroke'],
         'baselineLocs': value['baselineLocs'],
         'baselineShift': value['baselineShift'],
-        'boxFrame': AeTextBoxToJSON(value['boxFrame']),
+        'boxFrame': AeTextBoxToWire(value['boxFrame']),
         'color': value['color'],
         'fauxBold': value['fauxBold'],
         'fauxItalic': value['fauxItalic'],
@@ -298,16 +298,16 @@ export function AeTextToJSONTyped(value?: AeText | null, ignoreDiscriminator: bo
         'horizontal': value['horizontal'],
         'input': value['input'],
         'justification': value['justification'],
-        'kerning': value['kerning'] == null ? undefined : ((value['kerning'] as Array<any>).map(AeKernRunToJSON)),
+        'kerning': value['kerning'] == null ? undefined : ((value['kerning'] as Array<any>).map(AeKernRunToWire)),
         'lineHeight': value['lineHeight'],
         'lineOrientation': value['lineOrientation'],
-        'paragraphRuns': value['paragraphRuns'] == null ? undefined : ((value['paragraphRuns'] as Array<any>).map(AeTextParagraphRunToJSON)),
+        'paragraphRuns': value['paragraphRuns'] == null ? undefined : ((value['paragraphRuns'] as Array<any>).map(AeTextParagraphRunToWire)),
         'scaleX': value['scaleX'],
         'scaleY': value['scaleY'],
         'strokeColor': value['strokeColor'],
         'strokeOverFill': value['strokeOverFill'],
         'strokeThickness': value['strokeThickness'],
-        'styleRuns': value['styleRuns'] == null ? undefined : ((value['styleRuns'] as Array<any>).map(AeTextStyleRunToJSON)),
+        'styleRuns': value['styleRuns'] == null ? undefined : ((value['styleRuns'] as Array<any>).map(AeTextStyleRunToWire)),
         'textComposer': value['textComposer'],
         'tracking': value['tracking'],
         'tsume': value['tsume'],

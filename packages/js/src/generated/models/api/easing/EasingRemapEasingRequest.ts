@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { EasingSegment } from '../../easing/EasingSegment';
 import {
-    EasingSegmentFromJSON,
-    EasingSegmentFromJSONTyped,
-    EasingSegmentToJSON,
-    EasingSegmentToJSONTyped,
+    EasingSegmentFromWire,
+    EasingSegmentFromWireTyped,
+    EasingSegmentToWire,
+    EasingSegmentToWireTyped,
 } from '../../easing/EasingSegment';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfEasingRemapEasingRequest(value: object): value is Easi
 /**
  * Decodes JSON data into `EasingRemapEasingRequest`.
  */
-export function EasingRemapEasingRequestFromJSON(json: any): EasingRemapEasingRequest {
-    return EasingRemapEasingRequestFromJSONTyped(json, false);
+export function EasingRemapEasingRequestFromWire(json: any): EasingRemapEasingRequest {
+    return EasingRemapEasingRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EasingRemapEasingRequest`, optionally ignoring discriminators.
  */
-export function EasingRemapEasingRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): EasingRemapEasingRequest {
+export function EasingRemapEasingRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): EasingRemapEasingRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'segments': ((json['segments'] as Array<any>).map(EasingSegmentFromJSON)),
+        'segments': ((json['segments'] as Array<any>).map(EasingSegmentFromWire)),
         't': json['t'],
     };
 }
@@ -71,21 +71,21 @@ export function EasingRemapEasingRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `EasingRemapEasingRequest` as JSON-compatible data.
  */
-export function EasingRemapEasingRequestToJSON(json: any): EasingRemapEasingRequest {
-    return EasingRemapEasingRequestToJSONTyped(json, false);
+export function EasingRemapEasingRequestToWire(json: any): EasingRemapEasingRequest {
+    return EasingRemapEasingRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `EasingRemapEasingRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EasingRemapEasingRequestToJSONTyped(value?: EasingRemapEasingRequest | null, ignoreDiscriminator: boolean = false): any {
+export function EasingRemapEasingRequestToWireTyped(value?: EasingRemapEasingRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'segments': ((value['segments'] as Array<any>).map(EasingSegmentToJSON)),
+        'segments': ((value['segments'] as Array<any>).map(EasingSegmentToWire)),
         't': value['t'],
     };
 }

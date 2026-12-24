@@ -49,14 +49,14 @@ export function instanceOfCreateSourceCompositeRequest(value: object): value is 
 /**
  * Decodes JSON data into `CreateSourceCompositeRequest`.
  */
-export function CreateSourceCompositeRequestFromJSON(json: any): CreateSourceCompositeRequest {
-    return CreateSourceCompositeRequestFromJSONTyped(json, false);
+export function CreateSourceCompositeRequestFromWire(json: any): CreateSourceCompositeRequest {
+    return CreateSourceCompositeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateSourceCompositeRequest`, optionally ignoring discriminators.
  */
-export function CreateSourceCompositeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateSourceCompositeRequest {
+export function CreateSourceCompositeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateSourceCompositeRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function CreateSourceCompositeRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `CreateSourceCompositeRequest` as JSON-compatible data.
  */
-export function CreateSourceCompositeRequestToJSON(json: any): CreateSourceCompositeRequest {
-    return CreateSourceCompositeRequestToJSONTyped(json, false);
+export function CreateSourceCompositeRequestToWire(json: any): CreateSourceCompositeRequest {
+    return CreateSourceCompositeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateSourceCompositeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateSourceCompositeRequestToJSONTyped(value?: CreateSourceCompositeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateSourceCompositeRequestToWireTyped(value?: CreateSourceCompositeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -49,14 +49,14 @@ export function instanceOfCreatePixelScatterRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreatePixelScatterRequest`.
  */
-export function CreatePixelScatterRequestFromJSON(json: any): CreatePixelScatterRequest {
-    return CreatePixelScatterRequestFromJSONTyped(json, false);
+export function CreatePixelScatterRequestFromWire(json: any): CreatePixelScatterRequest {
+    return CreatePixelScatterRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreatePixelScatterRequest`, optionally ignoring discriminators.
  */
-export function CreatePixelScatterRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreatePixelScatterRequest {
+export function CreatePixelScatterRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreatePixelScatterRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function CreatePixelScatterRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreatePixelScatterRequest` as JSON-compatible data.
  */
-export function CreatePixelScatterRequestToJSON(json: any): CreatePixelScatterRequest {
-    return CreatePixelScatterRequestToJSONTyped(json, false);
+export function CreatePixelScatterRequestToWire(json: any): CreatePixelScatterRequest {
+    return CreatePixelScatterRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreatePixelScatterRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreatePixelScatterRequestToJSONTyped(value?: CreatePixelScatterRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreatePixelScatterRequestToWireTyped(value?: CreatePixelScatterRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

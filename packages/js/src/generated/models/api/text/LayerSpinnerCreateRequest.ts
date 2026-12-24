@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { Beatmap } from '../../beatmap/Beatmap';
 import {
-    BeatmapFromJSON,
-    BeatmapFromJSONTyped,
-    BeatmapToJSON,
-    BeatmapToJSONTyped,
+    BeatmapFromWire,
+    BeatmapFromWireTyped,
+    BeatmapToWire,
+    BeatmapToWireTyped,
 } from '../../beatmap/Beatmap';
 import type { GameplayCreateOptions } from '../../media/GameplayCreateOptions';
 import {
-    GameplayCreateOptionsFromJSON,
-    GameplayCreateOptionsFromJSONTyped,
-    GameplayCreateOptionsToJSON,
-    GameplayCreateOptionsToJSONTyped,
+    GameplayCreateOptionsFromWire,
+    GameplayCreateOptionsFromWireTyped,
+    GameplayCreateOptionsToWire,
+    GameplayCreateOptionsToWireTyped,
 } from '../../media/GameplayCreateOptions';
 import type { GameplayOptions } from '../../media/GameplayOptions';
 import {
-    GameplayOptionsFromJSON,
-    GameplayOptionsFromJSONTyped,
-    GameplayOptionsToJSON,
-    GameplayOptionsToJSONTyped,
+    GameplayOptionsFromWire,
+    GameplayOptionsFromWireTyped,
+    GameplayOptionsToWire,
+    GameplayOptionsToWireTyped,
 } from '../../media/GameplayOptions';
 
 /**
@@ -84,22 +84,22 @@ export function instanceOfLayerSpinnerCreateRequest(value: object): value is Lay
 /**
  * Decodes JSON data into `LayerSpinnerCreateRequest`.
  */
-export function LayerSpinnerCreateRequestFromJSON(json: any): LayerSpinnerCreateRequest {
-    return LayerSpinnerCreateRequestFromJSONTyped(json, false);
+export function LayerSpinnerCreateRequestFromWire(json: any): LayerSpinnerCreateRequest {
+    return LayerSpinnerCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `LayerSpinnerCreateRequest`, optionally ignoring discriminators.
  */
-export function LayerSpinnerCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): LayerSpinnerCreateRequest {
+export function LayerSpinnerCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): LayerSpinnerCreateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'beatmap': json['beatmap'] === undefined ? undefined : json['beatmap'] === null ? null : BeatmapFromJSON(json['beatmap']),
+        'beatmap': json['beatmap'] === undefined ? undefined : json['beatmap'] === null ? null : BeatmapFromWire(json['beatmap']),
         'directory': json['directory'] == null ? undefined : json['directory'],
-        'gameplay': json['gameplay'] === undefined ? undefined : json['gameplay'] === null ? null : GameplayOptionsFromJSON(json['gameplay']),
+        'gameplay': json['gameplay'] === undefined ? undefined : json['gameplay'] === null ? null : GameplayOptionsFromWire(json['gameplay']),
         'mods': json['mods'] === undefined ? undefined : json['mods'] === null ? null : json['mods'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'skinPath': json['skinPath'] === undefined ? undefined : json['skinPath'] === null ? null : json['skinPath'],
@@ -110,23 +110,23 @@ export function LayerSpinnerCreateRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `LayerSpinnerCreateRequest` as JSON-compatible data.
  */
-export function LayerSpinnerCreateRequestToJSON(json: any): LayerSpinnerCreateRequest {
-    return LayerSpinnerCreateRequestToJSONTyped(json, false);
+export function LayerSpinnerCreateRequestToWire(json: any): LayerSpinnerCreateRequest {
+    return LayerSpinnerCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `LayerSpinnerCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function LayerSpinnerCreateRequestToJSONTyped(value?: LayerSpinnerCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function LayerSpinnerCreateRequestToWireTyped(value?: LayerSpinnerCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'beatmap': BeatmapToJSON(value['beatmap']),
+        'beatmap': BeatmapToWire(value['beatmap']),
         'directory': value['directory'],
-        'gameplay': GameplayOptionsToJSON(value['gameplay']),
+        'gameplay': GameplayOptionsToWire(value['gameplay']),
         'mods': value['mods'],
         'name': value['name'],
         'skinPath': value['skinPath'],

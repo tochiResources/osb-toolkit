@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Scene2d } from '../../scene/Scene2d';
 import {
-    Scene2dFromJSON,
-    Scene2dFromJSONTyped,
-    Scene2dToJSON,
-    Scene2dToJSONTyped,
+    Scene2dFromWire,
+    Scene2dFromWireTyped,
+    Scene2dToWire,
+    Scene2dToWireTyped,
 } from '../../scene/Scene2d';
 import type { Scene3d } from '../../scene/Scene3d';
 import {
-    Scene3dFromJSON,
-    Scene3dFromJSONTyped,
-    Scene3dToJSON,
-    Scene3dToJSONTyped,
+    Scene3dFromWire,
+    Scene3dFromWireTyped,
+    Scene3dToWire,
+    Scene3dToWireTyped,
 } from '../../scene/Scene3d';
 
 /**
@@ -63,14 +63,14 @@ export function instanceOfSceneCameraLookupRequest(value: object): value is Scen
 /**
  * Decodes JSON data into `SceneCameraLookupRequest`.
  */
-export function SceneCameraLookupRequestFromJSON(json: any): SceneCameraLookupRequest {
-    return SceneCameraLookupRequestFromJSONTyped(json, false);
+export function SceneCameraLookupRequestFromWire(json: any): SceneCameraLookupRequest {
+    return SceneCameraLookupRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SceneCameraLookupRequest`, optionally ignoring discriminators.
  */
-export function SceneCameraLookupRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SceneCameraLookupRequest {
+export function SceneCameraLookupRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SceneCameraLookupRequest {
     if (json == null) {
         return json;
     }
@@ -78,22 +78,22 @@ export function SceneCameraLookupRequestFromJSONTyped(json: any, ignoreDiscrimin
         
         'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'scene': json['scene'] === undefined ? undefined : json['scene'] === null ? null : Scene2dFromJSON(json['scene']),
-        'scene3d': json['scene3d'] === undefined ? undefined : json['scene3d'] === null ? null : Scene3dFromJSON(json['scene3d']),
+        'scene': json['scene'] === undefined ? undefined : json['scene'] === null ? null : Scene2dFromWire(json['scene']),
+        'scene3d': json['scene3d'] === undefined ? undefined : json['scene3d'] === null ? null : Scene3dFromWire(json['scene3d']),
     };
 }
 
 /**
  * Encodes `SceneCameraLookupRequest` as JSON-compatible data.
  */
-export function SceneCameraLookupRequestToJSON(json: any): SceneCameraLookupRequest {
-    return SceneCameraLookupRequestToJSONTyped(json, false);
+export function SceneCameraLookupRequestToWire(json: any): SceneCameraLookupRequest {
+    return SceneCameraLookupRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SceneCameraLookupRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SceneCameraLookupRequestToJSONTyped(value?: SceneCameraLookupRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SceneCameraLookupRequestToWireTyped(value?: SceneCameraLookupRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -102,8 +102,8 @@ export function SceneCameraLookupRequestToJSONTyped(value?: SceneCameraLookupReq
         
         'index': value['index'],
         'name': value['name'],
-        'scene': Scene2dToJSON(value['scene']),
-        'scene3d': Scene3dToJSON(value['scene3d']),
+        'scene': Scene2dToWire(value['scene']),
+        'scene3d': Scene3dToWire(value['scene3d']),
     };
 }
 

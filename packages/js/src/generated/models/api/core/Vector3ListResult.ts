@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector3 } from '../../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../../core/Vector3';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfVector3ListResult(value: object): value is Vector3List
 /**
  * Decodes JSON data into `Vector3ListResult`.
  */
-export function Vector3ListResultFromJSON(json: any): Vector3ListResult {
-    return Vector3ListResultFromJSONTyped(json, false);
+export function Vector3ListResultFromWire(json: any): Vector3ListResult {
+    return Vector3ListResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Vector3ListResult`, optionally ignoring discriminators.
  */
-export function Vector3ListResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): Vector3ListResult {
+export function Vector3ListResultFromWireTyped(json: any, ignoreDiscriminator: boolean): Vector3ListResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'value': ((json['value'] as Array<any>).map(Vector3FromJSON)),
+        'value': ((json['value'] as Array<any>).map(Vector3FromWire)),
     };
 }
 
 /**
  * Encodes `Vector3ListResult` as JSON-compatible data.
  */
-export function Vector3ListResultToJSON(json: any): Vector3ListResult {
-    return Vector3ListResultToJSONTyped(json, false);
+export function Vector3ListResultToWire(json: any): Vector3ListResult {
+    return Vector3ListResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `Vector3ListResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Vector3ListResultToJSONTyped(value?: Vector3ListResult | null, ignoreDiscriminator: boolean = false): any {
+export function Vector3ListResultToWireTyped(value?: Vector3ListResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'value': ((value['value'] as Array<any>).map(Vector3ToJSON)),
+        'value': ((value['value'] as Array<any>).map(Vector3ToWire)),
     };
 }
 

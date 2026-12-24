@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -99,14 +99,14 @@ export function instanceOfCreateRoughenEdgesRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateRoughenEdgesRequest`.
  */
-export function CreateRoughenEdgesRequestFromJSON(json: any): CreateRoughenEdgesRequest {
-    return CreateRoughenEdgesRequestFromJSONTyped(json, false);
+export function CreateRoughenEdgesRequestFromWire(json: any): CreateRoughenEdgesRequest {
+    return CreateRoughenEdgesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateRoughenEdgesRequest`, optionally ignoring discriminators.
  */
-export function CreateRoughenEdgesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateRoughenEdgesRequest {
+export function CreateRoughenEdgesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateRoughenEdgesRequest {
     if (json == null) {
         return json;
     }
@@ -114,7 +114,7 @@ export function CreateRoughenEdgesRequestFromJSONTyped(json: any, ignoreDiscrimi
         
         'border': json['border'] === undefined ? undefined : json['border'] === null ? null : json['border'],
         'complexity': json['complexity'] === undefined ? undefined : json['complexity'] === null ? null : json['complexity'],
-        'edgeColor': json['edgeColor'] === undefined ? undefined : json['edgeColor'] === null ? null : Color4FromJSON(json['edgeColor']),
+        'edgeColor': json['edgeColor'] === undefined ? undefined : json['edgeColor'] === null ? null : Color4FromWire(json['edgeColor']),
         'edgeSharpness': json['edgeSharpness'] === undefined ? undefined : json['edgeSharpness'] === null ? null : json['edgeSharpness'],
         'edgeType': json['edgeType'] === undefined ? undefined : json['edgeType'] === null ? null : json['edgeType'],
         'evolution': json['evolution'] === undefined ? undefined : json['evolution'] === null ? null : json['evolution'],
@@ -122,7 +122,7 @@ export function CreateRoughenEdgesRequestFromJSONTyped(json: any, ignoreDiscrimi
         'evolutionOptionsCycleEvolution': json['evolutionOptionsCycleEvolution'] === undefined ? undefined : json['evolutionOptionsCycleEvolution'] === null ? null : json['evolutionOptionsCycleEvolution'],
         'evolutionOptionsRandomSeed': json['evolutionOptionsRandomSeed'] === undefined ? undefined : json['evolutionOptionsRandomSeed'] === null ? null : json['evolutionOptionsRandomSeed'],
         'fractalInfluence': json['fractalInfluence'] === undefined ? undefined : json['fractalInfluence'] === null ? null : json['fractalInfluence'],
-        'offset': json['offset'] === undefined ? undefined : json['offset'] === null ? null : Vector2FromJSON(json['offset']),
+        'offset': json['offset'] === undefined ? undefined : json['offset'] === null ? null : Vector2FromWire(json['offset']),
         'scale': json['scale'] === undefined ? undefined : json['scale'] === null ? null : json['scale'],
         'stretch': json['stretch'] === undefined ? undefined : json['stretch'] === null ? null : json['stretch'],
     };
@@ -131,14 +131,14 @@ export function CreateRoughenEdgesRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateRoughenEdgesRequest` as JSON-compatible data.
  */
-export function CreateRoughenEdgesRequestToJSON(json: any): CreateRoughenEdgesRequest {
-    return CreateRoughenEdgesRequestToJSONTyped(json, false);
+export function CreateRoughenEdgesRequestToWire(json: any): CreateRoughenEdgesRequest {
+    return CreateRoughenEdgesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateRoughenEdgesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateRoughenEdgesRequestToJSONTyped(value?: CreateRoughenEdgesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateRoughenEdgesRequestToWireTyped(value?: CreateRoughenEdgesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -147,7 +147,7 @@ export function CreateRoughenEdgesRequestToJSONTyped(value?: CreateRoughenEdgesR
         
         'border': value['border'],
         'complexity': value['complexity'],
-        'edgeColor': Color4ToJSON(value['edgeColor']),
+        'edgeColor': Color4ToWire(value['edgeColor']),
         'edgeSharpness': value['edgeSharpness'],
         'edgeType': value['edgeType'],
         'evolution': value['evolution'],
@@ -155,7 +155,7 @@ export function CreateRoughenEdgesRequestToJSONTyped(value?: CreateRoughenEdgesR
         'evolutionOptionsCycleEvolution': value['evolutionOptionsCycleEvolution'],
         'evolutionOptionsRandomSeed': value['evolutionOptionsRandomSeed'],
         'fractalInfluence': value['fractalInfluence'],
-        'offset': Vector2ToJSON(value['offset']),
+        'offset': Vector2ToWire(value['offset']),
         'scale': value['scale'],
         'stretch': value['stretch'],
     };

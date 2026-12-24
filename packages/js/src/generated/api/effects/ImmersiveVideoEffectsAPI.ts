@@ -15,68 +15,68 @@
 import * as runtime from '../../runtime';
 import {
     type CreateVRBlurRequest,
-    CreateVRBlurRequestFromJSON,
-    CreateVRBlurRequestToJSON,
+    CreateVRBlurRequestFromWire,
+    CreateVRBlurRequestToWire,
 } from '../../models/index';
 import {
     type CreateVRChromaticAberrationsRequest,
-    CreateVRChromaticAberrationsRequestFromJSON,
-    CreateVRChromaticAberrationsRequestToJSON,
+    CreateVRChromaticAberrationsRequestFromWire,
+    CreateVRChromaticAberrationsRequestToWire,
 } from '../../models/index';
 import {
     type CreateVRColorGradientsRequest,
-    CreateVRColorGradientsRequestFromJSON,
-    CreateVRColorGradientsRequestToJSON,
+    CreateVRColorGradientsRequestFromWire,
+    CreateVRColorGradientsRequestToWire,
 } from '../../models/index';
 import {
     type CreateVRConverterRequest,
-    CreateVRConverterRequestFromJSON,
-    CreateVRConverterRequestToJSON,
+    CreateVRConverterRequestFromWire,
+    CreateVRConverterRequestToWire,
 } from '../../models/index';
 import {
     type CreateVRDeNoiseRequest,
-    CreateVRDeNoiseRequestFromJSON,
-    CreateVRDeNoiseRequestToJSON,
+    CreateVRDeNoiseRequestFromWire,
+    CreateVRDeNoiseRequestToWire,
 } from '../../models/index';
 import {
     type CreateVRDigitalGlitchRequest,
-    CreateVRDigitalGlitchRequestFromJSON,
-    CreateVRDigitalGlitchRequestToJSON,
+    CreateVRDigitalGlitchRequestFromWire,
+    CreateVRDigitalGlitchRequestToWire,
 } from '../../models/index';
 import {
     type CreateVRFractalNoiseRequest,
-    CreateVRFractalNoiseRequestFromJSON,
-    CreateVRFractalNoiseRequestToJSON,
+    CreateVRFractalNoiseRequestFromWire,
+    CreateVRFractalNoiseRequestToWire,
 } from '../../models/index';
 import {
     type CreateVRGlowRequest,
-    CreateVRGlowRequestFromJSON,
-    CreateVRGlowRequestToJSON,
+    CreateVRGlowRequestFromWire,
+    CreateVRGlowRequestToWire,
 } from '../../models/index';
 import {
     type CreateVRPlaneToSphereRequest,
-    CreateVRPlaneToSphereRequestFromJSON,
-    CreateVRPlaneToSphereRequestToJSON,
+    CreateVRPlaneToSphereRequestFromWire,
+    CreateVRPlaneToSphereRequestToWire,
 } from '../../models/index';
 import {
     type CreateVRRotateSphereRequest,
-    CreateVRRotateSphereRequestFromJSON,
-    CreateVRRotateSphereRequestToJSON,
+    CreateVRRotateSphereRequestFromWire,
+    CreateVRRotateSphereRequestToWire,
 } from '../../models/index';
 import {
     type CreateVRSharpenRequest,
-    CreateVRSharpenRequestFromJSON,
-    CreateVRSharpenRequestToJSON,
+    CreateVRSharpenRequestFromWire,
+    CreateVRSharpenRequestToWire,
 } from '../../models/index';
 import {
     type CreateVRSphereToPlaneRequest,
-    CreateVRSphereToPlaneRequestFromJSON,
-    CreateVRSphereToPlaneRequestToJSON,
+    CreateVRSphereToPlaneRequestFromWire,
+    CreateVRSphereToPlaneRequestToWire,
 } from '../../models/index';
 import {
     type Effect,
-    EffectFromJSON,
-    EffectToJSON,
+    EffectFromWire,
+    EffectToWire,
 } from '../../models/index';
 
 /**
@@ -107,9 +107,10 @@ export class ImmersiveVideoEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateVRBlurRequestToJSON(requestParameters['createVRBlurRequest']),
+            body: CreateVRBlurRequestToWire(createVRBlurRequest),
+            onProgress: (createVRBlurRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -134,9 +135,10 @@ export class ImmersiveVideoEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateVRChromaticAberrationsRequestToJSON(requestParameters['createVRChromaticAberrationsRequest']),
+            body: CreateVRChromaticAberrationsRequestToWire(createVRChromaticAberrationsRequest),
+            onProgress: (createVRChromaticAberrationsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -161,9 +163,10 @@ export class ImmersiveVideoEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateVRColorGradientsRequestToJSON(requestParameters['createVRColorGradientsRequest']),
+            body: CreateVRColorGradientsRequestToWire(createVRColorGradientsRequest),
+            onProgress: (createVRColorGradientsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -188,9 +191,10 @@ export class ImmersiveVideoEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateVRConverterRequestToJSON(requestParameters['createVRConverterRequest']),
+            body: CreateVRConverterRequestToWire(createVRConverterRequest),
+            onProgress: (createVRConverterRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -215,9 +219,10 @@ export class ImmersiveVideoEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateVRDeNoiseRequestToJSON(requestParameters['createVRDeNoiseRequest']),
+            body: CreateVRDeNoiseRequestToWire(createVRDeNoiseRequest),
+            onProgress: (createVRDeNoiseRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -242,9 +247,10 @@ export class ImmersiveVideoEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateVRDigitalGlitchRequestToJSON(requestParameters['createVRDigitalGlitchRequest']),
+            body: CreateVRDigitalGlitchRequestToWire(createVRDigitalGlitchRequest),
+            onProgress: (createVRDigitalGlitchRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -269,9 +275,10 @@ export class ImmersiveVideoEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateVRFractalNoiseRequestToJSON(requestParameters['createVRFractalNoiseRequest']),
+            body: CreateVRFractalNoiseRequestToWire(createVRFractalNoiseRequest),
+            onProgress: (createVRFractalNoiseRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -296,9 +303,10 @@ export class ImmersiveVideoEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateVRGlowRequestToJSON(requestParameters['createVRGlowRequest']),
+            body: CreateVRGlowRequestToWire(createVRGlowRequest),
+            onProgress: (createVRGlowRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -323,9 +331,10 @@ export class ImmersiveVideoEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateVRPlaneToSphereRequestToJSON(requestParameters['createVRPlaneToSphereRequest']),
+            body: CreateVRPlaneToSphereRequestToWire(createVRPlaneToSphereRequest),
+            onProgress: (createVRPlaneToSphereRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -350,9 +359,10 @@ export class ImmersiveVideoEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateVRRotateSphereRequestToJSON(requestParameters['createVRRotateSphereRequest']),
+            body: CreateVRRotateSphereRequestToWire(createVRRotateSphereRequest),
+            onProgress: (createVRRotateSphereRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -377,9 +387,10 @@ export class ImmersiveVideoEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateVRSharpenRequestToJSON(requestParameters['createVRSharpenRequest']),
+            body: CreateVRSharpenRequestToWire(createVRSharpenRequest),
+            onProgress: (createVRSharpenRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -404,9 +415,10 @@ export class ImmersiveVideoEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateVRSphereToPlaneRequestToJSON(requestParameters['createVRSphereToPlaneRequest']),
+            body: CreateVRSphereToPlaneRequestToWire(createVRSphereToPlaneRequest),
+            onProgress: (createVRSphereToPlaneRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
 }

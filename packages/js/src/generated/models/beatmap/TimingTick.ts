@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { ControlPoint } from './ControlPoint';
 import {
-    ControlPointFromJSON,
-    ControlPointFromJSONTyped,
-    ControlPointToJSON,
-    ControlPointToJSONTyped,
+    ControlPointFromWire,
+    ControlPointFromWireTyped,
+    ControlPointToWire,
+    ControlPointToWireTyped,
 } from './ControlPoint';
 
 /**
@@ -60,14 +60,14 @@ export function instanceOfTimingTick(value: object): value is TimingTick {
 /**
  * Decodes JSON data into `TimingTick`.
  */
-export function TimingTickFromJSON(json: any): TimingTick {
-    return TimingTickFromJSONTyped(json, false);
+export function TimingTickFromWire(json: any): TimingTick {
+    return TimingTickFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimingTick`, optionally ignoring discriminators.
  */
-export function TimingTickFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimingTick {
+export function TimingTickFromWireTyped(json: any, ignoreDiscriminator: boolean): TimingTick {
     if (json == null) {
         return json;
     }
@@ -76,21 +76,21 @@ export function TimingTickFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         'beatCount': json['beatCount'],
         'tickCount': json['tickCount'],
         'time': json['time'],
-        'timingPoint': ControlPointFromJSON(json['timingPoint']),
+        'timingPoint': ControlPointFromWire(json['timingPoint']),
     };
 }
 
 /**
  * Encodes `TimingTick` as JSON-compatible data.
  */
-export function TimingTickToJSON(json: any): TimingTick {
-    return TimingTickToJSONTyped(json, false);
+export function TimingTickToWire(json: any): TimingTick {
+    return TimingTickToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimingTick` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimingTickToJSONTyped(value?: TimingTick | null, ignoreDiscriminator: boolean = false): any {
+export function TimingTickToWireTyped(value?: TimingTick | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -100,7 +100,7 @@ export function TimingTickToJSONTyped(value?: TimingTick | null, ignoreDiscrimin
         'beatCount': value['beatCount'],
         'tickCount': value['tickCount'],
         'time': value['time'],
-        'timingPoint': ControlPointToJSON(value['timingPoint']),
+        'timingPoint': ControlPointToWire(value['timingPoint']),
     };
 }
 

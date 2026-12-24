@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Mapset } from '../../timeline/Mapset';
 import {
-    MapsetFromJSON,
-    MapsetFromJSONTyped,
-    MapsetToJSON,
-    MapsetToJSONTyped,
+    MapsetFromWire,
+    MapsetFromWireTyped,
+    MapsetToWire,
+    MapsetToWireTyped,
 } from '../../timeline/Mapset';
 import type { TimelineContext } from '../../timeline/TimelineContext';
 import {
-    TimelineContextFromJSON,
-    TimelineContextFromJSONTyped,
-    TimelineContextToJSON,
-    TimelineContextToJSONTyped,
+    TimelineContextFromWire,
+    TimelineContextFromWireTyped,
+    TimelineContextToWire,
+    TimelineContextToWireTyped,
 } from '../../timeline/TimelineContext';
 
 /**
@@ -61,45 +61,45 @@ export function instanceOfTimelineContextAssignMapsetRequest(value: object): val
 /**
  * Decodes JSON data into `TimelineContextAssignMapsetRequest`.
  */
-export function TimelineContextAssignMapsetRequestFromJSON(json: any): TimelineContextAssignMapsetRequest {
-    return TimelineContextAssignMapsetRequestFromJSONTyped(json, false);
+export function TimelineContextAssignMapsetRequestFromWire(json: any): TimelineContextAssignMapsetRequest {
+    return TimelineContextAssignMapsetRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineContextAssignMapsetRequest`, optionally ignoring discriminators.
  */
-export function TimelineContextAssignMapsetRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineContextAssignMapsetRequest {
+export function TimelineContextAssignMapsetRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineContextAssignMapsetRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'mapset': MapsetFromJSON(json['mapset']),
+        'mapset': MapsetFromWire(json['mapset']),
         'select': json['select'] === undefined ? undefined : json['select'] === null ? null : json['select'],
-        'timeline': TimelineContextFromJSON(json['timeline']),
+        'timeline': TimelineContextFromWire(json['timeline']),
     };
 }
 
 /**
  * Encodes `TimelineContextAssignMapsetRequest` as JSON-compatible data.
  */
-export function TimelineContextAssignMapsetRequestToJSON(json: any): TimelineContextAssignMapsetRequest {
-    return TimelineContextAssignMapsetRequestToJSONTyped(json, false);
+export function TimelineContextAssignMapsetRequestToWire(json: any): TimelineContextAssignMapsetRequest {
+    return TimelineContextAssignMapsetRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineContextAssignMapsetRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineContextAssignMapsetRequestToJSONTyped(value?: TimelineContextAssignMapsetRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineContextAssignMapsetRequestToWireTyped(value?: TimelineContextAssignMapsetRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'mapset': MapsetToJSON(value['mapset']),
+        'mapset': MapsetToWire(value['mapset']),
         'select': value['select'],
-        'timeline': TimelineContextToJSON(value['timeline']),
+        'timeline': TimelineContextToWire(value['timeline']),
     };
 }
 

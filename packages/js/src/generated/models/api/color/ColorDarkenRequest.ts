@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -50,35 +50,35 @@ export function instanceOfColorDarkenRequest(value: object): value is ColorDarke
 /**
  * Decodes JSON data into `ColorDarkenRequest`.
  */
-export function ColorDarkenRequestFromJSON(json: any): ColorDarkenRequest {
-    return ColorDarkenRequestFromJSONTyped(json, false);
+export function ColorDarkenRequestFromWire(json: any): ColorDarkenRequest {
+    return ColorDarkenRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorDarkenRequest`, optionally ignoring discriminators.
  */
-export function ColorDarkenRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorDarkenRequest {
+export function ColorDarkenRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorDarkenRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'amount': json['amount'],
-        'color': Color4FromJSON(json['color']),
+        'color': Color4FromWire(json['color']),
     };
 }
 
 /**
  * Encodes `ColorDarkenRequest` as JSON-compatible data.
  */
-export function ColorDarkenRequestToJSON(json: any): ColorDarkenRequest {
-    return ColorDarkenRequestToJSONTyped(json, false);
+export function ColorDarkenRequestToWire(json: any): ColorDarkenRequest {
+    return ColorDarkenRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorDarkenRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorDarkenRequestToJSONTyped(value?: ColorDarkenRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorDarkenRequestToWireTyped(value?: ColorDarkenRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -86,7 +86,7 @@ export function ColorDarkenRequestToJSONTyped(value?: ColorDarkenRequest | null,
     return {
         
         'amount': value['amount'],
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
     };
 }
 

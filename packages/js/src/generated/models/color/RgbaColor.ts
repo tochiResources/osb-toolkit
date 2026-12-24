@@ -53,14 +53,14 @@ export function instanceOfRgbaColor(value: object): value is RgbaColor {
 /**
  * Decodes JSON data into `RgbaColor`.
  */
-export function RgbaColorFromJSON(json: any): RgbaColor {
-    return RgbaColorFromJSONTyped(json, false);
+export function RgbaColorFromWire(json: any): RgbaColor {
+    return RgbaColorFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `RgbaColor`, optionally ignoring discriminators.
  */
-export function RgbaColorFromJSONTyped(json: any, ignoreDiscriminator: boolean): RgbaColor {
+export function RgbaColorFromWireTyped(json: any, ignoreDiscriminator: boolean): RgbaColor {
     if (json == null) {
         return json;
     }
@@ -76,14 +76,14 @@ export function RgbaColorFromJSONTyped(json: any, ignoreDiscriminator: boolean):
 /**
  * Encodes `RgbaColor` as JSON-compatible data.
  */
-export function RgbaColorToJSON(json: any): RgbaColor {
-    return RgbaColorToJSONTyped(json, false);
+export function RgbaColorToWire(json: any): RgbaColor {
+    return RgbaColorToWireTyped(json, false);
 }
 
 /**
  * Encodes `RgbaColor` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function RgbaColorToJSONTyped(value?: RgbaColor | null, ignoreDiscriminator: boolean = false): any {
+export function RgbaColorToWireTyped(value?: RgbaColor | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -41,14 +41,14 @@ export function instanceOfGeneratorTimelineCreateRequest(value: object): value i
 /**
  * Decodes JSON data into `GeneratorTimelineCreateRequest`.
  */
-export function GeneratorTimelineCreateRequestFromJSON(json: any): GeneratorTimelineCreateRequest {
-    return GeneratorTimelineCreateRequestFromJSONTyped(json, false);
+export function GeneratorTimelineCreateRequestFromWire(json: any): GeneratorTimelineCreateRequest {
+    return GeneratorTimelineCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GeneratorTimelineCreateRequest`, optionally ignoring discriminators.
  */
-export function GeneratorTimelineCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GeneratorTimelineCreateRequest {
+export function GeneratorTimelineCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): GeneratorTimelineCreateRequest {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function GeneratorTimelineCreateRequestFromJSONTyped(json: any, ignoreDis
 /**
  * Encodes `GeneratorTimelineCreateRequest` as JSON-compatible data.
  */
-export function GeneratorTimelineCreateRequestToJSON(json: any): GeneratorTimelineCreateRequest {
-    return GeneratorTimelineCreateRequestToJSONTyped(json, false);
+export function GeneratorTimelineCreateRequestToWire(json: any): GeneratorTimelineCreateRequest {
+    return GeneratorTimelineCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `GeneratorTimelineCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GeneratorTimelineCreateRequestToJSONTyped(value?: GeneratorTimelineCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function GeneratorTimelineCreateRequestToWireTyped(value?: GeneratorTimelineCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

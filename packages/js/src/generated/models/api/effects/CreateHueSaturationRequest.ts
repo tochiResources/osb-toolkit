@@ -233,14 +233,14 @@ export function instanceOfCreateHueSaturationRequest(value: object): value is Cr
 /**
  * Decodes JSON data into `CreateHueSaturationRequest`.
  */
-export function CreateHueSaturationRequestFromJSON(json: any): CreateHueSaturationRequest {
-    return CreateHueSaturationRequestFromJSONTyped(json, false);
+export function CreateHueSaturationRequestFromWire(json: any): CreateHueSaturationRequest {
+    return CreateHueSaturationRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateHueSaturationRequest`, optionally ignoring discriminators.
  */
-export function CreateHueSaturationRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateHueSaturationRequest {
+export function CreateHueSaturationRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateHueSaturationRequest {
     if (json == null) {
         return json;
     }
@@ -302,14 +302,14 @@ export function CreateHueSaturationRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `CreateHueSaturationRequest` as JSON-compatible data.
  */
-export function CreateHueSaturationRequestToJSON(json: any): CreateHueSaturationRequest {
-    return CreateHueSaturationRequestToJSONTyped(json, false);
+export function CreateHueSaturationRequestToWire(json: any): CreateHueSaturationRequest {
+    return CreateHueSaturationRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateHueSaturationRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateHueSaturationRequestToJSONTyped(value?: CreateHueSaturationRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateHueSaturationRequestToWireTyped(value?: CreateHueSaturationRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

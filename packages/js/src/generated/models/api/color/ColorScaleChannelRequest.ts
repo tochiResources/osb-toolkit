@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { Channel2d } from '../../keyframe/Channel2d';
 import {
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
-    Channel2dToJSONTyped,
+    Channel2dFromWire,
+    Channel2dFromWireTyped,
+    Channel2dToWire,
+    Channel2dToWireTyped,
 } from '../../keyframe/Channel2d';
 import type { ColorSpace } from '../../color/ColorSpace';
 import {
-    ColorSpaceFromJSON,
-    ColorSpaceFromJSONTyped,
-    ColorSpaceToJSON,
-    ColorSpaceToJSONTyped,
+    ColorSpaceFromWire,
+    ColorSpaceFromWireTyped,
+    ColorSpaceToWire,
+    ColorSpaceToWireTyped,
 } from '../../color/ColorSpace';
 import type { Vector4 } from '../../core/Vector4';
 import {
-    Vector4FromJSON,
-    Vector4FromJSONTyped,
-    Vector4ToJSON,
-    Vector4ToJSONTyped,
+    Vector4FromWire,
+    Vector4FromWireTyped,
+    Vector4ToWire,
+    Vector4ToWireTyped,
 } from '../../core/Vector4';
 
 /**
@@ -70,45 +70,45 @@ export function instanceOfColorScaleChannelRequest(value: object): value is Colo
 /**
  * Decodes JSON data into `ColorScaleChannelRequest`.
  */
-export function ColorScaleChannelRequestFromJSON(json: any): ColorScaleChannelRequest {
-    return ColorScaleChannelRequestFromJSONTyped(json, false);
+export function ColorScaleChannelRequestFromWire(json: any): ColorScaleChannelRequest {
+    return ColorScaleChannelRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorScaleChannelRequest`, optionally ignoring discriminators.
  */
-export function ColorScaleChannelRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorScaleChannelRequest {
+export function ColorScaleChannelRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorScaleChannelRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'channel': Channel2dFromJSON(json['channel']),
-        'factor': Vector4FromJSON(json['factor']),
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
+        'channel': Channel2dFromWire(json['channel']),
+        'factor': Vector4FromWire(json['factor']),
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromWire(json['space']),
     };
 }
 
 /**
  * Encodes `ColorScaleChannelRequest` as JSON-compatible data.
  */
-export function ColorScaleChannelRequestToJSON(json: any): ColorScaleChannelRequest {
-    return ColorScaleChannelRequestToJSONTyped(json, false);
+export function ColorScaleChannelRequestToWire(json: any): ColorScaleChannelRequest {
+    return ColorScaleChannelRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorScaleChannelRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorScaleChannelRequestToJSONTyped(value?: ColorScaleChannelRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorScaleChannelRequestToWireTyped(value?: ColorScaleChannelRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'channel': Channel2dToJSON(value['channel']),
-        'factor': Vector4ToJSON(value['factor']),
-        'space': ColorSpaceToJSON(value['space']),
+        'channel': Channel2dToWire(value['channel']),
+        'factor': Vector4ToWire(value['factor']),
+        'space': ColorSpaceToWire(value['space']),
     };
 }
 

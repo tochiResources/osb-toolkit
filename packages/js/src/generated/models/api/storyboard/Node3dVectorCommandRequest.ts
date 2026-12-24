@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingValueFromJSON,
-    EasingValueFromJSONTyped,
-    EasingValueToJSON,
-    EasingValueToJSONTyped,
+    EasingValueFromWire,
+    EasingValueFromWireTyped,
+    EasingValueToWire,
+    EasingValueToWireTyped,
 } from '../../easing/EasingValue';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
-    Object3dFromJSON,
-    Object3dFromJSONTyped,
-    Object3dToJSON,
-    Object3dToJSONTyped,
+    Object3dFromWire,
+    Object3dFromWireTyped,
+    Object3dToWire,
+    Object3dToWireTyped,
 } from '../../storyboard/Object3d';
 import type { Vector3 } from '../../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../../core/Vector3';
 
 /**
@@ -80,24 +80,24 @@ export function instanceOfNode3dVectorCommandRequest(value: object): value is No
 /**
  * Decodes JSON data into `Node3dVectorCommandRequest`.
  */
-export function Node3dVectorCommandRequestFromJSON(json: any): Node3dVectorCommandRequest {
-    return Node3dVectorCommandRequestFromJSONTyped(json, false);
+export function Node3dVectorCommandRequestFromWire(json: any): Node3dVectorCommandRequest {
+    return Node3dVectorCommandRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node3dVectorCommandRequest`, optionally ignoring discriminators.
  */
-export function Node3dVectorCommandRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node3dVectorCommandRequest {
+export function Node3dVectorCommandRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Node3dVectorCommandRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
-        'end': json['end'] == null ? undefined : Vector3FromJSON(json['end']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromWire(json['easing']),
+        'end': json['end'] == null ? undefined : Vector3FromWire(json['end']),
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromJSON(json['object']),
-        'start': Vector3FromJSON(json['start']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromWire(json['object']),
+        'start': Vector3FromWire(json['start']),
         'startTime': json['startTime'],
     };
 }
@@ -105,25 +105,25 @@ export function Node3dVectorCommandRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `Node3dVectorCommandRequest` as JSON-compatible data.
  */
-export function Node3dVectorCommandRequestToJSON(json: any): Node3dVectorCommandRequest {
-    return Node3dVectorCommandRequestToJSONTyped(json, false);
+export function Node3dVectorCommandRequestToWire(json: any): Node3dVectorCommandRequest {
+    return Node3dVectorCommandRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node3dVectorCommandRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node3dVectorCommandRequestToJSONTyped(value?: Node3dVectorCommandRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Node3dVectorCommandRequestToWireTyped(value?: Node3dVectorCommandRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easing': EasingValueToJSON(value['easing']),
-        'end': Vector3ToJSON(value['end']),
+        'easing': EasingValueToWire(value['easing']),
+        'end': Vector3ToWire(value['end']),
         'endTime': value['endTime'],
-        'object': Object3dToJSON(value['object']),
-        'start': Vector3ToJSON(value['start']),
+        'object': Object3dToWire(value['object']),
+        'start': Vector3ToWire(value['start']),
         'startTime': value['startTime'],
     };
 }

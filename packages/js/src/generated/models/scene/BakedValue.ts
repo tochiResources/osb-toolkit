@@ -16,23 +16,23 @@ import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../.
 import type { BakedValueColor } from './BakedValueColor';
 import {
     instanceOfBakedValueColor,
-    BakedValueColorFromJSON,
-    BakedValueColorFromJSONTyped,
-    BakedValueColorToJSON,
+    BakedValueColorFromWire,
+    BakedValueColorFromWireTyped,
+    BakedValueColorToWire,
 } from './BakedValueColor';
 import type { BakedValueScalar } from './BakedValueScalar';
 import {
     instanceOfBakedValueScalar,
-    BakedValueScalarFromJSON,
-    BakedValueScalarFromJSONTyped,
-    BakedValueScalarToJSON,
+    BakedValueScalarFromWire,
+    BakedValueScalarFromWireTyped,
+    BakedValueScalarToWire,
 } from './BakedValueScalar';
 import type { BakedValueVector2 } from './BakedValueVector2';
 import {
     instanceOfBakedValueVector2,
-    BakedValueVector2FromJSON,
-    BakedValueVector2FromJSONTyped,
-    BakedValueVector2ToJSON,
+    BakedValueVector2FromWire,
+    BakedValueVector2FromWireTyped,
+    BakedValueVector2ToWire,
 } from './BakedValueVector2';
 
 /**
@@ -46,14 +46,14 @@ export type BakedValue = BakedValueColor | BakedValueScalar | BakedValueVector2;
 /**
  * Decodes JSON data into `BakedValue`.
  */
-export function BakedValueFromJSON(json: any): BakedValue {
-    return BakedValueFromJSONTyped(json, false);
+export function BakedValueFromWire(json: any): BakedValue {
+    return BakedValueFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `BakedValue`, optionally ignoring discriminators.
  */
-export function BakedValueFromJSONTyped(json: any, ignoreDiscriminator: boolean): BakedValue {
+export function BakedValueFromWireTyped(json: any, ignoreDiscriminator: boolean): BakedValue {
     if (json == null) {
         return json;
     }
@@ -61,13 +61,13 @@ export function BakedValueFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         return json;
     }
     if (instanceOfBakedValueColor(json)) {
-        return BakedValueColorFromJSONTyped(json, true);
+        return BakedValueColorFromWireTyped(json, true);
     }
     if (instanceOfBakedValueScalar(json)) {
-        return BakedValueScalarFromJSONTyped(json, true);
+        return BakedValueScalarFromWireTyped(json, true);
     }
     if (instanceOfBakedValueVector2(json)) {
-        return BakedValueVector2FromJSONTyped(json, true);
+        return BakedValueVector2FromWireTyped(json, true);
     }
     return {} as any;
 }
@@ -75,14 +75,14 @@ export function BakedValueFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `BakedValue` as JSON-compatible data.
  */
-export function BakedValueToJSON(json: any): any {
-    return BakedValueToJSONTyped(json, false);
+export function BakedValueToWire(json: any): any {
+    return BakedValueToWireTyped(json, false);
 }
 
 /**
  * Encodes `BakedValue` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function BakedValueToJSONTyped(value?: BakedValue | null, ignoreDiscriminator: boolean = false): any {
+export function BakedValueToWireTyped(value?: BakedValue | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -90,13 +90,13 @@ export function BakedValueToJSONTyped(value?: BakedValue | null, ignoreDiscrimin
         return value;
     }
     if (instanceOfBakedValueColor(value)) {
-        return BakedValueColorToJSON(value as BakedValueColor);
+        return BakedValueColorToWire(value as BakedValueColor);
     }
     if (instanceOfBakedValueScalar(value)) {
-        return BakedValueScalarToJSON(value as BakedValueScalar);
+        return BakedValueScalarToWire(value as BakedValueScalar);
     }
     if (instanceOfBakedValueVector2(value)) {
-        return BakedValueVector2ToJSON(value as BakedValueVector2);
+        return BakedValueVector2ToWire(value as BakedValueVector2);
     }
     return {};
 }

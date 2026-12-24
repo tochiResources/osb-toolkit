@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -179,14 +179,14 @@ export function instanceOfCreateRadioWavesRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreateRadioWavesRequest`.
  */
-export function CreateRadioWavesRequestFromJSON(json: any): CreateRadioWavesRequest {
-    return CreateRadioWavesRequestFromJSONTyped(json, false);
+export function CreateRadioWavesRequestFromWire(json: any): CreateRadioWavesRequest {
+    return CreateRadioWavesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateRadioWavesRequest`, optionally ignoring discriminators.
  */
-export function CreateRadioWavesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateRadioWavesRequest {
+export function CreateRadioWavesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateRadioWavesRequest {
     if (json == null) {
         return json;
     }
@@ -195,7 +195,7 @@ export function CreateRadioWavesRequestFromJSONTyped(json: any, ignoreDiscrimina
         'imageContourContour': json['imageContourContour'] === undefined ? undefined : json['imageContourContour'] === null ? null : json['imageContourContour'],
         'imageContourInvertInput': json['imageContourInvertInput'] === undefined ? undefined : json['imageContourInvertInput'] === null ? null : json['imageContourInvertInput'],
         'imageContourPreBlur': json['imageContourPreBlur'] === undefined ? undefined : json['imageContourPreBlur'] === null ? null : json['imageContourPreBlur'],
-        'imageContourSourceCenter': json['imageContourSourceCenter'] === undefined ? undefined : json['imageContourSourceCenter'] === null ? null : Vector2FromJSON(json['imageContourSourceCenter']),
+        'imageContourSourceCenter': json['imageContourSourceCenter'] === undefined ? undefined : json['imageContourSourceCenter'] === null ? null : Vector2FromWire(json['imageContourSourceCenter']),
         'imageContourSourceLayer': json['imageContourSourceLayer'] === undefined ? undefined : json['imageContourSourceLayer'] === null ? null : json['imageContourSourceLayer'],
         'imageContourTolerance': json['imageContourTolerance'] === undefined ? undefined : json['imageContourTolerance'] === null ? null : json['imageContourTolerance'],
         'imageContourValueChannel': json['imageContourValueChannel'] === undefined ? undefined : json['imageContourValueChannel'] === null ? null : json['imageContourValueChannel'],
@@ -206,7 +206,7 @@ export function CreateRadioWavesRequestFromJSONTyped(json: any, ignoreDiscrimina
         'polygonSides': json['polygonSides'] === undefined ? undefined : json['polygonSides'] === null ? null : json['polygonSides'],
         'polygonStar': json['polygonStar'] === undefined ? undefined : json['polygonStar'] === null ? null : json['polygonStar'],
         'polygonStarDepth': json['polygonStarDepth'] === undefined ? undefined : json['polygonStarDepth'] === null ? null : json['polygonStarDepth'],
-        'producerPoint': json['producerPoint'] === undefined ? undefined : json['producerPoint'] === null ? null : Vector2FromJSON(json['producerPoint']),
+        'producerPoint': json['producerPoint'] === undefined ? undefined : json['producerPoint'] === null ? null : Vector2FromWire(json['producerPoint']),
         'renderQuality': json['renderQuality'] === undefined ? undefined : json['renderQuality'] === null ? null : json['renderQuality'],
         'waveMaskMask': json['waveMaskMask'] === undefined ? undefined : json['waveMaskMask'] === null ? null : json['waveMaskMask'],
         'waveMotionDirection': json['waveMotionDirection'] === undefined ? undefined : json['waveMotionDirection'] === null ? null : json['waveMotionDirection'],
@@ -217,7 +217,7 @@ export function CreateRadioWavesRequestFromJSONTyped(json: any, ignoreDiscrimina
         'waveMotionReflection': json['waveMotionReflection'] === undefined ? undefined : json['waveMotionReflection'] === null ? null : json['waveMotionReflection'],
         'waveMotionSpin': json['waveMotionSpin'] === undefined ? undefined : json['waveMotionSpin'] === null ? null : json['waveMotionSpin'],
         'waveMotionVelocity': json['waveMotionVelocity'] === undefined ? undefined : json['waveMotionVelocity'] === null ? null : json['waveMotionVelocity'],
-        'waveStrokeColor': json['waveStrokeColor'] === undefined ? undefined : json['waveStrokeColor'] === null ? null : Color4FromJSON(json['waveStrokeColor']),
+        'waveStrokeColor': json['waveStrokeColor'] === undefined ? undefined : json['waveStrokeColor'] === null ? null : Color4FromWire(json['waveStrokeColor']),
         'waveStrokeEndWidth': json['waveStrokeEndWidth'] === undefined ? undefined : json['waveStrokeEndWidth'] === null ? null : json['waveStrokeEndWidth'],
         'waveStrokeFadeInTime': json['waveStrokeFadeInTime'] === undefined ? undefined : json['waveStrokeFadeInTime'] === null ? null : json['waveStrokeFadeInTime'],
         'waveStrokeFadeOutTime': json['waveStrokeFadeOutTime'] === undefined ? undefined : json['waveStrokeFadeOutTime'] === null ? null : json['waveStrokeFadeOutTime'],
@@ -231,14 +231,14 @@ export function CreateRadioWavesRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreateRadioWavesRequest` as JSON-compatible data.
  */
-export function CreateRadioWavesRequestToJSON(json: any): CreateRadioWavesRequest {
-    return CreateRadioWavesRequestToJSONTyped(json, false);
+export function CreateRadioWavesRequestToWire(json: any): CreateRadioWavesRequest {
+    return CreateRadioWavesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateRadioWavesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateRadioWavesRequestToJSONTyped(value?: CreateRadioWavesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateRadioWavesRequestToWireTyped(value?: CreateRadioWavesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -248,7 +248,7 @@ export function CreateRadioWavesRequestToJSONTyped(value?: CreateRadioWavesReque
         'imageContourContour': value['imageContourContour'],
         'imageContourInvertInput': value['imageContourInvertInput'],
         'imageContourPreBlur': value['imageContourPreBlur'],
-        'imageContourSourceCenter': Vector2ToJSON(value['imageContourSourceCenter']),
+        'imageContourSourceCenter': Vector2ToWire(value['imageContourSourceCenter']),
         'imageContourSourceLayer': value['imageContourSourceLayer'],
         'imageContourTolerance': value['imageContourTolerance'],
         'imageContourValueChannel': value['imageContourValueChannel'],
@@ -259,7 +259,7 @@ export function CreateRadioWavesRequestToJSONTyped(value?: CreateRadioWavesReque
         'polygonSides': value['polygonSides'],
         'polygonStar': value['polygonStar'],
         'polygonStarDepth': value['polygonStarDepth'],
-        'producerPoint': Vector2ToJSON(value['producerPoint']),
+        'producerPoint': Vector2ToWire(value['producerPoint']),
         'renderQuality': value['renderQuality'],
         'waveMaskMask': value['waveMaskMask'],
         'waveMotionDirection': value['waveMotionDirection'],
@@ -270,7 +270,7 @@ export function CreateRadioWavesRequestToJSONTyped(value?: CreateRadioWavesReque
         'waveMotionReflection': value['waveMotionReflection'],
         'waveMotionSpin': value['waveMotionSpin'],
         'waveMotionVelocity': value['waveMotionVelocity'],
-        'waveStrokeColor': Color4ToJSON(value['waveStrokeColor']),
+        'waveStrokeColor': Color4ToWire(value['waveStrokeColor']),
         'waveStrokeEndWidth': value['waveStrokeEndWidth'],
         'waveStrokeFadeInTime': value['waveStrokeFadeInTime'],
         'waveStrokeFadeOutTime': value['waveStrokeFadeOutTime'],

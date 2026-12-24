@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { AssetKind } from './AssetKind';
 import {
-    AssetKindFromJSON,
-    AssetKindFromJSONTyped,
-    AssetKindToJSON,
-    AssetKindToJSONTyped,
+    AssetKindFromWire,
+    AssetKindFromWireTyped,
+    AssetKindToWire,
+    AssetKindToWireTyped,
 } from './AssetKind';
 
 /**
@@ -55,20 +55,20 @@ export function instanceOfAssetSource(value: object): value is AssetSource {
 /**
  * Decodes JSON data into `AssetSource`.
  */
-export function AssetSourceFromJSON(json: any): AssetSource {
-    return AssetSourceFromJSONTyped(json, false);
+export function AssetSourceFromWire(json: any): AssetSource {
+    return AssetSourceFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AssetSource`, optionally ignoring discriminators.
  */
-export function AssetSourceFromJSONTyped(json: any, ignoreDiscriminator: boolean): AssetSource {
+export function AssetSourceFromWireTyped(json: any, ignoreDiscriminator: boolean): AssetSource {
     if (json == null) {
         return json;
     }
     return {
         
-        'kind': json['kind'] == null ? undefined : AssetKindFromJSON(json['kind']),
+        'kind': json['kind'] == null ? undefined : AssetKindFromWire(json['kind']),
         'name': json['name'] == null ? undefined : json['name'],
         'path': json['path'],
     };
@@ -77,21 +77,21 @@ export function AssetSourceFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `AssetSource` as JSON-compatible data.
  */
-export function AssetSourceToJSON(json: any): AssetSource {
-    return AssetSourceToJSONTyped(json, false);
+export function AssetSourceToWire(json: any): AssetSource {
+    return AssetSourceToWireTyped(json, false);
 }
 
 /**
  * Encodes `AssetSource` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AssetSourceToJSONTyped(value?: AssetSource | null, ignoreDiscriminator: boolean = false): any {
+export function AssetSourceToWireTyped(value?: AssetSource | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'kind': AssetKindToJSON(value['kind']),
+        'kind': AssetKindToWire(value['kind']),
         'name': value['name'],
         'path': value['path'],
     };

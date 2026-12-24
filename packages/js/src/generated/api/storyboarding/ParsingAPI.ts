@@ -15,38 +15,38 @@
 import * as runtime from '../../runtime';
 import {
     type Beatmap,
-    BeatmapFromJSON,
-    BeatmapToJSON,
+    BeatmapFromWire,
+    BeatmapToWire,
 } from '../../models/index';
 import {
     type Node3d,
-    Node3dFromJSON,
-    Node3dToJSON,
+    Node3dFromWire,
+    Node3dToWire,
 } from '../../models/index';
 import {
     type ParseBytesRequest,
-    ParseBytesRequestFromJSON,
-    ParseBytesRequestToJSON,
+    ParseBytesRequestFromWire,
+    ParseBytesRequestToWire,
 } from '../../models/index';
 import {
     type ParseObjRequest,
-    ParseObjRequestFromJSON,
-    ParseObjRequestToJSON,
+    ParseObjRequestFromWire,
+    ParseObjRequestToWire,
 } from '../../models/index';
 import {
     type ParseOsbResult,
-    ParseOsbResultFromJSON,
-    ParseOsbResultToJSON,
+    ParseOsbResultFromWire,
+    ParseOsbResultToWire,
 } from '../../models/index';
 import {
     type Storyboard,
-    StoryboardFromJSON,
-    StoryboardToJSON,
+    StoryboardFromWire,
+    StoryboardToWire,
 } from '../../models/index';
 import {
     type TextRequest,
-    TextRequestFromJSON,
-    TextRequestToJSON,
+    TextRequestFromWire,
+    TextRequestToWire,
 } from '../../models/index';
 
 /**
@@ -77,9 +77,10 @@ export class ParsingAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ParseBytesRequestToJSON(requestParameters['parseBytesRequest']),
+            body: ParseBytesRequestToWire(parseBytesRequest),
+            onProgress: (parseBytesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Node3dFromJSON(response.json());
+        return Node3dFromWire(response.json());
     }
 
     /**
@@ -104,9 +105,10 @@ export class ParsingAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ParseObjRequestToJSON(requestParameters['parseObjRequest']),
+            body: ParseObjRequestToWire(parseObjRequest),
+            onProgress: (parseObjRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Node3dFromJSON(response.json());
+        return Node3dFromWire(response.json());
     }
 
     /**
@@ -131,9 +133,10 @@ export class ParsingAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TextRequestToJSON(requestParameters['textRequest']),
+            body: TextRequestToWire(textRequest),
+            onProgress: (textRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ParseOsbResultFromJSON(response.json());
+        return ParseOsbResultFromWire(response.json());
     }
 
     /**
@@ -158,9 +161,10 @@ export class ParsingAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TextRequestToJSON(requestParameters['textRequest']),
+            body: TextRequestToWire(textRequest),
+            onProgress: (textRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BeatmapFromJSON(response.json());
+        return BeatmapFromWire(response.json());
     }
 
     /**
@@ -185,9 +189,10 @@ export class ParsingAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ParseBytesRequestToJSON(requestParameters['parseBytesRequest']),
+            body: ParseBytesRequestToWire(parseBytesRequest),
+            onProgress: (parseBytesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Node3dFromJSON(response.json());
+        return Node3dFromWire(response.json());
     }
 
     /**
@@ -212,9 +217,10 @@ export class ParsingAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TextRequestToJSON(requestParameters['textRequest']),
+            body: TextRequestToWire(textRequest),
+            onProgress: (textRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StoryboardFromJSON(response.json());
+        return StoryboardFromWire(response.json());
     }
 
 }

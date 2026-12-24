@@ -41,14 +41,14 @@ export function instanceOfAeHueSaturationRange(value: object): value is AeHueSat
 /**
  * Decodes JSON data into `AeHueSaturationRange`.
  */
-export function AeHueSaturationRangeFromJSON(json: any): AeHueSaturationRange {
-    return AeHueSaturationRangeFromJSONTyped(json, false);
+export function AeHueSaturationRangeFromWire(json: any): AeHueSaturationRange {
+    return AeHueSaturationRangeFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeHueSaturationRange`, optionally ignoring discriminators.
  */
-export function AeHueSaturationRangeFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeHueSaturationRange {
+export function AeHueSaturationRangeFromWireTyped(json: any, ignoreDiscriminator: boolean): AeHueSaturationRange {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function AeHueSaturationRangeFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `AeHueSaturationRange` as JSON-compatible data.
  */
-export function AeHueSaturationRangeToJSON(json: any): AeHueSaturationRange {
-    return AeHueSaturationRangeToJSONTyped(json, false);
+export function AeHueSaturationRangeToWire(json: any): AeHueSaturationRange {
+    return AeHueSaturationRangeToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeHueSaturationRange` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeHueSaturationRangeToJSONTyped(value?: AeHueSaturationRange | null, ignoreDiscriminator: boolean = false): any {
+export function AeHueSaturationRangeToWireTyped(value?: AeHueSaturationRange | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { SampleInfo } from '../../storyboard/SampleInfo';
 import {
-    SampleInfoFromJSON,
-    SampleInfoFromJSONTyped,
-    SampleInfoToJSON,
-    SampleInfoToJSONTyped,
+    SampleInfoFromWire,
+    SampleInfoFromWireTyped,
+    SampleInfoToWire,
+    SampleInfoToWireTyped,
 } from '../../storyboard/SampleInfo';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfSamplesResult(value: object): value is SamplesResult {
 /**
  * Decodes JSON data into `SamplesResult`.
  */
-export function SamplesResultFromJSON(json: any): SamplesResult {
-    return SamplesResultFromJSONTyped(json, false);
+export function SamplesResultFromWire(json: any): SamplesResult {
+    return SamplesResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SamplesResult`, optionally ignoring discriminators.
  */
-export function SamplesResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): SamplesResult {
+export function SamplesResultFromWireTyped(json: any, ignoreDiscriminator: boolean): SamplesResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'samples': ((json['samples'] as Array<any>).map(SampleInfoFromJSON)),
+        'samples': ((json['samples'] as Array<any>).map(SampleInfoFromWire)),
     };
 }
 
 /**
  * Encodes `SamplesResult` as JSON-compatible data.
  */
-export function SamplesResultToJSON(json: any): SamplesResult {
-    return SamplesResultToJSONTyped(json, false);
+export function SamplesResultToWire(json: any): SamplesResult {
+    return SamplesResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `SamplesResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SamplesResultToJSONTyped(value?: SamplesResult | null, ignoreDiscriminator: boolean = false): any {
+export function SamplesResultToWireTyped(value?: SamplesResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'samples': ((value['samples'] as Array<any>).map(SampleInfoToJSON)),
+        'samples': ((value['samples'] as Array<any>).map(SampleInfoToWire)),
     };
 }
 

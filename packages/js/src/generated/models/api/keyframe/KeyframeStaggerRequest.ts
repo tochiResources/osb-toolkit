@@ -43,14 +43,14 @@ export function instanceOfKeyframeStaggerRequest(value: object): value is Keyfra
 /**
  * Decodes JSON data into `KeyframeStaggerRequest`.
  */
-export function KeyframeStaggerRequestFromJSON(json: any): KeyframeStaggerRequest {
-    return KeyframeStaggerRequestFromJSONTyped(json, false);
+export function KeyframeStaggerRequestFromWire(json: any): KeyframeStaggerRequest {
+    return KeyframeStaggerRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `KeyframeStaggerRequest`, optionally ignoring discriminators.
  */
-export function KeyframeStaggerRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): KeyframeStaggerRequest {
+export function KeyframeStaggerRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): KeyframeStaggerRequest {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function KeyframeStaggerRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `KeyframeStaggerRequest` as JSON-compatible data.
  */
-export function KeyframeStaggerRequestToJSON(json: any): KeyframeStaggerRequest {
-    return KeyframeStaggerRequestToJSONTyped(json, false);
+export function KeyframeStaggerRequestToWire(json: any): KeyframeStaggerRequest {
+    return KeyframeStaggerRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `KeyframeStaggerRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function KeyframeStaggerRequestToJSONTyped(value?: KeyframeStaggerRequest | null, ignoreDiscriminator: boolean = false): any {
+export function KeyframeStaggerRequestToWireTyped(value?: KeyframeStaggerRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

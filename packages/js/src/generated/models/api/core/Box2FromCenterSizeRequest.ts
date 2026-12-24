@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -50,43 +50,43 @@ export function instanceOfBox2FromCenterSizeRequest(value: object): value is Box
 /**
  * Decodes JSON data into `Box2FromCenterSizeRequest`.
  */
-export function Box2FromCenterSizeRequestFromJSON(json: any): Box2FromCenterSizeRequest {
-    return Box2FromCenterSizeRequestFromJSONTyped(json, false);
+export function Box2FromCenterSizeRequestFromWire(json: any): Box2FromCenterSizeRequest {
+    return Box2FromCenterSizeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Box2FromCenterSizeRequest`, optionally ignoring discriminators.
  */
-export function Box2FromCenterSizeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Box2FromCenterSizeRequest {
+export function Box2FromCenterSizeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Box2FromCenterSizeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'center': Vector2FromJSON(json['center']),
-        'size': Vector2FromJSON(json['size']),
+        'center': Vector2FromWire(json['center']),
+        'size': Vector2FromWire(json['size']),
     };
 }
 
 /**
  * Encodes `Box2FromCenterSizeRequest` as JSON-compatible data.
  */
-export function Box2FromCenterSizeRequestToJSON(json: any): Box2FromCenterSizeRequest {
-    return Box2FromCenterSizeRequestToJSONTyped(json, false);
+export function Box2FromCenterSizeRequestToWire(json: any): Box2FromCenterSizeRequest {
+    return Box2FromCenterSizeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Box2FromCenterSizeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Box2FromCenterSizeRequestToJSONTyped(value?: Box2FromCenterSizeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Box2FromCenterSizeRequestToWireTyped(value?: Box2FromCenterSizeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'center': Vector2ToJSON(value['center']),
-        'size': Vector2ToJSON(value['size']),
+        'center': Vector2ToWire(value['center']),
+        'size': Vector2ToWire(value['size']),
     };
 }
 

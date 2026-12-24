@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector4 } from '../../core/Vector4';
 import {
-    Vector4FromJSON,
-    Vector4FromJSONTyped,
-    Vector4ToJSON,
-    Vector4ToJSONTyped,
+    Vector4FromWire,
+    Vector4FromWireTyped,
+    Vector4ToWire,
+    Vector4ToWireTyped,
 } from '../../core/Vector4';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfVector4LengthRequest(value: object): value is Vector4L
 /**
  * Decodes JSON data into `Vector4LengthRequest`.
  */
-export function Vector4LengthRequestFromJSON(json: any): Vector4LengthRequest {
-    return Vector4LengthRequestFromJSONTyped(json, false);
+export function Vector4LengthRequestFromWire(json: any): Vector4LengthRequest {
+    return Vector4LengthRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Vector4LengthRequest`, optionally ignoring discriminators.
  */
-export function Vector4LengthRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Vector4LengthRequest {
+export function Vector4LengthRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Vector4LengthRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'value': Vector4FromJSON(json['value']),
+        'value': Vector4FromWire(json['value']),
     };
 }
 
 /**
  * Encodes `Vector4LengthRequest` as JSON-compatible data.
  */
-export function Vector4LengthRequestToJSON(json: any): Vector4LengthRequest {
-    return Vector4LengthRequestToJSONTyped(json, false);
+export function Vector4LengthRequestToWire(json: any): Vector4LengthRequest {
+    return Vector4LengthRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Vector4LengthRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Vector4LengthRequestToJSONTyped(value?: Vector4LengthRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Vector4LengthRequestToWireTyped(value?: Vector4LengthRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'value': Vector4ToJSON(value['value']),
+        'value': Vector4ToWire(value['value']),
     };
 }
 

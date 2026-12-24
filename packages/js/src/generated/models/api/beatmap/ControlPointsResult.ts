@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { ControlPoint } from '../../beatmap/ControlPoint';
 import {
-    ControlPointFromJSON,
-    ControlPointFromJSONTyped,
-    ControlPointToJSON,
-    ControlPointToJSONTyped,
+    ControlPointFromWire,
+    ControlPointFromWireTyped,
+    ControlPointToWire,
+    ControlPointToWireTyped,
 } from '../../beatmap/ControlPoint';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfControlPointsResult(value: object): value is ControlPo
 /**
  * Decodes JSON data into `ControlPointsResult`.
  */
-export function ControlPointsResultFromJSON(json: any): ControlPointsResult {
-    return ControlPointsResultFromJSONTyped(json, false);
+export function ControlPointsResultFromWire(json: any): ControlPointsResult {
+    return ControlPointsResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ControlPointsResult`, optionally ignoring discriminators.
  */
-export function ControlPointsResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): ControlPointsResult {
+export function ControlPointsResultFromWireTyped(json: any, ignoreDiscriminator: boolean): ControlPointsResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'controlPoints': ((json['controlPoints'] as Array<any>).map(ControlPointFromJSON)),
+        'controlPoints': ((json['controlPoints'] as Array<any>).map(ControlPointFromWire)),
     };
 }
 
 /**
  * Encodes `ControlPointsResult` as JSON-compatible data.
  */
-export function ControlPointsResultToJSON(json: any): ControlPointsResult {
-    return ControlPointsResultToJSONTyped(json, false);
+export function ControlPointsResultToWire(json: any): ControlPointsResult {
+    return ControlPointsResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `ControlPointsResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ControlPointsResultToJSONTyped(value?: ControlPointsResult | null, ignoreDiscriminator: boolean = false): any {
+export function ControlPointsResultToWireTyped(value?: ControlPointsResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'controlPoints': ((value['controlPoints'] as Array<any>).map(ControlPointToJSON)),
+        'controlPoints': ((value['controlPoints'] as Array<any>).map(ControlPointToWire)),
     };
 }
 

@@ -53,14 +53,14 @@ export function instanceOfCreateGlassWipeRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateGlassWipeRequest`.
  */
-export function CreateGlassWipeRequestFromJSON(json: any): CreateGlassWipeRequest {
-    return CreateGlassWipeRequestFromJSONTyped(json, false);
+export function CreateGlassWipeRequestFromWire(json: any): CreateGlassWipeRequest {
+    return CreateGlassWipeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateGlassWipeRequest`, optionally ignoring discriminators.
  */
-export function CreateGlassWipeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateGlassWipeRequest {
+export function CreateGlassWipeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateGlassWipeRequest {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function CreateGlassWipeRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateGlassWipeRequest` as JSON-compatible data.
  */
-export function CreateGlassWipeRequestToJSON(json: any): CreateGlassWipeRequest {
-    return CreateGlassWipeRequestToJSONTyped(json, false);
+export function CreateGlassWipeRequestToWire(json: any): CreateGlassWipeRequest {
+    return CreateGlassWipeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateGlassWipeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateGlassWipeRequestToJSONTyped(value?: CreateGlassWipeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateGlassWipeRequestToWireTyped(value?: CreateGlassWipeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -45,14 +45,14 @@ export function instanceOfCreateDepthMatteRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreateDepthMatteRequest`.
  */
-export function CreateDepthMatteRequestFromJSON(json: any): CreateDepthMatteRequest {
-    return CreateDepthMatteRequestFromJSONTyped(json, false);
+export function CreateDepthMatteRequestFromWire(json: any): CreateDepthMatteRequest {
+    return CreateDepthMatteRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateDepthMatteRequest`, optionally ignoring discriminators.
  */
-export function CreateDepthMatteRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateDepthMatteRequest {
+export function CreateDepthMatteRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateDepthMatteRequest {
     if (json == null) {
         return json;
     }
@@ -67,14 +67,14 @@ export function CreateDepthMatteRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreateDepthMatteRequest` as JSON-compatible data.
  */
-export function CreateDepthMatteRequestToJSON(json: any): CreateDepthMatteRequest {
-    return CreateDepthMatteRequestToJSONTyped(json, false);
+export function CreateDepthMatteRequestToWire(json: any): CreateDepthMatteRequest {
+    return CreateDepthMatteRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateDepthMatteRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateDepthMatteRequestToJSONTyped(value?: CreateDepthMatteRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateDepthMatteRequestToWireTyped(value?: CreateDepthMatteRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

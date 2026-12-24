@@ -46,28 +46,28 @@ export function instanceOfShapePatternKind(value: any): boolean {
 /**
  * Decodes JSON data into `ShapePatternKind`.
  */
-export function ShapePatternKindFromJSON(json: any): ShapePatternKind {
-    return ShapePatternKindFromJSONTyped(json, false);
+export function ShapePatternKindFromWire(json: any): ShapePatternKind {
+    return ShapePatternKindFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ShapePatternKind`, optionally ignoring discriminators.
  */
-export function ShapePatternKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): ShapePatternKind {
+export function ShapePatternKindFromWireTyped(json: any, ignoreDiscriminator: boolean): ShapePatternKind {
     return json as ShapePatternKind;
 }
 
 /**
  * Encodes `ShapePatternKind` as JSON-compatible data.
  */
-export function ShapePatternKindToJSON(value?: ShapePatternKind | null): any {
+export function ShapePatternKindToWire(value?: ShapePatternKind | null): any {
     return value as any;
 }
 
 /**
  * Encodes `ShapePatternKind` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ShapePatternKindToJSONTyped(value: any, ignoreDiscriminator: boolean): ShapePatternKind {
+export function ShapePatternKindToWireTyped(value: any, ignoreDiscriminator: boolean): ShapePatternKind {
     return value as ShapePatternKind;
 }
 

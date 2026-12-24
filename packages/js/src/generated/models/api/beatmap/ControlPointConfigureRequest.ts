@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { ControlPoint } from '../../beatmap/ControlPoint';
 import {
-    ControlPointFromJSON,
-    ControlPointFromJSONTyped,
-    ControlPointToJSON,
-    ControlPointToJSONTyped,
+    ControlPointFromWire,
+    ControlPointFromWireTyped,
+    ControlPointToWire,
+    ControlPointToWireTyped,
 } from '../../beatmap/ControlPoint';
 
 /**
@@ -56,20 +56,20 @@ export function instanceOfControlPointConfigureRequest(value: object): value is 
 /**
  * Decodes JSON data into `ControlPointConfigureRequest`.
  */
-export function ControlPointConfigureRequestFromJSON(json: any): ControlPointConfigureRequest {
-    return ControlPointConfigureRequestFromJSONTyped(json, false);
+export function ControlPointConfigureRequestFromWire(json: any): ControlPointConfigureRequest {
+    return ControlPointConfigureRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ControlPointConfigureRequest`, optionally ignoring discriminators.
  */
-export function ControlPointConfigureRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ControlPointConfigureRequest {
+export function ControlPointConfigureRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ControlPointConfigureRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'controlPoint': json['controlPoint'] === undefined ? undefined : json['controlPoint'] === null ? null : ControlPointFromJSON(json['controlPoint']),
+        'controlPoint': json['controlPoint'] === undefined ? undefined : json['controlPoint'] === null ? null : ControlPointFromWire(json['controlPoint']),
         'isKiai': json['isKiai'] === undefined ? undefined : json['isKiai'] === null ? null : json['isKiai'],
         'time': json['time'] === undefined ? undefined : json['time'] === null ? null : json['time'],
         'volume': json['volume'] === undefined ? undefined : json['volume'] === null ? null : json['volume'],
@@ -79,21 +79,21 @@ export function ControlPointConfigureRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `ControlPointConfigureRequest` as JSON-compatible data.
  */
-export function ControlPointConfigureRequestToJSON(json: any): ControlPointConfigureRequest {
-    return ControlPointConfigureRequestToJSONTyped(json, false);
+export function ControlPointConfigureRequestToWire(json: any): ControlPointConfigureRequest {
+    return ControlPointConfigureRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ControlPointConfigureRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ControlPointConfigureRequestToJSONTyped(value?: ControlPointConfigureRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ControlPointConfigureRequestToWireTyped(value?: ControlPointConfigureRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'controlPoint': ControlPointToJSON(value['controlPoint']),
+        'controlPoint': ControlPointToWire(value['controlPoint']),
         'isKiai': value['isKiai'],
         'time': value['time'],
         'volume': value['volume'],

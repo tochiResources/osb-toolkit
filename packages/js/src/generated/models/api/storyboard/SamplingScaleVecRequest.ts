@@ -15,31 +15,31 @@
 import { mapValues } from '../../../runtime';
 import type { EasingBake } from '../../easing/EasingBake';
 import {
-    EasingBakeFromJSON,
-    EasingBakeFromJSONTyped,
-    EasingBakeToJSON,
-    EasingBakeToJSONTyped,
+    EasingBakeFromWire,
+    EasingBakeFromWireTyped,
+    EasingBakeToWire,
+    EasingBakeToWireTyped,
 } from '../../easing/EasingBake';
 import type { MotionSmoothing } from '../../storyboard/MotionSmoothing';
 import {
-    MotionSmoothingFromJSON,
-    MotionSmoothingFromJSONTyped,
-    MotionSmoothingToJSON,
-    MotionSmoothingToJSONTyped,
+    MotionSmoothingFromWire,
+    MotionSmoothingFromWireTyped,
+    MotionSmoothingToWire,
+    MotionSmoothingToWireTyped,
 } from '../../storyboard/MotionSmoothing';
 import type { SamplingAlgorithm } from '../../storyboard/SamplingAlgorithm';
 import {
-    SamplingAlgorithmFromJSON,
-    SamplingAlgorithmFromJSONTyped,
-    SamplingAlgorithmToJSON,
-    SamplingAlgorithmToJSONTyped,
+    SamplingAlgorithmFromWire,
+    SamplingAlgorithmFromWireTyped,
+    SamplingAlgorithmToWire,
+    SamplingAlgorithmToWireTyped,
 } from '../../storyboard/SamplingAlgorithm';
 import type { ScaleVecSampling } from '../../storyboard/ScaleVecSampling';
 import {
-    ScaleVecSamplingFromJSON,
-    ScaleVecSamplingFromJSONTyped,
-    ScaleVecSamplingToJSON,
-    ScaleVecSamplingToJSONTyped,
+    ScaleVecSamplingFromWire,
+    ScaleVecSamplingFromWireTyped,
+    ScaleVecSamplingToWire,
+    ScaleVecSamplingToWireTyped,
 } from '../../storyboard/ScaleVecSampling';
 
 /**
@@ -105,25 +105,25 @@ export function instanceOfSamplingScaleVecRequest(value: object): value is Sampl
 /**
  * Decodes JSON data into `SamplingScaleVecRequest`.
  */
-export function SamplingScaleVecRequestFromJSON(json: any): SamplingScaleVecRequest {
-    return SamplingScaleVecRequestFromJSONTyped(json, false);
+export function SamplingScaleVecRequestFromWire(json: any): SamplingScaleVecRequest {
+    return SamplingScaleVecRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SamplingScaleVecRequest`, optionally ignoring discriminators.
  */
-export function SamplingScaleVecRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SamplingScaleVecRequest {
+export function SamplingScaleVecRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SamplingScaleVecRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'algorithm': json['algorithm'] === undefined ? undefined : json['algorithm'] === null ? null : SamplingAlgorithmFromJSON(json['algorithm']),
+        'algorithm': json['algorithm'] === undefined ? undefined : json['algorithm'] === null ? null : SamplingAlgorithmFromWire(json['algorithm']),
         'decimals': json['decimals'] === undefined ? undefined : json['decimals'] === null ? null : json['decimals'],
-        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromJSON(json['easingBake']),
+        'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromWire(json['easingBake']),
         'endThreshold': json['endThreshold'] === undefined ? undefined : json['endThreshold'] === null ? null : json['endThreshold'],
-        'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : ScaleVecSamplingFromJSON(json['sampling']),
-        'smoothing': json['smoothing'] === undefined ? undefined : json['smoothing'] === null ? null : MotionSmoothingFromJSON(json['smoothing']),
+        'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : ScaleVecSamplingFromWire(json['sampling']),
+        'smoothing': json['smoothing'] === undefined ? undefined : json['smoothing'] === null ? null : MotionSmoothingFromWire(json['smoothing']),
         'startThreshold': json['startThreshold'] === undefined ? undefined : json['startThreshold'] === null ? null : json['startThreshold'],
         'threshold': json['threshold'] === undefined ? undefined : json['threshold'] === null ? null : json['threshold'],
         'timeStep': json['timeStep'] === undefined ? undefined : json['timeStep'] === null ? null : json['timeStep'],
@@ -134,26 +134,26 @@ export function SamplingScaleVecRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `SamplingScaleVecRequest` as JSON-compatible data.
  */
-export function SamplingScaleVecRequestToJSON(json: any): SamplingScaleVecRequest {
-    return SamplingScaleVecRequestToJSONTyped(json, false);
+export function SamplingScaleVecRequestToWire(json: any): SamplingScaleVecRequest {
+    return SamplingScaleVecRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SamplingScaleVecRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SamplingScaleVecRequestToJSONTyped(value?: SamplingScaleVecRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SamplingScaleVecRequestToWireTyped(value?: SamplingScaleVecRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'algorithm': SamplingAlgorithmToJSON(value['algorithm']),
+        'algorithm': SamplingAlgorithmToWire(value['algorithm']),
         'decimals': value['decimals'],
-        'easingBake': EasingBakeToJSON(value['easingBake']),
+        'easingBake': EasingBakeToWire(value['easingBake']),
         'endThreshold': value['endThreshold'],
-        'sampling': ScaleVecSamplingToJSON(value['sampling']),
-        'smoothing': MotionSmoothingToJSON(value['smoothing']),
+        'sampling': ScaleVecSamplingToWire(value['sampling']),
+        'smoothing': MotionSmoothingToWire(value['smoothing']),
         'startThreshold': value['startThreshold'],
         'threshold': value['threshold'],
         'timeStep': value['timeStep'],

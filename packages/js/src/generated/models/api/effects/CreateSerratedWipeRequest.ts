@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -64,20 +64,20 @@ export function instanceOfCreateSerratedWipeRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateSerratedWipeRequest`.
  */
-export function CreateSerratedWipeRequestFromJSON(json: any): CreateSerratedWipeRequest {
-    return CreateSerratedWipeRequestFromJSONTyped(json, false);
+export function CreateSerratedWipeRequestFromWire(json: any): CreateSerratedWipeRequest {
+    return CreateSerratedWipeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateSerratedWipeRequest`, optionally ignoring discriminators.
  */
-export function CreateSerratedWipeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateSerratedWipeRequest {
+export function CreateSerratedWipeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateSerratedWipeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
         'completion': json['completion'] === undefined ? undefined : json['completion'] === null ? null : json['completion'],
         'direction': json['direction'] === undefined ? undefined : json['direction'] === null ? null : json['direction'],
         'height': json['height'] === undefined ? undefined : json['height'] === null ? null : json['height'],
@@ -89,21 +89,21 @@ export function CreateSerratedWipeRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateSerratedWipeRequest` as JSON-compatible data.
  */
-export function CreateSerratedWipeRequestToJSON(json: any): CreateSerratedWipeRequest {
-    return CreateSerratedWipeRequestToJSONTyped(json, false);
+export function CreateSerratedWipeRequestToWire(json: any): CreateSerratedWipeRequest {
+    return CreateSerratedWipeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateSerratedWipeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateSerratedWipeRequestToJSONTyped(value?: CreateSerratedWipeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateSerratedWipeRequestToWireTyped(value?: CreateSerratedWipeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'completion': value['completion'],
         'direction': value['direction'],
         'height': value['height'],

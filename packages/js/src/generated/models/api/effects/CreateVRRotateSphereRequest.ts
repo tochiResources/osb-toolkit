@@ -61,14 +61,14 @@ export function instanceOfCreateVRRotateSphereRequest(value: object): value is C
 /**
  * Decodes JSON data into `CreateVRRotateSphereRequest`.
  */
-export function CreateVRRotateSphereRequestFromJSON(json: any): CreateVRRotateSphereRequest {
-    return CreateVRRotateSphereRequestFromJSONTyped(json, false);
+export function CreateVRRotateSphereRequestFromWire(json: any): CreateVRRotateSphereRequest {
+    return CreateVRRotateSphereRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateVRRotateSphereRequest`, optionally ignoring discriminators.
  */
-export function CreateVRRotateSphereRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateVRRotateSphereRequest {
+export function CreateVRRotateSphereRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateVRRotateSphereRequest {
     if (json == null) {
         return json;
     }
@@ -87,14 +87,14 @@ export function CreateVRRotateSphereRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `CreateVRRotateSphereRequest` as JSON-compatible data.
  */
-export function CreateVRRotateSphereRequestToJSON(json: any): CreateVRRotateSphereRequest {
-    return CreateVRRotateSphereRequestToJSONTyped(json, false);
+export function CreateVRRotateSphereRequestToWire(json: any): CreateVRRotateSphereRequest {
+    return CreateVRRotateSphereRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateVRRotateSphereRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateVRRotateSphereRequestToJSONTyped(value?: CreateVRRotateSphereRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateVRRotateSphereRequestToWireTyped(value?: CreateVRRotateSphereRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

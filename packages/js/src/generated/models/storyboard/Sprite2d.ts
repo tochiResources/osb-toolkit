@@ -15,24 +15,24 @@
 import { mapValues } from '../../runtime';
 import type { OsbLoopType } from '../core/OsbLoopType';
 import {
-    OsbLoopTypeFromJSON,
-    OsbLoopTypeFromJSONTyped,
-    OsbLoopTypeToJSON,
-    OsbLoopTypeToJSONTyped,
+    OsbLoopTypeFromWire,
+    OsbLoopTypeFromWireTyped,
+    OsbLoopTypeToWire,
+    OsbLoopTypeToWireTyped,
 } from '../core/OsbLoopType';
 import type { OsbOrigin } from '../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../core/OsbOrigin';
 import type { StoryboardCommand } from '../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../command/StoryboardCommand';
 
 /**
@@ -86,25 +86,25 @@ export function instanceOfSprite2d(value: object): value is Sprite2d {
 /**
  * Decodes JSON data into `Sprite2d`.
  */
-export function Sprite2dFromJSON(json: any): Sprite2d {
-    return Sprite2dFromJSONTyped(json, false);
+export function Sprite2dFromWire(json: any): Sprite2d {
+    return Sprite2dFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Sprite2d`, optionally ignoring discriminators.
  */
-export function Sprite2dFromJSONTyped(json: any, ignoreDiscriminator: boolean): Sprite2d {
+export function Sprite2dFromWireTyped(json: any, ignoreDiscriminator: boolean): Sprite2d {
     if (json == null) {
         return json;
     }
     return {
         
         'additive': json['additive'] === undefined ? undefined : json['additive'] === null ? null : json['additive'],
-        'commands': json['commands'] == null ? undefined : ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
+        'commands': json['commands'] == null ? undefined : ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
         'frameDelay': json['frameDelay'] === undefined ? undefined : json['frameDelay'] === null ? null : json['frameDelay'],
         'frames': json['frames'] === undefined ? undefined : json['frames'] === null ? null : json['frames'],
-        'loopType': json['loopType'] === undefined ? undefined : json['loopType'] === null ? null : OsbLoopTypeFromJSON(json['loopType']),
-        'origin': OsbOriginFromJSON(json['origin']),
+        'loopType': json['loopType'] === undefined ? undefined : json['loopType'] === null ? null : OsbLoopTypeFromWire(json['loopType']),
+        'origin': OsbOriginFromWire(json['origin']),
         'texturePath': json['texturePath'],
     };
 }
@@ -112,14 +112,14 @@ export function Sprite2dFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
 /**
  * Encodes `Sprite2d` as JSON-compatible data.
  */
-export function Sprite2dToJSON(json: any): Sprite2d {
-    return Sprite2dToJSONTyped(json, false);
+export function Sprite2dToWire(json: any): Sprite2d {
+    return Sprite2dToWireTyped(json, false);
 }
 
 /**
  * Encodes `Sprite2d` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Sprite2dToJSONTyped(value?: Sprite2d | null, ignoreDiscriminator: boolean = false): any {
+export function Sprite2dToWireTyped(value?: Sprite2d | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -127,11 +127,11 @@ export function Sprite2dToJSONTyped(value?: Sprite2d | null, ignoreDiscriminator
     return {
         
         'additive': value['additive'],
-        'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
+        'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
         'frameDelay': value['frameDelay'],
         'frames': value['frames'],
-        'loopType': OsbLoopTypeToJSON(value['loopType']),
-        'origin': OsbOriginToJSON(value['origin']),
+        'loopType': OsbLoopTypeToWire(value['loopType']),
+        'origin': OsbOriginToWire(value['origin']),
         'texturePath': value['texturePath'],
     };
 }

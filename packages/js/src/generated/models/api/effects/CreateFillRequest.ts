@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -68,21 +68,21 @@ export function instanceOfCreateFillRequest(value: object): value is CreateFillR
 /**
  * Decodes JSON data into `CreateFillRequest`.
  */
-export function CreateFillRequestFromJSON(json: any): CreateFillRequest {
-    return CreateFillRequestFromJSONTyped(json, false);
+export function CreateFillRequestFromWire(json: any): CreateFillRequest {
+    return CreateFillRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateFillRequest`, optionally ignoring discriminators.
  */
-export function CreateFillRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateFillRequest {
+export function CreateFillRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateFillRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'allMasks': json['allMasks'] === undefined ? undefined : json['allMasks'] === null ? null : json['allMasks'],
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
         'fillMask': json['fillMask'] === undefined ? undefined : json['fillMask'] === null ? null : json['fillMask'],
         'horizontalFeather': json['horizontalFeather'] === undefined ? undefined : json['horizontalFeather'] === null ? null : json['horizontalFeather'],
         'invert': json['invert'] === undefined ? undefined : json['invert'] === null ? null : json['invert'],
@@ -94,14 +94,14 @@ export function CreateFillRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `CreateFillRequest` as JSON-compatible data.
  */
-export function CreateFillRequestToJSON(json: any): CreateFillRequest {
-    return CreateFillRequestToJSONTyped(json, false);
+export function CreateFillRequestToWire(json: any): CreateFillRequest {
+    return CreateFillRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateFillRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateFillRequestToJSONTyped(value?: CreateFillRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateFillRequestToWireTyped(value?: CreateFillRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -109,7 +109,7 @@ export function CreateFillRequestToJSONTyped(value?: CreateFillRequest | null, i
     return {
         
         'allMasks': value['allMasks'],
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
         'fillMask': value['fillMask'],
         'horizontalFeather': value['horizontalFeather'],
         'invert': value['invert'],

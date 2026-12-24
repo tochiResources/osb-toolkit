@@ -53,14 +53,14 @@ export function instanceOfStoryboardSample(value: object): value is StoryboardSa
 /**
  * Decodes JSON data into `StoryboardSample`.
  */
-export function StoryboardSampleFromJSON(json: any): StoryboardSample {
-    return StoryboardSampleFromJSONTyped(json, false);
+export function StoryboardSampleFromWire(json: any): StoryboardSample {
+    return StoryboardSampleFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `StoryboardSample`, optionally ignoring discriminators.
  */
-export function StoryboardSampleFromJSONTyped(json: any, ignoreDiscriminator: boolean): StoryboardSample {
+export function StoryboardSampleFromWireTyped(json: any, ignoreDiscriminator: boolean): StoryboardSample {
     if (json == null) {
         return json;
     }
@@ -76,14 +76,14 @@ export function StoryboardSampleFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `StoryboardSample` as JSON-compatible data.
  */
-export function StoryboardSampleToJSON(json: any): StoryboardSample {
-    return StoryboardSampleToJSONTyped(json, false);
+export function StoryboardSampleToWire(json: any): StoryboardSample {
+    return StoryboardSampleToWireTyped(json, false);
 }
 
 /**
  * Encodes `StoryboardSample` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function StoryboardSampleToJSONTyped(value?: StoryboardSample | null, ignoreDiscriminator: boolean = false): any {
+export function StoryboardSampleToWireTyped(value?: StoryboardSample | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

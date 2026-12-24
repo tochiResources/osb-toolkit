@@ -23,7 +23,7 @@ export interface ProjectUnpackFolderRequest {
     /**
      * The archive bytes (used when `path` is absent).
      */
-    bytes?: Array<number>;
+    bytes?: Uint8Array;
     /**
      * The manifest file name (`osbp.yaml` by default).
      */
@@ -50,14 +50,14 @@ export function instanceOfProjectUnpackFolderRequest(value: object): value is Pr
 /**
  * Decodes JSON data into `ProjectUnpackFolderRequest`.
  */
-export function ProjectUnpackFolderRequestFromJSON(json: any): ProjectUnpackFolderRequest {
-    return ProjectUnpackFolderRequestFromJSONTyped(json, false);
+export function ProjectUnpackFolderRequestFromWire(json: any): ProjectUnpackFolderRequest {
+    return ProjectUnpackFolderRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ProjectUnpackFolderRequest`, optionally ignoring discriminators.
  */
-export function ProjectUnpackFolderRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProjectUnpackFolderRequest {
+export function ProjectUnpackFolderRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ProjectUnpackFolderRequest {
     if (json == null) {
         return json;
     }
@@ -73,14 +73,14 @@ export function ProjectUnpackFolderRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `ProjectUnpackFolderRequest` as JSON-compatible data.
  */
-export function ProjectUnpackFolderRequestToJSON(json: any): ProjectUnpackFolderRequest {
-    return ProjectUnpackFolderRequestToJSONTyped(json, false);
+export function ProjectUnpackFolderRequestToWire(json: any): ProjectUnpackFolderRequest {
+    return ProjectUnpackFolderRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ProjectUnpackFolderRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ProjectUnpackFolderRequestToJSONTyped(value?: ProjectUnpackFolderRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ProjectUnpackFolderRequestToWireTyped(value?: ProjectUnpackFolderRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

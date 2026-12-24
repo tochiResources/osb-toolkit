@@ -43,14 +43,14 @@ export function instanceOfMathRoundToRequest(value: object): value is MathRoundT
 /**
  * Decodes JSON data into `MathRoundToRequest`.
  */
-export function MathRoundToRequestFromJSON(json: any): MathRoundToRequest {
-    return MathRoundToRequestFromJSONTyped(json, false);
+export function MathRoundToRequestFromWire(json: any): MathRoundToRequest {
+    return MathRoundToRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathRoundToRequest`, optionally ignoring discriminators.
  */
-export function MathRoundToRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathRoundToRequest {
+export function MathRoundToRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathRoundToRequest {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function MathRoundToRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `MathRoundToRequest` as JSON-compatible data.
  */
-export function MathRoundToRequestToJSON(json: any): MathRoundToRequest {
-    return MathRoundToRequestToJSONTyped(json, false);
+export function MathRoundToRequestToWire(json: any): MathRoundToRequest {
+    return MathRoundToRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathRoundToRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathRoundToRequestToJSONTyped(value?: MathRoundToRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MathRoundToRequestToWireTyped(value?: MathRoundToRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

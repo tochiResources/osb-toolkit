@@ -15,203 +15,203 @@
 import * as runtime from '../../runtime';
 import {
     type CreateAutoColorRequest,
-    CreateAutoColorRequestFromJSON,
-    CreateAutoColorRequestToJSON,
+    CreateAutoColorRequestFromWire,
+    CreateAutoColorRequestToWire,
 } from '../../models/index';
 import {
     type CreateAutoContrastRequest,
-    CreateAutoContrastRequestFromJSON,
-    CreateAutoContrastRequestToJSON,
+    CreateAutoContrastRequestFromWire,
+    CreateAutoContrastRequestToWire,
 } from '../../models/index';
 import {
     type CreateAutoLevelsRequest,
-    CreateAutoLevelsRequestFromJSON,
-    CreateAutoLevelsRequestToJSON,
+    CreateAutoLevelsRequestFromWire,
+    CreateAutoLevelsRequestToWire,
 } from '../../models/index';
 import {
     type CreateBlackWhiteRequest,
-    CreateBlackWhiteRequestFromJSON,
-    CreateBlackWhiteRequestToJSON,
+    CreateBlackWhiteRequestFromWire,
+    CreateBlackWhiteRequestToWire,
 } from '../../models/index';
 import {
     type CreateBrightnessContrastRequest,
-    CreateBrightnessContrastRequestFromJSON,
-    CreateBrightnessContrastRequestToJSON,
+    CreateBrightnessContrastRequestFromWire,
+    CreateBrightnessContrastRequestToWire,
 } from '../../models/index';
 import {
     type CreateBroadcastColorsRequest,
-    CreateBroadcastColorsRequestFromJSON,
-    CreateBroadcastColorsRequestToJSON,
+    CreateBroadcastColorsRequestFromWire,
+    CreateBroadcastColorsRequestToWire,
 } from '../../models/index';
 import {
     type CreateChangeColorRequest,
-    CreateChangeColorRequestFromJSON,
-    CreateChangeColorRequestToJSON,
+    CreateChangeColorRequestFromWire,
+    CreateChangeColorRequestToWire,
 } from '../../models/index';
 import {
     type CreateChangeToColorRequest,
-    CreateChangeToColorRequestFromJSON,
-    CreateChangeToColorRequestToJSON,
+    CreateChangeToColorRequestFromWire,
+    CreateChangeToColorRequestToWire,
 } from '../../models/index';
 import {
     type CreateChannelMixerRequest,
-    CreateChannelMixerRequestFromJSON,
-    CreateChannelMixerRequestToJSON,
+    CreateChannelMixerRequestFromWire,
+    CreateChannelMixerRequestToWire,
 } from '../../models/index';
 import {
     type CreateChannelOffsetRequest,
-    CreateChannelOffsetRequestFromJSON,
-    CreateChannelOffsetRequestToJSON,
+    CreateChannelOffsetRequestFromWire,
+    CreateChannelOffsetRequestToWire,
 } from '../../models/index';
 import {
     type CreateColorBalanceHLSRequest,
-    CreateColorBalanceHLSRequestFromJSON,
-    CreateColorBalanceHLSRequestToJSON,
+    CreateColorBalanceHLSRequestFromWire,
+    CreateColorBalanceHLSRequestToWire,
 } from '../../models/index';
 import {
     type CreateColorBalanceRequest,
-    CreateColorBalanceRequestFromJSON,
-    CreateColorBalanceRequestToJSON,
+    CreateColorBalanceRequestFromWire,
+    CreateColorBalanceRequestToWire,
 } from '../../models/index';
 import {
     type CreateColorGradingRequest,
-    CreateColorGradingRequestFromJSON,
-    CreateColorGradingRequestToJSON,
+    CreateColorGradingRequestFromWire,
+    CreateColorGradingRequestToWire,
 } from '../../models/index';
 import {
     type CreateColorLinkRequest,
-    CreateColorLinkRequestFromJSON,
-    CreateColorLinkRequestToJSON,
+    CreateColorLinkRequestFromWire,
+    CreateColorLinkRequestToWire,
 } from '../../models/index';
 import {
     type CreateColorNeutralizerRequest,
-    CreateColorNeutralizerRequestFromJSON,
-    CreateColorNeutralizerRequestToJSON,
+    CreateColorNeutralizerRequestFromWire,
+    CreateColorNeutralizerRequestToWire,
 } from '../../models/index';
 import {
     type CreateColorStabilizerRequest,
-    CreateColorStabilizerRequestFromJSON,
-    CreateColorStabilizerRequestToJSON,
+    CreateColorStabilizerRequestFromWire,
+    CreateColorStabilizerRequestToWire,
 } from '../../models/index';
 import {
     type CreateColoramaRequest,
-    CreateColoramaRequestFromJSON,
-    CreateColoramaRequestToJSON,
+    CreateColoramaRequestFromWire,
+    CreateColoramaRequestToWire,
 } from '../../models/index';
 import {
     type CreateConvolutionKernelRequest,
-    CreateConvolutionKernelRequestFromJSON,
-    CreateConvolutionKernelRequestToJSON,
+    CreateConvolutionKernelRequestFromWire,
+    CreateConvolutionKernelRequestToWire,
 } from '../../models/index';
 import {
     type CreateEqualizeRequest,
-    CreateEqualizeRequestFromJSON,
-    CreateEqualizeRequestToJSON,
+    CreateEqualizeRequestFromWire,
+    CreateEqualizeRequestToWire,
 } from '../../models/index';
 import {
     type CreateExposureRequest,
-    CreateExposureRequestFromJSON,
-    CreateExposureRequestToJSON,
+    CreateExposureRequestFromWire,
+    CreateExposureRequestToWire,
 } from '../../models/index';
 import {
     type CreateGammaPedestalGainRequest,
-    CreateGammaPedestalGainRequestFromJSON,
-    CreateGammaPedestalGainRequestToJSON,
+    CreateGammaPedestalGainRequestFromWire,
+    CreateGammaPedestalGainRequestToWire,
 } from '../../models/index';
 import {
     type CreateHueSaturationRequest,
-    CreateHueSaturationRequestFromJSON,
-    CreateHueSaturationRequestToJSON,
+    CreateHueSaturationRequestFromWire,
+    CreateHueSaturationRequestToWire,
 } from '../../models/index';
 import {
     type CreateLeaveColorRequest,
-    CreateLeaveColorRequestFromJSON,
-    CreateLeaveColorRequestToJSON,
+    CreateLeaveColorRequestFromWire,
+    CreateLeaveColorRequestToWire,
 } from '../../models/index';
 import {
     type CreateLevelsIndividualControlsRequest,
-    CreateLevelsIndividualControlsRequestFromJSON,
-    CreateLevelsIndividualControlsRequestToJSON,
+    CreateLevelsIndividualControlsRequestFromWire,
+    CreateLevelsIndividualControlsRequestToWire,
 } from '../../models/index';
 import {
     type CreateLevelsRequest,
-    CreateLevelsRequestFromJSON,
-    CreateLevelsRequestToJSON,
+    CreateLevelsRequestFromWire,
+    CreateLevelsRequestToWire,
 } from '../../models/index';
 import {
     type CreateMultiToneTintRequest,
-    CreateMultiToneTintRequestFromJSON,
-    CreateMultiToneTintRequestToJSON,
+    CreateMultiToneTintRequestFromWire,
+    CreateMultiToneTintRequestToWire,
 } from '../../models/index';
 import {
     type CreateOCIOCDLTransformRequest,
-    CreateOCIOCDLTransformRequestFromJSON,
-    CreateOCIOCDLTransformRequestToJSON,
+    CreateOCIOCDLTransformRequestFromWire,
+    CreateOCIOCDLTransformRequestToWire,
 } from '../../models/index';
 import {
     type CreateOCIOColorSpaceTransformRequest,
-    CreateOCIOColorSpaceTransformRequestFromJSON,
-    CreateOCIOColorSpaceTransformRequestToJSON,
+    CreateOCIOColorSpaceTransformRequestFromWire,
+    CreateOCIOColorSpaceTransformRequestToWire,
 } from '../../models/index';
 import {
     type CreateOCIODisplayTransformRequest,
-    CreateOCIODisplayTransformRequestFromJSON,
-    CreateOCIODisplayTransformRequestToJSON,
+    CreateOCIODisplayTransformRequestFromWire,
+    CreateOCIODisplayTransformRequestToWire,
 } from '../../models/index';
 import {
     type CreateOCIOFileTransformRequest,
-    CreateOCIOFileTransformRequestFromJSON,
-    CreateOCIOFileTransformRequestToJSON,
+    CreateOCIOFileTransformRequestFromWire,
+    CreateOCIOFileTransformRequestToWire,
 } from '../../models/index';
 import {
     type CreateOCIOLookTransformRequest,
-    CreateOCIOLookTransformRequestFromJSON,
-    CreateOCIOLookTransformRequestToJSON,
+    CreateOCIOLookTransformRequestFromWire,
+    CreateOCIOLookTransformRequestToWire,
 } from '../../models/index';
 import {
     type CreatePSArbitraryMapRequest,
-    CreatePSArbitraryMapRequestFromJSON,
-    CreatePSArbitraryMapRequestToJSON,
+    CreatePSArbitraryMapRequestFromWire,
+    CreatePSArbitraryMapRequestToWire,
 } from '../../models/index';
 import {
     type CreatePhotoFilterRequest,
-    CreatePhotoFilterRequestFromJSON,
-    CreatePhotoFilterRequestToJSON,
+    CreatePhotoFilterRequestFromWire,
+    CreatePhotoFilterRequestToWire,
 } from '../../models/index';
 import {
     type CreateSelectiveColorRequest,
-    CreateSelectiveColorRequestFromJSON,
-    CreateSelectiveColorRequestToJSON,
+    CreateSelectiveColorRequestFromWire,
+    CreateSelectiveColorRequestToWire,
 } from '../../models/index';
 import {
     type CreateShadowHighlightRequest,
-    CreateShadowHighlightRequestFromJSON,
-    CreateShadowHighlightRequestToJSON,
+    CreateShadowHighlightRequestFromWire,
+    CreateShadowHighlightRequestToWire,
 } from '../../models/index';
 import {
     type CreateTintRequest,
-    CreateTintRequestFromJSON,
-    CreateTintRequestToJSON,
+    CreateTintRequestFromWire,
+    CreateTintRequestToWire,
 } from '../../models/index';
 import {
     type CreateTritoneRequest,
-    CreateTritoneRequestFromJSON,
-    CreateTritoneRequestToJSON,
+    CreateTritoneRequestFromWire,
+    CreateTritoneRequestToWire,
 } from '../../models/index';
 import {
     type CreateVibranceRequest,
-    CreateVibranceRequestFromJSON,
-    CreateVibranceRequestToJSON,
+    CreateVibranceRequestFromWire,
+    CreateVibranceRequestToWire,
 } from '../../models/index';
 import {
     type CreateVideoLimiterRequest,
-    CreateVideoLimiterRequestFromJSON,
-    CreateVideoLimiterRequestToJSON,
+    CreateVideoLimiterRequestFromWire,
+    CreateVideoLimiterRequestToWire,
 } from '../../models/index';
 import {
     type Effect,
-    EffectFromJSON,
-    EffectToJSON,
+    EffectFromWire,
+    EffectToWire,
 } from '../../models/index';
 
 /**
@@ -242,9 +242,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateAutoColorRequestToJSON(requestParameters['createAutoColorRequest']),
+            body: CreateAutoColorRequestToWire(createAutoColorRequest),
+            onProgress: (createAutoColorRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -269,9 +270,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateAutoContrastRequestToJSON(requestParameters['createAutoContrastRequest']),
+            body: CreateAutoContrastRequestToWire(createAutoContrastRequest),
+            onProgress: (createAutoContrastRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -296,9 +298,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateAutoLevelsRequestToJSON(requestParameters['createAutoLevelsRequest']),
+            body: CreateAutoLevelsRequestToWire(createAutoLevelsRequest),
+            onProgress: (createAutoLevelsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -323,9 +326,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateBlackWhiteRequestToJSON(requestParameters['createBlackWhiteRequest']),
+            body: CreateBlackWhiteRequestToWire(createBlackWhiteRequest),
+            onProgress: (createBlackWhiteRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -350,9 +354,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateBrightnessContrastRequestToJSON(requestParameters['createBrightnessContrastRequest']),
+            body: CreateBrightnessContrastRequestToWire(createBrightnessContrastRequest),
+            onProgress: (createBrightnessContrastRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -377,9 +382,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateBroadcastColorsRequestToJSON(requestParameters['createBroadcastColorsRequest']),
+            body: CreateBroadcastColorsRequestToWire(createBroadcastColorsRequest),
+            onProgress: (createBroadcastColorsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -404,9 +410,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateChangeColorRequestToJSON(requestParameters['createChangeColorRequest']),
+            body: CreateChangeColorRequestToWire(createChangeColorRequest),
+            onProgress: (createChangeColorRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -431,9 +438,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateChangeToColorRequestToJSON(requestParameters['createChangeToColorRequest']),
+            body: CreateChangeToColorRequestToWire(createChangeToColorRequest),
+            onProgress: (createChangeToColorRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -458,9 +466,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateChannelMixerRequestToJSON(requestParameters['createChannelMixerRequest']),
+            body: CreateChannelMixerRequestToWire(createChannelMixerRequest),
+            onProgress: (createChannelMixerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -485,9 +494,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateChannelOffsetRequestToJSON(requestParameters['createChannelOffsetRequest']),
+            body: CreateChannelOffsetRequestToWire(createChannelOffsetRequest),
+            onProgress: (createChannelOffsetRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -512,9 +522,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateColorBalanceRequestToJSON(requestParameters['createColorBalanceRequest']),
+            body: CreateColorBalanceRequestToWire(createColorBalanceRequest),
+            onProgress: (createColorBalanceRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -539,9 +550,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateColorBalanceHLSRequestToJSON(requestParameters['createColorBalanceHLSRequest']),
+            body: CreateColorBalanceHLSRequestToWire(createColorBalanceHLSRequest),
+            onProgress: (createColorBalanceHLSRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -566,9 +578,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateColorGradingRequestToJSON(requestParameters['createColorGradingRequest']),
+            body: CreateColorGradingRequestToWire(createColorGradingRequest),
+            onProgress: (createColorGradingRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -593,9 +606,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateColorLinkRequestToJSON(requestParameters['createColorLinkRequest']),
+            body: CreateColorLinkRequestToWire(createColorLinkRequest),
+            onProgress: (createColorLinkRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -620,9 +634,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateColorNeutralizerRequestToJSON(requestParameters['createColorNeutralizerRequest']),
+            body: CreateColorNeutralizerRequestToWire(createColorNeutralizerRequest),
+            onProgress: (createColorNeutralizerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -647,9 +662,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateColorStabilizerRequestToJSON(requestParameters['createColorStabilizerRequest']),
+            body: CreateColorStabilizerRequestToWire(createColorStabilizerRequest),
+            onProgress: (createColorStabilizerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -674,9 +690,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateColoramaRequestToJSON(requestParameters['createColoramaRequest']),
+            body: CreateColoramaRequestToWire(createColoramaRequest),
+            onProgress: (createColoramaRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -701,9 +718,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateConvolutionKernelRequestToJSON(requestParameters['createConvolutionKernelRequest']),
+            body: CreateConvolutionKernelRequestToWire(createConvolutionKernelRequest),
+            onProgress: (createConvolutionKernelRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -728,9 +746,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: requestParameters['body'] as any,
+            body: body,
+            onProgress: (body as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -755,9 +774,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateEqualizeRequestToJSON(requestParameters['createEqualizeRequest']),
+            body: CreateEqualizeRequestToWire(createEqualizeRequest),
+            onProgress: (createEqualizeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -782,9 +802,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateExposureRequestToJSON(requestParameters['createExposureRequest']),
+            body: CreateExposureRequestToWire(createExposureRequest),
+            onProgress: (createExposureRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -809,9 +830,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateGammaPedestalGainRequestToJSON(requestParameters['createGammaPedestalGainRequest']),
+            body: CreateGammaPedestalGainRequestToWire(createGammaPedestalGainRequest),
+            onProgress: (createGammaPedestalGainRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -836,9 +858,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateHueSaturationRequestToJSON(requestParameters['createHueSaturationRequest']),
+            body: CreateHueSaturationRequestToWire(createHueSaturationRequest),
+            onProgress: (createHueSaturationRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -863,9 +886,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateLeaveColorRequestToJSON(requestParameters['createLeaveColorRequest']),
+            body: CreateLeaveColorRequestToWire(createLeaveColorRequest),
+            onProgress: (createLeaveColorRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -890,9 +914,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateLevelsRequestToJSON(requestParameters['createLevelsRequest']),
+            body: CreateLevelsRequestToWire(createLevelsRequest),
+            onProgress: (createLevelsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -917,9 +942,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateLevelsIndividualControlsRequestToJSON(requestParameters['createLevelsIndividualControlsRequest']),
+            body: CreateLevelsIndividualControlsRequestToWire(createLevelsIndividualControlsRequest),
+            onProgress: (createLevelsIndividualControlsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -944,9 +970,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateMultiToneTintRequestToJSON(requestParameters['createMultiToneTintRequest']),
+            body: CreateMultiToneTintRequestToWire(createMultiToneTintRequest),
+            onProgress: (createMultiToneTintRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -971,9 +998,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateOCIOCDLTransformRequestToJSON(requestParameters['createOCIOCDLTransformRequest']),
+            body: CreateOCIOCDLTransformRequestToWire(createOCIOCDLTransformRequest),
+            onProgress: (createOCIOCDLTransformRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -998,9 +1026,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateOCIOColorSpaceTransformRequestToJSON(requestParameters['createOCIOColorSpaceTransformRequest']),
+            body: CreateOCIOColorSpaceTransformRequestToWire(createOCIOColorSpaceTransformRequest),
+            onProgress: (createOCIOColorSpaceTransformRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -1025,9 +1054,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateOCIODisplayTransformRequestToJSON(requestParameters['createOCIODisplayTransformRequest']),
+            body: CreateOCIODisplayTransformRequestToWire(createOCIODisplayTransformRequest),
+            onProgress: (createOCIODisplayTransformRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -1052,9 +1082,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateOCIOFileTransformRequestToJSON(requestParameters['createOCIOFileTransformRequest']),
+            body: CreateOCIOFileTransformRequestToWire(createOCIOFileTransformRequest),
+            onProgress: (createOCIOFileTransformRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -1079,9 +1110,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateOCIOLookTransformRequestToJSON(requestParameters['createOCIOLookTransformRequest']),
+            body: CreateOCIOLookTransformRequestToWire(createOCIOLookTransformRequest),
+            onProgress: (createOCIOLookTransformRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -1106,9 +1138,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreatePSArbitraryMapRequestToJSON(requestParameters['createPSArbitraryMapRequest']),
+            body: CreatePSArbitraryMapRequestToWire(createPSArbitraryMapRequest),
+            onProgress: (createPSArbitraryMapRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -1133,9 +1166,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreatePhotoFilterRequestToJSON(requestParameters['createPhotoFilterRequest']),
+            body: CreatePhotoFilterRequestToWire(createPhotoFilterRequest),
+            onProgress: (createPhotoFilterRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -1160,9 +1194,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateSelectiveColorRequestToJSON(requestParameters['createSelectiveColorRequest']),
+            body: CreateSelectiveColorRequestToWire(createSelectiveColorRequest),
+            onProgress: (createSelectiveColorRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -1187,9 +1222,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateShadowHighlightRequestToJSON(requestParameters['createShadowHighlightRequest']),
+            body: CreateShadowHighlightRequestToWire(createShadowHighlightRequest),
+            onProgress: (createShadowHighlightRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -1214,9 +1250,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateTintRequestToJSON(requestParameters['createTintRequest']),
+            body: CreateTintRequestToWire(createTintRequest),
+            onProgress: (createTintRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -1241,9 +1278,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateTritoneRequestToJSON(requestParameters['createTritoneRequest']),
+            body: CreateTritoneRequestToWire(createTritoneRequest),
+            onProgress: (createTritoneRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -1268,9 +1306,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateVibranceRequestToJSON(requestParameters['createVibranceRequest']),
+            body: CreateVibranceRequestToWire(createVibranceRequest),
+            onProgress: (createVibranceRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -1295,9 +1334,10 @@ export class ColorCorrectionEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateVideoLimiterRequestToJSON(requestParameters['createVideoLimiterRequest']),
+            body: CreateVideoLimiterRequestToWire(createVideoLimiterRequest),
+            onProgress: (createVideoLimiterRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
 }

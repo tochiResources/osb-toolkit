@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { CurveSpec } from '../../curve/CurveSpec';
 import {
-    CurveSpecFromJSON,
-    CurveSpecFromJSONTyped,
-    CurveSpecToJSON,
-    CurveSpecToJSONTyped,
+    CurveSpecFromWire,
+    CurveSpecFromWireTyped,
+    CurveSpecToWire,
+    CurveSpecToWireTyped,
 } from '../../curve/CurveSpec';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfCurveRequest(value: object): value is CurveRequest {
 /**
  * Decodes JSON data into `CurveRequest`.
  */
-export function CurveRequestFromJSON(json: any): CurveRequest {
-    return CurveRequestFromJSONTyped(json, false);
+export function CurveRequestFromWire(json: any): CurveRequest {
+    return CurveRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CurveRequest`, optionally ignoring discriminators.
  */
-export function CurveRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CurveRequest {
+export function CurveRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CurveRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'curve': CurveSpecFromJSON(json['curve']),
+        'curve': CurveSpecFromWire(json['curve']),
     };
 }
 
 /**
  * Encodes `CurveRequest` as JSON-compatible data.
  */
-export function CurveRequestToJSON(json: any): CurveRequest {
-    return CurveRequestToJSONTyped(json, false);
+export function CurveRequestToWire(json: any): CurveRequest {
+    return CurveRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CurveRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CurveRequestToJSONTyped(value?: CurveRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CurveRequestToWireTyped(value?: CurveRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'curve': CurveSpecToJSON(value['curve']),
+        'curve': CurveSpecToWire(value['curve']),
     };
 }
 

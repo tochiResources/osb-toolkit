@@ -15,203 +15,203 @@
 import * as runtime from '../../runtime';
 import {
     type CreateBezierWarpRequest,
-    CreateBezierWarpRequestFromJSON,
-    CreateBezierWarpRequestToJSON,
+    CreateBezierWarpRequestFromWire,
+    CreateBezierWarpRequestToWire,
 } from '../../models/index';
 import {
     type CreateBulgeRequest,
-    CreateBulgeRequestFromJSON,
-    CreateBulgeRequestToJSON,
+    CreateBulgeRequestFromWire,
+    CreateBulgeRequestToWire,
 } from '../../models/index';
 import {
     type CreateCornerPinRequest,
-    CreateCornerPinRequestFromJSON,
-    CreateCornerPinRequestToJSON,
+    CreateCornerPinRequestFromWire,
+    CreateCornerPinRequestToWire,
 } from '../../models/index';
 import {
     type CreateDetailPreservingUpscaleRequest,
-    CreateDetailPreservingUpscaleRequestFromJSON,
-    CreateDetailPreservingUpscaleRequestToJSON,
+    CreateDetailPreservingUpscaleRequestFromWire,
+    CreateDetailPreservingUpscaleRequestToWire,
 } from '../../models/index';
 import {
     type CreateDirectionalSmearRequest,
-    CreateDirectionalSmearRequestFromJSON,
-    CreateDirectionalSmearRequestToJSON,
+    CreateDirectionalSmearRequestFromWire,
+    CreateDirectionalSmearRequestToWire,
 } from '../../models/index';
 import {
     type CreateDisplacementMapRequest,
-    CreateDisplacementMapRequestFromJSON,
-    CreateDisplacementMapRequestToJSON,
+    CreateDisplacementMapRequestFromWire,
+    CreateDisplacementMapRequestToWire,
 } from '../../models/index';
 import {
     type CreateDualLensWarpRequest,
-    CreateDualLensWarpRequestFromJSON,
-    CreateDualLensWarpRequestToJSON,
+    CreateDualLensWarpRequestFromWire,
+    CreateDualLensWarpRequestToWire,
 } from '../../models/index';
 import {
     type CreateDualSplitWarpRequest,
-    CreateDualSplitWarpRequestFromJSON,
-    CreateDualSplitWarpRequestToJSON,
+    CreateDualSplitWarpRequestFromWire,
+    CreateDualSplitWarpRequestToWire,
 } from '../../models/index';
 import {
     type CreateFlexibleBendRequest,
-    CreateFlexibleBendRequestFromJSON,
-    CreateFlexibleBendRequestToJSON,
+    CreateFlexibleBendRequestFromWire,
+    CreateFlexibleBendRequestToWire,
 } from '../../models/index';
 import {
     type CreateLensDistortionRequest,
-    CreateLensDistortionRequestFromJSON,
-    CreateLensDistortionRequestToJSON,
+    CreateLensDistortionRequestFromWire,
+    CreateLensDistortionRequestToWire,
 } from '../../models/index';
 import {
     type CreateLiquifyRequest,
-    CreateLiquifyRequestFromJSON,
-    CreateLiquifyRequestToJSON,
+    CreateLiquifyRequestFromWire,
+    CreateLiquifyRequestToWire,
 } from '../../models/index';
 import {
     type CreateMagnifyRequest,
-    CreateMagnifyRequestFromJSON,
-    CreateMagnifyRequestToJSON,
+    CreateMagnifyRequestFromWire,
+    CreateMagnifyRequestToWire,
 } from '../../models/index';
 import {
     type CreateMeshWarpRequest,
-    CreateMeshWarpRequestFromJSON,
-    CreateMeshWarpRequestToJSON,
+    CreateMeshWarpRequestFromWire,
+    CreateMeshWarpRequestToWire,
 } from '../../models/index';
 import {
     type CreateMirrorRequest,
-    CreateMirrorRequestFromJSON,
-    CreateMirrorRequestToJSON,
+    CreateMirrorRequestFromWire,
+    CreateMirrorRequestToWire,
 } from '../../models/index';
 import {
     type CreateOffsetRequest,
-    CreateOffsetRequestFromJSON,
-    CreateOffsetRequestToJSON,
+    CreateOffsetRequestFromWire,
+    CreateOffsetRequestToWire,
 } from '../../models/index';
 import {
     type CreateOpticsCompensationRequest,
-    CreateOpticsCompensationRequestFromJSON,
-    CreateOpticsCompensationRequestToJSON,
+    CreateOpticsCompensationRequestFromWire,
+    CreateOpticsCompensationRequestToWire,
 } from '../../models/index';
 import {
     type CreateOrganicDisplacementRequest,
-    CreateOrganicDisplacementRequestFromJSON,
-    CreateOrganicDisplacementRequestToJSON,
+    CreateOrganicDisplacementRequestFromWire,
+    CreateOrganicDisplacementRequestToWire,
 } from '../../models/index';
 import {
     type CreatePageCurlRequest,
-    CreatePageCurlRequestFromJSON,
-    CreatePageCurlRequestToJSON,
+    CreatePageCurlRequestFromWire,
+    CreatePageCurlRequestToWire,
 } from '../../models/index';
 import {
     type CreatePerspectivePinRequest,
-    CreatePerspectivePinRequestFromJSON,
-    CreatePerspectivePinRequestToJSON,
+    CreatePerspectivePinRequestFromWire,
+    CreatePerspectivePinRequestToWire,
 } from '../../models/index';
 import {
     type CreatePolarCoordinatesRequest,
-    CreatePolarCoordinatesRequestFromJSON,
-    CreatePolarCoordinatesRequestToJSON,
+    CreatePolarCoordinatesRequestFromWire,
+    CreatePolarCoordinatesRequestToWire,
 } from '../../models/index';
 import {
     type CreatePulsedRippleRequest,
-    CreatePulsedRippleRequestFromJSON,
-    CreatePulsedRippleRequestToJSON,
+    CreatePulsedRippleRequestFromWire,
+    CreatePulsedRippleRequestToWire,
 } from '../../models/index';
 import {
     type CreatePuppetRequest,
-    CreatePuppetRequestFromJSON,
-    CreatePuppetRequestToJSON,
+    CreatePuppetRequestFromWire,
+    CreatePuppetRequestToWire,
 } from '../../models/index';
 import {
     type CreateReshapeRequest,
-    CreateReshapeRequestFromJSON,
-    CreateReshapeRequestToJSON,
+    CreateReshapeRequestFromWire,
+    CreateReshapeRequestToWire,
 } from '../../models/index';
 import {
     type CreateRippleRequest,
-    CreateRippleRequestFromJSON,
-    CreateRippleRequestToJSON,
+    CreateRippleRequestFromWire,
+    CreateRippleRequestToWire,
 } from '../../models/index';
 import {
     type CreateRollingShutterRepairRequest,
-    CreateRollingShutterRepairRequestFromJSON,
-    CreateRollingShutterRepairRequestToJSON,
+    CreateRollingShutterRepairRequestFromWire,
+    CreateRollingShutterRepairRequestToWire,
 } from '../../models/index';
 import {
     type CreateScaledTilesRequest,
-    CreateScaledTilesRequestFromJSON,
-    CreateScaledTilesRequestToJSON,
+    CreateScaledTilesRequestFromWire,
+    CreateScaledTilesRequestToWire,
 } from '../../models/index';
 import {
     type CreateSlantRequest,
-    CreateSlantRequestFromJSON,
-    CreateSlantRequestToJSON,
+    CreateSlantRequestFromWire,
+    CreateSlantRequestToWire,
 } from '../../models/index';
 import {
     type CreateSmearRequest,
-    CreateSmearRequestFromJSON,
-    CreateSmearRequestToJSON,
+    CreateSmearRequestFromWire,
+    CreateSmearRequestToWire,
 } from '../../models/index';
 import {
     type CreateSpherizeRequest,
-    CreateSpherizeRequestFromJSON,
-    CreateSpherizeRequestToJSON,
+    CreateSpherizeRequestFromWire,
+    CreateSpherizeRequestToWire,
 } from '../../models/index';
 import {
     type CreateSplitWarpRequest,
-    CreateSplitWarpRequestFromJSON,
-    CreateSplitWarpRequestToJSON,
+    CreateSplitWarpRequestFromWire,
+    CreateSplitWarpRequestToWire,
 } from '../../models/index';
 import {
     type CreateTileGridRequest,
-    CreateTileGridRequestFromJSON,
-    CreateTileGridRequestToJSON,
+    CreateTileGridRequestFromWire,
+    CreateTileGridRequestToWire,
 } from '../../models/index';
 import {
     type CreateTransformRequest,
-    CreateTransformRequestFromJSON,
-    CreateTransformRequestToJSON,
+    CreateTransformRequestFromWire,
+    CreateTransformRequestToWire,
 } from '../../models/index';
 import {
     type CreateTurbulentDisplaceRequest,
-    CreateTurbulentDisplaceRequestFromJSON,
-    CreateTurbulentDisplaceRequestToJSON,
+    CreateTurbulentDisplaceRequestFromWire,
+    CreateTurbulentDisplaceRequestToWire,
 } from '../../models/index';
 import {
     type CreateTwirlLegacyRequest,
-    CreateTwirlLegacyRequestFromJSON,
-    CreateTwirlLegacyRequestToJSON,
+    CreateTwirlLegacyRequestFromWire,
+    CreateTwirlLegacyRequestToWire,
 } from '../../models/index';
 import {
     type CreateTwirlRequest,
-    CreateTwirlRequestFromJSON,
-    CreateTwirlRequestToJSON,
+    CreateTwirlRequestFromWire,
+    CreateTwirlRequestToWire,
 } from '../../models/index';
 import {
     type CreateTwoPointBendRequest,
-    CreateTwoPointBendRequestFromJSON,
-    CreateTwoPointBendRequestToJSON,
+    CreateTwoPointBendRequestFromWire,
+    CreateTwoPointBendRequestToWire,
 } from '../../models/index';
 import {
     type CreateWarpRequest,
-    CreateWarpRequestFromJSON,
-    CreateWarpRequestToJSON,
+    CreateWarpRequestFromWire,
+    CreateWarpRequestToWire,
 } from '../../models/index';
 import {
     type CreateWarpStabilizerRequest,
-    CreateWarpStabilizerRequestFromJSON,
-    CreateWarpStabilizerRequestToJSON,
+    CreateWarpStabilizerRequestFromWire,
+    CreateWarpStabilizerRequestToWire,
 } from '../../models/index';
 import {
     type CreateWaveWarpRequest,
-    CreateWaveWarpRequestFromJSON,
-    CreateWaveWarpRequestToJSON,
+    CreateWaveWarpRequestFromWire,
+    CreateWaveWarpRequestToWire,
 } from '../../models/index';
 import {
     type Effect,
-    EffectFromJSON,
-    EffectToJSON,
+    EffectFromWire,
+    EffectToWire,
 } from '../../models/index';
 
 /**
@@ -242,9 +242,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateBezierWarpRequestToJSON(requestParameters['createBezierWarpRequest']),
+            body: CreateBezierWarpRequestToWire(createBezierWarpRequest),
+            onProgress: (createBezierWarpRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -269,9 +270,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateBulgeRequestToJSON(requestParameters['createBulgeRequest']),
+            body: CreateBulgeRequestToWire(createBulgeRequest),
+            onProgress: (createBulgeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -296,9 +298,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateCornerPinRequestToJSON(requestParameters['createCornerPinRequest']),
+            body: CreateCornerPinRequestToWire(createCornerPinRequest),
+            onProgress: (createCornerPinRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -323,9 +326,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateDetailPreservingUpscaleRequestToJSON(requestParameters['createDetailPreservingUpscaleRequest']),
+            body: CreateDetailPreservingUpscaleRequestToWire(createDetailPreservingUpscaleRequest),
+            onProgress: (createDetailPreservingUpscaleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -350,9 +354,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateDirectionalSmearRequestToJSON(requestParameters['createDirectionalSmearRequest']),
+            body: CreateDirectionalSmearRequestToWire(createDirectionalSmearRequest),
+            onProgress: (createDirectionalSmearRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -377,9 +382,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateDisplacementMapRequestToJSON(requestParameters['createDisplacementMapRequest']),
+            body: CreateDisplacementMapRequestToWire(createDisplacementMapRequest),
+            onProgress: (createDisplacementMapRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -404,9 +410,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateDualLensWarpRequestToJSON(requestParameters['createDualLensWarpRequest']),
+            body: CreateDualLensWarpRequestToWire(createDualLensWarpRequest),
+            onProgress: (createDualLensWarpRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -431,9 +438,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateDualSplitWarpRequestToJSON(requestParameters['createDualSplitWarpRequest']),
+            body: CreateDualSplitWarpRequestToWire(createDualSplitWarpRequest),
+            onProgress: (createDualSplitWarpRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -458,9 +466,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateFlexibleBendRequestToJSON(requestParameters['createFlexibleBendRequest']),
+            body: CreateFlexibleBendRequestToWire(createFlexibleBendRequest),
+            onProgress: (createFlexibleBendRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -485,9 +494,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateLensDistortionRequestToJSON(requestParameters['createLensDistortionRequest']),
+            body: CreateLensDistortionRequestToWire(createLensDistortionRequest),
+            onProgress: (createLensDistortionRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -512,9 +522,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateLiquifyRequestToJSON(requestParameters['createLiquifyRequest']),
+            body: CreateLiquifyRequestToWire(createLiquifyRequest),
+            onProgress: (createLiquifyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -539,9 +550,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateMagnifyRequestToJSON(requestParameters['createMagnifyRequest']),
+            body: CreateMagnifyRequestToWire(createMagnifyRequest),
+            onProgress: (createMagnifyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -566,9 +578,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateMeshWarpRequestToJSON(requestParameters['createMeshWarpRequest']),
+            body: CreateMeshWarpRequestToWire(createMeshWarpRequest),
+            onProgress: (createMeshWarpRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -593,9 +606,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateMirrorRequestToJSON(requestParameters['createMirrorRequest']),
+            body: CreateMirrorRequestToWire(createMirrorRequest),
+            onProgress: (createMirrorRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -620,9 +634,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateOffsetRequestToJSON(requestParameters['createOffsetRequest']),
+            body: CreateOffsetRequestToWire(createOffsetRequest),
+            onProgress: (createOffsetRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -647,9 +662,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateOpticsCompensationRequestToJSON(requestParameters['createOpticsCompensationRequest']),
+            body: CreateOpticsCompensationRequestToWire(createOpticsCompensationRequest),
+            onProgress: (createOpticsCompensationRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -674,9 +690,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateOrganicDisplacementRequestToJSON(requestParameters['createOrganicDisplacementRequest']),
+            body: CreateOrganicDisplacementRequestToWire(createOrganicDisplacementRequest),
+            onProgress: (createOrganicDisplacementRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -701,9 +718,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreatePageCurlRequestToJSON(requestParameters['createPageCurlRequest']),
+            body: CreatePageCurlRequestToWire(createPageCurlRequest),
+            onProgress: (createPageCurlRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -728,9 +746,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreatePerspectivePinRequestToJSON(requestParameters['createPerspectivePinRequest']),
+            body: CreatePerspectivePinRequestToWire(createPerspectivePinRequest),
+            onProgress: (createPerspectivePinRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -755,9 +774,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreatePolarCoordinatesRequestToJSON(requestParameters['createPolarCoordinatesRequest']),
+            body: CreatePolarCoordinatesRequestToWire(createPolarCoordinatesRequest),
+            onProgress: (createPolarCoordinatesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -782,9 +802,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreatePulsedRippleRequestToJSON(requestParameters['createPulsedRippleRequest']),
+            body: CreatePulsedRippleRequestToWire(createPulsedRippleRequest),
+            onProgress: (createPulsedRippleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -809,9 +830,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreatePuppetRequestToJSON(requestParameters['createPuppetRequest']),
+            body: CreatePuppetRequestToWire(createPuppetRequest),
+            onProgress: (createPuppetRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -836,9 +858,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateReshapeRequestToJSON(requestParameters['createReshapeRequest']),
+            body: CreateReshapeRequestToWire(createReshapeRequest),
+            onProgress: (createReshapeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -863,9 +886,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateRippleRequestToJSON(requestParameters['createRippleRequest']),
+            body: CreateRippleRequestToWire(createRippleRequest),
+            onProgress: (createRippleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -890,9 +914,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateRollingShutterRepairRequestToJSON(requestParameters['createRollingShutterRepairRequest']),
+            body: CreateRollingShutterRepairRequestToWire(createRollingShutterRepairRequest),
+            onProgress: (createRollingShutterRepairRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -917,9 +942,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateScaledTilesRequestToJSON(requestParameters['createScaledTilesRequest']),
+            body: CreateScaledTilesRequestToWire(createScaledTilesRequest),
+            onProgress: (createScaledTilesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -944,9 +970,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateSlantRequestToJSON(requestParameters['createSlantRequest']),
+            body: CreateSlantRequestToWire(createSlantRequest),
+            onProgress: (createSlantRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -971,9 +998,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateSmearRequestToJSON(requestParameters['createSmearRequest']),
+            body: CreateSmearRequestToWire(createSmearRequest),
+            onProgress: (createSmearRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -998,9 +1026,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateSpherizeRequestToJSON(requestParameters['createSpherizeRequest']),
+            body: CreateSpherizeRequestToWire(createSpherizeRequest),
+            onProgress: (createSpherizeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -1025,9 +1054,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateSplitWarpRequestToJSON(requestParameters['createSplitWarpRequest']),
+            body: CreateSplitWarpRequestToWire(createSplitWarpRequest),
+            onProgress: (createSplitWarpRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -1052,9 +1082,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateTileGridRequestToJSON(requestParameters['createTileGridRequest']),
+            body: CreateTileGridRequestToWire(createTileGridRequest),
+            onProgress: (createTileGridRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -1079,9 +1110,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateTransformRequestToJSON(requestParameters['createTransformRequest']),
+            body: CreateTransformRequestToWire(createTransformRequest),
+            onProgress: (createTransformRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -1106,9 +1138,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateTurbulentDisplaceRequestToJSON(requestParameters['createTurbulentDisplaceRequest']),
+            body: CreateTurbulentDisplaceRequestToWire(createTurbulentDisplaceRequest),
+            onProgress: (createTurbulentDisplaceRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -1133,9 +1166,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateTwirlRequestToJSON(requestParameters['createTwirlRequest']),
+            body: CreateTwirlRequestToWire(createTwirlRequest),
+            onProgress: (createTwirlRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -1160,9 +1194,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateTwirlLegacyRequestToJSON(requestParameters['createTwirlLegacyRequest']),
+            body: CreateTwirlLegacyRequestToWire(createTwirlLegacyRequest),
+            onProgress: (createTwirlLegacyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -1187,9 +1222,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateTwoPointBendRequestToJSON(requestParameters['createTwoPointBendRequest']),
+            body: CreateTwoPointBendRequestToWire(createTwoPointBendRequest),
+            onProgress: (createTwoPointBendRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -1214,9 +1250,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateWarpRequestToJSON(requestParameters['createWarpRequest']),
+            body: CreateWarpRequestToWire(createWarpRequest),
+            onProgress: (createWarpRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -1241,9 +1278,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateWarpStabilizerRequestToJSON(requestParameters['createWarpStabilizerRequest']),
+            body: CreateWarpStabilizerRequestToWire(createWarpStabilizerRequest),
+            onProgress: (createWarpStabilizerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -1268,9 +1306,10 @@ export class DistortEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateWaveWarpRequestToJSON(requestParameters['createWaveWarpRequest']),
+            body: CreateWaveWarpRequestToWire(createWaveWarpRequest),
+            onProgress: (createWaveWarpRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
 }

@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -239,14 +239,14 @@ export function instanceOfCreateRemoveGrainRequest(value: object): value is Crea
 /**
  * Decodes JSON data into `CreateRemoveGrainRequest`.
  */
-export function CreateRemoveGrainRequestFromJSON(json: any): CreateRemoveGrainRequest {
-    return CreateRemoveGrainRequestFromJSONTyped(json, false);
+export function CreateRemoveGrainRequestFromWire(json: any): CreateRemoveGrainRequest {
+    return CreateRemoveGrainRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateRemoveGrainRequest`, optionally ignoring discriminators.
  */
-export function CreateRemoveGrainRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateRemoveGrainRequest {
+export function CreateRemoveGrainRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateRemoveGrainRequest {
     if (json == null) {
         return json;
     }
@@ -256,7 +256,7 @@ export function CreateRemoveGrainRequestFromJSONTyped(json: any, ignoreDiscrimin
         'blendWithOriginalBlurMatte': json['blendWithOriginalBlurMatte'] === undefined ? undefined : json['blendWithOriginalBlurMatte'] === null ? null : json['blendWithOriginalBlurMatte'],
         'blendWithOriginalColorMatchingInvertMatch': json['blendWithOriginalColorMatchingInvertMatch'] === undefined ? undefined : json['blendWithOriginalColorMatchingInvertMatch'] === null ? null : json['blendWithOriginalColorMatchingInvertMatch'],
         'blendWithOriginalColorMatchingMatchColorUsing': json['blendWithOriginalColorMatchingMatchColorUsing'] === undefined ? undefined : json['blendWithOriginalColorMatchingMatchColorUsing'] === null ? null : json['blendWithOriginalColorMatchingMatchColorUsing'],
-        'blendWithOriginalColorMatchingMatchingColor': json['blendWithOriginalColorMatchingMatchingColor'] === undefined ? undefined : json['blendWithOriginalColorMatchingMatchingColor'] === null ? null : Color4FromJSON(json['blendWithOriginalColorMatchingMatchingColor']),
+        'blendWithOriginalColorMatchingMatchingColor': json['blendWithOriginalColorMatchingMatchingColor'] === undefined ? undefined : json['blendWithOriginalColorMatchingMatchingColor'] === null ? null : Color4FromWire(json['blendWithOriginalColorMatchingMatchingColor']),
         'blendWithOriginalColorMatchingMatchingSoftness': json['blendWithOriginalColorMatchingMatchingSoftness'] === undefined ? undefined : json['blendWithOriginalColorMatchingMatchingSoftness'] === null ? null : json['blendWithOriginalColorMatchingMatchingSoftness'],
         'blendWithOriginalColorMatchingMatchingTolerance': json['blendWithOriginalColorMatchingMatchingTolerance'] === undefined ? undefined : json['blendWithOriginalColorMatchingMatchingTolerance'] === null ? null : json['blendWithOriginalColorMatchingMatchingTolerance'],
         'blendWithOriginalCombineMatchAndMaskUsing': json['blendWithOriginalCombineMatchAndMaskUsing'] === undefined ? undefined : json['blendWithOriginalCombineMatchAndMaskUsing'] === null ? null : json['blendWithOriginalCombineMatchAndMaskUsing'],
@@ -273,23 +273,23 @@ export function CreateRemoveGrainRequestFromJSONTyped(json: any, ignoreDiscrimin
         'noiseReductionSettingsMode': json['noiseReductionSettingsMode'] === undefined ? undefined : json['noiseReductionSettingsMode'] === null ? null : json['noiseReductionSettingsMode'],
         'noiseReductionSettingsNoiseReduction': json['noiseReductionSettingsNoiseReduction'] === undefined ? undefined : json['noiseReductionSettingsNoiseReduction'] === null ? null : json['noiseReductionSettingsNoiseReduction'],
         'noiseReductionSettingsPasses': json['noiseReductionSettingsPasses'] === undefined ? undefined : json['noiseReductionSettingsPasses'] === null ? null : json['noiseReductionSettingsPasses'],
-        'previewRegionBoxColor': json['previewRegionBoxColor'] === undefined ? undefined : json['previewRegionBoxColor'] === null ? null : Color4FromJSON(json['previewRegionBoxColor']),
-        'previewRegionCenter': json['previewRegionCenter'] === undefined ? undefined : json['previewRegionCenter'] === null ? null : Vector2FromJSON(json['previewRegionCenter']),
+        'previewRegionBoxColor': json['previewRegionBoxColor'] === undefined ? undefined : json['previewRegionBoxColor'] === null ? null : Color4FromWire(json['previewRegionBoxColor']),
+        'previewRegionCenter': json['previewRegionCenter'] === undefined ? undefined : json['previewRegionCenter'] === null ? null : Vector2FromWire(json['previewRegionCenter']),
         'previewRegionHeight': json['previewRegionHeight'] === undefined ? undefined : json['previewRegionHeight'] === null ? null : json['previewRegionHeight'],
         'previewRegionShowBox': json['previewRegionShowBox'] === undefined ? undefined : json['previewRegionShowBox'] === null ? null : json['previewRegionShowBox'],
         'previewRegionWidth': json['previewRegionWidth'] === undefined ? undefined : json['previewRegionWidth'] === null ? null : json['previewRegionWidth'],
-        'samplingNoiseSamplePointsPoint1': json['samplingNoiseSamplePointsPoint1'] === undefined ? undefined : json['samplingNoiseSamplePointsPoint1'] === null ? null : Vector2FromJSON(json['samplingNoiseSamplePointsPoint1']),
-        'samplingNoiseSamplePointsPoint10': json['samplingNoiseSamplePointsPoint10'] === undefined ? undefined : json['samplingNoiseSamplePointsPoint10'] === null ? null : Vector2FromJSON(json['samplingNoiseSamplePointsPoint10']),
-        'samplingNoiseSamplePointsPoint2': json['samplingNoiseSamplePointsPoint2'] === undefined ? undefined : json['samplingNoiseSamplePointsPoint2'] === null ? null : Vector2FromJSON(json['samplingNoiseSamplePointsPoint2']),
-        'samplingNoiseSamplePointsPoint3': json['samplingNoiseSamplePointsPoint3'] === undefined ? undefined : json['samplingNoiseSamplePointsPoint3'] === null ? null : Vector2FromJSON(json['samplingNoiseSamplePointsPoint3']),
-        'samplingNoiseSamplePointsPoint4': json['samplingNoiseSamplePointsPoint4'] === undefined ? undefined : json['samplingNoiseSamplePointsPoint4'] === null ? null : Vector2FromJSON(json['samplingNoiseSamplePointsPoint4']),
-        'samplingNoiseSamplePointsPoint5': json['samplingNoiseSamplePointsPoint5'] === undefined ? undefined : json['samplingNoiseSamplePointsPoint5'] === null ? null : Vector2FromJSON(json['samplingNoiseSamplePointsPoint5']),
-        'samplingNoiseSamplePointsPoint6': json['samplingNoiseSamplePointsPoint6'] === undefined ? undefined : json['samplingNoiseSamplePointsPoint6'] === null ? null : Vector2FromJSON(json['samplingNoiseSamplePointsPoint6']),
-        'samplingNoiseSamplePointsPoint7': json['samplingNoiseSamplePointsPoint7'] === undefined ? undefined : json['samplingNoiseSamplePointsPoint7'] === null ? null : Vector2FromJSON(json['samplingNoiseSamplePointsPoint7']),
-        'samplingNoiseSamplePointsPoint8': json['samplingNoiseSamplePointsPoint8'] === undefined ? undefined : json['samplingNoiseSamplePointsPoint8'] === null ? null : Vector2FromJSON(json['samplingNoiseSamplePointsPoint8']),
-        'samplingNoiseSamplePointsPoint9': json['samplingNoiseSamplePointsPoint9'] === undefined ? undefined : json['samplingNoiseSamplePointsPoint9'] === null ? null : Vector2FromJSON(json['samplingNoiseSamplePointsPoint9']),
+        'samplingNoiseSamplePointsPoint1': json['samplingNoiseSamplePointsPoint1'] === undefined ? undefined : json['samplingNoiseSamplePointsPoint1'] === null ? null : Vector2FromWire(json['samplingNoiseSamplePointsPoint1']),
+        'samplingNoiseSamplePointsPoint10': json['samplingNoiseSamplePointsPoint10'] === undefined ? undefined : json['samplingNoiseSamplePointsPoint10'] === null ? null : Vector2FromWire(json['samplingNoiseSamplePointsPoint10']),
+        'samplingNoiseSamplePointsPoint2': json['samplingNoiseSamplePointsPoint2'] === undefined ? undefined : json['samplingNoiseSamplePointsPoint2'] === null ? null : Vector2FromWire(json['samplingNoiseSamplePointsPoint2']),
+        'samplingNoiseSamplePointsPoint3': json['samplingNoiseSamplePointsPoint3'] === undefined ? undefined : json['samplingNoiseSamplePointsPoint3'] === null ? null : Vector2FromWire(json['samplingNoiseSamplePointsPoint3']),
+        'samplingNoiseSamplePointsPoint4': json['samplingNoiseSamplePointsPoint4'] === undefined ? undefined : json['samplingNoiseSamplePointsPoint4'] === null ? null : Vector2FromWire(json['samplingNoiseSamplePointsPoint4']),
+        'samplingNoiseSamplePointsPoint5': json['samplingNoiseSamplePointsPoint5'] === undefined ? undefined : json['samplingNoiseSamplePointsPoint5'] === null ? null : Vector2FromWire(json['samplingNoiseSamplePointsPoint5']),
+        'samplingNoiseSamplePointsPoint6': json['samplingNoiseSamplePointsPoint6'] === undefined ? undefined : json['samplingNoiseSamplePointsPoint6'] === null ? null : Vector2FromWire(json['samplingNoiseSamplePointsPoint6']),
+        'samplingNoiseSamplePointsPoint7': json['samplingNoiseSamplePointsPoint7'] === undefined ? undefined : json['samplingNoiseSamplePointsPoint7'] === null ? null : Vector2FromWire(json['samplingNoiseSamplePointsPoint7']),
+        'samplingNoiseSamplePointsPoint8': json['samplingNoiseSamplePointsPoint8'] === undefined ? undefined : json['samplingNoiseSamplePointsPoint8'] === null ? null : Vector2FromWire(json['samplingNoiseSamplePointsPoint8']),
+        'samplingNoiseSamplePointsPoint9': json['samplingNoiseSamplePointsPoint9'] === undefined ? undefined : json['samplingNoiseSamplePointsPoint9'] === null ? null : Vector2FromWire(json['samplingNoiseSamplePointsPoint9']),
         'samplingNumberOfSamples': json['samplingNumberOfSamples'] === undefined ? undefined : json['samplingNumberOfSamples'] === null ? null : json['samplingNumberOfSamples'],
-        'samplingSampleBoxColor': json['samplingSampleBoxColor'] === undefined ? undefined : json['samplingSampleBoxColor'] === null ? null : Color4FromJSON(json['samplingSampleBoxColor']),
+        'samplingSampleBoxColor': json['samplingSampleBoxColor'] === undefined ? undefined : json['samplingSampleBoxColor'] === null ? null : Color4FromWire(json['samplingSampleBoxColor']),
         'samplingSampleSize': json['samplingSampleSize'] === undefined ? undefined : json['samplingSampleSize'] === null ? null : json['samplingSampleSize'],
         'samplingSamplingProcess': json['samplingSamplingProcess'] === undefined ? undefined : json['samplingSamplingProcess'] === null ? null : json['samplingSamplingProcess'],
         'samplingSourceFrame': json['samplingSourceFrame'] === undefined ? undefined : json['samplingSourceFrame'] === null ? null : json['samplingSourceFrame'],
@@ -306,14 +306,14 @@ export function CreateRemoveGrainRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `CreateRemoveGrainRequest` as JSON-compatible data.
  */
-export function CreateRemoveGrainRequestToJSON(json: any): CreateRemoveGrainRequest {
-    return CreateRemoveGrainRequestToJSONTyped(json, false);
+export function CreateRemoveGrainRequestToWire(json: any): CreateRemoveGrainRequest {
+    return CreateRemoveGrainRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateRemoveGrainRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateRemoveGrainRequestToJSONTyped(value?: CreateRemoveGrainRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateRemoveGrainRequestToWireTyped(value?: CreateRemoveGrainRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -324,7 +324,7 @@ export function CreateRemoveGrainRequestToJSONTyped(value?: CreateRemoveGrainReq
         'blendWithOriginalBlurMatte': value['blendWithOriginalBlurMatte'],
         'blendWithOriginalColorMatchingInvertMatch': value['blendWithOriginalColorMatchingInvertMatch'],
         'blendWithOriginalColorMatchingMatchColorUsing': value['blendWithOriginalColorMatchingMatchColorUsing'],
-        'blendWithOriginalColorMatchingMatchingColor': Color4ToJSON(value['blendWithOriginalColorMatchingMatchingColor']),
+        'blendWithOriginalColorMatchingMatchingColor': Color4ToWire(value['blendWithOriginalColorMatchingMatchingColor']),
         'blendWithOriginalColorMatchingMatchingSoftness': value['blendWithOriginalColorMatchingMatchingSoftness'],
         'blendWithOriginalColorMatchingMatchingTolerance': value['blendWithOriginalColorMatchingMatchingTolerance'],
         'blendWithOriginalCombineMatchAndMaskUsing': value['blendWithOriginalCombineMatchAndMaskUsing'],
@@ -341,23 +341,23 @@ export function CreateRemoveGrainRequestToJSONTyped(value?: CreateRemoveGrainReq
         'noiseReductionSettingsMode': value['noiseReductionSettingsMode'],
         'noiseReductionSettingsNoiseReduction': value['noiseReductionSettingsNoiseReduction'],
         'noiseReductionSettingsPasses': value['noiseReductionSettingsPasses'],
-        'previewRegionBoxColor': Color4ToJSON(value['previewRegionBoxColor']),
-        'previewRegionCenter': Vector2ToJSON(value['previewRegionCenter']),
+        'previewRegionBoxColor': Color4ToWire(value['previewRegionBoxColor']),
+        'previewRegionCenter': Vector2ToWire(value['previewRegionCenter']),
         'previewRegionHeight': value['previewRegionHeight'],
         'previewRegionShowBox': value['previewRegionShowBox'],
         'previewRegionWidth': value['previewRegionWidth'],
-        'samplingNoiseSamplePointsPoint1': Vector2ToJSON(value['samplingNoiseSamplePointsPoint1']),
-        'samplingNoiseSamplePointsPoint10': Vector2ToJSON(value['samplingNoiseSamplePointsPoint10']),
-        'samplingNoiseSamplePointsPoint2': Vector2ToJSON(value['samplingNoiseSamplePointsPoint2']),
-        'samplingNoiseSamplePointsPoint3': Vector2ToJSON(value['samplingNoiseSamplePointsPoint3']),
-        'samplingNoiseSamplePointsPoint4': Vector2ToJSON(value['samplingNoiseSamplePointsPoint4']),
-        'samplingNoiseSamplePointsPoint5': Vector2ToJSON(value['samplingNoiseSamplePointsPoint5']),
-        'samplingNoiseSamplePointsPoint6': Vector2ToJSON(value['samplingNoiseSamplePointsPoint6']),
-        'samplingNoiseSamplePointsPoint7': Vector2ToJSON(value['samplingNoiseSamplePointsPoint7']),
-        'samplingNoiseSamplePointsPoint8': Vector2ToJSON(value['samplingNoiseSamplePointsPoint8']),
-        'samplingNoiseSamplePointsPoint9': Vector2ToJSON(value['samplingNoiseSamplePointsPoint9']),
+        'samplingNoiseSamplePointsPoint1': Vector2ToWire(value['samplingNoiseSamplePointsPoint1']),
+        'samplingNoiseSamplePointsPoint10': Vector2ToWire(value['samplingNoiseSamplePointsPoint10']),
+        'samplingNoiseSamplePointsPoint2': Vector2ToWire(value['samplingNoiseSamplePointsPoint2']),
+        'samplingNoiseSamplePointsPoint3': Vector2ToWire(value['samplingNoiseSamplePointsPoint3']),
+        'samplingNoiseSamplePointsPoint4': Vector2ToWire(value['samplingNoiseSamplePointsPoint4']),
+        'samplingNoiseSamplePointsPoint5': Vector2ToWire(value['samplingNoiseSamplePointsPoint5']),
+        'samplingNoiseSamplePointsPoint6': Vector2ToWire(value['samplingNoiseSamplePointsPoint6']),
+        'samplingNoiseSamplePointsPoint7': Vector2ToWire(value['samplingNoiseSamplePointsPoint7']),
+        'samplingNoiseSamplePointsPoint8': Vector2ToWire(value['samplingNoiseSamplePointsPoint8']),
+        'samplingNoiseSamplePointsPoint9': Vector2ToWire(value['samplingNoiseSamplePointsPoint9']),
         'samplingNumberOfSamples': value['samplingNumberOfSamples'],
-        'samplingSampleBoxColor': Color4ToJSON(value['samplingSampleBoxColor']),
+        'samplingSampleBoxColor': Color4ToWire(value['samplingSampleBoxColor']),
         'samplingSampleSize': value['samplingSampleSize'],
         'samplingSamplingProcess': value['samplingSamplingProcess'],
         'samplingSourceFrame': value['samplingSourceFrame'],

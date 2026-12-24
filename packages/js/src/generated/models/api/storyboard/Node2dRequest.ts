@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
+    Object2dFromWire,
+    Object2dFromWireTyped,
+    Object2dToWire,
+    Object2dToWireTyped,
 } from '../../storyboard/Object2d';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfNode2dRequest(value: object): value is Node2dRequest {
 /**
  * Decodes JSON data into `Node2dRequest`.
  */
-export function Node2dRequestFromJSON(json: any): Node2dRequest {
-    return Node2dRequestFromJSONTyped(json, false);
+export function Node2dRequestFromWire(json: any): Node2dRequest {
+    return Node2dRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node2dRequest`, optionally ignoring discriminators.
  */
-export function Node2dRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node2dRequest {
+export function Node2dRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Node2dRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'object': Object2dFromJSON(json['object']),
+        'object': Object2dFromWire(json['object']),
     };
 }
 
 /**
  * Encodes `Node2dRequest` as JSON-compatible data.
  */
-export function Node2dRequestToJSON(json: any): Node2dRequest {
-    return Node2dRequestToJSONTyped(json, false);
+export function Node2dRequestToWire(json: any): Node2dRequest {
+    return Node2dRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node2dRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node2dRequestToJSONTyped(value?: Node2dRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Node2dRequestToWireTyped(value?: Node2dRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'object': Object2dToJSON(value['object']),
+        'object': Object2dToWire(value['object']),
     };
 }
 

@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -119,14 +119,14 @@ export function instanceOfCreateWaterRipplesRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateWaterRipplesRequest`.
  */
-export function CreateWaterRipplesRequestFromJSON(json: any): CreateWaterRipplesRequest {
-    return CreateWaterRipplesRequestFromJSONTyped(json, false);
+export function CreateWaterRipplesRequestFromWire(json: any): CreateWaterRipplesRequest {
+    return CreateWaterRipplesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateWaterRipplesRequest`, optionally ignoring discriminators.
  */
-export function CreateWaterRipplesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateWaterRipplesRequest {
+export function CreateWaterRipplesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateWaterRipplesRequest {
     if (json == null) {
         return json;
     }
@@ -134,11 +134,11 @@ export function CreateWaterRipplesRequestFromJSONTyped(json: any, ignoreDiscrimi
         
         'displacement': json['displacement'] === undefined ? undefined : json['displacement'] === null ? null : json['displacement'],
         'dripRate': json['dripRate'] === undefined ? undefined : json['dripRate'] === null ? null : json['dripRate'],
-        'lightLightColor': json['lightLightColor'] === undefined ? undefined : json['lightLightColor'] === null ? null : Color4FromJSON(json['lightLightColor']),
+        'lightLightColor': json['lightLightColor'] === undefined ? undefined : json['lightLightColor'] === null ? null : Color4FromWire(json['lightLightColor']),
         'lightLightDirection': json['lightLightDirection'] === undefined ? undefined : json['lightLightDirection'] === null ? null : json['lightLightDirection'],
         'lightLightHeight': json['lightLightHeight'] === undefined ? undefined : json['lightLightHeight'] === null ? null : json['lightLightHeight'],
         'lightLightIntensity': json['lightLightIntensity'] === undefined ? undefined : json['lightLightIntensity'] === null ? null : json['lightLightIntensity'],
-        'lightLightPosition': json['lightLightPosition'] === undefined ? undefined : json['lightLightPosition'] === null ? null : Vector2FromJSON(json['lightLightPosition']),
+        'lightLightPosition': json['lightLightPosition'] === undefined ? undefined : json['lightLightPosition'] === null ? null : Vector2FromWire(json['lightLightPosition']),
         'lightLightType': json['lightLightType'] === undefined ? undefined : json['lightLightType'] === null ? null : json['lightLightType'],
         'lightUsing': json['lightUsing'] === undefined ? undefined : json['lightUsing'] === null ? null : json['lightUsing'],
         'longevity': json['longevity'] === undefined ? undefined : json['longevity'] === null ? null : json['longevity'],
@@ -156,14 +156,14 @@ export function CreateWaterRipplesRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateWaterRipplesRequest` as JSON-compatible data.
  */
-export function CreateWaterRipplesRequestToJSON(json: any): CreateWaterRipplesRequest {
-    return CreateWaterRipplesRequestToJSONTyped(json, false);
+export function CreateWaterRipplesRequestToWire(json: any): CreateWaterRipplesRequest {
+    return CreateWaterRipplesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateWaterRipplesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateWaterRipplesRequestToJSONTyped(value?: CreateWaterRipplesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateWaterRipplesRequestToWireTyped(value?: CreateWaterRipplesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -172,11 +172,11 @@ export function CreateWaterRipplesRequestToJSONTyped(value?: CreateWaterRipplesR
         
         'displacement': value['displacement'],
         'dripRate': value['dripRate'],
-        'lightLightColor': Color4ToJSON(value['lightLightColor']),
+        'lightLightColor': Color4ToWire(value['lightLightColor']),
         'lightLightDirection': value['lightLightDirection'],
         'lightLightHeight': value['lightLightHeight'],
         'lightLightIntensity': value['lightLightIntensity'],
-        'lightLightPosition': Vector2ToJSON(value['lightLightPosition']),
+        'lightLightPosition': Vector2ToWire(value['lightLightPosition']),
         'lightLightType': value['lightLightType'],
         'lightUsing': value['lightUsing'],
         'longevity': value['longevity'],

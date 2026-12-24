@@ -46,28 +46,28 @@ export function instanceOfTextDirection(value: any): boolean {
 /**
  * Decodes JSON data into `TextDirection`.
  */
-export function TextDirectionFromJSON(json: any): TextDirection {
-    return TextDirectionFromJSONTyped(json, false);
+export function TextDirectionFromWire(json: any): TextDirection {
+    return TextDirectionFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TextDirection`, optionally ignoring discriminators.
  */
-export function TextDirectionFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextDirection {
+export function TextDirectionFromWireTyped(json: any, ignoreDiscriminator: boolean): TextDirection {
     return json as TextDirection;
 }
 
 /**
  * Encodes `TextDirection` as JSON-compatible data.
  */
-export function TextDirectionToJSON(value?: TextDirection | null): any {
+export function TextDirectionToWire(value?: TextDirection | null): any {
     return value as any;
 }
 
 /**
  * Encodes `TextDirection` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TextDirectionToJSONTyped(value: any, ignoreDiscriminator: boolean): TextDirection {
+export function TextDirectionToWireTyped(value: any, ignoreDiscriminator: boolean): TextDirection {
     return value as TextDirection;
 }
 

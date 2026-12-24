@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { CommandValue } from '../../command/CommandValue';
 import {
-    CommandValueFromJSON,
-    CommandValueFromJSONTyped,
-    CommandValueToJSON,
-    CommandValueToJSONTyped,
+    CommandValueFromWire,
+    CommandValueFromWireTyped,
+    CommandValueToWire,
+    CommandValueToWireTyped,
 } from '../../command/CommandValue';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingValueFromJSON,
-    EasingValueFromJSONTyped,
-    EasingValueToJSON,
-    EasingValueToJSONTyped,
+    EasingValueFromWire,
+    EasingValueFromWireTyped,
+    EasingValueToWire,
+    EasingValueToWireTyped,
 } from '../../easing/EasingValue';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../../command/StoryboardCommandKind';
 
 /**
@@ -83,24 +83,24 @@ export function instanceOfCommandCreateRequest(value: object): value is CommandC
 /**
  * Decodes JSON data into `CommandCreateRequest`.
  */
-export function CommandCreateRequestFromJSON(json: any): CommandCreateRequest {
-    return CommandCreateRequestFromJSONTyped(json, false);
+export function CommandCreateRequestFromWire(json: any): CommandCreateRequest {
+    return CommandCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandCreateRequest`, optionally ignoring discriminators.
  */
-export function CommandCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandCreateRequest {
+export function CommandCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandCreateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
-        'end': json['end'] === undefined ? undefined : json['end'] === null ? null : CommandValueFromJSON(json['end']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromWire(json['easing']),
+        'end': json['end'] === undefined ? undefined : json['end'] === null ? null : CommandValueFromWire(json['end']),
         'endTime': json['endTime'] === undefined ? undefined : json['endTime'] === null ? null : json['endTime'],
-        'kind': StoryboardCommandKindFromJSON(json['kind']),
-        'start': CommandValueFromJSON(json['start']),
+        'kind': StoryboardCommandKindFromWire(json['kind']),
+        'start': CommandValueFromWire(json['start']),
         'startTime': json['startTime'],
     };
 }
@@ -108,25 +108,25 @@ export function CommandCreateRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `CommandCreateRequest` as JSON-compatible data.
  */
-export function CommandCreateRequestToJSON(json: any): CommandCreateRequest {
-    return CommandCreateRequestToJSONTyped(json, false);
+export function CommandCreateRequestToWire(json: any): CommandCreateRequest {
+    return CommandCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandCreateRequestToJSONTyped(value?: CommandCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CommandCreateRequestToWireTyped(value?: CommandCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easing': EasingValueToJSON(value['easing']),
-        'end': CommandValueToJSON(value['end']),
+        'easing': EasingValueToWire(value['easing']),
+        'end': CommandValueToWire(value['end']),
         'endTime': value['endTime'],
-        'kind': StoryboardCommandKindToJSON(value['kind']),
-        'start': CommandValueToJSON(value['start']),
+        'kind': StoryboardCommandKindToWire(value['kind']),
+        'start': CommandValueToWire(value['start']),
         'startTime': value['startTime'],
     };
 }

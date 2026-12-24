@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { CurveKind } from './CurveKind';
 import {
-    CurveKindFromJSON,
-    CurveKindFromJSONTyped,
-    CurveKindToJSON,
-    CurveKindToJSONTyped,
+    CurveKindFromWire,
+    CurveKindFromWireTyped,
+    CurveKindToWire,
+    CurveKindToWireTyped,
 } from './CurveKind';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -67,22 +67,22 @@ export function instanceOfCurveSpec(value: object): value is CurveSpec {
 /**
  * Decodes JSON data into `CurveSpec`.
  */
-export function CurveSpecFromJSON(json: any): CurveSpec {
-    return CurveSpecFromJSONTyped(json, false);
+export function CurveSpecFromWire(json: any): CurveSpec {
+    return CurveSpecFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CurveSpec`, optionally ignoring discriminators.
  */
-export function CurveSpecFromJSONTyped(json: any, ignoreDiscriminator: boolean): CurveSpec {
+export function CurveSpecFromWireTyped(json: any, ignoreDiscriminator: boolean): CurveSpec {
     if (json == null) {
         return json;
     }
     return {
         
         'degree': json['degree'] === undefined ? undefined : json['degree'] === null ? null : json['degree'],
-        'kind': CurveKindFromJSON(json['kind']),
-        'points': ((json['points'] as Array<any>).map(Vector2FromJSON)),
+        'kind': CurveKindFromWire(json['kind']),
+        'points': ((json['points'] as Array<any>).map(Vector2FromWire)),
         'weights': json['weights'] === undefined ? undefined : json['weights'] === null ? null : json['weights'],
     };
 }
@@ -90,14 +90,14 @@ export function CurveSpecFromJSONTyped(json: any, ignoreDiscriminator: boolean):
 /**
  * Encodes `CurveSpec` as JSON-compatible data.
  */
-export function CurveSpecToJSON(json: any): CurveSpec {
-    return CurveSpecToJSONTyped(json, false);
+export function CurveSpecToWire(json: any): CurveSpec {
+    return CurveSpecToWireTyped(json, false);
 }
 
 /**
  * Encodes `CurveSpec` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CurveSpecToJSONTyped(value?: CurveSpec | null, ignoreDiscriminator: boolean = false): any {
+export function CurveSpecToWireTyped(value?: CurveSpec | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -105,8 +105,8 @@ export function CurveSpecToJSONTyped(value?: CurveSpec | null, ignoreDiscriminat
     return {
         
         'degree': value['degree'],
-        'kind': CurveKindToJSON(value['kind']),
-        'points': ((value['points'] as Array<any>).map(Vector2ToJSON)),
+        'kind': CurveKindToWire(value['kind']),
+        'points': ((value['points'] as Array<any>).map(Vector2ToWire)),
         'weights': value['weights'],
     };
 }

@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -75,40 +75,40 @@ export function instanceOfCreateGradientRampRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateGradientRampRequest`.
  */
-export function CreateGradientRampRequestFromJSON(json: any): CreateGradientRampRequest {
-    return CreateGradientRampRequestFromJSONTyped(json, false);
+export function CreateGradientRampRequestFromWire(json: any): CreateGradientRampRequest {
+    return CreateGradientRampRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateGradientRampRequest`, optionally ignoring discriminators.
  */
-export function CreateGradientRampRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateGradientRampRequest {
+export function CreateGradientRampRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateGradientRampRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'blend': json['blend'] === undefined ? undefined : json['blend'] === null ? null : json['blend'],
-        'end': json['end'] === undefined ? undefined : json['end'] === null ? null : Vector2FromJSON(json['end']),
-        'endColor': json['endColor'] === undefined ? undefined : json['endColor'] === null ? null : Color4FromJSON(json['endColor']),
+        'end': json['end'] === undefined ? undefined : json['end'] === null ? null : Vector2FromWire(json['end']),
+        'endColor': json['endColor'] === undefined ? undefined : json['endColor'] === null ? null : Color4FromWire(json['endColor']),
         'scatter': json['scatter'] === undefined ? undefined : json['scatter'] === null ? null : json['scatter'],
         'shape': json['shape'] === undefined ? undefined : json['shape'] === null ? null : json['shape'],
-        'start': json['start'] === undefined ? undefined : json['start'] === null ? null : Vector2FromJSON(json['start']),
-        'startColor': json['startColor'] === undefined ? undefined : json['startColor'] === null ? null : Color4FromJSON(json['startColor']),
+        'start': json['start'] === undefined ? undefined : json['start'] === null ? null : Vector2FromWire(json['start']),
+        'startColor': json['startColor'] === undefined ? undefined : json['startColor'] === null ? null : Color4FromWire(json['startColor']),
     };
 }
 
 /**
  * Encodes `CreateGradientRampRequest` as JSON-compatible data.
  */
-export function CreateGradientRampRequestToJSON(json: any): CreateGradientRampRequest {
-    return CreateGradientRampRequestToJSONTyped(json, false);
+export function CreateGradientRampRequestToWire(json: any): CreateGradientRampRequest {
+    return CreateGradientRampRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateGradientRampRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateGradientRampRequestToJSONTyped(value?: CreateGradientRampRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateGradientRampRequestToWireTyped(value?: CreateGradientRampRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -116,12 +116,12 @@ export function CreateGradientRampRequestToJSONTyped(value?: CreateGradientRampR
     return {
         
         'blend': value['blend'],
-        'end': Vector2ToJSON(value['end']),
-        'endColor': Color4ToJSON(value['endColor']),
+        'end': Vector2ToWire(value['end']),
+        'endColor': Color4ToWire(value['endColor']),
         'scatter': value['scatter'],
         'shape': value['shape'],
-        'start': Vector2ToJSON(value['start']),
-        'startColor': Color4ToJSON(value['startColor']),
+        'start': Vector2ToWire(value['start']),
+        'startColor': Color4ToWire(value['startColor']),
     };
 }
 

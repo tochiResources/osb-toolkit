@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -143,14 +143,14 @@ export function instanceOfCreateAdvancedLightningRequest(value: object): value i
 /**
  * Decodes JSON data into `CreateAdvancedLightningRequest`.
  */
-export function CreateAdvancedLightningRequestFromJSON(json: any): CreateAdvancedLightningRequest {
-    return CreateAdvancedLightningRequestFromJSONTyped(json, false);
+export function CreateAdvancedLightningRequestFromWire(json: any): CreateAdvancedLightningRequest {
+    return CreateAdvancedLightningRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateAdvancedLightningRequest`, optionally ignoring discriminators.
  */
-export function CreateAdvancedLightningRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateAdvancedLightningRequest {
+export function CreateAdvancedLightningRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateAdvancedLightningRequest {
     if (json == null) {
         return json;
     }
@@ -159,12 +159,12 @@ export function CreateAdvancedLightningRequestFromJSONTyped(json: any, ignoreDis
         'alphaObstacle': json['alphaObstacle'] === undefined ? undefined : json['alphaObstacle'] === null ? null : json['alphaObstacle'],
         'compositeOnOriginal': json['compositeOnOriginal'] === undefined ? undefined : json['compositeOnOriginal'] === null ? null : json['compositeOnOriginal'],
         'conductivityState': json['conductivityState'] === undefined ? undefined : json['conductivityState'] === null ? null : json['conductivityState'],
-        'coreSettingsCoreColor': json['coreSettingsCoreColor'] === undefined ? undefined : json['coreSettingsCoreColor'] === null ? null : Color4FromJSON(json['coreSettingsCoreColor']),
+        'coreSettingsCoreColor': json['coreSettingsCoreColor'] === undefined ? undefined : json['coreSettingsCoreColor'] === null ? null : Color4FromWire(json['coreSettingsCoreColor']),
         'coreSettingsCoreOpacity': json['coreSettingsCoreOpacity'] === undefined ? undefined : json['coreSettingsCoreOpacity'] === null ? null : json['coreSettingsCoreOpacity'],
         'coreSettingsCoreRadius': json['coreSettingsCoreRadius'] === undefined ? undefined : json['coreSettingsCoreRadius'] === null ? null : json['coreSettingsCoreRadius'],
         'decay': json['decay'] === undefined ? undefined : json['decay'] === null ? null : json['decay'],
         'decayMainCore': json['decayMainCore'] === undefined ? undefined : json['decayMainCore'] === null ? null : json['decayMainCore'],
-        'direction': json['direction'] === undefined ? undefined : json['direction'] === null ? null : Vector2FromJSON(json['direction']),
+        'direction': json['direction'] === undefined ? undefined : json['direction'] === null ? null : Vector2FromWire(json['direction']),
         'expertSettingsComplexity': json['expertSettingsComplexity'] === undefined ? undefined : json['expertSettingsComplexity'] === null ? null : json['expertSettingsComplexity'],
         'expertSettingsCoreDrain': json['expertSettingsCoreDrain'] === undefined ? undefined : json['expertSettingsCoreDrain'] === null ? null : json['expertSettingsCoreDrain'],
         'expertSettingsForkStrength': json['expertSettingsForkStrength'] === undefined ? undefined : json['expertSettingsForkStrength'] === null ? null : json['expertSettingsForkStrength'],
@@ -174,11 +174,11 @@ export function CreateAdvancedLightningRequestFromJSONTyped(json: any, ignoreDis
         'expertSettingsMinForkDistance': json['expertSettingsMinForkDistance'] === undefined ? undefined : json['expertSettingsMinForkDistance'] === null ? null : json['expertSettingsMinForkDistance'],
         'expertSettingsTerminationThreshold': json['expertSettingsTerminationThreshold'] === undefined ? undefined : json['expertSettingsTerminationThreshold'] === null ? null : json['expertSettingsTerminationThreshold'],
         'forking': json['forking'] === undefined ? undefined : json['forking'] === null ? null : json['forking'],
-        'glowSettingsGlowColor': json['glowSettingsGlowColor'] === undefined ? undefined : json['glowSettingsGlowColor'] === null ? null : Color4FromJSON(json['glowSettingsGlowColor']),
+        'glowSettingsGlowColor': json['glowSettingsGlowColor'] === undefined ? undefined : json['glowSettingsGlowColor'] === null ? null : Color4FromWire(json['glowSettingsGlowColor']),
         'glowSettingsGlowOpacity': json['glowSettingsGlowOpacity'] === undefined ? undefined : json['glowSettingsGlowOpacity'] === null ? null : json['glowSettingsGlowOpacity'],
         'glowSettingsGlowRadius': json['glowSettingsGlowRadius'] === undefined ? undefined : json['glowSettingsGlowRadius'] === null ? null : json['glowSettingsGlowRadius'],
         'lightningType': json['lightningType'] === undefined ? undefined : json['lightningType'] === null ? null : json['lightningType'],
-        'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : Vector2FromJSON(json['origin']),
+        'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : Vector2FromWire(json['origin']),
         'turbulence': json['turbulence'] === undefined ? undefined : json['turbulence'] === null ? null : json['turbulence'],
     };
 }
@@ -186,14 +186,14 @@ export function CreateAdvancedLightningRequestFromJSONTyped(json: any, ignoreDis
 /**
  * Encodes `CreateAdvancedLightningRequest` as JSON-compatible data.
  */
-export function CreateAdvancedLightningRequestToJSON(json: any): CreateAdvancedLightningRequest {
-    return CreateAdvancedLightningRequestToJSONTyped(json, false);
+export function CreateAdvancedLightningRequestToWire(json: any): CreateAdvancedLightningRequest {
+    return CreateAdvancedLightningRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateAdvancedLightningRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateAdvancedLightningRequestToJSONTyped(value?: CreateAdvancedLightningRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateAdvancedLightningRequestToWireTyped(value?: CreateAdvancedLightningRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -203,12 +203,12 @@ export function CreateAdvancedLightningRequestToJSONTyped(value?: CreateAdvanced
         'alphaObstacle': value['alphaObstacle'],
         'compositeOnOriginal': value['compositeOnOriginal'],
         'conductivityState': value['conductivityState'],
-        'coreSettingsCoreColor': Color4ToJSON(value['coreSettingsCoreColor']),
+        'coreSettingsCoreColor': Color4ToWire(value['coreSettingsCoreColor']),
         'coreSettingsCoreOpacity': value['coreSettingsCoreOpacity'],
         'coreSettingsCoreRadius': value['coreSettingsCoreRadius'],
         'decay': value['decay'],
         'decayMainCore': value['decayMainCore'],
-        'direction': Vector2ToJSON(value['direction']),
+        'direction': Vector2ToWire(value['direction']),
         'expertSettingsComplexity': value['expertSettingsComplexity'],
         'expertSettingsCoreDrain': value['expertSettingsCoreDrain'],
         'expertSettingsForkStrength': value['expertSettingsForkStrength'],
@@ -218,11 +218,11 @@ export function CreateAdvancedLightningRequestToJSONTyped(value?: CreateAdvanced
         'expertSettingsMinForkDistance': value['expertSettingsMinForkDistance'],
         'expertSettingsTerminationThreshold': value['expertSettingsTerminationThreshold'],
         'forking': value['forking'],
-        'glowSettingsGlowColor': Color4ToJSON(value['glowSettingsGlowColor']),
+        'glowSettingsGlowColor': Color4ToWire(value['glowSettingsGlowColor']),
         'glowSettingsGlowOpacity': value['glowSettingsGlowOpacity'],
         'glowSettingsGlowRadius': value['glowSettingsGlowRadius'],
         'lightningType': value['lightningType'],
-        'origin': Vector2ToJSON(value['origin']),
+        'origin': Vector2ToWire(value['origin']),
         'turbulence': value['turbulence'],
     };
 }

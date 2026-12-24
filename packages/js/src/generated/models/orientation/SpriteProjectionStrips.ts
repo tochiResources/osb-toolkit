@@ -57,14 +57,14 @@ export function instanceOfSpriteProjectionStrips(value: object): value is Sprite
 /**
  * Decodes JSON data into `SpriteProjectionStrips`.
  */
-export function SpriteProjectionStripsFromJSON(json: any): SpriteProjectionStrips {
-    return SpriteProjectionStripsFromJSONTyped(json, false);
+export function SpriteProjectionStripsFromWire(json: any): SpriteProjectionStrips {
+    return SpriteProjectionStripsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SpriteProjectionStrips`, optionally ignoring discriminators.
  */
-export function SpriteProjectionStripsFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteProjectionStrips {
+export function SpriteProjectionStripsFromWireTyped(json: any, ignoreDiscriminator: boolean): SpriteProjectionStrips {
     if (json == null) {
         return json;
     }
@@ -78,14 +78,14 @@ export function SpriteProjectionStripsFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `SpriteProjectionStrips` as JSON-compatible data.
  */
-export function SpriteProjectionStripsToJSON(json: any): SpriteProjectionStrips {
-    return SpriteProjectionStripsToJSONTyped(json, false);
+export function SpriteProjectionStripsToWire(json: any): SpriteProjectionStrips {
+    return SpriteProjectionStripsToWireTyped(json, false);
 }
 
 /**
  * Encodes `SpriteProjectionStrips` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpriteProjectionStripsToJSONTyped(value?: SpriteProjectionStrips | null, ignoreDiscriminator: boolean = false): any {
+export function SpriteProjectionStripsToWireTyped(value?: SpriteProjectionStrips | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

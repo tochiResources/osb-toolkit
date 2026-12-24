@@ -38,14 +38,14 @@ export function instanceOfEasingResult(value: object): value is EasingResult {
 /**
  * Decodes JSON data into `EasingResult`.
  */
-export function EasingResultFromJSON(json: any): EasingResult {
-    return EasingResultFromJSONTyped(json, false);
+export function EasingResultFromWire(json: any): EasingResult {
+    return EasingResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EasingResult`, optionally ignoring discriminators.
  */
-export function EasingResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): EasingResult {
+export function EasingResultFromWireTyped(json: any, ignoreDiscriminator: boolean): EasingResult {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function EasingResultFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `EasingResult` as JSON-compatible data.
  */
-export function EasingResultToJSON(json: any): EasingResult {
-    return EasingResultToJSONTyped(json, false);
+export function EasingResultToWire(json: any): EasingResult {
+    return EasingResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `EasingResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EasingResultToJSONTyped(value?: EasingResult | null, ignoreDiscriminator: boolean = false): any {
+export function EasingResultToWireTyped(value?: EasingResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

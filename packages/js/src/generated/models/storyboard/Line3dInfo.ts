@@ -16,80 +16,80 @@ import { mapValues } from '../../runtime';
 import type { Sprite3dInfo as ParentModel } from './Sprite3dInfo';
 import type { Color4 } from '../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../color/Color4';
 import type { DOFSpriteInfo } from './DOFSpriteInfo';
 import {
-    DOFSpriteInfoFromJSON,
-    DOFSpriteInfoFromJSONTyped,
-    DOFSpriteInfoToJSON,
-    DOFSpriteInfoToJSONTyped,
+    DOFSpriteInfoFromWire,
+    DOFSpriteInfoFromWireTyped,
+    DOFSpriteInfoToWire,
+    DOFSpriteInfoToWireTyped,
 } from './DOFSpriteInfo';
 import type { Keyframe1 } from '../keyframe/Keyframe1';
 import {
-    Keyframe1FromJSON,
-    Keyframe1FromJSONTyped,
-    Keyframe1ToJSON,
-    Keyframe1ToJSONTyped,
+    Keyframe1FromWire,
+    Keyframe1FromWireTyped,
+    Keyframe1ToWire,
+    Keyframe1ToWireTyped,
 } from '../keyframe/Keyframe1';
 import type { Keyframe3 } from '../keyframe/Keyframe3';
 import {
-    Keyframe3FromJSON,
-    Keyframe3FromJSONTyped,
-    Keyframe3ToJSON,
-    Keyframe3ToJSONTyped,
+    Keyframe3FromWire,
+    Keyframe3FromWireTyped,
+    Keyframe3ToWire,
+    Keyframe3ToWireTyped,
 } from '../keyframe/Keyframe3';
 import type { LODSpriteInfo } from './LODSpriteInfo';
 import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
+    LODSpriteInfoFromWire,
+    LODSpriteInfoFromWireTyped,
+    LODSpriteInfoToWire,
+    LODSpriteInfoToWireTyped,
 } from './LODSpriteInfo';
 import type { Object3dInfo } from './Object3dInfo';
 import {
-    Object3dInfoFromJSON,
-    Object3dInfoFromJSONTyped,
-    Object3dInfoToJSON,
-    Object3dInfoToJSONTyped,
+    Object3dInfoFromWire,
+    Object3dInfoFromWireTyped,
+    Object3dInfoToWire,
+    Object3dInfoToWireTyped,
 } from './Object3dInfo';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../core/OsbLayer';
 import type { SorterType } from './SorterType';
 import {
-    SorterTypeFromJSON,
-    SorterTypeFromJSONTyped,
-    SorterTypeToJSON,
-    SorterTypeToJSONTyped,
+    SorterTypeFromWire,
+    SorterTypeFromWireTyped,
+    SorterTypeToWire,
+    SorterTypeToWireTyped,
 } from './SorterType';
 import type { Sprite3dInfo } from './Sprite3dInfo';
 import {
-    Sprite3dInfoFromJSON,
-    Sprite3dInfoFromJSONTyped,
-    Sprite3dInfoToJSON,
-    Sprite3dInfoToJSONTyped,
+    Sprite3dInfoFromWire,
+    Sprite3dInfoFromWireTyped,
+    Sprite3dInfoToWire,
+    Sprite3dInfoToWireTyped,
 } from './Sprite3dInfo';
 import type { Vector3 } from '../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../core/Vector3';
 import type { Vector4 } from '../core/Vector4';
 import {
-    Vector4FromJSON,
-    Vector4FromJSONTyped,
-    Vector4ToJSON,
-    Vector4ToJSONTyped,
+    Vector4FromWire,
+    Vector4FromWireTyped,
+    Vector4ToWire,
+    Vector4ToWireTyped,
 } from '../core/Vector4';
 
 /**
@@ -166,50 +166,50 @@ export function instanceOfLine3dInfo(value: object): value is Line3dInfo {
 /**
  * Decodes JSON data into `Line3dInfo`.
  */
-export function Line3dInfoFromJSON(json: any): Line3dInfo {
-    return Line3dInfoFromJSONTyped(json, false);
+export function Line3dInfoFromWire(json: any): Line3dInfo {
+    return Line3dInfoFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Line3dInfo`, optionally ignoring discriminators.
  */
-export function Line3dInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean): Line3dInfo {
+export function Line3dInfoFromWireTyped(json: any, ignoreDiscriminator: boolean): Line3dInfo {
     if (json == null) {
         return json;
     }
     return {
         
-        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Object3dInfoFromJSON)),
+        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Object3dInfoFromWire)),
         'commandSplitThreshold': json['commandSplitThreshold'] == null ? undefined : json['commandSplitThreshold'],
         'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
         'exclude': json['exclude'] == null ? undefined : json['exclude'],
         'index': json['index'],
-        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
+        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromWire(json['layer']),
         'lodDisabled': json['lodDisabled'] == null ? undefined : json['lodDisabled'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'dimensions': json['dimensions'] == null ? undefined : Vector3FromJSON(json['dimensions']),
+        'dimensions': json['dimensions'] == null ? undefined : Vector3FromWire(json['dimensions']),
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
         'loopCount': json['loopCount'] == null ? undefined : json['loopCount'],
         'opacity': json['opacity'] == null ? undefined : json['opacity'],
-        'orientation': json['orientation'] == null ? undefined : Vector4FromJSON(json['orientation']),
+        'orientation': json['orientation'] == null ? undefined : Vector4FromWire(json['orientation']),
         'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : json['origin'],
-        'pivot': json['pivot'] == null ? undefined : Vector3FromJSON(json['pivot']),
-        'position': json['position'] == null ? undefined : Vector3FromJSON(json['position']),
-        'rotation': json['rotation'] == null ? undefined : Vector3FromJSON(json['rotation']),
+        'pivot': json['pivot'] == null ? undefined : Vector3FromWire(json['pivot']),
+        'position': json['position'] == null ? undefined : Vector3FromWire(json['position']),
+        'rotation': json['rotation'] == null ? undefined : Vector3FromWire(json['rotation']),
         'rotationX': json['rotationX'] == null ? undefined : json['rotationX'],
         'rotationY': json['rotationY'] == null ? undefined : json['rotationY'],
         'rotationZ': json['rotationZ'] == null ? undefined : json['rotationZ'],
-        'scale': json['scale'] == null ? undefined : Vector3FromJSON(json['scale']),
+        'scale': json['scale'] == null ? undefined : Vector3FromWire(json['scale']),
         'sortIndex': json['sortIndex'] === undefined ? undefined : json['sortIndex'] === null ? null : json['sortIndex'],
-        'sorter': json['sorter'] === undefined ? undefined : json['sorter'] === null ? null : SorterTypeFromJSON(json['sorter']),
+        'sorter': json['sorter'] === undefined ? undefined : json['sorter'] === null ? null : SorterTypeFromWire(json['sorter']),
         'startTime': json['startTime'] == null ? undefined : json['startTime'],
         'texturePath': json['texturePath'] == null ? undefined : json['texturePath'],
         'triggerCount': json['triggerCount'] == null ? undefined : json['triggerCount'],
         'zDepth': json['zDepth'] == null ? undefined : json['zDepth'],
         'additive': json['additive'] == null ? undefined : json['additive'],
-        'color': json['color'] == null ? undefined : Color4FromJSON(json['color']),
-        'dofSprites': json['dofSprites'] == null ? undefined : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromJSON)),
-        'lodSprites': json['lodSprites'] == null ? undefined : ((json['lodSprites'] as Array<any>).map(LODSpriteInfoFromJSON)),
+        'color': json['color'] == null ? undefined : Color4FromWire(json['color']),
+        'dofSprites': json['dofSprites'] == null ? undefined : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromWire)),
+        'lodSprites': json['lodSprites'] == null ? undefined : ((json['lodSprites'] as Array<any>).map(LODSpriteInfoFromWire)),
         'bitmapSize': json['bitmapSize'] === undefined ? undefined : json['bitmapSize'] === null ? null : json['bitmapSize'],
         'capOverlap': json['capOverlap'] === undefined ? undefined : json['capOverlap'] === null ? null : json['capOverlap'],
         'capSprite': json['capSprite'] === undefined ? undefined : json['capSprite'] === null ? null : json['capSprite'],
@@ -217,63 +217,63 @@ export function Line3dInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         'edgeSprite': json['edgeSprite'] === undefined ? undefined : json['edgeSprite'] === null ? null : json['edgeSprite'],
         'enableEndCap': json['enableEndCap'] === undefined ? undefined : json['enableEndCap'] === null ? null : json['enableEndCap'],
         'enableStartCap': json['enableStartCap'] === undefined ? undefined : json['enableStartCap'] === null ? null : json['enableStartCap'],
-        'end': json['end'] == null ? undefined : ((json['end'] as Array<any>).map(Keyframe3FromJSON)),
-        'endThickness': json['endThickness'] == null ? undefined : ((json['endThickness'] as Array<any>).map(Keyframe1FromJSON)),
+        'end': json['end'] == null ? undefined : ((json['end'] as Array<any>).map(Keyframe3FromWire)),
+        'endThickness': json['endThickness'] == null ? undefined : ((json['endThickness'] as Array<any>).map(Keyframe1FromWire)),
         'orientedCaps': json['orientedCaps'] === undefined ? undefined : json['orientedCaps'] === null ? null : json['orientedCaps'],
-        'start': json['start'] == null ? undefined : ((json['start'] as Array<any>).map(Keyframe3FromJSON)),
-        'startThickness': json['startThickness'] == null ? undefined : ((json['startThickness'] as Array<any>).map(Keyframe1FromJSON)),
-        'thickness': json['thickness'] == null ? undefined : ((json['thickness'] as Array<any>).map(Keyframe1FromJSON)),
+        'start': json['start'] == null ? undefined : ((json['start'] as Array<any>).map(Keyframe3FromWire)),
+        'startThickness': json['startThickness'] == null ? undefined : ((json['startThickness'] as Array<any>).map(Keyframe1FromWire)),
+        'thickness': json['thickness'] == null ? undefined : ((json['thickness'] as Array<any>).map(Keyframe1FromWire)),
     };
 }
 
 /**
  * Encodes `Line3dInfo` as JSON-compatible data.
  */
-export function Line3dInfoToJSON(json: any): Line3dInfo {
-    return Line3dInfoToJSONTyped(json, false);
+export function Line3dInfoToWire(json: any): Line3dInfo {
+    return Line3dInfoToWireTyped(json, false);
 }
 
 /**
  * Encodes `Line3dInfo` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Line3dInfoToJSONTyped(value?: Line3dInfo | null, ignoreDiscriminator: boolean = false): any {
+export function Line3dInfoToWireTyped(value?: Line3dInfo | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object3dInfoToJSON)),
+        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object3dInfoToWire)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'exclude': value['exclude'],
         'index': value['index'],
-        'layer': OsbLayerToJSON(value['layer']),
+        'layer': OsbLayerToWire(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'name': value['name'],
-        'dimensions': Vector3ToJSON(value['dimensions']),
+        'dimensions': Vector3ToWire(value['dimensions']),
         'endTime': value['endTime'],
         'loopCount': value['loopCount'],
         'opacity': value['opacity'],
-        'orientation': Vector4ToJSON(value['orientation']),
+        'orientation': Vector4ToWire(value['orientation']),
         'origin': value['origin'],
-        'pivot': Vector3ToJSON(value['pivot']),
-        'position': Vector3ToJSON(value['position']),
-        'rotation': Vector3ToJSON(value['rotation']),
+        'pivot': Vector3ToWire(value['pivot']),
+        'position': Vector3ToWire(value['position']),
+        'rotation': Vector3ToWire(value['rotation']),
         'rotationX': value['rotationX'],
         'rotationY': value['rotationY'],
         'rotationZ': value['rotationZ'],
-        'scale': Vector3ToJSON(value['scale']),
+        'scale': Vector3ToWire(value['scale']),
         'sortIndex': value['sortIndex'],
-        'sorter': SorterTypeToJSON(value['sorter']),
+        'sorter': SorterTypeToWire(value['sorter']),
         'startTime': value['startTime'],
         'texturePath': value['texturePath'],
         'triggerCount': value['triggerCount'],
         'zDepth': value['zDepth'],
         'additive': value['additive'],
-        'color': Color4ToJSON(value['color']),
-        'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToJSON)),
-        'lodSprites': value['lodSprites'] == null ? undefined : ((value['lodSprites'] as Array<any>).map(LODSpriteInfoToJSON)),
+        'color': Color4ToWire(value['color']),
+        'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToWire)),
+        'lodSprites': value['lodSprites'] == null ? undefined : ((value['lodSprites'] as Array<any>).map(LODSpriteInfoToWire)),
         'bitmapSize': value['bitmapSize'],
         'capOverlap': value['capOverlap'],
         'capSprite': value['capSprite'],
@@ -281,12 +281,12 @@ export function Line3dInfoToJSONTyped(value?: Line3dInfo | null, ignoreDiscrimin
         'edgeSprite': value['edgeSprite'],
         'enableEndCap': value['enableEndCap'],
         'enableStartCap': value['enableStartCap'],
-        'end': value['end'] == null ? undefined : ((value['end'] as Array<any>).map(Keyframe3ToJSON)),
-        'endThickness': value['endThickness'] == null ? undefined : ((value['endThickness'] as Array<any>).map(Keyframe1ToJSON)),
+        'end': value['end'] == null ? undefined : ((value['end'] as Array<any>).map(Keyframe3ToWire)),
+        'endThickness': value['endThickness'] == null ? undefined : ((value['endThickness'] as Array<any>).map(Keyframe1ToWire)),
         'orientedCaps': value['orientedCaps'],
-        'start': value['start'] == null ? undefined : ((value['start'] as Array<any>).map(Keyframe3ToJSON)),
-        'startThickness': value['startThickness'] == null ? undefined : ((value['startThickness'] as Array<any>).map(Keyframe1ToJSON)),
-        'thickness': value['thickness'] == null ? undefined : ((value['thickness'] as Array<any>).map(Keyframe1ToJSON)),
+        'start': value['start'] == null ? undefined : ((value['start'] as Array<any>).map(Keyframe3ToWire)),
+        'startThickness': value['startThickness'] == null ? undefined : ((value['startThickness'] as Array<any>).map(Keyframe1ToWire)),
+        'thickness': value['thickness'] == null ? undefined : ((value['thickness'] as Array<any>).map(Keyframe1ToWire)),
     };
 }
 

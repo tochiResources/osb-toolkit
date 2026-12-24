@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { ImageColor } from '../../image/ImageColor';
 import {
-    ImageColorFromJSON,
-    ImageColorFromJSONTyped,
-    ImageColorToJSON,
-    ImageColorToJSONTyped,
+    ImageColorFromWire,
+    ImageColorFromWireTyped,
+    ImageColorToWire,
+    ImageColorToWireTyped,
 } from '../../image/ImageColor';
 import type { ImageOutline } from '../../image/ImageOutline';
 import {
-    ImageOutlineFromJSON,
-    ImageOutlineFromJSONTyped,
-    ImageOutlineToJSON,
-    ImageOutlineToJSONTyped,
+    ImageOutlineFromWire,
+    ImageOutlineFromWireTyped,
+    ImageOutlineToWire,
+    ImageOutlineToWireTyped,
 } from '../../image/ImageOutline';
 
 /**
@@ -67,20 +67,20 @@ export function instanceOfImageOutlineRequest(value: object): value is ImageOutl
 /**
  * Decodes JSON data into `ImageOutlineRequest`.
  */
-export function ImageOutlineRequestFromJSON(json: any): ImageOutlineRequest {
-    return ImageOutlineRequestFromJSONTyped(json, false);
+export function ImageOutlineRequestFromWire(json: any): ImageOutlineRequest {
+    return ImageOutlineRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImageOutlineRequest`, optionally ignoring discriminators.
  */
-export function ImageOutlineRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageOutlineRequest {
+export function ImageOutlineRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ImageOutlineRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': ImageColorFromJSON(json['color']),
+        'color': ImageColorFromWire(json['color']),
         'width': json['width'],
         'output': json['output'],
         'path': json['path'],
@@ -90,21 +90,21 @@ export function ImageOutlineRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `ImageOutlineRequest` as JSON-compatible data.
  */
-export function ImageOutlineRequestToJSON(json: any): ImageOutlineRequest {
-    return ImageOutlineRequestToJSONTyped(json, false);
+export function ImageOutlineRequestToWire(json: any): ImageOutlineRequest {
+    return ImageOutlineRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImageOutlineRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImageOutlineRequestToJSONTyped(value?: ImageOutlineRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ImageOutlineRequestToWireTyped(value?: ImageOutlineRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': ImageColorToJSON(value['color']),
+        'color': ImageColorToWire(value['color']),
         'width': value['width'],
         'output': value['output'],
         'path': value['path'],

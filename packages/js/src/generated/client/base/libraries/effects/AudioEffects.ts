@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { AudioEffectsAPI } from '../../../../api/effects/AudioEffectsAPI';
 import type { Effect } from '../../../../models/effects/Effect';
 import type { CreateBackwardsOptions, CreateBassTrebleOptions, CreateCompressorOptions, CreateDelayOptions, CreateDistortionOptions, CreateFlangeChorusOptions, CreateGateOptions, CreateHighLowPassOptions, CreateModulatorOptions, CreateParametricEQOptions, CreateReverbOptions, CreateStereoMixerOptions, CreateToneOptions } from '../../../options';
@@ -51,7 +50,7 @@ export abstract class AudioEffects {
             : (() => {
                   throw new TypeError(`createBackwards: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AudioEffectsAPI(this.configuration).createBackwards(options));
+        return new AudioEffectsAPI(this.configuration).createBackwards(options);
     }
 
     /**
@@ -87,7 +86,7 @@ export abstract class AudioEffects {
             : (() => {
                   throw new TypeError(`createBassTreble: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AudioEffectsAPI(this.configuration).createBassTreble(options));
+        return new AudioEffectsAPI(this.configuration).createBassTreble(options);
     }
 
     /**
@@ -129,7 +128,7 @@ export abstract class AudioEffects {
             : (() => {
                   throw new TypeError(`createCompressor: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AudioEffectsAPI(this.configuration).createCompressor(options));
+        return new AudioEffectsAPI(this.configuration).createCompressor(options);
     }
 
     /**
@@ -168,7 +167,7 @@ export abstract class AudioEffects {
             : (() => {
                   throw new TypeError(`createDelay: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AudioEffectsAPI(this.configuration).createDelay(options));
+        return new AudioEffectsAPI(this.configuration).createDelay(options);
     }
 
     /**
@@ -209,7 +208,7 @@ export abstract class AudioEffects {
             : (() => {
                   throw new TypeError(`createDistortion: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AudioEffectsAPI(this.configuration).createDistortion(options));
+        return new AudioEffectsAPI(this.configuration).createDistortion(options);
     }
 
     /**
@@ -252,7 +251,7 @@ export abstract class AudioEffects {
             : (() => {
                   throw new TypeError(`createFlangeChorus: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AudioEffectsAPI(this.configuration).createFlangeChorus(options));
+        return new AudioEffectsAPI(this.configuration).createFlangeChorus(options);
     }
 
     /**
@@ -290,7 +289,7 @@ export abstract class AudioEffects {
             : (() => {
                   throw new TypeError(`createGate: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AudioEffectsAPI(this.configuration).createGate(options));
+        return new AudioEffectsAPI(this.configuration).createGate(options);
     }
 
     /**
@@ -328,7 +327,7 @@ export abstract class AudioEffects {
             : (() => {
                   throw new TypeError(`createHighLowPass: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AudioEffectsAPI(this.configuration).createHighLowPass(options));
+        return new AudioEffectsAPI(this.configuration).createHighLowPass(options);
     }
 
     /**
@@ -366,7 +365,7 @@ export abstract class AudioEffects {
             : (() => {
                   throw new TypeError(`createModulator: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AudioEffectsAPI(this.configuration).createModulator(options));
+        return new AudioEffectsAPI(this.configuration).createModulator(options);
     }
 
     /**
@@ -412,7 +411,7 @@ export abstract class AudioEffects {
             : (() => {
                   throw new TypeError(`createParametricEQ: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AudioEffectsAPI(this.configuration).createParametricEQ(options));
+        return new AudioEffectsAPI(this.configuration).createParametricEQ(options);
     }
 
     /**
@@ -452,7 +451,7 @@ export abstract class AudioEffects {
             : (() => {
                   throw new TypeError(`createReverb: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AudioEffectsAPI(this.configuration).createReverb(options));
+        return new AudioEffectsAPI(this.configuration).createReverb(options);
     }
 
     /**
@@ -491,7 +490,7 @@ export abstract class AudioEffects {
             : (() => {
                   throw new TypeError(`createStereoMixer: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AudioEffectsAPI(this.configuration).createStereoMixer(options));
+        return new AudioEffectsAPI(this.configuration).createStereoMixer(options);
     }
 
     /**
@@ -532,6 +531,6 @@ export abstract class AudioEffects {
             : (() => {
                   throw new TypeError(`createTone: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new AudioEffectsAPI(this.configuration).createTone(options));
+        return new AudioEffectsAPI(this.configuration).createTone(options);
     }
 }

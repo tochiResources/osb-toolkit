@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Quaternion } from '../../core/Quaternion';
 import {
-    QuaternionFromJSON,
-    QuaternionFromJSONTyped,
-    QuaternionToJSON,
-    QuaternionToJSONTyped,
+    QuaternionFromWire,
+    QuaternionFromWireTyped,
+    QuaternionToWire,
+    QuaternionToWireTyped,
 } from '../../core/Quaternion';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfQuaternionConjugateRequest(value: object): value is Qu
 /**
  * Decodes JSON data into `QuaternionConjugateRequest`.
  */
-export function QuaternionConjugateRequestFromJSON(json: any): QuaternionConjugateRequest {
-    return QuaternionConjugateRequestFromJSONTyped(json, false);
+export function QuaternionConjugateRequestFromWire(json: any): QuaternionConjugateRequest {
+    return QuaternionConjugateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `QuaternionConjugateRequest`, optionally ignoring discriminators.
  */
-export function QuaternionConjugateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): QuaternionConjugateRequest {
+export function QuaternionConjugateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): QuaternionConjugateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'quaternion': QuaternionFromJSON(json['quaternion']),
+        'quaternion': QuaternionFromWire(json['quaternion']),
     };
 }
 
 /**
  * Encodes `QuaternionConjugateRequest` as JSON-compatible data.
  */
-export function QuaternionConjugateRequestToJSON(json: any): QuaternionConjugateRequest {
-    return QuaternionConjugateRequestToJSONTyped(json, false);
+export function QuaternionConjugateRequestToWire(json: any): QuaternionConjugateRequest {
+    return QuaternionConjugateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `QuaternionConjugateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function QuaternionConjugateRequestToJSONTyped(value?: QuaternionConjugateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function QuaternionConjugateRequestToWireTyped(value?: QuaternionConjugateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'quaternion': QuaternionToJSON(value['quaternion']),
+        'quaternion': QuaternionToWire(value['quaternion']),
     };
 }
 

@@ -15,31 +15,31 @@
 import { mapValues } from '../../../runtime';
 import type { Beatmap } from '../../beatmap/Beatmap';
 import {
-    BeatmapFromJSON,
-    BeatmapFromJSONTyped,
-    BeatmapToJSON,
-    BeatmapToJSONTyped,
+    BeatmapFromWire,
+    BeatmapFromWireTyped,
+    BeatmapToWire,
+    BeatmapToWireTyped,
 } from '../../beatmap/Beatmap';
 import type { GameplayCursorCreateOptions } from '../../media/GameplayCursorCreateOptions';
 import {
-    GameplayCursorCreateOptionsFromJSON,
-    GameplayCursorCreateOptionsFromJSONTyped,
-    GameplayCursorCreateOptionsToJSON,
-    GameplayCursorCreateOptionsToJSONTyped,
+    GameplayCursorCreateOptionsFromWire,
+    GameplayCursorCreateOptionsFromWireTyped,
+    GameplayCursorCreateOptionsToWire,
+    GameplayCursorCreateOptionsToWireTyped,
 } from '../../media/GameplayCursorCreateOptions';
 import type { GameplayOptions } from '../../media/GameplayOptions';
 import {
-    GameplayOptionsFromJSON,
-    GameplayOptionsFromJSONTyped,
-    GameplayOptionsToJSON,
-    GameplayOptionsToJSONTyped,
+    GameplayOptionsFromWire,
+    GameplayOptionsFromWireTyped,
+    GameplayOptionsToWire,
+    GameplayOptionsToWireTyped,
 } from '../../media/GameplayOptions';
 import type { ReplayMode } from '../../media/ReplayMode';
 import {
-    ReplayModeFromJSON,
-    ReplayModeFromJSONTyped,
-    ReplayModeToJSON,
-    ReplayModeToJSONTyped,
+    ReplayModeFromWire,
+    ReplayModeFromWireTyped,
+    ReplayModeToWire,
+    ReplayModeToWireTyped,
 } from '../../media/ReplayMode';
 
 /**
@@ -102,25 +102,25 @@ export function instanceOfLayerAutopilotCursorCreateRequest(value: object): valu
 /**
  * Decodes JSON data into `LayerAutopilotCursorCreateRequest`.
  */
-export function LayerAutopilotCursorCreateRequestFromJSON(json: any): LayerAutopilotCursorCreateRequest {
-    return LayerAutopilotCursorCreateRequestFromJSONTyped(json, false);
+export function LayerAutopilotCursorCreateRequestFromWire(json: any): LayerAutopilotCursorCreateRequest {
+    return LayerAutopilotCursorCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `LayerAutopilotCursorCreateRequest`, optionally ignoring discriminators.
  */
-export function LayerAutopilotCursorCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): LayerAutopilotCursorCreateRequest {
+export function LayerAutopilotCursorCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): LayerAutopilotCursorCreateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'beatmap': json['beatmap'] === undefined ? undefined : json['beatmap'] === null ? null : BeatmapFromJSON(json['beatmap']),
+        'beatmap': json['beatmap'] === undefined ? undefined : json['beatmap'] === null ? null : BeatmapFromWire(json['beatmap']),
         'directory': json['directory'] == null ? undefined : json['directory'],
-        'gameplay': json['gameplay'] === undefined ? undefined : json['gameplay'] === null ? null : GameplayOptionsFromJSON(json['gameplay']),
+        'gameplay': json['gameplay'] === undefined ? undefined : json['gameplay'] === null ? null : GameplayOptionsFromWire(json['gameplay']),
         'mods': json['mods'] === undefined ? undefined : json['mods'] === null ? null : json['mods'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'replayMode': json['replayMode'] === undefined ? undefined : json['replayMode'] === null ? null : ReplayModeFromJSON(json['replayMode']),
+        'replayMode': json['replayMode'] === undefined ? undefined : json['replayMode'] === null ? null : ReplayModeFromWire(json['replayMode']),
         'replayPath': json['replayPath'] === undefined ? undefined : json['replayPath'] === null ? null : json['replayPath'],
         'skinPath': json['skinPath'] === undefined ? undefined : json['skinPath'] === null ? null : json['skinPath'],
         'layer': json['layer'],
@@ -130,26 +130,26 @@ export function LayerAutopilotCursorCreateRequestFromJSONTyped(json: any, ignore
 /**
  * Encodes `LayerAutopilotCursorCreateRequest` as JSON-compatible data.
  */
-export function LayerAutopilotCursorCreateRequestToJSON(json: any): LayerAutopilotCursorCreateRequest {
-    return LayerAutopilotCursorCreateRequestToJSONTyped(json, false);
+export function LayerAutopilotCursorCreateRequestToWire(json: any): LayerAutopilotCursorCreateRequest {
+    return LayerAutopilotCursorCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `LayerAutopilotCursorCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function LayerAutopilotCursorCreateRequestToJSONTyped(value?: LayerAutopilotCursorCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function LayerAutopilotCursorCreateRequestToWireTyped(value?: LayerAutopilotCursorCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'beatmap': BeatmapToJSON(value['beatmap']),
+        'beatmap': BeatmapToWire(value['beatmap']),
         'directory': value['directory'],
-        'gameplay': GameplayOptionsToJSON(value['gameplay']),
+        'gameplay': GameplayOptionsToWire(value['gameplay']),
         'mods': value['mods'],
         'name': value['name'],
-        'replayMode': ReplayModeToJSON(value['replayMode']),
+        'replayMode': ReplayModeToWire(value['replayMode']),
         'replayPath': value['replayPath'],
         'skinPath': value['skinPath'],
         'layer': value['layer'],

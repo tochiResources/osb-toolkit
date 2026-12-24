@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -68,21 +68,21 @@ export function instanceOfCreateGridWipeRequest(value: object): value is CreateG
 /**
  * Decodes JSON data into `CreateGridWipeRequest`.
  */
-export function CreateGridWipeRequestFromJSON(json: any): CreateGridWipeRequest {
-    return CreateGridWipeRequestFromJSONTyped(json, false);
+export function CreateGridWipeRequestFromWire(json: any): CreateGridWipeRequest {
+    return CreateGridWipeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateGridWipeRequest`, optionally ignoring discriminators.
  */
-export function CreateGridWipeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateGridWipeRequest {
+export function CreateGridWipeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateGridWipeRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'border': json['border'] === undefined ? undefined : json['border'] === null ? null : json['border'],
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
         'completion': json['completion'] === undefined ? undefined : json['completion'] === null ? null : json['completion'],
         'reverse': json['reverse'] === undefined ? undefined : json['reverse'] === null ? null : json['reverse'],
         'rotation': json['rotation'] === undefined ? undefined : json['rotation'] === null ? null : json['rotation'],
@@ -94,14 +94,14 @@ export function CreateGridWipeRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `CreateGridWipeRequest` as JSON-compatible data.
  */
-export function CreateGridWipeRequestToJSON(json: any): CreateGridWipeRequest {
-    return CreateGridWipeRequestToJSONTyped(json, false);
+export function CreateGridWipeRequestToWire(json: any): CreateGridWipeRequest {
+    return CreateGridWipeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateGridWipeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateGridWipeRequestToJSONTyped(value?: CreateGridWipeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateGridWipeRequestToWireTyped(value?: CreateGridWipeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -109,7 +109,7 @@ export function CreateGridWipeRequestToJSONTyped(value?: CreateGridWipeRequest |
     return {
         
         'border': value['border'],
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'completion': value['completion'],
         'reverse': value['reverse'],
         'rotation': value['rotation'],

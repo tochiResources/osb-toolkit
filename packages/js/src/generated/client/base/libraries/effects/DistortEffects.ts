@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { DistortEffectsAPI } from '../../../../api/effects/DistortEffectsAPI';
 import type { Color4 } from '../../../../models/color/Color4';
 import type { Effect } from '../../../../models/effects/Effect';
@@ -65,7 +64,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createBezierWarp: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createBezierWarp(options));
+        return new DistortEffectsAPI(this.configuration).createBezierWarp(options);
     }
 
     /**
@@ -106,7 +105,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createBulge: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createBulge(options));
+        return new DistortEffectsAPI(this.configuration).createBulge(options);
     }
 
     /**
@@ -144,7 +143,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createCornerPin: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createCornerPin(options));
+        return new DistortEffectsAPI(this.configuration).createCornerPin(options);
     }
 
     /**
@@ -182,7 +181,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createDetailPreservingUpscale: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createDetailPreservingUpscale(options));
+        return new DistortEffectsAPI(this.configuration).createDetailPreservingUpscale(options);
     }
 
     /**
@@ -221,7 +220,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createDirectionalSmear: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createDirectionalSmear(options));
+        return new DistortEffectsAPI(this.configuration).createDirectionalSmear(options);
     }
 
     /**
@@ -263,7 +262,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createDisplacementMap: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createDisplacementMap(options));
+        return new DistortEffectsAPI(this.configuration).createDisplacementMap(options);
     }
 
     /**
@@ -305,7 +304,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createDualLensWarp: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createDualLensWarp(options));
+        return new DistortEffectsAPI(this.configuration).createDualLensWarp(options);
     }
 
     /**
@@ -343,7 +342,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createDualSplitWarp: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createDualSplitWarp(options));
+        return new DistortEffectsAPI(this.configuration).createDualSplitWarp(options);
     }
 
     /**
@@ -382,7 +381,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createFlexibleBend: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createFlexibleBend(options));
+        return new DistortEffectsAPI(this.configuration).createFlexibleBend(options);
     }
 
     /**
@@ -419,7 +418,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createLensDistortion: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createLensDistortion(options));
+        return new DistortEffectsAPI(this.configuration).createLensDistortion(options);
     }
 
     /**
@@ -466,7 +465,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createLiquify: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createLiquify(options));
+        return new DistortEffectsAPI(this.configuration).createLiquify(options);
     }
 
     /**
@@ -510,7 +509,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createMagnify: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createMagnify(options));
+        return new DistortEffectsAPI(this.configuration).createMagnify(options);
     }
 
     /**
@@ -547,7 +546,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createMeshWarp: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createMeshWarp(options));
+        return new DistortEffectsAPI(this.configuration).createMeshWarp(options);
     }
 
     /**
@@ -583,7 +582,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createMirror: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createMirror(options));
+        return new DistortEffectsAPI(this.configuration).createMirror(options);
     }
 
     /**
@@ -619,7 +618,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createOffset: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createOffset(options));
+        return new DistortEffectsAPI(this.configuration).createOffset(options);
     }
 
     /**
@@ -659,7 +658,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createOpticsCompensation: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createOpticsCompensation(options));
+        return new DistortEffectsAPI(this.configuration).createOpticsCompensation(options);
     }
 
     /**
@@ -709,7 +708,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createOrganicDisplacement: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createOrganicDisplacement(options));
+        return new DistortEffectsAPI(this.configuration).createOrganicDisplacement(options);
     }
 
     /**
@@ -752,7 +751,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createPageCurl: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createPageCurl(options));
+        return new DistortEffectsAPI(this.configuration).createPageCurl(options);
     }
 
     /**
@@ -796,7 +795,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createPerspectivePin: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createPerspectivePin(options));
+        return new DistortEffectsAPI(this.configuration).createPerspectivePin(options);
     }
 
     /**
@@ -832,7 +831,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createPolarCoordinates: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createPolarCoordinates(options));
+        return new DistortEffectsAPI(this.configuration).createPolarCoordinates(options);
     }
 
     /**
@@ -871,7 +870,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createPulsedRipple: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createPulsedRipple(options));
+        return new DistortEffectsAPI(this.configuration).createPulsedRipple(options);
     }
 
     /**
@@ -906,7 +905,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createPuppet: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createPuppet(options));
+        return new DistortEffectsAPI(this.configuration).createPuppet(options);
     }
 
     /**
@@ -946,7 +945,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createReshape: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createReshape(options));
+        return new DistortEffectsAPI(this.configuration).createReshape(options);
     }
 
     /**
@@ -987,7 +986,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createRipple: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createRipple(options));
+        return new DistortEffectsAPI(this.configuration).createRipple(options);
     }
 
     /**
@@ -1026,7 +1025,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createRollingShutterRepair: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createRollingShutterRepair(options));
+        return new DistortEffectsAPI(this.configuration).createRollingShutterRepair(options);
     }
 
     /**
@@ -1063,7 +1062,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createScaledTiles: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createScaledTiles(options));
+        return new DistortEffectsAPI(this.configuration).createScaledTiles(options);
     }
 
     /**
@@ -1103,7 +1102,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createSlant: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createSlant(options));
+        return new DistortEffectsAPI(this.configuration).createSlant(options);
     }
 
     /**
@@ -1145,7 +1144,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createSmear: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createSmear(options));
+        return new DistortEffectsAPI(this.configuration).createSmear(options);
     }
 
     /**
@@ -1181,7 +1180,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createSpherize: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createSpherize(options));
+        return new DistortEffectsAPI(this.configuration).createSpherize(options);
     }
 
     /**
@@ -1218,7 +1217,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createSplitWarp: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createSplitWarp(options));
+        return new DistortEffectsAPI(this.configuration).createSplitWarp(options);
     }
 
     /**
@@ -1257,7 +1256,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createTileGrid: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createTileGrid(options));
+        return new DistortEffectsAPI(this.configuration).createTileGrid(options);
     }
 
     /**
@@ -1303,7 +1302,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createTransform: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createTransform(options));
+        return new DistortEffectsAPI(this.configuration).createTransform(options);
     }
 
     /**
@@ -1349,7 +1348,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createTurbulentDisplace: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createTurbulentDisplace(options));
+        return new DistortEffectsAPI(this.configuration).createTurbulentDisplace(options);
     }
 
     /**
@@ -1386,7 +1385,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createTwirl: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createTwirl(options));
+        return new DistortEffectsAPI(this.configuration).createTwirl(options);
     }
 
     /**
@@ -1423,7 +1422,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createTwirlLegacy: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createTwirlLegacy(options));
+        return new DistortEffectsAPI(this.configuration).createTwirlLegacy(options);
     }
 
     /**
@@ -1462,7 +1461,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createTwoPointBend: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createTwoPointBend(options));
+        return new DistortEffectsAPI(this.configuration).createTwoPointBend(options);
     }
 
     /**
@@ -1501,7 +1500,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createWarp: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createWarp(options));
+        return new DistortEffectsAPI(this.configuration).createWarp(options);
     }
 
     /**
@@ -1559,7 +1558,7 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createWarpStabilizer: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createWarpStabilizer(options));
+        return new DistortEffectsAPI(this.configuration).createWarpStabilizer(options);
     }
 
     /**
@@ -1601,6 +1600,6 @@ export abstract class DistortEffects {
             : (() => {
                   throw new TypeError(`createWaveWarp: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new DistortEffectsAPI(this.configuration).createWaveWarp(options));
+        return new DistortEffectsAPI(this.configuration).createWaveWarp(options);
     }
 }

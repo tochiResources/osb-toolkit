@@ -23,7 +23,7 @@ export interface ProjectBytesRequest {
     /**
      * The archive bytes.
      */
-    bytes: Array<number>;
+    bytes: Uint8Array;
 }
 
 
@@ -38,14 +38,14 @@ export function instanceOfProjectBytesRequest(value: object): value is ProjectBy
 /**
  * Decodes JSON data into `ProjectBytesRequest`.
  */
-export function ProjectBytesRequestFromJSON(json: any): ProjectBytesRequest {
-    return ProjectBytesRequestFromJSONTyped(json, false);
+export function ProjectBytesRequestFromWire(json: any): ProjectBytesRequest {
+    return ProjectBytesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ProjectBytesRequest`, optionally ignoring discriminators.
  */
-export function ProjectBytesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProjectBytesRequest {
+export function ProjectBytesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ProjectBytesRequest {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function ProjectBytesRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `ProjectBytesRequest` as JSON-compatible data.
  */
-export function ProjectBytesRequestToJSON(json: any): ProjectBytesRequest {
-    return ProjectBytesRequestToJSONTyped(json, false);
+export function ProjectBytesRequestToWire(json: any): ProjectBytesRequest {
+    return ProjectBytesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ProjectBytesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ProjectBytesRequestToJSONTyped(value?: ProjectBytesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ProjectBytesRequestToWireTyped(value?: ProjectBytesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -57,14 +57,14 @@ export function instanceOfEasingSampleBezierRequest(value: object): value is Eas
 /**
  * Decodes JSON data into `EasingSampleBezierRequest`.
  */
-export function EasingSampleBezierRequestFromJSON(json: any): EasingSampleBezierRequest {
-    return EasingSampleBezierRequestFromJSONTyped(json, false);
+export function EasingSampleBezierRequestFromWire(json: any): EasingSampleBezierRequest {
+    return EasingSampleBezierRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EasingSampleBezierRequest`, optionally ignoring discriminators.
  */
-export function EasingSampleBezierRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): EasingSampleBezierRequest {
+export function EasingSampleBezierRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): EasingSampleBezierRequest {
     if (json == null) {
         return json;
     }
@@ -81,14 +81,14 @@ export function EasingSampleBezierRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `EasingSampleBezierRequest` as JSON-compatible data.
  */
-export function EasingSampleBezierRequestToJSON(json: any): EasingSampleBezierRequest {
-    return EasingSampleBezierRequestToJSONTyped(json, false);
+export function EasingSampleBezierRequestToWire(json: any): EasingSampleBezierRequest {
+    return EasingSampleBezierRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `EasingSampleBezierRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EasingSampleBezierRequestToJSONTyped(value?: EasingSampleBezierRequest | null, ignoreDiscriminator: boolean = false): any {
+export function EasingSampleBezierRequestToWireTyped(value?: EasingSampleBezierRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

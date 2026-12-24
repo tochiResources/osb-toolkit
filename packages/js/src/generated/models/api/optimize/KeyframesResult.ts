@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { ChannelKeyframe } from '../../keyframe/ChannelKeyframe';
 import {
-    ChannelKeyframeFromJSON,
-    ChannelKeyframeFromJSONTyped,
-    ChannelKeyframeToJSON,
-    ChannelKeyframeToJSONTyped,
+    ChannelKeyframeFromWire,
+    ChannelKeyframeFromWireTyped,
+    ChannelKeyframeToWire,
+    ChannelKeyframeToWireTyped,
 } from '../../keyframe/ChannelKeyframe';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfKeyframesResult(value: object): value is KeyframesResu
 /**
  * Decodes JSON data into `KeyframesResult`.
  */
-export function KeyframesResultFromJSON(json: any): KeyframesResult {
-    return KeyframesResultFromJSONTyped(json, false);
+export function KeyframesResultFromWire(json: any): KeyframesResult {
+    return KeyframesResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `KeyframesResult`, optionally ignoring discriminators.
  */
-export function KeyframesResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): KeyframesResult {
+export function KeyframesResultFromWireTyped(json: any, ignoreDiscriminator: boolean): KeyframesResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'keyframes': ((json['keyframes'] as Array<any>).map(ChannelKeyframeFromJSON)),
+        'keyframes': ((json['keyframes'] as Array<any>).map(ChannelKeyframeFromWire)),
     };
 }
 
 /**
  * Encodes `KeyframesResult` as JSON-compatible data.
  */
-export function KeyframesResultToJSON(json: any): KeyframesResult {
-    return KeyframesResultToJSONTyped(json, false);
+export function KeyframesResultToWire(json: any): KeyframesResult {
+    return KeyframesResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `KeyframesResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function KeyframesResultToJSONTyped(value?: KeyframesResult | null, ignoreDiscriminator: boolean = false): any {
+export function KeyframesResultToWireTyped(value?: KeyframesResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'keyframes': ((value['keyframes'] as Array<any>).map(ChannelKeyframeToJSON)),
+        'keyframes': ((value['keyframes'] as Array<any>).map(ChannelKeyframeToWire)),
     };
 }
 

@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -147,14 +147,14 @@ export function instanceOfCreateLightningRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateLightningRequest`.
  */
-export function CreateLightningRequestFromJSON(json: any): CreateLightningRequest {
-    return CreateLightningRequestFromJSONTyped(json, false);
+export function CreateLightningRequestFromWire(json: any): CreateLightningRequest {
+    return CreateLightningRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateLightningRequest`, optionally ignoring discriminators.
  */
-export function CreateLightningRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateLightningRequest {
+export function CreateLightningRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateLightningRequest {
     if (json == null) {
         return json;
     }
@@ -170,10 +170,10 @@ export function CreateLightningRequestFromJSONTyped(json: any, ignoreDiscriminat
         'coreWidth': json['coreWidth'] === undefined ? undefined : json['coreWidth'] === null ? null : json['coreWidth'],
         'detailAmplitude': json['detailAmplitude'] === undefined ? undefined : json['detailAmplitude'] === null ? null : json['detailAmplitude'],
         'detailLevel': json['detailLevel'] === undefined ? undefined : json['detailLevel'] === null ? null : json['detailLevel'],
-        'endPoint': json['endPoint'] === undefined ? undefined : json['endPoint'] === null ? null : Vector2FromJSON(json['endPoint']),
+        'endPoint': json['endPoint'] === undefined ? undefined : json['endPoint'] === null ? null : Vector2FromWire(json['endPoint']),
         'fixedEndpoint': json['fixedEndpoint'] === undefined ? undefined : json['fixedEndpoint'] === null ? null : json['fixedEndpoint'],
-        'insideColor': json['insideColor'] === undefined ? undefined : json['insideColor'] === null ? null : Color4FromJSON(json['insideColor']),
-        'outsideColor': json['outsideColor'] === undefined ? undefined : json['outsideColor'] === null ? null : Color4FromJSON(json['outsideColor']),
+        'insideColor': json['insideColor'] === undefined ? undefined : json['insideColor'] === null ? null : Color4FromWire(json['insideColor']),
+        'outsideColor': json['outsideColor'] === undefined ? undefined : json['outsideColor'] === null ? null : Color4FromWire(json['outsideColor']),
         'pullDirection': json['pullDirection'] === undefined ? undefined : json['pullDirection'] === null ? null : json['pullDirection'],
         'pullForce': json['pullForce'] === undefined ? undefined : json['pullForce'] === null ? null : json['pullForce'],
         'randomSeed': json['randomSeed'] === undefined ? undefined : json['randomSeed'] === null ? null : json['randomSeed'],
@@ -182,7 +182,7 @@ export function CreateLightningRequestFromJSONTyped(json: any, ignoreDiscriminat
         'segments': json['segments'] === undefined ? undefined : json['segments'] === null ? null : json['segments'],
         'speed': json['speed'] === undefined ? undefined : json['speed'] === null ? null : json['speed'],
         'stability': json['stability'] === undefined ? undefined : json['stability'] === null ? null : json['stability'],
-        'startPoint': json['startPoint'] === undefined ? undefined : json['startPoint'] === null ? null : Vector2FromJSON(json['startPoint']),
+        'startPoint': json['startPoint'] === undefined ? undefined : json['startPoint'] === null ? null : Vector2FromWire(json['startPoint']),
         'width': json['width'] === undefined ? undefined : json['width'] === null ? null : json['width'],
         'widthVariation': json['widthVariation'] === undefined ? undefined : json['widthVariation'] === null ? null : json['widthVariation'],
     };
@@ -191,14 +191,14 @@ export function CreateLightningRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateLightningRequest` as JSON-compatible data.
  */
-export function CreateLightningRequestToJSON(json: any): CreateLightningRequest {
-    return CreateLightningRequestToJSONTyped(json, false);
+export function CreateLightningRequestToWire(json: any): CreateLightningRequest {
+    return CreateLightningRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateLightningRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateLightningRequestToJSONTyped(value?: CreateLightningRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateLightningRequestToWireTyped(value?: CreateLightningRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -215,10 +215,10 @@ export function CreateLightningRequestToJSONTyped(value?: CreateLightningRequest
         'coreWidth': value['coreWidth'],
         'detailAmplitude': value['detailAmplitude'],
         'detailLevel': value['detailLevel'],
-        'endPoint': Vector2ToJSON(value['endPoint']),
+        'endPoint': Vector2ToWire(value['endPoint']),
         'fixedEndpoint': value['fixedEndpoint'],
-        'insideColor': Color4ToJSON(value['insideColor']),
-        'outsideColor': Color4ToJSON(value['outsideColor']),
+        'insideColor': Color4ToWire(value['insideColor']),
+        'outsideColor': Color4ToWire(value['outsideColor']),
         'pullDirection': value['pullDirection'],
         'pullForce': value['pullForce'],
         'randomSeed': value['randomSeed'],
@@ -227,7 +227,7 @@ export function CreateLightningRequestToJSONTyped(value?: CreateLightningRequest
         'segments': value['segments'],
         'speed': value['speed'],
         'stability': value['stability'],
-        'startPoint': Vector2ToJSON(value['startPoint']),
+        'startPoint': Vector2ToWire(value['startPoint']),
         'width': value['width'],
         'widthVariation': value['widthVariation'],
     };

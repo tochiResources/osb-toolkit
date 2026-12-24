@@ -37,14 +37,14 @@ export function instanceOfEffectLayerGetEffectsRequest(value: object): value is 
 /**
  * Decodes JSON data into `EffectLayerGetEffectsRequest`.
  */
-export function EffectLayerGetEffectsRequestFromJSON(json: any): EffectLayerGetEffectsRequest {
-    return EffectLayerGetEffectsRequestFromJSONTyped(json, false);
+export function EffectLayerGetEffectsRequestFromWire(json: any): EffectLayerGetEffectsRequest {
+    return EffectLayerGetEffectsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EffectLayerGetEffectsRequest`, optionally ignoring discriminators.
  */
-export function EffectLayerGetEffectsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): EffectLayerGetEffectsRequest {
+export function EffectLayerGetEffectsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): EffectLayerGetEffectsRequest {
     if (json == null) {
         return json;
     }
@@ -57,14 +57,14 @@ export function EffectLayerGetEffectsRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `EffectLayerGetEffectsRequest` as JSON-compatible data.
  */
-export function EffectLayerGetEffectsRequestToJSON(json: any): EffectLayerGetEffectsRequest {
-    return EffectLayerGetEffectsRequestToJSONTyped(json, false);
+export function EffectLayerGetEffectsRequestToWire(json: any): EffectLayerGetEffectsRequest {
+    return EffectLayerGetEffectsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `EffectLayerGetEffectsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EffectLayerGetEffectsRequestToJSONTyped(value?: EffectLayerGetEffectsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function EffectLayerGetEffectsRequestToWireTyped(value?: EffectLayerGetEffectsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

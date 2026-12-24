@@ -15,228 +15,228 @@
 import * as runtime from '../../runtime';
 import {
     type ChannelResult,
-    ChannelResultFromJSON,
-    ChannelResultToJSON,
+    ChannelResultFromWire,
+    ChannelResultToWire,
 } from '../../models/index';
 import {
     type ColorAdjustHueRequest,
-    ColorAdjustHueRequestFromJSON,
-    ColorAdjustHueRequestToJSON,
+    ColorAdjustHueRequestFromWire,
+    ColorAdjustHueRequestToWire,
 } from '../../models/index';
 import {
     type ColorApplyChannelRequest,
-    ColorApplyChannelRequestFromJSON,
-    ColorApplyChannelRequestToJSON,
+    ColorApplyChannelRequestFromWire,
+    ColorApplyChannelRequestToWire,
 } from '../../models/index';
 import {
     type ColorApplyRequest,
-    ColorApplyRequestFromJSON,
-    ColorApplyRequestToJSON,
+    ColorApplyRequestFromWire,
+    ColorApplyRequestToWire,
 } from '../../models/index';
 import {
     type ColorComplementRequest,
-    ColorComplementRequestFromJSON,
-    ColorComplementRequestToJSON,
+    ColorComplementRequestFromWire,
+    ColorComplementRequestToWire,
 } from '../../models/index';
 import {
     type ColorDarkenRequest,
-    ColorDarkenRequestFromJSON,
-    ColorDarkenRequestToJSON,
+    ColorDarkenRequestFromWire,
+    ColorDarkenRequestToWire,
 } from '../../models/index';
 import {
     type ColorDesaturateRequest,
-    ColorDesaturateRequestFromJSON,
-    ColorDesaturateRequestToJSON,
+    ColorDesaturateRequestFromWire,
+    ColorDesaturateRequestToWire,
 } from '../../models/index';
 import {
     type ColorFadeInRequest,
-    ColorFadeInRequestFromJSON,
-    ColorFadeInRequestToJSON,
+    ColorFadeInRequestFromWire,
+    ColorFadeInRequestToWire,
 } from '../../models/index';
 import {
     type ColorFadeOutRequest,
-    ColorFadeOutRequestFromJSON,
-    ColorFadeOutRequestToJSON,
+    ColorFadeOutRequestFromWire,
+    ColorFadeOutRequestToWire,
 } from '../../models/index';
 import {
     type ColorFadeRequest,
-    ColorFadeRequestFromJSON,
-    ColorFadeRequestToJSON,
+    ColorFadeRequestFromWire,
+    ColorFadeRequestToWire,
 } from '../../models/index';
 import {
     type ColorFromHsbRequest,
-    ColorFromHsbRequestFromJSON,
-    ColorFromHsbRequestToJSON,
+    ColorFromHsbRequestFromWire,
+    ColorFromHsbRequestToWire,
 } from '../../models/index';
 import {
     type ColorFromHslRequest,
-    ColorFromHslRequestFromJSON,
-    ColorFromHslRequestToJSON,
+    ColorFromHslRequestFromWire,
+    ColorFromHslRequestToWire,
 } from '../../models/index';
 import {
     type ColorFromSpaceRequest,
-    ColorFromSpaceRequestFromJSON,
-    ColorFromSpaceRequestToJSON,
+    ColorFromSpaceRequestFromWire,
+    ColorFromSpaceRequestToWire,
 } from '../../models/index';
 import {
     type ColorGradientChannelRequest,
-    ColorGradientChannelRequestFromJSON,
-    ColorGradientChannelRequestToJSON,
+    ColorGradientChannelRequestFromWire,
+    ColorGradientChannelRequestToWire,
 } from '../../models/index';
 import {
     type ColorGradientRequest,
-    ColorGradientRequestFromJSON,
-    ColorGradientRequestToJSON,
+    ColorGradientRequestFromWire,
+    ColorGradientRequestToWire,
 } from '../../models/index';
 import {
     type ColorGrayscaleRequest,
-    ColorGrayscaleRequestFromJSON,
-    ColorGrayscaleRequestToJSON,
+    ColorGrayscaleRequestFromWire,
+    ColorGrayscaleRequestToWire,
 } from '../../models/index';
 import {
     type ColorInvertRequest,
-    ColorInvertRequestFromJSON,
-    ColorInvertRequestToJSON,
+    ColorInvertRequestFromWire,
+    ColorInvertRequestToWire,
 } from '../../models/index';
 import {
     type ColorLerpRequest,
-    ColorLerpRequestFromJSON,
-    ColorLerpRequestToJSON,
+    ColorLerpRequestFromWire,
+    ColorLerpRequestToWire,
 } from '../../models/index';
 import {
     type ColorLightenRequest,
-    ColorLightenRequestFromJSON,
-    ColorLightenRequestToJSON,
+    ColorLightenRequestFromWire,
+    ColorLightenRequestToWire,
 } from '../../models/index';
 import {
     type ColorMixRequest,
-    ColorMixRequestFromJSON,
-    ColorMixRequestToJSON,
+    ColorMixRequestFromWire,
+    ColorMixRequestToWire,
 } from '../../models/index';
 import {
     type ColorMultiplyRgbRequest,
-    ColorMultiplyRgbRequestFromJSON,
-    ColorMultiplyRgbRequestToJSON,
+    ColorMultiplyRgbRequestFromWire,
+    ColorMultiplyRgbRequestToWire,
 } from '../../models/index';
 import {
     type ColorNamedRequest,
-    ColorNamedRequestFromJSON,
-    ColorNamedRequestToJSON,
+    ColorNamedRequestFromWire,
+    ColorNamedRequestToWire,
 } from '../../models/index';
 import {
     type ColorOffsetChannelRequest,
-    ColorOffsetChannelRequestFromJSON,
-    ColorOffsetChannelRequestToJSON,
+    ColorOffsetChannelRequestFromWire,
+    ColorOffsetChannelRequestToWire,
 } from '../../models/index';
 import {
     type ColorOffsetRequest,
-    ColorOffsetRequestFromJSON,
-    ColorOffsetRequestToJSON,
+    ColorOffsetRequestFromWire,
+    ColorOffsetRequestToWire,
 } from '../../models/index';
 import {
     type ColorOpacifyRequest,
-    ColorOpacifyRequestFromJSON,
-    ColorOpacifyRequestToJSON,
+    ColorOpacifyRequestFromWire,
+    ColorOpacifyRequestToWire,
 } from '../../models/index';
 import {
     type ColorRandomizeChannelRequest,
-    ColorRandomizeChannelRequestFromJSON,
-    ColorRandomizeChannelRequestToJSON,
+    ColorRandomizeChannelRequestFromWire,
+    ColorRandomizeChannelRequestToWire,
 } from '../../models/index';
 import {
     type ColorRandomizeRequest,
-    ColorRandomizeRequestFromJSON,
-    ColorRandomizeRequestToJSON,
+    ColorRandomizeRequestFromWire,
+    ColorRandomizeRequestToWire,
 } from '../../models/index';
 import {
     type ColorResult,
-    ColorResultFromJSON,
-    ColorResultToJSON,
+    ColorResultFromWire,
+    ColorResultToWire,
 } from '../../models/index';
 import {
     type ColorRotateHueRequest,
-    ColorRotateHueRequestFromJSON,
-    ColorRotateHueRequestToJSON,
+    ColorRotateHueRequestFromWire,
+    ColorRotateHueRequestToWire,
 } from '../../models/index';
 import {
     type ColorSaturateRequest,
-    ColorSaturateRequestFromJSON,
-    ColorSaturateRequestToJSON,
+    ColorSaturateRequestFromWire,
+    ColorSaturateRequestToWire,
 } from '../../models/index';
 import {
     type ColorScaleChannelRequest,
-    ColorScaleChannelRequestFromJSON,
-    ColorScaleChannelRequestToJSON,
+    ColorScaleChannelRequestFromWire,
+    ColorScaleChannelRequestToWire,
 } from '../../models/index';
 import {
     type ColorScaleRequest,
-    ColorScaleRequestFromJSON,
-    ColorScaleRequestToJSON,
+    ColorScaleRequestFromWire,
+    ColorScaleRequestToWire,
 } from '../../models/index';
 import {
     type ColorSetComponentRequest,
-    ColorSetComponentRequestFromJSON,
-    ColorSetComponentRequestToJSON,
+    ColorSetComponentRequestFromWire,
+    ColorSetComponentRequestToWire,
 } from '../../models/index';
 import {
     type ColorShadeRequest,
-    ColorShadeRequestFromJSON,
-    ColorShadeRequestToJSON,
+    ColorShadeRequestFromWire,
+    ColorShadeRequestToWire,
 } from '../../models/index';
 import {
     type ColorTintRequest,
-    ColorTintRequestFromJSON,
-    ColorTintRequestToJSON,
+    ColorTintRequestFromWire,
+    ColorTintRequestToWire,
 } from '../../models/index';
 import {
     type ColorToHslRequest,
-    ColorToHslRequestFromJSON,
-    ColorToHslRequestToJSON,
+    ColorToHslRequestFromWire,
+    ColorToHslRequestToWire,
 } from '../../models/index';
 import {
     type ColorToRgba8Request,
-    ColorToRgba8RequestFromJSON,
-    ColorToRgba8RequestToJSON,
+    ColorToRgba8RequestFromWire,
+    ColorToRgba8RequestToWire,
 } from '../../models/index';
 import {
     type ColorToSpaceRequest,
-    ColorToSpaceRequestFromJSON,
-    ColorToSpaceRequestToJSON,
+    ColorToSpaceRequestFromWire,
+    ColorToSpaceRequestToWire,
 } from '../../models/index';
 import {
     type ColorTransparentizeRequest,
-    ColorTransparentizeRequestFromJSON,
-    ColorTransparentizeRequestToJSON,
+    ColorTransparentizeRequestFromWire,
+    ColorTransparentizeRequestToWire,
 } from '../../models/index';
 import {
     type ColorWithAlphaRequest,
-    ColorWithAlphaRequestFromJSON,
-    ColorWithAlphaRequestToJSON,
+    ColorWithAlphaRequestFromWire,
+    ColorWithAlphaRequestToWire,
 } from '../../models/index';
 import {
     type HelperRequest,
-    HelperRequestFromJSON,
-    HelperRequestToJSON,
+    HelperRequestFromWire,
+    HelperRequestToWire,
 } from '../../models/index';
 import {
     type HelperResult,
-    HelperResultFromJSON,
-    HelperResultToJSON,
+    HelperResultFromWire,
+    HelperResultToWire,
 } from '../../models/index';
 import {
     type NumberListResult,
-    NumberListResultFromJSON,
-    NumberListResultToJSON,
+    NumberListResultFromWire,
+    NumberListResultToWire,
 } from '../../models/index';
 import {
     type RgbaColorResult,
-    RgbaColorResultFromJSON,
-    RgbaColorResultToJSON,
+    RgbaColorResultFromWire,
+    RgbaColorResultToWire,
 } from '../../models/index';
 import {
     type Vector4Result,
-    Vector4ResultFromJSON,
-    Vector4ResultToJSON,
+    Vector4ResultFromWire,
+    Vector4ResultToWire,
 } from '../../models/index';
 
 /**
@@ -267,9 +267,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorAdjustHueRequestToJSON(requestParameters['colorAdjustHueRequest']),
+            body: ColorAdjustHueRequestToWire(colorAdjustHueRequest),
+            onProgress: (colorAdjustHueRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -294,9 +295,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorApplyRequestToJSON(requestParameters['colorApplyRequest']),
+            body: ColorApplyRequestToWire(colorApplyRequest),
+            onProgress: (colorApplyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -321,9 +323,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorApplyChannelRequestToJSON(requestParameters['colorApplyChannelRequest']),
+            body: ColorApplyChannelRequestToWire(colorApplyChannelRequest),
+            onProgress: (colorApplyChannelRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ChannelResultFromJSON(response.json());
+        return ChannelResultFromWire(response.json());
     }
 
     /**
@@ -348,9 +351,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: HelperRequestToJSON(requestParameters['helperRequest']),
+            body: HelperRequestToWire(helperRequest),
+            onProgress: (helperRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return HelperResultFromJSON(response.json());
+        return HelperResultFromWire(response.json());
     }
 
     /**
@@ -375,9 +379,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorComplementRequestToJSON(requestParameters['colorComplementRequest']),
+            body: ColorComplementRequestToWire(colorComplementRequest),
+            onProgress: (colorComplementRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -402,9 +407,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorDarkenRequestToJSON(requestParameters['colorDarkenRequest']),
+            body: ColorDarkenRequestToWire(colorDarkenRequest),
+            onProgress: (colorDarkenRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -429,9 +435,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorDesaturateRequestToJSON(requestParameters['colorDesaturateRequest']),
+            body: ColorDesaturateRequestToWire(colorDesaturateRequest),
+            onProgress: (colorDesaturateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -456,9 +463,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorFadeRequestToJSON(requestParameters['colorFadeRequest']),
+            body: ColorFadeRequestToWire(colorFadeRequest),
+            onProgress: (colorFadeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -483,9 +491,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorFadeInRequestToJSON(requestParameters['colorFadeInRequest']),
+            body: ColorFadeInRequestToWire(colorFadeInRequest),
+            onProgress: (colorFadeInRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -510,9 +519,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorFadeOutRequestToJSON(requestParameters['colorFadeOutRequest']),
+            body: ColorFadeOutRequestToWire(colorFadeOutRequest),
+            onProgress: (colorFadeOutRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -537,9 +547,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorFromHsbRequestToJSON(requestParameters['colorFromHsbRequest']),
+            body: ColorFromHsbRequestToWire(colorFromHsbRequest),
+            onProgress: (colorFromHsbRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -564,9 +575,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorFromHslRequestToJSON(requestParameters['colorFromHslRequest']),
+            body: ColorFromHslRequestToWire(colorFromHslRequest),
+            onProgress: (colorFromHslRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -591,9 +603,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorFromSpaceRequestToJSON(requestParameters['colorFromSpaceRequest']),
+            body: ColorFromSpaceRequestToWire(colorFromSpaceRequest),
+            onProgress: (colorFromSpaceRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -618,9 +631,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorGradientRequestToJSON(requestParameters['colorGradientRequest']),
+            body: ColorGradientRequestToWire(colorGradientRequest),
+            onProgress: (colorGradientRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -645,9 +659,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorGradientChannelRequestToJSON(requestParameters['colorGradientChannelRequest']),
+            body: ColorGradientChannelRequestToWire(colorGradientChannelRequest),
+            onProgress: (colorGradientChannelRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ChannelResultFromJSON(response.json());
+        return ChannelResultFromWire(response.json());
     }
 
     /**
@@ -672,9 +687,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorGrayscaleRequestToJSON(requestParameters['colorGrayscaleRequest']),
+            body: ColorGrayscaleRequestToWire(colorGrayscaleRequest),
+            onProgress: (colorGrayscaleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -699,9 +715,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorInvertRequestToJSON(requestParameters['colorInvertRequest']),
+            body: ColorInvertRequestToWire(colorInvertRequest),
+            onProgress: (colorInvertRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -726,9 +743,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorLerpRequestToJSON(requestParameters['colorLerpRequest']),
+            body: ColorLerpRequestToWire(colorLerpRequest),
+            onProgress: (colorLerpRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -753,9 +771,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorLightenRequestToJSON(requestParameters['colorLightenRequest']),
+            body: ColorLightenRequestToWire(colorLightenRequest),
+            onProgress: (colorLightenRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -780,9 +799,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorMixRequestToJSON(requestParameters['colorMixRequest']),
+            body: ColorMixRequestToWire(colorMixRequest),
+            onProgress: (colorMixRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -807,9 +827,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorMultiplyRgbRequestToJSON(requestParameters['colorMultiplyRgbRequest']),
+            body: ColorMultiplyRgbRequestToWire(colorMultiplyRgbRequest),
+            onProgress: (colorMultiplyRgbRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -834,9 +855,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorNamedRequestToJSON(requestParameters['colorNamedRequest']),
+            body: ColorNamedRequestToWire(colorNamedRequest),
+            onProgress: (colorNamedRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -861,9 +883,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorOffsetRequestToJSON(requestParameters['colorOffsetRequest']),
+            body: ColorOffsetRequestToWire(colorOffsetRequest),
+            onProgress: (colorOffsetRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -888,9 +911,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorOffsetChannelRequestToJSON(requestParameters['colorOffsetChannelRequest']),
+            body: ColorOffsetChannelRequestToWire(colorOffsetChannelRequest),
+            onProgress: (colorOffsetChannelRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ChannelResultFromJSON(response.json());
+        return ChannelResultFromWire(response.json());
     }
 
     /**
@@ -915,9 +939,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorOpacifyRequestToJSON(requestParameters['colorOpacifyRequest']),
+            body: ColorOpacifyRequestToWire(colorOpacifyRequest),
+            onProgress: (colorOpacifyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -942,9 +967,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorRandomizeRequestToJSON(requestParameters['colorRandomizeRequest']),
+            body: ColorRandomizeRequestToWire(colorRandomizeRequest),
+            onProgress: (colorRandomizeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -969,9 +995,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorRandomizeChannelRequestToJSON(requestParameters['colorRandomizeChannelRequest']),
+            body: ColorRandomizeChannelRequestToWire(colorRandomizeChannelRequest),
+            onProgress: (colorRandomizeChannelRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ChannelResultFromJSON(response.json());
+        return ChannelResultFromWire(response.json());
     }
 
     /**
@@ -996,9 +1023,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorRotateHueRequestToJSON(requestParameters['colorRotateHueRequest']),
+            body: ColorRotateHueRequestToWire(colorRotateHueRequest),
+            onProgress: (colorRotateHueRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -1023,9 +1051,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorSaturateRequestToJSON(requestParameters['colorSaturateRequest']),
+            body: ColorSaturateRequestToWire(colorSaturateRequest),
+            onProgress: (colorSaturateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -1050,9 +1079,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorScaleRequestToJSON(requestParameters['colorScaleRequest']),
+            body: ColorScaleRequestToWire(colorScaleRequest),
+            onProgress: (colorScaleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -1077,9 +1107,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorScaleChannelRequestToJSON(requestParameters['colorScaleChannelRequest']),
+            body: ColorScaleChannelRequestToWire(colorScaleChannelRequest),
+            onProgress: (colorScaleChannelRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ChannelResultFromJSON(response.json());
+        return ChannelResultFromWire(response.json());
     }
 
     /**
@@ -1104,9 +1135,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorSetComponentRequestToJSON(requestParameters['colorSetComponentRequest']),
+            body: ColorSetComponentRequestToWire(colorSetComponentRequest),
+            onProgress: (colorSetComponentRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -1131,9 +1163,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorShadeRequestToJSON(requestParameters['colorShadeRequest']),
+            body: ColorShadeRequestToWire(colorShadeRequest),
+            onProgress: (colorShadeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -1158,9 +1191,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorTintRequestToJSON(requestParameters['colorTintRequest']),
+            body: ColorTintRequestToWire(colorTintRequest),
+            onProgress: (colorTintRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -1185,9 +1219,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorToHslRequestToJSON(requestParameters['colorToHslRequest']),
+            body: ColorToHslRequestToWire(colorToHslRequest),
+            onProgress: (colorToHslRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector4ResultFromJSON(response.json());
+        return Vector4ResultFromWire(response.json());
     }
 
     /**
@@ -1212,9 +1247,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorToRgba8RequestToJSON(requestParameters['colorToRgba8Request']),
+            body: ColorToRgba8RequestToWire(colorToRgba8Request),
+            onProgress: (colorToRgba8Request as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return RgbaColorResultFromJSON(response.json());
+        return RgbaColorResultFromWire(response.json());
     }
 
     /**
@@ -1239,9 +1275,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorToSpaceRequestToJSON(requestParameters['colorToSpaceRequest']),
+            body: ColorToSpaceRequestToWire(colorToSpaceRequest),
+            onProgress: (colorToSpaceRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return NumberListResultFromJSON(response.json());
+        return NumberListResultFromWire(response.json());
     }
 
     /**
@@ -1266,9 +1303,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorTransparentizeRequestToJSON(requestParameters['colorTransparentizeRequest']),
+            body: ColorTransparentizeRequestToWire(colorTransparentizeRequest),
+            onProgress: (colorTransparentizeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -1293,9 +1331,10 @@ export class ColorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ColorWithAlphaRequestToJSON(requestParameters['colorWithAlphaRequest']),
+            body: ColorWithAlphaRequestToWire(colorWithAlphaRequest),
+            onProgress: (colorWithAlphaRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
 }

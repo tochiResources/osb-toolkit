@@ -43,14 +43,14 @@ export function instanceOfWorldDofResult(value: object): value is WorldDofResult
 /**
  * Decodes JSON data into `WorldDofResult`.
  */
-export function WorldDofResultFromJSON(json: any): WorldDofResult {
-    return WorldDofResultFromJSONTyped(json, false);
+export function WorldDofResultFromWire(json: any): WorldDofResult {
+    return WorldDofResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `WorldDofResult`, optionally ignoring discriminators.
  */
-export function WorldDofResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): WorldDofResult {
+export function WorldDofResultFromWireTyped(json: any, ignoreDiscriminator: boolean): WorldDofResult {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function WorldDofResultFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `WorldDofResult` as JSON-compatible data.
  */
-export function WorldDofResultToJSON(json: any): WorldDofResult {
-    return WorldDofResultToJSONTyped(json, false);
+export function WorldDofResultToWire(json: any): WorldDofResult {
+    return WorldDofResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `WorldDofResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function WorldDofResultToJSONTyped(value?: WorldDofResult | null, ignoreDiscriminator: boolean = false): any {
+export function WorldDofResultToWireTyped(value?: WorldDofResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

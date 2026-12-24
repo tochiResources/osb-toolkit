@@ -43,14 +43,14 @@ export function instanceOfAeReportLoss(value: object): value is AeReportLoss {
 /**
  * Decodes JSON data into `AeReportLoss`.
  */
-export function AeReportLossFromJSON(json: any): AeReportLoss {
-    return AeReportLossFromJSONTyped(json, false);
+export function AeReportLossFromWire(json: any): AeReportLoss {
+    return AeReportLossFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeReportLoss`, optionally ignoring discriminators.
  */
-export function AeReportLossFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeReportLoss {
+export function AeReportLossFromWireTyped(json: any, ignoreDiscriminator: boolean): AeReportLoss {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function AeReportLossFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `AeReportLoss` as JSON-compatible data.
  */
-export function AeReportLossToJSON(json: any): AeReportLoss {
-    return AeReportLossToJSONTyped(json, false);
+export function AeReportLossToWire(json: any): AeReportLoss {
+    return AeReportLossToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeReportLoss` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeReportLossToJSONTyped(value?: AeReportLoss | null, ignoreDiscriminator: boolean = false): any {
+export function AeReportLossToWireTyped(value?: AeReportLoss | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

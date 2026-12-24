@@ -15,38 +15,38 @@
 import { mapValues } from '../../../runtime';
 import type { Channel2d } from '../../keyframe/Channel2d';
 import {
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
-    Channel2dToJSONTyped,
+    Channel2dFromWire,
+    Channel2dFromWireTyped,
+    Channel2dToWire,
+    Channel2dToWireTyped,
 } from '../../keyframe/Channel2d';
 import type { ChannelAxis } from '../../keyframe/ChannelAxis';
 import {
-    ChannelAxisFromJSON,
-    ChannelAxisFromJSONTyped,
-    ChannelAxisToJSON,
-    ChannelAxisToJSONTyped,
+    ChannelAxisFromWire,
+    ChannelAxisFromWireTyped,
+    ChannelAxisToWire,
+    ChannelAxisToWireTyped,
 } from '../../keyframe/ChannelAxis';
 import type { FlattenMode } from '../../keyframe/FlattenMode';
 import {
-    FlattenModeFromJSON,
-    FlattenModeFromJSONTyped,
-    FlattenModeToJSON,
-    FlattenModeToJSONTyped,
+    FlattenModeFromWire,
+    FlattenModeFromWireTyped,
+    FlattenModeToWire,
+    FlattenModeToWireTyped,
 } from '../../keyframe/FlattenMode';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../../command/StoryboardCommandKind';
 
 /**
@@ -94,24 +94,24 @@ export function instanceOfKeyframeFlattenRequest(value: object): value is Keyfra
 /**
  * Decodes JSON data into `KeyframeFlattenRequest`.
  */
-export function KeyframeFlattenRequestFromJSON(json: any): KeyframeFlattenRequest {
-    return KeyframeFlattenRequestFromJSONTyped(json, false);
+export function KeyframeFlattenRequestFromWire(json: any): KeyframeFlattenRequest {
+    return KeyframeFlattenRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `KeyframeFlattenRequest`, optionally ignoring discriminators.
  */
-export function KeyframeFlattenRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): KeyframeFlattenRequest {
+export function KeyframeFlattenRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): KeyframeFlattenRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'axis': json['axis'] === undefined ? undefined : json['axis'] === null ? null : ChannelAxisFromJSON(json['axis']),
-        'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromJSON(json['channel']),
-        'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
-        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromJSON(json['kind']),
-        'mode': json['mode'] === undefined ? undefined : json['mode'] === null ? null : FlattenModeFromJSON(json['mode']),
+        'axis': json['axis'] === undefined ? undefined : json['axis'] === null ? null : ChannelAxisFromWire(json['axis']),
+        'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromWire(json['channel']),
+        'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
+        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromWire(json['kind']),
+        'mode': json['mode'] === undefined ? undefined : json['mode'] === null ? null : FlattenModeFromWire(json['mode']),
         'value': json['value'] === undefined ? undefined : json['value'] === null ? null : json['value'],
     };
 }
@@ -119,25 +119,25 @@ export function KeyframeFlattenRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `KeyframeFlattenRequest` as JSON-compatible data.
  */
-export function KeyframeFlattenRequestToJSON(json: any): KeyframeFlattenRequest {
-    return KeyframeFlattenRequestToJSONTyped(json, false);
+export function KeyframeFlattenRequestToWire(json: any): KeyframeFlattenRequest {
+    return KeyframeFlattenRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `KeyframeFlattenRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function KeyframeFlattenRequestToJSONTyped(value?: KeyframeFlattenRequest | null, ignoreDiscriminator: boolean = false): any {
+export function KeyframeFlattenRequestToWireTyped(value?: KeyframeFlattenRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'axis': ChannelAxisToJSON(value['axis']),
-        'channel': Channel2dToJSON(value['channel']),
-        'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
-        'kind': StoryboardCommandKindToJSON(value['kind']),
-        'mode': FlattenModeToJSON(value['mode']),
+        'axis': ChannelAxisToWire(value['axis']),
+        'channel': Channel2dToWire(value['channel']),
+        'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
+        'kind': StoryboardCommandKindToWire(value['kind']),
+        'mode': FlattenModeToWire(value['mode']),
         'value': value['value'],
     };
 }

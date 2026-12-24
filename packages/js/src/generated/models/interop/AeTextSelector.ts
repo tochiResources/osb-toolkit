@@ -93,14 +93,14 @@ export function instanceOfAeTextSelector(value: object): value is AeTextSelector
 /**
  * Decodes JSON data into `AeTextSelector`.
  */
-export function AeTextSelectorFromJSON(json: any): AeTextSelector {
-    return AeTextSelectorFromJSONTyped(json, false);
+export function AeTextSelectorFromWire(json: any): AeTextSelector {
+    return AeTextSelectorFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeTextSelector`, optionally ignoring discriminators.
  */
-export function AeTextSelectorFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeTextSelector {
+export function AeTextSelectorFromWireTyped(json: any, ignoreDiscriminator: boolean): AeTextSelector {
     if (json == null) {
         return json;
     }
@@ -127,14 +127,14 @@ export function AeTextSelectorFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `AeTextSelector` as JSON-compatible data.
  */
-export function AeTextSelectorToJSON(json: any): AeTextSelector {
-    return AeTextSelectorToJSONTyped(json, false);
+export function AeTextSelectorToWire(json: any): AeTextSelector {
+    return AeTextSelectorToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeTextSelector` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeTextSelectorToJSONTyped(value?: AeTextSelector | null, ignoreDiscriminator: boolean = false): any {
+export function AeTextSelectorToWireTyped(value?: AeTextSelector | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

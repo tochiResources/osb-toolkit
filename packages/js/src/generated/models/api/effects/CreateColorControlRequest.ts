@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -44,41 +44,41 @@ export function instanceOfCreateColorControlRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateColorControlRequest`.
  */
-export function CreateColorControlRequestFromJSON(json: any): CreateColorControlRequest {
-    return CreateColorControlRequestFromJSONTyped(json, false);
+export function CreateColorControlRequestFromWire(json: any): CreateColorControlRequest {
+    return CreateColorControlRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateColorControlRequest`, optionally ignoring discriminators.
  */
-export function CreateColorControlRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateColorControlRequest {
+export function CreateColorControlRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateColorControlRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
     };
 }
 
 /**
  * Encodes `CreateColorControlRequest` as JSON-compatible data.
  */
-export function CreateColorControlRequestToJSON(json: any): CreateColorControlRequest {
-    return CreateColorControlRequestToJSONTyped(json, false);
+export function CreateColorControlRequestToWire(json: any): CreateColorControlRequest {
+    return CreateColorControlRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateColorControlRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateColorControlRequestToJSONTyped(value?: CreateColorControlRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateColorControlRequestToWireTyped(value?: CreateColorControlRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
     };
 }
 

@@ -41,14 +41,14 @@ export function instanceOfAeLayerStyle(value: object): value is AeLayerStyle {
 /**
  * Decodes JSON data into `AeLayerStyle`.
  */
-export function AeLayerStyleFromJSON(json: any): AeLayerStyle {
-    return AeLayerStyleFromJSONTyped(json, false);
+export function AeLayerStyleFromWire(json: any): AeLayerStyle {
+    return AeLayerStyleFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeLayerStyle`, optionally ignoring discriminators.
  */
-export function AeLayerStyleFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeLayerStyle {
+export function AeLayerStyleFromWireTyped(json: any, ignoreDiscriminator: boolean): AeLayerStyle {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function AeLayerStyleFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `AeLayerStyle` as JSON-compatible data.
  */
-export function AeLayerStyleToJSON(json: any): AeLayerStyle {
-    return AeLayerStyleToJSONTyped(json, false);
+export function AeLayerStyleToWire(json: any): AeLayerStyle {
+    return AeLayerStyleToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeLayerStyle` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeLayerStyleToJSONTyped(value?: AeLayerStyle | null, ignoreDiscriminator: boolean = false): any {
+export function AeLayerStyleToWireTyped(value?: AeLayerStyle | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

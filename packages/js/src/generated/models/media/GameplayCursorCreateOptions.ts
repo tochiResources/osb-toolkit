@@ -15,24 +15,24 @@
 import { mapValues } from '../../runtime';
 import type { Beatmap } from '../beatmap/Beatmap';
 import {
-    BeatmapFromJSON,
-    BeatmapFromJSONTyped,
-    BeatmapToJSON,
-    BeatmapToJSONTyped,
+    BeatmapFromWire,
+    BeatmapFromWireTyped,
+    BeatmapToWire,
+    BeatmapToWireTyped,
 } from '../beatmap/Beatmap';
 import type { GameplayOptions } from './GameplayOptions';
 import {
-    GameplayOptionsFromJSON,
-    GameplayOptionsFromJSONTyped,
-    GameplayOptionsToJSON,
-    GameplayOptionsToJSONTyped,
+    GameplayOptionsFromWire,
+    GameplayOptionsFromWireTyped,
+    GameplayOptionsToWire,
+    GameplayOptionsToWireTyped,
 } from './GameplayOptions';
 import type { ReplayMode } from './ReplayMode';
 import {
-    ReplayModeFromJSON,
-    ReplayModeFromJSONTyped,
-    ReplayModeToJSON,
-    ReplayModeToJSONTyped,
+    ReplayModeFromWire,
+    ReplayModeFromWireTyped,
+    ReplayModeToWire,
+    ReplayModeToWireTyped,
 } from './ReplayMode';
 
 /**
@@ -90,25 +90,25 @@ export function instanceOfGameplayCursorCreateOptions(value: object): value is G
 /**
  * Decodes JSON data into `GameplayCursorCreateOptions`.
  */
-export function GameplayCursorCreateOptionsFromJSON(json: any): GameplayCursorCreateOptions {
-    return GameplayCursorCreateOptionsFromJSONTyped(json, false);
+export function GameplayCursorCreateOptionsFromWire(json: any): GameplayCursorCreateOptions {
+    return GameplayCursorCreateOptionsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GameplayCursorCreateOptions`, optionally ignoring discriminators.
  */
-export function GameplayCursorCreateOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): GameplayCursorCreateOptions {
+export function GameplayCursorCreateOptionsFromWireTyped(json: any, ignoreDiscriminator: boolean): GameplayCursorCreateOptions {
     if (json == null) {
         return json;
     }
     return {
         
-        'beatmap': json['beatmap'] === undefined ? undefined : json['beatmap'] === null ? null : BeatmapFromJSON(json['beatmap']),
+        'beatmap': json['beatmap'] === undefined ? undefined : json['beatmap'] === null ? null : BeatmapFromWire(json['beatmap']),
         'directory': json['directory'] == null ? undefined : json['directory'],
-        'gameplay': json['gameplay'] === undefined ? undefined : json['gameplay'] === null ? null : GameplayOptionsFromJSON(json['gameplay']),
+        'gameplay': json['gameplay'] === undefined ? undefined : json['gameplay'] === null ? null : GameplayOptionsFromWire(json['gameplay']),
         'mods': json['mods'] === undefined ? undefined : json['mods'] === null ? null : json['mods'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'replayMode': json['replayMode'] === undefined ? undefined : json['replayMode'] === null ? null : ReplayModeFromJSON(json['replayMode']),
+        'replayMode': json['replayMode'] === undefined ? undefined : json['replayMode'] === null ? null : ReplayModeFromWire(json['replayMode']),
         'replayPath': json['replayPath'] === undefined ? undefined : json['replayPath'] === null ? null : json['replayPath'],
         'skinPath': json['skinPath'] === undefined ? undefined : json['skinPath'] === null ? null : json['skinPath'],
     };
@@ -117,26 +117,26 @@ export function GameplayCursorCreateOptionsFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `GameplayCursorCreateOptions` as JSON-compatible data.
  */
-export function GameplayCursorCreateOptionsToJSON(json: any): GameplayCursorCreateOptions {
-    return GameplayCursorCreateOptionsToJSONTyped(json, false);
+export function GameplayCursorCreateOptionsToWire(json: any): GameplayCursorCreateOptions {
+    return GameplayCursorCreateOptionsToWireTyped(json, false);
 }
 
 /**
  * Encodes `GameplayCursorCreateOptions` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GameplayCursorCreateOptionsToJSONTyped(value?: GameplayCursorCreateOptions | null, ignoreDiscriminator: boolean = false): any {
+export function GameplayCursorCreateOptionsToWireTyped(value?: GameplayCursorCreateOptions | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'beatmap': BeatmapToJSON(value['beatmap']),
+        'beatmap': BeatmapToWire(value['beatmap']),
         'directory': value['directory'],
-        'gameplay': GameplayOptionsToJSON(value['gameplay']),
+        'gameplay': GameplayOptionsToWire(value['gameplay']),
         'mods': value['mods'],
         'name': value['name'],
-        'replayMode': ReplayModeToJSON(value['replayMode']),
+        'replayMode': ReplayModeToWire(value['replayMode']),
         'replayPath': value['replayPath'],
         'skinPath': value['skinPath'],
     };

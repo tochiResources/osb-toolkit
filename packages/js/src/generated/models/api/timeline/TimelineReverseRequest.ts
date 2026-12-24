@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { TimelineTree } from '../../timeline/TimelineTree';
 import {
-    TimelineTreeFromJSON,
-    TimelineTreeFromJSONTyped,
-    TimelineTreeToJSON,
-    TimelineTreeToJSONTyped,
+    TimelineTreeFromWire,
+    TimelineTreeFromWireTyped,
+    TimelineTreeToWire,
+    TimelineTreeToWireTyped,
 } from '../../timeline/TimelineTree';
 
 /**
@@ -53,14 +53,14 @@ export function instanceOfTimelineReverseRequest(value: object): value is Timeli
 /**
  * Decodes JSON data into `TimelineReverseRequest`.
  */
-export function TimelineReverseRequestFromJSON(json: any): TimelineReverseRequest {
-    return TimelineReverseRequestFromJSONTyped(json, false);
+export function TimelineReverseRequestFromWire(json: any): TimelineReverseRequest {
+    return TimelineReverseRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineReverseRequest`, optionally ignoring discriminators.
  */
-export function TimelineReverseRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineReverseRequest {
+export function TimelineReverseRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineReverseRequest {
     if (json == null) {
         return json;
     }
@@ -68,21 +68,21 @@ export function TimelineReverseRequestFromJSONTyped(json: any, ignoreDiscriminat
         
         'end': json['end'] === undefined ? undefined : json['end'] === null ? null : json['end'],
         'start': json['start'] === undefined ? undefined : json['start'] === null ? null : json['start'],
-        'timeline': TimelineTreeFromJSON(json['timeline']),
+        'timeline': TimelineTreeFromWire(json['timeline']),
     };
 }
 
 /**
  * Encodes `TimelineReverseRequest` as JSON-compatible data.
  */
-export function TimelineReverseRequestToJSON(json: any): TimelineReverseRequest {
-    return TimelineReverseRequestToJSONTyped(json, false);
+export function TimelineReverseRequestToWire(json: any): TimelineReverseRequest {
+    return TimelineReverseRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineReverseRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineReverseRequestToJSONTyped(value?: TimelineReverseRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineReverseRequestToWireTyped(value?: TimelineReverseRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -91,7 +91,7 @@ export function TimelineReverseRequestToJSONTyped(value?: TimelineReverseRequest
         
         'end': value['end'],
         'start': value['start'],
-        'timeline': TimelineTreeToJSON(value['timeline']),
+        'timeline': TimelineTreeToWire(value['timeline']),
     };
 }
 

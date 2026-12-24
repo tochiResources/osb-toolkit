@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../progress';
 import { TimelineContextAPI } from '../../../api/timeline/TimelineContextAPI';
 import type { Beatmap } from '../../../models/beatmap/Beatmap';
 import type { Mapset } from '../../../models/timeline/Mapset';
@@ -56,7 +55,7 @@ export abstract class TimelineContext {
             : (() => {
                   throw new TypeError(`activeBeatmap: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimelineContextAPI(this.configuration).activeBeatmap(options));
+        return new TimelineContextAPI(this.configuration).activeBeatmap(options);
     }
 
     /**
@@ -92,7 +91,7 @@ export abstract class TimelineContext {
             : (() => {
                   throw new TypeError(`addScene: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimelineContextAPI(this.configuration).addScene(options));
+        return new TimelineContextAPI(this.configuration).addScene(options);
     }
 
     /**
@@ -140,7 +139,7 @@ export abstract class TimelineContext {
             : (() => {
                   throw new TypeError(`assignDifficulty: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimelineContextAPI(this.configuration).assignDifficulty(options));
+        return new TimelineContextAPI(this.configuration).assignDifficulty(options);
     }
 
     /**
@@ -188,7 +187,7 @@ export abstract class TimelineContext {
             : (() => {
                   throw new TypeError(`assignMapset: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimelineContextAPI(this.configuration).assignMapset(options));
+        return new TimelineContextAPI(this.configuration).assignMapset(options);
     }
 
     /**
@@ -234,7 +233,7 @@ export abstract class TimelineContext {
             : (() => {
                   throw new TypeError(`contextInfo: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimelineContextAPI(this.configuration).contextInfo(options));
+        return new TimelineContextAPI(this.configuration).contextInfo(options);
     }
 
     /**
@@ -288,7 +287,7 @@ export abstract class TimelineContext {
             : (() => {
                   throw new TypeError(`create: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimelineContextAPI(this.configuration).create(options));
+        return new TimelineContextAPI(this.configuration).create(options);
     }
 
     /**
@@ -336,7 +335,7 @@ export abstract class TimelineContext {
             : (() => {
                   throw new TypeError(`selectDifficulty: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimelineContextAPI(this.configuration).selectDifficulty(options));
+        return new TimelineContextAPI(this.configuration).selectDifficulty(options);
     }
 
     /**
@@ -372,6 +371,6 @@ export abstract class TimelineContext {
             : (() => {
                   throw new TypeError(`selectMapset: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new TimelineContextAPI(this.configuration).selectMapset(options));
+        return new TimelineContextAPI(this.configuration).selectMapset(options);
     }
 }

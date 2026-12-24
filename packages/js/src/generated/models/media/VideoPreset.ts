@@ -51,28 +51,28 @@ export function instanceOfVideoPreset(value: any): boolean {
 /**
  * Decodes JSON data into `VideoPreset`.
  */
-export function VideoPresetFromJSON(json: any): VideoPreset {
-    return VideoPresetFromJSONTyped(json, false);
+export function VideoPresetFromWire(json: any): VideoPreset {
+    return VideoPresetFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `VideoPreset`, optionally ignoring discriminators.
  */
-export function VideoPresetFromJSONTyped(json: any, ignoreDiscriminator: boolean): VideoPreset {
+export function VideoPresetFromWireTyped(json: any, ignoreDiscriminator: boolean): VideoPreset {
     return json as VideoPreset;
 }
 
 /**
  * Encodes `VideoPreset` as JSON-compatible data.
  */
-export function VideoPresetToJSON(value?: VideoPreset | null): any {
+export function VideoPresetToWire(value?: VideoPreset | null): any {
     return value as any;
 }
 
 /**
  * Encodes `VideoPreset` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function VideoPresetToJSONTyped(value: any, ignoreDiscriminator: boolean): VideoPreset {
+export function VideoPresetToWireTyped(value: any, ignoreDiscriminator: boolean): VideoPreset {
     return value as VideoPreset;
 }
 

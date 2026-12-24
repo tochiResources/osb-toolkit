@@ -38,14 +38,14 @@ export function instanceOfMathDegreesRequest(value: object): value is MathDegree
 /**
  * Decodes JSON data into `MathDegreesRequest`.
  */
-export function MathDegreesRequestFromJSON(json: any): MathDegreesRequest {
-    return MathDegreesRequestFromJSONTyped(json, false);
+export function MathDegreesRequestFromWire(json: any): MathDegreesRequest {
+    return MathDegreesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathDegreesRequest`, optionally ignoring discriminators.
  */
-export function MathDegreesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathDegreesRequest {
+export function MathDegreesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathDegreesRequest {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function MathDegreesRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `MathDegreesRequest` as JSON-compatible data.
  */
-export function MathDegreesRequestToJSON(json: any): MathDegreesRequest {
-    return MathDegreesRequestToJSONTyped(json, false);
+export function MathDegreesRequestToWire(json: any): MathDegreesRequest {
+    return MathDegreesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathDegreesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathDegreesRequestToJSONTyped(value?: MathDegreesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MathDegreesRequestToWireTyped(value?: MathDegreesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Object2dAPI } from '../../../../api/storyboard/Object2dAPI';
 import type { Color4 } from '../../../../models/color/Color4';
@@ -75,7 +74,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`stateAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Object2dAPI['stateAt']>[0]));
+        return new Object2dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Object2dAPI['stateAt']>[0]);
     }
 
     /**
@@ -110,7 +109,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`addChild: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).addChild({ ...options, object: this.value } as Parameters<Object2dAPI['addChild']>[0]));
+        const value = new Object2dAPI(this.configuration).addChild({ ...options, object: this.value } as Parameters<Object2dAPI['addChild']>[0]);
         return this.createValueClient('Object2d', value) as Object2dRuntime;
     }
 
@@ -146,7 +145,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`addChildren: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).addChildren({ ...options, object: this.value } as Parameters<Object2dAPI['addChildren']>[0]));
+        const value = new Object2dAPI(this.configuration).addChildren({ ...options, object: this.value } as Parameters<Object2dAPI['addChildren']>[0]);
         return this.createValueClient('Object2d', value) as Object2dRuntime;
     }
 
@@ -182,7 +181,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`anchorAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).anchorAt({ ...options, object: this.value } as Parameters<Object2dAPI['anchorAt']>[0])).value;
+        return new Object2dAPI(this.configuration).anchorAt({ ...options, object: this.value } as Parameters<Object2dAPI['anchorAt']>[0]).value;
     }
 
     /**
@@ -217,7 +216,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`anchorXAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).anchorXAt({ ...options, object: this.value } as Parameters<Object2dAPI['anchorXAt']>[0])).value;
+        return new Object2dAPI(this.configuration).anchorXAt({ ...options, object: this.value } as Parameters<Object2dAPI['anchorXAt']>[0]).value;
     }
 
     /**
@@ -252,7 +251,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`anchorYAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).anchorYAt({ ...options, object: this.value } as Parameters<Object2dAPI['anchorYAt']>[0])).value;
+        return new Object2dAPI(this.configuration).anchorYAt({ ...options, object: this.value } as Parameters<Object2dAPI['anchorYAt']>[0]).value;
     }
 
     /**
@@ -315,7 +314,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`color: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).color({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object2dAPI['color']>[0]), object: this.value } as Parameters<Object2dAPI['color']>[0]));
+        new Object2dAPI(this.configuration).color({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object2dAPI['color']>[0]), object: this.value } as Parameters<Object2dAPI['color']>[0]);
     }
 
     /**
@@ -350,7 +349,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`colorAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).colorAt({ ...options, object: this.value } as Parameters<Object2dAPI['colorAt']>[0])).value;
+        return new Object2dAPI(this.configuration).colorAt({ ...options, object: this.value } as Parameters<Object2dAPI['colorAt']>[0]).value;
     }
 
     /**
@@ -385,7 +384,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`colorEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).colorEasingAt({ ...options, object: this.value } as Parameters<Object2dAPI['colorEasingAt']>[0])).value;
+        return new Object2dAPI(this.configuration).colorEasingAt({ ...options, object: this.value } as Parameters<Object2dAPI['colorEasingAt']>[0]).value;
     }
 
     /**
@@ -448,7 +447,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`colorHsb: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).colorHsb({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object2dAPI['colorHsb']>[0]), object: this.value } as Parameters<Object2dAPI['colorHsb']>[0]));
+        new Object2dAPI(this.configuration).colorHsb({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object2dAPI['colorHsb']>[0]), object: this.value } as Parameters<Object2dAPI['colorHsb']>[0]);
     }
 
     /**
@@ -483,7 +482,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`colorHsbAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).colorHsbAt({ ...options, object: this.value } as Parameters<Object2dAPI['colorHsbAt']>[0])).value;
+        return new Object2dAPI(this.configuration).colorHsbAt({ ...options, object: this.value } as Parameters<Object2dAPI['colorHsbAt']>[0]).value;
     }
 
     /**
@@ -518,7 +517,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`colorHsbEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).colorHsbEasingAt({ ...options, object: this.value } as Parameters<Object2dAPI['colorHsbEasingAt']>[0])).value;
+        return new Object2dAPI(this.configuration).colorHsbEasingAt({ ...options, object: this.value } as Parameters<Object2dAPI['colorHsbEasingAt']>[0]).value;
     }
 
     /**
@@ -527,7 +526,7 @@ export abstract class Object2d implements Disposable {
      * @returns Set the 2D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     configure(options: Object2dConfigureOptions): Object2dInfo {
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Object2dAPI['configure']>[0]));
+        return new Object2dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Object2dAPI['configure']>[0]);
     }
 
     /**
@@ -590,7 +589,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`fade: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).fade({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object2dAPI['fade']>[0]), object: this.value } as Parameters<Object2dAPI['fade']>[0]));
+        new Object2dAPI(this.configuration).fade({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object2dAPI['fade']>[0]), object: this.value } as Parameters<Object2dAPI['fade']>[0]);
     }
 
     /**
@@ -625,7 +624,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`fadeEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).fadeEasingAt({ ...options, object: this.value } as Parameters<Object2dAPI['fadeEasingAt']>[0])).value;
+        return new Object2dAPI(this.configuration).fadeEasingAt({ ...options, object: this.value } as Parameters<Object2dAPI['fadeEasingAt']>[0]).value;
     }
 
     /**
@@ -660,7 +659,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`getChild: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).getChild({ ...options, object: this.value } as Parameters<Object2dAPI['getChild']>[0]));
+        const value = new Object2dAPI(this.configuration).getChild({ ...options, object: this.value } as Parameters<Object2dAPI['getChild']>[0]);
         return this.createValueClient('Node2d', value) as Node2d;
     }
 
@@ -705,7 +704,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`isActive: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).isActive({ ...options, object: this.value } as Parameters<Object2dAPI['isActive']>[0])).value;
+        return new Object2dAPI(this.configuration).isActive({ ...options, object: this.value } as Parameters<Object2dAPI['isActive']>[0]).value;
     }
 
     /**
@@ -740,7 +739,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`opacityAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).opacityAt({ ...options, object: this.value } as Parameters<Object2dAPI['opacityAt']>[0])).value;
+        return new Object2dAPI(this.configuration).opacityAt({ ...options, object: this.value } as Parameters<Object2dAPI['opacityAt']>[0]).value;
     }
 
     /**
@@ -794,7 +793,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`parent: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).parent({ ...options, child: this.value } as Parameters<Object2dAPI['parent']>[0]));
+        return new Object2dAPI(this.configuration).parent({ ...options, child: this.value } as Parameters<Object2dAPI['parent']>[0]);
     }
 
     /**
@@ -829,7 +828,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`positionAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).positionAt({ ...options, object: this.value } as Parameters<Object2dAPI['positionAt']>[0])).value;
+        return new Object2dAPI(this.configuration).positionAt({ ...options, object: this.value } as Parameters<Object2dAPI['positionAt']>[0]).value;
     }
 
     /**
@@ -864,7 +863,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`positionXAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).positionXAt({ ...options, object: this.value } as Parameters<Object2dAPI['positionXAt']>[0])).value;
+        return new Object2dAPI(this.configuration).positionXAt({ ...options, object: this.value } as Parameters<Object2dAPI['positionXAt']>[0]).value;
     }
 
     /**
@@ -899,7 +898,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`positionYAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).positionYAt({ ...options, object: this.value } as Parameters<Object2dAPI['positionYAt']>[0])).value;
+        return new Object2dAPI(this.configuration).positionYAt({ ...options, object: this.value } as Parameters<Object2dAPI['positionYAt']>[0]).value;
     }
 
     /**
@@ -934,7 +933,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`removeChild: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).removeChild({ ...options, object: this.value } as Parameters<Object2dAPI['removeChild']>[0]));
+        const value = new Object2dAPI(this.configuration).removeChild({ ...options, object: this.value } as Parameters<Object2dAPI['removeChild']>[0]);
         return this.createValueClient('Object2d', value) as Object2dRuntime;
     }
 
@@ -970,7 +969,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`removeChildren: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).removeChildren({ ...options, object: this.value } as Parameters<Object2dAPI['removeChildren']>[0]));
+        const value = new Object2dAPI(this.configuration).removeChildren({ ...options, object: this.value } as Parameters<Object2dAPI['removeChildren']>[0]);
         return this.createValueClient('Object2d', value) as Object2dRuntime;
     }
 
@@ -1006,7 +1005,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`rotationAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).rotationAt({ ...options, object: this.value } as Parameters<Object2dAPI['rotationAt']>[0])).value;
+        return new Object2dAPI(this.configuration).rotationAt({ ...options, object: this.value } as Parameters<Object2dAPI['rotationAt']>[0]).value;
     }
 
     /**
@@ -1041,7 +1040,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`rotationXAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).rotationXAt({ ...options, object: this.value } as Parameters<Object2dAPI['rotationXAt']>[0])).value;
+        return new Object2dAPI(this.configuration).rotationXAt({ ...options, object: this.value } as Parameters<Object2dAPI['rotationXAt']>[0]).value;
     }
 
     /**
@@ -1076,7 +1075,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`rotationYAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).rotationYAt({ ...options, object: this.value } as Parameters<Object2dAPI['rotationYAt']>[0])).value;
+        return new Object2dAPI(this.configuration).rotationYAt({ ...options, object: this.value } as Parameters<Object2dAPI['rotationYAt']>[0]).value;
     }
 
     /**
@@ -1111,7 +1110,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`scaleAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).scaleAt({ ...options, object: this.value } as Parameters<Object2dAPI['scaleAt']>[0])).value;
+        return new Object2dAPI(this.configuration).scaleAt({ ...options, object: this.value } as Parameters<Object2dAPI['scaleAt']>[0]).value;
     }
 
     /**
@@ -1146,7 +1145,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`scaleXAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).scaleXAt({ ...options, object: this.value } as Parameters<Object2dAPI['scaleXAt']>[0])).value;
+        return new Object2dAPI(this.configuration).scaleXAt({ ...options, object: this.value } as Parameters<Object2dAPI['scaleXAt']>[0]).value;
     }
 
     /**
@@ -1181,7 +1180,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`scaleYAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).scaleYAt({ ...options, object: this.value } as Parameters<Object2dAPI['scaleYAt']>[0])).value;
+        return new Object2dAPI(this.configuration).scaleYAt({ ...options, object: this.value } as Parameters<Object2dAPI['scaleYAt']>[0]).value;
     }
 
     /**
@@ -1216,7 +1215,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`setExclude: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).setExclude({ ...options, object: this.value } as Parameters<Object2dAPI['setExclude']>[0]));
+        new Object2dAPI(this.configuration).setExclude({ ...options, object: this.value } as Parameters<Object2dAPI['setExclude']>[0]);
     }
 
     /**
@@ -1260,7 +1259,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`worldAnchorAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).worldAnchorAt({ ...options, object: this.value } as Parameters<Object2dAPI['worldAnchorAt']>[0])).value;
+        return new Object2dAPI(this.configuration).worldAnchorAt({ ...options, object: this.value } as Parameters<Object2dAPI['worldAnchorAt']>[0]).value;
     }
 
     /**
@@ -1295,7 +1294,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`worldColorAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).worldColorAt({ ...options, object: this.value } as Parameters<Object2dAPI['worldColorAt']>[0])).value;
+        return new Object2dAPI(this.configuration).worldColorAt({ ...options, object: this.value } as Parameters<Object2dAPI['worldColorAt']>[0]).value;
     }
 
     /**
@@ -1330,7 +1329,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`worldOpacityAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).worldOpacityAt({ ...options, object: this.value } as Parameters<Object2dAPI['worldOpacityAt']>[0])).value;
+        return new Object2dAPI(this.configuration).worldOpacityAt({ ...options, object: this.value } as Parameters<Object2dAPI['worldOpacityAt']>[0]).value;
     }
 
     /**
@@ -1365,7 +1364,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`worldPositionAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).worldPositionAt({ ...options, object: this.value } as Parameters<Object2dAPI['worldPositionAt']>[0])).value;
+        return new Object2dAPI(this.configuration).worldPositionAt({ ...options, object: this.value } as Parameters<Object2dAPI['worldPositionAt']>[0]).value;
     }
 
     /**
@@ -1400,7 +1399,7 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`worldRotationAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).worldRotationAt({ ...options, object: this.value } as Parameters<Object2dAPI['worldRotationAt']>[0])).value;
+        return new Object2dAPI(this.configuration).worldRotationAt({ ...options, object: this.value } as Parameters<Object2dAPI['worldRotationAt']>[0]).value;
     }
 
     /**
@@ -1435,6 +1434,6 @@ export abstract class Object2d implements Disposable {
             : (() => {
                   throw new TypeError(`worldScaleAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Object2dAPI(this.configuration).worldScaleAt({ ...options, object: this.value } as Parameters<Object2dAPI['worldScaleAt']>[0])).value;
+        return new Object2dAPI(this.configuration).worldScaleAt({ ...options, object: this.value } as Parameters<Object2dAPI['worldScaleAt']>[0]).value;
     }
 }

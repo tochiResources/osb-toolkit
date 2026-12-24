@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfColorMultiplyRgbRequest(value: object): value is Color
 /**
  * Decodes JSON data into `ColorMultiplyRgbRequest`.
  */
-export function ColorMultiplyRgbRequestFromJSON(json: any): ColorMultiplyRgbRequest {
-    return ColorMultiplyRgbRequestFromJSONTyped(json, false);
+export function ColorMultiplyRgbRequestFromWire(json: any): ColorMultiplyRgbRequest {
+    return ColorMultiplyRgbRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorMultiplyRgbRequest`, optionally ignoring discriminators.
  */
-export function ColorMultiplyRgbRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorMultiplyRgbRequest {
+export function ColorMultiplyRgbRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorMultiplyRgbRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': Color4FromJSON(json['color']),
+        'color': Color4FromWire(json['color']),
         'factor': json['factor'],
     };
 }
@@ -71,21 +71,21 @@ export function ColorMultiplyRgbRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `ColorMultiplyRgbRequest` as JSON-compatible data.
  */
-export function ColorMultiplyRgbRequestToJSON(json: any): ColorMultiplyRgbRequest {
-    return ColorMultiplyRgbRequestToJSONTyped(json, false);
+export function ColorMultiplyRgbRequestToWire(json: any): ColorMultiplyRgbRequest {
+    return ColorMultiplyRgbRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorMultiplyRgbRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorMultiplyRgbRequestToJSONTyped(value?: ColorMultiplyRgbRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorMultiplyRgbRequestToWireTyped(value?: ColorMultiplyRgbRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
         'factor': value['factor'],
     };
 }

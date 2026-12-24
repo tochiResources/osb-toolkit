@@ -48,14 +48,14 @@ export function instanceOfLoopDetectionOutput(value: object): value is LoopDetec
 /**
  * Decodes JSON data into `LoopDetectionOutput`.
  */
-export function LoopDetectionOutputFromJSON(json: any): LoopDetectionOutput {
-    return LoopDetectionOutputFromJSONTyped(json, false);
+export function LoopDetectionOutputFromWire(json: any): LoopDetectionOutput {
+    return LoopDetectionOutputFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `LoopDetectionOutput`, optionally ignoring discriminators.
  */
-export function LoopDetectionOutputFromJSONTyped(json: any, ignoreDiscriminator: boolean): LoopDetectionOutput {
+export function LoopDetectionOutputFromWireTyped(json: any, ignoreDiscriminator: boolean): LoopDetectionOutput {
     if (json == null) {
         return json;
     }
@@ -70,14 +70,14 @@ export function LoopDetectionOutputFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `LoopDetectionOutput` as JSON-compatible data.
  */
-export function LoopDetectionOutputToJSON(json: any): LoopDetectionOutput {
-    return LoopDetectionOutputToJSONTyped(json, false);
+export function LoopDetectionOutputToWire(json: any): LoopDetectionOutput {
+    return LoopDetectionOutputToWireTyped(json, false);
 }
 
 /**
  * Encodes `LoopDetectionOutput` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function LoopDetectionOutputToJSONTyped(value?: LoopDetectionOutput | null, ignoreDiscriminator: boolean = false): any {
+export function LoopDetectionOutputToWireTyped(value?: LoopDetectionOutput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

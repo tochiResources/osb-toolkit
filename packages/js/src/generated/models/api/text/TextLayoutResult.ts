@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { PlacedGlyphOutput } from '../../text/PlacedGlyphOutput';
 import {
-    PlacedGlyphOutputFromJSON,
-    PlacedGlyphOutputFromJSONTyped,
-    PlacedGlyphOutputToJSON,
-    PlacedGlyphOutputToJSONTyped,
+    PlacedGlyphOutputFromWire,
+    PlacedGlyphOutputFromWireTyped,
+    PlacedGlyphOutputToWire,
+    PlacedGlyphOutputToWireTyped,
 } from '../../text/PlacedGlyphOutput';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfTextLayoutResult(value: object): value is TextLayoutRe
 /**
  * Decodes JSON data into `TextLayoutResult`.
  */
-export function TextLayoutResultFromJSON(json: any): TextLayoutResult {
-    return TextLayoutResultFromJSONTyped(json, false);
+export function TextLayoutResultFromWire(json: any): TextLayoutResult {
+    return TextLayoutResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TextLayoutResult`, optionally ignoring discriminators.
  */
-export function TextLayoutResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextLayoutResult {
+export function TextLayoutResultFromWireTyped(json: any, ignoreDiscriminator: boolean): TextLayoutResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'glyphs': ((json['glyphs'] as Array<any>).map(PlacedGlyphOutputFromJSON)),
+        'glyphs': ((json['glyphs'] as Array<any>).map(PlacedGlyphOutputFromWire)),
     };
 }
 
 /**
  * Encodes `TextLayoutResult` as JSON-compatible data.
  */
-export function TextLayoutResultToJSON(json: any): TextLayoutResult {
-    return TextLayoutResultToJSONTyped(json, false);
+export function TextLayoutResultToWire(json: any): TextLayoutResult {
+    return TextLayoutResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `TextLayoutResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TextLayoutResultToJSONTyped(value?: TextLayoutResult | null, ignoreDiscriminator: boolean = false): any {
+export function TextLayoutResultToWireTyped(value?: TextLayoutResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'glyphs': ((value['glyphs'] as Array<any>).map(PlacedGlyphOutputToJSON)),
+        'glyphs': ((value['glyphs'] as Array<any>).map(PlacedGlyphOutputToWire)),
     };
 }
 

@@ -15,28 +15,28 @@
 import * as runtime from '../../runtime';
 import {
     type GeneratedFile,
-    GeneratedFileFromJSON,
-    GeneratedFileToJSON,
+    GeneratedFileFromWire,
+    GeneratedFileToWire,
 } from '../../models/index';
 import {
     type GeneratedFiles,
-    GeneratedFilesFromJSON,
-    GeneratedFilesToJSON,
+    GeneratedFilesFromWire,
+    GeneratedFilesToWire,
 } from '../../models/index';
 import {
     type ScriptgenAeBrewRequest,
-    ScriptgenAeBrewRequestFromJSON,
-    ScriptgenAeBrewRequestToJSON,
+    ScriptgenAeBrewRequestFromWire,
+    ScriptgenAeBrewRequestToWire,
 } from '../../models/index';
 import {
     type ScriptgenSdkRequest,
-    ScriptgenSdkRequestFromJSON,
-    ScriptgenSdkRequestToJSON,
+    ScriptgenSdkRequestFromWire,
+    ScriptgenSdkRequestToWire,
 } from '../../models/index';
 import {
     type ScriptgenStorybrewRequest,
-    ScriptgenStorybrewRequestFromJSON,
-    ScriptgenStorybrewRequestToJSON,
+    ScriptgenStorybrewRequestFromWire,
+    ScriptgenStorybrewRequestToWire,
 } from '../../models/index';
 
 /**
@@ -67,9 +67,10 @@ export class ScriptgenAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ScriptgenAeBrewRequestToJSON(requestParameters['scriptgenAeBrewRequest']),
+            body: ScriptgenAeBrewRequestToWire(scriptgenAeBrewRequest),
+            onProgress: (scriptgenAeBrewRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return GeneratedFilesFromJSON(response.json());
+        return GeneratedFilesFromWire(response.json());
     }
 
     /**
@@ -94,9 +95,10 @@ export class ScriptgenAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ScriptgenSdkRequestToJSON(requestParameters['scriptgenSdkRequest']),
+            body: ScriptgenSdkRequestToWire(scriptgenSdkRequest),
+            onProgress: (scriptgenSdkRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return GeneratedFileFromJSON(response.json());
+        return GeneratedFileFromWire(response.json());
     }
 
     /**
@@ -121,9 +123,10 @@ export class ScriptgenAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ScriptgenStorybrewRequestToJSON(requestParameters['scriptgenStorybrewRequest']),
+            body: ScriptgenStorybrewRequestToWire(scriptgenStorybrewRequest),
+            onProgress: (scriptgenStorybrewRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return GeneratedFilesFromJSON(response.json());
+        return GeneratedFilesFromWire(response.json());
     }
 
 }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Camera3dState } from '../../scene/Camera3dState';
 import {
-    Camera3dStateFromJSON,
-    Camera3dStateFromJSONTyped,
-    Camera3dStateToJSON,
-    Camera3dStateToJSONTyped,
+    Camera3dStateFromWire,
+    Camera3dStateFromWireTyped,
+    Camera3dStateToWire,
+    Camera3dStateToWireTyped,
 } from '../../scene/Camera3dState';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfCamera3dOpacityAtRequest(value: object): value is Came
 /**
  * Decodes JSON data into `Camera3dOpacityAtRequest`.
  */
-export function Camera3dOpacityAtRequestFromJSON(json: any): Camera3dOpacityAtRequest {
-    return Camera3dOpacityAtRequestFromJSONTyped(json, false);
+export function Camera3dOpacityAtRequestFromWire(json: any): Camera3dOpacityAtRequest {
+    return Camera3dOpacityAtRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Camera3dOpacityAtRequest`, optionally ignoring discriminators.
  */
-export function Camera3dOpacityAtRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Camera3dOpacityAtRequest {
+export function Camera3dOpacityAtRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Camera3dOpacityAtRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'camera': Camera3dStateFromJSON(json['camera']),
+        'camera': Camera3dStateFromWire(json['camera']),
         'distance': json['distance'],
     };
 }
@@ -71,21 +71,21 @@ export function Camera3dOpacityAtRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `Camera3dOpacityAtRequest` as JSON-compatible data.
  */
-export function Camera3dOpacityAtRequestToJSON(json: any): Camera3dOpacityAtRequest {
-    return Camera3dOpacityAtRequestToJSONTyped(json, false);
+export function Camera3dOpacityAtRequestToWire(json: any): Camera3dOpacityAtRequest {
+    return Camera3dOpacityAtRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Camera3dOpacityAtRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Camera3dOpacityAtRequestToJSONTyped(value?: Camera3dOpacityAtRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Camera3dOpacityAtRequestToWireTyped(value?: Camera3dOpacityAtRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'camera': Camera3dStateToJSON(value['camera']),
+        'camera': Camera3dStateToWire(value['camera']),
         'distance': value['distance'],
     };
 }

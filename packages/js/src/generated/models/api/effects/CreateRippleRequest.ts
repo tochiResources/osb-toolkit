@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -68,20 +68,20 @@ export function instanceOfCreateRippleRequest(value: object): value is CreateRip
 /**
  * Decodes JSON data into `CreateRippleRequest`.
  */
-export function CreateRippleRequestFromJSON(json: any): CreateRippleRequest {
-    return CreateRippleRequestFromJSONTyped(json, false);
+export function CreateRippleRequestFromWire(json: any): CreateRippleRequest {
+    return CreateRippleRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateRippleRequest`, optionally ignoring discriminators.
  */
-export function CreateRippleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateRippleRequest {
+export function CreateRippleRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateRippleRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
         'conversion': json['conversion'] === undefined ? undefined : json['conversion'] === null ? null : json['conversion'],
         'phase': json['phase'] === undefined ? undefined : json['phase'] === null ? null : json['phase'],
         'radius': json['radius'] === undefined ? undefined : json['radius'] === null ? null : json['radius'],
@@ -94,21 +94,21 @@ export function CreateRippleRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `CreateRippleRequest` as JSON-compatible data.
  */
-export function CreateRippleRequestToJSON(json: any): CreateRippleRequest {
-    return CreateRippleRequestToJSONTyped(json, false);
+export function CreateRippleRequestToWire(json: any): CreateRippleRequest {
+    return CreateRippleRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateRippleRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateRippleRequestToJSONTyped(value?: CreateRippleRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateRippleRequestToWireTyped(value?: CreateRippleRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'conversion': value['conversion'],
         'phase': value['phase'],
         'radius': value['radius'],

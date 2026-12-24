@@ -15,93 +15,93 @@
 import * as runtime from '../../runtime';
 import {
     type BoolResult,
-    BoolResultFromJSON,
-    BoolResultToJSON,
+    BoolResultFromWire,
+    BoolResultToWire,
 } from '../../models/index';
 import {
     type ColorResult,
-    ColorResultFromJSON,
-    ColorResultToJSON,
+    ColorResultFromWire,
+    ColorResultToWire,
 } from '../../models/index';
 import {
     type DOFSpriteInfo,
-    DOFSpriteInfoFromJSON,
-    DOFSpriteInfoToJSON,
+    DOFSpriteInfoFromWire,
+    DOFSpriteInfoToWire,
 } from '../../models/index';
 import {
     type LODSpriteInfo,
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoToJSON,
+    LODSpriteInfoFromWire,
+    LODSpriteInfoToWire,
 } from '../../models/index';
 import {
     type Mesh2dConfigureRequest,
-    Mesh2dConfigureRequestFromJSON,
-    Mesh2dConfigureRequestToJSON,
+    Mesh2dConfigureRequestFromWire,
+    Mesh2dConfigureRequestToWire,
 } from '../../models/index';
 import {
     type Mesh2dInfo,
-    Mesh2dInfoFromJSON,
-    Mesh2dInfoToJSON,
+    Mesh2dInfoFromWire,
+    Mesh2dInfoToWire,
 } from '../../models/index';
 import {
     type Mesh2dRotationFlipRequest,
-    Mesh2dRotationFlipRequestFromJSON,
-    Mesh2dRotationFlipRequestToJSON,
+    Mesh2dRotationFlipRequestFromWire,
+    Mesh2dRotationFlipRequestToWire,
 } from '../../models/index';
 import {
     type Mesh2dState,
-    Mesh2dStateFromJSON,
-    Mesh2dStateToJSON,
+    Mesh2dStateFromWire,
+    Mesh2dStateToWire,
 } from '../../models/index';
 import {
     type MeshFacesResult,
-    MeshFacesResultFromJSON,
-    MeshFacesResultToJSON,
+    MeshFacesResultFromWire,
+    MeshFacesResultToWire,
 } from '../../models/index';
 import {
     type MeshMaterialsResult,
-    MeshMaterialsResultFromJSON,
-    MeshMaterialsResultToJSON,
+    MeshMaterialsResultFromWire,
+    MeshMaterialsResultToWire,
 } from '../../models/index';
 import {
     type Object2dRequest,
-    Object2dRequestFromJSON,
-    Object2dRequestToJSON,
+    Object2dRequestFromWire,
+    Object2dRequestToWire,
 } from '../../models/index';
 import {
     type Object2dState,
-    Object2dStateFromJSON,
-    Object2dStateToJSON,
+    Object2dStateFromWire,
+    Object2dStateToWire,
 } from '../../models/index';
 import {
     type Object2dStateRequest,
-    Object2dStateRequestFromJSON,
-    Object2dStateRequestToJSON,
+    Object2dStateRequestFromWire,
+    Object2dStateRequestToWire,
 } from '../../models/index';
 import {
     type Object2dTimeRequest,
-    Object2dTimeRequestFromJSON,
-    Object2dTimeRequestToJSON,
+    Object2dTimeRequestFromWire,
+    Object2dTimeRequestToWire,
 } from '../../models/index';
 import {
     type PointListResult,
-    PointListResultFromJSON,
-    PointListResultToJSON,
+    PointListResultFromWire,
+    PointListResultToWire,
 } from '../../models/index';
 import {
     type ScalarResult,
-    ScalarResultFromJSON,
-    ScalarResultToJSON,
+    ScalarResultFromWire,
+    ScalarResultToWire,
 } from '../../models/index';
 import {
     type StringResult,
-    StringResultFromJSON,
-    StringResultToJSON,
+    StringResultFromWire,
+    StringResultToWire,
 } from '../../models/index';
 import {
     type Vector2Result,
-    Vector2ResultFromJSON,
-    Vector2ResultToJSON,
+    Vector2ResultFromWire,
+    Vector2ResultToWire,
 } from '../../models/index';
 
 /**
@@ -132,9 +132,10 @@ export class Mesh2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -159,9 +160,10 @@ export class Mesh2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector2ResultFromJSON(response.json());
+        return Vector2ResultFromWire(response.json());
     }
 
     /**
@@ -186,9 +188,10 @@ export class Mesh2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -213,9 +216,10 @@ export class Mesh2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Mesh2dConfigureRequestToJSON(requestParameters['mesh2dConfigureRequest']),
+            body: Mesh2dConfigureRequestToWire(mesh2dConfigureRequest),
+            onProgress: (mesh2dConfigureRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Mesh2dInfoFromJSON(response.json());
+        return Mesh2dInfoFromWire(response.json());
     }
 
     /**
@@ -240,9 +244,10 @@ export class Mesh2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return DOFSpriteInfoFromJSON(response.json());
+        return DOFSpriteInfoFromWire(response.json());
     }
 
     /**
@@ -267,9 +272,10 @@ export class Mesh2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return MeshFacesResultFromJSON(response.json());
+        return MeshFacesResultFromWire(response.json());
     }
 
     /**
@@ -294,9 +300,10 @@ export class Mesh2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dRequestToJSON(requestParameters['object2dRequest']),
+            body: Object2dRequestToWire(object2dRequest),
+            onProgress: (object2dRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Mesh2dInfoFromJSON(response.json());
+        return Mesh2dInfoFromWire(response.json());
     }
 
     /**
@@ -321,9 +328,10 @@ export class Mesh2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return LODSpriteInfoFromJSON(response.json());
+        return LODSpriteInfoFromWire(response.json());
     }
 
     /**
@@ -348,9 +356,10 @@ export class Mesh2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return MeshMaterialsResultFromJSON(response.json());
+        return MeshMaterialsResultFromWire(response.json());
     }
 
     /**
@@ -375,9 +384,10 @@ export class Mesh2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -402,9 +412,10 @@ export class Mesh2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return PointListResultFromJSON(response.json());
+        return PointListResultFromWire(response.json());
     }
 
     /**
@@ -429,9 +440,10 @@ export class Mesh2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector2ResultFromJSON(response.json());
+        return Vector2ResultFromWire(response.json());
     }
 
     /**
@@ -456,9 +468,10 @@ export class Mesh2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -483,9 +496,10 @@ export class Mesh2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Mesh2dRotationFlipRequestToJSON(requestParameters['mesh2dRotationFlipRequest']),
+            body: Mesh2dRotationFlipRequestToWire(mesh2dRotationFlipRequest),
+            onProgress: (mesh2dRotationFlipRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object2dStateFromJSON(response.json());
+        return Object2dStateFromWire(response.json());
     }
 
     /**
@@ -510,9 +524,10 @@ export class Mesh2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector2ResultFromJSON(response.json());
+        return Vector2ResultFromWire(response.json());
     }
 
     /**
@@ -537,9 +552,10 @@ export class Mesh2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dStateRequestToJSON(requestParameters['object2dStateRequest']),
+            body: Object2dStateRequestToWire(object2dStateRequest),
+            onProgress: (object2dStateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Mesh2dStateFromJSON(response.json());
+        return Mesh2dStateFromWire(response.json());
     }
 
     /**
@@ -564,9 +580,10 @@ export class Mesh2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
     /**
@@ -591,9 +608,10 @@ export class Mesh2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
+            body: Object2dTimeRequestToWire(object2dTimeRequest),
+            onProgress: (object2dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return PointListResultFromJSON(response.json());
+        return PointListResultFromWire(response.json());
     }
 
 }

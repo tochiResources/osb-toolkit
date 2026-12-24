@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 
 /**
@@ -55,20 +55,20 @@ export function instanceOfCommandReverseCommandsRequest(value: object): value is
 /**
  * Decodes JSON data into `CommandReverseCommandsRequest`.
  */
-export function CommandReverseCommandsRequestFromJSON(json: any): CommandReverseCommandsRequest {
-    return CommandReverseCommandsRequestFromJSONTyped(json, false);
+export function CommandReverseCommandsRequestFromWire(json: any): CommandReverseCommandsRequest {
+    return CommandReverseCommandsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandReverseCommandsRequest`, optionally ignoring discriminators.
  */
-export function CommandReverseCommandsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandReverseCommandsRequest {
+export function CommandReverseCommandsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandReverseCommandsRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
+        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
         'end': json['end'],
         'start': json['start'],
     };
@@ -77,21 +77,21 @@ export function CommandReverseCommandsRequestFromJSONTyped(json: any, ignoreDisc
 /**
  * Encodes `CommandReverseCommandsRequest` as JSON-compatible data.
  */
-export function CommandReverseCommandsRequestToJSON(json: any): CommandReverseCommandsRequest {
-    return CommandReverseCommandsRequestToJSONTyped(json, false);
+export function CommandReverseCommandsRequestToWire(json: any): CommandReverseCommandsRequest {
+    return CommandReverseCommandsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandReverseCommandsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandReverseCommandsRequestToJSONTyped(value?: CommandReverseCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CommandReverseCommandsRequestToWireTyped(value?: CommandReverseCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
+        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
         'end': value['end'],
         'start': value['start'],
     };

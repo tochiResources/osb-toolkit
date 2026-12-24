@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { ImageColor } from './ImageColor';
 import {
-    ImageColorFromJSON,
-    ImageColorFromJSONTyped,
-    ImageColorToJSON,
-    ImageColorToJSONTyped,
+    ImageColorFromWire,
+    ImageColorFromWireTyped,
+    ImageColorToWire,
+    ImageColorToWireTyped,
 } from './ImageColor';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfImageGlow(value: object): value is ImageGlow {
 /**
  * Decodes JSON data into `ImageGlow`.
  */
-export function ImageGlowFromJSON(json: any): ImageGlow {
-    return ImageGlowFromJSONTyped(json, false);
+export function ImageGlowFromWire(json: any): ImageGlow {
+    return ImageGlowFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImageGlow`, optionally ignoring discriminators.
  */
-export function ImageGlowFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageGlow {
+export function ImageGlowFromWireTyped(json: any, ignoreDiscriminator: boolean): ImageGlow {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': ImageColorFromJSON(json['color']),
+        'color': ImageColorFromWire(json['color']),
         'radius': json['radius'],
     };
 }
@@ -71,21 +71,21 @@ export function ImageGlowFromJSONTyped(json: any, ignoreDiscriminator: boolean):
 /**
  * Encodes `ImageGlow` as JSON-compatible data.
  */
-export function ImageGlowToJSON(json: any): ImageGlow {
-    return ImageGlowToJSONTyped(json, false);
+export function ImageGlowToWire(json: any): ImageGlow {
+    return ImageGlowToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImageGlow` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImageGlowToJSONTyped(value?: ImageGlow | null, ignoreDiscriminator: boolean = false): any {
+export function ImageGlowToWireTyped(value?: ImageGlow | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': ImageColorToJSON(value['color']),
+        'color': ImageColorToWire(value['color']),
         'radius': value['radius'],
     };
 }

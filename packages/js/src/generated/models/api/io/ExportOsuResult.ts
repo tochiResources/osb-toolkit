@@ -38,14 +38,14 @@ export function instanceOfExportOsuResult(value: object): value is ExportOsuResu
 /**
  * Decodes JSON data into `ExportOsuResult`.
  */
-export function ExportOsuResultFromJSON(json: any): ExportOsuResult {
-    return ExportOsuResultFromJSONTyped(json, false);
+export function ExportOsuResultFromWire(json: any): ExportOsuResult {
+    return ExportOsuResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ExportOsuResult`, optionally ignoring discriminators.
  */
-export function ExportOsuResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): ExportOsuResult {
+export function ExportOsuResultFromWireTyped(json: any, ignoreDiscriminator: boolean): ExportOsuResult {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function ExportOsuResultFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `ExportOsuResult` as JSON-compatible data.
  */
-export function ExportOsuResultToJSON(json: any): ExportOsuResult {
-    return ExportOsuResultToJSONTyped(json, false);
+export function ExportOsuResultToWire(json: any): ExportOsuResult {
+    return ExportOsuResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `ExportOsuResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ExportOsuResultToJSONTyped(value?: ExportOsuResult | null, ignoreDiscriminator: boolean = false): any {
+export function ExportOsuResultToWireTyped(value?: ExportOsuResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

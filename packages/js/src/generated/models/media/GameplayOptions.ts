@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { GameplayElementToggles } from './GameplayElementToggles';
 import {
-    GameplayElementTogglesFromJSON,
-    GameplayElementTogglesFromJSONTyped,
-    GameplayElementTogglesToJSON,
-    GameplayElementTogglesToJSONTyped,
+    GameplayElementTogglesFromWire,
+    GameplayElementTogglesFromWireTyped,
+    GameplayElementTogglesToWire,
+    GameplayElementTogglesToWireTyped,
 } from './GameplayElementToggles';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../core/OsbLayer';
 
 /**
@@ -125,14 +125,14 @@ export function instanceOfGameplayOptions(value: object): value is GameplayOptio
 /**
  * Decodes JSON data into `GameplayOptions`.
  */
-export function GameplayOptionsFromJSON(json: any): GameplayOptions {
-    return GameplayOptionsFromJSONTyped(json, false);
+export function GameplayOptionsFromWire(json: any): GameplayOptions {
+    return GameplayOptionsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GameplayOptions`, optionally ignoring discriminators.
  */
-export function GameplayOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): GameplayOptions {
+export function GameplayOptionsFromWireTyped(json: any, ignoreDiscriminator: boolean): GameplayOptions {
     if (json == null) {
         return json;
     }
@@ -143,10 +143,10 @@ export function GameplayOptionsFromJSONTyped(json: any, ignoreDiscriminator: boo
         'comboNumbers': json['comboNumbers'] == null ? undefined : json['comboNumbers'],
         'cursor': json['cursor'] == null ? undefined : json['cursor'],
         'cursorTrail': json['cursorTrail'] == null ? undefined : json['cursorTrail'],
-        'elements': json['elements'] == null ? undefined : GameplayElementTogglesFromJSON(json['elements']),
+        'elements': json['elements'] == null ? undefined : GameplayElementTogglesFromWire(json['elements']),
         'hitcircle': json['hitcircle'] == null ? undefined : json['hitcircle'],
         'hitcircleOverlay': json['hitcircleOverlay'] == null ? undefined : json['hitcircleOverlay'],
-        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
+        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromWire(json['layer']),
         'scale': json['scale'] == null ? undefined : json['scale'],
         'sliderBall': json['sliderBall'] == null ? undefined : json['sliderBall'],
         'sliderBody': json['sliderBody'] == null ? undefined : json['sliderBody'],
@@ -163,14 +163,14 @@ export function GameplayOptionsFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `GameplayOptions` as JSON-compatible data.
  */
-export function GameplayOptionsToJSON(json: any): GameplayOptions {
-    return GameplayOptionsToJSONTyped(json, false);
+export function GameplayOptionsToWire(json: any): GameplayOptions {
+    return GameplayOptionsToWireTyped(json, false);
 }
 
 /**
  * Encodes `GameplayOptions` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GameplayOptionsToJSONTyped(value?: GameplayOptions | null, ignoreDiscriminator: boolean = false): any {
+export function GameplayOptionsToWireTyped(value?: GameplayOptions | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -182,10 +182,10 @@ export function GameplayOptionsToJSONTyped(value?: GameplayOptions | null, ignor
         'comboNumbers': value['comboNumbers'],
         'cursor': value['cursor'],
         'cursorTrail': value['cursorTrail'],
-        'elements': GameplayElementTogglesToJSON(value['elements']),
+        'elements': GameplayElementTogglesToWire(value['elements']),
         'hitcircle': value['hitcircle'],
         'hitcircleOverlay': value['hitcircleOverlay'],
-        'layer': OsbLayerToJSON(value['layer']),
+        'layer': OsbLayerToWire(value['layer']),
         'scale': value['scale'],
         'sliderBall': value['sliderBall'],
         'sliderBody': value['sliderBody'],

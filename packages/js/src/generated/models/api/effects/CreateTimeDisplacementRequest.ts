@@ -49,14 +49,14 @@ export function instanceOfCreateTimeDisplacementRequest(value: object): value is
 /**
  * Decodes JSON data into `CreateTimeDisplacementRequest`.
  */
-export function CreateTimeDisplacementRequestFromJSON(json: any): CreateTimeDisplacementRequest {
-    return CreateTimeDisplacementRequestFromJSONTyped(json, false);
+export function CreateTimeDisplacementRequestFromWire(json: any): CreateTimeDisplacementRequest {
+    return CreateTimeDisplacementRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateTimeDisplacementRequest`, optionally ignoring discriminators.
  */
-export function CreateTimeDisplacementRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateTimeDisplacementRequest {
+export function CreateTimeDisplacementRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateTimeDisplacementRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function CreateTimeDisplacementRequestFromJSONTyped(json: any, ignoreDisc
 /**
  * Encodes `CreateTimeDisplacementRequest` as JSON-compatible data.
  */
-export function CreateTimeDisplacementRequestToJSON(json: any): CreateTimeDisplacementRequest {
-    return CreateTimeDisplacementRequestToJSONTyped(json, false);
+export function CreateTimeDisplacementRequestToWire(json: any): CreateTimeDisplacementRequest {
+    return CreateTimeDisplacementRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateTimeDisplacementRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateTimeDisplacementRequestToJSONTyped(value?: CreateTimeDisplacementRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateTimeDisplacementRequestToWireTyped(value?: CreateTimeDisplacementRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

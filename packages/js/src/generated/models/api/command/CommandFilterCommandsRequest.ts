@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../../command/StoryboardCommandKind';
 
 /**
@@ -66,22 +66,22 @@ export function instanceOfCommandFilterCommandsRequest(value: object): value is 
 /**
  * Decodes JSON data into `CommandFilterCommandsRequest`.
  */
-export function CommandFilterCommandsRequestFromJSON(json: any): CommandFilterCommandsRequest {
-    return CommandFilterCommandsRequestFromJSONTyped(json, false);
+export function CommandFilterCommandsRequestFromWire(json: any): CommandFilterCommandsRequest {
+    return CommandFilterCommandsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandFilterCommandsRequest`, optionally ignoring discriminators.
  */
-export function CommandFilterCommandsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandFilterCommandsRequest {
+export function CommandFilterCommandsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandFilterCommandsRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
+        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
         'end': json['end'] === undefined ? undefined : json['end'] === null ? null : json['end'],
-        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromJSON(json['kind']),
+        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromWire(json['kind']),
         'start': json['start'] === undefined ? undefined : json['start'] === null ? null : json['start'],
     };
 }
@@ -89,23 +89,23 @@ export function CommandFilterCommandsRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `CommandFilterCommandsRequest` as JSON-compatible data.
  */
-export function CommandFilterCommandsRequestToJSON(json: any): CommandFilterCommandsRequest {
-    return CommandFilterCommandsRequestToJSONTyped(json, false);
+export function CommandFilterCommandsRequestToWire(json: any): CommandFilterCommandsRequest {
+    return CommandFilterCommandsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandFilterCommandsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandFilterCommandsRequestToJSONTyped(value?: CommandFilterCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CommandFilterCommandsRequestToWireTyped(value?: CommandFilterCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
+        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
         'end': value['end'],
-        'kind': StoryboardCommandKindToJSON(value['kind']),
+        'kind': StoryboardCommandKindToWire(value['kind']),
         'start': value['start'],
     };
 }

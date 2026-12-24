@@ -15,7 +15,7 @@ import type {
 } from '@tochii/osb-sdk-wasm';
 import * as native from '@tochii/osb-sdk-wasm/runtime';
 import { reportHostProgress } from '@tochii/osb-sdk-wasm/runtime';
-import { currentProgressCallback, type ProgressCallback } from '../progress';
+import type { ProgressCallback } from '../progress';
 import type { IO, IOContext } from '@tochii/osb-sdk-wasm/types';
 
 import {
@@ -29,6 +29,7 @@ import {
 import {
   Configuration,
   jsonResponse,
+  REQUEST_PROGRESS,
   type FetchAPI,
   type FetchResponse,
   type Middleware,
@@ -62,33 +63,25 @@ export function requestContextMiddleware(
   return {
     pre: context => {
       const body = context.init.body;
-      if (typeof body !== 'string' || body.length === 0) {
+      if (typeof body !== 'object' || body === null || Array.isArray(body)) {
         return;
       }
-      try {
-        const parsed = JSON.parse(body) as unknown;
-        if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
-          return;
+      const fields = body as unknown as Record<string, unknown>;
+      const op = context.url.split('?')[0]!.split('/').filter(Boolean).pop() ?? '';
+      let active = currentRequestFilesystem();
+      if (typeof fields.filesystem === 'string') {
+        if (op === 'Generator.configureContext') {
+          resolveFilesystem(fields.filesystem as FilesystemOption);
+          active = currentRequestFilesystem();
+        } else if (fields.filesystem === 'native' || fields.filesystem === 'memory') {
+          active = fields.filesystem;
         }
-        const fields = parsed as Record<string, unknown>;
-        const op = context.url.split('?')[0]!.split('/').filter(Boolean).pop() ?? '';
-        let active = currentRequestFilesystem();
-        if (typeof fields.filesystem === 'string') {
-          if (op === 'Generator.configureContext') {
-            resolveFilesystem(fields.filesystem as FilesystemOption);
-            active = currentRequestFilesystem();
-          } else if (fields.filesystem === 'native' || fields.filesystem === 'memory') {
-            active = fields.filesystem;
-          }
-        }
-        const request = { ...fields, filesystem: active };
-        return {
-          url: context.url,
-          init: { ...context.init, body: JSON.stringify(request) },
-        };
-      } catch {
-        return;
       }
+      const request = { ...fields, filesystem: active };
+      return {
+        url: context.url,
+        init: { ...context.init, body: request as unknown as BodyInit },
+      };
     },
   };
 }
@@ -312,10 +305,13 @@ export function bridgeFetch(exec: BridgeExec): FetchAPI {
     const href = url;
     const path = new URL(href, 'http://osbtk.invalid').pathname;
     const op = path.split('/').filter(Boolean).pop() ?? '';
+    const rawBody = init?.body;
     const body =
-      typeof init?.body === 'string' && init.body.length > 0
-        ? (JSON.parse(init.body) as Record<string, unknown>)
-        : {};
+      typeof rawBody === 'object' && rawBody !== null && !Array.isArray(rawBody)
+        ? (rawBody as unknown as Record<string, unknown>)
+        : typeof rawBody === 'string' && rawBody.length > 0
+          ? (JSON.parse(rawBody) as Record<string, unknown>)
+          : {};
     const toResponse = (response: unknown): FetchResponse => {
       const payload = response ?? null;
       return jsonResponse(payload, isError(payload) ? 400 : 200, href);
@@ -324,7 +320,9 @@ export function bridgeFetch(exec: BridgeExec): FetchAPI {
       const message = error instanceof Error ? error.message : String(error);
       return jsonResponse({ error: message }, 500, href);
     };
-    const progress = currentProgressCallback();
+    const progress = (init as unknown as Record<PropertyKey, unknown>)[REQUEST_PROGRESS] as
+      | ProgressCallback
+      | undefined;
     try {
       const response = exec({ ...body, op }, progress);
       if (
@@ -710,7 +708,7 @@ function isError(value: unknown): value is { error: unknown } {
 export function syncIOExec(request: unknown): unknown {
   resolveIO();
   const op = opOf(request);
-  const progress = currentProgressCallback();
+  const progress = (request as { onProgress?: ProgressCallback } | null | undefined)?.onProgress;
   if (isRawIoOp(op)) {
     reportHostProgress(progress, op, 'start', 0, 1);
     const result = rawIoResponse(op, runRawIo(request));

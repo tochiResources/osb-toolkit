@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { Channel2d } from '../../keyframe/Channel2d';
 import {
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
-    Channel2dToJSONTyped,
+    Channel2dFromWire,
+    Channel2dFromWireTyped,
+    Channel2dToWire,
+    Channel2dToWireTyped,
 } from '../../keyframe/Channel2d';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../../command/StoryboardCommandKind';
 
 /**
@@ -76,23 +76,23 @@ export function instanceOfKeyframeReverseKeyframesRequest(value: object): value 
 /**
  * Decodes JSON data into `KeyframeReverseKeyframesRequest`.
  */
-export function KeyframeReverseKeyframesRequestFromJSON(json: any): KeyframeReverseKeyframesRequest {
-    return KeyframeReverseKeyframesRequestFromJSONTyped(json, false);
+export function KeyframeReverseKeyframesRequestFromWire(json: any): KeyframeReverseKeyframesRequest {
+    return KeyframeReverseKeyframesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `KeyframeReverseKeyframesRequest`, optionally ignoring discriminators.
  */
-export function KeyframeReverseKeyframesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): KeyframeReverseKeyframesRequest {
+export function KeyframeReverseKeyframesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): KeyframeReverseKeyframesRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromJSON(json['channel']),
-        'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
+        'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromWire(json['channel']),
+        'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
         'end': json['end'] === undefined ? undefined : json['end'] === null ? null : json['end'],
-        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromJSON(json['kind']),
+        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromWire(json['kind']),
         'start': json['start'] === undefined ? undefined : json['start'] === null ? null : json['start'],
     };
 }
@@ -100,24 +100,24 @@ export function KeyframeReverseKeyframesRequestFromJSONTyped(json: any, ignoreDi
 /**
  * Encodes `KeyframeReverseKeyframesRequest` as JSON-compatible data.
  */
-export function KeyframeReverseKeyframesRequestToJSON(json: any): KeyframeReverseKeyframesRequest {
-    return KeyframeReverseKeyframesRequestToJSONTyped(json, false);
+export function KeyframeReverseKeyframesRequestToWire(json: any): KeyframeReverseKeyframesRequest {
+    return KeyframeReverseKeyframesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `KeyframeReverseKeyframesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function KeyframeReverseKeyframesRequestToJSONTyped(value?: KeyframeReverseKeyframesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function KeyframeReverseKeyframesRequestToWireTyped(value?: KeyframeReverseKeyframesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'channel': Channel2dToJSON(value['channel']),
-        'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
+        'channel': Channel2dToWire(value['channel']),
+        'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
         'end': value['end'],
-        'kind': StoryboardCommandKindToJSON(value['kind']),
+        'kind': StoryboardCommandKindToWire(value['kind']),
         'start': value['start'],
     };
 }

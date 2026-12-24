@@ -23,7 +23,7 @@ export interface IoBuffer {
     /**
      * The buffer's bytes.
      */
-    content: Array<number>;
+    content: Uint8Array;
 }
 
 
@@ -38,14 +38,14 @@ export function instanceOfIoBuffer(value: object): value is IoBuffer {
 /**
  * Decodes JSON data into `IoBuffer`.
  */
-export function IoBufferFromJSON(json: any): IoBuffer {
-    return IoBufferFromJSONTyped(json, false);
+export function IoBufferFromWire(json: any): IoBuffer {
+    return IoBufferFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoBuffer`, optionally ignoring discriminators.
  */
-export function IoBufferFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoBuffer {
+export function IoBufferFromWireTyped(json: any, ignoreDiscriminator: boolean): IoBuffer {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function IoBufferFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
 /**
  * Encodes `IoBuffer` as JSON-compatible data.
  */
-export function IoBufferToJSON(json: any): IoBuffer {
-    return IoBufferToJSONTyped(json, false);
+export function IoBufferToWire(json: any): IoBuffer {
+    return IoBufferToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoBuffer` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoBufferToJSONTyped(value?: IoBuffer | null, ignoreDiscriminator: boolean = false): any {
+export function IoBufferToWireTyped(value?: IoBuffer | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

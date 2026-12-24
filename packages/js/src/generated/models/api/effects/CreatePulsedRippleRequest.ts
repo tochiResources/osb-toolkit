@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -60,21 +60,21 @@ export function instanceOfCreatePulsedRippleRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreatePulsedRippleRequest`.
  */
-export function CreatePulsedRippleRequestFromJSON(json: any): CreatePulsedRippleRequest {
-    return CreatePulsedRippleRequestFromJSONTyped(json, false);
+export function CreatePulsedRippleRequestFromWire(json: any): CreatePulsedRippleRequest {
+    return CreatePulsedRippleRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreatePulsedRippleRequest`, optionally ignoring discriminators.
  */
-export function CreatePulsedRippleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreatePulsedRippleRequest {
+export function CreatePulsedRippleRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreatePulsedRippleRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'amplitude': json['amplitude'] === undefined ? undefined : json['amplitude'] === null ? null : json['amplitude'],
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
         'pulseLevel': json['pulseLevel'] === undefined ? undefined : json['pulseLevel'] === null ? null : json['pulseLevel'],
         'renderBump': json['renderBump'] === undefined ? undefined : json['renderBump'] === null ? null : json['renderBump'],
         'timeSpan': json['timeSpan'] === undefined ? undefined : json['timeSpan'] === null ? null : json['timeSpan'],
@@ -84,14 +84,14 @@ export function CreatePulsedRippleRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreatePulsedRippleRequest` as JSON-compatible data.
  */
-export function CreatePulsedRippleRequestToJSON(json: any): CreatePulsedRippleRequest {
-    return CreatePulsedRippleRequestToJSONTyped(json, false);
+export function CreatePulsedRippleRequestToWire(json: any): CreatePulsedRippleRequest {
+    return CreatePulsedRippleRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreatePulsedRippleRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreatePulsedRippleRequestToJSONTyped(value?: CreatePulsedRippleRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreatePulsedRippleRequestToWireTyped(value?: CreatePulsedRippleRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -99,7 +99,7 @@ export function CreatePulsedRippleRequestToJSONTyped(value?: CreatePulsedRippleR
     return {
         
         'amplitude': value['amplitude'],
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'pulseLevel': value['pulseLevel'],
         'renderBump': value['renderBump'],
         'timeSpan': value['timeSpan'],

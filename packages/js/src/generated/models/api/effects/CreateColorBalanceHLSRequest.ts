@@ -45,14 +45,14 @@ export function instanceOfCreateColorBalanceHLSRequest(value: object): value is 
 /**
  * Decodes JSON data into `CreateColorBalanceHLSRequest`.
  */
-export function CreateColorBalanceHLSRequestFromJSON(json: any): CreateColorBalanceHLSRequest {
-    return CreateColorBalanceHLSRequestFromJSONTyped(json, false);
+export function CreateColorBalanceHLSRequestFromWire(json: any): CreateColorBalanceHLSRequest {
+    return CreateColorBalanceHLSRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateColorBalanceHLSRequest`, optionally ignoring discriminators.
  */
-export function CreateColorBalanceHLSRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateColorBalanceHLSRequest {
+export function CreateColorBalanceHLSRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateColorBalanceHLSRequest {
     if (json == null) {
         return json;
     }
@@ -67,14 +67,14 @@ export function CreateColorBalanceHLSRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `CreateColorBalanceHLSRequest` as JSON-compatible data.
  */
-export function CreateColorBalanceHLSRequestToJSON(json: any): CreateColorBalanceHLSRequest {
-    return CreateColorBalanceHLSRequestToJSONTyped(json, false);
+export function CreateColorBalanceHLSRequestToWire(json: any): CreateColorBalanceHLSRequest {
+    return CreateColorBalanceHLSRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateColorBalanceHLSRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateColorBalanceHLSRequestToJSONTyped(value?: CreateColorBalanceHLSRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateColorBalanceHLSRequestToWireTyped(value?: CreateColorBalanceHLSRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -49,14 +49,14 @@ export function instanceOfAeExtractor(value: object): value is AeExtractor {
 /**
  * Decodes JSON data into `AeExtractor`.
  */
-export function AeExtractorFromJSON(json: any): AeExtractor {
-    return AeExtractorFromJSONTyped(json, false);
+export function AeExtractorFromWire(json: any): AeExtractor {
+    return AeExtractorFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeExtractor`, optionally ignoring discriminators.
  */
-export function AeExtractorFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeExtractor {
+export function AeExtractorFromWireTyped(json: any, ignoreDiscriminator: boolean): AeExtractor {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function AeExtractorFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `AeExtractor` as JSON-compatible data.
  */
-export function AeExtractorToJSON(json: any): AeExtractor {
-    return AeExtractorToJSONTyped(json, false);
+export function AeExtractorToWire(json: any): AeExtractor {
+    return AeExtractorToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeExtractor` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeExtractorToJSONTyped(value?: AeExtractor | null, ignoreDiscriminator: boolean = false): any {
+export function AeExtractorToWireTyped(value?: AeExtractor | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

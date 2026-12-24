@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -48,20 +48,20 @@ export function instanceOfCreateRemoveColorMattingRequest(value: object): value 
 /**
  * Decodes JSON data into `CreateRemoveColorMattingRequest`.
  */
-export function CreateRemoveColorMattingRequestFromJSON(json: any): CreateRemoveColorMattingRequest {
-    return CreateRemoveColorMattingRequestFromJSONTyped(json, false);
+export function CreateRemoveColorMattingRequestFromWire(json: any): CreateRemoveColorMattingRequest {
+    return CreateRemoveColorMattingRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateRemoveColorMattingRequest`, optionally ignoring discriminators.
  */
-export function CreateRemoveColorMattingRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateRemoveColorMattingRequest {
+export function CreateRemoveColorMattingRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateRemoveColorMattingRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'backgroundColor': json['backgroundColor'] === undefined ? undefined : json['backgroundColor'] === null ? null : Color4FromJSON(json['backgroundColor']),
+        'backgroundColor': json['backgroundColor'] === undefined ? undefined : json['backgroundColor'] === null ? null : Color4FromWire(json['backgroundColor']),
         'clipHdr': json['clipHdr'] === undefined ? undefined : json['clipHdr'] === null ? null : json['clipHdr'],
     };
 }
@@ -69,21 +69,21 @@ export function CreateRemoveColorMattingRequestFromJSONTyped(json: any, ignoreDi
 /**
  * Encodes `CreateRemoveColorMattingRequest` as JSON-compatible data.
  */
-export function CreateRemoveColorMattingRequestToJSON(json: any): CreateRemoveColorMattingRequest {
-    return CreateRemoveColorMattingRequestToJSONTyped(json, false);
+export function CreateRemoveColorMattingRequestToWire(json: any): CreateRemoveColorMattingRequest {
+    return CreateRemoveColorMattingRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateRemoveColorMattingRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateRemoveColorMattingRequestToJSONTyped(value?: CreateRemoveColorMattingRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateRemoveColorMattingRequestToWireTyped(value?: CreateRemoveColorMattingRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'backgroundColor': Color4ToJSON(value['backgroundColor']),
+        'backgroundColor': Color4ToWire(value['backgroundColor']),
         'clipHdr': value['clipHdr'],
     };
 }

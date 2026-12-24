@@ -15,13 +15,13 @@
 import * as runtime from '../../runtime';
 import {
     type SpriteGenerateRequest,
-    SpriteGenerateRequestFromJSON,
-    SpriteGenerateRequestToJSON,
+    SpriteGenerateRequestFromWire,
+    SpriteGenerateRequestToWire,
 } from '../../models/index';
 import {
     type SpriteManifestResult,
-    SpriteManifestResultFromJSON,
-    SpriteManifestResultToJSON,
+    SpriteManifestResultFromWire,
+    SpriteManifestResultToWire,
 } from '../../models/index';
 
 /**
@@ -52,9 +52,10 @@ export class ProceduralAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SpriteGenerateRequestToJSON(requestParameters['spriteGenerateRequest']),
+            body: SpriteGenerateRequestToWire(spriteGenerateRequest),
+            onProgress: (spriteGenerateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SpriteManifestResultFromJSON(response.json());
+        return SpriteManifestResultFromWire(response.json());
     }
 
 }

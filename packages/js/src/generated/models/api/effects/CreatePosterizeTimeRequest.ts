@@ -37,14 +37,14 @@ export function instanceOfCreatePosterizeTimeRequest(value: object): value is Cr
 /**
  * Decodes JSON data into `CreatePosterizeTimeRequest`.
  */
-export function CreatePosterizeTimeRequestFromJSON(json: any): CreatePosterizeTimeRequest {
-    return CreatePosterizeTimeRequestFromJSONTyped(json, false);
+export function CreatePosterizeTimeRequestFromWire(json: any): CreatePosterizeTimeRequest {
+    return CreatePosterizeTimeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreatePosterizeTimeRequest`, optionally ignoring discriminators.
  */
-export function CreatePosterizeTimeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreatePosterizeTimeRequest {
+export function CreatePosterizeTimeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreatePosterizeTimeRequest {
     if (json == null) {
         return json;
     }
@@ -57,14 +57,14 @@ export function CreatePosterizeTimeRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `CreatePosterizeTimeRequest` as JSON-compatible data.
  */
-export function CreatePosterizeTimeRequestToJSON(json: any): CreatePosterizeTimeRequest {
-    return CreatePosterizeTimeRequestToJSONTyped(json, false);
+export function CreatePosterizeTimeRequestToWire(json: any): CreatePosterizeTimeRequest {
+    return CreatePosterizeTimeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreatePosterizeTimeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreatePosterizeTimeRequestToJSONTyped(value?: CreatePosterizeTimeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreatePosterizeTimeRequestToWireTyped(value?: CreatePosterizeTimeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

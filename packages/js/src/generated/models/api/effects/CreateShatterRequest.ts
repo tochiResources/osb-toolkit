@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -287,14 +287,14 @@ export function instanceOfCreateShatterRequest(value: object): value is CreateSh
 /**
  * Decodes JSON data into `CreateShatterRequest`.
  */
-export function CreateShatterRequestFromJSON(json: any): CreateShatterRequest {
-    return CreateShatterRequestFromJSONTyped(json, false);
+export function CreateShatterRequestFromWire(json: any): CreateShatterRequest {
+    return CreateShatterRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateShatterRequest`, optionally ignoring discriminators.
  */
-export function CreateShatterRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateShatterRequest {
+export function CreateShatterRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateShatterRequest {
     if (json == null) {
         return json;
     }
@@ -304,32 +304,32 @@ export function CreateShatterRequestFromJSONTyped(json: any, ignoreDiscriminator
         'cameraPositionFocalLength': json['cameraPositionFocalLength'] === undefined ? undefined : json['cameraPositionFocalLength'] === null ? null : json['cameraPositionFocalLength'],
         'cameraPositionTransformOrder': json['cameraPositionTransformOrder'] === undefined ? undefined : json['cameraPositionTransformOrder'] === null ? null : json['cameraPositionTransformOrder'],
         'cameraPositionXRotation': json['cameraPositionXRotation'] === undefined ? undefined : json['cameraPositionXRotation'] === null ? null : json['cameraPositionXRotation'],
-        'cameraPositionXyPosition': json['cameraPositionXyPosition'] === undefined ? undefined : json['cameraPositionXyPosition'] === null ? null : Vector2FromJSON(json['cameraPositionXyPosition']),
+        'cameraPositionXyPosition': json['cameraPositionXyPosition'] === undefined ? undefined : json['cameraPositionXyPosition'] === null ? null : Vector2FromWire(json['cameraPositionXyPosition']),
         'cameraPositionYRotation': json['cameraPositionYRotation'] === undefined ? undefined : json['cameraPositionYRotation'] === null ? null : json['cameraPositionYRotation'],
         'cameraPositionZRotation': json['cameraPositionZRotation'] === undefined ? undefined : json['cameraPositionZRotation'] === null ? null : json['cameraPositionZRotation'],
         'cameraSystem': json['cameraSystem'] === undefined ? undefined : json['cameraSystem'] === null ? null : json['cameraSystem'],
         'cornerPinsAutoFocalLength': json['cornerPinsAutoFocalLength'] === undefined ? undefined : json['cornerPinsAutoFocalLength'] === null ? null : json['cornerPinsAutoFocalLength'],
         'cornerPinsFocalLength': json['cornerPinsFocalLength'] === undefined ? undefined : json['cornerPinsFocalLength'] === null ? null : json['cornerPinsFocalLength'],
-        'cornerPinsLowerLeftCorner': json['cornerPinsLowerLeftCorner'] === undefined ? undefined : json['cornerPinsLowerLeftCorner'] === null ? null : Vector2FromJSON(json['cornerPinsLowerLeftCorner']),
-        'cornerPinsLowerRightCorner': json['cornerPinsLowerRightCorner'] === undefined ? undefined : json['cornerPinsLowerRightCorner'] === null ? null : Vector2FromJSON(json['cornerPinsLowerRightCorner']),
-        'cornerPinsUpperLeftCorner': json['cornerPinsUpperLeftCorner'] === undefined ? undefined : json['cornerPinsUpperLeftCorner'] === null ? null : Vector2FromJSON(json['cornerPinsUpperLeftCorner']),
-        'cornerPinsUpperRightCorner': json['cornerPinsUpperRightCorner'] === undefined ? undefined : json['cornerPinsUpperRightCorner'] === null ? null : Vector2FromJSON(json['cornerPinsUpperRightCorner']),
+        'cornerPinsLowerLeftCorner': json['cornerPinsLowerLeftCorner'] === undefined ? undefined : json['cornerPinsLowerLeftCorner'] === null ? null : Vector2FromWire(json['cornerPinsLowerLeftCorner']),
+        'cornerPinsLowerRightCorner': json['cornerPinsLowerRightCorner'] === undefined ? undefined : json['cornerPinsLowerRightCorner'] === null ? null : Vector2FromWire(json['cornerPinsLowerRightCorner']),
+        'cornerPinsUpperLeftCorner': json['cornerPinsUpperLeftCorner'] === undefined ? undefined : json['cornerPinsUpperLeftCorner'] === null ? null : Vector2FromWire(json['cornerPinsUpperLeftCorner']),
+        'cornerPinsUpperRightCorner': json['cornerPinsUpperRightCorner'] === undefined ? undefined : json['cornerPinsUpperRightCorner'] === null ? null : Vector2FromWire(json['cornerPinsUpperRightCorner']),
         'force1Force1Depth': json['force1Force1Depth'] === undefined ? undefined : json['force1Force1Depth'] === null ? null : json['force1Force1Depth'],
-        'force1Force1Position': json['force1Force1Position'] === undefined ? undefined : json['force1Force1Position'] === null ? null : Vector2FromJSON(json['force1Force1Position']),
+        'force1Force1Position': json['force1Force1Position'] === undefined ? undefined : json['force1Force1Position'] === null ? null : Vector2FromWire(json['force1Force1Position']),
         'force1Force1Radius': json['force1Force1Radius'] === undefined ? undefined : json['force1Force1Radius'] === null ? null : json['force1Force1Radius'],
         'force1Force1Strength': json['force1Force1Strength'] === undefined ? undefined : json['force1Force1Strength'] === null ? null : json['force1Force1Strength'],
         'force2Force2Depth': json['force2Force2Depth'] === undefined ? undefined : json['force2Force2Depth'] === null ? null : json['force2Force2Depth'],
-        'force2Force2Position': json['force2Force2Position'] === undefined ? undefined : json['force2Force2Position'] === null ? null : Vector2FromJSON(json['force2Force2Position']),
+        'force2Force2Position': json['force2Force2Position'] === undefined ? undefined : json['force2Force2Position'] === null ? null : Vector2FromWire(json['force2Force2Position']),
         'force2Force2Radius': json['force2Force2Radius'] === undefined ? undefined : json['force2Force2Radius'] === null ? null : json['force2Force2Radius'],
         'force2Force2Strength': json['force2Force2Strength'] === undefined ? undefined : json['force2Force2Strength'] === null ? null : json['force2Force2Strength'],
         'gradientGradientLayer': json['gradientGradientLayer'] === undefined ? undefined : json['gradientGradientLayer'] === null ? null : json['gradientGradientLayer'],
         'gradientInvertGradient': json['gradientInvertGradient'] === undefined ? undefined : json['gradientInvertGradient'] === null ? null : json['gradientInvertGradient'],
         'gradientShatterThreshold': json['gradientShatterThreshold'] === undefined ? undefined : json['gradientShatterThreshold'] === null ? null : json['gradientShatterThreshold'],
         'lightingAmbientLight': json['lightingAmbientLight'] === undefined ? undefined : json['lightingAmbientLight'] === null ? null : json['lightingAmbientLight'],
-        'lightingLightColor': json['lightingLightColor'] === undefined ? undefined : json['lightingLightColor'] === null ? null : Color4FromJSON(json['lightingLightColor']),
+        'lightingLightColor': json['lightingLightColor'] === undefined ? undefined : json['lightingLightColor'] === null ? null : Color4FromWire(json['lightingLightColor']),
         'lightingLightDepth': json['lightingLightDepth'] === undefined ? undefined : json['lightingLightDepth'] === null ? null : json['lightingLightDepth'],
         'lightingLightIntensity': json['lightingLightIntensity'] === undefined ? undefined : json['lightingLightIntensity'] === null ? null : json['lightingLightIntensity'],
-        'lightingLightPosition': json['lightingLightPosition'] === undefined ? undefined : json['lightingLightPosition'] === null ? null : Vector2FromJSON(json['lightingLightPosition']),
+        'lightingLightPosition': json['lightingLightPosition'] === undefined ? undefined : json['lightingLightPosition'] === null ? null : Vector2FromWire(json['lightingLightPosition']),
         'lightingLightType': json['lightingLightType'] === undefined ? undefined : json['lightingLightType'] === null ? null : json['lightingLightType'],
         'materialDiffuse': json['materialDiffuse'] === undefined ? undefined : json['materialDiffuse'] === null ? null : json['materialDiffuse'],
         'materialHighlightSharpness': json['materialHighlightSharpness'] === undefined ? undefined : json['materialHighlightSharpness'] === null ? null : json['materialHighlightSharpness'],
@@ -347,13 +347,13 @@ export function CreateShatterRequestFromJSONTyped(json: any, ignoreDiscriminator
         'shapeCustomShatterMap': json['shapeCustomShatterMap'] === undefined ? undefined : json['shapeCustomShatterMap'] === null ? null : json['shapeCustomShatterMap'],
         'shapeDirection': json['shapeDirection'] === undefined ? undefined : json['shapeDirection'] === null ? null : json['shapeDirection'],
         'shapeExtrusionDepth': json['shapeExtrusionDepth'] === undefined ? undefined : json['shapeExtrusionDepth'] === null ? null : json['shapeExtrusionDepth'],
-        'shapeOrigin': json['shapeOrigin'] === undefined ? undefined : json['shapeOrigin'] === null ? null : Vector2FromJSON(json['shapeOrigin']),
+        'shapeOrigin': json['shapeOrigin'] === undefined ? undefined : json['shapeOrigin'] === null ? null : Vector2FromWire(json['shapeOrigin']),
         'shapePattern': json['shapePattern'] === undefined ? undefined : json['shapePattern'] === null ? null : json['shapePattern'],
         'shapeRepetitions': json['shapeRepetitions'] === undefined ? undefined : json['shapeRepetitions'] === null ? null : json['shapeRepetitions'],
         'shapeWhiteTilesFixed': json['shapeWhiteTilesFixed'] === undefined ? undefined : json['shapeWhiteTilesFixed'] === null ? null : json['shapeWhiteTilesFixed'],
         'texturesBackLayer': json['texturesBackLayer'] === undefined ? undefined : json['texturesBackLayer'] === null ? null : json['texturesBackLayer'],
         'texturesBackMode': json['texturesBackMode'] === undefined ? undefined : json['texturesBackMode'] === null ? null : json['texturesBackMode'],
-        'texturesColor': json['texturesColor'] === undefined ? undefined : json['texturesColor'] === null ? null : Color4FromJSON(json['texturesColor']),
+        'texturesColor': json['texturesColor'] === undefined ? undefined : json['texturesColor'] === null ? null : Color4FromWire(json['texturesColor']),
         'texturesFrontLayer': json['texturesFrontLayer'] === undefined ? undefined : json['texturesFrontLayer'] === null ? null : json['texturesFrontLayer'],
         'texturesFrontMode': json['texturesFrontMode'] === undefined ? undefined : json['texturesFrontMode'] === null ? null : json['texturesFrontMode'],
         'texturesOpacity': json['texturesOpacity'] === undefined ? undefined : json['texturesOpacity'] === null ? null : json['texturesOpacity'],
@@ -366,14 +366,14 @@ export function CreateShatterRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `CreateShatterRequest` as JSON-compatible data.
  */
-export function CreateShatterRequestToJSON(json: any): CreateShatterRequest {
-    return CreateShatterRequestToJSONTyped(json, false);
+export function CreateShatterRequestToWire(json: any): CreateShatterRequest {
+    return CreateShatterRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateShatterRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateShatterRequestToJSONTyped(value?: CreateShatterRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateShatterRequestToWireTyped(value?: CreateShatterRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -384,32 +384,32 @@ export function CreateShatterRequestToJSONTyped(value?: CreateShatterRequest | n
         'cameraPositionFocalLength': value['cameraPositionFocalLength'],
         'cameraPositionTransformOrder': value['cameraPositionTransformOrder'],
         'cameraPositionXRotation': value['cameraPositionXRotation'],
-        'cameraPositionXyPosition': Vector2ToJSON(value['cameraPositionXyPosition']),
+        'cameraPositionXyPosition': Vector2ToWire(value['cameraPositionXyPosition']),
         'cameraPositionYRotation': value['cameraPositionYRotation'],
         'cameraPositionZRotation': value['cameraPositionZRotation'],
         'cameraSystem': value['cameraSystem'],
         'cornerPinsAutoFocalLength': value['cornerPinsAutoFocalLength'],
         'cornerPinsFocalLength': value['cornerPinsFocalLength'],
-        'cornerPinsLowerLeftCorner': Vector2ToJSON(value['cornerPinsLowerLeftCorner']),
-        'cornerPinsLowerRightCorner': Vector2ToJSON(value['cornerPinsLowerRightCorner']),
-        'cornerPinsUpperLeftCorner': Vector2ToJSON(value['cornerPinsUpperLeftCorner']),
-        'cornerPinsUpperRightCorner': Vector2ToJSON(value['cornerPinsUpperRightCorner']),
+        'cornerPinsLowerLeftCorner': Vector2ToWire(value['cornerPinsLowerLeftCorner']),
+        'cornerPinsLowerRightCorner': Vector2ToWire(value['cornerPinsLowerRightCorner']),
+        'cornerPinsUpperLeftCorner': Vector2ToWire(value['cornerPinsUpperLeftCorner']),
+        'cornerPinsUpperRightCorner': Vector2ToWire(value['cornerPinsUpperRightCorner']),
         'force1Force1Depth': value['force1Force1Depth'],
-        'force1Force1Position': Vector2ToJSON(value['force1Force1Position']),
+        'force1Force1Position': Vector2ToWire(value['force1Force1Position']),
         'force1Force1Radius': value['force1Force1Radius'],
         'force1Force1Strength': value['force1Force1Strength'],
         'force2Force2Depth': value['force2Force2Depth'],
-        'force2Force2Position': Vector2ToJSON(value['force2Force2Position']),
+        'force2Force2Position': Vector2ToWire(value['force2Force2Position']),
         'force2Force2Radius': value['force2Force2Radius'],
         'force2Force2Strength': value['force2Force2Strength'],
         'gradientGradientLayer': value['gradientGradientLayer'],
         'gradientInvertGradient': value['gradientInvertGradient'],
         'gradientShatterThreshold': value['gradientShatterThreshold'],
         'lightingAmbientLight': value['lightingAmbientLight'],
-        'lightingLightColor': Color4ToJSON(value['lightingLightColor']),
+        'lightingLightColor': Color4ToWire(value['lightingLightColor']),
         'lightingLightDepth': value['lightingLightDepth'],
         'lightingLightIntensity': value['lightingLightIntensity'],
-        'lightingLightPosition': Vector2ToJSON(value['lightingLightPosition']),
+        'lightingLightPosition': Vector2ToWire(value['lightingLightPosition']),
         'lightingLightType': value['lightingLightType'],
         'materialDiffuse': value['materialDiffuse'],
         'materialHighlightSharpness': value['materialHighlightSharpness'],
@@ -427,13 +427,13 @@ export function CreateShatterRequestToJSONTyped(value?: CreateShatterRequest | n
         'shapeCustomShatterMap': value['shapeCustomShatterMap'],
         'shapeDirection': value['shapeDirection'],
         'shapeExtrusionDepth': value['shapeExtrusionDepth'],
-        'shapeOrigin': Vector2ToJSON(value['shapeOrigin']),
+        'shapeOrigin': Vector2ToWire(value['shapeOrigin']),
         'shapePattern': value['shapePattern'],
         'shapeRepetitions': value['shapeRepetitions'],
         'shapeWhiteTilesFixed': value['shapeWhiteTilesFixed'],
         'texturesBackLayer': value['texturesBackLayer'],
         'texturesBackMode': value['texturesBackMode'],
-        'texturesColor': Color4ToJSON(value['texturesColor']),
+        'texturesColor': Color4ToWire(value['texturesColor']),
         'texturesFrontLayer': value['texturesFrontLayer'],
         'texturesFrontMode': value['texturesFrontMode'],
         'texturesOpacity': value['texturesOpacity'],

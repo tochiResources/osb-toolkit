@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { Color4 } from '../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../color/Color4';
 import type { TextCaps } from './TextCaps';
 import {
-    TextCapsFromJSON,
-    TextCapsFromJSONTyped,
-    TextCapsToJSON,
-    TextCapsToJSONTyped,
+    TextCapsFromWire,
+    TextCapsFromWireTyped,
+    TextCapsToWire,
+    TextCapsToWireTyped,
 } from './TextCaps';
 
 /**
@@ -83,22 +83,22 @@ export function instanceOfTextStyleRun(value: object): value is TextStyleRun {
 /**
  * Decodes JSON data into `TextStyleRun`.
  */
-export function TextStyleRunFromJSON(json: any): TextStyleRun {
-    return TextStyleRunFromJSONTyped(json, false);
+export function TextStyleRunFromWire(json: any): TextStyleRun {
+    return TextStyleRunFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TextStyleRun`, optionally ignoring discriminators.
  */
-export function TextStyleRunFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextStyleRun {
+export function TextStyleRunFromWireTyped(json: any, ignoreDiscriminator: boolean): TextStyleRun {
     if (json == null) {
         return json;
     }
     return {
         
         'baselineShift': json['baselineShift'] === undefined ? undefined : json['baselineShift'] === null ? null : json['baselineShift'],
-        'caps': json['caps'] === undefined ? undefined : json['caps'] === null ? null : TextCapsFromJSON(json['caps']),
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
+        'caps': json['caps'] === undefined ? undefined : json['caps'] === null ? null : TextCapsFromWire(json['caps']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
         'fauxBold': json['fauxBold'] == null ? undefined : json['fauxBold'],
         'fauxItalic': json['fauxItalic'] == null ? undefined : json['fauxItalic'],
         'length': json['length'],
@@ -110,14 +110,14 @@ export function TextStyleRunFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `TextStyleRun` as JSON-compatible data.
  */
-export function TextStyleRunToJSON(json: any): TextStyleRun {
-    return TextStyleRunToJSONTyped(json, false);
+export function TextStyleRunToWire(json: any): TextStyleRun {
+    return TextStyleRunToWireTyped(json, false);
 }
 
 /**
  * Encodes `TextStyleRun` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TextStyleRunToJSONTyped(value?: TextStyleRun | null, ignoreDiscriminator: boolean = false): any {
+export function TextStyleRunToWireTyped(value?: TextStyleRun | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -125,8 +125,8 @@ export function TextStyleRunToJSONTyped(value?: TextStyleRun | null, ignoreDiscr
     return {
         
         'baselineShift': value['baselineShift'],
-        'caps': TextCapsToJSON(value['caps']),
-        'color': Color4ToJSON(value['color']),
+        'caps': TextCapsToWire(value['caps']),
+        'color': Color4ToWire(value['color']),
         'fauxBold': value['fauxBold'],
         'fauxItalic': value['fauxItalic'],
         'length': value['length'],

@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { Color4 } from '../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../color/Color4';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -93,42 +93,42 @@ export function instanceOfSpriteState(value: object): value is SpriteState {
 /**
  * Decodes JSON data into `SpriteState`.
  */
-export function SpriteStateFromJSON(json: any): SpriteState {
-    return SpriteStateFromJSONTyped(json, false);
+export function SpriteStateFromWire(json: any): SpriteState {
+    return SpriteStateFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SpriteState`, optionally ignoring discriminators.
  */
-export function SpriteStateFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteState {
+export function SpriteStateFromWireTyped(json: any, ignoreDiscriminator: boolean): SpriteState {
     if (json == null) {
         return json;
     }
     return {
         
         'additive': json['additive'],
-        'anchor': Vector2FromJSON(json['anchor']),
-        'color': Color4FromJSON(json['color']),
+        'anchor': Vector2FromWire(json['anchor']),
+        'color': Color4FromWire(json['color']),
         'flipH': json['flipH'],
         'flipV': json['flipV'],
         'opacity': json['opacity'],
-        'position': Vector2FromJSON(json['position']),
+        'position': Vector2FromWire(json['position']),
         'rotation': json['rotation'],
-        'scale': Vector2FromJSON(json['scale']),
+        'scale': Vector2FromWire(json['scale']),
     };
 }
 
 /**
  * Encodes `SpriteState` as JSON-compatible data.
  */
-export function SpriteStateToJSON(json: any): SpriteState {
-    return SpriteStateToJSONTyped(json, false);
+export function SpriteStateToWire(json: any): SpriteState {
+    return SpriteStateToWireTyped(json, false);
 }
 
 /**
  * Encodes `SpriteState` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpriteStateToJSONTyped(value?: SpriteState | null, ignoreDiscriminator: boolean = false): any {
+export function SpriteStateToWireTyped(value?: SpriteState | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -136,14 +136,14 @@ export function SpriteStateToJSONTyped(value?: SpriteState | null, ignoreDiscrim
     return {
         
         'additive': value['additive'],
-        'anchor': Vector2ToJSON(value['anchor']),
-        'color': Color4ToJSON(value['color']),
+        'anchor': Vector2ToWire(value['anchor']),
+        'color': Color4ToWire(value['color']),
         'flipH': value['flipH'],
         'flipV': value['flipV'],
         'opacity': value['opacity'],
-        'position': Vector2ToJSON(value['position']),
+        'position': Vector2ToWire(value['position']),
         'rotation': value['rotation'],
-        'scale': Vector2ToJSON(value['scale']),
+        'scale': Vector2ToWire(value['scale']),
     };
 }
 

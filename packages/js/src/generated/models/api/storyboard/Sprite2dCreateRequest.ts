@@ -15,31 +15,31 @@
 import { mapValues } from '../../../runtime';
 import type { DOFSpriteInfo } from '../../storyboard/DOFSpriteInfo';
 import {
-    DOFSpriteInfoFromJSON,
-    DOFSpriteInfoFromJSONTyped,
-    DOFSpriteInfoToJSON,
-    DOFSpriteInfoToJSONTyped,
+    DOFSpriteInfoFromWire,
+    DOFSpriteInfoFromWireTyped,
+    DOFSpriteInfoToWire,
+    DOFSpriteInfoToWireTyped,
 } from '../../storyboard/DOFSpriteInfo';
 import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
 import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
+    LODSpriteInfoFromWire,
+    LODSpriteInfoFromWireTyped,
+    LODSpriteInfoToWire,
+    LODSpriteInfoToWireTyped,
 } from '../../storyboard/LODSpriteInfo';
 import type { OsbLoopType } from '../../core/OsbLoopType';
 import {
-    OsbLoopTypeFromJSON,
-    OsbLoopTypeFromJSONTyped,
-    OsbLoopTypeToJSON,
-    OsbLoopTypeToJSONTyped,
+    OsbLoopTypeFromWire,
+    OsbLoopTypeFromWireTyped,
+    OsbLoopTypeToWire,
+    OsbLoopTypeToWireTyped,
 } from '../../core/OsbLoopType';
 import type { OsbOrigin } from '../../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../../core/OsbOrigin';
 
 /**
@@ -116,14 +116,14 @@ export function instanceOfSprite2dCreateRequest(value: object): value is Sprite2
 /**
  * Decodes JSON data into `Sprite2dCreateRequest`.
  */
-export function Sprite2dCreateRequestFromJSON(json: any): Sprite2dCreateRequest {
-    return Sprite2dCreateRequestFromJSONTyped(json, false);
+export function Sprite2dCreateRequestFromWire(json: any): Sprite2dCreateRequest {
+    return Sprite2dCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Sprite2dCreateRequest`, optionally ignoring discriminators.
  */
-export function Sprite2dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Sprite2dCreateRequest {
+export function Sprite2dCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Sprite2dCreateRequest {
     if (json == null) {
         return json;
     }
@@ -132,15 +132,15 @@ export function Sprite2dCreateRequestFromJSONTyped(json: any, ignoreDiscriminato
         'additive': json['additive'] === undefined ? undefined : json['additive'] === null ? null : json['additive'],
         'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
         'dofLevel': json['dofLevel'] == null ? undefined : json['dofLevel'],
-        'dofSprites': json['dofSprites'] == null ? undefined : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromJSON)),
+        'dofSprites': json['dofSprites'] == null ? undefined : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromWire)),
         'frameDelay': json['frameDelay'] === undefined ? undefined : json['frameDelay'] === null ? null : json['frameDelay'],
         'frames': json['frames'] === undefined ? undefined : json['frames'] === null ? null : json['frames'],
         'lodDisabled': json['lodDisabled'] == null ? undefined : json['lodDisabled'],
         'lodLevel': json['lodLevel'] == null ? undefined : json['lodLevel'],
-        'lodSprites': json['lodSprites'] == null ? undefined : ((json['lodSprites'] as Array<any>).map(LODSpriteInfoFromJSON)),
-        'loopType': json['loopType'] === undefined ? undefined : json['loopType'] === null ? null : OsbLoopTypeFromJSON(json['loopType']),
+        'lodSprites': json['lodSprites'] == null ? undefined : ((json['lodSprites'] as Array<any>).map(LODSpriteInfoFromWire)),
+        'loopType': json['loopType'] === undefined ? undefined : json['loopType'] === null ? null : OsbLoopTypeFromWire(json['loopType']),
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : OsbOriginFromJSON(json['origin']),
+        'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : OsbOriginFromWire(json['origin']),
         'texturePath': json['texturePath'],
     };
 }
@@ -148,14 +148,14 @@ export function Sprite2dCreateRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `Sprite2dCreateRequest` as JSON-compatible data.
  */
-export function Sprite2dCreateRequestToJSON(json: any): Sprite2dCreateRequest {
-    return Sprite2dCreateRequestToJSONTyped(json, false);
+export function Sprite2dCreateRequestToWire(json: any): Sprite2dCreateRequest {
+    return Sprite2dCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Sprite2dCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Sprite2dCreateRequestToJSONTyped(value?: Sprite2dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Sprite2dCreateRequestToWireTyped(value?: Sprite2dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -165,15 +165,15 @@ export function Sprite2dCreateRequestToJSONTyped(value?: Sprite2dCreateRequest |
         'additive': value['additive'],
         'dofDisabled': value['dofDisabled'],
         'dofLevel': value['dofLevel'],
-        'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToJSON)),
+        'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToWire)),
         'frameDelay': value['frameDelay'],
         'frames': value['frames'],
         'lodDisabled': value['lodDisabled'],
         'lodLevel': value['lodLevel'],
-        'lodSprites': value['lodSprites'] == null ? undefined : ((value['lodSprites'] as Array<any>).map(LODSpriteInfoToJSON)),
-        'loopType': OsbLoopTypeToJSON(value['loopType']),
+        'lodSprites': value['lodSprites'] == null ? undefined : ((value['lodSprites'] as Array<any>).map(LODSpriteInfoToWire)),
+        'loopType': OsbLoopTypeToWire(value['loopType']),
         'name': value['name'],
-        'origin': OsbOriginToJSON(value['origin']),
+        'origin': OsbOriginToWire(value['origin']),
         'texturePath': value['texturePath'],
     };
 }

@@ -41,14 +41,14 @@ export function instanceOfSceneCameraCreateRequest(value: object): value is Scen
 /**
  * Decodes JSON data into `SceneCameraCreateRequest`.
  */
-export function SceneCameraCreateRequestFromJSON(json: any): SceneCameraCreateRequest {
-    return SceneCameraCreateRequestFromJSONTyped(json, false);
+export function SceneCameraCreateRequestFromWire(json: any): SceneCameraCreateRequest {
+    return SceneCameraCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SceneCameraCreateRequest`, optionally ignoring discriminators.
  */
-export function SceneCameraCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SceneCameraCreateRequest {
+export function SceneCameraCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SceneCameraCreateRequest {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function SceneCameraCreateRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `SceneCameraCreateRequest` as JSON-compatible data.
  */
-export function SceneCameraCreateRequestToJSON(json: any): SceneCameraCreateRequest {
-    return SceneCameraCreateRequestToJSONTyped(json, false);
+export function SceneCameraCreateRequestToWire(json: any): SceneCameraCreateRequest {
+    return SceneCameraCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SceneCameraCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SceneCameraCreateRequestToJSONTyped(value?: SceneCameraCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SceneCameraCreateRequestToWireTyped(value?: SceneCameraCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

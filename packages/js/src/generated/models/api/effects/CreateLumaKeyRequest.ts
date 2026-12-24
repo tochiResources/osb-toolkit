@@ -53,14 +53,14 @@ export function instanceOfCreateLumaKeyRequest(value: object): value is CreateLu
 /**
  * Decodes JSON data into `CreateLumaKeyRequest`.
  */
-export function CreateLumaKeyRequestFromJSON(json: any): CreateLumaKeyRequest {
-    return CreateLumaKeyRequestFromJSONTyped(json, false);
+export function CreateLumaKeyRequestFromWire(json: any): CreateLumaKeyRequest {
+    return CreateLumaKeyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateLumaKeyRequest`, optionally ignoring discriminators.
  */
-export function CreateLumaKeyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateLumaKeyRequest {
+export function CreateLumaKeyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateLumaKeyRequest {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function CreateLumaKeyRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `CreateLumaKeyRequest` as JSON-compatible data.
  */
-export function CreateLumaKeyRequestToJSON(json: any): CreateLumaKeyRequest {
-    return CreateLumaKeyRequestToJSONTyped(json, false);
+export function CreateLumaKeyRequestToWire(json: any): CreateLumaKeyRequest {
+    return CreateLumaKeyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateLumaKeyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateLumaKeyRequestToJSONTyped(value?: CreateLumaKeyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateLumaKeyRequestToWireTyped(value?: CreateLumaKeyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

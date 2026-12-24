@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -123,14 +123,14 @@ export function instanceOfCreateRainfallRequest(value: object): value is CreateR
 /**
  * Decodes JSON data into `CreateRainfallRequest`.
  */
-export function CreateRainfallRequestFromJSON(json: any): CreateRainfallRequest {
-    return CreateRainfallRequestFromJSONTyped(json, false);
+export function CreateRainfallRequestFromWire(json: any): CreateRainfallRequest {
+    return CreateRainfallRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateRainfallRequest`, optionally ignoring discriminators.
  */
-export function CreateRainfallRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateRainfallRequest {
+export function CreateRainfallRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateRainfallRequest {
     if (json == null) {
         return json;
     }
@@ -139,13 +139,13 @@ export function CreateRainfallRequestFromJSONTyped(json: any, ignoreDiscriminato
         'backgroundReflectionInfluence': json['backgroundReflectionInfluence'] === undefined ? undefined : json['backgroundReflectionInfluence'] === null ? null : json['backgroundReflectionInfluence'],
         'backgroundReflectionSpreadHeight': json['backgroundReflectionSpreadHeight'] === undefined ? undefined : json['backgroundReflectionSpreadHeight'] === null ? null : json['backgroundReflectionSpreadHeight'],
         'backgroundReflectionSpreadWidth': json['backgroundReflectionSpreadWidth'] === undefined ? undefined : json['backgroundReflectionSpreadWidth'] === null ? null : json['backgroundReflectionSpreadWidth'],
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
         'compositeWithOriginal': json['compositeWithOriginal'] === undefined ? undefined : json['compositeWithOriginal'] === null ? null : json['compositeWithOriginal'],
         'drops': json['drops'] === undefined ? undefined : json['drops'] === null ? null : json['drops'],
         'extrasAppearance': json['extrasAppearance'] === undefined ? undefined : json['extrasAppearance'] === null ? null : json['extrasAppearance'],
         'extrasEmbedDepth': json['extrasEmbedDepth'] === undefined ? undefined : json['extrasEmbedDepth'] === null ? null : json['extrasEmbedDepth'],
         'extrasGroundLevel': json['extrasGroundLevel'] === undefined ? undefined : json['extrasGroundLevel'] === null ? null : json['extrasGroundLevel'],
-        'extrasOffset': json['extrasOffset'] === undefined ? undefined : json['extrasOffset'] === null ? null : Vector2FromJSON(json['extrasOffset']),
+        'extrasOffset': json['extrasOffset'] === undefined ? undefined : json['extrasOffset'] === null ? null : Vector2FromWire(json['extrasOffset']),
         'extrasRandomSeed': json['extrasRandomSeed'] === undefined ? undefined : json['extrasRandomSeed'] === null ? null : json['extrasRandomSeed'],
         'opacity': json['opacity'] === undefined ? undefined : json['opacity'] === null ? null : json['opacity'],
         'sceneDepth': json['sceneDepth'] === undefined ? undefined : json['sceneDepth'] === null ? null : json['sceneDepth'],
@@ -161,14 +161,14 @@ export function CreateRainfallRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `CreateRainfallRequest` as JSON-compatible data.
  */
-export function CreateRainfallRequestToJSON(json: any): CreateRainfallRequest {
-    return CreateRainfallRequestToJSONTyped(json, false);
+export function CreateRainfallRequestToWire(json: any): CreateRainfallRequest {
+    return CreateRainfallRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateRainfallRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateRainfallRequestToJSONTyped(value?: CreateRainfallRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateRainfallRequestToWireTyped(value?: CreateRainfallRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -178,13 +178,13 @@ export function CreateRainfallRequestToJSONTyped(value?: CreateRainfallRequest |
         'backgroundReflectionInfluence': value['backgroundReflectionInfluence'],
         'backgroundReflectionSpreadHeight': value['backgroundReflectionSpreadHeight'],
         'backgroundReflectionSpreadWidth': value['backgroundReflectionSpreadWidth'],
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
         'compositeWithOriginal': value['compositeWithOriginal'],
         'drops': value['drops'],
         'extrasAppearance': value['extrasAppearance'],
         'extrasEmbedDepth': value['extrasEmbedDepth'],
         'extrasGroundLevel': value['extrasGroundLevel'],
-        'extrasOffset': Vector2ToJSON(value['extrasOffset']),
+        'extrasOffset': Vector2ToWire(value['extrasOffset']),
         'extrasRandomSeed': value['extrasRandomSeed'],
         'opacity': value['opacity'],
         'sceneDepth': value['sceneDepth'],

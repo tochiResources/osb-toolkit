@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { ControlPoint } from '../../beatmap/ControlPoint';
 import {
-    ControlPointFromJSON,
-    ControlPointFromJSONTyped,
-    ControlPointToJSON,
-    ControlPointToJSONTyped,
+    ControlPointFromWire,
+    ControlPointFromWireTyped,
+    ControlPointToWire,
+    ControlPointToWireTyped,
 } from '../../beatmap/ControlPoint';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfControlPointValueRequest(value: object): value is Cont
 /**
  * Decodes JSON data into `ControlPointValueRequest`.
  */
-export function ControlPointValueRequestFromJSON(json: any): ControlPointValueRequest {
-    return ControlPointValueRequestFromJSONTyped(json, false);
+export function ControlPointValueRequestFromWire(json: any): ControlPointValueRequest {
+    return ControlPointValueRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ControlPointValueRequest`, optionally ignoring discriminators.
  */
-export function ControlPointValueRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ControlPointValueRequest {
+export function ControlPointValueRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ControlPointValueRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'controlPoint': ControlPointFromJSON(json['controlPoint']),
+        'controlPoint': ControlPointFromWire(json['controlPoint']),
     };
 }
 
 /**
  * Encodes `ControlPointValueRequest` as JSON-compatible data.
  */
-export function ControlPointValueRequestToJSON(json: any): ControlPointValueRequest {
-    return ControlPointValueRequestToJSONTyped(json, false);
+export function ControlPointValueRequestToWire(json: any): ControlPointValueRequest {
+    return ControlPointValueRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ControlPointValueRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ControlPointValueRequestToJSONTyped(value?: ControlPointValueRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ControlPointValueRequestToWireTyped(value?: ControlPointValueRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'controlPoint': ControlPointToJSON(value['controlPoint']),
+        'controlPoint': ControlPointToWire(value['controlPoint']),
     };
 }
 

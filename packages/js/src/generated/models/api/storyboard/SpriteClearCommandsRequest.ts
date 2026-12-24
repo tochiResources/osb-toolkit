@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../../command/StoryboardCommandKind';
 
 /**
@@ -69,14 +69,14 @@ export function instanceOfSpriteClearCommandsRequest(value: object): value is Sp
 /**
  * Decodes JSON data into `SpriteClearCommandsRequest`.
  */
-export function SpriteClearCommandsRequestFromJSON(json: any): SpriteClearCommandsRequest {
-    return SpriteClearCommandsRequestFromJSONTyped(json, false);
+export function SpriteClearCommandsRequestFromWire(json: any): SpriteClearCommandsRequest {
+    return SpriteClearCommandsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SpriteClearCommandsRequest`, optionally ignoring discriminators.
  */
-export function SpriteClearCommandsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteClearCommandsRequest {
+export function SpriteClearCommandsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SpriteClearCommandsRequest {
     if (json == null) {
         return json;
     }
@@ -84,7 +84,7 @@ export function SpriteClearCommandsRequestFromJSONTyped(json: any, ignoreDiscrim
         
         'cleanCut': json['cleanCut'] === undefined ? undefined : json['cleanCut'] === null ? null : json['cleanCut'],
         'fromTime': json['fromTime'] === undefined ? undefined : json['fromTime'] === null ? null : json['fromTime'],
-        'kind': StoryboardCommandKindFromJSON(json['kind']),
+        'kind': StoryboardCommandKindFromWire(json['kind']),
         'layer': json['layer'],
         'sprite': json['sprite'],
         'toTime': json['toTime'] === undefined ? undefined : json['toTime'] === null ? null : json['toTime'],
@@ -94,14 +94,14 @@ export function SpriteClearCommandsRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `SpriteClearCommandsRequest` as JSON-compatible data.
  */
-export function SpriteClearCommandsRequestToJSON(json: any): SpriteClearCommandsRequest {
-    return SpriteClearCommandsRequestToJSONTyped(json, false);
+export function SpriteClearCommandsRequestToWire(json: any): SpriteClearCommandsRequest {
+    return SpriteClearCommandsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SpriteClearCommandsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpriteClearCommandsRequestToJSONTyped(value?: SpriteClearCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SpriteClearCommandsRequestToWireTyped(value?: SpriteClearCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -110,7 +110,7 @@ export function SpriteClearCommandsRequestToJSONTyped(value?: SpriteClearCommand
         
         'cleanCut': value['cleanCut'],
         'fromTime': value['fromTime'],
-        'kind': StoryboardCommandKindToJSON(value['kind']),
+        'kind': StoryboardCommandKindToWire(value['kind']),
         'layer': value['layer'],
         'sprite': value['sprite'],
         'toTime': value['toTime'],

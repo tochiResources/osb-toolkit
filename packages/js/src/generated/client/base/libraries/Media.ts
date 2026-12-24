@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../progress';
 import { MediaAPI } from '../../../api/media/MediaAPI';
 import type { FrameResult } from '../../../models/api/media/FrameResult';
 import type { MediaGpuAdaptersResult } from '../../../models/api/media/MediaGpuAdaptersResult';
@@ -100,7 +99,7 @@ export abstract class Media {
             : (() => {
                   throw new TypeError(`encodeVideo: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MediaAPI(this.configuration).encodeVideo(options));
+        return new MediaAPI(this.configuration).encodeVideo(options);
     }
 
     /**
@@ -154,7 +153,7 @@ export abstract class Media {
             : (() => {
                   throw new TypeError(`exportStoryboardFrames: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MediaAPI(this.configuration).exportStoryboardFrames(options));
+        return new MediaAPI(this.configuration).exportStoryboardFrames(options);
     }
 
     /**
@@ -208,7 +207,7 @@ export abstract class Media {
             : (() => {
                   throw new TypeError(`exportStoryboardGIF: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MediaAPI(this.configuration).exportStoryboardGIF(options));
+        return new MediaAPI(this.configuration).exportStoryboardGIF(options);
     }
 
     /**
@@ -262,7 +261,7 @@ export abstract class Media {
             : (() => {
                   throw new TypeError(`exportStoryboardVideo: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MediaAPI(this.configuration).exportStoryboardVideo(options));
+        return new MediaAPI(this.configuration).exportStoryboardVideo(options);
     }
 
     /**
@@ -310,7 +309,7 @@ export abstract class Media {
             : (() => {
                   throw new TypeError(`extractAudio: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MediaAPI(this.configuration).extractAudio(options));
+        new MediaAPI(this.configuration).extractAudio(options);
     }
 
     /**
@@ -358,7 +357,7 @@ export abstract class Media {
             : (() => {
                   throw new TypeError(`extractFrames: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MediaAPI(this.configuration).extractFrames(options));
+        return new MediaAPI(this.configuration).extractFrames(options);
     }
 
     /**
@@ -422,7 +421,7 @@ export abstract class Media {
             : (() => {
                   throw new TypeError(`info: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MediaAPI(this.configuration).info(options));
+        return new MediaAPI(this.configuration).info(options);
     }
 
     /**
@@ -485,7 +484,7 @@ export abstract class Media {
             : (() => {
                   throw new TypeError(`setTools: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new MediaAPI(this.configuration).setTools(options));
+        return new MediaAPI(this.configuration).setTools(options);
     }
 
     /**

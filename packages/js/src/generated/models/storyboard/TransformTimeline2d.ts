@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { Timeline } from '../timeline/Timeline';
 import {
-    TimelineFromJSON,
-    TimelineFromJSONTyped,
-    TimelineToJSON,
-    TimelineToJSONTyped,
+    TimelineFromWire,
+    TimelineFromWireTyped,
+    TimelineToWire,
+    TimelineToWireTyped,
 } from '../timeline/Timeline';
 
 /**
@@ -64,51 +64,51 @@ export function instanceOfTransformTimeline2d(value: object): value is Transform
 /**
  * Decodes JSON data into `TransformTimeline2d`.
  */
-export function TransformTimeline2dFromJSON(json: any): TransformTimeline2d {
-    return TransformTimeline2dFromJSONTyped(json, false);
+export function TransformTimeline2dFromWire(json: any): TransformTimeline2d {
+    return TransformTimeline2dFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TransformTimeline2d`, optionally ignoring discriminators.
  */
-export function TransformTimeline2dFromJSONTyped(json: any, ignoreDiscriminator: boolean): TransformTimeline2d {
+export function TransformTimeline2dFromWireTyped(json: any, ignoreDiscriminator: boolean): TransformTimeline2d {
     if (json == null) {
         return json;
     }
     return {
         
-        'anchor': json['anchor'] == null ? undefined : TimelineFromJSON(json['anchor']),
-        'color': json['color'] == null ? undefined : TimelineFromJSON(json['color']),
-        'opacity': json['opacity'] == null ? undefined : TimelineFromJSON(json['opacity']),
-        'position': json['position'] == null ? undefined : TimelineFromJSON(json['position']),
-        'rotation': json['rotation'] == null ? undefined : TimelineFromJSON(json['rotation']),
-        'scale': json['scale'] == null ? undefined : TimelineFromJSON(json['scale']),
+        'anchor': json['anchor'] == null ? undefined : TimelineFromWire(json['anchor']),
+        'color': json['color'] == null ? undefined : TimelineFromWire(json['color']),
+        'opacity': json['opacity'] == null ? undefined : TimelineFromWire(json['opacity']),
+        'position': json['position'] == null ? undefined : TimelineFromWire(json['position']),
+        'rotation': json['rotation'] == null ? undefined : TimelineFromWire(json['rotation']),
+        'scale': json['scale'] == null ? undefined : TimelineFromWire(json['scale']),
     };
 }
 
 /**
  * Encodes `TransformTimeline2d` as JSON-compatible data.
  */
-export function TransformTimeline2dToJSON(json: any): TransformTimeline2d {
-    return TransformTimeline2dToJSONTyped(json, false);
+export function TransformTimeline2dToWire(json: any): TransformTimeline2d {
+    return TransformTimeline2dToWireTyped(json, false);
 }
 
 /**
  * Encodes `TransformTimeline2d` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TransformTimeline2dToJSONTyped(value?: TransformTimeline2d | null, ignoreDiscriminator: boolean = false): any {
+export function TransformTimeline2dToWireTyped(value?: TransformTimeline2d | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'anchor': TimelineToJSON(value['anchor']),
-        'color': TimelineToJSON(value['color']),
-        'opacity': TimelineToJSON(value['opacity']),
-        'position': TimelineToJSON(value['position']),
-        'rotation': TimelineToJSON(value['rotation']),
-        'scale': TimelineToJSON(value['scale']),
+        'anchor': TimelineToWire(value['anchor']),
+        'color': TimelineToWire(value['color']),
+        'opacity': TimelineToWire(value['opacity']),
+        'position': TimelineToWire(value['position']),
+        'rotation': TimelineToWire(value['rotation']),
+        'scale': TimelineToWire(value['scale']),
     };
 }
 

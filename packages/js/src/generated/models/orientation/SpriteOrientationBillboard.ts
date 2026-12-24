@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { BillboardKind } from './BillboardKind';
 import {
-    BillboardKindFromJSON,
-    BillboardKindFromJSONTyped,
-    BillboardKindToJSON,
-    BillboardKindToJSONTyped,
+    BillboardKindFromWire,
+    BillboardKindFromWireTyped,
+    BillboardKindToWire,
+    BillboardKindToWireTyped,
 } from './BillboardKind';
 
 /**
@@ -64,20 +64,20 @@ export function instanceOfSpriteOrientationBillboard(value: object): value is Sp
 /**
  * Decodes JSON data into `SpriteOrientationBillboard`.
  */
-export function SpriteOrientationBillboardFromJSON(json: any): SpriteOrientationBillboard {
-    return SpriteOrientationBillboardFromJSONTyped(json, false);
+export function SpriteOrientationBillboardFromWire(json: any): SpriteOrientationBillboard {
+    return SpriteOrientationBillboardFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SpriteOrientationBillboard`, optionally ignoring discriminators.
  */
-export function SpriteOrientationBillboardFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteOrientationBillboard {
+export function SpriteOrientationBillboardFromWireTyped(json: any, ignoreDiscriminator: boolean): SpriteOrientationBillboard {
     if (json == null) {
         return json;
     }
     return {
         
-        'kind': json['kind'] == null ? undefined : BillboardKindFromJSON(json['kind']),
+        'kind': json['kind'] == null ? undefined : BillboardKindFromWire(json['kind']),
         'mode': json['mode'],
     };
 }
@@ -85,21 +85,21 @@ export function SpriteOrientationBillboardFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `SpriteOrientationBillboard` as JSON-compatible data.
  */
-export function SpriteOrientationBillboardToJSON(json: any): SpriteOrientationBillboard {
-    return SpriteOrientationBillboardToJSONTyped(json, false);
+export function SpriteOrientationBillboardToWire(json: any): SpriteOrientationBillboard {
+    return SpriteOrientationBillboardToWireTyped(json, false);
 }
 
 /**
  * Encodes `SpriteOrientationBillboard` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpriteOrientationBillboardToJSONTyped(value?: SpriteOrientationBillboard | null, ignoreDiscriminator: boolean = false): any {
+export function SpriteOrientationBillboardToWireTyped(value?: SpriteOrientationBillboard | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'kind': BillboardKindToJSON(value['kind']),
+        'kind': BillboardKindToWire(value['kind']),
         'mode': value['mode'],
     };
 }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -61,47 +61,47 @@ export function instanceOfInScreenBoundsRequest(value: object): value is InScree
 /**
  * Decodes JSON data into `InScreenBoundsRequest`.
  */
-export function InScreenBoundsRequestFromJSON(json: any): InScreenBoundsRequest {
-    return InScreenBoundsRequestFromJSONTyped(json, false);
+export function InScreenBoundsRequestFromWire(json: any): InScreenBoundsRequest {
+    return InScreenBoundsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `InScreenBoundsRequest`, optionally ignoring discriminators.
  */
-export function InScreenBoundsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): InScreenBoundsRequest {
+export function InScreenBoundsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): InScreenBoundsRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'origin': Vector2FromJSON(json['origin']),
-        'position': Vector2FromJSON(json['position']),
+        'origin': Vector2FromWire(json['origin']),
+        'position': Vector2FromWire(json['position']),
         'rotation': json['rotation'],
-        'size': Vector2FromJSON(json['size']),
+        'size': Vector2FromWire(json['size']),
     };
 }
 
 /**
  * Encodes `InScreenBoundsRequest` as JSON-compatible data.
  */
-export function InScreenBoundsRequestToJSON(json: any): InScreenBoundsRequest {
-    return InScreenBoundsRequestToJSONTyped(json, false);
+export function InScreenBoundsRequestToWire(json: any): InScreenBoundsRequest {
+    return InScreenBoundsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `InScreenBoundsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function InScreenBoundsRequestToJSONTyped(value?: InScreenBoundsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function InScreenBoundsRequestToWireTyped(value?: InScreenBoundsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'origin': Vector2ToJSON(value['origin']),
-        'position': Vector2ToJSON(value['position']),
+        'origin': Vector2ToWire(value['origin']),
+        'position': Vector2ToWire(value['position']),
         'rotation': value['rotation'],
-        'size': Vector2ToJSON(value['size']),
+        'size': Vector2ToWire(value['size']),
     };
 }
 

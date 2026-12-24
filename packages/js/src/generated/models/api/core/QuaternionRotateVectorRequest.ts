@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Quaternion } from '../../core/Quaternion';
 import {
-    QuaternionFromJSON,
-    QuaternionFromJSONTyped,
-    QuaternionToJSON,
-    QuaternionToJSONTyped,
+    QuaternionFromWire,
+    QuaternionFromWireTyped,
+    QuaternionToWire,
+    QuaternionToWireTyped,
 } from '../../core/Quaternion';
 import type { Vector3 } from '../../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../../core/Vector3';
 
 /**
@@ -57,43 +57,43 @@ export function instanceOfQuaternionRotateVectorRequest(value: object): value is
 /**
  * Decodes JSON data into `QuaternionRotateVectorRequest`.
  */
-export function QuaternionRotateVectorRequestFromJSON(json: any): QuaternionRotateVectorRequest {
-    return QuaternionRotateVectorRequestFromJSONTyped(json, false);
+export function QuaternionRotateVectorRequestFromWire(json: any): QuaternionRotateVectorRequest {
+    return QuaternionRotateVectorRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `QuaternionRotateVectorRequest`, optionally ignoring discriminators.
  */
-export function QuaternionRotateVectorRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): QuaternionRotateVectorRequest {
+export function QuaternionRotateVectorRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): QuaternionRotateVectorRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'quaternion': QuaternionFromJSON(json['quaternion']),
-        'vector': Vector3FromJSON(json['vector']),
+        'quaternion': QuaternionFromWire(json['quaternion']),
+        'vector': Vector3FromWire(json['vector']),
     };
 }
 
 /**
  * Encodes `QuaternionRotateVectorRequest` as JSON-compatible data.
  */
-export function QuaternionRotateVectorRequestToJSON(json: any): QuaternionRotateVectorRequest {
-    return QuaternionRotateVectorRequestToJSONTyped(json, false);
+export function QuaternionRotateVectorRequestToWire(json: any): QuaternionRotateVectorRequest {
+    return QuaternionRotateVectorRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `QuaternionRotateVectorRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function QuaternionRotateVectorRequestToJSONTyped(value?: QuaternionRotateVectorRequest | null, ignoreDiscriminator: boolean = false): any {
+export function QuaternionRotateVectorRequestToWireTyped(value?: QuaternionRotateVectorRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'quaternion': QuaternionToJSON(value['quaternion']),
-        'vector': Vector3ToJSON(value['vector']),
+        'quaternion': QuaternionToWire(value['quaternion']),
+        'vector': Vector3ToWire(value['vector']),
     };
 }
 

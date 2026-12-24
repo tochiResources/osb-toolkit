@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector3 } from '../../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../../core/Vector3';
 
 /**
@@ -50,35 +50,35 @@ export function instanceOfQuaternionFromAxisAngleRequest(value: object): value i
 /**
  * Decodes JSON data into `QuaternionFromAxisAngleRequest`.
  */
-export function QuaternionFromAxisAngleRequestFromJSON(json: any): QuaternionFromAxisAngleRequest {
-    return QuaternionFromAxisAngleRequestFromJSONTyped(json, false);
+export function QuaternionFromAxisAngleRequestFromWire(json: any): QuaternionFromAxisAngleRequest {
+    return QuaternionFromAxisAngleRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `QuaternionFromAxisAngleRequest`, optionally ignoring discriminators.
  */
-export function QuaternionFromAxisAngleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): QuaternionFromAxisAngleRequest {
+export function QuaternionFromAxisAngleRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): QuaternionFromAxisAngleRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'angle': json['angle'],
-        'axis': Vector3FromJSON(json['axis']),
+        'axis': Vector3FromWire(json['axis']),
     };
 }
 
 /**
  * Encodes `QuaternionFromAxisAngleRequest` as JSON-compatible data.
  */
-export function QuaternionFromAxisAngleRequestToJSON(json: any): QuaternionFromAxisAngleRequest {
-    return QuaternionFromAxisAngleRequestToJSONTyped(json, false);
+export function QuaternionFromAxisAngleRequestToWire(json: any): QuaternionFromAxisAngleRequest {
+    return QuaternionFromAxisAngleRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `QuaternionFromAxisAngleRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function QuaternionFromAxisAngleRequestToJSONTyped(value?: QuaternionFromAxisAngleRequest | null, ignoreDiscriminator: boolean = false): any {
+export function QuaternionFromAxisAngleRequestToWireTyped(value?: QuaternionFromAxisAngleRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -86,7 +86,7 @@ export function QuaternionFromAxisAngleRequestToJSONTyped(value?: QuaternionFrom
     return {
         
         'angle': value['angle'],
-        'axis': Vector3ToJSON(value['axis']),
+        'axis': Vector3ToWire(value['axis']),
     };
 }
 

@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -88,43 +88,43 @@ export function instanceOfGroupInitialStateRequest(value: object): value is Grou
 /**
  * Decodes JSON data into `GroupInitialStateRequest`.
  */
-export function GroupInitialStateRequestFromJSON(json: any): GroupInitialStateRequest {
-    return GroupInitialStateRequestFromJSONTyped(json, false);
+export function GroupInitialStateRequestFromWire(json: any): GroupInitialStateRequest {
+    return GroupInitialStateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GroupInitialStateRequest`, optionally ignoring discriminators.
  */
-export function GroupInitialStateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GroupInitialStateRequest {
+export function GroupInitialStateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): GroupInitialStateRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'additive': json['additive'] === undefined ? undefined : json['additive'] === null ? null : json['additive'],
-        'anchor': json['anchor'] === undefined ? undefined : json['anchor'] === null ? null : Vector2FromJSON(json['anchor']),
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
+        'anchor': json['anchor'] === undefined ? undefined : json['anchor'] === null ? null : Vector2FromWire(json['anchor']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
         'flipH': json['flipH'] === undefined ? undefined : json['flipH'] === null ? null : json['flipH'],
         'flipV': json['flipV'] === undefined ? undefined : json['flipV'] === null ? null : json['flipV'],
         'layer': json['layer'],
         'opacity': json['opacity'] === undefined ? undefined : json['opacity'] === null ? null : json['opacity'],
-        'position': json['position'] === undefined ? undefined : json['position'] === null ? null : Vector2FromJSON(json['position']),
+        'position': json['position'] === undefined ? undefined : json['position'] === null ? null : Vector2FromWire(json['position']),
         'rotation': json['rotation'] === undefined ? undefined : json['rotation'] === null ? null : json['rotation'],
-        'scale': json['scale'] === undefined ? undefined : json['scale'] === null ? null : Vector2FromJSON(json['scale']),
+        'scale': json['scale'] === undefined ? undefined : json['scale'] === null ? null : Vector2FromWire(json['scale']),
     };
 }
 
 /**
  * Encodes `GroupInitialStateRequest` as JSON-compatible data.
  */
-export function GroupInitialStateRequestToJSON(json: any): GroupInitialStateRequest {
-    return GroupInitialStateRequestToJSONTyped(json, false);
+export function GroupInitialStateRequestToWire(json: any): GroupInitialStateRequest {
+    return GroupInitialStateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `GroupInitialStateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GroupInitialStateRequestToJSONTyped(value?: GroupInitialStateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function GroupInitialStateRequestToWireTyped(value?: GroupInitialStateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -132,15 +132,15 @@ export function GroupInitialStateRequestToJSONTyped(value?: GroupInitialStateReq
     return {
         
         'additive': value['additive'],
-        'anchor': Vector2ToJSON(value['anchor']),
-        'color': Color4ToJSON(value['color']),
+        'anchor': Vector2ToWire(value['anchor']),
+        'color': Color4ToWire(value['color']),
         'flipH': value['flipH'],
         'flipV': value['flipV'],
         'layer': value['layer'],
         'opacity': value['opacity'],
-        'position': Vector2ToJSON(value['position']),
+        'position': Vector2ToWire(value['position']),
         'rotation': value['rotation'],
-        'scale': Vector2ToJSON(value['scale']),
+        'scale': Vector2ToWire(value['scale']),
     };
 }
 

@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { TextGlyph } from './TextGlyph';
 import {
-    TextGlyphFromJSON,
-    TextGlyphFromJSONTyped,
-    TextGlyphToJSON,
-    TextGlyphToJSONTyped,
+    TextGlyphFromWire,
+    TextGlyphFromWireTyped,
+    TextGlyphToWire,
+    TextGlyphToWireTyped,
 } from './TextGlyph';
 import type { TextLine } from './TextLine';
 import {
-    TextLineFromJSON,
-    TextLineFromJSONTyped,
-    TextLineToJSON,
-    TextLineToJSONTyped,
+    TextLineFromWire,
+    TextLineFromWireTyped,
+    TextLineToWire,
+    TextLineToWireTyped,
 } from './TextLine';
 
 /**
@@ -92,14 +92,14 @@ export function instanceOfTextMetrics(value: object): value is TextMetrics {
 /**
  * Decodes JSON data into `TextMetrics`.
  */
-export function TextMetricsFromJSON(json: any): TextMetrics {
-    return TextMetricsFromJSONTyped(json, false);
+export function TextMetricsFromWire(json: any): TextMetrics {
+    return TextMetricsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TextMetrics`, optionally ignoring discriminators.
  */
-export function TextMetricsFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextMetrics {
+export function TextMetricsFromWireTyped(json: any, ignoreDiscriminator: boolean): TextMetrics {
     if (json == null) {
         return json;
     }
@@ -109,10 +109,10 @@ export function TextMetricsFromJSONTyped(json: any, ignoreDiscriminator: boolean
         'baseline': json['baseline'],
         'descent': json['descent'],
         'font': json['font'],
-        'glyphs': ((json['glyphs'] as Array<any>).map(TextGlyphFromJSON)),
+        'glyphs': ((json['glyphs'] as Array<any>).map(TextGlyphFromWire)),
         'height': json['height'],
         'lineHeight': json['lineHeight'],
-        'lines': ((json['lines'] as Array<any>).map(TextLineFromJSON)),
+        'lines': ((json['lines'] as Array<any>).map(TextLineFromWire)),
         'width': json['width'],
     };
 }
@@ -120,14 +120,14 @@ export function TextMetricsFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `TextMetrics` as JSON-compatible data.
  */
-export function TextMetricsToJSON(json: any): TextMetrics {
-    return TextMetricsToJSONTyped(json, false);
+export function TextMetricsToWire(json: any): TextMetrics {
+    return TextMetricsToWireTyped(json, false);
 }
 
 /**
  * Encodes `TextMetrics` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TextMetricsToJSONTyped(value?: TextMetrics | null, ignoreDiscriminator: boolean = false): any {
+export function TextMetricsToWireTyped(value?: TextMetrics | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -138,10 +138,10 @@ export function TextMetricsToJSONTyped(value?: TextMetrics | null, ignoreDiscrim
         'baseline': value['baseline'],
         'descent': value['descent'],
         'font': value['font'],
-        'glyphs': ((value['glyphs'] as Array<any>).map(TextGlyphToJSON)),
+        'glyphs': ((value['glyphs'] as Array<any>).map(TextGlyphToWire)),
         'height': value['height'],
         'lineHeight': value['lineHeight'],
-        'lines': ((value['lines'] as Array<any>).map(TextLineToJSON)),
+        'lines': ((value['lines'] as Array<any>).map(TextLineToWire)),
         'width': value['width'],
     };
 }

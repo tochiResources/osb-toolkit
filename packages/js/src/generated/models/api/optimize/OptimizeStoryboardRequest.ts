@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { ExportSettings } from '../../io/ExportSettings';
 import {
-    ExportSettingsFromJSON,
-    ExportSettingsFromJSONTyped,
-    ExportSettingsToJSON,
-    ExportSettingsToJSONTyped,
+    ExportSettingsFromWire,
+    ExportSettingsFromWireTyped,
+    ExportSettingsToWire,
+    ExportSettingsToWireTyped,
 } from '../../io/ExportSettings';
 import type { OptimizeOptions } from '../../optimize/OptimizeOptions';
 import {
-    OptimizeOptionsFromJSON,
-    OptimizeOptionsFromJSONTyped,
-    OptimizeOptionsToJSON,
-    OptimizeOptionsToJSONTyped,
+    OptimizeOptionsFromWire,
+    OptimizeOptionsFromWireTyped,
+    OptimizeOptionsToWire,
+    OptimizeOptionsToWireTyped,
 } from '../../optimize/OptimizeOptions';
 import type { Storyboard } from '../../storyboard/Storyboard';
 import {
-    StoryboardFromJSON,
-    StoryboardFromJSONTyped,
-    StoryboardToJSON,
-    StoryboardToJSONTyped,
+    StoryboardFromWire,
+    StoryboardFromWireTyped,
+    StoryboardToWire,
+    StoryboardToWireTyped,
 } from '../../storyboard/Storyboard';
 
 /**
@@ -68,45 +68,45 @@ export function instanceOfOptimizeStoryboardRequest(value: object): value is Opt
 /**
  * Decodes JSON data into `OptimizeStoryboardRequest`.
  */
-export function OptimizeStoryboardRequestFromJSON(json: any): OptimizeStoryboardRequest {
-    return OptimizeStoryboardRequestFromJSONTyped(json, false);
+export function OptimizeStoryboardRequestFromWire(json: any): OptimizeStoryboardRequest {
+    return OptimizeStoryboardRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OptimizeStoryboardRequest`, optionally ignoring discriminators.
  */
-export function OptimizeStoryboardRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptimizeStoryboardRequest {
+export function OptimizeStoryboardRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): OptimizeStoryboardRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsFromJSON(json['exportSettings']),
-        'options': OptimizeOptionsFromJSON(json['options']),
-        'storyboard': StoryboardFromJSON(json['storyboard']),
+        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsFromWire(json['exportSettings']),
+        'options': OptimizeOptionsFromWire(json['options']),
+        'storyboard': StoryboardFromWire(json['storyboard']),
     };
 }
 
 /**
  * Encodes `OptimizeStoryboardRequest` as JSON-compatible data.
  */
-export function OptimizeStoryboardRequestToJSON(json: any): OptimizeStoryboardRequest {
-    return OptimizeStoryboardRequestToJSONTyped(json, false);
+export function OptimizeStoryboardRequestToWire(json: any): OptimizeStoryboardRequest {
+    return OptimizeStoryboardRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `OptimizeStoryboardRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OptimizeStoryboardRequestToJSONTyped(value?: OptimizeStoryboardRequest | null, ignoreDiscriminator: boolean = false): any {
+export function OptimizeStoryboardRequestToWireTyped(value?: OptimizeStoryboardRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'exportSettings': ExportSettingsToJSON(value['exportSettings']),
-        'options': OptimizeOptionsToJSON(value['options']),
-        'storyboard': StoryboardToJSON(value['storyboard']),
+        'exportSettings': ExportSettingsToWire(value['exportSettings']),
+        'options': OptimizeOptionsToWire(value['options']),
+        'storyboard': StoryboardToWire(value['storyboard']),
     };
 }
 

@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { Channel2d } from '../../keyframe/Channel2d';
 import {
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
-    Channel2dToJSONTyped,
+    Channel2dFromWire,
+    Channel2dFromWireTyped,
+    Channel2dToWire,
+    Channel2dToWireTyped,
 } from '../../keyframe/Channel2d';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../../command/StoryboardCommandKind';
 
 /**
@@ -76,23 +76,23 @@ export function instanceOfKeyframeSimplifyKeyframesRequest(value: object): value
 /**
  * Decodes JSON data into `KeyframeSimplifyKeyframesRequest`.
  */
-export function KeyframeSimplifyKeyframesRequestFromJSON(json: any): KeyframeSimplifyKeyframesRequest {
-    return KeyframeSimplifyKeyframesRequestFromJSONTyped(json, false);
+export function KeyframeSimplifyKeyframesRequestFromWire(json: any): KeyframeSimplifyKeyframesRequest {
+    return KeyframeSimplifyKeyframesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `KeyframeSimplifyKeyframesRequest`, optionally ignoring discriminators.
  */
-export function KeyframeSimplifyKeyframesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): KeyframeSimplifyKeyframesRequest {
+export function KeyframeSimplifyKeyframesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): KeyframeSimplifyKeyframesRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromJSON(json['channel']),
-        'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
+        'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromWire(json['channel']),
+        'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
         'decimals': json['decimals'] === undefined ? undefined : json['decimals'] === null ? null : json['decimals'],
-        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromJSON(json['kind']),
+        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromWire(json['kind']),
         'tolerance': json['tolerance'] === undefined ? undefined : json['tolerance'] === null ? null : json['tolerance'],
     };
 }
@@ -100,24 +100,24 @@ export function KeyframeSimplifyKeyframesRequestFromJSONTyped(json: any, ignoreD
 /**
  * Encodes `KeyframeSimplifyKeyframesRequest` as JSON-compatible data.
  */
-export function KeyframeSimplifyKeyframesRequestToJSON(json: any): KeyframeSimplifyKeyframesRequest {
-    return KeyframeSimplifyKeyframesRequestToJSONTyped(json, false);
+export function KeyframeSimplifyKeyframesRequestToWire(json: any): KeyframeSimplifyKeyframesRequest {
+    return KeyframeSimplifyKeyframesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `KeyframeSimplifyKeyframesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function KeyframeSimplifyKeyframesRequestToJSONTyped(value?: KeyframeSimplifyKeyframesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function KeyframeSimplifyKeyframesRequestToWireTyped(value?: KeyframeSimplifyKeyframesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'channel': Channel2dToJSON(value['channel']),
-        'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
+        'channel': Channel2dToWire(value['channel']),
+        'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
         'decimals': value['decimals'],
-        'kind': StoryboardCommandKindToJSON(value['kind']),
+        'kind': StoryboardCommandKindToWire(value['kind']),
         'tolerance': value['tolerance'],
     };
 }

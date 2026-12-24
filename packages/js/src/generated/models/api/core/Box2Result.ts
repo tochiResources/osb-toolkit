@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Box2 } from '../../core/Box2';
 import {
-    Box2FromJSON,
-    Box2FromJSONTyped,
-    Box2ToJSON,
-    Box2ToJSONTyped,
+    Box2FromWire,
+    Box2FromWireTyped,
+    Box2ToWire,
+    Box2ToWireTyped,
 } from '../../core/Box2';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfBox2Result(value: object): value is Box2Result {
 /**
  * Decodes JSON data into `Box2Result`.
  */
-export function Box2ResultFromJSON(json: any): Box2Result {
-    return Box2ResultFromJSONTyped(json, false);
+export function Box2ResultFromWire(json: any): Box2Result {
+    return Box2ResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Box2Result`, optionally ignoring discriminators.
  */
-export function Box2ResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): Box2Result {
+export function Box2ResultFromWireTyped(json: any, ignoreDiscriminator: boolean): Box2Result {
     if (json == null) {
         return json;
     }
     return {
         
-        'value': Box2FromJSON(json['value']),
+        'value': Box2FromWire(json['value']),
     };
 }
 
 /**
  * Encodes `Box2Result` as JSON-compatible data.
  */
-export function Box2ResultToJSON(json: any): Box2Result {
-    return Box2ResultToJSONTyped(json, false);
+export function Box2ResultToWire(json: any): Box2Result {
+    return Box2ResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `Box2Result` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Box2ResultToJSONTyped(value?: Box2Result | null, ignoreDiscriminator: boolean = false): any {
+export function Box2ResultToWireTyped(value?: Box2Result | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'value': Box2ToJSON(value['value']),
+        'value': Box2ToWire(value['value']),
     };
 }
 

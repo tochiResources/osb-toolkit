@@ -61,14 +61,14 @@ export function instanceOfAePuppetPin(value: object): value is AePuppetPin {
 /**
  * Decodes JSON data into `AePuppetPin`.
  */
-export function AePuppetPinFromJSON(json: any): AePuppetPin {
-    return AePuppetPinFromJSONTyped(json, false);
+export function AePuppetPinFromWire(json: any): AePuppetPin {
+    return AePuppetPinFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AePuppetPin`, optionally ignoring discriminators.
  */
-export function AePuppetPinFromJSONTyped(json: any, ignoreDiscriminator: boolean): AePuppetPin {
+export function AePuppetPinFromWireTyped(json: any, ignoreDiscriminator: boolean): AePuppetPin {
     if (json == null) {
         return json;
     }
@@ -87,14 +87,14 @@ export function AePuppetPinFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `AePuppetPin` as JSON-compatible data.
  */
-export function AePuppetPinToJSON(json: any): AePuppetPin {
-    return AePuppetPinToJSONTyped(json, false);
+export function AePuppetPinToWire(json: any): AePuppetPin {
+    return AePuppetPinToWireTyped(json, false);
 }
 
 /**
  * Encodes `AePuppetPin` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AePuppetPinToJSONTyped(value?: AePuppetPin | null, ignoreDiscriminator: boolean = false): any {
+export function AePuppetPinToWireTyped(value?: AePuppetPin | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

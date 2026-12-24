@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { AudioAPI } from '../../../api/audio/AudioAPI';
 import type { FftResult } from '../../../models/api/audio/FftResult';
@@ -79,7 +78,7 @@ export abstract class Audio implements Disposable {
             : (() => {
                   throw new TypeError(`fft: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.fft(options));
+        return this.api.fft(options);
     }
 
     /**
@@ -154,7 +153,7 @@ export abstract class Audio implements Disposable {
             : (() => {
                   throw new TypeError(`getFft: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.getFft(options));
+        return this.api.getFft(options);
     }
 
     /**
@@ -208,6 +207,6 @@ export abstract class Audio implements Disposable {
             : (() => {
                   throw new TypeError(`getFftFrequency: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => this.api.getFftFrequency(options)).value;
+        return this.api.getFftFrequency(options).value;
     }
 }

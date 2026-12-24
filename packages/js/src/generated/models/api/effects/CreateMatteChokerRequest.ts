@@ -61,14 +61,14 @@ export function instanceOfCreateMatteChokerRequest(value: object): value is Crea
 /**
  * Decodes JSON data into `CreateMatteChokerRequest`.
  */
-export function CreateMatteChokerRequestFromJSON(json: any): CreateMatteChokerRequest {
-    return CreateMatteChokerRequestFromJSONTyped(json, false);
+export function CreateMatteChokerRequestFromWire(json: any): CreateMatteChokerRequest {
+    return CreateMatteChokerRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateMatteChokerRequest`, optionally ignoring discriminators.
  */
-export function CreateMatteChokerRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateMatteChokerRequest {
+export function CreateMatteChokerRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateMatteChokerRequest {
     if (json == null) {
         return json;
     }
@@ -87,14 +87,14 @@ export function CreateMatteChokerRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `CreateMatteChokerRequest` as JSON-compatible data.
  */
-export function CreateMatteChokerRequestToJSON(json: any): CreateMatteChokerRequest {
-    return CreateMatteChokerRequestToJSONTyped(json, false);
+export function CreateMatteChokerRequestToWire(json: any): CreateMatteChokerRequest {
+    return CreateMatteChokerRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateMatteChokerRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateMatteChokerRequestToJSONTyped(value?: CreateMatteChokerRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateMatteChokerRequestToWireTyped(value?: CreateMatteChokerRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

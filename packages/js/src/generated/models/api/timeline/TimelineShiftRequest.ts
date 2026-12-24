@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { TimelineTree } from '../../timeline/TimelineTree';
 import {
-    TimelineTreeFromJSON,
-    TimelineTreeFromJSONTyped,
-    TimelineTreeToJSON,
-    TimelineTreeToJSONTyped,
+    TimelineTreeFromWire,
+    TimelineTreeFromWireTyped,
+    TimelineTreeToWire,
+    TimelineTreeToWireTyped,
 } from '../../timeline/TimelineTree';
 
 /**
@@ -50,35 +50,35 @@ export function instanceOfTimelineShiftRequest(value: object): value is Timeline
 /**
  * Decodes JSON data into `TimelineShiftRequest`.
  */
-export function TimelineShiftRequestFromJSON(json: any): TimelineShiftRequest {
-    return TimelineShiftRequestFromJSONTyped(json, false);
+export function TimelineShiftRequestFromWire(json: any): TimelineShiftRequest {
+    return TimelineShiftRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineShiftRequest`, optionally ignoring discriminators.
  */
-export function TimelineShiftRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineShiftRequest {
+export function TimelineShiftRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineShiftRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'delta': json['delta'],
-        'timeline': TimelineTreeFromJSON(json['timeline']),
+        'timeline': TimelineTreeFromWire(json['timeline']),
     };
 }
 
 /**
  * Encodes `TimelineShiftRequest` as JSON-compatible data.
  */
-export function TimelineShiftRequestToJSON(json: any): TimelineShiftRequest {
-    return TimelineShiftRequestToJSONTyped(json, false);
+export function TimelineShiftRequestToWire(json: any): TimelineShiftRequest {
+    return TimelineShiftRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineShiftRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineShiftRequestToJSONTyped(value?: TimelineShiftRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineShiftRequestToWireTyped(value?: TimelineShiftRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -86,7 +86,7 @@ export function TimelineShiftRequestToJSONTyped(value?: TimelineShiftRequest | n
     return {
         
         'delta': value['delta'],
-        'timeline': TimelineTreeToJSON(value['timeline']),
+        'timeline': TimelineTreeToWire(value['timeline']),
     };
 }
 

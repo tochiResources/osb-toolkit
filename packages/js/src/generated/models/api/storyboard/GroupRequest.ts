@@ -38,14 +38,14 @@ export function instanceOfGroupRequest(value: object): value is GroupRequest {
 /**
  * Decodes JSON data into `GroupRequest`.
  */
-export function GroupRequestFromJSON(json: any): GroupRequest {
-    return GroupRequestFromJSONTyped(json, false);
+export function GroupRequestFromWire(json: any): GroupRequest {
+    return GroupRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GroupRequest`, optionally ignoring discriminators.
  */
-export function GroupRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GroupRequest {
+export function GroupRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): GroupRequest {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function GroupRequestFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `GroupRequest` as JSON-compatible data.
  */
-export function GroupRequestToJSON(json: any): GroupRequest {
-    return GroupRequestToJSONTyped(json, false);
+export function GroupRequestToWire(json: any): GroupRequest {
+    return GroupRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `GroupRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GroupRequestToJSONTyped(value?: GroupRequest | null, ignoreDiscriminator: boolean = false): any {
+export function GroupRequestToWireTyped(value?: GroupRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

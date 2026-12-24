@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { ProjectionContext } from '../../orientation/ProjectionContext';
 import {
-    ProjectionContextFromJSON,
-    ProjectionContextFromJSONTyped,
-    ProjectionContextToJSON,
-    ProjectionContextToJSONTyped,
+    ProjectionContextFromWire,
+    ProjectionContextFromWireTyped,
+    ProjectionContextToWire,
+    ProjectionContextToWireTyped,
 } from '../../orientation/ProjectionContext';
 import type { SpriteProjection } from '../../orientation/SpriteProjection';
 import {
-    SpriteProjectionFromJSON,
-    SpriteProjectionFromJSONTyped,
-    SpriteProjectionToJSON,
-    SpriteProjectionToJSONTyped,
+    SpriteProjectionFromWire,
+    SpriteProjectionFromWireTyped,
+    SpriteProjectionToWire,
+    SpriteProjectionToWireTyped,
 } from '../../orientation/SpriteProjection';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -84,24 +84,24 @@ export function instanceOfSpriteGenerateRequest(value: object): value is SpriteG
 /**
  * Decodes JSON data into `SpriteGenerateRequest`.
  */
-export function SpriteGenerateRequestFromJSON(json: any): SpriteGenerateRequest {
-    return SpriteGenerateRequestFromJSONTyped(json, false);
+export function SpriteGenerateRequestFromWire(json: any): SpriteGenerateRequest {
+    return SpriteGenerateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SpriteGenerateRequest`, optionally ignoring discriminators.
  */
-export function SpriteGenerateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteGenerateRequest {
+export function SpriteGenerateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SpriteGenerateRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'anchor': json['anchor'],
-        'bitmapSize': Vector2FromJSON(json['bitmapSize']),
-        'context': ProjectionContextFromJSON(json['context']),
+        'bitmapSize': Vector2FromWire(json['bitmapSize']),
+        'context': ProjectionContextFromWire(json['context']),
         'outDir': json['outDir'],
-        'projection': SpriteProjectionFromJSON(json['projection']),
+        'projection': SpriteProjectionFromWire(json['projection']),
         'sourcePath': json['sourcePath'],
     };
 }
@@ -109,14 +109,14 @@ export function SpriteGenerateRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `SpriteGenerateRequest` as JSON-compatible data.
  */
-export function SpriteGenerateRequestToJSON(json: any): SpriteGenerateRequest {
-    return SpriteGenerateRequestToJSONTyped(json, false);
+export function SpriteGenerateRequestToWire(json: any): SpriteGenerateRequest {
+    return SpriteGenerateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SpriteGenerateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpriteGenerateRequestToJSONTyped(value?: SpriteGenerateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SpriteGenerateRequestToWireTyped(value?: SpriteGenerateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -124,10 +124,10 @@ export function SpriteGenerateRequestToJSONTyped(value?: SpriteGenerateRequest |
     return {
         
         'anchor': value['anchor'],
-        'bitmapSize': Vector2ToJSON(value['bitmapSize']),
-        'context': ProjectionContextToJSON(value['context']),
+        'bitmapSize': Vector2ToWire(value['bitmapSize']),
+        'context': ProjectionContextToWire(value['context']),
         'outDir': value['outDir'],
-        'projection': SpriteProjectionToJSON(value['projection']),
+        'projection': SpriteProjectionToWire(value['projection']),
         'sourcePath': value['sourcePath'],
     };
 }

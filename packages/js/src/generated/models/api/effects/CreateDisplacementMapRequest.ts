@@ -65,14 +65,14 @@ export function instanceOfCreateDisplacementMapRequest(value: object): value is 
 /**
  * Decodes JSON data into `CreateDisplacementMapRequest`.
  */
-export function CreateDisplacementMapRequestFromJSON(json: any): CreateDisplacementMapRequest {
-    return CreateDisplacementMapRequestFromJSONTyped(json, false);
+export function CreateDisplacementMapRequestFromWire(json: any): CreateDisplacementMapRequest {
+    return CreateDisplacementMapRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateDisplacementMapRequest`, optionally ignoring discriminators.
  */
-export function CreateDisplacementMapRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateDisplacementMapRequest {
+export function CreateDisplacementMapRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateDisplacementMapRequest {
     if (json == null) {
         return json;
     }
@@ -92,14 +92,14 @@ export function CreateDisplacementMapRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `CreateDisplacementMapRequest` as JSON-compatible data.
  */
-export function CreateDisplacementMapRequestToJSON(json: any): CreateDisplacementMapRequest {
-    return CreateDisplacementMapRequestToJSONTyped(json, false);
+export function CreateDisplacementMapRequestToWire(json: any): CreateDisplacementMapRequest {
+    return CreateDisplacementMapRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateDisplacementMapRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateDisplacementMapRequestToJSONTyped(value?: CreateDisplacementMapRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateDisplacementMapRequestToWireTyped(value?: CreateDisplacementMapRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

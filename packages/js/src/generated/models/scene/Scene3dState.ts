@@ -16,31 +16,31 @@ import { mapValues } from '../../runtime';
 import type { Object3dState as ParentModel } from '../storyboard/Object3dState';
 import type { Color4 } from '../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../color/Color4';
 import type { Matrix4 } from '../core/Matrix4';
 import {
-    Matrix4FromJSON,
-    Matrix4FromJSONTyped,
-    Matrix4ToJSON,
-    Matrix4ToJSONTyped,
+    Matrix4FromWire,
+    Matrix4FromWireTyped,
+    Matrix4ToWire,
+    Matrix4ToWireTyped,
 } from '../core/Matrix4';
 import type { Object3dState } from '../storyboard/Object3dState';
 import {
-    Object3dStateFromJSON,
-    Object3dStateFromJSONTyped,
-    Object3dStateToJSON,
-    Object3dStateToJSONTyped,
+    Object3dStateFromWire,
+    Object3dStateFromWireTyped,
+    Object3dStateToWire,
+    Object3dStateToWireTyped,
 } from '../storyboard/Object3dState';
 import type { Vector3 } from '../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../core/Vector3';
 
 /**
@@ -62,33 +62,33 @@ export function instanceOfScene3dState(value: object): value is Scene3dState {
 /**
  * Decodes JSON data into `Scene3dState`.
  */
-export function Scene3dStateFromJSON(json: any): Scene3dState {
-    return Scene3dStateFromJSONTyped(json, false);
+export function Scene3dStateFromWire(json: any): Scene3dState {
+    return Scene3dStateFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Scene3dState`, optionally ignoring discriminators.
  */
-export function Scene3dStateFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene3dState {
+export function Scene3dStateFromWireTyped(json: any, ignoreDiscriminator: boolean): Scene3dState {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': json['color'] == null ? undefined : Color4FromJSON(json['color']),
+        'color': json['color'] == null ? undefined : Color4FromWire(json['color']),
         'determinant': json['determinant'] == null ? undefined : json['determinant'],
         'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
         'dofLevel': json['dofLevel'] == null ? undefined : json['dofLevel'],
         'lodDisabled': json['lodDisabled'] == null ? undefined : json['lodDisabled'],
         'lodLevel': json['lodLevel'] == null ? undefined : json['lodLevel'],
         'opacity': json['opacity'] == null ? undefined : json['opacity'],
-        'position': json['position'] == null ? undefined : Vector3FromJSON(json['position']),
-        'rotation': json['rotation'] == null ? undefined : Vector3FromJSON(json['rotation']),
-        'rotationBefore': json['rotationBefore'] == null ? undefined : Vector3FromJSON(json['rotationBefore']),
-        'rotationXyz': json['rotationXyz'] == null ? undefined : Vector3FromJSON(json['rotationXyz']),
-        'scale': json['scale'] == null ? undefined : Vector3FromJSON(json['scale']),
+        'position': json['position'] == null ? undefined : Vector3FromWire(json['position']),
+        'rotation': json['rotation'] == null ? undefined : Vector3FromWire(json['rotation']),
+        'rotationBefore': json['rotationBefore'] == null ? undefined : Vector3FromWire(json['rotationBefore']),
+        'rotationXyz': json['rotationXyz'] == null ? undefined : Vector3FromWire(json['rotationXyz']),
+        'scale': json['scale'] == null ? undefined : Vector3FromWire(json['scale']),
         'time': json['time'] == null ? undefined : json['time'],
-        'worldTransform': json['worldTransform'] == null ? undefined : Matrix4FromJSON(json['worldTransform']),
+        'worldTransform': json['worldTransform'] == null ? undefined : Matrix4FromWire(json['worldTransform']),
         'zDepth': json['zDepth'] == null ? undefined : json['zDepth'],
     };
 }
@@ -96,34 +96,34 @@ export function Scene3dStateFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `Scene3dState` as JSON-compatible data.
  */
-export function Scene3dStateToJSON(json: any): Scene3dState {
-    return Scene3dStateToJSONTyped(json, false);
+export function Scene3dStateToWire(json: any): Scene3dState {
+    return Scene3dStateToWireTyped(json, false);
 }
 
 /**
  * Encodes `Scene3dState` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Scene3dStateToJSONTyped(value?: Scene3dState | null, ignoreDiscriminator: boolean = false): any {
+export function Scene3dStateToWireTyped(value?: Scene3dState | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
         'determinant': value['determinant'],
         'dofDisabled': value['dofDisabled'],
         'dofLevel': value['dofLevel'],
         'lodDisabled': value['lodDisabled'],
         'lodLevel': value['lodLevel'],
         'opacity': value['opacity'],
-        'position': Vector3ToJSON(value['position']),
-        'rotation': Vector3ToJSON(value['rotation']),
-        'rotationBefore': Vector3ToJSON(value['rotationBefore']),
-        'rotationXyz': Vector3ToJSON(value['rotationXyz']),
-        'scale': Vector3ToJSON(value['scale']),
+        'position': Vector3ToWire(value['position']),
+        'rotation': Vector3ToWire(value['rotation']),
+        'rotationBefore': Vector3ToWire(value['rotationBefore']),
+        'rotationXyz': Vector3ToWire(value['rotationXyz']),
+        'scale': Vector3ToWire(value['scale']),
         'time': value['time'],
-        'worldTransform': Matrix4ToJSON(value['worldTransform']),
+        'worldTransform': Matrix4ToWire(value['worldTransform']),
         'zDepth': value['zDepth'],
     };
 }

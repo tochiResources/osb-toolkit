@@ -37,14 +37,14 @@ export function instanceOfCreatePosterizeRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreatePosterizeRequest`.
  */
-export function CreatePosterizeRequestFromJSON(json: any): CreatePosterizeRequest {
-    return CreatePosterizeRequestFromJSONTyped(json, false);
+export function CreatePosterizeRequestFromWire(json: any): CreatePosterizeRequest {
+    return CreatePosterizeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreatePosterizeRequest`, optionally ignoring discriminators.
  */
-export function CreatePosterizeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreatePosterizeRequest {
+export function CreatePosterizeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreatePosterizeRequest {
     if (json == null) {
         return json;
     }
@@ -57,14 +57,14 @@ export function CreatePosterizeRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreatePosterizeRequest` as JSON-compatible data.
  */
-export function CreatePosterizeRequestToJSON(json: any): CreatePosterizeRequest {
-    return CreatePosterizeRequestToJSONTyped(json, false);
+export function CreatePosterizeRequestToWire(json: any): CreatePosterizeRequest {
+    return CreatePosterizeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreatePosterizeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreatePosterizeRequestToJSONTyped(value?: CreatePosterizeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreatePosterizeRequestToWireTyped(value?: CreatePosterizeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

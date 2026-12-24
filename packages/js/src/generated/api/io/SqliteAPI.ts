@@ -15,93 +15,93 @@
 import * as runtime from '../../runtime';
 import {
     type BoolResult,
-    BoolResultFromJSON,
-    BoolResultToJSON,
+    BoolResultFromWire,
+    BoolResultToWire,
 } from '../../models/index';
 import {
     type IoReadResult,
-    IoReadResultFromJSON,
-    IoReadResultToJSON,
+    IoReadResultFromWire,
+    IoReadResultToWire,
 } from '../../models/index';
 import {
     type OkResult,
-    OkResultFromJSON,
-    OkResultToJSON,
+    OkResultFromWire,
+    OkResultToWire,
 } from '../../models/index';
 import {
     type ScalarResult,
-    ScalarResultFromJSON,
-    ScalarResultToJSON,
+    ScalarResultFromWire,
+    ScalarResultToWire,
 } from '../../models/index';
 import {
     type SqliteBatchRequest,
-    SqliteBatchRequestFromJSON,
-    SqliteBatchRequestToJSON,
+    SqliteBatchRequestFromWire,
+    SqliteBatchRequestToWire,
 } from '../../models/index';
 import {
     type SqliteDefaults,
-    SqliteDefaultsFromJSON,
-    SqliteDefaultsToJSON,
+    SqliteDefaultsFromWire,
+    SqliteDefaultsToWire,
 } from '../../models/index';
 import {
     type SqliteExecuteResult,
-    SqliteExecuteResultFromJSON,
-    SqliteExecuteResultToJSON,
+    SqliteExecuteResultFromWire,
+    SqliteExecuteResultToWire,
 } from '../../models/index';
 import {
     type SqliteHandleRequest,
-    SqliteHandleRequestFromJSON,
-    SqliteHandleRequestToJSON,
+    SqliteHandleRequestFromWire,
+    SqliteHandleRequestToWire,
 } from '../../models/index';
 import {
     type SqliteHandleResult,
-    SqliteHandleResultFromJSON,
-    SqliteHandleResultToJSON,
+    SqliteHandleResultFromWire,
+    SqliteHandleResultToWire,
 } from '../../models/index';
 import {
     type SqliteMigrateRequest,
-    SqliteMigrateRequestFromJSON,
-    SqliteMigrateRequestToJSON,
+    SqliteMigrateRequestFromWire,
+    SqliteMigrateRequestToWire,
 } from '../../models/index';
 import {
     type SqliteMigrateResult,
-    SqliteMigrateResultFromJSON,
-    SqliteMigrateResultToJSON,
+    SqliteMigrateResultFromWire,
+    SqliteMigrateResultToWire,
 } from '../../models/index';
 import {
     type SqliteMountRequest,
-    SqliteMountRequestFromJSON,
-    SqliteMountRequestToJSON,
+    SqliteMountRequestFromWire,
+    SqliteMountRequestToWire,
 } from '../../models/index';
 import {
     type SqliteOpenRequest,
-    SqliteOpenRequestFromJSON,
-    SqliteOpenRequestToJSON,
+    SqliteOpenRequestFromWire,
+    SqliteOpenRequestToWire,
 } from '../../models/index';
 import {
     type SqliteQueryResult,
-    SqliteQueryResultFromJSON,
-    SqliteQueryResultToJSON,
+    SqliteQueryResultFromWire,
+    SqliteQueryResultToWire,
 } from '../../models/index';
 import {
     type SqliteSetDefaultsRequest,
-    SqliteSetDefaultsRequestFromJSON,
-    SqliteSetDefaultsRequestToJSON,
+    SqliteSetDefaultsRequestFromWire,
+    SqliteSetDefaultsRequestToWire,
 } from '../../models/index';
 import {
     type SqliteStatementRequest,
-    SqliteStatementRequestFromJSON,
-    SqliteStatementRequestToJSON,
+    SqliteStatementRequestFromWire,
+    SqliteStatementRequestToWire,
 } from '../../models/index';
 import {
     type SqliteUserVersionRequest,
-    SqliteUserVersionRequestFromJSON,
-    SqliteUserVersionRequestToJSON,
+    SqliteUserVersionRequestFromWire,
+    SqliteUserVersionRequestToWire,
 } from '../../models/index';
 import {
     type StringResult,
-    StringResultFromJSON,
-    StringResultToJSON,
+    StringResultFromWire,
+    StringResultToWire,
 } from '../../models/index';
 
 /**
@@ -132,9 +132,10 @@ export class SqliteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SqliteHandleRequestToJSON(requestParameters['sqliteHandleRequest']),
+            body: SqliteHandleRequestToWire(sqliteHandleRequest),
+            onProgress: (sqliteHandleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -151,7 +152,7 @@ export class SqliteAPI {
                 
             },
         });
-        return SqliteDefaultsFromJSON(response.json());
+        return SqliteDefaultsFromWire(response.json());
     }
 
     /**
@@ -176,9 +177,10 @@ export class SqliteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SqliteStatementRequestToJSON(requestParameters['sqliteStatementRequest']),
+            body: SqliteStatementRequestToWire(sqliteStatementRequest),
+            onProgress: (sqliteStatementRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SqliteExecuteResultFromJSON(response.json());
+        return SqliteExecuteResultFromWire(response.json());
     }
 
     /**
@@ -203,9 +205,10 @@ export class SqliteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SqliteBatchRequestToJSON(requestParameters['sqliteBatchRequest']),
+            body: SqliteBatchRequestToWire(sqliteBatchRequest),
+            onProgress: (sqliteBatchRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -230,9 +233,10 @@ export class SqliteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SqliteMigrateRequestToJSON(requestParameters['sqliteMigrateRequest']),
+            body: SqliteMigrateRequestToWire(sqliteMigrateRequest),
+            onProgress: (sqliteMigrateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SqliteMigrateResultFromJSON(response.json());
+        return SqliteMigrateResultFromWire(response.json());
     }
 
     /**
@@ -257,9 +261,10 @@ export class SqliteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SqliteMountRequestToJSON(requestParameters['sqliteMountRequest']),
+            body: SqliteMountRequestToWire(sqliteMountRequest),
+            onProgress: (sqliteMountRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -284,9 +289,10 @@ export class SqliteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SqliteOpenRequestToJSON(requestParameters['sqliteOpenRequest']),
+            body: SqliteOpenRequestToWire(sqliteOpenRequest),
+            onProgress: (sqliteOpenRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SqliteHandleResultFromJSON(response.json());
+        return SqliteHandleResultFromWire(response.json());
     }
 
     /**
@@ -311,9 +317,10 @@ export class SqliteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SqliteStatementRequestToJSON(requestParameters['sqliteStatementRequest']),
+            body: SqliteStatementRequestToWire(sqliteStatementRequest),
+            onProgress: (sqliteStatementRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SqliteQueryResultFromJSON(response.json());
+        return SqliteQueryResultFromWire(response.json());
     }
 
     /**
@@ -330,7 +337,7 @@ export class SqliteAPI {
                 
             },
         });
-        return SqliteDefaultsFromJSON(response.json());
+        return SqliteDefaultsFromWire(response.json());
     }
 
     /**
@@ -355,9 +362,10 @@ export class SqliteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SqliteHandleRequestToJSON(requestParameters['sqliteHandleRequest']),
+            body: SqliteHandleRequestToWire(sqliteHandleRequest),
+            onProgress: (sqliteHandleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -382,9 +390,10 @@ export class SqliteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SqliteHandleRequestToJSON(requestParameters['sqliteHandleRequest']),
+            body: SqliteHandleRequestToWire(sqliteHandleRequest),
+            onProgress: (sqliteHandleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return IoReadResultFromJSON(response.json());
+        return IoReadResultFromWire(response.json());
     }
 
     /**
@@ -409,9 +418,10 @@ export class SqliteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SqliteSetDefaultsRequestToJSON(requestParameters['sqliteSetDefaultsRequest']),
+            body: SqliteSetDefaultsRequestToWire(sqliteSetDefaultsRequest),
+            onProgress: (sqliteSetDefaultsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SqliteDefaultsFromJSON(response.json());
+        return SqliteDefaultsFromWire(response.json());
     }
 
     /**
@@ -436,9 +446,10 @@ export class SqliteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SqliteUserVersionRequestToJSON(requestParameters['sqliteUserVersionRequest']),
+            body: SqliteUserVersionRequestToWire(sqliteUserVersionRequest),
+            onProgress: (sqliteUserVersionRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -455,7 +466,7 @@ export class SqliteAPI {
                 
             },
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -480,9 +491,10 @@ export class SqliteAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SqliteHandleRequestToJSON(requestParameters['sqliteHandleRequest']),
+            body: SqliteHandleRequestToWire(sqliteHandleRequest),
+            onProgress: (sqliteHandleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -499,7 +511,7 @@ export class SqliteAPI {
                 
             },
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
 }

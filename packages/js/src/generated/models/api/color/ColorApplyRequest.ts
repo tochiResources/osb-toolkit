@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { ColorApplyOp } from '../../color/ColorApplyOp';
 import {
-    ColorApplyOpFromJSON,
-    ColorApplyOpFromJSONTyped,
-    ColorApplyOpToJSON,
-    ColorApplyOpToJSONTyped,
+    ColorApplyOpFromWire,
+    ColorApplyOpFromWireTyped,
+    ColorApplyOpToWire,
+    ColorApplyOpToWireTyped,
 } from '../../color/ColorApplyOp';
 import type { ColorSpace } from '../../color/ColorSpace';
 import {
-    ColorSpaceFromJSON,
-    ColorSpaceFromJSONTyped,
-    ColorSpaceToJSON,
-    ColorSpaceToJSONTyped,
+    ColorSpaceFromWire,
+    ColorSpaceFromWireTyped,
+    ColorSpaceToWire,
+    ColorSpaceToWireTyped,
 } from '../../color/ColorSpace';
 
 /**
@@ -98,14 +98,14 @@ export function instanceOfColorApplyRequest(value: object): value is ColorApplyR
 /**
  * Decodes JSON data into `ColorApplyRequest`.
  */
-export function ColorApplyRequestFromJSON(json: any): ColorApplyRequest {
-    return ColorApplyRequestFromJSONTyped(json, false);
+export function ColorApplyRequestFromWire(json: any): ColorApplyRequest {
+    return ColorApplyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorApplyRequest`, optionally ignoring discriminators.
  */
-export function ColorApplyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorApplyRequest {
+export function ColorApplyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorApplyRequest {
     if (json == null) {
         return json;
     }
@@ -113,12 +113,12 @@ export function ColorApplyRequestFromJSONTyped(json: any, ignoreDiscriminator: b
         
         'alpha': json['alpha'] === undefined ? undefined : json['alpha'] === null ? null : json['alpha'],
         'amount': json['amount'] === undefined ? undefined : json['amount'] === null ? null : json['amount'],
-        'color': Color4FromJSON(json['color']),
+        'color': Color4FromWire(json['color']),
         'component': json['component'] === undefined ? undefined : json['component'] === null ? null : json['component'],
         'degrees': json['degrees'] === undefined ? undefined : json['degrees'] === null ? null : json['degrees'],
-        'op': ColorApplyOpFromJSON(json['op']),
-        'other': json['other'] === undefined ? undefined : json['other'] === null ? null : Color4FromJSON(json['other']),
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
+        'op': ColorApplyOpFromWire(json['op']),
+        'other': json['other'] === undefined ? undefined : json['other'] === null ? null : Color4FromWire(json['other']),
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromWire(json['space']),
         'value': json['value'] === undefined ? undefined : json['value'] === null ? null : json['value'],
         'weight': json['weight'] === undefined ? undefined : json['weight'] === null ? null : json['weight'],
     };
@@ -127,14 +127,14 @@ export function ColorApplyRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `ColorApplyRequest` as JSON-compatible data.
  */
-export function ColorApplyRequestToJSON(json: any): ColorApplyRequest {
-    return ColorApplyRequestToJSONTyped(json, false);
+export function ColorApplyRequestToWire(json: any): ColorApplyRequest {
+    return ColorApplyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorApplyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorApplyRequestToJSONTyped(value?: ColorApplyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorApplyRequestToWireTyped(value?: ColorApplyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -143,12 +143,12 @@ export function ColorApplyRequestToJSONTyped(value?: ColorApplyRequest | null, i
         
         'alpha': value['alpha'],
         'amount': value['amount'],
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
         'component': value['component'],
         'degrees': value['degrees'],
-        'op': ColorApplyOpToJSON(value['op']),
-        'other': Color4ToJSON(value['other']),
-        'space': ColorSpaceToJSON(value['space']),
+        'op': ColorApplyOpToWire(value['op']),
+        'other': Color4ToWire(value['other']),
+        'space': ColorSpaceToWire(value['space']),
         'value': value['value'],
         'weight': value['weight'],
     };

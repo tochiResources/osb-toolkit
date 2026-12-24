@@ -45,14 +45,14 @@ export function instanceOfCreateBrightnessContrastRequest(value: object): value 
 /**
  * Decodes JSON data into `CreateBrightnessContrastRequest`.
  */
-export function CreateBrightnessContrastRequestFromJSON(json: any): CreateBrightnessContrastRequest {
-    return CreateBrightnessContrastRequestFromJSONTyped(json, false);
+export function CreateBrightnessContrastRequestFromWire(json: any): CreateBrightnessContrastRequest {
+    return CreateBrightnessContrastRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateBrightnessContrastRequest`, optionally ignoring discriminators.
  */
-export function CreateBrightnessContrastRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBrightnessContrastRequest {
+export function CreateBrightnessContrastRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateBrightnessContrastRequest {
     if (json == null) {
         return json;
     }
@@ -67,14 +67,14 @@ export function CreateBrightnessContrastRequestFromJSONTyped(json: any, ignoreDi
 /**
  * Encodes `CreateBrightnessContrastRequest` as JSON-compatible data.
  */
-export function CreateBrightnessContrastRequestToJSON(json: any): CreateBrightnessContrastRequest {
-    return CreateBrightnessContrastRequestToJSONTyped(json, false);
+export function CreateBrightnessContrastRequestToWire(json: any): CreateBrightnessContrastRequest {
+    return CreateBrightnessContrastRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateBrightnessContrastRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateBrightnessContrastRequestToJSONTyped(value?: CreateBrightnessContrastRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateBrightnessContrastRequestToWireTyped(value?: CreateBrightnessContrastRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

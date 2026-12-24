@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -96,14 +96,14 @@ export function instanceOfCreateCellPatternRequest(value: object): value is Crea
 /**
  * Decodes JSON data into `CreateCellPatternRequest`.
  */
-export function CreateCellPatternRequestFromJSON(json: any): CreateCellPatternRequest {
-    return CreateCellPatternRequestFromJSONTyped(json, false);
+export function CreateCellPatternRequestFromWire(json: any): CreateCellPatternRequest {
+    return CreateCellPatternRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateCellPatternRequest`, optionally ignoring discriminators.
  */
-export function CreateCellPatternRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCellPatternRequest {
+export function CreateCellPatternRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateCellPatternRequest {
     if (json == null) {
         return json;
     }
@@ -117,7 +117,7 @@ export function CreateCellPatternRequestFromJSONTyped(json: any, ignoreDiscrimin
         'evolutionOptionsCycleEvolution': json['evolutionOptionsCycleEvolution'] === undefined ? undefined : json['evolutionOptionsCycleEvolution'] === null ? null : json['evolutionOptionsCycleEvolution'],
         'evolutionOptionsRandomSeed': json['evolutionOptionsRandomSeed'] === undefined ? undefined : json['evolutionOptionsRandomSeed'] === null ? null : json['evolutionOptionsRandomSeed'],
         'invert': json['invert'] === undefined ? undefined : json['invert'] === null ? null : json['invert'],
-        'offset': json['offset'] === undefined ? undefined : json['offset'] === null ? null : Vector2FromJSON(json['offset']),
+        'offset': json['offset'] === undefined ? undefined : json['offset'] === null ? null : Vector2FromWire(json['offset']),
         'overflow': json['overflow'] === undefined ? undefined : json['overflow'] === null ? null : json['overflow'],
         'size': json['size'] === undefined ? undefined : json['size'] === null ? null : json['size'],
         'tilingOptionsCellsHorizontal': json['tilingOptionsCellsHorizontal'] === undefined ? undefined : json['tilingOptionsCellsHorizontal'] === null ? null : json['tilingOptionsCellsHorizontal'],
@@ -129,14 +129,14 @@ export function CreateCellPatternRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `CreateCellPatternRequest` as JSON-compatible data.
  */
-export function CreateCellPatternRequestToJSON(json: any): CreateCellPatternRequest {
-    return CreateCellPatternRequestToJSONTyped(json, false);
+export function CreateCellPatternRequestToWire(json: any): CreateCellPatternRequest {
+    return CreateCellPatternRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateCellPatternRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateCellPatternRequestToJSONTyped(value?: CreateCellPatternRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateCellPatternRequestToWireTyped(value?: CreateCellPatternRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -151,7 +151,7 @@ export function CreateCellPatternRequestToJSONTyped(value?: CreateCellPatternReq
         'evolutionOptionsCycleEvolution': value['evolutionOptionsCycleEvolution'],
         'evolutionOptionsRandomSeed': value['evolutionOptionsRandomSeed'],
         'invert': value['invert'],
-        'offset': Vector2ToJSON(value['offset']),
+        'offset': Vector2ToWire(value['offset']),
         'overflow': value['overflow'],
         'size': value['size'],
         'tilingOptionsCellsHorizontal': value['tilingOptionsCellsHorizontal'],

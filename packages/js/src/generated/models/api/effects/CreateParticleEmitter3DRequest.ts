@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -308,14 +308,14 @@ export function instanceOfCreateParticleEmitter3DRequest(value: object): value i
 /**
  * Decodes JSON data into `CreateParticleEmitter3DRequest`.
  */
-export function CreateParticleEmitter3DRequestFromJSON(json: any): CreateParticleEmitter3DRequest {
-    return CreateParticleEmitter3DRequestFromJSONTyped(json, false);
+export function CreateParticleEmitter3DRequestFromWire(json: any): CreateParticleEmitter3DRequest {
+    return CreateParticleEmitter3DRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateParticleEmitter3DRequest`, optionally ignoring discriminators.
  */
-export function CreateParticleEmitter3DRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateParticleEmitter3DRequest {
+export function CreateParticleEmitter3DRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateParticleEmitter3DRequest {
     if (json == null) {
         return json;
     }
@@ -324,7 +324,7 @@ export function CreateParticleEmitter3DRequestFromJSONTyped(json: any, ignoreDis
         'birthRate': json['birthRate'] === undefined ? undefined : json['birthRate'] === null ? null : json['birthRate'],
         'extrasCompositeWithOriginal': json['extrasCompositeWithOriginal'] === undefined ? undefined : json['extrasCompositeWithOriginal'] === null ? null : json['extrasCompositeWithOriginal'],
         'extrasDepthCueDistance': json['extrasDepthCueDistance'] === undefined ? undefined : json['extrasDepthCueDistance'] === null ? null : json['extrasDepthCueDistance'],
-        'extrasDepthCueFogColor': json['extrasDepthCueFogColor'] === undefined ? undefined : json['extrasDepthCueFogColor'] === null ? null : Color4FromJSON(json['extrasDepthCueFogColor']),
+        'extrasDepthCueFogColor': json['extrasDepthCueFogColor'] === undefined ? undefined : json['extrasDepthCueFogColor'] === null ? null : Color4FromWire(json['extrasDepthCueFogColor']),
         'extrasDepthCueType': json['extrasDepthCueType'] === undefined ? undefined : json['extrasDepthCueType'] === null ? null : json['extrasDepthCueType'],
         'extrasEffectCameraDistance': json['extrasEffectCameraDistance'] === undefined ? undefined : json['extrasEffectCameraDistance'] === null ? null : json['extrasEffectCameraDistance'],
         'extrasEffectCameraFov': json['extrasEffectCameraFov'] === undefined ? undefined : json['extrasEffectCameraFov'] === null ? null : json['extrasEffectCameraFov'],
@@ -337,15 +337,15 @@ export function CreateParticleEmitter3DRequestFromJSONTyped(json: any, ignoreDis
         'extrasLightDirectionLightZ': json['extrasLightDirectionLightZ'] === undefined ? undefined : json['extrasLightDirectionLightZ'] === null ? null : json['extrasLightDirectionLightZ'],
         'extrasRandomSeed': json['extrasRandomSeed'] === undefined ? undefined : json['extrasRandomSeed'] === null ? null : json['extrasRandomSeed'],
         'longevity': json['longevity'] === undefined ? undefined : json['longevity'] === null ? null : json['longevity'],
-        'particleBirthColor': json['particleBirthColor'] === undefined ? undefined : json['particleBirthColor'] === null ? null : Color4FromJSON(json['particleBirthColor']),
+        'particleBirthColor': json['particleBirthColor'] === undefined ? undefined : json['particleBirthColor'] === null ? null : Color4FromWire(json['particleBirthColor']),
         'particleBirthSize': json['particleBirthSize'] === undefined ? undefined : json['particleBirthSize'] === null ? null : json['particleBirthSize'],
         'particleColorMap': json['particleColorMap'] === undefined ? undefined : json['particleColorMap'] === null ? null : json['particleColorMap'],
-        'particleCustomColorMapColorAt25': json['particleCustomColorMapColorAt25'] === undefined ? undefined : json['particleCustomColorMapColorAt25'] === null ? null : Color4FromJSON(json['particleCustomColorMapColorAt25']),
-        'particleCustomColorMapColorAt50': json['particleCustomColorMapColorAt50'] === undefined ? undefined : json['particleCustomColorMapColorAt50'] === null ? null : Color4FromJSON(json['particleCustomColorMapColorAt50']),
-        'particleCustomColorMapColorAt75': json['particleCustomColorMapColorAt75'] === undefined ? undefined : json['particleCustomColorMapColorAt75'] === null ? null : Color4FromJSON(json['particleCustomColorMapColorAt75']),
-        'particleCustomColorMapColorAtBirth': json['particleCustomColorMapColorAtBirth'] === undefined ? undefined : json['particleCustomColorMapColorAtBirth'] === null ? null : Color4FromJSON(json['particleCustomColorMapColorAtBirth']),
-        'particleCustomColorMapColorAtDeath': json['particleCustomColorMapColorAtDeath'] === undefined ? undefined : json['particleCustomColorMapColorAtDeath'] === null ? null : Color4FromJSON(json['particleCustomColorMapColorAtDeath']),
-        'particleDeathColor': json['particleDeathColor'] === undefined ? undefined : json['particleDeathColor'] === null ? null : Color4FromJSON(json['particleDeathColor']),
+        'particleCustomColorMapColorAt25': json['particleCustomColorMapColorAt25'] === undefined ? undefined : json['particleCustomColorMapColorAt25'] === null ? null : Color4FromWire(json['particleCustomColorMapColorAt25']),
+        'particleCustomColorMapColorAt50': json['particleCustomColorMapColorAt50'] === undefined ? undefined : json['particleCustomColorMapColorAt50'] === null ? null : Color4FromWire(json['particleCustomColorMapColorAt50']),
+        'particleCustomColorMapColorAt75': json['particleCustomColorMapColorAt75'] === undefined ? undefined : json['particleCustomColorMapColorAt75'] === null ? null : Color4FromWire(json['particleCustomColorMapColorAt75']),
+        'particleCustomColorMapColorAtBirth': json['particleCustomColorMapColorAtBirth'] === undefined ? undefined : json['particleCustomColorMapColorAtBirth'] === null ? null : Color4FromWire(json['particleCustomColorMapColorAtBirth']),
+        'particleCustomColorMapColorAtDeath': json['particleCustomColorMapColorAtDeath'] === undefined ? undefined : json['particleCustomColorMapColorAtDeath'] === null ? null : Color4FromWire(json['particleCustomColorMapColorAtDeath']),
+        'particleDeathColor': json['particleDeathColor'] === undefined ? undefined : json['particleDeathColor'] === null ? null : Color4FromWire(json['particleDeathColor']),
         'particleDeathSize': json['particleDeathSize'] === undefined ? undefined : json['particleDeathSize'] === null ? null : json['particleDeathSize'],
         'particleMaxOpacity': json['particleMaxOpacity'] === undefined ? undefined : json['particleMaxOpacity'] === null ? null : json['particleMaxOpacity'],
         'particleOpacityMap': json['particleOpacityMap'] === undefined ? undefined : json['particleOpacityMap'] === null ? null : json['particleOpacityMap'],
@@ -394,14 +394,14 @@ export function CreateParticleEmitter3DRequestFromJSONTyped(json: any, ignoreDis
 /**
  * Encodes `CreateParticleEmitter3DRequest` as JSON-compatible data.
  */
-export function CreateParticleEmitter3DRequestToJSON(json: any): CreateParticleEmitter3DRequest {
-    return CreateParticleEmitter3DRequestToJSONTyped(json, false);
+export function CreateParticleEmitter3DRequestToWire(json: any): CreateParticleEmitter3DRequest {
+    return CreateParticleEmitter3DRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateParticleEmitter3DRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateParticleEmitter3DRequestToJSONTyped(value?: CreateParticleEmitter3DRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateParticleEmitter3DRequestToWireTyped(value?: CreateParticleEmitter3DRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -411,7 +411,7 @@ export function CreateParticleEmitter3DRequestToJSONTyped(value?: CreateParticle
         'birthRate': value['birthRate'],
         'extrasCompositeWithOriginal': value['extrasCompositeWithOriginal'],
         'extrasDepthCueDistance': value['extrasDepthCueDistance'],
-        'extrasDepthCueFogColor': Color4ToJSON(value['extrasDepthCueFogColor']),
+        'extrasDepthCueFogColor': Color4ToWire(value['extrasDepthCueFogColor']),
         'extrasDepthCueType': value['extrasDepthCueType'],
         'extrasEffectCameraDistance': value['extrasEffectCameraDistance'],
         'extrasEffectCameraFov': value['extrasEffectCameraFov'],
@@ -424,15 +424,15 @@ export function CreateParticleEmitter3DRequestToJSONTyped(value?: CreateParticle
         'extrasLightDirectionLightZ': value['extrasLightDirectionLightZ'],
         'extrasRandomSeed': value['extrasRandomSeed'],
         'longevity': value['longevity'],
-        'particleBirthColor': Color4ToJSON(value['particleBirthColor']),
+        'particleBirthColor': Color4ToWire(value['particleBirthColor']),
         'particleBirthSize': value['particleBirthSize'],
         'particleColorMap': value['particleColorMap'],
-        'particleCustomColorMapColorAt25': Color4ToJSON(value['particleCustomColorMapColorAt25']),
-        'particleCustomColorMapColorAt50': Color4ToJSON(value['particleCustomColorMapColorAt50']),
-        'particleCustomColorMapColorAt75': Color4ToJSON(value['particleCustomColorMapColorAt75']),
-        'particleCustomColorMapColorAtBirth': Color4ToJSON(value['particleCustomColorMapColorAtBirth']),
-        'particleCustomColorMapColorAtDeath': Color4ToJSON(value['particleCustomColorMapColorAtDeath']),
-        'particleDeathColor': Color4ToJSON(value['particleDeathColor']),
+        'particleCustomColorMapColorAt25': Color4ToWire(value['particleCustomColorMapColorAt25']),
+        'particleCustomColorMapColorAt50': Color4ToWire(value['particleCustomColorMapColorAt50']),
+        'particleCustomColorMapColorAt75': Color4ToWire(value['particleCustomColorMapColorAt75']),
+        'particleCustomColorMapColorAtBirth': Color4ToWire(value['particleCustomColorMapColorAtBirth']),
+        'particleCustomColorMapColorAtDeath': Color4ToWire(value['particleCustomColorMapColorAtDeath']),
+        'particleDeathColor': Color4ToWire(value['particleDeathColor']),
         'particleDeathSize': value['particleDeathSize'],
         'particleMaxOpacity': value['particleMaxOpacity'],
         'particleOpacityMap': value['particleOpacityMap'],

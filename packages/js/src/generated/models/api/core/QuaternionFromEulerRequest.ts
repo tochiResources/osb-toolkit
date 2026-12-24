@@ -48,14 +48,14 @@ export function instanceOfQuaternionFromEulerRequest(value: object): value is Qu
 /**
  * Decodes JSON data into `QuaternionFromEulerRequest`.
  */
-export function QuaternionFromEulerRequestFromJSON(json: any): QuaternionFromEulerRequest {
-    return QuaternionFromEulerRequestFromJSONTyped(json, false);
+export function QuaternionFromEulerRequestFromWire(json: any): QuaternionFromEulerRequest {
+    return QuaternionFromEulerRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `QuaternionFromEulerRequest`, optionally ignoring discriminators.
  */
-export function QuaternionFromEulerRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): QuaternionFromEulerRequest {
+export function QuaternionFromEulerRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): QuaternionFromEulerRequest {
     if (json == null) {
         return json;
     }
@@ -70,14 +70,14 @@ export function QuaternionFromEulerRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `QuaternionFromEulerRequest` as JSON-compatible data.
  */
-export function QuaternionFromEulerRequestToJSON(json: any): QuaternionFromEulerRequest {
-    return QuaternionFromEulerRequestToJSONTyped(json, false);
+export function QuaternionFromEulerRequestToWire(json: any): QuaternionFromEulerRequest {
+    return QuaternionFromEulerRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `QuaternionFromEulerRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function QuaternionFromEulerRequestToJSONTyped(value?: QuaternionFromEulerRequest | null, ignoreDiscriminator: boolean = false): any {
+export function QuaternionFromEulerRequestToWireTyped(value?: QuaternionFromEulerRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

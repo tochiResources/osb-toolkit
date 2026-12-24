@@ -15,63 +15,63 @@
 import * as runtime from '../../runtime';
 import {
     type Vector3AddRequest,
-    Vector3AddRequestFromJSON,
-    Vector3AddRequestToJSON,
+    Vector3AddRequestFromWire,
+    Vector3AddRequestToWire,
 } from '../../models/index';
 import {
     type Vector3CrossRequest,
-    Vector3CrossRequestFromJSON,
-    Vector3CrossRequestToJSON,
+    Vector3CrossRequestFromWire,
+    Vector3CrossRequestToWire,
 } from '../../models/index';
 import {
     type Vector3DotRequest,
-    Vector3DotRequestFromJSON,
-    Vector3DotRequestToJSON,
+    Vector3DotRequestFromWire,
+    Vector3DotRequestToWire,
 } from '../../models/index';
 import {
     type Vector3LengthRequest,
-    Vector3LengthRequestFromJSON,
-    Vector3LengthRequestToJSON,
+    Vector3LengthRequestFromWire,
+    Vector3LengthRequestToWire,
 } from '../../models/index';
 import {
     type Vector3LerpRequest,
-    Vector3LerpRequestFromJSON,
-    Vector3LerpRequestToJSON,
+    Vector3LerpRequestFromWire,
+    Vector3LerpRequestToWire,
 } from '../../models/index';
 import {
     type Vector3MultiplyRequest,
-    Vector3MultiplyRequestFromJSON,
-    Vector3MultiplyRequestToJSON,
+    Vector3MultiplyRequestFromWire,
+    Vector3MultiplyRequestToWire,
 } from '../../models/index';
 import {
     type Vector3NegateRequest,
-    Vector3NegateRequestFromJSON,
-    Vector3NegateRequestToJSON,
+    Vector3NegateRequestFromWire,
+    Vector3NegateRequestToWire,
 } from '../../models/index';
 import {
     type Vector3NormalizeRequest,
-    Vector3NormalizeRequestFromJSON,
-    Vector3NormalizeRequestToJSON,
+    Vector3NormalizeRequestFromWire,
+    Vector3NormalizeRequestToWire,
 } from '../../models/index';
 import {
     type Vector3Result,
-    Vector3ResultFromJSON,
-    Vector3ResultToJSON,
+    Vector3ResultFromWire,
+    Vector3ResultToWire,
 } from '../../models/index';
 import {
     type Vector3ScaleRequest,
-    Vector3ScaleRequestFromJSON,
-    Vector3ScaleRequestToJSON,
+    Vector3ScaleRequestFromWire,
+    Vector3ScaleRequestToWire,
 } from '../../models/index';
 import {
     type Vector3SubtractRequest,
-    Vector3SubtractRequestFromJSON,
-    Vector3SubtractRequestToJSON,
+    Vector3SubtractRequestFromWire,
+    Vector3SubtractRequestToWire,
 } from '../../models/index';
 import {
     type Vector3XyRequest,
-    Vector3XyRequestFromJSON,
-    Vector3XyRequestToJSON,
+    Vector3XyRequestFromWire,
+    Vector3XyRequestToWire,
 } from '../../models/index';
 
 /**
@@ -102,9 +102,10 @@ export class Vector3API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Vector3AddRequestToJSON(requestParameters['vector3AddRequest']),
+            body: Vector3AddRequestToWire(vector3AddRequest),
+            onProgress: (vector3AddRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -129,9 +130,10 @@ export class Vector3API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Vector3CrossRequestToJSON(requestParameters['vector3CrossRequest']),
+            body: Vector3CrossRequestToWire(vector3CrossRequest),
+            onProgress: (vector3CrossRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -156,9 +158,10 @@ export class Vector3API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Vector3DotRequestToJSON(requestParameters['vector3DotRequest']),
+            body: Vector3DotRequestToWire(vector3DotRequest),
+            onProgress: (vector3DotRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -183,9 +186,10 @@ export class Vector3API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Vector3LengthRequestToJSON(requestParameters['vector3LengthRequest']),
+            body: Vector3LengthRequestToWire(vector3LengthRequest),
+            onProgress: (vector3LengthRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -210,9 +214,10 @@ export class Vector3API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Vector3LerpRequestToJSON(requestParameters['vector3LerpRequest']),
+            body: Vector3LerpRequestToWire(vector3LerpRequest),
+            onProgress: (vector3LerpRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -237,9 +242,10 @@ export class Vector3API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Vector3MultiplyRequestToJSON(requestParameters['vector3MultiplyRequest']),
+            body: Vector3MultiplyRequestToWire(vector3MultiplyRequest),
+            onProgress: (vector3MultiplyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -264,9 +270,10 @@ export class Vector3API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Vector3NegateRequestToJSON(requestParameters['vector3NegateRequest']),
+            body: Vector3NegateRequestToWire(vector3NegateRequest),
+            onProgress: (vector3NegateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -291,9 +298,10 @@ export class Vector3API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Vector3NormalizeRequestToJSON(requestParameters['vector3NormalizeRequest']),
+            body: Vector3NormalizeRequestToWire(vector3NormalizeRequest),
+            onProgress: (vector3NormalizeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -318,9 +326,10 @@ export class Vector3API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Vector3ScaleRequestToJSON(requestParameters['vector3ScaleRequest']),
+            body: Vector3ScaleRequestToWire(vector3ScaleRequest),
+            onProgress: (vector3ScaleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -345,9 +354,10 @@ export class Vector3API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Vector3SubtractRequestToJSON(requestParameters['vector3SubtractRequest']),
+            body: Vector3SubtractRequestToWire(vector3SubtractRequest),
+            onProgress: (vector3SubtractRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -372,9 +382,10 @@ export class Vector3API {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Vector3XyRequestToJSON(requestParameters['vector3XyRequest']),
+            body: Vector3XyRequestToWire(vector3XyRequest),
+            onProgress: (vector3XyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
 }

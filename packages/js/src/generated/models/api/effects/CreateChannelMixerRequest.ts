@@ -85,14 +85,14 @@ export function instanceOfCreateChannelMixerRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateChannelMixerRequest`.
  */
-export function CreateChannelMixerRequestFromJSON(json: any): CreateChannelMixerRequest {
-    return CreateChannelMixerRequestFromJSONTyped(json, false);
+export function CreateChannelMixerRequestFromWire(json: any): CreateChannelMixerRequest {
+    return CreateChannelMixerRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateChannelMixerRequest`, optionally ignoring discriminators.
  */
-export function CreateChannelMixerRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateChannelMixerRequest {
+export function CreateChannelMixerRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateChannelMixerRequest {
     if (json == null) {
         return json;
     }
@@ -117,14 +117,14 @@ export function CreateChannelMixerRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateChannelMixerRequest` as JSON-compatible data.
  */
-export function CreateChannelMixerRequestToJSON(json: any): CreateChannelMixerRequest {
-    return CreateChannelMixerRequestToJSONTyped(json, false);
+export function CreateChannelMixerRequestToWire(json: any): CreateChannelMixerRequest {
+    return CreateChannelMixerRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateChannelMixerRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateChannelMixerRequestToJSONTyped(value?: CreateChannelMixerRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateChannelMixerRequestToWireTyped(value?: CreateChannelMixerRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

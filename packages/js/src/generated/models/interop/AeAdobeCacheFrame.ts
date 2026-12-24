@@ -53,14 +53,14 @@ export function instanceOfAeAdobeCacheFrame(value: object): value is AeAdobeCach
 /**
  * Decodes JSON data into `AeAdobeCacheFrame`.
  */
-export function AeAdobeCacheFrameFromJSON(json: any): AeAdobeCacheFrame {
-    return AeAdobeCacheFrameFromJSONTyped(json, false);
+export function AeAdobeCacheFrameFromWire(json: any): AeAdobeCacheFrame {
+    return AeAdobeCacheFrameFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeAdobeCacheFrame`, optionally ignoring discriminators.
  */
-export function AeAdobeCacheFrameFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeAdobeCacheFrame {
+export function AeAdobeCacheFrameFromWireTyped(json: any, ignoreDiscriminator: boolean): AeAdobeCacheFrame {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function AeAdobeCacheFrameFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `AeAdobeCacheFrame` as JSON-compatible data.
  */
-export function AeAdobeCacheFrameToJSON(json: any): AeAdobeCacheFrame {
-    return AeAdobeCacheFrameToJSONTyped(json, false);
+export function AeAdobeCacheFrameToWire(json: any): AeAdobeCacheFrame {
+    return AeAdobeCacheFrameToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeAdobeCacheFrame` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeAdobeCacheFrameToJSONTyped(value?: AeAdobeCacheFrame | null, ignoreDiscriminator: boolean = false): any {
+export function AeAdobeCacheFrameToWireTyped(value?: AeAdobeCacheFrame | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

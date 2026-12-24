@@ -15,128 +15,128 @@
 import * as runtime from '../../runtime';
 import {
     type CommandAlignCommandsRequest,
-    CommandAlignCommandsRequestFromJSON,
-    CommandAlignCommandsRequestToJSON,
+    CommandAlignCommandsRequestFromWire,
+    CommandAlignCommandsRequestToWire,
 } from '../../models/index';
 import {
     type CommandApplyBezierRequest,
-    CommandApplyBezierRequestFromJSON,
-    CommandApplyBezierRequestToJSON,
+    CommandApplyBezierRequestFromWire,
+    CommandApplyBezierRequestToWire,
 } from '../../models/index';
 import {
     type CommandApplyEasingRequest,
-    CommandApplyEasingRequestFromJSON,
-    CommandApplyEasingRequestToJSON,
+    CommandApplyEasingRequestFromWire,
+    CommandApplyEasingRequestToWire,
 } from '../../models/index';
 import {
     type CommandColorCreateRequest,
-    CommandColorCreateRequestFromJSON,
-    CommandColorCreateRequestToJSON,
+    CommandColorCreateRequestFromWire,
+    CommandColorCreateRequestToWire,
 } from '../../models/index';
 import {
     type CommandCreateRequest,
-    CommandCreateRequestFromJSON,
-    CommandCreateRequestToJSON,
+    CommandCreateRequestFromWire,
+    CommandCreateRequestToWire,
 } from '../../models/index';
 import {
     type CommandDuplicateCommandsRequest,
-    CommandDuplicateCommandsRequestFromJSON,
-    CommandDuplicateCommandsRequestToJSON,
+    CommandDuplicateCommandsRequestFromWire,
+    CommandDuplicateCommandsRequestToWire,
 } from '../../models/index';
 import {
     type CommandFilterCommandsRequest,
-    CommandFilterCommandsRequestFromJSON,
-    CommandFilterCommandsRequestToJSON,
+    CommandFilterCommandsRequestFromWire,
+    CommandFilterCommandsRequestToWire,
 } from '../../models/index';
 import {
     type CommandFlattenCommandsRequest,
-    CommandFlattenCommandsRequestFromJSON,
-    CommandFlattenCommandsRequestToJSON,
+    CommandFlattenCommandsRequestFromWire,
+    CommandFlattenCommandsRequestToWire,
 } from '../../models/index';
 import {
     type CommandListResult,
-    CommandListResultFromJSON,
-    CommandListResultToJSON,
+    CommandListResultFromWire,
+    CommandListResultToWire,
 } from '../../models/index';
 import {
     type CommandMapCommandsRequest,
-    CommandMapCommandsRequestFromJSON,
-    CommandMapCommandsRequestToJSON,
+    CommandMapCommandsRequestFromWire,
+    CommandMapCommandsRequestToWire,
 } from '../../models/index';
 import {
     type CommandMergeCommandsRequest,
-    CommandMergeCommandsRequestFromJSON,
-    CommandMergeCommandsRequestToJSON,
+    CommandMergeCommandsRequestFromWire,
+    CommandMergeCommandsRequestToWire,
 } from '../../models/index';
 import {
     type CommandParameterCreateRequest,
-    CommandParameterCreateRequestFromJSON,
-    CommandParameterCreateRequestToJSON,
+    CommandParameterCreateRequestFromWire,
+    CommandParameterCreateRequestToWire,
 } from '../../models/index';
 import {
     type CommandQuantizeCommandsRequest,
-    CommandQuantizeCommandsRequestFromJSON,
-    CommandQuantizeCommandsRequestToJSON,
+    CommandQuantizeCommandsRequestFromWire,
+    CommandQuantizeCommandsRequestToWire,
 } from '../../models/index';
 import {
     type CommandRandomizeCommandsRequest,
-    CommandRandomizeCommandsRequestFromJSON,
-    CommandRandomizeCommandsRequestToJSON,
+    CommandRandomizeCommandsRequestFromWire,
+    CommandRandomizeCommandsRequestToWire,
 } from '../../models/index';
 import {
     type CommandRemoveCommandsRequest,
-    CommandRemoveCommandsRequestFromJSON,
-    CommandRemoveCommandsRequestToJSON,
+    CommandRemoveCommandsRequestFromWire,
+    CommandRemoveCommandsRequestToWire,
 } from '../../models/index';
 import {
     type CommandReverseCommandsRequest,
-    CommandReverseCommandsRequestFromJSON,
-    CommandReverseCommandsRequestToJSON,
+    CommandReverseCommandsRequestFromWire,
+    CommandReverseCommandsRequestToWire,
 } from '../../models/index';
 import {
     type CommandScalarCreateRequest,
-    CommandScalarCreateRequestFromJSON,
-    CommandScalarCreateRequestToJSON,
+    CommandScalarCreateRequestFromWire,
+    CommandScalarCreateRequestToWire,
 } from '../../models/index';
 import {
     type CommandScaleCommandsRequest,
-    CommandScaleCommandsRequestFromJSON,
-    CommandScaleCommandsRequestToJSON,
+    CommandScaleCommandsRequestFromWire,
+    CommandScaleCommandsRequestToWire,
 } from '../../models/index';
 import {
     type CommandSelectCommandsRequest,
-    CommandSelectCommandsRequestFromJSON,
-    CommandSelectCommandsRequestToJSON,
+    CommandSelectCommandsRequestFromWire,
+    CommandSelectCommandsRequestToWire,
 } from '../../models/index';
 import {
     type CommandSetEasingRequest,
-    CommandSetEasingRequestFromJSON,
-    CommandSetEasingRequestToJSON,
+    CommandSetEasingRequestFromWire,
+    CommandSetEasingRequestToWire,
 } from '../../models/index';
 import {
     type CommandShiftCommandsRequest,
-    CommandShiftCommandsRequestFromJSON,
-    CommandShiftCommandsRequestToJSON,
+    CommandShiftCommandsRequestFromWire,
+    CommandShiftCommandsRequestToWire,
 } from '../../models/index';
 import {
     type CommandSplitCommandsRequest,
-    CommandSplitCommandsRequestFromJSON,
-    CommandSplitCommandsRequestToJSON,
+    CommandSplitCommandsRequestFromWire,
+    CommandSplitCommandsRequestToWire,
 } from '../../models/index';
 import {
     type CommandVectorCreateRequest,
-    CommandVectorCreateRequestFromJSON,
-    CommandVectorCreateRequestToJSON,
+    CommandVectorCreateRequestFromWire,
+    CommandVectorCreateRequestToWire,
 } from '../../models/index';
 import {
     type HelperRequest,
-    HelperRequestFromJSON,
-    HelperRequestToJSON,
+    HelperRequestFromWire,
+    HelperRequestToWire,
 } from '../../models/index';
 import {
     type StoryboardCommand,
-    StoryboardCommandFromJSON,
-    StoryboardCommandToJSON,
+    StoryboardCommandFromWire,
+    StoryboardCommandToWire,
 } from '../../models/index';
 
 /**
@@ -167,9 +167,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandAlignCommandsRequestToJSON(requestParameters['commandAlignCommandsRequest']),
+            body: CommandAlignCommandsRequestToWire(commandAlignCommandsRequest),
+            onProgress: (commandAlignCommandsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandListResultFromJSON(response.json());
+        return CommandListResultFromWire(response.json());
     }
 
     /**
@@ -194,9 +195,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandApplyBezierRequestToJSON(requestParameters['commandApplyBezierRequest']),
+            body: CommandApplyBezierRequestToWire(commandApplyBezierRequest),
+            onProgress: (commandApplyBezierRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandListResultFromJSON(response.json());
+        return CommandListResultFromWire(response.json());
     }
 
     /**
@@ -221,9 +223,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandApplyEasingRequestToJSON(requestParameters['commandApplyEasingRequest']),
+            body: CommandApplyEasingRequestToWire(commandApplyEasingRequest),
+            onProgress: (commandApplyEasingRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandListResultFromJSON(response.json());
+        return CommandListResultFromWire(response.json());
     }
 
     /**
@@ -248,9 +251,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: HelperRequestToJSON(requestParameters['helperRequest']),
+            body: HelperRequestToWire(helperRequest),
+            onProgress: (helperRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandListResultFromJSON(response.json());
+        return CommandListResultFromWire(response.json());
     }
 
     /**
@@ -275,9 +279,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandVectorCreateRequestToJSON(requestParameters['commandVectorCreateRequest']),
+            body: CommandVectorCreateRequestToWire(commandVectorCreateRequest),
+            onProgress: (commandVectorCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StoryboardCommandFromJSON(response.json());
+        return StoryboardCommandFromWire(response.json());
     }
 
     /**
@@ -302,9 +307,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandColorCreateRequestToJSON(requestParameters['commandColorCreateRequest']),
+            body: CommandColorCreateRequestToWire(commandColorCreateRequest),
+            onProgress: (commandColorCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StoryboardCommandFromJSON(response.json());
+        return StoryboardCommandFromWire(response.json());
     }
 
     /**
@@ -329,9 +335,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandColorCreateRequestToJSON(requestParameters['commandColorCreateRequest']),
+            body: CommandColorCreateRequestToWire(commandColorCreateRequest),
+            onProgress: (commandColorCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StoryboardCommandFromJSON(response.json());
+        return StoryboardCommandFromWire(response.json());
     }
 
     /**
@@ -356,9 +363,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandCreateRequestToJSON(requestParameters['commandCreateRequest']),
+            body: CommandCreateRequestToWire(commandCreateRequest),
+            onProgress: (commandCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StoryboardCommandFromJSON(response.json());
+        return StoryboardCommandFromWire(response.json());
     }
 
     /**
@@ -383,9 +391,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandScalarCreateRequestToJSON(requestParameters['commandScalarCreateRequest']),
+            body: CommandScalarCreateRequestToWire(commandScalarCreateRequest),
+            onProgress: (commandScalarCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StoryboardCommandFromJSON(response.json());
+        return StoryboardCommandFromWire(response.json());
     }
 
     /**
@@ -410,9 +419,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandVectorCreateRequestToJSON(requestParameters['commandVectorCreateRequest']),
+            body: CommandVectorCreateRequestToWire(commandVectorCreateRequest),
+            onProgress: (commandVectorCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StoryboardCommandFromJSON(response.json());
+        return StoryboardCommandFromWire(response.json());
     }
 
     /**
@@ -437,9 +447,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandScalarCreateRequestToJSON(requestParameters['commandScalarCreateRequest']),
+            body: CommandScalarCreateRequestToWire(commandScalarCreateRequest),
+            onProgress: (commandScalarCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StoryboardCommandFromJSON(response.json());
+        return StoryboardCommandFromWire(response.json());
     }
 
     /**
@@ -464,9 +475,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandScalarCreateRequestToJSON(requestParameters['commandScalarCreateRequest']),
+            body: CommandScalarCreateRequestToWire(commandScalarCreateRequest),
+            onProgress: (commandScalarCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StoryboardCommandFromJSON(response.json());
+        return StoryboardCommandFromWire(response.json());
     }
 
     /**
@@ -491,9 +503,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandParameterCreateRequestToJSON(requestParameters['commandParameterCreateRequest']),
+            body: CommandParameterCreateRequestToWire(commandParameterCreateRequest),
+            onProgress: (commandParameterCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StoryboardCommandFromJSON(response.json());
+        return StoryboardCommandFromWire(response.json());
     }
 
     /**
@@ -518,9 +531,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandScalarCreateRequestToJSON(requestParameters['commandScalarCreateRequest']),
+            body: CommandScalarCreateRequestToWire(commandScalarCreateRequest),
+            onProgress: (commandScalarCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StoryboardCommandFromJSON(response.json());
+        return StoryboardCommandFromWire(response.json());
     }
 
     /**
@@ -545,9 +559,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandScalarCreateRequestToJSON(requestParameters['commandScalarCreateRequest']),
+            body: CommandScalarCreateRequestToWire(commandScalarCreateRequest),
+            onProgress: (commandScalarCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StoryboardCommandFromJSON(response.json());
+        return StoryboardCommandFromWire(response.json());
     }
 
     /**
@@ -572,9 +587,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandVectorCreateRequestToJSON(requestParameters['commandVectorCreateRequest']),
+            body: CommandVectorCreateRequestToWire(commandVectorCreateRequest),
+            onProgress: (commandVectorCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StoryboardCommandFromJSON(response.json());
+        return StoryboardCommandFromWire(response.json());
     }
 
     /**
@@ -599,9 +615,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandDuplicateCommandsRequestToJSON(requestParameters['commandDuplicateCommandsRequest']),
+            body: CommandDuplicateCommandsRequestToWire(commandDuplicateCommandsRequest),
+            onProgress: (commandDuplicateCommandsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandListResultFromJSON(response.json());
+        return CommandListResultFromWire(response.json());
     }
 
     /**
@@ -626,9 +643,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandFilterCommandsRequestToJSON(requestParameters['commandFilterCommandsRequest']),
+            body: CommandFilterCommandsRequestToWire(commandFilterCommandsRequest),
+            onProgress: (commandFilterCommandsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandListResultFromJSON(response.json());
+        return CommandListResultFromWire(response.json());
     }
 
     /**
@@ -653,9 +671,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandFlattenCommandsRequestToJSON(requestParameters['commandFlattenCommandsRequest']),
+            body: CommandFlattenCommandsRequestToWire(commandFlattenCommandsRequest),
+            onProgress: (commandFlattenCommandsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandListResultFromJSON(response.json());
+        return CommandListResultFromWire(response.json());
     }
 
     /**
@@ -680,9 +699,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandMapCommandsRequestToJSON(requestParameters['commandMapCommandsRequest']),
+            body: CommandMapCommandsRequestToWire(commandMapCommandsRequest),
+            onProgress: (commandMapCommandsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandListResultFromJSON(response.json());
+        return CommandListResultFromWire(response.json());
     }
 
     /**
@@ -707,9 +727,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandMergeCommandsRequestToJSON(requestParameters['commandMergeCommandsRequest']),
+            body: CommandMergeCommandsRequestToWire(commandMergeCommandsRequest),
+            onProgress: (commandMergeCommandsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandListResultFromJSON(response.json());
+        return CommandListResultFromWire(response.json());
     }
 
     /**
@@ -734,9 +755,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandQuantizeCommandsRequestToJSON(requestParameters['commandQuantizeCommandsRequest']),
+            body: CommandQuantizeCommandsRequestToWire(commandQuantizeCommandsRequest),
+            onProgress: (commandQuantizeCommandsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandListResultFromJSON(response.json());
+        return CommandListResultFromWire(response.json());
     }
 
     /**
@@ -761,9 +783,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandRandomizeCommandsRequestToJSON(requestParameters['commandRandomizeCommandsRequest']),
+            body: CommandRandomizeCommandsRequestToWire(commandRandomizeCommandsRequest),
+            onProgress: (commandRandomizeCommandsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandListResultFromJSON(response.json());
+        return CommandListResultFromWire(response.json());
     }
 
     /**
@@ -788,9 +811,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandRemoveCommandsRequestToJSON(requestParameters['commandRemoveCommandsRequest']),
+            body: CommandRemoveCommandsRequestToWire(commandRemoveCommandsRequest),
+            onProgress: (commandRemoveCommandsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandListResultFromJSON(response.json());
+        return CommandListResultFromWire(response.json());
     }
 
     /**
@@ -815,9 +839,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandReverseCommandsRequestToJSON(requestParameters['commandReverseCommandsRequest']),
+            body: CommandReverseCommandsRequestToWire(commandReverseCommandsRequest),
+            onProgress: (commandReverseCommandsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandListResultFromJSON(response.json());
+        return CommandListResultFromWire(response.json());
     }
 
     /**
@@ -842,9 +867,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandScaleCommandsRequestToJSON(requestParameters['commandScaleCommandsRequest']),
+            body: CommandScaleCommandsRequestToWire(commandScaleCommandsRequest),
+            onProgress: (commandScaleCommandsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandListResultFromJSON(response.json());
+        return CommandListResultFromWire(response.json());
     }
 
     /**
@@ -869,9 +895,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandSelectCommandsRequestToJSON(requestParameters['commandSelectCommandsRequest']),
+            body: CommandSelectCommandsRequestToWire(commandSelectCommandsRequest),
+            onProgress: (commandSelectCommandsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandListResultFromJSON(response.json());
+        return CommandListResultFromWire(response.json());
     }
 
     /**
@@ -896,9 +923,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandSetEasingRequestToJSON(requestParameters['commandSetEasingRequest']),
+            body: CommandSetEasingRequestToWire(commandSetEasingRequest),
+            onProgress: (commandSetEasingRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandListResultFromJSON(response.json());
+        return CommandListResultFromWire(response.json());
     }
 
     /**
@@ -923,9 +951,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandShiftCommandsRequestToJSON(requestParameters['commandShiftCommandsRequest']),
+            body: CommandShiftCommandsRequestToWire(commandShiftCommandsRequest),
+            onProgress: (commandShiftCommandsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandListResultFromJSON(response.json());
+        return CommandListResultFromWire(response.json());
     }
 
     /**
@@ -950,9 +979,10 @@ export class CommandAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CommandSplitCommandsRequestToJSON(requestParameters['commandSplitCommandsRequest']),
+            body: CommandSplitCommandsRequestToWire(commandSplitCommandsRequest),
+            onProgress: (commandSplitCommandsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return CommandListResultFromJSON(response.json());
+        return CommandListResultFromWire(response.json());
     }
 
 }

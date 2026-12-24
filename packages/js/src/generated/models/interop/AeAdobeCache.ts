@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { AeAdobeCacheFrame } from './AeAdobeCacheFrame';
 import {
-    AeAdobeCacheFrameFromJSON,
-    AeAdobeCacheFrameFromJSONTyped,
-    AeAdobeCacheFrameToJSON,
-    AeAdobeCacheFrameToJSONTyped,
+    AeAdobeCacheFrameFromWire,
+    AeAdobeCacheFrameFromWireTyped,
+    AeAdobeCacheFrameToWire,
+    AeAdobeCacheFrameToWireTyped,
 } from './AeAdobeCacheFrame';
 
 /**
@@ -48,35 +48,35 @@ export function instanceOfAeAdobeCache(value: object): value is AeAdobeCache {
 /**
  * Decodes JSON data into `AeAdobeCache`.
  */
-export function AeAdobeCacheFromJSON(json: any): AeAdobeCache {
-    return AeAdobeCacheFromJSONTyped(json, false);
+export function AeAdobeCacheFromWire(json: any): AeAdobeCache {
+    return AeAdobeCacheFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeAdobeCache`, optionally ignoring discriminators.
  */
-export function AeAdobeCacheFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeAdobeCache {
+export function AeAdobeCacheFromWireTyped(json: any, ignoreDiscriminator: boolean): AeAdobeCache {
     if (json == null) {
         return json;
     }
     return {
         
         'directory': json['directory'] === undefined ? undefined : json['directory'] === null ? null : json['directory'],
-        'frames': json['frames'] == null ? undefined : ((json['frames'] as Array<any>).map(AeAdobeCacheFrameFromJSON)),
+        'frames': json['frames'] == null ? undefined : ((json['frames'] as Array<any>).map(AeAdobeCacheFrameFromWire)),
     };
 }
 
 /**
  * Encodes `AeAdobeCache` as JSON-compatible data.
  */
-export function AeAdobeCacheToJSON(json: any): AeAdobeCache {
-    return AeAdobeCacheToJSONTyped(json, false);
+export function AeAdobeCacheToWire(json: any): AeAdobeCache {
+    return AeAdobeCacheToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeAdobeCache` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeAdobeCacheToJSONTyped(value?: AeAdobeCache | null, ignoreDiscriminator: boolean = false): any {
+export function AeAdobeCacheToWireTyped(value?: AeAdobeCache | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -84,7 +84,7 @@ export function AeAdobeCacheToJSONTyped(value?: AeAdobeCache | null, ignoreDiscr
     return {
         
         'directory': value['directory'],
-        'frames': value['frames'] == null ? undefined : ((value['frames'] as Array<any>).map(AeAdobeCacheFrameToJSON)),
+        'frames': value['frames'] == null ? undefined : ((value['frames'] as Array<any>).map(AeAdobeCacheFrameToWire)),
     };
 }
 

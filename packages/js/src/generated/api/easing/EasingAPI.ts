@@ -15,103 +15,103 @@
 import * as runtime from '../../runtime';
 import {
     type ApplyEasingRequest,
-    ApplyEasingRequestFromJSON,
-    ApplyEasingRequestToJSON,
+    ApplyEasingRequestFromWire,
+    ApplyEasingRequestToWire,
 } from '../../models/index';
 import {
     type EasingAmplifyBezierRequest,
-    EasingAmplifyBezierRequestFromJSON,
-    EasingAmplifyBezierRequestToJSON,
+    EasingAmplifyBezierRequestFromWire,
+    EasingAmplifyBezierRequestToWire,
 } from '../../models/index';
 import {
     type EasingAmplifyEasingRequest,
-    EasingAmplifyEasingRequestFromJSON,
-    EasingAmplifyEasingRequestToJSON,
+    EasingAmplifyEasingRequestFromWire,
+    EasingAmplifyEasingRequestToWire,
 } from '../../models/index';
 import {
     type EasingBezierValueRequest,
-    EasingBezierValueRequestFromJSON,
-    EasingBezierValueRequestToJSON,
+    EasingBezierValueRequestFromWire,
+    EasingBezierValueRequestToWire,
 } from '../../models/index';
 import {
     type EasingBlendEasingRequest,
-    EasingBlendEasingRequestFromJSON,
-    EasingBlendEasingRequestToJSON,
+    EasingBlendEasingRequestFromWire,
+    EasingBlendEasingRequestToWire,
 } from '../../models/index';
 import {
     type EasingComposeEasingRequest,
-    EasingComposeEasingRequestFromJSON,
-    EasingComposeEasingRequestToJSON,
+    EasingComposeEasingRequestFromWire,
+    EasingComposeEasingRequestToWire,
 } from '../../models/index';
 import {
     type EasingMirrorEasingRequest,
-    EasingMirrorEasingRequestFromJSON,
-    EasingMirrorEasingRequestToJSON,
+    EasingMirrorEasingRequestFromWire,
+    EasingMirrorEasingRequestToWire,
 } from '../../models/index';
 import {
     type EasingPingPongEasingRequest,
-    EasingPingPongEasingRequestFromJSON,
-    EasingPingPongEasingRequestToJSON,
+    EasingPingPongEasingRequestFromWire,
+    EasingPingPongEasingRequestToWire,
 } from '../../models/index';
 import {
     type EasingRemapEasingRequest,
-    EasingRemapEasingRequestFromJSON,
-    EasingRemapEasingRequestToJSON,
+    EasingRemapEasingRequestFromWire,
+    EasingRemapEasingRequestToWire,
 } from '../../models/index';
 import {
     type EasingRepeatEasingRequest,
-    EasingRepeatEasingRequestFromJSON,
-    EasingRepeatEasingRequestToJSON,
+    EasingRepeatEasingRequestFromWire,
+    EasingRepeatEasingRequestToWire,
 } from '../../models/index';
 import {
     type EasingResult,
-    EasingResultFromJSON,
-    EasingResultToJSON,
+    EasingResultFromWire,
+    EasingResultToWire,
 } from '../../models/index';
 import {
     type EasingReverseEasingRequest,
-    EasingReverseEasingRequestFromJSON,
-    EasingReverseEasingRequestToJSON,
+    EasingReverseEasingRequestFromWire,
+    EasingReverseEasingRequestToWire,
 } from '../../models/index';
 import {
     type EasingSampleBezierRequest,
-    EasingSampleBezierRequestFromJSON,
-    EasingSampleBezierRequestToJSON,
+    EasingSampleBezierRequestFromWire,
+    EasingSampleBezierRequestToWire,
 } from '../../models/index';
 import {
     type EasingSampleEasingRequest,
-    EasingSampleEasingRequestFromJSON,
-    EasingSampleEasingRequestToJSON,
+    EasingSampleEasingRequestFromWire,
+    EasingSampleEasingRequestToWire,
 } from '../../models/index';
 import {
     type EasingStaggerEasingRequest,
-    EasingStaggerEasingRequestFromJSON,
-    EasingStaggerEasingRequestToJSON,
+    EasingStaggerEasingRequestFromWire,
+    EasingStaggerEasingRequestToWire,
 } from '../../models/index';
 import {
     type EasingStretchEasingRequest,
-    EasingStretchEasingRequestFromJSON,
-    EasingStretchEasingRequestToJSON,
+    EasingStretchEasingRequestFromWire,
+    EasingStretchEasingRequestToWire,
 } from '../../models/index';
 import {
     type EasingValueRequest,
-    EasingValueRequestFromJSON,
-    EasingValueRequestToJSON,
+    EasingValueRequestFromWire,
+    EasingValueRequestToWire,
 } from '../../models/index';
 import {
     type HelperRequest,
-    HelperRequestFromJSON,
-    HelperRequestToJSON,
+    HelperRequestFromWire,
+    HelperRequestToWire,
 } from '../../models/index';
 import {
     type HelperResult,
-    HelperResultFromJSON,
-    HelperResultToJSON,
+    HelperResultFromWire,
+    HelperResultToWire,
 } from '../../models/index';
 import {
     type NumberListResult,
-    NumberListResultFromJSON,
-    NumberListResultToJSON,
+    NumberListResultFromWire,
+    NumberListResultToWire,
 } from '../../models/index';
 
 /**
@@ -142,9 +142,10 @@ export class EasingAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EasingAmplifyBezierRequestToJSON(requestParameters['easingAmplifyBezierRequest']),
+            body: EasingAmplifyBezierRequestToWire(easingAmplifyBezierRequest),
+            onProgress: (easingAmplifyBezierRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EasingResultFromJSON(response.json());
+        return EasingResultFromWire(response.json());
     }
 
     /**
@@ -169,9 +170,10 @@ export class EasingAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EasingAmplifyEasingRequestToJSON(requestParameters['easingAmplifyEasingRequest']),
+            body: EasingAmplifyEasingRequestToWire(easingAmplifyEasingRequest),
+            onProgress: (easingAmplifyEasingRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EasingResultFromJSON(response.json());
+        return EasingResultFromWire(response.json());
     }
 
     /**
@@ -196,9 +198,10 @@ export class EasingAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ApplyEasingRequestToJSON(requestParameters['applyEasingRequest']),
+            body: ApplyEasingRequestToWire(applyEasingRequest),
+            onProgress: (applyEasingRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EasingResultFromJSON(response.json());
+        return EasingResultFromWire(response.json());
     }
 
     /**
@@ -223,9 +226,10 @@ export class EasingAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EasingBezierValueRequestToJSON(requestParameters['easingBezierValueRequest']),
+            body: EasingBezierValueRequestToWire(easingBezierValueRequest),
+            onProgress: (easingBezierValueRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EasingResultFromJSON(response.json());
+        return EasingResultFromWire(response.json());
     }
 
     /**
@@ -250,9 +254,10 @@ export class EasingAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EasingBlendEasingRequestToJSON(requestParameters['easingBlendEasingRequest']),
+            body: EasingBlendEasingRequestToWire(easingBlendEasingRequest),
+            onProgress: (easingBlendEasingRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EasingResultFromJSON(response.json());
+        return EasingResultFromWire(response.json());
     }
 
     /**
@@ -277,9 +282,10 @@ export class EasingAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: HelperRequestToJSON(requestParameters['helperRequest']),
+            body: HelperRequestToWire(helperRequest),
+            onProgress: (helperRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return HelperResultFromJSON(response.json());
+        return HelperResultFromWire(response.json());
     }
 
     /**
@@ -304,9 +310,10 @@ export class EasingAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EasingComposeEasingRequestToJSON(requestParameters['easingComposeEasingRequest']),
+            body: EasingComposeEasingRequestToWire(easingComposeEasingRequest),
+            onProgress: (easingComposeEasingRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EasingResultFromJSON(response.json());
+        return EasingResultFromWire(response.json());
     }
 
     /**
@@ -331,9 +338,10 @@ export class EasingAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EasingValueRequestToJSON(requestParameters['easingValueRequest']),
+            body: EasingValueRequestToWire(easingValueRequest),
+            onProgress: (easingValueRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EasingResultFromJSON(response.json());
+        return EasingResultFromWire(response.json());
     }
 
     /**
@@ -358,9 +366,10 @@ export class EasingAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EasingMirrorEasingRequestToJSON(requestParameters['easingMirrorEasingRequest']),
+            body: EasingMirrorEasingRequestToWire(easingMirrorEasingRequest),
+            onProgress: (easingMirrorEasingRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EasingResultFromJSON(response.json());
+        return EasingResultFromWire(response.json());
     }
 
     /**
@@ -385,9 +394,10 @@ export class EasingAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EasingPingPongEasingRequestToJSON(requestParameters['easingPingPongEasingRequest']),
+            body: EasingPingPongEasingRequestToWire(easingPingPongEasingRequest),
+            onProgress: (easingPingPongEasingRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EasingResultFromJSON(response.json());
+        return EasingResultFromWire(response.json());
     }
 
     /**
@@ -412,9 +422,10 @@ export class EasingAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EasingRemapEasingRequestToJSON(requestParameters['easingRemapEasingRequest']),
+            body: EasingRemapEasingRequestToWire(easingRemapEasingRequest),
+            onProgress: (easingRemapEasingRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EasingResultFromJSON(response.json());
+        return EasingResultFromWire(response.json());
     }
 
     /**
@@ -439,9 +450,10 @@ export class EasingAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EasingRepeatEasingRequestToJSON(requestParameters['easingRepeatEasingRequest']),
+            body: EasingRepeatEasingRequestToWire(easingRepeatEasingRequest),
+            onProgress: (easingRepeatEasingRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EasingResultFromJSON(response.json());
+        return EasingResultFromWire(response.json());
     }
 
     /**
@@ -466,9 +478,10 @@ export class EasingAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EasingReverseEasingRequestToJSON(requestParameters['easingReverseEasingRequest']),
+            body: EasingReverseEasingRequestToWire(easingReverseEasingRequest),
+            onProgress: (easingReverseEasingRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EasingResultFromJSON(response.json());
+        return EasingResultFromWire(response.json());
     }
 
     /**
@@ -493,9 +506,10 @@ export class EasingAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EasingSampleBezierRequestToJSON(requestParameters['easingSampleBezierRequest']),
+            body: EasingSampleBezierRequestToWire(easingSampleBezierRequest),
+            onProgress: (easingSampleBezierRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return NumberListResultFromJSON(response.json());
+        return NumberListResultFromWire(response.json());
     }
 
     /**
@@ -520,9 +534,10 @@ export class EasingAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EasingSampleEasingRequestToJSON(requestParameters['easingSampleEasingRequest']),
+            body: EasingSampleEasingRequestToWire(easingSampleEasingRequest),
+            onProgress: (easingSampleEasingRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return NumberListResultFromJSON(response.json());
+        return NumberListResultFromWire(response.json());
     }
 
     /**
@@ -547,9 +562,10 @@ export class EasingAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EasingStaggerEasingRequestToJSON(requestParameters['easingStaggerEasingRequest']),
+            body: EasingStaggerEasingRequestToWire(easingStaggerEasingRequest),
+            onProgress: (easingStaggerEasingRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EasingResultFromJSON(response.json());
+        return EasingResultFromWire(response.json());
     }
 
     /**
@@ -574,9 +590,10 @@ export class EasingAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EasingStretchEasingRequestToJSON(requestParameters['easingStretchEasingRequest']),
+            body: EasingStretchEasingRequestToWire(easingStretchEasingRequest),
+            onProgress: (easingStretchEasingRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EasingResultFromJSON(response.json());
+        return EasingResultFromWire(response.json());
     }
 
 }

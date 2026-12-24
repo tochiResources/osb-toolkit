@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfColorRotateHueRequest(value: object): value is ColorRo
 /**
  * Decodes JSON data into `ColorRotateHueRequest`.
  */
-export function ColorRotateHueRequestFromJSON(json: any): ColorRotateHueRequest {
-    return ColorRotateHueRequestFromJSONTyped(json, false);
+export function ColorRotateHueRequestFromWire(json: any): ColorRotateHueRequest {
+    return ColorRotateHueRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorRotateHueRequest`, optionally ignoring discriminators.
  */
-export function ColorRotateHueRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorRotateHueRequest {
+export function ColorRotateHueRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorRotateHueRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': Color4FromJSON(json['color']),
+        'color': Color4FromWire(json['color']),
         'degrees': json['degrees'],
     };
 }
@@ -71,21 +71,21 @@ export function ColorRotateHueRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `ColorRotateHueRequest` as JSON-compatible data.
  */
-export function ColorRotateHueRequestToJSON(json: any): ColorRotateHueRequest {
-    return ColorRotateHueRequestToJSONTyped(json, false);
+export function ColorRotateHueRequestToWire(json: any): ColorRotateHueRequest {
+    return ColorRotateHueRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorRotateHueRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorRotateHueRequestToJSONTyped(value?: ColorRotateHueRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorRotateHueRequestToWireTyped(value?: ColorRotateHueRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
         'degrees': value['degrees'],
     };
 }

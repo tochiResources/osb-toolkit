@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
-    Object3dFromJSON,
-    Object3dFromJSONTyped,
-    Object3dToJSON,
-    Object3dToJSONTyped,
+    Object3dFromWire,
+    Object3dFromWireTyped,
+    Object3dToWire,
+    Object3dToWireTyped,
 } from '../../storyboard/Object3d';
 
 /**
@@ -52,21 +52,21 @@ export function instanceOfNode3dLoopRequest(value: object): value is Node3dLoopR
 /**
  * Decodes JSON data into `Node3dLoopRequest`.
  */
-export function Node3dLoopRequestFromJSON(json: any): Node3dLoopRequest {
-    return Node3dLoopRequestFromJSONTyped(json, false);
+export function Node3dLoopRequestFromWire(json: any): Node3dLoopRequest {
+    return Node3dLoopRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node3dLoopRequest`, optionally ignoring discriminators.
  */
-export function Node3dLoopRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node3dLoopRequest {
+export function Node3dLoopRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Node3dLoopRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'count': json['count'] == null ? undefined : json['count'],
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromJSON(json['object']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromWire(json['object']),
         'startTime': json['startTime'] == null ? undefined : json['startTime'],
     };
 }
@@ -74,14 +74,14 @@ export function Node3dLoopRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `Node3dLoopRequest` as JSON-compatible data.
  */
-export function Node3dLoopRequestToJSON(json: any): Node3dLoopRequest {
-    return Node3dLoopRequestToJSONTyped(json, false);
+export function Node3dLoopRequestToWire(json: any): Node3dLoopRequest {
+    return Node3dLoopRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node3dLoopRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node3dLoopRequestToJSONTyped(value?: Node3dLoopRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Node3dLoopRequestToWireTyped(value?: Node3dLoopRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -89,7 +89,7 @@ export function Node3dLoopRequestToJSONTyped(value?: Node3dLoopRequest | null, i
     return {
         
         'count': value['count'],
-        'object': Object3dToJSON(value['object']),
+        'object': Object3dToWire(value['object']),
         'startTime': value['startTime'],
     };
 }

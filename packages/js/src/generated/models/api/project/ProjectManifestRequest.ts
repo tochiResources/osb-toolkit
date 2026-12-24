@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { ProjectManifest } from '../../project/ProjectManifest';
 import {
-    ProjectManifestFromJSON,
-    ProjectManifestFromJSONTyped,
-    ProjectManifestToJSON,
-    ProjectManifestToJSONTyped,
+    ProjectManifestFromWire,
+    ProjectManifestFromWireTyped,
+    ProjectManifestToWire,
+    ProjectManifestToWireTyped,
 } from '../../project/ProjectManifest';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfProjectManifestRequest(value: object): value is Projec
 /**
  * Decodes JSON data into `ProjectManifestRequest`.
  */
-export function ProjectManifestRequestFromJSON(json: any): ProjectManifestRequest {
-    return ProjectManifestRequestFromJSONTyped(json, false);
+export function ProjectManifestRequestFromWire(json: any): ProjectManifestRequest {
+    return ProjectManifestRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ProjectManifestRequest`, optionally ignoring discriminators.
  */
-export function ProjectManifestRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProjectManifestRequest {
+export function ProjectManifestRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ProjectManifestRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'manifest': ProjectManifestFromJSON(json['manifest']),
+        'manifest': ProjectManifestFromWire(json['manifest']),
     };
 }
 
 /**
  * Encodes `ProjectManifestRequest` as JSON-compatible data.
  */
-export function ProjectManifestRequestToJSON(json: any): ProjectManifestRequest {
-    return ProjectManifestRequestToJSONTyped(json, false);
+export function ProjectManifestRequestToWire(json: any): ProjectManifestRequest {
+    return ProjectManifestRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ProjectManifestRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ProjectManifestRequestToJSONTyped(value?: ProjectManifestRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ProjectManifestRequestToWireTyped(value?: ProjectManifestRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'manifest': ProjectManifestToJSON(value['manifest']),
+        'manifest': ProjectManifestToWire(value['manifest']),
     };
 }
 

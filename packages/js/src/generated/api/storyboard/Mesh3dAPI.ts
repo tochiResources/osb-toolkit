@@ -15,98 +15,98 @@
 import * as runtime from '../../runtime';
 import {
     type BoolResult,
-    BoolResultFromJSON,
-    BoolResultToJSON,
+    BoolResultFromWire,
+    BoolResultToWire,
 } from '../../models/index';
 import {
     type ColorResult,
-    ColorResultFromJSON,
-    ColorResultToJSON,
+    ColorResultFromWire,
+    ColorResultToWire,
 } from '../../models/index';
 import {
     type DOFSpriteInfo,
-    DOFSpriteInfoFromJSON,
-    DOFSpriteInfoToJSON,
+    DOFSpriteInfoFromWire,
+    DOFSpriteInfoToWire,
 } from '../../models/index';
 import {
     type LODSpriteInfo,
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoToJSON,
+    LODSpriteInfoFromWire,
+    LODSpriteInfoToWire,
 } from '../../models/index';
 import {
     type Mesh3dConfigureRequest,
-    Mesh3dConfigureRequestFromJSON,
-    Mesh3dConfigureRequestToJSON,
+    Mesh3dConfigureRequestFromWire,
+    Mesh3dConfigureRequestToWire,
 } from '../../models/index';
 import {
     type Mesh3dInfo,
-    Mesh3dInfoFromJSON,
-    Mesh3dInfoToJSON,
+    Mesh3dInfoFromWire,
+    Mesh3dInfoToWire,
 } from '../../models/index';
 import {
     type Mesh3dRotationFlipRequest,
-    Mesh3dRotationFlipRequestFromJSON,
-    Mesh3dRotationFlipRequestToJSON,
+    Mesh3dRotationFlipRequestFromWire,
+    Mesh3dRotationFlipRequestToWire,
 } from '../../models/index';
 import {
     type Mesh3dState,
-    Mesh3dStateFromJSON,
-    Mesh3dStateToJSON,
+    Mesh3dStateFromWire,
+    Mesh3dStateToWire,
 } from '../../models/index';
 import {
     type MeshFacesResult,
-    MeshFacesResultFromJSON,
-    MeshFacesResultToJSON,
+    MeshFacesResultFromWire,
+    MeshFacesResultToWire,
 } from '../../models/index';
 import {
     type MeshMaterialsResult,
-    MeshMaterialsResultFromJSON,
-    MeshMaterialsResultToJSON,
+    MeshMaterialsResultFromWire,
+    MeshMaterialsResultToWire,
 } from '../../models/index';
 import {
     type Object3dRequest,
-    Object3dRequestFromJSON,
-    Object3dRequestToJSON,
+    Object3dRequestFromWire,
+    Object3dRequestToWire,
 } from '../../models/index';
 import {
     type Object3dState,
-    Object3dStateFromJSON,
-    Object3dStateToJSON,
+    Object3dStateFromWire,
+    Object3dStateToWire,
 } from '../../models/index';
 import {
     type Object3dStateRequest,
-    Object3dStateRequestFromJSON,
-    Object3dStateRequestToJSON,
+    Object3dStateRequestFromWire,
+    Object3dStateRequestToWire,
 } from '../../models/index';
 import {
     type Object3dTimeRequest,
-    Object3dTimeRequestFromJSON,
-    Object3dTimeRequestToJSON,
+    Object3dTimeRequestFromWire,
+    Object3dTimeRequestToWire,
 } from '../../models/index';
 import {
     type PointListResult,
-    PointListResultFromJSON,
-    PointListResultToJSON,
+    PointListResultFromWire,
+    PointListResultToWire,
 } from '../../models/index';
 import {
     type ScalarResult,
-    ScalarResultFromJSON,
-    ScalarResultToJSON,
+    ScalarResultFromWire,
+    ScalarResultToWire,
 } from '../../models/index';
 import {
     type StringResult,
-    StringResultFromJSON,
-    StringResultToJSON,
+    StringResultFromWire,
+    StringResultToWire,
 } from '../../models/index';
 import {
     type Vector3ListResult,
-    Vector3ListResultFromJSON,
-    Vector3ListResultToJSON,
+    Vector3ListResultFromWire,
+    Vector3ListResultToWire,
 } from '../../models/index';
 import {
     type Vector3Result,
-    Vector3ResultFromJSON,
-    Vector3ResultToJSON,
+    Vector3ResultFromWire,
+    Vector3ResultToWire,
 } from '../../models/index';
 
 /**
@@ -137,9 +137,10 @@ export class Mesh3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BoolResultFromJSON(response.json());
+        return BoolResultFromWire(response.json());
     }
 
     /**
@@ -164,9 +165,10 @@ export class Mesh3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -191,9 +193,10 @@ export class Mesh3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -218,9 +221,10 @@ export class Mesh3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Mesh3dConfigureRequestToJSON(requestParameters['mesh3dConfigureRequest']),
+            body: Mesh3dConfigureRequestToWire(mesh3dConfigureRequest),
+            onProgress: (mesh3dConfigureRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Mesh3dInfoFromJSON(response.json());
+        return Mesh3dInfoFromWire(response.json());
     }
 
     /**
@@ -245,9 +249,10 @@ export class Mesh3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return DOFSpriteInfoFromJSON(response.json());
+        return DOFSpriteInfoFromWire(response.json());
     }
 
     /**
@@ -272,9 +277,10 @@ export class Mesh3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return MeshFacesResultFromJSON(response.json());
+        return MeshFacesResultFromWire(response.json());
     }
 
     /**
@@ -299,9 +305,10 @@ export class Mesh3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dRequestToJSON(requestParameters['object3dRequest']),
+            body: Object3dRequestToWire(object3dRequest),
+            onProgress: (object3dRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Mesh3dInfoFromJSON(response.json());
+        return Mesh3dInfoFromWire(response.json());
     }
 
     /**
@@ -326,9 +333,10 @@ export class Mesh3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return LODSpriteInfoFromJSON(response.json());
+        return LODSpriteInfoFromWire(response.json());
     }
 
     /**
@@ -353,9 +361,10 @@ export class Mesh3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return MeshMaterialsResultFromJSON(response.json());
+        return MeshMaterialsResultFromWire(response.json());
     }
 
     /**
@@ -380,9 +389,10 @@ export class Mesh3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -407,9 +417,10 @@ export class Mesh3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return PointListResultFromJSON(response.json());
+        return PointListResultFromWire(response.json());
     }
 
     /**
@@ -434,9 +445,10 @@ export class Mesh3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -461,9 +473,10 @@ export class Mesh3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -488,9 +501,10 @@ export class Mesh3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Mesh3dRotationFlipRequestToJSON(requestParameters['mesh3dRotationFlipRequest']),
+            body: Mesh3dRotationFlipRequestToWire(mesh3dRotationFlipRequest),
+            onProgress: (mesh3dRotationFlipRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object3dStateFromJSON(response.json());
+        return Object3dStateFromWire(response.json());
     }
 
     /**
@@ -515,9 +529,10 @@ export class Mesh3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -542,9 +557,10 @@ export class Mesh3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dStateRequestToJSON(requestParameters['object3dStateRequest']),
+            body: Object3dStateRequestToWire(object3dStateRequest),
+            onProgress: (object3dStateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Mesh3dStateFromJSON(response.json());
+        return Mesh3dStateFromWire(response.json());
     }
 
     /**
@@ -569,9 +585,10 @@ export class Mesh3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
     /**
@@ -596,9 +613,10 @@ export class Mesh3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
+            body: Object3dTimeRequestToWire(object3dTimeRequest),
+            onProgress: (object3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ListResultFromJSON(response.json());
+        return Vector3ListResultFromWire(response.json());
     }
 
 }

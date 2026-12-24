@@ -38,14 +38,14 @@ export function instanceOfParameterValueFlipVertical(value: object): value is Pa
 /**
  * Decodes JSON data into `ParameterValueFlipVertical`.
  */
-export function ParameterValueFlipVerticalFromJSON(json: any): ParameterValueFlipVertical {
-    return ParameterValueFlipVerticalFromJSONTyped(json, false);
+export function ParameterValueFlipVerticalFromWire(json: any): ParameterValueFlipVertical {
+    return ParameterValueFlipVerticalFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ParameterValueFlipVertical`, optionally ignoring discriminators.
  */
-export function ParameterValueFlipVerticalFromJSONTyped(json: any, ignoreDiscriminator: boolean): ParameterValueFlipVertical {
+export function ParameterValueFlipVerticalFromWireTyped(json: any, ignoreDiscriminator: boolean): ParameterValueFlipVertical {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function ParameterValueFlipVerticalFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `ParameterValueFlipVertical` as JSON-compatible data.
  */
-export function ParameterValueFlipVerticalToJSON(json: any): ParameterValueFlipVertical {
-    return ParameterValueFlipVerticalToJSONTyped(json, false);
+export function ParameterValueFlipVerticalToWire(json: any): ParameterValueFlipVertical {
+    return ParameterValueFlipVerticalToWireTyped(json, false);
 }
 
 /**
  * Encodes `ParameterValueFlipVertical` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ParameterValueFlipVerticalToJSONTyped(value?: ParameterValueFlipVertical | null, ignoreDiscriminator: boolean = false): any {
+export function ParameterValueFlipVerticalToWireTyped(value?: ParameterValueFlipVertical | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

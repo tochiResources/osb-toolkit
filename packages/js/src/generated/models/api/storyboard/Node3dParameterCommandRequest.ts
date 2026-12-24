@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingValueFromJSON,
-    EasingValueFromJSONTyped,
-    EasingValueToJSON,
-    EasingValueToJSONTyped,
+    EasingValueFromWire,
+    EasingValueFromWireTyped,
+    EasingValueToWire,
+    EasingValueToWireTyped,
 } from '../../easing/EasingValue';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
-    Object3dFromJSON,
-    Object3dFromJSONTyped,
-    Object3dToJSON,
-    Object3dToJSONTyped,
+    Object3dFromWire,
+    Object3dFromWireTyped,
+    Object3dToWire,
+    Object3dToWireTyped,
 } from '../../storyboard/Object3d';
 import type { ParameterType } from '../../command/ParameterType';
 import {
-    ParameterTypeFromJSON,
-    ParameterTypeFromJSONTyped,
-    ParameterTypeToJSON,
-    ParameterTypeToJSONTyped,
+    ParameterTypeFromWire,
+    ParameterTypeFromWireTyped,
+    ParameterTypeToWire,
+    ParameterTypeToWireTyped,
 } from '../../command/ParameterType';
 
 /**
@@ -85,24 +85,24 @@ export function instanceOfNode3dParameterCommandRequest(value: object): value is
 /**
  * Decodes JSON data into `Node3dParameterCommandRequest`.
  */
-export function Node3dParameterCommandRequestFromJSON(json: any): Node3dParameterCommandRequest {
-    return Node3dParameterCommandRequestFromJSONTyped(json, false);
+export function Node3dParameterCommandRequestFromWire(json: any): Node3dParameterCommandRequest {
+    return Node3dParameterCommandRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node3dParameterCommandRequest`, optionally ignoring discriminators.
  */
-export function Node3dParameterCommandRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node3dParameterCommandRequest {
+export function Node3dParameterCommandRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Node3dParameterCommandRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromWire(json['easing']),
         'end': json['end'] == null ? undefined : json['end'],
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromJSON(json['object']),
-        'parameter': json['parameter'] === undefined ? undefined : json['parameter'] === null ? null : ParameterTypeFromJSON(json['parameter']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromWire(json['object']),
+        'parameter': json['parameter'] === undefined ? undefined : json['parameter'] === null ? null : ParameterTypeFromWire(json['parameter']),
         'start': json['start'] == null ? undefined : json['start'],
         'startTime': json['startTime'],
     };
@@ -111,25 +111,25 @@ export function Node3dParameterCommandRequestFromJSONTyped(json: any, ignoreDisc
 /**
  * Encodes `Node3dParameterCommandRequest` as JSON-compatible data.
  */
-export function Node3dParameterCommandRequestToJSON(json: any): Node3dParameterCommandRequest {
-    return Node3dParameterCommandRequestToJSONTyped(json, false);
+export function Node3dParameterCommandRequestToWire(json: any): Node3dParameterCommandRequest {
+    return Node3dParameterCommandRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node3dParameterCommandRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node3dParameterCommandRequestToJSONTyped(value?: Node3dParameterCommandRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Node3dParameterCommandRequestToWireTyped(value?: Node3dParameterCommandRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easing': EasingValueToJSON(value['easing']),
+        'easing': EasingValueToWire(value['easing']),
         'end': value['end'],
         'endTime': value['endTime'],
-        'object': Object3dToJSON(value['object']),
-        'parameter': ParameterTypeToJSON(value['parameter']),
+        'object': Object3dToWire(value['object']),
+        'parameter': ParameterTypeToWire(value['parameter']),
         'start': value['start'],
         'startTime': value['startTime'],
     };

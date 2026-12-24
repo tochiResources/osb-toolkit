@@ -65,14 +65,14 @@ export function instanceOfCreateNoiseAlphaRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreateNoiseAlphaRequest`.
  */
-export function CreateNoiseAlphaRequestFromJSON(json: any): CreateNoiseAlphaRequest {
-    return CreateNoiseAlphaRequestFromJSONTyped(json, false);
+export function CreateNoiseAlphaRequestFromWire(json: any): CreateNoiseAlphaRequest {
+    return CreateNoiseAlphaRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateNoiseAlphaRequest`, optionally ignoring discriminators.
  */
-export function CreateNoiseAlphaRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateNoiseAlphaRequest {
+export function CreateNoiseAlphaRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateNoiseAlphaRequest {
     if (json == null) {
         return json;
     }
@@ -92,14 +92,14 @@ export function CreateNoiseAlphaRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreateNoiseAlphaRequest` as JSON-compatible data.
  */
-export function CreateNoiseAlphaRequestToJSON(json: any): CreateNoiseAlphaRequest {
-    return CreateNoiseAlphaRequestToJSONTyped(json, false);
+export function CreateNoiseAlphaRequestToWire(json: any): CreateNoiseAlphaRequest {
+    return CreateNoiseAlphaRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateNoiseAlphaRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateNoiseAlphaRequestToJSONTyped(value?: CreateNoiseAlphaRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateNoiseAlphaRequestToWireTyped(value?: CreateNoiseAlphaRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

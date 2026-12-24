@@ -385,14 +385,14 @@ export function instanceOfCreateInnerOuterKeyRequest(value: object): value is Cr
 /**
  * Decodes JSON data into `CreateInnerOuterKeyRequest`.
  */
-export function CreateInnerOuterKeyRequestFromJSON(json: any): CreateInnerOuterKeyRequest {
-    return CreateInnerOuterKeyRequestFromJSONTyped(json, false);
+export function CreateInnerOuterKeyRequestFromWire(json: any): CreateInnerOuterKeyRequest {
+    return CreateInnerOuterKeyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateInnerOuterKeyRequest`, optionally ignoring discriminators.
  */
-export function CreateInnerOuterKeyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateInnerOuterKeyRequest {
+export function CreateInnerOuterKeyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateInnerOuterKeyRequest {
     if (json == null) {
         return json;
     }
@@ -492,14 +492,14 @@ export function CreateInnerOuterKeyRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `CreateInnerOuterKeyRequest` as JSON-compatible data.
  */
-export function CreateInnerOuterKeyRequestToJSON(json: any): CreateInnerOuterKeyRequest {
-    return CreateInnerOuterKeyRequestToJSONTyped(json, false);
+export function CreateInnerOuterKeyRequestToWire(json: any): CreateInnerOuterKeyRequest {
+    return CreateInnerOuterKeyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateInnerOuterKeyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateInnerOuterKeyRequestToJSONTyped(value?: CreateInnerOuterKeyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateInnerOuterKeyRequestToWireTyped(value?: CreateInnerOuterKeyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -48,14 +48,14 @@ export function instanceOfImportAudio(value: object): value is ImportAudio {
 /**
  * Decodes JSON data into `ImportAudio`.
  */
-export function ImportAudioFromJSON(json: any): ImportAudio {
-    return ImportAudioFromJSONTyped(json, false);
+export function ImportAudioFromWire(json: any): ImportAudio {
+    return ImportAudioFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImportAudio`, optionally ignoring discriminators.
  */
-export function ImportAudioFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImportAudio {
+export function ImportAudioFromWireTyped(json: any, ignoreDiscriminator: boolean): ImportAudio {
     if (json == null) {
         return json;
     }
@@ -70,14 +70,14 @@ export function ImportAudioFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `ImportAudio` as JSON-compatible data.
  */
-export function ImportAudioToJSON(json: any): ImportAudio {
-    return ImportAudioToJSONTyped(json, false);
+export function ImportAudioToWire(json: any): ImportAudio {
+    return ImportAudioToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImportAudio` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImportAudioToJSONTyped(value?: ImportAudio | null, ignoreDiscriminator: boolean = false): any {
+export function ImportAudioToWireTyped(value?: ImportAudio | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,53 +15,53 @@
 import * as runtime from '../../runtime';
 import {
     type CreateApplyColorLUTRequest,
-    CreateApplyColorLUTRequestFromJSON,
-    CreateApplyColorLUTRequestToJSON,
+    CreateApplyColorLUTRequestFromWire,
+    CreateApplyColorLUTRequestToWire,
 } from '../../models/index';
 import {
     type CreateCineonConverterRequest,
-    CreateCineonConverterRequestFromJSON,
-    CreateCineonConverterRequestToJSON,
+    CreateCineonConverterRequestFromWire,
+    CreateCineonConverterRequestToWire,
 } from '../../models/index';
 import {
     type CreateColorProfileConverterRequest,
-    CreateColorProfileConverterRequestFromJSON,
-    CreateColorProfileConverterRequestToJSON,
+    CreateColorProfileConverterRequestFromWire,
+    CreateColorProfileConverterRequestToWire,
 } from '../../models/index';
 import {
     type CreateFaceMeasurementsRequest,
-    CreateFaceMeasurementsRequestFromJSON,
-    CreateFaceMeasurementsRequestToJSON,
+    CreateFaceMeasurementsRequestFromWire,
+    CreateFaceMeasurementsRequestToWire,
 } from '../../models/index';
 import {
     type CreateFaceTrackPointsRequest,
-    CreateFaceTrackPointsRequestFromJSON,
-    CreateFaceTrackPointsRequestToJSON,
+    CreateFaceTrackPointsRequestFromWire,
+    CreateFaceTrackPointsRequestToWire,
 } from '../../models/index';
 import {
     type CreateGrowBoundsRequest,
-    CreateGrowBoundsRequestFromJSON,
-    CreateGrowBoundsRequestToJSON,
+    CreateGrowBoundsRequestFromWire,
+    CreateGrowBoundsRequestToWire,
 } from '../../models/index';
 import {
     type CreateHDRCompanderRequest,
-    CreateHDRCompanderRequestFromJSON,
-    CreateHDRCompanderRequestToJSON,
+    CreateHDRCompanderRequestFromWire,
+    CreateHDRCompanderRequestToWire,
 } from '../../models/index';
 import {
     type CreateHDRHighlightCompressionRequest,
-    CreateHDRHighlightCompressionRequestFromJSON,
-    CreateHDRHighlightCompressionRequestToJSON,
+    CreateHDRHighlightCompressionRequestFromWire,
+    CreateHDRHighlightCompressionRequestToWire,
 } from '../../models/index';
 import {
     type CreateOutOfRangeDisplayRequest,
-    CreateOutOfRangeDisplayRequestFromJSON,
-    CreateOutOfRangeDisplayRequestToJSON,
+    CreateOutOfRangeDisplayRequestFromWire,
+    CreateOutOfRangeDisplayRequestToWire,
 } from '../../models/index';
 import {
     type Effect,
-    EffectFromJSON,
-    EffectToJSON,
+    EffectFromWire,
+    EffectToWire,
 } from '../../models/index';
 
 /**
@@ -92,9 +92,10 @@ export class UtilityEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateApplyColorLUTRequestToJSON(requestParameters['createApplyColorLUTRequest']),
+            body: CreateApplyColorLUTRequestToWire(createApplyColorLUTRequest),
+            onProgress: (createApplyColorLUTRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -119,9 +120,10 @@ export class UtilityEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateCineonConverterRequestToJSON(requestParameters['createCineonConverterRequest']),
+            body: CreateCineonConverterRequestToWire(createCineonConverterRequest),
+            onProgress: (createCineonConverterRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -146,9 +148,10 @@ export class UtilityEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateColorProfileConverterRequestToJSON(requestParameters['createColorProfileConverterRequest']),
+            body: CreateColorProfileConverterRequestToWire(createColorProfileConverterRequest),
+            onProgress: (createColorProfileConverterRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -173,9 +176,10 @@ export class UtilityEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateFaceMeasurementsRequestToJSON(requestParameters['createFaceMeasurementsRequest']),
+            body: CreateFaceMeasurementsRequestToWire(createFaceMeasurementsRequest),
+            onProgress: (createFaceMeasurementsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -200,9 +204,10 @@ export class UtilityEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateFaceTrackPointsRequestToJSON(requestParameters['createFaceTrackPointsRequest']),
+            body: CreateFaceTrackPointsRequestToWire(createFaceTrackPointsRequest),
+            onProgress: (createFaceTrackPointsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -227,9 +232,10 @@ export class UtilityEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateGrowBoundsRequestToJSON(requestParameters['createGrowBoundsRequest']),
+            body: CreateGrowBoundsRequestToWire(createGrowBoundsRequest),
+            onProgress: (createGrowBoundsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -254,9 +260,10 @@ export class UtilityEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateHDRCompanderRequestToJSON(requestParameters['createHDRCompanderRequest']),
+            body: CreateHDRCompanderRequestToWire(createHDRCompanderRequest),
+            onProgress: (createHDRCompanderRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -281,9 +288,10 @@ export class UtilityEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateHDRHighlightCompressionRequestToJSON(requestParameters['createHDRHighlightCompressionRequest']),
+            body: CreateHDRHighlightCompressionRequestToWire(createHDRHighlightCompressionRequest),
+            onProgress: (createHDRHighlightCompressionRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -308,9 +316,10 @@ export class UtilityEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateOutOfRangeDisplayRequestToJSON(requestParameters['createOutOfRangeDisplayRequest']),
+            body: CreateOutOfRangeDisplayRequestToWire(createOutOfRangeDisplayRequest),
+            onProgress: (createOutOfRangeDisplayRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
 }

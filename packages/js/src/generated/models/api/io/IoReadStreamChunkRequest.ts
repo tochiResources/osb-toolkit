@@ -42,14 +42,14 @@ export function instanceOfIoReadStreamChunkRequest(value: object): value is IoRe
 /**
  * Decodes JSON data into `IoReadStreamChunkRequest`.
  */
-export function IoReadStreamChunkRequestFromJSON(json: any): IoReadStreamChunkRequest {
-    return IoReadStreamChunkRequestFromJSONTyped(json, false);
+export function IoReadStreamChunkRequestFromWire(json: any): IoReadStreamChunkRequest {
+    return IoReadStreamChunkRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoReadStreamChunkRequest`, optionally ignoring discriminators.
  */
-export function IoReadStreamChunkRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoReadStreamChunkRequest {
+export function IoReadStreamChunkRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): IoReadStreamChunkRequest {
     if (json == null) {
         return json;
     }
@@ -63,14 +63,14 @@ export function IoReadStreamChunkRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `IoReadStreamChunkRequest` as JSON-compatible data.
  */
-export function IoReadStreamChunkRequestToJSON(json: any): IoReadStreamChunkRequest {
-    return IoReadStreamChunkRequestToJSONTyped(json, false);
+export function IoReadStreamChunkRequestToWire(json: any): IoReadStreamChunkRequest {
+    return IoReadStreamChunkRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoReadStreamChunkRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoReadStreamChunkRequestToJSONTyped(value?: IoReadStreamChunkRequest | null, ignoreDiscriminator: boolean = false): any {
+export function IoReadStreamChunkRequestToWireTyped(value?: IoReadStreamChunkRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -38,14 +38,14 @@ export function instanceOfImportOsbResult(value: object): value is ImportOsbResu
 /**
  * Decodes JSON data into `ImportOsbResult`.
  */
-export function ImportOsbResultFromJSON(json: any): ImportOsbResult {
-    return ImportOsbResultFromJSONTyped(json, false);
+export function ImportOsbResultFromWire(json: any): ImportOsbResult {
+    return ImportOsbResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImportOsbResult`, optionally ignoring discriminators.
  */
-export function ImportOsbResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImportOsbResult {
+export function ImportOsbResultFromWireTyped(json: any, ignoreDiscriminator: boolean): ImportOsbResult {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function ImportOsbResultFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `ImportOsbResult` as JSON-compatible data.
  */
-export function ImportOsbResultToJSON(json: any): ImportOsbResult {
-    return ImportOsbResultToJSONTyped(json, false);
+export function ImportOsbResultToWire(json: any): ImportOsbResult {
+    return ImportOsbResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImportOsbResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImportOsbResultToJSONTyped(value?: ImportOsbResult | null, ignoreDiscriminator: boolean = false): any {
+export function ImportOsbResultToWireTyped(value?: ImportOsbResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

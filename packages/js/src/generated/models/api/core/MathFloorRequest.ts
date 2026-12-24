@@ -38,14 +38,14 @@ export function instanceOfMathFloorRequest(value: object): value is MathFloorReq
 /**
  * Decodes JSON data into `MathFloorRequest`.
  */
-export function MathFloorRequestFromJSON(json: any): MathFloorRequest {
-    return MathFloorRequestFromJSONTyped(json, false);
+export function MathFloorRequestFromWire(json: any): MathFloorRequest {
+    return MathFloorRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathFloorRequest`, optionally ignoring discriminators.
  */
-export function MathFloorRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathFloorRequest {
+export function MathFloorRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathFloorRequest {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function MathFloorRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `MathFloorRequest` as JSON-compatible data.
  */
-export function MathFloorRequestToJSON(json: any): MathFloorRequest {
-    return MathFloorRequestToJSONTyped(json, false);
+export function MathFloorRequestToWire(json: any): MathFloorRequest {
+    return MathFloorRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathFloorRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathFloorRequestToJSONTyped(value?: MathFloorRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MathFloorRequestToWireTyped(value?: MathFloorRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -104,14 +104,14 @@ export function instanceOfCreateColorDifferenceKeyRequest(value: object): value 
 /**
  * Decodes JSON data into `CreateColorDifferenceKeyRequest`.
  */
-export function CreateColorDifferenceKeyRequestFromJSON(json: any): CreateColorDifferenceKeyRequest {
-    return CreateColorDifferenceKeyRequestFromJSONTyped(json, false);
+export function CreateColorDifferenceKeyRequestFromWire(json: any): CreateColorDifferenceKeyRequest {
+    return CreateColorDifferenceKeyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateColorDifferenceKeyRequest`, optionally ignoring discriminators.
  */
-export function CreateColorDifferenceKeyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateColorDifferenceKeyRequest {
+export function CreateColorDifferenceKeyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateColorDifferenceKeyRequest {
     if (json == null) {
         return json;
     }
@@ -120,7 +120,7 @@ export function CreateColorDifferenceKeyRequestFromJSONTyped(json: any, ignoreDi
         'blackLevel': json['blackLevel'] === undefined ? undefined : json['blackLevel'] === null ? null : json['blackLevel'],
         'colorMatchingAccuracy': json['colorMatchingAccuracy'] === undefined ? undefined : json['colorMatchingAccuracy'] === null ? null : json['colorMatchingAccuracy'],
         'gamma': json['gamma'] === undefined ? undefined : json['gamma'] === null ? null : json['gamma'],
-        'keyColor': json['keyColor'] === undefined ? undefined : json['keyColor'] === null ? null : Color4FromJSON(json['keyColor']),
+        'keyColor': json['keyColor'] === undefined ? undefined : json['keyColor'] === null ? null : Color4FromWire(json['keyColor']),
         'partialAGamma': json['partialAGamma'] === undefined ? undefined : json['partialAGamma'] === null ? null : json['partialAGamma'],
         'partialAInBlack': json['partialAInBlack'] === undefined ? undefined : json['partialAInBlack'] === null ? null : json['partialAInBlack'],
         'partialAInWhite': json['partialAInWhite'] === undefined ? undefined : json['partialAInWhite'] === null ? null : json['partialAInWhite'],
@@ -139,14 +139,14 @@ export function CreateColorDifferenceKeyRequestFromJSONTyped(json: any, ignoreDi
 /**
  * Encodes `CreateColorDifferenceKeyRequest` as JSON-compatible data.
  */
-export function CreateColorDifferenceKeyRequestToJSON(json: any): CreateColorDifferenceKeyRequest {
-    return CreateColorDifferenceKeyRequestToJSONTyped(json, false);
+export function CreateColorDifferenceKeyRequestToWire(json: any): CreateColorDifferenceKeyRequest {
+    return CreateColorDifferenceKeyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateColorDifferenceKeyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateColorDifferenceKeyRequestToJSONTyped(value?: CreateColorDifferenceKeyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateColorDifferenceKeyRequestToWireTyped(value?: CreateColorDifferenceKeyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -156,7 +156,7 @@ export function CreateColorDifferenceKeyRequestToJSONTyped(value?: CreateColorDi
         'blackLevel': value['blackLevel'],
         'colorMatchingAccuracy': value['colorMatchingAccuracy'],
         'gamma': value['gamma'],
-        'keyColor': Color4ToJSON(value['keyColor']),
+        'keyColor': Color4ToWire(value['keyColor']),
         'partialAGamma': value['partialAGamma'],
         'partialAInBlack': value['partialAInBlack'],
         'partialAInWhite': value['partialAInWhite'],

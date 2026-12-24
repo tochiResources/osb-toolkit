@@ -38,14 +38,14 @@ export function instanceOfVersionResult(value: object): value is VersionResult {
 /**
  * Decodes JSON data into `VersionResult`.
  */
-export function VersionResultFromJSON(json: any): VersionResult {
-    return VersionResultFromJSONTyped(json, false);
+export function VersionResultFromWire(json: any): VersionResult {
+    return VersionResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `VersionResult`, optionally ignoring discriminators.
  */
-export function VersionResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): VersionResult {
+export function VersionResultFromWireTyped(json: any, ignoreDiscriminator: boolean): VersionResult {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function VersionResultFromJSONTyped(json: any, ignoreDiscriminator: boole
 /**
  * Encodes `VersionResult` as JSON-compatible data.
  */
-export function VersionResultToJSON(json: any): VersionResult {
-    return VersionResultToJSONTyped(json, false);
+export function VersionResultToWire(json: any): VersionResult {
+    return VersionResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `VersionResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function VersionResultToJSONTyped(value?: VersionResult | null, ignoreDiscriminator: boolean = false): any {
+export function VersionResultToWireTyped(value?: VersionResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -50,14 +50,14 @@ export function instanceOfVisibilityWindow(value: object): value is VisibilityWi
 /**
  * Decodes JSON data into `VisibilityWindow`.
  */
-export function VisibilityWindowFromJSON(json: any): VisibilityWindow {
-    return VisibilityWindowFromJSONTyped(json, false);
+export function VisibilityWindowFromWire(json: any): VisibilityWindow {
+    return VisibilityWindowFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `VisibilityWindow`, optionally ignoring discriminators.
  */
-export function VisibilityWindowFromJSONTyped(json: any, ignoreDiscriminator: boolean): VisibilityWindow {
+export function VisibilityWindowFromWireTyped(json: any, ignoreDiscriminator: boolean): VisibilityWindow {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function VisibilityWindowFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `VisibilityWindow` as JSON-compatible data.
  */
-export function VisibilityWindowToJSON(json: any): VisibilityWindow {
-    return VisibilityWindowToJSONTyped(json, false);
+export function VisibilityWindowToWire(json: any): VisibilityWindow {
+    return VisibilityWindowToWireTyped(json, false);
 }
 
 /**
  * Encodes `VisibilityWindow` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function VisibilityWindowToJSONTyped(value?: VisibilityWindow | null, ignoreDiscriminator: boolean = false): any {
+export function VisibilityWindowToWireTyped(value?: VisibilityWindow | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

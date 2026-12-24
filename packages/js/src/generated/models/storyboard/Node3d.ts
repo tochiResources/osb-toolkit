@@ -15,115 +15,115 @@
 import { mapValues } from '../../runtime';
 import type { ActiveSpan } from './ActiveSpan';
 import {
-    ActiveSpanFromJSON,
-    ActiveSpanFromJSONTyped,
-    ActiveSpanToJSON,
-    ActiveSpanToJSONTyped,
+    ActiveSpanFromWire,
+    ActiveSpanFromWireTyped,
+    ActiveSpanToWire,
+    ActiveSpanToWireTyped,
 } from './ActiveSpan';
 import type { DOFSpriteInfo } from './DOFSpriteInfo';
 import {
-    DOFSpriteInfoFromJSON,
-    DOFSpriteInfoFromJSONTyped,
-    DOFSpriteInfoToJSON,
-    DOFSpriteInfoToJSONTyped,
+    DOFSpriteInfoFromWire,
+    DOFSpriteInfoFromWireTyped,
+    DOFSpriteInfoToWire,
+    DOFSpriteInfoToWireTyped,
 } from './DOFSpriteInfo';
 import type { Effect } from '../effects/Effect';
 import {
-    EffectFromJSON,
-    EffectFromJSONTyped,
-    EffectToJSON,
-    EffectToJSONTyped,
+    EffectFromWire,
+    EffectFromWireTyped,
+    EffectToWire,
+    EffectToWireTyped,
 } from '../effects/Effect';
 import type { Keyframe1 } from '../keyframe/Keyframe1';
 import {
-    Keyframe1FromJSON,
-    Keyframe1FromJSONTyped,
-    Keyframe1ToJSON,
-    Keyframe1ToJSONTyped,
+    Keyframe1FromWire,
+    Keyframe1FromWireTyped,
+    Keyframe1ToWire,
+    Keyframe1ToWireTyped,
 } from '../keyframe/Keyframe1';
 import type { Keyframe2 } from '../keyframe/Keyframe2';
 import {
-    Keyframe2FromJSON,
-    Keyframe2FromJSONTyped,
-    Keyframe2ToJSON,
-    Keyframe2ToJSONTyped,
+    Keyframe2FromWire,
+    Keyframe2FromWireTyped,
+    Keyframe2ToWire,
+    Keyframe2ToWireTyped,
 } from '../keyframe/Keyframe2';
 import type { Keyframe3 } from '../keyframe/Keyframe3';
 import {
-    Keyframe3FromJSON,
-    Keyframe3FromJSONTyped,
-    Keyframe3ToJSON,
-    Keyframe3ToJSONTyped,
+    Keyframe3FromWire,
+    Keyframe3FromWireTyped,
+    Keyframe3ToWire,
+    Keyframe3ToWireTyped,
 } from '../keyframe/Keyframe3';
 import type { Keyframe4 } from '../keyframe/Keyframe4';
 import {
-    Keyframe4FromJSON,
-    Keyframe4FromJSONTyped,
-    Keyframe4ToJSON,
-    Keyframe4ToJSONTyped,
+    Keyframe4FromWire,
+    Keyframe4FromWireTyped,
+    Keyframe4ToWire,
+    Keyframe4ToWireTyped,
 } from '../keyframe/Keyframe4';
 import type { LegacyAxis } from '../orientation/LegacyAxis';
 import {
-    LegacyAxisFromJSON,
-    LegacyAxisFromJSONTyped,
-    LegacyAxisToJSON,
-    LegacyAxisToJSONTyped,
+    LegacyAxisFromWire,
+    LegacyAxisFromWireTyped,
+    LegacyAxisToWire,
+    LegacyAxisToWireTyped,
 } from '../orientation/LegacyAxis';
 import type { LODSpriteInfo } from './LODSpriteInfo';
 import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
+    LODSpriteInfoFromWire,
+    LODSpriteInfoFromWireTyped,
+    LODSpriteInfoToWire,
+    LODSpriteInfoToWireTyped,
 } from './LODSpriteInfo';
 import type { MeshFace } from './MeshFace';
 import {
-    MeshFaceFromJSON,
-    MeshFaceFromJSONTyped,
-    MeshFaceToJSON,
-    MeshFaceToJSONTyped,
+    MeshFaceFromWire,
+    MeshFaceFromWireTyped,
+    MeshFaceToWire,
+    MeshFaceToWireTyped,
 } from './MeshFace';
 import type { Node3dKind } from './Node3dKind';
 import {
-    Node3dKindFromJSON,
-    Node3dKindFromJSONTyped,
-    Node3dKindToJSON,
-    Node3dKindToJSONTyped,
+    Node3dKindFromWire,
+    Node3dKindFromWireTyped,
+    Node3dKindToWire,
+    Node3dKindToWireTyped,
 } from './Node3dKind';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../core/OsbLayer';
 import type { Scene2d } from '../scene/Scene2d';
 import {
-    Scene2dFromJSON,
-    Scene2dFromJSONTyped,
-    Scene2dToJSON,
-    Scene2dToJSONTyped,
+    Scene2dFromWire,
+    Scene2dFromWireTyped,
+    Scene2dToWire,
+    Scene2dToWireTyped,
 } from '../scene/Scene2d';
 import type { SorterType } from './SorterType';
 import {
-    SorterTypeFromJSON,
-    SorterTypeFromJSONTyped,
-    SorterTypeToJSON,
-    SorterTypeToJSONTyped,
+    SorterTypeFromWire,
+    SorterTypeFromWireTyped,
+    SorterTypeToWire,
+    SorterTypeToWireTyped,
 } from './SorterType';
 import type { TransformTimeline3d } from './TransformTimeline3d';
 import {
-    TransformTimeline3dFromJSON,
-    TransformTimeline3dFromJSONTyped,
-    TransformTimeline3dToJSON,
-    TransformTimeline3dToJSONTyped,
+    TransformTimeline3dFromWire,
+    TransformTimeline3dFromWireTyped,
+    TransformTimeline3dToWire,
+    TransformTimeline3dToWireTyped,
 } from './TransformTimeline3d';
 import type { Vector3 } from '../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../core/Vector3';
 
 /**
@@ -423,39 +423,39 @@ export function instanceOfNode3d(value: object): value is Node3d {
 /**
  * Decodes JSON data into `Node3d`.
  */
-export function Node3dFromJSON(json: any): Node3d {
-    return Node3dFromJSONTyped(json, false);
+export function Node3dFromWire(json: any): Node3d {
+    return Node3dFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node3d`, optionally ignoring discriminators.
  */
-export function Node3dFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node3d {
+export function Node3dFromWireTyped(json: any, ignoreDiscriminator: boolean): Node3d {
     if (json == null) {
         return json;
     }
     return {
         
-        'activeSpans': json['activeSpans'] == null ? undefined : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromJSON)),
+        'activeSpans': json['activeSpans'] == null ? undefined : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromWire)),
         'additive': json['additive'] === undefined ? undefined : json['additive'] === null ? null : json['additive'],
         'bitmapSize': json['bitmapSize'] === undefined ? undefined : json['bitmapSize'] === null ? null : json['bitmapSize'],
         'capOverlap': json['capOverlap'] === undefined ? undefined : json['capOverlap'] === null ? null : json['capOverlap'],
         'capSprite': json['capSprite'] === undefined ? undefined : json['capSprite'] === null ? null : json['capSprite'],
-        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Node3dFromJSON)),
+        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Node3dFromWire)),
         'childrenInheritLayer': json['childrenInheritLayer'] === undefined ? undefined : json['childrenInheritLayer'] === null ? null : json['childrenInheritLayer'],
-        'color': json['color'] == null ? undefined : ((json['color'] as Array<any>).map(Keyframe4FromJSON)),
+        'color': json['color'] == null ? undefined : ((json['color'] as Array<any>).map(Keyframe4FromWire)),
         'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
         'dofLevel': json['dofLevel'] == null ? undefined : json['dofLevel'],
-        'dofSprites': json['dofSprites'] == null ? undefined : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromJSON)),
+        'dofSprites': json['dofSprites'] == null ? undefined : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromWire)),
         'drawBelowParent': json['drawBelowParent'] === undefined ? undefined : json['drawBelowParent'] === null ? null : json['drawBelowParent'],
         'edgeOverlap': json['edgeOverlap'] === undefined ? undefined : json['edgeOverlap'] === null ? null : json['edgeOverlap'],
         'edgeSprite': json['edgeSprite'] === undefined ? undefined : json['edgeSprite'] === null ? null : json['edgeSprite'],
-        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(EffectFromJSON)),
+        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(EffectFromWire)),
         'enableEndCap': json['enableEndCap'] === undefined ? undefined : json['enableEndCap'] === null ? null : json['enableEndCap'],
         'enableStartCap': json['enableStartCap'] === undefined ? undefined : json['enableStartCap'] === null ? null : json['enableStartCap'],
-        'end': json['end'] == null ? undefined : ((json['end'] as Array<any>).map(Keyframe3FromJSON)),
-        'endThickness': json['endThickness'] == null ? undefined : ((json['endThickness'] as Array<any>).map(Keyframe1FromJSON)),
-        'faces': json['faces'] == null ? undefined : ((json['faces'] as Array<any>).map(MeshFaceFromJSON)),
+        'end': json['end'] == null ? undefined : ((json['end'] as Array<any>).map(Keyframe3FromWire)),
+        'endThickness': json['endThickness'] == null ? undefined : ((json['endThickness'] as Array<any>).map(Keyframe1FromWire)),
+        'faces': json['faces'] == null ? undefined : ((json['faces'] as Array<any>).map(MeshFaceFromWire)),
         'frameDelay': json['frameDelay'] === undefined ? undefined : json['frameDelay'] === null ? null : json['frameDelay'],
         'frames': json['frames'] == null ? undefined : json['frames'],
         'has3d': json['has3d'] === undefined ? undefined : json['has3d'] === null ? null : json['has3d'],
@@ -467,81 +467,81 @@ export function Node3dFromJSONTyped(json: any, ignoreDiscriminator: boolean): No
         'inheritsZDepth': json['inheritsZDepth'] === undefined ? undefined : json['inheritsZDepth'] === null ? null : json['inheritsZDepth'],
         'isCamera': json['isCamera'] === undefined ? undefined : json['isCamera'] === null ? null : json['isCamera'],
         'isScene': json['isScene'] === undefined ? undefined : json['isScene'] === null ? null : json['isScene'],
-        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : Node3dKindFromJSON(json['kind']),
-        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
+        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : Node3dKindFromWire(json['kind']),
+        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromWire(json['layer']),
         'lodDisabled': json['lodDisabled'] == null ? undefined : json['lodDisabled'],
         'lodLevel': json['lodLevel'] == null ? undefined : json['lodLevel'],
-        'lodSprites': json['lodSprites'] == null ? undefined : ((json['lodSprites'] as Array<any>).map(LODSpriteInfoFromJSON)),
+        'lodSprites': json['lodSprites'] == null ? undefined : ((json['lodSprites'] as Array<any>).map(LODSpriteInfoFromWire)),
         'materials': json['materials'] == null ? undefined : json['materials'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'opacity': json['opacity'] == null ? undefined : ((json['opacity'] as Array<any>).map(Keyframe1FromJSON)),
-        'orientation': json['orientation'] == null ? undefined : ((json['orientation'] as Array<any>).map(Keyframe4FromJSON)),
+        'opacity': json['opacity'] == null ? undefined : ((json['opacity'] as Array<any>).map(Keyframe1FromWire)),
+        'orientation': json['orientation'] == null ? undefined : ((json['orientation'] as Array<any>).map(Keyframe4FromWire)),
         'orientedCaps': json['orientedCaps'] === undefined ? undefined : json['orientedCaps'] === null ? null : json['orientedCaps'],
         'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : json['origin'],
-        'pivot': json['pivot'] == null ? undefined : ((json['pivot'] as Array<any>).map(Keyframe3FromJSON)),
+        'pivot': json['pivot'] == null ? undefined : ((json['pivot'] as Array<any>).map(Keyframe3FromWire)),
         'points': json['points'] == null ? undefined : json['points'],
-        'position': json['position'] == null ? undefined : ((json['position'] as Array<any>).map(Keyframe3FromJSON)),
-        'rotation': json['rotation'] == null ? undefined : ((json['rotation'] as Array<any>).map(Keyframe3FromJSON)),
-        'rotationMode': json['rotationMode'] === undefined ? undefined : json['rotationMode'] === null ? null : LegacyAxisFromJSON(json['rotationMode']),
-        'rotationX': json['rotationX'] == null ? undefined : ((json['rotationX'] as Array<any>).map(Keyframe1FromJSON)),
-        'rotationY': json['rotationY'] == null ? undefined : ((json['rotationY'] as Array<any>).map(Keyframe1FromJSON)),
-        'rotationZ': json['rotationZ'] == null ? undefined : ((json['rotationZ'] as Array<any>).map(Keyframe1FromJSON)),
-        'scale': json['scale'] == null ? undefined : ((json['scale'] as Array<any>).map(Keyframe3FromJSON)),
-        'scene2d': json['scene2d'] === undefined ? undefined : json['scene2d'] === null ? null : Scene2dFromJSON(json['scene2d']),
+        'position': json['position'] == null ? undefined : ((json['position'] as Array<any>).map(Keyframe3FromWire)),
+        'rotation': json['rotation'] == null ? undefined : ((json['rotation'] as Array<any>).map(Keyframe3FromWire)),
+        'rotationMode': json['rotationMode'] === undefined ? undefined : json['rotationMode'] === null ? null : LegacyAxisFromWire(json['rotationMode']),
+        'rotationX': json['rotationX'] == null ? undefined : ((json['rotationX'] as Array<any>).map(Keyframe1FromWire)),
+        'rotationY': json['rotationY'] == null ? undefined : ((json['rotationY'] as Array<any>).map(Keyframe1FromWire)),
+        'rotationZ': json['rotationZ'] == null ? undefined : ((json['rotationZ'] as Array<any>).map(Keyframe1FromWire)),
+        'scale': json['scale'] == null ? undefined : ((json['scale'] as Array<any>).map(Keyframe3FromWire)),
+        'scene2d': json['scene2d'] === undefined ? undefined : json['scene2d'] === null ? null : Scene2dFromWire(json['scene2d']),
         'sortIndex': json['sortIndex'] === undefined ? undefined : json['sortIndex'] === null ? null : json['sortIndex'],
-        'sorter': json['sorter'] === undefined ? undefined : json['sorter'] === null ? null : SorterTypeFromJSON(json['sorter']),
+        'sorter': json['sorter'] === undefined ? undefined : json['sorter'] === null ? null : SorterTypeFromWire(json['sorter']),
         'sprite': json['sprite'] == null ? undefined : json['sprite'],
-        'spriteRotation': json['spriteRotation'] == null ? undefined : ((json['spriteRotation'] as Array<any>).map(Keyframe1FromJSON)),
-        'spriteScale': json['spriteScale'] == null ? undefined : ((json['spriteScale'] as Array<any>).map(Keyframe2FromJSON)),
-        'start': json['start'] == null ? undefined : ((json['start'] as Array<any>).map(Keyframe3FromJSON)),
-        'startThickness': json['startThickness'] == null ? undefined : ((json['startThickness'] as Array<any>).map(Keyframe1FromJSON)),
-        'thickness': json['thickness'] == null ? undefined : ((json['thickness'] as Array<any>).map(Keyframe1FromJSON)),
-        'timeline': json['timeline'] === undefined ? undefined : json['timeline'] === null ? null : TransformTimeline3dFromJSON(json['timeline']),
+        'spriteRotation': json['spriteRotation'] == null ? undefined : ((json['spriteRotation'] as Array<any>).map(Keyframe1FromWire)),
+        'spriteScale': json['spriteScale'] == null ? undefined : ((json['spriteScale'] as Array<any>).map(Keyframe2FromWire)),
+        'start': json['start'] == null ? undefined : ((json['start'] as Array<any>).map(Keyframe3FromWire)),
+        'startThickness': json['startThickness'] == null ? undefined : ((json['startThickness'] as Array<any>).map(Keyframe1FromWire)),
+        'thickness': json['thickness'] == null ? undefined : ((json['thickness'] as Array<any>).map(Keyframe1FromWire)),
+        'timeline': json['timeline'] === undefined ? undefined : json['timeline'] === null ? null : TransformTimeline3dFromWire(json['timeline']),
         'useDistanceFade': json['useDistanceFade'] === undefined ? undefined : json['useDistanceFade'] === null ? null : json['useDistanceFade'],
-        'vertices': json['vertices'] == null ? undefined : ((json['vertices'] as Array<any>).map(Vector3FromJSON)),
+        'vertices': json['vertices'] == null ? undefined : ((json['vertices'] as Array<any>).map(Vector3FromWire)),
         'was3d': json['was3d'] === undefined ? undefined : json['was3d'] === null ? null : json['was3d'],
         'withinComposition': json['withinComposition'] === undefined ? undefined : json['withinComposition'] === null ? null : json['withinComposition'],
-        'zDepth': json['zDepth'] == null ? undefined : ((json['zDepth'] as Array<any>).map(Keyframe1FromJSON)),
+        'zDepth': json['zDepth'] == null ? undefined : ((json['zDepth'] as Array<any>).map(Keyframe1FromWire)),
     };
 }
 
 /**
  * Encodes `Node3d` as JSON-compatible data.
  */
-export function Node3dToJSON(json: any): Node3d {
-    return Node3dToJSONTyped(json, false);
+export function Node3dToWire(json: any): Node3d {
+    return Node3dToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node3d` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node3dToJSONTyped(value?: Node3d | null, ignoreDiscriminator: boolean = false): any {
+export function Node3dToWireTyped(value?: Node3d | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
+        'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToWire)),
         'additive': value['additive'],
         'bitmapSize': value['bitmapSize'],
         'capOverlap': value['capOverlap'],
         'capSprite': value['capSprite'],
-        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Node3dToJSON)),
+        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Node3dToWire)),
         'childrenInheritLayer': value['childrenInheritLayer'],
-        'color': value['color'] == null ? undefined : ((value['color'] as Array<any>).map(Keyframe4ToJSON)),
+        'color': value['color'] == null ? undefined : ((value['color'] as Array<any>).map(Keyframe4ToWire)),
         'dofDisabled': value['dofDisabled'],
         'dofLevel': value['dofLevel'],
-        'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToJSON)),
+        'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToWire)),
         'drawBelowParent': value['drawBelowParent'],
         'edgeOverlap': value['edgeOverlap'],
         'edgeSprite': value['edgeSprite'],
-        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToJSON)),
+        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(EffectToWire)),
         'enableEndCap': value['enableEndCap'],
         'enableStartCap': value['enableStartCap'],
-        'end': value['end'] == null ? undefined : ((value['end'] as Array<any>).map(Keyframe3ToJSON)),
-        'endThickness': value['endThickness'] == null ? undefined : ((value['endThickness'] as Array<any>).map(Keyframe1ToJSON)),
-        'faces': value['faces'] == null ? undefined : ((value['faces'] as Array<any>).map(MeshFaceToJSON)),
+        'end': value['end'] == null ? undefined : ((value['end'] as Array<any>).map(Keyframe3ToWire)),
+        'endThickness': value['endThickness'] == null ? undefined : ((value['endThickness'] as Array<any>).map(Keyframe1ToWire)),
+        'faces': value['faces'] == null ? undefined : ((value['faces'] as Array<any>).map(MeshFaceToWire)),
         'frameDelay': value['frameDelay'],
         'frames': value['frames'],
         'has3d': value['has3d'],
@@ -553,41 +553,41 @@ export function Node3dToJSONTyped(value?: Node3d | null, ignoreDiscriminator: bo
         'inheritsZDepth': value['inheritsZDepth'],
         'isCamera': value['isCamera'],
         'isScene': value['isScene'],
-        'kind': Node3dKindToJSON(value['kind']),
-        'layer': OsbLayerToJSON(value['layer']),
+        'kind': Node3dKindToWire(value['kind']),
+        'layer': OsbLayerToWire(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'lodLevel': value['lodLevel'],
-        'lodSprites': value['lodSprites'] == null ? undefined : ((value['lodSprites'] as Array<any>).map(LODSpriteInfoToJSON)),
+        'lodSprites': value['lodSprites'] == null ? undefined : ((value['lodSprites'] as Array<any>).map(LODSpriteInfoToWire)),
         'materials': value['materials'],
         'name': value['name'],
-        'opacity': value['opacity'] == null ? undefined : ((value['opacity'] as Array<any>).map(Keyframe1ToJSON)),
-        'orientation': value['orientation'] == null ? undefined : ((value['orientation'] as Array<any>).map(Keyframe4ToJSON)),
+        'opacity': value['opacity'] == null ? undefined : ((value['opacity'] as Array<any>).map(Keyframe1ToWire)),
+        'orientation': value['orientation'] == null ? undefined : ((value['orientation'] as Array<any>).map(Keyframe4ToWire)),
         'orientedCaps': value['orientedCaps'],
         'origin': value['origin'],
-        'pivot': value['pivot'] == null ? undefined : ((value['pivot'] as Array<any>).map(Keyframe3ToJSON)),
+        'pivot': value['pivot'] == null ? undefined : ((value['pivot'] as Array<any>).map(Keyframe3ToWire)),
         'points': value['points'],
-        'position': value['position'] == null ? undefined : ((value['position'] as Array<any>).map(Keyframe3ToJSON)),
-        'rotation': value['rotation'] == null ? undefined : ((value['rotation'] as Array<any>).map(Keyframe3ToJSON)),
-        'rotationMode': LegacyAxisToJSON(value['rotationMode']),
-        'rotationX': value['rotationX'] == null ? undefined : ((value['rotationX'] as Array<any>).map(Keyframe1ToJSON)),
-        'rotationY': value['rotationY'] == null ? undefined : ((value['rotationY'] as Array<any>).map(Keyframe1ToJSON)),
-        'rotationZ': value['rotationZ'] == null ? undefined : ((value['rotationZ'] as Array<any>).map(Keyframe1ToJSON)),
-        'scale': value['scale'] == null ? undefined : ((value['scale'] as Array<any>).map(Keyframe3ToJSON)),
-        'scene2d': Scene2dToJSON(value['scene2d']),
+        'position': value['position'] == null ? undefined : ((value['position'] as Array<any>).map(Keyframe3ToWire)),
+        'rotation': value['rotation'] == null ? undefined : ((value['rotation'] as Array<any>).map(Keyframe3ToWire)),
+        'rotationMode': LegacyAxisToWire(value['rotationMode']),
+        'rotationX': value['rotationX'] == null ? undefined : ((value['rotationX'] as Array<any>).map(Keyframe1ToWire)),
+        'rotationY': value['rotationY'] == null ? undefined : ((value['rotationY'] as Array<any>).map(Keyframe1ToWire)),
+        'rotationZ': value['rotationZ'] == null ? undefined : ((value['rotationZ'] as Array<any>).map(Keyframe1ToWire)),
+        'scale': value['scale'] == null ? undefined : ((value['scale'] as Array<any>).map(Keyframe3ToWire)),
+        'scene2d': Scene2dToWire(value['scene2d']),
         'sortIndex': value['sortIndex'],
-        'sorter': SorterTypeToJSON(value['sorter']),
+        'sorter': SorterTypeToWire(value['sorter']),
         'sprite': value['sprite'],
-        'spriteRotation': value['spriteRotation'] == null ? undefined : ((value['spriteRotation'] as Array<any>).map(Keyframe1ToJSON)),
-        'spriteScale': value['spriteScale'] == null ? undefined : ((value['spriteScale'] as Array<any>).map(Keyframe2ToJSON)),
-        'start': value['start'] == null ? undefined : ((value['start'] as Array<any>).map(Keyframe3ToJSON)),
-        'startThickness': value['startThickness'] == null ? undefined : ((value['startThickness'] as Array<any>).map(Keyframe1ToJSON)),
-        'thickness': value['thickness'] == null ? undefined : ((value['thickness'] as Array<any>).map(Keyframe1ToJSON)),
-        'timeline': TransformTimeline3dToJSON(value['timeline']),
+        'spriteRotation': value['spriteRotation'] == null ? undefined : ((value['spriteRotation'] as Array<any>).map(Keyframe1ToWire)),
+        'spriteScale': value['spriteScale'] == null ? undefined : ((value['spriteScale'] as Array<any>).map(Keyframe2ToWire)),
+        'start': value['start'] == null ? undefined : ((value['start'] as Array<any>).map(Keyframe3ToWire)),
+        'startThickness': value['startThickness'] == null ? undefined : ((value['startThickness'] as Array<any>).map(Keyframe1ToWire)),
+        'thickness': value['thickness'] == null ? undefined : ((value['thickness'] as Array<any>).map(Keyframe1ToWire)),
+        'timeline': TransformTimeline3dToWire(value['timeline']),
         'useDistanceFade': value['useDistanceFade'],
-        'vertices': value['vertices'] == null ? undefined : ((value['vertices'] as Array<any>).map(Vector3ToJSON)),
+        'vertices': value['vertices'] == null ? undefined : ((value['vertices'] as Array<any>).map(Vector3ToWire)),
         'was3d': value['was3d'],
         'withinComposition': value['withinComposition'],
-        'zDepth': value['zDepth'] == null ? undefined : ((value['zDepth'] as Array<any>).map(Keyframe1ToJSON)),
+        'zDepth': value['zDepth'] == null ? undefined : ((value['zDepth'] as Array<any>).map(Keyframe1ToWire)),
     };
 }
 

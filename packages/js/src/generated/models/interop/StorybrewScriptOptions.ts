@@ -53,14 +53,14 @@ export function instanceOfStorybrewScriptOptions(value: object): value is Storyb
 /**
  * Decodes JSON data into `StorybrewScriptOptions`.
  */
-export function StorybrewScriptOptionsFromJSON(json: any): StorybrewScriptOptions {
-    return StorybrewScriptOptionsFromJSONTyped(json, false);
+export function StorybrewScriptOptionsFromWire(json: any): StorybrewScriptOptions {
+    return StorybrewScriptOptionsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `StorybrewScriptOptions`, optionally ignoring discriminators.
  */
-export function StorybrewScriptOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): StorybrewScriptOptions {
+export function StorybrewScriptOptionsFromWireTyped(json: any, ignoreDiscriminator: boolean): StorybrewScriptOptions {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function StorybrewScriptOptionsFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `StorybrewScriptOptions` as JSON-compatible data.
  */
-export function StorybrewScriptOptionsToJSON(json: any): StorybrewScriptOptions {
-    return StorybrewScriptOptionsToJSONTyped(json, false);
+export function StorybrewScriptOptionsToWire(json: any): StorybrewScriptOptions {
+    return StorybrewScriptOptionsToWireTyped(json, false);
 }
 
 /**
  * Encodes `StorybrewScriptOptions` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function StorybrewScriptOptionsToJSONTyped(value?: StorybrewScriptOptions | null, ignoreDiscriminator: boolean = false): any {
+export function StorybrewScriptOptionsToWireTyped(value?: StorybrewScriptOptions | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

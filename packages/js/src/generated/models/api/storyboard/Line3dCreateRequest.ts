@@ -50,14 +50,14 @@ export function instanceOfLine3dCreateRequest(value: object): value is Line3dCre
 /**
  * Decodes JSON data into `Line3dCreateRequest`.
  */
-export function Line3dCreateRequestFromJSON(json: any): Line3dCreateRequest {
-    return Line3dCreateRequestFromJSONTyped(json, false);
+export function Line3dCreateRequestFromWire(json: any): Line3dCreateRequest {
+    return Line3dCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Line3dCreateRequest`, optionally ignoring discriminators.
  */
-export function Line3dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Line3dCreateRequest {
+export function Line3dCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Line3dCreateRequest {
     if (json == null) {
         return json;
     }
@@ -73,14 +73,14 @@ export function Line3dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `Line3dCreateRequest` as JSON-compatible data.
  */
-export function Line3dCreateRequestToJSON(json: any): Line3dCreateRequest {
-    return Line3dCreateRequestToJSONTyped(json, false);
+export function Line3dCreateRequestToWire(json: any): Line3dCreateRequest {
+    return Line3dCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Line3dCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Line3dCreateRequestToJSONTyped(value?: Line3dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Line3dCreateRequestToWireTyped(value?: Line3dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

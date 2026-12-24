@@ -44,28 +44,28 @@ export function instanceOfGradientKind(value: any): boolean {
 /**
  * Decodes JSON data into `GradientKind`.
  */
-export function GradientKindFromJSON(json: any): GradientKind {
-    return GradientKindFromJSONTyped(json, false);
+export function GradientKindFromWire(json: any): GradientKind {
+    return GradientKindFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GradientKind`, optionally ignoring discriminators.
  */
-export function GradientKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): GradientKind {
+export function GradientKindFromWireTyped(json: any, ignoreDiscriminator: boolean): GradientKind {
     return json as GradientKind;
 }
 
 /**
  * Encodes `GradientKind` as JSON-compatible data.
  */
-export function GradientKindToJSON(value?: GradientKind | null): any {
+export function GradientKindToWire(value?: GradientKind | null): any {
     return value as any;
 }
 
 /**
  * Encodes `GradientKind` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GradientKindToJSONTyped(value: any, ignoreDiscriminator: boolean): GradientKind {
+export function GradientKindToWireTyped(value: any, ignoreDiscriminator: boolean): GradientKind {
     return value as GradientKind;
 }
 

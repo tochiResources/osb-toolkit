@@ -27,7 +27,7 @@ export interface AeDocumentChunk {
     /**
      * Raw body bytes of a data chunk, or bytes after a list type of an opaque list.
      */
-    data?: Array<number>;
+    data?: Uint8Array;
     /**
      * The four-character chunk id (trailing spaces trimmed).
      */
@@ -62,20 +62,20 @@ export function instanceOfAeDocumentChunk(value: object): value is AeDocumentChu
 /**
  * Decodes JSON data into `AeDocumentChunk`.
  */
-export function AeDocumentChunkFromJSON(json: any): AeDocumentChunk {
-    return AeDocumentChunkFromJSONTyped(json, false);
+export function AeDocumentChunkFromWire(json: any): AeDocumentChunk {
+    return AeDocumentChunkFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeDocumentChunk`, optionally ignoring discriminators.
  */
-export function AeDocumentChunkFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeDocumentChunk {
+export function AeDocumentChunkFromWireTyped(json: any, ignoreDiscriminator: boolean): AeDocumentChunk {
     if (json == null) {
         return json;
     }
     return {
         
-        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(AeDocumentChunkFromJSON)),
+        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(AeDocumentChunkFromWire)),
         'data': json['data'] == null ? undefined : json['data'],
         'id': json['id'],
         'listType': json['listType'] === undefined ? undefined : json['listType'] === null ? null : json['listType'],
@@ -88,21 +88,21 @@ export function AeDocumentChunkFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `AeDocumentChunk` as JSON-compatible data.
  */
-export function AeDocumentChunkToJSON(json: any): AeDocumentChunk {
-    return AeDocumentChunkToJSONTyped(json, false);
+export function AeDocumentChunkToWire(json: any): AeDocumentChunk {
+    return AeDocumentChunkToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeDocumentChunk` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeDocumentChunkToJSONTyped(value?: AeDocumentChunk | null, ignoreDiscriminator: boolean = false): any {
+export function AeDocumentChunkToWireTyped(value?: AeDocumentChunk | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(AeDocumentChunkToJSON)),
+        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(AeDocumentChunkToWire)),
         'data': value['data'],
         'id': value['id'],
         'listType': value['listType'],

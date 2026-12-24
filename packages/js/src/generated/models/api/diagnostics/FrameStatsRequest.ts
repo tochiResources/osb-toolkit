@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { FrameStatsOptions } from '../../diagnostics/FrameStatsOptions';
 import {
-    FrameStatsOptionsFromJSON,
-    FrameStatsOptionsFromJSONTyped,
-    FrameStatsOptionsToJSON,
-    FrameStatsOptionsToJSONTyped,
+    FrameStatsOptionsFromWire,
+    FrameStatsOptionsFromWireTyped,
+    FrameStatsOptionsToWire,
+    FrameStatsOptionsToWireTyped,
 } from '../../diagnostics/FrameStatsOptions';
 import type { Storyboard } from '../../storyboard/Storyboard';
 import {
-    StoryboardFromJSON,
-    StoryboardFromJSONTyped,
-    StoryboardToJSON,
-    StoryboardToJSONTyped,
+    StoryboardFromWire,
+    StoryboardFromWireTyped,
+    StoryboardToWire,
+    StoryboardToWireTyped,
 } from '../../storyboard/Storyboard';
 
 /**
@@ -56,43 +56,43 @@ export function instanceOfFrameStatsRequest(value: object): value is FrameStatsR
 /**
  * Decodes JSON data into `FrameStatsRequest`.
  */
-export function FrameStatsRequestFromJSON(json: any): FrameStatsRequest {
-    return FrameStatsRequestFromJSONTyped(json, false);
+export function FrameStatsRequestFromWire(json: any): FrameStatsRequest {
+    return FrameStatsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `FrameStatsRequest`, optionally ignoring discriminators.
  */
-export function FrameStatsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): FrameStatsRequest {
+export function FrameStatsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): FrameStatsRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : FrameStatsOptionsFromJSON(json['options']),
-        'storyboard': StoryboardFromJSON(json['storyboard']),
+        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : FrameStatsOptionsFromWire(json['options']),
+        'storyboard': StoryboardFromWire(json['storyboard']),
     };
 }
 
 /**
  * Encodes `FrameStatsRequest` as JSON-compatible data.
  */
-export function FrameStatsRequestToJSON(json: any): FrameStatsRequest {
-    return FrameStatsRequestToJSONTyped(json, false);
+export function FrameStatsRequestToWire(json: any): FrameStatsRequest {
+    return FrameStatsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `FrameStatsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function FrameStatsRequestToJSONTyped(value?: FrameStatsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function FrameStatsRequestToWireTyped(value?: FrameStatsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'options': FrameStatsOptionsToJSON(value['options']),
-        'storyboard': StoryboardToJSON(value['storyboard']),
+        'options': FrameStatsOptionsToWire(value['options']),
+        'storyboard': StoryboardToWire(value['storyboard']),
     };
 }
 

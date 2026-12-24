@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 
 /**
@@ -61,21 +61,21 @@ export function instanceOfCommandAlignCommandsRequest(value: object): value is C
 /**
  * Decodes JSON data into `CommandAlignCommandsRequest`.
  */
-export function CommandAlignCommandsRequestFromJSON(json: any): CommandAlignCommandsRequest {
-    return CommandAlignCommandsRequestFromJSONTyped(json, false);
+export function CommandAlignCommandsRequestFromWire(json: any): CommandAlignCommandsRequest {
+    return CommandAlignCommandsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandAlignCommandsRequest`, optionally ignoring discriminators.
  */
-export function CommandAlignCommandsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandAlignCommandsRequest {
+export function CommandAlignCommandsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandAlignCommandsRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'beat': json['beat'] === undefined ? undefined : json['beat'] === null ? null : json['beat'],
-        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
+        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
         'offset': json['offset'] === undefined ? undefined : json['offset'] === null ? null : json['offset'],
         'subdivision': json['subdivision'] === undefined ? undefined : json['subdivision'] === null ? null : json['subdivision'],
         'valueStep': json['valueStep'] === undefined ? undefined : json['valueStep'] === null ? null : json['valueStep'],
@@ -85,14 +85,14 @@ export function CommandAlignCommandsRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `CommandAlignCommandsRequest` as JSON-compatible data.
  */
-export function CommandAlignCommandsRequestToJSON(json: any): CommandAlignCommandsRequest {
-    return CommandAlignCommandsRequestToJSONTyped(json, false);
+export function CommandAlignCommandsRequestToWire(json: any): CommandAlignCommandsRequest {
+    return CommandAlignCommandsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandAlignCommandsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandAlignCommandsRequestToJSONTyped(value?: CommandAlignCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CommandAlignCommandsRequestToWireTyped(value?: CommandAlignCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -100,7 +100,7 @@ export function CommandAlignCommandsRequestToJSONTyped(value?: CommandAlignComma
     return {
         
         'beat': value['beat'],
-        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
+        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
         'offset': value['offset'],
         'subdivision': value['subdivision'],
         'valueStep': value['valueStep'],

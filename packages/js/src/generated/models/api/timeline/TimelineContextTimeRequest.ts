@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { TimelineContext } from '../../timeline/TimelineContext';
 import {
-    TimelineContextFromJSON,
-    TimelineContextFromJSONTyped,
-    TimelineContextToJSON,
-    TimelineContextToJSONTyped,
+    TimelineContextFromWire,
+    TimelineContextFromWireTyped,
+    TimelineContextToWire,
+    TimelineContextToWireTyped,
 } from '../../timeline/TimelineContext';
 
 /**
@@ -49,35 +49,35 @@ export function instanceOfTimelineContextTimeRequest(value: object): value is Ti
 /**
  * Decodes JSON data into `TimelineContextTimeRequest`.
  */
-export function TimelineContextTimeRequestFromJSON(json: any): TimelineContextTimeRequest {
-    return TimelineContextTimeRequestFromJSONTyped(json, false);
+export function TimelineContextTimeRequestFromWire(json: any): TimelineContextTimeRequest {
+    return TimelineContextTimeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineContextTimeRequest`, optionally ignoring discriminators.
  */
-export function TimelineContextTimeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineContextTimeRequest {
+export function TimelineContextTimeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineContextTimeRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'time': json['time'] === undefined ? undefined : json['time'] === null ? null : json['time'],
-        'timeline': TimelineContextFromJSON(json['timeline']),
+        'timeline': TimelineContextFromWire(json['timeline']),
     };
 }
 
 /**
  * Encodes `TimelineContextTimeRequest` as JSON-compatible data.
  */
-export function TimelineContextTimeRequestToJSON(json: any): TimelineContextTimeRequest {
-    return TimelineContextTimeRequestToJSONTyped(json, false);
+export function TimelineContextTimeRequestToWire(json: any): TimelineContextTimeRequest {
+    return TimelineContextTimeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineContextTimeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineContextTimeRequestToJSONTyped(value?: TimelineContextTimeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineContextTimeRequestToWireTyped(value?: TimelineContextTimeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -85,7 +85,7 @@ export function TimelineContextTimeRequestToJSONTyped(value?: TimelineContextTim
     return {
         
         'time': value['time'],
-        'timeline': TimelineContextToJSON(value['timeline']),
+        'timeline': TimelineContextToWire(value['timeline']),
     };
 }
 

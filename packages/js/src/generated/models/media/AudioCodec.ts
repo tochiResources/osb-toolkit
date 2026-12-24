@@ -47,28 +47,28 @@ export function instanceOfAudioCodec(value: any): boolean {
 /**
  * Decodes JSON data into `AudioCodec`.
  */
-export function AudioCodecFromJSON(json: any): AudioCodec {
-    return AudioCodecFromJSONTyped(json, false);
+export function AudioCodecFromWire(json: any): AudioCodec {
+    return AudioCodecFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AudioCodec`, optionally ignoring discriminators.
  */
-export function AudioCodecFromJSONTyped(json: any, ignoreDiscriminator: boolean): AudioCodec {
+export function AudioCodecFromWireTyped(json: any, ignoreDiscriminator: boolean): AudioCodec {
     return json as AudioCodec;
 }
 
 /**
  * Encodes `AudioCodec` as JSON-compatible data.
  */
-export function AudioCodecToJSON(value?: AudioCodec | null): any {
+export function AudioCodecToWire(value?: AudioCodec | null): any {
     return value as any;
 }
 
 /**
  * Encodes `AudioCodec` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AudioCodecToJSONTyped(value: any, ignoreDiscriminator: boolean): AudioCodec {
+export function AudioCodecToWireTyped(value: any, ignoreDiscriminator: boolean): AudioCodec {
     return value as AudioCodec;
 }
 

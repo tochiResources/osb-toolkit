@@ -49,28 +49,28 @@ export function instanceOfCurveKind(value: any): boolean {
 /**
  * Decodes JSON data into `CurveKind`.
  */
-export function CurveKindFromJSON(json: any): CurveKind {
-    return CurveKindFromJSONTyped(json, false);
+export function CurveKindFromWire(json: any): CurveKind {
+    return CurveKindFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CurveKind`, optionally ignoring discriminators.
  */
-export function CurveKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): CurveKind {
+export function CurveKindFromWireTyped(json: any, ignoreDiscriminator: boolean): CurveKind {
     return json as CurveKind;
 }
 
 /**
  * Encodes `CurveKind` as JSON-compatible data.
  */
-export function CurveKindToJSON(value?: CurveKind | null): any {
+export function CurveKindToWire(value?: CurveKind | null): any {
     return value as any;
 }
 
 /**
  * Encodes `CurveKind` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CurveKindToJSONTyped(value: any, ignoreDiscriminator: boolean): CurveKind {
+export function CurveKindToWireTyped(value: any, ignoreDiscriminator: boolean): CurveKind {
     return value as CurveKind;
 }
 

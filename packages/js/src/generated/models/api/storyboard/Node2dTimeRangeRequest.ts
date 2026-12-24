@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Node2d } from '../../storyboard/Node2d';
 import {
-    Node2dFromJSON,
-    Node2dFromJSONTyped,
-    Node2dToJSON,
-    Node2dToJSONTyped,
+    Node2dFromWire,
+    Node2dFromWireTyped,
+    Node2dToWire,
+    Node2dToWireTyped,
 } from '../../storyboard/Node2d';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfNode2dTimeRangeRequest(value: object): value is Node2d
 /**
  * Decodes JSON data into `Node2dTimeRangeRequest`.
  */
-export function Node2dTimeRangeRequestFromJSON(json: any): Node2dTimeRangeRequest {
-    return Node2dTimeRangeRequestFromJSONTyped(json, false);
+export function Node2dTimeRangeRequestFromWire(json: any): Node2dTimeRangeRequest {
+    return Node2dTimeRangeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node2dTimeRangeRequest`, optionally ignoring discriminators.
  */
-export function Node2dTimeRangeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node2dTimeRangeRequest {
+export function Node2dTimeRangeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Node2dTimeRangeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'node': Node2dFromJSON(json['node']),
+        'node': Node2dFromWire(json['node']),
     };
 }
 
 /**
  * Encodes `Node2dTimeRangeRequest` as JSON-compatible data.
  */
-export function Node2dTimeRangeRequestToJSON(json: any): Node2dTimeRangeRequest {
-    return Node2dTimeRangeRequestToJSONTyped(json, false);
+export function Node2dTimeRangeRequestToWire(json: any): Node2dTimeRangeRequest {
+    return Node2dTimeRangeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node2dTimeRangeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node2dTimeRangeRequestToJSONTyped(value?: Node2dTimeRangeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Node2dTimeRangeRequestToWireTyped(value?: Node2dTimeRangeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'node': Node2dToJSON(value['node']),
+        'node': Node2dToWire(value['node']),
     };
 }
 

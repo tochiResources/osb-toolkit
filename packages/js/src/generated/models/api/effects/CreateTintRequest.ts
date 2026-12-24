@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -52,36 +52,36 @@ export function instanceOfCreateTintRequest(value: object): value is CreateTintR
 /**
  * Decodes JSON data into `CreateTintRequest`.
  */
-export function CreateTintRequestFromJSON(json: any): CreateTintRequest {
-    return CreateTintRequestFromJSONTyped(json, false);
+export function CreateTintRequestFromWire(json: any): CreateTintRequest {
+    return CreateTintRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateTintRequest`, optionally ignoring discriminators.
  */
-export function CreateTintRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateTintRequest {
+export function CreateTintRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateTintRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'amount': json['amount'] === undefined ? undefined : json['amount'] === null ? null : json['amount'],
-        'black': json['black'] === undefined ? undefined : json['black'] === null ? null : Color4FromJSON(json['black']),
-        'white': json['white'] === undefined ? undefined : json['white'] === null ? null : Color4FromJSON(json['white']),
+        'black': json['black'] === undefined ? undefined : json['black'] === null ? null : Color4FromWire(json['black']),
+        'white': json['white'] === undefined ? undefined : json['white'] === null ? null : Color4FromWire(json['white']),
     };
 }
 
 /**
  * Encodes `CreateTintRequest` as JSON-compatible data.
  */
-export function CreateTintRequestToJSON(json: any): CreateTintRequest {
-    return CreateTintRequestToJSONTyped(json, false);
+export function CreateTintRequestToWire(json: any): CreateTintRequest {
+    return CreateTintRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateTintRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateTintRequestToJSONTyped(value?: CreateTintRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateTintRequestToWireTyped(value?: CreateTintRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -89,8 +89,8 @@ export function CreateTintRequestToJSONTyped(value?: CreateTintRequest | null, i
     return {
         
         'amount': value['amount'],
-        'black': Color4ToJSON(value['black']),
-        'white': Color4ToJSON(value['white']),
+        'black': Color4ToWire(value['black']),
+        'white': Color4ToWire(value['white']),
     };
 }
 

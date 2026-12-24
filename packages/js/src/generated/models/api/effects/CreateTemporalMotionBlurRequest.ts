@@ -53,14 +53,14 @@ export function instanceOfCreateTemporalMotionBlurRequest(value: object): value 
 /**
  * Decodes JSON data into `CreateTemporalMotionBlurRequest`.
  */
-export function CreateTemporalMotionBlurRequestFromJSON(json: any): CreateTemporalMotionBlurRequest {
-    return CreateTemporalMotionBlurRequestFromJSONTyped(json, false);
+export function CreateTemporalMotionBlurRequestFromWire(json: any): CreateTemporalMotionBlurRequest {
+    return CreateTemporalMotionBlurRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateTemporalMotionBlurRequest`, optionally ignoring discriminators.
  */
-export function CreateTemporalMotionBlurRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateTemporalMotionBlurRequest {
+export function CreateTemporalMotionBlurRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateTemporalMotionBlurRequest {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function CreateTemporalMotionBlurRequestFromJSONTyped(json: any, ignoreDi
 /**
  * Encodes `CreateTemporalMotionBlurRequest` as JSON-compatible data.
  */
-export function CreateTemporalMotionBlurRequestToJSON(json: any): CreateTemporalMotionBlurRequest {
-    return CreateTemporalMotionBlurRequestToJSONTyped(json, false);
+export function CreateTemporalMotionBlurRequestToWire(json: any): CreateTemporalMotionBlurRequest {
+    return CreateTemporalMotionBlurRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateTemporalMotionBlurRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateTemporalMotionBlurRequestToJSONTyped(value?: CreateTemporalMotionBlurRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateTemporalMotionBlurRequestToWireTyped(value?: CreateTemporalMotionBlurRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

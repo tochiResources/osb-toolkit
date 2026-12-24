@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Quaternion } from '../../core/Quaternion';
 import {
-    QuaternionFromJSON,
-    QuaternionFromJSONTyped,
-    QuaternionToJSON,
-    QuaternionToJSONTyped,
+    QuaternionFromWire,
+    QuaternionFromWireTyped,
+    QuaternionToWire,
+    QuaternionToWireTyped,
 } from '../../core/Quaternion';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfQuaternionLengthRequest(value: object): value is Quate
 /**
  * Decodes JSON data into `QuaternionLengthRequest`.
  */
-export function QuaternionLengthRequestFromJSON(json: any): QuaternionLengthRequest {
-    return QuaternionLengthRequestFromJSONTyped(json, false);
+export function QuaternionLengthRequestFromWire(json: any): QuaternionLengthRequest {
+    return QuaternionLengthRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `QuaternionLengthRequest`, optionally ignoring discriminators.
  */
-export function QuaternionLengthRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): QuaternionLengthRequest {
+export function QuaternionLengthRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): QuaternionLengthRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'quaternion': QuaternionFromJSON(json['quaternion']),
+        'quaternion': QuaternionFromWire(json['quaternion']),
     };
 }
 
 /**
  * Encodes `QuaternionLengthRequest` as JSON-compatible data.
  */
-export function QuaternionLengthRequestToJSON(json: any): QuaternionLengthRequest {
-    return QuaternionLengthRequestToJSONTyped(json, false);
+export function QuaternionLengthRequestToWire(json: any): QuaternionLengthRequest {
+    return QuaternionLengthRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `QuaternionLengthRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function QuaternionLengthRequestToJSONTyped(value?: QuaternionLengthRequest | null, ignoreDiscriminator: boolean = false): any {
+export function QuaternionLengthRequestToWireTyped(value?: QuaternionLengthRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'quaternion': QuaternionToJSON(value['quaternion']),
+        'quaternion': QuaternionToWire(value['quaternion']),
     };
 }
 

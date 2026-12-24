@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingValueFromJSON,
-    EasingValueFromJSONTyped,
-    EasingValueToJSON,
-    EasingValueToJSONTyped,
+    EasingValueFromWire,
+    EasingValueFromWireTyped,
+    EasingValueToWire,
+    EasingValueToWireTyped,
 } from '../../easing/EasingValue';
 
 /**
@@ -49,20 +49,20 @@ export function instanceOfEasingValueRequest(value: object): value is EasingValu
 /**
  * Decodes JSON data into `EasingValueRequest`.
  */
-export function EasingValueRequestFromJSON(json: any): EasingValueRequest {
-    return EasingValueRequestFromJSONTyped(json, false);
+export function EasingValueRequestFromWire(json: any): EasingValueRequest {
+    return EasingValueRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EasingValueRequest`, optionally ignoring discriminators.
  */
-export function EasingValueRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): EasingValueRequest {
+export function EasingValueRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): EasingValueRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromWire(json['easing']),
         't': json['t'],
     };
 }
@@ -70,21 +70,21 @@ export function EasingValueRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `EasingValueRequest` as JSON-compatible data.
  */
-export function EasingValueRequestToJSON(json: any): EasingValueRequest {
-    return EasingValueRequestToJSONTyped(json, false);
+export function EasingValueRequestToWire(json: any): EasingValueRequest {
+    return EasingValueRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `EasingValueRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EasingValueRequestToJSONTyped(value?: EasingValueRequest | null, ignoreDiscriminator: boolean = false): any {
+export function EasingValueRequestToWireTyped(value?: EasingValueRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easing': EasingValueToJSON(value['easing']),
+        'easing': EasingValueToWire(value['easing']),
         't': value['t'],
     };
 }

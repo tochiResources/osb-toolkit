@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Box2 } from '../../core/Box2';
 import {
-    Box2FromJSON,
-    Box2FromJSONTyped,
-    Box2ToJSON,
-    Box2ToJSONTyped,
+    Box2FromWire,
+    Box2FromWireTyped,
+    Box2ToWire,
+    Box2ToWireTyped,
 } from '../../core/Box2';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -57,43 +57,43 @@ export function instanceOfBox2ContainsRequest(value: object): value is Box2Conta
 /**
  * Decodes JSON data into `Box2ContainsRequest`.
  */
-export function Box2ContainsRequestFromJSON(json: any): Box2ContainsRequest {
-    return Box2ContainsRequestFromJSONTyped(json, false);
+export function Box2ContainsRequestFromWire(json: any): Box2ContainsRequest {
+    return Box2ContainsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Box2ContainsRequest`, optionally ignoring discriminators.
  */
-export function Box2ContainsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Box2ContainsRequest {
+export function Box2ContainsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Box2ContainsRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'point': Vector2FromJSON(json['point']),
-        'value': Box2FromJSON(json['value']),
+        'point': Vector2FromWire(json['point']),
+        'value': Box2FromWire(json['value']),
     };
 }
 
 /**
  * Encodes `Box2ContainsRequest` as JSON-compatible data.
  */
-export function Box2ContainsRequestToJSON(json: any): Box2ContainsRequest {
-    return Box2ContainsRequestToJSONTyped(json, false);
+export function Box2ContainsRequestToWire(json: any): Box2ContainsRequest {
+    return Box2ContainsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Box2ContainsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Box2ContainsRequestToJSONTyped(value?: Box2ContainsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Box2ContainsRequestToWireTyped(value?: Box2ContainsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'point': Vector2ToJSON(value['point']),
-        'value': Box2ToJSON(value['value']),
+        'point': Vector2ToWire(value['point']),
+        'value': Box2ToWire(value['value']),
     };
 }
 

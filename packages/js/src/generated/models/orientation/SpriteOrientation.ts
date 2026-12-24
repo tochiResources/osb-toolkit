@@ -16,44 +16,44 @@ import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../.
 import type { SpriteOrientationAutoFlip } from './SpriteOrientationAutoFlip';
 import {
     instanceOfSpriteOrientationAutoFlip,
-    SpriteOrientationAutoFlipFromJSON,
-    SpriteOrientationAutoFlipFromJSONTyped,
-    SpriteOrientationAutoFlipToJSON,
+    SpriteOrientationAutoFlipFromWire,
+    SpriteOrientationAutoFlipFromWireTyped,
+    SpriteOrientationAutoFlipToWire,
 } from './SpriteOrientationAutoFlip';
 import type { SpriteOrientationBillboard } from './SpriteOrientationBillboard';
 import {
     instanceOfSpriteOrientationBillboard,
-    SpriteOrientationBillboardFromJSON,
-    SpriteOrientationBillboardFromJSONTyped,
-    SpriteOrientationBillboardToJSON,
+    SpriteOrientationBillboardFromWire,
+    SpriteOrientationBillboardFromWireTyped,
+    SpriteOrientationBillboardToWire,
 } from './SpriteOrientationBillboard';
 import type { SpriteOrientationFree } from './SpriteOrientationFree';
 import {
     instanceOfSpriteOrientationFree,
-    SpriteOrientationFreeFromJSON,
-    SpriteOrientationFreeFromJSONTyped,
-    SpriteOrientationFreeToJSON,
+    SpriteOrientationFreeFromWire,
+    SpriteOrientationFreeFromWireTyped,
+    SpriteOrientationFreeToWire,
 } from './SpriteOrientationFree';
 import type { SpriteOrientationHybrid } from './SpriteOrientationHybrid';
 import {
     instanceOfSpriteOrientationHybrid,
-    SpriteOrientationHybridFromJSON,
-    SpriteOrientationHybridFromJSONTyped,
-    SpriteOrientationHybridToJSON,
+    SpriteOrientationHybridFromWire,
+    SpriteOrientationHybridFromWireTyped,
+    SpriteOrientationHybridToWire,
 } from './SpriteOrientationHybrid';
 import type { SpriteOrientationLegacy } from './SpriteOrientationLegacy';
 import {
     instanceOfSpriteOrientationLegacy,
-    SpriteOrientationLegacyFromJSON,
-    SpriteOrientationLegacyFromJSONTyped,
-    SpriteOrientationLegacyToJSON,
+    SpriteOrientationLegacyFromWire,
+    SpriteOrientationLegacyFromWireTyped,
+    SpriteOrientationLegacyToWire,
 } from './SpriteOrientationLegacy';
 import type { SpriteOrientationMesh } from './SpriteOrientationMesh';
 import {
     instanceOfSpriteOrientationMesh,
-    SpriteOrientationMeshFromJSON,
-    SpriteOrientationMeshFromJSONTyped,
-    SpriteOrientationMeshToJSON,
+    SpriteOrientationMeshFromWire,
+    SpriteOrientationMeshFromWireTyped,
+    SpriteOrientationMeshToWire,
 } from './SpriteOrientationMesh';
 
 /**
@@ -67,14 +67,14 @@ export type SpriteOrientation = SpriteOrientationAutoFlip | SpriteOrientationBil
 /**
  * Decodes JSON data into `SpriteOrientation`.
  */
-export function SpriteOrientationFromJSON(json: any): SpriteOrientation {
-    return SpriteOrientationFromJSONTyped(json, false);
+export function SpriteOrientationFromWire(json: any): SpriteOrientation {
+    return SpriteOrientationFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SpriteOrientation`, optionally ignoring discriminators.
  */
-export function SpriteOrientationFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteOrientation {
+export function SpriteOrientationFromWireTyped(json: any, ignoreDiscriminator: boolean): SpriteOrientation {
     if (json == null) {
         return json;
     }
@@ -82,22 +82,22 @@ export function SpriteOrientationFromJSONTyped(json: any, ignoreDiscriminator: b
         return json;
     }
     if (instanceOfSpriteOrientationAutoFlip(json)) {
-        return SpriteOrientationAutoFlipFromJSONTyped(json, true);
+        return SpriteOrientationAutoFlipFromWireTyped(json, true);
     }
     if (instanceOfSpriteOrientationBillboard(json)) {
-        return SpriteOrientationBillboardFromJSONTyped(json, true);
+        return SpriteOrientationBillboardFromWireTyped(json, true);
     }
     if (instanceOfSpriteOrientationFree(json)) {
-        return SpriteOrientationFreeFromJSONTyped(json, true);
+        return SpriteOrientationFreeFromWireTyped(json, true);
     }
     if (instanceOfSpriteOrientationHybrid(json)) {
-        return SpriteOrientationHybridFromJSONTyped(json, true);
+        return SpriteOrientationHybridFromWireTyped(json, true);
     }
     if (instanceOfSpriteOrientationLegacy(json)) {
-        return SpriteOrientationLegacyFromJSONTyped(json, true);
+        return SpriteOrientationLegacyFromWireTyped(json, true);
     }
     if (instanceOfSpriteOrientationMesh(json)) {
-        return SpriteOrientationMeshFromJSONTyped(json, true);
+        return SpriteOrientationMeshFromWireTyped(json, true);
     }
     return {} as any;
 }
@@ -105,14 +105,14 @@ export function SpriteOrientationFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `SpriteOrientation` as JSON-compatible data.
  */
-export function SpriteOrientationToJSON(json: any): any {
-    return SpriteOrientationToJSONTyped(json, false);
+export function SpriteOrientationToWire(json: any): any {
+    return SpriteOrientationToWireTyped(json, false);
 }
 
 /**
  * Encodes `SpriteOrientation` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpriteOrientationToJSONTyped(value?: SpriteOrientation | null, ignoreDiscriminator: boolean = false): any {
+export function SpriteOrientationToWireTyped(value?: SpriteOrientation | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -120,22 +120,22 @@ export function SpriteOrientationToJSONTyped(value?: SpriteOrientation | null, i
         return value;
     }
     if (instanceOfSpriteOrientationAutoFlip(value)) {
-        return SpriteOrientationAutoFlipToJSON(value as SpriteOrientationAutoFlip);
+        return SpriteOrientationAutoFlipToWire(value as SpriteOrientationAutoFlip);
     }
     if (instanceOfSpriteOrientationBillboard(value)) {
-        return SpriteOrientationBillboardToJSON(value as SpriteOrientationBillboard);
+        return SpriteOrientationBillboardToWire(value as SpriteOrientationBillboard);
     }
     if (instanceOfSpriteOrientationFree(value)) {
-        return SpriteOrientationFreeToJSON(value as SpriteOrientationFree);
+        return SpriteOrientationFreeToWire(value as SpriteOrientationFree);
     }
     if (instanceOfSpriteOrientationHybrid(value)) {
-        return SpriteOrientationHybridToJSON(value as SpriteOrientationHybrid);
+        return SpriteOrientationHybridToWire(value as SpriteOrientationHybrid);
     }
     if (instanceOfSpriteOrientationLegacy(value)) {
-        return SpriteOrientationLegacyToJSON(value as SpriteOrientationLegacy);
+        return SpriteOrientationLegacyToWire(value as SpriteOrientationLegacy);
     }
     if (instanceOfSpriteOrientationMesh(value)) {
-        return SpriteOrientationMeshToJSON(value as SpriteOrientationMesh);
+        return SpriteOrientationMeshToWire(value as SpriteOrientationMesh);
     }
     return {};
 }

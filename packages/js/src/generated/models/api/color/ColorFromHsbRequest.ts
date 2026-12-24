@@ -53,14 +53,14 @@ export function instanceOfColorFromHsbRequest(value: object): value is ColorFrom
 /**
  * Decodes JSON data into `ColorFromHsbRequest`.
  */
-export function ColorFromHsbRequestFromJSON(json: any): ColorFromHsbRequest {
-    return ColorFromHsbRequestFromJSONTyped(json, false);
+export function ColorFromHsbRequestFromWire(json: any): ColorFromHsbRequest {
+    return ColorFromHsbRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorFromHsbRequest`, optionally ignoring discriminators.
  */
-export function ColorFromHsbRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorFromHsbRequest {
+export function ColorFromHsbRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorFromHsbRequest {
     if (json == null) {
         return json;
     }
@@ -76,14 +76,14 @@ export function ColorFromHsbRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `ColorFromHsbRequest` as JSON-compatible data.
  */
-export function ColorFromHsbRequestToJSON(json: any): ColorFromHsbRequest {
-    return ColorFromHsbRequestToJSONTyped(json, false);
+export function ColorFromHsbRequestToWire(json: any): ColorFromHsbRequest {
+    return ColorFromHsbRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorFromHsbRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorFromHsbRequestToJSONTyped(value?: ColorFromHsbRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorFromHsbRequestToWireTyped(value?: ColorFromHsbRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

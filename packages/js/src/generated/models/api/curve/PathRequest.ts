@@ -38,14 +38,14 @@ export function instanceOfPathRequest(value: object): value is PathRequest {
 /**
  * Decodes JSON data into `PathRequest`.
  */
-export function PathRequestFromJSON(json: any): PathRequest {
-    return PathRequestFromJSONTyped(json, false);
+export function PathRequestFromWire(json: any): PathRequest {
+    return PathRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `PathRequest`, optionally ignoring discriminators.
  */
-export function PathRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): PathRequest {
+export function PathRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): PathRequest {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function PathRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `PathRequest` as JSON-compatible data.
  */
-export function PathRequestToJSON(json: any): PathRequest {
-    return PathRequestToJSONTyped(json, false);
+export function PathRequestToWire(json: any): PathRequest {
+    return PathRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `PathRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function PathRequestToJSONTyped(value?: PathRequest | null, ignoreDiscriminator: boolean = false): any {
+export function PathRequestToWireTyped(value?: PathRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

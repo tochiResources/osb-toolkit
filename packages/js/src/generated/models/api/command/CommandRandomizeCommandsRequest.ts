@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 
 /**
@@ -57,20 +57,20 @@ export function instanceOfCommandRandomizeCommandsRequest(value: object): value 
 /**
  * Decodes JSON data into `CommandRandomizeCommandsRequest`.
  */
-export function CommandRandomizeCommandsRequestFromJSON(json: any): CommandRandomizeCommandsRequest {
-    return CommandRandomizeCommandsRequestFromJSONTyped(json, false);
+export function CommandRandomizeCommandsRequestFromWire(json: any): CommandRandomizeCommandsRequest {
+    return CommandRandomizeCommandsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandRandomizeCommandsRequest`, optionally ignoring discriminators.
  */
-export function CommandRandomizeCommandsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandRandomizeCommandsRequest {
+export function CommandRandomizeCommandsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandRandomizeCommandsRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
+        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
         'max': json['max'] === undefined ? undefined : json['max'] === null ? null : json['max'],
         'min': json['min'] === undefined ? undefined : json['min'] === null ? null : json['min'],
         'seed': json['seed'] === undefined ? undefined : json['seed'] === null ? null : json['seed'],
@@ -80,21 +80,21 @@ export function CommandRandomizeCommandsRequestFromJSONTyped(json: any, ignoreDi
 /**
  * Encodes `CommandRandomizeCommandsRequest` as JSON-compatible data.
  */
-export function CommandRandomizeCommandsRequestToJSON(json: any): CommandRandomizeCommandsRequest {
-    return CommandRandomizeCommandsRequestToJSONTyped(json, false);
+export function CommandRandomizeCommandsRequestToWire(json: any): CommandRandomizeCommandsRequest {
+    return CommandRandomizeCommandsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandRandomizeCommandsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandRandomizeCommandsRequestToJSONTyped(value?: CommandRandomizeCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CommandRandomizeCommandsRequestToWireTyped(value?: CommandRandomizeCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
+        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
         'max': value['max'],
         'min': value['min'],
         'seed': value['seed'],

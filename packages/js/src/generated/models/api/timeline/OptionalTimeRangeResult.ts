@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { TimeRangeResult } from './TimeRangeResult';
 import {
-    TimeRangeResultFromJSON,
-    TimeRangeResultFromJSONTyped,
-    TimeRangeResultToJSON,
-    TimeRangeResultToJSONTyped,
+    TimeRangeResultFromWire,
+    TimeRangeResultFromWireTyped,
+    TimeRangeResultToWire,
+    TimeRangeResultToWireTyped,
 } from './TimeRangeResult';
 
 /**
@@ -44,41 +44,41 @@ export function instanceOfOptionalTimeRangeResult(value: object): value is Optio
 /**
  * Decodes JSON data into `OptionalTimeRangeResult`.
  */
-export function OptionalTimeRangeResultFromJSON(json: any): OptionalTimeRangeResult {
-    return OptionalTimeRangeResultFromJSONTyped(json, false);
+export function OptionalTimeRangeResultFromWire(json: any): OptionalTimeRangeResult {
+    return OptionalTimeRangeResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OptionalTimeRangeResult`, optionally ignoring discriminators.
  */
-export function OptionalTimeRangeResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptionalTimeRangeResult {
+export function OptionalTimeRangeResultFromWireTyped(json: any, ignoreDiscriminator: boolean): OptionalTimeRangeResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'value': json['value'] === undefined ? undefined : json['value'] === null ? null : TimeRangeResultFromJSON(json['value']),
+        'value': json['value'] === undefined ? undefined : json['value'] === null ? null : TimeRangeResultFromWire(json['value']),
     };
 }
 
 /**
  * Encodes `OptionalTimeRangeResult` as JSON-compatible data.
  */
-export function OptionalTimeRangeResultToJSON(json: any): OptionalTimeRangeResult {
-    return OptionalTimeRangeResultToJSONTyped(json, false);
+export function OptionalTimeRangeResultToWire(json: any): OptionalTimeRangeResult {
+    return OptionalTimeRangeResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `OptionalTimeRangeResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OptionalTimeRangeResultToJSONTyped(value?: OptionalTimeRangeResult | null, ignoreDiscriminator: boolean = false): any {
+export function OptionalTimeRangeResultToWireTyped(value?: OptionalTimeRangeResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'value': TimeRangeResultToJSON(value['value']),
+        'value': TimeRangeResultToWire(value['value']),
     };
 }
 

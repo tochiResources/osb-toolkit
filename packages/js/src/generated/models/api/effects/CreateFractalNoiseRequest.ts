@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -144,14 +144,14 @@ export function instanceOfCreateFractalNoiseRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateFractalNoiseRequest`.
  */
-export function CreateFractalNoiseRequestFromJSON(json: any): CreateFractalNoiseRequest {
-    return CreateFractalNoiseRequestFromJSONTyped(json, false);
+export function CreateFractalNoiseRequestFromWire(json: any): CreateFractalNoiseRequest {
+    return CreateFractalNoiseRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateFractalNoiseRequest`, optionally ignoring discriminators.
  */
-export function CreateFractalNoiseRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateFractalNoiseRequest {
+export function CreateFractalNoiseRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateFractalNoiseRequest {
     if (json == null) {
         return json;
     }
@@ -173,10 +173,10 @@ export function CreateFractalNoiseRequestFromJSONTyped(json: any, ignoreDiscrimi
         'overflow': json['overflow'] === undefined ? undefined : json['overflow'] === null ? null : json['overflow'],
         'subSettingsCenterSubscale': json['subSettingsCenterSubscale'] === undefined ? undefined : json['subSettingsCenterSubscale'] === null ? null : json['subSettingsCenterSubscale'],
         'subSettingsSubInfluence': json['subSettingsSubInfluence'] === undefined ? undefined : json['subSettingsSubInfluence'] === null ? null : json['subSettingsSubInfluence'],
-        'subSettingsSubOffset': json['subSettingsSubOffset'] === undefined ? undefined : json['subSettingsSubOffset'] === null ? null : Vector2FromJSON(json['subSettingsSubOffset']),
+        'subSettingsSubOffset': json['subSettingsSubOffset'] === undefined ? undefined : json['subSettingsSubOffset'] === null ? null : Vector2FromWire(json['subSettingsSubOffset']),
         'subSettingsSubRotation': json['subSettingsSubRotation'] === undefined ? undefined : json['subSettingsSubRotation'] === null ? null : json['subSettingsSubRotation'],
         'subSettingsSubScaling': json['subSettingsSubScaling'] === undefined ? undefined : json['subSettingsSubScaling'] === null ? null : json['subSettingsSubScaling'],
-        'transformOffset': json['transformOffset'] === undefined ? undefined : json['transformOffset'] === null ? null : Vector2FromJSON(json['transformOffset']),
+        'transformOffset': json['transformOffset'] === undefined ? undefined : json['transformOffset'] === null ? null : Vector2FromWire(json['transformOffset']),
         'transformPerspectiveOffset': json['transformPerspectiveOffset'] === undefined ? undefined : json['transformPerspectiveOffset'] === null ? null : json['transformPerspectiveOffset'],
         'transformRotation': json['transformRotation'] === undefined ? undefined : json['transformRotation'] === null ? null : json['transformRotation'],
         'transformScale': json['transformScale'] === undefined ? undefined : json['transformScale'] === null ? null : json['transformScale'],
@@ -189,14 +189,14 @@ export function CreateFractalNoiseRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateFractalNoiseRequest` as JSON-compatible data.
  */
-export function CreateFractalNoiseRequestToJSON(json: any): CreateFractalNoiseRequest {
-    return CreateFractalNoiseRequestToJSONTyped(json, false);
+export function CreateFractalNoiseRequestToWire(json: any): CreateFractalNoiseRequest {
+    return CreateFractalNoiseRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateFractalNoiseRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateFractalNoiseRequestToJSONTyped(value?: CreateFractalNoiseRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateFractalNoiseRequestToWireTyped(value?: CreateFractalNoiseRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -219,10 +219,10 @@ export function CreateFractalNoiseRequestToJSONTyped(value?: CreateFractalNoiseR
         'overflow': value['overflow'],
         'subSettingsCenterSubscale': value['subSettingsCenterSubscale'],
         'subSettingsSubInfluence': value['subSettingsSubInfluence'],
-        'subSettingsSubOffset': Vector2ToJSON(value['subSettingsSubOffset']),
+        'subSettingsSubOffset': Vector2ToWire(value['subSettingsSubOffset']),
         'subSettingsSubRotation': value['subSettingsSubRotation'],
         'subSettingsSubScaling': value['subSettingsSubScaling'],
-        'transformOffset': Vector2ToJSON(value['transformOffset']),
+        'transformOffset': Vector2ToWire(value['transformOffset']),
         'transformPerspectiveOffset': value['transformPerspectiveOffset'],
         'transformRotation': value['transformRotation'],
         'transformScale': value['transformScale'],

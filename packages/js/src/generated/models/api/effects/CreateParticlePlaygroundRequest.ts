@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -435,14 +435,14 @@ export function instanceOfCreateParticlePlaygroundRequest(value: object): value 
 /**
  * Decodes JSON data into `CreateParticlePlaygroundRequest`.
  */
-export function CreateParticlePlaygroundRequestFromJSON(json: any): CreateParticlePlaygroundRequest {
-    return CreateParticlePlaygroundRequestFromJSONTyped(json, false);
+export function CreateParticlePlaygroundRequestFromWire(json: any): CreateParticlePlaygroundRequest {
+    return CreateParticlePlaygroundRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateParticlePlaygroundRequest`, optionally ignoring discriminators.
  */
-export function CreateParticlePlaygroundRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateParticlePlaygroundRequest {
+export function CreateParticlePlaygroundRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateParticlePlaygroundRequest {
     if (json == null) {
         return json;
     }
@@ -450,9 +450,9 @@ export function CreateParticlePlaygroundRequestFromJSONTyped(json: any, ignoreDi
         
         'cannonBarrelAngle': json['cannonBarrelAngle'] === undefined ? undefined : json['cannonBarrelAngle'] === null ? null : json['cannonBarrelAngle'],
         'cannonBarrelRadius': json['cannonBarrelRadius'] === undefined ? undefined : json['cannonBarrelRadius'] === null ? null : json['cannonBarrelRadius'],
-        'cannonCannonColor': json['cannonCannonColor'] === undefined ? undefined : json['cannonCannonColor'] === null ? null : Color4FromJSON(json['cannonCannonColor']),
+        'cannonCannonColor': json['cannonCannonColor'] === undefined ? undefined : json['cannonCannonColor'] === null ? null : Color4FromWire(json['cannonCannonColor']),
         'cannonCannonParticleRadius': json['cannonCannonParticleRadius'] === undefined ? undefined : json['cannonCannonParticleRadius'] === null ? null : json['cannonCannonParticleRadius'],
-        'cannonCannonPosition': json['cannonCannonPosition'] === undefined ? undefined : json['cannonCannonPosition'] === null ? null : Vector2FromJSON(json['cannonCannonPosition']),
+        'cannonCannonPosition': json['cannonCannonPosition'] === undefined ? undefined : json['cannonCannonPosition'] === null ? null : Vector2FromWire(json['cannonCannonPosition']),
         'cannonDirectionRandomSpread': json['cannonDirectionRandomSpread'] === undefined ? undefined : json['cannonDirectionRandomSpread'] === null ? null : json['cannonDirectionRandomSpread'],
         'cannonParticlesPerSecond': json['cannonParticlesPerSecond'] === undefined ? undefined : json['cannonParticlesPerSecond'] === null ? null : json['cannonParticlesPerSecond'],
         'cannonVelocity': json['cannonVelocity'] === undefined ? undefined : json['cannonVelocity'] === null ? null : json['cannonVelocity'],
@@ -483,10 +483,10 @@ export function CreateParticlePlaygroundRequestFromJSONTyped(json: any, ignoreDi
         'gravityGravityDirection': json['gravityGravityDirection'] === undefined ? undefined : json['gravityGravityDirection'] === null ? null : json['gravityGravityDirection'],
         'gravityGravityForce': json['gravityGravityForce'] === undefined ? undefined : json['gravityGravityForce'] === null ? null : json['gravityGravityForce'],
         'gravityGravityForceRandomSpread': json['gravityGravityForceRandomSpread'] === undefined ? undefined : json['gravityGravityForceRandomSpread'] === null ? null : json['gravityGravityForceRandomSpread'],
-        'gridGridColor': json['gridGridColor'] === undefined ? undefined : json['gridGridColor'] === null ? null : Color4FromJSON(json['gridGridColor']),
+        'gridGridColor': json['gridGridColor'] === undefined ? undefined : json['gridGridColor'] === null ? null : Color4FromWire(json['gridGridColor']),
         'gridGridHeight': json['gridGridHeight'] === undefined ? undefined : json['gridGridHeight'] === null ? null : json['gridGridHeight'],
         'gridGridParticleRadius': json['gridGridParticleRadius'] === undefined ? undefined : json['gridGridParticleRadius'] === null ? null : json['gridGridParticleRadius'],
-        'gridGridPosition': json['gridGridPosition'] === undefined ? undefined : json['gridGridPosition'] === null ? null : Vector2FromJSON(json['gridGridPosition']),
+        'gridGridPosition': json['gridGridPosition'] === undefined ? undefined : json['gridGridPosition'] === null ? null : Vector2FromWire(json['gridGridPosition']),
         'gridGridWidth': json['gridGridWidth'] === undefined ? undefined : json['gridGridWidth'] === null ? null : json['gridGridWidth'],
         'gridParticlesAcross': json['gridParticlesAcross'] === undefined ? undefined : json['gridParticlesAcross'] === null ? null : json['gridParticlesAcross'],
         'gridParticlesDown': json['gridParticlesDown'] === undefined ? undefined : json['gridParticlesDown'] === null ? null : json['gridParticlesDown'],
@@ -551,14 +551,14 @@ export function CreateParticlePlaygroundRequestFromJSONTyped(json: any, ignoreDi
 /**
  * Encodes `CreateParticlePlaygroundRequest` as JSON-compatible data.
  */
-export function CreateParticlePlaygroundRequestToJSON(json: any): CreateParticlePlaygroundRequest {
-    return CreateParticlePlaygroundRequestToJSONTyped(json, false);
+export function CreateParticlePlaygroundRequestToWire(json: any): CreateParticlePlaygroundRequest {
+    return CreateParticlePlaygroundRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateParticlePlaygroundRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateParticlePlaygroundRequestToJSONTyped(value?: CreateParticlePlaygroundRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateParticlePlaygroundRequestToWireTyped(value?: CreateParticlePlaygroundRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -567,9 +567,9 @@ export function CreateParticlePlaygroundRequestToJSONTyped(value?: CreateParticl
         
         'cannonBarrelAngle': value['cannonBarrelAngle'],
         'cannonBarrelRadius': value['cannonBarrelRadius'],
-        'cannonCannonColor': Color4ToJSON(value['cannonCannonColor']),
+        'cannonCannonColor': Color4ToWire(value['cannonCannonColor']),
         'cannonCannonParticleRadius': value['cannonCannonParticleRadius'],
-        'cannonCannonPosition': Vector2ToJSON(value['cannonCannonPosition']),
+        'cannonCannonPosition': Vector2ToWire(value['cannonCannonPosition']),
         'cannonDirectionRandomSpread': value['cannonDirectionRandomSpread'],
         'cannonParticlesPerSecond': value['cannonParticlesPerSecond'],
         'cannonVelocity': value['cannonVelocity'],
@@ -600,10 +600,10 @@ export function CreateParticlePlaygroundRequestToJSONTyped(value?: CreateParticl
         'gravityGravityDirection': value['gravityGravityDirection'],
         'gravityGravityForce': value['gravityGravityForce'],
         'gravityGravityForceRandomSpread': value['gravityGravityForceRandomSpread'],
-        'gridGridColor': Color4ToJSON(value['gridGridColor']),
+        'gridGridColor': Color4ToWire(value['gridGridColor']),
         'gridGridHeight': value['gridGridHeight'],
         'gridGridParticleRadius': value['gridGridParticleRadius'],
-        'gridGridPosition': Vector2ToJSON(value['gridGridPosition']),
+        'gridGridPosition': Vector2ToWire(value['gridGridPosition']),
         'gridGridWidth': value['gridGridWidth'],
         'gridParticlesAcross': value['gridParticlesAcross'],
         'gridParticlesDown': value['gridParticlesDown'],

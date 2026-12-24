@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { Node2d } from '../storyboard/Node2d';
 import {
-    Node2dFromJSON,
-    Node2dFromJSONTyped,
-    Node2dToJSON,
-    Node2dToJSONTyped,
+    Node2dFromWire,
+    Node2dFromWireTyped,
+    Node2dToWire,
+    Node2dToWireTyped,
 } from '../storyboard/Node2d';
 import type { TimelineContext } from '../timeline/TimelineContext';
 import {
-    TimelineContextFromJSON,
-    TimelineContextFromJSONTyped,
-    TimelineContextToJSON,
-    TimelineContextToJSONTyped,
+    TimelineContextFromWire,
+    TimelineContextFromWireTyped,
+    TimelineContextToWire,
+    TimelineContextToWireTyped,
 } from '../timeline/TimelineContext';
 
 /**
@@ -74,14 +74,14 @@ export function instanceOfScene2d(value: object): value is Scene2d {
 /**
  * Decodes JSON data into `Scene2d`.
  */
-export function Scene2dFromJSON(json: any): Scene2d {
-    return Scene2dFromJSONTyped(json, false);
+export function Scene2dFromWire(json: any): Scene2d {
+    return Scene2dFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Scene2d`, optionally ignoring discriminators.
  */
-export function Scene2dFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene2d {
+export function Scene2dFromWireTyped(json: any, ignoreDiscriminator: boolean): Scene2d {
     if (json == null) {
         return json;
     }
@@ -90,23 +90,23 @@ export function Scene2dFromJSONTyped(json: any, ignoreDiscriminator: boolean): S
         'endTime': json['endTime'] === undefined ? undefined : json['endTime'] === null ? null : json['endTime'],
         'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'root': json['root'] == null ? undefined : Node2dFromJSON(json['root']),
+        'root': json['root'] == null ? undefined : Node2dFromWire(json['root']),
         'startTime': json['startTime'] === undefined ? undefined : json['startTime'] === null ? null : json['startTime'],
-        'timelines': json['timelines'] == null ? undefined : ((json['timelines'] as Array<any>).map(TimelineContextFromJSON)),
+        'timelines': json['timelines'] == null ? undefined : ((json['timelines'] as Array<any>).map(TimelineContextFromWire)),
     };
 }
 
 /**
  * Encodes `Scene2d` as JSON-compatible data.
  */
-export function Scene2dToJSON(json: any): Scene2d {
-    return Scene2dToJSONTyped(json, false);
+export function Scene2dToWire(json: any): Scene2d {
+    return Scene2dToWireTyped(json, false);
 }
 
 /**
  * Encodes `Scene2d` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Scene2dToJSONTyped(value?: Scene2d | null, ignoreDiscriminator: boolean = false): any {
+export function Scene2dToWireTyped(value?: Scene2d | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -116,9 +116,9 @@ export function Scene2dToJSONTyped(value?: Scene2d | null, ignoreDiscriminator: 
         'endTime': value['endTime'],
         'index': value['index'],
         'name': value['name'],
-        'root': Node2dToJSON(value['root']),
+        'root': Node2dToWire(value['root']),
         'startTime': value['startTime'],
-        'timelines': value['timelines'] == null ? undefined : ((value['timelines'] as Array<any>).map(TimelineContextToJSON)),
+        'timelines': value['timelines'] == null ? undefined : ((value['timelines'] as Array<any>).map(TimelineContextToWire)),
     };
 }
 

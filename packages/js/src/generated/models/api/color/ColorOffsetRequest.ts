@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { ColorSpace } from '../../color/ColorSpace';
 import {
-    ColorSpaceFromJSON,
-    ColorSpaceFromJSONTyped,
-    ColorSpaceToJSON,
-    ColorSpaceToJSONTyped,
+    ColorSpaceFromWire,
+    ColorSpaceFromWireTyped,
+    ColorSpaceToWire,
+    ColorSpaceToWireTyped,
 } from '../../color/ColorSpace';
 import type { Vector4 } from '../../core/Vector4';
 import {
-    Vector4FromJSON,
-    Vector4FromJSONTyped,
-    Vector4ToJSON,
-    Vector4ToJSONTyped,
+    Vector4FromWire,
+    Vector4FromWireTyped,
+    Vector4ToWire,
+    Vector4ToWireTyped,
 } from '../../core/Vector4';
 
 /**
@@ -70,45 +70,45 @@ export function instanceOfColorOffsetRequest(value: object): value is ColorOffse
 /**
  * Decodes JSON data into `ColorOffsetRequest`.
  */
-export function ColorOffsetRequestFromJSON(json: any): ColorOffsetRequest {
-    return ColorOffsetRequestFromJSONTyped(json, false);
+export function ColorOffsetRequestFromWire(json: any): ColorOffsetRequest {
+    return ColorOffsetRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorOffsetRequest`, optionally ignoring discriminators.
  */
-export function ColorOffsetRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorOffsetRequest {
+export function ColorOffsetRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorOffsetRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': Color4FromJSON(json['color']),
-        'delta': Vector4FromJSON(json['delta']),
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
+        'color': Color4FromWire(json['color']),
+        'delta': Vector4FromWire(json['delta']),
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromWire(json['space']),
     };
 }
 
 /**
  * Encodes `ColorOffsetRequest` as JSON-compatible data.
  */
-export function ColorOffsetRequestToJSON(json: any): ColorOffsetRequest {
-    return ColorOffsetRequestToJSONTyped(json, false);
+export function ColorOffsetRequestToWire(json: any): ColorOffsetRequest {
+    return ColorOffsetRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorOffsetRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorOffsetRequestToJSONTyped(value?: ColorOffsetRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorOffsetRequestToWireTyped(value?: ColorOffsetRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
-        'delta': Vector4ToJSON(value['delta']),
-        'space': ColorSpaceToJSON(value['space']),
+        'color': Color4ToWire(value['color']),
+        'delta': Vector4ToWire(value['delta']),
+        'space': ColorSpaceToWire(value['space']),
     };
 }
 

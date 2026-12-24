@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
+    Object2dFromWire,
+    Object2dFromWireTyped,
+    Object2dToWire,
+    Object2dToWireTyped,
 } from '../../storyboard/Object2d';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfObject2dTimeRequest(value: object): value is Object2dT
 /**
  * Decodes JSON data into `Object2dTimeRequest`.
  */
-export function Object2dTimeRequestFromJSON(json: any): Object2dTimeRequest {
-    return Object2dTimeRequestFromJSONTyped(json, false);
+export function Object2dTimeRequestFromWire(json: any): Object2dTimeRequest {
+    return Object2dTimeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Object2dTimeRequest`, optionally ignoring discriminators.
  */
-export function Object2dTimeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object2dTimeRequest {
+export function Object2dTimeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Object2dTimeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'object': Object2dFromJSON(json['object']),
+        'object': Object2dFromWire(json['object']),
         'time': json['time'],
     };
 }
@@ -71,21 +71,21 @@ export function Object2dTimeRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `Object2dTimeRequest` as JSON-compatible data.
  */
-export function Object2dTimeRequestToJSON(json: any): Object2dTimeRequest {
-    return Object2dTimeRequestToJSONTyped(json, false);
+export function Object2dTimeRequestToWire(json: any): Object2dTimeRequest {
+    return Object2dTimeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Object2dTimeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Object2dTimeRequestToJSONTyped(value?: Object2dTimeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Object2dTimeRequestToWireTyped(value?: Object2dTimeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'object': Object2dToJSON(value['object']),
+        'object': Object2dToWire(value['object']),
         'time': value['time'],
     };
 }

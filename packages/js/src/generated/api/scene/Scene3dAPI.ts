@@ -15,98 +15,98 @@
 import * as runtime from '../../runtime';
 import {
     type Camera2d,
-    Camera2dFromJSON,
-    Camera2dToJSON,
+    Camera2dFromWire,
+    Camera2dToWire,
 } from '../../models/index';
 import {
     type Camera3d,
-    Camera3dFromJSON,
-    Camera3dToJSON,
+    Camera3dFromWire,
+    Camera3dToWire,
 } from '../../models/index';
 import {
     type ColorResult,
-    ColorResultFromJSON,
-    ColorResultToJSON,
+    ColorResultFromWire,
+    ColorResultToWire,
 } from '../../models/index';
 import {
     type Node3d,
-    Node3dFromJSON,
-    Node3dToJSON,
+    Node3dFromWire,
+    Node3dToWire,
 } from '../../models/index';
 import {
     type Node3dCreateRequest,
-    Node3dCreateRequestFromJSON,
-    Node3dCreateRequestToJSON,
+    Node3dCreateRequestFromWire,
+    Node3dCreateRequestToWire,
 } from '../../models/index';
 import {
     type RuntimeObjectLookupRequest,
-    RuntimeObjectLookupRequestFromJSON,
-    RuntimeObjectLookupRequestToJSON,
+    RuntimeObjectLookupRequestFromWire,
+    RuntimeObjectLookupRequestToWire,
 } from '../../models/index';
 import {
     type ScalarResult,
-    ScalarResultFromJSON,
-    ScalarResultToJSON,
+    ScalarResultFromWire,
+    ScalarResultToWire,
 } from '../../models/index';
 import {
     type Scene3d,
-    Scene3dFromJSON,
-    Scene3dToJSON,
+    Scene3dFromWire,
+    Scene3dToWire,
 } from '../../models/index';
 import {
     type Scene3dAddTimelineRequest,
-    Scene3dAddTimelineRequestFromJSON,
-    Scene3dAddTimelineRequestToJSON,
+    Scene3dAddTimelineRequestFromWire,
+    Scene3dAddTimelineRequestToWire,
 } from '../../models/index';
 import {
     type Scene3dConfigureRequest,
-    Scene3dConfigureRequestFromJSON,
-    Scene3dConfigureRequestToJSON,
+    Scene3dConfigureRequestFromWire,
+    Scene3dConfigureRequestToWire,
 } from '../../models/index';
 import {
     type Scene3dInfo,
-    Scene3dInfoFromJSON,
-    Scene3dInfoToJSON,
+    Scene3dInfoFromWire,
+    Scene3dInfoToWire,
 } from '../../models/index';
 import {
     type Scene3dRequest,
-    Scene3dRequestFromJSON,
-    Scene3dRequestToJSON,
+    Scene3dRequestFromWire,
+    Scene3dRequestToWire,
 } from '../../models/index';
 import {
     type Scene3dState,
-    Scene3dStateFromJSON,
-    Scene3dStateToJSON,
+    Scene3dStateFromWire,
+    Scene3dStateToWire,
 } from '../../models/index';
 import {
     type Scene3dStateRequest,
-    Scene3dStateRequestFromJSON,
-    Scene3dStateRequestToJSON,
+    Scene3dStateRequestFromWire,
+    Scene3dStateRequestToWire,
 } from '../../models/index';
 import {
     type SceneCamera3dCreateRequest,
-    SceneCamera3dCreateRequestFromJSON,
-    SceneCamera3dCreateRequestToJSON,
+    SceneCamera3dCreateRequestFromWire,
+    SceneCamera3dCreateRequestToWire,
 } from '../../models/index';
 import {
     type SceneCameraCreateRequest,
-    SceneCameraCreateRequestFromJSON,
-    SceneCameraCreateRequestToJSON,
+    SceneCameraCreateRequestFromWire,
+    SceneCameraCreateRequestToWire,
 } from '../../models/index';
 import {
     type SceneCameraLookupRequest,
-    SceneCameraLookupRequestFromJSON,
-    SceneCameraLookupRequestToJSON,
+    SceneCameraLookupRequestFromWire,
+    SceneCameraLookupRequestToWire,
 } from '../../models/index';
 import {
     type SceneCameraValue,
-    SceneCameraValueFromJSON,
-    SceneCameraValueToJSON,
+    SceneCameraValueFromWire,
+    SceneCameraValueToWire,
 } from '../../models/index';
 import {
     type Vector3Result,
-    Vector3ResultFromJSON,
-    Vector3ResultToJSON,
+    Vector3ResultFromWire,
+    Vector3ResultToWire,
 } from '../../models/index';
 
 /**
@@ -137,9 +137,10 @@ export class Scene3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Scene3dAddTimelineRequestToJSON(requestParameters['scene3dAddTimelineRequest']),
+            body: Scene3dAddTimelineRequestToWire(scene3dAddTimelineRequest),
+            onProgress: (scene3dAddTimelineRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Scene3dFromJSON(response.json());
+        return Scene3dFromWire(response.json());
     }
 
     /**
@@ -164,9 +165,10 @@ export class Scene3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Scene3dStateRequestToJSON(requestParameters['scene3dStateRequest']),
+            body: Scene3dStateRequestToWire(scene3dStateRequest),
+            onProgress: (scene3dStateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -191,9 +193,10 @@ export class Scene3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Scene3dConfigureRequestToJSON(requestParameters['scene3dConfigureRequest']),
+            body: Scene3dConfigureRequestToWire(scene3dConfigureRequest),
+            onProgress: (scene3dConfigureRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Scene3dInfoFromJSON(response.json());
+        return Scene3dInfoFromWire(response.json());
     }
 
     /**
@@ -218,9 +221,10 @@ export class Scene3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SceneCameraCreateRequestToJSON(requestParameters['sceneCameraCreateRequest']),
+            body: SceneCameraCreateRequestToWire(sceneCameraCreateRequest),
+            onProgress: (sceneCameraCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Camera2dFromJSON(response.json());
+        return Camera2dFromWire(response.json());
     }
 
     /**
@@ -245,9 +249,10 @@ export class Scene3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SceneCamera3dCreateRequestToJSON(requestParameters['sceneCamera3dCreateRequest']),
+            body: SceneCamera3dCreateRequestToWire(sceneCamera3dCreateRequest),
+            onProgress: (sceneCamera3dCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Camera3dFromJSON(response.json());
+        return Camera3dFromWire(response.json());
     }
 
     /**
@@ -272,9 +277,10 @@ export class Scene3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Node3dCreateRequestToJSON(requestParameters['node3dCreateRequest']),
+            body: Node3dCreateRequestToWire(node3dCreateRequest),
+            onProgress: (node3dCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Node3dFromJSON(response.json());
+        return Node3dFromWire(response.json());
     }
 
     /**
@@ -299,9 +305,10 @@ export class Scene3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SceneCameraLookupRequestToJSON(requestParameters['sceneCameraLookupRequest']),
+            body: SceneCameraLookupRequestToWire(sceneCameraLookupRequest),
+            onProgress: (sceneCameraLookupRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SceneCameraValueFromJSON(response.json());
+        return SceneCameraValueFromWire(response.json());
     }
 
     /**
@@ -326,9 +333,10 @@ export class Scene3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SceneCameraLookupRequestToJSON(requestParameters['sceneCameraLookupRequest']),
+            body: SceneCameraLookupRequestToWire(sceneCameraLookupRequest),
+            onProgress: (sceneCameraLookupRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Camera2dFromJSON(response.json());
+        return Camera2dFromWire(response.json());
     }
 
     /**
@@ -353,9 +361,10 @@ export class Scene3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SceneCameraLookupRequestToJSON(requestParameters['sceneCameraLookupRequest']),
+            body: SceneCameraLookupRequestToWire(sceneCameraLookupRequest),
+            onProgress: (sceneCameraLookupRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Camera3dFromJSON(response.json());
+        return Camera3dFromWire(response.json());
     }
 
     /**
@@ -380,9 +389,10 @@ export class Scene3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: RuntimeObjectLookupRequestToJSON(requestParameters['runtimeObjectLookupRequest']),
+            body: RuntimeObjectLookupRequestToWire(runtimeObjectLookupRequest),
+            onProgress: (runtimeObjectLookupRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Node3dFromJSON(response.json());
+        return Node3dFromWire(response.json());
     }
 
     /**
@@ -407,9 +417,10 @@ export class Scene3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Scene3dRequestToJSON(requestParameters['scene3dRequest']),
+            body: Scene3dRequestToWire(scene3dRequest),
+            onProgress: (scene3dRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Scene3dInfoFromJSON(response.json());
+        return Scene3dInfoFromWire(response.json());
     }
 
     /**
@@ -434,9 +445,10 @@ export class Scene3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Scene3dStateRequestToJSON(requestParameters['scene3dStateRequest']),
+            body: Scene3dStateRequestToWire(scene3dStateRequest),
+            onProgress: (scene3dStateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -461,9 +473,10 @@ export class Scene3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Scene3dStateRequestToJSON(requestParameters['scene3dStateRequest']),
+            body: Scene3dStateRequestToWire(scene3dStateRequest),
+            onProgress: (scene3dStateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -488,9 +501,10 @@ export class Scene3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Scene3dStateRequestToJSON(requestParameters['scene3dStateRequest']),
+            body: Scene3dStateRequestToWire(scene3dStateRequest),
+            onProgress: (scene3dStateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -515,9 +529,10 @@ export class Scene3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Scene3dStateRequestToJSON(requestParameters['scene3dStateRequest']),
+            body: Scene3dStateRequestToWire(scene3dStateRequest),
+            onProgress: (scene3dStateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -542,9 +557,10 @@ export class Scene3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Scene3dStateRequestToJSON(requestParameters['scene3dStateRequest']),
+            body: Scene3dStateRequestToWire(scene3dStateRequest),
+            onProgress: (scene3dStateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Scene3dStateFromJSON(response.json());
+        return Scene3dStateFromWire(response.json());
     }
 
     /**
@@ -569,9 +585,10 @@ export class Scene3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Scene3dStateRequestToJSON(requestParameters['scene3dStateRequest']),
+            body: Scene3dStateRequestToWire(scene3dStateRequest),
+            onProgress: (scene3dStateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -596,9 +613,10 @@ export class Scene3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Scene3dStateRequestToJSON(requestParameters['scene3dStateRequest']),
+            body: Scene3dStateRequestToWire(scene3dStateRequest),
+            onProgress: (scene3dStateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -623,9 +641,10 @@ export class Scene3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Scene3dStateRequestToJSON(requestParameters['scene3dStateRequest']),
+            body: Scene3dStateRequestToWire(scene3dStateRequest),
+            onProgress: (scene3dStateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -650,9 +669,10 @@ export class Scene3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Scene3dStateRequestToJSON(requestParameters['scene3dStateRequest']),
+            body: Scene3dStateRequestToWire(scene3dStateRequest),
+            onProgress: (scene3dStateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -677,9 +697,10 @@ export class Scene3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Scene3dStateRequestToJSON(requestParameters['scene3dStateRequest']),
+            body: Scene3dStateRequestToWire(scene3dStateRequest),
+            onProgress: (scene3dStateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
 }

@@ -81,14 +81,14 @@ export function instanceOfCreateCartoonRequest(value: object): value is CreateCa
 /**
  * Decodes JSON data into `CreateCartoonRequest`.
  */
-export function CreateCartoonRequestFromJSON(json: any): CreateCartoonRequest {
-    return CreateCartoonRequestFromJSONTyped(json, false);
+export function CreateCartoonRequestFromWire(json: any): CreateCartoonRequest {
+    return CreateCartoonRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateCartoonRequest`, optionally ignoring discriminators.
  */
-export function CreateCartoonRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCartoonRequest {
+export function CreateCartoonRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateCartoonRequest {
     if (json == null) {
         return json;
     }
@@ -112,14 +112,14 @@ export function CreateCartoonRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `CreateCartoonRequest` as JSON-compatible data.
  */
-export function CreateCartoonRequestToJSON(json: any): CreateCartoonRequest {
-    return CreateCartoonRequestToJSONTyped(json, false);
+export function CreateCartoonRequestToWire(json: any): CreateCartoonRequest {
+    return CreateCartoonRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateCartoonRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateCartoonRequestToJSONTyped(value?: CreateCartoonRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateCartoonRequestToWireTyped(value?: CreateCartoonRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

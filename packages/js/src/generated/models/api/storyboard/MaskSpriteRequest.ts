@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { Mask } from '../../storyboard/Mask';
 import {
-    MaskFromJSON,
-    MaskFromJSONTyped,
-    MaskToJSON,
-    MaskToJSONTyped,
+    MaskFromWire,
+    MaskFromWireTyped,
+    MaskToWire,
+    MaskToWireTyped,
 } from '../../storyboard/Mask';
 import type { MaskOptions } from '../../storyboard/MaskOptions';
 import {
-    MaskOptionsFromJSON,
-    MaskOptionsFromJSONTyped,
-    MaskOptionsToJSON,
-    MaskOptionsToJSONTyped,
+    MaskOptionsFromWire,
+    MaskOptionsFromWireTyped,
+    MaskOptionsToWire,
+    MaskOptionsToWireTyped,
 } from '../../storyboard/MaskOptions';
 import type { StoryboardSprite } from '../../storyboard/StoryboardSprite';
 import {
-    StoryboardSpriteFromJSON,
-    StoryboardSpriteFromJSONTyped,
-    StoryboardSpriteToJSON,
-    StoryboardSpriteToJSONTyped,
+    StoryboardSpriteFromWire,
+    StoryboardSpriteFromWireTyped,
+    StoryboardSpriteToWire,
+    StoryboardSpriteToWireTyped,
 } from '../../storyboard/StoryboardSprite';
 
 /**
@@ -68,45 +68,45 @@ export function instanceOfMaskSpriteRequest(value: object): value is MaskSpriteR
 /**
  * Decodes JSON data into `MaskSpriteRequest`.
  */
-export function MaskSpriteRequestFromJSON(json: any): MaskSpriteRequest {
-    return MaskSpriteRequestFromJSONTyped(json, false);
+export function MaskSpriteRequestFromWire(json: any): MaskSpriteRequest {
+    return MaskSpriteRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MaskSpriteRequest`, optionally ignoring discriminators.
  */
-export function MaskSpriteRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MaskSpriteRequest {
+export function MaskSpriteRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MaskSpriteRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'mask': MaskFromJSON(json['mask']),
-        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : MaskOptionsFromJSON(json['options']),
-        'sprite': StoryboardSpriteFromJSON(json['sprite']),
+        'mask': MaskFromWire(json['mask']),
+        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : MaskOptionsFromWire(json['options']),
+        'sprite': StoryboardSpriteFromWire(json['sprite']),
     };
 }
 
 /**
  * Encodes `MaskSpriteRequest` as JSON-compatible data.
  */
-export function MaskSpriteRequestToJSON(json: any): MaskSpriteRequest {
-    return MaskSpriteRequestToJSONTyped(json, false);
+export function MaskSpriteRequestToWire(json: any): MaskSpriteRequest {
+    return MaskSpriteRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MaskSpriteRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MaskSpriteRequestToJSONTyped(value?: MaskSpriteRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MaskSpriteRequestToWireTyped(value?: MaskSpriteRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'mask': MaskToJSON(value['mask']),
-        'options': MaskOptionsToJSON(value['options']),
-        'sprite': StoryboardSpriteToJSON(value['sprite']),
+        'mask': MaskToWire(value['mask']),
+        'options': MaskOptionsToWire(value['options']),
+        'sprite': StoryboardSpriteToWire(value['sprite']),
     };
 }
 

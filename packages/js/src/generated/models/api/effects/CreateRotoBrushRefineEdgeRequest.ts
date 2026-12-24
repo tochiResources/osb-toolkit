@@ -133,14 +133,14 @@ export function instanceOfCreateRotoBrushRefineEdgeRequest(value: object): value
 /**
  * Decodes JSON data into `CreateRotoBrushRefineEdgeRequest`.
  */
-export function CreateRotoBrushRefineEdgeRequestFromJSON(json: any): CreateRotoBrushRefineEdgeRequest {
-    return CreateRotoBrushRefineEdgeRequestFromJSONTyped(json, false);
+export function CreateRotoBrushRefineEdgeRequestFromWire(json: any): CreateRotoBrushRefineEdgeRequest {
+    return CreateRotoBrushRefineEdgeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateRotoBrushRefineEdgeRequest`, optionally ignoring discriminators.
  */
-export function CreateRotoBrushRefineEdgeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateRotoBrushRefineEdgeRequest {
+export function CreateRotoBrushRefineEdgeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateRotoBrushRefineEdgeRequest {
     if (json == null) {
         return json;
     }
@@ -177,14 +177,14 @@ export function CreateRotoBrushRefineEdgeRequestFromJSONTyped(json: any, ignoreD
 /**
  * Encodes `CreateRotoBrushRefineEdgeRequest` as JSON-compatible data.
  */
-export function CreateRotoBrushRefineEdgeRequestToJSON(json: any): CreateRotoBrushRefineEdgeRequest {
-    return CreateRotoBrushRefineEdgeRequestToJSONTyped(json, false);
+export function CreateRotoBrushRefineEdgeRequestToWire(json: any): CreateRotoBrushRefineEdgeRequest {
+    return CreateRotoBrushRefineEdgeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateRotoBrushRefineEdgeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateRotoBrushRefineEdgeRequestToJSONTyped(value?: CreateRotoBrushRefineEdgeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateRotoBrushRefineEdgeRequestToWireTyped(value?: CreateRotoBrushRefineEdgeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

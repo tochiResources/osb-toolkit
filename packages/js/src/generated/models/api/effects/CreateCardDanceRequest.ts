@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -267,14 +267,14 @@ export function instanceOfCreateCardDanceRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateCardDanceRequest`.
  */
-export function CreateCardDanceRequestFromJSON(json: any): CreateCardDanceRequest {
-    return CreateCardDanceRequestFromJSONTyped(json, false);
+export function CreateCardDanceRequestFromWire(json: any): CreateCardDanceRequest {
+    return CreateCardDanceRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateCardDanceRequest`, optionally ignoring discriminators.
  */
-export function CreateCardDanceRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCardDanceRequest {
+export function CreateCardDanceRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateCardDanceRequest {
     if (json == null) {
         return json;
     }
@@ -285,24 +285,24 @@ export function CreateCardDanceRequestFromJSONTyped(json: any, ignoreDiscriminat
         'cameraPositionFocalLength': json['cameraPositionFocalLength'] === undefined ? undefined : json['cameraPositionFocalLength'] === null ? null : json['cameraPositionFocalLength'],
         'cameraPositionTransformOrder': json['cameraPositionTransformOrder'] === undefined ? undefined : json['cameraPositionTransformOrder'] === null ? null : json['cameraPositionTransformOrder'],
         'cameraPositionXRotation': json['cameraPositionXRotation'] === undefined ? undefined : json['cameraPositionXRotation'] === null ? null : json['cameraPositionXRotation'],
-        'cameraPositionXyPosition': json['cameraPositionXyPosition'] === undefined ? undefined : json['cameraPositionXyPosition'] === null ? null : Vector2FromJSON(json['cameraPositionXyPosition']),
+        'cameraPositionXyPosition': json['cameraPositionXyPosition'] === undefined ? undefined : json['cameraPositionXyPosition'] === null ? null : Vector2FromWire(json['cameraPositionXyPosition']),
         'cameraPositionYRotation': json['cameraPositionYRotation'] === undefined ? undefined : json['cameraPositionYRotation'] === null ? null : json['cameraPositionYRotation'],
         'cameraPositionZRotation': json['cameraPositionZRotation'] === undefined ? undefined : json['cameraPositionZRotation'] === null ? null : json['cameraPositionZRotation'],
         'cameraSystem': json['cameraSystem'] === undefined ? undefined : json['cameraSystem'] === null ? null : json['cameraSystem'],
         'columns': json['columns'] === undefined ? undefined : json['columns'] === null ? null : json['columns'],
         'cornerPinsAutoFocalLength': json['cornerPinsAutoFocalLength'] === undefined ? undefined : json['cornerPinsAutoFocalLength'] === null ? null : json['cornerPinsAutoFocalLength'],
         'cornerPinsFocalLength': json['cornerPinsFocalLength'] === undefined ? undefined : json['cornerPinsFocalLength'] === null ? null : json['cornerPinsFocalLength'],
-        'cornerPinsLowerLeftCorner': json['cornerPinsLowerLeftCorner'] === undefined ? undefined : json['cornerPinsLowerLeftCorner'] === null ? null : Vector2FromJSON(json['cornerPinsLowerLeftCorner']),
-        'cornerPinsLowerRightCorner': json['cornerPinsLowerRightCorner'] === undefined ? undefined : json['cornerPinsLowerRightCorner'] === null ? null : Vector2FromJSON(json['cornerPinsLowerRightCorner']),
-        'cornerPinsUpperLeftCorner': json['cornerPinsUpperLeftCorner'] === undefined ? undefined : json['cornerPinsUpperLeftCorner'] === null ? null : Vector2FromJSON(json['cornerPinsUpperLeftCorner']),
-        'cornerPinsUpperRightCorner': json['cornerPinsUpperRightCorner'] === undefined ? undefined : json['cornerPinsUpperRightCorner'] === null ? null : Vector2FromJSON(json['cornerPinsUpperRightCorner']),
+        'cornerPinsLowerLeftCorner': json['cornerPinsLowerLeftCorner'] === undefined ? undefined : json['cornerPinsLowerLeftCorner'] === null ? null : Vector2FromWire(json['cornerPinsLowerLeftCorner']),
+        'cornerPinsLowerRightCorner': json['cornerPinsLowerRightCorner'] === undefined ? undefined : json['cornerPinsLowerRightCorner'] === null ? null : Vector2FromWire(json['cornerPinsLowerRightCorner']),
+        'cornerPinsUpperLeftCorner': json['cornerPinsUpperLeftCorner'] === undefined ? undefined : json['cornerPinsUpperLeftCorner'] === null ? null : Vector2FromWire(json['cornerPinsUpperLeftCorner']),
+        'cornerPinsUpperRightCorner': json['cornerPinsUpperRightCorner'] === undefined ? undefined : json['cornerPinsUpperRightCorner'] === null ? null : Vector2FromWire(json['cornerPinsUpperRightCorner']),
         'gradientLayer1': json['gradientLayer1'] === undefined ? undefined : json['gradientLayer1'] === null ? null : json['gradientLayer1'],
         'gradientLayer2': json['gradientLayer2'] === undefined ? undefined : json['gradientLayer2'] === null ? null : json['gradientLayer2'],
         'lightingAmbientLight': json['lightingAmbientLight'] === undefined ? undefined : json['lightingAmbientLight'] === null ? null : json['lightingAmbientLight'],
-        'lightingLightColor': json['lightingLightColor'] === undefined ? undefined : json['lightingLightColor'] === null ? null : Color4FromJSON(json['lightingLightColor']),
+        'lightingLightColor': json['lightingLightColor'] === undefined ? undefined : json['lightingLightColor'] === null ? null : Color4FromWire(json['lightingLightColor']),
         'lightingLightDepth': json['lightingLightDepth'] === undefined ? undefined : json['lightingLightDepth'] === null ? null : json['lightingLightDepth'],
         'lightingLightIntensity': json['lightingLightIntensity'] === undefined ? undefined : json['lightingLightIntensity'] === null ? null : json['lightingLightIntensity'],
-        'lightingLightPosition': json['lightingLightPosition'] === undefined ? undefined : json['lightingLightPosition'] === null ? null : Vector2FromJSON(json['lightingLightPosition']),
+        'lightingLightPosition': json['lightingLightPosition'] === undefined ? undefined : json['lightingLightPosition'] === null ? null : Vector2FromWire(json['lightingLightPosition']),
         'lightingLightType': json['lightingLightType'] === undefined ? undefined : json['lightingLightType'] === null ? null : json['lightingLightType'],
         'materialDiffuse': json['materialDiffuse'] === undefined ? undefined : json['materialDiffuse'] === null ? null : json['materialDiffuse'],
         'materialHighlightSharpness': json['materialHighlightSharpness'] === undefined ? undefined : json['materialHighlightSharpness'] === null ? null : json['materialHighlightSharpness'],
@@ -341,14 +341,14 @@ export function CreateCardDanceRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateCardDanceRequest` as JSON-compatible data.
  */
-export function CreateCardDanceRequestToJSON(json: any): CreateCardDanceRequest {
-    return CreateCardDanceRequestToJSONTyped(json, false);
+export function CreateCardDanceRequestToWire(json: any): CreateCardDanceRequest {
+    return CreateCardDanceRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateCardDanceRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateCardDanceRequestToJSONTyped(value?: CreateCardDanceRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateCardDanceRequestToWireTyped(value?: CreateCardDanceRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -360,24 +360,24 @@ export function CreateCardDanceRequestToJSONTyped(value?: CreateCardDanceRequest
         'cameraPositionFocalLength': value['cameraPositionFocalLength'],
         'cameraPositionTransformOrder': value['cameraPositionTransformOrder'],
         'cameraPositionXRotation': value['cameraPositionXRotation'],
-        'cameraPositionXyPosition': Vector2ToJSON(value['cameraPositionXyPosition']),
+        'cameraPositionXyPosition': Vector2ToWire(value['cameraPositionXyPosition']),
         'cameraPositionYRotation': value['cameraPositionYRotation'],
         'cameraPositionZRotation': value['cameraPositionZRotation'],
         'cameraSystem': value['cameraSystem'],
         'columns': value['columns'],
         'cornerPinsAutoFocalLength': value['cornerPinsAutoFocalLength'],
         'cornerPinsFocalLength': value['cornerPinsFocalLength'],
-        'cornerPinsLowerLeftCorner': Vector2ToJSON(value['cornerPinsLowerLeftCorner']),
-        'cornerPinsLowerRightCorner': Vector2ToJSON(value['cornerPinsLowerRightCorner']),
-        'cornerPinsUpperLeftCorner': Vector2ToJSON(value['cornerPinsUpperLeftCorner']),
-        'cornerPinsUpperRightCorner': Vector2ToJSON(value['cornerPinsUpperRightCorner']),
+        'cornerPinsLowerLeftCorner': Vector2ToWire(value['cornerPinsLowerLeftCorner']),
+        'cornerPinsLowerRightCorner': Vector2ToWire(value['cornerPinsLowerRightCorner']),
+        'cornerPinsUpperLeftCorner': Vector2ToWire(value['cornerPinsUpperLeftCorner']),
+        'cornerPinsUpperRightCorner': Vector2ToWire(value['cornerPinsUpperRightCorner']),
         'gradientLayer1': value['gradientLayer1'],
         'gradientLayer2': value['gradientLayer2'],
         'lightingAmbientLight': value['lightingAmbientLight'],
-        'lightingLightColor': Color4ToJSON(value['lightingLightColor']),
+        'lightingLightColor': Color4ToWire(value['lightingLightColor']),
         'lightingLightDepth': value['lightingLightDepth'],
         'lightingLightIntensity': value['lightingLightIntensity'],
-        'lightingLightPosition': Vector2ToJSON(value['lightingLightPosition']),
+        'lightingLightPosition': Vector2ToWire(value['lightingLightPosition']),
         'lightingLightType': value['lightingLightType'],
         'materialDiffuse': value['materialDiffuse'],
         'materialHighlightSharpness': value['materialHighlightSharpness'],

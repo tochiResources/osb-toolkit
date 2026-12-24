@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Matrix4 } from '../../core/Matrix4';
 import {
-    Matrix4FromJSON,
-    Matrix4FromJSONTyped,
-    Matrix4ToJSON,
-    Matrix4ToJSONTyped,
+    Matrix4FromWire,
+    Matrix4FromWireTyped,
+    Matrix4ToWire,
+    Matrix4ToWireTyped,
 } from '../../core/Matrix4';
 
 /**
@@ -50,43 +50,43 @@ export function instanceOfMatrix4MultiplyRequest(value: object): value is Matrix
 /**
  * Decodes JSON data into `Matrix4MultiplyRequest`.
  */
-export function Matrix4MultiplyRequestFromJSON(json: any): Matrix4MultiplyRequest {
-    return Matrix4MultiplyRequestFromJSONTyped(json, false);
+export function Matrix4MultiplyRequestFromWire(json: any): Matrix4MultiplyRequest {
+    return Matrix4MultiplyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Matrix4MultiplyRequest`, optionally ignoring discriminators.
  */
-export function Matrix4MultiplyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Matrix4MultiplyRequest {
+export function Matrix4MultiplyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Matrix4MultiplyRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'a': Matrix4FromJSON(json['a']),
-        'b': Matrix4FromJSON(json['b']),
+        'a': Matrix4FromWire(json['a']),
+        'b': Matrix4FromWire(json['b']),
     };
 }
 
 /**
  * Encodes `Matrix4MultiplyRequest` as JSON-compatible data.
  */
-export function Matrix4MultiplyRequestToJSON(json: any): Matrix4MultiplyRequest {
-    return Matrix4MultiplyRequestToJSONTyped(json, false);
+export function Matrix4MultiplyRequestToWire(json: any): Matrix4MultiplyRequest {
+    return Matrix4MultiplyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Matrix4MultiplyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Matrix4MultiplyRequestToJSONTyped(value?: Matrix4MultiplyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Matrix4MultiplyRequestToWireTyped(value?: Matrix4MultiplyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'a': Matrix4ToJSON(value['a']),
-        'b': Matrix4ToJSON(value['b']),
+        'a': Matrix4ToWire(value['a']),
+        'b': Matrix4ToWire(value['b']),
     };
 }
 

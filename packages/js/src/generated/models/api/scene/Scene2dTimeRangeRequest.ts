@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Scene2d } from '../../scene/Scene2d';
 import {
-    Scene2dFromJSON,
-    Scene2dFromJSONTyped,
-    Scene2dToJSON,
-    Scene2dToJSONTyped,
+    Scene2dFromWire,
+    Scene2dFromWireTyped,
+    Scene2dToWire,
+    Scene2dToWireTyped,
 } from '../../scene/Scene2d';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfScene2dTimeRangeRequest(value: object): value is Scene
 /**
  * Decodes JSON data into `Scene2dTimeRangeRequest`.
  */
-export function Scene2dTimeRangeRequestFromJSON(json: any): Scene2dTimeRangeRequest {
-    return Scene2dTimeRangeRequestFromJSONTyped(json, false);
+export function Scene2dTimeRangeRequestFromWire(json: any): Scene2dTimeRangeRequest {
+    return Scene2dTimeRangeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Scene2dTimeRangeRequest`, optionally ignoring discriminators.
  */
-export function Scene2dTimeRangeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene2dTimeRangeRequest {
+export function Scene2dTimeRangeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Scene2dTimeRangeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'scene': Scene2dFromJSON(json['scene']),
+        'scene': Scene2dFromWire(json['scene']),
     };
 }
 
 /**
  * Encodes `Scene2dTimeRangeRequest` as JSON-compatible data.
  */
-export function Scene2dTimeRangeRequestToJSON(json: any): Scene2dTimeRangeRequest {
-    return Scene2dTimeRangeRequestToJSONTyped(json, false);
+export function Scene2dTimeRangeRequestToWire(json: any): Scene2dTimeRangeRequest {
+    return Scene2dTimeRangeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Scene2dTimeRangeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Scene2dTimeRangeRequestToJSONTyped(value?: Scene2dTimeRangeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Scene2dTimeRangeRequestToWireTyped(value?: Scene2dTimeRangeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'scene': Scene2dToJSON(value['scene']),
+        'scene': Scene2dToWire(value['scene']),
     };
 }
 

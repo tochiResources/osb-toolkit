@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { OsbLayer } from '../../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../../core/OsbLayer';
 
 /**
@@ -52,35 +52,35 @@ export function instanceOfGroupChangePositionRequest(value: object): value is Gr
 /**
  * Decodes JSON data into `GroupChangePositionRequest`.
  */
-export function GroupChangePositionRequestFromJSON(json: any): GroupChangePositionRequest {
-    return GroupChangePositionRequestFromJSONTyped(json, false);
+export function GroupChangePositionRequestFromWire(json: any): GroupChangePositionRequest {
+    return GroupChangePositionRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GroupChangePositionRequest`, optionally ignoring discriminators.
  */
-export function GroupChangePositionRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GroupChangePositionRequest {
+export function GroupChangePositionRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): GroupChangePositionRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'layer': json['layer'],
-        'osbLayer': OsbLayerFromJSON(json['osbLayer']),
+        'osbLayer': OsbLayerFromWire(json['osbLayer']),
     };
 }
 
 /**
  * Encodes `GroupChangePositionRequest` as JSON-compatible data.
  */
-export function GroupChangePositionRequestToJSON(json: any): GroupChangePositionRequest {
-    return GroupChangePositionRequestToJSONTyped(json, false);
+export function GroupChangePositionRequestToWire(json: any): GroupChangePositionRequest {
+    return GroupChangePositionRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `GroupChangePositionRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GroupChangePositionRequestToJSONTyped(value?: GroupChangePositionRequest | null, ignoreDiscriminator: boolean = false): any {
+export function GroupChangePositionRequestToWireTyped(value?: GroupChangePositionRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -88,7 +88,7 @@ export function GroupChangePositionRequestToJSONTyped(value?: GroupChangePositio
     return {
         
         'layer': value['layer'],
-        'osbLayer': OsbLayerToJSON(value['osbLayer']),
+        'osbLayer': OsbLayerToWire(value['osbLayer']),
     };
 }
 

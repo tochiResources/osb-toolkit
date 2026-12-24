@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { TimelineTree } from '../../timeline/TimelineTree';
 import {
-    TimelineTreeFromJSON,
-    TimelineTreeFromJSONTyped,
-    TimelineTreeToJSON,
-    TimelineTreeToJSONTyped,
+    TimelineTreeFromWire,
+    TimelineTreeFromWireTyped,
+    TimelineTreeToWire,
+    TimelineTreeToWireTyped,
 } from '../../timeline/TimelineTree';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfTimelineFlushRequest(value: object): value is Timeline
 /**
  * Decodes JSON data into `TimelineFlushRequest`.
  */
-export function TimelineFlushRequestFromJSON(json: any): TimelineFlushRequest {
-    return TimelineFlushRequestFromJSONTyped(json, false);
+export function TimelineFlushRequestFromWire(json: any): TimelineFlushRequest {
+    return TimelineFlushRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineFlushRequest`, optionally ignoring discriminators.
  */
-export function TimelineFlushRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineFlushRequest {
+export function TimelineFlushRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineFlushRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'timeline': TimelineTreeFromJSON(json['timeline']),
+        'timeline': TimelineTreeFromWire(json['timeline']),
     };
 }
 
 /**
  * Encodes `TimelineFlushRequest` as JSON-compatible data.
  */
-export function TimelineFlushRequestToJSON(json: any): TimelineFlushRequest {
-    return TimelineFlushRequestToJSONTyped(json, false);
+export function TimelineFlushRequestToWire(json: any): TimelineFlushRequest {
+    return TimelineFlushRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineFlushRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineFlushRequestToJSONTyped(value?: TimelineFlushRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineFlushRequestToWireTyped(value?: TimelineFlushRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'timeline': TimelineTreeToJSON(value['timeline']),
+        'timeline': TimelineTreeToWire(value['timeline']),
     };
 }
 

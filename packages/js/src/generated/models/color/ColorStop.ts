@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { Color4 } from './Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from './Color4';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfColorStop(value: object): value is ColorStop {
 /**
  * Decodes JSON data into `ColorStop`.
  */
-export function ColorStopFromJSON(json: any): ColorStop {
-    return ColorStopFromJSONTyped(json, false);
+export function ColorStopFromWire(json: any): ColorStop {
+    return ColorStopFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorStop`, optionally ignoring discriminators.
  */
-export function ColorStopFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorStop {
+export function ColorStopFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorStop {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': Color4FromJSON(json['color']),
+        'color': Color4FromWire(json['color']),
         'offset': json['offset'],
     };
 }
@@ -71,21 +71,21 @@ export function ColorStopFromJSONTyped(json: any, ignoreDiscriminator: boolean):
 /**
  * Encodes `ColorStop` as JSON-compatible data.
  */
-export function ColorStopToJSON(json: any): ColorStop {
-    return ColorStopToJSONTyped(json, false);
+export function ColorStopToWire(json: any): ColorStop {
+    return ColorStopToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorStop` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorStopToJSONTyped(value?: ColorStop | null, ignoreDiscriminator: boolean = false): any {
+export function ColorStopToWireTyped(value?: ColorStop | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
         'offset': value['offset'],
     };
 }

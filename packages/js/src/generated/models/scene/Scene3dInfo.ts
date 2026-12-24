@@ -16,31 +16,31 @@ import { mapValues } from '../../runtime';
 import type { Object3dInfo as ParentModel } from '../storyboard/Object3dInfo';
 import type { BakeOptions } from './BakeOptions';
 import {
-    BakeOptionsFromJSON,
-    BakeOptionsFromJSONTyped,
-    BakeOptionsToJSON,
-    BakeOptionsToJSONTyped,
+    BakeOptionsFromWire,
+    BakeOptionsFromWireTyped,
+    BakeOptionsToWire,
+    BakeOptionsToWireTyped,
 } from './BakeOptions';
 import type { Node3dInfo } from '../storyboard/Node3dInfo';
 import {
-    Node3dInfoFromJSON,
-    Node3dInfoFromJSONTyped,
-    Node3dInfoToJSON,
-    Node3dInfoToJSONTyped,
+    Node3dInfoFromWire,
+    Node3dInfoFromWireTyped,
+    Node3dInfoToWire,
+    Node3dInfoToWireTyped,
 } from '../storyboard/Node3dInfo';
 import type { Object3dInfo } from '../storyboard/Object3dInfo';
 import {
-    Object3dInfoFromJSON,
-    Object3dInfoFromJSONTyped,
-    Object3dInfoToJSON,
-    Object3dInfoToJSONTyped,
+    Object3dInfoFromWire,
+    Object3dInfoFromWireTyped,
+    Object3dInfoToWire,
+    Object3dInfoToWireTyped,
 } from '../storyboard/Object3dInfo';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../core/OsbLayer';
 
 /**
@@ -81,29 +81,29 @@ export function instanceOfScene3dInfo(value: object): value is Scene3dInfo {
 /**
  * Decodes JSON data into `Scene3dInfo`.
  */
-export function Scene3dInfoFromJSON(json: any): Scene3dInfo {
-    return Scene3dInfoFromJSONTyped(json, false);
+export function Scene3dInfoFromWire(json: any): Scene3dInfo {
+    return Scene3dInfoFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Scene3dInfo`, optionally ignoring discriminators.
  */
-export function Scene3dInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene3dInfo {
+export function Scene3dInfoFromWireTyped(json: any, ignoreDiscriminator: boolean): Scene3dInfo {
     if (json == null) {
         return json;
     }
     return {
         
-        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Object3dInfoFromJSON)),
+        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Object3dInfoFromWire)),
         'commandSplitThreshold': json['commandSplitThreshold'] == null ? undefined : json['commandSplitThreshold'],
         'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
         'exclude': json['exclude'] == null ? undefined : json['exclude'],
         'index': json['index'],
-        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
+        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromWire(json['layer']),
         'lodDisabled': json['lodDisabled'] == null ? undefined : json['lodDisabled'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'nodes': json['nodes'] == null ? undefined : ((json['nodes'] as Array<any>).map(Node3dInfoFromJSON)),
-        'options': json['options'] == null ? undefined : BakeOptionsFromJSON(json['options']),
+        'nodes': json['nodes'] == null ? undefined : ((json['nodes'] as Array<any>).map(Node3dInfoFromWire)),
+        'options': json['options'] == null ? undefined : BakeOptionsFromWire(json['options']),
         'sceneIndex': json['sceneIndex'] === undefined ? undefined : json['sceneIndex'] === null ? null : json['sceneIndex'],
         'timelineCount': json['timelineCount'] == null ? undefined : json['timelineCount'],
     };
@@ -112,30 +112,30 @@ export function Scene3dInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `Scene3dInfo` as JSON-compatible data.
  */
-export function Scene3dInfoToJSON(json: any): Scene3dInfo {
-    return Scene3dInfoToJSONTyped(json, false);
+export function Scene3dInfoToWire(json: any): Scene3dInfo {
+    return Scene3dInfoToWireTyped(json, false);
 }
 
 /**
  * Encodes `Scene3dInfo` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Scene3dInfoToJSONTyped(value?: Scene3dInfo | null, ignoreDiscriminator: boolean = false): any {
+export function Scene3dInfoToWireTyped(value?: Scene3dInfo | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object3dInfoToJSON)),
+        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object3dInfoToWire)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'exclude': value['exclude'],
         'index': value['index'],
-        'layer': OsbLayerToJSON(value['layer']),
+        'layer': OsbLayerToWire(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'name': value['name'],
-        'nodes': value['nodes'] == null ? undefined : ((value['nodes'] as Array<any>).map(Node3dInfoToJSON)),
-        'options': BakeOptionsToJSON(value['options']),
+        'nodes': value['nodes'] == null ? undefined : ((value['nodes'] as Array<any>).map(Node3dInfoToWire)),
+        'options': BakeOptionsToWire(value['options']),
         'sceneIndex': value['sceneIndex'],
         'timelineCount': value['timelineCount'],
     };

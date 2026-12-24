@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -95,23 +95,23 @@ export function instanceOfCreatePaintBucketRequest(value: object): value is Crea
 /**
  * Decodes JSON data into `CreatePaintBucketRequest`.
  */
-export function CreatePaintBucketRequestFromJSON(json: any): CreatePaintBucketRequest {
-    return CreatePaintBucketRequestFromJSONTyped(json, false);
+export function CreatePaintBucketRequestFromWire(json: any): CreatePaintBucketRequest {
+    return CreatePaintBucketRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreatePaintBucketRequest`, optionally ignoring discriminators.
  */
-export function CreatePaintBucketRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreatePaintBucketRequest {
+export function CreatePaintBucketRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreatePaintBucketRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'blendingMode': json['blendingMode'] === undefined ? undefined : json['blendingMode'] === null ? null : json['blendingMode'],
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
         'featherSoftness': json['featherSoftness'] === undefined ? undefined : json['featherSoftness'] === null ? null : json['featherSoftness'],
-        'fillPoint': json['fillPoint'] === undefined ? undefined : json['fillPoint'] === null ? null : Vector2FromJSON(json['fillPoint']),
+        'fillPoint': json['fillPoint'] === undefined ? undefined : json['fillPoint'] === null ? null : Vector2FromWire(json['fillPoint']),
         'fillSelector': json['fillSelector'] === undefined ? undefined : json['fillSelector'] === null ? null : json['fillSelector'],
         'invertFill': json['invertFill'] === undefined ? undefined : json['invertFill'] === null ? null : json['invertFill'],
         'opacity': json['opacity'] === undefined ? undefined : json['opacity'] === null ? null : json['opacity'],
@@ -126,14 +126,14 @@ export function CreatePaintBucketRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `CreatePaintBucketRequest` as JSON-compatible data.
  */
-export function CreatePaintBucketRequestToJSON(json: any): CreatePaintBucketRequest {
-    return CreatePaintBucketRequestToJSONTyped(json, false);
+export function CreatePaintBucketRequestToWire(json: any): CreatePaintBucketRequest {
+    return CreatePaintBucketRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreatePaintBucketRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreatePaintBucketRequestToJSONTyped(value?: CreatePaintBucketRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreatePaintBucketRequestToWireTyped(value?: CreatePaintBucketRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -141,9 +141,9 @@ export function CreatePaintBucketRequestToJSONTyped(value?: CreatePaintBucketReq
     return {
         
         'blendingMode': value['blendingMode'],
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
         'featherSoftness': value['featherSoftness'],
-        'fillPoint': Vector2ToJSON(value['fillPoint']),
+        'fillPoint': Vector2ToWire(value['fillPoint']),
         'fillSelector': value['fillSelector'],
         'invertFill': value['invertFill'],
         'opacity': value['opacity'],

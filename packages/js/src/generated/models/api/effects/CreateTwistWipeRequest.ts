@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -60,14 +60,14 @@ export function instanceOfCreateTwistWipeRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateTwistWipeRequest`.
  */
-export function CreateTwistWipeRequestFromJSON(json: any): CreateTwistWipeRequest {
-    return CreateTwistWipeRequestFromJSONTyped(json, false);
+export function CreateTwistWipeRequestFromWire(json: any): CreateTwistWipeRequest {
+    return CreateTwistWipeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateTwistWipeRequest`, optionally ignoring discriminators.
  */
-export function CreateTwistWipeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateTwistWipeRequest {
+export function CreateTwistWipeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateTwistWipeRequest {
     if (json == null) {
         return json;
     }
@@ -75,7 +75,7 @@ export function CreateTwistWipeRequestFromJSONTyped(json: any, ignoreDiscriminat
         
         'axis': json['axis'] === undefined ? undefined : json['axis'] === null ? null : json['axis'],
         'backside': json['backside'] === undefined ? undefined : json['backside'] === null ? null : json['backside'],
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
         'completion': json['completion'] === undefined ? undefined : json['completion'] === null ? null : json['completion'],
         'shading': json['shading'] === undefined ? undefined : json['shading'] === null ? null : json['shading'],
     };
@@ -84,14 +84,14 @@ export function CreateTwistWipeRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateTwistWipeRequest` as JSON-compatible data.
  */
-export function CreateTwistWipeRequestToJSON(json: any): CreateTwistWipeRequest {
-    return CreateTwistWipeRequestToJSONTyped(json, false);
+export function CreateTwistWipeRequestToWire(json: any): CreateTwistWipeRequest {
+    return CreateTwistWipeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateTwistWipeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateTwistWipeRequestToJSONTyped(value?: CreateTwistWipeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateTwistWipeRequestToWireTyped(value?: CreateTwistWipeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -100,7 +100,7 @@ export function CreateTwistWipeRequestToJSONTyped(value?: CreateTwistWipeRequest
         
         'axis': value['axis'],
         'backside': value['backside'],
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'completion': value['completion'],
         'shading': value['shading'],
     };

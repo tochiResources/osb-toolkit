@@ -69,14 +69,14 @@ export function instanceOfCreateFlangeChorusRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateFlangeChorusRequest`.
  */
-export function CreateFlangeChorusRequestFromJSON(json: any): CreateFlangeChorusRequest {
-    return CreateFlangeChorusRequestFromJSONTyped(json, false);
+export function CreateFlangeChorusRequestFromWire(json: any): CreateFlangeChorusRequest {
+    return CreateFlangeChorusRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateFlangeChorusRequest`, optionally ignoring discriminators.
  */
-export function CreateFlangeChorusRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateFlangeChorusRequest {
+export function CreateFlangeChorusRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateFlangeChorusRequest {
     if (json == null) {
         return json;
     }
@@ -97,14 +97,14 @@ export function CreateFlangeChorusRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateFlangeChorusRequest` as JSON-compatible data.
  */
-export function CreateFlangeChorusRequestToJSON(json: any): CreateFlangeChorusRequest {
-    return CreateFlangeChorusRequestToJSONTyped(json, false);
+export function CreateFlangeChorusRequestToWire(json: any): CreateFlangeChorusRequest {
+    return CreateFlangeChorusRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateFlangeChorusRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateFlangeChorusRequestToJSONTyped(value?: CreateFlangeChorusRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateFlangeChorusRequestToWireTyped(value?: CreateFlangeChorusRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

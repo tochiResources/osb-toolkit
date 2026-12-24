@@ -42,14 +42,14 @@ export function instanceOfIoListEntriesRequest(value: object): value is IoListEn
 /**
  * Decodes JSON data into `IoListEntriesRequest`.
  */
-export function IoListEntriesRequestFromJSON(json: any): IoListEntriesRequest {
-    return IoListEntriesRequestFromJSONTyped(json, false);
+export function IoListEntriesRequestFromWire(json: any): IoListEntriesRequest {
+    return IoListEntriesRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoListEntriesRequest`, optionally ignoring discriminators.
  */
-export function IoListEntriesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoListEntriesRequest {
+export function IoListEntriesRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): IoListEntriesRequest {
     if (json == null) {
         return json;
     }
@@ -63,14 +63,14 @@ export function IoListEntriesRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `IoListEntriesRequest` as JSON-compatible data.
  */
-export function IoListEntriesRequestToJSON(json: any): IoListEntriesRequest {
-    return IoListEntriesRequestToJSONTyped(json, false);
+export function IoListEntriesRequestToWire(json: any): IoListEntriesRequest {
+    return IoListEntriesRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoListEntriesRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoListEntriesRequestToJSONTyped(value?: IoListEntriesRequest | null, ignoreDiscriminator: boolean = false): any {
+export function IoListEntriesRequestToWireTyped(value?: IoListEntriesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

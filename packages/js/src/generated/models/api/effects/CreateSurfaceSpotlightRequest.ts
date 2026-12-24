@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -83,57 +83,57 @@ export function instanceOfCreateSurfaceSpotlightRequest(value: object): value is
 /**
  * Decodes JSON data into `CreateSurfaceSpotlightRequest`.
  */
-export function CreateSurfaceSpotlightRequestFromJSON(json: any): CreateSurfaceSpotlightRequest {
-    return CreateSurfaceSpotlightRequestFromJSONTyped(json, false);
+export function CreateSurfaceSpotlightRequestFromWire(json: any): CreateSurfaceSpotlightRequest {
+    return CreateSurfaceSpotlightRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateSurfaceSpotlightRequest`, optionally ignoring discriminators.
  */
-export function CreateSurfaceSpotlightRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateSurfaceSpotlightRequest {
+export function CreateSurfaceSpotlightRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateSurfaceSpotlightRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
         'coneAngle': json['coneAngle'] === undefined ? undefined : json['coneAngle'] === null ? null : json['coneAngle'],
         'edgeSoftness': json['edgeSoftness'] === undefined ? undefined : json['edgeSoftness'] === null ? null : json['edgeSoftness'],
-        'from': json['from'] === undefined ? undefined : json['from'] === null ? null : Vector2FromJSON(json['from']),
+        'from': json['from'] === undefined ? undefined : json['from'] === null ? null : Vector2FromWire(json['from']),
         'gelLayer': json['gelLayer'] === undefined ? undefined : json['gelLayer'] === null ? null : json['gelLayer'],
         'height': json['height'] === undefined ? undefined : json['height'] === null ? null : json['height'],
         'intensity': json['intensity'] === undefined ? undefined : json['intensity'] === null ? null : json['intensity'],
         'render': json['render'] === undefined ? undefined : json['render'] === null ? null : json['render'],
-        'to': json['to'] === undefined ? undefined : json['to'] === null ? null : Vector2FromJSON(json['to']),
+        'to': json['to'] === undefined ? undefined : json['to'] === null ? null : Vector2FromWire(json['to']),
     };
 }
 
 /**
  * Encodes `CreateSurfaceSpotlightRequest` as JSON-compatible data.
  */
-export function CreateSurfaceSpotlightRequestToJSON(json: any): CreateSurfaceSpotlightRequest {
-    return CreateSurfaceSpotlightRequestToJSONTyped(json, false);
+export function CreateSurfaceSpotlightRequestToWire(json: any): CreateSurfaceSpotlightRequest {
+    return CreateSurfaceSpotlightRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateSurfaceSpotlightRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateSurfaceSpotlightRequestToJSONTyped(value?: CreateSurfaceSpotlightRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateSurfaceSpotlightRequestToWireTyped(value?: CreateSurfaceSpotlightRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
         'coneAngle': value['coneAngle'],
         'edgeSoftness': value['edgeSoftness'],
-        'from': Vector2ToJSON(value['from']),
+        'from': Vector2ToWire(value['from']),
         'gelLayer': value['gelLayer'],
         'height': value['height'],
         'intensity': value['intensity'],
         'render': value['render'],
-        'to': Vector2ToJSON(value['to']),
+        'to': Vector2ToWire(value['to']),
     };
 }
 

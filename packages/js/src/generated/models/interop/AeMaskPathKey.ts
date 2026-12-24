@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { OsbEasing } from '../easing/OsbEasing';
 import {
-    OsbEasingFromJSON,
-    OsbEasingFromJSONTyped,
-    OsbEasingToJSON,
-    OsbEasingToJSONTyped,
+    OsbEasingFromWire,
+    OsbEasingFromWireTyped,
+    OsbEasingToWire,
+    OsbEasingToWireTyped,
 } from '../easing/OsbEasing';
 
 /**
@@ -58,20 +58,20 @@ export function instanceOfAeMaskPathKey(value: object): value is AeMaskPathKey {
 /**
  * Decodes JSON data into `AeMaskPathKey`.
  */
-export function AeMaskPathKeyFromJSON(json: any): AeMaskPathKey {
-    return AeMaskPathKeyFromJSONTyped(json, false);
+export function AeMaskPathKeyFromWire(json: any): AeMaskPathKey {
+    return AeMaskPathKeyFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeMaskPathKey`, optionally ignoring discriminators.
  */
-export function AeMaskPathKeyFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeMaskPathKey {
+export function AeMaskPathKeyFromWireTyped(json: any, ignoreDiscriminator: boolean): AeMaskPathKey {
     if (json == null) {
         return json;
     }
     return {
         
-        'easing': json['easing'] == null ? undefined : OsbEasingFromJSON(json['easing']),
+        'easing': json['easing'] == null ? undefined : OsbEasingFromWire(json['easing']),
         'hold': json['hold'] == null ? undefined : json['hold'],
         'time': json['time'] == null ? undefined : json['time'],
         'value': json['value'] === undefined ? undefined : json['value'] === null ? null : json['value'],
@@ -81,21 +81,21 @@ export function AeMaskPathKeyFromJSONTyped(json: any, ignoreDiscriminator: boole
 /**
  * Encodes `AeMaskPathKey` as JSON-compatible data.
  */
-export function AeMaskPathKeyToJSON(json: any): AeMaskPathKey {
-    return AeMaskPathKeyToJSONTyped(json, false);
+export function AeMaskPathKeyToWire(json: any): AeMaskPathKey {
+    return AeMaskPathKeyToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeMaskPathKey` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeMaskPathKeyToJSONTyped(value?: AeMaskPathKey | null, ignoreDiscriminator: boolean = false): any {
+export function AeMaskPathKeyToWireTyped(value?: AeMaskPathKey | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easing': OsbEasingToJSON(value['easing']),
+        'easing': OsbEasingToWire(value['easing']),
         'hold': value['hold'],
         'time': value['time'],
         'value': value['value'],

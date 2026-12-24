@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -95,28 +95,28 @@ export function instanceOfCreateTimecodeRequest(value: object): value is CreateT
 /**
  * Decodes JSON data into `CreateTimecodeRequest`.
  */
-export function CreateTimecodeRequestFromJSON(json: any): CreateTimecodeRequest {
-    return CreateTimecodeRequestFromJSONTyped(json, false);
+export function CreateTimecodeRequestFromWire(json: any): CreateTimecodeRequest {
+    return CreateTimecodeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateTimecodeRequest`, optionally ignoring discriminators.
  */
-export function CreateTimecodeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateTimecodeRequest {
+export function CreateTimecodeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateTimecodeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'boxColor': json['boxColor'] === undefined ? undefined : json['boxColor'] === null ? null : Color4FromJSON(json['boxColor']),
+        'boxColor': json['boxColor'] === undefined ? undefined : json['boxColor'] === null ? null : Color4FromWire(json['boxColor']),
         'displayFormat': json['displayFormat'] === undefined ? undefined : json['displayFormat'] === null ? null : json['displayFormat'],
         'dropFrame': json['dropFrame'] === undefined ? undefined : json['dropFrame'] === null ? null : json['dropFrame'],
         'opacity': json['opacity'] === undefined ? undefined : json['opacity'] === null ? null : json['opacity'],
         'renderOnOriginal': json['renderOnOriginal'] === undefined ? undefined : json['renderOnOriginal'] === null ? null : json['renderOnOriginal'],
         'showBox': json['showBox'] === undefined ? undefined : json['showBox'] === null ? null : json['showBox'],
         'startingFrame': json['startingFrame'] === undefined ? undefined : json['startingFrame'] === null ? null : json['startingFrame'],
-        'textColor': json['textColor'] === undefined ? undefined : json['textColor'] === null ? null : Color4FromJSON(json['textColor']),
-        'textPosition': json['textPosition'] === undefined ? undefined : json['textPosition'] === null ? null : Vector2FromJSON(json['textPosition']),
+        'textColor': json['textColor'] === undefined ? undefined : json['textColor'] === null ? null : Color4FromWire(json['textColor']),
+        'textPosition': json['textPosition'] === undefined ? undefined : json['textPosition'] === null ? null : Vector2FromWire(json['textPosition']),
         'textSize': json['textSize'] === undefined ? undefined : json['textSize'] === null ? null : json['textSize'],
         'timeSource': json['timeSource'] === undefined ? undefined : json['timeSource'] === null ? null : json['timeSource'],
         'timeUnits': json['timeUnits'] === undefined ? undefined : json['timeUnits'] === null ? null : json['timeUnits'],
@@ -126,29 +126,29 @@ export function CreateTimecodeRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `CreateTimecodeRequest` as JSON-compatible data.
  */
-export function CreateTimecodeRequestToJSON(json: any): CreateTimecodeRequest {
-    return CreateTimecodeRequestToJSONTyped(json, false);
+export function CreateTimecodeRequestToWire(json: any): CreateTimecodeRequest {
+    return CreateTimecodeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateTimecodeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateTimecodeRequestToJSONTyped(value?: CreateTimecodeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateTimecodeRequestToWireTyped(value?: CreateTimecodeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'boxColor': Color4ToJSON(value['boxColor']),
+        'boxColor': Color4ToWire(value['boxColor']),
         'displayFormat': value['displayFormat'],
         'dropFrame': value['dropFrame'],
         'opacity': value['opacity'],
         'renderOnOriginal': value['renderOnOriginal'],
         'showBox': value['showBox'],
         'startingFrame': value['startingFrame'],
-        'textColor': Color4ToJSON(value['textColor']),
-        'textPosition': Vector2ToJSON(value['textPosition']),
+        'textColor': Color4ToWire(value['textColor']),
+        'textPosition': Vector2ToWire(value['textPosition']),
         'textSize': value['textSize'],
         'timeSource': value['timeSource'],
         'timeUnits': value['timeUnits'],

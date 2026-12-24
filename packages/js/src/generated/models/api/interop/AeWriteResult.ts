@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { AeReport } from '../../interop/AeReport';
 import {
-    AeReportFromJSON,
-    AeReportFromJSONTyped,
-    AeReportToJSON,
-    AeReportToJSONTyped,
+    AeReportFromWire,
+    AeReportFromWireTyped,
+    AeReportToWire,
+    AeReportToWireTyped,
 } from '../../interop/AeReport';
 
 /**
@@ -30,7 +30,7 @@ export interface AeWriteResult {
     /**
      * The written bytes.
      */
-    bytes?: Array<number>;
+    bytes?: Uint8Array;
     /**
      * What the write changed, dropped or could not represent.
      */
@@ -49,35 +49,35 @@ export function instanceOfAeWriteResult(value: object): value is AeWriteResult {
 /**
  * Decodes JSON data into `AeWriteResult`.
  */
-export function AeWriteResultFromJSON(json: any): AeWriteResult {
-    return AeWriteResultFromJSONTyped(json, false);
+export function AeWriteResultFromWire(json: any): AeWriteResult {
+    return AeWriteResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeWriteResult`, optionally ignoring discriminators.
  */
-export function AeWriteResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeWriteResult {
+export function AeWriteResultFromWireTyped(json: any, ignoreDiscriminator: boolean): AeWriteResult {
     if (json == null) {
         return json;
     }
     return {
         
         'bytes': json['bytes'] == null ? undefined : json['bytes'],
-        'report': AeReportFromJSON(json['report']),
+        'report': AeReportFromWire(json['report']),
     };
 }
 
 /**
  * Encodes `AeWriteResult` as JSON-compatible data.
  */
-export function AeWriteResultToJSON(json: any): AeWriteResult {
-    return AeWriteResultToJSONTyped(json, false);
+export function AeWriteResultToWire(json: any): AeWriteResult {
+    return AeWriteResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeWriteResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeWriteResultToJSONTyped(value?: AeWriteResult | null, ignoreDiscriminator: boolean = false): any {
+export function AeWriteResultToWireTyped(value?: AeWriteResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -85,7 +85,7 @@ export function AeWriteResultToJSONTyped(value?: AeWriteResult | null, ignoreDis
     return {
         
         'bytes': value['bytes'],
-        'report': AeReportToJSON(value['report']),
+        'report': AeReportToWire(value['report']),
     };
 }
 

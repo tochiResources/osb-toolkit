@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { IoPickerFilter } from '../../io/IoPickerFilter';
 import {
-    IoPickerFilterFromJSON,
-    IoPickerFilterFromJSONTyped,
-    IoPickerFilterToJSON,
-    IoPickerFilterToJSONTyped,
+    IoPickerFilterFromWire,
+    IoPickerFilterFromWireTyped,
+    IoPickerFilterToWire,
+    IoPickerFilterToWireTyped,
 } from '../../io/IoPickerFilter';
 
 /**
@@ -57,20 +57,20 @@ export function instanceOfIoPickerRequest(value: object): value is IoPickerReque
 /**
  * Decodes JSON data into `IoPickerRequest`.
  */
-export function IoPickerRequestFromJSON(json: any): IoPickerRequest {
-    return IoPickerRequestFromJSONTyped(json, false);
+export function IoPickerRequestFromWire(json: any): IoPickerRequest {
+    return IoPickerRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoPickerRequest`, optionally ignoring discriminators.
  */
-export function IoPickerRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoPickerRequest {
+export function IoPickerRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): IoPickerRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'filters': json['filters'] == null ? undefined : ((json['filters'] as Array<any>).map(IoPickerFilterFromJSON)),
+        'filters': json['filters'] == null ? undefined : ((json['filters'] as Array<any>).map(IoPickerFilterFromWire)),
         'initialDirectory': json['initialDirectory'] === undefined ? undefined : json['initialDirectory'] === null ? null : json['initialDirectory'],
         'suggestedName': json['suggestedName'] === undefined ? undefined : json['suggestedName'] === null ? null : json['suggestedName'],
         'title': json['title'] === undefined ? undefined : json['title'] === null ? null : json['title'],
@@ -80,21 +80,21 @@ export function IoPickerRequestFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `IoPickerRequest` as JSON-compatible data.
  */
-export function IoPickerRequestToJSON(json: any): IoPickerRequest {
-    return IoPickerRequestToJSONTyped(json, false);
+export function IoPickerRequestToWire(json: any): IoPickerRequest {
+    return IoPickerRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoPickerRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoPickerRequestToJSONTyped(value?: IoPickerRequest | null, ignoreDiscriminator: boolean = false): any {
+export function IoPickerRequestToWireTyped(value?: IoPickerRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'filters': value['filters'] == null ? undefined : ((value['filters'] as Array<any>).map(IoPickerFilterToJSON)),
+        'filters': value['filters'] == null ? undefined : ((value['filters'] as Array<any>).map(IoPickerFilterToWire)),
         'initialDirectory': value['initialDirectory'],
         'suggestedName': value['suggestedName'],
         'title': value['title'],

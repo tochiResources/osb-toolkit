@@ -37,14 +37,14 @@ export function instanceOfCreateDropdownMenuControlRequest(value: object): value
 /**
  * Decodes JSON data into `CreateDropdownMenuControlRequest`.
  */
-export function CreateDropdownMenuControlRequestFromJSON(json: any): CreateDropdownMenuControlRequest {
-    return CreateDropdownMenuControlRequestFromJSONTyped(json, false);
+export function CreateDropdownMenuControlRequestFromWire(json: any): CreateDropdownMenuControlRequest {
+    return CreateDropdownMenuControlRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateDropdownMenuControlRequest`, optionally ignoring discriminators.
  */
-export function CreateDropdownMenuControlRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateDropdownMenuControlRequest {
+export function CreateDropdownMenuControlRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateDropdownMenuControlRequest {
     if (json == null) {
         return json;
     }
@@ -57,14 +57,14 @@ export function CreateDropdownMenuControlRequestFromJSONTyped(json: any, ignoreD
 /**
  * Encodes `CreateDropdownMenuControlRequest` as JSON-compatible data.
  */
-export function CreateDropdownMenuControlRequestToJSON(json: any): CreateDropdownMenuControlRequest {
-    return CreateDropdownMenuControlRequestToJSONTyped(json, false);
+export function CreateDropdownMenuControlRequestToWire(json: any): CreateDropdownMenuControlRequest {
+    return CreateDropdownMenuControlRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateDropdownMenuControlRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateDropdownMenuControlRequestToJSONTyped(value?: CreateDropdownMenuControlRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateDropdownMenuControlRequestToWireTyped(value?: CreateDropdownMenuControlRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -45,14 +45,14 @@ export function instanceOfCreateBroadcastColorsRequest(value: object): value is 
 /**
  * Decodes JSON data into `CreateBroadcastColorsRequest`.
  */
-export function CreateBroadcastColorsRequestFromJSON(json: any): CreateBroadcastColorsRequest {
-    return CreateBroadcastColorsRequestFromJSONTyped(json, false);
+export function CreateBroadcastColorsRequestFromWire(json: any): CreateBroadcastColorsRequest {
+    return CreateBroadcastColorsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateBroadcastColorsRequest`, optionally ignoring discriminators.
  */
-export function CreateBroadcastColorsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBroadcastColorsRequest {
+export function CreateBroadcastColorsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateBroadcastColorsRequest {
     if (json == null) {
         return json;
     }
@@ -67,14 +67,14 @@ export function CreateBroadcastColorsRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `CreateBroadcastColorsRequest` as JSON-compatible data.
  */
-export function CreateBroadcastColorsRequestToJSON(json: any): CreateBroadcastColorsRequest {
-    return CreateBroadcastColorsRequestToJSONTyped(json, false);
+export function CreateBroadcastColorsRequestToWire(json: any): CreateBroadcastColorsRequest {
+    return CreateBroadcastColorsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateBroadcastColorsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateBroadcastColorsRequestToJSONTyped(value?: CreateBroadcastColorsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateBroadcastColorsRequestToWireTyped(value?: CreateBroadcastColorsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

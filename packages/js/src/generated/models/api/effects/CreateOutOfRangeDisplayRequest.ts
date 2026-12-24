@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -48,35 +48,35 @@ export function instanceOfCreateOutOfRangeDisplayRequest(value: object): value i
 /**
  * Decodes JSON data into `CreateOutOfRangeDisplayRequest`.
  */
-export function CreateOutOfRangeDisplayRequestFromJSON(json: any): CreateOutOfRangeDisplayRequest {
-    return CreateOutOfRangeDisplayRequestFromJSONTyped(json, false);
+export function CreateOutOfRangeDisplayRequestFromWire(json: any): CreateOutOfRangeDisplayRequest {
+    return CreateOutOfRangeDisplayRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateOutOfRangeDisplayRequest`, optionally ignoring discriminators.
  */
-export function CreateOutOfRangeDisplayRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateOutOfRangeDisplayRequest {
+export function CreateOutOfRangeDisplayRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateOutOfRangeDisplayRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : json['channel'],
-        'highlightColor': json['highlightColor'] === undefined ? undefined : json['highlightColor'] === null ? null : Color4FromJSON(json['highlightColor']),
+        'highlightColor': json['highlightColor'] === undefined ? undefined : json['highlightColor'] === null ? null : Color4FromWire(json['highlightColor']),
     };
 }
 
 /**
  * Encodes `CreateOutOfRangeDisplayRequest` as JSON-compatible data.
  */
-export function CreateOutOfRangeDisplayRequestToJSON(json: any): CreateOutOfRangeDisplayRequest {
-    return CreateOutOfRangeDisplayRequestToJSONTyped(json, false);
+export function CreateOutOfRangeDisplayRequestToWire(json: any): CreateOutOfRangeDisplayRequest {
+    return CreateOutOfRangeDisplayRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateOutOfRangeDisplayRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateOutOfRangeDisplayRequestToJSONTyped(value?: CreateOutOfRangeDisplayRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateOutOfRangeDisplayRequestToWireTyped(value?: CreateOutOfRangeDisplayRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -84,7 +84,7 @@ export function CreateOutOfRangeDisplayRequestToJSONTyped(value?: CreateOutOfRan
     return {
         
         'channel': value['channel'],
-        'highlightColor': Color4ToJSON(value['highlightColor']),
+        'highlightColor': Color4ToWire(value['highlightColor']),
     };
 }
 

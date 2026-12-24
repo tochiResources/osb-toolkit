@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -144,14 +144,14 @@ export function instanceOfCreateVegasRequest(value: object): value is CreateVega
 /**
  * Decodes JSON data into `CreateVegasRequest`.
  */
-export function CreateVegasRequestFromJSON(json: any): CreateVegasRequest {
-    return CreateVegasRequestFromJSONTyped(json, false);
+export function CreateVegasRequestFromWire(json: any): CreateVegasRequest {
+    return CreateVegasRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateVegasRequest`, optionally ignoring discriminators.
  */
-export function CreateVegasRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateVegasRequest {
+export function CreateVegasRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateVegasRequest {
     if (json == null) {
         return json;
     }
@@ -159,7 +159,7 @@ export function CreateVegasRequestFromJSONTyped(json: any, ignoreDiscriminator: 
         
         'blendMode': json['blendMode'] === undefined ? undefined : json['blendMode'] === null ? null : json['blendMode'],
         'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : json['channel'],
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
         'endOpacity': json['endOpacity'] === undefined ? undefined : json['endOpacity'] === null ? null : json['endOpacity'],
         'hardness': json['hardness'] === undefined ? undefined : json['hardness'] === null ? null : json['hardness'],
         'ifLayerSizesDiffer': json['ifLayerSizesDiffer'] === undefined ? undefined : json['ifLayerSizesDiffer'] === null ? null : json['ifLayerSizesDiffer'],
@@ -189,14 +189,14 @@ export function CreateVegasRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `CreateVegasRequest` as JSON-compatible data.
  */
-export function CreateVegasRequestToJSON(json: any): CreateVegasRequest {
-    return CreateVegasRequestToJSONTyped(json, false);
+export function CreateVegasRequestToWire(json: any): CreateVegasRequest {
+    return CreateVegasRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateVegasRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateVegasRequestToJSONTyped(value?: CreateVegasRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateVegasRequestToWireTyped(value?: CreateVegasRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -205,7 +205,7 @@ export function CreateVegasRequestToJSONTyped(value?: CreateVegasRequest | null,
         
         'blendMode': value['blendMode'],
         'channel': value['channel'],
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
         'endOpacity': value['endOpacity'],
         'hardness': value['hardness'],
         'ifLayerSizesDiffer': value['ifLayerSizesDiffer'],

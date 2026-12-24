@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { ColorCorrectionEffectsAPI } from '../../../../api/effects/ColorCorrectionEffectsAPI';
 import type { Color4 } from '../../../../models/color/Color4';
 import type { Effect } from '../../../../models/effects/Effect';
@@ -58,7 +57,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createAutoColor: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createAutoColor(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createAutoColor(options);
     }
 
     /**
@@ -97,7 +96,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createAutoContrast: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createAutoContrast(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createAutoContrast(options);
     }
 
     /**
@@ -136,7 +135,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createAutoLevels: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createAutoLevels(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createAutoLevels(options);
     }
 
     /**
@@ -178,7 +177,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createBlackWhite: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createBlackWhite(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createBlackWhite(options);
     }
 
     /**
@@ -215,7 +214,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createBrightnessContrast: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createBrightnessContrast(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createBrightnessContrast(options);
     }
 
     /**
@@ -252,7 +251,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createBroadcastColors: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createBroadcastColors(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createBroadcastColors(options);
     }
 
     /**
@@ -295,7 +294,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createChangeColor: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createChangeColor(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createChangeColor(options);
     }
 
     /**
@@ -338,7 +337,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createChangeToColor: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createChangeToColor(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createChangeToColor(options);
     }
 
     /**
@@ -385,7 +384,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createChannelMixer: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createChannelMixer(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createChannelMixer(options);
     }
 
     /**
@@ -423,7 +422,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createChannelOffset: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createChannelOffset(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createChannelOffset(options);
     }
 
     /**
@@ -467,7 +466,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createColorBalance: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createColorBalance(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createColorBalance(options);
     }
 
     /**
@@ -504,7 +503,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createColorBalanceHLS: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createColorBalanceHLS(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createColorBalanceHLS(options);
     }
 
     /**
@@ -604,7 +603,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createColorGrading: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createColorGrading(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createColorGrading(options);
     }
 
     /**
@@ -644,7 +643,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createColorLink: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createColorLink(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createColorLink(options);
     }
 
     /**
@@ -690,7 +689,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createColorNeutralizer: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createColorNeutralizer(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createColorNeutralizer(options);
     }
 
     /**
@@ -730,7 +729,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createColorStabilizer: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createColorStabilizer(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createColorStabilizer(options);
     }
 
     /**
@@ -784,7 +783,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createColorama: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createColorama(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createColorama(options);
     }
 
     /**
@@ -831,7 +830,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createConvolutionKernel: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createConvolutionKernel(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createConvolutionKernel(options);
     }
 
     /**
@@ -876,7 +875,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createEqualize: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createEqualize(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createEqualize(options);
     }
 
     /**
@@ -924,7 +923,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createExposure: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createExposure(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createExposure(options);
     }
 
     /**
@@ -968,7 +967,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createGammaPedestalGain: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createGammaPedestalGain(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createGammaPedestalGain(options);
     }
 
     /**
@@ -1052,7 +1051,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createHueSaturation: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createHueSaturation(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createHueSaturation(options);
     }
 
     /**
@@ -1091,7 +1090,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createLeaveColor: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createLeaveColor(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createLeaveColor(options);
     }
 
     /**
@@ -1161,7 +1160,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createLevels: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createLevels(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createLevels(options);
     }
 
     /**
@@ -1222,7 +1221,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createLevelsIndividualControls: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createLevelsIndividualControls(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createLevelsIndividualControls(options);
     }
 
     /**
@@ -1263,7 +1262,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createMultiToneTint: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createMultiToneTint(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createMultiToneTint(options);
     }
 
     /**
@@ -1311,7 +1310,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createOCIOCDLTransform: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createOCIOCDLTransform(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createOCIOCDLTransform(options);
     }
 
     /**
@@ -1352,7 +1351,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createOCIOColorSpaceTransform: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createOCIOColorSpaceTransform(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createOCIOColorSpaceTransform(options);
     }
 
     /**
@@ -1395,7 +1394,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createOCIODisplayTransform: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createOCIODisplayTransform(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createOCIODisplayTransform(options);
     }
 
     /**
@@ -1433,7 +1432,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createOCIOFileTransform: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createOCIOFileTransform(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createOCIOFileTransform(options);
     }
 
     /**
@@ -1473,7 +1472,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createOCIOLookTransform: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createOCIOLookTransform(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createOCIOLookTransform(options);
     }
 
     /**
@@ -1509,7 +1508,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createPSArbitraryMap: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createPSArbitraryMap(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createPSArbitraryMap(options);
     }
 
     /**
@@ -1547,7 +1546,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createPhotoFilter: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createPhotoFilter(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createPhotoFilter(options);
     }
 
     /**
@@ -1619,7 +1618,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createSelectiveColor: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createSelectiveColor(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createSelectiveColor(options);
     }
 
     /**
@@ -1667,7 +1666,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createShadowHighlight: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createShadowHighlight(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createShadowHighlight(options);
     }
 
     /**
@@ -1704,7 +1703,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createTint: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createTint(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createTint(options);
     }
 
     /**
@@ -1742,7 +1741,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createTritone: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createTritone(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createTritone(options);
     }
 
     /**
@@ -1778,7 +1777,7 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createVibrance: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createVibrance(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createVibrance(options);
     }
 
     /**
@@ -1817,6 +1816,6 @@ export abstract class ColorCorrectionEffects {
             : (() => {
                   throw new TypeError(`createVideoLimiter: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ColorCorrectionEffectsAPI(this.configuration).createVideoLimiter(options));
+        return new ColorCorrectionEffectsAPI(this.configuration).createVideoLimiter(options);
     }
 }

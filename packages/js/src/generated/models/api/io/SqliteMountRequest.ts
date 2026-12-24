@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { SqliteFileColumns } from '../../io/SqliteFileColumns';
 import {
-    SqliteFileColumnsFromJSON,
-    SqliteFileColumnsFromJSONTyped,
-    SqliteFileColumnsToJSON,
-    SqliteFileColumnsToJSONTyped,
+    SqliteFileColumnsFromWire,
+    SqliteFileColumnsFromWireTyped,
+    SqliteFileColumnsToWire,
+    SqliteFileColumnsToWireTyped,
 } from '../../io/SqliteFileColumns';
 
 /**
@@ -55,20 +55,20 @@ export function instanceOfSqliteMountRequest(value: object): value is SqliteMoun
 /**
  * Decodes JSON data into `SqliteMountRequest`.
  */
-export function SqliteMountRequestFromJSON(json: any): SqliteMountRequest {
-    return SqliteMountRequestFromJSONTyped(json, false);
+export function SqliteMountRequestFromWire(json: any): SqliteMountRequest {
+    return SqliteMountRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SqliteMountRequest`, optionally ignoring discriminators.
  */
-export function SqliteMountRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SqliteMountRequest {
+export function SqliteMountRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SqliteMountRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'columns': json['columns'] === undefined ? undefined : json['columns'] === null ? null : SqliteFileColumnsFromJSON(json['columns']),
+        'columns': json['columns'] === undefined ? undefined : json['columns'] === null ? null : SqliteFileColumnsFromWire(json['columns']),
         'handle': json['handle'],
         'table': json['table'] === undefined ? undefined : json['table'] === null ? null : json['table'],
     };
@@ -77,21 +77,21 @@ export function SqliteMountRequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `SqliteMountRequest` as JSON-compatible data.
  */
-export function SqliteMountRequestToJSON(json: any): SqliteMountRequest {
-    return SqliteMountRequestToJSONTyped(json, false);
+export function SqliteMountRequestToWire(json: any): SqliteMountRequest {
+    return SqliteMountRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SqliteMountRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SqliteMountRequestToJSONTyped(value?: SqliteMountRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SqliteMountRequestToWireTyped(value?: SqliteMountRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'columns': SqliteFileColumnsToJSON(value['columns']),
+        'columns': SqliteFileColumnsToWire(value['columns']),
         'handle': value['handle'],
         'table': value['table'],
     };

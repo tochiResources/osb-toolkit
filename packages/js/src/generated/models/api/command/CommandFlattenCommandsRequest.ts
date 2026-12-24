@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { FlattenMode } from '../../keyframe/FlattenMode';
 import {
-    FlattenModeFromJSON,
-    FlattenModeFromJSONTyped,
-    FlattenModeToJSON,
-    FlattenModeToJSONTyped,
+    FlattenModeFromWire,
+    FlattenModeFromWireTyped,
+    FlattenModeToWire,
+    FlattenModeToWireTyped,
 } from '../../keyframe/FlattenMode';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../../command/StoryboardCommandKind';
 
 /**
@@ -73,22 +73,22 @@ export function instanceOfCommandFlattenCommandsRequest(value: object): value is
 /**
  * Decodes JSON data into `CommandFlattenCommandsRequest`.
  */
-export function CommandFlattenCommandsRequestFromJSON(json: any): CommandFlattenCommandsRequest {
-    return CommandFlattenCommandsRequestFromJSONTyped(json, false);
+export function CommandFlattenCommandsRequestFromWire(json: any): CommandFlattenCommandsRequest {
+    return CommandFlattenCommandsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandFlattenCommandsRequest`, optionally ignoring discriminators.
  */
-export function CommandFlattenCommandsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandFlattenCommandsRequest {
+export function CommandFlattenCommandsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandFlattenCommandsRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
-        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromJSON(json['kind']),
-        'mode': json['mode'] === undefined ? undefined : json['mode'] === null ? null : FlattenModeFromJSON(json['mode']),
+        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
+        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromWire(json['kind']),
+        'mode': json['mode'] === undefined ? undefined : json['mode'] === null ? null : FlattenModeFromWire(json['mode']),
         'value': json['value'] === undefined ? undefined : json['value'] === null ? null : json['value'],
     };
 }
@@ -96,23 +96,23 @@ export function CommandFlattenCommandsRequestFromJSONTyped(json: any, ignoreDisc
 /**
  * Encodes `CommandFlattenCommandsRequest` as JSON-compatible data.
  */
-export function CommandFlattenCommandsRequestToJSON(json: any): CommandFlattenCommandsRequest {
-    return CommandFlattenCommandsRequestToJSONTyped(json, false);
+export function CommandFlattenCommandsRequestToWire(json: any): CommandFlattenCommandsRequest {
+    return CommandFlattenCommandsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandFlattenCommandsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandFlattenCommandsRequestToJSONTyped(value?: CommandFlattenCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CommandFlattenCommandsRequestToWireTyped(value?: CommandFlattenCommandsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
-        'kind': StoryboardCommandKindToJSON(value['kind']),
-        'mode': FlattenModeToJSON(value['mode']),
+        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
+        'kind': StoryboardCommandKindToWire(value['kind']),
+        'mode': FlattenModeToWire(value['mode']),
         'value': value['value'],
     };
 }

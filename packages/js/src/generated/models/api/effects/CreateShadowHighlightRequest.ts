@@ -89,14 +89,14 @@ export function instanceOfCreateShadowHighlightRequest(value: object): value is 
 /**
  * Decodes JSON data into `CreateShadowHighlightRequest`.
  */
-export function CreateShadowHighlightRequestFromJSON(json: any): CreateShadowHighlightRequest {
-    return CreateShadowHighlightRequestFromJSONTyped(json, false);
+export function CreateShadowHighlightRequestFromWire(json: any): CreateShadowHighlightRequest {
+    return CreateShadowHighlightRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateShadowHighlightRequest`, optionally ignoring discriminators.
  */
-export function CreateShadowHighlightRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateShadowHighlightRequest {
+export function CreateShadowHighlightRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateShadowHighlightRequest {
     if (json == null) {
         return json;
     }
@@ -122,14 +122,14 @@ export function CreateShadowHighlightRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `CreateShadowHighlightRequest` as JSON-compatible data.
  */
-export function CreateShadowHighlightRequestToJSON(json: any): CreateShadowHighlightRequest {
-    return CreateShadowHighlightRequestToJSONTyped(json, false);
+export function CreateShadowHighlightRequestToWire(json: any): CreateShadowHighlightRequest {
+    return CreateShadowHighlightRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateShadowHighlightRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateShadowHighlightRequestToJSONTyped(value?: CreateShadowHighlightRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateShadowHighlightRequestToWireTyped(value?: CreateShadowHighlightRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

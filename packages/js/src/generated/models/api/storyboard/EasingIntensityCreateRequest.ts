@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../../command/StoryboardCommandKind';
 
 /**
@@ -49,35 +49,35 @@ export function instanceOfEasingIntensityCreateRequest(value: object): value is 
 /**
  * Decodes JSON data into `EasingIntensityCreateRequest`.
  */
-export function EasingIntensityCreateRequestFromJSON(json: any): EasingIntensityCreateRequest {
-    return EasingIntensityCreateRequestFromJSONTyped(json, false);
+export function EasingIntensityCreateRequestFromWire(json: any): EasingIntensityCreateRequest {
+    return EasingIntensityCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EasingIntensityCreateRequest`, optionally ignoring discriminators.
  */
-export function EasingIntensityCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): EasingIntensityCreateRequest {
+export function EasingIntensityCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): EasingIntensityCreateRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'intensity': json['intensity'],
-        'kinds': json['kinds'] == null ? undefined : ((json['kinds'] as Array<any>).map(StoryboardCommandKindFromJSON)),
+        'kinds': json['kinds'] == null ? undefined : ((json['kinds'] as Array<any>).map(StoryboardCommandKindFromWire)),
     };
 }
 
 /**
  * Encodes `EasingIntensityCreateRequest` as JSON-compatible data.
  */
-export function EasingIntensityCreateRequestToJSON(json: any): EasingIntensityCreateRequest {
-    return EasingIntensityCreateRequestToJSONTyped(json, false);
+export function EasingIntensityCreateRequestToWire(json: any): EasingIntensityCreateRequest {
+    return EasingIntensityCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `EasingIntensityCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EasingIntensityCreateRequestToJSONTyped(value?: EasingIntensityCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function EasingIntensityCreateRequestToWireTyped(value?: EasingIntensityCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -85,7 +85,7 @@ export function EasingIntensityCreateRequestToJSONTyped(value?: EasingIntensityC
     return {
         
         'intensity': value['intensity'],
-        'kinds': value['kinds'] == null ? undefined : ((value['kinds'] as Array<any>).map(StoryboardCommandKindToJSON)),
+        'kinds': value['kinds'] == null ? undefined : ((value['kinds'] as Array<any>).map(StoryboardCommandKindToWire)),
     };
 }
 

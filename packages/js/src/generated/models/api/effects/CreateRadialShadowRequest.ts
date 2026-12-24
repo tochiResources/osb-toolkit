@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -83,22 +83,22 @@ export function instanceOfCreateRadialShadowRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateRadialShadowRequest`.
  */
-export function CreateRadialShadowRequestFromJSON(json: any): CreateRadialShadowRequest {
-    return CreateRadialShadowRequestFromJSONTyped(json, false);
+export function CreateRadialShadowRequestFromWire(json: any): CreateRadialShadowRequest {
+    return CreateRadialShadowRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateRadialShadowRequest`, optionally ignoring discriminators.
  */
-export function CreateRadialShadowRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateRadialShadowRequest {
+export function CreateRadialShadowRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateRadialShadowRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
         'colorInfluence': json['colorInfluence'] === undefined ? undefined : json['colorInfluence'] === null ? null : json['colorInfluence'],
-        'lightSource': json['lightSource'] === undefined ? undefined : json['lightSource'] === null ? null : Vector2FromJSON(json['lightSource']),
+        'lightSource': json['lightSource'] === undefined ? undefined : json['lightSource'] === null ? null : Vector2FromWire(json['lightSource']),
         'opacity': json['opacity'] === undefined ? undefined : json['opacity'] === null ? null : json['opacity'],
         'projectionDistance': json['projectionDistance'] === undefined ? undefined : json['projectionDistance'] === null ? null : json['projectionDistance'],
         'render': json['render'] === undefined ? undefined : json['render'] === null ? null : json['render'],
@@ -111,23 +111,23 @@ export function CreateRadialShadowRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateRadialShadowRequest` as JSON-compatible data.
  */
-export function CreateRadialShadowRequestToJSON(json: any): CreateRadialShadowRequest {
-    return CreateRadialShadowRequestToJSONTyped(json, false);
+export function CreateRadialShadowRequestToWire(json: any): CreateRadialShadowRequest {
+    return CreateRadialShadowRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateRadialShadowRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateRadialShadowRequestToJSONTyped(value?: CreateRadialShadowRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateRadialShadowRequestToWireTyped(value?: CreateRadialShadowRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
         'colorInfluence': value['colorInfluence'],
-        'lightSource': Vector2ToJSON(value['lightSource']),
+        'lightSource': Vector2ToWire(value['lightSource']),
         'opacity': value['opacity'],
         'projectionDistance': value['projectionDistance'],
         'render': value['render'],

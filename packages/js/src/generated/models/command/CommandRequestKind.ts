@@ -56,28 +56,28 @@ export function instanceOfCommandRequestKind(value: any): boolean {
 /**
  * Decodes JSON data into `CommandRequestKind`.
  */
-export function CommandRequestKindFromJSON(json: any): CommandRequestKind {
-    return CommandRequestKindFromJSONTyped(json, false);
+export function CommandRequestKindFromWire(json: any): CommandRequestKind {
+    return CommandRequestKindFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandRequestKind`, optionally ignoring discriminators.
  */
-export function CommandRequestKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandRequestKind {
+export function CommandRequestKindFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandRequestKind {
     return json as CommandRequestKind;
 }
 
 /**
  * Encodes `CommandRequestKind` as JSON-compatible data.
  */
-export function CommandRequestKindToJSON(value?: CommandRequestKind | null): any {
+export function CommandRequestKindToWire(value?: CommandRequestKind | null): any {
     return value as any;
 }
 
 /**
  * Encodes `CommandRequestKind` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandRequestKindToJSONTyped(value: any, ignoreDiscriminator: boolean): CommandRequestKind {
+export function CommandRequestKindToWireTyped(value: any, ignoreDiscriminator: boolean): CommandRequestKind {
     return value as CommandRequestKind;
 }
 

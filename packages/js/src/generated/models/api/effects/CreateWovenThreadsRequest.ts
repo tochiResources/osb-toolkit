@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -72,20 +72,20 @@ export function instanceOfCreateWovenThreadsRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateWovenThreadsRequest`.
  */
-export function CreateWovenThreadsRequestFromJSON(json: any): CreateWovenThreadsRequest {
-    return CreateWovenThreadsRequestFromJSONTyped(json, false);
+export function CreateWovenThreadsRequestFromWire(json: any): CreateWovenThreadsRequest {
+    return CreateWovenThreadsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateWovenThreadsRequest`, optionally ignoring discriminators.
  */
-export function CreateWovenThreadsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateWovenThreadsRequest {
+export function CreateWovenThreadsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateWovenThreadsRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
         'coverage': json['coverage'] === undefined ? undefined : json['coverage'] === null ? null : json['coverage'],
         'direction': json['direction'] === undefined ? undefined : json['direction'] === null ? null : json['direction'],
         'height': json['height'] === undefined ? undefined : json['height'] === null ? null : json['height'],
@@ -99,21 +99,21 @@ export function CreateWovenThreadsRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateWovenThreadsRequest` as JSON-compatible data.
  */
-export function CreateWovenThreadsRequestToJSON(json: any): CreateWovenThreadsRequest {
-    return CreateWovenThreadsRequestToJSONTyped(json, false);
+export function CreateWovenThreadsRequestToWire(json: any): CreateWovenThreadsRequest {
+    return CreateWovenThreadsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateWovenThreadsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateWovenThreadsRequestToJSONTyped(value?: CreateWovenThreadsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateWovenThreadsRequestToWireTyped(value?: CreateWovenThreadsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'coverage': value['coverage'],
         'direction': value['direction'],
         'height': value['height'],

@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { AeBakeReport } from '../../interop/AeBakeReport';
 import {
-    AeBakeReportFromJSON,
-    AeBakeReportFromJSONTyped,
-    AeBakeReportToJSON,
-    AeBakeReportToJSONTyped,
+    AeBakeReportFromWire,
+    AeBakeReportFromWireTyped,
+    AeBakeReportToWire,
+    AeBakeReportToWireTyped,
 } from '../../interop/AeBakeReport';
 import type { Storyboard } from '../../storyboard/Storyboard';
 import {
-    StoryboardFromJSON,
-    StoryboardFromJSONTyped,
-    StoryboardToJSON,
-    StoryboardToJSONTyped,
+    StoryboardFromWire,
+    StoryboardFromWireTyped,
+    StoryboardToWire,
+    StoryboardToWireTyped,
 } from '../../storyboard/Storyboard';
 
 /**
@@ -57,43 +57,43 @@ export function instanceOfAeBakeResult(value: object): value is AeBakeResult {
 /**
  * Decodes JSON data into `AeBakeResult`.
  */
-export function AeBakeResultFromJSON(json: any): AeBakeResult {
-    return AeBakeResultFromJSONTyped(json, false);
+export function AeBakeResultFromWire(json: any): AeBakeResult {
+    return AeBakeResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeBakeResult`, optionally ignoring discriminators.
  */
-export function AeBakeResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeBakeResult {
+export function AeBakeResultFromWireTyped(json: any, ignoreDiscriminator: boolean): AeBakeResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'report': AeBakeReportFromJSON(json['report']),
-        'storyboard': StoryboardFromJSON(json['storyboard']),
+        'report': AeBakeReportFromWire(json['report']),
+        'storyboard': StoryboardFromWire(json['storyboard']),
     };
 }
 
 /**
  * Encodes `AeBakeResult` as JSON-compatible data.
  */
-export function AeBakeResultToJSON(json: any): AeBakeResult {
-    return AeBakeResultToJSONTyped(json, false);
+export function AeBakeResultToWire(json: any): AeBakeResult {
+    return AeBakeResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeBakeResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeBakeResultToJSONTyped(value?: AeBakeResult | null, ignoreDiscriminator: boolean = false): any {
+export function AeBakeResultToWireTyped(value?: AeBakeResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'report': AeBakeReportToJSON(value['report']),
-        'storyboard': StoryboardToJSON(value['storyboard']),
+        'report': AeBakeReportToWire(value['report']),
+        'storyboard': StoryboardToWire(value['storyboard']),
     };
 }
 

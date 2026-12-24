@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { AeBrewComposition } from './AeBrewComposition';
 import {
-    AeBrewCompositionFromJSON,
-    AeBrewCompositionFromJSONTyped,
-    AeBrewCompositionToJSON,
-    AeBrewCompositionToJSONTyped,
+    AeBrewCompositionFromWire,
+    AeBrewCompositionFromWireTyped,
+    AeBrewCompositionToWire,
+    AeBrewCompositionToWireTyped,
 } from './AeBrewComposition';
 
 /**
@@ -68,21 +68,21 @@ export function instanceOfAeBrewScriptOptions(value: object): value is AeBrewScr
 /**
  * Decodes JSON data into `AeBrewScriptOptions`.
  */
-export function AeBrewScriptOptionsFromJSON(json: any): AeBrewScriptOptions {
-    return AeBrewScriptOptionsFromJSONTyped(json, false);
+export function AeBrewScriptOptionsFromWire(json: any): AeBrewScriptOptions {
+    return AeBrewScriptOptionsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeBrewScriptOptions`, optionally ignoring discriminators.
  */
-export function AeBrewScriptOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeBrewScriptOptions {
+export function AeBrewScriptOptionsFromWireTyped(json: any, ignoreDiscriminator: boolean): AeBrewScriptOptions {
     if (json == null) {
         return json;
     }
     return {
         
         'className': json['className'] === undefined ? undefined : json['className'] === null ? null : json['className'],
-        'compositions': json['compositions'] == null ? undefined : ((json['compositions'] as Array<any>).map(AeBrewCompositionFromJSON)),
+        'compositions': json['compositions'] == null ? undefined : ((json['compositions'] as Array<any>).map(AeBrewCompositionFromWire)),
         'includeSelection': json['includeSelection'] == null ? undefined : json['includeSelection'],
         'includeSource': json['includeSource'] === undefined ? undefined : json['includeSource'] === null ? null : json['includeSource'],
         'namespace': json['namespace'] === undefined ? undefined : json['namespace'] === null ? null : json['namespace'],
@@ -94,14 +94,14 @@ export function AeBrewScriptOptionsFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `AeBrewScriptOptions` as JSON-compatible data.
  */
-export function AeBrewScriptOptionsToJSON(json: any): AeBrewScriptOptions {
-    return AeBrewScriptOptionsToJSONTyped(json, false);
+export function AeBrewScriptOptionsToWire(json: any): AeBrewScriptOptions {
+    return AeBrewScriptOptionsToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeBrewScriptOptions` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeBrewScriptOptionsToJSONTyped(value?: AeBrewScriptOptions | null, ignoreDiscriminator: boolean = false): any {
+export function AeBrewScriptOptionsToWireTyped(value?: AeBrewScriptOptions | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -109,7 +109,7 @@ export function AeBrewScriptOptionsToJSONTyped(value?: AeBrewScriptOptions | nul
     return {
         
         'className': value['className'],
-        'compositions': value['compositions'] == null ? undefined : ((value['compositions'] as Array<any>).map(AeBrewCompositionToJSON)),
+        'compositions': value['compositions'] == null ? undefined : ((value['compositions'] as Array<any>).map(AeBrewCompositionToWire)),
         'includeSelection': value['includeSelection'],
         'includeSource': value['includeSource'],
         'namespace': value['namespace'],

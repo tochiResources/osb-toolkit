@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Node2dAPI } from '../../../../api/storyboard/Node2dAPI';
 import { Object2d as Object2dBase } from './Object2d';
@@ -92,7 +91,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`additive: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).additive({ ...options, object: this.value } as Parameters<Node2dAPI['additive']>[0]));
+        new Node2dAPI(this.configuration).additive({ ...options, object: this.value } as Parameters<Node2dAPI['additive']>[0]);
     }
 
     /**
@@ -127,7 +126,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`additiveEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).additiveEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['additiveEasingAt']>[0])).value;
+        return new Node2dAPI(this.configuration).additiveEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['additiveEasingAt']>[0]).value;
     }
 
     /**
@@ -190,7 +189,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchor: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).anchor({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['anchor']>[0]), object: this.value } as Parameters<Node2dAPI['anchor']>[0]));
+        new Node2dAPI(this.configuration).anchor({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['anchor']>[0]), object: this.value } as Parameters<Node2dAPI['anchor']>[0]);
     }
 
     /**
@@ -225,7 +224,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchorEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).anchorEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['anchorEasingAt']>[0])).value;
+        return new Node2dAPI(this.configuration).anchorEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['anchorEasingAt']>[0]).value;
     }
 
     /**
@@ -288,7 +287,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchorX: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).anchorX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['anchorX']>[0]), object: this.value } as Parameters<Node2dAPI['anchorX']>[0]));
+        new Node2dAPI(this.configuration).anchorX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['anchorX']>[0]), object: this.value } as Parameters<Node2dAPI['anchorX']>[0]);
     }
 
     /**
@@ -323,7 +322,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchorXEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).anchorXEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['anchorXEasingAt']>[0])).value;
+        return new Node2dAPI(this.configuration).anchorXEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['anchorXEasingAt']>[0]).value;
     }
 
     /**
@@ -386,7 +385,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchorY: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).anchorY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['anchorY']>[0]), object: this.value } as Parameters<Node2dAPI['anchorY']>[0]));
+        new Node2dAPI(this.configuration).anchorY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['anchorY']>[0]), object: this.value } as Parameters<Node2dAPI['anchorY']>[0]);
     }
 
     /**
@@ -421,7 +420,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchorYEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).anchorYEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['anchorYEasingAt']>[0])).value;
+        return new Node2dAPI(this.configuration).anchorYEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['anchorYEasingAt']>[0]).value;
     }
 
     /**
@@ -475,7 +474,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`clearAllCommands: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).clearAllCommands({ ...options, object: this.value } as Parameters<Node2dAPI['clearAllCommands']>[0])).value;
+        return new Node2dAPI(this.configuration).clearAllCommands({ ...options, object: this.value } as Parameters<Node2dAPI['clearAllCommands']>[0]).value;
     }
 
     /**
@@ -529,7 +528,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`clearCommands: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).clearCommands({ ...options, object: this.value } as Parameters<Node2dAPI['clearCommands']>[0])).value;
+        return new Node2dAPI(this.configuration).clearCommands({ ...options, object: this.value } as Parameters<Node2dAPI['clearCommands']>[0]).value;
     }
 
     /**
@@ -611,7 +610,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`command: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).command({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['command']>[0]), object: this.value } as Parameters<Node2dAPI['command']>[0]));
+        new Node2dAPI(this.configuration).command({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['command']>[0]), object: this.value } as Parameters<Node2dAPI['command']>[0]);
     }
 
     /**
@@ -638,7 +637,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
      * @returns Set the 2d node's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     configure(options: Node2dConfigureOptions): Node2dInfo {
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Node2dAPI['configure']>[0]));
+        return new Node2dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Node2dAPI['configure']>[0]);
     }
 
     /**
@@ -693,7 +692,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`flipH: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).flipH({ ...options, object: this.value } as Parameters<Node2dAPI['flipH']>[0]));
+        new Node2dAPI(this.configuration).flipH({ ...options, object: this.value } as Parameters<Node2dAPI['flipH']>[0]);
     }
 
     /**
@@ -728,7 +727,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`flipHEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).flipHEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['flipHEasingAt']>[0])).value;
+        return new Node2dAPI(this.configuration).flipHEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['flipHEasingAt']>[0]).value;
     }
 
     /**
@@ -774,7 +773,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`flipV: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).flipV({ ...options, object: this.value } as Parameters<Node2dAPI['flipV']>[0]));
+        new Node2dAPI(this.configuration).flipV({ ...options, object: this.value } as Parameters<Node2dAPI['flipV']>[0]);
     }
 
     /**
@@ -809,7 +808,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`flipVEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).flipVEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['flipVEasingAt']>[0])).value;
+        return new Node2dAPI(this.configuration).flipVEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['flipVEasingAt']>[0]).value;
     }
 
     /**
@@ -857,7 +856,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`inScreenBounds: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).inScreenBounds({ ...options, object: this.value } as Parameters<Node2dAPI['inScreenBounds']>[0])).value;
+        return new Node2dAPI(this.configuration).inScreenBounds({ ...options, object: this.value } as Parameters<Node2dAPI['inScreenBounds']>[0]).value;
     }
 
     /**
@@ -929,7 +928,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`move: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).move({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['move']>[0]), object: this.value } as Parameters<Node2dAPI['move']>[0]));
+        new Node2dAPI(this.configuration).move({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['move']>[0]), object: this.value } as Parameters<Node2dAPI['move']>[0]);
     }
 
     /**
@@ -964,7 +963,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`moveEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).moveEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['moveEasingAt']>[0])).value;
+        return new Node2dAPI(this.configuration).moveEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['moveEasingAt']>[0]).value;
     }
 
     /**
@@ -1027,7 +1026,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`moveX: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).moveX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['moveX']>[0]), object: this.value } as Parameters<Node2dAPI['moveX']>[0]));
+        new Node2dAPI(this.configuration).moveX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['moveX']>[0]), object: this.value } as Parameters<Node2dAPI['moveX']>[0]);
     }
 
     /**
@@ -1062,7 +1061,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`moveXEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).moveXEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['moveXEasingAt']>[0])).value;
+        return new Node2dAPI(this.configuration).moveXEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['moveXEasingAt']>[0]).value;
     }
 
     /**
@@ -1125,7 +1124,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`moveY: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).moveY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['moveY']>[0]), object: this.value } as Parameters<Node2dAPI['moveY']>[0]));
+        new Node2dAPI(this.configuration).moveY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['moveY']>[0]), object: this.value } as Parameters<Node2dAPI['moveY']>[0]);
     }
 
     /**
@@ -1160,7 +1159,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`moveYEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).moveYEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['moveYEasingAt']>[0])).value;
+        return new Node2dAPI(this.configuration).moveYEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['moveYEasingAt']>[0]).value;
     }
 
     /**
@@ -1238,7 +1237,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`orientation: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).orientation({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['orientation']>[0]), object: this.value } as Parameters<Node2dAPI['orientation']>[0]));
+        new Node2dAPI(this.configuration).orientation({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['orientation']>[0]), object: this.value } as Parameters<Node2dAPI['orientation']>[0]);
     }
 
     /**
@@ -1273,7 +1272,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`orientationAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).orientationAt({ ...options, object: this.value } as Parameters<Node2dAPI['orientationAt']>[0])).value;
+        return new Node2dAPI(this.configuration).orientationAt({ ...options, object: this.value } as Parameters<Node2dAPI['orientationAt']>[0]).value;
     }
 
     /**
@@ -1308,7 +1307,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`orientationEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).orientationEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['orientationEasingAt']>[0])).value;
+        return new Node2dAPI(this.configuration).orientationEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['orientationEasingAt']>[0]).value;
     }
 
     /**
@@ -1369,7 +1368,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`parameter: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).parameter({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['parameter']>[0]), object: this.value } as Parameters<Node2dAPI['parameter']>[0]));
+        new Node2dAPI(this.configuration).parameter({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['parameter']>[0]), object: this.value } as Parameters<Node2dAPI['parameter']>[0]);
     }
 
     /**
@@ -1404,7 +1403,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`parameterEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).parameterEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['parameterEasingAt']>[0])).value;
+        return new Node2dAPI(this.configuration).parameterEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['parameterEasingAt']>[0]).value;
     }
 
     /**
@@ -1467,7 +1466,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotate: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).rotate({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['rotate']>[0]), object: this.value } as Parameters<Node2dAPI['rotate']>[0]));
+        new Node2dAPI(this.configuration).rotate({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['rotate']>[0]), object: this.value } as Parameters<Node2dAPI['rotate']>[0]);
     }
 
     /**
@@ -1502,7 +1501,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotateEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).rotateEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['rotateEasingAt']>[0])).value;
+        return new Node2dAPI(this.configuration).rotateEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['rotateEasingAt']>[0]).value;
     }
 
     /**
@@ -1565,7 +1564,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotateX: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).rotateX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['rotateX']>[0]), object: this.value } as Parameters<Node2dAPI['rotateX']>[0]));
+        new Node2dAPI(this.configuration).rotateX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['rotateX']>[0]), object: this.value } as Parameters<Node2dAPI['rotateX']>[0]);
     }
 
     /**
@@ -1600,7 +1599,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotateXEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).rotateXEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['rotateXEasingAt']>[0])).value;
+        return new Node2dAPI(this.configuration).rotateXEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['rotateXEasingAt']>[0]).value;
     }
 
     /**
@@ -1663,7 +1662,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotateY: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).rotateY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['rotateY']>[0]), object: this.value } as Parameters<Node2dAPI['rotateY']>[0]));
+        new Node2dAPI(this.configuration).rotateY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['rotateY']>[0]), object: this.value } as Parameters<Node2dAPI['rotateY']>[0]);
     }
 
     /**
@@ -1698,7 +1697,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotateYEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).rotateYEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['rotateYEasingAt']>[0])).value;
+        return new Node2dAPI(this.configuration).rotateYEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['rotateYEasingAt']>[0]).value;
     }
 
     /**
@@ -1761,7 +1760,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scale: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).scale({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['scale']>[0]), object: this.value } as Parameters<Node2dAPI['scale']>[0]));
+        new Node2dAPI(this.configuration).scale({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['scale']>[0]), object: this.value } as Parameters<Node2dAPI['scale']>[0]);
     }
 
     /**
@@ -1796,7 +1795,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).scaleEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['scaleEasingAt']>[0])).value;
+        return new Node2dAPI(this.configuration).scaleEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['scaleEasingAt']>[0]).value;
     }
 
     /**
@@ -1859,7 +1858,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleVec: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).scaleVec({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['scaleVec']>[0]), object: this.value } as Parameters<Node2dAPI['scaleVec']>[0]));
+        new Node2dAPI(this.configuration).scaleVec({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['scaleVec']>[0]), object: this.value } as Parameters<Node2dAPI['scaleVec']>[0]);
     }
 
     /**
@@ -1894,7 +1893,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleVecEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).scaleVecEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['scaleVecEasingAt']>[0])).value;
+        return new Node2dAPI(this.configuration).scaleVecEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['scaleVecEasingAt']>[0]).value;
     }
 
     /**
@@ -1957,7 +1956,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleX: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).scaleX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['scaleX']>[0]), object: this.value } as Parameters<Node2dAPI['scaleX']>[0]));
+        new Node2dAPI(this.configuration).scaleX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['scaleX']>[0]), object: this.value } as Parameters<Node2dAPI['scaleX']>[0]);
     }
 
     /**
@@ -1992,7 +1991,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleXEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).scaleXEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['scaleXEasingAt']>[0])).value;
+        return new Node2dAPI(this.configuration).scaleXEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['scaleXEasingAt']>[0]).value;
     }
 
     /**
@@ -2055,7 +2054,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleY: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).scaleY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['scaleY']>[0]), object: this.value } as Parameters<Node2dAPI['scaleY']>[0]));
+        new Node2dAPI(this.configuration).scaleY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node2dAPI['scaleY']>[0]), object: this.value } as Parameters<Node2dAPI['scaleY']>[0]);
     }
 
     /**
@@ -2090,7 +2089,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleYEasingAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).scaleYEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['scaleYEasingAt']>[0])).value;
+        return new Node2dAPI(this.configuration).scaleYEasingAt({ ...options, object: this.value } as Parameters<Node2dAPI['scaleYEasingAt']>[0]).value;
     }
 
     /**
@@ -2133,7 +2132,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`setName: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).setName({ ...options, object: this.value } as Parameters<Node2dAPI['setName']>[0]));
+        new Node2dAPI(this.configuration).setName({ ...options, object: this.value } as Parameters<Node2dAPI['setName']>[0]);
     }
 
     /**
@@ -2187,7 +2186,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`startLoopGroup: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).startLoopGroup({ ...options, object: this.value } as Parameters<Node2dAPI['startLoopGroup']>[0]));
+        new Node2dAPI(this.configuration).startLoopGroup({ ...options, object: this.value } as Parameters<Node2dAPI['startLoopGroup']>[0]);
     }
 
     /**
@@ -2241,7 +2240,7 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`startTriggerGroup: unsupported arguments`);
               })();
-        withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).startTriggerGroup({ ...options, object: this.value } as Parameters<Node2dAPI['startTriggerGroup']>[0]));
+        new Node2dAPI(this.configuration).startTriggerGroup({ ...options, object: this.value } as Parameters<Node2dAPI['startTriggerGroup']>[0]);
     }
 
     /**
@@ -2276,6 +2275,6 @@ export abstract class Node2d extends Object2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`stateAt: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new Node2dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Node2dAPI['stateAt']>[0]));
+        return new Node2dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Node2dAPI['stateAt']>[0]);
     }
 }

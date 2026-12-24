@@ -15,48 +15,48 @@
 import * as runtime from '../../runtime';
 import {
     type CreateSampleRequest,
-    CreateSampleRequestFromJSON,
-    CreateSampleRequestToJSON,
+    CreateSampleRequestFromWire,
+    CreateSampleRequestToWire,
 } from '../../models/index';
 import {
     type OkResult,
-    OkResultFromJSON,
-    OkResultToJSON,
+    OkResultFromWire,
+    OkResultToWire,
 } from '../../models/index';
 import {
     type SampleConfigureRequest,
-    SampleConfigureRequestFromJSON,
-    SampleConfigureRequestToJSON,
+    SampleConfigureRequestFromWire,
+    SampleConfigureRequestToWire,
 } from '../../models/index';
 import {
     type SampleExcludeRequest,
-    SampleExcludeRequestFromJSON,
-    SampleExcludeRequestToJSON,
+    SampleExcludeRequestFromWire,
+    SampleExcludeRequestToWire,
 } from '../../models/index';
 import {
     type SampleHandle,
-    SampleHandleFromJSON,
-    SampleHandleToJSON,
+    SampleHandleFromWire,
+    SampleHandleToWire,
 } from '../../models/index';
 import {
     type SampleHandleRequest,
-    SampleHandleRequestFromJSON,
-    SampleHandleRequestToJSON,
+    SampleHandleRequestFromWire,
+    SampleHandleRequestToWire,
 } from '../../models/index';
 import {
     type SampleInfo,
-    SampleInfoFromJSON,
-    SampleInfoToJSON,
+    SampleInfoFromWire,
+    SampleInfoToWire,
 } from '../../models/index';
 import {
     type SampleWriteOsbRequest,
-    SampleWriteOsbRequestFromJSON,
-    SampleWriteOsbRequestToJSON,
+    SampleWriteOsbRequestFromWire,
+    SampleWriteOsbRequestToWire,
 } from '../../models/index';
 import {
     type StringResult,
-    StringResultFromJSON,
-    StringResultToJSON,
+    StringResultFromWire,
+    StringResultToWire,
 } from '../../models/index';
 
 /**
@@ -87,9 +87,10 @@ export class SampleAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SampleConfigureRequestToJSON(requestParameters['sampleConfigureRequest']),
+            body: SampleConfigureRequestToWire(sampleConfigureRequest),
+            onProgress: (sampleConfigureRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SampleInfoFromJSON(response.json());
+        return SampleInfoFromWire(response.json());
     }
 
     /**
@@ -114,9 +115,10 @@ export class SampleAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateSampleRequestToJSON(requestParameters['createSampleRequest']),
+            body: CreateSampleRequestToWire(createSampleRequest),
+            onProgress: (createSampleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SampleHandleFromJSON(response.json());
+        return SampleHandleFromWire(response.json());
     }
 
     /**
@@ -141,9 +143,10 @@ export class SampleAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SampleHandleRequestToJSON(requestParameters['sampleHandleRequest']),
+            body: SampleHandleRequestToWire(sampleHandleRequest),
+            onProgress: (sampleHandleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return SampleInfoFromJSON(response.json());
+        return SampleInfoFromWire(response.json());
     }
 
     /**
@@ -168,9 +171,10 @@ export class SampleAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SampleExcludeRequestToJSON(requestParameters['sampleExcludeRequest']),
+            body: SampleExcludeRequestToWire(sampleExcludeRequest),
+            onProgress: (sampleExcludeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OkResultFromJSON(response.json());
+        return OkResultFromWire(response.json());
     }
 
     /**
@@ -195,9 +199,10 @@ export class SampleAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: SampleWriteOsbRequestToJSON(requestParameters['sampleWriteOsbRequest']),
+            body: SampleWriteOsbRequestToWire(sampleWriteOsbRequest),
+            onProgress: (sampleWriteOsbRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
 }

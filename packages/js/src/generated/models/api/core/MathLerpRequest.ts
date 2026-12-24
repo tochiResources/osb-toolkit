@@ -48,14 +48,14 @@ export function instanceOfMathLerpRequest(value: object): value is MathLerpReque
 /**
  * Decodes JSON data into `MathLerpRequest`.
  */
-export function MathLerpRequestFromJSON(json: any): MathLerpRequest {
-    return MathLerpRequestFromJSONTyped(json, false);
+export function MathLerpRequestFromWire(json: any): MathLerpRequest {
+    return MathLerpRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathLerpRequest`, optionally ignoring discriminators.
  */
-export function MathLerpRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathLerpRequest {
+export function MathLerpRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathLerpRequest {
     if (json == null) {
         return json;
     }
@@ -70,14 +70,14 @@ export function MathLerpRequestFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `MathLerpRequest` as JSON-compatible data.
  */
-export function MathLerpRequestToJSON(json: any): MathLerpRequest {
-    return MathLerpRequestToJSONTyped(json, false);
+export function MathLerpRequestToWire(json: any): MathLerpRequest {
+    return MathLerpRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathLerpRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathLerpRequestToJSONTyped(value?: MathLerpRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MathLerpRequestToWireTyped(value?: MathLerpRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

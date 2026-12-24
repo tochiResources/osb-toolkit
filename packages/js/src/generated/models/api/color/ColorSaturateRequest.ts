@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -50,35 +50,35 @@ export function instanceOfColorSaturateRequest(value: object): value is ColorSat
 /**
  * Decodes JSON data into `ColorSaturateRequest`.
  */
-export function ColorSaturateRequestFromJSON(json: any): ColorSaturateRequest {
-    return ColorSaturateRequestFromJSONTyped(json, false);
+export function ColorSaturateRequestFromWire(json: any): ColorSaturateRequest {
+    return ColorSaturateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorSaturateRequest`, optionally ignoring discriminators.
  */
-export function ColorSaturateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorSaturateRequest {
+export function ColorSaturateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorSaturateRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'amount': json['amount'],
-        'color': Color4FromJSON(json['color']),
+        'color': Color4FromWire(json['color']),
     };
 }
 
 /**
  * Encodes `ColorSaturateRequest` as JSON-compatible data.
  */
-export function ColorSaturateRequestToJSON(json: any): ColorSaturateRequest {
-    return ColorSaturateRequestToJSONTyped(json, false);
+export function ColorSaturateRequestToWire(json: any): ColorSaturateRequest {
+    return ColorSaturateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorSaturateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorSaturateRequestToJSONTyped(value?: ColorSaturateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorSaturateRequestToWireTyped(value?: ColorSaturateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -86,7 +86,7 @@ export function ColorSaturateRequestToJSONTyped(value?: ColorSaturateRequest | n
     return {
         
         'amount': value['amount'],
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
     };
 }
 

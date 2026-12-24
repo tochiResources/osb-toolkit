@@ -41,14 +41,14 @@ export function instanceOfAeCurvePoint(value: object): value is AeCurvePoint {
 /**
  * Decodes JSON data into `AeCurvePoint`.
  */
-export function AeCurvePointFromJSON(json: any): AeCurvePoint {
-    return AeCurvePointFromJSONTyped(json, false);
+export function AeCurvePointFromWire(json: any): AeCurvePoint {
+    return AeCurvePointFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeCurvePoint`, optionally ignoring discriminators.
  */
-export function AeCurvePointFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeCurvePoint {
+export function AeCurvePointFromWireTyped(json: any, ignoreDiscriminator: boolean): AeCurvePoint {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function AeCurvePointFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `AeCurvePoint` as JSON-compatible data.
  */
-export function AeCurvePointToJSON(json: any): AeCurvePoint {
-    return AeCurvePointToJSONTyped(json, false);
+export function AeCurvePointToWire(json: any): AeCurvePoint {
+    return AeCurvePointToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeCurvePoint` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeCurvePointToJSONTyped(value?: AeCurvePoint | null, ignoreDiscriminator: boolean = false): any {
+export function AeCurvePointToWireTyped(value?: AeCurvePoint | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

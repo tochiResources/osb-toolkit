@@ -44,28 +44,28 @@ export function instanceOfAeStaticFormat(value: any): boolean {
 /**
  * Decodes JSON data into `AeStaticFormat`.
  */
-export function AeStaticFormatFromJSON(json: any): AeStaticFormat {
-    return AeStaticFormatFromJSONTyped(json, false);
+export function AeStaticFormatFromWire(json: any): AeStaticFormat {
+    return AeStaticFormatFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeStaticFormat`, optionally ignoring discriminators.
  */
-export function AeStaticFormatFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeStaticFormat {
+export function AeStaticFormatFromWireTyped(json: any, ignoreDiscriminator: boolean): AeStaticFormat {
     return json as AeStaticFormat;
 }
 
 /**
  * Encodes `AeStaticFormat` as JSON-compatible data.
  */
-export function AeStaticFormatToJSON(value?: AeStaticFormat | null): any {
+export function AeStaticFormatToWire(value?: AeStaticFormat | null): any {
     return value as any;
 }
 
 /**
  * Encodes `AeStaticFormat` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeStaticFormatToJSONTyped(value: any, ignoreDiscriminator: boolean): AeStaticFormat {
+export function AeStaticFormatToWireTyped(value: any, ignoreDiscriminator: boolean): AeStaticFormat {
     return value as AeStaticFormat;
 }
 

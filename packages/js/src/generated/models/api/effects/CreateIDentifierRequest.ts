@@ -45,14 +45,14 @@ export function instanceOfCreateIDentifierRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreateIDentifierRequest`.
  */
-export function CreateIDentifierRequestFromJSON(json: any): CreateIDentifierRequest {
-    return CreateIDentifierRequestFromJSONTyped(json, false);
+export function CreateIDentifierRequestFromWire(json: any): CreateIDentifierRequest {
+    return CreateIDentifierRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateIDentifierRequest`, optionally ignoring discriminators.
  */
-export function CreateIDentifierRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateIDentifierRequest {
+export function CreateIDentifierRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateIDentifierRequest {
     if (json == null) {
         return json;
     }
@@ -67,14 +67,14 @@ export function CreateIDentifierRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreateIDentifierRequest` as JSON-compatible data.
  */
-export function CreateIDentifierRequestToJSON(json: any): CreateIDentifierRequest {
-    return CreateIDentifierRequestToJSONTyped(json, false);
+export function CreateIDentifierRequestToWire(json: any): CreateIDentifierRequest {
+    return CreateIDentifierRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateIDentifierRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateIDentifierRequestToJSONTyped(value?: CreateIDentifierRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateIDentifierRequestToWireTyped(value?: CreateIDentifierRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

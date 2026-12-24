@@ -38,14 +38,14 @@ export function instanceOfMathRoundRequest(value: object): value is MathRoundReq
 /**
  * Decodes JSON data into `MathRoundRequest`.
  */
-export function MathRoundRequestFromJSON(json: any): MathRoundRequest {
-    return MathRoundRequestFromJSONTyped(json, false);
+export function MathRoundRequestFromWire(json: any): MathRoundRequest {
+    return MathRoundRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathRoundRequest`, optionally ignoring discriminators.
  */
-export function MathRoundRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathRoundRequest {
+export function MathRoundRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathRoundRequest {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function MathRoundRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `MathRoundRequest` as JSON-compatible data.
  */
-export function MathRoundRequestToJSON(json: any): MathRoundRequest {
-    return MathRoundRequestToJSONTyped(json, false);
+export function MathRoundRequestToWire(json: any): MathRoundRequest {
+    return MathRoundRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathRoundRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathRoundRequestToJSONTyped(value?: MathRoundRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MathRoundRequestToWireTyped(value?: MathRoundRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

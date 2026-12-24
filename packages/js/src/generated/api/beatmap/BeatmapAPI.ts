@@ -15,78 +15,78 @@
 import * as runtime from '../../runtime';
 import {
     type Beatmap,
-    BeatmapFromJSON,
-    BeatmapToJSON,
+    BeatmapFromWire,
+    BeatmapToWire,
 } from '../../models/index';
 import {
     type BeatmapConfigureRequest,
-    BeatmapConfigureRequestFromJSON,
-    BeatmapConfigureRequestToJSON,
+    BeatmapConfigureRequestFromWire,
+    BeatmapConfigureRequestToWire,
 } from '../../models/index';
 import {
     type BeatmapTimeRequest,
-    BeatmapTimeRequestFromJSON,
-    BeatmapTimeRequestToJSON,
+    BeatmapTimeRequestFromWire,
+    BeatmapTimeRequestToWire,
 } from '../../models/index';
 import {
     type BeatmapValueRequest,
-    BeatmapValueRequestFromJSON,
-    BeatmapValueRequestToJSON,
+    BeatmapValueRequestFromWire,
+    BeatmapValueRequestToWire,
 } from '../../models/index';
 import {
     type ControlPoint,
-    ControlPointFromJSON,
-    ControlPointToJSON,
+    ControlPointFromWire,
+    ControlPointToWire,
 } from '../../models/index';
 import {
     type ControlPointsResult,
-    ControlPointsResultFromJSON,
-    ControlPointsResultToJSON,
+    ControlPointsResultFromWire,
+    ControlPointsResultToWire,
 } from '../../models/index';
 import {
     type DifficultyRangeRequest,
-    DifficultyRangeRequestFromJSON,
-    DifficultyRangeRequestToJSON,
+    DifficultyRangeRequestFromWire,
+    DifficultyRangeRequestToWire,
 } from '../../models/index';
 import {
     type HitObjectPositionRequest,
-    HitObjectPositionRequestFromJSON,
-    HitObjectPositionRequestToJSON,
+    HitObjectPositionRequestFromWire,
+    HitObjectPositionRequestToWire,
 } from '../../models/index';
 import {
     type HitObjectsResult,
-    HitObjectsResultFromJSON,
-    HitObjectsResultToJSON,
+    HitObjectsResultFromWire,
+    HitObjectsResultToWire,
 } from '../../models/index';
 import {
     type OptionalControlPointResult,
-    OptionalControlPointResultFromJSON,
-    OptionalControlPointResultToJSON,
+    OptionalControlPointResultFromWire,
+    OptionalControlPointResultToWire,
 } from '../../models/index';
 import {
     type ScalarResult,
-    ScalarResultFromJSON,
-    ScalarResultToJSON,
+    ScalarResultFromWire,
+    ScalarResultToWire,
 } from '../../models/index';
 import {
     type TimingPointsResult,
-    TimingPointsResultFromJSON,
-    TimingPointsResultToJSON,
+    TimingPointsResultFromWire,
+    TimingPointsResultToWire,
 } from '../../models/index';
 import {
     type TimingTickRequest,
-    TimingTickRequestFromJSON,
-    TimingTickRequestToJSON,
+    TimingTickRequestFromWire,
+    TimingTickRequestToWire,
 } from '../../models/index';
 import {
     type TimingTicksResult,
-    TimingTicksResultFromJSON,
-    TimingTicksResultToJSON,
+    TimingTicksResultFromWire,
+    TimingTicksResultToWire,
 } from '../../models/index';
 import {
     type Vector2,
-    Vector2FromJSON,
-    Vector2ToJSON,
+    Vector2FromWire,
+    Vector2ToWire,
 } from '../../models/index';
 
 /**
@@ -117,9 +117,10 @@ export class BeatmapAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: BeatmapTimeRequestToJSON(requestParameters['beatmapTimeRequest']),
+            body: BeatmapTimeRequestToWire(beatmapTimeRequest),
+            onProgress: (beatmapTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -144,9 +145,10 @@ export class BeatmapAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: BeatmapTimeRequestToJSON(requestParameters['beatmapTimeRequest']),
+            body: BeatmapTimeRequestToWire(beatmapTimeRequest),
+            onProgress: (beatmapTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -171,9 +173,10 @@ export class BeatmapAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: BeatmapConfigureRequestToJSON(requestParameters['beatmapConfigureRequest']),
+            body: BeatmapConfigureRequestToWire(beatmapConfigureRequest),
+            onProgress: (beatmapConfigureRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BeatmapFromJSON(response.json());
+        return BeatmapFromWire(response.json());
     }
 
     /**
@@ -198,9 +201,10 @@ export class BeatmapAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: BeatmapTimeRequestToJSON(requestParameters['beatmapTimeRequest']),
+            body: BeatmapTimeRequestToWire(beatmapTimeRequest),
+            onProgress: (beatmapTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return OptionalControlPointResultFromJSON(response.json());
+        return OptionalControlPointResultFromWire(response.json());
     }
 
     /**
@@ -225,9 +229,10 @@ export class BeatmapAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: BeatmapValueRequestToJSON(requestParameters['beatmapValueRequest']),
+            body: BeatmapValueRequestToWire(beatmapValueRequest),
+            onProgress: (beatmapValueRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ControlPointsResultFromJSON(response.json());
+        return ControlPointsResultFromWire(response.json());
     }
 
     /**
@@ -252,9 +257,10 @@ export class BeatmapAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: DifficultyRangeRequestToJSON(requestParameters['difficultyRangeRequest']),
+            body: DifficultyRangeRequestToWire(difficultyRangeRequest),
+            onProgress: (difficultyRangeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -279,9 +285,10 @@ export class BeatmapAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: BeatmapValueRequestToJSON(requestParameters['beatmapValueRequest']),
+            body: BeatmapValueRequestToWire(beatmapValueRequest),
+            onProgress: (beatmapValueRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -306,9 +313,10 @@ export class BeatmapAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: HitObjectPositionRequestToJSON(requestParameters['hitObjectPositionRequest']),
+            body: HitObjectPositionRequestToWire(hitObjectPositionRequest),
+            onProgress: (hitObjectPositionRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector2FromJSON(response.json());
+        return Vector2FromWire(response.json());
     }
 
     /**
@@ -333,9 +341,10 @@ export class BeatmapAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: BeatmapValueRequestToJSON(requestParameters['beatmapValueRequest']),
+            body: BeatmapValueRequestToWire(beatmapValueRequest),
+            onProgress: (beatmapValueRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return HitObjectsResultFromJSON(response.json());
+        return HitObjectsResultFromWire(response.json());
     }
 
     /**
@@ -360,9 +369,10 @@ export class BeatmapAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: BeatmapValueRequestToJSON(requestParameters['beatmapValueRequest']),
+            body: BeatmapValueRequestToWire(beatmapValueRequest),
+            onProgress: (beatmapValueRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return BeatmapFromJSON(response.json());
+        return BeatmapFromWire(response.json());
     }
 
     /**
@@ -387,9 +397,10 @@ export class BeatmapAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: BeatmapTimeRequestToJSON(requestParameters['beatmapTimeRequest']),
+            body: BeatmapTimeRequestToWire(beatmapTimeRequest),
+            onProgress: (beatmapTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ControlPointFromJSON(response.json());
+        return ControlPointFromWire(response.json());
     }
 
     /**
@@ -414,9 +425,10 @@ export class BeatmapAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: BeatmapValueRequestToJSON(requestParameters['beatmapValueRequest']),
+            body: BeatmapValueRequestToWire(beatmapValueRequest),
+            onProgress: (beatmapValueRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimingPointsResultFromJSON(response.json());
+        return TimingPointsResultFromWire(response.json());
     }
 
     /**
@@ -441,9 +453,10 @@ export class BeatmapAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TimingTickRequestToJSON(requestParameters['timingTickRequest']),
+            body: TimingTickRequestToWire(timingTickRequest),
+            onProgress: (timingTickRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TimingTicksResultFromJSON(response.json());
+        return TimingTicksResultFromWire(response.json());
     }
 
 }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -120,14 +120,14 @@ export function instanceOfCreateColoramaRequest(value: object): value is CreateC
 /**
  * Decodes JSON data into `CreateColoramaRequest`.
  */
-export function CreateColoramaRequestFromJSON(json: any): CreateColoramaRequest {
-    return CreateColoramaRequestFromJSONTyped(json, false);
+export function CreateColoramaRequestFromWire(json: any): CreateColoramaRequest {
+    return CreateColoramaRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateColoramaRequest`, optionally ignoring discriminators.
  */
-export function CreateColoramaRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateColoramaRequest {
+export function CreateColoramaRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateColoramaRequest {
     if (json == null) {
         return json;
     }
@@ -149,7 +149,7 @@ export function CreateColoramaRequestFromJSONTyped(json: any, ignoreDiscriminato
         'outputCycleInterpolatePalette': json['outputCycleInterpolatePalette'] === undefined ? undefined : json['outputCycleInterpolatePalette'] === null ? null : json['outputCycleInterpolatePalette'],
         'outputCyclePalette': json['outputCyclePalette'] === undefined ? undefined : json['outputCyclePalette'] === null ? null : json['outputCyclePalette'],
         'outputCycleUsePresetPalette': json['outputCycleUsePresetPalette'] === undefined ? undefined : json['outputCycleUsePresetPalette'] === null ? null : json['outputCycleUsePresetPalette'],
-        'pixelSelectionMatchingColor': json['pixelSelectionMatchingColor'] === undefined ? undefined : json['pixelSelectionMatchingColor'] === null ? null : Color4FromJSON(json['pixelSelectionMatchingColor']),
+        'pixelSelectionMatchingColor': json['pixelSelectionMatchingColor'] === undefined ? undefined : json['pixelSelectionMatchingColor'] === null ? null : Color4FromWire(json['pixelSelectionMatchingColor']),
         'pixelSelectionMatchingMode': json['pixelSelectionMatchingMode'] === undefined ? undefined : json['pixelSelectionMatchingMode'] === null ? null : json['pixelSelectionMatchingMode'],
         'pixelSelectionMatchingSoftness': json['pixelSelectionMatchingSoftness'] === undefined ? undefined : json['pixelSelectionMatchingSoftness'] === null ? null : json['pixelSelectionMatchingSoftness'],
         'pixelSelectionMatchingTolerance': json['pixelSelectionMatchingTolerance'] === undefined ? undefined : json['pixelSelectionMatchingTolerance'] === null ? null : json['pixelSelectionMatchingTolerance'],
@@ -159,14 +159,14 @@ export function CreateColoramaRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `CreateColoramaRequest` as JSON-compatible data.
  */
-export function CreateColoramaRequestToJSON(json: any): CreateColoramaRequest {
-    return CreateColoramaRequestToJSONTyped(json, false);
+export function CreateColoramaRequestToWire(json: any): CreateColoramaRequest {
+    return CreateColoramaRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateColoramaRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateColoramaRequestToJSONTyped(value?: CreateColoramaRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateColoramaRequestToWireTyped(value?: CreateColoramaRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -189,7 +189,7 @@ export function CreateColoramaRequestToJSONTyped(value?: CreateColoramaRequest |
         'outputCycleInterpolatePalette': value['outputCycleInterpolatePalette'],
         'outputCyclePalette': value['outputCyclePalette'],
         'outputCycleUsePresetPalette': value['outputCycleUsePresetPalette'],
-        'pixelSelectionMatchingColor': Color4ToJSON(value['pixelSelectionMatchingColor']),
+        'pixelSelectionMatchingColor': Color4ToWire(value['pixelSelectionMatchingColor']),
         'pixelSelectionMatchingMode': value['pixelSelectionMatchingMode'],
         'pixelSelectionMatchingSoftness': value['pixelSelectionMatchingSoftness'],
         'pixelSelectionMatchingTolerance': value['pixelSelectionMatchingTolerance'],

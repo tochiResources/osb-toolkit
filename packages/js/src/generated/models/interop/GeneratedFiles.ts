@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { GeneratedFile } from './GeneratedFile';
 import {
-    GeneratedFileFromJSON,
-    GeneratedFileFromJSONTyped,
-    GeneratedFileToJSON,
-    GeneratedFileToJSONTyped,
+    GeneratedFileFromWire,
+    GeneratedFileFromWireTyped,
+    GeneratedFileToWire,
+    GeneratedFileToWireTyped,
 } from './GeneratedFile';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfGeneratedFiles(value: object): value is GeneratedFiles
 /**
  * Decodes JSON data into `GeneratedFiles`.
  */
-export function GeneratedFilesFromJSON(json: any): GeneratedFiles {
-    return GeneratedFilesFromJSONTyped(json, false);
+export function GeneratedFilesFromWire(json: any): GeneratedFiles {
+    return GeneratedFilesFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GeneratedFiles`, optionally ignoring discriminators.
  */
-export function GeneratedFilesFromJSONTyped(json: any, ignoreDiscriminator: boolean): GeneratedFiles {
+export function GeneratedFilesFromWireTyped(json: any, ignoreDiscriminator: boolean): GeneratedFiles {
     if (json == null) {
         return json;
     }
     return {
         
-        'files': ((json['files'] as Array<any>).map(GeneratedFileFromJSON)),
+        'files': ((json['files'] as Array<any>).map(GeneratedFileFromWire)),
     };
 }
 
 /**
  * Encodes `GeneratedFiles` as JSON-compatible data.
  */
-export function GeneratedFilesToJSON(json: any): GeneratedFiles {
-    return GeneratedFilesToJSONTyped(json, false);
+export function GeneratedFilesToWire(json: any): GeneratedFiles {
+    return GeneratedFilesToWireTyped(json, false);
 }
 
 /**
  * Encodes `GeneratedFiles` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GeneratedFilesToJSONTyped(value?: GeneratedFiles | null, ignoreDiscriminator: boolean = false): any {
+export function GeneratedFilesToWireTyped(value?: GeneratedFiles | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'files': ((value['files'] as Array<any>).map(GeneratedFileToJSON)),
+        'files': ((value['files'] as Array<any>).map(GeneratedFileToWire)),
     };
 }
 

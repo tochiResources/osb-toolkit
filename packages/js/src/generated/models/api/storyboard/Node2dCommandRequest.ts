@@ -15,38 +15,38 @@
 import { mapValues } from '../../../runtime';
 import type { CommandValue } from '../../command/CommandValue';
 import {
-    CommandValueFromJSON,
-    CommandValueFromJSONTyped,
-    CommandValueToJSON,
-    CommandValueToJSONTyped,
+    CommandValueFromWire,
+    CommandValueFromWireTyped,
+    CommandValueToWire,
+    CommandValueToWireTyped,
 } from '../../command/CommandValue';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingValueFromJSON,
-    EasingValueFromJSONTyped,
-    EasingValueToJSON,
-    EasingValueToJSONTyped,
+    EasingValueFromWire,
+    EasingValueFromWireTyped,
+    EasingValueToWire,
+    EasingValueToWireTyped,
 } from '../../easing/EasingValue';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
+    Object2dFromWire,
+    Object2dFromWireTyped,
+    Object2dToWire,
+    Object2dToWireTyped,
 } from '../../storyboard/Object2d';
 import type { ParameterType } from '../../command/ParameterType';
 import {
-    ParameterTypeFromJSON,
-    ParameterTypeFromJSONTyped,
-    ParameterTypeToJSON,
-    ParameterTypeToJSONTyped,
+    ParameterTypeFromWire,
+    ParameterTypeFromWireTyped,
+    ParameterTypeToWire,
+    ParameterTypeToWireTyped,
 } from '../../command/ParameterType';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../../command/StoryboardCommandKind';
 
 /**
@@ -102,26 +102,26 @@ export function instanceOfNode2dCommandRequest(value: object): value is Node2dCo
 /**
  * Decodes JSON data into `Node2dCommandRequest`.
  */
-export function Node2dCommandRequestFromJSON(json: any): Node2dCommandRequest {
-    return Node2dCommandRequestFromJSONTyped(json, false);
+export function Node2dCommandRequestFromWire(json: any): Node2dCommandRequest {
+    return Node2dCommandRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node2dCommandRequest`, optionally ignoring discriminators.
  */
-export function Node2dCommandRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node2dCommandRequest {
+export function Node2dCommandRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Node2dCommandRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
-        'end': json['end'] === undefined ? undefined : json['end'] === null ? null : CommandValueFromJSON(json['end']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromWire(json['easing']),
+        'end': json['end'] === undefined ? undefined : json['end'] === null ? null : CommandValueFromWire(json['end']),
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
-        'kind': json['kind'] == null ? undefined : StoryboardCommandKindFromJSON(json['kind']),
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromJSON(json['object']),
-        'parameter': json['parameter'] === undefined ? undefined : json['parameter'] === null ? null : ParameterTypeFromJSON(json['parameter']),
-        'start': json['start'] === undefined ? undefined : json['start'] === null ? null : CommandValueFromJSON(json['start']),
+        'kind': json['kind'] == null ? undefined : StoryboardCommandKindFromWire(json['kind']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromWire(json['object']),
+        'parameter': json['parameter'] === undefined ? undefined : json['parameter'] === null ? null : ParameterTypeFromWire(json['parameter']),
+        'start': json['start'] === undefined ? undefined : json['start'] === null ? null : CommandValueFromWire(json['start']),
         'startTime': json['startTime'] == null ? undefined : json['startTime'],
     };
 }
@@ -129,27 +129,27 @@ export function Node2dCommandRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `Node2dCommandRequest` as JSON-compatible data.
  */
-export function Node2dCommandRequestToJSON(json: any): Node2dCommandRequest {
-    return Node2dCommandRequestToJSONTyped(json, false);
+export function Node2dCommandRequestToWire(json: any): Node2dCommandRequest {
+    return Node2dCommandRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node2dCommandRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node2dCommandRequestToJSONTyped(value?: Node2dCommandRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Node2dCommandRequestToWireTyped(value?: Node2dCommandRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easing': EasingValueToJSON(value['easing']),
-        'end': CommandValueToJSON(value['end']),
+        'easing': EasingValueToWire(value['easing']),
+        'end': CommandValueToWire(value['end']),
         'endTime': value['endTime'],
-        'kind': StoryboardCommandKindToJSON(value['kind']),
-        'object': Object2dToJSON(value['object']),
-        'parameter': ParameterTypeToJSON(value['parameter']),
-        'start': CommandValueToJSON(value['start']),
+        'kind': StoryboardCommandKindToWire(value['kind']),
+        'object': Object2dToWire(value['object']),
+        'parameter': ParameterTypeToWire(value['parameter']),
+        'start': CommandValueToWire(value['start']),
         'startTime': value['startTime'],
     };
 }

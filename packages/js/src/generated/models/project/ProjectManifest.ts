@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { ProjectComposition } from './ProjectComposition';
 import {
-    ProjectCompositionFromJSON,
-    ProjectCompositionFromJSONTyped,
-    ProjectCompositionToJSON,
-    ProjectCompositionToJSONTyped,
+    ProjectCompositionFromWire,
+    ProjectCompositionFromWireTyped,
+    ProjectCompositionToWire,
+    ProjectCompositionToWireTyped,
 } from './ProjectComposition';
 import type { ProjectTargets } from './ProjectTargets';
 import {
-    ProjectTargetsFromJSON,
-    ProjectTargetsFromJSONTyped,
-    ProjectTargetsToJSON,
-    ProjectTargetsToJSONTyped,
+    ProjectTargetsFromWire,
+    ProjectTargetsFromWireTyped,
+    ProjectTargetsToWire,
+    ProjectTargetsToWireTyped,
 } from './ProjectTargets';
 
 /**
@@ -95,14 +95,14 @@ export function instanceOfProjectManifest(value: object): value is ProjectManife
 /**
  * Decodes JSON data into `ProjectManifest`.
  */
-export function ProjectManifestFromJSON(json: any): ProjectManifest {
-    return ProjectManifestFromJSONTyped(json, false);
+export function ProjectManifestFromWire(json: any): ProjectManifest {
+    return ProjectManifestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ProjectManifest`, optionally ignoring discriminators.
  */
-export function ProjectManifestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProjectManifest {
+export function ProjectManifestFromWireTyped(json: any, ignoreDiscriminator: boolean): ProjectManifest {
     if (json == null) {
         return json;
     }
@@ -110,7 +110,7 @@ export function ProjectManifestFromJSONTyped(json: any, ignoreDiscriminator: boo
         
         'apps': json['apps'] == null ? undefined : json['apps'],
         'assetRoot': json['asset_root'] == null ? undefined : json['asset_root'],
-        'compositions': json['compositions'] == null ? undefined : ((json['compositions'] as Array<any>).map(ProjectCompositionFromJSON)),
+        'compositions': json['compositions'] == null ? undefined : ((json['compositions'] as Array<any>).map(ProjectCompositionFromWire)),
         'dbFile': json['db_file'] == null ? undefined : json['db_file'],
         'exportSettings': json['export_settings'] == null ? undefined : json['export_settings'],
         'exportedAt': json['exported_at'] === undefined ? undefined : json['exported_at'] === null ? null : json['exported_at'],
@@ -119,21 +119,21 @@ export function ProjectManifestFromJSONTyped(json: any, ignoreDiscriminator: boo
         'projectName': json['project_name'] == null ? undefined : json['project_name'],
         'schemaVersion': json['schema_version'] == null ? undefined : json['schema_version'],
         'slug': json['slug'] == null ? undefined : json['slug'],
-        'targets': json['targets'] == null ? undefined : ProjectTargetsFromJSON(json['targets']),
+        'targets': json['targets'] == null ? undefined : ProjectTargetsFromWire(json['targets']),
     };
 }
 
 /**
  * Encodes `ProjectManifest` as JSON-compatible data.
  */
-export function ProjectManifestToJSON(json: any): ProjectManifest {
-    return ProjectManifestToJSONTyped(json, false);
+export function ProjectManifestToWire(json: any): ProjectManifest {
+    return ProjectManifestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ProjectManifest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ProjectManifestToJSONTyped(value?: ProjectManifest | null, ignoreDiscriminator: boolean = false): any {
+export function ProjectManifestToWireTyped(value?: ProjectManifest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -142,7 +142,7 @@ export function ProjectManifestToJSONTyped(value?: ProjectManifest | null, ignor
         
         'apps': value['apps'],
         'asset_root': value['assetRoot'],
-        'compositions': value['compositions'] == null ? undefined : ((value['compositions'] as Array<any>).map(ProjectCompositionToJSON)),
+        'compositions': value['compositions'] == null ? undefined : ((value['compositions'] as Array<any>).map(ProjectCompositionToWire)),
         'db_file': value['dbFile'],
         'export_settings': value['exportSettings'],
         'exported_at': value['exportedAt'],
@@ -151,7 +151,7 @@ export function ProjectManifestToJSONTyped(value?: ProjectManifest | null, ignor
         'project_name': value['projectName'],
         'schema_version': value['schemaVersion'],
         'slug': value['slug'],
-        'targets': ProjectTargetsToJSON(value['targets']),
+        'targets': ProjectTargetsToWire(value['targets']),
     };
 }
 

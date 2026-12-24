@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Node3d } from '../../storyboard/Node3d';
 import {
-    Node3dFromJSON,
-    Node3dFromJSONTyped,
-    Node3dToJSON,
-    Node3dToJSONTyped,
+    Node3dFromWire,
+    Node3dFromWireTyped,
+    Node3dToWire,
+    Node3dToWireTyped,
 } from '../../storyboard/Node3d';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfNode3dTimeRangeRequest(value: object): value is Node3d
 /**
  * Decodes JSON data into `Node3dTimeRangeRequest`.
  */
-export function Node3dTimeRangeRequestFromJSON(json: any): Node3dTimeRangeRequest {
-    return Node3dTimeRangeRequestFromJSONTyped(json, false);
+export function Node3dTimeRangeRequestFromWire(json: any): Node3dTimeRangeRequest {
+    return Node3dTimeRangeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node3dTimeRangeRequest`, optionally ignoring discriminators.
  */
-export function Node3dTimeRangeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node3dTimeRangeRequest {
+export function Node3dTimeRangeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Node3dTimeRangeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'node': Node3dFromJSON(json['node']),
+        'node': Node3dFromWire(json['node']),
     };
 }
 
 /**
  * Encodes `Node3dTimeRangeRequest` as JSON-compatible data.
  */
-export function Node3dTimeRangeRequestToJSON(json: any): Node3dTimeRangeRequest {
-    return Node3dTimeRangeRequestToJSONTyped(json, false);
+export function Node3dTimeRangeRequestToWire(json: any): Node3dTimeRangeRequest {
+    return Node3dTimeRangeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node3dTimeRangeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node3dTimeRangeRequestToJSONTyped(value?: Node3dTimeRangeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Node3dTimeRangeRequestToWireTyped(value?: Node3dTimeRangeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'node': Node3dToJSON(value['node']),
+        'node': Node3dToWire(value['node']),
     };
 }
 

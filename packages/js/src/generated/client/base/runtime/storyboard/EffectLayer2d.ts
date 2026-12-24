@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { EffectLayer2dAPI } from '../../../../api/storyboard/EffectLayer2dAPI';
 import { Layer2d as Layer2dBase } from './Layer2d';
@@ -81,7 +80,7 @@ export abstract class EffectLayer2d extends Layer2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`addEffect: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EffectLayer2dAPI(this.configuration).addEffect({ ...options, layer: this.value } as Parameters<EffectLayer2dAPI['addEffect']>[0]));
+        return new EffectLayer2dAPI(this.configuration).addEffect({ ...options, layer: this.value } as Parameters<EffectLayer2dAPI['addEffect']>[0]);
     }
 
     /**
@@ -116,7 +115,7 @@ export abstract class EffectLayer2d extends Layer2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`addEffects: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EffectLayer2dAPI(this.configuration).addEffects({ ...options, layer: this.value } as Parameters<EffectLayer2dAPI['addEffects']>[0]));
+        return new EffectLayer2dAPI(this.configuration).addEffects({ ...options, layer: this.value } as Parameters<EffectLayer2dAPI['addEffects']>[0]);
     }
 
     /**
@@ -151,7 +150,7 @@ export abstract class EffectLayer2d extends Layer2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`getEffect: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EffectLayer2dAPI(this.configuration).getEffect({ ...options, layer: this.value } as Parameters<EffectLayer2dAPI['getEffect']>[0]));
+        return new EffectLayer2dAPI(this.configuration).getEffect({ ...options, layer: this.value } as Parameters<EffectLayer2dAPI['getEffect']>[0]);
     }
 
     /**
@@ -195,7 +194,7 @@ export abstract class EffectLayer2d extends Layer2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`removeEffect: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EffectLayer2dAPI(this.configuration).removeEffect({ ...options, layer: this.value } as Parameters<EffectLayer2dAPI['removeEffect']>[0]));
+        return new EffectLayer2dAPI(this.configuration).removeEffect({ ...options, layer: this.value } as Parameters<EffectLayer2dAPI['removeEffect']>[0]);
     }
 
     /**
@@ -230,6 +229,6 @@ export abstract class EffectLayer2d extends Layer2dBase implements Disposable {
             : (() => {
                   throw new TypeError(`removeEffects: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new EffectLayer2dAPI(this.configuration).removeEffects({ ...options, layer: this.value } as Parameters<EffectLayer2dAPI['removeEffects']>[0]));
+        return new EffectLayer2dAPI(this.configuration).removeEffects({ ...options, layer: this.value } as Parameters<EffectLayer2dAPI['removeEffects']>[0]);
     }
 }

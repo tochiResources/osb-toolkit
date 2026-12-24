@@ -58,14 +58,14 @@ export function instanceOfCommandValueScalar(value: object): value is CommandVal
 /**
  * Decodes JSON data into `CommandValueScalar`.
  */
-export function CommandValueScalarFromJSON(json: any): CommandValueScalar {
-    return CommandValueScalarFromJSONTyped(json, false);
+export function CommandValueScalarFromWire(json: any): CommandValueScalar {
+    return CommandValueScalarFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandValueScalar`, optionally ignoring discriminators.
  */
-export function CommandValueScalarFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandValueScalar {
+export function CommandValueScalarFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandValueScalar {
     if (json == null) {
         return json;
     }
@@ -79,14 +79,14 @@ export function CommandValueScalarFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `CommandValueScalar` as JSON-compatible data.
  */
-export function CommandValueScalarToJSON(json: any): CommandValueScalar {
-    return CommandValueScalarToJSONTyped(json, false);
+export function CommandValueScalarToWire(json: any): CommandValueScalar {
+    return CommandValueScalarToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandValueScalar` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandValueScalarToJSONTyped(value?: CommandValueScalar | null, ignoreDiscriminator: boolean = false): any {
+export function CommandValueScalarToWireTyped(value?: CommandValueScalar | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

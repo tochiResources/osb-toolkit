@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { TextMetrics } from '../../text/TextMetrics';
 import {
-    TextMetricsFromJSON,
-    TextMetricsFromJSONTyped,
-    TextMetricsToJSON,
-    TextMetricsToJSONTyped,
+    TextMetricsFromWire,
+    TextMetricsFromWireTyped,
+    TextMetricsToWire,
+    TextMetricsToWireTyped,
 } from '../../text/TextMetrics';
 import type { TextUnitImage } from '../../text/TextUnitImage';
 import {
-    TextUnitImageFromJSON,
-    TextUnitImageFromJSONTyped,
-    TextUnitImageToJSON,
-    TextUnitImageToJSONTyped,
+    TextUnitImageFromWire,
+    TextUnitImageFromWireTyped,
+    TextUnitImageToWire,
+    TextUnitImageToWireTyped,
 } from '../../text/TextUnitImage';
 
 /**
@@ -67,47 +67,47 @@ export function instanceOfTextUnitsResult(value: object): value is TextUnitsResu
 /**
  * Decodes JSON data into `TextUnitsResult`.
  */
-export function TextUnitsResultFromJSON(json: any): TextUnitsResult {
-    return TextUnitsResultFromJSONTyped(json, false);
+export function TextUnitsResultFromWire(json: any): TextUnitsResult {
+    return TextUnitsResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TextUnitsResult`, optionally ignoring discriminators.
  */
-export function TextUnitsResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextUnitsResult {
+export function TextUnitsResultFromWireTyped(json: any, ignoreDiscriminator: boolean): TextUnitsResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'metrics': TextMetricsFromJSON(json['metrics']),
+        'metrics': TextMetricsFromWire(json['metrics']),
         'removed': json['removed'],
         'rendered': json['rendered'],
-        'units': ((json['units'] as Array<any>).map(TextUnitImageFromJSON)),
+        'units': ((json['units'] as Array<any>).map(TextUnitImageFromWire)),
     };
 }
 
 /**
  * Encodes `TextUnitsResult` as JSON-compatible data.
  */
-export function TextUnitsResultToJSON(json: any): TextUnitsResult {
-    return TextUnitsResultToJSONTyped(json, false);
+export function TextUnitsResultToWire(json: any): TextUnitsResult {
+    return TextUnitsResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `TextUnitsResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TextUnitsResultToJSONTyped(value?: TextUnitsResult | null, ignoreDiscriminator: boolean = false): any {
+export function TextUnitsResultToWireTyped(value?: TextUnitsResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'metrics': TextMetricsToJSON(value['metrics']),
+        'metrics': TextMetricsToWire(value['metrics']),
         'removed': value['removed'],
         'rendered': value['rendered'],
-        'units': ((value['units'] as Array<any>).map(TextUnitImageToJSON)),
+        'units': ((value['units'] as Array<any>).map(TextUnitImageToWire)),
     };
 }
 

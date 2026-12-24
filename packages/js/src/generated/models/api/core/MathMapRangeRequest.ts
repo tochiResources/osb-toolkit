@@ -58,14 +58,14 @@ export function instanceOfMathMapRangeRequest(value: object): value is MathMapRa
 /**
  * Decodes JSON data into `MathMapRangeRequest`.
  */
-export function MathMapRangeRequestFromJSON(json: any): MathMapRangeRequest {
-    return MathMapRangeRequestFromJSONTyped(json, false);
+export function MathMapRangeRequestFromWire(json: any): MathMapRangeRequest {
+    return MathMapRangeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathMapRangeRequest`, optionally ignoring discriminators.
  */
-export function MathMapRangeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathMapRangeRequest {
+export function MathMapRangeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathMapRangeRequest {
     if (json == null) {
         return json;
     }
@@ -82,14 +82,14 @@ export function MathMapRangeRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `MathMapRangeRequest` as JSON-compatible data.
  */
-export function MathMapRangeRequestToJSON(json: any): MathMapRangeRequest {
-    return MathMapRangeRequestToJSONTyped(json, false);
+export function MathMapRangeRequestToWire(json: any): MathMapRangeRequest {
+    return MathMapRangeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathMapRangeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathMapRangeRequestToJSONTyped(value?: MathMapRangeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MathMapRangeRequestToWireTyped(value?: MathMapRangeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

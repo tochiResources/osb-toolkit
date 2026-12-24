@@ -16,37 +16,37 @@ import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../.
 import type { CommandValueColor } from './CommandValueColor';
 import {
     instanceOfCommandValueColor,
-    CommandValueColorFromJSON,
-    CommandValueColorFromJSONTyped,
-    CommandValueColorToJSON,
+    CommandValueColorFromWire,
+    CommandValueColorFromWireTyped,
+    CommandValueColorToWire,
 } from './CommandValueColor';
 import type { CommandValueNone } from './CommandValueNone';
 import {
     instanceOfCommandValueNone,
-    CommandValueNoneFromJSON,
-    CommandValueNoneFromJSONTyped,
-    CommandValueNoneToJSON,
+    CommandValueNoneFromWire,
+    CommandValueNoneFromWireTyped,
+    CommandValueNoneToWire,
 } from './CommandValueNone';
 import type { CommandValueParameter } from './CommandValueParameter';
 import {
     instanceOfCommandValueParameter,
-    CommandValueParameterFromJSON,
-    CommandValueParameterFromJSONTyped,
-    CommandValueParameterToJSON,
+    CommandValueParameterFromWire,
+    CommandValueParameterFromWireTyped,
+    CommandValueParameterToWire,
 } from './CommandValueParameter';
 import type { CommandValueScalar } from './CommandValueScalar';
 import {
     instanceOfCommandValueScalar,
-    CommandValueScalarFromJSON,
-    CommandValueScalarFromJSONTyped,
-    CommandValueScalarToJSON,
+    CommandValueScalarFromWire,
+    CommandValueScalarFromWireTyped,
+    CommandValueScalarToWire,
 } from './CommandValueScalar';
 import type { CommandValueVector2 } from './CommandValueVector2';
 import {
     instanceOfCommandValueVector2,
-    CommandValueVector2FromJSON,
-    CommandValueVector2FromJSONTyped,
-    CommandValueVector2ToJSON,
+    CommandValueVector2FromWire,
+    CommandValueVector2FromWireTyped,
+    CommandValueVector2ToWire,
 } from './CommandValueVector2';
 
 /**
@@ -60,14 +60,14 @@ export type CommandValue = CommandValueColor | CommandValueNone | CommandValuePa
 /**
  * Decodes JSON data into `CommandValue`.
  */
-export function CommandValueFromJSON(json: any): CommandValue {
-    return CommandValueFromJSONTyped(json, false);
+export function CommandValueFromWire(json: any): CommandValue {
+    return CommandValueFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandValue`, optionally ignoring discriminators.
  */
-export function CommandValueFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandValue {
+export function CommandValueFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandValue {
     if (json == null) {
         return json;
     }
@@ -75,19 +75,19 @@ export function CommandValueFromJSONTyped(json: any, ignoreDiscriminator: boolea
         return json;
     }
     if (instanceOfCommandValueColor(json)) {
-        return CommandValueColorFromJSONTyped(json, true);
+        return CommandValueColorFromWireTyped(json, true);
     }
     if (instanceOfCommandValueNone(json)) {
-        return CommandValueNoneFromJSONTyped(json, true);
+        return CommandValueNoneFromWireTyped(json, true);
     }
     if (instanceOfCommandValueParameter(json)) {
-        return CommandValueParameterFromJSONTyped(json, true);
+        return CommandValueParameterFromWireTyped(json, true);
     }
     if (instanceOfCommandValueScalar(json)) {
-        return CommandValueScalarFromJSONTyped(json, true);
+        return CommandValueScalarFromWireTyped(json, true);
     }
     if (instanceOfCommandValueVector2(json)) {
-        return CommandValueVector2FromJSONTyped(json, true);
+        return CommandValueVector2FromWireTyped(json, true);
     }
     return {} as any;
 }
@@ -95,14 +95,14 @@ export function CommandValueFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `CommandValue` as JSON-compatible data.
  */
-export function CommandValueToJSON(json: any): any {
-    return CommandValueToJSONTyped(json, false);
+export function CommandValueToWire(json: any): any {
+    return CommandValueToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandValue` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandValueToJSONTyped(value?: CommandValue | null, ignoreDiscriminator: boolean = false): any {
+export function CommandValueToWireTyped(value?: CommandValue | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -110,19 +110,19 @@ export function CommandValueToJSONTyped(value?: CommandValue | null, ignoreDiscr
         return value;
     }
     if (instanceOfCommandValueColor(value)) {
-        return CommandValueColorToJSON(value as CommandValueColor);
+        return CommandValueColorToWire(value as CommandValueColor);
     }
     if (instanceOfCommandValueNone(value)) {
-        return CommandValueNoneToJSON(value as CommandValueNone);
+        return CommandValueNoneToWire(value as CommandValueNone);
     }
     if (instanceOfCommandValueParameter(value)) {
-        return CommandValueParameterToJSON(value as CommandValueParameter);
+        return CommandValueParameterToWire(value as CommandValueParameter);
     }
     if (instanceOfCommandValueScalar(value)) {
-        return CommandValueScalarToJSON(value as CommandValueScalar);
+        return CommandValueScalarToWire(value as CommandValueScalar);
     }
     if (instanceOfCommandValueVector2(value)) {
-        return CommandValueVector2ToJSON(value as CommandValueVector2);
+        return CommandValueVector2ToWire(value as CommandValueVector2);
     }
     return {};
 }

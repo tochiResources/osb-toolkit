@@ -38,14 +38,14 @@ export function instanceOfErrorResult(value: object): value is ErrorResult {
 /**
  * Decodes JSON data into `ErrorResult`.
  */
-export function ErrorResultFromJSON(json: any): ErrorResult {
-    return ErrorResultFromJSONTyped(json, false);
+export function ErrorResultFromWire(json: any): ErrorResult {
+    return ErrorResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ErrorResult`, optionally ignoring discriminators.
  */
-export function ErrorResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): ErrorResult {
+export function ErrorResultFromWireTyped(json: any, ignoreDiscriminator: boolean): ErrorResult {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function ErrorResultFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `ErrorResult` as JSON-compatible data.
  */
-export function ErrorResultToJSON(json: any): ErrorResult {
-    return ErrorResultToJSONTyped(json, false);
+export function ErrorResultToWire(json: any): ErrorResult {
+    return ErrorResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `ErrorResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ErrorResultToJSONTyped(value?: ErrorResult | null, ignoreDiscriminator: boolean = false): any {
+export function ErrorResultToWireTyped(value?: ErrorResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

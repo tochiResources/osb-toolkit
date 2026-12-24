@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { OptimizeOsuStats } from '../../optimize/OptimizeOsuStats';
 import {
-    OptimizeOsuStatsFromJSON,
-    OptimizeOsuStatsFromJSONTyped,
-    OptimizeOsuStatsToJSON,
-    OptimizeOsuStatsToJSONTyped,
+    OptimizeOsuStatsFromWire,
+    OptimizeOsuStatsFromWireTyped,
+    OptimizeOsuStatsToWire,
+    OptimizeOsuStatsToWireTyped,
 } from '../../optimize/OptimizeOsuStats';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfOptimizeOsuResult(value: object): value is OptimizeOsu
 /**
  * Decodes JSON data into `OptimizeOsuResult`.
  */
-export function OptimizeOsuResultFromJSON(json: any): OptimizeOsuResult {
-    return OptimizeOsuResultFromJSONTyped(json, false);
+export function OptimizeOsuResultFromWire(json: any): OptimizeOsuResult {
+    return OptimizeOsuResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OptimizeOsuResult`, optionally ignoring discriminators.
  */
-export function OptimizeOsuResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptimizeOsuResult {
+export function OptimizeOsuResultFromWireTyped(json: any, ignoreDiscriminator: boolean): OptimizeOsuResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'stats': OptimizeOsuStatsFromJSON(json['stats']),
+        'stats': OptimizeOsuStatsFromWire(json['stats']),
         'text': json['text'],
     };
 }
@@ -71,21 +71,21 @@ export function OptimizeOsuResultFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `OptimizeOsuResult` as JSON-compatible data.
  */
-export function OptimizeOsuResultToJSON(json: any): OptimizeOsuResult {
-    return OptimizeOsuResultToJSONTyped(json, false);
+export function OptimizeOsuResultToWire(json: any): OptimizeOsuResult {
+    return OptimizeOsuResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `OptimizeOsuResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OptimizeOsuResultToJSONTyped(value?: OptimizeOsuResult | null, ignoreDiscriminator: boolean = false): any {
+export function OptimizeOsuResultToWireTyped(value?: OptimizeOsuResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'stats': OptimizeOsuStatsToJSON(value['stats']),
+        'stats': OptimizeOsuStatsToWire(value['stats']),
         'text': value['text'],
     };
 }

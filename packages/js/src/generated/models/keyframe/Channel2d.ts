@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { ChannelKeyframe } from './ChannelKeyframe';
 import {
-    ChannelKeyframeFromJSON,
-    ChannelKeyframeFromJSONTyped,
-    ChannelKeyframeToJSON,
-    ChannelKeyframeToJSONTyped,
+    ChannelKeyframeFromWire,
+    ChannelKeyframeFromWireTyped,
+    ChannelKeyframeToWire,
+    ChannelKeyframeToWireTyped,
 } from './ChannelKeyframe';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfChannel2d(value: object): value is Channel2d {
 /**
  * Decodes JSON data into `Channel2d`.
  */
-export function Channel2dFromJSON(json: any): Channel2d {
-    return Channel2dFromJSONTyped(json, false);
+export function Channel2dFromWire(json: any): Channel2d {
+    return Channel2dFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Channel2d`, optionally ignoring discriminators.
  */
-export function Channel2dFromJSONTyped(json: any, ignoreDiscriminator: boolean): Channel2d {
+export function Channel2dFromWireTyped(json: any, ignoreDiscriminator: boolean): Channel2d {
     if (json == null) {
         return json;
     }
     return {
         
-        'keys': ((json['keys'] as Array<any>).map(ChannelKeyframeFromJSON)),
+        'keys': ((json['keys'] as Array<any>).map(ChannelKeyframeFromWire)),
     };
 }
 
 /**
  * Encodes `Channel2d` as JSON-compatible data.
  */
-export function Channel2dToJSON(json: any): Channel2d {
-    return Channel2dToJSONTyped(json, false);
+export function Channel2dToWire(json: any): Channel2d {
+    return Channel2dToWireTyped(json, false);
 }
 
 /**
  * Encodes `Channel2d` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Channel2dToJSONTyped(value?: Channel2d | null, ignoreDiscriminator: boolean = false): any {
+export function Channel2dToWireTyped(value?: Channel2d | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'keys': ((value['keys'] as Array<any>).map(ChannelKeyframeToJSON)),
+        'keys': ((value['keys'] as Array<any>).map(ChannelKeyframeToWire)),
     };
 }
 

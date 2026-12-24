@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Storyboard } from '../../storyboard/Storyboard';
 import {
-    StoryboardFromJSON,
-    StoryboardFromJSONTyped,
-    StoryboardToJSON,
-    StoryboardToJSONTyped,
+    StoryboardFromWire,
+    StoryboardFromWireTyped,
+    StoryboardToWire,
+    StoryboardToWireTyped,
 } from '../../storyboard/Storyboard';
 
 /**
@@ -60,14 +60,14 @@ export function instanceOfOptimizeReduceCommandsResult(value: object): value is 
 /**
  * Decodes JSON data into `OptimizeReduceCommandsResult`.
  */
-export function OptimizeReduceCommandsResultFromJSON(json: any): OptimizeReduceCommandsResult {
-    return OptimizeReduceCommandsResultFromJSONTyped(json, false);
+export function OptimizeReduceCommandsResultFromWire(json: any): OptimizeReduceCommandsResult {
+    return OptimizeReduceCommandsResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OptimizeReduceCommandsResult`, optionally ignoring discriminators.
  */
-export function OptimizeReduceCommandsResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptimizeReduceCommandsResult {
+export function OptimizeReduceCommandsResultFromWireTyped(json: any, ignoreDiscriminator: boolean): OptimizeReduceCommandsResult {
     if (json == null) {
         return json;
     }
@@ -76,21 +76,21 @@ export function OptimizeReduceCommandsResultFromJSONTyped(json: any, ignoreDiscr
         'channelsReduced': json['channelsReduced'],
         'commandsAfter': json['commandsAfter'],
         'commandsBefore': json['commandsBefore'],
-        'storyboard': StoryboardFromJSON(json['storyboard']),
+        'storyboard': StoryboardFromWire(json['storyboard']),
     };
 }
 
 /**
  * Encodes `OptimizeReduceCommandsResult` as JSON-compatible data.
  */
-export function OptimizeReduceCommandsResultToJSON(json: any): OptimizeReduceCommandsResult {
-    return OptimizeReduceCommandsResultToJSONTyped(json, false);
+export function OptimizeReduceCommandsResultToWire(json: any): OptimizeReduceCommandsResult {
+    return OptimizeReduceCommandsResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `OptimizeReduceCommandsResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OptimizeReduceCommandsResultToJSONTyped(value?: OptimizeReduceCommandsResult | null, ignoreDiscriminator: boolean = false): any {
+export function OptimizeReduceCommandsResultToWireTyped(value?: OptimizeReduceCommandsResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -100,7 +100,7 @@ export function OptimizeReduceCommandsResultToJSONTyped(value?: OptimizeReduceCo
         'channelsReduced': value['channelsReduced'],
         'commandsAfter': value['commandsAfter'],
         'commandsBefore': value['commandsBefore'],
-        'storyboard': StoryboardToJSON(value['storyboard']),
+        'storyboard': StoryboardToWire(value['storyboard']),
     };
 }
 

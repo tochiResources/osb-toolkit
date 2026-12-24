@@ -38,14 +38,14 @@ export function instanceOfMathAsinRequest(value: object): value is MathAsinReque
 /**
  * Decodes JSON data into `MathAsinRequest`.
  */
-export function MathAsinRequestFromJSON(json: any): MathAsinRequest {
-    return MathAsinRequestFromJSONTyped(json, false);
+export function MathAsinRequestFromWire(json: any): MathAsinRequest {
+    return MathAsinRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathAsinRequest`, optionally ignoring discriminators.
  */
-export function MathAsinRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathAsinRequest {
+export function MathAsinRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathAsinRequest {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function MathAsinRequestFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `MathAsinRequest` as JSON-compatible data.
  */
-export function MathAsinRequestToJSON(json: any): MathAsinRequest {
-    return MathAsinRequestToJSONTyped(json, false);
+export function MathAsinRequestToWire(json: any): MathAsinRequest {
+    return MathAsinRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathAsinRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathAsinRequestToJSONTyped(value?: MathAsinRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MathAsinRequestToWireTyped(value?: MathAsinRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

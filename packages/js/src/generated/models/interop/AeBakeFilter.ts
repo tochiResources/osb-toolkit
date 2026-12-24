@@ -81,14 +81,14 @@ export function instanceOfAeBakeFilter(value: object): value is AeBakeFilter {
 /**
  * Decodes JSON data into `AeBakeFilter`.
  */
-export function AeBakeFilterFromJSON(json: any): AeBakeFilter {
-    return AeBakeFilterFromJSONTyped(json, false);
+export function AeBakeFilterFromWire(json: any): AeBakeFilter {
+    return AeBakeFilterFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeBakeFilter`, optionally ignoring discriminators.
  */
-export function AeBakeFilterFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeBakeFilter {
+export function AeBakeFilterFromWireTyped(json: any, ignoreDiscriminator: boolean): AeBakeFilter {
     if (json == null) {
         return json;
     }
@@ -112,14 +112,14 @@ export function AeBakeFilterFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `AeBakeFilter` as JSON-compatible data.
  */
-export function AeBakeFilterToJSON(json: any): AeBakeFilter {
-    return AeBakeFilterToJSONTyped(json, false);
+export function AeBakeFilterToWire(json: any): AeBakeFilter {
+    return AeBakeFilterToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeBakeFilter` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeBakeFilterToJSONTyped(value?: AeBakeFilter | null, ignoreDiscriminator: boolean = false): any {
+export function AeBakeFilterToWireTyped(value?: AeBakeFilter | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

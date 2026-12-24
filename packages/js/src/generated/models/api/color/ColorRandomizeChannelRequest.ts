@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { Channel2d } from '../../keyframe/Channel2d';
 import {
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
-    Channel2dToJSONTyped,
+    Channel2dFromWire,
+    Channel2dFromWireTyped,
+    Channel2dToWire,
+    Channel2dToWireTyped,
 } from '../../keyframe/Channel2d';
 import type { ColorSpace } from '../../color/ColorSpace';
 import {
-    ColorSpaceFromJSON,
-    ColorSpaceFromJSONTyped,
-    ColorSpaceToJSON,
-    ColorSpaceToJSONTyped,
+    ColorSpaceFromWire,
+    ColorSpaceFromWireTyped,
+    ColorSpaceToWire,
+    ColorSpaceToWireTyped,
 } from '../../color/ColorSpace';
 import type { Vector4 } from '../../core/Vector4';
 import {
-    Vector4FromJSON,
-    Vector4FromJSONTyped,
-    Vector4ToJSON,
-    Vector4ToJSONTyped,
+    Vector4FromWire,
+    Vector4FromWireTyped,
+    Vector4ToWire,
+    Vector4ToWireTyped,
 } from '../../core/Vector4';
 
 /**
@@ -77,49 +77,49 @@ export function instanceOfColorRandomizeChannelRequest(value: object): value is 
 /**
  * Decodes JSON data into `ColorRandomizeChannelRequest`.
  */
-export function ColorRandomizeChannelRequestFromJSON(json: any): ColorRandomizeChannelRequest {
-    return ColorRandomizeChannelRequestFromJSONTyped(json, false);
+export function ColorRandomizeChannelRequestFromWire(json: any): ColorRandomizeChannelRequest {
+    return ColorRandomizeChannelRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorRandomizeChannelRequest`, optionally ignoring discriminators.
  */
-export function ColorRandomizeChannelRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorRandomizeChannelRequest {
+export function ColorRandomizeChannelRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorRandomizeChannelRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'channel': Channel2dFromJSON(json['channel']),
-        'max': json['max'] === undefined ? undefined : json['max'] === null ? null : Vector4FromJSON(json['max']),
-        'min': json['min'] === undefined ? undefined : json['min'] === null ? null : Vector4FromJSON(json['min']),
+        'channel': Channel2dFromWire(json['channel']),
+        'max': json['max'] === undefined ? undefined : json['max'] === null ? null : Vector4FromWire(json['max']),
+        'min': json['min'] === undefined ? undefined : json['min'] === null ? null : Vector4FromWire(json['min']),
         'seed': json['seed'] === undefined ? undefined : json['seed'] === null ? null : json['seed'],
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromWire(json['space']),
     };
 }
 
 /**
  * Encodes `ColorRandomizeChannelRequest` as JSON-compatible data.
  */
-export function ColorRandomizeChannelRequestToJSON(json: any): ColorRandomizeChannelRequest {
-    return ColorRandomizeChannelRequestToJSONTyped(json, false);
+export function ColorRandomizeChannelRequestToWire(json: any): ColorRandomizeChannelRequest {
+    return ColorRandomizeChannelRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorRandomizeChannelRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorRandomizeChannelRequestToJSONTyped(value?: ColorRandomizeChannelRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorRandomizeChannelRequestToWireTyped(value?: ColorRandomizeChannelRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'channel': Channel2dToJSON(value['channel']),
-        'max': Vector4ToJSON(value['max']),
-        'min': Vector4ToJSON(value['min']),
+        'channel': Channel2dToWire(value['channel']),
+        'max': Vector4ToWire(value['max']),
+        'min': Vector4ToWire(value['min']),
         'seed': value['seed'],
-        'space': ColorSpaceToJSON(value['space']),
+        'space': ColorSpaceToWire(value['space']),
     };
 }
 

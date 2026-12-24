@@ -23,7 +23,7 @@ export interface IoReadResult {
     /**
      * The file's bytes.
      */
-    content: Array<number>;
+    content: Uint8Array;
 }
 
 
@@ -38,14 +38,14 @@ export function instanceOfIoReadResult(value: object): value is IoReadResult {
 /**
  * Decodes JSON data into `IoReadResult`.
  */
-export function IoReadResultFromJSON(json: any): IoReadResult {
-    return IoReadResultFromJSONTyped(json, false);
+export function IoReadResultFromWire(json: any): IoReadResult {
+    return IoReadResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoReadResult`, optionally ignoring discriminators.
  */
-export function IoReadResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoReadResult {
+export function IoReadResultFromWireTyped(json: any, ignoreDiscriminator: boolean): IoReadResult {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function IoReadResultFromJSONTyped(json: any, ignoreDiscriminator: boolea
 /**
  * Encodes `IoReadResult` as JSON-compatible data.
  */
-export function IoReadResultToJSON(json: any): IoReadResult {
-    return IoReadResultToJSONTyped(json, false);
+export function IoReadResultToWire(json: any): IoReadResult {
+    return IoReadResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoReadResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoReadResultToJSONTyped(value?: IoReadResult | null, ignoreDiscriminator: boolean = false): any {
+export function IoReadResultToWireTyped(value?: IoReadResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

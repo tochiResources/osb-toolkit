@@ -49,14 +49,14 @@ export function instanceOfAeTextBox(value: object): value is AeTextBox {
 /**
  * Decodes JSON data into `AeTextBox`.
  */
-export function AeTextBoxFromJSON(json: any): AeTextBox {
-    return AeTextBoxFromJSONTyped(json, false);
+export function AeTextBoxFromWire(json: any): AeTextBox {
+    return AeTextBoxFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeTextBox`, optionally ignoring discriminators.
  */
-export function AeTextBoxFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeTextBox {
+export function AeTextBoxFromWireTyped(json: any, ignoreDiscriminator: boolean): AeTextBox {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function AeTextBoxFromJSONTyped(json: any, ignoreDiscriminator: boolean):
 /**
  * Encodes `AeTextBox` as JSON-compatible data.
  */
-export function AeTextBoxToJSON(json: any): AeTextBox {
-    return AeTextBoxToJSONTyped(json, false);
+export function AeTextBoxToWire(json: any): AeTextBox {
+    return AeTextBoxToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeTextBox` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeTextBoxToJSONTyped(value?: AeTextBox | null, ignoreDiscriminator: boolean = false): any {
+export function AeTextBoxToWireTyped(value?: AeTextBox | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

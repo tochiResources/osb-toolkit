@@ -15,88 +15,88 @@
 import * as runtime from '../../runtime';
 import {
     type CreateBilateralBlurRequest,
-    CreateBilateralBlurRequestFromJSON,
-    CreateBilateralBlurRequestToJSON,
+    CreateBilateralBlurRequestFromWire,
+    CreateBilateralBlurRequestToWire,
 } from '../../models/index';
 import {
     type CreateCameraLensBlurRequest,
-    CreateCameraLensBlurRequestFromJSON,
-    CreateCameraLensBlurRequestToJSON,
+    CreateCameraLensBlurRequestFromWire,
+    CreateCameraLensBlurRequestToWire,
 } from '../../models/index';
 import {
     type CreateCameraShakeDeblurRequest,
-    CreateCameraShakeDeblurRequestFromJSON,
-    CreateCameraShakeDeblurRequestToJSON,
+    CreateCameraShakeDeblurRequestFromWire,
+    CreateCameraShakeDeblurRequestToWire,
 } from '../../models/index';
 import {
     type CreateChannelBlurRequest,
-    CreateChannelBlurRequestFromJSON,
-    CreateChannelBlurRequestToJSON,
+    CreateChannelBlurRequestFromWire,
+    CreateChannelBlurRequestToWire,
 } from '../../models/index';
 import {
     type CreateCompoundBlurRequest,
-    CreateCompoundBlurRequestFromJSON,
-    CreateCompoundBlurRequestToJSON,
+    CreateCompoundBlurRequestFromWire,
+    CreateCompoundBlurRequestToWire,
 } from '../../models/index';
 import {
     type CreateCrossBlurRequest,
-    CreateCrossBlurRequestFromJSON,
-    CreateCrossBlurRequestToJSON,
+    CreateCrossBlurRequestFromWire,
+    CreateCrossBlurRequestToWire,
 } from '../../models/index';
 import {
     type CreateDirectionalBlurRequest,
-    CreateDirectionalBlurRequestFromJSON,
-    CreateDirectionalBlurRequestToJSON,
+    CreateDirectionalBlurRequestFromWire,
+    CreateDirectionalBlurRequestToWire,
 } from '../../models/index';
 import {
     type CreateFastBoxBlurRequest,
-    CreateFastBoxBlurRequestFromJSON,
-    CreateFastBoxBlurRequestToJSON,
+    CreateFastBoxBlurRequestFromWire,
+    CreateFastBoxBlurRequestToWire,
 } from '../../models/index';
 import {
     type CreateFastRadialBlurRequest,
-    CreateFastRadialBlurRequestFromJSON,
-    CreateFastRadialBlurRequestToJSON,
+    CreateFastRadialBlurRequestFromWire,
+    CreateFastRadialBlurRequestToWire,
 } from '../../models/index';
 import {
     type CreateGaussianBlurRequest,
-    CreateGaussianBlurRequestFromJSON,
-    CreateGaussianBlurRequestToJSON,
+    CreateGaussianBlurRequestFromWire,
+    CreateGaussianBlurRequestToWire,
 } from '../../models/index';
 import {
     type CreateRadialBlurRequest,
-    CreateRadialBlurRequestFromJSON,
-    CreateRadialBlurRequestToJSON,
+    CreateRadialBlurRequestFromWire,
+    CreateRadialBlurRequestToWire,
 } from '../../models/index';
 import {
     type CreateSharpenRequest,
-    CreateSharpenRequestFromJSON,
-    CreateSharpenRequestToJSON,
+    CreateSharpenRequestFromWire,
+    CreateSharpenRequestToWire,
 } from '../../models/index';
 import {
     type CreateSmartBlurRequest,
-    CreateSmartBlurRequestFromJSON,
-    CreateSmartBlurRequestToJSON,
+    CreateSmartBlurRequestFromWire,
+    CreateSmartBlurRequestToWire,
 } from '../../models/index';
 import {
     type CreateUnsharpMaskRequest,
-    CreateUnsharpMaskRequestFromJSON,
-    CreateUnsharpMaskRequestToJSON,
+    CreateUnsharpMaskRequestFromWire,
+    CreateUnsharpMaskRequestToWire,
 } from '../../models/index';
 import {
     type CreateVariableRadialBlurRequest,
-    CreateVariableRadialBlurRequestFromJSON,
-    CreateVariableRadialBlurRequestToJSON,
+    CreateVariableRadialBlurRequestFromWire,
+    CreateVariableRadialBlurRequestToWire,
 } from '../../models/index';
 import {
     type CreateVectorBlurRequest,
-    CreateVectorBlurRequestFromJSON,
-    CreateVectorBlurRequestToJSON,
+    CreateVectorBlurRequestFromWire,
+    CreateVectorBlurRequestToWire,
 } from '../../models/index';
 import {
     type Effect,
-    EffectFromJSON,
-    EffectToJSON,
+    EffectFromWire,
+    EffectToWire,
 } from '../../models/index';
 
 /**
@@ -127,9 +127,10 @@ export class BlurSharpenEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateBilateralBlurRequestToJSON(requestParameters['createBilateralBlurRequest']),
+            body: CreateBilateralBlurRequestToWire(createBilateralBlurRequest),
+            onProgress: (createBilateralBlurRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -154,9 +155,10 @@ export class BlurSharpenEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateCameraLensBlurRequestToJSON(requestParameters['createCameraLensBlurRequest']),
+            body: CreateCameraLensBlurRequestToWire(createCameraLensBlurRequest),
+            onProgress: (createCameraLensBlurRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -181,9 +183,10 @@ export class BlurSharpenEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateCameraShakeDeblurRequestToJSON(requestParameters['createCameraShakeDeblurRequest']),
+            body: CreateCameraShakeDeblurRequestToWire(createCameraShakeDeblurRequest),
+            onProgress: (createCameraShakeDeblurRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -208,9 +211,10 @@ export class BlurSharpenEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateChannelBlurRequestToJSON(requestParameters['createChannelBlurRequest']),
+            body: CreateChannelBlurRequestToWire(createChannelBlurRequest),
+            onProgress: (createChannelBlurRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -235,9 +239,10 @@ export class BlurSharpenEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateCompoundBlurRequestToJSON(requestParameters['createCompoundBlurRequest']),
+            body: CreateCompoundBlurRequestToWire(createCompoundBlurRequest),
+            onProgress: (createCompoundBlurRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -262,9 +267,10 @@ export class BlurSharpenEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateCrossBlurRequestToJSON(requestParameters['createCrossBlurRequest']),
+            body: CreateCrossBlurRequestToWire(createCrossBlurRequest),
+            onProgress: (createCrossBlurRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -289,9 +295,10 @@ export class BlurSharpenEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateDirectionalBlurRequestToJSON(requestParameters['createDirectionalBlurRequest']),
+            body: CreateDirectionalBlurRequestToWire(createDirectionalBlurRequest),
+            onProgress: (createDirectionalBlurRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -316,9 +323,10 @@ export class BlurSharpenEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateFastBoxBlurRequestToJSON(requestParameters['createFastBoxBlurRequest']),
+            body: CreateFastBoxBlurRequestToWire(createFastBoxBlurRequest),
+            onProgress: (createFastBoxBlurRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -343,9 +351,10 @@ export class BlurSharpenEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateFastRadialBlurRequestToJSON(requestParameters['createFastRadialBlurRequest']),
+            body: CreateFastRadialBlurRequestToWire(createFastRadialBlurRequest),
+            onProgress: (createFastRadialBlurRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -370,9 +379,10 @@ export class BlurSharpenEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateGaussianBlurRequestToJSON(requestParameters['createGaussianBlurRequest']),
+            body: CreateGaussianBlurRequestToWire(createGaussianBlurRequest),
+            onProgress: (createGaussianBlurRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -397,9 +407,10 @@ export class BlurSharpenEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateRadialBlurRequestToJSON(requestParameters['createRadialBlurRequest']),
+            body: CreateRadialBlurRequestToWire(createRadialBlurRequest),
+            onProgress: (createRadialBlurRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -424,9 +435,10 @@ export class BlurSharpenEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateSharpenRequestToJSON(requestParameters['createSharpenRequest']),
+            body: CreateSharpenRequestToWire(createSharpenRequest),
+            onProgress: (createSharpenRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -451,9 +463,10 @@ export class BlurSharpenEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateSmartBlurRequestToJSON(requestParameters['createSmartBlurRequest']),
+            body: CreateSmartBlurRequestToWire(createSmartBlurRequest),
+            onProgress: (createSmartBlurRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -478,9 +491,10 @@ export class BlurSharpenEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateUnsharpMaskRequestToJSON(requestParameters['createUnsharpMaskRequest']),
+            body: CreateUnsharpMaskRequestToWire(createUnsharpMaskRequest),
+            onProgress: (createUnsharpMaskRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -505,9 +519,10 @@ export class BlurSharpenEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateVariableRadialBlurRequestToJSON(requestParameters['createVariableRadialBlurRequest']),
+            body: CreateVariableRadialBlurRequestToWire(createVariableRadialBlurRequest),
+            onProgress: (createVariableRadialBlurRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -532,9 +547,10 @@ export class BlurSharpenEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateVectorBlurRequestToJSON(requestParameters['createVectorBlurRequest']),
+            body: CreateVectorBlurRequestToWire(createVectorBlurRequest),
+            onProgress: (createVectorBlurRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
 }

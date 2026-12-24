@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { Layer2d } from '../../storyboard/Layer2d';
 import {
-    Layer2dFromJSON,
-    Layer2dFromJSONTyped,
-    Layer2dToJSON,
-    Layer2dToJSONTyped,
+    Layer2dFromWire,
+    Layer2dFromWireTyped,
+    Layer2dToWire,
+    Layer2dToWireTyped,
 } from '../../storyboard/Layer2d';
 import type { OsbOrigin } from '../../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../../core/OsbOrigin';
 import type { Triangle2dCreateRequest } from './Triangle2dCreateRequest';
 import {
-    Triangle2dCreateRequestFromJSON,
-    Triangle2dCreateRequestFromJSONTyped,
-    Triangle2dCreateRequestToJSON,
-    Triangle2dCreateRequestToJSONTyped,
+    Triangle2dCreateRequestFromWire,
+    Triangle2dCreateRequestFromWireTyped,
+    Triangle2dCreateRequestToWire,
+    Triangle2dCreateRequestToWireTyped,
 } from './Triangle2dCreateRequest';
 
 /**
@@ -78,14 +78,14 @@ export function instanceOfLayer2dTriangleCreateRequest(value: object): value is 
 /**
  * Decodes JSON data into `Layer2dTriangleCreateRequest`.
  */
-export function Layer2dTriangleCreateRequestFromJSON(json: any): Layer2dTriangleCreateRequest {
-    return Layer2dTriangleCreateRequestFromJSONTyped(json, false);
+export function Layer2dTriangleCreateRequestFromWire(json: any): Layer2dTriangleCreateRequest {
+    return Layer2dTriangleCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Layer2dTriangleCreateRequest`, optionally ignoring discriminators.
  */
-export function Layer2dTriangleCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Layer2dTriangleCreateRequest {
+export function Layer2dTriangleCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Layer2dTriangleCreateRequest {
     if (json == null) {
         return json;
     }
@@ -93,23 +93,23 @@ export function Layer2dTriangleCreateRequestFromJSONTyped(json: any, ignoreDiscr
         
         'bitmapSize': json['bitmapSize'] === undefined ? undefined : json['bitmapSize'] === null ? null : json['bitmapSize'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : OsbOriginFromJSON(json['origin']),
+        'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : OsbOriginFromWire(json['origin']),
         'texturePath': json['texturePath'],
-        'layer': Layer2dFromJSON(json['layer']),
+        'layer': Layer2dFromWire(json['layer']),
     };
 }
 
 /**
  * Encodes `Layer2dTriangleCreateRequest` as JSON-compatible data.
  */
-export function Layer2dTriangleCreateRequestToJSON(json: any): Layer2dTriangleCreateRequest {
-    return Layer2dTriangleCreateRequestToJSONTyped(json, false);
+export function Layer2dTriangleCreateRequestToWire(json: any): Layer2dTriangleCreateRequest {
+    return Layer2dTriangleCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Layer2dTriangleCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Layer2dTriangleCreateRequestToJSONTyped(value?: Layer2dTriangleCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Layer2dTriangleCreateRequestToWireTyped(value?: Layer2dTriangleCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -118,9 +118,9 @@ export function Layer2dTriangleCreateRequestToJSONTyped(value?: Layer2dTriangleC
         
         'bitmapSize': value['bitmapSize'],
         'name': value['name'],
-        'origin': OsbOriginToJSON(value['origin']),
+        'origin': OsbOriginToWire(value['origin']),
         'texturePath': value['texturePath'],
-        'layer': Layer2dToJSON(value['layer']),
+        'layer': Layer2dToWire(value['layer']),
     };
 }
 

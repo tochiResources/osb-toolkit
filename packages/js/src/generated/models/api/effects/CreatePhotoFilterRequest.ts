@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -56,20 +56,20 @@ export function instanceOfCreatePhotoFilterRequest(value: object): value is Crea
 /**
  * Decodes JSON data into `CreatePhotoFilterRequest`.
  */
-export function CreatePhotoFilterRequestFromJSON(json: any): CreatePhotoFilterRequest {
-    return CreatePhotoFilterRequestFromJSONTyped(json, false);
+export function CreatePhotoFilterRequestFromWire(json: any): CreatePhotoFilterRequest {
+    return CreatePhotoFilterRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreatePhotoFilterRequest`, optionally ignoring discriminators.
  */
-export function CreatePhotoFilterRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreatePhotoFilterRequest {
+export function CreatePhotoFilterRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreatePhotoFilterRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
         'density': json['density'] === undefined ? undefined : json['density'] === null ? null : json['density'],
         'filter': json['filter'] === undefined ? undefined : json['filter'] === null ? null : json['filter'],
         'preserveLuminosity': json['preserveLuminosity'] === undefined ? undefined : json['preserveLuminosity'] === null ? null : json['preserveLuminosity'],
@@ -79,21 +79,21 @@ export function CreatePhotoFilterRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `CreatePhotoFilterRequest` as JSON-compatible data.
  */
-export function CreatePhotoFilterRequestToJSON(json: any): CreatePhotoFilterRequest {
-    return CreatePhotoFilterRequestToJSONTyped(json, false);
+export function CreatePhotoFilterRequestToWire(json: any): CreatePhotoFilterRequest {
+    return CreatePhotoFilterRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreatePhotoFilterRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreatePhotoFilterRequestToJSONTyped(value?: CreatePhotoFilterRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreatePhotoFilterRequestToWireTyped(value?: CreatePhotoFilterRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
         'density': value['density'],
         'filter': value['filter'],
         'preserveLuminosity': value['preserveLuminosity'],

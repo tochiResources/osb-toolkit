@@ -15,28 +15,28 @@
 import * as runtime from '../../runtime';
 import {
     type EffectLayer,
-    EffectLayerFromJSON,
-    EffectLayerToJSON,
+    EffectLayerFromWire,
+    EffectLayerToWire,
 } from '../../models/index';
 import {
     type EffectLayerCreateRequest,
-    EffectLayerCreateRequestFromJSON,
-    EffectLayerCreateRequestToJSON,
+    EffectLayerCreateRequestFromWire,
+    EffectLayerCreateRequestToWire,
 } from '../../models/index';
 import {
     type Layer2d,
-    Layer2dFromJSON,
-    Layer2dToJSON,
+    Layer2dFromWire,
+    Layer2dToWire,
 } from '../../models/index';
 import {
     type Layer3d,
-    Layer3dFromJSON,
-    Layer3dToJSON,
+    Layer3dFromWire,
+    Layer3dToWire,
 } from '../../models/index';
 import {
     type LayerHandleRequest,
-    LayerHandleRequestFromJSON,
-    LayerHandleRequestToJSON,
+    LayerHandleRequestFromWire,
+    LayerHandleRequestToWire,
 } from '../../models/index';
 
 /**
@@ -67,9 +67,10 @@ export class StoryboardObjectGeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EffectLayerCreateRequestToJSON(requestParameters['effectLayerCreateRequest']),
+            body: EffectLayerCreateRequestToWire(effectLayerCreateRequest),
+            onProgress: (effectLayerCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectLayerFromJSON(response.json());
+        return EffectLayerFromWire(response.json());
     }
 
     /**
@@ -94,9 +95,10 @@ export class StoryboardObjectGeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EffectLayerCreateRequestToJSON(requestParameters['effectLayerCreateRequest']),
+            body: EffectLayerCreateRequestToWire(effectLayerCreateRequest),
+            onProgress: (effectLayerCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Layer2dFromJSON(response.json());
+        return Layer2dFromWire(response.json());
     }
 
     /**
@@ -121,9 +123,10 @@ export class StoryboardObjectGeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EffectLayerCreateRequestToJSON(requestParameters['effectLayerCreateRequest']),
+            body: EffectLayerCreateRequestToWire(effectLayerCreateRequest),
+            onProgress: (effectLayerCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Layer3dFromJSON(response.json());
+        return Layer3dFromWire(response.json());
     }
 
     /**
@@ -148,9 +151,10 @@ export class StoryboardObjectGeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EffectLayerCreateRequestToJSON(requestParameters['effectLayerCreateRequest']),
+            body: EffectLayerCreateRequestToWire(effectLayerCreateRequest),
+            onProgress: (effectLayerCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectLayerFromJSON(response.json());
+        return EffectLayerFromWire(response.json());
     }
 
     /**
@@ -175,9 +179,10 @@ export class StoryboardObjectGeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EffectLayerCreateRequestToJSON(requestParameters['effectLayerCreateRequest']),
+            body: EffectLayerCreateRequestToWire(effectLayerCreateRequest),
+            onProgress: (effectLayerCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Layer2dFromJSON(response.json());
+        return Layer2dFromWire(response.json());
     }
 
     /**
@@ -202,9 +207,10 @@ export class StoryboardObjectGeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: EffectLayerCreateRequestToJSON(requestParameters['effectLayerCreateRequest']),
+            body: EffectLayerCreateRequestToWire(effectLayerCreateRequest),
+            onProgress: (effectLayerCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Layer3dFromJSON(response.json());
+        return Layer3dFromWire(response.json());
     }
 
     /**
@@ -229,9 +235,10 @@ export class StoryboardObjectGeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: LayerHandleRequestToJSON(requestParameters['layerHandleRequest']),
+            body: LayerHandleRequestToWire(layerHandleRequest),
+            onProgress: (layerHandleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Layer2dFromJSON(response.json());
+        return Layer2dFromWire(response.json());
     }
 
     /**
@@ -256,9 +263,10 @@ export class StoryboardObjectGeneratorAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: LayerHandleRequestToJSON(requestParameters['layerHandleRequest']),
+            body: LayerHandleRequestToWire(layerHandleRequest),
+            onProgress: (layerHandleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Layer3dFromJSON(response.json());
+        return Layer3dFromWire(response.json());
     }
 
 }

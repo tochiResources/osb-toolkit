@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingValueFromJSON,
-    EasingValueFromJSONTyped,
-    EasingValueToJSON,
-    EasingValueToJSONTyped,
+    EasingValueFromWire,
+    EasingValueFromWireTyped,
+    EasingValueToWire,
+    EasingValueToWireTyped,
 } from '../../easing/EasingValue';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
-    Object3dFromJSON,
-    Object3dFromJSONTyped,
-    Object3dToJSON,
-    Object3dToJSONTyped,
+    Object3dFromWire,
+    Object3dFromWireTyped,
+    Object3dToWire,
+    Object3dToWireTyped,
 } from '../../storyboard/Object3d';
 
 /**
@@ -73,23 +73,23 @@ export function instanceOfNode3dScalarCommandRequest(value: object): value is No
 /**
  * Decodes JSON data into `Node3dScalarCommandRequest`.
  */
-export function Node3dScalarCommandRequestFromJSON(json: any): Node3dScalarCommandRequest {
-    return Node3dScalarCommandRequestFromJSONTyped(json, false);
+export function Node3dScalarCommandRequestFromWire(json: any): Node3dScalarCommandRequest {
+    return Node3dScalarCommandRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node3dScalarCommandRequest`, optionally ignoring discriminators.
  */
-export function Node3dScalarCommandRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node3dScalarCommandRequest {
+export function Node3dScalarCommandRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Node3dScalarCommandRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromWire(json['easing']),
         'end': json['end'] == null ? undefined : json['end'],
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromJSON(json['object']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromWire(json['object']),
         'start': json['start'],
         'startTime': json['startTime'],
     };
@@ -98,24 +98,24 @@ export function Node3dScalarCommandRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `Node3dScalarCommandRequest` as JSON-compatible data.
  */
-export function Node3dScalarCommandRequestToJSON(json: any): Node3dScalarCommandRequest {
-    return Node3dScalarCommandRequestToJSONTyped(json, false);
+export function Node3dScalarCommandRequestToWire(json: any): Node3dScalarCommandRequest {
+    return Node3dScalarCommandRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node3dScalarCommandRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node3dScalarCommandRequestToJSONTyped(value?: Node3dScalarCommandRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Node3dScalarCommandRequestToWireTyped(value?: Node3dScalarCommandRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easing': EasingValueToJSON(value['easing']),
+        'easing': EasingValueToWire(value['easing']),
         'end': value['end'],
         'endTime': value['endTime'],
-        'object': Object3dToJSON(value['object']),
+        'object': Object3dToWire(value['object']),
         'start': value['start'],
         'startTime': value['startTime'],
     };

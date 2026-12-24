@@ -53,14 +53,14 @@ export function instanceOfCreateCryptomatteRequest(value: object): value is Crea
 /**
  * Decodes JSON data into `CreateCryptomatteRequest`.
  */
-export function CreateCryptomatteRequestFromJSON(json: any): CreateCryptomatteRequest {
-    return CreateCryptomatteRequestFromJSONTyped(json, false);
+export function CreateCryptomatteRequestFromWire(json: any): CreateCryptomatteRequest {
+    return CreateCryptomatteRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateCryptomatteRequest`, optionally ignoring discriminators.
  */
-export function CreateCryptomatteRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCryptomatteRequest {
+export function CreateCryptomatteRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateCryptomatteRequest {
     if (json == null) {
         return json;
     }
@@ -77,14 +77,14 @@ export function CreateCryptomatteRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `CreateCryptomatteRequest` as JSON-compatible data.
  */
-export function CreateCryptomatteRequestToJSON(json: any): CreateCryptomatteRequest {
-    return CreateCryptomatteRequestToJSONTyped(json, false);
+export function CreateCryptomatteRequestToWire(json: any): CreateCryptomatteRequest {
+    return CreateCryptomatteRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateCryptomatteRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateCryptomatteRequestToJSONTyped(value?: CreateCryptomatteRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateCryptomatteRequestToWireTyped(value?: CreateCryptomatteRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

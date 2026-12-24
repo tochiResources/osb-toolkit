@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Mapset } from '../../timeline/Mapset';
 import {
-    MapsetFromJSON,
-    MapsetFromJSONTyped,
-    MapsetToJSON,
-    MapsetToJSONTyped,
+    MapsetFromWire,
+    MapsetFromWireTyped,
+    MapsetToWire,
+    MapsetToWireTyped,
 } from '../../timeline/Mapset';
 
 /**
@@ -53,20 +53,20 @@ export function instanceOfGeneratorAssignMapsetRequest(value: object): value is 
 /**
  * Decodes JSON data into `GeneratorAssignMapsetRequest`.
  */
-export function GeneratorAssignMapsetRequestFromJSON(json: any): GeneratorAssignMapsetRequest {
-    return GeneratorAssignMapsetRequestFromJSONTyped(json, false);
+export function GeneratorAssignMapsetRequestFromWire(json: any): GeneratorAssignMapsetRequest {
+    return GeneratorAssignMapsetRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GeneratorAssignMapsetRequest`, optionally ignoring discriminators.
  */
-export function GeneratorAssignMapsetRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GeneratorAssignMapsetRequest {
+export function GeneratorAssignMapsetRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): GeneratorAssignMapsetRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'mapset': MapsetFromJSON(json['mapset']),
+        'mapset': MapsetFromWire(json['mapset']),
         'select': json['select'] === undefined ? undefined : json['select'] === null ? null : json['select'],
         'timeline': json['timeline'] === undefined ? undefined : json['timeline'] === null ? null : json['timeline'],
     };
@@ -75,21 +75,21 @@ export function GeneratorAssignMapsetRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `GeneratorAssignMapsetRequest` as JSON-compatible data.
  */
-export function GeneratorAssignMapsetRequestToJSON(json: any): GeneratorAssignMapsetRequest {
-    return GeneratorAssignMapsetRequestToJSONTyped(json, false);
+export function GeneratorAssignMapsetRequestToWire(json: any): GeneratorAssignMapsetRequest {
+    return GeneratorAssignMapsetRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `GeneratorAssignMapsetRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GeneratorAssignMapsetRequestToJSONTyped(value?: GeneratorAssignMapsetRequest | null, ignoreDiscriminator: boolean = false): any {
+export function GeneratorAssignMapsetRequestToWireTyped(value?: GeneratorAssignMapsetRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'mapset': MapsetToJSON(value['mapset']),
+        'mapset': MapsetToWire(value['mapset']),
         'select': value['select'],
         'timeline': value['timeline'],
     };

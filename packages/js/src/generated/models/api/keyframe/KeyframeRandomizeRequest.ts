@@ -15,31 +15,31 @@
 import { mapValues } from '../../../runtime';
 import type { Channel2d } from '../../keyframe/Channel2d';
 import {
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
-    Channel2dToJSONTyped,
+    Channel2dFromWire,
+    Channel2dFromWireTyped,
+    Channel2dToWire,
+    Channel2dToWireTyped,
 } from '../../keyframe/Channel2d';
 import type { ChannelAxis } from '../../keyframe/ChannelAxis';
 import {
-    ChannelAxisFromJSON,
-    ChannelAxisFromJSONTyped,
-    ChannelAxisToJSON,
-    ChannelAxisToJSONTyped,
+    ChannelAxisFromWire,
+    ChannelAxisFromWireTyped,
+    ChannelAxisToWire,
+    ChannelAxisToWireTyped,
 } from '../../keyframe/ChannelAxis';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../../command/StoryboardCommandKind';
 
 /**
@@ -95,23 +95,23 @@ export function instanceOfKeyframeRandomizeRequest(value: object): value is Keyf
 /**
  * Decodes JSON data into `KeyframeRandomizeRequest`.
  */
-export function KeyframeRandomizeRequestFromJSON(json: any): KeyframeRandomizeRequest {
-    return KeyframeRandomizeRequestFromJSONTyped(json, false);
+export function KeyframeRandomizeRequestFromWire(json: any): KeyframeRandomizeRequest {
+    return KeyframeRandomizeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `KeyframeRandomizeRequest`, optionally ignoring discriminators.
  */
-export function KeyframeRandomizeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): KeyframeRandomizeRequest {
+export function KeyframeRandomizeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): KeyframeRandomizeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'axis': json['axis'] === undefined ? undefined : json['axis'] === null ? null : ChannelAxisFromJSON(json['axis']),
-        'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromJSON(json['channel']),
-        'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
-        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromJSON(json['kind']),
+        'axis': json['axis'] === undefined ? undefined : json['axis'] === null ? null : ChannelAxisFromWire(json['axis']),
+        'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromWire(json['channel']),
+        'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
+        'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromWire(json['kind']),
         'max': json['max'] === undefined ? undefined : json['max'] === null ? null : json['max'],
         'min': json['min'] === undefined ? undefined : json['min'] === null ? null : json['min'],
         'seed': json['seed'] === undefined ? undefined : json['seed'] === null ? null : json['seed'],
@@ -122,24 +122,24 @@ export function KeyframeRandomizeRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `KeyframeRandomizeRequest` as JSON-compatible data.
  */
-export function KeyframeRandomizeRequestToJSON(json: any): KeyframeRandomizeRequest {
-    return KeyframeRandomizeRequestToJSONTyped(json, false);
+export function KeyframeRandomizeRequestToWire(json: any): KeyframeRandomizeRequest {
+    return KeyframeRandomizeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `KeyframeRandomizeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function KeyframeRandomizeRequestToJSONTyped(value?: KeyframeRandomizeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function KeyframeRandomizeRequestToWireTyped(value?: KeyframeRandomizeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'axis': ChannelAxisToJSON(value['axis']),
-        'channel': Channel2dToJSON(value['channel']),
-        'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
-        'kind': StoryboardCommandKindToJSON(value['kind']),
+        'axis': ChannelAxisToWire(value['axis']),
+        'channel': Channel2dToWire(value['channel']),
+        'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
+        'kind': StoryboardCommandKindToWire(value['kind']),
         'max': value['max'],
         'min': value['min'],
         'seed': value['seed'],

@@ -43,14 +43,14 @@ export function instanceOfImportEstimateComposition(value: object): value is Imp
 /**
  * Decodes JSON data into `ImportEstimateComposition`.
  */
-export function ImportEstimateCompositionFromJSON(json: any): ImportEstimateComposition {
-    return ImportEstimateCompositionFromJSONTyped(json, false);
+export function ImportEstimateCompositionFromWire(json: any): ImportEstimateComposition {
+    return ImportEstimateCompositionFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImportEstimateComposition`, optionally ignoring discriminators.
  */
-export function ImportEstimateCompositionFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImportEstimateComposition {
+export function ImportEstimateCompositionFromWireTyped(json: any, ignoreDiscriminator: boolean): ImportEstimateComposition {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function ImportEstimateCompositionFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `ImportEstimateComposition` as JSON-compatible data.
  */
-export function ImportEstimateCompositionToJSON(json: any): ImportEstimateComposition {
-    return ImportEstimateCompositionToJSONTyped(json, false);
+export function ImportEstimateCompositionToWire(json: any): ImportEstimateComposition {
+    return ImportEstimateCompositionToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImportEstimateComposition` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImportEstimateCompositionToJSONTyped(value?: ImportEstimateComposition | null, ignoreDiscriminator: boolean = false): any {
+export function ImportEstimateCompositionToWireTyped(value?: ImportEstimateComposition | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

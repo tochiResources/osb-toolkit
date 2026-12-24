@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -68,25 +68,25 @@ export function instanceOfCreateMultiToneTintRequest(value: object): value is Cr
 /**
  * Decodes JSON data into `CreateMultiToneTintRequest`.
  */
-export function CreateMultiToneTintRequestFromJSON(json: any): CreateMultiToneTintRequest {
-    return CreateMultiToneTintRequestFromJSONTyped(json, false);
+export function CreateMultiToneTintRequestFromWire(json: any): CreateMultiToneTintRequest {
+    return CreateMultiToneTintRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateMultiToneTintRequest`, optionally ignoring discriminators.
  */
-export function CreateMultiToneTintRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateMultiToneTintRequest {
+export function CreateMultiToneTintRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateMultiToneTintRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'blend': json['blend'] === undefined ? undefined : json['blend'] === null ? null : json['blend'],
-        'brights': json['brights'] === undefined ? undefined : json['brights'] === null ? null : Color4FromJSON(json['brights']),
-        'darktones': json['darktones'] === undefined ? undefined : json['darktones'] === null ? null : Color4FromJSON(json['darktones']),
-        'highlights': json['highlights'] === undefined ? undefined : json['highlights'] === null ? null : Color4FromJSON(json['highlights']),
-        'midtones': json['midtones'] === undefined ? undefined : json['midtones'] === null ? null : Color4FromJSON(json['midtones']),
-        'shadows': json['shadows'] === undefined ? undefined : json['shadows'] === null ? null : Color4FromJSON(json['shadows']),
+        'brights': json['brights'] === undefined ? undefined : json['brights'] === null ? null : Color4FromWire(json['brights']),
+        'darktones': json['darktones'] === undefined ? undefined : json['darktones'] === null ? null : Color4FromWire(json['darktones']),
+        'highlights': json['highlights'] === undefined ? undefined : json['highlights'] === null ? null : Color4FromWire(json['highlights']),
+        'midtones': json['midtones'] === undefined ? undefined : json['midtones'] === null ? null : Color4FromWire(json['midtones']),
+        'shadows': json['shadows'] === undefined ? undefined : json['shadows'] === null ? null : Color4FromWire(json['shadows']),
         'tones': json['tones'] === undefined ? undefined : json['tones'] === null ? null : json['tones'],
     };
 }
@@ -94,14 +94,14 @@ export function CreateMultiToneTintRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `CreateMultiToneTintRequest` as JSON-compatible data.
  */
-export function CreateMultiToneTintRequestToJSON(json: any): CreateMultiToneTintRequest {
-    return CreateMultiToneTintRequestToJSONTyped(json, false);
+export function CreateMultiToneTintRequestToWire(json: any): CreateMultiToneTintRequest {
+    return CreateMultiToneTintRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateMultiToneTintRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateMultiToneTintRequestToJSONTyped(value?: CreateMultiToneTintRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateMultiToneTintRequestToWireTyped(value?: CreateMultiToneTintRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -109,11 +109,11 @@ export function CreateMultiToneTintRequestToJSONTyped(value?: CreateMultiToneTin
     return {
         
         'blend': value['blend'],
-        'brights': Color4ToJSON(value['brights']),
-        'darktones': Color4ToJSON(value['darktones']),
-        'highlights': Color4ToJSON(value['highlights']),
-        'midtones': Color4ToJSON(value['midtones']),
-        'shadows': Color4ToJSON(value['shadows']),
+        'brights': Color4ToWire(value['brights']),
+        'darktones': Color4ToWire(value['darktones']),
+        'highlights': Color4ToWire(value['highlights']),
+        'midtones': Color4ToWire(value['midtones']),
+        'shadows': Color4ToWire(value['shadows']),
         'tones': value['tones'],
     };
 }

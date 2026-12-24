@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { TimelineContext } from '../../timeline/TimelineContext';
 import {
-    TimelineContextFromJSON,
-    TimelineContextFromJSONTyped,
-    TimelineContextToJSON,
-    TimelineContextToJSONTyped,
+    TimelineContextFromWire,
+    TimelineContextFromWireTyped,
+    TimelineContextToWire,
+    TimelineContextToWireTyped,
 } from '../../timeline/TimelineContext';
 import type { World } from '../../scene/World';
 import {
-    WorldFromJSON,
-    WorldFromJSONTyped,
-    WorldToJSON,
-    WorldToJSONTyped,
+    WorldFromWire,
+    WorldFromWireTyped,
+    WorldToWire,
+    WorldToWireTyped,
 } from '../../scene/World';
 
 /**
@@ -57,43 +57,43 @@ export function instanceOfWorldAddTimelineRequest(value: object): value is World
 /**
  * Decodes JSON data into `WorldAddTimelineRequest`.
  */
-export function WorldAddTimelineRequestFromJSON(json: any): WorldAddTimelineRequest {
-    return WorldAddTimelineRequestFromJSONTyped(json, false);
+export function WorldAddTimelineRequestFromWire(json: any): WorldAddTimelineRequest {
+    return WorldAddTimelineRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `WorldAddTimelineRequest`, optionally ignoring discriminators.
  */
-export function WorldAddTimelineRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): WorldAddTimelineRequest {
+export function WorldAddTimelineRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): WorldAddTimelineRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'timeline': TimelineContextFromJSON(json['timeline']),
-        'world': WorldFromJSON(json['world']),
+        'timeline': TimelineContextFromWire(json['timeline']),
+        'world': WorldFromWire(json['world']),
     };
 }
 
 /**
  * Encodes `WorldAddTimelineRequest` as JSON-compatible data.
  */
-export function WorldAddTimelineRequestToJSON(json: any): WorldAddTimelineRequest {
-    return WorldAddTimelineRequestToJSONTyped(json, false);
+export function WorldAddTimelineRequestToWire(json: any): WorldAddTimelineRequest {
+    return WorldAddTimelineRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `WorldAddTimelineRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function WorldAddTimelineRequestToJSONTyped(value?: WorldAddTimelineRequest | null, ignoreDiscriminator: boolean = false): any {
+export function WorldAddTimelineRequestToWireTyped(value?: WorldAddTimelineRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'timeline': TimelineContextToJSON(value['timeline']),
-        'world': WorldToJSON(value['world']),
+        'timeline': TimelineContextToWire(value['timeline']),
+        'world': WorldToWire(value['world']),
     };
 }
 

@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingValueFromJSON,
-    EasingValueFromJSONTyped,
-    EasingValueToJSON,
-    EasingValueToJSONTyped,
+    EasingValueFromWire,
+    EasingValueFromWireTyped,
+    EasingValueToWire,
+    EasingValueToWireTyped,
 } from '../../easing/EasingValue';
 import type { ParameterType } from '../../command/ParameterType';
 import {
-    ParameterTypeFromJSON,
-    ParameterTypeFromJSONTyped,
-    ParameterTypeToJSON,
-    ParameterTypeToJSONTyped,
+    ParameterTypeFromWire,
+    ParameterTypeFromWireTyped,
+    ParameterTypeToWire,
+    ParameterTypeToWireTyped,
 } from '../../command/ParameterType';
 
 /**
@@ -67,22 +67,22 @@ export function instanceOfCommandParameterCreateRequest(value: object): value is
 /**
  * Decodes JSON data into `CommandParameterCreateRequest`.
  */
-export function CommandParameterCreateRequestFromJSON(json: any): CommandParameterCreateRequest {
-    return CommandParameterCreateRequestFromJSONTyped(json, false);
+export function CommandParameterCreateRequestFromWire(json: any): CommandParameterCreateRequest {
+    return CommandParameterCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandParameterCreateRequest`, optionally ignoring discriminators.
  */
-export function CommandParameterCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandParameterCreateRequest {
+export function CommandParameterCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandParameterCreateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromWire(json['easing']),
         'endTime': json['endTime'] === undefined ? undefined : json['endTime'] === null ? null : json['endTime'],
-        'parameter': ParameterTypeFromJSON(json['parameter']),
+        'parameter': ParameterTypeFromWire(json['parameter']),
         'startTime': json['startTime'],
     };
 }
@@ -90,23 +90,23 @@ export function CommandParameterCreateRequestFromJSONTyped(json: any, ignoreDisc
 /**
  * Encodes `CommandParameterCreateRequest` as JSON-compatible data.
  */
-export function CommandParameterCreateRequestToJSON(json: any): CommandParameterCreateRequest {
-    return CommandParameterCreateRequestToJSONTyped(json, false);
+export function CommandParameterCreateRequestToWire(json: any): CommandParameterCreateRequest {
+    return CommandParameterCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandParameterCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandParameterCreateRequestToJSONTyped(value?: CommandParameterCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CommandParameterCreateRequestToWireTyped(value?: CommandParameterCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easing': EasingValueToJSON(value['easing']),
+        'easing': EasingValueToWire(value['easing']),
         'endTime': value['endTime'],
-        'parameter': ParameterTypeToJSON(value['parameter']),
+        'parameter': ParameterTypeToWire(value['parameter']),
         'startTime': value['startTime'],
     };
 }

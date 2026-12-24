@@ -15,58 +15,58 @@
 import * as runtime from '../../runtime';
 import {
     type Layer2dAutopilotCursorCreateRequest,
-    Layer2dAutopilotCursorCreateRequestFromJSON,
-    Layer2dAutopilotCursorCreateRequestToJSON,
+    Layer2dAutopilotCursorCreateRequestFromWire,
+    Layer2dAutopilotCursorCreateRequestToWire,
 } from '../../models/index';
 import {
     type Layer2dHitobjectsCreateRequest,
-    Layer2dHitobjectsCreateRequestFromJSON,
-    Layer2dHitobjectsCreateRequestToJSON,
+    Layer2dHitobjectsCreateRequestFromWire,
+    Layer2dHitobjectsCreateRequestToWire,
 } from '../../models/index';
 import {
     type Layer2dLineCreateRequest,
-    Layer2dLineCreateRequestFromJSON,
-    Layer2dLineCreateRequestToJSON,
+    Layer2dLineCreateRequestFromWire,
+    Layer2dLineCreateRequestToWire,
 } from '../../models/index';
 import {
     type Layer2dMeshCreateRequest,
-    Layer2dMeshCreateRequestFromJSON,
-    Layer2dMeshCreateRequestToJSON,
+    Layer2dMeshCreateRequestFromWire,
+    Layer2dMeshCreateRequestToWire,
 } from '../../models/index';
 import {
     type Layer2dObjectRequest,
-    Layer2dObjectRequestFromJSON,
-    Layer2dObjectRequestToJSON,
+    Layer2dObjectRequestFromWire,
+    Layer2dObjectRequestToWire,
 } from '../../models/index';
 import {
     type Layer2dSpinnerCreateRequest,
-    Layer2dSpinnerCreateRequestFromJSON,
-    Layer2dSpinnerCreateRequestToJSON,
+    Layer2dSpinnerCreateRequestFromWire,
+    Layer2dSpinnerCreateRequestToWire,
 } from '../../models/index';
 import {
     type Layer2dSpriteCreateRequest,
-    Layer2dSpriteCreateRequestFromJSON,
-    Layer2dSpriteCreateRequestToJSON,
+    Layer2dSpriteCreateRequestFromWire,
+    Layer2dSpriteCreateRequestToWire,
 } from '../../models/index';
 import {
     type Layer2dTextCreateRequest,
-    Layer2dTextCreateRequestFromJSON,
-    Layer2dTextCreateRequestToJSON,
+    Layer2dTextCreateRequestFromWire,
+    Layer2dTextCreateRequestToWire,
 } from '../../models/index';
 import {
     type Layer2dTriangleCreateRequest,
-    Layer2dTriangleCreateRequestFromJSON,
-    Layer2dTriangleCreateRequestToJSON,
+    Layer2dTriangleCreateRequestFromWire,
+    Layer2dTriangleCreateRequestToWire,
 } from '../../models/index';
 import {
     type Node2d,
-    Node2dFromJSON,
-    Node2dToJSON,
+    Node2dFromWire,
+    Node2dToWire,
 } from '../../models/index';
 import {
     type Object2d,
-    Object2dFromJSON,
-    Object2dToJSON,
+    Object2dFromWire,
+    Object2dToWire,
 } from '../../models/index';
 
 /**
@@ -97,9 +97,10 @@ export class Layer2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer2dSpriteCreateRequestToJSON(requestParameters['layer2dSpriteCreateRequest']),
+            body: Layer2dSpriteCreateRequestToWire(layer2dSpriteCreateRequest),
+            onProgress: (layer2dSpriteCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object2dFromJSON(response.json());
+        return Object2dFromWire(response.json());
     }
 
     /**
@@ -124,9 +125,10 @@ export class Layer2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer2dAutopilotCursorCreateRequestToJSON(requestParameters['layer2dAutopilotCursorCreateRequest']),
+            body: Layer2dAutopilotCursorCreateRequestToWire(layer2dAutopilotCursorCreateRequest),
+            onProgress: (layer2dAutopilotCursorCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Node2dFromJSON(response.json());
+        return Node2dFromWire(response.json());
     }
 
     /**
@@ -151,9 +153,10 @@ export class Layer2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer2dHitobjectsCreateRequestToJSON(requestParameters['layer2dHitobjectsCreateRequest']),
+            body: Layer2dHitobjectsCreateRequestToWire(layer2dHitobjectsCreateRequest),
+            onProgress: (layer2dHitobjectsCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Node2dFromJSON(response.json());
+        return Node2dFromWire(response.json());
     }
 
     /**
@@ -178,9 +181,10 @@ export class Layer2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer2dSpinnerCreateRequestToJSON(requestParameters['layer2dSpinnerCreateRequest']),
+            body: Layer2dSpinnerCreateRequestToWire(layer2dSpinnerCreateRequest),
+            onProgress: (layer2dSpinnerCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Node2dFromJSON(response.json());
+        return Node2dFromWire(response.json());
     }
 
     /**
@@ -205,9 +209,10 @@ export class Layer2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer2dLineCreateRequestToJSON(requestParameters['layer2dLineCreateRequest']),
+            body: Layer2dLineCreateRequestToWire(layer2dLineCreateRequest),
+            onProgress: (layer2dLineCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object2dFromJSON(response.json());
+        return Object2dFromWire(response.json());
     }
 
     /**
@@ -232,9 +237,10 @@ export class Layer2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer2dMeshCreateRequestToJSON(requestParameters['layer2dMeshCreateRequest']),
+            body: Layer2dMeshCreateRequestToWire(layer2dMeshCreateRequest),
+            onProgress: (layer2dMeshCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object2dFromJSON(response.json());
+        return Object2dFromWire(response.json());
     }
 
     /**
@@ -259,9 +265,10 @@ export class Layer2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer2dSpriteCreateRequestToJSON(requestParameters['layer2dSpriteCreateRequest']),
+            body: Layer2dSpriteCreateRequestToWire(layer2dSpriteCreateRequest),
+            onProgress: (layer2dSpriteCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object2dFromJSON(response.json());
+        return Object2dFromWire(response.json());
     }
 
     /**
@@ -286,9 +293,10 @@ export class Layer2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer2dTextCreateRequestToJSON(requestParameters['layer2dTextCreateRequest']),
+            body: Layer2dTextCreateRequestToWire(layer2dTextCreateRequest),
+            onProgress: (layer2dTextCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Node2dFromJSON(response.json());
+        return Node2dFromWire(response.json());
     }
 
     /**
@@ -313,9 +321,10 @@ export class Layer2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer2dTriangleCreateRequestToJSON(requestParameters['layer2dTriangleCreateRequest']),
+            body: Layer2dTriangleCreateRequestToWire(layer2dTriangleCreateRequest),
+            onProgress: (layer2dTriangleCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object2dFromJSON(response.json());
+        return Object2dFromWire(response.json());
     }
 
     /**
@@ -340,9 +349,10 @@ export class Layer2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer2dObjectRequestToJSON(requestParameters['layer2dObjectRequest']),
+            body: Layer2dObjectRequestToWire(layer2dObjectRequest),
+            onProgress: (layer2dObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object2dFromJSON(response.json());
+        return Object2dFromWire(response.json());
     }
 
     /**
@@ -367,9 +377,10 @@ export class Layer2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer2dObjectRequestToJSON(requestParameters['layer2dObjectRequest']),
+            body: Layer2dObjectRequestToWire(layer2dObjectRequest),
+            onProgress: (layer2dObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object2dFromJSON(response.json());
+        return Object2dFromWire(response.json());
     }
 
     /**
@@ -394,9 +405,10 @@ export class Layer2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer2dObjectRequestToJSON(requestParameters['layer2dObjectRequest']),
+            body: Layer2dObjectRequestToWire(layer2dObjectRequest),
+            onProgress: (layer2dObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object2dFromJSON(response.json());
+        return Object2dFromWire(response.json());
     }
 
     /**
@@ -421,9 +433,10 @@ export class Layer2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer2dObjectRequestToJSON(requestParameters['layer2dObjectRequest']),
+            body: Layer2dObjectRequestToWire(layer2dObjectRequest),
+            onProgress: (layer2dObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object2dFromJSON(response.json());
+        return Object2dFromWire(response.json());
     }
 
     /**
@@ -448,9 +461,10 @@ export class Layer2dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer2dObjectRequestToJSON(requestParameters['layer2dObjectRequest']),
+            body: Layer2dObjectRequestToWire(layer2dObjectRequest),
+            onProgress: (layer2dObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object2dFromJSON(response.json());
+        return Object2dFromWire(response.json());
     }
 
 }

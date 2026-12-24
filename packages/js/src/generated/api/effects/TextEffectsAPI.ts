@@ -15,18 +15,18 @@
 import * as runtime from '../../runtime';
 import {
     type CreateNumbersRequest,
-    CreateNumbersRequestFromJSON,
-    CreateNumbersRequestToJSON,
+    CreateNumbersRequestFromWire,
+    CreateNumbersRequestToWire,
 } from '../../models/index';
 import {
     type CreateTimecodeRequest,
-    CreateTimecodeRequestFromJSON,
-    CreateTimecodeRequestToJSON,
+    CreateTimecodeRequestFromWire,
+    CreateTimecodeRequestToWire,
 } from '../../models/index';
 import {
     type Effect,
-    EffectFromJSON,
-    EffectToJSON,
+    EffectFromWire,
+    EffectToWire,
 } from '../../models/index';
 
 /**
@@ -57,9 +57,10 @@ export class TextEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateNumbersRequestToJSON(requestParameters['createNumbersRequest']),
+            body: CreateNumbersRequestToWire(createNumbersRequest),
+            onProgress: (createNumbersRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -84,9 +85,10 @@ export class TextEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateTimecodeRequestToJSON(requestParameters['createTimecodeRequest']),
+            body: CreateTimecodeRequestToWire(createTimecodeRequest),
+            onProgress: (createTimecodeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
 }

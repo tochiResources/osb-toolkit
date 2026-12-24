@@ -61,14 +61,14 @@ export function instanceOfCreateVectorBlurRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreateVectorBlurRequest`.
  */
-export function CreateVectorBlurRequestFromJSON(json: any): CreateVectorBlurRequest {
-    return CreateVectorBlurRequestFromJSONTyped(json, false);
+export function CreateVectorBlurRequestFromWire(json: any): CreateVectorBlurRequest {
+    return CreateVectorBlurRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateVectorBlurRequest`, optionally ignoring discriminators.
  */
-export function CreateVectorBlurRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateVectorBlurRequest {
+export function CreateVectorBlurRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateVectorBlurRequest {
     if (json == null) {
         return json;
     }
@@ -87,14 +87,14 @@ export function CreateVectorBlurRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreateVectorBlurRequest` as JSON-compatible data.
  */
-export function CreateVectorBlurRequestToJSON(json: any): CreateVectorBlurRequest {
-    return CreateVectorBlurRequestToJSONTyped(json, false);
+export function CreateVectorBlurRequestToWire(json: any): CreateVectorBlurRequest {
+    return CreateVectorBlurRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateVectorBlurRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateVectorBlurRequestToJSONTyped(value?: CreateVectorBlurRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateVectorBlurRequestToWireTyped(value?: CreateVectorBlurRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

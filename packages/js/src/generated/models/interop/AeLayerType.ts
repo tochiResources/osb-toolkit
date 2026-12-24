@@ -63,28 +63,28 @@ export function instanceOfAeLayerType(value: any): boolean {
 /**
  * Decodes JSON data into `AeLayerType`.
  */
-export function AeLayerTypeFromJSON(json: any): AeLayerType {
-    return AeLayerTypeFromJSONTyped(json, false);
+export function AeLayerTypeFromWire(json: any): AeLayerType {
+    return AeLayerTypeFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeLayerType`, optionally ignoring discriminators.
  */
-export function AeLayerTypeFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeLayerType {
+export function AeLayerTypeFromWireTyped(json: any, ignoreDiscriminator: boolean): AeLayerType {
     return json as AeLayerType;
 }
 
 /**
  * Encodes `AeLayerType` as JSON-compatible data.
  */
-export function AeLayerTypeToJSON(value?: AeLayerType | null): any {
+export function AeLayerTypeToWire(value?: AeLayerType | null): any {
     return value as any;
 }
 
 /**
  * Encodes `AeLayerType` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeLayerTypeToJSONTyped(value: any, ignoreDiscriminator: boolean): AeLayerType {
+export function AeLayerTypeToWireTyped(value: any, ignoreDiscriminator: boolean): AeLayerType {
     return value as AeLayerType;
 }
 

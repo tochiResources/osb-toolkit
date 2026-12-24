@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { SqliteFileColumns } from '../../io/SqliteFileColumns';
 import {
-    SqliteFileColumnsFromJSON,
-    SqliteFileColumnsFromJSONTyped,
-    SqliteFileColumnsToJSON,
-    SqliteFileColumnsToJSONTyped,
+    SqliteFileColumnsFromWire,
+    SqliteFileColumnsFromWireTyped,
+    SqliteFileColumnsToWire,
+    SqliteFileColumnsToWireTyped,
 } from '../../io/SqliteFileColumns';
 
 /**
@@ -57,20 +57,20 @@ export function instanceOfSqliteSetDefaultsRequest(value: object): value is Sqli
 /**
  * Decodes JSON data into `SqliteSetDefaultsRequest`.
  */
-export function SqliteSetDefaultsRequestFromJSON(json: any): SqliteSetDefaultsRequest {
-    return SqliteSetDefaultsRequestFromJSONTyped(json, false);
+export function SqliteSetDefaultsRequestFromWire(json: any): SqliteSetDefaultsRequest {
+    return SqliteSetDefaultsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SqliteSetDefaultsRequest`, optionally ignoring discriminators.
  */
-export function SqliteSetDefaultsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SqliteSetDefaultsRequest {
+export function SqliteSetDefaultsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SqliteSetDefaultsRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'columns': json['columns'] === undefined ? undefined : json['columns'] === null ? null : SqliteFileColumnsFromJSON(json['columns']),
+        'columns': json['columns'] === undefined ? undefined : json['columns'] === null ? null : SqliteFileColumnsFromWire(json['columns']),
         'path': json['path'] === undefined ? undefined : json['path'] === null ? null : json['path'],
         'table': json['table'] === undefined ? undefined : json['table'] === null ? null : json['table'],
         'userVersion': json['userVersion'] === undefined ? undefined : json['userVersion'] === null ? null : json['userVersion'],
@@ -80,21 +80,21 @@ export function SqliteSetDefaultsRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `SqliteSetDefaultsRequest` as JSON-compatible data.
  */
-export function SqliteSetDefaultsRequestToJSON(json: any): SqliteSetDefaultsRequest {
-    return SqliteSetDefaultsRequestToJSONTyped(json, false);
+export function SqliteSetDefaultsRequestToWire(json: any): SqliteSetDefaultsRequest {
+    return SqliteSetDefaultsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SqliteSetDefaultsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SqliteSetDefaultsRequestToJSONTyped(value?: SqliteSetDefaultsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SqliteSetDefaultsRequestToWireTyped(value?: SqliteSetDefaultsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'columns': SqliteFileColumnsToJSON(value['columns']),
+        'columns': SqliteFileColumnsToWire(value['columns']),
         'path': value['path'],
         'table': value['table'],
         'userVersion': value['userVersion'],

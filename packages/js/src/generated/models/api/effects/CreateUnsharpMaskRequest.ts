@@ -45,14 +45,14 @@ export function instanceOfCreateUnsharpMaskRequest(value: object): value is Crea
 /**
  * Decodes JSON data into `CreateUnsharpMaskRequest`.
  */
-export function CreateUnsharpMaskRequestFromJSON(json: any): CreateUnsharpMaskRequest {
-    return CreateUnsharpMaskRequestFromJSONTyped(json, false);
+export function CreateUnsharpMaskRequestFromWire(json: any): CreateUnsharpMaskRequest {
+    return CreateUnsharpMaskRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateUnsharpMaskRequest`, optionally ignoring discriminators.
  */
-export function CreateUnsharpMaskRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateUnsharpMaskRequest {
+export function CreateUnsharpMaskRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateUnsharpMaskRequest {
     if (json == null) {
         return json;
     }
@@ -67,14 +67,14 @@ export function CreateUnsharpMaskRequestFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `CreateUnsharpMaskRequest` as JSON-compatible data.
  */
-export function CreateUnsharpMaskRequestToJSON(json: any): CreateUnsharpMaskRequest {
-    return CreateUnsharpMaskRequestToJSONTyped(json, false);
+export function CreateUnsharpMaskRequestToWire(json: any): CreateUnsharpMaskRequest {
+    return CreateUnsharpMaskRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateUnsharpMaskRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateUnsharpMaskRequestToJSONTyped(value?: CreateUnsharpMaskRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateUnsharpMaskRequestToWireTyped(value?: CreateUnsharpMaskRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

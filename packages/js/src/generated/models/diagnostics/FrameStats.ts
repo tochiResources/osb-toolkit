@@ -78,14 +78,14 @@ export function instanceOfFrameStats(value: object): value is FrameStats {
 /**
  * Decodes JSON data into `FrameStats`.
  */
-export function FrameStatsFromJSON(json: any): FrameStats {
-    return FrameStatsFromJSONTyped(json, false);
+export function FrameStatsFromWire(json: any): FrameStats {
+    return FrameStatsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `FrameStats`, optionally ignoring discriminators.
  */
-export function FrameStatsFromJSONTyped(json: any, ignoreDiscriminator: boolean): FrameStats {
+export function FrameStatsFromWireTyped(json: any, ignoreDiscriminator: boolean): FrameStats {
     if (json == null) {
         return json;
     }
@@ -106,14 +106,14 @@ export function FrameStatsFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `FrameStats` as JSON-compatible data.
  */
-export function FrameStatsToJSON(json: any): FrameStats {
-    return FrameStatsToJSONTyped(json, false);
+export function FrameStatsToWire(json: any): FrameStats {
+    return FrameStatsToWireTyped(json, false);
 }
 
 /**
  * Encodes `FrameStats` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function FrameStatsToJSONTyped(value?: FrameStats | null, ignoreDiscriminator: boolean = false): any {
+export function FrameStatsToWireTyped(value?: FrameStats | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

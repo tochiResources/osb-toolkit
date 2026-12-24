@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -60,14 +60,14 @@ export function instanceOfCreateFlexibleBendRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateFlexibleBendRequest`.
  */
-export function CreateFlexibleBendRequestFromJSON(json: any): CreateFlexibleBendRequest {
-    return CreateFlexibleBendRequestFromJSONTyped(json, false);
+export function CreateFlexibleBendRequestFromWire(json: any): CreateFlexibleBendRequest {
+    return CreateFlexibleBendRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateFlexibleBendRequest`, optionally ignoring discriminators.
  */
-export function CreateFlexibleBendRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateFlexibleBendRequest {
+export function CreateFlexibleBendRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateFlexibleBendRequest {
     if (json == null) {
         return json;
     }
@@ -75,23 +75,23 @@ export function CreateFlexibleBendRequestFromJSONTyped(json: any, ignoreDiscrimi
         
         'adjustToDistance': json['adjustToDistance'] === undefined ? undefined : json['adjustToDistance'] === null ? null : json['adjustToDistance'],
         'amount': json['amount'] === undefined ? undefined : json['amount'] === null ? null : json['amount'],
-        'base': json['base'] === undefined ? undefined : json['base'] === null ? null : Vector2FromJSON(json['base']),
+        'base': json['base'] === undefined ? undefined : json['base'] === null ? null : Vector2FromWire(json['base']),
         'style': json['style'] === undefined ? undefined : json['style'] === null ? null : json['style'],
-        'top': json['top'] === undefined ? undefined : json['top'] === null ? null : Vector2FromJSON(json['top']),
+        'top': json['top'] === undefined ? undefined : json['top'] === null ? null : Vector2FromWire(json['top']),
     };
 }
 
 /**
  * Encodes `CreateFlexibleBendRequest` as JSON-compatible data.
  */
-export function CreateFlexibleBendRequestToJSON(json: any): CreateFlexibleBendRequest {
-    return CreateFlexibleBendRequestToJSONTyped(json, false);
+export function CreateFlexibleBendRequestToWire(json: any): CreateFlexibleBendRequest {
+    return CreateFlexibleBendRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateFlexibleBendRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateFlexibleBendRequestToJSONTyped(value?: CreateFlexibleBendRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateFlexibleBendRequestToWireTyped(value?: CreateFlexibleBendRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -100,9 +100,9 @@ export function CreateFlexibleBendRequestToJSONTyped(value?: CreateFlexibleBendR
         
         'adjustToDistance': value['adjustToDistance'],
         'amount': value['amount'],
-        'base': Vector2ToJSON(value['base']),
+        'base': Vector2ToWire(value['base']),
         'style': value['style'],
-        'top': Vector2ToJSON(value['top']),
+        'top': Vector2ToWire(value['top']),
     };
 }
 

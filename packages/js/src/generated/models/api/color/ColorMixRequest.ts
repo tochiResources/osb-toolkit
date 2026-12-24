@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { ColorSpace } from '../../color/ColorSpace';
 import {
-    ColorSpaceFromJSON,
-    ColorSpaceFromJSONTyped,
-    ColorSpaceToJSON,
-    ColorSpaceToJSONTyped,
+    ColorSpaceFromWire,
+    ColorSpaceFromWireTyped,
+    ColorSpaceToWire,
+    ColorSpaceToWireTyped,
 } from '../../color/ColorSpace';
 
 /**
@@ -67,22 +67,22 @@ export function instanceOfColorMixRequest(value: object): value is ColorMixReque
 /**
  * Decodes JSON data into `ColorMixRequest`.
  */
-export function ColorMixRequestFromJSON(json: any): ColorMixRequest {
-    return ColorMixRequestFromJSONTyped(json, false);
+export function ColorMixRequestFromWire(json: any): ColorMixRequest {
+    return ColorMixRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorMixRequest`, optionally ignoring discriminators.
  */
-export function ColorMixRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorMixRequest {
+export function ColorMixRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorMixRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': Color4FromJSON(json['color']),
-        'other': Color4FromJSON(json['other']),
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
+        'color': Color4FromWire(json['color']),
+        'other': Color4FromWire(json['other']),
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromWire(json['space']),
         'weight': json['weight'] === undefined ? undefined : json['weight'] === null ? null : json['weight'],
     };
 }
@@ -90,23 +90,23 @@ export function ColorMixRequestFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `ColorMixRequest` as JSON-compatible data.
  */
-export function ColorMixRequestToJSON(json: any): ColorMixRequest {
-    return ColorMixRequestToJSONTyped(json, false);
+export function ColorMixRequestToWire(json: any): ColorMixRequest {
+    return ColorMixRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorMixRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorMixRequestToJSONTyped(value?: ColorMixRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorMixRequestToWireTyped(value?: ColorMixRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
-        'other': Color4ToJSON(value['other']),
-        'space': ColorSpaceToJSON(value['space']),
+        'color': Color4ToWire(value['color']),
+        'other': Color4ToWire(value['other']),
+        'space': ColorSpaceToWire(value['space']),
         'weight': value['weight'],
     };
 }

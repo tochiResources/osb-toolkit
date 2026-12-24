@@ -45,14 +45,14 @@ export function instanceOfCreateBilateralBlurRequest(value: object): value is Cr
 /**
  * Decodes JSON data into `CreateBilateralBlurRequest`.
  */
-export function CreateBilateralBlurRequestFromJSON(json: any): CreateBilateralBlurRequest {
-    return CreateBilateralBlurRequestFromJSONTyped(json, false);
+export function CreateBilateralBlurRequestFromWire(json: any): CreateBilateralBlurRequest {
+    return CreateBilateralBlurRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateBilateralBlurRequest`, optionally ignoring discriminators.
  */
-export function CreateBilateralBlurRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBilateralBlurRequest {
+export function CreateBilateralBlurRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateBilateralBlurRequest {
     if (json == null) {
         return json;
     }
@@ -67,14 +67,14 @@ export function CreateBilateralBlurRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `CreateBilateralBlurRequest` as JSON-compatible data.
  */
-export function CreateBilateralBlurRequestToJSON(json: any): CreateBilateralBlurRequest {
-    return CreateBilateralBlurRequestToJSONTyped(json, false);
+export function CreateBilateralBlurRequestToWire(json: any): CreateBilateralBlurRequest {
+    return CreateBilateralBlurRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateBilateralBlurRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateBilateralBlurRequestToJSONTyped(value?: CreateBilateralBlurRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateBilateralBlurRequestToWireTyped(value?: CreateBilateralBlurRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

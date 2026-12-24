@@ -61,14 +61,14 @@ export function instanceOfSpriteProjectionAdaptive(value: object): value is Spri
 /**
  * Decodes JSON data into `SpriteProjectionAdaptive`.
  */
-export function SpriteProjectionAdaptiveFromJSON(json: any): SpriteProjectionAdaptive {
-    return SpriteProjectionAdaptiveFromJSONTyped(json, false);
+export function SpriteProjectionAdaptiveFromWire(json: any): SpriteProjectionAdaptive {
+    return SpriteProjectionAdaptiveFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SpriteProjectionAdaptive`, optionally ignoring discriminators.
  */
-export function SpriteProjectionAdaptiveFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteProjectionAdaptive {
+export function SpriteProjectionAdaptiveFromWireTyped(json: any, ignoreDiscriminator: boolean): SpriteProjectionAdaptive {
     if (json == null) {
         return json;
     }
@@ -83,14 +83,14 @@ export function SpriteProjectionAdaptiveFromJSONTyped(json: any, ignoreDiscrimin
 /**
  * Encodes `SpriteProjectionAdaptive` as JSON-compatible data.
  */
-export function SpriteProjectionAdaptiveToJSON(json: any): SpriteProjectionAdaptive {
-    return SpriteProjectionAdaptiveToJSONTyped(json, false);
+export function SpriteProjectionAdaptiveToWire(json: any): SpriteProjectionAdaptive {
+    return SpriteProjectionAdaptiveToWireTyped(json, false);
 }
 
 /**
  * Encodes `SpriteProjectionAdaptive` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpriteProjectionAdaptiveToJSONTyped(value?: SpriteProjectionAdaptive | null, ignoreDiscriminator: boolean = false): any {
+export function SpriteProjectionAdaptiveToWireTyped(value?: SpriteProjectionAdaptive | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -58,14 +58,14 @@ export function instanceOfBakedValueScalar(value: object): value is BakedValueSc
 /**
  * Decodes JSON data into `BakedValueScalar`.
  */
-export function BakedValueScalarFromJSON(json: any): BakedValueScalar {
-    return BakedValueScalarFromJSONTyped(json, false);
+export function BakedValueScalarFromWire(json: any): BakedValueScalar {
+    return BakedValueScalarFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `BakedValueScalar`, optionally ignoring discriminators.
  */
-export function BakedValueScalarFromJSONTyped(json: any, ignoreDiscriminator: boolean): BakedValueScalar {
+export function BakedValueScalarFromWireTyped(json: any, ignoreDiscriminator: boolean): BakedValueScalar {
     if (json == null) {
         return json;
     }
@@ -79,14 +79,14 @@ export function BakedValueScalarFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `BakedValueScalar` as JSON-compatible data.
  */
-export function BakedValueScalarToJSON(json: any): BakedValueScalar {
-    return BakedValueScalarToJSONTyped(json, false);
+export function BakedValueScalarToWire(json: any): BakedValueScalar {
+    return BakedValueScalarToWireTyped(json, false);
 }
 
 /**
  * Encodes `BakedValueScalar` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function BakedValueScalarToJSONTyped(value?: BakedValueScalar | null, ignoreDiscriminator: boolean = false): any {
+export function BakedValueScalarToWireTyped(value?: BakedValueScalar | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

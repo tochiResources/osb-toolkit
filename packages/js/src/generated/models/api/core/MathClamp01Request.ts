@@ -38,14 +38,14 @@ export function instanceOfMathClamp01Request(value: object): value is MathClamp0
 /**
  * Decodes JSON data into `MathClamp01Request`.
  */
-export function MathClamp01RequestFromJSON(json: any): MathClamp01Request {
-    return MathClamp01RequestFromJSONTyped(json, false);
+export function MathClamp01RequestFromWire(json: any): MathClamp01Request {
+    return MathClamp01RequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathClamp01Request`, optionally ignoring discriminators.
  */
-export function MathClamp01RequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathClamp01Request {
+export function MathClamp01RequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathClamp01Request {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function MathClamp01RequestFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `MathClamp01Request` as JSON-compatible data.
  */
-export function MathClamp01RequestToJSON(json: any): MathClamp01Request {
-    return MathClamp01RequestToJSONTyped(json, false);
+export function MathClamp01RequestToWire(json: any): MathClamp01Request {
+    return MathClamp01RequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathClamp01Request` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathClamp01RequestToJSONTyped(value?: MathClamp01Request | null, ignoreDiscriminator: boolean = false): any {
+export function MathClamp01RequestToWireTyped(value?: MathClamp01Request | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

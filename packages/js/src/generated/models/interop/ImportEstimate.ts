@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { ImportEstimateComposition } from './ImportEstimateComposition';
 import {
-    ImportEstimateCompositionFromJSON,
-    ImportEstimateCompositionFromJSONTyped,
-    ImportEstimateCompositionToJSON,
-    ImportEstimateCompositionToJSONTyped,
+    ImportEstimateCompositionFromWire,
+    ImportEstimateCompositionFromWireTyped,
+    ImportEstimateCompositionToWire,
+    ImportEstimateCompositionToWireTyped,
 } from './ImportEstimateComposition';
 
 /**
@@ -85,14 +85,14 @@ export function instanceOfImportEstimate(value: object): value is ImportEstimate
 /**
  * Decodes JSON data into `ImportEstimate`.
  */
-export function ImportEstimateFromJSON(json: any): ImportEstimate {
-    return ImportEstimateFromJSONTyped(json, false);
+export function ImportEstimateFromWire(json: any): ImportEstimate {
+    return ImportEstimateFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImportEstimate`, optionally ignoring discriminators.
  */
-export function ImportEstimateFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImportEstimate {
+export function ImportEstimateFromWireTyped(json: any, ignoreDiscriminator: boolean): ImportEstimate {
     if (json == null) {
         return json;
     }
@@ -105,7 +105,7 @@ export function ImportEstimateFromJSONTyped(json: any, ignoreDiscriminator: bool
         'estimatedText': json['estimatedText'],
         'largestComposition': json['largestComposition'],
         'layers': json['layers'],
-        'perComposition': ((json['perComposition'] as Array<any>).map(ImportEstimateCompositionFromJSON)),
+        'perComposition': ((json['perComposition'] as Array<any>).map(ImportEstimateCompositionFromWire)),
         'samples': json['samples'],
     };
 }
@@ -113,14 +113,14 @@ export function ImportEstimateFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `ImportEstimate` as JSON-compatible data.
  */
-export function ImportEstimateToJSON(json: any): ImportEstimate {
-    return ImportEstimateToJSONTyped(json, false);
+export function ImportEstimateToWire(json: any): ImportEstimate {
+    return ImportEstimateToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImportEstimate` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImportEstimateToJSONTyped(value?: ImportEstimate | null, ignoreDiscriminator: boolean = false): any {
+export function ImportEstimateToWireTyped(value?: ImportEstimate | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -134,7 +134,7 @@ export function ImportEstimateToJSONTyped(value?: ImportEstimate | null, ignoreD
         'estimatedText': value['estimatedText'],
         'largestComposition': value['largestComposition'],
         'layers': value['layers'],
-        'perComposition': ((value['perComposition'] as Array<any>).map(ImportEstimateCompositionToJSON)),
+        'perComposition': ((value['perComposition'] as Array<any>).map(ImportEstimateCompositionToWire)),
         'samples': value['samples'],
     };
 }

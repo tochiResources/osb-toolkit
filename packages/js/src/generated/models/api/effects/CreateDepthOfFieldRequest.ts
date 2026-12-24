@@ -49,14 +49,14 @@ export function instanceOfCreateDepthOfFieldRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateDepthOfFieldRequest`.
  */
-export function CreateDepthOfFieldRequestFromJSON(json: any): CreateDepthOfFieldRequest {
-    return CreateDepthOfFieldRequestFromJSONTyped(json, false);
+export function CreateDepthOfFieldRequestFromWire(json: any): CreateDepthOfFieldRequest {
+    return CreateDepthOfFieldRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateDepthOfFieldRequest`, optionally ignoring discriminators.
  */
-export function CreateDepthOfFieldRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateDepthOfFieldRequest {
+export function CreateDepthOfFieldRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateDepthOfFieldRequest {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function CreateDepthOfFieldRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateDepthOfFieldRequest` as JSON-compatible data.
  */
-export function CreateDepthOfFieldRequestToJSON(json: any): CreateDepthOfFieldRequest {
-    return CreateDepthOfFieldRequestToJSONTyped(json, false);
+export function CreateDepthOfFieldRequestToWire(json: any): CreateDepthOfFieldRequest {
+    return CreateDepthOfFieldRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateDepthOfFieldRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateDepthOfFieldRequestToJSONTyped(value?: CreateDepthOfFieldRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateDepthOfFieldRequestToWireTyped(value?: CreateDepthOfFieldRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

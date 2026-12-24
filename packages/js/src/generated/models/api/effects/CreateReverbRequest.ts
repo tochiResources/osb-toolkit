@@ -57,14 +57,14 @@ export function instanceOfCreateReverbRequest(value: object): value is CreateRev
 /**
  * Decodes JSON data into `CreateReverbRequest`.
  */
-export function CreateReverbRequestFromJSON(json: any): CreateReverbRequest {
-    return CreateReverbRequestFromJSONTyped(json, false);
+export function CreateReverbRequestFromWire(json: any): CreateReverbRequest {
+    return CreateReverbRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateReverbRequest`, optionally ignoring discriminators.
  */
-export function CreateReverbRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateReverbRequest {
+export function CreateReverbRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateReverbRequest {
     if (json == null) {
         return json;
     }
@@ -82,14 +82,14 @@ export function CreateReverbRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `CreateReverbRequest` as JSON-compatible data.
  */
-export function CreateReverbRequestToJSON(json: any): CreateReverbRequest {
-    return CreateReverbRequestToJSONTyped(json, false);
+export function CreateReverbRequestToWire(json: any): CreateReverbRequest {
+    return CreateReverbRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateReverbRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateReverbRequestToJSONTyped(value?: CreateReverbRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateReverbRequestToWireTyped(value?: CreateReverbRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

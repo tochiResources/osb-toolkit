@@ -38,14 +38,14 @@ export function instanceOfMeshMaterialsResult(value: object): value is MeshMater
 /**
  * Decodes JSON data into `MeshMaterialsResult`.
  */
-export function MeshMaterialsResultFromJSON(json: any): MeshMaterialsResult {
-    return MeshMaterialsResultFromJSONTyped(json, false);
+export function MeshMaterialsResultFromWire(json: any): MeshMaterialsResult {
+    return MeshMaterialsResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MeshMaterialsResult`, optionally ignoring discriminators.
  */
-export function MeshMaterialsResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): MeshMaterialsResult {
+export function MeshMaterialsResultFromWireTyped(json: any, ignoreDiscriminator: boolean): MeshMaterialsResult {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function MeshMaterialsResultFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `MeshMaterialsResult` as JSON-compatible data.
  */
-export function MeshMaterialsResultToJSON(json: any): MeshMaterialsResult {
-    return MeshMaterialsResultToJSONTyped(json, false);
+export function MeshMaterialsResultToWire(json: any): MeshMaterialsResult {
+    return MeshMaterialsResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `MeshMaterialsResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MeshMaterialsResultToJSONTyped(value?: MeshMaterialsResult | null, ignoreDiscriminator: boolean = false): any {
+export function MeshMaterialsResultToWireTyped(value?: MeshMaterialsResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

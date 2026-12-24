@@ -48,28 +48,28 @@ export function instanceOfTextUnit(value: any): boolean {
 /**
  * Decodes JSON data into `TextUnit`.
  */
-export function TextUnitFromJSON(json: any): TextUnit {
-    return TextUnitFromJSONTyped(json, false);
+export function TextUnitFromWire(json: any): TextUnit {
+    return TextUnitFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TextUnit`, optionally ignoring discriminators.
  */
-export function TextUnitFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextUnit {
+export function TextUnitFromWireTyped(json: any, ignoreDiscriminator: boolean): TextUnit {
     return json as TextUnit;
 }
 
 /**
  * Encodes `TextUnit` as JSON-compatible data.
  */
-export function TextUnitToJSON(value?: TextUnit | null): any {
+export function TextUnitToWire(value?: TextUnit | null): any {
     return value as any;
 }
 
 /**
  * Encodes `TextUnit` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TextUnitToJSONTyped(value: any, ignoreDiscriminator: boolean): TextUnit {
+export function TextUnitToWireTyped(value: any, ignoreDiscriminator: boolean): TextUnit {
     return value as TextUnit;
 }
 

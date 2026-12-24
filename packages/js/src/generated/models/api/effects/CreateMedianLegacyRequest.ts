@@ -41,14 +41,14 @@ export function instanceOfCreateMedianLegacyRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateMedianLegacyRequest`.
  */
-export function CreateMedianLegacyRequestFromJSON(json: any): CreateMedianLegacyRequest {
-    return CreateMedianLegacyRequestFromJSONTyped(json, false);
+export function CreateMedianLegacyRequestFromWire(json: any): CreateMedianLegacyRequest {
+    return CreateMedianLegacyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateMedianLegacyRequest`, optionally ignoring discriminators.
  */
-export function CreateMedianLegacyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateMedianLegacyRequest {
+export function CreateMedianLegacyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateMedianLegacyRequest {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function CreateMedianLegacyRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateMedianLegacyRequest` as JSON-compatible data.
  */
-export function CreateMedianLegacyRequestToJSON(json: any): CreateMedianLegacyRequest {
-    return CreateMedianLegacyRequestToJSONTyped(json, false);
+export function CreateMedianLegacyRequestToWire(json: any): CreateMedianLegacyRequest {
+    return CreateMedianLegacyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateMedianLegacyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateMedianLegacyRequestToJSONTyped(value?: CreateMedianLegacyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateMedianLegacyRequestToWireTyped(value?: CreateMedianLegacyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

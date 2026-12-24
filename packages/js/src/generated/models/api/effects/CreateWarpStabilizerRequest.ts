@@ -129,14 +129,14 @@ export function instanceOfCreateWarpStabilizerRequest(value: object): value is C
 /**
  * Decodes JSON data into `CreateWarpStabilizerRequest`.
  */
-export function CreateWarpStabilizerRequestFromJSON(json: any): CreateWarpStabilizerRequest {
-    return CreateWarpStabilizerRequestFromJSONTyped(json, false);
+export function CreateWarpStabilizerRequestFromWire(json: any): CreateWarpStabilizerRequest {
+    return CreateWarpStabilizerRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateWarpStabilizerRequest`, optionally ignoring discriminators.
  */
-export function CreateWarpStabilizerRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateWarpStabilizerRequest {
+export function CreateWarpStabilizerRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateWarpStabilizerRequest {
     if (json == null) {
         return json;
     }
@@ -172,14 +172,14 @@ export function CreateWarpStabilizerRequestFromJSONTyped(json: any, ignoreDiscri
 /**
  * Encodes `CreateWarpStabilizerRequest` as JSON-compatible data.
  */
-export function CreateWarpStabilizerRequestToJSON(json: any): CreateWarpStabilizerRequest {
-    return CreateWarpStabilizerRequestToJSONTyped(json, false);
+export function CreateWarpStabilizerRequestToWire(json: any): CreateWarpStabilizerRequest {
+    return CreateWarpStabilizerRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateWarpStabilizerRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateWarpStabilizerRequestToJSONTyped(value?: CreateWarpStabilizerRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateWarpStabilizerRequestToWireTyped(value?: CreateWarpStabilizerRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

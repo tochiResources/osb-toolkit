@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector3 } from '../../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../../core/Vector3';
 
 /**
@@ -50,43 +50,43 @@ export function instanceOfVector3CrossRequest(value: object): value is Vector3Cr
 /**
  * Decodes JSON data into `Vector3CrossRequest`.
  */
-export function Vector3CrossRequestFromJSON(json: any): Vector3CrossRequest {
-    return Vector3CrossRequestFromJSONTyped(json, false);
+export function Vector3CrossRequestFromWire(json: any): Vector3CrossRequest {
+    return Vector3CrossRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Vector3CrossRequest`, optionally ignoring discriminators.
  */
-export function Vector3CrossRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Vector3CrossRequest {
+export function Vector3CrossRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Vector3CrossRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'a': Vector3FromJSON(json['a']),
-        'b': Vector3FromJSON(json['b']),
+        'a': Vector3FromWire(json['a']),
+        'b': Vector3FromWire(json['b']),
     };
 }
 
 /**
  * Encodes `Vector3CrossRequest` as JSON-compatible data.
  */
-export function Vector3CrossRequestToJSON(json: any): Vector3CrossRequest {
-    return Vector3CrossRequestToJSONTyped(json, false);
+export function Vector3CrossRequestToWire(json: any): Vector3CrossRequest {
+    return Vector3CrossRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Vector3CrossRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Vector3CrossRequestToJSONTyped(value?: Vector3CrossRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Vector3CrossRequestToWireTyped(value?: Vector3CrossRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'a': Vector3ToJSON(value['a']),
-        'b': Vector3ToJSON(value['b']),
+        'a': Vector3ToWire(value['a']),
+        'b': Vector3ToWire(value['b']),
     };
 }
 

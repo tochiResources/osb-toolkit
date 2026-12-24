@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Layer3d } from '../../storyboard/Layer3d';
 import {
-    Layer3dFromJSON,
-    Layer3dFromJSONTyped,
-    Layer3dToJSON,
-    Layer3dToJSONTyped,
+    Layer3dFromWire,
+    Layer3dFromWireTyped,
+    Layer3dToWire,
+    Layer3dToWireTyped,
 } from '../../storyboard/Layer3d';
 
 /**
@@ -53,21 +53,21 @@ export function instanceOfLayer3dObjectRequest(value: object): value is Layer3dO
 /**
  * Decodes JSON data into `Layer3dObjectRequest`.
  */
-export function Layer3dObjectRequestFromJSON(json: any): Layer3dObjectRequest {
-    return Layer3dObjectRequestFromJSONTyped(json, false);
+export function Layer3dObjectRequestFromWire(json: any): Layer3dObjectRequest {
+    return Layer3dObjectRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Layer3dObjectRequest`, optionally ignoring discriminators.
  */
-export function Layer3dObjectRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Layer3dObjectRequest {
+export function Layer3dObjectRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Layer3dObjectRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
-        'layer': Layer3dFromJSON(json['layer']),
+        'layer': Layer3dFromWire(json['layer']),
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
     };
 }
@@ -75,14 +75,14 @@ export function Layer3dObjectRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `Layer3dObjectRequest` as JSON-compatible data.
  */
-export function Layer3dObjectRequestToJSON(json: any): Layer3dObjectRequest {
-    return Layer3dObjectRequestToJSONTyped(json, false);
+export function Layer3dObjectRequestToWire(json: any): Layer3dObjectRequest {
+    return Layer3dObjectRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Layer3dObjectRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Layer3dObjectRequestToJSONTyped(value?: Layer3dObjectRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Layer3dObjectRequestToWireTyped(value?: Layer3dObjectRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -90,7 +90,7 @@ export function Layer3dObjectRequestToJSONTyped(value?: Layer3dObjectRequest | n
     return {
         
         'index': value['index'],
-        'layer': Layer3dToJSON(value['layer']),
+        'layer': Layer3dToWire(value['layer']),
         'name': value['name'],
     };
 }

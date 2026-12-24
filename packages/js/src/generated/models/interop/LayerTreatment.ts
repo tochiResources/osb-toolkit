@@ -46,28 +46,28 @@ export function instanceOfLayerTreatment(value: any): boolean {
 /**
  * Decodes JSON data into `LayerTreatment`.
  */
-export function LayerTreatmentFromJSON(json: any): LayerTreatment {
-    return LayerTreatmentFromJSONTyped(json, false);
+export function LayerTreatmentFromWire(json: any): LayerTreatment {
+    return LayerTreatmentFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `LayerTreatment`, optionally ignoring discriminators.
  */
-export function LayerTreatmentFromJSONTyped(json: any, ignoreDiscriminator: boolean): LayerTreatment {
+export function LayerTreatmentFromWireTyped(json: any, ignoreDiscriminator: boolean): LayerTreatment {
     return json as LayerTreatment;
 }
 
 /**
  * Encodes `LayerTreatment` as JSON-compatible data.
  */
-export function LayerTreatmentToJSON(value?: LayerTreatment | null): any {
+export function LayerTreatmentToWire(value?: LayerTreatment | null): any {
     return value as any;
 }
 
 /**
  * Encodes `LayerTreatment` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function LayerTreatmentToJSONTyped(value: any, ignoreDiscriminator: boolean): LayerTreatment {
+export function LayerTreatmentToWireTyped(value: any, ignoreDiscriminator: boolean): LayerTreatment {
     return value as LayerTreatment;
 }
 

@@ -137,14 +137,14 @@ export function instanceOfAeTextStyleRun(value: object): value is AeTextStyleRun
 /**
  * Decodes JSON data into `AeTextStyleRun`.
  */
-export function AeTextStyleRunFromJSON(json: any): AeTextStyleRun {
-    return AeTextStyleRunFromJSONTyped(json, false);
+export function AeTextStyleRunFromWire(json: any): AeTextStyleRun {
+    return AeTextStyleRunFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeTextStyleRun`, optionally ignoring discriminators.
  */
-export function AeTextStyleRunFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeTextStyleRun {
+export function AeTextStyleRunFromWireTyped(json: any, ignoreDiscriminator: boolean): AeTextStyleRun {
     if (json == null) {
         return json;
     }
@@ -182,14 +182,14 @@ export function AeTextStyleRunFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `AeTextStyleRun` as JSON-compatible data.
  */
-export function AeTextStyleRunToJSON(json: any): AeTextStyleRun {
-    return AeTextStyleRunToJSONTyped(json, false);
+export function AeTextStyleRunToWire(json: any): AeTextStyleRun {
+    return AeTextStyleRunToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeTextStyleRun` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeTextStyleRunToJSONTyped(value?: AeTextStyleRun | null, ignoreDiscriminator: boolean = false): any {
+export function AeTextStyleRunToWireTyped(value?: AeTextStyleRun | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

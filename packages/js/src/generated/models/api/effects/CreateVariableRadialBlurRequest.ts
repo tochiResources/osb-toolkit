@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -56,21 +56,21 @@ export function instanceOfCreateVariableRadialBlurRequest(value: object): value 
 /**
  * Decodes JSON data into `CreateVariableRadialBlurRequest`.
  */
-export function CreateVariableRadialBlurRequestFromJSON(json: any): CreateVariableRadialBlurRequest {
-    return CreateVariableRadialBlurRequestFromJSONTyped(json, false);
+export function CreateVariableRadialBlurRequestFromWire(json: any): CreateVariableRadialBlurRequest {
+    return CreateVariableRadialBlurRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateVariableRadialBlurRequest`, optionally ignoring discriminators.
  */
-export function CreateVariableRadialBlurRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateVariableRadialBlurRequest {
+export function CreateVariableRadialBlurRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateVariableRadialBlurRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'amount': json['amount'] === undefined ? undefined : json['amount'] === null ? null : json['amount'],
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
         'quality': json['quality'] === undefined ? undefined : json['quality'] === null ? null : json['quality'],
         'type': json['type'] === undefined ? undefined : json['type'] === null ? null : json['type'],
     };
@@ -79,14 +79,14 @@ export function CreateVariableRadialBlurRequestFromJSONTyped(json: any, ignoreDi
 /**
  * Encodes `CreateVariableRadialBlurRequest` as JSON-compatible data.
  */
-export function CreateVariableRadialBlurRequestToJSON(json: any): CreateVariableRadialBlurRequest {
-    return CreateVariableRadialBlurRequestToJSONTyped(json, false);
+export function CreateVariableRadialBlurRequestToWire(json: any): CreateVariableRadialBlurRequest {
+    return CreateVariableRadialBlurRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateVariableRadialBlurRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateVariableRadialBlurRequestToJSONTyped(value?: CreateVariableRadialBlurRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateVariableRadialBlurRequestToWireTyped(value?: CreateVariableRadialBlurRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -94,7 +94,7 @@ export function CreateVariableRadialBlurRequestToJSONTyped(value?: CreateVariabl
     return {
         
         'amount': value['amount'],
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'quality': value['quality'],
         'type': value['type'],
     };

@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { OsbOrigin } from '../../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../../core/OsbOrigin';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -118,21 +118,21 @@ export function instanceOfSpriteInitialStateRequest(value: object): value is Spr
 /**
  * Decodes JSON data into `SpriteInitialStateRequest`.
  */
-export function SpriteInitialStateRequestFromJSON(json: any): SpriteInitialStateRequest {
-    return SpriteInitialStateRequestFromJSONTyped(json, false);
+export function SpriteInitialStateRequestFromWire(json: any): SpriteInitialStateRequest {
+    return SpriteInitialStateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SpriteInitialStateRequest`, optionally ignoring discriminators.
  */
-export function SpriteInitialStateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteInitialStateRequest {
+export function SpriteInitialStateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): SpriteInitialStateRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'additive': json['additive'] === undefined ? undefined : json['additive'] === null ? null : json['additive'],
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
         'commandSplitThreshold': json['commandSplitThreshold'] === undefined ? undefined : json['commandSplitThreshold'] === null ? null : json['commandSplitThreshold'],
         'exclude': json['exclude'] === undefined ? undefined : json['exclude'] === null ? null : json['exclude'],
         'flipH': json['flipH'] === undefined ? undefined : json['flipH'] === null ? null : json['flipH'],
@@ -140,10 +140,10 @@ export function SpriteInitialStateRequestFromJSONTyped(json: any, ignoreDiscrimi
         'layer': json['layer'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'opacity': json['opacity'] === undefined ? undefined : json['opacity'] === null ? null : json['opacity'],
-        'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : OsbOriginFromJSON(json['origin']),
-        'position': json['position'] === undefined ? undefined : json['position'] === null ? null : Vector2FromJSON(json['position']),
+        'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : OsbOriginFromWire(json['origin']),
+        'position': json['position'] === undefined ? undefined : json['position'] === null ? null : Vector2FromWire(json['position']),
         'rotation': json['rotation'] === undefined ? undefined : json['rotation'] === null ? null : json['rotation'],
-        'scale': json['scale'] === undefined ? undefined : json['scale'] === null ? null : Vector2FromJSON(json['scale']),
+        'scale': json['scale'] === undefined ? undefined : json['scale'] === null ? null : Vector2FromWire(json['scale']),
         'sprite': json['sprite'],
         'texturePath': json['texturePath'] === undefined ? undefined : json['texturePath'] === null ? null : json['texturePath'],
     };
@@ -152,14 +152,14 @@ export function SpriteInitialStateRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `SpriteInitialStateRequest` as JSON-compatible data.
  */
-export function SpriteInitialStateRequestToJSON(json: any): SpriteInitialStateRequest {
-    return SpriteInitialStateRequestToJSONTyped(json, false);
+export function SpriteInitialStateRequestToWire(json: any): SpriteInitialStateRequest {
+    return SpriteInitialStateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `SpriteInitialStateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpriteInitialStateRequestToJSONTyped(value?: SpriteInitialStateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function SpriteInitialStateRequestToWireTyped(value?: SpriteInitialStateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -167,7 +167,7 @@ export function SpriteInitialStateRequestToJSONTyped(value?: SpriteInitialStateR
     return {
         
         'additive': value['additive'],
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'exclude': value['exclude'],
         'flipH': value['flipH'],
@@ -175,10 +175,10 @@ export function SpriteInitialStateRequestToJSONTyped(value?: SpriteInitialStateR
         'layer': value['layer'],
         'name': value['name'],
         'opacity': value['opacity'],
-        'origin': OsbOriginToJSON(value['origin']),
-        'position': Vector2ToJSON(value['position']),
+        'origin': OsbOriginToWire(value['origin']),
+        'position': Vector2ToWire(value['position']),
         'rotation': value['rotation'],
-        'scale': Vector2ToJSON(value['scale']),
+        'scale': Vector2ToWire(value['scale']),
         'sprite': value['sprite'],
         'texturePath': value['texturePath'],
     };

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector3 } from '../../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../../core/Vector3';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfMatrix4TranslationRequest(value: object): value is Mat
 /**
  * Decodes JSON data into `Matrix4TranslationRequest`.
  */
-export function Matrix4TranslationRequestFromJSON(json: any): Matrix4TranslationRequest {
-    return Matrix4TranslationRequestFromJSONTyped(json, false);
+export function Matrix4TranslationRequestFromWire(json: any): Matrix4TranslationRequest {
+    return Matrix4TranslationRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Matrix4TranslationRequest`, optionally ignoring discriminators.
  */
-export function Matrix4TranslationRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Matrix4TranslationRequest {
+export function Matrix4TranslationRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Matrix4TranslationRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'translation': Vector3FromJSON(json['translation']),
+        'translation': Vector3FromWire(json['translation']),
     };
 }
 
 /**
  * Encodes `Matrix4TranslationRequest` as JSON-compatible data.
  */
-export function Matrix4TranslationRequestToJSON(json: any): Matrix4TranslationRequest {
-    return Matrix4TranslationRequestToJSONTyped(json, false);
+export function Matrix4TranslationRequestToWire(json: any): Matrix4TranslationRequest {
+    return Matrix4TranslationRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Matrix4TranslationRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Matrix4TranslationRequestToJSONTyped(value?: Matrix4TranslationRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Matrix4TranslationRequestToWireTyped(value?: Matrix4TranslationRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'translation': Vector3ToJSON(value['translation']),
+        'translation': Vector3ToWire(value['translation']),
     };
 }
 

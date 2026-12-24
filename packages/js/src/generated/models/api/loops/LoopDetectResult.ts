@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { LoopDetectionOutput } from '../../loops/LoopDetectionOutput';
 import {
-    LoopDetectionOutputFromJSON,
-    LoopDetectionOutputFromJSONTyped,
-    LoopDetectionOutputToJSON,
-    LoopDetectionOutputToJSONTyped,
+    LoopDetectionOutputFromWire,
+    LoopDetectionOutputFromWireTyped,
+    LoopDetectionOutputToWire,
+    LoopDetectionOutputToWireTyped,
 } from '../../loops/LoopDetectionOutput';
 
 /**
@@ -44,41 +44,41 @@ export function instanceOfLoopDetectResult(value: object): value is LoopDetectRe
 /**
  * Decodes JSON data into `LoopDetectResult`.
  */
-export function LoopDetectResultFromJSON(json: any): LoopDetectResult {
-    return LoopDetectResultFromJSONTyped(json, false);
+export function LoopDetectResultFromWire(json: any): LoopDetectResult {
+    return LoopDetectResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `LoopDetectResult`, optionally ignoring discriminators.
  */
-export function LoopDetectResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): LoopDetectResult {
+export function LoopDetectResultFromWireTyped(json: any, ignoreDiscriminator: boolean): LoopDetectResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'detection': json['detection'] === undefined ? undefined : json['detection'] === null ? null : LoopDetectionOutputFromJSON(json['detection']),
+        'detection': json['detection'] === undefined ? undefined : json['detection'] === null ? null : LoopDetectionOutputFromWire(json['detection']),
     };
 }
 
 /**
  * Encodes `LoopDetectResult` as JSON-compatible data.
  */
-export function LoopDetectResultToJSON(json: any): LoopDetectResult {
-    return LoopDetectResultToJSONTyped(json, false);
+export function LoopDetectResultToWire(json: any): LoopDetectResult {
+    return LoopDetectResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `LoopDetectResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function LoopDetectResultToJSONTyped(value?: LoopDetectResult | null, ignoreDiscriminator: boolean = false): any {
+export function LoopDetectResultToWireTyped(value?: LoopDetectResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'detection': LoopDetectionOutputToJSON(value['detection']),
+        'detection': LoopDetectionOutputToWire(value['detection']),
     };
 }
 

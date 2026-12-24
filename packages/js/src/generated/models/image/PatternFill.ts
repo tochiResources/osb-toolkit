@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { RgbaColor } from '../color/RgbaColor';
 import {
-    RgbaColorFromJSON,
-    RgbaColorFromJSONTyped,
-    RgbaColorToJSON,
-    RgbaColorToJSONTyped,
+    RgbaColorFromWire,
+    RgbaColorFromWireTyped,
+    RgbaColorToWire,
+    RgbaColorToWireTyped,
 } from '../color/RgbaColor';
 import type { ShapePatternKind } from './ShapePatternKind';
 import {
-    ShapePatternKindFromJSON,
-    ShapePatternKindFromJSONTyped,
-    ShapePatternKindToJSON,
-    ShapePatternKindToJSONTyped,
+    ShapePatternKindFromWire,
+    ShapePatternKindFromWireTyped,
+    ShapePatternKindToWire,
+    ShapePatternKindToWireTyped,
 } from './ShapePatternKind';
 
 /**
@@ -69,21 +69,21 @@ export function instanceOfPatternFill(value: object): value is PatternFill {
 /**
  * Decodes JSON data into `PatternFill`.
  */
-export function PatternFillFromJSON(json: any): PatternFill {
-    return PatternFillFromJSONTyped(json, false);
+export function PatternFillFromWire(json: any): PatternFill {
+    return PatternFillFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `PatternFill`, optionally ignoring discriminators.
  */
-export function PatternFillFromJSONTyped(json: any, ignoreDiscriminator: boolean): PatternFill {
+export function PatternFillFromWireTyped(json: any, ignoreDiscriminator: boolean): PatternFill {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': RgbaColorFromJSON(json['color']),
-        'kind': ShapePatternKindFromJSON(json['kind']),
+        'color': RgbaColorFromWire(json['color']),
+        'kind': ShapePatternKindFromWire(json['kind']),
         'opacity': json['opacity'],
         'size': json['size'],
     };
@@ -92,22 +92,22 @@ export function PatternFillFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `PatternFill` as JSON-compatible data.
  */
-export function PatternFillToJSON(json: any): PatternFill {
-    return PatternFillToJSONTyped(json, false);
+export function PatternFillToWire(json: any): PatternFill {
+    return PatternFillToWireTyped(json, false);
 }
 
 /**
  * Encodes `PatternFill` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function PatternFillToJSONTyped(value?: PatternFill | null, ignoreDiscriminator: boolean = false): any {
+export function PatternFillToWireTyped(value?: PatternFill | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': RgbaColorToJSON(value['color']),
-        'kind': ShapePatternKindToJSON(value['kind']),
+        'color': RgbaColorToWire(value['color']),
+        'kind': ShapePatternKindToWire(value['kind']),
         'opacity': value['opacity'],
         'size': value['size'],
     };

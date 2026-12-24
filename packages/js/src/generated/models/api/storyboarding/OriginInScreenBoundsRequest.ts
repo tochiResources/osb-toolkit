@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -60,47 +60,47 @@ export function instanceOfOriginInScreenBoundsRequest(value: object): value is O
 /**
  * Decodes JSON data into `OriginInScreenBoundsRequest`.
  */
-export function OriginInScreenBoundsRequestFromJSON(json: any): OriginInScreenBoundsRequest {
-    return OriginInScreenBoundsRequestFromJSONTyped(json, false);
+export function OriginInScreenBoundsRequestFromWire(json: any): OriginInScreenBoundsRequest {
+    return OriginInScreenBoundsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OriginInScreenBoundsRequest`, optionally ignoring discriminators.
  */
-export function OriginInScreenBoundsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): OriginInScreenBoundsRequest {
+export function OriginInScreenBoundsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): OriginInScreenBoundsRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'origin': Vector2FromJSON(json['origin']),
-        'position': Vector2FromJSON(json['position']),
+        'origin': Vector2FromWire(json['origin']),
+        'position': Vector2FromWire(json['position']),
         'rotation': json['rotation'],
-        'size': Vector2FromJSON(json['size']),
+        'size': Vector2FromWire(json['size']),
     };
 }
 
 /**
  * Encodes `OriginInScreenBoundsRequest` as JSON-compatible data.
  */
-export function OriginInScreenBoundsRequestToJSON(json: any): OriginInScreenBoundsRequest {
-    return OriginInScreenBoundsRequestToJSONTyped(json, false);
+export function OriginInScreenBoundsRequestToWire(json: any): OriginInScreenBoundsRequest {
+    return OriginInScreenBoundsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `OriginInScreenBoundsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OriginInScreenBoundsRequestToJSONTyped(value?: OriginInScreenBoundsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function OriginInScreenBoundsRequestToWireTyped(value?: OriginInScreenBoundsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'origin': Vector2ToJSON(value['origin']),
-        'position': Vector2ToJSON(value['position']),
+        'origin': Vector2ToWire(value['origin']),
+        'position': Vector2ToWire(value['position']),
         'rotation': value['rotation'],
-        'size': Vector2ToJSON(value['size']),
+        'size': Vector2ToWire(value['size']),
     };
 }
 

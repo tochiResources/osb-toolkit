@@ -58,14 +58,14 @@ export function instanceOfAtlasFrame(value: object): value is AtlasFrame {
 /**
  * Decodes JSON data into `AtlasFrame`.
  */
-export function AtlasFrameFromJSON(json: any): AtlasFrame {
-    return AtlasFrameFromJSONTyped(json, false);
+export function AtlasFrameFromWire(json: any): AtlasFrame {
+    return AtlasFrameFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AtlasFrame`, optionally ignoring discriminators.
  */
-export function AtlasFrameFromJSONTyped(json: any, ignoreDiscriminator: boolean): AtlasFrame {
+export function AtlasFrameFromWireTyped(json: any, ignoreDiscriminator: boolean): AtlasFrame {
     if (json == null) {
         return json;
     }
@@ -82,14 +82,14 @@ export function AtlasFrameFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `AtlasFrame` as JSON-compatible data.
  */
-export function AtlasFrameToJSON(json: any): AtlasFrame {
-    return AtlasFrameToJSONTyped(json, false);
+export function AtlasFrameToWire(json: any): AtlasFrame {
+    return AtlasFrameToWireTyped(json, false);
 }
 
 /**
  * Encodes `AtlasFrame` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AtlasFrameToJSONTyped(value?: AtlasFrame | null, ignoreDiscriminator: boolean = false): any {
+export function AtlasFrameToWireTyped(value?: AtlasFrame | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

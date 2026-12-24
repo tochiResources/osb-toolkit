@@ -15,45 +15,45 @@
 import { mapValues } from '../../runtime';
 import type { AeBakeFilter } from './AeBakeFilter';
 import {
-    AeBakeFilterFromJSON,
-    AeBakeFilterFromJSONTyped,
-    AeBakeFilterToJSON,
-    AeBakeFilterToJSONTyped,
+    AeBakeFilterFromWire,
+    AeBakeFilterFromWireTyped,
+    AeBakeFilterToWire,
+    AeBakeFilterToWireTyped,
 } from './AeBakeFilter';
 import type { AeExpressionErrorMode } from './AeExpressionErrorMode';
 import {
-    AeExpressionErrorModeFromJSON,
-    AeExpressionErrorModeFromJSONTyped,
-    AeExpressionErrorModeToJSON,
-    AeExpressionErrorModeToJSONTyped,
+    AeExpressionErrorModeFromWire,
+    AeExpressionErrorModeFromWireTyped,
+    AeExpressionErrorModeToWire,
+    AeExpressionErrorModeToWireTyped,
 } from './AeExpressionErrorMode';
 import type { AeProjectionMode } from './AeProjectionMode';
 import {
-    AeProjectionModeFromJSON,
-    AeProjectionModeFromJSONTyped,
-    AeProjectionModeToJSON,
-    AeProjectionModeToJSONTyped,
+    AeProjectionModeFromWire,
+    AeProjectionModeFromWireTyped,
+    AeProjectionModeToWire,
+    AeProjectionModeToWireTyped,
 } from './AeProjectionMode';
 import type { OcclusionOptions } from '../scene/OcclusionOptions';
 import {
-    OcclusionOptionsFromJSON,
-    OcclusionOptionsFromJSONTyped,
-    OcclusionOptionsToJSON,
-    OcclusionOptionsToJSONTyped,
+    OcclusionOptionsFromWire,
+    OcclusionOptionsFromWireTyped,
+    OcclusionOptionsToWire,
+    OcclusionOptionsToWireTyped,
 } from '../scene/OcclusionOptions';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../core/OsbLayer';
 import type { ProcessingBackend } from './ProcessingBackend';
 import {
-    ProcessingBackendFromJSON,
-    ProcessingBackendFromJSONTyped,
-    ProcessingBackendToJSON,
-    ProcessingBackendToJSONTyped,
+    ProcessingBackendFromWire,
+    ProcessingBackendFromWireTyped,
+    ProcessingBackendToWire,
+    ProcessingBackendToWireTyped,
 } from './ProcessingBackend';
 
 /**
@@ -269,14 +269,14 @@ export function instanceOfAeStoryboardOptions(value: object): value is AeStorybo
 /**
  * Decodes JSON data into `AeStoryboardOptions`.
  */
-export function AeStoryboardOptionsFromJSON(json: any): AeStoryboardOptions {
-    return AeStoryboardOptionsFromJSONTyped(json, false);
+export function AeStoryboardOptionsFromWire(json: any): AeStoryboardOptions {
+    return AeStoryboardOptionsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeStoryboardOptions`, optionally ignoring discriminators.
  */
-export function AeStoryboardOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeStoryboardOptions {
+export function AeStoryboardOptionsFromWireTyped(json: any, ignoreDiscriminator: boolean): AeStoryboardOptions {
     if (json == null) {
         return json;
     }
@@ -290,19 +290,19 @@ export function AeStoryboardOptionsFromJSONTyped(json: any, ignoreDiscriminator:
         'assetPrefix': json['assetPrefix'] == null ? undefined : json['assetPrefix'],
         'assetStripPrefix': json['assetStripPrefix'] == null ? undefined : json['assetStripPrefix'],
         'autoBakeFrames': json['autoBakeFrames'] == null ? undefined : json['autoBakeFrames'],
-        'backend': json['backend'] == null ? undefined : ProcessingBackendFromJSON(json['backend']),
-        'bakeFilter': json['bakeFilter'] === undefined ? undefined : json['bakeFilter'] === null ? null : AeBakeFilterFromJSON(json['bakeFilter']),
+        'backend': json['backend'] == null ? undefined : ProcessingBackendFromWire(json['backend']),
+        'bakeFilter': json['bakeFilter'] === undefined ? undefined : json['bakeFilter'] === null ? null : AeBakeFilterFromWire(json['bakeFilter']),
         'bakeTextures': json['bakeTextures'] == null ? undefined : json['bakeTextures'],
         'cache': json['cache'] == null ? undefined : json['cache'],
         'cacheDirectories': json['cacheDirectories'] == null ? undefined : json['cacheDirectories'],
         'clipToLayer': json['clipToLayer'] == null ? undefined : json['clipToLayer'],
         'composition': json['composition'] === undefined ? undefined : json['composition'] === null ? null : json['composition'],
         'cpuCores': json['cpuCores'] == null ? undefined : json['cpuCores'],
-        'defaultLayer': json['defaultLayer'] === undefined ? undefined : json['defaultLayer'] === null ? null : OsbLayerFromJSON(json['defaultLayer']),
+        'defaultLayer': json['defaultLayer'] === undefined ? undefined : json['defaultLayer'] === null ? null : OsbLayerFromWire(json['defaultLayer']),
         'diskCache': json['diskCache'] == null ? undefined : json['diskCache'],
         'expandPrecompositions': json['expandPrecompositions'] == null ? undefined : json['expandPrecompositions'],
         'expressionEnabled': json['expressionEnabled'] == null ? undefined : json['expressionEnabled'],
-        'expressionErrors': json['expressionErrors'] === undefined ? undefined : json['expressionErrors'] === null ? null : AeExpressionErrorModeFromJSON(json['expressionErrors']),
+        'expressionErrors': json['expressionErrors'] === undefined ? undefined : json['expressionErrors'] === null ? null : AeExpressionErrorModeFromWire(json['expressionErrors']),
         'expressionMaxSteps': json['expressionMaxSteps'] === undefined ? undefined : json['expressionMaxSteps'] === null ? null : json['expressionMaxSteps'],
         'expressionSampleStepMs': json['expressionSampleStepMs'] === undefined ? undefined : json['expressionSampleStepMs'] === null ? null : json['expressionSampleStepMs'],
         'gpuAdapter': json['gpuAdapter'] === undefined ? undefined : json['gpuAdapter'] === null ? null : json['gpuAdapter'],
@@ -314,9 +314,9 @@ export function AeStoryboardOptionsFromJSONTyped(json: any, ignoreDiscriminator:
         'maxGpuFrames': json['maxGpuFrames'] === undefined ? undefined : json['maxGpuFrames'] === null ? null : json['maxGpuFrames'],
         'maxGpuVramMb': json['maxGpuVramMb'] === undefined ? undefined : json['maxGpuVramMb'] === null ? null : json['maxGpuVramMb'],
         'maxMemoryMb': json['maxMemoryMb'] === undefined ? undefined : json['maxMemoryMb'] === null ? null : json['maxMemoryMb'],
-        'occlusion': json['occlusion'] === undefined ? undefined : json['occlusion'] === null ? null : OcclusionOptionsFromJSON(json['occlusion']),
+        'occlusion': json['occlusion'] === undefined ? undefined : json['occlusion'] === null ? null : OcclusionOptionsFromWire(json['occlusion']),
         'perGlyphText': json['perGlyphText'] == null ? undefined : json['perGlyphText'],
-        'projection': json['projection'] == null ? undefined : AeProjectionModeFromJSON(json['projection']),
+        'projection': json['projection'] == null ? undefined : AeProjectionModeFromWire(json['projection']),
         'projectionDepthFade': json['projectionDepthFade'] == null ? undefined : json['projectionDepthFade'],
         'projectionWarp': json['projectionWarp'] == null ? undefined : json['projectionWarp'],
         'segmentBleedMs': json['segmentBleedMs'] == null ? undefined : json['segmentBleedMs'],
@@ -331,14 +331,14 @@ export function AeStoryboardOptionsFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `AeStoryboardOptions` as JSON-compatible data.
  */
-export function AeStoryboardOptionsToJSON(json: any): AeStoryboardOptions {
-    return AeStoryboardOptionsToJSONTyped(json, false);
+export function AeStoryboardOptionsToWire(json: any): AeStoryboardOptions {
+    return AeStoryboardOptionsToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeStoryboardOptions` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeStoryboardOptionsToJSONTyped(value?: AeStoryboardOptions | null, ignoreDiscriminator: boolean = false): any {
+export function AeStoryboardOptionsToWireTyped(value?: AeStoryboardOptions | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -353,19 +353,19 @@ export function AeStoryboardOptionsToJSONTyped(value?: AeStoryboardOptions | nul
         'assetPrefix': value['assetPrefix'],
         'assetStripPrefix': value['assetStripPrefix'],
         'autoBakeFrames': value['autoBakeFrames'],
-        'backend': ProcessingBackendToJSON(value['backend']),
-        'bakeFilter': AeBakeFilterToJSON(value['bakeFilter']),
+        'backend': ProcessingBackendToWire(value['backend']),
+        'bakeFilter': AeBakeFilterToWire(value['bakeFilter']),
         'bakeTextures': value['bakeTextures'],
         'cache': value['cache'],
         'cacheDirectories': value['cacheDirectories'],
         'clipToLayer': value['clipToLayer'],
         'composition': value['composition'],
         'cpuCores': value['cpuCores'],
-        'defaultLayer': OsbLayerToJSON(value['defaultLayer']),
+        'defaultLayer': OsbLayerToWire(value['defaultLayer']),
         'diskCache': value['diskCache'],
         'expandPrecompositions': value['expandPrecompositions'],
         'expressionEnabled': value['expressionEnabled'],
-        'expressionErrors': AeExpressionErrorModeToJSON(value['expressionErrors']),
+        'expressionErrors': AeExpressionErrorModeToWire(value['expressionErrors']),
         'expressionMaxSteps': value['expressionMaxSteps'],
         'expressionSampleStepMs': value['expressionSampleStepMs'],
         'gpuAdapter': value['gpuAdapter'],
@@ -377,9 +377,9 @@ export function AeStoryboardOptionsToJSONTyped(value?: AeStoryboardOptions | nul
         'maxGpuFrames': value['maxGpuFrames'],
         'maxGpuVramMb': value['maxGpuVramMb'],
         'maxMemoryMb': value['maxMemoryMb'],
-        'occlusion': OcclusionOptionsToJSON(value['occlusion']),
+        'occlusion': OcclusionOptionsToWire(value['occlusion']),
         'perGlyphText': value['perGlyphText'],
-        'projection': AeProjectionModeToJSON(value['projection']),
+        'projection': AeProjectionModeToWire(value['projection']),
         'projectionDepthFade': value['projectionDepthFade'],
         'projectionWarp': value['projectionWarp'],
         'segmentBleedMs': value['segmentBleedMs'],

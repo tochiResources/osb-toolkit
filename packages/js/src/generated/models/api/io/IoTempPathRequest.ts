@@ -37,14 +37,14 @@ export function instanceOfIoTempPathRequest(value: object): value is IoTempPathR
 /**
  * Decodes JSON data into `IoTempPathRequest`.
  */
-export function IoTempPathRequestFromJSON(json: any): IoTempPathRequest {
-    return IoTempPathRequestFromJSONTyped(json, false);
+export function IoTempPathRequestFromWire(json: any): IoTempPathRequest {
+    return IoTempPathRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoTempPathRequest`, optionally ignoring discriminators.
  */
-export function IoTempPathRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoTempPathRequest {
+export function IoTempPathRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): IoTempPathRequest {
     if (json == null) {
         return json;
     }
@@ -57,14 +57,14 @@ export function IoTempPathRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `IoTempPathRequest` as JSON-compatible data.
  */
-export function IoTempPathRequestToJSON(json: any): IoTempPathRequest {
-    return IoTempPathRequestToJSONTyped(json, false);
+export function IoTempPathRequestToWire(json: any): IoTempPathRequest {
+    return IoTempPathRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoTempPathRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoTempPathRequestToJSONTyped(value?: IoTempPathRequest | null, ignoreDiscriminator: boolean = false): any {
+export function IoTempPathRequestToWireTyped(value?: IoTempPathRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

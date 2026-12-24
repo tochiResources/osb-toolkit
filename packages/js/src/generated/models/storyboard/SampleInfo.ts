@@ -16,17 +16,17 @@ import { mapValues } from '../../runtime';
 import type { StoryboardSample as ParentModel } from './StoryboardSample';
 import type { ActiveSpan } from './ActiveSpan';
 import {
-    ActiveSpanFromJSON,
-    ActiveSpanFromJSONTyped,
-    ActiveSpanToJSON,
-    ActiveSpanToJSONTyped,
+    ActiveSpanFromWire,
+    ActiveSpanFromWireTyped,
+    ActiveSpanToWire,
+    ActiveSpanToWireTyped,
 } from './ActiveSpan';
 import type { StoryboardSample } from './StoryboardSample';
 import {
-    StoryboardSampleFromJSON,
-    StoryboardSampleFromJSONTyped,
-    StoryboardSampleToJSON,
-    StoryboardSampleToJSONTyped,
+    StoryboardSampleFromWire,
+    StoryboardSampleFromWireTyped,
+    StoryboardSampleToWire,
+    StoryboardSampleToWireTyped,
 } from './StoryboardSample';
 
 /**
@@ -69,14 +69,14 @@ export function instanceOfSampleInfo(value: object): value is SampleInfo {
 /**
  * Decodes JSON data into `SampleInfo`.
  */
-export function SampleInfoFromJSON(json: any): SampleInfo {
-    return SampleInfoFromJSONTyped(json, false);
+export function SampleInfoFromWire(json: any): SampleInfo {
+    return SampleInfoFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SampleInfo`, optionally ignoring discriminators.
  */
-export function SampleInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean): SampleInfo {
+export function SampleInfoFromWireTyped(json: any, ignoreDiscriminator: boolean): SampleInfo {
     if (json == null) {
         return json;
     }
@@ -86,7 +86,7 @@ export function SampleInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         'path': json['path'],
         'time': json['time'],
         'volume': json['volume'],
-        'activeSpans': ((json['activeSpans'] as Array<any>).map(ActiveSpanFromJSON)),
+        'activeSpans': ((json['activeSpans'] as Array<any>).map(ActiveSpanFromWire)),
         'layer': json['layer'],
         'sample': json['sample'],
     };
@@ -95,14 +95,14 @@ export function SampleInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `SampleInfo` as JSON-compatible data.
  */
-export function SampleInfoToJSON(json: any): SampleInfo {
-    return SampleInfoToJSONTyped(json, false);
+export function SampleInfoToWire(json: any): SampleInfo {
+    return SampleInfoToWireTyped(json, false);
 }
 
 /**
  * Encodes `SampleInfo` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SampleInfoToJSONTyped(value?: SampleInfo | null, ignoreDiscriminator: boolean = false): any {
+export function SampleInfoToWireTyped(value?: SampleInfo | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -113,7 +113,7 @@ export function SampleInfoToJSONTyped(value?: SampleInfo | null, ignoreDiscrimin
         'path': value['path'],
         'time': value['time'],
         'volume': value['volume'],
-        'activeSpans': ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
+        'activeSpans': ((value['activeSpans'] as Array<any>).map(ActiveSpanToWire)),
         'layer': value['layer'],
         'sample': value['sample'],
     };

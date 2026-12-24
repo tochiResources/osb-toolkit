@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { LoopSample } from '../../loops/LoopSample';
 import {
-    LoopSampleFromJSON,
-    LoopSampleFromJSONTyped,
-    LoopSampleToJSON,
-    LoopSampleToJSONTyped,
+    LoopSampleFromWire,
+    LoopSampleFromWireTyped,
+    LoopSampleToWire,
+    LoopSampleToWireTyped,
 } from '../../loops/LoopSample';
 
 /**
@@ -60,14 +60,14 @@ export function instanceOfLoopDetectRequest(value: object): value is LoopDetectR
 /**
  * Decodes JSON data into `LoopDetectRequest`.
  */
-export function LoopDetectRequestFromJSON(json: any): LoopDetectRequest {
-    return LoopDetectRequestFromJSONTyped(json, false);
+export function LoopDetectRequestFromWire(json: any): LoopDetectRequest {
+    return LoopDetectRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `LoopDetectRequest`, optionally ignoring discriminators.
  */
-export function LoopDetectRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): LoopDetectRequest {
+export function LoopDetectRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): LoopDetectRequest {
     if (json == null) {
         return json;
     }
@@ -75,7 +75,7 @@ export function LoopDetectRequestFromJSONTyped(json: any, ignoreDiscriminator: b
         
         'maxPeriod': json['maxPeriod'],
         'minPeriod': json['minPeriod'],
-        'samples': ((json['samples'] as Array<any>).map(LoopSampleFromJSON)),
+        'samples': ((json['samples'] as Array<any>).map(LoopSampleFromWire)),
         'tolerance': json['tolerance'],
     };
 }
@@ -83,14 +83,14 @@ export function LoopDetectRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `LoopDetectRequest` as JSON-compatible data.
  */
-export function LoopDetectRequestToJSON(json: any): LoopDetectRequest {
-    return LoopDetectRequestToJSONTyped(json, false);
+export function LoopDetectRequestToWire(json: any): LoopDetectRequest {
+    return LoopDetectRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `LoopDetectRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function LoopDetectRequestToJSONTyped(value?: LoopDetectRequest | null, ignoreDiscriminator: boolean = false): any {
+export function LoopDetectRequestToWireTyped(value?: LoopDetectRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -99,7 +99,7 @@ export function LoopDetectRequestToJSONTyped(value?: LoopDetectRequest | null, i
         
         'maxPeriod': value['maxPeriod'],
         'minPeriod': value['minPeriod'],
-        'samples': ((value['samples'] as Array<any>).map(LoopSampleToJSON)),
+        'samples': ((value['samples'] as Array<any>).map(LoopSampleToWire)),
         'tolerance': value['tolerance'],
     };
 }

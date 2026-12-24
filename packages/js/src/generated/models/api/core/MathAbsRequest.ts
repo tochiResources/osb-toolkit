@@ -38,14 +38,14 @@ export function instanceOfMathAbsRequest(value: object): value is MathAbsRequest
 /**
  * Decodes JSON data into `MathAbsRequest`.
  */
-export function MathAbsRequestFromJSON(json: any): MathAbsRequest {
-    return MathAbsRequestFromJSONTyped(json, false);
+export function MathAbsRequestFromWire(json: any): MathAbsRequest {
+    return MathAbsRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathAbsRequest`, optionally ignoring discriminators.
  */
-export function MathAbsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathAbsRequest {
+export function MathAbsRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathAbsRequest {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function MathAbsRequestFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `MathAbsRequest` as JSON-compatible data.
  */
-export function MathAbsRequestToJSON(json: any): MathAbsRequest {
-    return MathAbsRequestToJSONTyped(json, false);
+export function MathAbsRequestToWire(json: any): MathAbsRequest {
+    return MathAbsRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathAbsRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathAbsRequestToJSONTyped(value?: MathAbsRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MathAbsRequestToWireTyped(value?: MathAbsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

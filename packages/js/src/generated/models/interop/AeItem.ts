@@ -15,24 +15,24 @@
 import { mapValues } from '../../runtime';
 import type { AeItemKind } from './AeItemKind';
 import {
-    AeItemKindFromJSON,
-    AeItemKindFromJSONTyped,
-    AeItemKindToJSON,
-    AeItemKindToJSONTyped,
+    AeItemKindFromWire,
+    AeItemKindFromWireTyped,
+    AeItemKindToWire,
+    AeItemKindToWireTyped,
 } from './AeItemKind';
 import type { AeLayer } from './AeLayer';
 import {
-    AeLayerFromJSON,
-    AeLayerFromJSONTyped,
-    AeLayerToJSON,
-    AeLayerToJSONTyped,
+    AeLayerFromWire,
+    AeLayerFromWireTyped,
+    AeLayerToWire,
+    AeLayerToWireTyped,
 } from './AeLayer';
 import type { AeMarker } from './AeMarker';
 import {
-    AeMarkerFromJSON,
-    AeMarkerFromJSONTyped,
-    AeMarkerToJSON,
-    AeMarkerToJSONTyped,
+    AeMarkerFromWire,
+    AeMarkerFromWireTyped,
+    AeMarkerToWire,
+    AeMarkerToWireTyped,
 } from './AeMarker';
 
 /**
@@ -159,14 +159,14 @@ export function instanceOfAeItem(value: object): value is AeItem {
 /**
  * Decodes JSON data into `AeItem`.
  */
-export function AeItemFromJSON(json: any): AeItem {
-    return AeItemFromJSONTyped(json, false);
+export function AeItemFromWire(json: any): AeItem {
+    return AeItemFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeItem`, optionally ignoring discriminators.
  */
-export function AeItemFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeItem {
+export function AeItemFromWireTyped(json: any, ignoreDiscriminator: boolean): AeItem {
     if (json == null) {
         return json;
     }
@@ -179,9 +179,9 @@ export function AeItemFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ae
         'frameRate': json['frameRate'] == null ? undefined : json['frameRate'],
         'height': json['height'] == null ? undefined : json['height'],
         'id': json['id'],
-        'kind': AeItemKindFromJSON(json['kind']),
-        'layers': json['layers'] == null ? undefined : ((json['layers'] as Array<any>).map(AeLayerFromJSON)),
-        'markers': json['markers'] == null ? undefined : ((json['markers'] as Array<any>).map(AeMarkerFromJSON)),
+        'kind': AeItemKindFromWire(json['kind']),
+        'layers': json['layers'] == null ? undefined : ((json['layers'] as Array<any>).map(AeLayerFromWire)),
+        'markers': json['markers'] == null ? undefined : ((json['markers'] as Array<any>).map(AeMarkerFromWire)),
         'motionBlur': json['motionBlur'] == null ? undefined : json['motionBlur'],
         'name': json['name'],
         'parentId': json['parentId'] === undefined ? undefined : json['parentId'] === null ? null : json['parentId'],
@@ -203,14 +203,14 @@ export function AeItemFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ae
 /**
  * Encodes `AeItem` as JSON-compatible data.
  */
-export function AeItemToJSON(json: any): AeItem {
-    return AeItemToJSONTyped(json, false);
+export function AeItemToWire(json: any): AeItem {
+    return AeItemToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeItem` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeItemToJSONTyped(value?: AeItem | null, ignoreDiscriminator: boolean = false): any {
+export function AeItemToWireTyped(value?: AeItem | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -224,9 +224,9 @@ export function AeItemToJSONTyped(value?: AeItem | null, ignoreDiscriminator: bo
         'frameRate': value['frameRate'],
         'height': value['height'],
         'id': value['id'],
-        'kind': AeItemKindToJSON(value['kind']),
-        'layers': value['layers'] == null ? undefined : ((value['layers'] as Array<any>).map(AeLayerToJSON)),
-        'markers': value['markers'] == null ? undefined : ((value['markers'] as Array<any>).map(AeMarkerToJSON)),
+        'kind': AeItemKindToWire(value['kind']),
+        'layers': value['layers'] == null ? undefined : ((value['layers'] as Array<any>).map(AeLayerToWire)),
+        'markers': value['markers'] == null ? undefined : ((value['markers'] as Array<any>).map(AeMarkerToWire)),
         'motionBlur': value['motionBlur'],
         'name': value['name'],
         'parentId': value['parentId'],

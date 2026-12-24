@@ -45,14 +45,14 @@ export function instanceOfDOFSpriteInfo(value: object): value is DOFSpriteInfo {
 /**
  * Decodes JSON data into `DOFSpriteInfo`.
  */
-export function DOFSpriteInfoFromJSON(json: any): DOFSpriteInfo {
-    return DOFSpriteInfoFromJSONTyped(json, false);
+export function DOFSpriteInfoFromWire(json: any): DOFSpriteInfo {
+    return DOFSpriteInfoFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `DOFSpriteInfo`, optionally ignoring discriminators.
  */
-export function DOFSpriteInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean): DOFSpriteInfo {
+export function DOFSpriteInfoFromWireTyped(json: any, ignoreDiscriminator: boolean): DOFSpriteInfo {
     if (json == null) {
         return json;
     }
@@ -67,14 +67,14 @@ export function DOFSpriteInfoFromJSONTyped(json: any, ignoreDiscriminator: boole
 /**
  * Encodes `DOFSpriteInfo` as JSON-compatible data.
  */
-export function DOFSpriteInfoToJSON(json: any): DOFSpriteInfo {
-    return DOFSpriteInfoToJSONTyped(json, false);
+export function DOFSpriteInfoToWire(json: any): DOFSpriteInfo {
+    return DOFSpriteInfoToWireTyped(json, false);
 }
 
 /**
  * Encodes `DOFSpriteInfo` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function DOFSpriteInfoToJSONTyped(value?: DOFSpriteInfo | null, ignoreDiscriminator: boolean = false): any {
+export function DOFSpriteInfoToWireTyped(value?: DOFSpriteInfo | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

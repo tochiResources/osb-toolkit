@@ -61,14 +61,14 @@ export function instanceOfCreateRGBThresholdRequest(value: object): value is Cre
 /**
  * Decodes JSON data into `CreateRGBThresholdRequest`.
  */
-export function CreateRGBThresholdRequestFromJSON(json: any): CreateRGBThresholdRequest {
-    return CreateRGBThresholdRequestFromJSONTyped(json, false);
+export function CreateRGBThresholdRequestFromWire(json: any): CreateRGBThresholdRequest {
+    return CreateRGBThresholdRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateRGBThresholdRequest`, optionally ignoring discriminators.
  */
-export function CreateRGBThresholdRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateRGBThresholdRequest {
+export function CreateRGBThresholdRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateRGBThresholdRequest {
     if (json == null) {
         return json;
     }
@@ -87,14 +87,14 @@ export function CreateRGBThresholdRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CreateRGBThresholdRequest` as JSON-compatible data.
  */
-export function CreateRGBThresholdRequestToJSON(json: any): CreateRGBThresholdRequest {
-    return CreateRGBThresholdRequestToJSONTyped(json, false);
+export function CreateRGBThresholdRequestToWire(json: any): CreateRGBThresholdRequest {
+    return CreateRGBThresholdRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateRGBThresholdRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateRGBThresholdRequestToJSONTyped(value?: CreateRGBThresholdRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateRGBThresholdRequestToWireTyped(value?: CreateRGBThresholdRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

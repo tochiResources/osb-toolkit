@@ -38,14 +38,14 @@ export function instanceOfMathCeilRequest(value: object): value is MathCeilReque
 /**
  * Decodes JSON data into `MathCeilRequest`.
  */
-export function MathCeilRequestFromJSON(json: any): MathCeilRequest {
-    return MathCeilRequestFromJSONTyped(json, false);
+export function MathCeilRequestFromWire(json: any): MathCeilRequest {
+    return MathCeilRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MathCeilRequest`, optionally ignoring discriminators.
  */
-export function MathCeilRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathCeilRequest {
+export function MathCeilRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): MathCeilRequest {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function MathCeilRequestFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `MathCeilRequest` as JSON-compatible data.
  */
-export function MathCeilRequestToJSON(json: any): MathCeilRequest {
-    return MathCeilRequestToJSONTyped(json, false);
+export function MathCeilRequestToWire(json: any): MathCeilRequest {
+    return MathCeilRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `MathCeilRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MathCeilRequestToJSONTyped(value?: MathCeilRequest | null, ignoreDiscriminator: boolean = false): any {
+export function MathCeilRequestToWireTyped(value?: MathCeilRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

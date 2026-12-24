@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Scene2d } from '../../scene/Scene2d';
 import {
-    Scene2dFromJSON,
-    Scene2dFromJSONTyped,
-    Scene2dToJSON,
-    Scene2dToJSONTyped,
+    Scene2dFromWire,
+    Scene2dFromWireTyped,
+    Scene2dToWire,
+    Scene2dToWireTyped,
 } from '../../scene/Scene2d';
 
 /**
@@ -50,20 +50,20 @@ export function instanceOfScene2dStateRequest(value: object): value is Scene2dSt
 /**
  * Decodes JSON data into `Scene2dStateRequest`.
  */
-export function Scene2dStateRequestFromJSON(json: any): Scene2dStateRequest {
-    return Scene2dStateRequestFromJSONTyped(json, false);
+export function Scene2dStateRequestFromWire(json: any): Scene2dStateRequest {
+    return Scene2dStateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Scene2dStateRequest`, optionally ignoring discriminators.
  */
-export function Scene2dStateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene2dStateRequest {
+export function Scene2dStateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Scene2dStateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'scene': Scene2dFromJSON(json['scene']),
+        'scene': Scene2dFromWire(json['scene']),
         'time': json['time'],
     };
 }
@@ -71,21 +71,21 @@ export function Scene2dStateRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `Scene2dStateRequest` as JSON-compatible data.
  */
-export function Scene2dStateRequestToJSON(json: any): Scene2dStateRequest {
-    return Scene2dStateRequestToJSONTyped(json, false);
+export function Scene2dStateRequestToWire(json: any): Scene2dStateRequest {
+    return Scene2dStateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Scene2dStateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Scene2dStateRequestToJSONTyped(value?: Scene2dStateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Scene2dStateRequestToWireTyped(value?: Scene2dStateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'scene': Scene2dToJSON(value['scene']),
+        'scene': Scene2dToWire(value['scene']),
         'time': value['time'],
     };
 }

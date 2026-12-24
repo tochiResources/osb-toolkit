@@ -46,28 +46,28 @@ export function instanceOfSampleSet(value: any): boolean {
 /**
  * Decodes JSON data into `SampleSet`.
  */
-export function SampleSetFromJSON(json: any): SampleSet {
-    return SampleSetFromJSONTyped(json, false);
+export function SampleSetFromWire(json: any): SampleSet {
+    return SampleSetFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SampleSet`, optionally ignoring discriminators.
  */
-export function SampleSetFromJSONTyped(json: any, ignoreDiscriminator: boolean): SampleSet {
+export function SampleSetFromWireTyped(json: any, ignoreDiscriminator: boolean): SampleSet {
     return json as SampleSet;
 }
 
 /**
  * Encodes `SampleSet` as JSON-compatible data.
  */
-export function SampleSetToJSON(value?: SampleSet | null): any {
+export function SampleSetToWire(value?: SampleSet | null): any {
     return value as any;
 }
 
 /**
  * Encodes `SampleSet` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SampleSetToJSONTyped(value: any, ignoreDiscriminator: boolean): SampleSet {
+export function SampleSetToWireTyped(value: any, ignoreDiscriminator: boolean): SampleSet {
     return value as SampleSet;
 }
 

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Quaternion } from '../../core/Quaternion';
 import {
-    QuaternionFromJSON,
-    QuaternionFromJSONTyped,
-    QuaternionToJSON,
-    QuaternionToJSONTyped,
+    QuaternionFromWire,
+    QuaternionFromWireTyped,
+    QuaternionToWire,
+    QuaternionToWireTyped,
 } from '../../core/Quaternion';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfQuaternionNormalizeRequest(value: object): value is Qu
 /**
  * Decodes JSON data into `QuaternionNormalizeRequest`.
  */
-export function QuaternionNormalizeRequestFromJSON(json: any): QuaternionNormalizeRequest {
-    return QuaternionNormalizeRequestFromJSONTyped(json, false);
+export function QuaternionNormalizeRequestFromWire(json: any): QuaternionNormalizeRequest {
+    return QuaternionNormalizeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `QuaternionNormalizeRequest`, optionally ignoring discriminators.
  */
-export function QuaternionNormalizeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): QuaternionNormalizeRequest {
+export function QuaternionNormalizeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): QuaternionNormalizeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'quaternion': QuaternionFromJSON(json['quaternion']),
+        'quaternion': QuaternionFromWire(json['quaternion']),
     };
 }
 
 /**
  * Encodes `QuaternionNormalizeRequest` as JSON-compatible data.
  */
-export function QuaternionNormalizeRequestToJSON(json: any): QuaternionNormalizeRequest {
-    return QuaternionNormalizeRequestToJSONTyped(json, false);
+export function QuaternionNormalizeRequestToWire(json: any): QuaternionNormalizeRequest {
+    return QuaternionNormalizeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `QuaternionNormalizeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function QuaternionNormalizeRequestToJSONTyped(value?: QuaternionNormalizeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function QuaternionNormalizeRequestToWireTyped(value?: QuaternionNormalizeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'quaternion': QuaternionToJSON(value['quaternion']),
+        'quaternion': QuaternionToWire(value['quaternion']),
     };
 }
 

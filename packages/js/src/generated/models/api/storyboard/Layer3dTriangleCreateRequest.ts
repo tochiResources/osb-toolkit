@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Layer3d } from '../../storyboard/Layer3d';
 import {
-    Layer3dFromJSON,
-    Layer3dFromJSONTyped,
-    Layer3dToJSON,
-    Layer3dToJSONTyped,
+    Layer3dFromWire,
+    Layer3dFromWireTyped,
+    Layer3dToWire,
+    Layer3dToWireTyped,
 } from '../../storyboard/Layer3d';
 import type { Triangle3dCreateRequest } from './Triangle3dCreateRequest';
 import {
-    Triangle3dCreateRequestFromJSON,
-    Triangle3dCreateRequestFromJSONTyped,
-    Triangle3dCreateRequestToJSON,
-    Triangle3dCreateRequestToJSONTyped,
+    Triangle3dCreateRequestFromWire,
+    Triangle3dCreateRequestFromWireTyped,
+    Triangle3dCreateRequestToWire,
+    Triangle3dCreateRequestToWireTyped,
 } from './Triangle3dCreateRequest';
 
 /**
@@ -69,14 +69,14 @@ export function instanceOfLayer3dTriangleCreateRequest(value: object): value is 
 /**
  * Decodes JSON data into `Layer3dTriangleCreateRequest`.
  */
-export function Layer3dTriangleCreateRequestFromJSON(json: any): Layer3dTriangleCreateRequest {
-    return Layer3dTriangleCreateRequestFromJSONTyped(json, false);
+export function Layer3dTriangleCreateRequestFromWire(json: any): Layer3dTriangleCreateRequest {
+    return Layer3dTriangleCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Layer3dTriangleCreateRequest`, optionally ignoring discriminators.
  */
-export function Layer3dTriangleCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Layer3dTriangleCreateRequest {
+export function Layer3dTriangleCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Layer3dTriangleCreateRequest {
     if (json == null) {
         return json;
     }
@@ -86,21 +86,21 @@ export function Layer3dTriangleCreateRequestFromJSONTyped(json: any, ignoreDiscr
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : json['origin'],
         'texturePath': json['texturePath'],
-        'layer': Layer3dFromJSON(json['layer']),
+        'layer': Layer3dFromWire(json['layer']),
     };
 }
 
 /**
  * Encodes `Layer3dTriangleCreateRequest` as JSON-compatible data.
  */
-export function Layer3dTriangleCreateRequestToJSON(json: any): Layer3dTriangleCreateRequest {
-    return Layer3dTriangleCreateRequestToJSONTyped(json, false);
+export function Layer3dTriangleCreateRequestToWire(json: any): Layer3dTriangleCreateRequest {
+    return Layer3dTriangleCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Layer3dTriangleCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Layer3dTriangleCreateRequestToJSONTyped(value?: Layer3dTriangleCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Layer3dTriangleCreateRequestToWireTyped(value?: Layer3dTriangleCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -111,7 +111,7 @@ export function Layer3dTriangleCreateRequestToJSONTyped(value?: Layer3dTriangleC
         'name': value['name'],
         'origin': value['origin'],
         'texturePath': value['texturePath'],
-        'layer': Layer3dToJSON(value['layer']),
+        'layer': Layer3dToWire(value['layer']),
     };
 }
 

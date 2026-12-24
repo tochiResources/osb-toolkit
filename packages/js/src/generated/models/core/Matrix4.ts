@@ -38,14 +38,14 @@ export function instanceOfMatrix4(value: object): value is Matrix4 {
 /**
  * Decodes JSON data into `Matrix4`.
  */
-export function Matrix4FromJSON(json: any): Matrix4 {
-    return Matrix4FromJSONTyped(json, false);
+export function Matrix4FromWire(json: any): Matrix4 {
+    return Matrix4FromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Matrix4`, optionally ignoring discriminators.
  */
-export function Matrix4FromJSONTyped(json: any, ignoreDiscriminator: boolean): Matrix4 {
+export function Matrix4FromWireTyped(json: any, ignoreDiscriminator: boolean): Matrix4 {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function Matrix4FromJSONTyped(json: any, ignoreDiscriminator: boolean): M
 /**
  * Encodes `Matrix4` as JSON-compatible data.
  */
-export function Matrix4ToJSON(json: any): Matrix4 {
-    return Matrix4ToJSONTyped(json, false);
+export function Matrix4ToWire(json: any): Matrix4 {
+    return Matrix4ToWireTyped(json, false);
 }
 
 /**
  * Encodes `Matrix4` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Matrix4ToJSONTyped(value?: Matrix4 | null, ignoreDiscriminator: boolean = false): any {
+export function Matrix4ToWireTyped(value?: Matrix4 | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -15,158 +15,158 @@
 import * as runtime from '../../runtime';
 import {
     type MathAbsRequest,
-    MathAbsRequestFromJSON,
-    MathAbsRequestToJSON,
+    MathAbsRequestFromWire,
+    MathAbsRequestToWire,
 } from '../../models/index';
 import {
     type MathAcosRequest,
-    MathAcosRequestFromJSON,
-    MathAcosRequestToJSON,
+    MathAcosRequestFromWire,
+    MathAcosRequestToWire,
 } from '../../models/index';
 import {
     type MathAsinRequest,
-    MathAsinRequestFromJSON,
-    MathAsinRequestToJSON,
+    MathAsinRequestFromWire,
+    MathAsinRequestToWire,
 } from '../../models/index';
 import {
     type MathAtan2Request,
-    MathAtan2RequestFromJSON,
-    MathAtan2RequestToJSON,
+    MathAtan2RequestFromWire,
+    MathAtan2RequestToWire,
 } from '../../models/index';
 import {
     type MathAtanRequest,
-    MathAtanRequestFromJSON,
-    MathAtanRequestToJSON,
+    MathAtanRequestFromWire,
+    MathAtanRequestToWire,
 } from '../../models/index';
 import {
     type MathCeilRequest,
-    MathCeilRequestFromJSON,
-    MathCeilRequestToJSON,
+    MathCeilRequestFromWire,
+    MathCeilRequestToWire,
 } from '../../models/index';
 import {
     type MathClamp01Request,
-    MathClamp01RequestFromJSON,
-    MathClamp01RequestToJSON,
+    MathClamp01RequestFromWire,
+    MathClamp01RequestToWire,
 } from '../../models/index';
 import {
     type MathClampRequest,
-    MathClampRequestFromJSON,
-    MathClampRequestToJSON,
+    MathClampRequestFromWire,
+    MathClampRequestToWire,
 } from '../../models/index';
 import {
     type MathCosRequest,
-    MathCosRequestFromJSON,
-    MathCosRequestToJSON,
+    MathCosRequestFromWire,
+    MathCosRequestToWire,
 } from '../../models/index';
 import {
     type MathDegreesRequest,
-    MathDegreesRequestFromJSON,
-    MathDegreesRequestToJSON,
+    MathDegreesRequestFromWire,
+    MathDegreesRequestToWire,
 } from '../../models/index';
 import {
     type MathExpRequest,
-    MathExpRequestFromJSON,
-    MathExpRequestToJSON,
+    MathExpRequestFromWire,
+    MathExpRequestToWire,
 } from '../../models/index';
 import {
     type MathFloorRequest,
-    MathFloorRequestFromJSON,
-    MathFloorRequestToJSON,
+    MathFloorRequestFromWire,
+    MathFloorRequestToWire,
 } from '../../models/index';
 import {
     type MathHypotRequest,
-    MathHypotRequestFromJSON,
-    MathHypotRequestToJSON,
+    MathHypotRequestFromWire,
+    MathHypotRequestToWire,
 } from '../../models/index';
 import {
     type MathLerpRequest,
-    MathLerpRequestFromJSON,
-    MathLerpRequestToJSON,
+    MathLerpRequestFromWire,
+    MathLerpRequestToWire,
 } from '../../models/index';
 import {
     type MathLog10Request,
-    MathLog10RequestFromJSON,
-    MathLog10RequestToJSON,
+    MathLog10RequestFromWire,
+    MathLog10RequestToWire,
 } from '../../models/index';
 import {
     type MathLog2Request,
-    MathLog2RequestFromJSON,
-    MathLog2RequestToJSON,
+    MathLog2RequestFromWire,
+    MathLog2RequestToWire,
 } from '../../models/index';
 import {
     type MathLogRequest,
-    MathLogRequestFromJSON,
-    MathLogRequestToJSON,
+    MathLogRequestFromWire,
+    MathLogRequestToWire,
 } from '../../models/index';
 import {
     type MathMapRangeRequest,
-    MathMapRangeRequestFromJSON,
-    MathMapRangeRequestToJSON,
+    MathMapRangeRequestFromWire,
+    MathMapRangeRequestToWire,
 } from '../../models/index';
 import {
     type MathMaxRequest,
-    MathMaxRequestFromJSON,
-    MathMaxRequestToJSON,
+    MathMaxRequestFromWire,
+    MathMaxRequestToWire,
 } from '../../models/index';
 import {
     type MathMinRequest,
-    MathMinRequestFromJSON,
-    MathMinRequestToJSON,
+    MathMinRequestFromWire,
+    MathMinRequestToWire,
 } from '../../models/index';
 import {
     type MathPowRequest,
-    MathPowRequestFromJSON,
-    MathPowRequestToJSON,
+    MathPowRequestFromWire,
+    MathPowRequestToWire,
 } from '../../models/index';
 import {
     type MathRadiansRequest,
-    MathRadiansRequestFromJSON,
-    MathRadiansRequestToJSON,
+    MathRadiansRequestFromWire,
+    MathRadiansRequestToWire,
 } from '../../models/index';
 import {
     type MathRoundRequest,
-    MathRoundRequestFromJSON,
-    MathRoundRequestToJSON,
+    MathRoundRequestFromWire,
+    MathRoundRequestToWire,
 } from '../../models/index';
 import {
     type MathRoundToRequest,
-    MathRoundToRequestFromJSON,
-    MathRoundToRequestToJSON,
+    MathRoundToRequestFromWire,
+    MathRoundToRequestToWire,
 } from '../../models/index';
 import {
     type MathSignRequest,
-    MathSignRequestFromJSON,
-    MathSignRequestToJSON,
+    MathSignRequestFromWire,
+    MathSignRequestToWire,
 } from '../../models/index';
 import {
     type MathSinRequest,
-    MathSinRequestFromJSON,
-    MathSinRequestToJSON,
+    MathSinRequestFromWire,
+    MathSinRequestToWire,
 } from '../../models/index';
 import {
     type MathSmoothstepRequest,
-    MathSmoothstepRequestFromJSON,
-    MathSmoothstepRequestToJSON,
+    MathSmoothstepRequestFromWire,
+    MathSmoothstepRequestToWire,
 } from '../../models/index';
 import {
     type MathSqrtRequest,
-    MathSqrtRequestFromJSON,
-    MathSqrtRequestToJSON,
+    MathSqrtRequestFromWire,
+    MathSqrtRequestToWire,
 } from '../../models/index';
 import {
     type MathTanRequest,
-    MathTanRequestFromJSON,
-    MathTanRequestToJSON,
+    MathTanRequestFromWire,
+    MathTanRequestToWire,
 } from '../../models/index';
 import {
     type MathTruncRequest,
-    MathTruncRequestFromJSON,
-    MathTruncRequestToJSON,
+    MathTruncRequestFromWire,
+    MathTruncRequestToWire,
 } from '../../models/index';
 import {
     type ScalarResult,
-    ScalarResultFromJSON,
-    ScalarResultToJSON,
+    ScalarResultFromWire,
+    ScalarResultToWire,
 } from '../../models/index';
 
 /**
@@ -197,9 +197,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathAbsRequestToJSON(requestParameters['mathAbsRequest']),
+            body: MathAbsRequestToWire(mathAbsRequest),
+            onProgress: (mathAbsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -224,9 +225,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathAcosRequestToJSON(requestParameters['mathAcosRequest']),
+            body: MathAcosRequestToWire(mathAcosRequest),
+            onProgress: (mathAcosRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -251,9 +253,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathAsinRequestToJSON(requestParameters['mathAsinRequest']),
+            body: MathAsinRequestToWire(mathAsinRequest),
+            onProgress: (mathAsinRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -278,9 +281,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathAtanRequestToJSON(requestParameters['mathAtanRequest']),
+            body: MathAtanRequestToWire(mathAtanRequest),
+            onProgress: (mathAtanRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -305,9 +309,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathAtan2RequestToJSON(requestParameters['mathAtan2Request']),
+            body: MathAtan2RequestToWire(mathAtan2Request),
+            onProgress: (mathAtan2Request as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -332,9 +337,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathCeilRequestToJSON(requestParameters['mathCeilRequest']),
+            body: MathCeilRequestToWire(mathCeilRequest),
+            onProgress: (mathCeilRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -359,9 +365,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathClampRequestToJSON(requestParameters['mathClampRequest']),
+            body: MathClampRequestToWire(mathClampRequest),
+            onProgress: (mathClampRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -386,9 +393,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathClamp01RequestToJSON(requestParameters['mathClamp01Request']),
+            body: MathClamp01RequestToWire(mathClamp01Request),
+            onProgress: (mathClamp01Request as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -413,9 +421,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathCosRequestToJSON(requestParameters['mathCosRequest']),
+            body: MathCosRequestToWire(mathCosRequest),
+            onProgress: (mathCosRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -440,9 +449,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathDegreesRequestToJSON(requestParameters['mathDegreesRequest']),
+            body: MathDegreesRequestToWire(mathDegreesRequest),
+            onProgress: (mathDegreesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -467,9 +477,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathExpRequestToJSON(requestParameters['mathExpRequest']),
+            body: MathExpRequestToWire(mathExpRequest),
+            onProgress: (mathExpRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -494,9 +505,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathFloorRequestToJSON(requestParameters['mathFloorRequest']),
+            body: MathFloorRequestToWire(mathFloorRequest),
+            onProgress: (mathFloorRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -521,9 +533,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathHypotRequestToJSON(requestParameters['mathHypotRequest']),
+            body: MathHypotRequestToWire(mathHypotRequest),
+            onProgress: (mathHypotRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -548,9 +561,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathLerpRequestToJSON(requestParameters['mathLerpRequest']),
+            body: MathLerpRequestToWire(mathLerpRequest),
+            onProgress: (mathLerpRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -575,9 +589,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathLogRequestToJSON(requestParameters['mathLogRequest']),
+            body: MathLogRequestToWire(mathLogRequest),
+            onProgress: (mathLogRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -602,9 +617,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathLog10RequestToJSON(requestParameters['mathLog10Request']),
+            body: MathLog10RequestToWire(mathLog10Request),
+            onProgress: (mathLog10Request as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -629,9 +645,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathLog2RequestToJSON(requestParameters['mathLog2Request']),
+            body: MathLog2RequestToWire(mathLog2Request),
+            onProgress: (mathLog2Request as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -656,9 +673,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathMapRangeRequestToJSON(requestParameters['mathMapRangeRequest']),
+            body: MathMapRangeRequestToWire(mathMapRangeRequest),
+            onProgress: (mathMapRangeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -683,9 +701,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathMaxRequestToJSON(requestParameters['mathMaxRequest']),
+            body: MathMaxRequestToWire(mathMaxRequest),
+            onProgress: (mathMaxRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -710,9 +729,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathMinRequestToJSON(requestParameters['mathMinRequest']),
+            body: MathMinRequestToWire(mathMinRequest),
+            onProgress: (mathMinRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -737,9 +757,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathPowRequestToJSON(requestParameters['mathPowRequest']),
+            body: MathPowRequestToWire(mathPowRequest),
+            onProgress: (mathPowRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -764,9 +785,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathRadiansRequestToJSON(requestParameters['mathRadiansRequest']),
+            body: MathRadiansRequestToWire(mathRadiansRequest),
+            onProgress: (mathRadiansRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -791,9 +813,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathRoundRequestToJSON(requestParameters['mathRoundRequest']),
+            body: MathRoundRequestToWire(mathRoundRequest),
+            onProgress: (mathRoundRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -818,9 +841,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathRoundToRequestToJSON(requestParameters['mathRoundToRequest']),
+            body: MathRoundToRequestToWire(mathRoundToRequest),
+            onProgress: (mathRoundToRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -845,9 +869,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathSignRequestToJSON(requestParameters['mathSignRequest']),
+            body: MathSignRequestToWire(mathSignRequest),
+            onProgress: (mathSignRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -872,9 +897,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathSinRequestToJSON(requestParameters['mathSinRequest']),
+            body: MathSinRequestToWire(mathSinRequest),
+            onProgress: (mathSinRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -899,9 +925,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathSmoothstepRequestToJSON(requestParameters['mathSmoothstepRequest']),
+            body: MathSmoothstepRequestToWire(mathSmoothstepRequest),
+            onProgress: (mathSmoothstepRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -926,9 +953,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathSqrtRequestToJSON(requestParameters['mathSqrtRequest']),
+            body: MathSqrtRequestToWire(mathSqrtRequest),
+            onProgress: (mathSqrtRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -953,9 +981,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathTanRequestToJSON(requestParameters['mathTanRequest']),
+            body: MathTanRequestToWire(mathTanRequest),
+            onProgress: (mathTanRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -980,9 +1009,10 @@ export class MathAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MathTruncRequestToJSON(requestParameters['mathTruncRequest']),
+            body: MathTruncRequestToWire(mathTruncRequest),
+            onProgress: (mathTruncRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
 }

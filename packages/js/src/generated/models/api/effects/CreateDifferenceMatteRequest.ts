@@ -57,14 +57,14 @@ export function instanceOfCreateDifferenceMatteRequest(value: object): value is 
 /**
  * Decodes JSON data into `CreateDifferenceMatteRequest`.
  */
-export function CreateDifferenceMatteRequestFromJSON(json: any): CreateDifferenceMatteRequest {
-    return CreateDifferenceMatteRequestFromJSONTyped(json, false);
+export function CreateDifferenceMatteRequestFromWire(json: any): CreateDifferenceMatteRequest {
+    return CreateDifferenceMatteRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateDifferenceMatteRequest`, optionally ignoring discriminators.
  */
-export function CreateDifferenceMatteRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateDifferenceMatteRequest {
+export function CreateDifferenceMatteRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateDifferenceMatteRequest {
     if (json == null) {
         return json;
     }
@@ -82,14 +82,14 @@ export function CreateDifferenceMatteRequestFromJSONTyped(json: any, ignoreDiscr
 /**
  * Encodes `CreateDifferenceMatteRequest` as JSON-compatible data.
  */
-export function CreateDifferenceMatteRequestToJSON(json: any): CreateDifferenceMatteRequest {
-    return CreateDifferenceMatteRequestToJSONTyped(json, false);
+export function CreateDifferenceMatteRequestToWire(json: any): CreateDifferenceMatteRequest {
+    return CreateDifferenceMatteRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateDifferenceMatteRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateDifferenceMatteRequestToJSONTyped(value?: CreateDifferenceMatteRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateDifferenceMatteRequestToWireTyped(value?: CreateDifferenceMatteRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

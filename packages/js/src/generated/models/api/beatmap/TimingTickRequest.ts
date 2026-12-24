@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Beatmap } from '../../beatmap/Beatmap';
 import {
-    BeatmapFromJSON,
-    BeatmapFromJSONTyped,
-    BeatmapToJSON,
-    BeatmapToJSONTyped,
+    BeatmapFromWire,
+    BeatmapFromWireTyped,
+    BeatmapToWire,
+    BeatmapToWireTyped,
 } from '../../beatmap/Beatmap';
 
 /**
@@ -60,20 +60,20 @@ export function instanceOfTimingTickRequest(value: object): value is TimingTickR
 /**
  * Decodes JSON data into `TimingTickRequest`.
  */
-export function TimingTickRequestFromJSON(json: any): TimingTickRequest {
-    return TimingTickRequestFromJSONTyped(json, false);
+export function TimingTickRequestFromWire(json: any): TimingTickRequest {
+    return TimingTickRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimingTickRequest`, optionally ignoring discriminators.
  */
-export function TimingTickRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimingTickRequest {
+export function TimingTickRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TimingTickRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'beatmap': BeatmapFromJSON(json['beatmap']),
+        'beatmap': BeatmapFromWire(json['beatmap']),
         'endTime': json['endTime'],
         'snapDivisor': json['snapDivisor'],
         'startTime': json['startTime'],
@@ -83,21 +83,21 @@ export function TimingTickRequestFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `TimingTickRequest` as JSON-compatible data.
  */
-export function TimingTickRequestToJSON(json: any): TimingTickRequest {
-    return TimingTickRequestToJSONTyped(json, false);
+export function TimingTickRequestToWire(json: any): TimingTickRequest {
+    return TimingTickRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimingTickRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimingTickRequestToJSONTyped(value?: TimingTickRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TimingTickRequestToWireTyped(value?: TimingTickRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'beatmap': BeatmapToJSON(value['beatmap']),
+        'beatmap': BeatmapToWire(value['beatmap']),
         'endTime': value['endTime'],
         'snapDivisor': value['snapDivisor'],
         'startTime': value['startTime'],

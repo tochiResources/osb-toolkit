@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { PerspectiveEffectsAPI } from '../../../../api/effects/PerspectiveEffectsAPI';
 import type { Color4 } from '../../../../models/color/Color4';
 import type { Effect } from '../../../../models/effects/Effect';
@@ -64,7 +63,7 @@ export abstract class PerspectiveEffects {
             : (() => {
                   throw new TypeError(`create3DCameraTracker: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new PerspectiveEffectsAPI(this.configuration).create3DCameraTracker(options));
+        return new PerspectiveEffectsAPI(this.configuration).create3DCameraTracker(options);
     }
 
     /**
@@ -106,7 +105,7 @@ export abstract class PerspectiveEffects {
             : (() => {
                   throw new TypeError(`create3DGlasses: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new PerspectiveEffectsAPI(this.configuration).create3DGlasses(options));
+        return new PerspectiveEffectsAPI(this.configuration).create3DGlasses(options);
     }
 
     /**
@@ -144,7 +143,7 @@ export abstract class PerspectiveEffects {
             : (() => {
                   throw new TypeError(`createBevelAlpha: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new PerspectiveEffectsAPI(this.configuration).createBevelAlpha(options));
+        return new PerspectiveEffectsAPI(this.configuration).createBevelAlpha(options);
     }
 
     /**
@@ -182,7 +181,7 @@ export abstract class PerspectiveEffects {
             : (() => {
                   throw new TypeError(`createBevelEdges: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new PerspectiveEffectsAPI(this.configuration).createBevelEdges(options));
+        return new PerspectiveEffectsAPI(this.configuration).createBevelEdges(options);
     }
 
     /**
@@ -234,7 +233,7 @@ export abstract class PerspectiveEffects {
             : (() => {
                   throw new TypeError(`createCylinderWrap: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new PerspectiveEffectsAPI(this.configuration).createCylinderWrap(options));
+        return new PerspectiveEffectsAPI(this.configuration).createCylinderWrap(options);
     }
 
     /**
@@ -274,7 +273,7 @@ export abstract class PerspectiveEffects {
             : (() => {
                   throw new TypeError(`createDropShadow: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new PerspectiveEffectsAPI(this.configuration).createDropShadow(options));
+        return new PerspectiveEffectsAPI(this.configuration).createDropShadow(options);
     }
 
     /**
@@ -313,7 +312,7 @@ export abstract class PerspectiveEffects {
             : (() => {
                   throw new TypeError(`createEnvironmentMap: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new PerspectiveEffectsAPI(this.configuration).createEnvironmentMap(options));
+        return new PerspectiveEffectsAPI(this.configuration).createEnvironmentMap(options);
     }
 
     /**
@@ -356,7 +355,7 @@ export abstract class PerspectiveEffects {
             : (() => {
                   throw new TypeError(`createRadialShadow: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new PerspectiveEffectsAPI(this.configuration).createRadialShadow(options));
+        return new PerspectiveEffectsAPI(this.configuration).createRadialShadow(options);
     }
 
     /**
@@ -410,7 +409,7 @@ export abstract class PerspectiveEffects {
             : (() => {
                   throw new TypeError(`createSphereWrap: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new PerspectiveEffectsAPI(this.configuration).createSphereWrap(options));
+        return new PerspectiveEffectsAPI(this.configuration).createSphereWrap(options);
     }
 
     /**
@@ -453,6 +452,6 @@ export abstract class PerspectiveEffects {
             : (() => {
                   throw new TypeError(`createSurfaceSpotlight: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new PerspectiveEffectsAPI(this.configuration).createSurfaceSpotlight(options));
+        return new PerspectiveEffectsAPI(this.configuration).createSurfaceSpotlight(options);
     }
 }

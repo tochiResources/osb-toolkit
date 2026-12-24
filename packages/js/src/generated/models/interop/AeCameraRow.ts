@@ -77,14 +77,14 @@ export function instanceOfAeCameraRow(value: object): value is AeCameraRow {
 /**
  * Decodes JSON data into `AeCameraRow`.
  */
-export function AeCameraRowFromJSON(json: any): AeCameraRow {
-    return AeCameraRowFromJSONTyped(json, false);
+export function AeCameraRowFromWire(json: any): AeCameraRow {
+    return AeCameraRowFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeCameraRow`, optionally ignoring discriminators.
  */
-export function AeCameraRowFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeCameraRow {
+export function AeCameraRowFromWireTyped(json: any, ignoreDiscriminator: boolean): AeCameraRow {
     if (json == null) {
         return json;
     }
@@ -107,14 +107,14 @@ export function AeCameraRowFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `AeCameraRow` as JSON-compatible data.
  */
-export function AeCameraRowToJSON(json: any): AeCameraRow {
-    return AeCameraRowToJSONTyped(json, false);
+export function AeCameraRowToWire(json: any): AeCameraRow {
+    return AeCameraRowToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeCameraRow` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeCameraRowToJSONTyped(value?: AeCameraRow | null, ignoreDiscriminator: boolean = false): any {
+export function AeCameraRowToWireTyped(value?: AeCameraRow | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

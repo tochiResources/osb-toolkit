@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
-    Object3dFromJSON,
-    Object3dFromJSONTyped,
-    Object3dToJSON,
-    Object3dToJSONTyped,
+    Object3dFromWire,
+    Object3dFromWireTyped,
+    Object3dToWire,
+    Object3dToWireTyped,
 } from '../../storyboard/Object3d';
 
 /**
@@ -44,41 +44,41 @@ export function instanceOfOptionalObject3dResult(value: object): value is Option
 /**
  * Decodes JSON data into `OptionalObject3dResult`.
  */
-export function OptionalObject3dResultFromJSON(json: any): OptionalObject3dResult {
-    return OptionalObject3dResultFromJSONTyped(json, false);
+export function OptionalObject3dResultFromWire(json: any): OptionalObject3dResult {
+    return OptionalObject3dResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OptionalObject3dResult`, optionally ignoring discriminators.
  */
-export function OptionalObject3dResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptionalObject3dResult {
+export function OptionalObject3dResultFromWireTyped(json: any, ignoreDiscriminator: boolean): OptionalObject3dResult {
     if (json == null) {
         return json;
     }
     return {
         
-        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromJSON(json['object']),
+        'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromWire(json['object']),
     };
 }
 
 /**
  * Encodes `OptionalObject3dResult` as JSON-compatible data.
  */
-export function OptionalObject3dResultToJSON(json: any): OptionalObject3dResult {
-    return OptionalObject3dResultToJSONTyped(json, false);
+export function OptionalObject3dResultToWire(json: any): OptionalObject3dResult {
+    return OptionalObject3dResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `OptionalObject3dResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OptionalObject3dResultToJSONTyped(value?: OptionalObject3dResult | null, ignoreDiscriminator: boolean = false): any {
+export function OptionalObject3dResultToWireTyped(value?: OptionalObject3dResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'object': Object3dToJSON(value['object']),
+        'object': Object3dToWire(value['object']),
     };
 }
 

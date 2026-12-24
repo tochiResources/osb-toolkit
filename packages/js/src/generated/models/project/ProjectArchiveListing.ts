@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { ArchiveEntryInfo } from './ArchiveEntryInfo';
 import {
-    ArchiveEntryInfoFromJSON,
-    ArchiveEntryInfoFromJSONTyped,
-    ArchiveEntryInfoToJSON,
-    ArchiveEntryInfoToJSONTyped,
+    ArchiveEntryInfoFromWire,
+    ArchiveEntryInfoFromWireTyped,
+    ArchiveEntryInfoToWire,
+    ArchiveEntryInfoToWireTyped,
 } from './ArchiveEntryInfo';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfProjectArchiveListing(value: object): value is Project
 /**
  * Decodes JSON data into `ProjectArchiveListing`.
  */
-export function ProjectArchiveListingFromJSON(json: any): ProjectArchiveListing {
-    return ProjectArchiveListingFromJSONTyped(json, false);
+export function ProjectArchiveListingFromWire(json: any): ProjectArchiveListing {
+    return ProjectArchiveListingFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ProjectArchiveListing`, optionally ignoring discriminators.
  */
-export function ProjectArchiveListingFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProjectArchiveListing {
+export function ProjectArchiveListingFromWireTyped(json: any, ignoreDiscriminator: boolean): ProjectArchiveListing {
     if (json == null) {
         return json;
     }
     return {
         
-        'entries': ((json['entries'] as Array<any>).map(ArchiveEntryInfoFromJSON)),
+        'entries': ((json['entries'] as Array<any>).map(ArchiveEntryInfoFromWire)),
     };
 }
 
 /**
  * Encodes `ProjectArchiveListing` as JSON-compatible data.
  */
-export function ProjectArchiveListingToJSON(json: any): ProjectArchiveListing {
-    return ProjectArchiveListingToJSONTyped(json, false);
+export function ProjectArchiveListingToWire(json: any): ProjectArchiveListing {
+    return ProjectArchiveListingToWireTyped(json, false);
 }
 
 /**
  * Encodes `ProjectArchiveListing` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ProjectArchiveListingToJSONTyped(value?: ProjectArchiveListing | null, ignoreDiscriminator: boolean = false): any {
+export function ProjectArchiveListingToWireTyped(value?: ProjectArchiveListing | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'entries': ((value['entries'] as Array<any>).map(ArchiveEntryInfoToJSON)),
+        'entries': ((value['entries'] as Array<any>).map(ArchiveEntryInfoToWire)),
     };
 }
 

@@ -15,52 +15,52 @@
 import { mapValues } from '../../runtime';
 import type { AeCryptomatte } from './AeCryptomatte';
 import {
-    AeCryptomatteFromJSON,
-    AeCryptomatteFromJSONTyped,
-    AeCryptomatteToJSON,
-    AeCryptomatteToJSONTyped,
+    AeCryptomatteFromWire,
+    AeCryptomatteFromWireTyped,
+    AeCryptomatteToWire,
+    AeCryptomatteToWireTyped,
 } from './AeCryptomatte';
 import type { AeCurves } from './AeCurves';
 import {
-    AeCurvesFromJSON,
-    AeCurvesFromJSONTyped,
-    AeCurvesToJSON,
-    AeCurvesToJSONTyped,
+    AeCurvesFromWire,
+    AeCurvesFromWireTyped,
+    AeCurvesToWire,
+    AeCurvesToWireTyped,
 } from './AeCurves';
 import type { AeExpression } from './AeExpression';
 import {
-    AeExpressionFromJSON,
-    AeExpressionFromJSONTyped,
-    AeExpressionToJSON,
-    AeExpressionToJSONTyped,
+    AeExpressionFromWire,
+    AeExpressionFromWireTyped,
+    AeExpressionToWire,
+    AeExpressionToWireTyped,
 } from './AeExpression';
 import type { AeExtractor } from './AeExtractor';
 import {
-    AeExtractorFromJSON,
-    AeExtractorFromJSONTyped,
-    AeExtractorToJSON,
-    AeExtractorToJSONTyped,
+    AeExtractorFromWire,
+    AeExtractorFromWireTyped,
+    AeExtractorToWire,
+    AeExtractorToWireTyped,
 } from './AeExtractor';
 import type { AeHueSaturation } from './AeHueSaturation';
 import {
-    AeHueSaturationFromJSON,
-    AeHueSaturationFromJSONTyped,
-    AeHueSaturationToJSON,
-    AeHueSaturationToJSONTyped,
+    AeHueSaturationFromWire,
+    AeHueSaturationFromWireTyped,
+    AeHueSaturationToWire,
+    AeHueSaturationToWireTyped,
 } from './AeHueSaturation';
 import type { AeLevels } from './AeLevels';
 import {
-    AeLevelsFromJSON,
-    AeLevelsFromJSONTyped,
-    AeLevelsToJSON,
-    AeLevelsToJSONTyped,
+    AeLevelsFromWire,
+    AeLevelsFromWireTyped,
+    AeLevelsToWire,
+    AeLevelsToWireTyped,
 } from './AeLevels';
 import type { AeMeshWarp } from './AeMeshWarp';
 import {
-    AeMeshWarpFromJSON,
-    AeMeshWarpFromJSONTyped,
-    AeMeshWarpToJSON,
-    AeMeshWarpToJSONTyped,
+    AeMeshWarpFromWire,
+    AeMeshWarpFromWireTyped,
+    AeMeshWarpToWire,
+    AeMeshWarpToWireTyped,
 } from './AeMeshWarp';
 
 /**
@@ -162,14 +162,14 @@ export function instanceOfAeEffect(value: object): value is AeEffect {
 /**
  * Decodes JSON data into `AeEffect`.
  */
-export function AeEffectFromJSON(json: any): AeEffect {
-    return AeEffectFromJSONTyped(json, false);
+export function AeEffectFromWire(json: any): AeEffect {
+    return AeEffectFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeEffect`, optionally ignoring discriminators.
  */
-export function AeEffectFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeEffect {
+export function AeEffectFromWireTyped(json: any, ignoreDiscriminator: boolean): AeEffect {
     if (json == null) {
         return json;
     }
@@ -177,22 +177,22 @@ export function AeEffectFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         
         'arbitrary': json['arbitrary'] === undefined ? undefined : json['arbitrary'] === null ? null : json['arbitrary'],
         'category': json['category'] === undefined ? undefined : json['category'] === null ? null : json['category'],
-        'cryptomatte': json['cryptomatte'] === undefined ? undefined : json['cryptomatte'] === null ? null : AeCryptomatteFromJSON(json['cryptomatte']),
-        'curves': json['curves'] === undefined ? undefined : json['curves'] === null ? null : AeCurvesFromJSON(json['curves']),
+        'cryptomatte': json['cryptomatte'] === undefined ? undefined : json['cryptomatte'] === null ? null : AeCryptomatteFromWire(json['cryptomatte']),
+        'curves': json['curves'] === undefined ? undefined : json['curves'] === null ? null : AeCurvesFromWire(json['curves']),
         'defaults': json['defaults'] === undefined ? undefined : json['defaults'] === null ? null : json['defaults'],
         'definitionSource': json['definitionSource'] === undefined ? undefined : json['definitionSource'] === null ? null : json['definitionSource'],
         'displayName': json['displayName'] === undefined ? undefined : json['displayName'] === null ? null : json['displayName'],
         'effectIndex': json['effectIndex'] == null ? undefined : json['effectIndex'],
         'effectType': json['effectType'] == null ? undefined : json['effectType'],
         'enabled': json['enabled'] == null ? undefined : json['enabled'],
-        'expressions': json['expressions'] == null ? undefined : ((json['expressions'] as Array<any>).map(AeExpressionFromJSON)),
-        'extractor': json['extractor'] === undefined ? undefined : json['extractor'] === null ? null : AeExtractorFromJSON(json['extractor']),
-        'hueSaturation': json['hueSaturation'] === undefined ? undefined : json['hueSaturation'] === null ? null : AeHueSaturationFromJSON(json['hueSaturation']),
+        'expressions': json['expressions'] == null ? undefined : ((json['expressions'] as Array<any>).map(AeExpressionFromWire)),
+        'extractor': json['extractor'] === undefined ? undefined : json['extractor'] === null ? null : AeExtractorFromWire(json['extractor']),
+        'hueSaturation': json['hueSaturation'] === undefined ? undefined : json['hueSaturation'] === null ? null : AeHueSaturationFromWire(json['hueSaturation']),
         'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
         'identifierChannel': json['identifierChannel'] === undefined ? undefined : json['identifierChannel'] === null ? null : json['identifierChannel'],
-        'levels': json['levels'] === undefined ? undefined : json['levels'] === null ? null : AeLevelsFromJSON(json['levels']),
+        'levels': json['levels'] === undefined ? undefined : json['levels'] === null ? null : AeLevelsFromWire(json['levels']),
         'matchName': json['matchName'] == null ? undefined : json['matchName'],
-        'meshWarp': json['meshWarp'] === undefined ? undefined : json['meshWarp'] === null ? null : AeMeshWarpFromJSON(json['meshWarp']),
+        'meshWarp': json['meshWarp'] === undefined ? undefined : json['meshWarp'] === null ? null : AeMeshWarpFromWire(json['meshWarp']),
         'paramDefinitions': json['paramDefinitions'] === undefined ? undefined : json['paramDefinitions'] === null ? null : json['paramDefinitions'],
         'params': json['params'] === undefined ? undefined : json['params'] === null ? null : json['params'],
     };
@@ -201,14 +201,14 @@ export function AeEffectFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
 /**
  * Encodes `AeEffect` as JSON-compatible data.
  */
-export function AeEffectToJSON(json: any): AeEffect {
-    return AeEffectToJSONTyped(json, false);
+export function AeEffectToWire(json: any): AeEffect {
+    return AeEffectToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeEffect` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeEffectToJSONTyped(value?: AeEffect | null, ignoreDiscriminator: boolean = false): any {
+export function AeEffectToWireTyped(value?: AeEffect | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -217,22 +217,22 @@ export function AeEffectToJSONTyped(value?: AeEffect | null, ignoreDiscriminator
         
         'arbitrary': value['arbitrary'],
         'category': value['category'],
-        'cryptomatte': AeCryptomatteToJSON(value['cryptomatte']),
-        'curves': AeCurvesToJSON(value['curves']),
+        'cryptomatte': AeCryptomatteToWire(value['cryptomatte']),
+        'curves': AeCurvesToWire(value['curves']),
         'defaults': value['defaults'],
         'definitionSource': value['definitionSource'],
         'displayName': value['displayName'],
         'effectIndex': value['effectIndex'],
         'effectType': value['effectType'],
         'enabled': value['enabled'],
-        'expressions': value['expressions'] == null ? undefined : ((value['expressions'] as Array<any>).map(AeExpressionToJSON)),
-        'extractor': AeExtractorToJSON(value['extractor']),
-        'hueSaturation': AeHueSaturationToJSON(value['hueSaturation']),
+        'expressions': value['expressions'] == null ? undefined : ((value['expressions'] as Array<any>).map(AeExpressionToWire)),
+        'extractor': AeExtractorToWire(value['extractor']),
+        'hueSaturation': AeHueSaturationToWire(value['hueSaturation']),
         'id': value['id'],
         'identifierChannel': value['identifierChannel'],
-        'levels': AeLevelsToJSON(value['levels']),
+        'levels': AeLevelsToWire(value['levels']),
         'matchName': value['matchName'],
-        'meshWarp': AeMeshWarpToJSON(value['meshWarp']),
+        'meshWarp': AeMeshWarpToWire(value['meshWarp']),
         'paramDefinitions': value['paramDefinitions'],
         'params': value['params'],
     };

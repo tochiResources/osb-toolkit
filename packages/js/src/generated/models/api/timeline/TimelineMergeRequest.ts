@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { TimelineTree } from '../../timeline/TimelineTree';
 import {
-    TimelineTreeFromJSON,
-    TimelineTreeFromJSONTyped,
-    TimelineTreeToJSON,
-    TimelineTreeToJSONTyped,
+    TimelineTreeFromWire,
+    TimelineTreeFromWireTyped,
+    TimelineTreeToWire,
+    TimelineTreeToWireTyped,
 } from '../../timeline/TimelineTree';
 
 /**
@@ -50,43 +50,43 @@ export function instanceOfTimelineMergeRequest(value: object): value is Timeline
 /**
  * Decodes JSON data into `TimelineMergeRequest`.
  */
-export function TimelineMergeRequestFromJSON(json: any): TimelineMergeRequest {
-    return TimelineMergeRequestFromJSONTyped(json, false);
+export function TimelineMergeRequestFromWire(json: any): TimelineMergeRequest {
+    return TimelineMergeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineMergeRequest`, optionally ignoring discriminators.
  */
-export function TimelineMergeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineMergeRequest {
+export function TimelineMergeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineMergeRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'other': TimelineTreeFromJSON(json['other']),
-        'timeline': TimelineTreeFromJSON(json['timeline']),
+        'other': TimelineTreeFromWire(json['other']),
+        'timeline': TimelineTreeFromWire(json['timeline']),
     };
 }
 
 /**
  * Encodes `TimelineMergeRequest` as JSON-compatible data.
  */
-export function TimelineMergeRequestToJSON(json: any): TimelineMergeRequest {
-    return TimelineMergeRequestToJSONTyped(json, false);
+export function TimelineMergeRequestToWire(json: any): TimelineMergeRequest {
+    return TimelineMergeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineMergeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineMergeRequestToJSONTyped(value?: TimelineMergeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineMergeRequestToWireTyped(value?: TimelineMergeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'other': TimelineTreeToJSON(value['other']),
-        'timeline': TimelineTreeToJSON(value['timeline']),
+        'other': TimelineTreeToWire(value['other']),
+        'timeline': TimelineTreeToWire(value['timeline']),
     };
 }
 

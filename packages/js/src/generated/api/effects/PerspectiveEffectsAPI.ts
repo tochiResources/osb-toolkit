@@ -15,58 +15,58 @@
 import * as runtime from '../../runtime';
 import {
     type Create3DCameraTrackerRequest,
-    Create3DCameraTrackerRequestFromJSON,
-    Create3DCameraTrackerRequestToJSON,
+    Create3DCameraTrackerRequestFromWire,
+    Create3DCameraTrackerRequestToWire,
 } from '../../models/index';
 import {
     type Create3DGlassesRequest,
-    Create3DGlassesRequestFromJSON,
-    Create3DGlassesRequestToJSON,
+    Create3DGlassesRequestFromWire,
+    Create3DGlassesRequestToWire,
 } from '../../models/index';
 import {
     type CreateBevelAlphaRequest,
-    CreateBevelAlphaRequestFromJSON,
-    CreateBevelAlphaRequestToJSON,
+    CreateBevelAlphaRequestFromWire,
+    CreateBevelAlphaRequestToWire,
 } from '../../models/index';
 import {
     type CreateBevelEdgesRequest,
-    CreateBevelEdgesRequestFromJSON,
-    CreateBevelEdgesRequestToJSON,
+    CreateBevelEdgesRequestFromWire,
+    CreateBevelEdgesRequestToWire,
 } from '../../models/index';
 import {
     type CreateCylinderWrapRequest,
-    CreateCylinderWrapRequestFromJSON,
-    CreateCylinderWrapRequestToJSON,
+    CreateCylinderWrapRequestFromWire,
+    CreateCylinderWrapRequestToWire,
 } from '../../models/index';
 import {
     type CreateDropShadowRequest,
-    CreateDropShadowRequestFromJSON,
-    CreateDropShadowRequestToJSON,
+    CreateDropShadowRequestFromWire,
+    CreateDropShadowRequestToWire,
 } from '../../models/index';
 import {
     type CreateEnvironmentMapRequest,
-    CreateEnvironmentMapRequestFromJSON,
-    CreateEnvironmentMapRequestToJSON,
+    CreateEnvironmentMapRequestFromWire,
+    CreateEnvironmentMapRequestToWire,
 } from '../../models/index';
 import {
     type CreateRadialShadowRequest,
-    CreateRadialShadowRequestFromJSON,
-    CreateRadialShadowRequestToJSON,
+    CreateRadialShadowRequestFromWire,
+    CreateRadialShadowRequestToWire,
 } from '../../models/index';
 import {
     type CreateSphereWrapRequest,
-    CreateSphereWrapRequestFromJSON,
-    CreateSphereWrapRequestToJSON,
+    CreateSphereWrapRequestFromWire,
+    CreateSphereWrapRequestToWire,
 } from '../../models/index';
 import {
     type CreateSurfaceSpotlightRequest,
-    CreateSurfaceSpotlightRequestFromJSON,
-    CreateSurfaceSpotlightRequestToJSON,
+    CreateSurfaceSpotlightRequestFromWire,
+    CreateSurfaceSpotlightRequestToWire,
 } from '../../models/index';
 import {
     type Effect,
-    EffectFromJSON,
-    EffectToJSON,
+    EffectFromWire,
+    EffectToWire,
 } from '../../models/index';
 
 /**
@@ -97,9 +97,10 @@ export class PerspectiveEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Create3DCameraTrackerRequestToJSON(requestParameters['create3DCameraTrackerRequest']),
+            body: Create3DCameraTrackerRequestToWire(create3DCameraTrackerRequest),
+            onProgress: (create3DCameraTrackerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -124,9 +125,10 @@ export class PerspectiveEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Create3DGlassesRequestToJSON(requestParameters['create3DGlassesRequest']),
+            body: Create3DGlassesRequestToWire(create3DGlassesRequest),
+            onProgress: (create3DGlassesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -151,9 +153,10 @@ export class PerspectiveEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateBevelAlphaRequestToJSON(requestParameters['createBevelAlphaRequest']),
+            body: CreateBevelAlphaRequestToWire(createBevelAlphaRequest),
+            onProgress: (createBevelAlphaRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -178,9 +181,10 @@ export class PerspectiveEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateBevelEdgesRequestToJSON(requestParameters['createBevelEdgesRequest']),
+            body: CreateBevelEdgesRequestToWire(createBevelEdgesRequest),
+            onProgress: (createBevelEdgesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -205,9 +209,10 @@ export class PerspectiveEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateCylinderWrapRequestToJSON(requestParameters['createCylinderWrapRequest']),
+            body: CreateCylinderWrapRequestToWire(createCylinderWrapRequest),
+            onProgress: (createCylinderWrapRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -232,9 +237,10 @@ export class PerspectiveEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateDropShadowRequestToJSON(requestParameters['createDropShadowRequest']),
+            body: CreateDropShadowRequestToWire(createDropShadowRequest),
+            onProgress: (createDropShadowRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -259,9 +265,10 @@ export class PerspectiveEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateEnvironmentMapRequestToJSON(requestParameters['createEnvironmentMapRequest']),
+            body: CreateEnvironmentMapRequestToWire(createEnvironmentMapRequest),
+            onProgress: (createEnvironmentMapRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -286,9 +293,10 @@ export class PerspectiveEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateRadialShadowRequestToJSON(requestParameters['createRadialShadowRequest']),
+            body: CreateRadialShadowRequestToWire(createRadialShadowRequest),
+            onProgress: (createRadialShadowRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -313,9 +321,10 @@ export class PerspectiveEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateSphereWrapRequestToJSON(requestParameters['createSphereWrapRequest']),
+            body: CreateSphereWrapRequestToWire(createSphereWrapRequest),
+            onProgress: (createSphereWrapRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
     /**
@@ -340,9 +349,10 @@ export class PerspectiveEffectsAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: CreateSurfaceSpotlightRequestToJSON(requestParameters['createSurfaceSpotlightRequest']),
+            body: CreateSurfaceSpotlightRequestToWire(createSurfaceSpotlightRequest),
+            onProgress: (createSurfaceSpotlightRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return EffectFromJSON(response.json());
+        return EffectFromWire(response.json());
     }
 
 }

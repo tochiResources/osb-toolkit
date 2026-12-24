@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
-    Object3dFromJSON,
-    Object3dFromJSONTyped,
-    Object3dToJSON,
-    Object3dToJSONTyped,
+    Object3dFromWire,
+    Object3dFromWireTyped,
+    Object3dToWire,
+    Object3dToWireTyped,
 } from '../../storyboard/Object3d';
 
 /**
@@ -50,35 +50,35 @@ export function instanceOfObject3dExcludeRequest(value: object): value is Object
 /**
  * Decodes JSON data into `Object3dExcludeRequest`.
  */
-export function Object3dExcludeRequestFromJSON(json: any): Object3dExcludeRequest {
-    return Object3dExcludeRequestFromJSONTyped(json, false);
+export function Object3dExcludeRequestFromWire(json: any): Object3dExcludeRequest {
+    return Object3dExcludeRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Object3dExcludeRequest`, optionally ignoring discriminators.
  */
-export function Object3dExcludeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object3dExcludeRequest {
+export function Object3dExcludeRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Object3dExcludeRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'exclude': json['exclude'],
-        'object': Object3dFromJSON(json['object']),
+        'object': Object3dFromWire(json['object']),
     };
 }
 
 /**
  * Encodes `Object3dExcludeRequest` as JSON-compatible data.
  */
-export function Object3dExcludeRequestToJSON(json: any): Object3dExcludeRequest {
-    return Object3dExcludeRequestToJSONTyped(json, false);
+export function Object3dExcludeRequestToWire(json: any): Object3dExcludeRequest {
+    return Object3dExcludeRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Object3dExcludeRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Object3dExcludeRequestToJSONTyped(value?: Object3dExcludeRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Object3dExcludeRequestToWireTyped(value?: Object3dExcludeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -86,7 +86,7 @@ export function Object3dExcludeRequestToJSONTyped(value?: Object3dExcludeRequest
     return {
         
         'exclude': value['exclude'],
-        'object': Object3dToJSON(value['object']),
+        'object': Object3dToWire(value['object']),
     };
 }
 

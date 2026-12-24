@@ -45,28 +45,28 @@ export function instanceOfAxisAnchor(value: any): boolean {
 /**
  * Decodes JSON data into `AxisAnchor`.
  */
-export function AxisAnchorFromJSON(json: any): AxisAnchor {
-    return AxisAnchorFromJSONTyped(json, false);
+export function AxisAnchorFromWire(json: any): AxisAnchor {
+    return AxisAnchorFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AxisAnchor`, optionally ignoring discriminators.
  */
-export function AxisAnchorFromJSONTyped(json: any, ignoreDiscriminator: boolean): AxisAnchor {
+export function AxisAnchorFromWireTyped(json: any, ignoreDiscriminator: boolean): AxisAnchor {
     return json as AxisAnchor;
 }
 
 /**
  * Encodes `AxisAnchor` as JSON-compatible data.
  */
-export function AxisAnchorToJSON(value?: AxisAnchor | null): any {
+export function AxisAnchorToWire(value?: AxisAnchor | null): any {
     return value as any;
 }
 
 /**
  * Encodes `AxisAnchor` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AxisAnchorToJSONTyped(value: any, ignoreDiscriminator: boolean): AxisAnchor {
+export function AxisAnchorToWireTyped(value: any, ignoreDiscriminator: boolean): AxisAnchor {
     return value as AxisAnchor;
 }
 

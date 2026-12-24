@@ -16,31 +16,31 @@ import { mapValues } from '../../runtime';
 import type { Object2dState as ParentModel } from './Object2dState';
 import type { Color4 } from '../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../color/Color4';
 import type { Object2dState } from './Object2dState';
 import {
-    Object2dStateFromJSON,
-    Object2dStateFromJSONTyped,
-    Object2dStateToJSON,
-    Object2dStateToJSONTyped,
+    Object2dStateFromWire,
+    Object2dStateFromWireTyped,
+    Object2dStateToWire,
+    Object2dStateToWireTyped,
 } from './Object2dState';
 import type { OsbOrigin } from '../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../core/OsbOrigin';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -92,73 +92,73 @@ export function instanceOfNode2dState(value: object): value is Node2dState {
 /**
  * Decodes JSON data into `Node2dState`.
  */
-export function Node2dStateFromJSON(json: any): Node2dState {
-    return Node2dStateFromJSONTyped(json, false);
+export function Node2dStateFromWire(json: any): Node2dState {
+    return Node2dStateFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node2dState`, optionally ignoring discriminators.
  */
-export function Node2dStateFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node2dState {
+export function Node2dStateFromWireTyped(json: any, ignoreDiscriminator: boolean): Node2dState {
     if (json == null) {
         return json;
     }
     return {
         
-        'anchor': json['anchor'] == null ? undefined : Vector2FromJSON(json['anchor']),
-        'color': json['color'] == null ? undefined : Color4FromJSON(json['color']),
+        'anchor': json['anchor'] == null ? undefined : Vector2FromWire(json['anchor']),
+        'color': json['color'] == null ? undefined : Color4FromWire(json['color']),
         'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
         'dofLevel': json['dofLevel'] == null ? undefined : json['dofLevel'],
         'lodDisabled': json['lodDisabled'] == null ? undefined : json['lodDisabled'],
         'lodLevel': json['lodLevel'] == null ? undefined : json['lodLevel'],
         'opacity': json['opacity'] == null ? undefined : json['opacity'],
-        'position': json['position'] == null ? undefined : Vector2FromJSON(json['position']),
+        'position': json['position'] == null ? undefined : Vector2FromWire(json['position']),
         'rotation': json['rotation'] == null ? undefined : json['rotation'],
-        'scale': json['scale'] == null ? undefined : Vector2FromJSON(json['scale']),
-        'origin': json['origin'] == null ? undefined : OsbOriginFromJSON(json['origin']),
-        'worldAnchor': json['worldAnchor'] == null ? undefined : Vector2FromJSON(json['worldAnchor']),
-        'worldColor': json['worldColor'] == null ? undefined : Color4FromJSON(json['worldColor']),
+        'scale': json['scale'] == null ? undefined : Vector2FromWire(json['scale']),
+        'origin': json['origin'] == null ? undefined : OsbOriginFromWire(json['origin']),
+        'worldAnchor': json['worldAnchor'] == null ? undefined : Vector2FromWire(json['worldAnchor']),
+        'worldColor': json['worldColor'] == null ? undefined : Color4FromWire(json['worldColor']),
         'worldOpacity': json['worldOpacity'] == null ? undefined : json['worldOpacity'],
-        'worldPosition': json['worldPosition'] == null ? undefined : Vector2FromJSON(json['worldPosition']),
+        'worldPosition': json['worldPosition'] == null ? undefined : Vector2FromWire(json['worldPosition']),
         'worldRotation': json['worldRotation'] == null ? undefined : json['worldRotation'],
-        'worldScale': json['worldScale'] == null ? undefined : Vector2FromJSON(json['worldScale']),
+        'worldScale': json['worldScale'] == null ? undefined : Vector2FromWire(json['worldScale']),
     };
 }
 
 /**
  * Encodes `Node2dState` as JSON-compatible data.
  */
-export function Node2dStateToJSON(json: any): Node2dState {
-    return Node2dStateToJSONTyped(json, false);
+export function Node2dStateToWire(json: any): Node2dState {
+    return Node2dStateToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node2dState` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node2dStateToJSONTyped(value?: Node2dState | null, ignoreDiscriminator: boolean = false): any {
+export function Node2dStateToWireTyped(value?: Node2dState | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'anchor': Vector2ToJSON(value['anchor']),
-        'color': Color4ToJSON(value['color']),
+        'anchor': Vector2ToWire(value['anchor']),
+        'color': Color4ToWire(value['color']),
         'dofDisabled': value['dofDisabled'],
         'dofLevel': value['dofLevel'],
         'lodDisabled': value['lodDisabled'],
         'lodLevel': value['lodLevel'],
         'opacity': value['opacity'],
-        'position': Vector2ToJSON(value['position']),
+        'position': Vector2ToWire(value['position']),
         'rotation': value['rotation'],
-        'scale': Vector2ToJSON(value['scale']),
-        'origin': OsbOriginToJSON(value['origin']),
-        'worldAnchor': Vector2ToJSON(value['worldAnchor']),
-        'worldColor': Color4ToJSON(value['worldColor']),
+        'scale': Vector2ToWire(value['scale']),
+        'origin': OsbOriginToWire(value['origin']),
+        'worldAnchor': Vector2ToWire(value['worldAnchor']),
+        'worldColor': Color4ToWire(value['worldColor']),
         'worldOpacity': value['worldOpacity'],
-        'worldPosition': Vector2ToJSON(value['worldPosition']),
+        'worldPosition': Vector2ToWire(value['worldPosition']),
         'worldRotation': value['worldRotation'],
-        'worldScale': Vector2ToJSON(value['worldScale']),
+        'worldScale': Vector2ToWire(value['worldScale']),
     };
 }
 

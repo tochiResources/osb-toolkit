@@ -42,14 +42,14 @@ export function instanceOfEffectLayerGetRequest(value: object): value is EffectL
 /**
  * Decodes JSON data into `EffectLayerGetRequest`.
  */
-export function EffectLayerGetRequestFromJSON(json: any): EffectLayerGetRequest {
-    return EffectLayerGetRequestFromJSONTyped(json, false);
+export function EffectLayerGetRequestFromWire(json: any): EffectLayerGetRequest {
+    return EffectLayerGetRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `EffectLayerGetRequest`, optionally ignoring discriminators.
  */
-export function EffectLayerGetRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): EffectLayerGetRequest {
+export function EffectLayerGetRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): EffectLayerGetRequest {
     if (json == null) {
         return json;
     }
@@ -63,14 +63,14 @@ export function EffectLayerGetRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `EffectLayerGetRequest` as JSON-compatible data.
  */
-export function EffectLayerGetRequestToJSON(json: any): EffectLayerGetRequest {
-    return EffectLayerGetRequestToJSONTyped(json, false);
+export function EffectLayerGetRequestToWire(json: any): EffectLayerGetRequest {
+    return EffectLayerGetRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `EffectLayerGetRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function EffectLayerGetRequestToJSONTyped(value?: EffectLayerGetRequest | null, ignoreDiscriminator: boolean = false): any {
+export function EffectLayerGetRequestToWireTyped(value?: EffectLayerGetRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

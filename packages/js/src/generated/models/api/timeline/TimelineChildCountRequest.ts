@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { TimelineTree } from '../../timeline/TimelineTree';
 import {
-    TimelineTreeFromJSON,
-    TimelineTreeFromJSONTyped,
-    TimelineTreeToJSON,
-    TimelineTreeToJSONTyped,
+    TimelineTreeFromWire,
+    TimelineTreeFromWireTyped,
+    TimelineTreeToWire,
+    TimelineTreeToWireTyped,
 } from '../../timeline/TimelineTree';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfTimelineChildCountRequest(value: object): value is Tim
 /**
  * Decodes JSON data into `TimelineChildCountRequest`.
  */
-export function TimelineChildCountRequestFromJSON(json: any): TimelineChildCountRequest {
-    return TimelineChildCountRequestFromJSONTyped(json, false);
+export function TimelineChildCountRequestFromWire(json: any): TimelineChildCountRequest {
+    return TimelineChildCountRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TimelineChildCountRequest`, optionally ignoring discriminators.
  */
-export function TimelineChildCountRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineChildCountRequest {
+export function TimelineChildCountRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): TimelineChildCountRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'timeline': TimelineTreeFromJSON(json['timeline']),
+        'timeline': TimelineTreeFromWire(json['timeline']),
     };
 }
 
 /**
  * Encodes `TimelineChildCountRequest` as JSON-compatible data.
  */
-export function TimelineChildCountRequestToJSON(json: any): TimelineChildCountRequest {
-    return TimelineChildCountRequestToJSONTyped(json, false);
+export function TimelineChildCountRequestToWire(json: any): TimelineChildCountRequest {
+    return TimelineChildCountRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `TimelineChildCountRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TimelineChildCountRequestToJSONTyped(value?: TimelineChildCountRequest | null, ignoreDiscriminator: boolean = false): any {
+export function TimelineChildCountRequestToWireTyped(value?: TimelineChildCountRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'timeline': TimelineTreeToJSON(value['timeline']),
+        'timeline': TimelineTreeToWire(value['timeline']),
     };
 }
 

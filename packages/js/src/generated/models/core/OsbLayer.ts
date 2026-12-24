@@ -47,28 +47,28 @@ export function instanceOfOsbLayer(value: any): boolean {
 /**
  * Decodes JSON data into `OsbLayer`.
  */
-export function OsbLayerFromJSON(json: any): OsbLayer {
-    return OsbLayerFromJSONTyped(json, false);
+export function OsbLayerFromWire(json: any): OsbLayer {
+    return OsbLayerFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OsbLayer`, optionally ignoring discriminators.
  */
-export function OsbLayerFromJSONTyped(json: any, ignoreDiscriminator: boolean): OsbLayer {
+export function OsbLayerFromWireTyped(json: any, ignoreDiscriminator: boolean): OsbLayer {
     return json as OsbLayer;
 }
 
 /**
  * Encodes `OsbLayer` as JSON-compatible data.
  */
-export function OsbLayerToJSON(value?: OsbLayer | null): any {
+export function OsbLayerToWire(value?: OsbLayer | null): any {
     return value as any;
 }
 
 /**
  * Encodes `OsbLayer` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OsbLayerToJSONTyped(value: any, ignoreDiscriminator: boolean): OsbLayer {
+export function OsbLayerToWireTyped(value: any, ignoreDiscriminator: boolean): OsbLayer {
     return value as OsbLayer;
 }
 

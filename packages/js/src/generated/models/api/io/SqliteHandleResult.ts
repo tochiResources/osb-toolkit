@@ -38,14 +38,14 @@ export function instanceOfSqliteHandleResult(value: object): value is SqliteHand
 /**
  * Decodes JSON data into `SqliteHandleResult`.
  */
-export function SqliteHandleResultFromJSON(json: any): SqliteHandleResult {
-    return SqliteHandleResultFromJSONTyped(json, false);
+export function SqliteHandleResultFromWire(json: any): SqliteHandleResult {
+    return SqliteHandleResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SqliteHandleResult`, optionally ignoring discriminators.
  */
-export function SqliteHandleResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): SqliteHandleResult {
+export function SqliteHandleResultFromWireTyped(json: any, ignoreDiscriminator: boolean): SqliteHandleResult {
     if (json == null) {
         return json;
     }
@@ -58,14 +58,14 @@ export function SqliteHandleResultFromJSONTyped(json: any, ignoreDiscriminator: 
 /**
  * Encodes `SqliteHandleResult` as JSON-compatible data.
  */
-export function SqliteHandleResultToJSON(json: any): SqliteHandleResult {
-    return SqliteHandleResultToJSONTyped(json, false);
+export function SqliteHandleResultToWire(json: any): SqliteHandleResult {
+    return SqliteHandleResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `SqliteHandleResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SqliteHandleResultToJSONTyped(value?: SqliteHandleResult | null, ignoreDiscriminator: boolean = false): any {
+export function SqliteHandleResultToWireTyped(value?: SqliteHandleResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

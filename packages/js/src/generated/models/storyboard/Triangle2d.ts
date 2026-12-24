@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { Channel2d } from '../keyframe/Channel2d';
 import {
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
-    Channel2dToJSONTyped,
+    Channel2dFromWire,
+    Channel2dFromWireTyped,
+    Channel2dToWire,
+    Channel2dToWireTyped,
 } from '../keyframe/Channel2d';
 import type { OsbOrigin } from '../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../core/OsbOrigin';
 
 /**
@@ -67,22 +67,22 @@ export function instanceOfTriangle2d(value: object): value is Triangle2d {
 /**
  * Decodes JSON data into `Triangle2d`.
  */
-export function Triangle2dFromJSON(json: any): Triangle2d {
-    return Triangle2dFromJSONTyped(json, false);
+export function Triangle2dFromWire(json: any): Triangle2d {
+    return Triangle2dFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Triangle2d`, optionally ignoring discriminators.
  */
-export function Triangle2dFromJSONTyped(json: any, ignoreDiscriminator: boolean): Triangle2d {
+export function Triangle2dFromWireTyped(json: any, ignoreDiscriminator: boolean): Triangle2d {
     if (json == null) {
         return json;
     }
     return {
         
         'bitmapSize': json['bitmapSize'] === undefined ? undefined : json['bitmapSize'] === null ? null : json['bitmapSize'],
-        'origin': OsbOriginFromJSON(json['origin']),
-        'points': json['points'] == null ? undefined : ((json['points'] as Array<any>).map(Channel2dFromJSON)),
+        'origin': OsbOriginFromWire(json['origin']),
+        'points': json['points'] == null ? undefined : ((json['points'] as Array<any>).map(Channel2dFromWire)),
         'texturePath': json['texturePath'],
     };
 }
@@ -90,14 +90,14 @@ export function Triangle2dFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `Triangle2d` as JSON-compatible data.
  */
-export function Triangle2dToJSON(json: any): Triangle2d {
-    return Triangle2dToJSONTyped(json, false);
+export function Triangle2dToWire(json: any): Triangle2d {
+    return Triangle2dToWireTyped(json, false);
 }
 
 /**
  * Encodes `Triangle2d` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Triangle2dToJSONTyped(value?: Triangle2d | null, ignoreDiscriminator: boolean = false): any {
+export function Triangle2dToWireTyped(value?: Triangle2d | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -105,8 +105,8 @@ export function Triangle2dToJSONTyped(value?: Triangle2d | null, ignoreDiscrimin
     return {
         
         'bitmapSize': value['bitmapSize'],
-        'origin': OsbOriginToJSON(value['origin']),
-        'points': value['points'] == null ? undefined : ((value['points'] as Array<any>).map(Channel2dToJSON)),
+        'origin': OsbOriginToWire(value['origin']),
+        'points': value['points'] == null ? undefined : ((value['points'] as Array<any>).map(Channel2dToWire)),
         'texturePath': value['texturePath'],
     };
 }

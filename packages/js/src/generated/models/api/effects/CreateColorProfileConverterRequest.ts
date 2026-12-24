@@ -61,14 +61,14 @@ export function instanceOfCreateColorProfileConverterRequest(value: object): val
 /**
  * Decodes JSON data into `CreateColorProfileConverterRequest`.
  */
-export function CreateColorProfileConverterRequestFromJSON(json: any): CreateColorProfileConverterRequest {
-    return CreateColorProfileConverterRequestFromJSONTyped(json, false);
+export function CreateColorProfileConverterRequestFromWire(json: any): CreateColorProfileConverterRequest {
+    return CreateColorProfileConverterRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateColorProfileConverterRequest`, optionally ignoring discriminators.
  */
-export function CreateColorProfileConverterRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateColorProfileConverterRequest {
+export function CreateColorProfileConverterRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateColorProfileConverterRequest {
     if (json == null) {
         return json;
     }
@@ -87,14 +87,14 @@ export function CreateColorProfileConverterRequestFromJSONTyped(json: any, ignor
 /**
  * Encodes `CreateColorProfileConverterRequest` as JSON-compatible data.
  */
-export function CreateColorProfileConverterRequestToJSON(json: any): CreateColorProfileConverterRequest {
-    return CreateColorProfileConverterRequestToJSONTyped(json, false);
+export function CreateColorProfileConverterRequestToWire(json: any): CreateColorProfileConverterRequest {
+    return CreateColorProfileConverterRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateColorProfileConverterRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateColorProfileConverterRequestToJSONTyped(value?: CreateColorProfileConverterRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateColorProfileConverterRequestToWireTyped(value?: CreateColorProfileConverterRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

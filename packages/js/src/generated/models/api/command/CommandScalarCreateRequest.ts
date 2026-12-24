@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingValueFromJSON,
-    EasingValueFromJSONTyped,
-    EasingValueToJSON,
-    EasingValueToJSONTyped,
+    EasingValueFromWire,
+    EasingValueFromWireTyped,
+    EasingValueToWire,
+    EasingValueToWireTyped,
 } from '../../easing/EasingValue';
 
 /**
@@ -62,20 +62,20 @@ export function instanceOfCommandScalarCreateRequest(value: object): value is Co
 /**
  * Decodes JSON data into `CommandScalarCreateRequest`.
  */
-export function CommandScalarCreateRequestFromJSON(json: any): CommandScalarCreateRequest {
-    return CommandScalarCreateRequestFromJSONTyped(json, false);
+export function CommandScalarCreateRequestFromWire(json: any): CommandScalarCreateRequest {
+    return CommandScalarCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandScalarCreateRequest`, optionally ignoring discriminators.
  */
-export function CommandScalarCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandScalarCreateRequest {
+export function CommandScalarCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandScalarCreateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'easing': json['easing'] == null ? undefined : EasingValueFromJSON(json['easing']),
+        'easing': json['easing'] == null ? undefined : EasingValueFromWire(json['easing']),
         'end': json['end'] === undefined ? undefined : json['end'] === null ? null : json['end'],
         'endTime': json['endTime'] === undefined ? undefined : json['endTime'] === null ? null : json['endTime'],
         'start': json['start'],
@@ -86,21 +86,21 @@ export function CommandScalarCreateRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `CommandScalarCreateRequest` as JSON-compatible data.
  */
-export function CommandScalarCreateRequestToJSON(json: any): CommandScalarCreateRequest {
-    return CommandScalarCreateRequestToJSONTyped(json, false);
+export function CommandScalarCreateRequestToWire(json: any): CommandScalarCreateRequest {
+    return CommandScalarCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandScalarCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandScalarCreateRequestToJSONTyped(value?: CommandScalarCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CommandScalarCreateRequestToWireTyped(value?: CommandScalarCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'easing': EasingValueToJSON(value['easing']),
+        'easing': EasingValueToWire(value['easing']),
         'end': value['end'],
         'endTime': value['endTime'],
         'start': value['start'],

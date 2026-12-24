@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Matrix4 } from '../../core/Matrix4';
 import {
-    Matrix4FromJSON,
-    Matrix4FromJSONTyped,
-    Matrix4ToJSON,
-    Matrix4ToJSONTyped,
+    Matrix4FromWire,
+    Matrix4FromWireTyped,
+    Matrix4ToWire,
+    Matrix4ToWireTyped,
 } from '../../core/Matrix4';
 
 /**
@@ -45,41 +45,41 @@ export function instanceOfMatrix4Result(value: object): value is Matrix4Result {
 /**
  * Decodes JSON data into `Matrix4Result`.
  */
-export function Matrix4ResultFromJSON(json: any): Matrix4Result {
-    return Matrix4ResultFromJSONTyped(json, false);
+export function Matrix4ResultFromWire(json: any): Matrix4Result {
+    return Matrix4ResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Matrix4Result`, optionally ignoring discriminators.
  */
-export function Matrix4ResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): Matrix4Result {
+export function Matrix4ResultFromWireTyped(json: any, ignoreDiscriminator: boolean): Matrix4Result {
     if (json == null) {
         return json;
     }
     return {
         
-        'value': Matrix4FromJSON(json['value']),
+        'value': Matrix4FromWire(json['value']),
     };
 }
 
 /**
  * Encodes `Matrix4Result` as JSON-compatible data.
  */
-export function Matrix4ResultToJSON(json: any): Matrix4Result {
-    return Matrix4ResultToJSONTyped(json, false);
+export function Matrix4ResultToWire(json: any): Matrix4Result {
+    return Matrix4ResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `Matrix4Result` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Matrix4ResultToJSONTyped(value?: Matrix4Result | null, ignoreDiscriminator: boolean = false): any {
+export function Matrix4ResultToWireTyped(value?: Matrix4Result | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'value': Matrix4ToJSON(value['value']),
+        'value': Matrix4ToWire(value['value']),
     };
 }
 

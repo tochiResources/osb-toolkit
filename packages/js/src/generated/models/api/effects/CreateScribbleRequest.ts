@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -140,21 +140,21 @@ export function instanceOfCreateScribbleRequest(value: object): value is CreateS
 /**
  * Decodes JSON data into `CreateScribbleRequest`.
  */
-export function CreateScribbleRequestFromJSON(json: any): CreateScribbleRequest {
-    return CreateScribbleRequestFromJSONTyped(json, false);
+export function CreateScribbleRequestFromWire(json: any): CreateScribbleRequest {
+    return CreateScribbleRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateScribbleRequest`, optionally ignoring discriminators.
  */
-export function CreateScribbleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateScribbleRequest {
+export function CreateScribbleRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateScribbleRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'angle': json['angle'] === undefined ? undefined : json['angle'] === null ? null : json['angle'],
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
         'composite': json['composite'] === undefined ? undefined : json['composite'] === null ? null : json['composite'],
         'edgeOptionsEdgeWidth': json['edgeOptionsEdgeWidth'] === undefined ? undefined : json['edgeOptionsEdgeWidth'] === null ? null : json['edgeOptionsEdgeWidth'],
         'edgeOptionsEndCap': json['edgeOptionsEndCap'] === undefined ? undefined : json['edgeOptionsEndCap'] === null ? null : json['edgeOptionsEndCap'],
@@ -184,14 +184,14 @@ export function CreateScribbleRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `CreateScribbleRequest` as JSON-compatible data.
  */
-export function CreateScribbleRequestToJSON(json: any): CreateScribbleRequest {
-    return CreateScribbleRequestToJSONTyped(json, false);
+export function CreateScribbleRequestToWire(json: any): CreateScribbleRequest {
+    return CreateScribbleRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateScribbleRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateScribbleRequestToJSONTyped(value?: CreateScribbleRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateScribbleRequestToWireTyped(value?: CreateScribbleRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -199,7 +199,7 @@ export function CreateScribbleRequestToJSONTyped(value?: CreateScribbleRequest |
     return {
         
         'angle': value['angle'],
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
         'composite': value['composite'],
         'edgeOptionsEdgeWidth': value['edgeOptionsEdgeWidth'],
         'edgeOptionsEndCap': value['edgeOptionsEndCap'],

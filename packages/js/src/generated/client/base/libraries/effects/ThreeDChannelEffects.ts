@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { ThreeDChannelEffectsAPI } from '../../../../api/effects/ThreeDChannelEffectsAPI';
 import type { Color4 } from '../../../../models/color/Color4';
 import type { Effect } from '../../../../models/effects/Effect';
@@ -57,7 +56,7 @@ export abstract class ThreeDChannelEffects {
             : (() => {
                   throw new TypeError(`create3DChannelExtract: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ThreeDChannelEffectsAPI(this.configuration).create3DChannelExtract(options));
+        return new ThreeDChannelEffectsAPI(this.configuration).create3DChannelExtract(options);
     }
 
     /**
@@ -92,7 +91,7 @@ export abstract class ThreeDChannelEffects {
             : (() => {
                   throw new TypeError(`create3DLayerInstance: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ThreeDChannelEffectsAPI(this.configuration).create3DLayerInstance(options));
+        return new ThreeDChannelEffectsAPI(this.configuration).create3DLayerInstance(options);
     }
 
     /**
@@ -131,7 +130,7 @@ export abstract class ThreeDChannelEffects {
             : (() => {
                   throw new TypeError(`createCryptomatte: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ThreeDChannelEffectsAPI(this.configuration).createCryptomatte(options));
+        return new ThreeDChannelEffectsAPI(this.configuration).createCryptomatte(options);
     }
 
     /**
@@ -168,7 +167,7 @@ export abstract class ThreeDChannelEffects {
             : (() => {
                   throw new TypeError(`createDepthMatte: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ThreeDChannelEffectsAPI(this.configuration).createDepthMatte(options));
+        return new ThreeDChannelEffectsAPI(this.configuration).createDepthMatte(options);
     }
 
     /**
@@ -206,7 +205,7 @@ export abstract class ThreeDChannelEffects {
             : (() => {
                   throw new TypeError(`createDepthOfField: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ThreeDChannelEffectsAPI(this.configuration).createDepthOfField(options));
+        return new ThreeDChannelEffectsAPI(this.configuration).createDepthOfField(options);
     }
 
     /**
@@ -248,7 +247,7 @@ export abstract class ThreeDChannelEffects {
             : (() => {
                   throw new TypeError(`createEXtractoR: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ThreeDChannelEffectsAPI(this.configuration).createEXtractoR(options));
+        return new ThreeDChannelEffectsAPI(this.configuration).createEXtractoR(options);
     }
 
     /**
@@ -290,7 +289,7 @@ export abstract class ThreeDChannelEffects {
             : (() => {
                   throw new TypeError(`createFog3D: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ThreeDChannelEffectsAPI(this.configuration).createFog3D(options));
+        return new ThreeDChannelEffectsAPI(this.configuration).createFog3D(options);
     }
 
     /**
@@ -329,7 +328,7 @@ export abstract class ThreeDChannelEffects {
             : (() => {
                   throw new TypeError(`createIDMatte: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ThreeDChannelEffectsAPI(this.configuration).createIDMatte(options));
+        return new ThreeDChannelEffectsAPI(this.configuration).createIDMatte(options);
     }
 
     /**
@@ -366,6 +365,6 @@ export abstract class ThreeDChannelEffects {
             : (() => {
                   throw new TypeError(`createIDentifier: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ThreeDChannelEffectsAPI(this.configuration).createIDentifier(options));
+        return new ThreeDChannelEffectsAPI(this.configuration).createIDentifier(options);
     }
 }

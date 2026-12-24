@@ -16,30 +16,30 @@ import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../.
 import type { SpriteProjectionAdaptive } from './SpriteProjectionAdaptive';
 import {
     instanceOfSpriteProjectionAdaptive,
-    SpriteProjectionAdaptiveFromJSON,
-    SpriteProjectionAdaptiveFromJSONTyped,
-    SpriteProjectionAdaptiveToJSON,
+    SpriteProjectionAdaptiveFromWire,
+    SpriteProjectionAdaptiveFromWireTyped,
+    SpriteProjectionAdaptiveToWire,
 } from './SpriteProjectionAdaptive';
 import type { SpriteProjectionAffine } from './SpriteProjectionAffine';
 import {
     instanceOfSpriteProjectionAffine,
-    SpriteProjectionAffineFromJSON,
-    SpriteProjectionAffineFromJSONTyped,
-    SpriteProjectionAffineToJSON,
+    SpriteProjectionAffineFromWire,
+    SpriteProjectionAffineFromWireTyped,
+    SpriteProjectionAffineToWire,
 } from './SpriteProjectionAffine';
 import type { SpriteProjectionGrid } from './SpriteProjectionGrid';
 import {
     instanceOfSpriteProjectionGrid,
-    SpriteProjectionGridFromJSON,
-    SpriteProjectionGridFromJSONTyped,
-    SpriteProjectionGridToJSON,
+    SpriteProjectionGridFromWire,
+    SpriteProjectionGridFromWireTyped,
+    SpriteProjectionGridToWire,
 } from './SpriteProjectionGrid';
 import type { SpriteProjectionStrips } from './SpriteProjectionStrips';
 import {
     instanceOfSpriteProjectionStrips,
-    SpriteProjectionStripsFromJSON,
-    SpriteProjectionStripsFromJSONTyped,
-    SpriteProjectionStripsToJSON,
+    SpriteProjectionStripsFromWire,
+    SpriteProjectionStripsFromWireTyped,
+    SpriteProjectionStripsToWire,
 } from './SpriteProjectionStrips';
 
 /**
@@ -53,14 +53,14 @@ export type SpriteProjection = SpriteProjectionAdaptive | SpriteProjectionAffine
 /**
  * Decodes JSON data into `SpriteProjection`.
  */
-export function SpriteProjectionFromJSON(json: any): SpriteProjection {
-    return SpriteProjectionFromJSONTyped(json, false);
+export function SpriteProjectionFromWire(json: any): SpriteProjection {
+    return SpriteProjectionFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SpriteProjection`, optionally ignoring discriminators.
  */
-export function SpriteProjectionFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteProjection {
+export function SpriteProjectionFromWireTyped(json: any, ignoreDiscriminator: boolean): SpriteProjection {
     if (json == null) {
         return json;
     }
@@ -68,16 +68,16 @@ export function SpriteProjectionFromJSONTyped(json: any, ignoreDiscriminator: bo
         return json;
     }
     if (instanceOfSpriteProjectionAdaptive(json)) {
-        return SpriteProjectionAdaptiveFromJSONTyped(json, true);
+        return SpriteProjectionAdaptiveFromWireTyped(json, true);
     }
     if (instanceOfSpriteProjectionAffine(json)) {
-        return SpriteProjectionAffineFromJSONTyped(json, true);
+        return SpriteProjectionAffineFromWireTyped(json, true);
     }
     if (instanceOfSpriteProjectionGrid(json)) {
-        return SpriteProjectionGridFromJSONTyped(json, true);
+        return SpriteProjectionGridFromWireTyped(json, true);
     }
     if (instanceOfSpriteProjectionStrips(json)) {
-        return SpriteProjectionStripsFromJSONTyped(json, true);
+        return SpriteProjectionStripsFromWireTyped(json, true);
     }
     return {} as any;
 }
@@ -85,14 +85,14 @@ export function SpriteProjectionFromJSONTyped(json: any, ignoreDiscriminator: bo
 /**
  * Encodes `SpriteProjection` as JSON-compatible data.
  */
-export function SpriteProjectionToJSON(json: any): any {
-    return SpriteProjectionToJSONTyped(json, false);
+export function SpriteProjectionToWire(json: any): any {
+    return SpriteProjectionToWireTyped(json, false);
 }
 
 /**
  * Encodes `SpriteProjection` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpriteProjectionToJSONTyped(value?: SpriteProjection | null, ignoreDiscriminator: boolean = false): any {
+export function SpriteProjectionToWireTyped(value?: SpriteProjection | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -100,16 +100,16 @@ export function SpriteProjectionToJSONTyped(value?: SpriteProjection | null, ign
         return value;
     }
     if (instanceOfSpriteProjectionAdaptive(value)) {
-        return SpriteProjectionAdaptiveToJSON(value as SpriteProjectionAdaptive);
+        return SpriteProjectionAdaptiveToWire(value as SpriteProjectionAdaptive);
     }
     if (instanceOfSpriteProjectionAffine(value)) {
-        return SpriteProjectionAffineToJSON(value as SpriteProjectionAffine);
+        return SpriteProjectionAffineToWire(value as SpriteProjectionAffine);
     }
     if (instanceOfSpriteProjectionGrid(value)) {
-        return SpriteProjectionGridToJSON(value as SpriteProjectionGrid);
+        return SpriteProjectionGridToWire(value as SpriteProjectionGrid);
     }
     if (instanceOfSpriteProjectionStrips(value)) {
-        return SpriteProjectionStripsToJSON(value as SpriteProjectionStrips);
+        return SpriteProjectionStripsToWire(value as SpriteProjectionStrips);
     }
     return {};
 }

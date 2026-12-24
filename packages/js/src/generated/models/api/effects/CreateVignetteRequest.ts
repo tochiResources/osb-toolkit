@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -56,14 +56,14 @@ export function instanceOfCreateVignetteRequest(value: object): value is CreateV
 /**
  * Decodes JSON data into `CreateVignetteRequest`.
  */
-export function CreateVignetteRequestFromJSON(json: any): CreateVignetteRequest {
-    return CreateVignetteRequestFromJSONTyped(json, false);
+export function CreateVignetteRequestFromWire(json: any): CreateVignetteRequest {
+    return CreateVignetteRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateVignetteRequest`, optionally ignoring discriminators.
  */
-export function CreateVignetteRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateVignetteRequest {
+export function CreateVignetteRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateVignetteRequest {
     if (json == null) {
         return json;
     }
@@ -71,7 +71,7 @@ export function CreateVignetteRequestFromJSONTyped(json: any, ignoreDiscriminato
         
         'amount': json['amount'] === undefined ? undefined : json['amount'] === null ? null : json['amount'],
         'angleOfView': json['angleOfView'] === undefined ? undefined : json['angleOfView'] === null ? null : json['angleOfView'],
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
         'pinHighlights': json['pinHighlights'] === undefined ? undefined : json['pinHighlights'] === null ? null : json['pinHighlights'],
     };
 }
@@ -79,14 +79,14 @@ export function CreateVignetteRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `CreateVignetteRequest` as JSON-compatible data.
  */
-export function CreateVignetteRequestToJSON(json: any): CreateVignetteRequest {
-    return CreateVignetteRequestToJSONTyped(json, false);
+export function CreateVignetteRequestToWire(json: any): CreateVignetteRequest {
+    return CreateVignetteRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateVignetteRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateVignetteRequestToJSONTyped(value?: CreateVignetteRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateVignetteRequestToWireTyped(value?: CreateVignetteRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -95,7 +95,7 @@ export function CreateVignetteRequestToJSONTyped(value?: CreateVignetteRequest |
         
         'amount': value['amount'],
         'angleOfView': value['angleOfView'],
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'pinHighlights': value['pinHighlights'],
     };
 }

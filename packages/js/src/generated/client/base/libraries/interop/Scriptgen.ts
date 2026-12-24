@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { ScriptgenAPI } from '../../../../api/interop/ScriptgenAPI';
 import type { AeBrewScriptOptions } from '../../../../models/interop/AeBrewScriptOptions';
 import type { AeProject } from '../../../../models/interop/AeProject';
@@ -88,7 +87,7 @@ export abstract class Scriptgen {
             : (() => {
                   throw new TypeError(`aebrew: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ScriptgenAPI(this.configuration).aebrew(options));
+        return new ScriptgenAPI(this.configuration).aebrew(options);
     }
 
     /**
@@ -146,7 +145,7 @@ export abstract class Scriptgen {
             : (() => {
                   throw new TypeError(`sdk: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ScriptgenAPI(this.configuration).sdk(options));
+        return new ScriptgenAPI(this.configuration).sdk(options);
     }
 
     /**
@@ -212,6 +211,6 @@ export abstract class Scriptgen {
             : (() => {
                   throw new TypeError(`storybrew: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new ScriptgenAPI(this.configuration).storybrew(options));
+        return new ScriptgenAPI(this.configuration).storybrew(options);
     }
 }

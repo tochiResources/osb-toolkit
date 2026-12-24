@@ -74,28 +74,28 @@ export function instanceOfDiagnosticCode(value: any): boolean {
 /**
  * Decodes JSON data into `DiagnosticCode`.
  */
-export function DiagnosticCodeFromJSON(json: any): DiagnosticCode {
-    return DiagnosticCodeFromJSONTyped(json, false);
+export function DiagnosticCodeFromWire(json: any): DiagnosticCode {
+    return DiagnosticCodeFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `DiagnosticCode`, optionally ignoring discriminators.
  */
-export function DiagnosticCodeFromJSONTyped(json: any, ignoreDiscriminator: boolean): DiagnosticCode {
+export function DiagnosticCodeFromWireTyped(json: any, ignoreDiscriminator: boolean): DiagnosticCode {
     return json as DiagnosticCode;
 }
 
 /**
  * Encodes `DiagnosticCode` as JSON-compatible data.
  */
-export function DiagnosticCodeToJSON(value?: DiagnosticCode | null): any {
+export function DiagnosticCodeToWire(value?: DiagnosticCode | null): any {
     return value as any;
 }
 
 /**
  * Encodes `DiagnosticCode` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function DiagnosticCodeToJSONTyped(value: any, ignoreDiscriminator: boolean): DiagnosticCode {
+export function DiagnosticCodeToWireTyped(value: any, ignoreDiscriminator: boolean): DiagnosticCode {
     return value as DiagnosticCode;
 }
 

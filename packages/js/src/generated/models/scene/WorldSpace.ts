@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { Matrix4 } from '../core/Matrix4';
 import {
-    Matrix4FromJSON,
-    Matrix4FromJSONTyped,
-    Matrix4ToJSON,
-    Matrix4ToJSONTyped,
+    Matrix4FromWire,
+    Matrix4FromWireTyped,
+    Matrix4ToWire,
+    Matrix4ToWireTyped,
 } from '../core/Matrix4';
 import type { Vector3 } from '../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../core/Vector3';
 
 /**
@@ -64,47 +64,47 @@ export function instanceOfWorldSpace(value: object): value is WorldSpace {
 /**
  * Decodes JSON data into `WorldSpace`.
  */
-export function WorldSpaceFromJSON(json: any): WorldSpace {
-    return WorldSpaceFromJSONTyped(json, false);
+export function WorldSpaceFromWire(json: any): WorldSpace {
+    return WorldSpaceFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `WorldSpace`, optionally ignoring discriminators.
  */
-export function WorldSpaceFromJSONTyped(json: any, ignoreDiscriminator: boolean): WorldSpace {
+export function WorldSpaceFromWireTyped(json: any, ignoreDiscriminator: boolean): WorldSpace {
     if (json == null) {
         return json;
     }
     return {
         
-        'identity': json['identity'] === undefined ? undefined : json['identity'] === null ? null : Matrix4FromJSON(json['identity']),
-        'matrix': json['matrix'] === undefined ? undefined : json['matrix'] === null ? null : Matrix4FromJSON(json['matrix']),
+        'identity': json['identity'] === undefined ? undefined : json['identity'] === null ? null : Matrix4FromWire(json['identity']),
+        'matrix': json['matrix'] === undefined ? undefined : json['matrix'] === null ? null : Matrix4FromWire(json['matrix']),
         'scale': json['scale'] === undefined ? undefined : json['scale'] === null ? null : json['scale'],
-        'size': json['size'] === undefined ? undefined : json['size'] === null ? null : Vector3FromJSON(json['size']),
+        'size': json['size'] === undefined ? undefined : json['size'] === null ? null : Vector3FromWire(json['size']),
     };
 }
 
 /**
  * Encodes `WorldSpace` as JSON-compatible data.
  */
-export function WorldSpaceToJSON(json: any): WorldSpace {
-    return WorldSpaceToJSONTyped(json, false);
+export function WorldSpaceToWire(json: any): WorldSpace {
+    return WorldSpaceToWireTyped(json, false);
 }
 
 /**
  * Encodes `WorldSpace` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function WorldSpaceToJSONTyped(value?: WorldSpace | null, ignoreDiscriminator: boolean = false): any {
+export function WorldSpaceToWireTyped(value?: WorldSpace | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'identity': Matrix4ToJSON(value['identity']),
-        'matrix': Matrix4ToJSON(value['matrix']),
+        'identity': Matrix4ToWire(value['identity']),
+        'matrix': Matrix4ToWire(value['matrix']),
         'scale': value['scale'],
-        'size': Vector3ToJSON(value['size']),
+        'size': Vector3ToWire(value['size']),
     };
 }
 

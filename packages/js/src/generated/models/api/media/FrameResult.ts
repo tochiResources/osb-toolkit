@@ -48,14 +48,14 @@ export function instanceOfFrameResult(value: object): value is FrameResult {
 /**
  * Decodes JSON data into `FrameResult`.
  */
-export function FrameResultFromJSON(json: any): FrameResult {
-    return FrameResultFromJSONTyped(json, false);
+export function FrameResultFromWire(json: any): FrameResult {
+    return FrameResultFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `FrameResult`, optionally ignoring discriminators.
  */
-export function FrameResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): FrameResult {
+export function FrameResultFromWireTyped(json: any, ignoreDiscriminator: boolean): FrameResult {
     if (json == null) {
         return json;
     }
@@ -70,14 +70,14 @@ export function FrameResultFromJSONTyped(json: any, ignoreDiscriminator: boolean
 /**
  * Encodes `FrameResult` as JSON-compatible data.
  */
-export function FrameResultToJSON(json: any): FrameResult {
-    return FrameResultToJSONTyped(json, false);
+export function FrameResultToWire(json: any): FrameResult {
+    return FrameResultToWireTyped(json, false);
 }
 
 /**
  * Encodes `FrameResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function FrameResultToJSONTyped(value?: FrameResult | null, ignoreDiscriminator: boolean = false): any {
+export function FrameResultToWireTyped(value?: FrameResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

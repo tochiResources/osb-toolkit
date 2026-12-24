@@ -15,78 +15,78 @@
 import * as runtime from '../../runtime';
 import {
     type AeLiveSnapshot,
-    AeLiveSnapshotFromJSON,
-    AeLiveSnapshotToJSON,
+    AeLiveSnapshotFromWire,
+    AeLiveSnapshotToWire,
 } from '../../models/index';
 import {
     type ProjectArchive,
-    ProjectArchiveFromJSON,
-    ProjectArchiveToJSON,
+    ProjectArchiveFromWire,
+    ProjectArchiveToWire,
 } from '../../models/index';
 import {
     type ProjectArchiveEntries,
-    ProjectArchiveEntriesFromJSON,
-    ProjectArchiveEntriesToJSON,
+    ProjectArchiveEntriesFromWire,
+    ProjectArchiveEntriesToWire,
 } from '../../models/index';
 import {
     type ProjectArchiveListing,
-    ProjectArchiveListingFromJSON,
-    ProjectArchiveListingToJSON,
+    ProjectArchiveListingFromWire,
+    ProjectArchiveListingToWire,
 } from '../../models/index';
 import {
     type ProjectBytesRequest,
-    ProjectBytesRequestFromJSON,
-    ProjectBytesRequestToJSON,
+    ProjectBytesRequestFromWire,
+    ProjectBytesRequestToWire,
 } from '../../models/index';
 import {
     type ProjectFolderRequest,
-    ProjectFolderRequestFromJSON,
-    ProjectFolderRequestToJSON,
+    ProjectFolderRequestFromWire,
+    ProjectFolderRequestToWire,
 } from '../../models/index';
 import {
     type ProjectInfo,
-    ProjectInfoFromJSON,
-    ProjectInfoToJSON,
+    ProjectInfoFromWire,
+    ProjectInfoToWire,
 } from '../../models/index';
 import {
     type ProjectManifest,
-    ProjectManifestFromJSON,
-    ProjectManifestToJSON,
+    ProjectManifestFromWire,
+    ProjectManifestToWire,
 } from '../../models/index';
 import {
     type ProjectManifestRequest,
-    ProjectManifestRequestFromJSON,
-    ProjectManifestRequestToJSON,
+    ProjectManifestRequestFromWire,
+    ProjectManifestRequestToWire,
 } from '../../models/index';
 import {
     type ProjectPackFolderRequest,
-    ProjectPackFolderRequestFromJSON,
-    ProjectPackFolderRequestToJSON,
+    ProjectPackFolderRequestFromWire,
+    ProjectPackFolderRequestToWire,
 } from '../../models/index';
 import {
     type ProjectPackRequest,
-    ProjectPackRequestFromJSON,
-    ProjectPackRequestToJSON,
+    ProjectPackRequestFromWire,
+    ProjectPackRequestToWire,
 } from '../../models/index';
 import {
     type ProjectSetExtensionRequest,
-    ProjectSetExtensionRequestFromJSON,
-    ProjectSetExtensionRequestToJSON,
+    ProjectSetExtensionRequestFromWire,
+    ProjectSetExtensionRequestToWire,
 } from '../../models/index';
 import {
     type ProjectUnpackFolderRequest,
-    ProjectUnpackFolderRequestFromJSON,
-    ProjectUnpackFolderRequestToJSON,
+    ProjectUnpackFolderRequestFromWire,
+    ProjectUnpackFolderRequestToWire,
 } from '../../models/index';
 import {
     type StringResult,
-    StringResultFromJSON,
-    StringResultToJSON,
+    StringResultFromWire,
+    StringResultToWire,
 } from '../../models/index';
 import {
     type TextRequest,
-    TextRequestFromJSON,
-    TextRequestToJSON,
+    TextRequestFromWire,
+    TextRequestToWire,
 } from '../../models/index';
 
 /**
@@ -117,9 +117,10 @@ export class ProjectAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ProjectBytesRequestToJSON(requestParameters['projectBytesRequest']),
+            body: ProjectBytesRequestToWire(projectBytesRequest),
+            onProgress: (projectBytesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ProjectArchiveListingFromJSON(response.json());
+        return ProjectArchiveListingFromWire(response.json());
     }
 
     /**
@@ -144,9 +145,10 @@ export class ProjectAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ProjectFolderRequestToJSON(requestParameters['projectFolderRequest']),
+            body: ProjectFolderRequestToWire(projectFolderRequest),
+            onProgress: (projectFolderRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ProjectInfoFromJSON(response.json());
+        return ProjectInfoFromWire(response.json());
     }
 
     /**
@@ -171,9 +173,10 @@ export class ProjectAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ProjectPackRequestToJSON(requestParameters['projectPackRequest']),
+            body: ProjectPackRequestToWire(projectPackRequest),
+            onProgress: (projectPackRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ProjectArchiveFromJSON(response.json());
+        return ProjectArchiveFromWire(response.json());
     }
 
     /**
@@ -198,9 +201,10 @@ export class ProjectAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ProjectPackFolderRequestToJSON(requestParameters['projectPackFolderRequest']),
+            body: ProjectPackFolderRequestToWire(projectPackFolderRequest),
+            onProgress: (projectPackFolderRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ProjectArchiveFromJSON(response.json());
+        return ProjectArchiveFromWire(response.json());
     }
 
     /**
@@ -225,9 +229,10 @@ export class ProjectAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TextRequestToJSON(requestParameters['textRequest']),
+            body: TextRequestToWire(textRequest),
+            onProgress: (textRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ProjectManifestFromJSON(response.json());
+        return ProjectManifestFromWire(response.json());
     }
 
     /**
@@ -252,9 +257,10 @@ export class ProjectAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ProjectSetExtensionRequestToJSON(requestParameters['projectSetExtensionRequest']),
+            body: ProjectSetExtensionRequestToWire(projectSetExtensionRequest),
+            onProgress: (projectSetExtensionRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ProjectManifestFromJSON(response.json());
+        return ProjectManifestFromWire(response.json());
     }
 
     /**
@@ -279,9 +285,10 @@ export class ProjectAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ProjectFolderRequestToJSON(requestParameters['projectFolderRequest']),
+            body: ProjectFolderRequestToWire(projectFolderRequest),
+            onProgress: (projectFolderRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return AeLiveSnapshotFromJSON(response.json());
+        return AeLiveSnapshotFromWire(response.json());
     }
 
     /**
@@ -306,9 +313,10 @@ export class ProjectAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ProjectBytesRequestToJSON(requestParameters['projectBytesRequest']),
+            body: ProjectBytesRequestToWire(projectBytesRequest),
+            onProgress: (projectBytesRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ProjectArchiveEntriesFromJSON(response.json());
+        return ProjectArchiveEntriesFromWire(response.json());
     }
 
     /**
@@ -333,9 +341,10 @@ export class ProjectAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ProjectUnpackFolderRequestToJSON(requestParameters['projectUnpackFolderRequest']),
+            body: ProjectUnpackFolderRequestToWire(projectUnpackFolderRequest),
+            onProgress: (projectUnpackFolderRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ProjectManifestFromJSON(response.json());
+        return ProjectManifestFromWire(response.json());
     }
 
     /**
@@ -360,9 +369,10 @@ export class ProjectAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: ProjectManifestRequestToJSON(requestParameters['projectManifestRequest']),
+            body: ProjectManifestRequestToWire(projectManifestRequest),
+            onProgress: (projectManifestRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return StringResultFromJSON(response.json());
+        return StringResultFromWire(response.json());
     }
 
 }

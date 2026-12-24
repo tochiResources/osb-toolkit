@@ -16,73 +16,73 @@ import { mapValues } from '../../runtime';
 import type { Sprite2dInfo as ParentModel } from './Sprite2dInfo';
 import type { Channel2d } from '../keyframe/Channel2d';
 import {
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
-    Channel2dToJSONTyped,
+    Channel2dFromWire,
+    Channel2dFromWireTyped,
+    Channel2dToWire,
+    Channel2dToWireTyped,
 } from '../keyframe/Channel2d';
 import type { Color4 } from '../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../color/Color4';
 import type { DOFSpriteInfo } from './DOFSpriteInfo';
 import {
-    DOFSpriteInfoFromJSON,
-    DOFSpriteInfoFromJSONTyped,
-    DOFSpriteInfoToJSON,
-    DOFSpriteInfoToJSONTyped,
+    DOFSpriteInfoFromWire,
+    DOFSpriteInfoFromWireTyped,
+    DOFSpriteInfoToWire,
+    DOFSpriteInfoToWireTyped,
 } from './DOFSpriteInfo';
 import type { LODSpriteInfo } from './LODSpriteInfo';
 import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
+    LODSpriteInfoFromWire,
+    LODSpriteInfoFromWireTyped,
+    LODSpriteInfoToWire,
+    LODSpriteInfoToWireTyped,
 } from './LODSpriteInfo';
 import type { MeshFace } from './MeshFace';
 import {
-    MeshFaceFromJSON,
-    MeshFaceFromJSONTyped,
-    MeshFaceToJSON,
-    MeshFaceToJSONTyped,
+    MeshFaceFromWire,
+    MeshFaceFromWireTyped,
+    MeshFaceToWire,
+    MeshFaceToWireTyped,
 } from './MeshFace';
 import type { Object2dInfo } from './Object2dInfo';
 import {
-    Object2dInfoFromJSON,
-    Object2dInfoFromJSONTyped,
-    Object2dInfoToJSON,
-    Object2dInfoToJSONTyped,
+    Object2dInfoFromWire,
+    Object2dInfoFromWireTyped,
+    Object2dInfoToWire,
+    Object2dInfoToWireTyped,
 } from './Object2dInfo';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../core/OsbLayer';
 import type { OsbOrigin } from '../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../core/OsbOrigin';
 import type { Sprite2dInfo } from './Sprite2dInfo';
 import {
-    Sprite2dInfoFromJSON,
-    Sprite2dInfoFromJSONTyped,
-    Sprite2dInfoToJSON,
-    Sprite2dInfoToJSONTyped,
+    Sprite2dInfoFromWire,
+    Sprite2dInfoFromWireTyped,
+    Sprite2dInfoToWire,
+    Sprite2dInfoToWireTyped,
 } from './Sprite2dInfo';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -143,107 +143,107 @@ export function instanceOfMesh2dInfo(value: object): value is Mesh2dInfo {
 /**
  * Decodes JSON data into `Mesh2dInfo`.
  */
-export function Mesh2dInfoFromJSON(json: any): Mesh2dInfo {
-    return Mesh2dInfoFromJSONTyped(json, false);
+export function Mesh2dInfoFromWire(json: any): Mesh2dInfo {
+    return Mesh2dInfoFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Mesh2dInfo`, optionally ignoring discriminators.
  */
-export function Mesh2dInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean): Mesh2dInfo {
+export function Mesh2dInfoFromWireTyped(json: any, ignoreDiscriminator: boolean): Mesh2dInfo {
     if (json == null) {
         return json;
     }
     return {
         
-        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Object2dInfoFromJSON)),
+        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Object2dInfoFromWire)),
         'commandSplitThreshold': json['commandSplitThreshold'] == null ? undefined : json['commandSplitThreshold'],
         'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
         'exclude': json['exclude'] == null ? undefined : json['exclude'],
         'index': json['index'],
-        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
+        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromWire(json['layer']),
         'lodDisabled': json['lodDisabled'] == null ? undefined : json['lodDisabled'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'anchor': json['anchor'] == null ? undefined : Vector2FromJSON(json['anchor']),
+        'anchor': json['anchor'] == null ? undefined : Vector2FromWire(json['anchor']),
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
         'flipH': json['flipH'] == null ? undefined : json['flipH'],
         'flipV': json['flipV'] == null ? undefined : json['flipV'],
         'loopCount': json['loopCount'] == null ? undefined : json['loopCount'],
         'opacity': json['opacity'] == null ? undefined : json['opacity'],
-        'origin': json['origin'] == null ? undefined : OsbOriginFromJSON(json['origin']),
-        'position': json['position'] == null ? undefined : Vector2FromJSON(json['position']),
+        'origin': json['origin'] == null ? undefined : OsbOriginFromWire(json['origin']),
+        'position': json['position'] == null ? undefined : Vector2FromWire(json['position']),
         'rotation': json['rotation'] == null ? undefined : json['rotation'],
-        'scale': json['scale'] == null ? undefined : Vector2FromJSON(json['scale']),
+        'scale': json['scale'] == null ? undefined : Vector2FromWire(json['scale']),
         'startTime': json['startTime'] == null ? undefined : json['startTime'],
         'triggerCount': json['triggerCount'] == null ? undefined : json['triggerCount'],
         'additive': json['additive'] == null ? undefined : json['additive'],
-        'color': json['color'] == null ? undefined : Color4FromJSON(json['color']),
-        'dofSprites': json['dofSprites'] == null ? undefined : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromJSON)),
-        'lodSprites': json['lodSprites'] == null ? undefined : ((json['lodSprites'] as Array<any>).map(LODSpriteInfoFromJSON)),
+        'color': json['color'] == null ? undefined : Color4FromWire(json['color']),
+        'dofSprites': json['dofSprites'] == null ? undefined : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromWire)),
+        'lodSprites': json['lodSprites'] == null ? undefined : ((json['lodSprites'] as Array<any>).map(LODSpriteInfoFromWire)),
         'texturePath': json['texturePath'] == null ? undefined : json['texturePath'],
         'bitmapSize': json['bitmapSize'] === undefined ? undefined : json['bitmapSize'] === null ? null : json['bitmapSize'],
-        'faces': json['faces'] == null ? undefined : ((json['faces'] as Array<any>).map(MeshFaceFromJSON)),
+        'faces': json['faces'] == null ? undefined : ((json['faces'] as Array<any>).map(MeshFaceFromWire)),
         'fileType': json['fileType'] == null ? undefined : json['fileType'],
         'maps': json['maps'] == null ? undefined : json['maps'],
         'materials': json['materials'] == null ? undefined : json['materials'],
-        'points': json['points'] == null ? undefined : ((json['points'] as Array<any>).map(Channel2dFromJSON)),
+        'points': json['points'] == null ? undefined : ((json['points'] as Array<any>).map(Channel2dFromWire)),
         'shaders': json['shaders'] == null ? undefined : json['shaders'],
         'textures': json['textures'] == null ? undefined : json['textures'],
-        'vertices': json['vertices'] == null ? undefined : ((json['vertices'] as Array<any>).map(Vector2FromJSON)),
+        'vertices': json['vertices'] == null ? undefined : ((json['vertices'] as Array<any>).map(Vector2FromWire)),
     };
 }
 
 /**
  * Encodes `Mesh2dInfo` as JSON-compatible data.
  */
-export function Mesh2dInfoToJSON(json: any): Mesh2dInfo {
-    return Mesh2dInfoToJSONTyped(json, false);
+export function Mesh2dInfoToWire(json: any): Mesh2dInfo {
+    return Mesh2dInfoToWireTyped(json, false);
 }
 
 /**
  * Encodes `Mesh2dInfo` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Mesh2dInfoToJSONTyped(value?: Mesh2dInfo | null, ignoreDiscriminator: boolean = false): any {
+export function Mesh2dInfoToWireTyped(value?: Mesh2dInfo | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object2dInfoToJSON)),
+        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object2dInfoToWire)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'exclude': value['exclude'],
         'index': value['index'],
-        'layer': OsbLayerToJSON(value['layer']),
+        'layer': OsbLayerToWire(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'name': value['name'],
-        'anchor': Vector2ToJSON(value['anchor']),
+        'anchor': Vector2ToWire(value['anchor']),
         'endTime': value['endTime'],
         'flipH': value['flipH'],
         'flipV': value['flipV'],
         'loopCount': value['loopCount'],
         'opacity': value['opacity'],
-        'origin': OsbOriginToJSON(value['origin']),
-        'position': Vector2ToJSON(value['position']),
+        'origin': OsbOriginToWire(value['origin']),
+        'position': Vector2ToWire(value['position']),
         'rotation': value['rotation'],
-        'scale': Vector2ToJSON(value['scale']),
+        'scale': Vector2ToWire(value['scale']),
         'startTime': value['startTime'],
         'triggerCount': value['triggerCount'],
         'additive': value['additive'],
-        'color': Color4ToJSON(value['color']),
-        'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToJSON)),
-        'lodSprites': value['lodSprites'] == null ? undefined : ((value['lodSprites'] as Array<any>).map(LODSpriteInfoToJSON)),
+        'color': Color4ToWire(value['color']),
+        'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToWire)),
+        'lodSprites': value['lodSprites'] == null ? undefined : ((value['lodSprites'] as Array<any>).map(LODSpriteInfoToWire)),
         'texturePath': value['texturePath'],
         'bitmapSize': value['bitmapSize'],
-        'faces': value['faces'] == null ? undefined : ((value['faces'] as Array<any>).map(MeshFaceToJSON)),
+        'faces': value['faces'] == null ? undefined : ((value['faces'] as Array<any>).map(MeshFaceToWire)),
         'fileType': value['fileType'],
         'maps': value['maps'],
         'materials': value['materials'],
-        'points': value['points'] == null ? undefined : ((value['points'] as Array<any>).map(Channel2dToJSON)),
+        'points': value['points'] == null ? undefined : ((value['points'] as Array<any>).map(Channel2dToWire)),
         'shaders': value['shaders'],
         'textures': value['textures'],
-        'vertices': value['vertices'] == null ? undefined : ((value['vertices'] as Array<any>).map(Vector2ToJSON)),
+        'vertices': value['vertices'] == null ? undefined : ((value['vertices'] as Array<any>).map(Vector2ToWire)),
     };
 }
 

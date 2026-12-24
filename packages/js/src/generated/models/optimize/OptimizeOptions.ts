@@ -70,14 +70,14 @@ export function instanceOfOptimizeOptions(value: object): value is OptimizeOptio
 /**
  * Decodes JSON data into `OptimizeOptions`.
  */
-export function OptimizeOptionsFromJSON(json: any): OptimizeOptions {
-    return OptimizeOptionsFromJSONTyped(json, false);
+export function OptimizeOptionsFromWire(json: any): OptimizeOptions {
+    return OptimizeOptionsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `OptimizeOptions`, optionally ignoring discriminators.
  */
-export function OptimizeOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptimizeOptions {
+export function OptimizeOptionsFromWireTyped(json: any, ignoreDiscriminator: boolean): OptimizeOptions {
     if (json == null) {
         return json;
     }
@@ -98,14 +98,14 @@ export function OptimizeOptionsFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `OptimizeOptions` as JSON-compatible data.
  */
-export function OptimizeOptionsToJSON(json: any): OptimizeOptions {
-    return OptimizeOptionsToJSONTyped(json, false);
+export function OptimizeOptionsToWire(json: any): OptimizeOptions {
+    return OptimizeOptionsToWireTyped(json, false);
 }
 
 /**
  * Encodes `OptimizeOptions` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function OptimizeOptionsToJSONTyped(value?: OptimizeOptions | null, ignoreDiscriminator: boolean = false): any {
+export function OptimizeOptionsToWireTyped(value?: OptimizeOptions | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

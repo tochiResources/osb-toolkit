@@ -15,58 +15,58 @@
 import * as runtime from '../../runtime';
 import {
     type Node3d,
-    Node3dFromJSON,
-    Node3dToJSON,
+    Node3dFromWire,
+    Node3dToWire,
 } from '../../models/index';
 import {
     type TextImage,
-    TextImageFromJSON,
-    TextImageToJSON,
+    TextImageFromWire,
+    TextImageToWire,
 } from '../../models/index';
 import {
     type TextLayoutRequest,
-    TextLayoutRequestFromJSON,
-    TextLayoutRequestToJSON,
+    TextLayoutRequestFromWire,
+    TextLayoutRequestToWire,
 } from '../../models/index';
 import {
     type TextLayoutResult,
-    TextLayoutResultFromJSON,
-    TextLayoutResultToJSON,
+    TextLayoutResultFromWire,
+    TextLayoutResultToWire,
 } from '../../models/index';
 import {
     type TextMeasureRequest,
-    TextMeasureRequestFromJSON,
-    TextMeasureRequestToJSON,
+    TextMeasureRequestFromWire,
+    TextMeasureRequestToWire,
 } from '../../models/index';
 import {
     type TextMetrics,
-    TextMetricsFromJSON,
-    TextMetricsToJSON,
+    TextMetricsFromWire,
+    TextMetricsToWire,
 } from '../../models/index';
 import {
     type TextRenderRequest,
-    TextRenderRequestFromJSON,
-    TextRenderRequestToJSON,
+    TextRenderRequestFromWire,
+    TextRenderRequestToWire,
 } from '../../models/index';
 import {
     type TextStyle,
-    TextStyleFromJSON,
-    TextStyleToJSON,
+    TextStyleFromWire,
+    TextStyleToWire,
 } from '../../models/index';
 import {
     type TextStyleCreateRequest,
-    TextStyleCreateRequestFromJSON,
-    TextStyleCreateRequestToJSON,
+    TextStyleCreateRequestFromWire,
+    TextStyleCreateRequestToWire,
 } from '../../models/index';
 import {
     type TextUnitsRequest,
-    TextUnitsRequestFromJSON,
-    TextUnitsRequestToJSON,
+    TextUnitsRequestFromWire,
+    TextUnitsRequestToWire,
 } from '../../models/index';
 import {
     type TextUnitsResult,
-    TextUnitsResultFromJSON,
-    TextUnitsResultToJSON,
+    TextUnitsResultFromWire,
+    TextUnitsResultToWire,
 } from '../../models/index';
 
 /**
@@ -97,9 +97,10 @@ export class TextAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TextStyleCreateRequestToJSON(requestParameters['textStyleCreateRequest']),
+            body: TextStyleCreateRequestToWire(textStyleCreateRequest),
+            onProgress: (textStyleCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TextStyleFromJSON(response.json());
+        return TextStyleFromWire(response.json());
     }
 
     /**
@@ -124,9 +125,10 @@ export class TextAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TextLayoutRequestToJSON(requestParameters['textLayoutRequest']),
+            body: TextLayoutRequestToWire(textLayoutRequest),
+            onProgress: (textLayoutRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TextLayoutResultFromJSON(response.json());
+        return TextLayoutResultFromWire(response.json());
     }
 
     /**
@@ -151,9 +153,10 @@ export class TextAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TextMeasureRequestToJSON(requestParameters['textMeasureRequest']),
+            body: TextMeasureRequestToWire(textMeasureRequest),
+            onProgress: (textMeasureRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TextMetricsFromJSON(response.json());
+        return TextMetricsFromWire(response.json());
     }
 
     /**
@@ -178,9 +181,10 @@ export class TextAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TextLayoutRequestToJSON(requestParameters['textLayoutRequest']),
+            body: TextLayoutRequestToWire(textLayoutRequest),
+            onProgress: (textLayoutRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Node3dFromJSON(response.json());
+        return Node3dFromWire(response.json());
     }
 
     /**
@@ -205,9 +209,10 @@ export class TextAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TextRenderRequestToJSON(requestParameters['textRenderRequest']),
+            body: TextRenderRequestToWire(textRenderRequest),
+            onProgress: (textRenderRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TextImageFromJSON(response.json());
+        return TextImageFromWire(response.json());
     }
 
     /**
@@ -232,9 +237,10 @@ export class TextAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TextUnitsRequestToJSON(requestParameters['textUnitsRequest']),
+            body: TextUnitsRequestToWire(textUnitsRequest),
+            onProgress: (textUnitsRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return TextUnitsResultFromJSON(response.json());
+        return TextUnitsResultFromWire(response.json());
     }
 
 }

@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
+    Object2dFromWire,
+    Object2dFromWireTyped,
+    Object2dToWire,
+    Object2dToWireTyped,
 } from '../../storyboard/Object2d';
 
 /**
@@ -50,35 +50,35 @@ export function instanceOfObject2dRemoveChildRequest(value: object): value is Ob
 /**
  * Decodes JSON data into `Object2dRemoveChildRequest`.
  */
-export function Object2dRemoveChildRequestFromJSON(json: any): Object2dRemoveChildRequest {
-    return Object2dRemoveChildRequestFromJSONTyped(json, false);
+export function Object2dRemoveChildRequestFromWire(json: any): Object2dRemoveChildRequest {
+    return Object2dRemoveChildRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Object2dRemoveChildRequest`, optionally ignoring discriminators.
  */
-export function Object2dRemoveChildRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object2dRemoveChildRequest {
+export function Object2dRemoveChildRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Object2dRemoveChildRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'index': json['index'],
-        'object': Object2dFromJSON(json['object']),
+        'object': Object2dFromWire(json['object']),
     };
 }
 
 /**
  * Encodes `Object2dRemoveChildRequest` as JSON-compatible data.
  */
-export function Object2dRemoveChildRequestToJSON(json: any): Object2dRemoveChildRequest {
-    return Object2dRemoveChildRequestToJSONTyped(json, false);
+export function Object2dRemoveChildRequestToWire(json: any): Object2dRemoveChildRequest {
+    return Object2dRemoveChildRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Object2dRemoveChildRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Object2dRemoveChildRequestToJSONTyped(value?: Object2dRemoveChildRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Object2dRemoveChildRequestToWireTyped(value?: Object2dRemoveChildRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -86,7 +86,7 @@ export function Object2dRemoveChildRequestToJSONTyped(value?: Object2dRemoveChil
     return {
         
         'index': value['index'],
-        'object': Object2dToJSON(value['object']),
+        'object': Object2dToWire(value['object']),
     };
 }
 

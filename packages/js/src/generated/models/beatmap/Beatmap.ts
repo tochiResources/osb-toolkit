@@ -15,31 +15,31 @@
 import { mapValues } from '../../runtime';
 import type { BeatmapBreak } from './BeatmapBreak';
 import {
-    BeatmapBreakFromJSON,
-    BeatmapBreakFromJSONTyped,
-    BeatmapBreakToJSON,
-    BeatmapBreakToJSONTyped,
+    BeatmapBreakFromWire,
+    BeatmapBreakFromWireTyped,
+    BeatmapBreakToWire,
+    BeatmapBreakToWireTyped,
 } from './BeatmapBreak';
 import type { Color4 } from '../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../color/Color4';
 import type { ControlPoint } from './ControlPoint';
 import {
-    ControlPointFromJSON,
-    ControlPointFromJSONTyped,
-    ControlPointToJSON,
-    ControlPointToJSONTyped,
+    ControlPointFromWire,
+    ControlPointFromWireTyped,
+    ControlPointToWire,
+    ControlPointToWireTyped,
 } from './ControlPoint';
 import type { HitObject } from './HitObject';
 import {
-    HitObjectFromJSON,
-    HitObjectFromJSONTyped,
-    HitObjectToJSON,
-    HitObjectToJSONTyped,
+    HitObjectFromWire,
+    HitObjectFromWireTyped,
+    HitObjectToWire,
+    HitObjectToWireTyped,
 } from './HitObject';
 
 /**
@@ -193,14 +193,14 @@ export function instanceOfBeatmap(value: object): value is Beatmap {
 /**
  * Decodes JSON data into `Beatmap`.
  */
-export function BeatmapFromJSON(json: any): Beatmap {
-    return BeatmapFromJSONTyped(json, false);
+export function BeatmapFromWire(json: any): Beatmap {
+    return BeatmapFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Beatmap`, optionally ignoring discriminators.
  */
-export function BeatmapFromJSONTyped(json: any, ignoreDiscriminator: boolean): Beatmap {
+export function BeatmapFromWireTyped(json: any, ignoreDiscriminator: boolean): Beatmap {
     if (json == null) {
         return json;
     }
@@ -214,12 +214,12 @@ export function BeatmapFromJSONTyped(json: any, ignoreDiscriminator: boolean): B
         'backgroundPath': json['backgroundPath'] === undefined ? undefined : json['backgroundPath'] === null ? null : json['backgroundPath'],
         'beatmapSetId': json['beatmapSetId'] == null ? undefined : json['beatmapSetId'],
         'bookmarks': json['bookmarks'],
-        'breaks': ((json['breaks'] as Array<any>).map(BeatmapBreakFromJSON)),
+        'breaks': ((json['breaks'] as Array<any>).map(BeatmapBreakFromWire)),
         'circleSize': json['circleSize'],
-        'comboColors': ((json['comboColors'] as Array<any>).map(Color4FromJSON)),
+        'comboColors': ((json['comboColors'] as Array<any>).map(Color4FromWire)),
         'creator': json['creator'],
         'formatVersion': json['formatVersion'],
-        'hitObjects': ((json['hitObjects'] as Array<any>).map(HitObjectFromJSON)),
+        'hitObjects': ((json['hitObjects'] as Array<any>).map(HitObjectFromWire)),
         'hpDrainRate': json['hpDrainRate'],
         'id': json['id'],
         'mode': json['mode'],
@@ -230,7 +230,7 @@ export function BeatmapFromJSONTyped(json: any, ignoreDiscriminator: boolean): B
         'source': json['source'] == null ? undefined : json['source'],
         'stackLeniency': json['stackLeniency'],
         'tags': json['tags'] == null ? undefined : json['tags'],
-        'timingPoints': ((json['timingPoints'] as Array<any>).map(ControlPointFromJSON)),
+        'timingPoints': ((json['timingPoints'] as Array<any>).map(ControlPointFromWire)),
         'title': json['title'],
         'titleUnicode': json['titleUnicode'] == null ? undefined : json['titleUnicode'],
         'version': json['version'],
@@ -240,14 +240,14 @@ export function BeatmapFromJSONTyped(json: any, ignoreDiscriminator: boolean): B
 /**
  * Encodes `Beatmap` as JSON-compatible data.
  */
-export function BeatmapToJSON(json: any): Beatmap {
-    return BeatmapToJSONTyped(json, false);
+export function BeatmapToWire(json: any): Beatmap {
+    return BeatmapToWireTyped(json, false);
 }
 
 /**
  * Encodes `Beatmap` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function BeatmapToJSONTyped(value?: Beatmap | null, ignoreDiscriminator: boolean = false): any {
+export function BeatmapToWireTyped(value?: Beatmap | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -262,12 +262,12 @@ export function BeatmapToJSONTyped(value?: Beatmap | null, ignoreDiscriminator: 
         'backgroundPath': value['backgroundPath'],
         'beatmapSetId': value['beatmapSetId'],
         'bookmarks': value['bookmarks'],
-        'breaks': ((value['breaks'] as Array<any>).map(BeatmapBreakToJSON)),
+        'breaks': ((value['breaks'] as Array<any>).map(BeatmapBreakToWire)),
         'circleSize': value['circleSize'],
-        'comboColors': ((value['comboColors'] as Array<any>).map(Color4ToJSON)),
+        'comboColors': ((value['comboColors'] as Array<any>).map(Color4ToWire)),
         'creator': value['creator'],
         'formatVersion': value['formatVersion'],
-        'hitObjects': ((value['hitObjects'] as Array<any>).map(HitObjectToJSON)),
+        'hitObjects': ((value['hitObjects'] as Array<any>).map(HitObjectToWire)),
         'hpDrainRate': value['hpDrainRate'],
         'id': value['id'],
         'mode': value['mode'],
@@ -278,7 +278,7 @@ export function BeatmapToJSONTyped(value?: Beatmap | null, ignoreDiscriminator: 
         'source': value['source'],
         'stackLeniency': value['stackLeniency'],
         'tags': value['tags'],
-        'timingPoints': ((value['timingPoints'] as Array<any>).map(ControlPointToJSON)),
+        'timingPoints': ((value['timingPoints'] as Array<any>).map(ControlPointToWire)),
         'title': value['title'],
         'titleUnicode': value['titleUnicode'],
         'version': value['version'],

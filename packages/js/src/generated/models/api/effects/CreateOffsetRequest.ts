@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -48,35 +48,35 @@ export function instanceOfCreateOffsetRequest(value: object): value is CreateOff
 /**
  * Decodes JSON data into `CreateOffsetRequest`.
  */
-export function CreateOffsetRequestFromJSON(json: any): CreateOffsetRequest {
-    return CreateOffsetRequestFromJSONTyped(json, false);
+export function CreateOffsetRequestFromWire(json: any): CreateOffsetRequest {
+    return CreateOffsetRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateOffsetRequest`, optionally ignoring discriminators.
  */
-export function CreateOffsetRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateOffsetRequest {
+export function CreateOffsetRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateOffsetRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'blend': json['blend'] === undefined ? undefined : json['blend'] === null ? null : json['blend'],
-        'shift': json['shift'] === undefined ? undefined : json['shift'] === null ? null : Vector2FromJSON(json['shift']),
+        'shift': json['shift'] === undefined ? undefined : json['shift'] === null ? null : Vector2FromWire(json['shift']),
     };
 }
 
 /**
  * Encodes `CreateOffsetRequest` as JSON-compatible data.
  */
-export function CreateOffsetRequestToJSON(json: any): CreateOffsetRequest {
-    return CreateOffsetRequestToJSONTyped(json, false);
+export function CreateOffsetRequestToWire(json: any): CreateOffsetRequest {
+    return CreateOffsetRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateOffsetRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateOffsetRequestToJSONTyped(value?: CreateOffsetRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateOffsetRequestToWireTyped(value?: CreateOffsetRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -84,7 +84,7 @@ export function CreateOffsetRequestToJSONTyped(value?: CreateOffsetRequest | nul
     return {
         
         'blend': value['blend'],
-        'shift': Vector2ToJSON(value['shift']),
+        'shift': Vector2ToWire(value['shift']),
     };
 }
 

@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -79,24 +79,24 @@ export function instanceOfCreateEllipseRequest(value: object): value is CreateEl
 /**
  * Decodes JSON data into `CreateEllipseRequest`.
  */
-export function CreateEllipseRequestFromJSON(json: any): CreateEllipseRequest {
-    return CreateEllipseRequestFromJSONTyped(json, false);
+export function CreateEllipseRequestFromWire(json: any): CreateEllipseRequest {
+    return CreateEllipseRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateEllipseRequest`, optionally ignoring discriminators.
  */
-export function CreateEllipseRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateEllipseRequest {
+export function CreateEllipseRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateEllipseRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
         'compositeOnOriginal': json['compositeOnOriginal'] === undefined ? undefined : json['compositeOnOriginal'] === null ? null : json['compositeOnOriginal'],
         'height': json['height'] === undefined ? undefined : json['height'] === null ? null : json['height'],
-        'insideColor': json['insideColor'] === undefined ? undefined : json['insideColor'] === null ? null : Color4FromJSON(json['insideColor']),
-        'outsideColor': json['outsideColor'] === undefined ? undefined : json['outsideColor'] === null ? null : Color4FromJSON(json['outsideColor']),
+        'insideColor': json['insideColor'] === undefined ? undefined : json['insideColor'] === null ? null : Color4FromWire(json['insideColor']),
+        'outsideColor': json['outsideColor'] === undefined ? undefined : json['outsideColor'] === null ? null : Color4FromWire(json['outsideColor']),
         'softness': json['softness'] === undefined ? undefined : json['softness'] === null ? null : json['softness'],
         'thickness': json['thickness'] === undefined ? undefined : json['thickness'] === null ? null : json['thickness'],
         'width': json['width'] === undefined ? undefined : json['width'] === null ? null : json['width'],
@@ -106,25 +106,25 @@ export function CreateEllipseRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `CreateEllipseRequest` as JSON-compatible data.
  */
-export function CreateEllipseRequestToJSON(json: any): CreateEllipseRequest {
-    return CreateEllipseRequestToJSONTyped(json, false);
+export function CreateEllipseRequestToWire(json: any): CreateEllipseRequest {
+    return CreateEllipseRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateEllipseRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateEllipseRequestToJSONTyped(value?: CreateEllipseRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateEllipseRequestToWireTyped(value?: CreateEllipseRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'center': Vector2ToJSON(value['center']),
+        'center': Vector2ToWire(value['center']),
         'compositeOnOriginal': value['compositeOnOriginal'],
         'height': value['height'],
-        'insideColor': Color4ToJSON(value['insideColor']),
-        'outsideColor': Color4ToJSON(value['outsideColor']),
+        'insideColor': Color4ToWire(value['insideColor']),
+        'outsideColor': Color4ToWire(value['outsideColor']),
         'softness': value['softness'],
         'thickness': value['thickness'],
         'width': value['width'],

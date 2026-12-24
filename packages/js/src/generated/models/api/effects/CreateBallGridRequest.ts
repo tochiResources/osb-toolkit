@@ -81,14 +81,14 @@ export function instanceOfCreateBallGridRequest(value: object): value is CreateB
 /**
  * Decodes JSON data into `CreateBallGridRequest`.
  */
-export function CreateBallGridRequestFromJSON(json: any): CreateBallGridRequest {
-    return CreateBallGridRequestFromJSONTyped(json, false);
+export function CreateBallGridRequestFromWire(json: any): CreateBallGridRequest {
+    return CreateBallGridRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateBallGridRequest`, optionally ignoring discriminators.
  */
-export function CreateBallGridRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateBallGridRequest {
+export function CreateBallGridRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateBallGridRequest {
     if (json == null) {
         return json;
     }
@@ -112,14 +112,14 @@ export function CreateBallGridRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `CreateBallGridRequest` as JSON-compatible data.
  */
-export function CreateBallGridRequestToJSON(json: any): CreateBallGridRequest {
-    return CreateBallGridRequestToJSONTyped(json, false);
+export function CreateBallGridRequestToWire(json: any): CreateBallGridRequest {
+    return CreateBallGridRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateBallGridRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateBallGridRequestToJSONTyped(value?: CreateBallGridRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateBallGridRequestToWireTyped(value?: CreateBallGridRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

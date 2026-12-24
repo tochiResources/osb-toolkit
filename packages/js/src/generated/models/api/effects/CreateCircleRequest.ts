@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -91,22 +91,22 @@ export function instanceOfCreateCircleRequest(value: object): value is CreateCir
 /**
  * Decodes JSON data into `CreateCircleRequest`.
  */
-export function CreateCircleRequestFromJSON(json: any): CreateCircleRequest {
-    return CreateCircleRequestFromJSONTyped(json, false);
+export function CreateCircleRequestFromWire(json: any): CreateCircleRequest {
+    return CreateCircleRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateCircleRequest`, optionally ignoring discriminators.
  */
-export function CreateCircleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCircleRequest {
+export function CreateCircleRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateCircleRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'blendingMode': json['blendingMode'] === undefined ? undefined : json['blendingMode'] === null ? null : json['blendingMode'],
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
         'edge': json['edge'] === undefined ? undefined : json['edge'] === null ? null : json['edge'],
         'edgeRadius': json['edgeRadius'] === undefined ? undefined : json['edgeRadius'] === null ? null : json['edgeRadius'],
         'featherFeather': json['featherFeather'] === undefined ? undefined : json['featherFeather'] === null ? null : json['featherFeather'],
@@ -121,14 +121,14 @@ export function CreateCircleRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `CreateCircleRequest` as JSON-compatible data.
  */
-export function CreateCircleRequestToJSON(json: any): CreateCircleRequest {
-    return CreateCircleRequestToJSONTyped(json, false);
+export function CreateCircleRequestToWire(json: any): CreateCircleRequest {
+    return CreateCircleRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateCircleRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateCircleRequestToJSONTyped(value?: CreateCircleRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateCircleRequestToWireTyped(value?: CreateCircleRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -136,8 +136,8 @@ export function CreateCircleRequestToJSONTyped(value?: CreateCircleRequest | nul
     return {
         
         'blendingMode': value['blendingMode'],
-        'center': Vector2ToJSON(value['center']),
-        'color': Color4ToJSON(value['color']),
+        'center': Vector2ToWire(value['center']),
+        'color': Color4ToWire(value['color']),
         'edge': value['edge'],
         'edgeRadius': value['edgeRadius'],
         'featherFeather': value['featherFeather'],

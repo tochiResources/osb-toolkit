@@ -37,14 +37,14 @@ export function instanceOfCreateReduceInterlaceFlickerRequest(value: object): va
 /**
  * Decodes JSON data into `CreateReduceInterlaceFlickerRequest`.
  */
-export function CreateReduceInterlaceFlickerRequestFromJSON(json: any): CreateReduceInterlaceFlickerRequest {
-    return CreateReduceInterlaceFlickerRequestFromJSONTyped(json, false);
+export function CreateReduceInterlaceFlickerRequestFromWire(json: any): CreateReduceInterlaceFlickerRequest {
+    return CreateReduceInterlaceFlickerRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateReduceInterlaceFlickerRequest`, optionally ignoring discriminators.
  */
-export function CreateReduceInterlaceFlickerRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateReduceInterlaceFlickerRequest {
+export function CreateReduceInterlaceFlickerRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateReduceInterlaceFlickerRequest {
     if (json == null) {
         return json;
     }
@@ -57,14 +57,14 @@ export function CreateReduceInterlaceFlickerRequestFromJSONTyped(json: any, igno
 /**
  * Encodes `CreateReduceInterlaceFlickerRequest` as JSON-compatible data.
  */
-export function CreateReduceInterlaceFlickerRequestToJSON(json: any): CreateReduceInterlaceFlickerRequest {
-    return CreateReduceInterlaceFlickerRequestToJSONTyped(json, false);
+export function CreateReduceInterlaceFlickerRequestToWire(json: any): CreateReduceInterlaceFlickerRequest {
+    return CreateReduceInterlaceFlickerRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateReduceInterlaceFlickerRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateReduceInterlaceFlickerRequestToJSONTyped(value?: CreateReduceInterlaceFlickerRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateReduceInterlaceFlickerRequestToWireTyped(value?: CreateReduceInterlaceFlickerRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

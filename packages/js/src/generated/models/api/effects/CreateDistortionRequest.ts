@@ -61,14 +61,14 @@ export function instanceOfCreateDistortionRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreateDistortionRequest`.
  */
-export function CreateDistortionRequestFromJSON(json: any): CreateDistortionRequest {
-    return CreateDistortionRequestFromJSONTyped(json, false);
+export function CreateDistortionRequestFromWire(json: any): CreateDistortionRequest {
+    return CreateDistortionRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateDistortionRequest`, optionally ignoring discriminators.
  */
-export function CreateDistortionRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateDistortionRequest {
+export function CreateDistortionRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateDistortionRequest {
     if (json == null) {
         return json;
     }
@@ -87,14 +87,14 @@ export function CreateDistortionRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreateDistortionRequest` as JSON-compatible data.
  */
-export function CreateDistortionRequestToJSON(json: any): CreateDistortionRequest {
-    return CreateDistortionRequestToJSONTyped(json, false);
+export function CreateDistortionRequestToWire(json: any): CreateDistortionRequest {
+    return CreateDistortionRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateDistortionRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateDistortionRequestToJSONTyped(value?: CreateDistortionRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateDistortionRequestToWireTyped(value?: CreateDistortionRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

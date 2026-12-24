@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { ImageOptions } from '../../image/ImageOptions';
 import {
-    ImageOptionsFromJSON,
-    ImageOptionsFromJSONTyped,
-    ImageOptionsToJSON,
-    ImageOptionsToJSONTyped,
+    ImageOptionsFromWire,
+    ImageOptionsFromWireTyped,
+    ImageOptionsToWire,
+    ImageOptionsToWireTyped,
 } from '../../image/ImageOptions';
 
 /**
@@ -55,20 +55,20 @@ export function instanceOfImageProcessRequest(value: object): value is ImageProc
 /**
  * Decodes JSON data into `ImageProcessRequest`.
  */
-export function ImageProcessRequestFromJSON(json: any): ImageProcessRequest {
-    return ImageProcessRequestFromJSONTyped(json, false);
+export function ImageProcessRequestFromWire(json: any): ImageProcessRequest {
+    return ImageProcessRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImageProcessRequest`, optionally ignoring discriminators.
  */
-export function ImageProcessRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageProcessRequest {
+export function ImageProcessRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ImageProcessRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'options': ImageOptionsFromJSON(json['options']),
+        'options': ImageOptionsFromWire(json['options']),
         'output': json['output'],
         'path': json['path'],
     };
@@ -77,21 +77,21 @@ export function ImageProcessRequestFromJSONTyped(json: any, ignoreDiscriminator:
 /**
  * Encodes `ImageProcessRequest` as JSON-compatible data.
  */
-export function ImageProcessRequestToJSON(json: any): ImageProcessRequest {
-    return ImageProcessRequestToJSONTyped(json, false);
+export function ImageProcessRequestToWire(json: any): ImageProcessRequest {
+    return ImageProcessRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImageProcessRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImageProcessRequestToJSONTyped(value?: ImageProcessRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ImageProcessRequestToWireTyped(value?: ImageProcessRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'options': ImageOptionsToJSON(value['options']),
+        'options': ImageOptionsToWire(value['options']),
         'output': value['output'],
         'path': value['path'],
     };

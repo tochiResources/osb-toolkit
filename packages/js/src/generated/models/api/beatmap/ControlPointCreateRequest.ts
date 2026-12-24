@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { SampleSet } from '../../beatmap/SampleSet';
 import {
-    SampleSetFromJSON,
-    SampleSetFromJSONTyped,
-    SampleSetToJSON,
-    SampleSetToJSONTyped,
+    SampleSetFromWire,
+    SampleSetFromWireTyped,
+    SampleSetToWire,
+    SampleSetToWireTyped,
 } from '../../beatmap/SampleSet';
 
 /**
@@ -86,14 +86,14 @@ export function instanceOfControlPointCreateRequest(value: object): value is Con
 /**
  * Decodes JSON data into `ControlPointCreateRequest`.
  */
-export function ControlPointCreateRequestFromJSON(json: any): ControlPointCreateRequest {
-    return ControlPointCreateRequestFromJSONTyped(json, false);
+export function ControlPointCreateRequestFromWire(json: any): ControlPointCreateRequest {
+    return ControlPointCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ControlPointCreateRequest`, optionally ignoring discriminators.
  */
-export function ControlPointCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ControlPointCreateRequest {
+export function ControlPointCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ControlPointCreateRequest {
     if (json == null) {
         return json;
     }
@@ -105,7 +105,7 @@ export function ControlPointCreateRequestFromJSONTyped(json: any, ignoreDiscrimi
         'effectFlags': json['effectFlags'] == null ? undefined : json['effectFlags'],
         'isKiai': json['isKiai'] == null ? undefined : json['isKiai'],
         'omitFirstBarLine': json['omitFirstBarLine'] == null ? undefined : json['omitFirstBarLine'],
-        'sampleSet': json['sampleSet'] == null ? undefined : SampleSetFromJSON(json['sampleSet']),
+        'sampleSet': json['sampleSet'] == null ? undefined : SampleSetFromWire(json['sampleSet']),
         'speedMultiplier': json['speedMultiplier'] == null ? undefined : json['speedMultiplier'],
         'time': json['time'] == null ? undefined : json['time'],
         'timingChange': json['timingChange'] == null ? undefined : json['timingChange'],
@@ -116,14 +116,14 @@ export function ControlPointCreateRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `ControlPointCreateRequest` as JSON-compatible data.
  */
-export function ControlPointCreateRequestToJSON(json: any): ControlPointCreateRequest {
-    return ControlPointCreateRequestToJSONTyped(json, false);
+export function ControlPointCreateRequestToWire(json: any): ControlPointCreateRequest {
+    return ControlPointCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ControlPointCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ControlPointCreateRequestToJSONTyped(value?: ControlPointCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ControlPointCreateRequestToWireTyped(value?: ControlPointCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -136,7 +136,7 @@ export function ControlPointCreateRequestToJSONTyped(value?: ControlPointCreateR
         'effectFlags': value['effectFlags'],
         'isKiai': value['isKiai'],
         'omitFirstBarLine': value['omitFirstBarLine'],
-        'sampleSet': SampleSetToJSON(value['sampleSet']),
+        'sampleSet': SampleSetToWire(value['sampleSet']),
         'speedMultiplier': value['speedMultiplier'],
         'time': value['time'],
         'timingChange': value['timingChange'],

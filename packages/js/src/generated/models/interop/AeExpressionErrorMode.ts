@@ -44,28 +44,28 @@ export function instanceOfAeExpressionErrorMode(value: any): boolean {
 /**
  * Decodes JSON data into `AeExpressionErrorMode`.
  */
-export function AeExpressionErrorModeFromJSON(json: any): AeExpressionErrorMode {
-    return AeExpressionErrorModeFromJSONTyped(json, false);
+export function AeExpressionErrorModeFromWire(json: any): AeExpressionErrorMode {
+    return AeExpressionErrorModeFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeExpressionErrorMode`, optionally ignoring discriminators.
  */
-export function AeExpressionErrorModeFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeExpressionErrorMode {
+export function AeExpressionErrorModeFromWireTyped(json: any, ignoreDiscriminator: boolean): AeExpressionErrorMode {
     return json as AeExpressionErrorMode;
 }
 
 /**
  * Encodes `AeExpressionErrorMode` as JSON-compatible data.
  */
-export function AeExpressionErrorModeToJSON(value?: AeExpressionErrorMode | null): any {
+export function AeExpressionErrorModeToWire(value?: AeExpressionErrorMode | null): any {
     return value as any;
 }
 
 /**
  * Encodes `AeExpressionErrorMode` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeExpressionErrorModeToJSONTyped(value: any, ignoreDiscriminator: boolean): AeExpressionErrorMode {
+export function AeExpressionErrorModeToWireTyped(value: any, ignoreDiscriminator: boolean): AeExpressionErrorMode {
     return value as AeExpressionErrorMode;
 }
 

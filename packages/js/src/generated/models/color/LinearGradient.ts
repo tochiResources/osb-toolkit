@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { RgbaColor } from './RgbaColor';
 import {
-    RgbaColorFromJSON,
-    RgbaColorFromJSONTyped,
-    RgbaColorToJSON,
-    RgbaColorToJSONTyped,
+    RgbaColorFromWire,
+    RgbaColorFromWireTyped,
+    RgbaColorToWire,
+    RgbaColorToWireTyped,
 } from './RgbaColor';
 
 /**
@@ -55,36 +55,36 @@ export function instanceOfLinearGradient(value: object): value is LinearGradient
 /**
  * Decodes JSON data into `LinearGradient`.
  */
-export function LinearGradientFromJSON(json: any): LinearGradient {
-    return LinearGradientFromJSONTyped(json, false);
+export function LinearGradientFromWire(json: any): LinearGradient {
+    return LinearGradientFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `LinearGradient`, optionally ignoring discriminators.
  */
-export function LinearGradientFromJSONTyped(json: any, ignoreDiscriminator: boolean): LinearGradient {
+export function LinearGradientFromWireTyped(json: any, ignoreDiscriminator: boolean): LinearGradient {
     if (json == null) {
         return json;
     }
     return {
         
         'angle': json['angle'],
-        'from': RgbaColorFromJSON(json['from']),
-        'to': RgbaColorFromJSON(json['to']),
+        'from': RgbaColorFromWire(json['from']),
+        'to': RgbaColorFromWire(json['to']),
     };
 }
 
 /**
  * Encodes `LinearGradient` as JSON-compatible data.
  */
-export function LinearGradientToJSON(json: any): LinearGradient {
-    return LinearGradientToJSONTyped(json, false);
+export function LinearGradientToWire(json: any): LinearGradient {
+    return LinearGradientToWireTyped(json, false);
 }
 
 /**
  * Encodes `LinearGradient` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function LinearGradientToJSONTyped(value?: LinearGradient | null, ignoreDiscriminator: boolean = false): any {
+export function LinearGradientToWireTyped(value?: LinearGradient | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -92,8 +92,8 @@ export function LinearGradientToJSONTyped(value?: LinearGradient | null, ignoreD
     return {
         
         'angle': value['angle'],
-        'from': RgbaColorToJSON(value['from']),
-        'to': RgbaColorToJSON(value['to']),
+        'from': RgbaColorToWire(value['from']),
+        'to': RgbaColorToWire(value['to']),
     };
 }
 

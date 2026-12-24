@@ -44,28 +44,28 @@ export function instanceOfMaskTest(value: any): boolean {
 /**
  * Decodes JSON data into `MaskTest`.
  */
-export function MaskTestFromJSON(json: any): MaskTest {
-    return MaskTestFromJSONTyped(json, false);
+export function MaskTestFromWire(json: any): MaskTest {
+    return MaskTestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MaskTest`, optionally ignoring discriminators.
  */
-export function MaskTestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MaskTest {
+export function MaskTestFromWireTyped(json: any, ignoreDiscriminator: boolean): MaskTest {
     return json as MaskTest;
 }
 
 /**
  * Encodes `MaskTest` as JSON-compatible data.
  */
-export function MaskTestToJSON(value?: MaskTest | null): any {
+export function MaskTestToWire(value?: MaskTest | null): any {
     return value as any;
 }
 
 /**
  * Encodes `MaskTest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MaskTestToJSONTyped(value: any, ignoreDiscriminator: boolean): MaskTest {
+export function MaskTestToWireTyped(value: any, ignoreDiscriminator: boolean): MaskTest {
     return value as MaskTest;
 }
 

@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { FrameStats } from './FrameStats';
 import {
-    FrameStatsFromJSON,
-    FrameStatsFromJSONTyped,
-    FrameStatsToJSON,
-    FrameStatsToJSONTyped,
+    FrameStatsFromWire,
+    FrameStatsFromWireTyped,
+    FrameStatsToWire,
+    FrameStatsToWireTyped,
 } from './FrameStats';
 
 /**
@@ -75,40 +75,40 @@ export function instanceOfFrameStatsReport(value: object): value is FrameStatsRe
 /**
  * Decodes JSON data into `FrameStatsReport`.
  */
-export function FrameStatsReportFromJSON(json: any): FrameStatsReport {
-    return FrameStatsReportFromJSONTyped(json, false);
+export function FrameStatsReportFromWire(json: any): FrameStatsReport {
+    return FrameStatsReportFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `FrameStatsReport`, optionally ignoring discriminators.
  */
-export function FrameStatsReportFromJSONTyped(json: any, ignoreDiscriminator: boolean): FrameStatsReport {
+export function FrameStatsReportFromWireTyped(json: any, ignoreDiscriminator: boolean): FrameStatsReport {
     if (json == null) {
         return json;
     }
     return {
         
         'frames': json['frames'],
-        'peakBatches': FrameStatsFromJSON(json['peakBatches']),
-        'peakCommands': FrameStatsFromJSON(json['peakCommands']),
-        'peakHiddenCommands': FrameStatsFromJSON(json['peakHiddenCommands']),
-        'peakScreenFill': FrameStatsFromJSON(json['peakScreenFill']),
-        'peakSprites': FrameStatsFromJSON(json['peakSprites']),
-        'peakTextureMemory': FrameStatsFromJSON(json['peakTextureMemory']),
+        'peakBatches': FrameStatsFromWire(json['peakBatches']),
+        'peakCommands': FrameStatsFromWire(json['peakCommands']),
+        'peakHiddenCommands': FrameStatsFromWire(json['peakHiddenCommands']),
+        'peakScreenFill': FrameStatsFromWire(json['peakScreenFill']),
+        'peakSprites': FrameStatsFromWire(json['peakSprites']),
+        'peakTextureMemory': FrameStatsFromWire(json['peakTextureMemory']),
     };
 }
 
 /**
  * Encodes `FrameStatsReport` as JSON-compatible data.
  */
-export function FrameStatsReportToJSON(json: any): FrameStatsReport {
-    return FrameStatsReportToJSONTyped(json, false);
+export function FrameStatsReportToWire(json: any): FrameStatsReport {
+    return FrameStatsReportToWireTyped(json, false);
 }
 
 /**
  * Encodes `FrameStatsReport` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function FrameStatsReportToJSONTyped(value?: FrameStatsReport | null, ignoreDiscriminator: boolean = false): any {
+export function FrameStatsReportToWireTyped(value?: FrameStatsReport | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -116,12 +116,12 @@ export function FrameStatsReportToJSONTyped(value?: FrameStatsReport | null, ign
     return {
         
         'frames': value['frames'],
-        'peakBatches': FrameStatsToJSON(value['peakBatches']),
-        'peakCommands': FrameStatsToJSON(value['peakCommands']),
-        'peakHiddenCommands': FrameStatsToJSON(value['peakHiddenCommands']),
-        'peakScreenFill': FrameStatsToJSON(value['peakScreenFill']),
-        'peakSprites': FrameStatsToJSON(value['peakSprites']),
-        'peakTextureMemory': FrameStatsToJSON(value['peakTextureMemory']),
+        'peakBatches': FrameStatsToWire(value['peakBatches']),
+        'peakCommands': FrameStatsToWire(value['peakCommands']),
+        'peakHiddenCommands': FrameStatsToWire(value['peakHiddenCommands']),
+        'peakScreenFill': FrameStatsToWire(value['peakScreenFill']),
+        'peakSprites': FrameStatsToWire(value['peakSprites']),
+        'peakTextureMemory': FrameStatsToWire(value['peakTextureMemory']),
     };
 }
 

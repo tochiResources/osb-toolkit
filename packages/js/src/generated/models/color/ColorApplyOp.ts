@@ -61,28 +61,28 @@ export function instanceOfColorApplyOp(value: any): boolean {
 /**
  * Decodes JSON data into `ColorApplyOp`.
  */
-export function ColorApplyOpFromJSON(json: any): ColorApplyOp {
-    return ColorApplyOpFromJSONTyped(json, false);
+export function ColorApplyOpFromWire(json: any): ColorApplyOp {
+    return ColorApplyOpFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorApplyOp`, optionally ignoring discriminators.
  */
-export function ColorApplyOpFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorApplyOp {
+export function ColorApplyOpFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorApplyOp {
     return json as ColorApplyOp;
 }
 
 /**
  * Encodes `ColorApplyOp` as JSON-compatible data.
  */
-export function ColorApplyOpToJSON(value?: ColorApplyOp | null): any {
+export function ColorApplyOpToWire(value?: ColorApplyOp | null): any {
     return value as any;
 }
 
 /**
  * Encodes `ColorApplyOp` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorApplyOpToJSONTyped(value: any, ignoreDiscriminator: boolean): ColorApplyOp {
+export function ColorApplyOpToWireTyped(value: any, ignoreDiscriminator: boolean): ColorApplyOp {
     return value as ColorApplyOp;
 }
 

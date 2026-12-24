@@ -41,14 +41,14 @@ export function instanceOfAeKernRun(value: object): value is AeKernRun {
 /**
  * Decodes JSON data into `AeKernRun`.
  */
-export function AeKernRunFromJSON(json: any): AeKernRun {
-    return AeKernRunFromJSONTyped(json, false);
+export function AeKernRunFromWire(json: any): AeKernRun {
+    return AeKernRunFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeKernRun`, optionally ignoring discriminators.
  */
-export function AeKernRunFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeKernRun {
+export function AeKernRunFromWireTyped(json: any, ignoreDiscriminator: boolean): AeKernRun {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function AeKernRunFromJSONTyped(json: any, ignoreDiscriminator: boolean):
 /**
  * Encodes `AeKernRun` as JSON-compatible data.
  */
-export function AeKernRunToJSON(json: any): AeKernRun {
-    return AeKernRunToJSONTyped(json, false);
+export function AeKernRunToWire(json: any): AeKernRun {
+    return AeKernRunToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeKernRun` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeKernRunToJSONTyped(value?: AeKernRun | null, ignoreDiscriminator: boolean = false): any {
+export function AeKernRunToWireTyped(value?: AeKernRun | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

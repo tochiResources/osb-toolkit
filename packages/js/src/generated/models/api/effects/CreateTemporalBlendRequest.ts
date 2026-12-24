@@ -45,14 +45,14 @@ export function instanceOfCreateTemporalBlendRequest(value: object): value is Cr
 /**
  * Decodes JSON data into `CreateTemporalBlendRequest`.
  */
-export function CreateTemporalBlendRequestFromJSON(json: any): CreateTemporalBlendRequest {
-    return CreateTemporalBlendRequestFromJSONTyped(json, false);
+export function CreateTemporalBlendRequestFromWire(json: any): CreateTemporalBlendRequest {
+    return CreateTemporalBlendRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateTemporalBlendRequest`, optionally ignoring discriminators.
  */
-export function CreateTemporalBlendRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateTemporalBlendRequest {
+export function CreateTemporalBlendRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateTemporalBlendRequest {
     if (json == null) {
         return json;
     }
@@ -67,14 +67,14 @@ export function CreateTemporalBlendRequestFromJSONTyped(json: any, ignoreDiscrim
 /**
  * Encodes `CreateTemporalBlendRequest` as JSON-compatible data.
  */
-export function CreateTemporalBlendRequestToJSON(json: any): CreateTemporalBlendRequest {
-    return CreateTemporalBlendRequestToJSONTyped(json, false);
+export function CreateTemporalBlendRequestToWire(json: any): CreateTemporalBlendRequest {
+    return CreateTemporalBlendRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateTemporalBlendRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateTemporalBlendRequestToJSONTyped(value?: CreateTemporalBlendRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateTemporalBlendRequestToWireTyped(value?: CreateTemporalBlendRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

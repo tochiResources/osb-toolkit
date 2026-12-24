@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { BlurSharpenEffectsAPI } from '../../../../api/effects/BlurSharpenEffectsAPI';
 import type { Effect } from '../../../../models/effects/Effect';
 import type { Vector2 } from '../../../../models/core/Vector2';
@@ -54,7 +53,7 @@ export abstract class BlurSharpenEffects {
             : (() => {
                   throw new TypeError(`createBilateralBlur: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BlurSharpenEffectsAPI(this.configuration).createBilateralBlur(options));
+        return new BlurSharpenEffectsAPI(this.configuration).createBilateralBlur(options);
     }
 
     /**
@@ -104,7 +103,7 @@ export abstract class BlurSharpenEffects {
             : (() => {
                   throw new TypeError(`createCameraLensBlur: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BlurSharpenEffectsAPI(this.configuration).createCameraLensBlur(options));
+        return new BlurSharpenEffectsAPI(this.configuration).createCameraLensBlur(options);
     }
 
     /**
@@ -146,7 +145,7 @@ export abstract class BlurSharpenEffects {
             : (() => {
                   throw new TypeError(`createCameraShakeDeblur: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BlurSharpenEffectsAPI(this.configuration).createCameraShakeDeblur(options));
+        return new BlurSharpenEffectsAPI(this.configuration).createCameraShakeDeblur(options);
     }
 
     /**
@@ -186,7 +185,7 @@ export abstract class BlurSharpenEffects {
             : (() => {
                   throw new TypeError(`createChannelBlur: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BlurSharpenEffectsAPI(this.configuration).createChannelBlur(options));
+        return new BlurSharpenEffectsAPI(this.configuration).createChannelBlur(options);
     }
 
     /**
@@ -224,7 +223,7 @@ export abstract class BlurSharpenEffects {
             : (() => {
                   throw new TypeError(`createCompoundBlur: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BlurSharpenEffectsAPI(this.configuration).createCompoundBlur(options));
+        return new BlurSharpenEffectsAPI(this.configuration).createCompoundBlur(options);
     }
 
     /**
@@ -262,7 +261,7 @@ export abstract class BlurSharpenEffects {
             : (() => {
                   throw new TypeError(`createCrossBlur: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BlurSharpenEffectsAPI(this.configuration).createCrossBlur(options));
+        return new BlurSharpenEffectsAPI(this.configuration).createCrossBlur(options);
     }
 
     /**
@@ -298,7 +297,7 @@ export abstract class BlurSharpenEffects {
             : (() => {
                   throw new TypeError(`createDirectionalBlur: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BlurSharpenEffectsAPI(this.configuration).createDirectionalBlur(options));
+        return new BlurSharpenEffectsAPI(this.configuration).createDirectionalBlur(options);
     }
 
     /**
@@ -336,7 +335,7 @@ export abstract class BlurSharpenEffects {
             : (() => {
                   throw new TypeError(`createFastBoxBlur: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BlurSharpenEffectsAPI(this.configuration).createFastBoxBlur(options));
+        return new BlurSharpenEffectsAPI(this.configuration).createFastBoxBlur(options);
     }
 
     /**
@@ -373,7 +372,7 @@ export abstract class BlurSharpenEffects {
             : (() => {
                   throw new TypeError(`createFastRadialBlur: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BlurSharpenEffectsAPI(this.configuration).createFastRadialBlur(options));
+        return new BlurSharpenEffectsAPI(this.configuration).createFastRadialBlur(options);
     }
 
     /**
@@ -410,7 +409,7 @@ export abstract class BlurSharpenEffects {
             : (() => {
                   throw new TypeError(`createGaussianBlur: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BlurSharpenEffectsAPI(this.configuration).createGaussianBlur(options));
+        return new BlurSharpenEffectsAPI(this.configuration).createGaussianBlur(options);
     }
 
     /**
@@ -449,7 +448,7 @@ export abstract class BlurSharpenEffects {
             : (() => {
                   throw new TypeError(`createRadialBlur: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BlurSharpenEffectsAPI(this.configuration).createRadialBlur(options));
+        return new BlurSharpenEffectsAPI(this.configuration).createRadialBlur(options);
     }
 
     /**
@@ -484,7 +483,7 @@ export abstract class BlurSharpenEffects {
             : (() => {
                   throw new TypeError(`createSharpen: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BlurSharpenEffectsAPI(this.configuration).createSharpen(options));
+        return new BlurSharpenEffectsAPI(this.configuration).createSharpen(options);
     }
 
     /**
@@ -521,7 +520,7 @@ export abstract class BlurSharpenEffects {
             : (() => {
                   throw new TypeError(`createSmartBlur: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BlurSharpenEffectsAPI(this.configuration).createSmartBlur(options));
+        return new BlurSharpenEffectsAPI(this.configuration).createSmartBlur(options);
     }
 
     /**
@@ -558,7 +557,7 @@ export abstract class BlurSharpenEffects {
             : (() => {
                   throw new TypeError(`createUnsharpMask: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BlurSharpenEffectsAPI(this.configuration).createUnsharpMask(options));
+        return new BlurSharpenEffectsAPI(this.configuration).createUnsharpMask(options);
     }
 
     /**
@@ -596,7 +595,7 @@ export abstract class BlurSharpenEffects {
             : (() => {
                   throw new TypeError(`createVariableRadialBlur: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BlurSharpenEffectsAPI(this.configuration).createVariableRadialBlur(options));
+        return new BlurSharpenEffectsAPI(this.configuration).createVariableRadialBlur(options);
     }
 
     /**
@@ -637,6 +636,6 @@ export abstract class BlurSharpenEffects {
             : (() => {
                   throw new TypeError(`createVectorBlur: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new BlurSharpenEffectsAPI(this.configuration).createVectorBlur(options));
+        return new BlurSharpenEffectsAPI(this.configuration).createVectorBlur(options);
     }
 }

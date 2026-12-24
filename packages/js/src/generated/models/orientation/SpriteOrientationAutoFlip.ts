@@ -15,17 +15,17 @@
 import { mapValues } from '../../runtime';
 import type { AutoFlipSettings } from '../procedural/AutoFlipSettings';
 import {
-    AutoFlipSettingsFromJSON,
-    AutoFlipSettingsFromJSONTyped,
-    AutoFlipSettingsToJSON,
-    AutoFlipSettingsToJSONTyped,
+    AutoFlipSettingsFromWire,
+    AutoFlipSettingsFromWireTyped,
+    AutoFlipSettingsToWire,
+    AutoFlipSettingsToWireTyped,
 } from '../procedural/AutoFlipSettings';
 import type { LegacyAxis } from './LegacyAxis';
 import {
-    LegacyAxisFromJSON,
-    LegacyAxisFromJSONTyped,
-    LegacyAxisToJSON,
-    LegacyAxisToJSONTyped,
+    LegacyAxisFromWire,
+    LegacyAxisFromWireTyped,
+    LegacyAxisToWire,
+    LegacyAxisToWireTyped,
 } from './LegacyAxis';
 
 /**
@@ -75,21 +75,21 @@ export function instanceOfSpriteOrientationAutoFlip(value: object): value is Spr
 /**
  * Decodes JSON data into `SpriteOrientationAutoFlip`.
  */
-export function SpriteOrientationAutoFlipFromJSON(json: any): SpriteOrientationAutoFlip {
-    return SpriteOrientationAutoFlipFromJSONTyped(json, false);
+export function SpriteOrientationAutoFlipFromWire(json: any): SpriteOrientationAutoFlip {
+    return SpriteOrientationAutoFlipFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `SpriteOrientationAutoFlip`, optionally ignoring discriminators.
  */
-export function SpriteOrientationAutoFlipFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteOrientationAutoFlip {
+export function SpriteOrientationAutoFlipFromWireTyped(json: any, ignoreDiscriminator: boolean): SpriteOrientationAutoFlip {
     if (json == null) {
         return json;
     }
     return {
         
-        'autoFlip': json['auto_flip'] == null ? undefined : AutoFlipSettingsFromJSON(json['auto_flip']),
-        'axis': json['axis'] == null ? undefined : LegacyAxisFromJSON(json['axis']),
+        'autoFlip': json['auto_flip'] == null ? undefined : AutoFlipSettingsFromWire(json['auto_flip']),
+        'axis': json['axis'] == null ? undefined : LegacyAxisFromWire(json['axis']),
         'mode': json['mode'],
     };
 }
@@ -97,22 +97,22 @@ export function SpriteOrientationAutoFlipFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `SpriteOrientationAutoFlip` as JSON-compatible data.
  */
-export function SpriteOrientationAutoFlipToJSON(json: any): SpriteOrientationAutoFlip {
-    return SpriteOrientationAutoFlipToJSONTyped(json, false);
+export function SpriteOrientationAutoFlipToWire(json: any): SpriteOrientationAutoFlip {
+    return SpriteOrientationAutoFlipToWireTyped(json, false);
 }
 
 /**
  * Encodes `SpriteOrientationAutoFlip` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpriteOrientationAutoFlipToJSONTyped(value?: SpriteOrientationAutoFlip | null, ignoreDiscriminator: boolean = false): any {
+export function SpriteOrientationAutoFlipToWireTyped(value?: SpriteOrientationAutoFlip | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'auto_flip': AutoFlipSettingsToJSON(value['autoFlip']),
-        'axis': LegacyAxisToJSON(value['axis']),
+        'auto_flip': AutoFlipSettingsToWire(value['autoFlip']),
+        'axis': LegacyAxisToWire(value['axis']),
         'mode': value['mode'],
     };
 }

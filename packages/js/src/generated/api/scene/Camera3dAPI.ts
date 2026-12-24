@@ -15,78 +15,78 @@
 import * as runtime from '../../runtime';
 import {
     type Camera3dConfigureRequest,
-    Camera3dConfigureRequestFromJSON,
-    Camera3dConfigureRequestToJSON,
+    Camera3dConfigureRequestFromWire,
+    Camera3dConfigureRequestToWire,
 } from '../../models/index';
 import {
     type Camera3dDistanceRequest,
-    Camera3dDistanceRequestFromJSON,
-    Camera3dDistanceRequestToJSON,
+    Camera3dDistanceRequestFromWire,
+    Camera3dDistanceRequestToWire,
 } from '../../models/index';
 import {
     type Camera3dInfo,
-    Camera3dInfoFromJSON,
-    Camera3dInfoToJSON,
+    Camera3dInfoFromWire,
+    Camera3dInfoToWire,
 } from '../../models/index';
 import {
     type Camera3dLinearizeZRequest,
-    Camera3dLinearizeZRequestFromJSON,
-    Camera3dLinearizeZRequestToJSON,
+    Camera3dLinearizeZRequestFromWire,
+    Camera3dLinearizeZRequestToWire,
 } from '../../models/index';
 import {
     type Camera3dRequest,
-    Camera3dRequestFromJSON,
-    Camera3dRequestToJSON,
+    Camera3dRequestFromWire,
+    Camera3dRequestToWire,
 } from '../../models/index';
 import {
     type Camera3dState,
-    Camera3dStateFromJSON,
-    Camera3dStateToJSON,
+    Camera3dStateFromWire,
+    Camera3dStateToWire,
 } from '../../models/index';
 import {
     type Camera3dStateRequest,
-    Camera3dStateRequestFromJSON,
-    Camera3dStateRequestToJSON,
+    Camera3dStateRequestFromWire,
+    Camera3dStateRequestToWire,
 } from '../../models/index';
 import {
     type Camera3dTimeRequest,
-    Camera3dTimeRequestFromJSON,
-    Camera3dTimeRequestToJSON,
+    Camera3dTimeRequestFromWire,
+    Camera3dTimeRequestToWire,
 } from '../../models/index';
 import {
     type Camera3dToScreenSpaceRequest,
-    Camera3dToScreenSpaceRequestFromJSON,
-    Camera3dToScreenSpaceRequestToJSON,
+    Camera3dToScreenSpaceRequestFromWire,
+    Camera3dToScreenSpaceRequestToWire,
 } from '../../models/index';
 import {
     type ColorResult,
-    ColorResultFromJSON,
-    ColorResultToJSON,
+    ColorResultFromWire,
+    ColorResultToWire,
 } from '../../models/index';
 import {
     type LodSampleResult,
-    LodSampleResultFromJSON,
-    LodSampleResultToJSON,
+    LodSampleResultFromWire,
+    LodSampleResultToWire,
 } from '../../models/index';
 import {
     type ScalarResult,
-    ScalarResultFromJSON,
-    ScalarResultToJSON,
+    ScalarResultFromWire,
+    ScalarResultToWire,
 } from '../../models/index';
 import {
     type Vector3Result,
-    Vector3ResultFromJSON,
-    Vector3ResultToJSON,
+    Vector3ResultFromWire,
+    Vector3ResultToWire,
 } from '../../models/index';
 import {
     type Vector4,
-    Vector4FromJSON,
-    Vector4ToJSON,
+    Vector4FromWire,
+    Vector4ToWire,
 } from '../../models/index';
 import {
     type WorldDofResult,
-    WorldDofResultFromJSON,
-    WorldDofResultToJSON,
+    WorldDofResultFromWire,
+    WorldDofResultToWire,
 } from '../../models/index';
 
 /**
@@ -117,9 +117,10 @@ export class Camera3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera3dTimeRequestToJSON(requestParameters['camera3dTimeRequest']),
+            body: Camera3dTimeRequestToWire(camera3dTimeRequest),
+            onProgress: (camera3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -144,9 +145,10 @@ export class Camera3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera3dTimeRequestToJSON(requestParameters['camera3dTimeRequest']),
+            body: Camera3dTimeRequestToWire(camera3dTimeRequest),
+            onProgress: (camera3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ColorResultFromJSON(response.json());
+        return ColorResultFromWire(response.json());
     }
 
     /**
@@ -171,9 +173,10 @@ export class Camera3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera3dConfigureRequestToJSON(requestParameters['camera3dConfigureRequest']),
+            body: Camera3dConfigureRequestToWire(camera3dConfigureRequest),
+            onProgress: (camera3dConfigureRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Camera3dInfoFromJSON(response.json());
+        return Camera3dInfoFromWire(response.json());
     }
 
     /**
@@ -198,9 +201,10 @@ export class Camera3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera3dDistanceRequestToJSON(requestParameters['camera3dDistanceRequest']),
+            body: Camera3dDistanceRequestToWire(camera3dDistanceRequest),
+            onProgress: (camera3dDistanceRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return WorldDofResultFromJSON(response.json());
+        return WorldDofResultFromWire(response.json());
     }
 
     /**
@@ -225,9 +229,10 @@ export class Camera3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera3dRequestToJSON(requestParameters['camera3dRequest']),
+            body: Camera3dRequestToWire(camera3dRequest),
+            onProgress: (camera3dRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Camera3dInfoFromJSON(response.json());
+        return Camera3dInfoFromWire(response.json());
     }
 
     /**
@@ -252,9 +257,10 @@ export class Camera3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera3dLinearizeZRequestToJSON(requestParameters['camera3dLinearizeZRequest']),
+            body: Camera3dLinearizeZRequestToWire(camera3dLinearizeZRequest),
+            onProgress: (camera3dLinearizeZRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -279,9 +285,10 @@ export class Camera3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera3dDistanceRequestToJSON(requestParameters['camera3dDistanceRequest']),
+            body: Camera3dDistanceRequestToWire(camera3dDistanceRequest),
+            onProgress: (camera3dDistanceRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return LodSampleResultFromJSON(response.json());
+        return LodSampleResultFromWire(response.json());
     }
 
     /**
@@ -306,9 +313,10 @@ export class Camera3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera3dTimeRequestToJSON(requestParameters['camera3dTimeRequest']),
+            body: Camera3dTimeRequestToWire(camera3dTimeRequest),
+            onProgress: (camera3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -333,9 +341,10 @@ export class Camera3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera3dTimeRequestToJSON(requestParameters['camera3dTimeRequest']),
+            body: Camera3dTimeRequestToWire(camera3dTimeRequest),
+            onProgress: (camera3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -360,9 +369,10 @@ export class Camera3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera3dTimeRequestToJSON(requestParameters['camera3dTimeRequest']),
+            body: Camera3dTimeRequestToWire(camera3dTimeRequest),
+            onProgress: (camera3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -387,9 +397,10 @@ export class Camera3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera3dStateRequestToJSON(requestParameters['camera3dStateRequest']),
+            body: Camera3dStateRequestToWire(camera3dStateRequest),
+            onProgress: (camera3dStateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Camera3dStateFromJSON(response.json());
+        return Camera3dStateFromWire(response.json());
     }
 
     /**
@@ -414,9 +425,10 @@ export class Camera3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera3dToScreenSpaceRequestToJSON(requestParameters['camera3dToScreenSpaceRequest']),
+            body: Camera3dToScreenSpaceRequestToWire(camera3dToScreenSpaceRequest),
+            onProgress: (camera3dToScreenSpaceRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector4FromJSON(response.json());
+        return Vector4FromWire(response.json());
     }
 
     /**
@@ -441,9 +453,10 @@ export class Camera3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera3dTimeRequestToJSON(requestParameters['camera3dTimeRequest']),
+            body: Camera3dTimeRequestToWire(camera3dTimeRequest),
+            onProgress: (camera3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -468,9 +481,10 @@ export class Camera3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera3dTimeRequestToJSON(requestParameters['camera3dTimeRequest']),
+            body: Camera3dTimeRequestToWire(camera3dTimeRequest),
+            onProgress: (camera3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -495,9 +509,10 @@ export class Camera3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Camera3dTimeRequestToJSON(requestParameters['camera3dTimeRequest']),
+            body: Camera3dTimeRequestToWire(camera3dTimeRequest),
+            onProgress: (camera3dTimeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
 }

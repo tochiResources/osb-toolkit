@@ -15,24 +15,24 @@
 import { mapValues } from '../../runtime';
 import type { GradientKind } from './GradientKind';
 import {
-    GradientKindFromJSON,
-    GradientKindFromJSONTyped,
-    GradientKindToJSON,
-    GradientKindToJSONTyped,
+    GradientKindFromWire,
+    GradientKindFromWireTyped,
+    GradientKindToWire,
+    GradientKindToWireTyped,
 } from './GradientKind';
 import type { GradientStop } from './GradientStop';
 import {
-    GradientStopFromJSON,
-    GradientStopFromJSONTyped,
-    GradientStopToJSON,
-    GradientStopToJSONTyped,
+    GradientStopFromWire,
+    GradientStopFromWireTyped,
+    GradientStopToWire,
+    GradientStopToWireTyped,
 } from './GradientStop';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -76,47 +76,47 @@ export function instanceOfGradientFill(value: object): value is GradientFill {
 /**
  * Decodes JSON data into `GradientFill`.
  */
-export function GradientFillFromJSON(json: any): GradientFill {
-    return GradientFillFromJSONTyped(json, false);
+export function GradientFillFromWire(json: any): GradientFill {
+    return GradientFillFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GradientFill`, optionally ignoring discriminators.
  */
-export function GradientFillFromJSONTyped(json: any, ignoreDiscriminator: boolean): GradientFill {
+export function GradientFillFromWireTyped(json: any, ignoreDiscriminator: boolean): GradientFill {
     if (json == null) {
         return json;
     }
     return {
         
-        'from': Vector2FromJSON(json['from']),
-        'kind': GradientKindFromJSON(json['kind']),
-        'stops': ((json['stops'] as Array<any>).map(GradientStopFromJSON)),
-        'to': Vector2FromJSON(json['to']),
+        'from': Vector2FromWire(json['from']),
+        'kind': GradientKindFromWire(json['kind']),
+        'stops': ((json['stops'] as Array<any>).map(GradientStopFromWire)),
+        'to': Vector2FromWire(json['to']),
     };
 }
 
 /**
  * Encodes `GradientFill` as JSON-compatible data.
  */
-export function GradientFillToJSON(json: any): GradientFill {
-    return GradientFillToJSONTyped(json, false);
+export function GradientFillToWire(json: any): GradientFill {
+    return GradientFillToWireTyped(json, false);
 }
 
 /**
  * Encodes `GradientFill` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GradientFillToJSONTyped(value?: GradientFill | null, ignoreDiscriminator: boolean = false): any {
+export function GradientFillToWireTyped(value?: GradientFill | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'from': Vector2ToJSON(value['from']),
-        'kind': GradientKindToJSON(value['kind']),
-        'stops': ((value['stops'] as Array<any>).map(GradientStopToJSON)),
-        'to': Vector2ToJSON(value['to']),
+        'from': Vector2ToWire(value['from']),
+        'kind': GradientKindToWire(value['kind']),
+        'stops': ((value['stops'] as Array<any>).map(GradientStopToWire)),
+        'to': Vector2ToWire(value['to']),
     };
 }
 

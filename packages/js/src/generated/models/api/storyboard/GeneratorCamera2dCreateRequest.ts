@@ -41,14 +41,14 @@ export function instanceOfGeneratorCamera2dCreateRequest(value: object): value i
 /**
  * Decodes JSON data into `GeneratorCamera2dCreateRequest`.
  */
-export function GeneratorCamera2dCreateRequestFromJSON(json: any): GeneratorCamera2dCreateRequest {
-    return GeneratorCamera2dCreateRequestFromJSONTyped(json, false);
+export function GeneratorCamera2dCreateRequestFromWire(json: any): GeneratorCamera2dCreateRequest {
+    return GeneratorCamera2dCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GeneratorCamera2dCreateRequest`, optionally ignoring discriminators.
  */
-export function GeneratorCamera2dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GeneratorCamera2dCreateRequest {
+export function GeneratorCamera2dCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): GeneratorCamera2dCreateRequest {
     if (json == null) {
         return json;
     }
@@ -62,14 +62,14 @@ export function GeneratorCamera2dCreateRequestFromJSONTyped(json: any, ignoreDis
 /**
  * Encodes `GeneratorCamera2dCreateRequest` as JSON-compatible data.
  */
-export function GeneratorCamera2dCreateRequestToJSON(json: any): GeneratorCamera2dCreateRequest {
-    return GeneratorCamera2dCreateRequestToJSONTyped(json, false);
+export function GeneratorCamera2dCreateRequestToWire(json: any): GeneratorCamera2dCreateRequest {
+    return GeneratorCamera2dCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `GeneratorCamera2dCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GeneratorCamera2dCreateRequestToJSONTyped(value?: GeneratorCamera2dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function GeneratorCamera2dCreateRequestToWireTyped(value?: GeneratorCamera2dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -63,14 +63,14 @@ export function instanceOfImageInfo(value: object): value is ImageInfo {
 /**
  * Decodes JSON data into `ImageInfo`.
  */
-export function ImageInfoFromJSON(json: any): ImageInfo {
-    return ImageInfoFromJSONTyped(json, false);
+export function ImageInfoFromWire(json: any): ImageInfo {
+    return ImageInfoFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImageInfo`, optionally ignoring discriminators.
  */
-export function ImageInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageInfo {
+export function ImageInfoFromWireTyped(json: any, ignoreDiscriminator: boolean): ImageInfo {
     if (json == null) {
         return json;
     }
@@ -88,14 +88,14 @@ export function ImageInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean):
 /**
  * Encodes `ImageInfo` as JSON-compatible data.
  */
-export function ImageInfoToJSON(json: any): ImageInfo {
-    return ImageInfoToJSONTyped(json, false);
+export function ImageInfoToWire(json: any): ImageInfo {
+    return ImageInfoToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImageInfo` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImageInfoToJSONTyped(value?: ImageInfo | null, ignoreDiscriminator: boolean = false): any {
+export function ImageInfoToWireTyped(value?: ImageInfo | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

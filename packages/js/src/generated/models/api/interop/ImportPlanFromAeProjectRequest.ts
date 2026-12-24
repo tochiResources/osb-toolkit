@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { AeProject } from '../../interop/AeProject';
 import {
-    AeProjectFromJSON,
-    AeProjectFromJSONTyped,
-    AeProjectToJSON,
-    AeProjectToJSONTyped,
+    AeProjectFromWire,
+    AeProjectFromWireTyped,
+    AeProjectToWire,
+    AeProjectToWireTyped,
 } from '../../interop/AeProject';
 import type { AeStoryboardOptions } from '../../interop/AeStoryboardOptions';
 import {
-    AeStoryboardOptionsFromJSON,
-    AeStoryboardOptionsFromJSONTyped,
-    AeStoryboardOptionsToJSON,
-    AeStoryboardOptionsToJSONTyped,
+    AeStoryboardOptionsFromWire,
+    AeStoryboardOptionsFromWireTyped,
+    AeStoryboardOptionsToWire,
+    AeStoryboardOptionsToWireTyped,
 } from '../../interop/AeStoryboardOptions';
 import type { GenerateOptions } from '../../storyboard/GenerateOptions';
 import {
-    GenerateOptionsFromJSON,
-    GenerateOptionsFromJSONTyped,
-    GenerateOptionsToJSON,
-    GenerateOptionsToJSONTyped,
+    GenerateOptionsFromWire,
+    GenerateOptionsFromWireTyped,
+    GenerateOptionsToWire,
+    GenerateOptionsToWireTyped,
 } from '../../storyboard/GenerateOptions';
 
 /**
@@ -68,45 +68,45 @@ export function instanceOfImportPlanFromAeProjectRequest(value: object): value i
 /**
  * Decodes JSON data into `ImportPlanFromAeProjectRequest`.
  */
-export function ImportPlanFromAeProjectRequestFromJSON(json: any): ImportPlanFromAeProjectRequest {
-    return ImportPlanFromAeProjectRequestFromJSONTyped(json, false);
+export function ImportPlanFromAeProjectRequestFromWire(json: any): ImportPlanFromAeProjectRequest {
+    return ImportPlanFromAeProjectRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ImportPlanFromAeProjectRequest`, optionally ignoring discriminators.
  */
-export function ImportPlanFromAeProjectRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImportPlanFromAeProjectRequest {
+export function ImportPlanFromAeProjectRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ImportPlanFromAeProjectRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'generate': json['generate'] === undefined ? undefined : json['generate'] === null ? null : GenerateOptionsFromJSON(json['generate']),
-        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : AeStoryboardOptionsFromJSON(json['options']),
-        'project': AeProjectFromJSON(json['project']),
+        'generate': json['generate'] === undefined ? undefined : json['generate'] === null ? null : GenerateOptionsFromWire(json['generate']),
+        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : AeStoryboardOptionsFromWire(json['options']),
+        'project': AeProjectFromWire(json['project']),
     };
 }
 
 /**
  * Encodes `ImportPlanFromAeProjectRequest` as JSON-compatible data.
  */
-export function ImportPlanFromAeProjectRequestToJSON(json: any): ImportPlanFromAeProjectRequest {
-    return ImportPlanFromAeProjectRequestToJSONTyped(json, false);
+export function ImportPlanFromAeProjectRequestToWire(json: any): ImportPlanFromAeProjectRequest {
+    return ImportPlanFromAeProjectRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ImportPlanFromAeProjectRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ImportPlanFromAeProjectRequestToJSONTyped(value?: ImportPlanFromAeProjectRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ImportPlanFromAeProjectRequestToWireTyped(value?: ImportPlanFromAeProjectRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'generate': GenerateOptionsToJSON(value['generate']),
-        'options': AeStoryboardOptionsToJSON(value['options']),
-        'project': AeProjectToJSON(value['project']),
+        'generate': GenerateOptionsToWire(value['generate']),
+        'options': AeStoryboardOptionsToWire(value['options']),
+        'project': AeProjectToWire(value['project']),
     };
 }
 

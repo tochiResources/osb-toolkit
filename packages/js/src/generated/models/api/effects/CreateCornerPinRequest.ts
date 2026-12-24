@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -56,47 +56,47 @@ export function instanceOfCreateCornerPinRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateCornerPinRequest`.
  */
-export function CreateCornerPinRequestFromJSON(json: any): CreateCornerPinRequest {
-    return CreateCornerPinRequestFromJSONTyped(json, false);
+export function CreateCornerPinRequestFromWire(json: any): CreateCornerPinRequest {
+    return CreateCornerPinRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateCornerPinRequest`, optionally ignoring discriminators.
  */
-export function CreateCornerPinRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateCornerPinRequest {
+export function CreateCornerPinRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateCornerPinRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'll': json['ll'] === undefined ? undefined : json['ll'] === null ? null : Vector2FromJSON(json['ll']),
-        'lr': json['lr'] === undefined ? undefined : json['lr'] === null ? null : Vector2FromJSON(json['lr']),
-        'ul': json['ul'] === undefined ? undefined : json['ul'] === null ? null : Vector2FromJSON(json['ul']),
-        'ur': json['ur'] === undefined ? undefined : json['ur'] === null ? null : Vector2FromJSON(json['ur']),
+        'll': json['ll'] === undefined ? undefined : json['ll'] === null ? null : Vector2FromWire(json['ll']),
+        'lr': json['lr'] === undefined ? undefined : json['lr'] === null ? null : Vector2FromWire(json['lr']),
+        'ul': json['ul'] === undefined ? undefined : json['ul'] === null ? null : Vector2FromWire(json['ul']),
+        'ur': json['ur'] === undefined ? undefined : json['ur'] === null ? null : Vector2FromWire(json['ur']),
     };
 }
 
 /**
  * Encodes `CreateCornerPinRequest` as JSON-compatible data.
  */
-export function CreateCornerPinRequestToJSON(json: any): CreateCornerPinRequest {
-    return CreateCornerPinRequestToJSONTyped(json, false);
+export function CreateCornerPinRequestToWire(json: any): CreateCornerPinRequest {
+    return CreateCornerPinRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateCornerPinRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateCornerPinRequestToJSONTyped(value?: CreateCornerPinRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateCornerPinRequestToWireTyped(value?: CreateCornerPinRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'll': Vector2ToJSON(value['ll']),
-        'lr': Vector2ToJSON(value['lr']),
-        'ul': Vector2ToJSON(value['ul']),
-        'ur': Vector2ToJSON(value['ur']),
+        'll': Vector2ToWire(value['ll']),
+        'lr': Vector2ToWire(value['lr']),
+        'ul': Vector2ToWire(value['ul']),
+        'ur': Vector2ToWire(value['ur']),
     };
 }
 

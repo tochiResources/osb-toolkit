@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { DOFSpriteInfo } from '../../storyboard/DOFSpriteInfo';
 import {
-    DOFSpriteInfoFromJSON,
-    DOFSpriteInfoFromJSONTyped,
-    DOFSpriteInfoToJSON,
-    DOFSpriteInfoToJSONTyped,
+    DOFSpriteInfoFromWire,
+    DOFSpriteInfoFromWireTyped,
+    DOFSpriteInfoToWire,
+    DOFSpriteInfoToWireTyped,
 } from '../../storyboard/DOFSpriteInfo';
 import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
 import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
+    LODSpriteInfoFromWire,
+    LODSpriteInfoFromWireTyped,
+    LODSpriteInfoToWire,
+    LODSpriteInfoToWireTyped,
 } from '../../storyboard/LODSpriteInfo';
 import type { OsbLoopType } from '../../core/OsbLoopType';
 import {
-    OsbLoopTypeFromJSON,
-    OsbLoopTypeFromJSONTyped,
-    OsbLoopTypeToJSON,
-    OsbLoopTypeToJSONTyped,
+    OsbLoopTypeFromWire,
+    OsbLoopTypeFromWireTyped,
+    OsbLoopTypeToWire,
+    OsbLoopTypeToWireTyped,
 } from '../../core/OsbLoopType';
 
 /**
@@ -109,14 +109,14 @@ export function instanceOfSprite3dCreateRequest(value: object): value is Sprite3
 /**
  * Decodes JSON data into `Sprite3dCreateRequest`.
  */
-export function Sprite3dCreateRequestFromJSON(json: any): Sprite3dCreateRequest {
-    return Sprite3dCreateRequestFromJSONTyped(json, false);
+export function Sprite3dCreateRequestFromWire(json: any): Sprite3dCreateRequest {
+    return Sprite3dCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Sprite3dCreateRequest`, optionally ignoring discriminators.
  */
-export function Sprite3dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Sprite3dCreateRequest {
+export function Sprite3dCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Sprite3dCreateRequest {
     if (json == null) {
         return json;
     }
@@ -125,13 +125,13 @@ export function Sprite3dCreateRequestFromJSONTyped(json: any, ignoreDiscriminato
         'additive': json['additive'] === undefined ? undefined : json['additive'] === null ? null : json['additive'],
         'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
         'dofLevel': json['dofLevel'] == null ? undefined : json['dofLevel'],
-        'dofSprites': json['dofSprites'] == null ? undefined : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromJSON)),
+        'dofSprites': json['dofSprites'] == null ? undefined : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromWire)),
         'frameDelay': json['frameDelay'] === undefined ? undefined : json['frameDelay'] === null ? null : json['frameDelay'],
         'frames': json['frames'] === undefined ? undefined : json['frames'] === null ? null : json['frames'],
         'lodDisabled': json['lodDisabled'] == null ? undefined : json['lodDisabled'],
         'lodLevel': json['lodLevel'] == null ? undefined : json['lodLevel'],
-        'lodSprites': json['lodSprites'] == null ? undefined : ((json['lodSprites'] as Array<any>).map(LODSpriteInfoFromJSON)),
-        'loopType': json['loopType'] === undefined ? undefined : json['loopType'] === null ? null : OsbLoopTypeFromJSON(json['loopType']),
+        'lodSprites': json['lodSprites'] == null ? undefined : ((json['lodSprites'] as Array<any>).map(LODSpriteInfoFromWire)),
+        'loopType': json['loopType'] === undefined ? undefined : json['loopType'] === null ? null : OsbLoopTypeFromWire(json['loopType']),
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : json['origin'],
         'texturePath': json['texturePath'],
@@ -141,14 +141,14 @@ export function Sprite3dCreateRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `Sprite3dCreateRequest` as JSON-compatible data.
  */
-export function Sprite3dCreateRequestToJSON(json: any): Sprite3dCreateRequest {
-    return Sprite3dCreateRequestToJSONTyped(json, false);
+export function Sprite3dCreateRequestToWire(json: any): Sprite3dCreateRequest {
+    return Sprite3dCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Sprite3dCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Sprite3dCreateRequestToJSONTyped(value?: Sprite3dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Sprite3dCreateRequestToWireTyped(value?: Sprite3dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -158,13 +158,13 @@ export function Sprite3dCreateRequestToJSONTyped(value?: Sprite3dCreateRequest |
         'additive': value['additive'],
         'dofDisabled': value['dofDisabled'],
         'dofLevel': value['dofLevel'],
-        'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToJSON)),
+        'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToWire)),
         'frameDelay': value['frameDelay'],
         'frames': value['frames'],
         'lodDisabled': value['lodDisabled'],
         'lodLevel': value['lodLevel'],
-        'lodSprites': value['lodSprites'] == null ? undefined : ((value['lodSprites'] as Array<any>).map(LODSpriteInfoToJSON)),
-        'loopType': OsbLoopTypeToJSON(value['loopType']),
+        'lodSprites': value['lodSprites'] == null ? undefined : ((value['lodSprites'] as Array<any>).map(LODSpriteInfoToWire)),
+        'loopType': OsbLoopTypeToWire(value['loopType']),
         'name': value['name'],
         'origin': value['origin'],
         'texturePath': value['texturePath'],

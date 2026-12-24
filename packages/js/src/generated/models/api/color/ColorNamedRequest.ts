@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { ColorName } from '../../color/ColorName';
 import {
-    ColorNameFromJSON,
-    ColorNameFromJSONTyped,
-    ColorNameToJSON,
-    ColorNameToJSONTyped,
+    ColorNameFromWire,
+    ColorNameFromWireTyped,
+    ColorNameToWire,
+    ColorNameToWireTyped,
 } from '../../color/ColorName';
 
 /**
@@ -47,41 +47,41 @@ export function instanceOfColorNamedRequest(value: object): value is ColorNamedR
 /**
  * Decodes JSON data into `ColorNamedRequest`.
  */
-export function ColorNamedRequestFromJSON(json: any): ColorNamedRequest {
-    return ColorNamedRequestFromJSONTyped(json, false);
+export function ColorNamedRequestFromWire(json: any): ColorNamedRequest {
+    return ColorNamedRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ColorNamedRequest`, optionally ignoring discriminators.
  */
-export function ColorNamedRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorNamedRequest {
+export function ColorNamedRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): ColorNamedRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'name': ColorNameFromJSON(json['name']),
+        'name': ColorNameFromWire(json['name']),
     };
 }
 
 /**
  * Encodes `ColorNamedRequest` as JSON-compatible data.
  */
-export function ColorNamedRequestToJSON(json: any): ColorNamedRequest {
-    return ColorNamedRequestToJSONTyped(json, false);
+export function ColorNamedRequestToWire(json: any): ColorNamedRequest {
+    return ColorNamedRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `ColorNamedRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ColorNamedRequestToJSONTyped(value?: ColorNamedRequest | null, ignoreDiscriminator: boolean = false): any {
+export function ColorNamedRequestToWireTyped(value?: ColorNamedRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'name': ColorNameToJSON(value['name']),
+        'name': ColorNameToWire(value['name']),
     };
 }
 

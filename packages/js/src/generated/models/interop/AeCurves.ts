@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { AeCurvePoint } from './AeCurvePoint';
 import {
-    AeCurvePointFromJSON,
-    AeCurvePointFromJSONTyped,
-    AeCurvePointToJSON,
-    AeCurvePointToJSONTyped,
+    AeCurvePointFromWire,
+    AeCurvePointFromWireTyped,
+    AeCurvePointToWire,
+    AeCurvePointToWireTyped,
 } from './AeCurvePoint';
 
 /**
@@ -44,14 +44,14 @@ export function instanceOfAeCurves(value: object): value is AeCurves {
 /**
  * Decodes JSON data into `AeCurves`.
  */
-export function AeCurvesFromJSON(json: any): AeCurves {
-    return AeCurvesFromJSONTyped(json, false);
+export function AeCurvesFromWire(json: any): AeCurves {
+    return AeCurvesFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeCurves`, optionally ignoring discriminators.
  */
-export function AeCurvesFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeCurves {
+export function AeCurvesFromWireTyped(json: any, ignoreDiscriminator: boolean): AeCurves {
     if (json == null) {
         return json;
     }
@@ -64,14 +64,14 @@ export function AeCurvesFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
 /**
  * Encodes `AeCurves` as JSON-compatible data.
  */
-export function AeCurvesToJSON(json: any): AeCurves {
-    return AeCurvesToJSONTyped(json, false);
+export function AeCurvesToWire(json: any): AeCurves {
+    return AeCurvesToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeCurves` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeCurvesToJSONTyped(value?: AeCurves | null, ignoreDiscriminator: boolean = false): any {
+export function AeCurvesToWireTyped(value?: AeCurves | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

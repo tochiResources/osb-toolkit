@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { AdapterCapability } from './AdapterCapability';
 import {
-    AdapterCapabilityFromJSON,
-    AdapterCapabilityFromJSONTyped,
-    AdapterCapabilityToJSON,
-    AdapterCapabilityToJSONTyped,
+    AdapterCapabilityFromWire,
+    AdapterCapabilityFromWireTyped,
+    AdapterCapabilityToWire,
+    AdapterCapabilityToWireTyped,
 } from './AdapterCapability';
 
 /**
@@ -72,20 +72,20 @@ export function instanceOfAdapterDescriptor(value: object): value is AdapterDesc
 /**
  * Decodes JSON data into `AdapterDescriptor`.
  */
-export function AdapterDescriptorFromJSON(json: any): AdapterDescriptor {
-    return AdapterDescriptorFromJSONTyped(json, false);
+export function AdapterDescriptorFromWire(json: any): AdapterDescriptor {
+    return AdapterDescriptorFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AdapterDescriptor`, optionally ignoring discriminators.
  */
-export function AdapterDescriptorFromJSONTyped(json: any, ignoreDiscriminator: boolean): AdapterDescriptor {
+export function AdapterDescriptorFromWireTyped(json: any, ignoreDiscriminator: boolean): AdapterDescriptor {
     if (json == null) {
         return json;
     }
     return {
         
-        'capabilities': json['capabilities'] == null ? undefined : ((json['capabilities'] as Array<any>).map(AdapterCapabilityFromJSON)),
+        'capabilities': json['capabilities'] == null ? undefined : ((json['capabilities'] as Array<any>).map(AdapterCapabilityFromWire)),
         'description': json['description'] == null ? undefined : json['description'],
         'extensionKey': json['extensionKey'] === undefined ? undefined : json['extensionKey'] === null ? null : json['extensionKey'],
         'id': json['id'],
@@ -98,21 +98,21 @@ export function AdapterDescriptorFromJSONTyped(json: any, ignoreDiscriminator: b
 /**
  * Encodes `AdapterDescriptor` as JSON-compatible data.
  */
-export function AdapterDescriptorToJSON(json: any): AdapterDescriptor {
-    return AdapterDescriptorToJSONTyped(json, false);
+export function AdapterDescriptorToWire(json: any): AdapterDescriptor {
+    return AdapterDescriptorToWireTyped(json, false);
 }
 
 /**
  * Encodes `AdapterDescriptor` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AdapterDescriptorToJSONTyped(value?: AdapterDescriptor | null, ignoreDiscriminator: boolean = false): any {
+export function AdapterDescriptorToWireTyped(value?: AdapterDescriptor | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'capabilities': value['capabilities'] == null ? undefined : ((value['capabilities'] as Array<any>).map(AdapterCapabilityToJSON)),
+        'capabilities': value['capabilities'] == null ? undefined : ((value['capabilities'] as Array<any>).map(AdapterCapabilityToWire)),
         'description': value['description'],
         'extensionKey': value['extensionKey'],
         'id': value['id'],

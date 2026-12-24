@@ -45,14 +45,14 @@ export function instanceOfCreateScatterRequest(value: object): value is CreateSc
 /**
  * Decodes JSON data into `CreateScatterRequest`.
  */
-export function CreateScatterRequestFromJSON(json: any): CreateScatterRequest {
-    return CreateScatterRequestFromJSONTyped(json, false);
+export function CreateScatterRequestFromWire(json: any): CreateScatterRequest {
+    return CreateScatterRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateScatterRequest`, optionally ignoring discriminators.
  */
-export function CreateScatterRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateScatterRequest {
+export function CreateScatterRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateScatterRequest {
     if (json == null) {
         return json;
     }
@@ -67,14 +67,14 @@ export function CreateScatterRequestFromJSONTyped(json: any, ignoreDiscriminator
 /**
  * Encodes `CreateScatterRequest` as JSON-compatible data.
  */
-export function CreateScatterRequestToJSON(json: any): CreateScatterRequest {
-    return CreateScatterRequestToJSONTyped(json, false);
+export function CreateScatterRequestToWire(json: any): CreateScatterRequest {
+    return CreateScatterRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateScatterRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateScatterRequestToJSONTyped(value?: CreateScatterRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateScatterRequestToWireTyped(value?: CreateScatterRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

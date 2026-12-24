@@ -16,45 +16,45 @@ import { mapValues } from '../../runtime';
 import type { SpriteInfo as ParentModel } from './SpriteInfo';
 import type { ActiveSpan } from './ActiveSpan';
 import {
-    ActiveSpanFromJSON,
-    ActiveSpanFromJSONTyped,
-    ActiveSpanToJSON,
-    ActiveSpanToJSONTyped,
+    ActiveSpanFromWire,
+    ActiveSpanFromWireTyped,
+    ActiveSpanToWire,
+    ActiveSpanToWireTyped,
 } from './ActiveSpan';
 import type { AnimationMeta } from './AnimationMeta';
 import {
-    AnimationMetaFromJSON,
-    AnimationMetaFromJSONTyped,
-    AnimationMetaToJSON,
-    AnimationMetaToJSONTyped,
+    AnimationMetaFromWire,
+    AnimationMetaFromWireTyped,
+    AnimationMetaToWire,
+    AnimationMetaToWireTyped,
 } from './AnimationMeta';
 import type { Color4 } from '../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../color/Color4';
 import type { OsbOrigin } from '../core/OsbOrigin';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
+    OsbOriginFromWire,
+    OsbOriginFromWireTyped,
+    OsbOriginToWire,
+    OsbOriginToWireTyped,
 } from '../core/OsbOrigin';
 import type { SpriteInfo } from './SpriteInfo';
 import {
-    SpriteInfoFromJSON,
-    SpriteInfoFromJSONTyped,
-    SpriteInfoToJSON,
-    SpriteInfoToJSONTyped,
+    SpriteInfoFromWire,
+    SpriteInfoFromWireTyped,
+    SpriteInfoToWire,
+    SpriteInfoToWireTyped,
 } from './SpriteInfo';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -99,23 +99,23 @@ export function instanceOfAnimationInfo(value: object): value is AnimationInfo {
 /**
  * Decodes JSON data into `AnimationInfo`.
  */
-export function AnimationInfoFromJSON(json: any): AnimationInfo {
-    return AnimationInfoFromJSONTyped(json, false);
+export function AnimationInfoFromWire(json: any): AnimationInfo {
+    return AnimationInfoFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AnimationInfo`, optionally ignoring discriminators.
  */
-export function AnimationInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean): AnimationInfo {
+export function AnimationInfoFromWireTyped(json: any, ignoreDiscriminator: boolean): AnimationInfo {
     if (json == null) {
         return json;
     }
     return {
         
-        'activeSpans': ((json['activeSpans'] as Array<any>).map(ActiveSpanFromJSON)),
+        'activeSpans': ((json['activeSpans'] as Array<any>).map(ActiveSpanFromWire)),
         'additive': json['additive'],
-        'animation': json['animation'] === undefined ? undefined : json['animation'] === null ? null : AnimationMetaFromJSON(json['animation']),
-        'color': Color4FromJSON(json['color']),
+        'animation': json['animation'] === undefined ? undefined : json['animation'] === null ? null : AnimationMetaFromWire(json['animation']),
+        'color': Color4FromWire(json['color']),
         'commandSplitThreshold': json['commandSplitThreshold'],
         'endTime': json['endTime'],
         'exclude': json['exclude'],
@@ -126,10 +126,10 @@ export function AnimationInfoFromJSONTyped(json: any, ignoreDiscriminator: boole
         'loopCount': json['loopCount'],
         'name': json['name'],
         'opacity': json['opacity'],
-        'origin': OsbOriginFromJSON(json['origin']),
-        'position': Vector2FromJSON(json['position']),
+        'origin': OsbOriginFromWire(json['origin']),
+        'position': Vector2FromWire(json['position']),
         'rotation': json['rotation'],
-        'scale': Vector2FromJSON(json['scale']),
+        'scale': Vector2FromWire(json['scale']),
         'sprite': json['sprite'],
         'startTime': json['startTime'],
         'texturePath': json['texturePath'],
@@ -140,24 +140,24 @@ export function AnimationInfoFromJSONTyped(json: any, ignoreDiscriminator: boole
 /**
  * Encodes `AnimationInfo` as JSON-compatible data.
  */
-export function AnimationInfoToJSON(json: any): AnimationInfo {
-    return AnimationInfoToJSONTyped(json, false);
+export function AnimationInfoToWire(json: any): AnimationInfo {
+    return AnimationInfoToWireTyped(json, false);
 }
 
 /**
  * Encodes `AnimationInfo` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AnimationInfoToJSONTyped(value?: AnimationInfo | null, ignoreDiscriminator: boolean = false): any {
+export function AnimationInfoToWireTyped(value?: AnimationInfo | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'activeSpans': ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
+        'activeSpans': ((value['activeSpans'] as Array<any>).map(ActiveSpanToWire)),
         'additive': value['additive'],
-        'animation': AnimationMetaToJSON(value['animation']),
-        'color': Color4ToJSON(value['color']),
+        'animation': AnimationMetaToWire(value['animation']),
+        'color': Color4ToWire(value['color']),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'endTime': value['endTime'],
         'exclude': value['exclude'],
@@ -168,10 +168,10 @@ export function AnimationInfoToJSONTyped(value?: AnimationInfo | null, ignoreDis
         'loopCount': value['loopCount'],
         'name': value['name'],
         'opacity': value['opacity'],
-        'origin': OsbOriginToJSON(value['origin']),
-        'position': Vector2ToJSON(value['position']),
+        'origin': OsbOriginToWire(value['origin']),
+        'position': Vector2ToWire(value['position']),
         'rotation': value['rotation'],
-        'scale': Vector2ToJSON(value['scale']),
+        'scale': Vector2ToWire(value['scale']),
         'sprite': value['sprite'],
         'startTime': value['startTime'],
         'texturePath': value['texturePath'],

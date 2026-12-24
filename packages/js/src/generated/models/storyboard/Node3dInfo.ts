@@ -16,38 +16,38 @@ import { mapValues } from '../../runtime';
 import type { Object3dInfo as ParentModel } from './Object3dInfo';
 import type { Object3dInfo } from './Object3dInfo';
 import {
-    Object3dInfoFromJSON,
-    Object3dInfoFromJSONTyped,
-    Object3dInfoToJSON,
-    Object3dInfoToJSONTyped,
+    Object3dInfoFromWire,
+    Object3dInfoFromWireTyped,
+    Object3dInfoToWire,
+    Object3dInfoToWireTyped,
 } from './Object3dInfo';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
+    OsbLayerFromWire,
+    OsbLayerFromWireTyped,
+    OsbLayerToWire,
+    OsbLayerToWireTyped,
 } from '../core/OsbLayer';
 import type { SorterType } from './SorterType';
 import {
-    SorterTypeFromJSON,
-    SorterTypeFromJSONTyped,
-    SorterTypeToJSON,
-    SorterTypeToJSONTyped,
+    SorterTypeFromWire,
+    SorterTypeFromWireTyped,
+    SorterTypeToWire,
+    SorterTypeToWireTyped,
 } from './SorterType';
 import type { Vector3 } from '../core/Vector3';
 import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
+    Vector3FromWire,
+    Vector3FromWireTyped,
+    Vector3ToWire,
+    Vector3ToWireTyped,
 } from '../core/Vector3';
 import type { Vector4 } from '../core/Vector4';
 import {
-    Vector4FromJSON,
-    Vector4FromJSONTyped,
-    Vector4ToJSON,
-    Vector4ToJSONTyped,
+    Vector4FromWire,
+    Vector4FromWireTyped,
+    Vector4ToWire,
+    Vector4ToWireTyped,
 } from '../core/Vector4';
 
 /**
@@ -148,42 +148,42 @@ export function instanceOfNode3dInfo(value: object): value is Node3dInfo {
 /**
  * Decodes JSON data into `Node3dInfo`.
  */
-export function Node3dInfoFromJSON(json: any): Node3dInfo {
-    return Node3dInfoFromJSONTyped(json, false);
+export function Node3dInfoFromWire(json: any): Node3dInfo {
+    return Node3dInfoFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Node3dInfo`, optionally ignoring discriminators.
  */
-export function Node3dInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node3dInfo {
+export function Node3dInfoFromWireTyped(json: any, ignoreDiscriminator: boolean): Node3dInfo {
     if (json == null) {
         return json;
     }
     return {
         
-        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Object3dInfoFromJSON)),
+        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Object3dInfoFromWire)),
         'commandSplitThreshold': json['commandSplitThreshold'] == null ? undefined : json['commandSplitThreshold'],
         'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
         'exclude': json['exclude'] == null ? undefined : json['exclude'],
         'index': json['index'],
-        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
+        'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromWire(json['layer']),
         'lodDisabled': json['lodDisabled'] == null ? undefined : json['lodDisabled'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'dimensions': json['dimensions'] == null ? undefined : Vector3FromJSON(json['dimensions']),
+        'dimensions': json['dimensions'] == null ? undefined : Vector3FromWire(json['dimensions']),
         'endTime': json['endTime'] == null ? undefined : json['endTime'],
         'loopCount': json['loopCount'] == null ? undefined : json['loopCount'],
         'opacity': json['opacity'] == null ? undefined : json['opacity'],
-        'orientation': json['orientation'] == null ? undefined : Vector4FromJSON(json['orientation']),
+        'orientation': json['orientation'] == null ? undefined : Vector4FromWire(json['orientation']),
         'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : json['origin'],
-        'pivot': json['pivot'] == null ? undefined : Vector3FromJSON(json['pivot']),
-        'position': json['position'] == null ? undefined : Vector3FromJSON(json['position']),
-        'rotation': json['rotation'] == null ? undefined : Vector3FromJSON(json['rotation']),
+        'pivot': json['pivot'] == null ? undefined : Vector3FromWire(json['pivot']),
+        'position': json['position'] == null ? undefined : Vector3FromWire(json['position']),
+        'rotation': json['rotation'] == null ? undefined : Vector3FromWire(json['rotation']),
         'rotationX': json['rotationX'] == null ? undefined : json['rotationX'],
         'rotationY': json['rotationY'] == null ? undefined : json['rotationY'],
         'rotationZ': json['rotationZ'] == null ? undefined : json['rotationZ'],
-        'scale': json['scale'] == null ? undefined : Vector3FromJSON(json['scale']),
+        'scale': json['scale'] == null ? undefined : Vector3FromWire(json['scale']),
         'sortIndex': json['sortIndex'] === undefined ? undefined : json['sortIndex'] === null ? null : json['sortIndex'],
-        'sorter': json['sorter'] === undefined ? undefined : json['sorter'] === null ? null : SorterTypeFromJSON(json['sorter']),
+        'sorter': json['sorter'] === undefined ? undefined : json['sorter'] === null ? null : SorterTypeFromWire(json['sorter']),
         'startTime': json['startTime'] == null ? undefined : json['startTime'],
         'texturePath': json['texturePath'] == null ? undefined : json['texturePath'],
         'triggerCount': json['triggerCount'] == null ? undefined : json['triggerCount'],
@@ -194,43 +194,43 @@ export function Node3dInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 /**
  * Encodes `Node3dInfo` as JSON-compatible data.
  */
-export function Node3dInfoToJSON(json: any): Node3dInfo {
-    return Node3dInfoToJSONTyped(json, false);
+export function Node3dInfoToWire(json: any): Node3dInfo {
+    return Node3dInfoToWireTyped(json, false);
 }
 
 /**
  * Encodes `Node3dInfo` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node3dInfoToJSONTyped(value?: Node3dInfo | null, ignoreDiscriminator: boolean = false): any {
+export function Node3dInfoToWireTyped(value?: Node3dInfo | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object3dInfoToJSON)),
+        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object3dInfoToWire)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'exclude': value['exclude'],
         'index': value['index'],
-        'layer': OsbLayerToJSON(value['layer']),
+        'layer': OsbLayerToWire(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'name': value['name'],
-        'dimensions': Vector3ToJSON(value['dimensions']),
+        'dimensions': Vector3ToWire(value['dimensions']),
         'endTime': value['endTime'],
         'loopCount': value['loopCount'],
         'opacity': value['opacity'],
-        'orientation': Vector4ToJSON(value['orientation']),
+        'orientation': Vector4ToWire(value['orientation']),
         'origin': value['origin'],
-        'pivot': Vector3ToJSON(value['pivot']),
-        'position': Vector3ToJSON(value['position']),
-        'rotation': Vector3ToJSON(value['rotation']),
+        'pivot': Vector3ToWire(value['pivot']),
+        'position': Vector3ToWire(value['position']),
+        'rotation': Vector3ToWire(value['rotation']),
         'rotationX': value['rotationX'],
         'rotationY': value['rotationY'],
         'rotationZ': value['rotationZ'],
-        'scale': Vector3ToJSON(value['scale']),
+        'scale': Vector3ToWire(value['scale']),
         'sortIndex': value['sortIndex'],
-        'sorter': SorterTypeToJSON(value['sorter']),
+        'sorter': SorterTypeToWire(value['sorter']),
         'startTime': value['startTime'],
         'texturePath': value['texturePath'],
         'triggerCount': value['triggerCount'],

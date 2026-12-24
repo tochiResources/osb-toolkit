@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Beatmap } from '../../beatmap/Beatmap';
 import {
-    BeatmapFromJSON,
-    BeatmapFromJSONTyped,
-    BeatmapToJSON,
-    BeatmapToJSONTyped,
+    BeatmapFromWire,
+    BeatmapFromWireTyped,
+    BeatmapToWire,
+    BeatmapToWireTyped,
 } from '../../beatmap/Beatmap';
 
 /**
@@ -57,20 +57,20 @@ export function instanceOfGeneratorAssignDifficultyRequest(value: object): value
 /**
  * Decodes JSON data into `GeneratorAssignDifficultyRequest`.
  */
-export function GeneratorAssignDifficultyRequestFromJSON(json: any): GeneratorAssignDifficultyRequest {
-    return GeneratorAssignDifficultyRequestFromJSONTyped(json, false);
+export function GeneratorAssignDifficultyRequestFromWire(json: any): GeneratorAssignDifficultyRequest {
+    return GeneratorAssignDifficultyRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `GeneratorAssignDifficultyRequest`, optionally ignoring discriminators.
  */
-export function GeneratorAssignDifficultyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GeneratorAssignDifficultyRequest {
+export function GeneratorAssignDifficultyRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): GeneratorAssignDifficultyRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'beatmap': BeatmapFromJSON(json['beatmap']),
+        'beatmap': BeatmapFromWire(json['beatmap']),
         'mapset': json['mapset'] === undefined ? undefined : json['mapset'] === null ? null : json['mapset'],
         'select': json['select'] === undefined ? undefined : json['select'] === null ? null : json['select'],
         'timeline': json['timeline'] === undefined ? undefined : json['timeline'] === null ? null : json['timeline'],
@@ -80,21 +80,21 @@ export function GeneratorAssignDifficultyRequestFromJSONTyped(json: any, ignoreD
 /**
  * Encodes `GeneratorAssignDifficultyRequest` as JSON-compatible data.
  */
-export function GeneratorAssignDifficultyRequestToJSON(json: any): GeneratorAssignDifficultyRequest {
-    return GeneratorAssignDifficultyRequestToJSONTyped(json, false);
+export function GeneratorAssignDifficultyRequestToWire(json: any): GeneratorAssignDifficultyRequest {
+    return GeneratorAssignDifficultyRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `GeneratorAssignDifficultyRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GeneratorAssignDifficultyRequestToJSONTyped(value?: GeneratorAssignDifficultyRequest | null, ignoreDiscriminator: boolean = false): any {
+export function GeneratorAssignDifficultyRequestToWireTyped(value?: GeneratorAssignDifficultyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'beatmap': BeatmapToJSON(value['beatmap']),
+        'beatmap': BeatmapToWire(value['beatmap']),
         'mapset': value['mapset'],
         'select': value['select'],
         'timeline': value['timeline'],

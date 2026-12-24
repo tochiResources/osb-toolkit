@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -83,14 +83,14 @@ export function instanceOfCreatePageCurlRequest(value: object): value is CreateP
 /**
  * Decodes JSON data into `CreatePageCurlRequest`.
  */
-export function CreatePageCurlRequestFromJSON(json: any): CreatePageCurlRequest {
-    return CreatePageCurlRequestFromJSONTyped(json, false);
+export function CreatePageCurlRequestFromWire(json: any): CreatePageCurlRequest {
+    return CreatePageCurlRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreatePageCurlRequest`, optionally ignoring discriminators.
  */
-export function CreatePageCurlRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreatePageCurlRequest {
+export function CreatePageCurlRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreatePageCurlRequest {
     if (json == null) {
         return json;
     }
@@ -100,10 +100,10 @@ export function CreatePageCurlRequestFromJSONTyped(json: any, ignoreDiscriminato
         'backPageOpacity': json['backPageOpacity'] === undefined ? undefined : json['backPageOpacity'] === null ? null : json['backPageOpacity'],
         'controls': json['controls'] === undefined ? undefined : json['controls'] === null ? null : json['controls'],
         'foldDirection': json['foldDirection'] === undefined ? undefined : json['foldDirection'] === null ? null : json['foldDirection'],
-        'foldPosition': json['foldPosition'] === undefined ? undefined : json['foldPosition'] === null ? null : Vector2FromJSON(json['foldPosition']),
+        'foldPosition': json['foldPosition'] === undefined ? undefined : json['foldPosition'] === null ? null : Vector2FromWire(json['foldPosition']),
         'foldRadius': json['foldRadius'] === undefined ? undefined : json['foldRadius'] === null ? null : json['foldRadius'],
         'lightDirection': json['lightDirection'] === undefined ? undefined : json['lightDirection'] === null ? null : json['lightDirection'],
-        'paperColor': json['paperColor'] === undefined ? undefined : json['paperColor'] === null ? null : Color4FromJSON(json['paperColor']),
+        'paperColor': json['paperColor'] === undefined ? undefined : json['paperColor'] === null ? null : Color4FromWire(json['paperColor']),
         'render': json['render'] === undefined ? undefined : json['render'] === null ? null : json['render'],
     };
 }
@@ -111,14 +111,14 @@ export function CreatePageCurlRequestFromJSONTyped(json: any, ignoreDiscriminato
 /**
  * Encodes `CreatePageCurlRequest` as JSON-compatible data.
  */
-export function CreatePageCurlRequestToJSON(json: any): CreatePageCurlRequest {
-    return CreatePageCurlRequestToJSONTyped(json, false);
+export function CreatePageCurlRequestToWire(json: any): CreatePageCurlRequest {
+    return CreatePageCurlRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreatePageCurlRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreatePageCurlRequestToJSONTyped(value?: CreatePageCurlRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreatePageCurlRequestToWireTyped(value?: CreatePageCurlRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -129,10 +129,10 @@ export function CreatePageCurlRequestToJSONTyped(value?: CreatePageCurlRequest |
         'backPageOpacity': value['backPageOpacity'],
         'controls': value['controls'],
         'foldDirection': value['foldDirection'],
-        'foldPosition': Vector2ToJSON(value['foldPosition']),
+        'foldPosition': Vector2ToWire(value['foldPosition']),
         'foldRadius': value['foldRadius'],
         'lightDirection': value['lightDirection'],
-        'paperColor': Color4ToJSON(value['paperColor']),
+        'paperColor': Color4ToWire(value['paperColor']),
         'render': value['render'],
     };
 }

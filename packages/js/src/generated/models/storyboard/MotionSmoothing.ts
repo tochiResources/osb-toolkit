@@ -50,14 +50,14 @@ export function instanceOfMotionSmoothing(value: object): value is MotionSmoothi
 /**
  * Decodes JSON data into `MotionSmoothing`.
  */
-export function MotionSmoothingFromJSON(json: any): MotionSmoothing {
-    return MotionSmoothingFromJSONTyped(json, false);
+export function MotionSmoothingFromWire(json: any): MotionSmoothing {
+    return MotionSmoothingFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `MotionSmoothing`, optionally ignoring discriminators.
  */
-export function MotionSmoothingFromJSONTyped(json: any, ignoreDiscriminator: boolean): MotionSmoothing {
+export function MotionSmoothingFromWireTyped(json: any, ignoreDiscriminator: boolean): MotionSmoothing {
     if (json == null) {
         return json;
     }
@@ -72,14 +72,14 @@ export function MotionSmoothingFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `MotionSmoothing` as JSON-compatible data.
  */
-export function MotionSmoothingToJSON(json: any): MotionSmoothing {
-    return MotionSmoothingToJSONTyped(json, false);
+export function MotionSmoothingToWire(json: any): MotionSmoothing {
+    return MotionSmoothingToWireTyped(json, false);
 }
 
 /**
  * Encodes `MotionSmoothing` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function MotionSmoothingToJSONTyped(value?: MotionSmoothing | null, ignoreDiscriminator: boolean = false): any {
+export function MotionSmoothingToWireTyped(value?: MotionSmoothing | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

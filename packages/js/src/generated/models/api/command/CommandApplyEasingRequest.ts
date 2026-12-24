@@ -15,24 +15,24 @@
 import { mapValues } from '../../../runtime';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
-    EasingValueFromJSON,
-    EasingValueFromJSONTyped,
-    EasingValueToJSON,
-    EasingValueToJSONTyped,
+    EasingValueFromWire,
+    EasingValueFromWireTyped,
+    EasingValueToWire,
+    EasingValueToWireTyped,
 } from '../../easing/EasingValue';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
+    StoryboardCommandFromWire,
+    StoryboardCommandFromWireTyped,
+    StoryboardCommandToWire,
+    StoryboardCommandToWireTyped,
 } from '../../command/StoryboardCommand';
 import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
 import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
+    StoryboardCommandKindFromWire,
+    StoryboardCommandKindFromWireTyped,
+    StoryboardCommandKindToWire,
+    StoryboardCommandKindToWireTyped,
 } from '../../command/StoryboardCommandKind';
 
 /**
@@ -75,22 +75,22 @@ export function instanceOfCommandApplyEasingRequest(value: object): value is Com
 /**
  * Decodes JSON data into `CommandApplyEasingRequest`.
  */
-export function CommandApplyEasingRequestFromJSON(json: any): CommandApplyEasingRequest {
-    return CommandApplyEasingRequestFromJSONTyped(json, false);
+export function CommandApplyEasingRequestFromWire(json: any): CommandApplyEasingRequest {
+    return CommandApplyEasingRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CommandApplyEasingRequest`, optionally ignoring discriminators.
  */
-export function CommandApplyEasingRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandApplyEasingRequest {
+export function CommandApplyEasingRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CommandApplyEasingRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
-        'easing': EasingValueFromJSON(json['easing']),
-        'kind': StoryboardCommandKindFromJSON(json['kind']),
+        'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromWire)),
+        'easing': EasingValueFromWire(json['easing']),
+        'kind': StoryboardCommandKindFromWire(json['kind']),
         'samples': json['samples'] === undefined ? undefined : json['samples'] === null ? null : json['samples'],
     };
 }
@@ -98,23 +98,23 @@ export function CommandApplyEasingRequestFromJSONTyped(json: any, ignoreDiscrimi
 /**
  * Encodes `CommandApplyEasingRequest` as JSON-compatible data.
  */
-export function CommandApplyEasingRequestToJSON(json: any): CommandApplyEasingRequest {
-    return CommandApplyEasingRequestToJSONTyped(json, false);
+export function CommandApplyEasingRequestToWire(json: any): CommandApplyEasingRequest {
+    return CommandApplyEasingRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CommandApplyEasingRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CommandApplyEasingRequestToJSONTyped(value?: CommandApplyEasingRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CommandApplyEasingRequestToWireTyped(value?: CommandApplyEasingRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
-        'easing': EasingValueToJSON(value['easing']),
-        'kind': StoryboardCommandKindToJSON(value['kind']),
+        'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToWire)),
+        'easing': EasingValueToWire(value['easing']),
+        'kind': StoryboardCommandKindToWire(value['kind']),
         'samples': value['samples'],
     };
 }

@@ -15,63 +15,63 @@
 import * as runtime from '../../runtime';
 import {
     type Layer3dAutopilotCursorCreateRequest,
-    Layer3dAutopilotCursorCreateRequestFromJSON,
-    Layer3dAutopilotCursorCreateRequestToJSON,
+    Layer3dAutopilotCursorCreateRequestFromWire,
+    Layer3dAutopilotCursorCreateRequestToWire,
 } from '../../models/index';
 import {
     type Layer3dHitobjectsCreateRequest,
-    Layer3dHitobjectsCreateRequestFromJSON,
-    Layer3dHitobjectsCreateRequestToJSON,
+    Layer3dHitobjectsCreateRequestFromWire,
+    Layer3dHitobjectsCreateRequestToWire,
 } from '../../models/index';
 import {
     type Layer3dLineCreateRequest,
-    Layer3dLineCreateRequestFromJSON,
-    Layer3dLineCreateRequestToJSON,
+    Layer3dLineCreateRequestFromWire,
+    Layer3dLineCreateRequestToWire,
 } from '../../models/index';
 import {
     type Layer3dLineExCreateRequest,
-    Layer3dLineExCreateRequestFromJSON,
-    Layer3dLineExCreateRequestToJSON,
+    Layer3dLineExCreateRequestFromWire,
+    Layer3dLineExCreateRequestToWire,
 } from '../../models/index';
 import {
     type Layer3dMeshCreateRequest,
-    Layer3dMeshCreateRequestFromJSON,
-    Layer3dMeshCreateRequestToJSON,
+    Layer3dMeshCreateRequestFromWire,
+    Layer3dMeshCreateRequestToWire,
 } from '../../models/index';
 import {
     type Layer3dObjectRequest,
-    Layer3dObjectRequestFromJSON,
-    Layer3dObjectRequestToJSON,
+    Layer3dObjectRequestFromWire,
+    Layer3dObjectRequestToWire,
 } from '../../models/index';
 import {
     type Layer3dSpinnerCreateRequest,
-    Layer3dSpinnerCreateRequestFromJSON,
-    Layer3dSpinnerCreateRequestToJSON,
+    Layer3dSpinnerCreateRequestFromWire,
+    Layer3dSpinnerCreateRequestToWire,
 } from '../../models/index';
 import {
     type Layer3dSpriteCreateRequest,
-    Layer3dSpriteCreateRequestFromJSON,
-    Layer3dSpriteCreateRequestToJSON,
+    Layer3dSpriteCreateRequestFromWire,
+    Layer3dSpriteCreateRequestToWire,
 } from '../../models/index';
 import {
     type Layer3dTextCreateRequest,
-    Layer3dTextCreateRequestFromJSON,
-    Layer3dTextCreateRequestToJSON,
+    Layer3dTextCreateRequestFromWire,
+    Layer3dTextCreateRequestToWire,
 } from '../../models/index';
 import {
     type Layer3dTriangleCreateRequest,
-    Layer3dTriangleCreateRequestFromJSON,
-    Layer3dTriangleCreateRequestToJSON,
+    Layer3dTriangleCreateRequestFromWire,
+    Layer3dTriangleCreateRequestToWire,
 } from '../../models/index';
 import {
     type Node3d,
-    Node3dFromJSON,
-    Node3dToJSON,
+    Node3dFromWire,
+    Node3dToWire,
 } from '../../models/index';
 import {
     type Object3d,
-    Object3dFromJSON,
-    Object3dToJSON,
+    Object3dFromWire,
+    Object3dToWire,
 } from '../../models/index';
 
 /**
@@ -102,9 +102,10 @@ export class Layer3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer3dSpriteCreateRequestToJSON(requestParameters['layer3dSpriteCreateRequest']),
+            body: Layer3dSpriteCreateRequestToWire(layer3dSpriteCreateRequest),
+            onProgress: (layer3dSpriteCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object3dFromJSON(response.json());
+        return Object3dFromWire(response.json());
     }
 
     /**
@@ -129,9 +130,10 @@ export class Layer3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer3dAutopilotCursorCreateRequestToJSON(requestParameters['layer3dAutopilotCursorCreateRequest']),
+            body: Layer3dAutopilotCursorCreateRequestToWire(layer3dAutopilotCursorCreateRequest),
+            onProgress: (layer3dAutopilotCursorCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Node3dFromJSON(response.json());
+        return Node3dFromWire(response.json());
     }
 
     /**
@@ -156,9 +158,10 @@ export class Layer3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer3dHitobjectsCreateRequestToJSON(requestParameters['layer3dHitobjectsCreateRequest']),
+            body: Layer3dHitobjectsCreateRequestToWire(layer3dHitobjectsCreateRequest),
+            onProgress: (layer3dHitobjectsCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Node3dFromJSON(response.json());
+        return Node3dFromWire(response.json());
     }
 
     /**
@@ -183,9 +186,10 @@ export class Layer3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer3dSpinnerCreateRequestToJSON(requestParameters['layer3dSpinnerCreateRequest']),
+            body: Layer3dSpinnerCreateRequestToWire(layer3dSpinnerCreateRequest),
+            onProgress: (layer3dSpinnerCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Node3dFromJSON(response.json());
+        return Node3dFromWire(response.json());
     }
 
     /**
@@ -210,9 +214,10 @@ export class Layer3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer3dLineCreateRequestToJSON(requestParameters['layer3dLineCreateRequest']),
+            body: Layer3dLineCreateRequestToWire(layer3dLineCreateRequest),
+            onProgress: (layer3dLineCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object3dFromJSON(response.json());
+        return Object3dFromWire(response.json());
     }
 
     /**
@@ -237,9 +242,10 @@ export class Layer3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer3dLineExCreateRequestToJSON(requestParameters['layer3dLineExCreateRequest']),
+            body: Layer3dLineExCreateRequestToWire(layer3dLineExCreateRequest),
+            onProgress: (layer3dLineExCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object3dFromJSON(response.json());
+        return Object3dFromWire(response.json());
     }
 
     /**
@@ -264,9 +270,10 @@ export class Layer3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer3dMeshCreateRequestToJSON(requestParameters['layer3dMeshCreateRequest']),
+            body: Layer3dMeshCreateRequestToWire(layer3dMeshCreateRequest),
+            onProgress: (layer3dMeshCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object3dFromJSON(response.json());
+        return Object3dFromWire(response.json());
     }
 
     /**
@@ -291,9 +298,10 @@ export class Layer3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer3dSpriteCreateRequestToJSON(requestParameters['layer3dSpriteCreateRequest']),
+            body: Layer3dSpriteCreateRequestToWire(layer3dSpriteCreateRequest),
+            onProgress: (layer3dSpriteCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object3dFromJSON(response.json());
+        return Object3dFromWire(response.json());
     }
 
     /**
@@ -318,9 +326,10 @@ export class Layer3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer3dTextCreateRequestToJSON(requestParameters['layer3dTextCreateRequest']),
+            body: Layer3dTextCreateRequestToWire(layer3dTextCreateRequest),
+            onProgress: (layer3dTextCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Node3dFromJSON(response.json());
+        return Node3dFromWire(response.json());
     }
 
     /**
@@ -345,9 +354,10 @@ export class Layer3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer3dTriangleCreateRequestToJSON(requestParameters['layer3dTriangleCreateRequest']),
+            body: Layer3dTriangleCreateRequestToWire(layer3dTriangleCreateRequest),
+            onProgress: (layer3dTriangleCreateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object3dFromJSON(response.json());
+        return Object3dFromWire(response.json());
     }
 
     /**
@@ -372,9 +382,10 @@ export class Layer3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer3dObjectRequestToJSON(requestParameters['layer3dObjectRequest']),
+            body: Layer3dObjectRequestToWire(layer3dObjectRequest),
+            onProgress: (layer3dObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object3dFromJSON(response.json());
+        return Object3dFromWire(response.json());
     }
 
     /**
@@ -399,9 +410,10 @@ export class Layer3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer3dObjectRequestToJSON(requestParameters['layer3dObjectRequest']),
+            body: Layer3dObjectRequestToWire(layer3dObjectRequest),
+            onProgress: (layer3dObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object3dFromJSON(response.json());
+        return Object3dFromWire(response.json());
     }
 
     /**
@@ -426,9 +438,10 @@ export class Layer3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer3dObjectRequestToJSON(requestParameters['layer3dObjectRequest']),
+            body: Layer3dObjectRequestToWire(layer3dObjectRequest),
+            onProgress: (layer3dObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object3dFromJSON(response.json());
+        return Object3dFromWire(response.json());
     }
 
     /**
@@ -453,9 +466,10 @@ export class Layer3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer3dObjectRequestToJSON(requestParameters['layer3dObjectRequest']),
+            body: Layer3dObjectRequestToWire(layer3dObjectRequest),
+            onProgress: (layer3dObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object3dFromJSON(response.json());
+        return Object3dFromWire(response.json());
     }
 
     /**
@@ -480,9 +494,10 @@ export class Layer3dAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: Layer3dObjectRequestToJSON(requestParameters['layer3dObjectRequest']),
+            body: Layer3dObjectRequestToWire(layer3dObjectRequest),
+            onProgress: (layer3dObjectRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Object3dFromJSON(response.json());
+        return Object3dFromWire(response.json());
     }
 
 }

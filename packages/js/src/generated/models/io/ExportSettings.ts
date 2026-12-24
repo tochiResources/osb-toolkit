@@ -54,14 +54,14 @@ export function instanceOfExportSettings(value: object): value is ExportSettings
 /**
  * Decodes JSON data into `ExportSettings`.
  */
-export function ExportSettingsFromJSON(json: any): ExportSettings {
-    return ExportSettingsFromJSONTyped(json, false);
+export function ExportSettingsFromWire(json: any): ExportSettings {
+    return ExportSettingsFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `ExportSettings`, optionally ignoring discriminators.
  */
-export function ExportSettingsFromJSONTyped(json: any, ignoreDiscriminator: boolean): ExportSettings {
+export function ExportSettingsFromWireTyped(json: any, ignoreDiscriminator: boolean): ExportSettings {
     if (json == null) {
         return json;
     }
@@ -78,14 +78,14 @@ export function ExportSettingsFromJSONTyped(json: any, ignoreDiscriminator: bool
 /**
  * Encodes `ExportSettings` as JSON-compatible data.
  */
-export function ExportSettingsToJSON(json: any): ExportSettings {
-    return ExportSettingsToJSONTyped(json, false);
+export function ExportSettingsToWire(json: any): ExportSettings {
+    return ExportSettingsToWireTyped(json, false);
 }
 
 /**
  * Encodes `ExportSettings` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function ExportSettingsToJSONTyped(value?: ExportSettings | null, ignoreDiscriminator: boolean = false): any {
+export function ExportSettingsToWireTyped(value?: ExportSettings | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

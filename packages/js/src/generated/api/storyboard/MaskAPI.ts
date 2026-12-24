@@ -15,23 +15,23 @@
 import * as runtime from '../../runtime';
 import {
     type MaskLayerRequest,
-    MaskLayerRequestFromJSON,
-    MaskLayerRequestToJSON,
+    MaskLayerRequestFromWire,
+    MaskLayerRequestToWire,
 } from '../../models/index';
 import {
     type MaskLayerResult,
-    MaskLayerResultFromJSON,
-    MaskLayerResultToJSON,
+    MaskLayerResultFromWire,
+    MaskLayerResultToWire,
 } from '../../models/index';
 import {
     type MaskSpriteRequest,
-    MaskSpriteRequestFromJSON,
-    MaskSpriteRequestToJSON,
+    MaskSpriteRequestFromWire,
+    MaskSpriteRequestToWire,
 } from '../../models/index';
 import {
     type MaskSpriteResult,
-    MaskSpriteResultFromJSON,
-    MaskSpriteResultToJSON,
+    MaskSpriteResultFromWire,
+    MaskSpriteResultToWire,
 } from '../../models/index';
 
 /**
@@ -62,9 +62,10 @@ export class MaskAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MaskLayerRequestToJSON(requestParameters['maskLayerRequest']),
+            body: MaskLayerRequestToWire(maskLayerRequest),
+            onProgress: (maskLayerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return MaskLayerResultFromJSON(response.json());
+        return MaskLayerResultFromWire(response.json());
     }
 
     /**
@@ -89,9 +90,10 @@ export class MaskAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: MaskSpriteRequestToJSON(requestParameters['maskSpriteRequest']),
+            body: MaskSpriteRequestToWire(maskSpriteRequest),
+            onProgress: (maskSpriteRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return MaskSpriteResultFromJSON(response.json());
+        return MaskSpriteResultFromWire(response.json());
     }
 
 }

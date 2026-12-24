@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -95,14 +95,14 @@ export function instanceOfCreate4ColorGradientRequest(value: object): value is C
 /**
  * Decodes JSON data into `Create4ColorGradientRequest`.
  */
-export function Create4ColorGradientRequestFromJSON(json: any): Create4ColorGradientRequest {
-    return Create4ColorGradientRequestFromJSONTyped(json, false);
+export function Create4ColorGradientRequestFromWire(json: any): Create4ColorGradientRequest {
+    return Create4ColorGradientRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Create4ColorGradientRequest`, optionally ignoring discriminators.
  */
-export function Create4ColorGradientRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Create4ColorGradientRequest {
+export function Create4ColorGradientRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Create4ColorGradientRequest {
     if (json == null) {
         return json;
     }
@@ -112,28 +112,28 @@ export function Create4ColorGradientRequestFromJSONTyped(json: any, ignoreDiscri
         'blendingMode': json['blendingMode'] === undefined ? undefined : json['blendingMode'] === null ? null : json['blendingMode'],
         'jitter': json['jitter'] === undefined ? undefined : json['jitter'] === null ? null : json['jitter'],
         'opacity': json['opacity'] === undefined ? undefined : json['opacity'] === null ? null : json['opacity'],
-        'positionsColorsColor1': json['positionsColorsColor1'] === undefined ? undefined : json['positionsColorsColor1'] === null ? null : Color4FromJSON(json['positionsColorsColor1']),
-        'positionsColorsColor2': json['positionsColorsColor2'] === undefined ? undefined : json['positionsColorsColor2'] === null ? null : Color4FromJSON(json['positionsColorsColor2']),
-        'positionsColorsColor3': json['positionsColorsColor3'] === undefined ? undefined : json['positionsColorsColor3'] === null ? null : Color4FromJSON(json['positionsColorsColor3']),
-        'positionsColorsColor4': json['positionsColorsColor4'] === undefined ? undefined : json['positionsColorsColor4'] === null ? null : Color4FromJSON(json['positionsColorsColor4']),
-        'positionsColorsPoint1': json['positionsColorsPoint1'] === undefined ? undefined : json['positionsColorsPoint1'] === null ? null : Vector2FromJSON(json['positionsColorsPoint1']),
-        'positionsColorsPoint2': json['positionsColorsPoint2'] === undefined ? undefined : json['positionsColorsPoint2'] === null ? null : Vector2FromJSON(json['positionsColorsPoint2']),
-        'positionsColorsPoint3': json['positionsColorsPoint3'] === undefined ? undefined : json['positionsColorsPoint3'] === null ? null : Vector2FromJSON(json['positionsColorsPoint3']),
-        'positionsColorsPoint4': json['positionsColorsPoint4'] === undefined ? undefined : json['positionsColorsPoint4'] === null ? null : Vector2FromJSON(json['positionsColorsPoint4']),
+        'positionsColorsColor1': json['positionsColorsColor1'] === undefined ? undefined : json['positionsColorsColor1'] === null ? null : Color4FromWire(json['positionsColorsColor1']),
+        'positionsColorsColor2': json['positionsColorsColor2'] === undefined ? undefined : json['positionsColorsColor2'] === null ? null : Color4FromWire(json['positionsColorsColor2']),
+        'positionsColorsColor3': json['positionsColorsColor3'] === undefined ? undefined : json['positionsColorsColor3'] === null ? null : Color4FromWire(json['positionsColorsColor3']),
+        'positionsColorsColor4': json['positionsColorsColor4'] === undefined ? undefined : json['positionsColorsColor4'] === null ? null : Color4FromWire(json['positionsColorsColor4']),
+        'positionsColorsPoint1': json['positionsColorsPoint1'] === undefined ? undefined : json['positionsColorsPoint1'] === null ? null : Vector2FromWire(json['positionsColorsPoint1']),
+        'positionsColorsPoint2': json['positionsColorsPoint2'] === undefined ? undefined : json['positionsColorsPoint2'] === null ? null : Vector2FromWire(json['positionsColorsPoint2']),
+        'positionsColorsPoint3': json['positionsColorsPoint3'] === undefined ? undefined : json['positionsColorsPoint3'] === null ? null : Vector2FromWire(json['positionsColorsPoint3']),
+        'positionsColorsPoint4': json['positionsColorsPoint4'] === undefined ? undefined : json['positionsColorsPoint4'] === null ? null : Vector2FromWire(json['positionsColorsPoint4']),
     };
 }
 
 /**
  * Encodes `Create4ColorGradientRequest` as JSON-compatible data.
  */
-export function Create4ColorGradientRequestToJSON(json: any): Create4ColorGradientRequest {
-    return Create4ColorGradientRequestToJSONTyped(json, false);
+export function Create4ColorGradientRequestToWire(json: any): Create4ColorGradientRequest {
+    return Create4ColorGradientRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Create4ColorGradientRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Create4ColorGradientRequestToJSONTyped(value?: Create4ColorGradientRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Create4ColorGradientRequestToWireTyped(value?: Create4ColorGradientRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -144,14 +144,14 @@ export function Create4ColorGradientRequestToJSONTyped(value?: Create4ColorGradi
         'blendingMode': value['blendingMode'],
         'jitter': value['jitter'],
         'opacity': value['opacity'],
-        'positionsColorsColor1': Color4ToJSON(value['positionsColorsColor1']),
-        'positionsColorsColor2': Color4ToJSON(value['positionsColorsColor2']),
-        'positionsColorsColor3': Color4ToJSON(value['positionsColorsColor3']),
-        'positionsColorsColor4': Color4ToJSON(value['positionsColorsColor4']),
-        'positionsColorsPoint1': Vector2ToJSON(value['positionsColorsPoint1']),
-        'positionsColorsPoint2': Vector2ToJSON(value['positionsColorsPoint2']),
-        'positionsColorsPoint3': Vector2ToJSON(value['positionsColorsPoint3']),
-        'positionsColorsPoint4': Vector2ToJSON(value['positionsColorsPoint4']),
+        'positionsColorsColor1': Color4ToWire(value['positionsColorsColor1']),
+        'positionsColorsColor2': Color4ToWire(value['positionsColorsColor2']),
+        'positionsColorsColor3': Color4ToWire(value['positionsColorsColor3']),
+        'positionsColorsColor4': Color4ToWire(value['positionsColorsColor4']),
+        'positionsColorsPoint1': Vector2ToWire(value['positionsColorsPoint1']),
+        'positionsColorsPoint2': Vector2ToWire(value['positionsColorsPoint2']),
+        'positionsColorsPoint3': Vector2ToWire(value['positionsColorsPoint3']),
+        'positionsColorsPoint4': Vector2ToWire(value['positionsColorsPoint4']),
     };
 }
 

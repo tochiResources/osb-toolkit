@@ -15,38 +15,38 @@
 import { mapValues } from '../../../runtime';
 import type { Beatmap } from '../../beatmap/Beatmap';
 import {
-    BeatmapFromJSON,
-    BeatmapFromJSONTyped,
-    BeatmapToJSON,
-    BeatmapToJSONTyped,
+    BeatmapFromWire,
+    BeatmapFromWireTyped,
+    BeatmapToWire,
+    BeatmapToWireTyped,
 } from '../../beatmap/Beatmap';
 import type { GameplayCursorCreateOptions } from '../../media/GameplayCursorCreateOptions';
 import {
-    GameplayCursorCreateOptionsFromJSON,
-    GameplayCursorCreateOptionsFromJSONTyped,
-    GameplayCursorCreateOptionsToJSON,
-    GameplayCursorCreateOptionsToJSONTyped,
+    GameplayCursorCreateOptionsFromWire,
+    GameplayCursorCreateOptionsFromWireTyped,
+    GameplayCursorCreateOptionsToWire,
+    GameplayCursorCreateOptionsToWireTyped,
 } from '../../media/GameplayCursorCreateOptions';
 import type { GameplayOptions } from '../../media/GameplayOptions';
 import {
-    GameplayOptionsFromJSON,
-    GameplayOptionsFromJSONTyped,
-    GameplayOptionsToJSON,
-    GameplayOptionsToJSONTyped,
+    GameplayOptionsFromWire,
+    GameplayOptionsFromWireTyped,
+    GameplayOptionsToWire,
+    GameplayOptionsToWireTyped,
 } from '../../media/GameplayOptions';
 import type { Layer2d } from '../../storyboard/Layer2d';
 import {
-    Layer2dFromJSON,
-    Layer2dFromJSONTyped,
-    Layer2dToJSON,
-    Layer2dToJSONTyped,
+    Layer2dFromWire,
+    Layer2dFromWireTyped,
+    Layer2dToWire,
+    Layer2dToWireTyped,
 } from '../../storyboard/Layer2d';
 import type { ReplayMode } from '../../media/ReplayMode';
 import {
-    ReplayModeFromJSON,
-    ReplayModeFromJSONTyped,
-    ReplayModeToJSON,
-    ReplayModeToJSONTyped,
+    ReplayModeFromWire,
+    ReplayModeFromWireTyped,
+    ReplayModeToWire,
+    ReplayModeToWireTyped,
 } from '../../media/ReplayMode';
 
 /**
@@ -109,57 +109,57 @@ export function instanceOfLayer2dAutopilotCursorCreateRequest(value: object): va
 /**
  * Decodes JSON data into `Layer2dAutopilotCursorCreateRequest`.
  */
-export function Layer2dAutopilotCursorCreateRequestFromJSON(json: any): Layer2dAutopilotCursorCreateRequest {
-    return Layer2dAutopilotCursorCreateRequestFromJSONTyped(json, false);
+export function Layer2dAutopilotCursorCreateRequestFromWire(json: any): Layer2dAutopilotCursorCreateRequest {
+    return Layer2dAutopilotCursorCreateRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `Layer2dAutopilotCursorCreateRequest`, optionally ignoring discriminators.
  */
-export function Layer2dAutopilotCursorCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Layer2dAutopilotCursorCreateRequest {
+export function Layer2dAutopilotCursorCreateRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): Layer2dAutopilotCursorCreateRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'beatmap': json['beatmap'] === undefined ? undefined : json['beatmap'] === null ? null : BeatmapFromJSON(json['beatmap']),
+        'beatmap': json['beatmap'] === undefined ? undefined : json['beatmap'] === null ? null : BeatmapFromWire(json['beatmap']),
         'directory': json['directory'] == null ? undefined : json['directory'],
-        'gameplay': json['gameplay'] === undefined ? undefined : json['gameplay'] === null ? null : GameplayOptionsFromJSON(json['gameplay']),
+        'gameplay': json['gameplay'] === undefined ? undefined : json['gameplay'] === null ? null : GameplayOptionsFromWire(json['gameplay']),
         'mods': json['mods'] === undefined ? undefined : json['mods'] === null ? null : json['mods'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'replayMode': json['replayMode'] === undefined ? undefined : json['replayMode'] === null ? null : ReplayModeFromJSON(json['replayMode']),
+        'replayMode': json['replayMode'] === undefined ? undefined : json['replayMode'] === null ? null : ReplayModeFromWire(json['replayMode']),
         'replayPath': json['replayPath'] === undefined ? undefined : json['replayPath'] === null ? null : json['replayPath'],
         'skinPath': json['skinPath'] === undefined ? undefined : json['skinPath'] === null ? null : json['skinPath'],
-        'layer': Layer2dFromJSON(json['layer']),
+        'layer': Layer2dFromWire(json['layer']),
     };
 }
 
 /**
  * Encodes `Layer2dAutopilotCursorCreateRequest` as JSON-compatible data.
  */
-export function Layer2dAutopilotCursorCreateRequestToJSON(json: any): Layer2dAutopilotCursorCreateRequest {
-    return Layer2dAutopilotCursorCreateRequestToJSONTyped(json, false);
+export function Layer2dAutopilotCursorCreateRequestToWire(json: any): Layer2dAutopilotCursorCreateRequest {
+    return Layer2dAutopilotCursorCreateRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `Layer2dAutopilotCursorCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Layer2dAutopilotCursorCreateRequestToJSONTyped(value?: Layer2dAutopilotCursorCreateRequest | null, ignoreDiscriminator: boolean = false): any {
+export function Layer2dAutopilotCursorCreateRequestToWireTyped(value?: Layer2dAutopilotCursorCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'beatmap': BeatmapToJSON(value['beatmap']),
+        'beatmap': BeatmapToWire(value['beatmap']),
         'directory': value['directory'],
-        'gameplay': GameplayOptionsToJSON(value['gameplay']),
+        'gameplay': GameplayOptionsToWire(value['gameplay']),
         'mods': value['mods'],
         'name': value['name'],
-        'replayMode': ReplayModeToJSON(value['replayMode']),
+        'replayMode': ReplayModeToWire(value['replayMode']),
         'replayPath': value['replayPath'],
         'skinPath': value['skinPath'],
-        'layer': Layer2dToJSON(value['layer']),
+        'layer': Layer2dToWire(value['layer']),
     };
 }
 

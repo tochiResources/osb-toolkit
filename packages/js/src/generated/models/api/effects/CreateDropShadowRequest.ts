@@ -15,10 +15,10 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 
 /**
@@ -64,20 +64,20 @@ export function instanceOfCreateDropShadowRequest(value: object): value is Creat
 /**
  * Decodes JSON data into `CreateDropShadowRequest`.
  */
-export function CreateDropShadowRequestFromJSON(json: any): CreateDropShadowRequest {
-    return CreateDropShadowRequestFromJSONTyped(json, false);
+export function CreateDropShadowRequestFromWire(json: any): CreateDropShadowRequest {
+    return CreateDropShadowRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateDropShadowRequest`, optionally ignoring discriminators.
  */
-export function CreateDropShadowRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateDropShadowRequest {
+export function CreateDropShadowRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateDropShadowRequest {
     if (json == null) {
         return json;
     }
     return {
         
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
         'direction': json['direction'] === undefined ? undefined : json['direction'] === null ? null : json['direction'],
         'distance': json['distance'] === undefined ? undefined : json['distance'] === null ? null : json['distance'],
         'opacity': json['opacity'] === undefined ? undefined : json['opacity'] === null ? null : json['opacity'],
@@ -89,21 +89,21 @@ export function CreateDropShadowRequestFromJSONTyped(json: any, ignoreDiscrimina
 /**
  * Encodes `CreateDropShadowRequest` as JSON-compatible data.
  */
-export function CreateDropShadowRequestToJSON(json: any): CreateDropShadowRequest {
-    return CreateDropShadowRequestToJSONTyped(json, false);
+export function CreateDropShadowRequestToWire(json: any): CreateDropShadowRequest {
+    return CreateDropShadowRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateDropShadowRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateDropShadowRequestToJSONTyped(value?: CreateDropShadowRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateDropShadowRequestToWireTyped(value?: CreateDropShadowRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'color': Color4ToJSON(value['color']),
+        'color': Color4ToWire(value['color']),
         'direction': value['direction'],
         'distance': value['distance'],
         'opacity': value['opacity'],

@@ -15,17 +15,17 @@
 import { mapValues } from '../../../runtime';
 import type { Color4 } from '../../color/Color4';
 import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
+    Color4FromWire,
+    Color4FromWireTyped,
+    Color4ToWire,
+    Color4ToWireTyped,
 } from '../../color/Color4';
 import type { Vector2 } from '../../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../../core/Vector2';
 
 /**
@@ -87,22 +87,22 @@ export function instanceOfCreateLightRaysRequest(value: object): value is Create
 /**
  * Decodes JSON data into `CreateLightRaysRequest`.
  */
-export function CreateLightRaysRequestFromJSON(json: any): CreateLightRaysRequest {
-    return CreateLightRaysRequestFromJSONTyped(json, false);
+export function CreateLightRaysRequestFromWire(json: any): CreateLightRaysRequest {
+    return CreateLightRaysRequestFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `CreateLightRaysRequest`, optionally ignoring discriminators.
  */
-export function CreateLightRaysRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateLightRaysRequest {
+export function CreateLightRaysRequestFromWireTyped(json: any, ignoreDiscriminator: boolean): CreateLightRaysRequest {
     if (json == null) {
         return json;
     }
     return {
         
         'allowBrightening': json['allowBrightening'] === undefined ? undefined : json['allowBrightening'] === null ? null : json['allowBrightening'],
-        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromJSON(json['center']),
-        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromJSON(json['color']),
+        'center': json['center'] === undefined ? undefined : json['center'] === null ? null : Vector2FromWire(json['center']),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Color4FromWire(json['color']),
         'colorFromSource': json['colorFromSource'] === undefined ? undefined : json['colorFromSource'] === null ? null : json['colorFromSource'],
         'direction': json['direction'] === undefined ? undefined : json['direction'] === null ? null : json['direction'],
         'intensity': json['intensity'] === undefined ? undefined : json['intensity'] === null ? null : json['intensity'],
@@ -116,14 +116,14 @@ export function CreateLightRaysRequestFromJSONTyped(json: any, ignoreDiscriminat
 /**
  * Encodes `CreateLightRaysRequest` as JSON-compatible data.
  */
-export function CreateLightRaysRequestToJSON(json: any): CreateLightRaysRequest {
-    return CreateLightRaysRequestToJSONTyped(json, false);
+export function CreateLightRaysRequestToWire(json: any): CreateLightRaysRequest {
+    return CreateLightRaysRequestToWireTyped(json, false);
 }
 
 /**
  * Encodes `CreateLightRaysRequest` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function CreateLightRaysRequestToJSONTyped(value?: CreateLightRaysRequest | null, ignoreDiscriminator: boolean = false): any {
+export function CreateLightRaysRequestToWireTyped(value?: CreateLightRaysRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -131,8 +131,8 @@ export function CreateLightRaysRequestToJSONTyped(value?: CreateLightRaysRequest
     return {
         
         'allowBrightening': value['allowBrightening'],
-        'center': Vector2ToJSON(value['center']),
-        'color': Color4ToJSON(value['color']),
+        'center': Vector2ToWire(value['center']),
+        'color': Color4ToWire(value['color']),
         'colorFromSource': value['colorFromSource'],
         'direction': value['direction'],
         'intensity': value['intensity'],

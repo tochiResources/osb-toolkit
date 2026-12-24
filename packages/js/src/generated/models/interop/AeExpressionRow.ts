@@ -73,14 +73,14 @@ export function instanceOfAeExpressionRow(value: object): value is AeExpressionR
 /**
  * Decodes JSON data into `AeExpressionRow`.
  */
-export function AeExpressionRowFromJSON(json: any): AeExpressionRow {
-    return AeExpressionRowFromJSONTyped(json, false);
+export function AeExpressionRowFromWire(json: any): AeExpressionRow {
+    return AeExpressionRowFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `AeExpressionRow`, optionally ignoring discriminators.
  */
-export function AeExpressionRowFromJSONTyped(json: any, ignoreDiscriminator: boolean): AeExpressionRow {
+export function AeExpressionRowFromWireTyped(json: any, ignoreDiscriminator: boolean): AeExpressionRow {
     if (json == null) {
         return json;
     }
@@ -102,14 +102,14 @@ export function AeExpressionRowFromJSONTyped(json: any, ignoreDiscriminator: boo
 /**
  * Encodes `AeExpressionRow` as JSON-compatible data.
  */
-export function AeExpressionRowToJSON(json: any): AeExpressionRow {
-    return AeExpressionRowToJSONTyped(json, false);
+export function AeExpressionRowToWire(json: any): AeExpressionRow {
+    return AeExpressionRowToWireTyped(json, false);
 }
 
 /**
  * Encodes `AeExpressionRow` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function AeExpressionRowToJSONTyped(value?: AeExpressionRow | null, ignoreDiscriminator: boolean = false): any {
+export function AeExpressionRowToWireTyped(value?: AeExpressionRow | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

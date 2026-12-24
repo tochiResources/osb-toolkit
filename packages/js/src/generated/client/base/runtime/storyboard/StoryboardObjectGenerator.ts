@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { StoryboardObjectGeneratorAPI } from '../../../../api/storyboard/StoryboardObjectGeneratorAPI';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
@@ -93,7 +92,7 @@ export abstract class StoryboardObjectGenerator implements Disposable {
             : (() => {
                   throw new TypeError(`createEffectLayer: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StoryboardObjectGeneratorAPI(this.configuration).createEffectLayer(options)) as { layer?: number };
+        const value = new StoryboardObjectGeneratorAPI(this.configuration).createEffectLayer(options) as { layer?: number };
         return this.createEffectLayerClient(value.layer ?? 0);
     }
 
@@ -148,7 +147,7 @@ export abstract class StoryboardObjectGenerator implements Disposable {
             : (() => {
                   throw new TypeError(`createEffectLayer2d: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StoryboardObjectGeneratorAPI(this.configuration).createEffectLayer2d(options));
+        const value = new StoryboardObjectGeneratorAPI(this.configuration).createEffectLayer2d(options);
         return this.createValueClient('EffectLayer2d', value) as EffectLayer2d;
     }
 
@@ -203,7 +202,7 @@ export abstract class StoryboardObjectGenerator implements Disposable {
             : (() => {
                   throw new TypeError(`createEffectLayer3d: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StoryboardObjectGeneratorAPI(this.configuration).createEffectLayer3d(options));
+        const value = new StoryboardObjectGeneratorAPI(this.configuration).createEffectLayer3d(options);
         return this.createValueClient('EffectLayer3d', value) as EffectLayer3d;
     }
 
@@ -258,7 +257,7 @@ export abstract class StoryboardObjectGenerator implements Disposable {
             : (() => {
                   throw new TypeError(`getEffectLayer: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StoryboardObjectGeneratorAPI(this.configuration).getEffectLayer(options)) as { layer?: number };
+        const value = new StoryboardObjectGeneratorAPI(this.configuration).getEffectLayer(options) as { layer?: number };
         return this.createEffectLayerClient(value.layer ?? 0);
     }
 
@@ -313,7 +312,7 @@ export abstract class StoryboardObjectGenerator implements Disposable {
             : (() => {
                   throw new TypeError(`getEffectLayer2d: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StoryboardObjectGeneratorAPI(this.configuration).getEffectLayer2d(options));
+        const value = new StoryboardObjectGeneratorAPI(this.configuration).getEffectLayer2d(options);
         return this.createValueClient('EffectLayer2d', value) as EffectLayer2d;
     }
 
@@ -368,7 +367,7 @@ export abstract class StoryboardObjectGenerator implements Disposable {
             : (() => {
                   throw new TypeError(`getEffectLayer3d: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StoryboardObjectGeneratorAPI(this.configuration).getEffectLayer3d(options));
+        const value = new StoryboardObjectGeneratorAPI(this.configuration).getEffectLayer3d(options);
         return this.createValueClient('EffectLayer3d', value) as EffectLayer3d;
     }
 
@@ -435,7 +434,7 @@ export abstract class StoryboardObjectGenerator implements Disposable {
             : (() => {
                   throw new TypeError(`getLayer2d: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StoryboardObjectGeneratorAPI(this.configuration).getLayer2d(options));
+        const value = new StoryboardObjectGeneratorAPI(this.configuration).getLayer2d(options);
         return this.createValueClient('Layer2d', value) as Layer2d;
     }
 
@@ -502,7 +501,7 @@ export abstract class StoryboardObjectGenerator implements Disposable {
             : (() => {
                   throw new TypeError(`getLayer3d: unsupported arguments`);
               })();
-        const value = withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new StoryboardObjectGeneratorAPI(this.configuration).getLayer3d(options));
+        const value = new StoryboardObjectGeneratorAPI(this.configuration).getLayer3d(options);
         return this.createValueClient('Layer3d', value) as Layer3d;
     }
 }

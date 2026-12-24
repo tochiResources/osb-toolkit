@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../../runtime';
-import { withProgress, type ProgressCallback } from '../../../../../progress';
 import { KeyingEffectsAPI } from '../../../../api/effects/KeyingEffectsAPI';
 import type { Color4 } from '../../../../models/color/Color4';
 import type { Effect } from '../../../../models/effects/Effect';
@@ -60,7 +59,7 @@ export abstract class KeyingEffects {
             : (() => {
                   throw new TypeError(`createAdvancedSpillSuppressor: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyingEffectsAPI(this.configuration).createAdvancedSpillSuppressor(options));
+        return new KeyingEffectsAPI(this.configuration).createAdvancedSpillSuppressor(options);
     }
 
     /**
@@ -110,7 +109,7 @@ export abstract class KeyingEffects {
             : (() => {
                   throw new TypeError(`createColorDifferenceKey: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyingEffectsAPI(this.configuration).createColorDifferenceKey(options));
+        return new KeyingEffectsAPI(this.configuration).createColorDifferenceKey(options);
     }
 
     /**
@@ -152,7 +151,7 @@ export abstract class KeyingEffects {
             : (() => {
                   throw new TypeError(`createColorRange: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyingEffectsAPI(this.configuration).createColorRange(options));
+        return new KeyingEffectsAPI(this.configuration).createColorRange(options);
     }
 
     /**
@@ -192,7 +191,7 @@ export abstract class KeyingEffects {
             : (() => {
                   throw new TypeError(`createDifferenceMatte: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyingEffectsAPI(this.configuration).createDifferenceMatte(options));
+        return new KeyingEffectsAPI(this.configuration).createDifferenceMatte(options);
     }
 
     /**
@@ -232,7 +231,7 @@ export abstract class KeyingEffects {
             : (() => {
                   throw new TypeError(`createExtract: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyingEffectsAPI(this.configuration).createExtract(options));
+        return new KeyingEffectsAPI(this.configuration).createExtract(options);
     }
 
     /**
@@ -354,7 +353,7 @@ export abstract class KeyingEffects {
             : (() => {
                   throw new TypeError(`createInnerOuterKey: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyingEffectsAPI(this.configuration).createInnerOuterKey(options));
+        return new KeyingEffectsAPI(this.configuration).createInnerOuterKey(options);
     }
 
     /**
@@ -392,7 +391,7 @@ export abstract class KeyingEffects {
             : (() => {
                   throw new TypeError(`createKeyCleaner: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyingEffectsAPI(this.configuration).createKeyCleaner(options));
+        return new KeyingEffectsAPI(this.configuration).createKeyCleaner(options);
     }
 
     /**
@@ -433,7 +432,7 @@ export abstract class KeyingEffects {
             : (() => {
                   throw new TypeError(`createLineRemoval: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyingEffectsAPI(this.configuration).createLineRemoval(options));
+        return new KeyingEffectsAPI(this.configuration).createLineRemoval(options);
     }
 
     /**
@@ -473,7 +472,7 @@ export abstract class KeyingEffects {
             : (() => {
                   throw new TypeError(`createLinearColorKey: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyingEffectsAPI(this.configuration).createLinearColorKey(options));
+        return new KeyingEffectsAPI(this.configuration).createLinearColorKey(options);
     }
 
     /**
@@ -563,7 +562,7 @@ export abstract class KeyingEffects {
             : (() => {
                   throw new TypeError(`createScreenColorKey: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyingEffectsAPI(this.configuration).createScreenColorKey(options));
+        return new KeyingEffectsAPI(this.configuration).createScreenColorKey(options);
     }
 
     /**
@@ -608,7 +607,7 @@ export abstract class KeyingEffects {
             : (() => {
                   throw new TypeError(`createScreenKey: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyingEffectsAPI(this.configuration).createScreenKey(options));
+        return new KeyingEffectsAPI(this.configuration).createScreenKey(options);
     }
 
     /**
@@ -648,6 +647,6 @@ export abstract class KeyingEffects {
             : (() => {
                   throw new TypeError(`createUnmult: unsupported arguments`);
               })();
-        return withProgress((options as { onProgress?: ProgressCallback } | undefined)?.onProgress, () => new KeyingEffectsAPI(this.configuration).createUnmult(options));
+        return new KeyingEffectsAPI(this.configuration).createUnmult(options);
     }
 }

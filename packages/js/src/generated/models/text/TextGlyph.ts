@@ -15,10 +15,10 @@
 import { mapValues } from '../../runtime';
 import type { Vector2 } from '../core/Vector2';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
+    Vector2FromWire,
+    Vector2FromWireTyped,
+    Vector2ToWire,
+    Vector2ToWireTyped,
 } from '../core/Vector2';
 
 /**
@@ -94,14 +94,14 @@ export function instanceOfTextGlyph(value: object): value is TextGlyph {
 /**
  * Decodes JSON data into `TextGlyph`.
  */
-export function TextGlyphFromJSON(json: any): TextGlyph {
-    return TextGlyphFromJSONTyped(json, false);
+export function TextGlyphFromWire(json: any): TextGlyph {
+    return TextGlyphFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `TextGlyph`, optionally ignoring discriminators.
  */
-export function TextGlyphFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextGlyph {
+export function TextGlyphFromWireTyped(json: any, ignoreDiscriminator: boolean): TextGlyph {
     if (json == null) {
         return json;
     }
@@ -113,9 +113,9 @@ export function TextGlyphFromJSONTyped(json: any, ignoreDiscriminator: boolean):
         'index': json['index'],
         'line': json['line'],
         'paragraph': json['paragraph'],
-        'position': Vector2FromJSON(json['position']),
+        'position': Vector2FromWire(json['position']),
         'sentence': json['sentence'],
-        'size': Vector2FromJSON(json['size']),
+        'size': Vector2FromWire(json['size']),
         'whitespace': json['whitespace'],
         'word': json['word'] === undefined ? undefined : json['word'] === null ? null : json['word'],
     };
@@ -124,14 +124,14 @@ export function TextGlyphFromJSONTyped(json: any, ignoreDiscriminator: boolean):
 /**
  * Encodes `TextGlyph` as JSON-compatible data.
  */
-export function TextGlyphToJSON(json: any): TextGlyph {
-    return TextGlyphToJSONTyped(json, false);
+export function TextGlyphToWire(json: any): TextGlyph {
+    return TextGlyphToWireTyped(json, false);
 }
 
 /**
  * Encodes `TextGlyph` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function TextGlyphToJSONTyped(value?: TextGlyph | null, ignoreDiscriminator: boolean = false): any {
+export function TextGlyphToWireTyped(value?: TextGlyph | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -144,9 +144,9 @@ export function TextGlyphToJSONTyped(value?: TextGlyph | null, ignoreDiscriminat
         'index': value['index'],
         'line': value['line'],
         'paragraph': value['paragraph'],
-        'position': Vector2ToJSON(value['position']),
+        'position': Vector2ToWire(value['position']),
         'sentence': value['sentence'],
-        'size': Vector2ToJSON(value['size']),
+        'size': Vector2ToWire(value['size']),
         'whitespace': value['whitespace'],
         'word': value['word'],
     };

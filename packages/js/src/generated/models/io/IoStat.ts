@@ -71,14 +71,14 @@ export function instanceOfIoStat(value: object): value is IoStat {
 /**
  * Decodes JSON data into `IoStat`.
  */
-export function IoStatFromJSON(json: any): IoStat {
-    return IoStatFromJSONTyped(json, false);
+export function IoStatFromWire(json: any): IoStat {
+    return IoStatFromWireTyped(json, false);
 }
 
 /**
  * Decodes JSON data into `IoStat`, optionally ignoring discriminators.
  */
-export function IoStatFromJSONTyped(json: any, ignoreDiscriminator: boolean): IoStat {
+export function IoStatFromWireTyped(json: any, ignoreDiscriminator: boolean): IoStat {
     if (json == null) {
         return json;
     }
@@ -98,14 +98,14 @@ export function IoStatFromJSONTyped(json: any, ignoreDiscriminator: boolean): Io
 /**
  * Encodes `IoStat` as JSON-compatible data.
  */
-export function IoStatToJSON(json: any): IoStat {
-    return IoStatToJSONTyped(json, false);
+export function IoStatToWire(json: any): IoStat {
+    return IoStatToWireTyped(json, false);
 }
 
 /**
  * Encodes `IoStat` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function IoStatToJSONTyped(value?: IoStat | null, ignoreDiscriminator: boolean = false): any {
+export function IoStatToWireTyped(value?: IoStat | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

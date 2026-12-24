@@ -15,73 +15,73 @@
 import * as runtime from '../../runtime';
 import {
     type Matrix4Result,
-    Matrix4ResultFromJSON,
-    Matrix4ResultToJSON,
+    Matrix4ResultFromWire,
+    Matrix4ResultToWire,
 } from '../../models/index';
 import {
     type QuaternionConjugateRequest,
-    QuaternionConjugateRequestFromJSON,
-    QuaternionConjugateRequestToJSON,
+    QuaternionConjugateRequestFromWire,
+    QuaternionConjugateRequestToWire,
 } from '../../models/index';
 import {
     type QuaternionDotRequest,
-    QuaternionDotRequestFromJSON,
-    QuaternionDotRequestToJSON,
+    QuaternionDotRequestFromWire,
+    QuaternionDotRequestToWire,
 } from '../../models/index';
 import {
     type QuaternionFromAxisAngleRequest,
-    QuaternionFromAxisAngleRequestFromJSON,
-    QuaternionFromAxisAngleRequestToJSON,
+    QuaternionFromAxisAngleRequestFromWire,
+    QuaternionFromAxisAngleRequestToWire,
 } from '../../models/index';
 import {
     type QuaternionFromEulerRequest,
-    QuaternionFromEulerRequestFromJSON,
-    QuaternionFromEulerRequestToJSON,
+    QuaternionFromEulerRequestFromWire,
+    QuaternionFromEulerRequestToWire,
 } from '../../models/index';
 import {
     type QuaternionLengthRequest,
-    QuaternionLengthRequestFromJSON,
-    QuaternionLengthRequestToJSON,
+    QuaternionLengthRequestFromWire,
+    QuaternionLengthRequestToWire,
 } from '../../models/index';
 import {
     type QuaternionMultiplyRequest,
-    QuaternionMultiplyRequestFromJSON,
-    QuaternionMultiplyRequestToJSON,
+    QuaternionMultiplyRequestFromWire,
+    QuaternionMultiplyRequestToWire,
 } from '../../models/index';
 import {
     type QuaternionNormalizeRequest,
-    QuaternionNormalizeRequestFromJSON,
-    QuaternionNormalizeRequestToJSON,
+    QuaternionNormalizeRequestFromWire,
+    QuaternionNormalizeRequestToWire,
 } from '../../models/index';
 import {
     type QuaternionResult,
-    QuaternionResultFromJSON,
-    QuaternionResultToJSON,
+    QuaternionResultFromWire,
+    QuaternionResultToWire,
 } from '../../models/index';
 import {
     type QuaternionRotateVectorRequest,
-    QuaternionRotateVectorRequestFromJSON,
-    QuaternionRotateVectorRequestToJSON,
+    QuaternionRotateVectorRequestFromWire,
+    QuaternionRotateVectorRequestToWire,
 } from '../../models/index';
 import {
     type QuaternionSlerpRequest,
-    QuaternionSlerpRequestFromJSON,
-    QuaternionSlerpRequestToJSON,
+    QuaternionSlerpRequestFromWire,
+    QuaternionSlerpRequestToWire,
 } from '../../models/index';
 import {
     type QuaternionToMatrixRequest,
-    QuaternionToMatrixRequestFromJSON,
-    QuaternionToMatrixRequestToJSON,
+    QuaternionToMatrixRequestFromWire,
+    QuaternionToMatrixRequestToWire,
 } from '../../models/index';
 import {
     type ScalarResult,
-    ScalarResultFromJSON,
-    ScalarResultToJSON,
+    ScalarResultFromWire,
+    ScalarResultToWire,
 } from '../../models/index';
 import {
     type Vector3Result,
-    Vector3ResultFromJSON,
-    Vector3ResultToJSON,
+    Vector3ResultFromWire,
+    Vector3ResultToWire,
 } from '../../models/index';
 
 /**
@@ -112,9 +112,10 @@ export class QuaternionAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: QuaternionConjugateRequestToJSON(requestParameters['quaternionConjugateRequest']),
+            body: QuaternionConjugateRequestToWire(quaternionConjugateRequest),
+            onProgress: (quaternionConjugateRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return QuaternionResultFromJSON(response.json());
+        return QuaternionResultFromWire(response.json());
     }
 
     /**
@@ -139,9 +140,10 @@ export class QuaternionAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: QuaternionDotRequestToJSON(requestParameters['quaternionDotRequest']),
+            body: QuaternionDotRequestToWire(quaternionDotRequest),
+            onProgress: (quaternionDotRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -166,9 +168,10 @@ export class QuaternionAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: QuaternionFromAxisAngleRequestToJSON(requestParameters['quaternionFromAxisAngleRequest']),
+            body: QuaternionFromAxisAngleRequestToWire(quaternionFromAxisAngleRequest),
+            onProgress: (quaternionFromAxisAngleRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return QuaternionResultFromJSON(response.json());
+        return QuaternionResultFromWire(response.json());
     }
 
     /**
@@ -193,9 +196,10 @@ export class QuaternionAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: QuaternionFromEulerRequestToJSON(requestParameters['quaternionFromEulerRequest']),
+            body: QuaternionFromEulerRequestToWire(quaternionFromEulerRequest),
+            onProgress: (quaternionFromEulerRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return QuaternionResultFromJSON(response.json());
+        return QuaternionResultFromWire(response.json());
     }
 
     /**
@@ -220,9 +224,10 @@ export class QuaternionAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: requestParameters['body'] as any,
+            body: body,
+            onProgress: (body as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return QuaternionResultFromJSON(response.json());
+        return QuaternionResultFromWire(response.json());
     }
 
     /**
@@ -247,9 +252,10 @@ export class QuaternionAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: QuaternionLengthRequestToJSON(requestParameters['quaternionLengthRequest']),
+            body: QuaternionLengthRequestToWire(quaternionLengthRequest),
+            onProgress: (quaternionLengthRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return ScalarResultFromJSON(response.json());
+        return ScalarResultFromWire(response.json());
     }
 
     /**
@@ -274,9 +280,10 @@ export class QuaternionAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: QuaternionMultiplyRequestToJSON(requestParameters['quaternionMultiplyRequest']),
+            body: QuaternionMultiplyRequestToWire(quaternionMultiplyRequest),
+            onProgress: (quaternionMultiplyRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return QuaternionResultFromJSON(response.json());
+        return QuaternionResultFromWire(response.json());
     }
 
     /**
@@ -301,9 +308,10 @@ export class QuaternionAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: QuaternionNormalizeRequestToJSON(requestParameters['quaternionNormalizeRequest']),
+            body: QuaternionNormalizeRequestToWire(quaternionNormalizeRequest),
+            onProgress: (quaternionNormalizeRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return QuaternionResultFromJSON(response.json());
+        return QuaternionResultFromWire(response.json());
     }
 
     /**
@@ -328,9 +336,10 @@ export class QuaternionAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: QuaternionRotateVectorRequestToJSON(requestParameters['quaternionRotateVectorRequest']),
+            body: QuaternionRotateVectorRequestToWire(quaternionRotateVectorRequest),
+            onProgress: (quaternionRotateVectorRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Vector3ResultFromJSON(response.json());
+        return Vector3ResultFromWire(response.json());
     }
 
     /**
@@ -355,9 +364,10 @@ export class QuaternionAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: QuaternionSlerpRequestToJSON(requestParameters['quaternionSlerpRequest']),
+            body: QuaternionSlerpRequestToWire(quaternionSlerpRequest),
+            onProgress: (quaternionSlerpRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return QuaternionResultFromJSON(response.json());
+        return QuaternionResultFromWire(response.json());
     }
 
     /**
@@ -382,9 +392,10 @@ export class QuaternionAPI {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: QuaternionToMatrixRequestToJSON(requestParameters['quaternionToMatrixRequest']),
+            body: QuaternionToMatrixRequestToWire(quaternionToMatrixRequest),
+            onProgress: (quaternionToMatrixRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
-        return Matrix4ResultFromJSON(response.json());
+        return Matrix4ResultFromWire(response.json());
     }
 
 }
