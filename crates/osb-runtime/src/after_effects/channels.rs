@@ -259,7 +259,7 @@ pub(super) fn transform_channels(
     let position_x = |value: f64| value * field.scale - field.offset_x;
     let position_y = |value: f64| value * field.scale;
     let position_z = |value: f64| value * field.scale;
-    let scale = |value: f64| value / 100.0 * field.scale;
+    let scale = |value: f64| value * field.scale;
     let opacity = |value: f64| value;
     let rotation = |value: f64| value.to_radians();
 

@@ -869,12 +869,12 @@ fn builds_animated_multiaxis_transform_keyframes() {
     assert_eq!(scale.dims(), Some(3));
     let scale_keys: Vec<_> = scale.keys().unwrap().keyframes().collect();
     assert_eq!(scale_keys.len(), 2);
-    assert_eq!(scale_keys[0].value().unwrap(), vec![100.0, 100.0, 100.0]);
-    assert_eq!(scale_keys[1].value().unwrap(), vec![200.0, 50.0, 100.0]);
+    assert_eq!(scale_keys[0].value().unwrap(), vec![1.0, 1.0, 1.0]);
+    assert_eq!(scale_keys[1].value().unwrap(), vec![2.0, 0.5, 1.0]);
     let scale_ease = scale_keys[1].ease_component(1).unwrap();
-    assert!((scale_ease.in_speed - 0.2).abs() < 1e-9);
+    assert!((scale_ease.in_speed - 0.002).abs() < 1e-9);
     assert!((scale_ease.in_influence - 20.0).abs() < 1e-9);
-    assert!((scale_ease.out_speed - 0.4).abs() < 1e-9);
+    assert!((scale_ease.out_speed - 0.004).abs() < 1e-9);
     assert!((scale_ease.out_influence - 40.0).abs() < 1e-9);
 
     let anchor = property("ADBE Anchor Point");

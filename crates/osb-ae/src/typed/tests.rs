@@ -286,7 +286,7 @@ pub(super) fn layer_chunk() -> Chunk {
             ),
             (
                 "ADBE Scale",
-                property(&[50.0, 75.0, 0.0], false, false, 30, None),
+                property(&[0.5, 0.75, 0.0], false, false, 30, None),
             ),
             (
                 "ADBE Rotate Z",

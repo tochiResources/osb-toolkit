@@ -146,8 +146,36 @@ impl LayerSpec {
                 .map_or(self.transform.position, |light| light.position),
             _ => self.transform.position,
         };
-        let scale_values = self.transform.scale_percent;
-        let scale_keys: Vec<crate::build_spec::KeyframeSpec> = self.transform.scale_keys.clone();
+        let scale_values: Vec<f64> = self
+            .transform
+            .scale_percent
+            .iter()
+            .map(|value| *value / 100.0)
+            .collect();
+        let scale_keys: Vec<crate::build_spec::KeyframeSpec> = self
+            .transform
+            .scale_keys
+            .iter()
+            .map(|key| {
+                let mut key = key.clone();
+                for value in &mut key.value {
+                    *value /= 100.0;
+                }
+                for value in &mut key.in_speed {
+                    *value /= 100.0;
+                }
+                for value in &mut key.out_speed {
+                    *value /= 100.0;
+                }
+                for value in &mut key.in_tangent {
+                    *value /= 100.0;
+                }
+                for value in &mut key.out_tangent {
+                    *value /= 100.0;
+                }
+                key
+            })
+            .collect();
         let opacity_keys: Vec<crate::build_spec::KeyframeSpec> = self
             .transform
             .opacity_keys
