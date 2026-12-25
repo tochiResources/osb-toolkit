@@ -77,6 +77,136 @@ pub(super) fn color_channel_from_stream(
     })
 }
 
+/// Native effect colour streams store ARGB values (0..1 or 0..255), unlike
+/// shape paint colours which are RGB-first. Decode both packed forms.
+fn effect_color_hex(values: &[f64]) -> Option<String> {
+    if values.len() < 3 {
+        return None;
+    }
+    if values.len() >= 4 {
+        let scaled = values.iter().any(|value| *value > 1.000_001);
+        let byte = |value: f64| {
+            let raw = if scaled { value } else { value * 255.0 };
+            raw.round().clamp(0.0, 255.0) as u8
+        };
+        return Some(format!(
+            "#{:02x}{:02x}{:02x}",
+            byte(values[1]),
+            byte(values[2]),
+            byte(values[3])
+        ));
+    }
+    color_hex(values)
+}
+
+fn argb_color_channel_from_stream(
+    prop: &osb_ae::Property,
+    property: &str,
+    to_ms: &dyn Fn(f64) -> f64,
+) -> Option<AeChannel> {
+    let stream = prop.stream.as_ref()?;
+    let keyframes: Vec<AeKeyframe> = if stream.animated && !stream.keyframes.is_empty() {
+        let keys = &stream.keyframes;
+        keys.iter()
+            .enumerate()
+            .map(|(index, key)| {
+                let hold = key.out_interpolation == osb_ae::Interpolation::Hold;
+                let bezier = crate::after_effects::keyframes::segment_bezier(keys, index, 0, false);
+                AeKeyframe {
+                    time: to_ms(key.time_seconds),
+                    value: 0.0,
+                    text: effect_color_hex(&key.value),
+                    easing: OsbEasing::None,
+                    bezier,
+                    hold,
+                }
+            })
+            .collect()
+    } else {
+        let text = effect_color_hex(&stream.static_value)?;
+        vec![AeKeyframe {
+            time: to_ms(0.0),
+            value: 0.0,
+            text: Some(text),
+            ..AeKeyframe::default()
+        }]
+    };
+    Some(AeChannel {
+        property: property.to_string(),
+        axis: String::new(),
+        keyframes,
+    })
+}
+
+fn effect_color_json(
+    prop: &osb_ae::Property,
+    to_ms: &dyn Fn(f64) -> f64,
+) -> Option<serde_json::Value> {
+    let stream = prop.stream.as_ref()?;
+    if stream.animated && !stream.keyframes.is_empty() {
+        let keys = &stream.keyframes;
+        let values: Vec<serde_json::Value> = keys
+            .iter()
+            .enumerate()
+            .map(|(index, key)| {
+                let mut item = serde_json::json!({
+                    "time": to_ms(key.time_seconds),
+                    "value": effect_color_hex(&key.value),
+                    "easing": "None",
+                    "hold": key.out_interpolation == osb_ae::Interpolation::Hold,
+                });
+                if let Some(bezier) =
+                    crate::after_effects::keyframes::segment_bezier(keys, index, 0, false)
+                {
+                    item["bezier"] = serde_json::to_value(bezier).unwrap_or_default();
+                }
+                item
+            })
+            .collect();
+        return Some(serde_json::Value::Array(values));
+    }
+    let hex = effect_color_hex(&stream.static_value)?;
+    Some(serde_json::Value::Array(vec![serde_json::json!({
+        "time": to_ms(0.0),
+        "value": hex,
+        "easing": "None",
+    })]))
+}
+
+fn effect_number_json(
+    prop: &osb_ae::Property,
+    to_ms: &dyn Fn(f64) -> f64,
+) -> Option<serde_json::Value> {
+    let stream = prop.stream.as_ref()?;
+    if stream.animated && !stream.keyframes.is_empty() {
+        let keys = &stream.keyframes;
+        let values: Vec<serde_json::Value> = keys
+            .iter()
+            .enumerate()
+            .map(|(index, key)| {
+                let mut item = serde_json::json!({
+                    "time": to_ms(key.time_seconds),
+                    "value": key.value.first().copied().unwrap_or(0.0),
+                    "easing": "None",
+                    "hold": key.out_interpolation == osb_ae::Interpolation::Hold,
+                });
+                if let Some(bezier) =
+                    crate::after_effects::keyframes::segment_bezier(keys, index, 0, false)
+                {
+                    item["bezier"] = serde_json::to_value(bezier).unwrap_or_default();
+                }
+                item
+            })
+            .collect();
+        return Some(serde_json::Value::Array(values));
+    }
+    stream
+        .static_value
+        .first()
+        .copied()
+        .map(|value| serde_json::json!(value))
+}
+
 const GAIN_EFFECT: &str = "ADBE Gamma/Pedestal/Gain2";
 const GAIN_RED: &str = "ADBE Gamma/Pedestal/Gain2-0004";
 const GAIN_GREEN: &str = "ADBE Gamma/Pedestal/Gain2-0007";
@@ -288,6 +418,7 @@ fn detect_origin(
 fn supported_effect_type(match_name: &str) -> Option<&'static str> {
     match match_name {
         "ADBE Fill" | "ADBE Gamma/Pedestal/Gain2" => Some("fill"),
+        "ADBE Tint" => Some("tint"),
         "ADBE AudSpect" => Some("audioSpectrum"),
         "ADBE AudWave" => Some("audioWaveform"),
         _ => None,
@@ -303,46 +434,9 @@ fn effect_param_json(
     match effect_type {
         "fill" => {
             if let Some(color) = find_property(&effect.properties, "ADBE Fill-0002") {
-                let values: Vec<serde_json::Value> = if let Some(stream) = &color.stream {
-                    if stream.animated && !stream.keyframes.is_empty() {
-                        stream
-                            .keyframes
-                            .iter()
-                            .enumerate()
-                            .map(|(index, key)| {
-                                let mut item = serde_json::json!({
-                                    "time": to_ms(key.time_seconds),
-                                    "value": color_hex(&key.value),
-                                    "easing": "None",
-                                    "hold": key.out_interpolation == osb_ae::Interpolation::Hold,
-                                });
-                                if let Some(bezier) =
-                                    crate::after_effects::keyframes::segment_bezier(
-                                        &stream.keyframes,
-                                        index,
-                                        0,
-                                        false,
-                                    )
-                                {
-                                    item["bezier"] =
-                                        serde_json::to_value(bezier).unwrap_or_default();
-                                }
-                                item
-                            })
-                            .collect()
-                    } else if let Some(hex) = color_hex(&stream.static_value) {
-                        vec![serde_json::json!({
-                            "time": to_ms(0.0),
-                            "value": hex,
-                            "easing": "None",
-                        })]
-                    } else {
-                        Vec::new()
-                    }
-                } else {
-                    Vec::new()
-                };
-                map.insert("color".into(), serde_json::Value::Array(values));
+                if let Some(values) = effect_color_json(color, to_ms) {
+                    map.insert("color".into(), values);
+                }
             }
             if !map.contains_key("color") {
                 if let Some(keys) = gain_color_keys(effect) {
@@ -360,42 +454,26 @@ fn effect_param_json(
                 }
             }
             if effect.match_name == "ADBE Fill" {
-            if let Some(opacity) = find_property(&effect.properties, "ADBE Fill-0003") {
-                if let Some(stream) = &opacity.stream {
-                    if stream.animated && !stream.keyframes.is_empty() {
-                        let values: Vec<serde_json::Value> = stream
-                            .keyframes
-                            .iter()
-                            .enumerate()
-                            .map(|(index, key)| {
-                                let mut item = serde_json::json!({
-                                    "time": to_ms(key.time_seconds),
-                                    "value": key.value.first().copied().unwrap_or(100.0),
-                                    "easing": "None",
-                                    "hold": key.out_interpolation == osb_ae::Interpolation::Hold,
-                                });
-                                if let Some(bezier) =
-                                    crate::after_effects::keyframes::segment_bezier(
-                                        &stream.keyframes,
-                                        index,
-                                        0,
-                                        false,
-                                    )
-                                {
-                                    item["bezier"] =
-                                        serde_json::to_value(bezier).unwrap_or_default();
-                                }
-                                item
-                            })
-                            .collect();
-                        map.insert("opacity".into(), serde_json::Value::Array(values));
-                    } else if let Some(value) = stream.static_value.first().copied() {
-                        map.insert("opacity".into(), serde_json::json!(value));
+                if let Some(opacity) = find_property(&effect.properties, "ADBE Fill-0005") {
+                    if let Some(value) = effect_number_json(opacity, to_ms) {
+                        map.insert("opacity".into(), value);
                     }
-                } else if let Some(value) = first_number(opacity) {
-                    map.insert("opacity".into(), serde_json::json!(value));
                 }
             }
+        }
+        "tint" => {
+            for (suffix, key) in [("-0001", "black"), ("-0002", "white")] {
+                let match_name = format!("ADBE Tint{suffix}");
+                if let Some(color) = find_property(&effect.properties, &match_name) {
+                    if let Some(values) = effect_color_json(color, to_ms) {
+                        map.insert(key.into(), values);
+                    }
+                }
+            }
+            if let Some(amount) = find_property(&effect.properties, "ADBE Tint-0003") {
+                if let Some(value) = effect_number_json(amount, to_ms) {
+                    map.insert("amount".into(), value);
+                }
             }
         }
         _ => {
@@ -410,41 +488,16 @@ fn effect_param_json(
             ] {
                 let match_name = format!("{}{}", effect.match_name, suffix);
                 if let Some(prop) = find_property(&effect.properties, &match_name) {
-                    if let Some(value) = first_number(prop) {
-                        map.insert(key.into(), serde_json::json!(value));
+                    if let Some(value) = effect_number_json(prop, to_ms) {
+                        map.insert(key.into(), value);
                     }
                 }
             }
             let color_name = format!("{}-0009", effect.match_name);
             if let Some(color) = find_property(&effect.properties, &color_name) {
-                let values: Vec<serde_json::Value> = if let Some(stream) = &color.stream {
-                    if stream.animated && !stream.keyframes.is_empty() {
-                        stream
-                            .keyframes
-                            .iter()
-                            .map(|key| {
-                                serde_json::json!({
-                                    "time": to_ms(key.time_seconds),
-                                    "value": color_hex(&key.value),
-                                    "easing": "None",
-                                })
-                            })
-                            .collect()
-                    } else {
-                        color_hex(&stream.static_value)
-                            .map(|hex| {
-                                vec![serde_json::json!({
-                                    "time": to_ms(0.0),
-                                    "value": hex,
-                                    "easing": "None",
-                                })]
-                            })
-                            .unwrap_or_default()
-                    }
-                } else {
-                    Vec::new()
-                };
-                map.insert("color".into(), serde_json::Value::Array(values));
+                if let Some(values) = effect_color_json(color, to_ms) {
+                    map.insert("color".into(), values);
+                }
             }
         }
     }
@@ -463,7 +516,7 @@ fn extract_effects(
         };
         if effect.match_name == "ADBE Fill" && fill_channel.is_none() {
             if let Some(color) = find_property(&effect.properties, "ADBE Fill-0002") {
-                *fill_channel = color_channel_from_stream(color, "fillColor", to_ms);
+                *fill_channel = argb_color_channel_from_stream(color, "fillColor", to_ms);
             }
         } else if effect.match_name == GAIN_EFFECT && fill_channel.is_none() {
             *fill_channel = color_channel_from_gain(effect, "fillColor", to_ms);

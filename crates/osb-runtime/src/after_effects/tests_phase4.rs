@@ -388,3 +388,86 @@ fn selector_expression_evaluates_against_text_position_globals() {
     )
     .is_err());
 }
+
+#[test]
+fn static_effects_parse_fill_opacity_and_tint_parameters() {
+    let color_definition = |name: &str, default: [f64; 4]| EffectParamDefinition {
+        match_name: name.to_string(),
+        name: "Color".to_string(),
+        kind: EffectParamKind::Color,
+        default: EffectParamDefault::Color(default),
+        min: None,
+        max: None,
+    };
+    let fixed_definition = |name: &str, label: &str, default: f64| EffectParamDefinition {
+        match_name: name.to_string(),
+        name: label.to_string(),
+        kind: EffectParamKind::FixedSlider,
+        default: EffectParamDefault::Fixed(default),
+        min: None,
+        max: None,
+    };
+    let mut layer = LayerSpec::new(40, "fx");
+    let mut fill = EffectInstance::new("ADBE Fill", "Fill");
+    fill.definitions = vec![
+        color_definition("ADBE Fill-0002", [1.0, 1.0, 1.0, 1.0]),
+        fixed_definition("ADBE Fill-0005", "Opacity", 1.0),
+    ];
+    fill.params = vec![
+        EffectParamValue::new("ADBE Fill-0002", vec![255.0, 255.0, 0.0, 0.0]),
+        EffectParamValue::new("ADBE Fill-0005", vec![50.0]),
+    ];
+    layer.effects.push(fill);
+    let mut tint = EffectInstance::new("ADBE Tint", "Tint");
+    tint.definitions = vec![
+        color_definition("ADBE Tint-0001", [0.0, 0.0, 0.0, 1.0]),
+        color_definition("ADBE Tint-0002", [1.0, 1.0, 1.0, 1.0]),
+        fixed_definition("ADBE Tint-0003", "Amount to Tint", 100.0),
+    ];
+    tint.params = vec![
+        EffectParamValue::new("ADBE Tint-0001", vec![255.0, 0.0, 0.0, 0.0]),
+        EffectParamValue::new("ADBE Tint-0002", vec![255.0, 255.0, 255.0, 255.0]),
+        EffectParamValue::new("ADBE Tint-0003", vec![50.0]),
+    ];
+    layer.effects.push(tint);
+    let comp = CompositionSpec {
+        width: 640,
+        height: 480,
+        timebase: Timebase::from_frame_rate(30.0).unwrap(),
+        duration_ms: 1000.0,
+        layers: vec![layer],
+        ..CompositionSpec::default()
+    };
+    let mut builder = DocumentBuilder::new();
+    builder.add_composition(20, "Main", comp);
+    let bytes = builder.build().unwrap().write_aep().unwrap();
+    let document = osb_ae::AeDocument::parse_aep(&bytes).unwrap();
+    let project = AeProject::from_document(&document, &AeParseOptions::default());
+    let layer = &project.compositions().next().unwrap().layers[0];
+    assert_eq!(layer.effects.len(), 2);
+    let fill = &layer.effects[0];
+    assert_eq!(fill.match_name, "ADBE Fill");
+    assert_eq!(fill.effect_type, "fill");
+    let color_value = |value: &serde_json::Value| -> String {
+        value
+            .as_str()
+            .or_else(|| {
+                value
+                    .get(0)
+                    .and_then(|first| first.get("value"))
+                    .and_then(serde_json::Value::as_str)
+            })
+            .unwrap_or_default()
+            .to_string()
+    };
+    let fill_params = fill.params.as_ref().unwrap();
+    assert_eq!(color_value(&fill_params["ADBE Fill-0002"]), "#ff0000");
+    assert_eq!(fill_params["ADBE Fill-0005"], 50.0);
+    let tint = &layer.effects[1];
+    assert_eq!(tint.match_name, "ADBE Tint");
+    assert_eq!(tint.effect_type, "tint");
+    let tint_params = tint.params.as_ref().unwrap();
+    assert_eq!(color_value(&tint_params["ADBE Tint-0001"]), "#000000");
+    assert_eq!(color_value(&tint_params["ADBE Tint-0002"]), "#ffffff");
+    assert_eq!(tint_params["ADBE Tint-0003"], 50.0);
+}

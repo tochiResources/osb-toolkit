@@ -204,68 +204,81 @@ pub(crate) fn find_param(
     index: Option<usize>,
     time_ms: f64,
 ) -> Option<serde_json::Value> {
-    let matches = |key: &str| {
-        let key = lower(key);
-        hints.iter().any(|hint| key == *hint || key.contains(hint))
+    // Exact semantic names win over numeric suffix hints so a raw parameter
+    // such as `ADBE Gamma/Pedestal/Gain2-0002` cannot shadow a synthesized
+    // `color`/`opacity` parameter.
+    let search = |matches: &dyn Fn(&str) -> bool| -> Option<serde_json::Value> {
+        if let Some(params) = effect
+            .params
+            .as_ref()
+            .and_then(serde_json::Value::as_object)
+        {
+            for (key, value) in params {
+                if matches(key) {
+                    let sampled = sample_param(value, time_ms);
+                    if !sampled.is_null() {
+                        return Some(sampled);
+                    }
+                }
+            }
+        }
+        if let Some(definitions) = effect
+            .param_definitions
+            .as_ref()
+            .and_then(serde_json::Value::as_array)
+        {
+            for (position, definition) in definitions.iter().enumerate() {
+                let match_name = definition
+                    .get("matchName")
+                    .and_then(serde_json::Value::as_str);
+                let name = definition.get("name").and_then(serde_json::Value::as_str);
+                let matches_hint = match_name.is_some_and(matches) || name.is_some_and(matches);
+                let matches_index = index.is_some_and(|index| index == position);
+                if !matches_hint && !matches_index {
+                    continue;
+                }
+                if let Some(value) = definition.get("value") {
+                    let sampled = sample_param(value, time_ms);
+                    if !sampled.is_null() {
+                        return Some(sampled);
+                    }
+                }
+                if let Some(default) = definition.get("default") {
+                    let sampled = sample_param(default, time_ms);
+                    if !sampled.is_null() {
+                        return Some(sampled);
+                    }
+                }
+            }
+        }
+        if let Some(defaults) = effect
+            .defaults
+            .as_ref()
+            .and_then(serde_json::Value::as_object)
+        {
+            for (key, value) in defaults {
+                if matches(key) {
+                    let sampled = sample_param(value, time_ms);
+                    if !sampled.is_null() {
+                        return Some(sampled);
+                    }
+                }
+            }
+        }
+        None
     };
-    if let Some(params) = effect
-        .params
-        .as_ref()
-        .and_then(serde_json::Value::as_object)
-    {
-        for (key, value) in params {
-            if matches(key) {
-                let sampled = sample_param(value, time_ms);
-                if !sampled.is_null() {
-                    return Some(sampled);
-                }
-            }
-        }
+    let exact = |key: &str| {
+        let key = lower(key);
+        hints.iter().any(|hint| key == *hint)
+    };
+    if let Some(value) = search(&exact) {
+        return Some(value);
     }
-    if let Some(definitions) = effect
-        .param_definitions
-        .as_ref()
-        .and_then(serde_json::Value::as_array)
-    {
-        for (position, definition) in definitions.iter().enumerate() {
-            let match_name = definition
-                .get("matchName")
-                .and_then(serde_json::Value::as_str);
-            let name = definition.get("name").and_then(serde_json::Value::as_str);
-            let matches_hint = match_name.is_some_and(matches) || name.is_some_and(matches);
-            let matches_index = index.is_some_and(|index| index == position);
-            if !matches_hint && !matches_index {
-                continue;
-            }
-            if let Some(value) = definition.get("value") {
-                let sampled = sample_param(value, time_ms);
-                if !sampled.is_null() {
-                    return Some(sampled);
-                }
-            }
-            if let Some(default) = definition.get("default") {
-                let sampled = sample_param(default, time_ms);
-                if !sampled.is_null() {
-                    return Some(sampled);
-                }
-            }
-        }
-    }
-    if let Some(defaults) = effect
-        .defaults
-        .as_ref()
-        .and_then(serde_json::Value::as_object)
-    {
-        for (key, value) in defaults {
-            if matches(key) {
-                let sampled = sample_param(value, time_ms);
-                if !sampled.is_null() {
-                    return Some(sampled);
-                }
-            }
-        }
-    }
-    None
+    let contains = |key: &str| {
+        let key = lower(key);
+        hints.iter().any(|hint| key.contains(hint))
+    };
+    search(&contains)
 }
 
 pub(crate) fn param_number(
@@ -463,13 +476,29 @@ fn rgb_from_hsv(hsl: [f64; 3]) -> [f64; 3] {
     [channel(h + 1.0 / 3.0), channel(h), channel(h - 1.0 / 3.0)]
 }
 
+/// Gamma/Pedestal/Gain is aliased to Fill for storyboard colour commands; its
+/// raw `-0002`/`-0005` keys are channel gammas, not Fill colour/opacity.
+pub(crate) fn gamma_gain_alias(effect: &AeEffect) -> bool {
+    lower(&effect.match_name).contains("gamma/pedestal/gain")
+}
+
 fn apply_fill(image: &mut RgbaImage, effect: &AeEffect, time_ms: f64) {
-    let color = param_color(effect, &["color", "fill color", "0002"], time_ms, [1.0; 4]);
-    let opacity = param_number(effect, &["opacity", "0003"], None, time_ms, 100.0);
-    let opacity = if opacity > 1.0 {
-        opacity / 100.0
+    let gamma = gamma_gain_alias(effect);
+    let color_hints: &[&str] = if gamma {
+        &["color", "fill color"]
     } else {
-        opacity
+        &["color", "fill color", "0002"]
+    };
+    let color = param_color(effect, color_hints, time_ms, [1.0; 4]);
+    let opacity = if gamma {
+        1.0
+    } else {
+        let opacity = param_number(effect, &["opacity", "0005"], None, time_ms, 100.0);
+        if opacity > 1.0 {
+            opacity / 100.0
+        } else {
+            opacity
+        }
     }
     .clamp(0.0, 1.0);
     for pixel in image.pixels_mut() {
@@ -500,7 +529,13 @@ fn apply_tint(image: &mut RgbaImage, effect: &AeEffect, time_ms: f64) {
         time_ms,
         [1.0, 1.0, 1.0, 1.0],
     );
-    let amount = param_number(effect, &["amount to tint", "amount"], None, time_ms, 100.0);
+    let amount = param_number(
+        effect,
+        &["amount to tint", "amount", "0003"],
+        None,
+        time_ms,
+        100.0,
+    );
     let amount = if amount > 1.0 { amount / 100.0 } else { amount }.clamp(0.0, 1.0);
     for pixel in image.pixels_mut() {
         let luma = (0.2126 * f64::from(pixel[0])

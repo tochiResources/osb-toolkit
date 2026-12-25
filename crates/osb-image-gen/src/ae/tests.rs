@@ -785,3 +785,89 @@ fn effect_parameter_sampling_honors_easing_bezier_and_hold() {
     assert!(at(150.0) > 160.0 && at(150.0) < 200.0);
     assert!((at(250.0) - 200.0).abs() < 1e-6);
 }
+
+#[test]
+fn renders_fill_and_tint_with_native_and_semantic_parameters() {
+    let comp = AeItem {
+        width: 640,
+        height: 480,
+        ..AeItem::default()
+    };
+    let render = |base: &str, match_name: &str, effect_type: &str, params: serde_json::Value| {
+        let mut layer = AeLayer {
+            layer_type: AeLayerType::Shape,
+            effects_enabled: true,
+            shapes: vec![rect_shape(base)],
+            ..AeLayer::default()
+        };
+        layer.effects.push(AeEffect {
+            effect_index: 1,
+            match_name: match_name.to_string(),
+            effect_type: effect_type.to_string(),
+            params: Some(params),
+            enabled: true,
+            ..Default::default()
+        });
+        render_layer(&layer, &comp, &AeRenderSettings::default())
+            .unwrap()
+            .image
+    };
+    let center = |image: &RgbaImage| {
+        let (width, height) = image.dimensions();
+        *image.get_pixel(width / 2, height / 2)
+    };
+
+    let semantic_fill = render(
+        "#00ff00",
+        "ADBE Fill",
+        "fill",
+        serde_json::json!({ "color": "#ff0000", "opacity": 50.0 }),
+    );
+    let pixel = center(&semantic_fill);
+    assert!((i32::from(pixel[0]) - 128).abs() <= 1, "{pixel:?}");
+    assert!((i32::from(pixel[1]) - 128).abs() <= 1, "{pixel:?}");
+    assert_eq!(pixel[2], 0);
+
+    let native_fill = render(
+        "#00ff00",
+        "ADBE Fill",
+        "fill",
+        serde_json::json!({
+            "ADBE Fill-0002": "#ff0000",
+            "ADBE Fill-0005": 50.0
+        }),
+    );
+    let pixel = center(&native_fill);
+    assert!((i32::from(pixel[0]) - 128).abs() <= 1, "{pixel:?}");
+    assert!((i32::from(pixel[1]) - 128).abs() <= 1, "{pixel:?}");
+
+    for params in [
+        serde_json::json!({
+            "black": "#000000",
+            "white": "#ff0000",
+            "amount": 100.0
+        }),
+        serde_json::json!({
+            "ADBE Tint-0001": "#000000",
+            "ADBE Tint-0002": "#ff0000",
+            "ADBE Tint-0003": 100.0
+        }),
+    ] {
+        let tinted = render("#ffffff", "ADBE Tint", "tint", params);
+        let pixel = center(&tinted);
+        assert_eq!(pixel, image::Rgba([255, 0, 0, 255]), "{pixel:?}");
+    }
+
+    let gamma = render(
+        "#ffffff",
+        "ADBE Gamma/Pedestal/Gain2",
+        "fill",
+        serde_json::json!({
+            "ADBE Gamma/Pedestal/Gain2-0002": 0.0,
+            "ADBE Gamma/Pedestal/Gain2-0005": 0.25,
+            "color": "#ff0000"
+        }),
+    );
+    let pixel = center(&gamma);
+    assert_eq!(pixel, image::Rgba([255, 0, 0, 255]), "{pixel:?}");
+}

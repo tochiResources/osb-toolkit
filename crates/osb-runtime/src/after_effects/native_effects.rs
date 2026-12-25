@@ -23,6 +23,15 @@ pub fn is_native_fill_effect(effect: &AeEffect) -> bool {
                 .is_some_and(|name| name.eq_ignore_ascii_case("fill")))
 }
 
+/// Gamma/Pedestal/Gain aliases the Fill effect for storyboard colour commands,
+/// but its `-0002`/`-0005` parameters are Red Gamma and Green Gamma rather than
+/// Fill colour/opacity. Never reinterpret those channels as Fill parameters.
+fn is_gamma_gain(effect: &AeEffect) -> bool {
+    effect
+        .match_name
+        .eq_ignore_ascii_case("ADBE Gamma/Pedestal/Gain2")
+}
+
 fn hints_match(key: &str, hints: &[&str]) -> bool {
     let key = lower(key);
     hints.iter().any(|hint| key == *hint || key.contains(hint))
@@ -121,12 +130,25 @@ fn color_text(value: &Value) -> Option<String> {
             color_from_numbers(&values)
         }
         Value::Array(items) => {
-            if let Some(Value::Array(inner)) = items.first() {
-                return color_from_numbers(
-                    &inner.iter().filter_map(Value::as_f64).collect::<Vec<_>>(),
-                );
+            let values: Vec<f64> = if let Some(Value::Array(inner)) = items.first() {
+                inner.iter().filter_map(Value::as_f64).collect()
+            } else {
+                items.iter().filter_map(Value::as_f64).collect()
+            };
+            if values.len() >= 4 {
+                let scaled = values.iter().any(|value| *value > 1.000_001);
+                let byte = |value: f64| {
+                    let raw = if scaled { value } else { value * 255.0 };
+                    raw.round().clamp(0.0, 255.0) as u8
+                };
+                return Some(format!(
+                    "#{:02x}{:02x}{:02x}",
+                    byte(values[1]),
+                    byte(values[2]),
+                    byte(values[3])
+                ));
             }
-            color_from_numbers(&items.iter().filter_map(Value::as_f64).collect::<Vec<_>>())
+            color_from_numbers(&values)
         }
         _ => None,
     }
@@ -184,7 +206,12 @@ fn key_hold(key: &Value) -> bool {
 }
 
 fn color_channel(effect: &AeEffect) -> Option<AeChannel> {
-    let value = find_param(effect, &["color", "fill color", "0002"])?;
+    let hints: &[&str] = if is_gamma_gain(effect) {
+        &["color"]
+    } else {
+        &["color", "fill color", "0002"]
+    };
+    let value = find_param(effect, hints)?;
     let keyframes: Vec<AeKeyframe> = if let Some(items) = keyed_items(value) {
         let mut keys: Vec<AeKeyframe> = items
             .into_iter()
@@ -219,7 +246,10 @@ fn color_channel(effect: &AeEffect) -> Option<AeChannel> {
 }
 
 fn opacity_channel(effect: &AeEffect) -> Option<AeChannel> {
-    let value = find_param(effect, &["opacity", "0003"])?;
+    if is_gamma_gain(effect) {
+        return None;
+    }
+    let value = find_param(effect, &["opacity", "0005"])?;
     let keyframes: Vec<AeKeyframe> = if let Some(items) = keyed_items(value) {
         let mut keys: Vec<AeKeyframe> = items
             .into_iter()
@@ -260,14 +290,21 @@ fn keyed_param_len(effect: &AeEffect, hints: &[&str]) -> usize {
 }
 
 fn effect_native_animated(effect: &AeEffect) -> bool {
-    let color_keys = keyed_param_len(effect, &["color", "fill color", "0002"]);
+    let gamma = is_gamma_gain(effect);
+    let hints: &[&str] = if gamma {
+        &["color"]
+    } else {
+        &["color", "fill color", "0002"]
+    };
+    let color_keys = keyed_param_len(effect, hints);
     color_keys > 1
-        || (effect.match_name.eq_ignore_ascii_case("ADBE Gamma/Pedestal/Gain2")
-            && color_keys > 0)
-        || keyed_param_len(effect, &["opacity", "0003"]) > 1
+        || (gamma && color_keys > 0)
+        || (!gamma && keyed_param_len(effect, &["opacity", "0005"]) > 1)
 }
 
-/// Adds native colour/opacity channels for animated `ADBE Fill` effects.
+/// Adds native colour/opacity channels for animated `ADBE Fill` effects (and
+/// Gamma/Pedestal/Gain colour aliases). Static Fill effects stay in the CPU/GPU
+/// effect stack so their colour and opacity are rendered into the texture once.
 pub fn apply_native_effect_channels(layer: &mut AeLayer) {
     if !layer.effects_enabled {
         return;

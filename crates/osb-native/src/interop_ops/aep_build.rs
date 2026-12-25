@@ -4,9 +4,9 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use osb_ae::{
     AeDocument, CompositionSpec, DocumentBuilder, EffectInstance, EffectParamDefault,
-    EffectParamDefinition, EffectParamKind, EffectParamValue, FootageSpec, KeyframeSpec,
-    LayerKind, LayerSpec, MarkerSpec, ProjectConfig, ProjectItem, PropertySpec, SequenceSpec,
-    Timebase, TransformSpec,
+    EffectParamDefinition, EffectParamKind, EffectParamValue, FootageSpec, KeyframeSpec, LayerKind,
+    LayerSpec, MarkerSpec, ProjectConfig, ProjectItem, PropertySpec, SequenceSpec, Timebase,
+    TransformSpec,
 };
 use osb_api::after_effects::{AeBuildAepRequest, AeBuildOptions};
 use osb_api::import_plan::{ImportPlan, ImportPlanLayer};
@@ -176,16 +176,17 @@ impl<'a> Assembler<'a> {
                 &prefix[..prefix.len() - suffix.len()]
             };
             footage.name = Some(self.display_name(&animation_frame_path(&sprite.texture_path, 0)));
-            footage.file_size = (0..count)
-                .map(|frame| {
-                    osb_core::io::file_size(&self.resolved_path(&animation_frame_path(
-                        &sprite.texture_path,
-                        frame as usize,
-                    )))
-                    .unwrap_or(0)
-                })
-                .fold(0u64, u64::saturating_add)
-                .min(u64::from(u32::MAX)) as u32;
+            footage.file_size =
+                (0..count)
+                    .map(|frame| {
+                        osb_core::io::file_size(&self.resolved_path(&animation_frame_path(
+                            &sprite.texture_path,
+                            frame as usize,
+                        )))
+                        .unwrap_or(0)
+                    })
+                    .fold(0u64, u64::saturating_add)
+                    .min(u64::from(u32::MAX)) as u32;
             footage.sequence = Some(SequenceSpec {
                 prefix: base.to_string(),
                 suffix,
@@ -570,10 +571,7 @@ impl<'a> Assembler<'a> {
             || (initial.g - 1.0).abs() > 1e-9
             || (initial.b - 1.0).abs() > 1e-9
             || (initial.a - 1.0).abs() > 1e-9;
-        if !non_white
-            && !command_kind(CommandType::Color)
-            && !command_kind(CommandType::ColorHsb)
-        {
+        if !non_white && !command_kind(CommandType::Color) && !command_kind(CommandType::ColorHsb) {
             return None;
         }
         // osu! storyboard colour commands multiply the texture by RGB. Use
@@ -586,21 +584,20 @@ impl<'a> Assembler<'a> {
             "ADBE Gamma/Pedestal/Gain2-0000",
             vec![0.0],
         ));
-        let channel = |match_name: &str,
-                           channel: Channel,
-                           initial_value: f64|
-         -> EffectParamValue {
-            let keys = self.channel_keys(sprite, channel, &[initial_value], texture_size);
-            if keys.is_empty() {
-                EffectParamValue::new(match_name, vec![initial_value])
-            } else {
+        let channel =
+            |match_name: &str, channel: Channel, initial_value: f64| -> EffectParamValue {
+                let mut keys = self.channel_keys(sprite, channel, &[initial_value], texture_size);
+                if keys.is_empty() {
+                    // Keep a single key for sprites whose initial colour is
+                    // non-white so the native animated effect stream stays valid.
+                    keys.push(KeyframeSpec::linear(0.0, vec![initial_value]));
+                }
                 let values = keys
                     .first()
                     .map(|key| key.value.clone())
                     .unwrap_or_else(|| vec![initial_value]);
                 EffectParamValue::new(match_name, values).with_keyframes(keys)
-            }
-        };
+            };
         effect.params.push(channel(
             "ADBE Gamma/Pedestal/Gain2-0004",
             Channel::ColorRed,
@@ -880,16 +877,15 @@ fn frame_delay_rational(count: u32, frame_delay_ms: f64) -> (u32, u32) {
 }
 
 fn gain_effect_definitions() -> Vec<EffectParamDefinition> {
-    let fixed = |match_name: &str, name: &str, default: f64, min: f64, max: f64| {
-        EffectParamDefinition {
+    let fixed =
+        |match_name: &str, name: &str, default: f64, min: f64, max: f64| EffectParamDefinition {
             match_name: match_name.to_string(),
             name: name.to_string(),
             kind: EffectParamKind::FixedSlider,
             default: EffectParamDefault::Fixed(default),
             min: Some(min),
             max: Some(max),
-        }
-    };
+        };
     vec![
         EffectParamDefinition {
             match_name: "ADBE Gamma/Pedestal/Gain2-0000".to_string(),
@@ -899,16 +895,64 @@ fn gain_effect_definitions() -> Vec<EffectParamDefinition> {
             min: None,
             max: None,
         },
-        fixed("ADBE Gamma/Pedestal/Gain2-0001", "Black Stretch", 1.0, 1.0, 4.0),
+        fixed(
+            "ADBE Gamma/Pedestal/Gain2-0001",
+            "Black Stretch",
+            1.0,
+            1.0,
+            4.0,
+        ),
         fixed("ADBE Gamma/Pedestal/Gain2-0002", "Red Gamma", 1.0, 0.0, 3.0),
-        fixed("ADBE Gamma/Pedestal/Gain2-0003", "Red Pedestal", 0.0, -2.0, 2.0),
+        fixed(
+            "ADBE Gamma/Pedestal/Gain2-0003",
+            "Red Pedestal",
+            0.0,
+            -2.0,
+            2.0,
+        ),
         fixed("ADBE Gamma/Pedestal/Gain2-0004", "Red Gain", 1.0, -2.0, 2.0),
-        fixed("ADBE Gamma/Pedestal/Gain2-0005", "Green Gamma", 1.0, 0.0, 3.0),
-        fixed("ADBE Gamma/Pedestal/Gain2-0006", "Green Pedestal", 0.0, -2.0, 2.0),
-        fixed("ADBE Gamma/Pedestal/Gain2-0007", "Green Gain", 1.0, -2.0, 2.0),
-        fixed("ADBE Gamma/Pedestal/Gain2-0008", "Blue Gamma", 1.0, 0.0, 3.0),
-        fixed("ADBE Gamma/Pedestal/Gain2-0009", "Blue Pedestal", 0.0, -2.0, 2.0),
-        fixed("ADBE Gamma/Pedestal/Gain2-0010", "Blue Gain", 1.0, -2.0, 2.0),
+        fixed(
+            "ADBE Gamma/Pedestal/Gain2-0005",
+            "Green Gamma",
+            1.0,
+            0.0,
+            3.0,
+        ),
+        fixed(
+            "ADBE Gamma/Pedestal/Gain2-0006",
+            "Green Pedestal",
+            0.0,
+            -2.0,
+            2.0,
+        ),
+        fixed(
+            "ADBE Gamma/Pedestal/Gain2-0007",
+            "Green Gain",
+            1.0,
+            -2.0,
+            2.0,
+        ),
+        fixed(
+            "ADBE Gamma/Pedestal/Gain2-0008",
+            "Blue Gamma",
+            1.0,
+            0.0,
+            3.0,
+        ),
+        fixed(
+            "ADBE Gamma/Pedestal/Gain2-0009",
+            "Blue Pedestal",
+            0.0,
+            -2.0,
+            2.0,
+        ),
+        fixed(
+            "ADBE Gamma/Pedestal/Gain2-0010",
+            "Blue Gain",
+            1.0,
+            -2.0,
+            2.0,
+        ),
     ]
 }
 

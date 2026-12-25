@@ -4,7 +4,9 @@
 use image::RgbaImage;
 use osb_api::after_effects::{AeEffect, AeItem, AeLayer, AeLayerType};
 
-use super::effects::{apply_known_cpu_effect, lower, param_bool, param_color, param_number};
+use super::effects::{
+    apply_known_cpu_effect, gamma_gain_alias, lower, param_bool, param_color, param_number,
+};
 use super::lumetri;
 
 fn image_from_gpu(image: &osb_gpu::GpuImage) -> Option<RgbaImage> {
@@ -51,8 +53,18 @@ fn build_gpu_effect(
             (num(&["blend", "amount"], 100.0) / 100.0) as f32,
         )]
     } else if label.contains("fill") {
-        let color = param_color(effect, &["color", "fill color", "0002"], time_ms, [1.0; 4]);
-        let opacity = num(&["opacity", "0003"], 100.0) / 100.0;
+        let gamma = gamma_gain_alias(effect);
+        let color_hints: &[&str] = if gamma {
+            &["color", "fill color"]
+        } else {
+            &["color", "fill color", "0002"]
+        };
+        let color = param_color(effect, color_hints, time_ms, [1.0; 4]);
+        let opacity = if gamma {
+            1.0
+        } else {
+            num(&["opacity", "0005"], 100.0) / 100.0
+        };
         vec![passes::fill(
             [
                 color[0] as f32,
@@ -65,7 +77,7 @@ fn build_gpu_effect(
     } else if label.contains("tint") && !label.contains("tritone") {
         let black = color3(effect, &["map black", "black", "0001"], time_ms, [0.0; 3]);
         let white = color3(effect, &["map white", "white", "0002"], time_ms, [1.0; 3]);
-        let amount = num(&["amount to tint", "amount"], 100.0) / 100.0;
+        let amount = num(&["amount to tint", "amount", "0003"], 100.0) / 100.0;
         vec![passes::tint(black, white, amount.clamp(0.0, 1.0) as f32)]
     } else if label.contains("brightness") || label.contains("contrast") {
         let brightness = num(&["brightness", "0001"], 0.0);

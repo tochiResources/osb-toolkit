@@ -26,6 +26,23 @@ pub(super) fn rgba_hex(values: &[f64]) -> Option<String> {
     Some(format!("#{:02x}{:02x}{:02x}", byte(*r), byte(*g), byte(*b)))
 }
 
+pub(super) fn typed_color_hex(values: &[f64]) -> Option<String> {
+    if values.len() >= 4 {
+        let scaled = values.iter().any(|value| *value > 1.000_001);
+        let byte = |value: f64| {
+            let raw = if scaled { value } else { value * 255.0 };
+            raw.round().clamp(0.0, 255.0) as u8
+        };
+        return Some(format!(
+            "#{:02x}{:02x}{:02x}",
+            byte(values[1]),
+            byte(values[2]),
+            byte(values[3])
+        ));
+    }
+    rgba_hex(values)
+}
+
 pub(super) fn find_prop_value<'f, 'a: 'f>(
     group: &PropGroup<'f, 'a>,
     name: &str,

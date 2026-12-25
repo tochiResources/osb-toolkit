@@ -1339,6 +1339,95 @@ fn animated_fill_effect_bakes_native_color_commands_with_easing_and_hold() {
 }
 
 #[test]
+fn static_fill_effect_rasterizes_without_double_applying_fill_opacity() {
+    let directory = temp_dir("static-fill");
+    let mut shape = shape_layer(10, "fill");
+    shape.effects_enabled = true;
+    shape.channels.push(AeChannel {
+        property: "opacity".to_string(),
+        axis: String::new(),
+        keyframes: vec![AeKeyframe {
+            time: 0.0,
+            value: 0.5,
+            ..Default::default()
+        }],
+    });
+    shape.effects.push(crate::after_effects::AeEffect {
+        effect_index: 1,
+        match_name: "ADBE Fill".to_string(),
+        effect_type: "fill".to_string(),
+        params: Some(serde_json::json!({
+            "color": "#ff0000",
+            "opacity": 50.0
+        })),
+        enabled: true,
+        ..Default::default()
+    });
+    let project = make_project("Main", vec![shape]);
+    let options = AeStoryboardOptions {
+        texture_directory: Some(directory.to_string_lossy().to_string()),
+        ..Default::default()
+    };
+    let mut raster = MockRasterizer::default();
+    let (baked, report) = bake_ae_layers_with(&project, &options, Some(&mut raster)).unwrap();
+    assert!(report.animations.is_empty(), "{report:?}");
+    assert_eq!(report.baked_frames, 0, "{report:?}");
+    assert_eq!(raster.calls, 1);
+    let baked = sprites(baked);
+    let sprite = sprite_of(&baked[0]);
+    assert!(!sprite.commands().contains_key(&CommandType::Color));
+    let fades = &sprite.commands()[&CommandType::Fade];
+    assert_eq!(fades.len(), 1, "{fades:?}");
+    assert!(
+        (fades[0].start_value.as_scalar() - 0.5).abs() < 1e-9,
+        "{fades:?}"
+    );
+}
+
+#[test]
+fn gamma_gain_effect_ignores_channel_gammas_when_baking_fill() {
+    let directory = temp_dir("gamma-fill");
+    let mut shape = shape_layer(10, "gamma");
+    shape.effects_enabled = true;
+    shape.effects.push(crate::after_effects::AeEffect {
+        effect_index: 1,
+        match_name: "ADBE Gamma/Pedestal/Gain2".to_string(),
+        effect_type: "fill".to_string(),
+        params: Some(serde_json::json!({
+            "ADBE Gamma/Pedestal/Gain2-0002": 0.25,
+            "ADBE Gamma/Pedestal/Gain2-0005": 0.25,
+            "color": [
+                { "time": 0.0, "value": "#ff0000", "easing": "None" }
+            ]
+        })),
+        enabled: true,
+        ..Default::default()
+    });
+    let project = make_project("Main", vec![shape]);
+    let options = AeStoryboardOptions {
+        texture_directory: Some(directory.to_string_lossy().to_string()),
+        ..Default::default()
+    };
+    let mut raster = MockRasterizer::default();
+    let (baked, _report) = bake_ae_layers_with(&project, &options, Some(&mut raster)).unwrap();
+    let baked = sprites(baked);
+    let sprite = sprite_of(&baked[0]);
+    let colors = &sprite.commands()[&CommandType::Color];
+    assert_eq!(colors.len(), 1, "{colors:?}");
+    assert_eq!(
+        colors[0].start_value,
+        CommandValue::Color(crate::math::Color4::from_rgb(1.0, 0.0, 0.0))
+    );
+    let fades = sprite.commands().get(&CommandType::Fade);
+    assert!(
+        fades.is_none_or(|fades| fades
+            .iter()
+            .all(|fade| (fade.start_value.as_scalar() - 1.0).abs() < 1e-9)),
+        "{fades:?}"
+    );
+}
+
+#[test]
 fn animated_text_animators_bake_native_per_glyph_commands() {
     let directory = temp_dir("native-text-animator");
     let mut text_layer = layer(10, "Title", AeLayerType::Text);

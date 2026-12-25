@@ -5,7 +5,7 @@ use osb_ae::typed::{PropGroup, PropNode};
 
 use super::live_enrich_map::{
     argb_hex, collect_expressions, find_prop_value, markers_of, masks_of, matte_mode_name,
-    rgba_hex, shapes_of,
+    rgba_hex, shapes_of, typed_color_hex,
 };
 use super::live_enrich_merge::LayerMeta;
 #[allow(unused_imports)]
@@ -429,7 +429,7 @@ fn param_value_json(value: typed::ParamValue) -> serde_json::Value {
         typed::ParamValue::Bool(flag) => serde_json::json!(flag),
         typed::ParamValue::Point(point) => serde_json::json!(point),
         typed::ParamValue::Layer(id) => serde_json::json!(id),
-        typed::ParamValue::Argb(argb) => serde_json::json!(argb),
+        typed::ParamValue::Argb(argb) => serde_json::json!(argb_hex(argb)),
         typed::ParamValue::Index(index) => serde_json::json!(index),
     }
 }
@@ -615,7 +615,10 @@ fn gain_param_numbers(value: &serde_json::Value) -> Option<Vec<(f64, f64)>> {
     }
 }
 
-fn gain_param_key(param_values: &serde_json::Map<String, serde_json::Value>, name: &str) -> Vec<(f64, f64)> {
+fn gain_param_key(
+    param_values: &serde_json::Map<String, serde_json::Value>,
+    name: &str,
+) -> Vec<(f64, f64)> {
     param_values
         .get(name)
         .and_then(gain_param_numbers)
@@ -681,6 +684,7 @@ fn gain_color_param(
 fn effect_type_of(match_name: &str) -> String {
     match match_name {
         "ADBE Fill" | "ADBE Gamma/Pedestal/Gain2" => "fill".to_string(),
+        "ADBE Tint" => "tint".to_string(),
         "ADBE AudSpect" => "audioSpectrum".to_string(),
         "ADBE AudWave" => "audioWaveform".to_string(),
         other => other.to_ascii_lowercase(),
@@ -689,7 +693,7 @@ fn effect_type_of(match_name: &str) -> String {
 
 fn key_value_json(kind: typed::ParamKind, values: &[f64]) -> serde_json::Value {
     match kind {
-        typed::ParamKind::Color => rgba_hex(values)
+        typed::ParamKind::Color => typed_color_hex(values)
             .map(serde_json::Value::String)
             .unwrap_or(serde_json::Value::Null),
         typed::ParamKind::Checkbox
