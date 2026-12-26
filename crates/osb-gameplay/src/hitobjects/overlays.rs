@@ -65,6 +65,11 @@ fn add_flashlight(
         return 0;
     }
     let mut frames = replay.frames.clone();
+    // Frames are in beatmap time, like the hit objects, so osu!'s audio offset
+    // moves them earlier by the same amount.
+    for frame in &mut frames {
+        frame.time -= options.audio_offset;
+    }
     frames.sort_by(|a, b| a.time.total_cmp(&b.time));
     let key = "@osb/flashlight.png";
     if textures.get(key).is_none() {

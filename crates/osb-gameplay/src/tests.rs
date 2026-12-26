@@ -106,6 +106,47 @@ fn replay_cursor_follows_frames() {
 }
 
 #[test]
+fn audio_offset_moves_the_replay_cursor_with_the_hit_objects() {
+    let replay = Replay::from_frames(vec![
+        ReplayFrame {
+            time: 1000.0,
+            position: Vec2::new(100.0, 100.0),
+            buttons: ReplayButtons::NONE,
+        },
+        ReplayFrame {
+            time: 2000.0,
+            position: Vec2::new(300.0, 200.0),
+            buttons: ReplayButtons::LEFT1,
+        },
+    ]);
+    let earliest_command = |audio_offset: f64| {
+        let options = GameplayOptions {
+            audio_offset,
+            ..Default::default()
+        };
+        let mut storyboard = Storyboard::new();
+        let mut textures = osb_runtime::assets::TextureStore::new();
+        let added = crate::hitobjects::append_replay_sprites(
+            &mut storyboard,
+            &mut textures,
+            &mut Skin::builtin(),
+            &options,
+            &replay,
+        );
+        assert!(added >= 1);
+        storyboard
+            .layer(options.layer)
+            .sprites()
+            .iter()
+            .filter_map(|sprite| sprite.command_time_span())
+            .map(|(start, _)| start)
+            .fold(f64::INFINITY, f64::min)
+    };
+    // osu!'s offset: a positive value shows the cursor earlier, like the objects.
+    assert!((earliest_command(0.0) - earliest_command(50.0) - 50.0).abs() < 1e-6);
+}
+
+#[test]
 fn parses_the_angelic_layer_replay_fixture() {
     let bytes = include_bytes!("../../../fixtures/replays/2301567.osr");
     let replay = parse_replay(bytes).unwrap();
