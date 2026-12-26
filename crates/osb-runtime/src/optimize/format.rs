@@ -17,6 +17,8 @@ pub struct ExportSettings {
     pub use_float_for_time: bool,
     /// Split sprites whose command count exceeds `command_split_threshold`.
     pub optimise_sprites: bool,
+    /// Detect consistently repeating commands and export them as loop groups.
+    pub detect_loops: bool,
     /// Maximum decimal places for formatted numbers (including trimmed zeros).
     pub number_precision: Option<u32>,
     /// Optional number format pattern (`F2` or `0.###`-style) overriding
@@ -32,6 +34,7 @@ impl ExportSettings {
             use_float_for_move: true,
             use_float_for_time: true,
             optimise_sprites: true,
+            detect_loops: true,
             number_precision: None,
             number_format: None,
         }

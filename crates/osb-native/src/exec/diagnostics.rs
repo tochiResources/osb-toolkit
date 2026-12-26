@@ -3,7 +3,9 @@ use super::*;
 
 pub(super) fn diagnose_osb_typed(text: &str) -> String {
     let mut storyboard = Storyboard::new();
-    osb_runtime::storyboarding::import_osb(&mut storyboard, text);
+    // Diagnostics inspect the authored storyboard; an optimized loop collapse
+    // would hide repeated commands' costs, duplicates and overlaps.
+    osb_runtime::storyboarding::import_osb_raw(&mut storyboard, text);
     let mut diagnostics = osb_runtime::diagnostics::diagnose_storyboard(&storyboard);
     diagnostics.extend(osb_runtime::diagnostics::diagnose_osb_text(text));
     to_json(&osb_runtime::diagnostics::summarize(diagnostics))
@@ -48,9 +50,7 @@ pub(super) fn diagnose_storyboard_model_op(value: &Value) -> String {
     }
 }
 
-pub(super) fn frame_stats_typed(
-    request: osb_api::runtime_classes::FrameStatsRequest,
-) -> String {
+pub(super) fn frame_stats_typed(request: osb_api::runtime_classes::FrameStatsRequest) -> String {
     let storyboard = request.storyboard.to_runtime();
     let options = request.options.unwrap_or_default();
     let report = osb_runtime::diagnostics::analyze_frames(&storyboard, &options);

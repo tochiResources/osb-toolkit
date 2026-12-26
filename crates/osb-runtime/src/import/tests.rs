@@ -483,3 +483,42 @@ fn bakes_nested_overflow_comps_and_dedupes_audio() {
         .collect();
     assert_eq!(samples, vec![("sb/hit.wav", 500.0), ("sb/song.mp3", 0.0)]);
 }
+
+#[test]
+fn import_plan_detects_repeating_loops_with_an_opt_out() {
+    let make_storyboard = || {
+        let mut storyboard = Storyboard::new();
+        let sprite = storyboard
+            .layer(OsbLayer::Foreground)
+            .create_sprite("sb/dot.png", crate::storyboarding::OsbOrigin::Centre);
+        for index in 0..3 {
+            let start = f64::from(index) * 100.0;
+            sprite.fade(start, start + 100.0, 0.0, 1.0, OsbEasing::None);
+        }
+        storyboard
+    };
+    let detected = plan(&make_storyboard(), &ImportPlanOptions::default());
+    let sprite = detected.layers[0].sprite.as_ref().unwrap();
+    assert_eq!(sprite.loops().len(), 1, "{sprite:?}");
+    assert_eq!(sprite.loops()[0].start_time, 0.0);
+    assert_eq!(sprite.loops()[0].count, 3);
+    assert_eq!(sprite.loops()[0].iteration_span(), 100.0);
+    assert_eq!(
+        sprite
+            .commands()
+            .get(&CommandType::Fade)
+            .map_or(0, Vec::len),
+        0
+    );
+
+    let disabled = plan(
+        &make_storyboard(),
+        &ImportPlanOptions {
+            detect_loops: false,
+            ..Default::default()
+        },
+    );
+    let sprite = disabled.layers[0].sprite.as_ref().unwrap();
+    assert!(sprite.loops().is_empty(), "{sprite:?}");
+    assert_eq!(sprite.commands()[&CommandType::Fade].len(), 3);
+}

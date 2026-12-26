@@ -38,7 +38,7 @@ pub const OSB_LAYER_ORDER: [OsbLayer; 5] = [
 ];
 
 /// Options for [`plan`].
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase", default)]
 pub struct ImportPlanOptions {
     /// The composition (base) name; `Storyboard Import` by default.
@@ -59,6 +59,24 @@ pub struct ImportPlanOptions {
     pub audio_path: Option<String>,
     /// Merge layers that share a sprite when their active intervals do not overlap.
     pub reuse_sprites: bool,
+    /// Detect consistently repeating commands and turn them into loop groups
+    /// before materializing the plan (default `true`).
+    pub detect_loops: bool,
+}
+
+impl Default for ImportPlanOptions {
+    fn default() -> Self {
+        ImportPlanOptions {
+            composition: None,
+            width: None,
+            height: None,
+            prefix_layer: false,
+            include_audio: false,
+            audio_path: None,
+            reuse_sprites: false,
+            detect_loops: true,
+        }
+    }
 }
 
 /// What an import layer is.

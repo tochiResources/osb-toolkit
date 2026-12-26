@@ -400,6 +400,9 @@ fn plan_items(items: Vec<ExportItemOwned>, options: &ImportPlanOptions) -> Impor
             ExportItemOwned::Sprite { layer, sprite } => {
                 let mut sprite = *sprite;
                 normalize_sprite(&mut sprite);
+                if options.detect_loops {
+                    crate::optimize::detect_sprite_loops(&mut sprite);
+                }
                 let kind = if sprite.animation.is_some() {
                     ImportLayerKind::Animation
                 } else {

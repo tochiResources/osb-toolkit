@@ -13,19 +13,59 @@ use super::runtime::Storyboard;
 use super::sprite::OsbSprite;
 use super::types::{OsbLoopType, OsbOrigin, ParameterType};
 
+/// Options for parsing `.osb` storyboard text into the runtime model.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ImportOsbOptions {
+    /// Detect consistently repeating commands and collapse them into loop groups
+    /// (default `true`; set `false` to keep the authored command layout).
+    pub detect_loops: bool,
+}
+
+impl Default for ImportOsbOptions {
+    fn default() -> Self {
+        ImportOsbOptions { detect_loops: true }
+    }
+}
+
 /// Reads a `.osb` storyboard file and parses it into a new storyboard.
 ///
 /// This is the shared file importer behind `IO.importOsb` and
 /// `Generator.importOsb`.
 pub fn import_osb_file(path: impl AsRef<std::path::Path>) -> crate::RuntimeResult<Storyboard> {
+    import_osb_file_with_options(path, &ImportOsbOptions::default())
+}
+
+/// Reads a `.osb` storyboard file with explicit import options.
+pub fn import_osb_file_with_options(
+    path: impl AsRef<std::path::Path>,
+    options: &ImportOsbOptions,
+) -> crate::RuntimeResult<Storyboard> {
     let text = osb_core::io::read_string(path)?;
     let mut storyboard = Storyboard::new();
-    import_osb(&mut storyboard, &text);
+    import_osb_with_options(&mut storyboard, &text, options);
     Ok(storyboard)
 }
 
-/// Replays `.osb` storyboard `text` into `storyboard`.
+/// Replays `.osb` storyboard `text` into `storyboard` with explicit options.
+pub fn import_osb_with_options(
+    storyboard: &mut Storyboard,
+    text: &str,
+    options: &ImportOsbOptions,
+) {
+    import_osb_raw(storyboard, text);
+    if options.detect_loops {
+        crate::optimize::detect_command_loops(storyboard);
+    }
+}
+
+/// Replays `.osb` storyboard `text` into `storyboard` using the default import
+/// options (loop detection enabled).
 pub fn import_osb(storyboard: &mut Storyboard, text: &str) {
+    import_osb_with_options(storyboard, text, &ImportOsbOptions::default());
+}
+
+/// Raw `.osb` parser without post-import optimization.
+pub fn import_osb_raw(storyboard: &mut Storyboard, text: &str) {
     let mut variables: Vec<(String, String)> = Vec::new();
     let mut section = String::new();
     let mut current: Option<(String, usize)> = None;
@@ -507,6 +547,38 @@ Sample,1500,Pass,"audio/hit.wav",80
         assert_eq!(
             value_at(&["M", "0", "0", "100", "320", "inf"], 5, 240.0),
             240.0
+        );
+    }
+
+    #[test]
+    fn import_detects_repeating_commands_and_option_disables_it() {
+        let text = "[Events]\nSprite,Foreground,Centre,\"sb/a.png\",0,0\n F,0,0,100,0,1\n F,0,100,200,0,1\n F,0,200,300,0,1\n";
+        let mut detected = Storyboard::new();
+        import_osb(&mut detected, text);
+        let sprite = &detected.layer(OsbLayer::Foreground).sprites()[0];
+        assert_eq!(sprite.loops().len(), 1);
+        assert_eq!(sprite.loops()[0].count, 3);
+        assert_eq!(
+            sprite
+                .commands()
+                .get(&crate::storyboarding::CommandType::Fade)
+                .map_or(0, Vec::len),
+            0
+        );
+
+        let mut raw = Storyboard::new();
+        import_osb_with_options(
+            &mut raw,
+            text,
+            &ImportOsbOptions {
+                detect_loops: false,
+            },
+        );
+        let sprite = &raw.layer(OsbLayer::Foreground).sprites()[0];
+        assert!(sprite.loops().is_empty());
+        assert_eq!(
+            sprite.commands()[&crate::storyboarding::CommandType::Fade].len(),
+            3
         );
     }
 }

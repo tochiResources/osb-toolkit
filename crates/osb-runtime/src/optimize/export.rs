@@ -1,18 +1,25 @@
 #[allow(unused_imports)]
 use super::*;
 
+fn export_prepared(storyboard: &Storyboard, settings: &ExportSettings) -> Option<Storyboard> {
+    if !storyboard.has_active_spans() && !settings.detect_loops {
+        return None;
+    }
+    let mut copy = storyboard.clone();
+    if copy.has_active_spans() {
+        copy.apply_in_out_points();
+    }
+    if settings.detect_loops {
+        crate::optimize::detect_command_loops(&mut copy);
+    }
+    Some(copy)
+}
+
 /// Exports a storyboard to `.osb` text with explicit writer settings.
 pub fn export_osb_with_settings(storyboard: &Storyboard, settings: &ExportSettings) -> String {
     // Active spans (in/out points, texture switches) are cut on a copy.
-    let applied;
-    let storyboard = if storyboard.has_active_spans() {
-        let mut copy = storyboard.clone();
-        copy.apply_in_out_points();
-        applied = copy;
-        &applied
-    } else {
-        storyboard
-    };
+    let applied = export_prepared(storyboard, settings);
+    let storyboard = applied.as_ref().unwrap_or(storyboard);
     let formatter = Formatter::new(settings);
     let mut out = String::from("osu file format v14\n\n[Events]\n");
     let items = storyboard.resolved_export_items_cow();
@@ -73,6 +80,8 @@ pub fn export_osu_events(
     settings: &ExportSettings,
     layers: Option<&[OsbLayer]>,
 ) -> String {
+    let applied = export_prepared(storyboard, settings);
+    let storyboard = applied.as_ref().unwrap_or(storyboard);
     let formatter = Formatter::new(settings);
     let selected = |layer: &OsbLayer| layers.is_none_or(|layers| layers.contains(layer));
     let mut out = String::new();

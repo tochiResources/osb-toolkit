@@ -311,6 +311,9 @@ pub fn from_ae_project_with<'a>(
             );
         }
     }
+    if options.detect_loops {
+        crate::optimize::detect_command_loops(&mut storyboard);
+    }
     Ok((storyboard, report))
 }
 

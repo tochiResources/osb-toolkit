@@ -7,7 +7,7 @@ use super::*;
     tag = "Generator",
     operation_id = "Generator.importOsb",
     description = "Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.",
-    request_body = PathRequest,
+    request_body = ImportOsbRequest,
     responses((status = 200, description = "The sprite count after import", body = ImportOsbResult))
 )]
 #[allow(dead_code)]

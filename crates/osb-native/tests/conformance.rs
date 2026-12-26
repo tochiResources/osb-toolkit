@@ -564,6 +564,92 @@ fn round_trips_animation_sequences_and_trigger_markers_through_aep() {
 }
 
 #[test]
+fn looping_animation_commands_use_time_remapping_expressions() {
+    let osb = "[Events]\nAnimation,Foreground,Centre,\"sb/loop.png\",100,100,4,100,LoopForever\n F,0,0,400,1,1\nAnimation,Foreground,Centre,\"sb/once.png\",200,200,3,50,LoopOnce\n F,0,0,400,1,1\n";
+    let storyboard = parse(osb);
+    let document = call(json!({
+        "op": "AfterEffects.buildAep",
+        "storyboard": storyboard,
+        "options": { "fps": 30, "planOptions": { "composition": "Loops", "width": 640, "height": 480 } }
+    }));
+    assert!(document.get("error").is_none(), "{document}");
+    let binary = call(json!({ "op": "AfterEffects.writeAep", "document": document }));
+    assert!(binary["error"].is_null(), "{binary}");
+    let project = call(json!({ "op": "AfterEffects.parseAep", "bytes": binary["bytes"] }));
+    assert!(project.get("error").is_none(), "{project}");
+    let foreground = project["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|item| item["name"] == "(Foreground) Loops")
+        .expect("foreground composition");
+    let layers = foreground["layers"].as_array().unwrap();
+
+    let check = |name: &str, expected_keys: usize, expected_cycle_ms: f64| {
+        let layer = layers
+            .iter()
+            .find(|layer| layer["name"] == name)
+            .unwrap_or_else(|| panic!("missing layer {name}: {foreground}"));
+        assert_eq!(layer["layerType"], "Sequence", "{layer}");
+        let remap = &layer["timeRemap"];
+        assert_eq!(remap["enabled"], true, "{layer}");
+        let keys = remap["keys"].as_array().unwrap();
+        assert_eq!(keys.len(), expected_keys, "{layer}");
+        assert_eq!(keys[0]["time"], 0.0, "{layer}");
+        assert_eq!(keys[0]["value"], 0.0, "{layer}");
+        let cycle = keys[1]["value"].as_f64().unwrap();
+        assert!(
+            (cycle - expected_cycle_ms).abs() < 1e-6,
+            "{cycle} vs {expected_cycle_ms}: {layer}"
+        );
+        let expressions = layer["expressions"].as_array().unwrap();
+        let expression = expressions
+            .iter()
+            .find(|expression| {
+                expression["property"] == "timeremapping"
+                    || expression["matchName"] == "ADBE Time Remapping"
+            })
+            .unwrap_or_else(|| panic!("no time remap expression: {layer}"));
+        assert_eq!(expression["enabled"], true, "{layer}");
+        let source = expression["source"].as_str().unwrap();
+        assert!(source.contains("Math.floor"), "{source}");
+        assert!(source.contains("inPoint"), "{source}");
+        source
+    };
+
+    let forever = check("loop", 2, 400.0);
+    assert!(forever.contains('%'), "{forever}");
+    assert!(forever.contains("0.400000000"), "{forever}");
+    let once = check("once", 2, 150.0);
+    assert!(once.contains("Math.min"), "{once}");
+    assert!(once.contains("0.050000000"), "{once}");
+    assert!(once.contains(", 2)"), "{once}");
+
+    let baked = call(json!({
+        "op": "ImportPlan.bakeAeProject",
+        "project": project,
+        "options": { "composition": "(Foreground) Loops" }
+    }));
+    assert!(baked.get("error").is_none(), "{baked}");
+    let bakes = baked["storyboard"]["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .flat_map(|layer| layer["sprites"].as_array().unwrap())
+        .collect::<Vec<_>>();
+    let baked_forever = bakes
+        .iter()
+        .find(|sprite| sprite["texturePath"] == "sb/loop.png")
+        .unwrap();
+    assert_eq!(baked_forever["animation"]["loopType"], "LoopForever");
+    let baked_once = bakes
+        .iter()
+        .find(|sprite| sprite["texturePath"] == "sb/once.png")
+        .unwrap();
+    assert_eq!(baked_once["animation"]["loopType"], "LoopOnce");
+}
+
+#[test]
 fn round_trips_color_commands_through_generated_gain_effect() {
     let osb = "[Events]\nSprite,Foreground,Centre,\"sb/a.png\",100,100\n C,0,0,500,255,0,0\n C,0,500,1000,0,255,0\n F,0,0,1000,1,1\n";
     let storyboard = parse(osb);
@@ -601,7 +687,11 @@ fn round_trips_color_commands_through_generated_gain_effect() {
         .find(|channel| channel["property"] == "fillColor")
         .unwrap_or_else(|| panic!("fillColor channel missing: {layer}"));
     let keys = fill["keyframes"].as_array().unwrap();
-    assert_eq!(keys.first().unwrap()["text"], "#ff0000", "fill={fill} layer={layer}");
+    assert_eq!(
+        keys.first().unwrap()["text"],
+        "#ff0000",
+        "fill={fill} layer={layer}"
+    );
     assert_eq!(keys.last().unwrap()["text"], "#00ff00", "{fill}");
 
     let baked = call(json!({
@@ -618,6 +708,91 @@ fn round_trips_color_commands_through_generated_gain_effect() {
     assert!(text.contains(" C,"), "baked color commands missing: {text}");
     assert!(text.contains("255,0,0"), "baked red missing: {text}");
     assert!(text.contains("0,255,0"), "baked green missing: {text}");
+}
+
+#[test]
+fn loop_detection_options_work_across_import_export_and_optimize() {
+    let osb = "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",0,0\n F,0,0,100,0,1\n F,0,100,200,0,1\n F,0,200,300,0,1\n";
+    let fade_lines = |text: &str| {
+        text.lines()
+            .filter(|line| line.trim_start().starts_with("F,"))
+            .count()
+    };
+
+    let parsed = call(json!({ "op": "Parsing.parseStoryboard", "text": osb }));
+    let exported = call(json!({ "op": "IO.exportStoryboard", "storyboard": parsed }));
+    let text = exported["value"].as_str().unwrap();
+    assert!(text.contains(" L,0,3"), "{text}");
+    assert_eq!(fade_lines(text), 1, "{text}");
+
+    let raw = call(json!({
+        "op": "Parsing.parseStoryboard",
+        "text": osb,
+        "detectLoops": false
+    }));
+    let raw_export = call(json!({
+        "op": "IO.exportStoryboard",
+        "storyboard": raw,
+        "exportSettings": { "detectLoops": false }
+    }));
+    let raw_text = raw_export["value"].as_str().unwrap();
+    assert!(!raw_text.contains(" L,"), "{raw_text}");
+    assert_eq!(fade_lines(raw_text), 3, "{raw_text}");
+
+    let export_detected = call(json!({
+        "op": "IO.exportStoryboard",
+        "storyboard": raw,
+        "exportSettings": { "detectLoops": true }
+    }));
+    assert!(export_detected["value"]
+        .as_str()
+        .unwrap()
+        .contains(" L,0,3"));
+
+    let optimized = call(json!({
+        "op": "Optimize.optimizeOsb",
+        "text": osb,
+        "options": { "detectLoops": true }
+    }));
+    assert_eq!(optimized["stats"]["loopsDetected"], 1, "{optimized}");
+    assert!(optimized["osb"].as_str().unwrap().contains(" L,0,3"));
+    let optimized_off = call(json!({
+        "op": "Optimize.optimizeOsb",
+        "text": osb,
+        "options": {}
+    }));
+    assert_eq!(
+        optimized_off["stats"]["loopsDetected"], 0,
+        "{optimized_off}"
+    );
+    assert!(!optimized_off["osb"].as_str().unwrap().contains(" L,"));
+
+    let path = std::env::temp_dir().join(format!(
+        "osbtk-conformance-import-loops-{}.osb",
+        std::process::id()
+    ));
+    let path_text = path.to_string_lossy().into_owned();
+    std::fs::write(&path, osb).unwrap();
+    let imported = call(json!({ "op": "IO.importOsb", "path": path_text }));
+    let imported_export = call(json!({ "op": "IO.exportStoryboard", "storyboard": imported }));
+    assert!(imported_export["value"]
+        .as_str()
+        .unwrap()
+        .contains(" L,0,3"));
+    let imported_raw = call(json!({
+        "op": "IO.importOsb",
+        "path": path_text,
+        "detectLoops": false
+    }));
+    let imported_raw_export = call(json!({
+        "op": "IO.exportStoryboard",
+        "storyboard": imported_raw,
+        "exportSettings": { "detectLoops": false }
+    }));
+    let imported_raw_text = imported_raw_export["value"].as_str().unwrap();
+    assert!(!imported_raw_text.contains(" L,"), "{imported_raw_text}");
+    assert_eq!(fade_lines(imported_raw_text), 3, "{imported_raw_text}");
+    let _ = std::fs::remove_file(path);
 }
 
 #[test]

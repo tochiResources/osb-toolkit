@@ -83,6 +83,9 @@ pub struct AeStoryboardOptions {
     pub asset_prefix: String,
     /// Clip each sprite's commands to its layer's in/out points.
     pub clip_to_layer: bool,
+    /// Detect consistently repeating commands baked from keyframes and turn
+    /// them into loop groups (default `true`).
+    pub detect_loops: bool,
     /// Evaluate enabled property expressions into sampled channels (default true).
     pub expression_enabled: bool,
     /// Expression sampling step in milliseconds (default 1000 / 60).
@@ -219,6 +222,7 @@ impl Default for AeStoryboardOptions {
             asset_strip_prefix: String::new(),
             asset_prefix: String::new(),
             clip_to_layer: false,
+            detect_loops: true,
             expression_enabled: true,
             expression_sample_step_ms: None,
             expression_max_steps: None,
@@ -697,6 +701,34 @@ fn audio_volume(layer: &AeLayer) -> f64 {
     }
 }
 
+/// The loop mode encoded by a sequence layer's Time Remapping expression.
+///
+/// The AEP builder writes a modulo expression for `LoopForever` and a
+/// `Math.min(... lastFrame ...)` clamp for `LoopOnce`; infer the authored mode
+/// back when baking an existing project so looping sequences round-trip.
+fn sequence_loop_type(layer: &AeLayer) -> OsbLoopType {
+    // Expression baking (and static parsing live snapshots) may mark the
+    // expression disabled after sampling its channel, so inspect the stored
+    // source even when disabled.
+    for expression in &layer.expressions {
+        let property = expression
+            .match_name
+            .as_deref()
+            .unwrap_or(expression.property.as_str());
+        if !matches!(
+            property,
+            "ADBE Time Remapping" | "timeRemap" | "timeremapping"
+        ) {
+            continue;
+        }
+        let source = expression.source.as_str();
+        if source.contains("Math.min") && source.contains("Math.floor") {
+            return OsbLoopType::LoopOnce;
+        }
+    }
+    OsbLoopType::LoopForever
+}
+
 pub(super) fn bake_layer_with_layer(
     layer: &AeLayer,
     options: &AeStoryboardOptions,
@@ -743,7 +775,7 @@ pub(super) fn bake_layer_with_layer(
         sprite.animation = Some(crate::storyboarding::AnimationMeta {
             frame_count,
             frame_delay,
-            loop_type: OsbLoopType::LoopForever,
+            loop_type: sequence_loop_type(layer),
         });
     }
     sprite.name = layer.name.clone();

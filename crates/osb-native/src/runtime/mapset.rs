@@ -7,7 +7,15 @@ pub(super) fn import_osb(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     };
     // Shares the `IO.importOsb` file importer, then replays the parsed layers
     // into the live storyboard.
-    let imported = match osb_runtime::storyboarding::import_osb_file(path) {
+    let detect_loops = value
+        .get("detectLoops")
+        .or_else(|| value.get("detect_loops"))
+        .and_then(Value::as_bool)
+        .unwrap_or(true);
+    let imported = match osb_runtime::storyboarding::import_osb_file_with_options(
+        path,
+        &osb_runtime::storyboarding::ImportOsbOptions { detect_loops },
+    ) {
         Ok(storyboard) => storyboard,
         Err(error) => return error_json(&error.to_string()),
     };

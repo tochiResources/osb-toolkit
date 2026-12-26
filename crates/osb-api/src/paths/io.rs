@@ -19,7 +19,7 @@ pub(crate) fn io_import_osu() {}
     tag = "IO",
     operation_id = "IO.importOsb",
     description = "Read a .osb storyboard file and parse it into the typed storyboard model.",
-    request_body = PathRequest,
+    request_body = ImportOsbRequest,
     responses((status = 200, description = "The parsed storyboard", body = Storyboard))
 )]
 #[allow(dead_code)]
@@ -314,7 +314,7 @@ pub(crate) fn media_reset_tools() {}
     path = "/bridge/Media.gpuAdapters",
     tag = "Media",
     operation_id = "Media.gpuAdapters",
-    description = "List the GPU adapters visible to the toolkit's compute compositor (including software adapters), for the `gpuIndex` and `gpuAdapter` processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.",
+    description = "List the GPU adapters visible to the toolkit's compute compositor (including software adapters), for the `gpuIndex` and `gpuAdapter` processing options of media and generator operations. Auto mode only selects hardware adapters; a software adapter is used only when explicitly selected by index or name. Returns an empty list where GPU compute is unavailable.",
     responses((status = 200, description = "The visible GPU adapters", body = MediaGpuAdaptersResult))
 )]
 #[allow(dead_code)]

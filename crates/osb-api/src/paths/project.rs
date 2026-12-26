@@ -31,7 +31,7 @@ pub(crate) fn parse_osb() {}
     tag = "Parsing",
     operation_id = "Parsing.parseStoryboard",
     description = "Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.",
-    request_body = TextRequest,
+    request_body = ParseStoryboardRequest,
     responses((status = 200, description = "The parsed storyboard", body = Storyboard))
 )]
 #[allow(dead_code)]

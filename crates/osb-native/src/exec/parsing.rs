@@ -1,7 +1,7 @@
+use super::parse_request;
 #[allow(unused_imports)]
 use super::*;
-use osb_api::TextRequest;
-use super::parse_request;
+use osb_api::{ImportOsbRequest, ParseStoryboardRequest, TextRequest};
 
 pub(super) fn parse_osu_op(value: &Value) -> String {
     match parse_request::<TextRequest>(value) {
@@ -31,15 +31,18 @@ pub(super) fn io_import_osu_op(value: &Value) -> String {
     }
 }
 
-pub(super) fn io_import_osb_typed(request: PathRequest) -> String {
-    match osb_runtime::storyboarding::import_osb_file(&request.path) {
+pub(super) fn io_import_osb_typed(request: ImportOsbRequest) -> String {
+    let options = osb_runtime::storyboarding::ImportOsbOptions {
+        detect_loops: request.detect_loops.unwrap_or(true),
+    };
+    match osb_runtime::storyboarding::import_osb_file_with_options(&request.path, &options) {
         Ok(storyboard) => to_json(&osb_api::Storyboard::from(&storyboard)),
         Err(error) => error_json(&error.to_string()),
     }
 }
 
 pub(super) fn io_import_osb_op(value: &Value) -> String {
-    match parse_request::<PathRequest>(value) {
+    match parse_request::<ImportOsbRequest>(value) {
         Ok(request) => io_import_osb_typed(request),
         Err(error) => error_json(&error),
     }
@@ -54,7 +57,7 @@ pub(super) fn parse_osb_op(value: &Value) -> String {
 
 pub(super) fn parse_osb_typed(text: &str) -> String {
     let mut storyboard = Storyboard::new();
-    osb_runtime::storyboarding::import_osb(&mut storyboard, text);
+    osb_runtime::storyboarding::import_osb_raw(&mut storyboard, text);
     to_json(&ParseOsbResult {
         layer_count: storyboard.layer_count(),
         sprite_count: storyboard.sprite_count(),
@@ -62,15 +65,21 @@ pub(super) fn parse_osb_typed(text: &str) -> String {
 }
 
 pub(super) fn parse_storyboard_op(value: &Value) -> String {
-    match parse_request::<TextRequest>(value) {
-        Ok(request) => parse_storyboard_typed(&request.text),
+    match parse_request::<ParseStoryboardRequest>(value) {
+        Ok(request) => {
+            parse_storyboard_typed_with_options(&request.text, request.detect_loops.unwrap_or(true))
+        }
         Err(error) => error_json(&error),
     }
 }
 
-pub(super) fn parse_storyboard_typed(text: &str) -> String {
+pub(super) fn parse_storyboard_typed_with_options(text: &str, detect_loops: bool) -> String {
     let mut storyboard = Storyboard::new();
-    osb_runtime::storyboarding::import_osb(&mut storyboard, text);
+    osb_runtime::storyboarding::import_osb_with_options(
+        &mut storyboard,
+        text,
+        &osb_runtime::storyboarding::ImportOsbOptions { detect_loops },
+    );
     to_json(&osb_api::Storyboard::from(&storyboard))
 }
 

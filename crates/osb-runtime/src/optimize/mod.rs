@@ -33,6 +33,8 @@ pub struct OptimizeOptions {
     pub split_threshold: Option<f64>,
     /// Expand loop groups into repeated top-level commands and remove the loops.
     pub flatten_loops: bool,
+    /// Detect consistently repeating command timelines and turn them into loop groups.
+    pub detect_loops: bool,
     /// Expand trigger groups into top-level commands and remove the triggers.
     pub flatten_triggers: bool,
     /// Remove sprites identical to an earlier sprite on the same layer.
@@ -61,6 +63,8 @@ pub struct OptimizeStats {
     pub split: usize,
     /// Loop groups flattened into top-level commands.
     pub loops_flattened: usize,
+    /// Repeating command runs detected and turned into loop groups.
+    pub loops_detected: usize,
     /// Trigger groups flattened into top-level commands.
     pub triggers_flattened: usize,
     /// Sprites removed as duplicates.

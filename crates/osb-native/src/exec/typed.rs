@@ -39,9 +39,11 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
             version: env!("CARGO_PKG_VERSION").to_string(),
         }),
         OP_ENGINE_WIRE_PROTOCOL => to_json(&crate::wire::WireProtocolInfo::current()),
-        OP_PARSING_PARSE_STORYBOARD => decode_call::<osb_api::TextRequest>(request, |r| {
-            super::parse_storyboard_typed(&r.text)
-        }),
+        OP_PARSING_PARSE_STORYBOARD => {
+            decode_call::<osb_api::ParseStoryboardRequest>(request, |r| {
+                super::parse_storyboard_typed_with_options(&r.text, r.detect_loops.unwrap_or(true))
+            })
+        }
         OP_PARSING_PARSE_OSB => {
             decode_call::<osb_api::TextRequest>(request, |r| super::parse_osb_typed(&r.text))
         }
@@ -49,24 +51,20 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
             decode_call::<osb_api::TextRequest>(request, |r| super::parse_osu_typed(&r.text))
         }
         OP_IO_IMPORT_OSU => decode_call::<PathRequest>(request, super::io_import_osu_typed),
-        OP_IO_IMPORT_OSB => decode_call::<PathRequest>(request, super::io_import_osb_typed),
-        OP_IO_INJECT_OSU_EVENTS => decode_call::<osb_api::InjectOsuEventsRequest>(
-            request,
-            super::inject_osu_events_typed,
-        ),
-        OP_IO_EXPORT_OSU => {
-            decode_call::<ExportOsuRequest>(request, super::export_osu_typed)
+        OP_IO_IMPORT_OSB => {
+            decode_call::<osb_api::ImportOsbRequest>(request, super::io_import_osb_typed)
         }
+        OP_IO_INJECT_OSU_EVENTS => {
+            decode_call::<osb_api::InjectOsuEventsRequest>(request, super::inject_osu_events_typed)
+        }
+        OP_IO_EXPORT_OSU => decode_call::<ExportOsuRequest>(request, super::export_osu_typed),
         OP_IO_IMPORT_OSZ => decode_call::<OszImportRequest>(request, super::import_osz_typed),
         OP_IO_EXPORT_OSZ => decode_call::<OszExportRequest>(request, super::export_osz_typed),
         OP_OPTIMIZE_OPTIMIZE_OSB => {
             decode_call::<OptimizeRequest>(request, super::optimize_osb_typed)
         }
         OP_OPTIMIZE_OPTIMIZE_STORYBOARD => {
-            decode_call::<OptimizeStoryboardRequest>(
-                request,
-                super::optimize_storyboard_typed,
-            )
+            decode_call::<OptimizeStoryboardRequest>(request, super::optimize_storyboard_typed)
         }
         OP_OPTIMIZE_OPTIMIZE_OSU => {
             decode_call::<OptimizeOsuRequest>(request, super::optimize_osu_typed)
@@ -83,17 +81,12 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
             request,
             super::reduce_commands_typed,
         ),
-        OP_IO_EXPORT_OSB => {
-            decode_call::<ExportOsbRequest>(request, super::export_osb_typed)
+        OP_IO_EXPORT_OSB => decode_call::<ExportOsbRequest>(request, super::export_osb_typed),
+        OP_IO_EXPORT_STORYBOARD => {
+            decode_call::<ExportStoryboardRequest>(request, super::export_storyboard_model_request)
         }
-        OP_IO_EXPORT_STORYBOARD => decode_call::<ExportStoryboardRequest>(
-            request,
-            super::export_storyboard_model_request,
-        ),
         OP_IMAGE_INFO => decode_call::<PathRequest>(request, super::image_info_typed),
-        OP_IMAGE_PROCESS => {
-            decode_call::<ImageProcessRequest>(request, super::image_process_typed)
-        }
+        OP_IMAGE_PROCESS => decode_call::<ImageProcessRequest>(request, super::image_process_typed),
         OP_IMAGE_GLOW => decode_call::<osb_api::image::ImageGlowRequest>(request, |r| {
             super::image_effect_typed(r, |r| {
                 (
@@ -194,20 +187,18 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
                 )
             })
         }),
-        OP_IMAGE_BRIGHTNESS => {
-            decode_call::<osb_api::image::ImageAdjustRequest>(request, |r| {
-                super::image_effect_typed(r, |r| {
-                    (
-                        r.path,
-                        r.output,
-                        osb_image::ImageOptions {
-                            brightness: Some(r.amount),
-                            ..Default::default()
-                        },
-                    )
-                })
+        OP_IMAGE_BRIGHTNESS => decode_call::<osb_api::image::ImageAdjustRequest>(request, |r| {
+            super::image_effect_typed(r, |r| {
+                (
+                    r.path,
+                    r.output,
+                    osb_image::ImageOptions {
+                        brightness: Some(r.amount),
+                        ..Default::default()
+                    },
+                )
             })
-        }
+        }),
         OP_IMAGE_CONTRAST => decode_call::<osb_api::image::ImageAdjustRequest>(request, |r| {
             super::image_effect_typed(r, |r| {
                 (
@@ -296,24 +287,17 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
         OP_IMAGE_GEN_PACK_ATLAS => {
             decode_call::<osb_api::AtlasRequest>(request, super::pack_atlas_typed)
         }
-        OP_TEXT_MEASURE => decode_call::<osb_api::TextMeasureRequest>(
-            request,
-            super::text_measure_typed,
-        ),
-        OP_TEXT_CREATE_STYLE => {
-            decode_call::<osb_api::TextStyle>(request, super::echo_typed)
+        OP_TEXT_MEASURE => {
+            decode_call::<osb_api::TextMeasureRequest>(request, super::text_measure_typed)
         }
-        OP_TEXT_RENDER => decode_call::<osb_api::TextRenderRequest>(
-            request,
-            super::text_render_typed,
-        ),
-        OP_TEXT_RENDER_UNITS => decode_call::<osb_api::TextUnitsRequest>(
-            request,
-            super::text_render_units_typed,
-        ),
-        OP_MEDIA_INFO => {
-            decode_call::<osb_api::MediaInfoRequest>(request, super::media_info_typed)
+        OP_TEXT_CREATE_STYLE => decode_call::<osb_api::TextStyle>(request, super::echo_typed),
+        OP_TEXT_RENDER => {
+            decode_call::<osb_api::TextRenderRequest>(request, super::text_render_typed)
         }
+        OP_TEXT_RENDER_UNITS => {
+            decode_call::<osb_api::TextUnitsRequest>(request, super::text_render_units_typed)
+        }
+        OP_MEDIA_INFO => decode_call::<osb_api::MediaInfoRequest>(request, super::media_info_typed),
         OP_MEDIA_TOOLS => super::media_tools_op(),
         OP_MEDIA_FIND_TOOLS => super::media_find_tools_op(),
         OP_MEDIA_SET_TOOLS => {
@@ -339,30 +323,24 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
         OP_MEDIA_EXPORT_STORYBOARD_FRAMES => {
             decode_call::<StoryboardVideoRequest>(request, super::export_storyboard_frames_typed)
         }
-        OP_DIAGNOSTICS_DIAGNOSE_OSB => decode_call::<osb_api::TextRequest>(request, |r| {
-            super::diagnose_osb_typed(&r.text)
-        }),
-        OP_DIAGNOSTICS_DIAGNOSE_OSU => decode_call::<osb_api::TextRequest>(request, |r| {
-            super::diagnose_osu_typed(&r.text)
-        }),
-        OP_DIAGNOSTICS_DIAGNOSE_STORYBOARD => {
-            decode_call::<osb_api::runtime_classes::DiagnoseStoryboardRequest>(
-                request,
-                super::diagnose_storyboard_model_typed,
-            )
+        OP_DIAGNOSTICS_DIAGNOSE_OSB => {
+            decode_call::<osb_api::TextRequest>(request, |r| super::diagnose_osb_typed(&r.text))
         }
-        OP_DIAGNOSTICS_FRAME_STATS => {
-            decode_call::<osb_api::runtime_classes::FrameStatsRequest>(
-                request,
-                super::frame_stats_typed,
-            )
+        OP_DIAGNOSTICS_DIAGNOSE_OSU => {
+            decode_call::<osb_api::TextRequest>(request, |r| super::diagnose_osu_typed(&r.text))
         }
-        OP_DIAGNOSTICS_DIAGNOSE_BEATMAP => {
-            decode_call::<osb_api::runtime_classes::DiagnoseBeatmapRequest>(
-                request,
-                super::diagnose_beatmap_model_typed,
-            )
-        }
+        OP_DIAGNOSTICS_DIAGNOSE_STORYBOARD => decode_call::<
+            osb_api::runtime_classes::DiagnoseStoryboardRequest,
+        >(
+            request, super::diagnose_storyboard_model_typed
+        ),
+        OP_DIAGNOSTICS_FRAME_STATS => decode_call::<osb_api::runtime_classes::FrameStatsRequest>(
+            request,
+            super::frame_stats_typed,
+        ),
+        OP_DIAGNOSTICS_DIAGNOSE_BEATMAP => decode_call::<
+            osb_api::runtime_classes::DiagnoseBeatmapRequest,
+        >(request, super::diagnose_beatmap_model_typed),
         OP_BEATMAP_TIMING_POINT_AT => {
             decode_call::<BeatmapTimeRequest>(request, super::beatmap_timing_point_at_typed)
         }
@@ -375,35 +353,38 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
         OP_BEATMAP_BEAT_DURATION_AT => {
             decode_call::<BeatmapTimeRequest>(request, super::beatmap_beat_duration_at_typed)
         }
-        OP_BEATMAP_HIT_OBJECT_COUNT => decode_call::<
-            osb_api::runtime_classes::BeatmapValueRequest,
-        >(request, super::beatmap_hit_object_count_typed),
-        OP_BEATMAP_INFO => decode_call::<osb_api::BeatmapValueRequest>(
-            request,
-            super::beatmap_info_typed,
-        ),
+        OP_BEATMAP_HIT_OBJECT_COUNT => {
+            decode_call::<osb_api::runtime_classes::BeatmapValueRequest>(
+                request,
+                super::beatmap_hit_object_count_typed,
+            )
+        }
+        OP_BEATMAP_INFO => {
+            decode_call::<osb_api::BeatmapValueRequest>(request, super::beatmap_info_typed)
+        }
         OP_BEATMAP_DIFFICULTY_RANGE => {
             decode_call::<DifficultyRangeRequest>(request, super::beatmap_difficulty_range_typed)
         }
-        OP_BEATMAP_HIT_OBJECTS => decode_call::<osb_api::BeatmapValueRequest>(
-            request,
-            super::beatmap_hit_objects_typed,
-        ),
+        OP_BEATMAP_HIT_OBJECTS => {
+            decode_call::<osb_api::BeatmapValueRequest>(request, super::beatmap_hit_objects_typed)
+        }
         OP_BEATMAP_CONTROL_POINTS => decode_call::<osb_api::BeatmapValueRequest>(
             request,
             super::beatmap_control_points_typed,
         ),
-        OP_BEATMAP_TIMING_POINTS => decode_call::<osb_api::BeatmapValueRequest>(
-            request,
-            super::beatmap_timing_points_typed,
-        ),
+        OP_BEATMAP_TIMING_POINTS => {
+            decode_call::<osb_api::BeatmapValueRequest>(request, super::beatmap_timing_points_typed)
+        }
         OP_BEATMAP_TIMING_TICKS => {
             decode_call::<TimingTickRequest>(request, super::beatmap_timing_ticks_typed)
         }
-        OP_BEATMAP_HIT_OBJECT_POSITION_AT => decode_call::<osb_api::HitObjectPositionRequest>(
+        OP_OSU_PLAYFIELD_HIT_OBJECT_POSITION_AT => decode_call::<osb_api::HitObjectPositionRequest>(
             request,
-            super::beatmap_hit_object_position_at_typed,
+            super::osu_playfield_hit_object_position_at_typed,
         ),
+        OP_BEATMAP_HITSOUNDS => {
+            decode_call::<osb_api::BeatmapHitsoundRequest>(request, super::beatmap_hitsounds_typed)
+        }
         OP_CONTROL_POINT_BPM => {
             decode_call::<ControlPointValueRequest>(request, super::control_point_bpm_typed)
         }
@@ -417,9 +398,7 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
             decode_call::<CurveRequest>(request, super::curve_bounding_box_typed)
         }
         OP_CURVE_POINT => decode_call::<CurvePointRequest>(request, super::curve_point_typed),
-        OP_CURVE_TANGENT => {
-            decode_call::<CurvePointRequest>(request, super::curve_tangent_typed)
-        }
+        OP_CURVE_TANGENT => decode_call::<CurvePointRequest>(request, super::curve_tangent_typed),
         OP_CURVE_SAMPLE => decode_call::<CurveSampleRequest>(request, super::curve_sample_typed),
         OP_CURVE_SIMPLIFY => decode_call::<SimplifyRequest>(request, super::simplify_typed),
         OP_CURVE_NORMAL => decode_call::<CurvePointRequest>(request, super::curve_normal_typed),
@@ -439,52 +418,42 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
             decode_call::<LineIntersectRequest>(request, super::line_intersect_typed)
         }
         OP_SQLITE_VERSION => super::sqlite_version_op(),
-        OP_SQLITE_OPEN => decode_call::<osb_api::SqliteOpenRequest>(
-            request,
-            super::sqlite_open_typed,
-        ),
-        OP_SQLITE_EXECUTE => decode_call::<osb_api::SqliteStatementRequest>(
-            request,
-            super::sqlite_execute_typed,
-        ),
-        OP_SQLITE_EXECUTE_BATCH => decode_call::<osb_api::SqliteBatchRequest>(
-            request,
-            super::sqlite_execute_batch_typed,
-        ),
-        OP_SQLITE_QUERY => decode_call::<osb_api::SqliteStatementRequest>(
-            request,
-            super::sqlite_query_typed,
-        ),
-        OP_SQLITE_SAVE => decode_call::<osb_api::SqliteHandleRequest>(
-            request,
-            super::sqlite_save_typed,
-        ),
-        OP_SQLITE_CLOSE => decode_call::<osb_api::SqliteHandleRequest>(
-            request,
-            super::sqlite_close_typed,
-        ),
-        OP_SQLITE_SERIALIZE => decode_call::<osb_api::SqliteHandleRequest>(
-            request,
-            super::sqlite_serialize_typed,
-        ),
-        OP_SQLITE_MIGRATE => decode_call::<osb_api::SqliteMigrateRequest>(
-            request,
-            super::sqlite_migrate_typed,
-        ),
-        OP_SQLITE_MOUNT => decode_call::<osb_api::SqliteMountRequest>(
-            request,
-            super::sqlite_mount_typed,
-        ),
+        OP_SQLITE_OPEN => {
+            decode_call::<osb_api::SqliteOpenRequest>(request, super::sqlite_open_typed)
+        }
+        OP_SQLITE_EXECUTE => {
+            decode_call::<osb_api::SqliteStatementRequest>(request, super::sqlite_execute_typed)
+        }
+        OP_SQLITE_EXECUTE_BATCH => {
+            decode_call::<osb_api::SqliteBatchRequest>(request, super::sqlite_execute_batch_typed)
+        }
+        OP_SQLITE_QUERY => {
+            decode_call::<osb_api::SqliteStatementRequest>(request, super::sqlite_query_typed)
+        }
+        OP_SQLITE_SAVE => {
+            decode_call::<osb_api::SqliteHandleRequest>(request, super::sqlite_save_typed)
+        }
+        OP_SQLITE_CLOSE => {
+            decode_call::<osb_api::SqliteHandleRequest>(request, super::sqlite_close_typed)
+        }
+        OP_SQLITE_SERIALIZE => {
+            decode_call::<osb_api::SqliteHandleRequest>(request, super::sqlite_serialize_typed)
+        }
+        OP_SQLITE_MIGRATE => {
+            decode_call::<osb_api::SqliteMigrateRequest>(request, super::sqlite_migrate_typed)
+        }
+        OP_SQLITE_MOUNT => {
+            decode_call::<osb_api::SqliteMountRequest>(request, super::sqlite_mount_typed)
+        }
         OP_SQLITE_DEFAULTS => super::sqlite_defaults_op(),
         OP_SQLITE_SET_DEFAULTS => decode_call::<osb_api::SqliteSetDefaultsRequest>(
             request,
             super::sqlite_set_defaults_typed,
         ),
         OP_SQLITE_RESET_DEFAULTS => super::sqlite_reset_defaults_op(),
-        OP_SQLITE_USER_VERSION => decode_call::<osb_api::SqliteHandleRequest>(
-            request,
-            super::sqlite_user_version_typed,
-        ),
+        OP_SQLITE_USER_VERSION => {
+            decode_call::<osb_api::SqliteHandleRequest>(request, super::sqlite_user_version_typed)
+        }
         OP_SQLITE_SET_USER_VERSION => decode_call::<osb_api::SqliteUserVersionRequest>(
             request,
             super::sqlite_set_user_version_typed,
@@ -494,9 +463,7 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
         OP_IO_INSTALL_GLOBAL_HOST | OP_IO_INSTALL_GLOBAL_HOST_SYNC => {
             super::io_install_global_host_op()
         }
-        OP_IO_READ | OP_IO_READ_SYNC => {
-            decode_call::<PathRequest>(request, super::io_read_typed)
-        }
+        OP_IO_READ | OP_IO_READ_SYNC => decode_call::<PathRequest>(request, super::io_read_typed),
         OP_IO_READ_STRING | OP_IO_READ_STRING_SYNC => {
             decode_call::<PathRequest>(request, super::io_read_string_typed)
         }
@@ -518,9 +485,7 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
         OP_IO_FILE_SIZE | OP_IO_FILE_SIZE_SYNC => {
             decode_call::<PathRequest>(request, super::io_file_size_typed)
         }
-        OP_IO_LIST | OP_IO_LIST_SYNC => {
-            decode_call::<PathRequest>(request, super::io_list_typed)
-        }
+        OP_IO_LIST | OP_IO_LIST_SYNC => decode_call::<PathRequest>(request, super::io_list_typed),
         OP_IO_CREATE_DIR_ALL | OP_IO_CREATE_DIR_ALL_SYNC => {
             decode_call::<PathRequest>(request, super::io_create_dir_all_typed)
         }
@@ -536,9 +501,7 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
         OP_IO_REMOVE_DIR_ALL | OP_IO_REMOVE_DIR_ALL_SYNC => {
             decode_call::<PathRequest>(request, super::io_remove_dir_all_typed)
         }
-        OP_IO_STAT | OP_IO_STAT_SYNC => {
-            decode_call::<PathRequest>(request, super::io_stat_typed)
-        }
+        OP_IO_STAT | OP_IO_STAT_SYNC => decode_call::<PathRequest>(request, super::io_stat_typed),
         OP_IO_MODIFIED_TIME | OP_IO_MODIFIED_TIME_SYNC => {
             decode_call::<PathRequest>(request, super::io_modified_time_typed)
         }
@@ -631,54 +594,64 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
         OP_EASING_EASING_VALUE => {
             decode_call::<osb_api::EasingValueRequest>(request, super::easing_value_typed)
         }
-        OP_COMMAND_CREATE_COMMAND => decode_call::<osb_api::CommandCreateRequest>(
-            request,
-            |r| super::command_build_typed(r, |r| r.build()),
-        ),
-        OP_COMMAND_CREATE_PARAMETER => decode_call::<osb_api::CommandParameterCreateRequest>(
-            request,
-            |r| super::command_build_typed(r, |r| r.build()),
-        ),
-        OP_COMMAND_CREATE_MOVE => decode_call::<osb_api::CommandVectorCreateRequest>(
-            request,
-            |r| super::command_build_typed(r, |r| r.build(osb_api::StoryboardCommandKind::Move)),
-        ),
-        OP_COMMAND_CREATE_MOVE_X => decode_call::<osb_api::CommandScalarCreateRequest>(
-            request,
-            |r| super::command_build_typed(r, |r| r.build(osb_api::StoryboardCommandKind::MoveX)),
-        ),
-        OP_COMMAND_CREATE_MOVE_Y => decode_call::<osb_api::CommandScalarCreateRequest>(
-            request,
-            |r| super::command_build_typed(r, |r| r.build(osb_api::StoryboardCommandKind::MoveY)),
-        ),
-        OP_COMMAND_CREATE_SCALE => decode_call::<osb_api::CommandScalarCreateRequest>(
-            request,
-            |r| super::command_build_typed(r, |r| r.build(osb_api::StoryboardCommandKind::Scale)),
-        ),
-        OP_COMMAND_CREATE_SCALE_VEC => decode_call::<osb_api::CommandVectorCreateRequest>(
-            request,
-            |r| super::command_build_typed(r, |r| r.build(osb_api::StoryboardCommandKind::ScaleVec)),
-        ),
-        OP_COMMAND_CREATE_ROTATE => decode_call::<osb_api::CommandScalarCreateRequest>(
-            request,
-            |r| super::command_build_typed(r, |r| r.build(osb_api::StoryboardCommandKind::Rotate)),
-        ),
-        OP_COMMAND_CREATE_FADE => decode_call::<osb_api::CommandScalarCreateRequest>(
-            request,
-            |r| super::command_build_typed(r, |r| r.build(osb_api::StoryboardCommandKind::Fade)),
-        ),
-        OP_COMMAND_CREATE_COLOR => decode_call::<osb_api::CommandColorCreateRequest>(
-            request,
-            |r| super::command_build_typed(r, |r| r.build(osb_api::StoryboardCommandKind::Color)),
-        ),
-        OP_COMMAND_CREATE_COLOR_HSB => decode_call::<osb_api::CommandColorCreateRequest>(
-            request,
-            |r| super::command_build_typed(r, |r| r.build(osb_api::StoryboardCommandKind::ColorHsb)),
-        ),
-        OP_COMMAND_CREATE_ANCHOR => decode_call::<osb_api::CommandVectorCreateRequest>(
-            request,
-            |r| super::command_build_typed(r, |r| r.build(osb_api::StoryboardCommandKind::Anchor)),
-        ),
+        OP_COMMAND_CREATE_COMMAND => decode_call::<osb_api::CommandCreateRequest>(request, |r| {
+            super::command_build_typed(r, |r| r.build())
+        }),
+        OP_COMMAND_CREATE_PARAMETER => {
+            decode_call::<osb_api::CommandParameterCreateRequest>(request, |r| {
+                super::command_build_typed(r, |r| r.build())
+            })
+        }
+        OP_COMMAND_CREATE_MOVE => {
+            decode_call::<osb_api::CommandVectorCreateRequest>(request, |r| {
+                super::command_build_typed(r, |r| r.build(osb_api::StoryboardCommandKind::Move))
+            })
+        }
+        OP_COMMAND_CREATE_MOVE_X => {
+            decode_call::<osb_api::CommandScalarCreateRequest>(request, |r| {
+                super::command_build_typed(r, |r| r.build(osb_api::StoryboardCommandKind::MoveX))
+            })
+        }
+        OP_COMMAND_CREATE_MOVE_Y => {
+            decode_call::<osb_api::CommandScalarCreateRequest>(request, |r| {
+                super::command_build_typed(r, |r| r.build(osb_api::StoryboardCommandKind::MoveY))
+            })
+        }
+        OP_COMMAND_CREATE_SCALE => {
+            decode_call::<osb_api::CommandScalarCreateRequest>(request, |r| {
+                super::command_build_typed(r, |r| r.build(osb_api::StoryboardCommandKind::Scale))
+            })
+        }
+        OP_COMMAND_CREATE_SCALE_VEC => {
+            decode_call::<osb_api::CommandVectorCreateRequest>(request, |r| {
+                super::command_build_typed(r, |r| r.build(osb_api::StoryboardCommandKind::ScaleVec))
+            })
+        }
+        OP_COMMAND_CREATE_ROTATE => {
+            decode_call::<osb_api::CommandScalarCreateRequest>(request, |r| {
+                super::command_build_typed(r, |r| r.build(osb_api::StoryboardCommandKind::Rotate))
+            })
+        }
+        OP_COMMAND_CREATE_FADE => {
+            decode_call::<osb_api::CommandScalarCreateRequest>(request, |r| {
+                super::command_build_typed(r, |r| r.build(osb_api::StoryboardCommandKind::Fade))
+            })
+        }
+        OP_COMMAND_CREATE_COLOR => {
+            decode_call::<osb_api::CommandColorCreateRequest>(request, |r| {
+                super::command_build_typed(r, |r| r.build(osb_api::StoryboardCommandKind::Color))
+            })
+        }
+        OP_COMMAND_CREATE_COLOR_HSB => {
+            decode_call::<osb_api::CommandColorCreateRequest>(request, |r| {
+                super::command_build_typed(r, |r| r.build(osb_api::StoryboardCommandKind::ColorHsb))
+            })
+        }
+        OP_COMMAND_CREATE_ANCHOR => {
+            decode_call::<osb_api::CommandVectorCreateRequest>(request, |r| {
+                super::command_build_typed(r, |r| r.build(osb_api::StoryboardCommandKind::Anchor))
+            })
+        }
         OP_SCENE2D_CREATE_NODE => decode_call::<osb_api::Scene2dCreateNodeRequest>(
             request,
             crate::scene2d::create_node_typed,
@@ -708,16 +681,16 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
                 crate::scene_ops::camera3d_state_at_typed(request)
             })
         }
-        OP_CAMERA3D_TO_SCREEN_SPACE => decode_call::<
-            osb_api::scene_ops::Camera3dToScreenSpaceRequest,
-        >(request, |request| {
-            crate::scene_ops::camera3d_to_screen_space_typed(request)
-        }),
-        OP_CAMERA3D_LINEARIZE_Z => decode_call::<
-            osb_api::scene_ops::Camera3dLinearizeZRequest,
-        >(request, |request| {
-            crate::scene_ops::camera3d_linearize_z_typed(request)
-        }),
+        OP_CAMERA3D_TO_SCREEN_SPACE => {
+            decode_call::<osb_api::scene_ops::Camera3dToScreenSpaceRequest>(request, |request| {
+                crate::scene_ops::camera3d_to_screen_space_typed(request)
+            })
+        }
+        OP_CAMERA3D_LINEARIZE_Z => {
+            decode_call::<osb_api::scene_ops::Camera3dLinearizeZRequest>(request, |request| {
+                crate::scene_ops::camera3d_linearize_z_typed(request)
+            })
+        }
         OP_OBJECT2D_ADD_CHILD => {
             decode_call::<osb_api::scene_ops::Node2dAddChildRequest>(request, |request| {
                 crate::scene_ops::node2d_add_child_typed(request)
@@ -764,99 +737,71 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
                 )
             })
         }
-        OP_GENERATOR_CREATE_WORLD => {
-            decode_call::<osb_api::world::WorldCreateRequest>(
-                request,
-                crate::world_ops::world_create_typed,
-            )
-        }
-        OP_WORLD_ADD_SCENE => {
-            decode_call::<osb_api::world::WorldAddSceneRequest>(
-                request,
-                crate::world_ops::world_add_scene_typed,
-            )
-        }
-        OP_WORLD_ADD_CAMERA => {
-            decode_call::<osb_api::world::WorldAddCameraRequest>(
-                request,
-                crate::world_ops::world_add_camera_typed,
-            )
-        }
-        OP_WORLD_ADD_TIMELINE => {
-            decode_call::<osb_api::world::WorldAddTimelineRequest>(
-                request,
-                crate::world_ops::world_add_timeline_typed,
-            )
-        }
-        OP_WORLD_ACTIVE_CAMERA => {
-            decode_call::<osb_api::world::WorldTimeRequest>(
-                request,
-                crate::world_ops::world_active_camera_typed,
-            )
-        }
-        OP_WORLD_ACTIVE_SCENE => {
-            decode_call::<osb_api::world::WorldTimeRequest>(
-                request,
-                crate::world_ops::world_active_scene_typed,
-            )
-        }
-        OP_WORLD_ACTIVE_TIMELINE => {
-            decode_call::<osb_api::world::WorldTimeRequest>(
-                request,
-                crate::world_ops::world_active_timeline_typed,
-            )
-        }
-        OP_WORLD_GENERATE => {
-            decode_call::<osb_api::world::WorldGenerateRequest>(
-                request,
-                crate::world_ops::world_generate_typed,
-            )
-        }
-        OP_WORLD_SPACE => {
-            decode_call::<osb_api::world::WorldRequest>(request, crate::world_ops::world_space_typed)
-        }
-        OP_WORLD_TIME_RANGE => {
-            decode_call::<osb_api::world::WorldRequest>(
-                request,
-                crate::world_ops::world_time_range_op_typed,
-            )
-        }
-        OP_CAMERA2D_DOF_AT => {
-            decode_call::<osb_api::runtime_objects::Camera2dDistanceRequest>(
-                request,
-                crate::world_ops::camera2d_dof_at_typed,
-            )
-        }
-        OP_CAMERA2D_LOD_AT => {
-            decode_call::<osb_api::runtime_objects::Camera2dDistanceRequest>(
-                request,
-                crate::world_ops::camera2d_lod_at_typed,
-            )
-        }
-        OP_CAMERA3D_DOF_AT => {
-            decode_call::<osb_api::runtime_objects::Camera3dDistanceRequest>(
-                request,
-                crate::world_ops::camera3d_dof_at_typed,
-            )
-        }
-        OP_CAMERA3D_LOD_AT => {
-            decode_call::<osb_api::runtime_objects::Camera3dDistanceRequest>(
-                request,
-                crate::world_ops::camera3d_lod_at_typed,
-            )
-        }
-        OP_TIMELINE_CONTEXT_CREATE => {
-            decode_call::<osb_api::world::TimelineContextCreateRequest>(
-                request,
-                crate::world_ops::timeline_create_typed,
-            )
-        }
-        OP_TIMELINE_CONTEXT_ADD_SCENE => {
-            decode_call::<osb_api::world::TimelineContextAddSceneRequest>(
-                request,
-                crate::world_ops::timeline_add_scene_typed,
-            )
-        }
+        OP_GENERATOR_CREATE_WORLD => decode_call::<osb_api::world::WorldCreateRequest>(
+            request,
+            crate::world_ops::world_create_typed,
+        ),
+        OP_WORLD_ADD_SCENE => decode_call::<osb_api::world::WorldAddSceneRequest>(
+            request,
+            crate::world_ops::world_add_scene_typed,
+        ),
+        OP_WORLD_ADD_CAMERA => decode_call::<osb_api::world::WorldAddCameraRequest>(
+            request,
+            crate::world_ops::world_add_camera_typed,
+        ),
+        OP_WORLD_ADD_TIMELINE => decode_call::<osb_api::world::WorldAddTimelineRequest>(
+            request,
+            crate::world_ops::world_add_timeline_typed,
+        ),
+        OP_WORLD_ACTIVE_CAMERA => decode_call::<osb_api::world::WorldTimeRequest>(
+            request,
+            crate::world_ops::world_active_camera_typed,
+        ),
+        OP_WORLD_ACTIVE_SCENE => decode_call::<osb_api::world::WorldTimeRequest>(
+            request,
+            crate::world_ops::world_active_scene_typed,
+        ),
+        OP_WORLD_ACTIVE_TIMELINE => decode_call::<osb_api::world::WorldTimeRequest>(
+            request,
+            crate::world_ops::world_active_timeline_typed,
+        ),
+        OP_WORLD_GENERATE => decode_call::<osb_api::world::WorldGenerateRequest>(
+            request,
+            crate::world_ops::world_generate_typed,
+        ),
+        OP_WORLD_SPACE => decode_call::<osb_api::world::WorldRequest>(
+            request,
+            crate::world_ops::world_space_typed,
+        ),
+        OP_WORLD_TIME_RANGE => decode_call::<osb_api::world::WorldRequest>(
+            request,
+            crate::world_ops::world_time_range_op_typed,
+        ),
+        OP_CAMERA2D_DOF_AT => decode_call::<osb_api::runtime_objects::Camera2dDistanceRequest>(
+            request,
+            crate::world_ops::camera2d_dof_at_typed,
+        ),
+        OP_CAMERA2D_LOD_AT => decode_call::<osb_api::runtime_objects::Camera2dDistanceRequest>(
+            request,
+            crate::world_ops::camera2d_lod_at_typed,
+        ),
+        OP_CAMERA3D_DOF_AT => decode_call::<osb_api::runtime_objects::Camera3dDistanceRequest>(
+            request,
+            crate::world_ops::camera3d_dof_at_typed,
+        ),
+        OP_CAMERA3D_LOD_AT => decode_call::<osb_api::runtime_objects::Camera3dDistanceRequest>(
+            request,
+            crate::world_ops::camera3d_lod_at_typed,
+        ),
+        OP_TIMELINE_CONTEXT_CREATE => decode_call::<osb_api::world::TimelineContextCreateRequest>(
+            request,
+            crate::world_ops::timeline_create_typed,
+        ),
+        OP_TIMELINE_CONTEXT_ADD_SCENE => decode_call::<
+            osb_api::world::TimelineContextAddSceneRequest,
+        >(
+            request, crate::world_ops::timeline_add_scene_typed
+        ),
         OP_TIMELINE_CONTEXT_ASSIGN_MAPSET => {
             decode_call::<osb_api::world::TimelineContextAssignMapsetRequest>(
                 request,
@@ -903,78 +848,58 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
         OP_GENERATOR_ACTIVE_TIMELINE => crate::world_ops::generator_active_timeline_op(),
         OP_GENERATOR_WORLD => crate::world_ops::generator_world_stateless_op(),
         OP_GENERATOR_SCENES => crate::world_ops::generator_scenes_stateless_op(),
-        OP_GENERATOR_ASSIGN_MAPSET => {
-            decode_call::<osb_api::world::GeneratorAssignMapsetRequest>(
-                request,
-                crate::world_ops::generator_assign_mapset_typed,
-            )
-        }
+        OP_GENERATOR_ASSIGN_MAPSET => decode_call::<osb_api::world::GeneratorAssignMapsetRequest>(
+            request,
+            crate::world_ops::generator_assign_mapset_typed,
+        ),
         OP_GENERATOR_ASSIGN_DIFFICULTY => {
             decode_call::<osb_api::world::GeneratorAssignDifficultyRequest>(
                 request,
                 crate::world_ops::generator_assign_difficulty_typed,
             )
         }
-        OP_GENERATOR_SELECT_MAPSET => {
-            decode_call::<osb_api::world::GeneratorSelectMapsetRequest>(
-                request,
-                crate::world_ops::generator_select_mapset_typed,
-            )
-        }
+        OP_GENERATOR_SELECT_MAPSET => decode_call::<osb_api::world::GeneratorSelectMapsetRequest>(
+            request,
+            crate::world_ops::generator_select_mapset_typed,
+        ),
         OP_GENERATOR_SELECT_DIFFICULTY => {
             decode_call::<osb_api::world::GeneratorSelectDifficultyRequest>(
                 request,
                 crate::world_ops::generator_select_difficulty_typed,
             )
         }
-        OP_GENERATOR_ACTIVE_CONTEXT => {
-            decode_call::<osb_api::world::GeneratorTimelineInfoRequest>(
-                request,
-                crate::world_ops::generator_active_context_typed,
-            )
-        }
-        OP_LAYER2D_CREATE_LINE => {
-            decode_call::<osb_api::layers::Layer2dLineCreateRequest>(
-                request,
-                crate::scene_ops::layer2d_create_line_typed,
-            )
-        }
-        OP_LAYER2D_CREATE_TRIANGLE => {
-            decode_call::<osb_api::layers::Layer2dTriangleCreateRequest>(
-                request,
-                crate::scene_ops::layer2d_create_triangle_typed,
-            )
-        }
-        OP_LAYER2D_CREATE_MESH => {
-            decode_call::<osb_api::layers::Layer2dMeshCreateRequest>(
-                request,
-                crate::scene_ops::layer2d_create_mesh_typed,
-            )
-        }
-        OP_LAYER3D_CREATE_LINE => {
-            decode_call::<osb_api::layers::Layer3dLineCreateRequest>(
-                request,
-                crate::scene_ops::layer3d_create_line_typed,
-            )
-        }
-        OP_LAYER3D_CREATE_LINE_EX => {
-            decode_call::<osb_api::layers::Layer3dLineExCreateRequest>(
-                request,
-                crate::scene_ops::layer3d_create_line_ex_typed,
-            )
-        }
-        OP_LAYER3D_CREATE_TRIANGLE => {
-            decode_call::<osb_api::layers::Layer3dTriangleCreateRequest>(
-                request,
-                crate::scene_ops::layer3d_create_triangle_typed,
-            )
-        }
-        OP_LAYER3D_CREATE_MESH => {
-            decode_call::<osb_api::layers::Layer3dMeshCreateRequest>(
-                request,
-                crate::scene_ops::layer3d_create_mesh_typed,
-            )
-        }
+        OP_GENERATOR_ACTIVE_CONTEXT => decode_call::<osb_api::world::GeneratorTimelineInfoRequest>(
+            request,
+            crate::world_ops::generator_active_context_typed,
+        ),
+        OP_LAYER2D_CREATE_LINE => decode_call::<osb_api::layers::Layer2dLineCreateRequest>(
+            request,
+            crate::scene_ops::layer2d_create_line_typed,
+        ),
+        OP_LAYER2D_CREATE_TRIANGLE => decode_call::<osb_api::layers::Layer2dTriangleCreateRequest>(
+            request,
+            crate::scene_ops::layer2d_create_triangle_typed,
+        ),
+        OP_LAYER2D_CREATE_MESH => decode_call::<osb_api::layers::Layer2dMeshCreateRequest>(
+            request,
+            crate::scene_ops::layer2d_create_mesh_typed,
+        ),
+        OP_LAYER3D_CREATE_LINE => decode_call::<osb_api::layers::Layer3dLineCreateRequest>(
+            request,
+            crate::scene_ops::layer3d_create_line_typed,
+        ),
+        OP_LAYER3D_CREATE_LINE_EX => decode_call::<osb_api::layers::Layer3dLineExCreateRequest>(
+            request,
+            crate::scene_ops::layer3d_create_line_ex_typed,
+        ),
+        OP_LAYER3D_CREATE_TRIANGLE => decode_call::<osb_api::layers::Layer3dTriangleCreateRequest>(
+            request,
+            crate::scene_ops::layer3d_create_triangle_typed,
+        ),
+        OP_LAYER3D_CREATE_MESH => decode_call::<osb_api::layers::Layer3dMeshCreateRequest>(
+            request,
+            crate::scene_ops::layer3d_create_mesh_typed,
+        ),
         OP_GENERATOR_CREATE_WORLD2D => {
             decode_call::<osb_api::world::WorldCreateRequest>(request, |request| {
                 crate::world_ops::world_create_with_typed(
@@ -983,90 +908,62 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
                 )
             })
         }
-        OP_PARSING_PARSE_OBJ => {
-            decode_call::<osb_api::object3d::ParseObjRequest>(
-                request,
-                crate::object3d_ops::parse_obj_typed,
-            )
-        }
-        OP_PARSING_PARSE_STL => {
-            decode_call::<osb_api::object3d::ParseBytesRequest>(
-                request,
-                crate::object3d_ops::parse_stl_typed,
-            )
-        }
-        OP_PARSING_PARSE_GLTF => {
-            decode_call::<osb_api::object3d::ParseBytesRequest>(
-                request,
-                crate::object3d_ops::parse_gltf_typed,
-            )
-        }
-        OP_ORIENTATION_RESOLVE => {
-            decode_call::<osb_api::object3d::OrientationResolveRequest>(
-                request,
-                crate::object3d_ops::orientation_resolve_typed,
-            )
-        }
-        OP_LOOP_DETECT => {
-            decode_call::<osb_api::object3d::LoopDetectRequest>(
-                request,
-                crate::object3d_ops::loop_detect_typed,
-            )
-        }
-        OP_SUBDIVISION_SPRITE => {
-            decode_call::<osb_api::object3d::SubdivisionRequest>(
-                request,
-                crate::object3d_ops::subdivision_sprite_typed,
-            )
-        }
-        OP_PROCEDURAL_GENERATE => {
-            decode_call::<osb_api::object3d::SpriteGenerateRequest>(
-                request,
-                crate::object3d_ops::procedural_generate_typed,
-            )
-        }
-        OP_TEXT_LAYOUT => {
-            decode_call::<osb_api::object3d::TextLayoutRequest>(
-                request,
-                crate::object3d_ops::text_layout_typed,
-            )
-        }
-        OP_TEXT_PLANE => {
-            decode_call::<osb_api::object3d::TextLayoutRequest>(
-                request,
-                crate::object3d_ops::text_plane_typed,
-            )
-        }
-        OP_GENERATOR_CREATE_SCENE2D => {
-            decode_call::<osb_api::scene_ops::SceneCreateRequest>(
-                request,
-                crate::scene_ops::generator_create_scene2d_typed,
-            )
-        }
-        OP_GENERATOR_CREATE_SCENE3D => {
-            decode_call::<osb_api::scene_ops::SceneCreateRequest>(
-                request,
-                crate::scene_ops::generator_create_scene3d_typed,
-            )
-        }
-        OP_GENERATOR_GENERATE_SCENE => {
-            decode_call::<osb_api::scene_ops::SceneGenerateRequest>(
-                request,
-                crate::scene_ops::generator_generate_scene_typed,
-            )
-        }
-        OP_GENERATOR_CREATE_NODE2D => {
-            decode_call::<osb_api::scene_ops::Node2dCreateRequest>(
-                request,
-                crate::scene_ops::generator_create_node2d_typed,
-            )
-        }
-        OP_GENERATOR_CREATE_NODE3D => {
-            decode_call::<osb_api::scene_ops::Node3dCreateRequest>(
-                request,
-                crate::scene_ops::generator_create_node3d_typed,
-            )
-        }
+        OP_PARSING_PARSE_OBJ => decode_call::<osb_api::object3d::ParseObjRequest>(
+            request,
+            crate::object3d_ops::parse_obj_typed,
+        ),
+        OP_PARSING_PARSE_STL => decode_call::<osb_api::object3d::ParseBytesRequest>(
+            request,
+            crate::object3d_ops::parse_stl_typed,
+        ),
+        OP_PARSING_PARSE_GLTF => decode_call::<osb_api::object3d::ParseBytesRequest>(
+            request,
+            crate::object3d_ops::parse_gltf_typed,
+        ),
+        OP_ORIENTATION_RESOLVE => decode_call::<osb_api::object3d::OrientationResolveRequest>(
+            request,
+            crate::object3d_ops::orientation_resolve_typed,
+        ),
+        OP_LOOP_DETECT => decode_call::<osb_api::object3d::LoopDetectRequest>(
+            request,
+            crate::object3d_ops::loop_detect_typed,
+        ),
+        OP_SUBDIVISION_SPRITE => decode_call::<osb_api::object3d::SubdivisionRequest>(
+            request,
+            crate::object3d_ops::subdivision_sprite_typed,
+        ),
+        OP_PROCEDURAL_GENERATE => decode_call::<osb_api::object3d::SpriteGenerateRequest>(
+            request,
+            crate::object3d_ops::procedural_generate_typed,
+        ),
+        OP_TEXT_LAYOUT => decode_call::<osb_api::object3d::TextLayoutRequest>(
+            request,
+            crate::object3d_ops::text_layout_typed,
+        ),
+        OP_TEXT_PLANE => decode_call::<osb_api::object3d::TextLayoutRequest>(
+            request,
+            crate::object3d_ops::text_plane_typed,
+        ),
+        OP_GENERATOR_CREATE_SCENE2D => decode_call::<osb_api::scene_ops::SceneCreateRequest>(
+            request,
+            crate::scene_ops::generator_create_scene2d_typed,
+        ),
+        OP_GENERATOR_CREATE_SCENE3D => decode_call::<osb_api::scene_ops::SceneCreateRequest>(
+            request,
+            crate::scene_ops::generator_create_scene3d_typed,
+        ),
+        OP_GENERATOR_GENERATE_SCENE => decode_call::<osb_api::scene_ops::SceneGenerateRequest>(
+            request,
+            crate::scene_ops::generator_generate_scene_typed,
+        ),
+        OP_GENERATOR_CREATE_NODE2D => decode_call::<osb_api::scene_ops::Node2dCreateRequest>(
+            request,
+            crate::scene_ops::generator_create_node2d_typed,
+        ),
+        OP_GENERATOR_CREATE_NODE3D => decode_call::<osb_api::scene_ops::Node3dCreateRequest>(
+            request,
+            crate::scene_ops::generator_create_node3d_typed,
+        ),
         OP_GENERATOR_CREATE_CAMERA2D => {
             decode_call::<osb_api::scene_ops::GeneratorCamera2dCreateRequest>(
                 request,
@@ -1079,9 +976,12 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
                 crate::scene_ops::generator_create_camera3d_typed,
             )
         }
-        OP_LAYER2D_CREATE_SPRITE | OP_LAYER2D_CREATE_ANIMATION => decode_call::<
-            osb_api::layers::Layer2dSpriteCreateRequest,
-        >(request, crate::scene_ops::layer2d_create_sprite_typed),
+        OP_LAYER2D_CREATE_SPRITE | OP_LAYER2D_CREATE_ANIMATION => {
+            decode_call::<osb_api::layers::Layer2dSpriteCreateRequest>(
+                request,
+                crate::scene_ops::layer2d_create_sprite_typed,
+            )
+        }
         OP_GENERATOR_CREATE_WORLD3D => {
             decode_call::<osb_api::world::WorldCreateRequest>(request, |request| {
                 crate::world_ops::world_create_with_typed(
@@ -1090,9 +990,12 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
                 )
             })
         }
-        OP_LAYER3D_CREATE_SPRITE | OP_LAYER3D_CREATE_ANIMATION => decode_call::<
-            osb_api::layers::Layer3dSpriteCreateRequest,
-        >(request, crate::scene_ops::layer3d_create_sprite_typed),
+        OP_LAYER3D_CREATE_SPRITE | OP_LAYER3D_CREATE_ANIMATION => {
+            decode_call::<osb_api::layers::Layer3dSpriteCreateRequest>(
+                request,
+                crate::scene_ops::layer3d_create_sprite_typed,
+            )
+        }
         OP_EASING_STRETCH_EASING => decode_call::<osb_api::helper::EasingStretchEasingRequest>(
             request,
             crate::helpers::easing_stretch_typed,
@@ -1109,9 +1012,10 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
             request,
             crate::helpers::easing_mirror_typed,
         ),
-        OP_EASING_PING_PONG_EASING => decode_call::<
-            osb_api::helper::EasingPingPongEasingRequest,
-        >(request, crate::helpers::easing_ping_pong_typed),
+        OP_EASING_PING_PONG_EASING => decode_call::<osb_api::helper::EasingPingPongEasingRequest>(
+            request,
+            crate::helpers::easing_ping_pong_typed,
+        ),
         OP_EASING_REPEAT_EASING => decode_call::<osb_api::helper::EasingRepeatEasingRequest>(
             request,
             crate::helpers::easing_repeat_typed,
@@ -1148,18 +1052,24 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
             request,
             crate::helpers::easing_remap_typed,
         ),
-        OP_ORIGIN_GET_ORIGIN_VECTOR => decode_call::<
-            osb_api::helper::OriginGetOriginVectorRequest,
-        >(request, crate::helpers::origin_get_origin_vector_typed),
-        OP_ORIGIN_RESOLVE_ANCHOR => decode_call::<
-            osb_api::helper::OriginResolveAnchorRequest,
-        >(request, crate::helpers::origin_resolve_anchor_typed),
-        OP_ORIGIN_RESOLVE_ANCHOR3D => decode_call::<
-            osb_api::helper::OriginResolveAnchor3dRequest,
-        >(request, crate::helpers::origin_resolve_anchor3d_typed),
-        OP_ORIGIN_IN_SCREEN_BOUNDS => decode_call::<
-            osb_api::helper::OriginInScreenBoundsRequest,
-        >(request, crate::helpers::origin_in_screen_bounds_typed),
+        OP_ORIGIN_GET_ORIGIN_VECTOR => {
+            decode_call::<osb_api::helper::OriginGetOriginVectorRequest>(
+                request,
+                crate::helpers::origin_get_origin_vector_typed,
+            )
+        }
+        OP_ORIGIN_RESOLVE_ANCHOR => decode_call::<osb_api::helper::OriginResolveAnchorRequest>(
+            request,
+            crate::helpers::origin_resolve_anchor_typed,
+        ),
+        OP_ORIGIN_RESOLVE_ANCHOR3D => decode_call::<osb_api::helper::OriginResolveAnchor3dRequest>(
+            request,
+            crate::helpers::origin_resolve_anchor3d_typed,
+        ),
+        OP_ORIGIN_IN_SCREEN_BOUNDS => decode_call::<osb_api::helper::OriginInScreenBoundsRequest>(
+            request,
+            crate::helpers::origin_in_screen_bounds_typed,
+        ),
         OP_TIMELINE_NEW => decode_call::<osb_api::helper::TimelineNewRequest>(
             request,
             crate::helpers::timeline_new_typed,
@@ -1340,12 +1250,10 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
             request,
             crate::helpers::color_scale_channel_typed,
         ),
-        OP_COLOR_RANDOMIZE_CHANNEL => {
-            decode_call::<osb_api::helper::ColorRandomizeChannelRequest>(
-                request,
-                crate::helpers::color_randomize_channel_typed,
-            )
-        }
+        OP_COLOR_RANDOMIZE_CHANNEL => decode_call::<osb_api::helper::ColorRandomizeChannelRequest>(
+            request,
+            crate::helpers::color_randomize_channel_typed,
+        ),
         OP_COLOR_APPLY_CHANNEL => decode_call::<osb_api::helper::ColorApplyChannelRequest>(
             request,
             crate::helpers::color_apply_channel_typed,
@@ -1358,14 +1266,12 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
             request,
             crate::helpers::color_from_hsb_typed,
         ),
-        OP_COLOR_TO_HSL => decode_call::<osb_api::ColorToHslRequest>(
-            request,
-            crate::helpers::color_to_hsl_typed,
-        ),
-        OP_COLOR_LERP => decode_call::<osb_api::ColorLerpRequest>(
-            request,
-            crate::helpers::color_lerp_typed,
-        ),
+        OP_COLOR_TO_HSL => {
+            decode_call::<osb_api::ColorToHslRequest>(request, crate::helpers::color_to_hsl_typed)
+        }
+        OP_COLOR_LERP => {
+            decode_call::<osb_api::ColorLerpRequest>(request, crate::helpers::color_lerp_typed)
+        }
         OP_COLOR_MULTIPLY_RGB => decode_call::<osb_api::ColorMultiplyRgbRequest>(
             request,
             crate::helpers::color_multiply_rgb_typed,
@@ -1374,10 +1280,9 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
             request,
             crate::helpers::color_to_rgba8_typed,
         ),
-        OP_COLOR_NAMED => decode_call::<osb_api::ColorNamedRequest>(
-            request,
-            crate::helpers::color_named_typed,
-        ),
+        OP_COLOR_NAMED => {
+            decode_call::<osb_api::ColorNamedRequest>(request, crate::helpers::color_named_typed)
+        }
         OP_COMMAND_SELECT_COMMANDS => decode_call::<osb_api::helper::CommandSelectCommandsRequest>(
             request,
             crate::helpers::command_select_typed,
@@ -1390,9 +1295,12 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
             request,
             crate::helpers::command_scale_typed,
         ),
-        OP_COMMAND_REVERSE_COMMANDS => decode_call::<
-            osb_api::helper::CommandReverseCommandsRequest,
-        >(request, crate::helpers::command_reverse_typed),
+        OP_COMMAND_REVERSE_COMMANDS => {
+            decode_call::<osb_api::helper::CommandReverseCommandsRequest>(
+                request,
+                crate::helpers::command_reverse_typed,
+            )
+        }
         OP_COMMAND_MERGE_COMMANDS => decode_call::<osb_api::helper::CommandMergeCommandsRequest>(
             request,
             crate::helpers::command_merge_typed,
@@ -1401,9 +1309,12 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
             request,
             crate::helpers::command_split_typed,
         ),
-        OP_COMMAND_FLATTEN_COMMANDS => decode_call::<
-            osb_api::helper::CommandFlattenCommandsRequest,
-        >(request, crate::helpers::command_flatten_typed),
+        OP_COMMAND_FLATTEN_COMMANDS => {
+            decode_call::<osb_api::helper::CommandFlattenCommandsRequest>(
+                request,
+                crate::helpers::command_flatten_typed,
+            )
+        }
         OP_COMMAND_RANDOMIZE_COMMANDS => decode_call::<
             osb_api::helper::CommandRandomizeCommandsRequest,
         >(request, crate::helpers::command_randomize_typed),
@@ -1457,9 +1368,12 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
             request,
             crate::helpers::keyframe_flatten_typed,
         ),
-        OP_KEYFRAME_SCALE_KEYFRAMES => decode_call::<
-            osb_api::helper::KeyframeScaleKeyframesRequest,
-        >(request, crate::helpers::keyframe_scale_typed),
+        OP_KEYFRAME_SCALE_KEYFRAMES => {
+            decode_call::<osb_api::helper::KeyframeScaleKeyframesRequest>(
+                request,
+                crate::helpers::keyframe_scale_typed,
+            )
+        }
         OP_KEYFRAME_OFFSET_KEYFRAMES => decode_call::<
             osb_api::helper::KeyframeOffsetKeyframesRequest,
         >(request, crate::helpers::keyframe_offset_typed),
@@ -1477,27 +1391,39 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
         OP_KEYFRAME_REPEAT_KEYFRAMES => decode_call::<
             osb_api::helper::KeyframeRepeatKeyframesRequest,
         >(request, crate::helpers::keyframe_repeat_typed),
-        OP_KEYFRAME_LOOP_KEYFRAMES => decode_call::<
-            osb_api::helper::KeyframeLoopKeyframesRequest,
-        >(request, crate::helpers::keyframe_loop_typed),
+        OP_KEYFRAME_LOOP_KEYFRAMES => decode_call::<osb_api::helper::KeyframeLoopKeyframesRequest>(
+            request,
+            crate::helpers::keyframe_loop_typed,
+        ),
         OP_KEYFRAME_RESAMPLE_KEYFRAMES => decode_call::<
             osb_api::helper::KeyframeResampleKeyframesRequest,
-        >(request, crate::helpers::keyframe_resample_typed),
+        >(
+            request, crate::helpers::keyframe_resample_typed
+        ),
         OP_KEYFRAME_SMOOTH_KEYFRAMES => decode_call::<
             osb_api::helper::KeyframeSmoothKeyframesRequest,
         >(request, crate::helpers::keyframe_smooth_typed),
         OP_KEYFRAME_SIMPLIFY_KEYFRAMES => decode_call::<
             osb_api::helper::KeyframeSimplifyKeyframesRequest,
-        >(request, crate::helpers::keyframe_simplify_typed),
-        OP_KEYFRAME_ALIGN_KEYFRAMES => decode_call::<
-            osb_api::helper::KeyframeAlignKeyframesRequest,
-        >(request, crate::helpers::keyframe_align_typed),
-        OP_KEYFRAME_EASE_KEYFRAMES => decode_call::<
-            osb_api::helper::KeyframeEaseKeyframesRequest,
-        >(request, crate::helpers::keyframe_ease_typed),
-        OP_KEYFRAME_MERGE_KEYFRAMES => decode_call::<
-            osb_api::helper::KeyframeMergeKeyframesRequest,
-        >(request, crate::helpers::keyframe_merge_typed),
+        >(
+            request, crate::helpers::keyframe_simplify_typed
+        ),
+        OP_KEYFRAME_ALIGN_KEYFRAMES => {
+            decode_call::<osb_api::helper::KeyframeAlignKeyframesRequest>(
+                request,
+                crate::helpers::keyframe_align_typed,
+            )
+        }
+        OP_KEYFRAME_EASE_KEYFRAMES => decode_call::<osb_api::helper::KeyframeEaseKeyframesRequest>(
+            request,
+            crate::helpers::keyframe_ease_typed,
+        ),
+        OP_KEYFRAME_MERGE_KEYFRAMES => {
+            decode_call::<osb_api::helper::KeyframeMergeKeyframesRequest>(
+                request,
+                crate::helpers::keyframe_merge_typed,
+            )
+        }
         OP_STORYBOARD_FIELD_GET_SIZE_COMPACT => {
             to_json(&osb_runtime::common::StoryboardField::SIZE_COMPACT)
         }
@@ -1539,10 +1465,9 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
         OP_GENERATOR_CREATE_AUDIO => to_json(&osb_api::response::OkResult { ok: true }),
         OP_GENERATOR_BPM_AT => to_json(&ScalarResult { value: 0.0 }),
         OP_GENERATOR_BEAT_DURATION_AT => to_json(&ScalarResult { value: 0.0 }),
-        OP_HELPERS_CALL | OP_HELPERS_KEYFRAMES => decode_call::<osb_api::helper::HelperRequest>(
-            request,
-            crate::helpers::helper_request,
-        ),
+        OP_HELPERS_CALL | OP_HELPERS_KEYFRAMES => {
+            decode_call::<osb_api::helper::HelperRequest>(request, crate::helpers::helper_request)
+        }
         OP_HELPERS_COMMANDS => decode_call::<osb_api::helper::HelperRequest>(
             request,
             crate::helpers::storyboard_helper_request,
@@ -1571,4 +1496,3 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
         }
     })
 }
-

@@ -10,13 +10,20 @@ pub(super) fn optimize_osb_op(value: &Value) -> String {
 }
 
 pub(super) fn optimize_osb_typed(request: OptimizeRequest) -> String {
-    let export = request
+    let mut export = request
         .export_settings
         .as_ref()
         .map(|settings| settings.to_runtime())
         .unwrap_or_default();
+    export.detect_loops = false;
     let mut storyboard = Storyboard::new();
-    osb_runtime::storyboarding::import_osb(&mut storyboard, &request.text);
+    osb_runtime::storyboarding::import_osb_with_options(
+        &mut storyboard,
+        &request.text,
+        &osb_runtime::storyboarding::ImportOsbOptions {
+            detect_loops: false,
+        },
+    );
     let options = optimize_options(&request.options);
     let stats = osb_runtime::optimize::optimize_storyboard(&mut storyboard, &options);
     let osb = osb_runtime::optimize::export_osb_with_settings(&storyboard, &export);
@@ -32,11 +39,12 @@ pub(super) fn optimize_storyboard_op(value: &Value) -> String {
 }
 
 pub(super) fn optimize_storyboard_typed(request: OptimizeStoryboardRequest) -> String {
-    let export = request
+    let mut export = request
         .export_settings
         .as_ref()
         .map(|settings| settings.to_runtime())
         .unwrap_or_default();
+    export.detect_loops = false;
     let mut storyboard = request.storyboard.to_runtime();
     let options = optimize_options(&request.options);
     let stats = osb_runtime::optimize::optimize_storyboard(&mut storyboard, &options);
@@ -96,9 +104,7 @@ pub(super) fn reduce_keyframes_op(value: &Value) -> String {
     }
 }
 
-pub(super) fn reduce_keyframes_typed(
-    request: osb_api::OptimizeReduceKeyframesRequest,
-) -> String {
+pub(super) fn reduce_keyframes_typed(request: osb_api::OptimizeReduceKeyframesRequest) -> String {
     let sampling_wire = request.sampling.clone().unwrap_or_default();
     let bake = request
         .easing_bake
@@ -122,9 +128,7 @@ pub(super) fn smooth_keyframes_op(value: &Value) -> String {
     }
 }
 
-pub(super) fn smooth_keyframes_typed(
-    request: osb_api::OptimizeSmoothKeyframesRequest,
-) -> String {
+pub(super) fn smooth_keyframes_typed(request: osb_api::OptimizeSmoothKeyframesRequest) -> String {
     let keys = bake_keyframe_request_easings(
         wire_keyframes(request.keyframes),
         request.easing_bake.as_ref(),
@@ -143,9 +147,7 @@ pub(super) fn reduce_commands_op(value: &Value) -> String {
     }
 }
 
-pub(super) fn reduce_commands_typed(
-    request: osb_api::OptimizeReduceCommandsRequest,
-) -> String {
+pub(super) fn reduce_commands_typed(request: osb_api::OptimizeReduceCommandsRequest) -> String {
     let mut sampling = request.sampling.clone().unwrap_or_default();
     if let Some(bake) = request.easing_bake.clone() {
         sampling.easing_bake = Some(bake);
@@ -192,7 +194,13 @@ pub(super) fn export_osb_typed(request: ExportOsbRequest) -> String {
         .map(|settings| settings.to_runtime())
         .unwrap_or_default();
     let mut storyboard = Storyboard::new();
-    osb_runtime::storyboarding::import_osb(&mut storyboard, &request.text);
+    osb_runtime::storyboarding::import_osb_with_options(
+        &mut storyboard,
+        &request.text,
+        &osb_runtime::storyboarding::ImportOsbOptions {
+            detect_loops: false,
+        },
+    );
     to_json(&StringResult {
         value: osb_runtime::optimize::export_osb_with_settings(&storyboard, &export),
     })
@@ -227,6 +235,7 @@ pub(super) fn optimize_options(
         merge_adjacent: options.merge_adjacent.unwrap_or(false),
         split_threshold: options.split_threshold,
         flatten_loops: options.flatten_loops.unwrap_or(false),
+        detect_loops: options.detect_loops.unwrap_or(false),
         flatten_triggers: options.flatten_triggers.unwrap_or(false),
         deduplicate_sprites: options.deduplicate_sprites.unwrap_or(false),
         sort_sprites: options.sort_sprites.unwrap_or(false),

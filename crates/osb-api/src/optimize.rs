@@ -23,6 +23,10 @@ pub struct ExportSettings {
     /// (default `true`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub optimise_sprites: Option<bool>,
+    /// Detect consistently repeating commands and export them as loop groups
+    /// (default `true`; `false` keeps the authored command layout).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub detect_loops: Option<bool>,
     /// Maximum decimal places for formatted numbers.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub number_precision: Option<u32>,
@@ -39,6 +43,7 @@ impl ExportSettings {
             use_float_for_move: self.use_float_for_move.unwrap_or(true),
             use_float_for_time: self.use_float_for_time.unwrap_or(true),
             optimise_sprites: self.optimise_sprites.unwrap_or(true),
+            detect_loops: self.detect_loops.unwrap_or(true),
             number_precision: self.number_precision,
             number_format: self.number_format.clone(),
         }
@@ -129,6 +134,9 @@ pub struct OptimizeOptions {
     /// Expand loop groups into repeated top-level commands.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub flatten_loops: Option<bool>,
+    /// Detect consistently repeating commands and turn them into loop groups.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub detect_loops: Option<bool>,
     /// Expand trigger groups into top-level commands.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub flatten_triggers: Option<bool>,

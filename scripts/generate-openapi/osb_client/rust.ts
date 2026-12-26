@@ -331,6 +331,7 @@ function rustStoryboardVideoRequest(): string {
     '            format: options.format.map(Some),\n' +
     '            fps: options.fps.map(Some),\n' +
     '            gameplay: options.gameplay.map(|value| Some(Box::new(value))),\n' +
+    '            gameplay_opacity: options.gameplay_opacity.map(Some),\n' +
     '            gpu_adapter: options.gpu_adapter.map(Some),\n' +
     '            gpu_index: options.gpu_index.map(Some),\n' +
     '            hardware_acceleration: options.hardware_acceleration,\n' +
@@ -357,6 +358,7 @@ function rustStoryboardVideoRequest(): string {
     '            skin_path: options.skin_path.map(Some),\n' +
     '            start: options.start.map(Some),\n' +
     '            storyboard_dim: options.storyboard_dim.map(Some),\n' +
+    '            storyboard_opacity: options.storyboard_opacity.map(Some),\n' +
     '            text: options.text,\n' +
     '            thumbnail_path: options.thumbnail_path.map(Some),\n' +
     '            thumbnail_time: options.thumbnail_time.map(Some),\n' +
@@ -607,7 +609,12 @@ function rustRuntimeBody(tag: string, op: Operation): string {
     case 'Generator.controlPointAt':
       return 'self.sb.exec(json!({ "op": "Generator.controlPointAt", "time": options.time }))';
     case 'Generator.importOsb':
-      return 'let result: models::ImportOsbResult = self.sb.exec(json!({ "op": "Generator.importOsb", "path": options.path }))?;\n        Ok(result.sprite_count)';
+      return [
+        'let mut request = json!({ "op": "Generator.importOsb", "path": options.path });',
+        'if let Some(detect_loops) = options.detect_loops { request["detectLoops"] = json!(detect_loops); }',
+        'let result: models::ImportOsbResult = self.sb.exec(request)?;',
+        'Ok(result.sprite_count)',
+      ].join('\n');
     case 'Generator.getLayer':
       return [
         'let mut request = json!({ "op": "Generator.getLayer" });',

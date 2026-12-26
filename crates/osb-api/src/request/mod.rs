@@ -27,6 +27,38 @@ pub struct TextRequest {
     pub text: String,
 }
 
+/// A request parsing storyboard text into the storyboard model.
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+pub struct ParseStoryboardRequest {
+    /// The `.osb` or `.osu [Events]` text payload.
+    pub text: String,
+    /// Detect consistently repeating commands and turn them into loop groups
+    /// (default `true`; `false` keeps the authored command layout).
+    #[serde(
+        default,
+        rename = "detectLoops",
+        alias = "detect_loops",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub detect_loops: Option<bool>,
+}
+
+/// A request importing an `.osb` file from disk.
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+pub struct ImportOsbRequest {
+    /// The `.osb` file path.
+    pub path: String,
+    /// Detect consistently repeating commands and turn them into loop groups
+    /// (default `true`; `false` keeps the authored command layout).
+    #[serde(
+        default,
+        rename = "detectLoops",
+        alias = "detect_loops",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub detect_loops: Option<bool>,
+}
+
 /// An FFT request against a `.wav` file.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]

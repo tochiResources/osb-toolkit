@@ -31,7 +31,10 @@ pub use helpers::{
     shift_commands, split_commands, timeline_commands, transform_command_channel,
     transform_command_values, KindedCommand,
 };
-pub use import::{import_osb, import_osb_file};
+pub use import::{
+    import_osb, import_osb_file, import_osb_file_with_options, import_osb_raw,
+    import_osb_with_options, ImportOsbOptions,
+};
 pub use layer::{Layer, OsbSample};
 pub use origin::{in_screen_bounds, origin_vector, resolve_anchor, resolve_anchor_3d};
 pub use runtime::{

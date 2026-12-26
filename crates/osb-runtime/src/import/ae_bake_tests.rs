@@ -1803,3 +1803,53 @@ fn preserves_effect_layer_effects_in_storyboard() {
     assert!(names.contains(&"Gaussian Blur"), "{names:?}");
     assert!(names.contains(&"Fill"), "{names:?}");
 }
+
+#[test]
+fn ae_bake_detects_repeating_command_loops_and_option_disables_it() {
+    let mut shape = shape_layer(10, "pulse");
+    shape.osb_layer = Some(OsbLayer::Foreground);
+    shape.channels.push(AeChannel {
+        property: "opacity".to_string(),
+        axis: String::new(),
+        keyframes: (0..=5)
+            .map(|index| AeKeyframe {
+                time: f64::from(index) * 100.0,
+                value: if index % 2 == 0 { 0.0 } else { 1.0 },
+                ..Default::default()
+            })
+            .collect(),
+    });
+    let project = make_project("Main", vec![shape]);
+
+    let options = AeStoryboardOptions {
+        composition: Some("Main".to_string()),
+        ..Default::default()
+    };
+    let mut raster = MockRasterizer::default();
+    let (mut storyboard, _) = from_ae_project_with(&project, &options, Some(&mut raster)).unwrap();
+    let sprite = &storyboard.layer(OsbLayer::Foreground).sprites()[0];
+    assert_eq!(sprite.loops().len(), 1, "{sprite:?}");
+    let group = &sprite.loops()[0];
+    assert_eq!(group.start_time, 0.0);
+    assert_eq!(group.count, 2);
+    assert_eq!(group.iteration_span(), 200.0);
+    assert_eq!(group.commands()[&CommandType::Fade].len(), 2);
+    assert_eq!(
+        sprite
+            .commands()
+            .get(&CommandType::Fade)
+            .map_or(0, Vec::len),
+        1
+    );
+
+    let options = AeStoryboardOptions {
+        composition: Some("Main".to_string()),
+        detect_loops: false,
+        ..Default::default()
+    };
+    let mut raster = MockRasterizer::default();
+    let (mut storyboard, _) = from_ae_project_with(&project, &options, Some(&mut raster)).unwrap();
+    let sprite = &storyboard.layer(OsbLayer::Foreground).sprites()[0];
+    assert!(sprite.loops().is_empty(), "{sprite:?}");
+    assert_eq!(sprite.commands()[&CommandType::Fade].len(), 5);
+}
