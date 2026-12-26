@@ -41,7 +41,7 @@ function main(): void {
             flip: true,
         });
         const parsedObj = Parsing.parseObj("v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n");
-        const parsedStl = attempt("Parsing.parseStl", () => Parsing.parseStl([0]));
+        const parsedStl = attempt("Parsing.parseStl", () => Parsing.parseStl(new Uint8Array([0])));
         const gltfJson = JSON.stringify({
             asset: { version: "2.0" },
             scenes: [{ nodes: [0] }],
@@ -57,7 +57,7 @@ function main(): void {
             accessors: [{ bufferView: 0, componentType: 5126, count: 3, type: "VEC3" }],
         });
         const parsedGltf = attempt("Parsing.parseGltf", () =>
-            Parsing.parseGltf([...new TextEncoder().encode(gltfJson)]),
+            Parsing.parseGltf(new TextEncoder().encode(gltfJson)),
         );
 
         console.log({
