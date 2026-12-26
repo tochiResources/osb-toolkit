@@ -136,9 +136,9 @@ namespace tochiRes.osbTK.Api
         /// Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="textRequest"></param>
+        /// <param name="parseStoryboardRequest"></param>
         /// <returns>Storyboard</returns>
-        Storyboard ParseStoryboard(TextRequest textRequest);
+        Storyboard ParseStoryboard(ParseStoryboardRequest parseStoryboardRequest);
 
         /// <summary>
         /// Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
@@ -147,7 +147,7 @@ namespace tochiRes.osbTK.Api
         /// Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="textRequest"></param>
+        /// <param name="parseStoryboardRequest"></param>
         /// <returns>ApiResponse of Storyboard</returns>
         #endregion Synchronous Operations
     }
@@ -275,10 +275,10 @@ namespace tochiRes.osbTK.Api
         /// Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="textRequest"></param>
+        /// <param name="parseStoryboardRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Storyboard</returns>
-        System.Threading.Tasks.Task<Storyboard> ParseStoryboardAsync(TextRequest textRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Storyboard> ParseStoryboardAsync(ParseStoryboardRequest parseStoryboardRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
@@ -287,7 +287,7 @@ namespace tochiRes.osbTK.Api
         /// Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="textRequest"></param>
+        /// <param name="parseStoryboardRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Storyboard)</returns>
         #endregion Asynchronous Operations
@@ -1092,11 +1092,11 @@ namespace tochiRes.osbTK.Api
         /// Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers. Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="textRequest"></param>
+        /// <param name="parseStoryboardRequest"></param>
         /// <returns>Storyboard</returns>
-        public Storyboard ParseStoryboard(TextRequest textRequest)
+        public Storyboard ParseStoryboard(ParseStoryboardRequest parseStoryboardRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Storyboard> localVarResponse = _ParseStoryboardWithHttpInfo(textRequest);
+            tochiRes.osbTK.Client.ApiResponse<Storyboard> localVarResponse = _ParseStoryboardWithHttpInfo(parseStoryboardRequest);
             return localVarResponse.Data;
         }
 
@@ -1104,13 +1104,13 @@ namespace tochiRes.osbTK.Api
         /// Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers. Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="textRequest"></param>
+        /// <param name="parseStoryboardRequest"></param>
         /// <returns>ApiResponse of Storyboard</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Storyboard> _ParseStoryboardWithHttpInfo(TextRequest textRequest)
+        protected tochiRes.osbTK.Client.ApiResponse<Storyboard> _ParseStoryboardWithHttpInfo(ParseStoryboardRequest parseStoryboardRequest)
         {
-            // verify the required parameter 'textRequest' is set
-            if (textRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'textRequest' when calling ParsingAPI->ParseStoryboard");
+            // verify the required parameter 'parseStoryboardRequest' is set
+            if (parseStoryboardRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'parseStoryboardRequest' when calling ParsingAPI->ParseStoryboard");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1129,7 +1129,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = textRequest;
+            localVarRequestOptions.Data = parseStoryboardRequest;
 
 
             // make the HTTP request
@@ -1148,12 +1148,12 @@ namespace tochiRes.osbTK.Api
         /// Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers. Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="textRequest"></param>
+        /// <param name="parseStoryboardRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Storyboard</returns>
-        public async System.Threading.Tasks.Task<Storyboard> ParseStoryboardAsync(TextRequest textRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Storyboard> ParseStoryboardAsync(ParseStoryboardRequest parseStoryboardRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Storyboard> localVarResponse = await _ParseStoryboardWithHttpInfoAsync(textRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Storyboard> localVarResponse = await _ParseStoryboardWithHttpInfoAsync(parseStoryboardRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1161,14 +1161,14 @@ namespace tochiRes.osbTK.Api
         /// Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers. Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="textRequest"></param>
+        /// <param name="parseStoryboardRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Storyboard)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Storyboard>> _ParseStoryboardWithHttpInfoAsync(TextRequest textRequest, System.Threading.CancellationToken cancellationToken = default)
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Storyboard>> _ParseStoryboardWithHttpInfoAsync(ParseStoryboardRequest parseStoryboardRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'textRequest' is set
-            if (textRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'textRequest' when calling ParsingAPI->ParseStoryboard");
+            // verify the required parameter 'parseStoryboardRequest' is set
+            if (parseStoryboardRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'parseStoryboardRequest' when calling ParsingAPI->ParseStoryboard");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1189,7 +1189,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = textRequest;
+            localVarRequestOptions.Data = parseStoryboardRequest;
 
 
             // make the HTTP request

@@ -20,6 +20,13 @@ import {
     SliderCurveTypeToWire,
     SliderCurveTypeToWireTyped,
 } from './SliderCurveType';
+import type { SliderSegment } from './SliderSegment';
+import {
+    SliderSegmentFromWire,
+    SliderSegmentFromWireTyped,
+    SliderSegmentToWire,
+    SliderSegmentToWireTyped,
+} from './SliderSegment';
 import type { Vector2 } from '../core/Vector2';
 import {
     Vector2FromWire,
@@ -35,11 +42,12 @@ import {
  */
 export interface SliderData {
     /**
-     * The control points.
+     * The control points, relative to the object's start position. The first
+     * point is the implicit `(0, 0)` slider start.
      */
     controlPoints: Array<Vector2>;
     /**
-     * The curve type.
+     * The first segment's curve type.
      */
     curveType: SliderCurveType;
     /**
@@ -54,6 +62,12 @@ export interface SliderData {
      * The number of slides (osu! `slides`).
      */
     repeats: number;
+    /**
+     * The explicit per-segment curve-type descriptors in path order. Always
+     * starts at index `0`; a new entry marks a shared control point where the
+     * next segment starts with its own curve type.
+     */
+    segments?: Array<SliderSegment>;
     /**
      * The final slider tip position.
      */
@@ -107,6 +121,7 @@ export function SliderDataFromWireTyped(json: any, ignoreDiscriminator: boolean)
         'pixelLength': json['pixelLength'],
         'repeatCount': json['repeatCount'],
         'repeats': json['repeats'],
+        'segments': json['segments'] == null ? undefined : ((json['segments'] as Array<any>).map(SliderSegmentFromWire)),
         'tipPosition': Vector2FromWire(json['tipPosition']),
         'travelCount': json['travelCount'],
         'travelDuration': json['travelDuration'],
@@ -135,6 +150,7 @@ export function SliderDataToWireTyped(value?: SliderData | null, ignoreDiscrimin
         'pixelLength': value['pixelLength'],
         'repeatCount': value['repeatCount'],
         'repeats': value['repeats'],
+        'segments': value['segments'] == null ? undefined : ((value['segments'] as Array<any>).map(SliderSegmentToWire)),
         'tipPosition': Vector2ToWire(value['tipPosition']),
         'travelCount': value['travelCount'],
         'travelDuration': value['travelDuration'],

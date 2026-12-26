@@ -48,6 +48,37 @@ public final class BridgeInterceptor implements Interceptor {
         this.binaryBridge = binaryBridge;
     }
 
+    /** Whether an IO operation carries raw bytes outside the JSON metadata. */
+    public static boolean isRawIoOp(String operation) {
+        return switch (operation) {
+            case "IO.read",
+                    "IO.readSync",
+                    "IO.readBuffer",
+                    "IO.readBufferSync",
+                    "IO.readBlob",
+                    "IO.readBlobSync",
+                    "IO.write",
+                    "IO.writeSync",
+                    "IO.writeBuffer",
+                    "IO.writeBufferSync",
+                    "IO.writeBlob",
+                    "IO.writeBlobSync",
+                    "IO.append",
+                    "IO.appendSync",
+                    "IO.appendBuffer",
+                    "IO.appendBufferSync",
+                    "IO.appendBlob",
+                    "IO.appendBlobSync",
+                    "IO.readStreamChunk",
+                    "IO.readStreamChunkSync",
+                    "IO.writeStreamChunk",
+                    "IO.writeStreamChunkSync",
+                    "IO.closeWriteStream",
+                    "IO.closeWriteStreamSync" -> true;
+            default -> false;
+        };
+    }
+
     /** Selects the global filesystem context attached to bridge requests. */
     public static void setFilesystemContext(String filesystem) {
         filesystemContext = filesystem == null || filesystem.isBlank() ? "native" : filesystem;

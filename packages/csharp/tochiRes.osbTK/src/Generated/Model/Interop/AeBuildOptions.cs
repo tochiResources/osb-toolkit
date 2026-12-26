@@ -42,13 +42,15 @@ namespace tochiRes.osbTK.Model
         /// <param name="mapsetPath">Mapset folder used to resolve relative footage, audio and sample paths and read their dimensions. Paths stay as written when unset..</param>
         /// <param name="maxLayersPerComp">Cap layers per composition; overflow layers are placed in nested sub-compositions (&#x60;0&#x60;/unset &#x3D; no cap)..</param>
         /// <param name="planOptions">Plan options used when &#x60;storyboard&#x60; is converted to an import plan (ignored when &#x60;plan&#x60; is given directly)..</param>
-        public AeBuildOptions(double? fps = default, double? keyframeOffsetMs = default, string mapsetPath = default, int? maxLayersPerComp = default, ImportPlanOptions planOptions = default)
+        /// <param name="projectPath">Project folder used for generated &#x60;.aetoosb&#x60; cache sidecars (for example WAV audio converted for After Effects). Falls back to the mapset folder only when unset..</param>
+        public AeBuildOptions(double? fps = default, double? keyframeOffsetMs = default, string mapsetPath = default, int? maxLayersPerComp = default, ImportPlanOptions planOptions = default, string projectPath = default)
         {
             this.Fps = fps;
             this.KeyframeOffsetMs = keyframeOffsetMs;
             this.MapsetPath = mapsetPath;
             this.MaxLayersPerComp = maxLayersPerComp;
             this.PlanOptions = planOptions;
+            this.ProjectPath = projectPath;
         }
 
         /// <summary>
@@ -87,6 +89,13 @@ namespace tochiRes.osbTK.Model
         public ImportPlanOptions PlanOptions { get; set; }
 
         /// <summary>
+        /// Project folder used for generated &#x60;.aetoosb&#x60; cache sidecars (for example WAV audio converted for After Effects). Falls back to the mapset folder only when unset.
+        /// </summary>
+        /// <value>Project folder used for generated &#x60;.aetoosb&#x60; cache sidecars (for example WAV audio converted for After Effects). Falls back to the mapset folder only when unset.</value>
+        [DataMember(Name = "projectPath", EmitDefaultValue = true)]
+        public string ProjectPath { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -99,6 +108,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  MapsetPath: ").Append(MapsetPath).Append("\n");
             sb.Append("  MaxLayersPerComp: ").Append(MaxLayersPerComp).Append("\n");
             sb.Append("  PlanOptions: ").Append(PlanOptions).Append("\n");
+            sb.Append("  ProjectPath: ").Append(ProjectPath).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

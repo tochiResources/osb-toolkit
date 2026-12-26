@@ -796,6 +796,36 @@ export function isBeatmapCreateOptions(value: unknown): value is BeatmapCreateOp
 }
 
 /**
+ * A request to resolve a beatmap's hitsound timeline.
+ */
+export interface BeatmapHitsoundOptions {
+    /**
+     * Additional timing offset in milliseconds added to every event.
+     */
+    audioOffset?: number | null;
+    /**
+     * The mapset folder (or `.osz` archive / `.osu` file) used for beatmap
+     * hitsound samples that select a custom sample bank.
+     */
+    mapsetPath?: string | null;
+    /**
+     * Prefer the skin's samples over the mapset's samples.
+     */
+    skinHitsounds?: boolean | null;
+    /**
+     * A skin folder path or `.osk` archive (default: the bundled skin).
+     */
+    skinPath?: string | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link BeatmapHitsoundOptions}. */
+export function isBeatmapHitsoundOptions(value: unknown): value is BeatmapHitsoundOptions {
+    return typeof value === 'object' && value !== null && ('audioOffset' in value || 'mapsetPath' in value || 'skinHitsounds' in value || 'skinPath' in value);
+}
+
+/**
  * A request naming a beatmap difficulty.
  */
 export interface BeatmapNameOptions {
@@ -22214,13 +22244,13 @@ export function isHelperOptions(value: unknown): value is HelperOptions {
 }
 
 /**
- * A position query against a beatmap's hit objects.
+ * A position query against one hit object.
  */
 export interface HitObjectPositionOptions {
     /**
-     * The zero-based index in the beatmap's hit-object list.
+     * The hit object to sample (only this object is sent, not its beatmap).
      */
-    index: number;
+    hitObject: HitObject;
     /**
      * The query time in milliseconds.
      */
@@ -22231,7 +22261,7 @@ export interface HitObjectPositionOptions {
 
 /** Type guard for {@link HitObjectPositionOptions}. */
 export function isHitObjectPositionOptions(value: unknown): value is HitObjectPositionOptions {
-    return typeof value === 'object' && value !== null && ('index' in value && 'time' in value);
+    return typeof value === 'object' && value !== null && ('hitObject' in value && 'time' in value);
 }
 
 /**
@@ -22701,6 +22731,28 @@ export interface ImageResizeOptions {
 /** Type guard for {@link ImageResizeOptions}. */
 export function isImageResizeOptions(value: unknown): value is ImageResizeOptions {
     return typeof value === 'object' && value !== null && ('output' in value && 'path' in value);
+}
+
+/**
+ * A request importing an `.osb` file from disk.
+ */
+export interface ImportOsbOptions {
+    /**
+     * Detect consistently repeating commands and turn them into loop groups
+     * (default `true`; `false` keeps the authored command layout).
+     */
+    detectLoops?: boolean | null;
+    /**
+     * The `.osb` file path.
+     */
+    path: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link ImportOsbOptions}. */
+export function isImportOsbOptions(value: unknown): value is ImportOsbOptions {
+    return typeof value === 'object' && value !== null && ('path' in value);
 }
 
 /**
@@ -28368,6 +28420,28 @@ export function isParseObjOptions(value: unknown): value is ParseObjOptions {
 }
 
 /**
+ * A request parsing storyboard text into the storyboard model.
+ */
+export interface ParseStoryboardOptions {
+    /**
+     * Detect consistently repeating commands and turn them into loop groups
+     * (default `true`; `false` keeps the authored command layout).
+     */
+    detectLoops?: boolean | null;
+    /**
+     * The `.osb` or `.osu [Events]` text payload.
+     */
+    text: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link ParseStoryboardOptions}. */
+export function isParseStoryboardOptions(value: unknown): value is ParseStoryboardOptions {
+    return typeof value === 'object' && value !== null && ('text' in value);
+}
+
+/**
  * A request carrying a single file path.
  */
 export interface PathOptions {
@@ -30973,8 +31047,7 @@ export interface StoryboardVideoOptions {
     /**
      * The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`.
      * The container follows the output's extension (`.mp4`, `.mov`, `.webm`,
-     * `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264,
-     * HEVC, VP8, VP9, AV1 or ProRes).
+     * `.mkv`, ...).
      */
     codec?: VideoCodec | null;
     /**
@@ -31021,6 +31094,13 @@ export interface StoryboardVideoOptions {
      * Gameplay rendering options and per-element visibility toggles.
      */
     gameplay?: GameplayOptions | null;
+    /**
+     * Opacity of the whole gameplay composite (all hit objects, follow
+     * points, overlays and the replay cursor grouped together), from `0`
+     * (transparent) to `1` (opaque; default). The composite is flattened
+     * before fading, so hit-object pieces never show through each other.
+     */
+    gameplayOpacity?: number | null;
     /**
      * Preferred GPU adapter name substring.
      */
@@ -31107,11 +31187,12 @@ export interface StoryboardVideoOptions {
      */
     replayPath?: string | null;
     /**
-     * The storyboard playfield width (default `640`).
+     * The storyboard playfield width in pixels (default `854`, the widescreen
+     * field centered on `x = 320` with bounds `-107..747`).
      */
     resolutionX?: number | null;
     /**
-     * The storyboard playfield height (default `480`).
+     * The storyboard playfield height in pixels (default `480`).
      */
     resolutionY?: number | null;
     /**
@@ -31129,9 +31210,10 @@ export interface StoryboardVideoOptions {
      */
     skinPath?: string | null;
     /**
-     * The start time in seconds (default: the beatmap audio timeline's start,
-     * usually `0`; an explicit negative pre-roll starts at the storyboard's
-     * first command).
+     * The start time in seconds in the beatmap/audio timeline (default: the
+     * beatmap's `PreviewTime` when set, otherwise `0` for a beatmap/audio
+     * timeline or the storyboard's first command without one; negative
+     * storyboard pre-roll is preserved by shifting).
      */
     start?: number | null;
     /**
@@ -31139,6 +31221,12 @@ export interface StoryboardVideoOptions {
      * fully black); values above `1` are treated as percentages.
      */
     storyboardDim?: number | null;
+    /**
+     * Opacity of the storyboard composite (all storyboard sprites grouped
+     * together, above and below the gameplay layer), from `0` (transparent)
+     * to `1` (opaque; default). The composite is flattened before fading.
+     */
+    storyboardOpacity?: number | null;
     /**
      * The `.osb` storyboard text.
      */

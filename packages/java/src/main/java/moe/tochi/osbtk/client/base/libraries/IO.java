@@ -11,6 +11,7 @@ import moe.tochi.osbtk.model.ExportOsuRequest;
 import moe.tochi.osbtk.model.ExportOsuResult;
 import moe.tochi.osbtk.model.ExportSettings;
 import moe.tochi.osbtk.model.ExportStoryboardRequest;
+import moe.tochi.osbtk.model.ImportOsbRequest;
 import moe.tochi.osbtk.model.InjectOsuEventsRequest;
 import moe.tochi.osbtk.model.IoBlob;
 import moe.tochi.osbtk.model.IoBuffer;
@@ -46,6 +47,7 @@ import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.client.ExportOsbOptions;
 import moe.tochi.osbtk.client.ExportOsuOptions;
 import moe.tochi.osbtk.client.ExportStoryboardOptions;
+import moe.tochi.osbtk.client.ImportOsbOptions;
 import moe.tochi.osbtk.client.InjectOsuEventsOptions;
 import moe.tochi.osbtk.client.IoCreateTempDirOptions;
 import moe.tochi.osbtk.client.IoListEntriesOptions;
@@ -792,23 +794,36 @@ public abstract class IO {
     /**
      * Read a .osb storyboard file and parse it into the typed storyboard model.
      *
-     * @param path The input file path.
+     * @param path The `.osb` file path.
      *
      * @return The parsed storyboard
      */
     public static moe.tochi.osbtk.model.Storyboard importOsb(String path) throws ApiException {
-        return importOsb(PathOptions.builder().path(path).build());
+        return importOsb(ImportOsbOptions.builder().path(path).build());
     }
 
     /**
      * Read a .osb storyboard file and parse it into the typed storyboard model.
      *
-     * @param options A request carrying a single file path.
+     * @param path The `.osb` file path.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The parsed storyboard
      */
-    public static moe.tochi.osbtk.model.Storyboard importOsb(PathOptions options) throws ApiException {
-        return new IOAPI(configuration()).importOsb(new PathRequest()
+    public static moe.tochi.osbtk.model.Storyboard importOsb(String path, ImportOsbOptions.Builder options) throws ApiException {
+        return importOsb(options.path(path).build());
+    }
+
+    /**
+     * Read a .osb storyboard file and parse it into the typed storyboard model.
+     *
+     * @param options A request importing an `.osb` file from disk.
+     *
+     * @return The parsed storyboard
+     */
+    public static moe.tochi.osbtk.model.Storyboard importOsb(ImportOsbOptions options) throws ApiException {
+        return new IOAPI(configuration()).importOsb(new ImportOsbRequest()
+            .detectLoops(options.detectLoops)
             .path(options.path));
     }
 

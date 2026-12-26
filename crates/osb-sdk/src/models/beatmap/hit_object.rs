@@ -50,6 +50,9 @@ pub struct HitObject {
     /// Whether the object starts a new combo.
     #[serde(rename = "newCombo")]
     pub new_combo: bool,
+    /// Resolved per-node samples for sliders (head, repeats..., tail).
+    #[serde(rename = "nodeSamples", skip_serializing_if = "Option::is_none")]
+    pub node_samples: Option<Vec<models::HitSample>>,
     /// The optional custom sample filename.
     #[serde(rename = "samplePath")]
     pub sample_path: String,
@@ -121,6 +124,7 @@ impl HitObject {
             flags,
             kind,
             new_combo,
+            node_samples: None,
             sample_path,
             sample_set,
             slider: None,

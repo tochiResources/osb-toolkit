@@ -123,17 +123,6 @@ func (c *beatmapBase) HitObjectCount(ctx context.Context) (float64, *http.Respon
 	return value.Value, resp, nil
 }
 
-// HitObjectPositionAt: Return the position of a beatmap's hit object at a time, following slider paths and repeats.
-//
-// ctx: The request context.
-// options: A position query against a beatmap's hit objects.
-//
-// returns: The hit object's position
-func (c *beatmapBase) HitObjectPositionAt(ctx context.Context, options osbClient.HitObjectPositionOptions) (*osb.Vector2, *http.Response, error) {
-	body := osb.NewHitObjectPositionRequest(runtimeBindingValue[osb.Beatmap](c.value), options.Index, options.Time)
-	return c.api.HitObjectPositionAt(ctx).HitObjectPositionRequest(*body).Execute()
-}
-
 // HitObjects: Return the beatmap's hit objects with their geometry, timing and sample data.
 //
 // ctx: The request context.
@@ -142,6 +131,29 @@ func (c *beatmapBase) HitObjectPositionAt(ctx context.Context, options osbClient
 func (c *beatmapBase) HitObjects(ctx context.Context) (*osb.HitObjectsResult, *http.Response, error) {
 	body := osb.NewBeatmapValueRequest(runtimeBindingValue[osb.Beatmap](c.value))
 	return c.api.HitObjects(ctx).BeatmapValueRequest(*body).Execute()
+}
+
+// Hitsounds: Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+//
+// ctx: The request context.
+// options: A request to resolve a beatmap's hitsound timeline.
+//
+// returns: The resolved hitsound timeline
+func (c *beatmapBase) Hitsounds(ctx context.Context, options osbClient.BeatmapHitsoundOptions) (*osb.HitsoundsResult, *http.Response, error) {
+	body := osb.NewBeatmapHitsoundRequest(runtimeBindingValue[osb.Beatmap](c.value))
+	if options.AudioOffset != nil {
+		body.SetAudioOffset(*options.AudioOffset)
+	}
+	if options.MapsetPath != nil {
+		body.SetMapsetPath(*options.MapsetPath)
+	}
+	if options.SkinHitsounds != nil {
+		body.SetSkinHitsounds(*options.SkinHitsounds)
+	}
+	if options.SkinPath != nil {
+		body.SetSkinPath(*options.SkinPath)
+	}
+	return c.api.Hitsounds(ctx).BeatmapHitsoundRequest(*body).Execute()
 }
 
 // Info: Return the beatmap's metadata, timing points and hit objects.

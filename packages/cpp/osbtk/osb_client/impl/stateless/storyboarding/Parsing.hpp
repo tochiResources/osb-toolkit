@@ -71,13 +71,18 @@ inline Json ParsingBase::parse_stl(std::vector<int> bytes, ParseBytesOptions pos
     return ParsingBase::parse_stl(positional_options);
 }
 
-inline Json ParsingBase::parse_storyboard(const TextRequestOptions& options) {
+inline Json ParsingBase::parse_storyboard(const ParseStoryboardOptions& options) {
     return detail::call(configuration(), "Parsing.parseStoryboard", request_json(options));
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json ParsingBase::parse_storyboard(T&& value) {
-    TextRequestOptions positional_options;
+    ParseStoryboardOptions positional_options;
     positional_options.text = std::forward<T>(value);
+    return ParsingBase::parse_storyboard(positional_options);
+}
+
+inline Json ParsingBase::parse_storyboard(std::string text, ParseStoryboardOptions positional_options) {
+    positional_options.text = text;
     return ParsingBase::parse_storyboard(positional_options);
 }
 

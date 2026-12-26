@@ -355,6 +355,20 @@ inline std::string request_json(const CommandVectorCreateOptions& value) {
     return body;
 }
 
+inline std::string request_json(const HitObjectPositionOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("hitObject", json(value.hit_object));
+    add("time", sdk::detail::number(value.time));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const OriginGetOriginVectorOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -442,6 +456,20 @@ inline std::string request_json(const ParseObjOptions& value) {
     };
     if (value.parse_options) add("parseOptions", json(*value.parse_options));
     add("text", sdk::detail::quote(value.text));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ParseStoryboardOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("text", sdk::detail::quote(value.text));
+    if (value.detect_loops) add("detectLoops", (*value.detect_loops ? "true" : "false"));
     body += "}";
     return body;
 }

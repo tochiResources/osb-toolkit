@@ -26,6 +26,9 @@ pub struct GameplayElementToggles {
     /// Draw the replay cursor trail.
     #[serde(rename = "cursorTrail", skip_serializing_if = "Option::is_none")]
     pub cursor_trail: Option<bool>,
+    /// Draw follow points between consecutive hit objects.
+    #[serde(rename = "followPoints", skip_serializing_if = "Option::is_none")]
+    pub follow_points: Option<bool>,
     /// Draw hit circles.
     #[serde(rename = "hitcircle", skip_serializing_if = "Option::is_none")]
     pub hitcircle: Option<bool>,
@@ -66,6 +69,7 @@ impl GameplayElementToggles {
             combo_numbers: None,
             cursor: None,
             cursor_trail: None,
+            follow_points: None,
             hitcircle: None,
             hitcircle_overlay: None,
             slider_ball: None,

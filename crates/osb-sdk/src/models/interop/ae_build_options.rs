@@ -38,14 +38,6 @@ pub struct AeBuildOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub mapset_path: Option<Option<String>>,
-    /// Project folder used for generated `.aetoosb` cache sidecars (for example WAV audio converted for After Effects). Falls back to the mapset folder only when unset.
-    #[serde(
-        rename = "projectPath",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub project_path: Option<Option<String>>,
     /// Cap layers per composition; overflow layers are placed in nested sub-compositions (`0`/unset = no cap).
     #[serde(
         rename = "maxLayersPerComp",
@@ -62,6 +54,14 @@ pub struct AeBuildOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub plan_options: Option<Option<Box<models::ImportPlanOptions>>>,
+    /// Project folder used for generated `.aetoosb` cache sidecars (for example WAV audio converted for After Effects). Falls back to the mapset folder only when unset.
+    #[serde(
+        rename = "projectPath",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub project_path: Option<Option<String>>,
 }
 
 impl AeBuildOptions {
@@ -71,9 +71,9 @@ impl AeBuildOptions {
             fps: None,
             keyframe_offset_ms: None,
             mapset_path: None,
-            project_path: None,
             max_layers_per_comp: None,
             plan_options: None,
+            project_path: None,
         }
     }
 }

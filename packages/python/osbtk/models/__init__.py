@@ -9,6 +9,7 @@ from osbtk.models.api.audio.fft_result import FftResult
 from osbtk.models.api.audio.get_fft_request import GetFftRequest
 from osbtk.models.api.beatmap.beatmap_configure_request import BeatmapConfigureRequest
 from osbtk.models.api.beatmap.beatmap_create_request import BeatmapCreateRequest
+from osbtk.models.api.beatmap.beatmap_hitsound_request import BeatmapHitsoundRequest
 from osbtk.models.api.beatmap.beatmap_name_request import BeatmapNameRequest
 from osbtk.models.api.beatmap.beatmap_time_request import BeatmapTimeRequest
 from osbtk.models.api.beatmap.beatmap_value_request import BeatmapValueRequest
@@ -20,6 +21,7 @@ from osbtk.models.api.beatmap.control_points_result import ControlPointsResult
 from osbtk.models.api.beatmap.difficulty_range_request import DifficultyRangeRequest
 from osbtk.models.api.beatmap.hit_object_position_request import HitObjectPositionRequest
 from osbtk.models.api.beatmap.hit_objects_result import HitObjectsResult
+from osbtk.models.api.beatmap.hitsounds_result import HitsoundsResult
 from osbtk.models.api.beatmap.load_beatmap_result import LoadBeatmapResult
 from osbtk.models.api.beatmap.optional_beatmap_result import OptionalBeatmapResult
 from osbtk.models.api.beatmap.optional_control_point_result import OptionalControlPointResult
@@ -690,10 +692,12 @@ from osbtk.models.api.optimize.optimize_result import OptimizeResult
 from osbtk.models.api.optimize.optimize_smooth_keyframes_request import OptimizeSmoothKeyframesRequest
 from osbtk.models.api.optimize.optimize_storyboard_request import OptimizeStoryboardRequest
 from osbtk.models.api.orientation.orientation_resolve_request import OrientationResolveRequest
+from osbtk.models.api.parsing.import_osb_request import ImportOsbRequest
 from osbtk.models.api.parsing.import_osb_result import ImportOsbResult
 from osbtk.models.api.parsing.parse_bytes_request import ParseBytesRequest
 from osbtk.models.api.parsing.parse_obj_request import ParseObjRequest
 from osbtk.models.api.parsing.parse_osb_result import ParseOsbResult
+from osbtk.models.api.parsing.parse_storyboard_request import ParseStoryboardRequest
 from osbtk.models.api.procedural.sprite_generate_request import SpriteGenerateRequest
 from osbtk.models.api.procedural.sprite_manifest_result import SpriteManifestResult
 from osbtk.models.api.project.asset_copy_plan_request import AssetCopyPlanRequest
@@ -989,10 +993,14 @@ from osbtk.models.beatmap.beatmap_break import BeatmapBreak
 from osbtk.models.beatmap.control_point import ControlPoint
 from osbtk.models.beatmap.hit_object import HitObject
 from osbtk.models.beatmap.hit_object_kind import HitObjectKind
+from osbtk.models.beatmap.hit_sample import HitSample
+from osbtk.models.beatmap.hitsound_event import HitsoundEvent
+from osbtk.models.beatmap.hitsound_sample import HitsoundSample
 from osbtk.models.beatmap.osz_manifest import OszManifest
 from osbtk.models.beatmap.sample_set import SampleSet
 from osbtk.models.beatmap.slider_curve_type import SliderCurveType
 from osbtk.models.beatmap.slider_data import SliderData
+from osbtk.models.beatmap.slider_segment import SliderSegment
 from osbtk.models.beatmap.timing_tick import TimingTick
 from osbtk.models.color.color_apply_op import ColorApplyOp
 from osbtk.models.color.color_name import ColorName

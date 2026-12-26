@@ -550,17 +550,29 @@ public abstract class IO
     /// <summary>
     /// Read a .osb storyboard file and parse it into the typed storyboard model.
     /// </summary>
-    /// <param name="path">The input file path.</param>
+    /// <param name="path">The `.osb` file path.</param>
     /// <returns>The parsed storyboard</returns>
     public static Model.Storyboard ImportOsb(string path) =>
-        ImportOsb(new PathOptions { Path = path });
+        ImportOsb(new ImportOsbOptions { Path = path });
 
     /// <summary>
     /// Read a .osb storyboard file and parse it into the typed storyboard model.
     /// </summary>
-    /// <param name="options">A request carrying a single file path.</param>
+    /// <param name="path">The `.osb` file path.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
     /// <returns>The parsed storyboard</returns>
-    public static Model.Storyboard ImportOsb(PathOptions options) => Api.ImportOsb(new Model.PathRequest(path: options.Path));
+    public static Model.Storyboard ImportOsb(string path, ImportOsbOptions options)
+    {
+        options.Path = path;
+        return ImportOsb(options);
+    }
+
+    /// <summary>
+    /// Read a .osb storyboard file and parse it into the typed storyboard model.
+    /// </summary>
+    /// <param name="options">A request importing an `.osb` file from disk.</param>
+    /// <returns>The parsed storyboard</returns>
+    public static Model.Storyboard ImportOsb(ImportOsbOptions options) => Api.ImportOsb(new Model.ImportOsbRequest(detectLoops: options.DetectLoops, path: options.Path));
 
     /// <summary>
     /// Read a .osu beatmap file and parse it into the typed beatmap model.

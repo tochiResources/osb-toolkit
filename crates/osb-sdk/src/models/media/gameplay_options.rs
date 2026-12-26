@@ -32,6 +32,9 @@ pub struct GameplayOptions {
     /// Per-element visibility toggles.
     #[serde(rename = "elements", skip_serializing_if = "Option::is_none")]
     pub elements: Option<Box<models::GameplayElementToggles>>,
+    /// Whether to draw follow points between hit objects.
+    #[serde(rename = "followPoints", skip_serializing_if = "Option::is_none")]
+    pub follow_points: Option<bool>,
     /// Whether to draw hit circles.
     #[serde(rename = "hitcircle", skip_serializing_if = "Option::is_none")]
     pub hitcircle: Option<bool>,
@@ -93,6 +96,7 @@ impl GameplayOptions {
             cursor: None,
             cursor_trail: None,
             elements: None,
+            follow_points: None,
             hitcircle: None,
             hitcircle_overlay: None,
             layer: None,

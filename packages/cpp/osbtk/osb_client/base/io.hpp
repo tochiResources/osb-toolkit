@@ -213,10 +213,13 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static double file_size_sync(T&& value);
 
     /// Read a .osb storyboard file and parse it into the typed storyboard model.
-    static Json import_osb(const PathOptions& options);
+    static Json import_osb(const ImportOsbOptions& options);
 
     /// Read a .osb storyboard file and parse it into the typed storyboard model.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json import_osb(T&& value);
+
+    /// Read a .osb storyboard file and parse it into the typed storyboard model.
+    static Json import_osb(std::string path, ImportOsbOptions positional_options);
 
     /// Read a .osu beatmap file and parse it into the typed beatmap model.
     static sdk::Beatmap import_osu(const PathOptions& options);

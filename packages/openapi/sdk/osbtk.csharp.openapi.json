@@ -745,6 +745,15 @@
             ],
             "description": "Plan options used when `storyboard` is converted to an import plan\n(ignored when `plan` is given directly).",
             "x-osbtk-sdk-name": "PlanOptions"
+          },
+          "projectPath": {
+            "default": null,
+            "description": "Project folder used for generated `.aetoosb` cache sidecars (for\nexample WAV audio converted for After Effects). Falls back to the\nmapset folder only when unset.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "ProjectPath"
           }
         },
         "type": "object"
@@ -1287,6 +1296,7 @@
               "type": "integer"
             },
             "type": "array",
+            "x-osbtk-bytes": true,
             "x-osbtk-sdk-name": "Trailer"
           }
         },
@@ -1314,6 +1324,7 @@
               "type": "integer"
             },
             "type": "array",
+            "x-osbtk-bytes": true,
             "x-osbtk-sdk-name": "Data"
           },
           "id": {
@@ -1374,6 +1385,7 @@
               "type": "integer"
             },
             "type": "array",
+            "x-osbtk-bytes": true,
             "x-osbtk-sdk-name": "Bytes"
           },
           "format": {
@@ -3443,6 +3455,7 @@
               "type": "integer"
             },
             "type": "array",
+            "x-osbtk-bytes": true,
             "x-osbtk-sdk-name": "Bytes"
           },
           "checksum": {
@@ -4122,6 +4135,7 @@
               "type": "integer"
             },
             "type": "array",
+            "x-osbtk-bytes": true,
             "x-osbtk-sdk-name": "Tail"
           },
           "vertices": {
@@ -4147,6 +4161,7 @@
               "type": "integer"
             },
             "type": "array",
+            "x-osbtk-bytes": true,
             "x-osbtk-sdk-name": "Bytes"
           },
           "options": {
@@ -5931,6 +5946,12 @@
             "description": "The osu! layer for layers without an assigned one (`Background`).",
             "x-osbtk-sdk-name": "DefaultLayer"
           },
+          "detectLoops": {
+            "default": true,
+            "description": "Detect consistently repeating commands baked from keyframes and turn\nthem into loop groups (default `true`).",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "DetectLoops"
+          },
           "diskCache": {
             "default": false,
             "description": "Store generated textures and frames on disk instead of only in memory.",
@@ -7361,6 +7382,7 @@
               "type": "integer"
             },
             "type": "array",
+            "x-osbtk-bytes": true,
             "x-osbtk-sdk-name": "Bytes"
           },
           "report": {
@@ -7643,6 +7665,7 @@
               "type": "integer"
             },
             "type": "array",
+            "x-osbtk-bytes": true,
             "x-osbtk-sdk-name": "Bytes"
           },
           "path": {
@@ -9073,6 +9096,53 @@
             "x-osbtk-sdk-name": "Version"
           }
         },
+        "type": "object"
+      },
+      "BeatmapHitsoundRequest": {
+        "description": "A request to resolve a beatmap's hitsound timeline.",
+        "properties": {
+          "audioOffset": {
+            "description": "Additional timing offset in milliseconds added to every event.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "AudioOffset"
+          },
+          "beatmap": {
+            "$ref": "#/components/schemas/Beatmap",
+            "description": "The beatmap whose hit objects are resolved.",
+            "x-osbtk-sdk-name": "Beatmap"
+          },
+          "mapsetPath": {
+            "description": "The mapset folder (or `.osz` archive / `.osu` file) used for beatmap\nhitsound samples that select a custom sample bank.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "MapsetPath"
+          },
+          "skinHitsounds": {
+            "description": "Prefer the skin's samples over the mapset's samples.",
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "SkinHitsounds"
+          },
+          "skinPath": {
+            "description": "A skin folder path or `.osk` archive (default: the bundled skin).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "SkinPath"
+          }
+        },
+        "required": [
+          "beatmap"
+        ],
         "type": "object"
       },
       "BeatmapNameRequest": {
@@ -51381,6 +51451,14 @@
       "ExportSettings": {
         "description": "Writer/export controls for `.osb` text output.",
         "properties": {
+          "detectLoops": {
+            "description": "Detect consistently repeating commands and export them as loop groups\n(default `true`; `false` keeps the authored command layout).",
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "DetectLoops"
+          },
           "numberFormat": {
             "description": "Optional number format pattern (`F2` or `0.###`-style).",
             "type": [
@@ -52320,6 +52398,12 @@
             "type": "boolean",
             "x-osbtk-sdk-name": "CursorTrail"
           },
+          "followPoints": {
+            "default": true,
+            "description": "Draw follow points between consecutive hit objects.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "FollowPoints"
+          },
           "hitcircle": {
             "default": true,
             "description": "Draw hit circles.",
@@ -52424,6 +52508,7 @@
               "comboNumbers": true,
               "cursor": true,
               "cursorTrail": true,
+              "followPoints": true,
               "hitcircle": true,
               "hitcircleOverlay": true,
               "sliderBall": true,
@@ -52437,6 +52522,12 @@
             },
             "description": "Per-element visibility toggles.",
             "x-osbtk-sdk-name": "Elements"
+          },
+          "followPoints": {
+            "default": true,
+            "description": "Whether to draw follow points between hit objects.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "FollowPoints"
           },
           "hitcircle": {
             "default": true,
@@ -54643,6 +54734,14 @@
             "type": "boolean",
             "x-osbtk-sdk-name": "NewCombo"
           },
+          "nodeSamples": {
+            "description": "Resolved per-node samples for sliders (head, repeats..., tail).",
+            "items": {
+              "$ref": "#/components/schemas/HitSample"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "NodeSamples"
+          },
           "samplePath": {
             "description": "The optional custom sample filename.",
             "type": "string",
@@ -54737,18 +54836,12 @@
         "type": "string"
       },
       "HitObjectPositionRequest": {
-        "description": "A position query against a beatmap's hit objects.",
+        "description": "A position query against one hit object.",
         "properties": {
-          "beatmap": {
-            "$ref": "#/components/schemas/Beatmap",
-            "description": "The beatmap whose hit object is queried.",
-            "x-osbtk-sdk-name": "Beatmap"
-          },
-          "index": {
-            "description": "The zero-based index in the beatmap's hit-object list.",
-            "minimum": 0,
-            "type": "integer",
-            "x-osbtk-sdk-name": "Index"
+          "hitObject": {
+            "$ref": "#/components/schemas/HitObject",
+            "description": "The hit object to sample (only this object is sent, not its beatmap).",
+            "x-osbtk-sdk-name": "HitObject"
           },
           "time": {
             "description": "The query time in milliseconds.",
@@ -54758,8 +54851,7 @@
           }
         },
         "required": [
-          "beatmap",
-          "index",
+          "hitObject",
           "time"
         ],
         "type": "object"
@@ -54778,6 +54870,139 @@
         },
         "required": [
           "hitObjects"
+        ],
+        "type": "object"
+      },
+      "HitSample": {
+        "description": "One resolved sample specification for a hit object or slider node.",
+        "properties": {
+          "additions": {
+            "description": "The raw osu! hit-sound bitfield for this node.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Additions"
+          },
+          "additionsSampleSet": {
+            "$ref": "#/components/schemas/SampleSet",
+            "description": "The effective sample set for the hitsound additions.",
+            "x-osbtk-sdk-name": "AdditionsSampleSet"
+          },
+          "customSampleSet": {
+            "description": "The effective custom sample-set index (suffix used when `>= 2`).",
+            "format": "int32",
+            "type": "integer",
+            "x-osbtk-sdk-name": "CustomSampleSet"
+          },
+          "samplePath": {
+            "description": "The optional custom sample filename.",
+            "type": "string",
+            "x-osbtk-sdk-name": "SamplePath"
+          },
+          "sampleSet": {
+            "$ref": "#/components/schemas/SampleSet",
+            "description": "The effective sample set for the normal sample.",
+            "x-osbtk-sdk-name": "SampleSet"
+          },
+          "volume": {
+            "description": "The effective sample volume (`0..=100`).",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "Volume"
+          }
+        },
+        "required": [
+          "additions",
+          "sampleSet",
+          "additionsSampleSet",
+          "customSampleSet",
+          "volume",
+          "samplePath"
+        ],
+        "type": "object"
+      },
+      "HitsoundEvent": {
+        "description": "One scheduled hitsound event.",
+        "properties": {
+          "duration": {
+            "description": "When set, loop the sample for this many milliseconds.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Duration"
+          },
+          "sample": {
+            "description": "The index into `samples`.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Sample"
+          },
+          "time": {
+            "description": "The event start time in milliseconds.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "Time"
+          },
+          "volume": {
+            "description": "The playback volume (`0..=1`).",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "Volume"
+          }
+        },
+        "required": [
+          "time",
+          "sample",
+          "volume"
+        ],
+        "type": "object"
+      },
+      "HitsoundSample": {
+        "description": "One resolved hitsound sample.",
+        "properties": {
+          "extension": {
+            "description": "The sample file extension.",
+            "type": "string",
+            "x-osbtk-sdk-name": "Extension"
+          },
+          "name": {
+            "description": "The resolved sample's source key (`mapset:...` or `skin:...`).",
+            "type": "string",
+            "x-osbtk-sdk-name": "Name"
+          }
+        },
+        "required": [
+          "name",
+          "extension"
+        ],
+        "type": "object"
+      },
+      "HitsoundsResult": {
+        "description": "A resolved beatmap hitsound timeline.",
+        "properties": {
+          "events": {
+            "description": "The scheduled sample events in chronological order.",
+            "items": {
+              "$ref": "#/components/schemas/HitsoundEvent"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Events"
+          },
+          "samples": {
+            "description": "The resolved sample bank.",
+            "items": {
+              "$ref": "#/components/schemas/HitsoundSample"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Samples"
+          }
+        },
+        "required": [
+          "samples",
+          "events"
         ],
         "type": "object"
       },
@@ -55855,6 +56080,28 @@
         ],
         "type": "string"
       },
+      "ImportOsbRequest": {
+        "description": "A request importing an `.osb` file from disk.",
+        "properties": {
+          "detectLoops": {
+            "description": "Detect consistently repeating commands and turn them into loop groups\n(default `true`; `false` keeps the authored command layout).",
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "DetectLoops"
+          },
+          "path": {
+            "description": "The `.osb` file path.",
+            "type": "string",
+            "x-osbtk-sdk-name": "Path"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
       "ImportOsbResult": {
         "description": "The result of importing a `.osb` storyboard.",
         "properties": {
@@ -56139,6 +56386,12 @@
             ],
             "x-osbtk-sdk-name": "Composition"
           },
+          "detectLoops": {
+            "default": true,
+            "description": "Detect consistently repeating commands and turn them into loop groups\nbefore materializing the plan (default `true`).",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "DetectLoops"
+          },
           "height": {
             "default": null,
             "description": "The composition height; 480 by default.",
@@ -56331,6 +56584,7 @@
               "type": "integer"
             },
             "type": "array",
+            "x-osbtk-bytes": true,
             "x-osbtk-sdk-name": "Content"
           },
           "mimeType": {
@@ -56358,6 +56612,7 @@
               "type": "integer"
             },
             "type": "array",
+            "x-osbtk-bytes": true,
             "x-osbtk-sdk-name": "Content"
           }
         },
@@ -56550,6 +56805,7 @@
               "type": "integer"
             },
             "type": "array",
+            "x-osbtk-bytes": true,
             "x-osbtk-sdk-name": "Content"
           }
         },
@@ -56681,6 +56937,7 @@
               "type": "integer"
             },
             "type": "array",
+            "x-osbtk-bytes": true,
             "x-osbtk-sdk-name": "Content"
           },
           "done": {
@@ -56808,6 +57065,7 @@
               "type": "integer"
             },
             "type": "array",
+            "x-osbtk-bytes": true,
             "x-osbtk-sdk-name": "Content"
           },
           "path": {
@@ -56833,6 +57091,7 @@
               "type": "integer"
             },
             "type": "array",
+            "x-osbtk-bytes": true,
             "x-osbtk-sdk-name": "Content"
           },
           "filepath": {
@@ -56864,6 +57123,7 @@
               "type": "integer"
             },
             "type": "array",
+            "x-osbtk-bytes": true,
             "x-osbtk-sdk-name": "Content"
           },
           "id": {
@@ -66644,6 +66904,14 @@
             ],
             "x-osbtk-sdk-name": "DeduplicateSprites"
           },
+          "detectLoops": {
+            "description": "Detect consistently repeating commands and turn them into loop groups.",
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "DetectLoops"
+          },
           "flattenLoops": {
             "description": "Expand loop groups into repeated top-level commands.",
             "type": [
@@ -67011,6 +67279,12 @@
             "type": "integer",
             "x-osbtk-sdk-name": "Deduplicated"
           },
+          "loopsDetected": {
+            "description": "Repeating command runs detected and turned into loop groups.",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "LoopsDetected"
+          },
           "loopsFlattened": {
             "description": "Loop groups flattened into top-level commands.",
             "minimum": 0,
@@ -67068,6 +67342,7 @@
           "merged",
           "split",
           "loopsFlattened",
+          "loopsDetected",
           "triggersFlattened",
           "spritesDeduplicated",
           "spritesSorted",
@@ -67683,6 +67958,7 @@
               "type": "integer"
             },
             "type": "array",
+            "x-osbtk-bytes": true,
             "x-osbtk-sdk-name": "Bytes"
           },
           "parseOptions": {
@@ -67734,6 +68010,28 @@
         "required": [
           "layerCount",
           "spriteCount"
+        ],
+        "type": "object"
+      },
+      "ParseStoryboardRequest": {
+        "description": "A request parsing storyboard text into the storyboard model.",
+        "properties": {
+          "detectLoops": {
+            "description": "Detect consistently repeating commands and turn them into loop groups\n(default `true`; `false` keeps the authored command layout).",
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "DetectLoops"
+          },
+          "text": {
+            "description": "The `.osb` or `.osu [Events]` text payload.",
+            "type": "string",
+            "x-osbtk-sdk-name": "Text"
+          }
+        },
+        "required": [
+          "text"
         ],
         "type": "object"
       },
@@ -67989,6 +68287,7 @@
               "type": "integer"
             },
             "type": "array",
+            "x-osbtk-bytes": true,
             "x-osbtk-sdk-name": "Bytes"
           },
           "path": {
@@ -68047,6 +68346,7 @@
               "type": "integer"
             },
             "type": "array",
+            "x-osbtk-bytes": true,
             "x-osbtk-sdk-name": "Bytes"
           }
         },
@@ -68357,6 +68657,7 @@
               "type": "integer"
             },
             "type": "array",
+            "x-osbtk-bytes": true,
             "x-osbtk-sdk-name": "Bytes"
           },
           "manifestFile": {
@@ -72047,7 +72348,7 @@
         "description": "The geometry a slider needs to be written back to `.osu`.",
         "properties": {
           "controlPoints": {
-            "description": "The control points.",
+            "description": "The control points, relative to the object's start position. The first\npoint is the implicit `(0, 0)` slider start.",
             "items": {
               "$ref": "#/components/schemas/Vector2"
             },
@@ -72056,7 +72357,7 @@
           },
           "curveType": {
             "$ref": "#/components/schemas/SliderCurveType",
-            "description": "The curve type.",
+            "description": "The first segment's curve type.",
             "x-osbtk-sdk-name": "CurveType"
           },
           "pixelLength": {
@@ -72078,6 +72379,14 @@
             "minimum": 0,
             "type": "integer",
             "x-osbtk-sdk-name": "Repeats"
+          },
+          "segments": {
+            "description": "The explicit per-segment curve-type descriptors in path order. Always\nstarts at index `0`; a new entry marks a shared control point where the\nnext segment starts with its own curve type.",
+            "items": {
+              "$ref": "#/components/schemas/SliderSegment"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Segments"
           },
           "tipPosition": {
             "$ref": "#/components/schemas/Vector2",
@@ -72107,6 +72416,28 @@
           "repeatCount",
           "travelDuration",
           "tipPosition"
+        ],
+        "type": "object"
+      },
+      "SliderSegment": {
+        "description": "One curve-type segment of a slider path.",
+        "properties": {
+          "curveType": {
+            "$ref": "#/components/schemas/SliderCurveType",
+            "description": "The segment's curve type.",
+            "x-osbtk-sdk-name": "CurveType"
+          },
+          "startIndex": {
+            "description": "Index into `controlPoints` where this segment begins (the segment runs\nthrough the next segment's start index, inclusive).",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "StartIndex"
+          }
+        },
+        "required": [
+          "startIndex",
+          "curveType"
         ],
         "type": "object"
       },
@@ -74793,13 +75124,13 @@
             "oneOf": [
               {
                 "$ref": "#/components/schemas/VideoCodec",
-                "description": "The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`.\nThe container follows the output's extension (`.mp4`, `.mov`, `.webm`,\n`.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264,\nHEVC, VP8, VP9, AV1 or ProRes)."
+                "description": "The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`.\nThe container follows the output's extension (`.mp4`, `.mov`, `.webm`,\n`.mkv`, ...)."
               },
               {
                 "type": "null"
               }
             ],
-            "description": "The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`.\nThe container follows the output's extension (`.mp4`, `.mov`, `.webm`,\n`.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264,\nHEVC, VP8, VP9, AV1 or ProRes).",
+            "description": "The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`.\nThe container follows the output's extension (`.mp4`, `.mov`, `.webm`,\n`.mkv`, ...).",
             "x-osbtk-sdk-name": "Codec"
           },
           "cpuCores": {
@@ -74897,6 +75228,15 @@
             ],
             "description": "Gameplay rendering options and per-element visibility toggles.",
             "x-osbtk-sdk-name": "Gameplay"
+          },
+          "gameplayOpacity": {
+            "description": "Opacity of the whole gameplay composite (all hit objects, follow\npoints, overlays and the replay cursor grouped together), from `0`\n(transparent) to `1` (opaque; default). The composite is flattened\nbefore fading, so hit-object pieces never show through each other.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "GameplayOpacity"
           },
           "gpuAdapter": {
             "description": "Preferred GPU adapter name substring.",
@@ -75075,7 +75415,7 @@
             "x-osbtk-sdk-name": "ReplayPath"
           },
           "resolutionX": {
-            "description": "The storyboard playfield width (default `640`).",
+            "description": "The storyboard playfield width in pixels (default `854`, the widescreen\nfield centered on `x = 320` with bounds `-107..747`).",
             "format": "double",
             "type": [
               "number",
@@ -75084,7 +75424,7 @@
             "x-osbtk-sdk-name": "ResolutionX"
           },
           "resolutionY": {
-            "description": "The storyboard playfield height (default `480`).",
+            "description": "The storyboard playfield height in pixels (default `480`).",
             "format": "double",
             "type": [
               "number",
@@ -75114,7 +75454,7 @@
             "x-osbtk-sdk-name": "SkinPath"
           },
           "start": {
-            "description": "The start time in seconds (default: the beatmap audio timeline's start,\nusually `0`; an explicit negative pre-roll starts at the storyboard's\nfirst command).",
+            "description": "The start time in seconds in the beatmap/audio timeline (default: the\nbeatmap's `PreviewTime` when set, otherwise `0` for a beatmap/audio\ntimeline or the storyboard's first command without one; negative\nstoryboard pre-roll is preserved by shifting).",
             "format": "double",
             "type": [
               "number",
@@ -75130,6 +75470,15 @@
               "null"
             ],
             "x-osbtk-sdk-name": "StoryboardDim"
+          },
+          "storyboardOpacity": {
+            "description": "Opacity of the storyboard composite (all storyboard sprites grouped\ntogether, above and below the gameplay layer), from `0` (transparent)\nto `1` (opaque; default). The composite is flattened before fading.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "StoryboardOpacity"
           },
           "text": {
             "description": "The `.osb` storyboard text.",
@@ -81663,64 +82012,6 @@
         }
       }
     },
-    "/bridge/Beatmap.hitObjectPositionAt": {
-      "post": {
-        "description": "Return the position of a beatmap's hit object at a time, following slider paths and repeats.",
-        "operationId": "Beatmap.hitObjectPositionAt",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/HitObjectPositionRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Vector2"
-                }
-              }
-            },
-            "description": "The hit object's position"
-          }
-        },
-        "tags": [
-          "Beatmap"
-        ],
-        "x-osbtk-runtime": true,
-        "summary": "Return the position of a beatmap's hit object at a time, following slider paths and repeats.",
-        "x-osbtk-sdk-method": {
-          "class": "Beatmap",
-          "method": "HitObjectPositionAt",
-          "static": false,
-          "runtime": true,
-          "options": "HitObjectPositionOptions",
-          "overloads": [
-            {
-              "parameters": [
-                {
-                  "name": "index",
-                  "fields": [
-                    "index"
-                  ]
-                },
-                {
-                  "name": "time",
-                  "fields": [
-                    "time"
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      }
-    },
     "/bridge/Beatmap.hitObjects": {
       "post": {
         "description": "Return the beatmap's hit objects with their geometry, timing and sample data.",
@@ -81757,6 +82048,80 @@
           "method": "HitObjects",
           "static": false,
           "runtime": true
+        }
+      }
+    },
+    "/bridge/Beatmap.hitsounds": {
+      "post": {
+        "description": "Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.",
+        "operationId": "Beatmap.hitsounds",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BeatmapHitsoundRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HitsoundsResult"
+                }
+              }
+            },
+            "description": "The resolved hitsound timeline"
+          }
+        },
+        "tags": [
+          "Beatmap"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.",
+        "x-osbtk-sdk-method": {
+          "class": "Beatmap",
+          "method": "Hitsounds",
+          "static": false,
+          "runtime": true,
+          "options": "BeatmapHitsoundOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "audioOffset",
+                  "fields": [
+                    "audioOffset"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "audioOffset",
+                  "fields": [
+                    "audioOffset"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "Options (positional values take precedence)",
+                "fields": [
+                  "mapsetPath",
+                  "skinHitsounds",
+                  "skinPath"
+                ]
+              }
+            }
+          ]
         }
       }
     },
@@ -106217,7 +106582,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PathRequest"
+                "$ref": "#/components/schemas/ImportOsbRequest"
               }
             }
           },
@@ -106244,7 +106609,7 @@
           "method": "ImportOsb",
           "static": true,
           "runtime": false,
-          "options": "PathOptions",
+          "options": "ImportOsbOptions",
           "overloads": [
             {
               "parameters": [
@@ -106255,6 +106620,23 @@
                   ]
                 }
               ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "path",
+                  "fields": [
+                    "path"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "Options (positional values take precedence)",
+                "fields": [
+                  "detectLoops"
+                ]
+              }
             }
           ]
         }
@@ -120818,6 +121200,7 @@
                   "format",
                   "fps",
                   "gameplay",
+                  "gameplayOpacity",
                   "gpuAdapter",
                   "gpuIndex",
                   "hardwareAcceleration",
@@ -120841,6 +121224,7 @@
                   "skinPath",
                   "start",
                   "storyboardDim",
+                  "storyboardOpacity",
                   "thumbnailPath",
                   "thumbnailTime",
                   "videoBitrate"
@@ -120975,6 +121359,7 @@
                   "format",
                   "fps",
                   "gameplay",
+                  "gameplayOpacity",
                   "gpuAdapter",
                   "gpuIndex",
                   "hardwareAcceleration",
@@ -120998,6 +121383,7 @@
                   "skinPath",
                   "start",
                   "storyboardDim",
+                  "storyboardOpacity",
                   "thumbnailPath",
                   "thumbnailTime",
                   "videoBitrate"
@@ -121010,7 +121396,7 @@
     },
     "/bridge/Media.exportStoryboardVideo": {
       "post": {
-        "description": "Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), using the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit fallback (`ffmpegPath`) for unsupported combinations or attached thumbnails, and browsers fall back to WebCodecs through Mediabunny.",
+        "description": "Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), embed metadata and cover art, and use the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit opt-in fallback (`ffmpegPath` or `Media.setTools`) for unsupported combinations.",
         "operationId": "Media.exportStoryboardVideo",
         "requestBody": {
           "content": {
@@ -121037,7 +121423,7 @@
         "tags": [
           "Media"
         ],
-        "summary": "Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), using the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit fallback (`ffmpegPath`) for unsupported combinations or attached thumbnails, and browsers fall back to WebCodecs through Mediabunny.",
+        "summary": "Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), embed metadata and cover art, and use the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit opt-in fallback (`ffmpegPath` or `Media.setTools`) for unsupported combinations.",
         "x-osbtk-sdk-method": {
           "class": "Media",
           "method": "ExportStoryboardVideo",
@@ -121132,6 +121518,7 @@
                   "format",
                   "fps",
                   "gameplay",
+                  "gameplayOpacity",
                   "gpuAdapter",
                   "gpuIndex",
                   "hardwareAcceleration",
@@ -121155,6 +121542,7 @@
                   "skinPath",
                   "start",
                   "storyboardDim",
+                  "storyboardOpacity",
                   "thumbnailPath",
                   "thumbnailTime",
                   "videoBitrate"
@@ -121362,7 +121750,7 @@
     },
     "/bridge/Media.gpuAdapters": {
       "post": {
-        "description": "List the GPU adapters visible to the toolkit's compute compositor (including software adapters), for the `gpuIndex` and `gpuAdapter` processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.",
+        "description": "List the GPU adapters visible to the toolkit's compute compositor (including software adapters), for the `gpuIndex` and `gpuAdapter` processing options of media and generator operations. Auto mode only selects hardware adapters; a software adapter is used only when explicitly selected by index or name. Returns an empty list where GPU compute is unavailable.",
         "operationId": "Media.gpuAdapters",
         "responses": {
           "200": {
@@ -121379,7 +121767,7 @@
         "tags": [
           "Media"
         ],
-        "summary": "List the GPU adapters visible to the toolkit's compute compositor (including software adapters), for the `gpuIndex` and `gpuAdapter` processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.",
+        "summary": "List the GPU adapters visible to the toolkit's compute compositor (including software adapters), for the `gpuIndex` and `gpuAdapter` processing options of media and generator operations. Auto mode only selects hardware adapters; a software adapter is used only when explicitly selected by index or name. Returns an empty list where GPU compute is unavailable.",
         "x-osbtk-sdk-method": {
           "class": "Media",
           "method": "GpuAdapters",
@@ -121390,7 +121778,7 @@
     },
     "/bridge/Media.info": {
       "post": {
-        "description": "Read a media file's container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; `ffprobe` is an explicit fallback when `ffprobePath` is set or the format is not recognized, and the browser falls back to Mediabunny.",
+        "description": "Read a media file's container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; `ffprobe` is an explicit opt-in fallback when `ffprobePath` is set or `Media.setTools` configures a tool for formats the native probe does not recognize.",
         "operationId": "Media.info",
         "requestBody": {
           "content": {
@@ -121417,7 +121805,7 @@
         "tags": [
           "Media"
         ],
-        "summary": "Read a media file's container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; `ffprobe` is an explicit fallback when `ffprobePath` is set or the format is not recognized, and the browser falls back to Mediabunny.",
+        "summary": "Read a media file's container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; `ffprobe` is an explicit opt-in fallback when `ffprobePath` is set or `Media.setTools` configures a tool for formats the native probe does not recognize.",
         "x-osbtk-sdk-method": {
           "class": "Media",
           "method": "Info",
@@ -125894,6 +126282,63 @@
         }
       }
     },
+    "/bridge/OsuPlayfield.hitObjectPositionAt": {
+      "post": {
+        "description": "Return a hit object's position in osu! playfield coordinates at a time, following slider paths and repeats.",
+        "operationId": "OsuPlayfield.hitObjectPositionAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HitObjectPositionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2"
+                }
+              }
+            },
+            "description": "The hit object's position"
+          }
+        },
+        "tags": [
+          "OsuPlayfield"
+        ],
+        "summary": "Return a hit object's position in osu! playfield coordinates at a time, following slider paths and repeats.",
+        "x-osbtk-sdk-method": {
+          "class": "OsuPlayfield",
+          "method": "HitObjectPositionAt",
+          "static": true,
+          "runtime": false,
+          "options": "HitObjectPositionOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "hitObject",
+                  "fields": [
+                    "hitObject"
+                  ]
+                },
+                {
+                  "name": "time",
+                  "fields": [
+                    "time"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
     "/bridge/PaintEffects.createPaint": {
       "post": {
         "description": "Create a configured `Paint` Paint effect model with EffectCraft's parameters and defaults.",
@@ -126259,7 +126704,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TextRequest"
+                "$ref": "#/components/schemas/ParseStoryboardRequest"
               }
             }
           },
@@ -126286,7 +126731,7 @@
           "method": "ParseStoryboard",
           "static": true,
           "runtime": false,
-          "options": "TextRequestOptions",
+          "options": "ParseStoryboardOptions",
           "overloads": [
             {
               "parameters": [
@@ -126297,6 +126742,23 @@
                   ]
                 }
               ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "text",
+                  "fields": [
+                    "text"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "Options (positional values take precedence)",
+                "fields": [
+                  "detectLoops"
+                ]
+              }
             }
           ]
         }
@@ -154281,7 +154743,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PathRequest"
+                "$ref": "#/components/schemas/ImportOsbRequest"
               }
             }
           },
@@ -154309,7 +154771,7 @@
           "method": "ImportOsb",
           "static": false,
           "runtime": true,
-          "options": "PathOptions",
+          "options": "ImportOsbOptions",
           "overloads": [
             {
               "parameters": [
@@ -154320,6 +154782,23 @@
                   ]
                 }
               ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "path",
+                  "fields": [
+                    "path"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "Options (positional values take precedence)",
+                "fields": [
+                  "detectLoops"
+                ]
+              }
             }
           ]
         }

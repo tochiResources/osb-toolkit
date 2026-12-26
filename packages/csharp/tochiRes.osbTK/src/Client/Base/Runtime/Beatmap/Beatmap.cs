@@ -158,26 +158,44 @@ public abstract class Beatmap : IDisposable
     public double HitObjectCount() => (new BeatmapAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).HitObjectCount(new Model.BeatmapValueRequest(beatmap: BindModel<Model.Beatmap>(this.RawValue))).Value;
 
     /// <summary>
-    /// Return the position of a beatmap's hit object at a time, following slider paths and repeats.
-    /// </summary>
-    /// <param name="index">The zero-based index in the beatmap's hit-object list.</param>
-    /// <param name="time">The query time in milliseconds.</param>
-    /// <returns>The hit object's position</returns>
-    public Model.Vector2 HitObjectPositionAt(int index, double time) =>
-        this.HitObjectPositionAt(new HitObjectPositionOptions { Index = index, Time = time });
-
-    /// <summary>
-    /// Return the position of a beatmap's hit object at a time, following slider paths and repeats.
-    /// </summary>
-    /// <param name="options">A position query against a beatmap's hit objects.</param>
-    /// <returns>The hit object's position</returns>
-    public Model.Vector2 HitObjectPositionAt(HitObjectPositionOptions options) => (new BeatmapAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).HitObjectPositionAt(new Model.HitObjectPositionRequest(beatmap: BindModel<Model.Beatmap>(this.RawValue), index: options.Index, time: options.Time));
-
-    /// <summary>
     /// Return the beatmap's hit objects with their geometry, timing and sample data.
     /// </summary>
     /// <returns>The beatmap's hit objects</returns>
     public Model.HitObjectsResult HitObjects() => (new BeatmapAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).HitObjects(new Model.BeatmapValueRequest(beatmap: BindModel<Model.Beatmap>(this.RawValue)));
+
+    /// <summary>
+    /// Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+    /// </summary>
+    /// <returns>The resolved hitsound timeline</returns>
+    public Model.HitsoundsResult Hitsounds() =>
+        this.Hitsounds(new BeatmapHitsoundOptions {  });
+
+    /// <summary>
+    /// Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+    /// </summary>
+    /// <param name="audioOffset">Additional timing offset in milliseconds added to every event.</param>
+    /// <returns>The resolved hitsound timeline</returns>
+    public Model.HitsoundsResult Hitsounds(double? audioOffset) =>
+        this.Hitsounds(new BeatmapHitsoundOptions { AudioOffset = audioOffset });
+
+    /// <summary>
+    /// Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+    /// </summary>
+    /// <param name="audioOffset">Additional timing offset in milliseconds added to every event.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The resolved hitsound timeline</returns>
+    public Model.HitsoundsResult Hitsounds(double? audioOffset, BeatmapHitsoundOptions options)
+    {
+        options.AudioOffset = audioOffset;
+        return this.Hitsounds(options);
+    }
+
+    /// <summary>
+    /// Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+    /// </summary>
+    /// <param name="options">A request to resolve a beatmap's hitsound timeline.</param>
+    /// <returns>The resolved hitsound timeline</returns>
+    public Model.HitsoundsResult Hitsounds(BeatmapHitsoundOptions options) => (new BeatmapAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Hitsounds(new Model.BeatmapHitsoundRequest(audioOffset: options.AudioOffset, beatmap: BindModel<Model.Beatmap>(this.RawValue), mapsetPath: options.MapsetPath, skinHitsounds: options.SkinHitsounds, skinPath: options.SkinPath));
 
     /// <summary>
     /// Return the beatmap's metadata, timing points and hit objects.

@@ -27,6 +27,8 @@ type OptimizeStats struct {
 	CommandsBefore int32 `json:"commandsBefore"`
 	// Commands removed as duplicates.
 	Deduplicated int32 `json:"deduplicated"`
+	// Repeating command runs detected and turned into loop groups.
+	LoopsDetected int32 `json:"loopsDetected"`
 	// Loop groups flattened into top-level commands.
 	LoopsFlattened int32 `json:"loopsFlattened"`
 	// Commands merged into a neighbour.
@@ -51,11 +53,12 @@ type _OptimizeStats OptimizeStats
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOptimizeStats(commandsAfter int32, commandsBefore int32, deduplicated int32, loopsFlattened int32, merged int32, removed int32, split int32, spritesDeduplicated int32, spritesInvisible int32, spritesSorted int32, triggersFlattened int32) *OptimizeStats {
+func NewOptimizeStats(commandsAfter int32, commandsBefore int32, deduplicated int32, loopsDetected int32, loopsFlattened int32, merged int32, removed int32, split int32, spritesDeduplicated int32, spritesInvisible int32, spritesSorted int32, triggersFlattened int32) *OptimizeStats {
 	this := OptimizeStats{}
 	this.CommandsAfter = commandsAfter
 	this.CommandsBefore = commandsBefore
 	this.Deduplicated = deduplicated
+	this.LoopsDetected = loopsDetected
 	this.LoopsFlattened = loopsFlattened
 	this.Merged = merged
 	this.Removed = removed
@@ -145,6 +148,30 @@ func (o *OptimizeStats) GetDeduplicatedOk() (*int32, bool) {
 // SetDeduplicated sets field value
 func (o *OptimizeStats) SetDeduplicated(v int32) {
 	o.Deduplicated = v
+}
+
+// GetLoopsDetected returns the LoopsDetected field value
+func (o *OptimizeStats) GetLoopsDetected() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.LoopsDetected
+}
+
+// GetLoopsDetectedOk returns a tuple with the LoopsDetected field value
+// and a boolean to check if the value has been set.
+func (o *OptimizeStats) GetLoopsDetectedOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.LoopsDetected, true
+}
+
+// SetLoopsDetected sets field value
+func (o *OptimizeStats) SetLoopsDetected(v int32) {
+	o.LoopsDetected = v
 }
 
 // GetLoopsFlattened returns the LoopsFlattened field value
@@ -352,6 +379,7 @@ func (o OptimizeStats) ToMap() (map[string]interface{}, error) {
 	toSerialize["commandsAfter"] = o.CommandsAfter
 	toSerialize["commandsBefore"] = o.CommandsBefore
 	toSerialize["deduplicated"] = o.Deduplicated
+	toSerialize["loopsDetected"] = o.LoopsDetected
 	toSerialize["loopsFlattened"] = o.LoopsFlattened
 	toSerialize["merged"] = o.Merged
 	toSerialize["removed"] = o.Removed
@@ -371,6 +399,7 @@ func (o *OptimizeStats) UnmarshalJSON(data []byte) (err error) {
 		"commandsAfter",
 		"commandsBefore",
 		"deduplicated",
+		"loopsDetected",
 		"loopsFlattened",
 		"merged",
 		"removed",

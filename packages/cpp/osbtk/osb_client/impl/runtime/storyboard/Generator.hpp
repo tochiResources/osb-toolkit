@@ -1258,13 +1258,18 @@ inline Json GeneratorBase::hit_objects() {
     return sb_->exec("Generator.hitObjects", "{}");
 }
 
-inline int GeneratorBase::import_osb(const PathOptions& options) {
-    return static_cast<int>(sb_->exec("Generator.importOsb", "{\"path\":" + sdk::detail::quote(options.path) + "}").at("spriteCount").number());
+inline int GeneratorBase::import_osb(const ImportOsbOptions& options) {
+    return static_cast<int>(sb_->exec("Generator.importOsb", detail::merge_json("{}", request_json(options))).at("spriteCount").number());
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline int GeneratorBase::import_osb(T&& value) {
-    PathOptions positional_options;
+    ImportOsbOptions positional_options;
     positional_options.path = std::forward<T>(value);
+    return GeneratorBase::import_osb(positional_options);
+}
+
+inline int GeneratorBase::import_osb(std::string path, ImportOsbOptions positional_options) {
+    positional_options.path = path;
     return GeneratorBase::import_osb(positional_options);
 }
 

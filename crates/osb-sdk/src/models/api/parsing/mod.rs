@@ -1,3 +1,5 @@
+mod import_osb_request;
+pub use self::import_osb_request::ImportOsbRequest;
 mod import_osb_result;
 pub use self::import_osb_result::ImportOsbResult;
 mod parse_bytes_request;
@@ -6,3 +8,5 @@ mod parse_obj_request;
 pub use self::parse_obj_request::ParseObjRequest;
 mod parse_osb_result;
 pub use self::parse_osb_result::ParseOsbResult;
+mod parse_storyboard_request;
+pub use self::parse_storyboard_request::ParseStoryboardRequest;

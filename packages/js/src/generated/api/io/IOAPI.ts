@@ -44,6 +44,11 @@ import {
     ExportStoryboardRequestToWire,
 } from '../../models/index';
 import {
+    type ImportOsbRequest,
+    ImportOsbRequestFromWire,
+    ImportOsbRequestToWire,
+} from '../../models/index';
+import {
     type InjectOsuEventsRequest,
     InjectOsuEventsRequestFromWire,
     InjectOsuEventsRequestToWire,
@@ -1092,27 +1097,27 @@ export class IOAPI {
     /**
      * Read a .osb storyboard file and parse it into the typed storyboard model.
      * @summary Read a .osb storyboard file and parse it into the typed storyboard model.
-     * @param pathRequest 
+     * @param importOsbRequest 
      */
     importOsb(
-        pathRequest: PathRequest
+        importOsbRequest: ImportOsbRequest
     ): Storyboard {
-        if (pathRequest == null) {
+        if (importOsbRequest == null) {
             throw new runtime.RequiredError(
-                'pathRequest',
-                'Required parameter "pathRequest" was null or undefined when calling importOsb().'
+                'importOsbRequest',
+                'Required parameter "importOsbRequest" was null or undefined when calling importOsb().'
             );
         }
 
-        const requestParameters = { pathRequest: pathRequest, };
+        const requestParameters = { importOsbRequest: importOsbRequest, };
         const response = runtime.request(this.configuration, {
             path: `/bridge/IO.importOsb`,
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToWire(pathRequest),
-            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
+            body: ImportOsbRequestToWire(importOsbRequest),
+            onProgress: (importOsbRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
         return StoryboardFromWire(response.json());
     }

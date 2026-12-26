@@ -4,14 +4,14 @@ import { BeatmapAPI } from '../../../../api/beatmap/BeatmapAPI';
 import type { Beatmap as BeatmapModel } from '../../../../models/beatmap/Beatmap';
 import type { ControlPointsResult } from '../../../../models/api/beatmap/ControlPointsResult';
 import type { HitObjectsResult } from '../../../../models/api/beatmap/HitObjectsResult';
+import type { HitsoundsResult } from '../../../../models/api/beatmap/HitsoundsResult';
 import type { OptionalControlPointResult } from '../../../../models/api/beatmap/OptionalControlPointResult';
 import type { TimingPointsResult } from '../../../../models/api/beatmap/TimingPointsResult';
 import type { TimingTicksResult } from '../../../../models/api/beatmap/TimingTicksResult';
-import type { Vector2 } from '../../../../models/core/Vector2';
 import type { Beatmap as BeatmapRuntime } from '../../../runtime/beatmap/Beatmap';
 import type { ControlPoint } from '../../../runtime/beatmap/ControlPoint';
-import type { BeatmapConfigureOptions, BeatmapTimeOptions, DifficultyRangeOptions, HitObjectPositionOptions, TimingTickOptions } from '../../../options';
-import { isBeatmapTimeOptions, isDifficultyRangeOptions, isHitObjectPositionOptions, isTimingTickOptions } from '../../../options';
+import type { BeatmapConfigureOptions, BeatmapHitsoundOptions, BeatmapTimeOptions, DifficultyRangeOptions, TimingTickOptions } from '../../../options';
+import { isBeatmapHitsoundOptions, isBeatmapTimeOptions, isDifficultyRangeOptions, isTimingTickOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Beatmap` base client.
@@ -200,48 +200,66 @@ export abstract class Beatmap implements Disposable {
     }
 
     /**
-     * Return the position of a beatmap's hit object at a time, following slider paths and repeats.
-     *
-     * @param index The zero-based index in the beatmap's hit-object list.
-     * @param time The query time in milliseconds.
-     *
-     * @returns The hit object's position
-     */
-    hitObjectPositionAt(index: number, time: number): Vector2;
-    /**
-     * Return the position of a beatmap's hit object at a time, following slider paths and repeats.
-     *
-     * @param options A position query against a beatmap's hit objects.
-     *
-     * @returns The hit object's position
-     */
-    hitObjectPositionAt(options: HitObjectPositionOptions): Vector2;
-    /**
-     * Return the position of a beatmap's hit object at a time, following slider paths and repeats.
-     *
-     * @param options A position query against a beatmap's hit objects.
-     *
-     * @returns The hit object's position
-     */
-    hitObjectPositionAt(...args: unknown[]): Vector2 {
-        const options: HitObjectPositionOptions =
-            args.length === 1 && isHitObjectPositionOptions(args[0])
-            ? args[0]
-            : args.length === 2
-            ? ({ index: args[0], time: args[1] } as HitObjectPositionOptions)
-            : (() => {
-                  throw new TypeError(`hitObjectPositionAt: unsupported arguments`);
-              })();
-        return new BeatmapAPI(this.configuration).hitObjectPositionAt({ ...options, beatmap: this.value } as Parameters<BeatmapAPI['hitObjectPositionAt']>[0]);
-    }
-
-    /**
      * Return the beatmap's hit objects with their geometry, timing and sample data.
      *
      * @returns The beatmap's hit objects
      */
     hitObjects(): HitObjectsResult {
         return new BeatmapAPI(this.configuration).hitObjects({ beatmap: this.value } as Parameters<BeatmapAPI['hitObjects']>[0]);
+    }
+
+    /**
+     * Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+     *
+     * @returns The resolved hitsound timeline
+     */
+    hitsounds(): HitsoundsResult;
+    /**
+     * Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+     *
+     * @param audioOffset Additional timing offset in milliseconds added to every event.
+     *
+     * @returns The resolved hitsound timeline
+     */
+    hitsounds(audioOffset: number | null): HitsoundsResult;
+    /**
+     * Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+     *
+     * @param audioOffset Additional timing offset in milliseconds added to every event.
+     * @param options The remaining options (`mapsetPath`, `skinHitsounds`, `skinPath`).
+     *
+     * @returns The resolved hitsound timeline
+     */
+    hitsounds(audioOffset: number | null, options?: Omit<BeatmapHitsoundOptions, 'audioOffset'>): HitsoundsResult;
+    /**
+     * Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+     *
+     * @param options A request to resolve a beatmap's hitsound timeline.
+     *
+     * @returns The resolved hitsound timeline
+     */
+    hitsounds(options: BeatmapHitsoundOptions): HitsoundsResult;
+    /**
+     * Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+     *
+     * @param options A request to resolve a beatmap's hitsound timeline.
+     *
+     * @returns The resolved hitsound timeline
+     */
+    hitsounds(...args: unknown[]): HitsoundsResult {
+        const options: BeatmapHitsoundOptions =
+            args.length === 1 && isBeatmapHitsoundOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as BeatmapHitsoundOptions)
+            : args.length === 1
+            ? ({ audioOffset: args[0] } as BeatmapHitsoundOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), audioOffset: args[0] } as BeatmapHitsoundOptions)
+            : (() => {
+                  throw new TypeError(`hitsounds: unsupported arguments`);
+              })();
+        return new BeatmapAPI(this.configuration).hitsounds({ ...options, beatmap: this.value } as Parameters<BeatmapAPI['hitsounds']>[0]);
     }
 
     /**

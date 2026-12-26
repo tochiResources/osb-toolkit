@@ -21,9 +21,9 @@ var _ MappedNullable = &SliderData{}
 
 // SliderData The geometry a slider needs to be written back to `.osu`.
 type SliderData struct {
-	// The control points.
+	// The control points, relative to the object's start position. The first point is the implicit `(0, 0)` slider start.
 	ControlPoints []Vector2 `json:"controlPoints"`
-	// The curve type.
+	// The first segment's curve type.
 	CurveType SliderCurveType `json:"curveType"`
 	// The pixel length.
 	PixelLength float64 `json:"pixelLength"`
@@ -31,6 +31,8 @@ type SliderData struct {
 	RepeatCount int32 `json:"repeatCount"`
 	// The number of slides (osu! `slides`).
 	Repeats int32 `json:"repeats"`
+	// The explicit per-segment curve-type descriptors in path order. Always starts at index `0`; a new entry marks a shared control point where the next segment starts with its own curve type.
+	Segments []SliderSegment `json:"segments,omitempty"`
 	// The final slider tip position.
 	TipPosition Vector2 `json:"tipPosition"`
 	// The number of slider travel segments.
@@ -186,6 +188,38 @@ func (o *SliderData) SetRepeats(v int32) {
 	o.Repeats = v
 }
 
+// GetSegments returns the Segments field value if set, zero value otherwise.
+func (o *SliderData) GetSegments() []SliderSegment {
+	if o == nil || IsNil(o.Segments) {
+		var ret []SliderSegment
+		return ret
+	}
+	return o.Segments
+}
+
+// GetSegmentsOk returns a tuple with the Segments field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SliderData) GetSegmentsOk() ([]SliderSegment, bool) {
+	if o == nil || IsNil(o.Segments) {
+		return nil, false
+	}
+	return o.Segments, true
+}
+
+// HasSegments returns a boolean if a field has been set.
+func (o *SliderData) HasSegments() bool {
+	if o != nil && !IsNil(o.Segments) {
+		return true
+	}
+
+	return false
+}
+
+// SetSegments gets a reference to the given []SliderSegment and assigns it to the Segments field.
+func (o *SliderData) SetSegments(v []SliderSegment) {
+	o.Segments = v
+}
+
 // GetTipPosition returns the TipPosition field value
 func (o *SliderData) GetTipPosition() Vector2 {
 	if o == nil {
@@ -273,6 +307,9 @@ func (o SliderData) ToMap() (map[string]interface{}, error) {
 	toSerialize["pixelLength"] = o.PixelLength
 	toSerialize["repeatCount"] = o.RepeatCount
 	toSerialize["repeats"] = o.Repeats
+	if !IsNil(o.Segments) {
+		toSerialize["segments"] = o.Segments
+	}
 	toSerialize["tipPosition"] = o.TipPosition
 	toSerialize["travelCount"] = o.TravelCount
 	toSerialize["travelDuration"] = o.TravelDuration

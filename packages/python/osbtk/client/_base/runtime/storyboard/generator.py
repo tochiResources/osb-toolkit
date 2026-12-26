@@ -49,6 +49,7 @@ from osbtk.models.api.storyboard.generator_timeline_select_request import Genera
 from osbtk.models.api.audio.get_fft_request import GetFftRequest
 from osbtk.models.beatmap.hit_object import HitObject
 from osbtk.models.api.beatmap.hit_objects_result import HitObjectsResult
+from osbtk.models.api.parsing.import_osb_request import ImportOsbRequest
 from osbtk.models.api.core.int_result import IntResult
 from osbtk.models.keyframe.keyframe1 import Keyframe1
 from osbtk.models.keyframe.keyframe3 import Keyframe3
@@ -105,7 +106,7 @@ from osbtk.models.api.scene.world_create_request import WorldCreateRequest
 from osbtk.models.scene.world_space import WorldSpace
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient
-from osbtk.client.options import BeatmapCreateOptions, BeatmapNameOptions, CommandLoopCreateOptions, CommandOffsetCreateOptions, ControlPointCreateOptions, EasingIntensityCreateOptions, FftFrequencyOptions, GenerateFilterCreateOptions, GenerateOptionsCreateOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCamera2dCreateOptions, GeneratorCamera3dCreateOptions, GeneratorContextOptions, GeneratorGenerateOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Node2dCreateOptions, Node3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SamplingColorOptions, SamplingFadeOptions, SamplingMoveOptions, SamplingMoveXOptions, SamplingMoveYOptions, SamplingOptions, SamplingRotateOptions, SamplingScaleOptions, SamplingScaleVecOptions, SceneCreateOptions, SceneGenerateOptions, TextRequestOptions, TimeOptions, TimingTickSpanOptions, WorldCreateOptions, to_kwargs
+from osbtk.client.options import BeatmapCreateOptions, BeatmapNameOptions, CommandLoopCreateOptions, CommandOffsetCreateOptions, ControlPointCreateOptions, EasingIntensityCreateOptions, FftFrequencyOptions, GenerateFilterCreateOptions, GenerateOptionsCreateOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCamera2dCreateOptions, GeneratorCamera3dCreateOptions, GeneratorContextOptions, GeneratorGenerateOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, ImportOsbOptions, LayerHandleOptions, Node2dCreateOptions, Node3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SamplingColorOptions, SamplingFadeOptions, SamplingMoveOptions, SamplingMoveXOptions, SamplingMoveYOptions, SamplingOptions, SamplingRotateOptions, SamplingScaleOptions, SamplingScaleVecOptions, SceneCreateOptions, SceneGenerateOptions, TextRequestOptions, TimeOptions, TimingTickSpanOptions, WorldCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 from typing import TYPE_CHECKING
@@ -4303,7 +4304,7 @@ class Generator(Disposable, ABC):
         """Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
 
         Args:
-            path: The input file path.
+            path: The `.osb` file path.
 
         Returns:
             The sprite count after import
@@ -4311,11 +4312,23 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def import_osb(self, options: PathOptions) -> int:
+    def import_osb(self, path: str, *, detectLoops: Optional[bool] = None) -> int:
         """Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
 
         Args:
-            options: A request carrying a single file path.
+            path: The `.osb` file path.
+
+        Returns:
+            The sprite count after import
+        """
+        ...
+
+    @overload
+    def import_osb(self, options: ImportOsbOptions) -> int:
+        """Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
+
+        Args:
+            options: A request importing an `.osb` file from disk.
 
         Returns:
             The sprite count after import
@@ -4328,8 +4341,8 @@ class Generator(Disposable, ABC):
         Returns:
             The sprite count after import
         """
-        options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
-        return self._api.import_osb(PathRequest(**to_kwargs(options))).sprite_count
+        options = args[0] if args and isinstance(args[0], ImportOsbOptions) else ImportOsbOptions(*args, **kwargs)
+        return self._api.import_osb(ImportOsbRequest(**to_kwargs(options))).sprite_count
 
     @overload
     def is_watched(self, path: str) -> bool:

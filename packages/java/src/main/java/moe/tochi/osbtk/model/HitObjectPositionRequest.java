@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.Beatmap;
+import moe.tochi.osbtk.model.HitObject;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -48,19 +48,14 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A position query against a beatmap&#39;s hit objects.
+ * A position query against one hit object.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class HitObjectPositionRequest {
-  public static final String SERIALIZED_NAME_BEATMAP = "beatmap";
-  @SerializedName(SERIALIZED_NAME_BEATMAP)
+  public static final String SERIALIZED_NAME_HIT_OBJECT = "hitObject";
+  @SerializedName(SERIALIZED_NAME_HIT_OBJECT)
   @javax.annotation.Nonnull
-  private Beatmap beatmap;
-
-  public static final String SERIALIZED_NAME_INDEX = "index";
-  @SerializedName(SERIALIZED_NAME_INDEX)
-  @javax.annotation.Nonnull
-  private Integer index;
+  private HitObject hitObject;
 
   public static final String SERIALIZED_NAME_TIME = "time";
   @SerializedName(SERIALIZED_NAME_TIME)
@@ -72,52 +67,30 @@ public class HitObjectPositionRequest {
   /**
    * Creates a new {@code HitObjectPositionRequest} with its required fields populated.
    *
-   * @param beatmap the beatmap value
-   * @param index the index value
+   * @param hitObject the hitObject value
    * @param time the time value
    */
-  public HitObjectPositionRequest(Beatmap beatmap, Integer index, Double time) {
-    this.beatmap = java.util.Objects.requireNonNull(beatmap, "beatmap");
-    this.index = java.util.Objects.requireNonNull(index, "index");
+  public HitObjectPositionRequest(HitObject hitObject, Double time) {
+    this.hitObject = java.util.Objects.requireNonNull(hitObject, "hitObject");
     this.time = java.util.Objects.requireNonNull(time, "time");
   }
 
-  public HitObjectPositionRequest beatmap(@javax.annotation.Nonnull Beatmap beatmap) {
-    this.beatmap = beatmap;
+  public HitObjectPositionRequest hitObject(@javax.annotation.Nonnull HitObject hitObject) {
+    this.hitObject = hitObject;
     return this;
   }
 
   /**
-   * The beatmap whose hit object is queried.
-   * @return beatmap
+   * The hit object to sample (only this object is sent, not its beatmap).
+   * @return hitObject
    */
   @javax.annotation.Nonnull
-  public Beatmap getBeatmap() {
-    return beatmap;
+  public HitObject getHitObject() {
+    return hitObject;
   }
 
-  public void setBeatmap(@javax.annotation.Nonnull Beatmap beatmap) {
-    this.beatmap = beatmap;
-  }
-
-
-  public HitObjectPositionRequest index(@javax.annotation.Nonnull Integer index) {
-    this.index = index;
-    return this;
-  }
-
-  /**
-   * The zero-based index in the beatmap&#39;s hit-object list.
-   * minimum: 0
-   * @return index
-   */
-  @javax.annotation.Nonnull
-  public Integer getIndex() {
-    return index;
-  }
-
-  public void setIndex(@javax.annotation.Nonnull Integer index) {
-    this.index = index;
+  public void setHitObject(@javax.annotation.Nonnull HitObject hitObject) {
+    this.hitObject = hitObject;
   }
 
 
@@ -150,22 +123,20 @@ public class HitObjectPositionRequest {
       return false;
     }
     HitObjectPositionRequest hitObjectPositionRequest = (HitObjectPositionRequest) o;
-    return Objects.equals(this.beatmap, hitObjectPositionRequest.beatmap) &&
-        Objects.equals(this.index, hitObjectPositionRequest.index) &&
+    return Objects.equals(this.hitObject, hitObjectPositionRequest.hitObject) &&
         Objects.equals(this.time, hitObjectPositionRequest.time);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(beatmap, index, time);
+    return Objects.hash(hitObject, time);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class HitObjectPositionRequest {\n");
-    sb.append("    beatmap: ").append(toIndentedString(beatmap)).append("\n");
-    sb.append("    index: ").append(toIndentedString(index)).append("\n");
+    sb.append("    hitObject: ").append(toIndentedString(hitObject)).append("\n");
     sb.append("    time: ").append(toIndentedString(time)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -185,10 +156,10 @@ public class HitObjectPositionRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("beatmap", "index", "time"));
+    openapiFields = new HashSet<String>(Arrays.asList("hitObject", "time"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("beatmap", "index", "time"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("hitObject", "time"));
   }
 
   /**
@@ -219,8 +190,8 @@ public class HitObjectPositionRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // validate the required field `beatmap`
-      Beatmap.validateJsonElement(jsonObj.get("beatmap"));
+      // validate the required field `hitObject`
+      HitObject.validateJsonElement(jsonObj.get("hitObject"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

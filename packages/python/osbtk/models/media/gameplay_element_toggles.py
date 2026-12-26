@@ -31,6 +31,7 @@ class GameplayElementToggles(BaseModel):
     combo_numbers: Optional[StrictBool] = Field(default=True, description="Draw combo numbers.", alias="comboNumbers")
     cursor: Optional[StrictBool] = Field(default=True, description="Draw the replay cursor.")
     cursor_trail: Optional[StrictBool] = Field(default=True, description="Draw the replay cursor trail.", alias="cursorTrail")
+    follow_points: Optional[StrictBool] = Field(default=True, description="Draw follow points between consecutive hit objects.", alias="followPoints")
     hitcircle: Optional[StrictBool] = Field(default=True, description="Draw hit circles.")
     hitcircle_overlay: Optional[StrictBool] = Field(default=True, description="Draw the hit-circle overlay.", alias="hitcircleOverlay")
     slider_ball: Optional[StrictBool] = Field(default=True, description="Draw slider balls.", alias="sliderBall")
@@ -41,7 +42,7 @@ class GameplayElementToggles(BaseModel):
     spinner_background: Optional[StrictBool] = Field(default=True, description="Draw the legacy spinner background.", alias="spinnerBackground")
     spinner_circle: Optional[StrictBool] = Field(default=True, description="Draw spinner circles and discs.", alias="spinnerCircle")
     spinner_metre: Optional[StrictBool] = Field(default=True, description="Draw the spinner metre.", alias="spinnerMetre")
-    __properties: ClassVar[List[str]] = ["approachCircle", "comboNumbers", "cursor", "cursorTrail", "hitcircle", "hitcircleOverlay", "sliderBall", "sliderBody", "sliderFollowCircle", "sliderReverseArrow", "sliderTicks", "spinnerBackground", "spinnerCircle", "spinnerMetre"]
+    __properties: ClassVar[List[str]] = ["approachCircle", "comboNumbers", "cursor", "cursorTrail", "followPoints", "hitcircle", "hitcircleOverlay", "sliderBall", "sliderBody", "sliderFollowCircle", "sliderReverseArrow", "sliderTicks", "spinnerBackground", "spinnerCircle", "spinnerMetre"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -111,6 +112,7 @@ class GameplayElementToggles(BaseModel):
             "comboNumbers": obj.get("comboNumbers") if obj.get("comboNumbers") is not None else True,
             "cursor": obj.get("cursor") if obj.get("cursor") is not None else True,
             "cursorTrail": obj.get("cursorTrail") if obj.get("cursorTrail") is not None else True,
+            "followPoints": obj.get("followPoints") if obj.get("followPoints") is not None else True,
             "hitcircle": obj.get("hitcircle") if obj.get("hitcircle") is not None else True,
             "hitcircleOverlay": obj.get("hitcircleOverlay") if obj.get("hitcircleOverlay") is not None else True,
             "sliderBall": obj.get("sliderBall") if obj.get("sliderBall") is not None else True,

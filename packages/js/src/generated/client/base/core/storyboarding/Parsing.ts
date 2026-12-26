@@ -4,8 +4,8 @@ import type { Beatmap } from '../../../../models/beatmap/Beatmap';
 import type { Node3d } from '../../../../models/storyboard/Node3d';
 import type { ParseOsbResult } from '../../../../models/api/parsing/ParseOsbResult';
 import type { Storyboard } from '../../../../models/storyboard/Storyboard';
-import type { ParseBytesOptions, ParseObjOptions, TextRequestOptions } from '../../../options';
-import { isParseBytesOptions, isParseObjOptions, isTextRequestOptions } from '../../../options';
+import type { ParseBytesOptions, ParseObjOptions, ParseStoryboardOptions, TextRequestOptions } from '../../../options';
+import { isParseBytesOptions, isParseObjOptions, isParseStoryboardOptions, isTextRequestOptions } from '../../../options';
 
 /**
  * The stateless osbClient `Parsing` base client.
@@ -232,7 +232,7 @@ export abstract class Parsing {
     /**
      * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
      *
-     * @param text The text payload.
+     * @param text The `.osb` or `.osu [Events]` text payload.
      *
      * @returns The parsed storyboard
      */
@@ -240,24 +240,35 @@ export abstract class Parsing {
     /**
      * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
      *
-     * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * @param text The `.osb` or `.osu [Events]` text payload.
+     * @param options The remaining options (`detectLoops`).
      *
      * @returns The parsed storyboard
      */
-    static parseStoryboard(options: TextRequestOptions): Storyboard;
+    static parseStoryboard(text: string, options?: Omit<ParseStoryboardOptions, 'text'>): Storyboard;
     /**
      * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
      *
-     * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * @param options A request parsing storyboard text into the storyboard model.
+     *
+     * @returns The parsed storyboard
+     */
+    static parseStoryboard(options: ParseStoryboardOptions): Storyboard;
+    /**
+     * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
+     *
+     * @param options A request parsing storyboard text into the storyboard model.
      *
      * @returns The parsed storyboard
      */
     static parseStoryboard(...args: unknown[]): Storyboard {
-        const options: TextRequestOptions =
-            args.length === 1 && isTextRequestOptions(args[0])
+        const options: ParseStoryboardOptions =
+            args.length === 1 && isParseStoryboardOptions(args[0])
             ? args[0]
             : args.length === 1
-            ? ({ text: args[0] } as TextRequestOptions)
+            ? ({ text: args[0] } as ParseStoryboardOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), text: args[0] } as ParseStoryboardOptions)
             : (() => {
                   throw new TypeError(`parseStoryboard: unsupported arguments`);
               })();

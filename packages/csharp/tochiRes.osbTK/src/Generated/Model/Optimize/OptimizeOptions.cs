@@ -39,6 +39,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="deduplicate">Remove commands identical to an earlier command of the same type..</param>
         /// <param name="deduplicateSprites">Remove sprites identical to an earlier sprite on the same layer..</param>
+        /// <param name="detectLoops">Detect consistently repeating commands and turn them into loop groups..</param>
         /// <param name="flattenLoops">Expand loop groups into repeated top-level commands..</param>
         /// <param name="flattenTriggers">Expand trigger groups into top-level commands..</param>
         /// <param name="mergeAdjacent">Merge a command with the next when they are continuous..</param>
@@ -46,10 +47,11 @@ namespace tochiRes.osbTK.Model
         /// <param name="removeRedundant">Remove zero-duration commands whose value does not change..</param>
         /// <param name="sortSprites">Stable-sort each layer&#39;s sprites by their earliest command time..</param>
         /// <param name="splitThreshold">Split commands longer than this many milliseconds (into linear pieces)..</param>
-        public OptimizeOptions(bool? deduplicate = default, bool? deduplicateSprites = default, bool? flattenLoops = default, bool? flattenTriggers = default, bool? mergeAdjacent = default, bool? removeInvisibleSprites = default, bool? removeRedundant = default, bool? sortSprites = default, double? splitThreshold = default)
+        public OptimizeOptions(bool? deduplicate = default, bool? deduplicateSprites = default, bool? detectLoops = default, bool? flattenLoops = default, bool? flattenTriggers = default, bool? mergeAdjacent = default, bool? removeInvisibleSprites = default, bool? removeRedundant = default, bool? sortSprites = default, double? splitThreshold = default)
         {
             this.Deduplicate = deduplicate;
             this.DeduplicateSprites = deduplicateSprites;
+            this.DetectLoops = detectLoops;
             this.FlattenLoops = flattenLoops;
             this.FlattenTriggers = flattenTriggers;
             this.MergeAdjacent = mergeAdjacent;
@@ -72,6 +74,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Remove sprites identical to an earlier sprite on the same layer.</value>
         [DataMember(Name = "deduplicateSprites", EmitDefaultValue = true)]
         public bool? DeduplicateSprites { get; set; }
+
+        /// <summary>
+        /// Detect consistently repeating commands and turn them into loop groups.
+        /// </summary>
+        /// <value>Detect consistently repeating commands and turn them into loop groups.</value>
+        [DataMember(Name = "detectLoops", EmitDefaultValue = true)]
+        public bool? DetectLoops { get; set; }
 
         /// <summary>
         /// Expand loop groups into repeated top-level commands.
@@ -132,6 +141,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("class OptimizeOptions {\n");
             sb.Append("  Deduplicate: ").Append(Deduplicate).Append("\n");
             sb.Append("  DeduplicateSprites: ").Append(DeduplicateSprites).Append("\n");
+            sb.Append("  DetectLoops: ").Append(DetectLoops).Append("\n");
             sb.Append("  FlattenLoops: ").Append(FlattenLoops).Append("\n");
             sb.Append("  FlattenTriggers: ").Append(FlattenTriggers).Append("\n");
             sb.Append("  MergeAdjacent: ").Append(MergeAdjacent).Append("\n");

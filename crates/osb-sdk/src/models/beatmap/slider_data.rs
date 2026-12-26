@@ -14,10 +14,10 @@ use serde::{Deserialize, Serialize};
 /// SliderData : The geometry a slider needs to be written back to `.osu`.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct SliderData {
-    /// The control points.
+    /// The control points, relative to the object's start position. The first point is the implicit `(0, 0)` slider start.
     #[serde(rename = "controlPoints")]
     pub control_points: Vec<models::Vector2>,
-    /// The curve type.
+    /// The first segment's curve type.
     #[serde(rename = "curveType")]
     pub curve_type: models::SliderCurveType,
     /// The pixel length.
@@ -29,6 +29,9 @@ pub struct SliderData {
     /// The number of slides (osu! `slides`).
     #[serde(rename = "repeats")]
     pub repeats: i32,
+    /// The explicit per-segment curve-type descriptors in path order. Always starts at index `0`; a new entry marks a shared control point where the next segment starts with its own curve type.
+    #[serde(rename = "segments", skip_serializing_if = "Option::is_none")]
+    pub segments: Option<Vec<models::SliderSegment>>,
     /// The final slider tip position.
     #[serde(rename = "tipPosition")]
     pub tip_position: Box<models::Vector2>,
@@ -58,6 +61,7 @@ impl SliderData {
             pixel_length,
             repeat_count,
             repeats,
+            segments: None,
             tip_position: Box::new(tip_position),
             travel_count,
             travel_duration,

@@ -45,6 +45,8 @@ type HitObject struct {
 	Kind HitObjectKind `json:"kind"`
 	// Whether the object starts a new combo.
 	NewCombo bool `json:"newCombo"`
+	// Resolved per-node samples for sliders (head, repeats..., tail).
+	NodeSamples []HitSample `json:"nodeSamples,omitempty"`
 	// The optional custom sample filename.
 	SamplePath string `json:"samplePath"`
 	// The sample set used by the object.
@@ -392,6 +394,38 @@ func (o *HitObject) SetNewCombo(v bool) {
 	o.NewCombo = v
 }
 
+// GetNodeSamples returns the NodeSamples field value if set, zero value otherwise.
+func (o *HitObject) GetNodeSamples() []HitSample {
+	if o == nil || IsNil(o.NodeSamples) {
+		var ret []HitSample
+		return ret
+	}
+	return o.NodeSamples
+}
+
+// GetNodeSamplesOk returns a tuple with the NodeSamples field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *HitObject) GetNodeSamplesOk() ([]HitSample, bool) {
+	if o == nil || IsNil(o.NodeSamples) {
+		return nil, false
+	}
+	return o.NodeSamples, true
+}
+
+// HasNodeSamples returns a boolean if a field has been set.
+func (o *HitObject) HasNodeSamples() bool {
+	if o != nil && !IsNil(o.NodeSamples) {
+		return true
+	}
+
+	return false
+}
+
+// SetNodeSamples gets a reference to the given []HitSample and assigns it to the NodeSamples field.
+func (o *HitObject) SetNodeSamples(v []HitSample) {
+	o.NodeSamples = v
+}
+
 // GetSamplePath returns the SamplePath field value
 func (o *HitObject) GetSamplePath() string {
 	if o == nil {
@@ -649,6 +683,9 @@ func (o HitObject) ToMap() (map[string]interface{}, error) {
 	toSerialize["flags"] = o.Flags
 	toSerialize["kind"] = o.Kind
 	toSerialize["newCombo"] = o.NewCombo
+	if !IsNil(o.NodeSamples) {
+		toSerialize["nodeSamples"] = o.NodeSamples
+	}
 	toSerialize["samplePath"] = o.SamplePath
 	toSerialize["sampleSet"] = o.SampleSet
 	if o.Slider.IsSet() {

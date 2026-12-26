@@ -13,28 +13,24 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Beatmap } from '../../beatmap/Beatmap';
+import type { HitObject } from '../../beatmap/HitObject';
 import {
-    BeatmapFromWire,
-    BeatmapFromWireTyped,
-    BeatmapToWire,
-    BeatmapToWireTyped,
-} from '../../beatmap/Beatmap';
+    HitObjectFromWire,
+    HitObjectFromWireTyped,
+    HitObjectToWire,
+    HitObjectToWireTyped,
+} from '../../beatmap/HitObject';
 
 /**
- * A position query against a beatmap's hit objects.
+ * A position query against one hit object.
  * @export
  * @interface HitObjectPositionRequest
  */
 export interface HitObjectPositionRequest {
     /**
-     * The beatmap whose hit object is queried.
+     * The hit object to sample (only this object is sent, not its beatmap).
      */
-    beatmap: Beatmap;
-    /**
-     * The zero-based index in the beatmap's hit-object list.
-     */
-    index: number;
+    hitObject: HitObject;
     /**
      * The query time in milliseconds.
      */
@@ -46,8 +42,7 @@ export interface HitObjectPositionRequest {
  * Type guard that checks whether `value` matches `HitObjectPositionRequest`.
  */
 export function instanceOfHitObjectPositionRequest(value: object): value is HitObjectPositionRequest {
-    if (!('beatmap' in value) || value['beatmap'] === undefined) return false;
-    if (!('index' in value) || value['index'] === undefined) return false;
+    if (!('hitObject' in value) || value['hitObject'] === undefined) return false;
     if (!('time' in value) || value['time'] === undefined) return false;
     return true;
 }
@@ -68,8 +63,7 @@ export function HitObjectPositionRequestFromWireTyped(json: any, ignoreDiscrimin
     }
     return {
         
-        'beatmap': BeatmapFromWire(json['beatmap']),
-        'index': json['index'],
+        'hitObject': HitObjectFromWire(json['hitObject']),
         'time': json['time'],
     };
 }
@@ -91,8 +85,7 @@ export function HitObjectPositionRequestToWireTyped(value?: HitObjectPositionReq
 
     return {
         
-        'beatmap': BeatmapToWire(value['beatmap']),
-        'index': value['index'],
+        'hitObject': HitObjectToWire(value['hitObject']),
         'time': value['time'],
     };
 }

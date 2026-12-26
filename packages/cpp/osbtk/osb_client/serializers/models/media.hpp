@@ -19,6 +19,7 @@ inline std::string json(const GameplayElementToggles& value) {
     if (value.combo_numbers) add("comboNumbers", (*value.combo_numbers ? "true" : "false"));
     if (value.cursor) add("cursor", (*value.cursor ? "true" : "false"));
     if (value.cursor_trail) add("cursorTrail", (*value.cursor_trail ? "true" : "false"));
+    if (value.follow_points) add("followPoints", (*value.follow_points ? "true" : "false"));
     if (value.hitcircle) add("hitcircle", (*value.hitcircle ? "true" : "false"));
     if (value.hitcircle_overlay) add("hitcircleOverlay", (*value.hitcircle_overlay ? "true" : "false"));
     if (value.slider_ball) add("sliderBall", (*value.slider_ball ? "true" : "false"));
@@ -47,6 +48,7 @@ inline std::string json(const GameplayOptions& value) {
     if (value.cursor) add("cursor", (*value.cursor ? "true" : "false"));
     if (value.cursor_trail) add("cursorTrail", (*value.cursor_trail ? "true" : "false"));
     if (value.elements) add("elements", json(*value.elements));
+    if (value.follow_points) add("followPoints", (*value.follow_points ? "true" : "false"));
     if (value.hitcircle) add("hitcircle", (*value.hitcircle ? "true" : "false"));
     if (value.hitcircle_overlay) add("hitcircleOverlay", (*value.hitcircle_overlay ? "true" : "false"));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));

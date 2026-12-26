@@ -2342,12 +2342,15 @@ func (c *generatorBase) HitObjects(ctx context.Context) (*osb.HitObjectsResult, 
 // ImportOsb: Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
 //
 // ctx: The request context.
-// options: A request carrying a single file path.
+// options: A request importing an `.osb` file from disk.
 //
 // returns: The sprite count after import
-func (c *generatorBase) ImportOsb(ctx context.Context, options osbClient.PathOptions) (int32, *http.Response, error) {
-	body := osb.NewPathRequest(options.Path)
-	value, resp, err := c.api.ImportOsb(ctx).PathRequest(*body).Execute()
+func (c *generatorBase) ImportOsb(ctx context.Context, options osbClient.ImportOsbOptions) (int32, *http.Response, error) {
+	body := osb.NewImportOsbRequest(options.Path)
+	if options.DetectLoops != nil {
+		body.SetDetectLoops(*options.DetectLoops)
+	}
+	value, resp, err := c.api.ImportOsb(ctx).ImportOsbRequest(*body).Execute()
 	if err != nil {
 		return 0, resp, err
 	}

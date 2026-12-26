@@ -29,6 +29,8 @@ type AeBuildOptions struct {
 	MaxLayersPerComp NullableInt32 `json:"maxLayersPerComp,omitempty"`
 	// Plan options used when `storyboard` is converted to an import plan (ignored when `plan` is given directly).
 	PlanOptions NullableImportPlanOptions `json:"planOptions,omitempty"`
+	// Project folder used for generated `.aetoosb` cache sidecars (for example WAV audio converted for After Effects). Falls back to the mapset folder only when unset.
+	ProjectPath NullableString `json:"projectPath,omitempty"`
 }
 
 // NewAeBuildOptions instantiates a new AeBuildOptions object
@@ -263,6 +265,49 @@ func (o *AeBuildOptions) UnsetPlanOptions() {
 	o.PlanOptions.Unset()
 }
 
+// GetProjectPath returns the ProjectPath field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeBuildOptions) GetProjectPath() string {
+	if o == nil || IsNil(o.ProjectPath.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ProjectPath.Get()
+}
+
+// GetProjectPathOk returns a tuple with the ProjectPath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeBuildOptions) GetProjectPathOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ProjectPath.Get(), o.ProjectPath.IsSet()
+}
+
+// HasProjectPath returns a boolean if a field has been set.
+func (o *AeBuildOptions) HasProjectPath() bool {
+	if o != nil && o.ProjectPath.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetProjectPath gets a reference to the given NullableString and assigns it to the ProjectPath field.
+func (o *AeBuildOptions) SetProjectPath(v string) {
+	o.ProjectPath.Set(&v)
+}
+
+// SetProjectPathNil sets the value for ProjectPath to be an explicit nil
+func (o *AeBuildOptions) SetProjectPathNil() {
+	o.ProjectPath.Set(nil)
+}
+
+// UnsetProjectPath ensures that no value is present for ProjectPath, not even an explicit nil
+func (o *AeBuildOptions) UnsetProjectPath() {
+	o.ProjectPath.Unset()
+}
+
 func (o AeBuildOptions) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -287,6 +332,9 @@ func (o AeBuildOptions) ToMap() (map[string]interface{}, error) {
 	}
 	if o.PlanOptions.IsSet() {
 		toSerialize["planOptions"] = o.PlanOptions.Get()
+	}
+	if o.ProjectPath.IsSet() {
+		toSerialize["projectPath"] = o.ProjectPath.Get()
 	}
 	return toSerialize, nil
 }

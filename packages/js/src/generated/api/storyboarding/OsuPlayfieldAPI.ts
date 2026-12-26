@@ -19,6 +19,11 @@ import {
     Box2ToWire,
 } from '../../models/index';
 import {
+    type HitObjectPositionRequest,
+    HitObjectPositionRequestFromWire,
+    HitObjectPositionRequestToWire,
+} from '../../models/index';
+import {
     type ScalarResult,
     ScalarResultFromWire,
     ScalarResultToWire,
@@ -201,6 +206,34 @@ export class OsuPlayfieldAPI {
             headers: {
                 
             },
+        });
+        return Vector2FromWire(response.json());
+    }
+
+    /**
+     * Return a hit object\'s position in osu! playfield coordinates at a time, following slider paths and repeats.
+     * @summary Return a hit object\'s position in osu! playfield coordinates at a time, following slider paths and repeats.
+     * @param hitObjectPositionRequest 
+     */
+    hitObjectPositionAt(
+        hitObjectPositionRequest: HitObjectPositionRequest
+    ): Vector2 {
+        if (hitObjectPositionRequest == null) {
+            throw new runtime.RequiredError(
+                'hitObjectPositionRequest',
+                'Required parameter "hitObjectPositionRequest" was null or undefined when calling hitObjectPositionAt().'
+            );
+        }
+
+        const requestParameters = { hitObjectPositionRequest: hitObjectPositionRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/OsuPlayfield.hitObjectPositionAt`,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: HitObjectPositionRequestToWire(hitObjectPositionRequest),
+            onProgress: (hitObjectPositionRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
         return Vector2FromWire(response.json());
     }

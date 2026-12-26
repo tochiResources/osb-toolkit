@@ -102,7 +102,7 @@ struct StoryboardVideoOptions {
     std::optional<std::string> audio_path;
     /// An optional beatmap model: its audio timeline, metadata, background, hit objects and replay timing are used for the export.
     std::optional<BeatmapModel> beatmap;
-    /// The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`. The container follows the output's extension (`.mp4`, `.mov`, `.webm`, `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes).
+    /// The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`. The container follows the output's extension (`.mp4`, `.mov`, `.webm`, `.mkv`, ...).
     std::optional<sdk::VideoCodec> codec;
     /// Embed the beatmap metadata as video metadata (default when a beatmap is given).
     std::optional<bool> embed_metadata;
@@ -112,13 +112,13 @@ struct StoryboardVideoOptions {
     int width = 0;
     /// The output height in pixels.
     int height = 0;
-    /// The storyboard playfield width (default `640`).
+    /// The storyboard playfield width in pixels (default `854`, the widescreen field centered on `x = 320` with bounds `-107..747`).
     std::optional<double> resolution_x;
-    /// The storyboard playfield height (default `480`).
+    /// The storyboard playfield height in pixels (default `480`).
     std::optional<double> resolution_y;
     /// The frame rate (default `60`).
     std::optional<double> fps;
-    /// The start time in seconds (default: the beatmap audio timeline's start, usually `0`; an explicit negative pre-roll starts at the storyboard's first command).
+    /// The start time in seconds in the beatmap/audio timeline (default: the beatmap's `PreviewTime` when set, otherwise `0` for a beatmap/audio timeline or the storyboard's first command without one; negative storyboard pre-roll is preserved by shifting).
     std::optional<double> start;
     /// The end time in seconds (default: the last command's end time, even past the soundtrack).
     std::optional<double> end;
@@ -152,6 +152,10 @@ struct StoryboardVideoOptions {
     std::optional<std::vector<std::string>> mods;
     /// How much to darken the storyboard under the gameplay (`0` = none, `1` = fully black); values above `1` are treated as percentages.
     std::optional<double> storyboard_dim;
+    /// Opacity of the whole gameplay composite (all hit objects, follow points, overlays and the replay cursor grouped together), from `0` (transparent) to `1` (opaque; default). The composite is flattened before fading, so hit-object pieces never show through each other.
+    std::optional<double> gameplay_opacity;
+    /// Opacity of the storyboard composite (all storyboard sprites grouped together, above and below the gameplay layer), from `0` (transparent) to `1` (opaque; default). The composite is flattened before fading.
+    std::optional<double> storyboard_opacity;
     /// Gameplay rendering options and per-element visibility toggles.
     std::optional<GameplayOptions> gameplay;
     /// An explicit thumbnail image path (default: the beatmap background, or a frame at `PreviewTime + 5s` when available).

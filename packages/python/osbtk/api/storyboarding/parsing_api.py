@@ -1403,7 +1403,7 @@ class ParsingAPI:
     @validate_call
     def parse_storyboard(
         self,
-        text_request: TextRequest,
+        parse_storyboard_request: ParseStoryboardRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1421,8 +1421,8 @@ class ParsingAPI:
 
         Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
 
-        :param text_request: (required)
-        :type text_request: TextRequest
+        :param parse_storyboard_request: (required)
+        :type parse_storyboard_request: ParseStoryboardRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1446,7 +1446,7 @@ class ParsingAPI:
         """ # noqa: E501
 
         _param = self._parse_storyboard_serialize(
-            text_request=text_request,
+            parse_storyboard_request=parse_storyboard_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1470,7 +1470,7 @@ class ParsingAPI:
     @validate_call
     def _parse_storyboard_with_http_info(
         self,
-        text_request: TextRequest,
+        parse_storyboard_request: ParseStoryboardRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1488,8 +1488,8 @@ class ParsingAPI:
 
         Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
 
-        :param text_request: (required)
-        :type text_request: TextRequest
+        :param parse_storyboard_request: (required)
+        :type parse_storyboard_request: ParseStoryboardRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1513,7 +1513,7 @@ class ParsingAPI:
         """ # noqa: E501
 
         _param = self._parse_storyboard_serialize(
-            text_request=text_request,
+            parse_storyboard_request=parse_storyboard_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1537,7 +1537,7 @@ class ParsingAPI:
     @validate_call
     def _parse_storyboard_without_preload_content(
         self,
-        text_request: TextRequest,
+        parse_storyboard_request: ParseStoryboardRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1555,8 +1555,8 @@ class ParsingAPI:
 
         Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
 
-        :param text_request: (required)
-        :type text_request: TextRequest
+        :param parse_storyboard_request: (required)
+        :type parse_storyboard_request: ParseStoryboardRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1580,7 +1580,7 @@ class ParsingAPI:
         """ # noqa: E501
 
         _param = self._parse_storyboard_serialize(
-            text_request=text_request,
+            parse_storyboard_request=parse_storyboard_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1599,7 +1599,7 @@ class ParsingAPI:
 
     def _parse_storyboard_serialize(
         self,
-        text_request,
+        parse_storyboard_request,
         _request_auth,
         _content_type,
         _headers,
@@ -1625,8 +1625,8 @@ class ParsingAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if text_request is not None:
-            _body_params = text_request
+        if parse_storyboard_request is not None:
+            _body_params = parse_storyboard_request
 
 
         # set the HTTP header `Accept`

@@ -50,6 +50,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="cursor">Whether to draw the replay cursor. (default to true).</param>
         /// <param name="cursorTrail">Whether to draw the replay cursor trail. (default to true).</param>
         /// <param name="elements">Per-element visibility toggles..</param>
+        /// <param name="followPoints">Whether to draw follow points between hit objects. (default to true).</param>
         /// <param name="hitcircle">Whether to draw hit circles. (default to true).</param>
         /// <param name="hitcircleOverlay">Whether to draw the hit-circle overlay. (default to true).</param>
         /// <param name="layer">The storyboard layer the gameplay is drawn on (default &#x60;Foreground&#x60;)..</param>
@@ -63,7 +64,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="spinnerCircle">Whether to draw spinner circles and discs. (default to true).</param>
         /// <param name="spinnerMetre">Whether to draw the spinner metre. (default to true).</param>
         /// <param name="storyboardDim">Darken the storyboard by this amount (&#x60;0&#x60; &#x3D; none, &#x60;1&#x60; &#x3D; fully black)..</param>
-        public GameplayOptions(bool approachCircle = true, double audioOffset = 0D, bool comboNumbers = true, bool cursor = true, bool cursorTrail = true, GameplayElementToggles elements = default, bool hitcircle = true, bool hitcircleOverlay = true, OsbLayer? layer = default, double scale = 1D, bool sliderBall = true, bool sliderBody = true, bool sliderFollowCircle = true, bool sliderReverseArrow = true, bool sliderTicks = true, bool spinnerBackground = true, bool spinnerCircle = true, bool spinnerMetre = true, double? storyboardDim = default)
+        public GameplayOptions(bool approachCircle = true, double audioOffset = 0D, bool comboNumbers = true, bool cursor = true, bool cursorTrail = true, GameplayElementToggles elements = default, bool followPoints = true, bool hitcircle = true, bool hitcircleOverlay = true, OsbLayer? layer = default, double scale = 1D, bool sliderBall = true, bool sliderBody = true, bool sliderFollowCircle = true, bool sliderReverseArrow = true, bool sliderTicks = true, bool spinnerBackground = true, bool spinnerCircle = true, bool spinnerMetre = true, double? storyboardDim = default)
         {
             this.ApproachCircle = approachCircle;
             this.AudioOffset = audioOffset;
@@ -71,6 +72,7 @@ namespace tochiRes.osbTK.Model
             this.Cursor = cursor;
             this.CursorTrail = cursorTrail;
             this.Elements = elements;
+            this.FollowPoints = followPoints;
             this.Hitcircle = hitcircle;
             this.HitcircleOverlay = hitcircleOverlay;
             this.Layer = layer;
@@ -127,6 +129,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Per-element visibility toggles.</value>
         [DataMember(Name = "elements", EmitDefaultValue = false)]
         public GameplayElementToggles Elements { get; set; }
+
+        /// <summary>
+        /// Whether to draw follow points between hit objects.
+        /// </summary>
+        /// <value>Whether to draw follow points between hit objects.</value>
+        [DataMember(Name = "followPoints", EmitDefaultValue = true)]
+        public bool FollowPoints { get; set; }
 
         /// <summary>
         /// Whether to draw hit circles.
@@ -226,6 +235,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Cursor: ").Append(Cursor).Append("\n");
             sb.Append("  CursorTrail: ").Append(CursorTrail).Append("\n");
             sb.Append("  Elements: ").Append(Elements).Append("\n");
+            sb.Append("  FollowPoints: ").Append(FollowPoints).Append("\n");
             sb.Append("  Hitcircle: ").Append(Hitcircle).Append("\n");
             sb.Append("  HitcircleOverlay: ").Append(HitcircleOverlay).Append("\n");
             sb.Append("  Layer: ").Append(Layer).Append("\n");

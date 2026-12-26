@@ -70,6 +70,7 @@ import moe.tochi.osbtk.model.GeneratorTimelineInfoRequest;
 import moe.tochi.osbtk.model.GeneratorTimelineSelectRequest;
 import moe.tochi.osbtk.model.GetFftRequest;
 import moe.tochi.osbtk.model.HitObjectsResult;
+import moe.tochi.osbtk.model.ImportOsbRequest;
 import moe.tochi.osbtk.model.ImportOsbResult;
 import moe.tochi.osbtk.model.IntResult;
 import moe.tochi.osbtk.model.Layer2d;
@@ -10476,7 +10477,7 @@ public class GeneratorAPI {
     }
     /**
      * Build call for importOsb
-     * @param pathRequest  (required)
+     * @param importOsbRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -10487,7 +10488,7 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> The sprite count after import </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call importOsbCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call importOsbCall(@javax.annotation.Nonnull ImportOsbRequest importOsbRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -10501,7 +10502,7 @@ public class GeneratorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = pathRequest;
+        Object localVarPostBody = importOsbRequest;
 
         // create path and map variables
         String localVarPath = "/runtime/Generator.importOsb";
@@ -10533,20 +10534,20 @@ public class GeneratorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call importOsbValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'pathRequest' is set
-        if (pathRequest == null) {
-            throw new ApiException("Missing the required parameter 'pathRequest' when calling importOsb(Async)");
+    private okhttp3.Call importOsbValidateBeforeCall(@javax.annotation.Nonnull ImportOsbRequest importOsbRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'importOsbRequest' is set
+        if (importOsbRequest == null) {
+            throw new ApiException("Missing the required parameter 'importOsbRequest' when calling importOsb(Async)");
         }
 
-        return importOsbCall(pathRequest, _callback);
+        return importOsbCall(importOsbRequest, _callback);
 
     }
 
     /**
      * Import a .osb storyboard file (read through &#x60;IO.importOsb&#x60;) into the active storyboard and return its sprite count.
      * Import a .osb storyboard file (read through &#x60;IO.importOsb&#x60;) into the active storyboard and return its sprite count.
-     * @param pathRequest  (required)
+     * @param importOsbRequest  (required)
      * @return ImportOsbResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -10556,15 +10557,15 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> The sprite count after import </td><td>  -  </td></tr>
      </table>
      */
-    public ImportOsbResult importOsb(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
-        ApiResponse<ImportOsbResult> localVarResp = _importOsbWithHttpInfo(pathRequest);
+    public ImportOsbResult importOsb(@javax.annotation.Nonnull ImportOsbRequest importOsbRequest) throws ApiException {
+        ApiResponse<ImportOsbResult> localVarResp = _importOsbWithHttpInfo(importOsbRequest);
         return localVarResp.getData();
     }
 
     /**
      * Import a .osb storyboard file (read through &#x60;IO.importOsb&#x60;) into the active storyboard and return its sprite count.
      * Import a .osb storyboard file (read through &#x60;IO.importOsb&#x60;) into the active storyboard and return its sprite count.
-     * @param pathRequest  (required)
+     * @param importOsbRequest  (required)
      * @return ApiResponse&lt;ImportOsbResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -10574,8 +10575,8 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> The sprite count after import </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<ImportOsbResult> _importOsbWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
-        okhttp3.Call localVarCall = importOsbValidateBeforeCall(pathRequest, null);
+    protected ApiResponse<ImportOsbResult> _importOsbWithHttpInfo(@javax.annotation.Nonnull ImportOsbRequest importOsbRequest) throws ApiException {
+        okhttp3.Call localVarCall = importOsbValidateBeforeCall(importOsbRequest, null);
         Type localVarReturnType = new TypeToken<ImportOsbResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -10583,7 +10584,7 @@ public class GeneratorAPI {
     /**
      * Import a .osb storyboard file (read through &#x60;IO.importOsb&#x60;) into the active storyboard and return its sprite count. (asynchronously)
      * Import a .osb storyboard file (read through &#x60;IO.importOsb&#x60;) into the active storyboard and return its sprite count.
-     * @param pathRequest  (required)
+     * @param importOsbRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -10594,9 +10595,9 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> The sprite count after import </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call importOsbAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<ImportOsbResult> _callback) throws ApiException {
+    public okhttp3.Call importOsbAsync(@javax.annotation.Nonnull ImportOsbRequest importOsbRequest, final ApiCallback<ImportOsbResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = importOsbValidateBeforeCall(pathRequest, _callback);
+        okhttp3.Call localVarCall = importOsbValidateBeforeCall(importOsbRequest, _callback);
         Type localVarReturnType = new TypeToken<ImportOsbResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

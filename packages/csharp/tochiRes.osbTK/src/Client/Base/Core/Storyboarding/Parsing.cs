@@ -134,15 +134,27 @@ public abstract class Parsing
     /// <summary>
     /// Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
     /// </summary>
-    /// <param name="text">The text payload.</param>
+    /// <param name="text">The `.osb` or `.osu [Events]` text payload.</param>
     /// <returns>The parsed storyboard</returns>
     public static Model.Storyboard ParseStoryboard(string text) =>
-        ParseStoryboard(new TextRequestOptions { Text = text });
+        ParseStoryboard(new ParseStoryboardOptions { Text = text });
 
     /// <summary>
     /// Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
     /// </summary>
-    /// <param name="options">A request carrying a block of text (an effect script, `.osu` or `.osb`).</param>
+    /// <param name="text">The `.osb` or `.osu [Events]` text payload.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
     /// <returns>The parsed storyboard</returns>
-    public static Model.Storyboard ParseStoryboard(TextRequestOptions options) => Api.ParseStoryboard(new Model.TextRequest(text: options.Text));
+    public static Model.Storyboard ParseStoryboard(string text, ParseStoryboardOptions options)
+    {
+        options.Text = text;
+        return ParseStoryboard(options);
+    }
+
+    /// <summary>
+    /// Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
+    /// </summary>
+    /// <param name="options">A request parsing storyboard text into the storyboard model.</param>
+    /// <returns>The parsed storyboard</returns>
+    public static Model.Storyboard ParseStoryboard(ParseStoryboardOptions options) => Api.ParseStoryboard(new Model.ParseStoryboardRequest(detectLoops: options.DetectLoops, text: options.Text));
 }

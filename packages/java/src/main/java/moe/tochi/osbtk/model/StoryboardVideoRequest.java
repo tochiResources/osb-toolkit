@@ -143,6 +143,11 @@ public class StoryboardVideoRequest {
   @javax.annotation.Nullable
   private GameplayOptions gameplay;
 
+  public static final String SERIALIZED_NAME_GAMEPLAY_OPACITY = "gameplayOpacity";
+  @SerializedName(SERIALIZED_NAME_GAMEPLAY_OPACITY)
+  @javax.annotation.Nullable
+  private Double gameplayOpacity;
+
   public static final String SERIALIZED_NAME_GPU_ADAPTER = "gpuAdapter";
   @SerializedName(SERIALIZED_NAME_GPU_ADAPTER)
   @javax.annotation.Nullable
@@ -272,6 +277,11 @@ public class StoryboardVideoRequest {
   @SerializedName(SERIALIZED_NAME_STORYBOARD_DIM)
   @javax.annotation.Nullable
   private Double storyboardDim;
+
+  public static final String SERIALIZED_NAME_STORYBOARD_OPACITY = "storyboardOpacity";
+  @SerializedName(SERIALIZED_NAME_STORYBOARD_OPACITY)
+  @javax.annotation.Nullable
+  private Double storyboardOpacity;
 
   public static final String SERIALIZED_NAME_TEXT = "text";
   @SerializedName(SERIALIZED_NAME_TEXT)
@@ -419,7 +429,7 @@ public class StoryboardVideoRequest {
   }
 
   /**
-   * The video codec. Default: &#x60;libx264&#x60; (H.264), or &#x60;libvpx-vp9&#x60; for &#x60;.webm&#x60;. The container follows the output&#39;s extension (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60;, &#x60;.mkv&#x60;, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes).
+   * The video codec. Default: &#x60;libx264&#x60; (H.264), or &#x60;libvpx-vp9&#x60; for &#x60;.webm&#x60;. The container follows the output&#39;s extension (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60;, &#x60;.mkv&#x60;, ...).
    * @return codec
    */
   @javax.annotation.Nullable
@@ -628,6 +638,25 @@ public class StoryboardVideoRequest {
 
   public void setGameplay(@javax.annotation.Nullable GameplayOptions gameplay) {
     this.gameplay = gameplay;
+  }
+
+
+  public StoryboardVideoRequest gameplayOpacity(@javax.annotation.Nullable Double gameplayOpacity) {
+    this.gameplayOpacity = gameplayOpacity;
+    return this;
+  }
+
+  /**
+   * Opacity of the whole gameplay composite (all hit objects, follow points, overlays and the replay cursor grouped together), from &#x60;0&#x60; (transparent) to &#x60;1&#x60; (opaque; default). The composite is flattened before fading, so hit-object pieces never show through each other.
+   * @return gameplayOpacity
+   */
+  @javax.annotation.Nullable
+  public Double getGameplayOpacity() {
+    return gameplayOpacity;
+  }
+
+  public void setGameplayOpacity(@javax.annotation.Nullable Double gameplayOpacity) {
+    this.gameplayOpacity = gameplayOpacity;
   }
 
 
@@ -1013,7 +1042,7 @@ public class StoryboardVideoRequest {
   }
 
   /**
-   * The storyboard playfield width (default &#x60;640&#x60;).
+   * The storyboard playfield width in pixels (default &#x60;854&#x60;, the widescreen field centered on &#x60;x &#x3D; 320&#x60; with bounds &#x60;-107..747&#x60;).
    * @return resolutionX
    */
   @javax.annotation.Nullable
@@ -1032,7 +1061,7 @@ public class StoryboardVideoRequest {
   }
 
   /**
-   * The storyboard playfield height (default &#x60;480&#x60;).
+   * The storyboard playfield height in pixels (default &#x60;480&#x60;).
    * @return resolutionY
    */
   @javax.annotation.Nullable
@@ -1108,7 +1137,7 @@ public class StoryboardVideoRequest {
   }
 
   /**
-   * The start time in seconds (default: the beatmap audio timeline&#39;s start, usually &#x60;0&#x60;; an explicit negative pre-roll starts at the storyboard&#39;s first command).
+   * The start time in seconds in the beatmap/audio timeline (default: the beatmap&#39;s &#x60;PreviewTime&#x60; when set, otherwise &#x60;0&#x60; for a beatmap/audio timeline or the storyboard&#39;s first command without one; negative storyboard pre-roll is preserved by shifting).
    * @return start
    */
   @javax.annotation.Nullable
@@ -1137,6 +1166,25 @@ public class StoryboardVideoRequest {
 
   public void setStoryboardDim(@javax.annotation.Nullable Double storyboardDim) {
     this.storyboardDim = storyboardDim;
+  }
+
+
+  public StoryboardVideoRequest storyboardOpacity(@javax.annotation.Nullable Double storyboardOpacity) {
+    this.storyboardOpacity = storyboardOpacity;
+    return this;
+  }
+
+  /**
+   * Opacity of the storyboard composite (all storyboard sprites grouped together, above and below the gameplay layer), from &#x60;0&#x60; (transparent) to &#x60;1&#x60; (opaque; default). The composite is flattened before fading.
+   * @return storyboardOpacity
+   */
+  @javax.annotation.Nullable
+  public Double getStoryboardOpacity() {
+    return storyboardOpacity;
+  }
+
+  public void setStoryboardOpacity(@javax.annotation.Nullable Double storyboardOpacity) {
+    this.storyboardOpacity = storyboardOpacity;
   }
 
 
@@ -1263,6 +1311,7 @@ public class StoryboardVideoRequest {
         Objects.equals(this.format, storyboardVideoRequest.format) &&
         Objects.equals(this.fps, storyboardVideoRequest.fps) &&
         Objects.equals(this.gameplay, storyboardVideoRequest.gameplay) &&
+        Objects.equals(this.gameplayOpacity, storyboardVideoRequest.gameplayOpacity) &&
         Objects.equals(this.gpuAdapter, storyboardVideoRequest.gpuAdapter) &&
         Objects.equals(this.gpuIndex, storyboardVideoRequest.gpuIndex) &&
         Objects.equals(this.hardwareAcceleration, storyboardVideoRequest.hardwareAcceleration) &&
@@ -1289,6 +1338,7 @@ public class StoryboardVideoRequest {
         Objects.equals(this.skinPath, storyboardVideoRequest.skinPath) &&
         Objects.equals(this.start, storyboardVideoRequest.start) &&
         Objects.equals(this.storyboardDim, storyboardVideoRequest.storyboardDim) &&
+        Objects.equals(this.storyboardOpacity, storyboardVideoRequest.storyboardOpacity) &&
         Objects.equals(this.text, storyboardVideoRequest.text) &&
         Objects.equals(this.thumbnailPath, storyboardVideoRequest.thumbnailPath) &&
         Objects.equals(this.thumbnailTime, storyboardVideoRequest.thumbnailTime) &&
@@ -1302,7 +1352,7 @@ public class StoryboardVideoRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(audioBitrate, audioCodec, audioPath, backend, beatmap, codec, cpuCores, crf, embedMetadata, embedThumbnail, end, ffmpegPath, ffprobePath, format, fps, gameplay, gpuAdapter, gpuIndex, hardwareAcceleration, height, hitobjects, hitsounds, jpegQuality, mapsetPath, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, mods, output, outputDir, pixelFormat, preset, replayMode, replayPath, resolutionX, resolutionY, resourceDir, skinHitsounds, skinPath, start, storyboardDim, text, thumbnailPath, thumbnailTime, videoBitrate, width);
+    return Objects.hash(audioBitrate, audioCodec, audioPath, backend, beatmap, codec, cpuCores, crf, embedMetadata, embedThumbnail, end, ffmpegPath, ffprobePath, format, fps, gameplay, gameplayOpacity, gpuAdapter, gpuIndex, hardwareAcceleration, height, hitobjects, hitsounds, jpegQuality, mapsetPath, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, mods, output, outputDir, pixelFormat, preset, replayMode, replayPath, resolutionX, resolutionY, resourceDir, skinHitsounds, skinPath, start, storyboardDim, storyboardOpacity, text, thumbnailPath, thumbnailTime, videoBitrate, width);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1332,6 +1382,7 @@ public class StoryboardVideoRequest {
     sb.append("    format: ").append(toIndentedString(format)).append("\n");
     sb.append("    fps: ").append(toIndentedString(fps)).append("\n");
     sb.append("    gameplay: ").append(toIndentedString(gameplay)).append("\n");
+    sb.append("    gameplayOpacity: ").append(toIndentedString(gameplayOpacity)).append("\n");
     sb.append("    gpuAdapter: ").append(toIndentedString(gpuAdapter)).append("\n");
     sb.append("    gpuIndex: ").append(toIndentedString(gpuIndex)).append("\n");
     sb.append("    hardwareAcceleration: ").append(toIndentedString(hardwareAcceleration)).append("\n");
@@ -1358,6 +1409,7 @@ public class StoryboardVideoRequest {
     sb.append("    skinPath: ").append(toIndentedString(skinPath)).append("\n");
     sb.append("    start: ").append(toIndentedString(start)).append("\n");
     sb.append("    storyboardDim: ").append(toIndentedString(storyboardDim)).append("\n");
+    sb.append("    storyboardOpacity: ").append(toIndentedString(storyboardOpacity)).append("\n");
     sb.append("    text: ").append(toIndentedString(text)).append("\n");
     sb.append("    thumbnailPath: ").append(toIndentedString(thumbnailPath)).append("\n");
     sb.append("    thumbnailTime: ").append(toIndentedString(thumbnailTime)).append("\n");
@@ -1381,7 +1433,7 @@ public class StoryboardVideoRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("audioBitrate", "audioCodec", "audioPath", "backend", "beatmap", "codec", "cpuCores", "crf", "embedMetadata", "embedThumbnail", "end", "ffmpegPath", "ffprobePath", "format", "fps", "gameplay", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "height", "hitobjects", "hitsounds", "jpegQuality", "mapsetPath", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "mods", "output", "outputDir", "pixelFormat", "preset", "replayMode", "replayPath", "resolutionX", "resolutionY", "resourceDir", "skinHitsounds", "skinPath", "start", "storyboardDim", "text", "thumbnailPath", "thumbnailTime", "videoBitrate", "width"));
+    openapiFields = new HashSet<String>(Arrays.asList("audioBitrate", "audioCodec", "audioPath", "backend", "beatmap", "codec", "cpuCores", "crf", "embedMetadata", "embedThumbnail", "end", "ffmpegPath", "ffprobePath", "format", "fps", "gameplay", "gameplayOpacity", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "height", "hitobjects", "hitsounds", "jpegQuality", "mapsetPath", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "mods", "output", "outputDir", "pixelFormat", "preset", "replayMode", "replayPath", "resolutionX", "resolutionY", "resourceDir", "skinHitsounds", "skinPath", "start", "storyboardDim", "storyboardOpacity", "text", "thumbnailPath", "thumbnailTime", "videoBitrate", "width"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("height", "output", "resourceDir", "text", "width"));

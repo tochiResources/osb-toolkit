@@ -142,6 +142,11 @@ export interface AeStoryboardOptions {
      */
     defaultLayer?: OsbLayer | null;
     /**
+     * Detect consistently repeating commands baked from keyframes and turn
+     * them into loop groups (default `true`).
+     */
+    detectLoops?: boolean;
+    /**
      * Store generated textures and frames on disk instead of only in memory.
      */
     diskCache?: boolean;
@@ -299,6 +304,7 @@ export function AeStoryboardOptionsFromWireTyped(json: any, ignoreDiscriminator:
         'composition': json['composition'] === undefined ? undefined : json['composition'] === null ? null : json['composition'],
         'cpuCores': json['cpuCores'] == null ? undefined : json['cpuCores'],
         'defaultLayer': json['defaultLayer'] === undefined ? undefined : json['defaultLayer'] === null ? null : OsbLayerFromWire(json['defaultLayer']),
+        'detectLoops': json['detectLoops'] == null ? undefined : json['detectLoops'],
         'diskCache': json['diskCache'] == null ? undefined : json['diskCache'],
         'expandPrecompositions': json['expandPrecompositions'] == null ? undefined : json['expandPrecompositions'],
         'expressionEnabled': json['expressionEnabled'] == null ? undefined : json['expressionEnabled'],
@@ -362,6 +368,7 @@ export function AeStoryboardOptionsToWireTyped(value?: AeStoryboardOptions | nul
         'composition': value['composition'],
         'cpuCores': value['cpuCores'],
         'defaultLayer': OsbLayerToWire(value['defaultLayer']),
+        'detectLoops': value['detectLoops'],
         'diskCache': value['diskCache'],
         'expandPrecompositions': value['expandPrecompositions'],
         'expressionEnabled': value['expressionEnabled'],

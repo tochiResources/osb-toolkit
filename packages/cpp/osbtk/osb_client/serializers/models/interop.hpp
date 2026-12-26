@@ -51,6 +51,7 @@ inline std::string json(const ImportPlanOptions& value) {
     };
     if (value.audio_path) add("audioPath", sdk::detail::quote(*value.audio_path));
     if (value.composition) add("composition", sdk::detail::quote(*value.composition));
+    if (value.detect_loops) add("detectLoops", (*value.detect_loops ? "true" : "false"));
     if (value.height) add("height", sdk::detail::number(*value.height));
     if (value.include_audio) add("includeAudio", (*value.include_audio ? "true" : "false"));
     if (value.prefix_layer) add("prefixLayer", (*value.prefix_layer ? "true" : "false"));
@@ -73,6 +74,7 @@ inline std::string json(const AeBuildOptions& value) {
     if (value.mapset_path) add("mapsetPath", sdk::detail::quote(*value.mapset_path));
     if (value.max_layers_per_comp) add("maxLayersPerComp", std::to_string(*value.max_layers_per_comp));
     if (value.plan_options) add("planOptions", json(*value.plan_options));
+    if (value.project_path) add("projectPath", sdk::detail::quote(*value.project_path));
     body += "}";
     return body;
 }
@@ -731,6 +733,7 @@ inline std::string json(const AeStoryboardOptions& value) {
     if (value.composition) add("composition", sdk::detail::quote(*value.composition));
     if (value.cpu_cores) add("cpuCores", json(*value.cpu_cores));
     if (value.default_layer) add("defaultLayer", sdk::detail::quote(sdk::to_string(*value.default_layer)));
+    if (value.detect_loops) add("detectLoops", (*value.detect_loops ? "true" : "false"));
     if (value.disk_cache) add("diskCache", (*value.disk_cache ? "true" : "false"));
     if (value.expand_precompositions) add("expandPrecompositions", (*value.expand_precompositions ? "true" : "false"));
     if (value.expression_enabled) add("expressionEnabled", (*value.expression_enabled ? "true" : "false"));

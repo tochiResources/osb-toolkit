@@ -30,6 +30,14 @@ pub struct OptimizeOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub deduplicate_sprites: Option<Option<bool>>,
+    /// Detect consistently repeating commands and turn them into loop groups.
+    #[serde(
+        rename = "detectLoops",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub detect_loops: Option<Option<bool>>,
     /// Expand loop groups into repeated top-level commands.
     #[serde(
         rename = "flattenLoops",
@@ -94,6 +102,7 @@ impl OptimizeOptions {
         OptimizeOptions {
             deduplicate: None,
             deduplicate_sprites: None,
+            detect_loops: None,
             flatten_loops: None,
             flatten_triggers: None,
             merge_adjacent: None,

@@ -1,33 +1,34 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.HitObject;
 import java.util.List;
 import java.util.Map;
 
 /**
- * A position query against a beatmap's hit objects.
+ * A position query against one hit object.
  */
 public final class HitObjectPositionOptions {
     /**
-     * The zero-based index in the beatmap's hit-object list.
+     * The hit object to sample (only this object is sent, not its beatmap).
      */
-    public final Integer index;
+    public final HitObject hitObject;
     /**
      * The query time in milliseconds.
      */
     public final Double time;
 
     private HitObjectPositionOptions(Builder builder) {
-        this.index = builder.index;
+        this.hitObject = builder.hitObject;
         this.time = builder.time;
     }
 
     /**
      * Creates options for `HitObjectPositionOptions` with positional values.
      */
-    public HitObjectPositionOptions(Integer index, Double time) {
-        java.util.Objects.requireNonNull(index, "index");
+    public HitObjectPositionOptions(HitObject hitObject, Double time) {
+        java.util.Objects.requireNonNull(hitObject, "hitObject");
         java.util.Objects.requireNonNull(time, "time");
-        this.index = index;
+        this.hitObject = hitObject;
         this.time = time;
     }
 
@@ -44,14 +45,14 @@ public final class HitObjectPositionOptions {
      * Builder for {@link HitObjectPositionOptions}.
      */
     public static final class Builder {
-        private Integer index;
+        private HitObject hitObject;
         private Double time;
 
         /**
-         * The zero-based index in the beatmap's hit-object list.
+         * The hit object to sample (only this object is sent, not its beatmap).
          */
-        public Builder index(Integer value) {
-            this.index = value;
+        public Builder hitObject(HitObject value) {
+            this.hitObject = value;
             return this;
         }
 
@@ -69,7 +70,7 @@ public final class HitObjectPositionOptions {
          * @return the built options
          */
         public HitObjectPositionOptions build() {
-            java.util.Objects.requireNonNull(index, "index");
+            java.util.Objects.requireNonNull(hitObject, "hitObject");
             java.util.Objects.requireNonNull(time, "time");
             return new HitObjectPositionOptions(this);
         }

@@ -3552,13 +3552,13 @@ func (a *IOService) fileSizeSyncExecute(r IOAPIFileSizeSyncRequest) (*ScalarResu
 }
 
 type IOAPIImportOsbRequest struct {
-	ctx         context.Context
-	ApiService  *IOService
-	pathRequest *PathRequest
+	ctx              context.Context
+	ApiService       *IOService
+	importOsbRequest *ImportOsbRequest
 }
 
-func (r IOAPIImportOsbRequest) PathRequest(pathRequest PathRequest) IOAPIImportOsbRequest {
-	r.pathRequest = &pathRequest
+func (r IOAPIImportOsbRequest) ImportOsbRequest(importOsbRequest ImportOsbRequest) IOAPIImportOsbRequest {
+	r.importOsbRequest = &importOsbRequest
 	return r
 }
 
@@ -3602,8 +3602,8 @@ func (a *IOService) importOsbExecute(r IOAPIImportOsbRequest) (*Storyboard, *htt
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.pathRequest == nil {
-		return localVarReturnValue, nil, reportError("pathRequest is required and must be specified")
+	if r.importOsbRequest == nil {
+		return localVarReturnValue, nil, reportError("importOsbRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -3624,7 +3624,7 @@ func (a *IOService) importOsbExecute(r IOAPIImportOsbRequest) (*Storyboard, *htt
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.pathRequest
+	localVarPostBody = r.importOsbRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

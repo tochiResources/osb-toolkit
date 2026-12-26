@@ -23,6 +23,9 @@ pub struct OptimizeStats {
     /// Commands removed as duplicates.
     #[serde(rename = "deduplicated")]
     pub deduplicated: i32,
+    /// Repeating command runs detected and turned into loop groups.
+    #[serde(rename = "loopsDetected")]
+    pub loops_detected: i32,
     /// Loop groups flattened into top-level commands.
     #[serde(rename = "loopsFlattened")]
     pub loops_flattened: i32,
@@ -55,6 +58,7 @@ impl OptimizeStats {
         commands_after: i32,
         commands_before: i32,
         deduplicated: i32,
+        loops_detected: i32,
         loops_flattened: i32,
         merged: i32,
         removed: i32,
@@ -68,6 +72,7 @@ impl OptimizeStats {
             commands_after,
             commands_before,
             deduplicated,
+            loops_detected,
             loops_flattened,
             merged,
             removed,

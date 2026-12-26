@@ -21,6 +21,38 @@ inline std::string json(const BeatmapBreak& value) {
     return body;
 }
 
+inline std::string json(const HitSample& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("additions", std::to_string(value.additions));
+    add("additionsSampleSet", sdk::detail::quote(value.additions_sample_set));
+    add("customSampleSet", std::to_string(value.custom_sample_set));
+    add("samplePath", sdk::detail::quote(value.sample_path));
+    add("sampleSet", sdk::detail::quote(value.sample_set));
+    add("volume", sdk::detail::number(value.volume));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const SliderSegment& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("curveType", sdk::detail::quote(sdk::to_string(value.curve_type)));
+    add("startIndex", std::to_string(value.start_index));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const SliderData& value) {
     std::string body = "{";
     bool first = true;
@@ -34,6 +66,7 @@ inline std::string json(const SliderData& value) {
     add("pixelLength", sdk::detail::number(value.pixel_length));
     add("repeatCount", std::to_string(value.repeat_count));
     add("repeats", std::to_string(value.repeats));
+    if (value.segments) add("segments", json(*value.segments));
     add("tipPosition", detail::vec(value.tip_position));
     add("travelCount", std::to_string(value.travel_count));
     add("travelDuration", sdk::detail::number(value.travel_duration));
@@ -61,6 +94,7 @@ inline std::string json(const HitObject& value) {
     add("flags", std::to_string(value.flags));
     add("kind", sdk::detail::quote(value.kind));
     add("newCombo", (value.new_combo ? "true" : "false"));
+    if (value.node_samples) add("nodeSamples", json(*value.node_samples));
     add("samplePath", sdk::detail::quote(value.sample_path));
     add("sampleSet", sdk::detail::quote(value.sample_set));
     if (value.slider) add("slider", json(*value.slider));

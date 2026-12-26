@@ -705,6 +705,31 @@ impl BeatmapCreateOptions {
     }
 }
 
+/// A request to resolve a beatmap's hitsound timeline.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct BeatmapHitsoundOptions {
+    /// Additional timing offset in milliseconds added to every event.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub audio_offset: Option<f64>,
+    /// The mapset folder (or `.osz` archive / `.osu` file) used for beatmap hitsound samples that select a custom sample bank.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mapset_path: Option<String>,
+    /// Prefer the skin's samples over the mapset's samples.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub skin_hitsounds: Option<bool>,
+    /// A skin folder path or `.osk` archive (default: the bundled skin).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub skin_path: Option<String>,
+}
+
+impl BeatmapHitsoundOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// A request naming a beatmap difficulty.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -20298,29 +20323,29 @@ impl From<(String,)> for HelperOptions {
     }
 }
 
-/// A position query against a beatmap's hit objects.
+/// A position query against one hit object.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct HitObjectPositionOptions {
-    /// The zero-based index in the beatmap's hit-object list.
-    pub index: i32,
+    /// The hit object to sample (only this object is sent, not its beatmap).
+    pub hit_object: models::HitObject,
     /// The query time in milliseconds.
     pub time: f64,
 }
 
 impl HitObjectPositionOptions {
     /// Creates options with its required fields populated.
-    pub fn new(index: i32, time: f64) -> Self {
-        Self { index, time }
+    pub fn new(hit_object: models::HitObject, time: f64) -> Self {
+        Self { hit_object, time }
     }
 }
 
-impl From<(i32, f64)> for HitObjectPositionOptions {
-    fn from(value: (i32, f64)) -> Self {
+impl From<(models::HitObject, f64)> for HitObjectPositionOptions {
+    fn from(value: (models::HitObject, f64)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         Self {
-            index: value0,
+            hit_object: value0,
             time: value1,
         }
     }
@@ -21017,6 +21042,45 @@ impl From<(String, String)> for ImageResizeOptions {
         Self {
             path: value0,
             output: value1,
+            ..Self::default()
+        }
+    }
+}
+
+/// A request importing an `.osb` file from disk.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ImportOsbOptions {
+    /// The `.osb` file path.
+    pub path: String,
+    /// Detect consistently repeating commands and turn them into loop groups (default `true`; `false` keeps the authored command layout).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub detect_loops: Option<bool>,
+}
+
+impl ImportOsbOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(path: String) -> Self {
+        Self {
+            path,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<String> for ImportOsbOptions {
+    fn from(value: String) -> Self {
+        Self {
+            path: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(String,)> for ImportOsbOptions {
+    fn from(value: (String,)) -> Self {
+        Self {
+            path: value.0,
             ..Self::default()
         }
     }
@@ -27386,6 +27450,45 @@ impl From<(String,)> for ParseObjOptions {
     }
 }
 
+/// A request parsing storyboard text into the storyboard model.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ParseStoryboardOptions {
+    /// The `.osb` or `.osu [Events]` text payload.
+    pub text: String,
+    /// Detect consistently repeating commands and turn them into loop groups (default `true`; `false` keeps the authored command layout).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub detect_loops: Option<bool>,
+}
+
+impl ParseStoryboardOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(text: String) -> Self {
+        Self {
+            text,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<String> for ParseStoryboardOptions {
+    fn from(value: String) -> Self {
+        Self {
+            text: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(String,)> for ParseStoryboardOptions {
+    fn from(value: (String,)) -> Self {
+        Self {
+            text: value.0,
+            ..Self::default()
+        }
+    }
+}
+
 /// A request carrying a single file path.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -29939,7 +30042,7 @@ pub struct StoryboardVideoOptions {
     /// An optional beatmap model: its audio timeline, metadata, background, hit objects and replay timing are used for the export.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub beatmap: Option<models::Beatmap>,
-    /// The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`. The container follows the output's extension (`.mp4`, `.mov`, `.webm`, `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes).
+    /// The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`. The container follows the output's extension (`.mp4`, `.mov`, `.webm`, `.mkv`, ...).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub codec: Option<models::VideoCodec>,
     /// Explicit logical CPU core indices to use.
@@ -29972,6 +30075,9 @@ pub struct StoryboardVideoOptions {
     /// Gameplay rendering options and per-element visibility toggles.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub gameplay: Option<models::GameplayOptions>,
+    /// Opacity of the whole gameplay composite (all hit objects, follow points, overlays and the replay cursor grouped together), from `0` (transparent) to `1` (opaque; default). The composite is flattened before fading, so hit-object pieces never show through each other.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gameplay_opacity: Option<f64>,
     /// Preferred GPU adapter name substring.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub gpu_adapter: Option<String>,
@@ -30023,10 +30129,10 @@ pub struct StoryboardVideoOptions {
     /// An `.osr` replay file whose cursor is rendered over the gameplay.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub replay_path: Option<String>,
-    /// The storyboard playfield width (default `640`).
+    /// The storyboard playfield width in pixels (default `854`, the widescreen field centered on `x = 320` with bounds `-107..747`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub resolution_x: Option<f64>,
-    /// The storyboard playfield height (default `480`).
+    /// The storyboard playfield height in pixels (default `480`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub resolution_y: Option<f64>,
     /// Use the skin's hitsound samples instead of samples from `mapsetPath` (default `false`).
@@ -30035,12 +30141,15 @@ pub struct StoryboardVideoOptions {
     /// A skin folder path or `.osk` archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- [mapping] skin).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub skin_path: Option<String>,
-    /// The start time in seconds (default: the beatmap audio timeline's start, usually `0`; an explicit negative pre-roll starts at the storyboard's first command).
+    /// The start time in seconds in the beatmap/audio timeline (default: the beatmap's `PreviewTime` when set, otherwise `0` for a beatmap/audio timeline or the storyboard's first command without one; negative storyboard pre-roll is preserved by shifting).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start: Option<f64>,
     /// How much to darken the storyboard under the gameplay (`0` = none, `1` = fully black); values above `1` are treated as percentages.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub storyboard_dim: Option<f64>,
+    /// Opacity of the storyboard composite (all storyboard sprites grouped together, above and below the gameplay layer), from `0` (transparent) to `1` (opaque; default). The composite is flattened before fading.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub storyboard_opacity: Option<f64>,
     /// An explicit thumbnail image path (default: the beatmap background, or a frame at `PreviewTime + 5s` when available).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub thumbnail_path: Option<String>,
@@ -40505,22 +40614,6 @@ impl Beatmap {
         Ok(serde_json::from_value::<f64>(value)?)
     }
 
-    /// Return the position of a beatmap's hit object at a time, following slider paths and repeats.
-    pub fn hit_object_position_at(
-        &self,
-        options: impl Into<HitObjectPositionOptions>,
-    ) -> Result<models::Vector2, Error> {
-        let options: HitObjectPositionOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("beatmap".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("Beatmap.hitObjectPositionAt"));
-        let request = serde_json::Value::Object(request);
-        crate::client::call::<models::Vector2>(request)
-    }
-
     /// Return the beatmap's hit objects with their geometry, timing and sample data.
     pub fn hit_objects(&self) -> Result<models::HitObjectsResult, Error> {
         let mut request = serde_json::Map::new();
@@ -40528,6 +40621,22 @@ impl Beatmap {
         request.insert("op".to_string(), json!("Beatmap.hitObjects"));
         let request = serde_json::Value::Object(request);
         crate::client::call::<models::HitObjectsResult>(request)
+    }
+
+    /// Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+    pub fn hitsounds(
+        &self,
+        options: impl Into<BeatmapHitsoundOptions>,
+    ) -> Result<models::HitsoundsResult, Error> {
+        let options: BeatmapHitsoundOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("beatmap".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Beatmap.hitsounds"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::HitsoundsResult>(request)
     }
 
     /// Return the beatmap's metadata, timing points and hit objects.
@@ -55951,8 +56060,8 @@ impl IO {
     }
 
     /// Read a .osb storyboard file and parse it into the typed storyboard model.
-    pub fn import_osb(options: impl Into<PathOptions>) -> Result<models::Storyboard, Error> {
-        let options: PathOptions = options.into();
+    pub fn import_osb(options: impl Into<ImportOsbOptions>) -> Result<models::Storyboard, Error> {
+        let options: ImportOsbOptions = options.into();
         let mut request = serde_json::to_value(options)?;
         if let serde_json::Value::Object(map) = &mut request {
             map.insert("op".to_string(), json!("IO.importOsb"));
@@ -58690,6 +58799,7 @@ impl Media {
             format: options.format.map(Some),
             fps: options.fps.map(Some),
             gameplay: options.gameplay.map(|value| Some(Box::new(value))),
+            gameplay_opacity: options.gameplay_opacity.map(Some),
             gpu_adapter: options.gpu_adapter.map(Some),
             gpu_index: options.gpu_index.map(Some),
             hardware_acceleration: options.hardware_acceleration,
@@ -58716,6 +58826,7 @@ impl Media {
             skin_path: options.skin_path.map(Some),
             start: options.start.map(Some),
             storyboard_dim: options.storyboard_dim.map(Some),
+            storyboard_opacity: options.storyboard_opacity.map(Some),
             text: options.text,
             thumbnail_path: options.thumbnail_path.map(Some),
             thumbnail_time: options.thumbnail_time.map(Some),
@@ -58746,6 +58857,7 @@ impl Media {
             format: options.format.map(Some),
             fps: options.fps.map(Some),
             gameplay: options.gameplay.map(|value| Some(Box::new(value))),
+            gameplay_opacity: options.gameplay_opacity.map(Some),
             gpu_adapter: options.gpu_adapter.map(Some),
             gpu_index: options.gpu_index.map(Some),
             hardware_acceleration: options.hardware_acceleration,
@@ -58772,6 +58884,7 @@ impl Media {
             skin_path: options.skin_path.map(Some),
             start: options.start.map(Some),
             storyboard_dim: options.storyboard_dim.map(Some),
+            storyboard_opacity: options.storyboard_opacity.map(Some),
             text: options.text,
             thumbnail_path: options.thumbnail_path.map(Some),
             thumbnail_time: options.thumbnail_time.map(Some),
@@ -58780,7 +58893,7 @@ impl Media {
         })
     }
 
-    /// Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), using the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit fallback (`ffmpegPath`) for unsupported combinations or attached thumbnails, and browsers fall back to WebCodecs through Mediabunny.
+    /// Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), embed metadata and cover art, and use the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit opt-in fallback (`ffmpegPath` or `Media.setTools`) for unsupported combinations.
     pub fn export_storyboard_video(
         options: impl Into<StoryboardVideoOptions>,
     ) -> Result<models::MediaInfo, Error> {
@@ -58802,6 +58915,7 @@ impl Media {
             format: options.format.map(Some),
             fps: options.fps.map(Some),
             gameplay: options.gameplay.map(|value| Some(Box::new(value))),
+            gameplay_opacity: options.gameplay_opacity.map(Some),
             gpu_adapter: options.gpu_adapter.map(Some),
             gpu_index: options.gpu_index.map(Some),
             hardware_acceleration: options.hardware_acceleration,
@@ -58828,6 +58942,7 @@ impl Media {
             skin_path: options.skin_path.map(Some),
             start: options.start.map(Some),
             storyboard_dim: options.storyboard_dim.map(Some),
+            storyboard_opacity: options.storyboard_opacity.map(Some),
             text: options.text,
             thumbnail_path: options.thumbnail_path.map(Some),
             thumbnail_time: options.thumbnail_time.map(Some),
@@ -58871,13 +58986,13 @@ impl Media {
         crate::client::call::<models::ResolvedMediaTools>(request)
     }
 
-    /// List the GPU adapters visible to the toolkit's compute compositor (including software adapters), for the `gpuIndex` and `gpuAdapter` processing options of media and generator operations. Returns an empty list where GPU compute is unavailable.
+    /// List the GPU adapters visible to the toolkit's compute compositor (including software adapters), for the `gpuIndex` and `gpuAdapter` processing options of media and generator operations. Auto mode only selects hardware adapters; a software adapter is used only when explicitly selected by index or name. Returns an empty list where GPU compute is unavailable.
     pub fn gpu_adapters() -> Result<models::MediaGpuAdaptersResult, Error> {
         let request = json!({ "op": "Media.gpuAdapters" });
         crate::client::call::<models::MediaGpuAdaptersResult>(request)
     }
 
-    /// Read a media file's container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; `ffprobe` is an explicit fallback when `ffprobePath` is set or the format is not recognized, and the browser falls back to Mediabunny.
+    /// Read a media file's container, stream and duration metadata. Native pure-Rust probing covers ISO BMFF (MP4/MOV), Matroska/WebM, Ogg, WAV, AIFF, FLAC, MP3, ADTS/AAC and images; `ffprobe` is an explicit opt-in fallback when `ffprobePath` is set or `Media.setTools` configures a tool for formats the native probe does not recognize.
     pub fn info(options: impl Into<MediaInfoOptions>) -> Result<models::MediaInfo, Error> {
         let options: MediaInfoOptions = options.into();
         crate::Client::media_info_request(models::MediaInfoRequest {
@@ -59562,6 +59677,18 @@ impl OsuPlayfield {
         let request = json!({ "op": "OsuPlayfield.getStoryboardWidescreenSize" });
         crate::client::call::<models::Vector2>(request)
     }
+
+    /// Return a hit object's position in osu! playfield coordinates at a time, following slider paths and repeats.
+    pub fn hit_object_position_at(
+        options: impl Into<HitObjectPositionOptions>,
+    ) -> Result<models::Vector2, Error> {
+        let options: HitObjectPositionOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("OsuPlayfield.hitObjectPositionAt"));
+        }
+        crate::client::call::<models::Vector2>(request)
+    }
 }
 
 /// The stateless osb_client `PaintEffects` client. Call its associated functions directly; it has no instance state and does not need disposal.
@@ -59629,9 +59756,9 @@ impl Parsing {
 
     /// Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
     pub fn parse_storyboard(
-        options: impl Into<TextRequestOptions>,
+        options: impl Into<ParseStoryboardOptions>,
     ) -> Result<models::Storyboard, Error> {
-        let options: TextRequestOptions = options.into();
+        let options: ParseStoryboardOptions = options.into();
         let mut request = serde_json::to_value(options)?;
         if let serde_json::Value::Object(map) = &mut request {
             map.insert("op".to_string(), json!("Parsing.parseStoryboard"));
@@ -63919,11 +64046,13 @@ impl Generator {
     }
 
     /// Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
-    pub fn import_osb(&mut self, options: impl Into<PathOptions>) -> Result<i32, Error> {
-        let options: PathOptions = options.into();
-        let result: models::ImportOsbResult = self
-            .sb
-            .exec(json!({ "op": "Generator.importOsb", "path": options.path }))?;
+    pub fn import_osb(&mut self, options: impl Into<ImportOsbOptions>) -> Result<i32, Error> {
+        let options: ImportOsbOptions = options.into();
+        let mut request = json!({ "op": "Generator.importOsb", "path": options.path });
+        if let Some(detect_loops) = options.detect_loops {
+            request["detectLoops"] = json!(detect_loops);
+        }
+        let result: models::ImportOsbResult = self.sb.exec(request)?;
         Ok(result.sprite_count)
     }
 

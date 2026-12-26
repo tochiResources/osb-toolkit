@@ -11,10 +11,12 @@ import moe.tochi.osbtk.model.ObjParseOptions;
 import moe.tochi.osbtk.model.ParseBytesRequest;
 import moe.tochi.osbtk.model.ParseObjRequest;
 import moe.tochi.osbtk.model.ParseOsbResult;
+import moe.tochi.osbtk.model.ParseStoryboardRequest;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.TextRequest;
 import moe.tochi.osbtk.client.ParseBytesOptions;
 import moe.tochi.osbtk.client.ParseObjOptions;
+import moe.tochi.osbtk.client.ParseStoryboardOptions;
 import moe.tochi.osbtk.client.TextRequestOptions;
 import java.util.List;
 import java.util.Map;
@@ -189,23 +191,36 @@ public abstract class Parsing {
     /**
      * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
      *
-     * @param text The text payload.
+     * @param text The `.osb` or `.osu [Events]` text payload.
      *
      * @return The parsed storyboard
      */
     public static moe.tochi.osbtk.model.Storyboard parseStoryboard(String text) throws ApiException {
-        return parseStoryboard(TextRequestOptions.builder().text(text).build());
+        return parseStoryboard(ParseStoryboardOptions.builder().text(text).build());
     }
 
     /**
      * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
      *
-     * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * @param text The `.osb` or `.osu [Events]` text payload.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The parsed storyboard
      */
-    public static moe.tochi.osbtk.model.Storyboard parseStoryboard(TextRequestOptions options) throws ApiException {
-        return new ParsingAPI(configuration()).parseStoryboard(new TextRequest()
+    public static moe.tochi.osbtk.model.Storyboard parseStoryboard(String text, ParseStoryboardOptions.Builder options) throws ApiException {
+        return parseStoryboard(options.text(text).build());
+    }
+
+    /**
+     * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
+     *
+     * @param options A request parsing storyboard text into the storyboard model.
+     *
+     * @return The parsed storyboard
+     */
+    public static moe.tochi.osbtk.model.Storyboard parseStoryboard(ParseStoryboardOptions options) throws ApiException {
+        return new ParsingAPI(configuration()).parseStoryboard(new ParseStoryboardRequest()
+            .detectLoops(options.detectLoops)
             .text(options.text));
     }
 }

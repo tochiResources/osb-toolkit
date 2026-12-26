@@ -54,14 +54,17 @@ public:
     /// Return the number of hit objects in the beatmap.
     double hit_object_count();
 
-    /// Return the position of a beatmap's hit object at a time, following slider paths and repeats.
-    sdk::Vector2 hit_object_position_at(const HitObjectPositionOptions& options);
-
-    /// Return the position of a beatmap's hit object at a time, following slider paths and repeats.
-    sdk::Vector2 hit_object_position_at(int index, double time);
-
     /// Return the beatmap's hit objects with their geometry, timing and sample data.
     Json hit_objects();
+
+    /// Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+    Json hitsounds(const BeatmapHitsoundOptions& options);
+
+    /// Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> Json hitsounds(T&& value);
+
+    /// Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+    Json hitsounds(std::optional<double> audio_offset, BeatmapHitsoundOptions positional_options);
 
     /// Return the beatmap's metadata, timing points and hit objects.
     Beatmap info();

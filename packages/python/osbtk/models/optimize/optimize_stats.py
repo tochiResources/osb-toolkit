@@ -34,6 +34,7 @@ class OptimizeStats(BaseModel):
     commands_after: Annotated[int, Field(strict=True, ge=0)] = Field(description="The command count after optimizing.", alias="commandsAfter")
     commands_before: Annotated[int, Field(strict=True, ge=0)] = Field(description="The command count before optimizing.", alias="commandsBefore")
     deduplicated: Annotated[int, Field(strict=True, ge=0)] = Field(description="Commands removed as duplicates.")
+    loops_detected: Annotated[int, Field(strict=True, ge=0)] = Field(description="Repeating command runs detected and turned into loop groups.", alias="loopsDetected")
     loops_flattened: Annotated[int, Field(strict=True, ge=0)] = Field(description="Loop groups flattened into top-level commands.", alias="loopsFlattened")
     merged: Annotated[int, Field(strict=True, ge=0)] = Field(description="Commands merged into a neighbour.")
     removed: Annotated[int, Field(strict=True, ge=0)] = Field(description="Commands removed as redundant.")
@@ -42,7 +43,7 @@ class OptimizeStats(BaseModel):
     sprites_invisible: Annotated[int, Field(strict=True, ge=0)] = Field(description="Sprites removed because they are never drawn.", alias="spritesInvisible")
     sprites_sorted: Annotated[int, Field(strict=True, ge=0)] = Field(description="Sprites reordered by their earliest command time.", alias="spritesSorted")
     triggers_flattened: Annotated[int, Field(strict=True, ge=0)] = Field(description="Trigger groups flattened into top-level commands.", alias="triggersFlattened")
-    __properties: ClassVar[List[str]] = ["commandsAfter", "commandsBefore", "deduplicated", "loopsFlattened", "merged", "removed", "split", "spritesDeduplicated", "spritesInvisible", "spritesSorted", "triggersFlattened"]
+    __properties: ClassVar[List[str]] = ["commandsAfter", "commandsBefore", "deduplicated", "loopsDetected", "loopsFlattened", "merged", "removed", "split", "spritesDeduplicated", "spritesInvisible", "spritesSorted", "triggersFlattened"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -57,6 +58,7 @@ class OptimizeStats(BaseModel):
         commands_after: int = _MODEL_FIELD_UNSET,
         commands_before: int = _MODEL_FIELD_UNSET,
         deduplicated: int = _MODEL_FIELD_UNSET,
+        loops_detected: int = _MODEL_FIELD_UNSET,
         loops_flattened: int = _MODEL_FIELD_UNSET,
         merged: int = _MODEL_FIELD_UNSET,
         removed: int = _MODEL_FIELD_UNSET,
@@ -74,6 +76,8 @@ class OptimizeStats(BaseModel):
             data["commands_before"] = commands_before
         if deduplicated is not _MODEL_FIELD_UNSET:
             data["deduplicated"] = deduplicated
+        if loops_detected is not _MODEL_FIELD_UNSET:
+            data["loops_detected"] = loops_detected
         if loops_flattened is not _MODEL_FIELD_UNSET:
             data["loops_flattened"] = loops_flattened
         if merged is not _MODEL_FIELD_UNSET:
@@ -151,6 +155,7 @@ class OptimizeStats(BaseModel):
             "commandsAfter": obj.get("commandsAfter"),
             "commandsBefore": obj.get("commandsBefore"),
             "deduplicated": obj.get("deduplicated"),
+            "loopsDetected": obj.get("loopsDetected"),
             "loopsFlattened": obj.get("loopsFlattened"),
             "merged": obj.get("merged"),
             "removed": obj.get("removed"),

@@ -229,6 +229,11 @@ import {
     HitObjectsResultToWire,
 } from '../../models/index';
 import {
+    type ImportOsbRequest,
+    ImportOsbRequestFromWire,
+    ImportOsbRequestToWire,
+} from '../../models/index';
+import {
     type ImportOsbResult,
     ImportOsbResultFromWire,
     ImportOsbResultToWire,
@@ -2693,27 +2698,27 @@ export class GeneratorAPI {
     /**
      * Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
      * @summary Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
-     * @param pathRequest 
+     * @param importOsbRequest 
      */
     importOsb(
-        pathRequest: PathRequest
+        importOsbRequest: ImportOsbRequest
     ): ImportOsbResult {
-        if (pathRequest == null) {
+        if (importOsbRequest == null) {
             throw new runtime.RequiredError(
-                'pathRequest',
-                'Required parameter "pathRequest" was null or undefined when calling importOsb().'
+                'importOsbRequest',
+                'Required parameter "importOsbRequest" was null or undefined when calling importOsb().'
             );
         }
 
-        const requestParameters = { pathRequest: pathRequest, };
+        const requestParameters = { importOsbRequest: importOsbRequest, };
         const response = runtime.request(this.configuration, {
             path: `/runtime/Generator.importOsb`,
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: PathRequestToWire(pathRequest),
-            onProgress: (pathRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
+            body: ImportOsbRequestToWire(importOsbRequest),
+            onProgress: (importOsbRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
         return ImportOsbResultFromWire(response.json());
     }

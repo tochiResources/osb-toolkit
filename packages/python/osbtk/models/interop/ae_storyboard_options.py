@@ -51,6 +51,7 @@ class AeStoryboardOptions(BaseModel):
     composition: Optional[StrictStr] = Field(default=None, description="Bake only the composition with this name (every composition when unset).")
     cpu_cores: Optional[List[Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="Explicit logical CPU core indices to use.", alias="cpuCores")
     default_layer: Optional[OsbLayer] = Field(default=None, description="The osu! layer for layers without an assigned one (`Background`).", alias="defaultLayer")
+    detect_loops: Optional[StrictBool] = Field(default=True, description="Detect consistently repeating commands baked from keyframes and turn them into loop groups (default `true`).", alias="detectLoops")
     disk_cache: Optional[StrictBool] = Field(default=False, description="Store generated textures and frames on disk instead of only in memory.", alias="diskCache")
     expand_precompositions: Optional[StrictBool] = Field(default=True, description="Expand precomposition layers into their child layers (default true).", alias="expandPrecompositions")
     expression_enabled: Optional[StrictBool] = Field(default=True, description="Evaluate enabled property expressions into sampled channels (default true).", alias="expressionEnabled")
@@ -77,7 +78,7 @@ class AeStoryboardOptions(BaseModel):
     texture_directory: Optional[StrictStr] = Field(default=None, description="Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files.", alias="textureDirectory")
     texture_prefix: Optional[StrictStr] = Field(default=None, description="Storyboard path prefix for generated textures (default `assetPrefix` + `ae/`).", alias="texturePrefix")
     texture_supersample: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=1, description="Supersampling factor used for generated shape/solid textures.", alias="textureSupersample")
-    __properties: ClassVar[List[str]] = ["adobeDiskCache", "adobeDiskCacheDirectories", "adobeDiskCacheDirectory", "animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cache", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "occlusion", "perGlyphText", "projection", "projectionDepthFade", "projectionWarp", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"]
+    __properties: ClassVar[List[str]] = ["adobeDiskCache", "adobeDiskCacheDirectories", "adobeDiskCacheDirectory", "animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cache", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "detectLoops", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "occlusion", "perGlyphText", "projection", "projectionDepthFade", "projectionWarp", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -266,6 +267,7 @@ class AeStoryboardOptions(BaseModel):
             "composition": obj.get("composition"),
             "cpuCores": obj.get("cpuCores"),
             "defaultLayer": obj.get("defaultLayer"),
+            "detectLoops": obj.get("detectLoops") if obj.get("detectLoops") is not None else True,
             "diskCache": obj.get("diskCache") if obj.get("diskCache") is not None else False,
             "expandPrecompositions": obj.get("expandPrecompositions") if obj.get("expandPrecompositions") is not None else True,
             "expressionEnabled": obj.get("expressionEnabled") if obj.get("expressionEnabled") is not None else True,

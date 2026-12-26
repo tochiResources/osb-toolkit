@@ -4,10 +4,12 @@
 from importlib import import_module
 
 _EXPORTS = {
+    "ImportOsbRequest": "import_osb_request",
     "ImportOsbResult": "import_osb_result",
     "ParseBytesRequest": "parse_bytes_request",
     "ParseObjRequest": "parse_obj_request",
     "ParseOsbResult": "parse_osb_result",
+    "ParseStoryboardRequest": "parse_storyboard_request",
 }
 
 

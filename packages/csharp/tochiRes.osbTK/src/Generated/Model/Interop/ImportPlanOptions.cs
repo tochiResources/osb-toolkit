@@ -39,15 +39,17 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="audioPath">The audio path (relative to the mapset), used with &#x60;includeAudio&#x60;..</param>
         /// <param name="composition">The composition (base) name; &#x60;Storyboard Import&#x60; by default..</param>
+        /// <param name="detectLoops">Detect consistently repeating commands and turn them into loop groups before materializing the plan (default &#x60;true&#x60;). (default to true).</param>
         /// <param name="height">The composition height; 480 by default..</param>
         /// <param name="includeAudio">Place the mapset audio so the storyboard can be synced. (default to false).</param>
         /// <param name="prefixLayer">Prefix each layer name with its storyboard layer (&#x60;[Background] bg&#x60;). (default to false).</param>
         /// <param name="reuseSprites">Merge layers that share a sprite when their active intervals do not overlap. (default to false).</param>
         /// <param name="width">The composition width; 854 by default..</param>
-        public ImportPlanOptions(string audioPath = default, string composition = default, double? height = default, bool includeAudio = false, bool prefixLayer = false, bool reuseSprites = false, double? width = default)
+        public ImportPlanOptions(string audioPath = default, string composition = default, bool detectLoops = true, double? height = default, bool includeAudio = false, bool prefixLayer = false, bool reuseSprites = false, double? width = default)
         {
             this.AudioPath = audioPath;
             this.Composition = composition;
+            this.DetectLoops = detectLoops;
             this.Height = height;
             this.IncludeAudio = includeAudio;
             this.PrefixLayer = prefixLayer;
@@ -68,6 +70,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The composition (base) name; &#x60;Storyboard Import&#x60; by default.</value>
         [DataMember(Name = "composition", EmitDefaultValue = true)]
         public string Composition { get; set; }
+
+        /// <summary>
+        /// Detect consistently repeating commands and turn them into loop groups before materializing the plan (default &#x60;true&#x60;).
+        /// </summary>
+        /// <value>Detect consistently repeating commands and turn them into loop groups before materializing the plan (default &#x60;true&#x60;).</value>
+        [DataMember(Name = "detectLoops", EmitDefaultValue = true)]
+        public bool DetectLoops { get; set; }
 
         /// <summary>
         /// The composition height; 480 by default.
@@ -114,6 +123,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("class ImportPlanOptions {\n");
             sb.Append("  AudioPath: ").Append(AudioPath).Append("\n");
             sb.Append("  Composition: ").Append(Composition).Append("\n");
+            sb.Append("  DetectLoops: ").Append(DetectLoops).Append("\n");
             sb.Append("  Height: ").Append(Height).Append("\n");
             sb.Append("  IncludeAudio: ").Append(IncludeAudio).Append("\n");
             sb.Append("  PrefixLayer: ").Append(PrefixLayer).Append("\n");

@@ -240,7 +240,7 @@ const modelRules: [RegExp, Category][] = [
     'image',
   ],
   [
-    /^(?:Beatmap|ControlPoint|HitObject|Osz|SliderData|SliderCurveType|SampleSet|DifficultyRange|LoadBeatmap|OptionalBeatmap|OptionalControlPoint|Timing)/,
+    /^(?:Beatmap|ControlPoint|HitObject|HitSample|Hitsound|Osz|SliderData|SliderSegment|SliderCurveType|SampleSet|DifficultyRange|LoadBeatmap|OptionalBeatmap|OptionalControlPoint|Timing)/,
     'beatmap',
   ],
   [/^Timeline|^(?:TimeRange|OptionalTimeRange|TimeRequest|ActiveItemResult|Mapset)/, 'timeline'],

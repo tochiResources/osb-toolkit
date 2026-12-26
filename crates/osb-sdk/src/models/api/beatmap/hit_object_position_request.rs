@@ -11,26 +11,22 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// HitObjectPositionRequest : A position query against a beatmap's hit objects.
+/// HitObjectPositionRequest : A position query against one hit object.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct HitObjectPositionRequest {
-    /// The beatmap whose hit object is queried.
-    #[serde(rename = "beatmap")]
-    pub beatmap: Box<models::Beatmap>,
-    /// The zero-based index in the beatmap's hit-object list.
-    #[serde(rename = "index")]
-    pub index: i32,
+    /// The hit object to sample (only this object is sent, not its beatmap).
+    #[serde(rename = "hitObject")]
+    pub hit_object: Box<models::HitObject>,
     /// The query time in milliseconds.
     #[serde(rename = "time")]
     pub time: f64,
 }
 
 impl HitObjectPositionRequest {
-    /// A position query against a beatmap's hit objects.
-    pub fn new(beatmap: models::Beatmap, index: i32, time: f64) -> HitObjectPositionRequest {
+    /// A position query against one hit object.
+    pub fn new(hit_object: models::HitObject, time: f64) -> HitObjectPositionRequest {
         HitObjectPositionRequest {
-            beatmap: Box::new(beatmap),
-            index,
+            hit_object: Box::new(hit_object),
             time,
         }
     }

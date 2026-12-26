@@ -48,6 +48,20 @@ inline std::string request_json(const ExportStoryboardOptions& value) {
     return body;
 }
 
+inline std::string request_json(const ImportOsbOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("path", sdk::detail::quote(value.path));
+    if (value.detect_loops) add("detectLoops", (*value.detect_loops ? "true" : "false"));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const InjectOsuEventsOptions& value) {
     std::string body = "{";
     bool first = true;

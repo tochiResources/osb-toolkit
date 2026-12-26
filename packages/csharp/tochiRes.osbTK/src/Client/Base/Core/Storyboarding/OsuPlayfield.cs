@@ -234,4 +234,20 @@ public abstract class OsuPlayfield
     /// </summary>
     /// <returns>The widescreen storyboard size (854x480)</returns>
     public static Model.Vector2 GetStoryboardWidescreenSize() => Api.GetStoryboardWidescreenSize();
+
+    /// <summary>
+    /// Return a hit object's position in osu! playfield coordinates at a time, following slider paths and repeats.
+    /// </summary>
+    /// <param name="hitObject">The hit object to sample (only this object is sent, not its beatmap).</param>
+    /// <param name="time">The query time in milliseconds.</param>
+    /// <returns>The hit object's position</returns>
+    public static Model.Vector2 HitObjectPositionAt(Model.HitObject hitObject, double time) =>
+        HitObjectPositionAt(new HitObjectPositionOptions { HitObject = hitObject, Time = time });
+
+    /// <summary>
+    /// Return a hit object's position in osu! playfield coordinates at a time, following slider paths and repeats.
+    /// </summary>
+    /// <param name="options">A position query against one hit object.</param>
+    /// <returns>The hit object's position</returns>
+    public static Model.Vector2 HitObjectPositionAt(HitObjectPositionOptions options) => Api.HitObjectPositionAt(new Model.HitObjectPositionRequest(hitObject: options.HitObject, time: options.Time));
 }

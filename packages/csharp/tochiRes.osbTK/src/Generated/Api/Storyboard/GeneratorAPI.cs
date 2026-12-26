@@ -1654,9 +1654,9 @@ namespace tochiRes.osbTK.Api
         /// Import a .osb storyboard file (read through &#x60;IO.importOsb&#x60;) into the active storyboard and return its sprite count.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="pathRequest"></param>
+        /// <param name="importOsbRequest"></param>
         /// <returns>ImportOsbResult</returns>
-        ImportOsbResult ImportOsb(PathRequest pathRequest);
+        ImportOsbResult ImportOsb(ImportOsbRequest importOsbRequest);
 
         /// <summary>
         /// Import a .osb storyboard file (read through &#x60;IO.importOsb&#x60;) into the active storyboard and return its sprite count.
@@ -1665,7 +1665,7 @@ namespace tochiRes.osbTK.Api
         /// Import a .osb storyboard file (read through &#x60;IO.importOsb&#x60;) into the active storyboard and return its sprite count.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="pathRequest"></param>
+        /// <param name="importOsbRequest"></param>
         /// <returns>ApiResponse of ImportOsbResult</returns>
         /// <summary>
         /// Return whether a path is registered as a generator dependency.
@@ -3987,10 +3987,10 @@ namespace tochiRes.osbTK.Api
         /// Import a .osb storyboard file (read through &#x60;IO.importOsb&#x60;) into the active storyboard and return its sprite count.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="pathRequest"></param>
+        /// <param name="importOsbRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ImportOsbResult</returns>
-        System.Threading.Tasks.Task<ImportOsbResult> ImportOsbAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ImportOsbResult> ImportOsbAsync(ImportOsbRequest importOsbRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Import a .osb storyboard file (read through &#x60;IO.importOsb&#x60;) into the active storyboard and return its sprite count.
@@ -3999,7 +3999,7 @@ namespace tochiRes.osbTK.Api
         /// Import a .osb storyboard file (read through &#x60;IO.importOsb&#x60;) into the active storyboard and return its sprite count.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="pathRequest"></param>
+        /// <param name="importOsbRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ImportOsbResult)</returns>
         /// <summary>
@@ -14213,11 +14213,11 @@ namespace tochiRes.osbTK.Api
         /// Import a .osb storyboard file (read through &#x60;IO.importOsb&#x60;) into the active storyboard and return its sprite count. Import a .osb storyboard file (read through &#x60;IO.importOsb&#x60;) into the active storyboard and return its sprite count.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="pathRequest"></param>
+        /// <param name="importOsbRequest"></param>
         /// <returns>ImportOsbResult</returns>
-        public ImportOsbResult ImportOsb(PathRequest pathRequest)
+        public ImportOsbResult ImportOsb(ImportOsbRequest importOsbRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<ImportOsbResult> localVarResponse = _ImportOsbWithHttpInfo(pathRequest);
+            tochiRes.osbTK.Client.ApiResponse<ImportOsbResult> localVarResponse = _ImportOsbWithHttpInfo(importOsbRequest);
             return localVarResponse.Data;
         }
 
@@ -14225,13 +14225,13 @@ namespace tochiRes.osbTK.Api
         /// Import a .osb storyboard file (read through &#x60;IO.importOsb&#x60;) into the active storyboard and return its sprite count. Import a .osb storyboard file (read through &#x60;IO.importOsb&#x60;) into the active storyboard and return its sprite count.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="pathRequest"></param>
+        /// <param name="importOsbRequest"></param>
         /// <returns>ApiResponse of ImportOsbResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<ImportOsbResult> _ImportOsbWithHttpInfo(PathRequest pathRequest)
+        protected tochiRes.osbTK.Client.ApiResponse<ImportOsbResult> _ImportOsbWithHttpInfo(ImportOsbRequest importOsbRequest)
         {
-            // verify the required parameter 'pathRequest' is set
-            if (pathRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling GeneratorAPI->ImportOsb");
+            // verify the required parameter 'importOsbRequest' is set
+            if (importOsbRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'importOsbRequest' when calling GeneratorAPI->ImportOsb");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -14250,7 +14250,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = pathRequest;
+            localVarRequestOptions.Data = importOsbRequest;
 
 
             // make the HTTP request
@@ -14269,12 +14269,12 @@ namespace tochiRes.osbTK.Api
         /// Import a .osb storyboard file (read through &#x60;IO.importOsb&#x60;) into the active storyboard and return its sprite count. Import a .osb storyboard file (read through &#x60;IO.importOsb&#x60;) into the active storyboard and return its sprite count.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="pathRequest"></param>
+        /// <param name="importOsbRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ImportOsbResult</returns>
-        public async System.Threading.Tasks.Task<ImportOsbResult> ImportOsbAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<ImportOsbResult> ImportOsbAsync(ImportOsbRequest importOsbRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<ImportOsbResult> localVarResponse = await _ImportOsbWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ImportOsbResult> localVarResponse = await _ImportOsbWithHttpInfoAsync(importOsbRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -14282,14 +14282,14 @@ namespace tochiRes.osbTK.Api
         /// Import a .osb storyboard file (read through &#x60;IO.importOsb&#x60;) into the active storyboard and return its sprite count. Import a .osb storyboard file (read through &#x60;IO.importOsb&#x60;) into the active storyboard and return its sprite count.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="pathRequest"></param>
+        /// <param name="importOsbRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ImportOsbResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ImportOsbResult>> _ImportOsbWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ImportOsbResult>> _ImportOsbWithHttpInfoAsync(ImportOsbRequest importOsbRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'pathRequest' is set
-            if (pathRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling GeneratorAPI->ImportOsb");
+            // verify the required parameter 'importOsbRequest' is set
+            if (importOsbRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'importOsbRequest' when calling GeneratorAPI->ImportOsb");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -14310,7 +14310,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = pathRequest;
+            localVarRequestOptions.Data = importOsbRequest;
 
 
             // make the HTTP request

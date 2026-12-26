@@ -4180,10 +4180,13 @@ public:
     Json hit_objects();
 
     /// Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
-    int import_osb(const PathOptions& options);
+    int import_osb(const ImportOsbOptions& options);
 
     /// Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> int import_osb(T&& value);
+
+    /// Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
+    int import_osb(std::string path, ImportOsbOptions positional_options);
 
     /// Return whether a path is registered as a generator dependency.
     bool is_watched(const PathOptions& options);

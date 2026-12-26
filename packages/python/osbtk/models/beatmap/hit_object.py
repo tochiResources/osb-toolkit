@@ -22,6 +22,7 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from osbtk.models.color.color4 import Color4
 from osbtk.models.beatmap.hit_object_kind import HitObjectKind
+from osbtk.models.beatmap.hit_sample import HitSample
 from osbtk.models.beatmap.sample_set import SampleSet
 from osbtk.models.beatmap.slider_data import SliderData
 from osbtk.models.core.vector2 import Vector2
@@ -48,6 +49,7 @@ class HitObject(BaseModel):
     flags: Annotated[int, Field(strict=True, ge=0)] = Field(description="The raw osu! object-type/flags bitfield.")
     kind: HitObjectKind = Field(description="The object kind.")
     new_combo: StrictBool = Field(description="Whether the object starts a new combo.", alias="newCombo")
+    node_samples: Optional[List[HitSample]] = Field(default=None, description="Resolved per-node samples for sliders (head, repeats..., tail).", alias="nodeSamples")
     sample_path: StrictStr = Field(description="The optional custom sample filename.", alias="samplePath")
     sample_set: SampleSet = Field(description="The sample set used by the object.", alias="sampleSet")
     slider: Optional[SliderData] = Field(default=None, description="Slider geometry, when the object is a slider.")
@@ -57,7 +59,7 @@ class HitObject(BaseModel):
     volume: Union[StrictFloat, StrictInt] = Field(description="The sample volume (`0..=100`).")
     x: Union[StrictFloat, StrictInt] = Field(description="Horizontal playfield position in osu! pixels.")
     y: Union[StrictFloat, StrictInt] = Field(description="Vertical playfield position in osu! pixels.")
-    __properties: ClassVar[List[str]] = ["additions", "additionsSampleSet", "color", "colorIndex", "comboIndex", "comboOffset", "customSampleSet", "endPosition", "endTime", "flags", "kind", "newCombo", "samplePath", "sampleSet", "slider", "stackHeight", "stackOffset", "startTime", "volume", "x", "y"]
+    __properties: ClassVar[List[str]] = ["additions", "additionsSampleSet", "color", "colorIndex", "comboIndex", "comboOffset", "customSampleSet", "endPosition", "endTime", "flags", "kind", "newCombo", "nodeSamples", "samplePath", "sampleSet", "slider", "stackHeight", "stackOffset", "startTime", "volume", "x", "y"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -184,6 +186,12 @@ class HitObject(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of end_position
         if self.end_position:
             _dict['endPosition'] = self.end_position.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in node_samples (list)
+        _items = []
+        if self.node_samples:
+            for _item_node_samples in self.node_samples:
+                _items.append(_item_node_samples.to_dict() if _item_node_samples is not None else None)
+            _dict['nodeSamples'] = _items
         # override the default output from pydantic by calling `to_dict()` of slider
         if self.slider:
             _dict['slider'] = self.slider.to_dict()
@@ -219,6 +227,7 @@ class HitObject(BaseModel):
             "flags": obj.get("flags"),
             "kind": obj.get("kind"),
             "newCombo": obj.get("newCombo"),
+            "nodeSamples": [HitSample.from_dict(_item) for _item in obj["nodeSamples"]] if obj.get("nodeSamples") is not None else None,
             "samplePath": obj.get("samplePath"),
             "sampleSet": obj.get("sampleSet"),
             "slider": SliderData.from_dict(obj["slider"]) if obj.get("slider") is not None else None,

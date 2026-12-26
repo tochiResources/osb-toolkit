@@ -19,12 +19,10 @@ import (
 // checks if the HitObjectPositionRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &HitObjectPositionRequest{}
 
-// HitObjectPositionRequest A position query against a beatmap's hit objects.
+// HitObjectPositionRequest A position query against one hit object.
 type HitObjectPositionRequest struct {
-	// The beatmap whose hit object is queried.
-	Beatmap Beatmap `json:"beatmap"`
-	// The zero-based index in the beatmap's hit-object list.
-	Index int32 `json:"index"`
+	// The hit object to sample (only this object is sent, not its beatmap).
+	HitObject HitObject `json:"hitObject"`
 	// The query time in milliseconds.
 	Time float64 `json:"time"`
 }
@@ -35,10 +33,9 @@ type _HitObjectPositionRequest HitObjectPositionRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewHitObjectPositionRequest(beatmap Beatmap, index int32, time float64) *HitObjectPositionRequest {
+func NewHitObjectPositionRequest(hitObject HitObject, time float64) *HitObjectPositionRequest {
 	this := HitObjectPositionRequest{}
-	this.Beatmap = beatmap
-	this.Index = index
+	this.HitObject = hitObject
 	this.Time = time
 	return &this
 }
@@ -51,52 +48,28 @@ func NewHitObjectPositionRequestWithDefaults() *HitObjectPositionRequest {
 	return &this
 }
 
-// GetBeatmap returns the Beatmap field value
-func (o *HitObjectPositionRequest) GetBeatmap() Beatmap {
+// GetHitObject returns the HitObject field value
+func (o *HitObjectPositionRequest) GetHitObject() HitObject {
 	if o == nil {
-		var ret Beatmap
+		var ret HitObject
 		return ret
 	}
 
-	return o.Beatmap
+	return o.HitObject
 }
 
-// GetBeatmapOk returns a tuple with the Beatmap field value
+// GetHitObjectOk returns a tuple with the HitObject field value
 // and a boolean to check if the value has been set.
-func (o *HitObjectPositionRequest) GetBeatmapOk() (*Beatmap, bool) {
+func (o *HitObjectPositionRequest) GetHitObjectOk() (*HitObject, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Beatmap, true
+	return &o.HitObject, true
 }
 
-// SetBeatmap sets field value
-func (o *HitObjectPositionRequest) SetBeatmap(v Beatmap) {
-	o.Beatmap = v
-}
-
-// GetIndex returns the Index field value
-func (o *HitObjectPositionRequest) GetIndex() int32 {
-	if o == nil {
-		var ret int32
-		return ret
-	}
-
-	return o.Index
-}
-
-// GetIndexOk returns a tuple with the Index field value
-// and a boolean to check if the value has been set.
-func (o *HitObjectPositionRequest) GetIndexOk() (*int32, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Index, true
-}
-
-// SetIndex sets field value
-func (o *HitObjectPositionRequest) SetIndex(v int32) {
-	o.Index = v
+// SetHitObject sets field value
+func (o *HitObjectPositionRequest) SetHitObject(v HitObject) {
+	o.HitObject = v
 }
 
 // GetTime returns the Time field value
@@ -133,8 +106,7 @@ func (o HitObjectPositionRequest) MarshalJSON() ([]byte, error) {
 
 func (o HitObjectPositionRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["beatmap"] = o.Beatmap
-	toSerialize["index"] = o.Index
+	toSerialize["hitObject"] = o.HitObject
 	toSerialize["time"] = o.Time
 	return toSerialize, nil
 }
@@ -144,8 +116,7 @@ func (o *HitObjectPositionRequest) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"beatmap",
-		"index",
+		"hitObject",
 		"time",
 	}
 

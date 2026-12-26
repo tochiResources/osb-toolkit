@@ -24,6 +24,18 @@ struct BeatmapConfigureOptions {
     std::optional<std::string> version;
 };
 
+/// A request to resolve a beatmap's hitsound timeline.
+struct BeatmapHitsoundOptions {
+    /// Additional timing offset in milliseconds added to every event.
+    std::optional<double> audio_offset;
+    /// The mapset folder (or `.osz` archive / `.osu` file) used for beatmap hitsound samples that select a custom sample bank.
+    std::optional<std::string> mapset_path;
+    /// Prefer the skin's samples over the mapset's samples.
+    std::optional<bool> skin_hitsounds;
+    /// A skin folder path or `.osk` archive (default: the bundled skin).
+    std::optional<std::string> skin_path;
+};
+
 /// A timing query against a beatmap model.
 struct BeatmapTimeOptions {
     /// The query time in milliseconds.
@@ -50,14 +62,6 @@ struct DifficultyRangeOptions {
     double mid = 0.0;
     /// The output value at difficulty `0`.
     double min = 0.0;
-};
-
-/// A position query against a beatmap's hit objects.
-struct HitObjectPositionOptions {
-    /// The zero-based index in the beatmap's hit-object list.
-    int index = 0;
-    /// The query time in milliseconds.
-    double time = 0.0;
 };
 
 /// A stateless `Beatmap.timingTicks` request.

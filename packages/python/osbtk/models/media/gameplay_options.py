@@ -35,6 +35,7 @@ class GameplayOptions(BaseModel):
     cursor: Optional[StrictBool] = Field(default=True, description="Whether to draw the replay cursor.")
     cursor_trail: Optional[StrictBool] = Field(default=True, description="Whether to draw the replay cursor trail.", alias="cursorTrail")
     elements: Optional[GameplayElementToggles] = Field(default=None, description="Per-element visibility toggles.")
+    follow_points: Optional[StrictBool] = Field(default=True, description="Whether to draw follow points between hit objects.", alias="followPoints")
     hitcircle: Optional[StrictBool] = Field(default=True, description="Whether to draw hit circles.")
     hitcircle_overlay: Optional[StrictBool] = Field(default=True, description="Whether to draw the hit-circle overlay.", alias="hitcircleOverlay")
     layer: Optional[OsbLayer] = Field(default=None, description="The storyboard layer the gameplay is drawn on (default `Foreground`).")
@@ -48,7 +49,7 @@ class GameplayOptions(BaseModel):
     spinner_circle: Optional[StrictBool] = Field(default=True, description="Whether to draw spinner circles and discs.", alias="spinnerCircle")
     spinner_metre: Optional[StrictBool] = Field(default=True, description="Whether to draw the spinner metre.", alias="spinnerMetre")
     storyboard_dim: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Darken the storyboard by this amount (`0` = none, `1` = fully black).", alias="storyboardDim")
-    __properties: ClassVar[List[str]] = ["approachCircle", "audioOffset", "comboNumbers", "cursor", "cursorTrail", "elements", "hitcircle", "hitcircleOverlay", "layer", "scale", "sliderBall", "sliderBody", "sliderFollowCircle", "sliderReverseArrow", "sliderTicks", "spinnerBackground", "spinnerCircle", "spinnerMetre", "storyboardDim"]
+    __properties: ClassVar[List[str]] = ["approachCircle", "audioOffset", "comboNumbers", "cursor", "cursorTrail", "elements", "followPoints", "hitcircle", "hitcircleOverlay", "layer", "scale", "sliderBall", "sliderBody", "sliderFollowCircle", "sliderReverseArrow", "sliderTicks", "spinnerBackground", "spinnerCircle", "spinnerMetre", "storyboardDim"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -133,6 +134,7 @@ class GameplayOptions(BaseModel):
             "cursor": obj.get("cursor") if obj.get("cursor") is not None else True,
             "cursorTrail": obj.get("cursorTrail") if obj.get("cursorTrail") is not None else True,
             "elements": GameplayElementToggles.from_dict(obj["elements"]) if obj.get("elements") is not None else None,
+            "followPoints": obj.get("followPoints") if obj.get("followPoints") is not None else True,
             "hitcircle": obj.get("hitcircle") if obj.get("hitcircle") is not None else True,
             "hitcircleOverlay": obj.get("hitcircleOverlay") if obj.get("hitcircleOverlay") is not None else True,
             "layer": obj.get("layer"),

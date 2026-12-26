@@ -21,6 +21,11 @@ import { mapValues } from '../../runtime';
  */
 export interface ExportSettings {
     /**
+     * Detect consistently repeating commands and export them as loop groups
+     * (default `true`; `false` keeps the authored command layout).
+     */
+    detectLoops?: boolean | null;
+    /**
      * Optional number format pattern (`F2` or `0.###`-style).
      */
     numberFormat?: string | null;
@@ -67,6 +72,7 @@ export function ExportSettingsFromWireTyped(json: any, ignoreDiscriminator: bool
     }
     return {
         
+        'detectLoops': json['detectLoops'] === undefined ? undefined : json['detectLoops'] === null ? null : json['detectLoops'],
         'numberFormat': json['numberFormat'] === undefined ? undefined : json['numberFormat'] === null ? null : json['numberFormat'],
         'numberPrecision': json['numberPrecision'] === undefined ? undefined : json['numberPrecision'] === null ? null : json['numberPrecision'],
         'optimiseSprites': json['optimiseSprites'] === undefined ? undefined : json['optimiseSprites'] === null ? null : json['optimiseSprites'],
@@ -92,6 +98,7 @@ export function ExportSettingsToWireTyped(value?: ExportSettings | null, ignoreD
 
     return {
         
+        'detectLoops': value['detectLoops'],
         'numberFormat': value['numberFormat'],
         'numberPrecision': value['numberPrecision'],
         'optimiseSprites': value['optimiseSprites'],

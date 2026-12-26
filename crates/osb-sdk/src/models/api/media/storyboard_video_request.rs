@@ -49,7 +49,7 @@ pub struct StoryboardVideoRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub beatmap: Option<Option<Box<models::Beatmap>>>,
-    /// The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`. The container follows the output's extension (`.mp4`, `.mov`, `.webm`, `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes).
+    /// The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`. The container follows the output's extension (`.mp4`, `.mov`, `.webm`, `.mkv`, ...).
     #[serde(
         rename = "codec",
         default,
@@ -132,6 +132,14 @@ pub struct StoryboardVideoRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub gameplay: Option<Option<Box<models::GameplayOptions>>>,
+    /// Opacity of the whole gameplay composite (all hit objects, follow points, overlays and the replay cursor grouped together), from `0` (transparent) to `1` (opaque; default). The composite is flattened before fading, so hit-object pieces never show through each other.
+    #[serde(
+        rename = "gameplayOpacity",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gameplay_opacity: Option<Option<f64>>,
     /// Preferred GPU adapter name substring.
     #[serde(
         rename = "gpuAdapter",
@@ -272,7 +280,7 @@ pub struct StoryboardVideoRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub replay_path: Option<Option<String>>,
-    /// The storyboard playfield width (default `640`).
+    /// The storyboard playfield width in pixels (default `854`, the widescreen field centered on `x = 320` with bounds `-107..747`).
     #[serde(
         rename = "resolutionX",
         default,
@@ -280,7 +288,7 @@ pub struct StoryboardVideoRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub resolution_x: Option<Option<f64>>,
-    /// The storyboard playfield height (default `480`).
+    /// The storyboard playfield height in pixels (default `480`).
     #[serde(
         rename = "resolutionY",
         default,
@@ -307,7 +315,7 @@ pub struct StoryboardVideoRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub skin_path: Option<Option<String>>,
-    /// The start time in seconds (default: the beatmap audio timeline's start, usually `0`; an explicit negative pre-roll starts at the storyboard's first command).
+    /// The start time in seconds in the beatmap/audio timeline (default: the beatmap's `PreviewTime` when set, otherwise `0` for a beatmap/audio timeline or the storyboard's first command without one; negative storyboard pre-roll is preserved by shifting).
     #[serde(
         rename = "start",
         default,
@@ -323,6 +331,14 @@ pub struct StoryboardVideoRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub storyboard_dim: Option<Option<f64>>,
+    /// Opacity of the storyboard composite (all storyboard sprites grouped together, above and below the gameplay layer), from `0` (transparent) to `1` (opaque; default). The composite is flattened before fading.
+    #[serde(
+        rename = "storyboardOpacity",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub storyboard_opacity: Option<Option<f64>>,
     /// The `.osb` storyboard text.
     #[serde(rename = "text")]
     pub text: String,
@@ -381,6 +397,7 @@ impl StoryboardVideoRequest {
             format: None,
             fps: None,
             gameplay: None,
+            gameplay_opacity: None,
             gpu_adapter: None,
             gpu_index: None,
             hardware_acceleration: None,
@@ -407,6 +424,7 @@ impl StoryboardVideoRequest {
             skin_path: None,
             start: None,
             storyboard_dim: None,
+            storyboard_opacity: None,
             text,
             thumbnail_path: None,
             thumbnail_time: None,

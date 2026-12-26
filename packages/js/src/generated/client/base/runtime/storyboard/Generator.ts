@@ -60,8 +60,8 @@ import type { Sprite } from '../../../runtime/storyboard/Sprite';
 import type { World } from '../../../runtime/scene/World';
 import type { World2d } from '../../../runtime/scene/World2d';
 import type { World3d } from '../../../runtime/scene/World3d';
-import type { BeatmapCreateOptions, BeatmapNameOptions, CommandLoopCreateOptions, CommandOffsetCreateOptions, ControlPointCreateOptions, EasingIntensityCreateOptions, FftFrequencyOptions, GenerateFilterCreateOptions, GenerateOptionsCreateOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCamera2dCreateOptions, GeneratorCamera3dCreateOptions, GeneratorContextOptions, GeneratorGenerateOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Node2dCreateOptions, Node3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SamplingColorOptions, SamplingFadeOptions, SamplingMoveOptions, SamplingMoveXOptions, SamplingMoveYOptions, SamplingOptions, SamplingRotateOptions, SamplingScaleOptions, SamplingScaleVecOptions, SceneCreateOptions, SceneGenerateOptions, TextRequestOptions, TimeOptions, TimingTickSpanOptions, WorldCreateOptions } from '../../../options';
-import { isBeatmapCreateOptions, isBeatmapNameOptions, isCommandLoopCreateOptions, isCommandOffsetCreateOptions, isControlPointCreateOptions, isEasingIntensityCreateOptions, isFftFrequencyOptions, isGenerateFilterCreateOptions, isGenerateOptionsCreateOptions, isGeneratorAssignDifficultyOptions, isGeneratorAssignMapsetOptions, isGeneratorCamera2dCreateOptions, isGeneratorCamera3dCreateOptions, isGeneratorContextOptions, isGeneratorGenerateOptions, isGeneratorSelectDifficultyOptions, isGeneratorSelectMapsetOptions, isGeneratorTimelineCreateOptions, isGeneratorTimelineInfoOptions, isGeneratorTimelineSelectOptions, isGetFftOptions, isLayerHandleOptions, isNode2dCreateOptions, isNode3dCreateOptions, isPathOptions, isRandomIntOptions, isRandomOptions, isRandomSeedOptions, isSamplingColorOptions, isSamplingFadeOptions, isSamplingMoveOptions, isSamplingMoveXOptions, isSamplingMoveYOptions, isSamplingOptions, isSamplingRotateOptions, isSamplingScaleOptions, isSamplingScaleVecOptions, isSceneCreateOptions, isSceneGenerateOptions, isTextRequestOptions, isTimeOptions, isTimingTickSpanOptions, isWorldCreateOptions } from '../../../options';
+import type { BeatmapCreateOptions, BeatmapNameOptions, CommandLoopCreateOptions, CommandOffsetCreateOptions, ControlPointCreateOptions, EasingIntensityCreateOptions, FftFrequencyOptions, GenerateFilterCreateOptions, GenerateOptionsCreateOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCamera2dCreateOptions, GeneratorCamera3dCreateOptions, GeneratorContextOptions, GeneratorGenerateOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, ImportOsbOptions, LayerHandleOptions, Node2dCreateOptions, Node3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SamplingColorOptions, SamplingFadeOptions, SamplingMoveOptions, SamplingMoveXOptions, SamplingMoveYOptions, SamplingOptions, SamplingRotateOptions, SamplingScaleOptions, SamplingScaleVecOptions, SceneCreateOptions, SceneGenerateOptions, TextRequestOptions, TimeOptions, TimingTickSpanOptions, WorldCreateOptions } from '../../../options';
+import { isBeatmapCreateOptions, isBeatmapNameOptions, isCommandLoopCreateOptions, isCommandOffsetCreateOptions, isControlPointCreateOptions, isEasingIntensityCreateOptions, isFftFrequencyOptions, isGenerateFilterCreateOptions, isGenerateOptionsCreateOptions, isGeneratorAssignDifficultyOptions, isGeneratorAssignMapsetOptions, isGeneratorCamera2dCreateOptions, isGeneratorCamera3dCreateOptions, isGeneratorContextOptions, isGeneratorGenerateOptions, isGeneratorSelectDifficultyOptions, isGeneratorSelectMapsetOptions, isGeneratorTimelineCreateOptions, isGeneratorTimelineInfoOptions, isGeneratorTimelineSelectOptions, isGetFftOptions, isImportOsbOptions, isLayerHandleOptions, isNode2dCreateOptions, isNode3dCreateOptions, isPathOptions, isRandomIntOptions, isRandomOptions, isRandomSeedOptions, isSamplingColorOptions, isSamplingFadeOptions, isSamplingMoveOptions, isSamplingMoveXOptions, isSamplingMoveYOptions, isSamplingOptions, isSamplingRotateOptions, isSamplingScaleOptions, isSamplingScaleVecOptions, isSceneCreateOptions, isSceneGenerateOptions, isTextRequestOptions, isTimeOptions, isTimingTickSpanOptions, isWorldCreateOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Generator` base client.
@@ -4099,7 +4099,7 @@ const handle = this.api.getLayer(options);
     /**
      * Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
      *
-     * @param path The input file path.
+     * @param path The `.osb` file path.
      *
      * @returns The sprite count after import
      */
@@ -4107,24 +4107,35 @@ const handle = this.api.getLayer(options);
     /**
      * Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
      *
-     * @param options A request carrying a single file path.
+     * @param path The `.osb` file path.
+     * @param options The remaining options (`detectLoops`).
      *
      * @returns The sprite count after import
      */
-    importOsb(options: PathOptions): number;
+    importOsb(path: string, options?: Omit<ImportOsbOptions, 'path'>): number;
     /**
      * Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
      *
-     * @param options A request carrying a single file path.
+     * @param options A request importing an `.osb` file from disk.
+     *
+     * @returns The sprite count after import
+     */
+    importOsb(options: ImportOsbOptions): number;
+    /**
+     * Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
+     *
+     * @param options A request importing an `.osb` file from disk.
      *
      * @returns The sprite count after import
      */
     importOsb(...args: unknown[]): number {
-        const options: PathOptions =
-            args.length === 1 && isPathOptions(args[0])
+        const options: ImportOsbOptions =
+            args.length === 1 && isImportOsbOptions(args[0])
             ? args[0]
             : args.length === 1
-            ? ({ path: args[0] } as PathOptions)
+            ? ({ path: args[0] } as ImportOsbOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), path: args[0] } as ImportOsbOptions)
             : (() => {
                   throw new TypeError(`importOsb: unsupported arguments`);
               })();

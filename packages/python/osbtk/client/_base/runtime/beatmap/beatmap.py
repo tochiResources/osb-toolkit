@@ -5,20 +5,20 @@ from abc import ABC, abstractmethod
 from osbtk.api.beatmap.beatmap_api import BeatmapAPI
 from osbtk.models.beatmap.beatmap import Beatmap as BeatmapModel
 from osbtk.models.api.beatmap.beatmap_configure_request import BeatmapConfigureRequest
+from osbtk.models.api.beatmap.beatmap_hitsound_request import BeatmapHitsoundRequest
 from osbtk.models.api.beatmap.beatmap_time_request import BeatmapTimeRequest
 from osbtk.models.api.beatmap.beatmap_value_request import BeatmapValueRequest
 from osbtk.models.api.beatmap.control_points_result import ControlPointsResult
 from osbtk.models.api.beatmap.difficulty_range_request import DifficultyRangeRequest
-from osbtk.models.api.beatmap.hit_object_position_request import HitObjectPositionRequest
 from osbtk.models.api.beatmap.hit_objects_result import HitObjectsResult
+from osbtk.models.api.beatmap.hitsounds_result import HitsoundsResult
 from osbtk.models.api.beatmap.optional_control_point_result import OptionalControlPointResult
 from osbtk.models.api.beatmap.timing_points_result import TimingPointsResult
 from osbtk.models.api.beatmap.timing_tick_request import TimingTickRequest
 from osbtk.models.api.beatmap.timing_ticks_result import TimingTicksResult
-from osbtk.models.core.vector2 import Vector2
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient
-from osbtk.client.options import BeatmapConfigureOptions, BeatmapTimeOptions, DifficultyRangeOptions, HitObjectPositionOptions, TimingTickOptions, to_kwargs
+from osbtk.client.options import BeatmapConfigureOptions, BeatmapHitsoundOptions, BeatmapTimeOptions, DifficultyRangeOptions, TimingTickOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
@@ -227,40 +227,6 @@ class Beatmap(Disposable, ABC):
         """
         return BeatmapAPI(self._configuration).hit_object_count(BeatmapValueRequest(beatmap=self._bind_value(BeatmapModel, self._value))).value
 
-    @overload
-    def hit_object_position_at(self, index: int, time: float) -> Vector2:
-        """Return the position of a beatmap's hit object at a time, following slider paths and repeats.
-
-        Args:
-            index: The zero-based index in the beatmap's hit-object list.
-            time: The query time in milliseconds.
-
-        Returns:
-            The hit object's position
-        """
-        ...
-
-    @overload
-    def hit_object_position_at(self, options: HitObjectPositionOptions) -> Vector2:
-        """Return the position of a beatmap's hit object at a time, following slider paths and repeats.
-
-        Args:
-            options: A position query against a beatmap's hit objects.
-
-        Returns:
-            The hit object's position
-        """
-        ...
-
-    def hit_object_position_at(self, *args: object, **kwargs: object) -> Vector2:
-        """Return the position of a beatmap's hit object at a time, following slider paths and repeats.
-
-        Returns:
-            The hit object's position
-        """
-        options = args[0] if args and isinstance(args[0], HitObjectPositionOptions) else HitObjectPositionOptions(*args, **kwargs)
-        return BeatmapAPI(self._configuration).hit_object_position_at(HitObjectPositionRequest(**to_kwargs(options), beatmap=self._bind_value(BeatmapModel, self._value)))
-
     def hit_objects(self) -> HitObjectsResult:
         """Return the beatmap's hit objects with their geometry, timing and sample data.
 
@@ -268,6 +234,60 @@ class Beatmap(Disposable, ABC):
             The beatmap's hit objects
         """
         return BeatmapAPI(self._configuration).hit_objects(BeatmapValueRequest(beatmap=self._bind_value(BeatmapModel, self._value)))
+
+    @overload
+    def hitsounds(self) -> HitsoundsResult:
+        """Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+
+        Returns:
+            The resolved hitsound timeline
+        """
+        ...
+
+    @overload
+    def hitsounds(self, audioOffset: Optional[float]) -> HitsoundsResult:
+        """Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+
+        Args:
+            audioOffset: Additional timing offset in milliseconds added to every event.
+
+        Returns:
+            The resolved hitsound timeline
+        """
+        ...
+
+    @overload
+    def hitsounds(self, audioOffset: Optional[float], *, mapsetPath: Optional[str] = None, skinHitsounds: Optional[bool] = None, skinPath: Optional[str] = None) -> HitsoundsResult:
+        """Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+
+        Args:
+            audioOffset: Additional timing offset in milliseconds added to every event.
+
+        Returns:
+            The resolved hitsound timeline
+        """
+        ...
+
+    @overload
+    def hitsounds(self, options: BeatmapHitsoundOptions) -> HitsoundsResult:
+        """Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+
+        Args:
+            options: A request to resolve a beatmap's hitsound timeline.
+
+        Returns:
+            The resolved hitsound timeline
+        """
+        ...
+
+    def hitsounds(self, *args: object, **kwargs: object) -> HitsoundsResult:
+        """Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+
+        Returns:
+            The resolved hitsound timeline
+        """
+        options = args[0] if args and isinstance(args[0], BeatmapHitsoundOptions) else BeatmapHitsoundOptions(*args, **kwargs)
+        return BeatmapAPI(self._configuration).hitsounds(BeatmapHitsoundRequest(**to_kwargs(options), beatmap=self._bind_value(BeatmapModel, self._value)))
 
     def info(self) -> BeatmapRuntime:
         """Return the beatmap's metadata, timing points and hit objects.

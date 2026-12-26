@@ -30,6 +30,9 @@ pub struct ImportPlanOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub composition: Option<Option<String>>,
+    /// Detect consistently repeating commands and turn them into loop groups before materializing the plan (default `true`).
+    #[serde(rename = "detectLoops", skip_serializing_if = "Option::is_none")]
+    pub detect_loops: Option<bool>,
     /// The composition height; 480 by default.
     #[serde(
         rename = "height",
@@ -63,6 +66,7 @@ impl ImportPlanOptions {
         ImportPlanOptions {
             audio_path: None,
             composition: None,
+            detect_loops: None,
             height: None,
             include_audio: None,
             prefix_layer: None,

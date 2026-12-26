@@ -45,6 +45,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="commandsAfter">The command count after optimizing. (required).</param>
         /// <param name="commandsBefore">The command count before optimizing. (required).</param>
         /// <param name="deduplicated">Commands removed as duplicates. (required).</param>
+        /// <param name="loopsDetected">Repeating command runs detected and turned into loop groups. (required).</param>
         /// <param name="loopsFlattened">Loop groups flattened into top-level commands. (required).</param>
         /// <param name="merged">Commands merged into a neighbour. (required).</param>
         /// <param name="removed">Commands removed as redundant. (required).</param>
@@ -53,11 +54,12 @@ namespace tochiRes.osbTK.Model
         /// <param name="spritesInvisible">Sprites removed because they are never drawn. (required).</param>
         /// <param name="spritesSorted">Sprites reordered by their earliest command time. (required).</param>
         /// <param name="triggersFlattened">Trigger groups flattened into top-level commands. (required).</param>
-        public OptimizeStats(int commandsAfter = default, int commandsBefore = default, int deduplicated = default, int loopsFlattened = default, int merged = default, int removed = default, int split = default, int spritesDeduplicated = default, int spritesInvisible = default, int spritesSorted = default, int triggersFlattened = default)
+        public OptimizeStats(int commandsAfter = default, int commandsBefore = default, int deduplicated = default, int loopsDetected = default, int loopsFlattened = default, int merged = default, int removed = default, int split = default, int spritesDeduplicated = default, int spritesInvisible = default, int spritesSorted = default, int triggersFlattened = default)
         {
             this.CommandsAfter = commandsAfter;
             this.CommandsBefore = commandsBefore;
             this.Deduplicated = deduplicated;
+            this.LoopsDetected = loopsDetected;
             this.LoopsFlattened = loopsFlattened;
             this.Merged = merged;
             this.Removed = removed;
@@ -88,6 +90,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Commands removed as duplicates.</value>
         [DataMember(Name = "deduplicated", IsRequired = true, EmitDefaultValue = true)]
         public int Deduplicated { get; set; }
+
+        /// <summary>
+        /// Repeating command runs detected and turned into loop groups.
+        /// </summary>
+        /// <value>Repeating command runs detected and turned into loop groups.</value>
+        [DataMember(Name = "loopsDetected", IsRequired = true, EmitDefaultValue = true)]
+        public int LoopsDetected { get; set; }
 
         /// <summary>
         /// Loop groups flattened into top-level commands.
@@ -156,6 +165,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  CommandsAfter: ").Append(CommandsAfter).Append("\n");
             sb.Append("  CommandsBefore: ").Append(CommandsBefore).Append("\n");
             sb.Append("  Deduplicated: ").Append(Deduplicated).Append("\n");
+            sb.Append("  LoopsDetected: ").Append(LoopsDetected).Append("\n");
             sb.Append("  LoopsFlattened: ").Append(LoopsFlattened).Append("\n");
             sb.Append("  Merged: ").Append(Merged).Append("\n");
             sb.Append("  Removed: ").Append(Removed).Append("\n");
@@ -221,6 +231,12 @@ namespace tochiRes.osbTK.Model
             if (this.Deduplicated < (int)0)
             {
                 yield return new ValidationResult("Invalid value for Deduplicated, must be a value greater than or equal to 0.", new [] { "Deduplicated" });
+            }
+
+            // LoopsDetected (int) minimum
+            if (this.LoopsDetected < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for LoopsDetected, must be a value greater than or equal to 0.", new [] { "LoopsDetected" });
             }
 
             // LoopsFlattened (int) minimum

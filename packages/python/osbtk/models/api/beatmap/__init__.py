@@ -6,6 +6,7 @@ from importlib import import_module
 _EXPORTS = {
     "BeatmapConfigureRequest": "beatmap_configure_request",
     "BeatmapCreateRequest": "beatmap_create_request",
+    "BeatmapHitsoundRequest": "beatmap_hitsound_request",
     "BeatmapNameRequest": "beatmap_name_request",
     "BeatmapsResult": "beatmaps_result",
     "BeatmapTimeRequest": "beatmap_time_request",
@@ -17,6 +18,7 @@ _EXPORTS = {
     "DifficultyRangeRequest": "difficulty_range_request",
     "HitObjectPositionRequest": "hit_object_position_request",
     "HitObjectsResult": "hit_objects_result",
+    "HitsoundsResult": "hitsounds_result",
     "LoadBeatmapResult": "load_beatmap_result",
     "OptionalBeatmapResult": "optional_beatmap_result",
     "OptionalControlPointResult": "optional_control_point_result",

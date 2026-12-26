@@ -46,4 +46,15 @@ inline sdk::Vector2 OsuPlayfieldBase::get_storyboard_widescreen_size() {
     return sdk::parse_vec2(detail::call(configuration(), "OsuPlayfield.getStoryboardWidescreenSize", "{}"));
 }
 
+inline sdk::Vector2 OsuPlayfieldBase::hit_object_position_at(const HitObjectPositionOptions& options) {
+    return sdk::parse_vec2(detail::call(configuration(), "OsuPlayfield.hitObjectPositionAt", request_json(options)));
+}
+
+inline sdk::Vector2 OsuPlayfieldBase::hit_object_position_at(HitObject hit_object, double time) {
+    HitObjectPositionOptions positional_options;
+    positional_options.hit_object = hit_object;
+    positional_options.time = time;
+    return OsuPlayfieldBase::hit_object_position_at(positional_options);
+}
+
 } // namespace osbtk::osb_client::detail

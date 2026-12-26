@@ -20,9 +20,12 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.HitObjectKind;
+import moe.tochi.osbtk.model.HitSample;
 import moe.tochi.osbtk.model.SampleSet;
 import moe.tochi.osbtk.model.SliderData;
 import moe.tochi.osbtk.model.Vector2;
@@ -116,6 +119,11 @@ public class HitObject {
   @SerializedName(SERIALIZED_NAME_NEW_COMBO)
   @javax.annotation.Nonnull
   private Boolean newCombo;
+
+  public static final String SERIALIZED_NAME_NODE_SAMPLES = "nodeSamples";
+  @SerializedName(SERIALIZED_NAME_NODE_SAMPLES)
+  @javax.annotation.Nullable
+  private List<HitSample> nodeSamples = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_SAMPLE_PATH = "samplePath";
   @SerializedName(SERIALIZED_NAME_SAMPLE_PATH)
@@ -441,6 +449,33 @@ public class HitObject {
   }
 
 
+  public HitObject nodeSamples(@javax.annotation.Nullable List<HitSample> nodeSamples) {
+    this.nodeSamples = nodeSamples;
+    return this;
+  }
+
+  public HitObject addNodeSamplesItem(HitSample nodeSamplesItem) {
+    if (this.nodeSamples == null) {
+      this.nodeSamples = new ArrayList<>();
+    }
+    this.nodeSamples.add(nodeSamplesItem);
+    return this;
+  }
+
+  /**
+   * Resolved per-node samples for sliders (head, repeats..., tail).
+   * @return nodeSamples
+   */
+  @javax.annotation.Nullable
+  public List<HitSample> getNodeSamples() {
+    return nodeSamples;
+  }
+
+  public void setNodeSamples(@javax.annotation.Nullable List<HitSample> nodeSamples) {
+    this.nodeSamples = nodeSamples;
+  }
+
+
   public HitObject samplePath(@javax.annotation.Nonnull String samplePath) {
     this.samplePath = samplePath;
     return this;
@@ -634,6 +669,7 @@ public class HitObject {
         Objects.equals(this.flags, hitObject.flags) &&
         Objects.equals(this.kind, hitObject.kind) &&
         Objects.equals(this.newCombo, hitObject.newCombo) &&
+        Objects.equals(this.nodeSamples, hitObject.nodeSamples) &&
         Objects.equals(this.samplePath, hitObject.samplePath) &&
         Objects.equals(this.sampleSet, hitObject.sampleSet) &&
         Objects.equals(this.slider, hitObject.slider) &&
@@ -651,7 +687,7 @@ public class HitObject {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additions, additionsSampleSet, color, colorIndex, comboIndex, comboOffset, customSampleSet, endPosition, endTime, flags, kind, newCombo, samplePath, sampleSet, slider, stackHeight, stackOffset, startTime, volume, x, y);
+    return Objects.hash(additions, additionsSampleSet, color, colorIndex, comboIndex, comboOffset, customSampleSet, endPosition, endTime, flags, kind, newCombo, nodeSamples, samplePath, sampleSet, slider, stackHeight, stackOffset, startTime, volume, x, y);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -677,6 +713,7 @@ public class HitObject {
     sb.append("    flags: ").append(toIndentedString(flags)).append("\n");
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    newCombo: ").append(toIndentedString(newCombo)).append("\n");
+    sb.append("    nodeSamples: ").append(toIndentedString(nodeSamples)).append("\n");
     sb.append("    samplePath: ").append(toIndentedString(samplePath)).append("\n");
     sb.append("    sampleSet: ").append(toIndentedString(sampleSet)).append("\n");
     sb.append("    slider: ").append(toIndentedString(slider)).append("\n");
@@ -704,7 +741,7 @@ public class HitObject {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additions", "additionsSampleSet", "color", "colorIndex", "comboIndex", "comboOffset", "customSampleSet", "endPosition", "endTime", "flags", "kind", "newCombo", "samplePath", "sampleSet", "slider", "stackHeight", "stackOffset", "startTime", "volume", "x", "y"));
+    openapiFields = new HashSet<String>(Arrays.asList("additions", "additionsSampleSet", "color", "colorIndex", "comboIndex", "comboOffset", "customSampleSet", "endPosition", "endTime", "flags", "kind", "newCombo", "nodeSamples", "samplePath", "sampleSet", "slider", "stackHeight", "stackOffset", "startTime", "volume", "x", "y"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("additions", "additionsSampleSet", "color", "colorIndex", "comboIndex", "comboOffset", "customSampleSet", "endPosition", "endTime", "flags", "kind", "newCombo", "samplePath", "sampleSet", "stackHeight", "stackOffset", "startTime", "volume", "x", "y"));
@@ -746,6 +783,20 @@ public class HitObject {
       Vector2.validateJsonElement(jsonObj.get("endPosition"));
       // validate the required field `kind`
       HitObjectKind.validateJsonElement(jsonObj.get("kind"));
+      if (jsonObj.get("nodeSamples") != null && !jsonObj.get("nodeSamples").isJsonNull()) {
+        JsonArray jsonArraynodeSamples = jsonObj.getAsJsonArray("nodeSamples");
+        if (jsonArraynodeSamples != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("nodeSamples").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `nodeSamples` to be an array in the JSON string but got `%s`", jsonObj.get("nodeSamples").toString()));
+          }
+
+          // validate the optional field `nodeSamples` (array)
+          for (int i = 0; i < jsonArraynodeSamples.size(); i++) {
+            HitSample.validateJsonElement(jsonArraynodeSamples.get(i));
+          };
+        }
+      }
       if (!jsonObj.get("samplePath").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `samplePath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("samplePath").toString()));
       }

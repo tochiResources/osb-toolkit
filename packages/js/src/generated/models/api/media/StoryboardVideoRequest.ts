@@ -107,8 +107,7 @@ export interface StoryboardVideoRequest {
     /**
      * The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`.
      * The container follows the output's extension (`.mp4`, `.mov`, `.webm`,
-     * `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264,
-     * HEVC, VP8, VP9, AV1 or ProRes).
+     * `.mkv`, ...).
      */
     codec?: VideoCodec | null;
     /**
@@ -155,6 +154,13 @@ export interface StoryboardVideoRequest {
      * Gameplay rendering options and per-element visibility toggles.
      */
     gameplay?: GameplayOptions | null;
+    /**
+     * Opacity of the whole gameplay composite (all hit objects, follow
+     * points, overlays and the replay cursor grouped together), from `0`
+     * (transparent) to `1` (opaque; default). The composite is flattened
+     * before fading, so hit-object pieces never show through each other.
+     */
+    gameplayOpacity?: number | null;
     /**
      * Preferred GPU adapter name substring.
      */
@@ -241,11 +247,12 @@ export interface StoryboardVideoRequest {
      */
     replayPath?: string | null;
     /**
-     * The storyboard playfield width (default `640`).
+     * The storyboard playfield width in pixels (default `854`, the widescreen
+     * field centered on `x = 320` with bounds `-107..747`).
      */
     resolutionX?: number | null;
     /**
-     * The storyboard playfield height (default `480`).
+     * The storyboard playfield height in pixels (default `480`).
      */
     resolutionY?: number | null;
     /**
@@ -263,9 +270,10 @@ export interface StoryboardVideoRequest {
      */
     skinPath?: string | null;
     /**
-     * The start time in seconds (default: the beatmap audio timeline's start,
-     * usually `0`; an explicit negative pre-roll starts at the storyboard's
-     * first command).
+     * The start time in seconds in the beatmap/audio timeline (default: the
+     * beatmap's `PreviewTime` when set, otherwise `0` for a beatmap/audio
+     * timeline or the storyboard's first command without one; negative
+     * storyboard pre-roll is preserved by shifting).
      */
     start?: number | null;
     /**
@@ -273,6 +281,12 @@ export interface StoryboardVideoRequest {
      * fully black); values above `1` are treated as percentages.
      */
     storyboardDim?: number | null;
+    /**
+     * Opacity of the storyboard composite (all storyboard sprites grouped
+     * together, above and below the gameplay layer), from `0` (transparent)
+     * to `1` (opaque; default). The composite is flattened before fading.
+     */
+    storyboardOpacity?: number | null;
     /**
      * The `.osb` storyboard text.
      */
@@ -343,6 +357,7 @@ export function StoryboardVideoRequestFromWireTyped(json: any, ignoreDiscriminat
         'format': json['format'] === undefined ? undefined : json['format'] === null ? null : FrameImageFormatFromWire(json['format']),
         'fps': json['fps'] === undefined ? undefined : json['fps'] === null ? null : json['fps'],
         'gameplay': json['gameplay'] === undefined ? undefined : json['gameplay'] === null ? null : GameplayOptionsFromWire(json['gameplay']),
+        'gameplayOpacity': json['gameplayOpacity'] === undefined ? undefined : json['gameplayOpacity'] === null ? null : json['gameplayOpacity'],
         'gpuAdapter': json['gpuAdapter'] === undefined ? undefined : json['gpuAdapter'] === null ? null : json['gpuAdapter'],
         'gpuIndex': json['gpuIndex'] === undefined ? undefined : json['gpuIndex'] === null ? null : json['gpuIndex'],
         'hardwareAcceleration': json['hardwareAcceleration'] == null ? undefined : json['hardwareAcceleration'],
@@ -369,6 +384,7 @@ export function StoryboardVideoRequestFromWireTyped(json: any, ignoreDiscriminat
         'skinPath': json['skinPath'] === undefined ? undefined : json['skinPath'] === null ? null : json['skinPath'],
         'start': json['start'] === undefined ? undefined : json['start'] === null ? null : json['start'],
         'storyboardDim': json['storyboardDim'] === undefined ? undefined : json['storyboardDim'] === null ? null : json['storyboardDim'],
+        'storyboardOpacity': json['storyboardOpacity'] === undefined ? undefined : json['storyboardOpacity'] === null ? null : json['storyboardOpacity'],
         'text': json['text'],
         'thumbnailPath': json['thumbnailPath'] === undefined ? undefined : json['thumbnailPath'] === null ? null : json['thumbnailPath'],
         'thumbnailTime': json['thumbnailTime'] === undefined ? undefined : json['thumbnailTime'] === null ? null : json['thumbnailTime'],
@@ -410,6 +426,7 @@ export function StoryboardVideoRequestToWireTyped(value?: StoryboardVideoRequest
         'format': FrameImageFormatToWire(value['format']),
         'fps': value['fps'],
         'gameplay': GameplayOptionsToWire(value['gameplay']),
+        'gameplayOpacity': value['gameplayOpacity'],
         'gpuAdapter': value['gpuAdapter'],
         'gpuIndex': value['gpuIndex'],
         'hardwareAcceleration': value['hardwareAcceleration'],
@@ -436,6 +453,7 @@ export function StoryboardVideoRequestToWireTyped(value?: StoryboardVideoRequest
         'skinPath': value['skinPath'],
         'start': value['start'],
         'storyboardDim': value['storyboardDim'],
+        'storyboardOpacity': value['storyboardOpacity'],
         'text': value['text'],
         'thumbnailPath': value['thumbnailPath'],
         'thumbnailTime': value['thumbnailTime'],

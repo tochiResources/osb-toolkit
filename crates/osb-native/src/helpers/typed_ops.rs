@@ -68,13 +68,7 @@ pub(crate) fn easing_blend_typed(request: EasingBlendEasingRequest) -> String {
 
 pub(crate) fn easing_bezier_value_typed(request: EasingBezierValueRequest) -> String {
     to_json(&EasingResult {
-        value: easing_ops::bezier_easing(
-            request.x1,
-            request.y1,
-            request.x2,
-            request.y2,
-            request.t,
-        ),
+        value: easing_ops::bezier_easing(request.x1, request.y1, request.x2, request.y2, request.t),
     })
 }
 
@@ -178,12 +172,12 @@ pub(crate) fn origin_in_screen_bounds_typed(request: OriginInScreenBoundsRequest
 // -- timeline helpers -------------------------------------------------------
 
 use osb_api::helper::{
-    OptionalTimeRangeResult, TimelineAddRequest, TimelineAllClipsRequest, TimelineChildCountRequest,
-    TimelineClipCountRequest, TimelineClipItem, TimelineClipListResult, TimelineDurationRequest,
-    TimelineFlushRequest, TimelineGroupRequest, TimelineMergeRequest, TimelineNewRequest,
-    TimelineRepeatRequest, TimelineResult, TimelineReverseRequest, TimelineScaleRequest,
-    TimelineShiftRequest, TimelineSliceRequest, TimelineStaggerRequest, TimelineTimeRangeRequest,
-    TimelineTree,
+    OptionalTimeRangeResult, TimelineAddRequest, TimelineAllClipsRequest,
+    TimelineChildCountRequest, TimelineClipCountRequest, TimelineClipItem, TimelineClipListResult,
+    TimelineDurationRequest, TimelineFlushRequest, TimelineGroupRequest, TimelineMergeRequest,
+    TimelineNewRequest, TimelineRepeatRequest, TimelineResult, TimelineReverseRequest,
+    TimelineScaleRequest, TimelineShiftRequest, TimelineSliceRequest, TimelineStaggerRequest,
+    TimelineTimeRangeRequest, TimelineTree,
 };
 use osb_api::storyboarding2d::{Channel2d, ChannelKeyframe};
 use osb_api::ScalarResult;
@@ -191,9 +185,8 @@ use osb_api::ScalarResult;
 fn channel_from_api(channel: &Channel2d) -> Result<Channel, String> {
     let keys = &channel.keys;
     let dimension = keys.first().map(|key| key.value.len()).unwrap_or(1);
-    let component = |key: &ChannelKeyframe, index: usize| {
-        key.value.get(index).copied().unwrap_or(0.0)
-    };
+    let component =
+        |key: &ChannelKeyframe, index: usize| key.value.get(index).copied().unwrap_or(0.0);
     match dimension {
         2 => {
             let mut kv = KeyframedValue::<Vec2>::new();
@@ -337,12 +330,12 @@ pub(crate) fn timeline_duration_typed(request: TimelineDurationRequest) -> Strin
 pub(crate) fn timeline_time_range_typed(request: TimelineTimeRangeRequest) -> String {
     match timeline_from_api(&request.timeline) {
         Ok(timeline) => to_json(&OptionalTimeRangeResult {
-            value: timeline.time_range().map(|(start, end)| {
-                osb_api::scene_ops::TimeRangeResult {
+            value: timeline
+                .time_range()
+                .map(|(start, end)| osb_api::scene_ops::TimeRangeResult {
                     start: Some(start),
                     end: Some(end),
-                }
-            }),
+                }),
         }),
         Err(error) => error_json(&error),
     }
@@ -414,14 +407,20 @@ pub(crate) fn timeline_flush_typed(request: TimelineFlushRequest) -> String {
 }
 
 pub(crate) fn timeline_merge_typed(request: TimelineMergeRequest) -> String {
-    match (timeline_from_api(&request.timeline), timeline_from_api(&request.other)) {
+    match (
+        timeline_from_api(&request.timeline),
+        timeline_from_api(&request.other),
+    ) {
         (Ok(timeline), Ok(other)) => timeline_result(&timeline.merge(&other)),
         (Err(error), _) | (_, Err(error)) => error_json(&error),
     }
 }
 
 pub(crate) fn timeline_add_typed(request: TimelineAddRequest) -> String {
-    match (timeline_from_api(&request.timeline), channel_from_api(&request.channel)) {
+    match (
+        timeline_from_api(&request.timeline),
+        channel_from_api(&request.channel),
+    ) {
         (Ok(mut timeline), Ok(channel)) => {
             timeline.add(channel, request.start.unwrap_or(0.0));
             timeline_result(&timeline)
@@ -483,6 +482,7 @@ pub(crate) fn timeline_clip_count_typed(request: TimelineClipCountRequest) -> St
 
 // -- color helpers ----------------------------------------------------------
 
+use osb_api::helper::ColorStop as ApiColorStop;
 use osb_api::helper::{
     ChannelResult, ColorAdjustHueRequest, ColorApplyChannelRequest, ColorApplyRequest,
     ColorComplementRequest, ColorDarkenRequest, ColorDesaturateRequest, ColorFadeInRequest,
@@ -490,16 +490,15 @@ use osb_api::helper::{
     ColorGradientRequest, ColorGrayscaleRequest, ColorInvertRequest, ColorLightenRequest,
     ColorMixRequest, ColorOffsetChannelRequest, ColorOffsetRequest, ColorOpacifyRequest,
     ColorRandomizeChannelRequest, ColorRandomizeRequest, ColorResult, ColorRotateHueRequest,
-    ColorSaturateRequest, ColorScaleChannelRequest, ColorScaleRequest,
-    ColorSetComponentRequest, ColorShadeRequest, ColorTintRequest, ColorToSpaceRequest,
-    ColorTransparentizeRequest, ColorWithAlphaRequest,
+    ColorSaturateRequest, ColorScaleChannelRequest, ColorScaleRequest, ColorSetComponentRequest,
+    ColorShadeRequest, ColorTintRequest, ColorToSpaceRequest, ColorTransparentizeRequest,
+    ColorWithAlphaRequest,
 };
 use osb_api::{
     ColorApplyOp, ColorFromHsbRequest, ColorFromHslRequest, ColorLerpRequest,
     ColorMultiplyRgbRequest, ColorNamedRequest, ColorToHslRequest, ColorToRgba8Request,
     RgbaColorResult, Vector4Result,
 };
-use osb_api::helper::ColorStop as ApiColorStop;
 
 fn space_from_api(space: Option<osb_api::ColorSpace>) -> ColorSpace {
     space
@@ -541,11 +540,9 @@ fn apply_color_op(
         ColorApplyOp::Complement => color_ops::complement(color),
         ColorApplyOp::Grayscale => color_ops::grayscale(color),
         ColorApplyOp::Invert => color_ops::invert(color),
-        ColorApplyOp::Mix => color_ops::mix(
-            color,
-            other.unwrap_or(Color4::BLACK),
-            weight.unwrap_or(0.5),
-        ),
+        ColorApplyOp::Mix => {
+            color_ops::mix(color, other.unwrap_or(Color4::BLACK), weight.unwrap_or(0.5))
+        }
         ColorApplyOp::Tint => color_ops::tint(color, weight.unwrap_or(0.5)),
         ColorApplyOp::Shade => color_ops::shade(color, weight.unwrap_or(0.5)),
         ColorApplyOp::Opacify | ColorApplyOp::FadeIn => {
@@ -669,14 +666,12 @@ pub(crate) fn color_to_space_typed(request: ColorToSpaceRequest) -> String {
 }
 
 pub(crate) fn color_from_space_typed(request: ColorFromSpaceRequest) -> String {
-    color_result(
-        space_from_api(request.space).from_space(Vec4::new(
-            request.value.x,
-            request.value.y,
-            request.value.z,
-            request.value.w,
-        )),
-    )
+    color_result(space_from_api(request.space).from_space(Vec4::new(
+        request.value.x,
+        request.value.y,
+        request.value.z,
+        request.value.w,
+    )))
 }
 
 pub(crate) fn color_offset_typed(request: ColorOffsetRequest) -> String {
@@ -700,9 +695,7 @@ pub(crate) fn color_randomize_typed(request: ColorRandomizeRequest) -> String {
     let min = request
         .min
         .unwrap_or_else(|| Vec4::new(-0.1, -0.1, -0.1, 0.0));
-    let max = request
-        .max
-        .unwrap_or_else(|| Vec4::new(0.1, 0.1, 0.1, 0.0));
+    let max = request.max.unwrap_or_else(|| Vec4::new(0.1, 0.1, 0.1, 0.0));
     color_result(color_ops::randomize_color(
         request.color,
         space_from_api(request.space),
@@ -782,9 +775,7 @@ pub(crate) fn color_randomize_channel_typed(request: ColorRandomizeChannelReques
             let min = request
                 .min
                 .unwrap_or_else(|| Vec4::new(-0.1, -0.1, -0.1, 0.0));
-            let max = request
-                .max
-                .unwrap_or_else(|| Vec4::new(0.1, 0.1, 0.1, 0.0));
+            let max = request.max.unwrap_or_else(|| Vec4::new(0.1, 0.1, 0.1, 0.0));
             to_json(&ChannelResult {
                 value: channel_to_api(&color_ops::randomize_channel(
                     &channel,
@@ -909,13 +900,11 @@ pub(crate) fn color_named_typed(request: ColorNamedRequest) -> String {
 
 use osb_api::helper::{
     CommandAlignCommandsRequest, CommandApplyBezierRequest, CommandApplyEasingRequest,
-    CommandDuplicateCommandsRequest, CommandFilterCommandsRequest,
-    CommandFlattenCommandsRequest, CommandListResult, CommandMapCommandsRequest,
-    CommandMergeCommandsRequest, CommandQuantizeCommandsRequest,
-    CommandRandomizeCommandsRequest, CommandRemoveCommandsRequest,
-    CommandReverseCommandsRequest, CommandScaleCommandsRequest,
-    CommandSelectCommandsRequest, CommandSetEasingRequest, CommandShiftCommandsRequest,
-    CommandSplitCommandsRequest,
+    CommandDuplicateCommandsRequest, CommandFilterCommandsRequest, CommandFlattenCommandsRequest,
+    CommandListResult, CommandMapCommandsRequest, CommandMergeCommandsRequest,
+    CommandQuantizeCommandsRequest, CommandRandomizeCommandsRequest, CommandRemoveCommandsRequest,
+    CommandReverseCommandsRequest, CommandScaleCommandsRequest, CommandSelectCommandsRequest,
+    CommandSetEasingRequest, CommandShiftCommandsRequest, CommandSplitCommandsRequest,
 };
 use osb_api::FlattenMode as ApiFlattenMode;
 
@@ -976,11 +965,7 @@ pub(crate) fn command_shift_typed(request: CommandShiftCommandsRequest) -> Strin
 
 pub(crate) fn command_scale_typed(request: CommandScaleCommandsRequest) -> String {
     let mut commands = commands_from_api(&request.commands);
-    sb::scale_time_commands(
-        &mut commands,
-        request.factor,
-        request.anchor.unwrap_or(0.0),
-    );
+    sb::scale_time_commands(&mut commands, request.factor, request.anchor.unwrap_or(0.0));
     commands_result(&commands)
 }
 
@@ -1160,10 +1145,7 @@ fn axis_from_api(axis: Option<ChannelAxis>) -> Option<Axis> {
     }
 }
 
-fn keyframe_flatten_mode(
-    mode: Option<ApiFlattenMode>,
-    value: Option<f64>,
-) -> FlattenMode {
+fn keyframe_flatten_mode(mode: Option<ApiFlattenMode>, value: Option<f64>) -> FlattenMode {
     match mode.unwrap_or(ApiFlattenMode::Mean) {
         ApiFlattenMode::First => FlattenMode::First,
         ApiFlattenMode::Last => FlattenMode::Last,
@@ -1178,8 +1160,8 @@ fn keyframe_input(
     kind: Option<StoryboardCommandKind>,
 ) -> Result<KeyframeInput, String> {
     if let Some(commands_api) = commands {
-        let kind_api =
-            kind.ok_or_else(|| "`kind` is required when transforming a command channel".to_string())?;
+        let kind_api = kind
+            .ok_or_else(|| "`kind` is required when transforming a command channel".to_string())?;
         let kind = api_kind(kind_api);
         let commands = commands_from_api(&commands_api);
         let channel = sb::command_channel(&commands, kind).ok_or_else(|| {
@@ -1201,9 +1183,7 @@ fn keyframe_input(
 
 fn keyframe_result(input: &KeyframeInput, channel: &Channel) -> String {
     let value = match &input.target {
-        KeyframeTargetData::Channel => {
-            KeyframeTransformValue::Channel(channel_to_api(channel))
-        }
+        KeyframeTargetData::Channel => KeyframeTransformValue::Channel(channel_to_api(channel)),
         KeyframeTargetData::Commands { kind, commands } => {
             let easings = sb::command_easings(commands, *kind);
             let result = sb::apply_command_channel_eased(commands, *kind, channel, &easings);
@@ -1348,10 +1328,12 @@ fn keyframe_repeat_like(
     start: Option<f64>,
     end: Option<f64>,
 ) -> String {
-    let transformed =
-        input
-            .channel
-            .repeat(count.unwrap_or(1), ping_pong.unwrap_or(false), start.unwrap_or(0.0), end.unwrap_or(0.0));
+    let transformed = input.channel.repeat(
+        count.unwrap_or(1),
+        ping_pong.unwrap_or(false),
+        start.unwrap_or(0.0),
+        end.unwrap_or(0.0),
+    );
     keyframe_result(&input, &transformed)
 }
 
@@ -1434,9 +1416,7 @@ pub(crate) fn keyframe_ease_typed(request: KeyframeEaseKeyframesRequest) -> Stri
     match keyframe_input(request.channel, request.commands, request.kind) {
         Ok(input) => {
             let easing = request.easing.osb_easing().unwrap_or(OsbEasing::None);
-            let transformed = input
-                .channel
-                .ease(easing, request.samples.unwrap_or(8));
+            let transformed = input.channel.ease(easing, request.samples.unwrap_or(8));
             keyframe_result(&input, &transformed)
         }
         Err(error) => error_json(&error),

@@ -18,9 +18,10 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
-from typing import Any, ClassVar, Dict, List, Union
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from osbtk.models.beatmap.slider_curve_type import SliderCurveType
+from osbtk.models.beatmap.slider_segment import SliderSegment
 from osbtk.models.core.vector2 import Vector2
 from typing import Optional, Set
 from typing_extensions import Self
@@ -33,15 +34,16 @@ class SliderData(BaseModel):
     """
     The geometry a slider needs to be written back to `.osu`.
     """ # noqa: E501
-    control_points: List[Vector2] = Field(description="The control points.", alias="controlPoints")
-    curve_type: SliderCurveType = Field(description="The curve type.", alias="curveType")
+    control_points: List[Vector2] = Field(description="The control points, relative to the object's start position. The first point is the implicit `(0, 0)` slider start.", alias="controlPoints")
+    curve_type: SliderCurveType = Field(description="The first segment's curve type.", alias="curveType")
     pixel_length: Union[StrictFloat, StrictInt] = Field(description="The pixel length.", alias="pixelLength")
     repeat_count: Annotated[int, Field(strict=True, ge=0)] = Field(description="The number of repeats after the initial slide.", alias="repeatCount")
     repeats: Annotated[int, Field(strict=True, ge=0)] = Field(description="The number of slides (osu! `slides`).")
+    segments: Optional[List[SliderSegment]] = Field(default=None, description="The explicit per-segment curve-type descriptors in path order. Always starts at index `0`; a new entry marks a shared control point where the next segment starts with its own curve type.")
     tip_position: Vector2 = Field(description="The final slider tip position.", alias="tipPosition")
     travel_count: Annotated[int, Field(strict=True, ge=0)] = Field(description="The number of slider travel segments.", alias="travelCount")
     travel_duration: Union[StrictFloat, StrictInt] = Field(description="The duration of one travel segment in milliseconds.", alias="travelDuration")
-    __properties: ClassVar[List[str]] = ["controlPoints", "curveType", "pixelLength", "repeatCount", "repeats", "tipPosition", "travelCount", "travelDuration"]
+    __properties: ClassVar[List[str]] = ["controlPoints", "curveType", "pixelLength", "repeatCount", "repeats", "segments", "tipPosition", "travelCount", "travelDuration"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -132,6 +134,12 @@ class SliderData(BaseModel):
             for _item_control_points in self.control_points:
                 _items.append(_item_control_points.to_dict() if _item_control_points is not None else None)
             _dict['controlPoints'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in segments (list)
+        _items = []
+        if self.segments:
+            for _item_segments in self.segments:
+                _items.append(_item_segments.to_dict() if _item_segments is not None else None)
+            _dict['segments'] = _items
         # override the default output from pydantic by calling `to_dict()` of tip_position
         if self.tip_position:
             _dict['tipPosition'] = self.tip_position.to_dict()
@@ -152,6 +160,7 @@ class SliderData(BaseModel):
             "pixelLength": obj.get("pixelLength"),
             "repeatCount": obj.get("repeatCount"),
             "repeats": obj.get("repeats"),
+            "segments": [SliderSegment.from_dict(_item) for _item in obj["segments"]] if obj.get("segments") is not None else None,
             "tipPosition": Vector2.from_dict(obj["tipPosition"]) if obj.get("tipPosition") is not None else None,
             "travelCount": obj.get("travelCount"),
             "travelDuration": obj.get("travelDuration")

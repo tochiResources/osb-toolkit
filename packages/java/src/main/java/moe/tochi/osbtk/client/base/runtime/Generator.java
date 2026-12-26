@@ -51,6 +51,7 @@ import moe.tochi.osbtk.model.GeneratorTimelineSelectRequest;
 import moe.tochi.osbtk.model.GetFftRequest;
 import moe.tochi.osbtk.model.HitObject;
 import moe.tochi.osbtk.model.HitObjectsResult;
+import moe.tochi.osbtk.model.ImportOsbRequest;
 import moe.tochi.osbtk.model.IntResult;
 import moe.tochi.osbtk.model.Keyframe1;
 import moe.tochi.osbtk.model.Keyframe3;
@@ -128,6 +129,7 @@ import moe.tochi.osbtk.client.GeneratorTimelineCreateOptions;
 import moe.tochi.osbtk.client.GeneratorTimelineInfoOptions;
 import moe.tochi.osbtk.client.GeneratorTimelineSelectOptions;
 import moe.tochi.osbtk.client.GetFftOptions;
+import moe.tochi.osbtk.client.ImportOsbOptions;
 import moe.tochi.osbtk.client.LayerHandleOptions;
 import moe.tochi.osbtk.client.Node2dCreateOptions;
 import moe.tochi.osbtk.client.Node3dCreateOptions;
@@ -3893,23 +3895,36 @@ public abstract class Generator implements AutoCloseable {
     /**
      * Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
      *
-     * @param path The input file path.
+     * @param path The `.osb` file path.
      *
      * @return The sprite count after import
      */
     public int importOsb(String path) throws ApiException {
-        return importOsb(PathOptions.builder().path(path).build());
+        return importOsb(ImportOsbOptions.builder().path(path).build());
     }
 
     /**
      * Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
      *
-     * @param options A request carrying a single file path.
+     * @param path The `.osb` file path.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The sprite count after import
      */
-    public int importOsb(PathOptions options) throws ApiException {
-        return api.importOsb(new PathRequest()
+    public int importOsb(String path, ImportOsbOptions.Builder options) throws ApiException {
+        return importOsb(options.path(path).build());
+    }
+
+    /**
+     * Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
+     *
+     * @param options A request importing an `.osb` file from disk.
+     *
+     * @return The sprite count after import
+     */
+    public int importOsb(ImportOsbOptions options) throws ApiException {
+        return api.importOsb(new ImportOsbRequest()
+            .detectLoops(options.detectLoops)
             .path(options.path)).getSpriteCount();
     }
 

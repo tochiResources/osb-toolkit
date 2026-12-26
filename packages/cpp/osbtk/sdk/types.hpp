@@ -416,11 +416,65 @@ struct SpriteState {
     Vector2 anchor;
 };
 
+/// A slider curve type in .osu beatmap data.
+enum class SliderCurveType { Linear, Bezier, Catmull, Perfect };
+
+inline const char* to_string(SliderCurveType value) {
+    switch (value) {
+        case SliderCurveType::Linear: return "linear";
+        case SliderCurveType::Bezier: return "bezier";
+        case SliderCurveType::Catmull: return "catmull";
+        case SliderCurveType::Perfect: return "perfect";
+    }
+    return "linear";
+}
+
 struct ControlPoint {
     double time = 0.0;
     double beat_duration = 0.0;
+    int beat_per_measure = 0;
     double bpm = 0.0;
+    int custom_sample_set = 0;
+    int effect_flags = 0;
+    bool is_kiai = false;
+    bool omit_first_bar_line = false;
+    std::string sample_set = "None";
+    double speed_multiplier = 1.0;
     bool timing_change = false;
+    double volume = 0.0;
+};
+
+struct BeatmapBreak {
+    double start_time = 0.0;
+    double end_time = 0.0;
+};
+
+/// One curve-type segment of a slider path.
+struct SliderSegment {
+    int start_index = 0;
+    SliderCurveType curve_type = SliderCurveType::Linear;
+};
+
+struct SliderData {
+    std::vector<Vector2> control_points;
+    SliderCurveType curve_type = SliderCurveType::Linear;
+    std::vector<SliderSegment> segments;
+    double pixel_length = 0.0;
+    int repeat_count = 0;
+    int repeats = 0;
+    Vector2 tip_position;
+    int travel_count = 0;
+    double travel_duration = 0.0;
+};
+
+/// One resolved hit sample specification for a hit object or slider node.
+struct HitSample {
+    int additions = 0;
+    std::string additions_sample_set = "None";
+    std::string sample_set = "None";
+    int custom_sample_set = 0;
+    double volume = 0.0;
+    std::string sample_path;
 };
 
 struct HitObject {
@@ -429,6 +483,23 @@ struct HitObject {
     double x = 0.0;
     double y = 0.0;
     HitObjectKind kind = HitObjectKind::Circle;
+    int additions = 0;
+    std::string additions_sample_set = "None";
+    Color4 color;
+    int color_index = 0;
+    int combo_index = 0;
+    int combo_offset = 0;
+    int custom_sample_set = 0;
+    Vector2 end_position;
+    int flags = 0;
+    bool new_combo = false;
+    std::string sample_path;
+    std::string sample_set = "None";
+    std::vector<HitSample> node_samples;
+    std::optional<SliderData> slider;
+    int stack_height = 0;
+    Vector2 stack_offset;
+    double volume = 0.0;
 };
 
 struct Beatmap {
@@ -438,8 +509,28 @@ struct Beatmap {
     std::string version;
     double approach_rate = 0.0;
     double circle_size = 0.0;
+    std::optional<double> audio_lead_in;
+    std::optional<double> preview_time;
     std::vector<ControlPoint> timing_points;
     std::vector<HitObject> hit_objects;
+    int format_version = 0;
+    int id = 0;
+    std::optional<int> beatmap_set_id;
+    std::string title_unicode;
+    std::string artist_unicode;
+    std::string creator;
+    std::string source;
+    std::string tags;
+    int mode = 0;
+    double overall_difficulty = 0.0;
+    double hp_drain_rate = 0.0;
+    double slider_multiplier = 0.0;
+    double slider_tick_rate = 0.0;
+    double stack_leniency = 0.0;
+    std::optional<std::string> background_path;
+    std::vector<double> bookmarks;
+    std::vector<BeatmapBreak> breaks;
+    std::vector<Color4> combo_colors;
 };
 
 inline Vector2 parse_vec2(const Json& json) {
@@ -468,33 +559,162 @@ inline SpriteState parse_state(const Json& json) {
     return state;
 }
 
+inline SliderCurveType slider_curve_type_from(const std::string& value) {
+    if (value == "bezier") return SliderCurveType::Bezier;
+    if (value == "catmull") return SliderCurveType::Catmull;
+    if (value == "perfect") return SliderCurveType::Perfect;
+    return SliderCurveType::Linear;
+}
+
 inline Beatmap parse_beatmap_json(const Json& json) {
     Beatmap beatmap;
-    beatmap.audio_filename = json.find("audioFilename") != nullptr ? json.at("audioFilename").string() : "";
-    beatmap.title = json.find("title") != nullptr ? json.at("title").string() : "";
-    beatmap.artist = json.find("artist") != nullptr ? json.at("artist").string() : "";
-    beatmap.version = json.find("version") != nullptr ? json.at("version").string() : "";
-    beatmap.approach_rate = json.find("approachRate") != nullptr ? json.at("approachRate").number() : 0.0;
-    beatmap.circle_size = json.find("circleSize") != nullptr ? json.at("circleSize").number() : 0.0;
+    const auto string_value = [&](const char* key, const std::string& fallback = "") -> std::string {
+        const Json* value = json.find(key);
+        return value != nullptr && value->is_string() ? value->string() : fallback;
+    };
+    const auto optional_string = [&](const char* key) -> std::optional<std::string> {
+        const Json* value = json.find(key);
+        return value != nullptr && value->is_string() ? std::optional<std::string>(value->string()) : std::nullopt;
+    };
+    const auto number_value = [&](const char* key, double fallback = 0.0) -> double {
+        const Json* value = json.find(key);
+        return value != nullptr && value->is_number() ? value->number() : fallback;
+    };
+    const auto optional_number = [&](const char* key) -> std::optional<double> {
+        const Json* value = json.find(key);
+        return value != nullptr && value->is_number() ? std::optional<double>(value->number()) : std::nullopt;
+    };
+    const auto bool_value = [&](const char* key, bool fallback = false) -> bool {
+        const Json* value = json.find(key);
+        return value != nullptr && value->is_bool() ? value->boolean() : fallback;
+    };
+    const auto int_value = [&](const char* key, int fallback = 0) -> int {
+        const Json* value = json.find(key);
+        return value != nullptr && value->is_number() ? static_cast<int>(value->number()) : fallback;
+    };
+
+    beatmap.audio_filename = string_value("audioFilename");
+    beatmap.title = string_value("title");
+    beatmap.artist = string_value("artist");
+    beatmap.version = string_value("version");
+    beatmap.approach_rate = number_value("approachRate");
+    beatmap.circle_size = number_value("circleSize");
+    beatmap.audio_lead_in = optional_number("audioLeadIn");
+    beatmap.preview_time = optional_number("previewTime");
+    beatmap.format_version = int_value("formatVersion");
+    beatmap.id = int_value("id");
+    const Json* set_id = json.find("beatmapSetId");
+    if (set_id != nullptr && set_id->is_number()) {
+        beatmap.beatmap_set_id = static_cast<int>(set_id->number());
+    }
+    beatmap.title_unicode = string_value("titleUnicode");
+    beatmap.artist_unicode = string_value("artistUnicode");
+    beatmap.creator = string_value("creator");
+    beatmap.source = string_value("source");
+    beatmap.tags = string_value("tags");
+    beatmap.mode = int_value("mode");
+    beatmap.overall_difficulty = number_value("overallDifficulty");
+    beatmap.hp_drain_rate = number_value("hpDrainRate");
+    beatmap.slider_multiplier = number_value("sliderMultiplier");
+    beatmap.slider_tick_rate = number_value("sliderTickRate");
+    beatmap.stack_leniency = number_value("stackLeniency");
+    beatmap.background_path = optional_string("backgroundPath");
+
+    if (const Json* bookmarks = json.find("bookmarks"); bookmarks != nullptr && bookmarks->is_array()) {
+        for (const Json& bookmark : bookmarks->array()) {
+            if (bookmark.is_number()) beatmap.bookmarks.push_back(bookmark.number());
+        }
+    }
+    if (const Json* breaks = json.find("breaks"); breaks != nullptr && breaks->is_array()) {
+        for (const Json& item : breaks->array()) {
+            BeatmapBreak parsed;
+            parsed.start_time = item.find("startTime") != nullptr ? item.at("startTime").number() : 0.0;
+            parsed.end_time = item.find("endTime") != nullptr ? item.at("endTime").number() : 0.0;
+            beatmap.breaks.push_back(parsed);
+        }
+    }
+    if (const Json* colors = json.find("comboColors"); colors != nullptr && colors->is_array()) {
+        for (const Json& color : colors->array()) {
+            beatmap.combo_colors.push_back(parse_color(color));
+        }
+    }
     if (const Json* points = json.find("timingPoints"); points != nullptr && points->is_array()) {
         for (const Json& point : points->array()) {
-            beatmap.timing_points.push_back(ControlPoint{
-                point.at("time").number(),
-                point.at("beatDuration").number(),
-                point.at("bpm").number(),
-                point.find("timingChange") != nullptr ? point.at("timingChange").boolean() : false,
-            });
+            ControlPoint parsed;
+            parsed.time = point.find("time") != nullptr ? point.at("time").number() : 0.0;
+            parsed.beat_duration = point.find("beatDuration") != nullptr ? point.at("beatDuration").number() : 0.0;
+            parsed.beat_per_measure = point.find("beatPerMeasure") != nullptr ? static_cast<int>(point.at("beatPerMeasure").number()) : 0;
+            parsed.bpm = point.find("bpm") != nullptr ? point.at("bpm").number() : 0.0;
+            parsed.custom_sample_set = point.find("customSampleSet") != nullptr ? static_cast<int>(point.at("customSampleSet").number()) : 0;
+            parsed.effect_flags = point.find("effectFlags") != nullptr ? static_cast<int>(point.at("effectFlags").number()) : 0;
+            parsed.is_kiai = point.find("isKiai") != nullptr && point.at("isKiai").boolean();
+            parsed.omit_first_bar_line = point.find("omitFirstBarLine") != nullptr && point.at("omitFirstBarLine").boolean();
+            parsed.sample_set = point.find("sampleSet") != nullptr ? point.at("sampleSet").string() : "None";
+            parsed.speed_multiplier = point.find("speedMultiplier") != nullptr ? point.at("speedMultiplier").number() : 1.0;
+            parsed.timing_change = point.find("timingChange") != nullptr ? point.at("timingChange").boolean() : false;
+            parsed.volume = point.find("volume") != nullptr ? point.at("volume").number() : 0.0;
+            beatmap.timing_points.push_back(parsed);
         }
     }
     if (const Json* objects = json.find("hitObjects"); objects != nullptr && objects->is_array()) {
         for (const Json& object : objects->array()) {
-            beatmap.hit_objects.push_back(HitObject{
-                object.at("startTime").number(),
-                object.at("endTime").number(),
-                object.at("x").number(),
-                object.at("y").number(),
-                hit_object_kind_from(object.find("kind") != nullptr ? object.at("kind").string() : ""),
-            });
+            HitObject parsed;
+            parsed.start_time = object.find("startTime") != nullptr ? object.at("startTime").number() : 0.0;
+            parsed.end_time = object.find("endTime") != nullptr ? object.at("endTime").number() : 0.0;
+            parsed.x = object.find("x") != nullptr ? object.at("x").number() : 0.0;
+            parsed.y = object.find("y") != nullptr ? object.at("y").number() : 0.0;
+            parsed.kind = hit_object_kind_from(object.find("kind") != nullptr ? object.at("kind").string() : "");
+            parsed.additions = object.find("additions") != nullptr ? static_cast<int>(object.at("additions").number()) : 0;
+            parsed.additions_sample_set = object.find("additionsSampleSet") != nullptr ? object.at("additionsSampleSet").string() : "None";
+            parsed.color = object.find("color") != nullptr ? parse_color(object.at("color")) : Color4{};
+            parsed.color_index = object.find("colorIndex") != nullptr ? static_cast<int>(object.at("colorIndex").number()) : 0;
+            parsed.combo_index = object.find("comboIndex") != nullptr ? static_cast<int>(object.at("comboIndex").number()) : 0;
+            parsed.combo_offset = object.find("comboOffset") != nullptr ? static_cast<int>(object.at("comboOffset").number()) : 0;
+            parsed.custom_sample_set = object.find("customSampleSet") != nullptr ? static_cast<int>(object.at("customSampleSet").number()) : 0;
+            if (object.find("endPosition") != nullptr) parsed.end_position = parse_vec2(object.at("endPosition"));
+            parsed.flags = object.find("flags") != nullptr ? static_cast<int>(object.at("flags").number()) : 0;
+            parsed.new_combo = object.find("newCombo") != nullptr && object.at("newCombo").boolean();
+            parsed.sample_path = object.find("samplePath") != nullptr ? object.at("samplePath").string() : "";
+            parsed.sample_set = object.find("sampleSet") != nullptr ? object.at("sampleSet").string() : "None";
+            parsed.stack_height = object.find("stackHeight") != nullptr ? static_cast<int>(object.at("stackHeight").number()) : 0;
+            if (object.find("stackOffset") != nullptr) parsed.stack_offset = parse_vec2(object.at("stackOffset"));
+            parsed.volume = object.find("volume") != nullptr ? object.at("volume").number() : 0.0;
+            if (const Json* samples = object.find("nodeSamples"); samples != nullptr && samples->is_array()) {
+                for (const Json& sample : samples->array()) {
+                    HitSample parsed_sample;
+                    parsed_sample.additions = sample.find("additions") != nullptr ? static_cast<int>(sample.at("additions").number()) : 0;
+                    parsed_sample.additions_sample_set = sample.find("additionsSampleSet") != nullptr ? sample.at("additionsSampleSet").string() : "None";
+                    parsed_sample.sample_set = sample.find("sampleSet") != nullptr ? sample.at("sampleSet").string() : "None";
+                    parsed_sample.custom_sample_set = sample.find("customSampleSet") != nullptr ? static_cast<int>(sample.at("customSampleSet").number()) : 0;
+                    parsed_sample.volume = sample.find("volume") != nullptr ? sample.at("volume").number() : 0.0;
+                    parsed_sample.sample_path = sample.find("samplePath") != nullptr ? sample.at("samplePath").string() : "";
+                    parsed.node_samples.push_back(parsed_sample);
+                }
+            }
+            if (const Json* slider = object.find("slider"); slider != nullptr && slider->is_object()) {
+                SliderData geometry;
+                if (const Json* points = slider->find("controlPoints"); points != nullptr && points->is_array()) {
+                    for (const Json& point : points->array()) geometry.control_points.push_back(parse_vec2(point));
+                }
+                geometry.curve_type = slider_curve_type_from(
+                    slider->find("curveType") != nullptr ? slider->at("curveType").string() : "");
+                if (const Json* segments = slider->find("segments"); segments != nullptr && segments->is_array()) {
+                    for (const Json& segment : segments->array()) {
+                        SliderSegment parsed_segment;
+                        parsed_segment.start_index = segment.find("startIndex") != nullptr ? static_cast<int>(segment.at("startIndex").number()) : 0;
+                        parsed_segment.curve_type = slider_curve_type_from(segment.find("curveType") != nullptr ? segment.at("curveType").string() : "");
+                        geometry.segments.push_back(parsed_segment);
+                    }
+                }
+                geometry.pixel_length = slider->find("pixelLength") != nullptr ? slider->at("pixelLength").number() : 0.0;
+                geometry.repeat_count = slider->find("repeatCount") != nullptr ? static_cast<int>(slider->at("repeatCount").number()) : 0;
+                geometry.repeats = slider->find("repeats") != nullptr ? static_cast<int>(slider->at("repeats").number()) : 0;
+                if (slider->find("tipPosition") != nullptr) geometry.tip_position = parse_vec2(slider->at("tipPosition"));
+                geometry.travel_count = slider->find("travelCount") != nullptr ? static_cast<int>(slider->at("travelCount").number()) : 0;
+                geometry.travel_duration = slider->find("travelDuration") != nullptr ? slider->at("travelDuration").number() : 0.0;
+                parsed.slider = geometry;
+            }
+            beatmap.hit_objects.push_back(parsed);
         }
     }
     return beatmap;
@@ -644,19 +864,6 @@ enum class FilesystemContext { Native, Memory };
 
 inline const char* to_string(FilesystemContext value) {
     return value == FilesystemContext::Memory ? "memory" : "native";
-}
-
-/// A slider curve type in .osu beatmap data.
-enum class SliderCurveType { Linear, Bezier, Catmull, Perfect };
-
-inline const char* to_string(SliderCurveType value) {
-    switch (value) {
-        case SliderCurveType::Linear: return "linear";
-        case SliderCurveType::Bezier: return "bezier";
-        case SliderCurveType::Catmull: return "catmull";
-        case SliderCurveType::Perfect: return "perfect";
-    }
-    return "linear";
 }
 
 /// The legacy screen-orientation axis.

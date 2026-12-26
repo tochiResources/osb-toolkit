@@ -6,8 +6,10 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.OsuPlayfieldAPI;
 import moe.tochi.osbtk.model.Box2;
+import moe.tochi.osbtk.model.HitObject;
+import moe.tochi.osbtk.model.HitObjectPositionRequest;
 import moe.tochi.osbtk.model.Vector2;
-
+import moe.tochi.osbtk.client.HitObjectPositionOptions;
 import java.util.List;
 import java.util.Map;
 
@@ -267,5 +269,30 @@ public abstract class OsuPlayfield {
      */
     public static moe.tochi.osbtk.model.Vector2 getStoryboardWidescreenSize() throws ApiException {
         return new OsuPlayfieldAPI(configuration()).getStoryboardWidescreenSize();
+    }
+
+    /**
+     * Return a hit object's position in osu! playfield coordinates at a time, following slider paths and repeats.
+     *
+     * @param hitObject The hit object to sample (only this object is sent, not its beatmap).
+     * @param time The query time in milliseconds.
+     *
+     * @return The hit object's position
+     */
+    public static moe.tochi.osbtk.model.Vector2 hitObjectPositionAt(HitObject hitObject, Double time) throws ApiException {
+        return hitObjectPositionAt(HitObjectPositionOptions.builder().hitObject(hitObject).time(time).build());
+    }
+
+    /**
+     * Return a hit object's position in osu! playfield coordinates at a time, following slider paths and repeats.
+     *
+     * @param options A position query against one hit object.
+     *
+     * @return The hit object's position
+     */
+    public static moe.tochi.osbtk.model.Vector2 hitObjectPositionAt(HitObjectPositionOptions options) throws ApiException {
+        return new OsuPlayfieldAPI(configuration()).hitObjectPositionAt(new HitObjectPositionRequest()
+            .hitObject(options.hitObject)
+            .time(options.time));
     }
 }

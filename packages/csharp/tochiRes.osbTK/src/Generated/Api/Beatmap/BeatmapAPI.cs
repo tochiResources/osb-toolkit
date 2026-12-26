@@ -170,26 +170,6 @@ namespace tochiRes.osbTK.Api
         /// <param name="beatmapValueRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
-        /// Return the position of a beatmap&#39;s hit object at a time, following slider paths and repeats.
-        /// </summary>
-        /// <remarks>
-        /// Return the position of a beatmap&#39;s hit object at a time, following slider paths and repeats.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="hitObjectPositionRequest"></param>
-        /// <returns>Vector2</returns>
-        Vector2 HitObjectPositionAt(HitObjectPositionRequest hitObjectPositionRequest);
-
-        /// <summary>
-        /// Return the position of a beatmap&#39;s hit object at a time, following slider paths and repeats.
-        /// </summary>
-        /// <remarks>
-        /// Return the position of a beatmap&#39;s hit object at a time, following slider paths and repeats.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="hitObjectPositionRequest"></param>
-        /// <returns>ApiResponse of Vector2</returns>
-        /// <summary>
         /// Return the beatmap&#39;s hit objects with their geometry, timing and sample data.
         /// </summary>
         /// <remarks>
@@ -209,6 +189,26 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
         /// <returns>ApiResponse of HitObjectsResult</returns>
+        /// <summary>
+        /// Resolve a beatmap&#39;s hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+        /// </summary>
+        /// <remarks>
+        /// Resolve a beatmap&#39;s hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="beatmapHitsoundRequest"></param>
+        /// <returns>HitsoundsResult</returns>
+        HitsoundsResult Hitsounds(BeatmapHitsoundRequest beatmapHitsoundRequest);
+
+        /// <summary>
+        /// Resolve a beatmap&#39;s hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+        /// </summary>
+        /// <remarks>
+        /// Resolve a beatmap&#39;s hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="beatmapHitsoundRequest"></param>
+        /// <returns>ApiResponse of HitsoundsResult</returns>
         /// <summary>
         /// Return the beatmap&#39;s metadata, timing points and hit objects.
         /// </summary>
@@ -453,28 +453,6 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
-        /// Return the position of a beatmap&#39;s hit object at a time, following slider paths and repeats.
-        /// </summary>
-        /// <remarks>
-        /// Return the position of a beatmap&#39;s hit object at a time, following slider paths and repeats.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="hitObjectPositionRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Vector2</returns>
-        System.Threading.Tasks.Task<Vector2> HitObjectPositionAtAsync(HitObjectPositionRequest hitObjectPositionRequest, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Return the position of a beatmap&#39;s hit object at a time, following slider paths and repeats.
-        /// </summary>
-        /// <remarks>
-        /// Return the position of a beatmap&#39;s hit object at a time, following slider paths and repeats.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="hitObjectPositionRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Vector2)</returns>
-        /// <summary>
         /// Return the beatmap&#39;s hit objects with their geometry, timing and sample data.
         /// </summary>
         /// <remarks>
@@ -496,6 +474,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="beatmapValueRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HitObjectsResult)</returns>
+        /// <summary>
+        /// Resolve a beatmap&#39;s hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+        /// </summary>
+        /// <remarks>
+        /// Resolve a beatmap&#39;s hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="beatmapHitsoundRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of HitsoundsResult</returns>
+        System.Threading.Tasks.Task<HitsoundsResult> HitsoundsAsync(BeatmapHitsoundRequest beatmapHitsoundRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Resolve a beatmap&#39;s hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+        /// </summary>
+        /// <remarks>
+        /// Resolve a beatmap&#39;s hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="beatmapHitsoundRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (HitsoundsResult)</returns>
         /// <summary>
         /// Return the beatmap&#39;s metadata, timing points and hit objects.
         /// </summary>
@@ -1617,123 +1617,6 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Return the position of a beatmap&#39;s hit object at a time, following slider paths and repeats. Return the position of a beatmap&#39;s hit object at a time, following slider paths and repeats.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="hitObjectPositionRequest"></param>
-        /// <returns>Vector2</returns>
-        public Vector2 HitObjectPositionAt(HitObjectPositionRequest hitObjectPositionRequest)
-        {
-            tochiRes.osbTK.Client.ApiResponse<Vector2> localVarResponse = _HitObjectPositionAtWithHttpInfo(hitObjectPositionRequest);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Return the position of a beatmap&#39;s hit object at a time, following slider paths and repeats. Return the position of a beatmap&#39;s hit object at a time, following slider paths and repeats.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="hitObjectPositionRequest"></param>
-        /// <returns>ApiResponse of Vector2</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Vector2> _HitObjectPositionAtWithHttpInfo(HitObjectPositionRequest hitObjectPositionRequest)
-        {
-            // verify the required parameter 'hitObjectPositionRequest' is set
-            if (hitObjectPositionRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'hitObjectPositionRequest' when calling BeatmapAPI->HitObjectPositionAt");
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = hitObjectPositionRequest;
-
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<Vector2>("/bridge/Beatmap.hitObjectPositionAt", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("HitObjectPositionAt", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Return the position of a beatmap&#39;s hit object at a time, following slider paths and repeats. Return the position of a beatmap&#39;s hit object at a time, following slider paths and repeats.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="hitObjectPositionRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Vector2</returns>
-        public async System.Threading.Tasks.Task<Vector2> HitObjectPositionAtAsync(HitObjectPositionRequest hitObjectPositionRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            tochiRes.osbTK.Client.ApiResponse<Vector2> localVarResponse = await _HitObjectPositionAtWithHttpInfoAsync(hitObjectPositionRequest, cancellationToken).ConfigureAwait(false);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Return the position of a beatmap&#39;s hit object at a time, following slider paths and repeats. Return the position of a beatmap&#39;s hit object at a time, following slider paths and repeats.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="hitObjectPositionRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Vector2)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Vector2>> _HitObjectPositionAtWithHttpInfoAsync(HitObjectPositionRequest hitObjectPositionRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            // verify the required parameter 'hitObjectPositionRequest' is set
-            if (hitObjectPositionRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'hitObjectPositionRequest' when calling BeatmapAPI->HitObjectPositionAt");
-
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = hitObjectPositionRequest;
-
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Vector2>("/bridge/Beatmap.hitObjectPositionAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("HitObjectPositionAt", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
         /// Return the beatmap&#39;s hit objects with their geometry, timing and sample data. Return the beatmap&#39;s hit objects with their geometry, timing and sample data.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -1844,6 +1727,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("HitObjects", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Resolve a beatmap&#39;s hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset. Resolve a beatmap&#39;s hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="beatmapHitsoundRequest"></param>
+        /// <returns>HitsoundsResult</returns>
+        public HitsoundsResult Hitsounds(BeatmapHitsoundRequest beatmapHitsoundRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<HitsoundsResult> localVarResponse = _HitsoundsWithHttpInfo(beatmapHitsoundRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Resolve a beatmap&#39;s hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset. Resolve a beatmap&#39;s hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="beatmapHitsoundRequest"></param>
+        /// <returns>ApiResponse of HitsoundsResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<HitsoundsResult> _HitsoundsWithHttpInfo(BeatmapHitsoundRequest beatmapHitsoundRequest)
+        {
+            // verify the required parameter 'beatmapHitsoundRequest' is set
+            if (beatmapHitsoundRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'beatmapHitsoundRequest' when calling BeatmapAPI->Hitsounds");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = beatmapHitsoundRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<HitsoundsResult>("/bridge/Beatmap.hitsounds", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Hitsounds", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Resolve a beatmap&#39;s hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset. Resolve a beatmap&#39;s hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="beatmapHitsoundRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of HitsoundsResult</returns>
+        public async System.Threading.Tasks.Task<HitsoundsResult> HitsoundsAsync(BeatmapHitsoundRequest beatmapHitsoundRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<HitsoundsResult> localVarResponse = await _HitsoundsWithHttpInfoAsync(beatmapHitsoundRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Resolve a beatmap&#39;s hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset. Resolve a beatmap&#39;s hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="beatmapHitsoundRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (HitsoundsResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HitsoundsResult>> _HitsoundsWithHttpInfoAsync(BeatmapHitsoundRequest beatmapHitsoundRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'beatmapHitsoundRequest' is set
+            if (beatmapHitsoundRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'beatmapHitsoundRequest' when calling BeatmapAPI->Hitsounds");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = beatmapHitsoundRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<HitsoundsResult>("/bridge/Beatmap.hitsounds", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Hitsounds", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

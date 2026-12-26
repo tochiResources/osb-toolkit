@@ -3,6 +3,7 @@ package core
 import (
 	"context"
 	osb "github.com/tochiResources/osb-toolkit/packages/go/osb"
+	osbClient "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	"net/http"
 )
 
@@ -292,4 +293,15 @@ func (c osuPlayfieldBase) GetStoryboardWidescreenBounds(ctx context.Context) (*o
 // returns: The widescreen storyboard size (854x480)
 func (c osuPlayfieldBase) GetStoryboardWidescreenSize(ctx context.Context) (*osb.Vector2, *http.Response, error) {
 	return c.api().GetStoryboardWidescreenSize(ctx).Execute()
+}
+
+// HitObjectPositionAt: Return a hit object's position in osu! playfield coordinates at a time, following slider paths and repeats.
+//
+// ctx: The request context.
+// options: A position query against one hit object.
+//
+// returns: The hit object's position
+func (c osuPlayfieldBase) HitObjectPositionAt(ctx context.Context, options osbClient.HitObjectPositionOptions) (*osb.Vector2, *http.Response, error) {
+	body := osb.NewHitObjectPositionRequest(options.HitObject, options.Time)
+	return c.api().HitObjectPositionAt(ctx).HitObjectPositionRequest(*body).Execute()
 }

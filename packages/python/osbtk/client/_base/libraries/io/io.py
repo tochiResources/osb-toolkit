@@ -9,6 +9,7 @@ from osbtk.models.api.io.export_osu_request import ExportOsuRequest
 from osbtk.models.api.io.export_osu_result import ExportOsuResult
 from osbtk.models.io.export_settings import ExportSettings
 from osbtk.models.api.io.export_storyboard_request import ExportStoryboardRequest
+from osbtk.models.api.parsing.import_osb_request import ImportOsbRequest
 from osbtk.models.api.io.inject_osu_events_request import InjectOsuEventsRequest
 from osbtk.models.io.io_blob import IoBlob
 from osbtk.models.io.io_buffer import IoBuffer
@@ -41,7 +42,7 @@ from osbtk.models.api.io.osz_import_request import OszImportRequest
 from osbtk.models.beatmap.osz_manifest import OszManifest
 from osbtk.models.api.curve.path_request import PathRequest
 from osbtk.models.storyboard.storyboard import Storyboard
-from osbtk.client.options import ExportOsbOptions, ExportOsuOptions, ExportStoryboardOptions, InjectOsuEventsOptions, IoCreateTempDirOptions, IoListEntriesOptions, IoPickerOptions, IoReadStreamChunkOptions, IoSetModifiedOptions, IoStreamIdOptions, IoTempPathOptions, IoTransferOptions, IoWriteBlobOptions, IoWriteBufferOptions, IoWriteOptions, IoWriteStreamChunkOptions, IoWriteTextOptions, OszExportOptions, OszImportOptions, PathOptions, to_kwargs
+from osbtk.client.options import ExportOsbOptions, ExportOsuOptions, ExportStoryboardOptions, ImportOsbOptions, InjectOsuEventsOptions, IoCreateTempDirOptions, IoListEntriesOptions, IoPickerOptions, IoReadStreamChunkOptions, IoSetModifiedOptions, IoStreamIdOptions, IoTempPathOptions, IoTransferOptions, IoWriteBlobOptions, IoWriteBufferOptions, IoWriteOptions, IoWriteStreamChunkOptions, IoWriteTextOptions, OszExportOptions, OszImportOptions, PathOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
@@ -1221,7 +1222,7 @@ class IO(ABC):
         """Read a .osb storyboard file and parse it into the typed storyboard model.
 
         Args:
-            path: The input file path.
+            path: The `.osb` file path.
 
         Returns:
             The parsed storyboard
@@ -1230,11 +1231,24 @@ class IO(ABC):
 
     @overload
     @classmethod
-    def import_osb(cls, options: PathOptions) -> Storyboard:
+    def import_osb(cls, path: str, *, detectLoops: Optional[bool] = None) -> Storyboard:
         """Read a .osb storyboard file and parse it into the typed storyboard model.
 
         Args:
-            options: A request carrying a single file path.
+            path: The `.osb` file path.
+
+        Returns:
+            The parsed storyboard
+        """
+        ...
+
+    @overload
+    @classmethod
+    def import_osb(cls, options: ImportOsbOptions) -> Storyboard:
+        """Read a .osb storyboard file and parse it into the typed storyboard model.
+
+        Args:
+            options: A request importing an `.osb` file from disk.
 
         Returns:
             The parsed storyboard
@@ -1248,8 +1262,8 @@ class IO(ABC):
         Returns:
             The parsed storyboard
         """
-        options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
-        return IOAPI(cls._configuration()).import_osb(PathRequest(**to_kwargs(options)))
+        options = args[0] if args and isinstance(args[0], ImportOsbOptions) else ImportOsbOptions(*args, **kwargs)
+        return IOAPI(cls._configuration()).import_osb(ImportOsbRequest(**to_kwargs(options)))
 
     @overload
     @classmethod

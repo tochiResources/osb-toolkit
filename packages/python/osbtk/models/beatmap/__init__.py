@@ -9,10 +9,14 @@ _EXPORTS = {
     "ControlPoint": "control_point",
     "HitObject": "hit_object",
     "HitObjectKind": "hit_object_kind",
+    "HitSample": "hit_sample",
+    "HitsoundEvent": "hitsound_event",
+    "HitsoundSample": "hitsound_sample",
     "OszManifest": "osz_manifest",
     "SampleSet": "sample_set",
     "SliderCurveType": "slider_curve_type",
     "SliderData": "slider_data",
+    "SliderSegment": "slider_segment",
     "TimingTick": "timing_tick",
 }
 

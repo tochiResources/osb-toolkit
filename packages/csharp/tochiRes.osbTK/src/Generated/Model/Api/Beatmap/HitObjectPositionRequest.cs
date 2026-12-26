@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A position query against a beatmap&#39;s hit objects.
+    /// A position query against one hit object.
     /// </summary>
     [DataContract(Name = "HitObjectPositionRequest")]
     public partial class HitObjectPositionRequest : IValidatableObject
@@ -42,34 +42,25 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="HitObjectPositionRequest" /> class.
         /// </summary>
-        /// <param name="beatmap">The beatmap whose hit object is queried. (required).</param>
-        /// <param name="index">The zero-based index in the beatmap&#39;s hit-object list. (required).</param>
+        /// <param name="hitObject">The hit object to sample (only this object is sent, not its beatmap). (required).</param>
         /// <param name="time">The query time in milliseconds. (required).</param>
-        public HitObjectPositionRequest(Beatmap beatmap = default, int index = default, double time = default)
+        public HitObjectPositionRequest(HitObject hitObject = default, double time = default)
         {
-            // to ensure "beatmap" is required (not null)
-            if (beatmap == null)
+            // to ensure "hitObject" is required (not null)
+            if (hitObject == null)
             {
-                throw new ArgumentNullException("beatmap is a required property for HitObjectPositionRequest and cannot be null");
+                throw new ArgumentNullException("hitObject is a required property for HitObjectPositionRequest and cannot be null");
             }
-            this.Beatmap = beatmap;
-            this.Index = index;
+            this.HitObject = hitObject;
             this.Time = time;
         }
 
         /// <summary>
-        /// The beatmap whose hit object is queried.
+        /// The hit object to sample (only this object is sent, not its beatmap).
         /// </summary>
-        /// <value>The beatmap whose hit object is queried.</value>
-        [DataMember(Name = "beatmap", IsRequired = true, EmitDefaultValue = true)]
-        public Beatmap Beatmap { get; set; }
-
-        /// <summary>
-        /// The zero-based index in the beatmap&#39;s hit-object list.
-        /// </summary>
-        /// <value>The zero-based index in the beatmap&#39;s hit-object list.</value>
-        [DataMember(Name = "index", IsRequired = true, EmitDefaultValue = true)]
-        public int Index { get; set; }
+        /// <value>The hit object to sample (only this object is sent, not its beatmap).</value>
+        [DataMember(Name = "hitObject", IsRequired = true, EmitDefaultValue = true)]
+        public HitObject HitObject { get; set; }
 
         /// <summary>
         /// The query time in milliseconds.
@@ -86,8 +77,7 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class HitObjectPositionRequest {\n");
-            sb.Append("  Beatmap: ").Append(Beatmap).Append("\n");
-            sb.Append("  Index: ").Append(Index).Append("\n");
+            sb.Append("  HitObject: ").Append(HitObject).Append("\n");
             sb.Append("  Time: ").Append(Time).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -130,12 +120,6 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            // Index (int) minimum
-            if (this.Index < (int)0)
-            {
-                yield return new ValidationResult("Invalid value for Index, must be a value greater than or equal to 0.", new [] { "Index" });
-            }
-
             yield break;
         }
     }

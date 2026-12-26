@@ -14,6 +14,14 @@ use serde::{Deserialize, Serialize};
 /// ExportSettings : Writer/export controls for `.osb` text output.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ExportSettings {
+    /// Detect consistently repeating commands and export them as loop groups (default `true`; `false` keeps the authored command layout).
+    #[serde(
+        rename = "detectLoops",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub detect_loops: Option<Option<bool>>,
     /// Optional number format pattern (`F2` or `0.###`-style).
     #[serde(
         rename = "numberFormat",
@@ -60,6 +68,7 @@ impl ExportSettings {
     /// Writer/export controls for `.osb` text output.
     pub fn new() -> ExportSettings {
         ExportSettings {
+            detect_loops: None,
             number_format: None,
             number_precision: None,
             optimise_sprites: None,

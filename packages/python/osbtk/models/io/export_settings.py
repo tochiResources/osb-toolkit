@@ -28,12 +28,13 @@ class ExportSettings(BaseModel):
     """
     Writer/export controls for `.osb` text output.
     """ # noqa: E501
+    detect_loops: Optional[StrictBool] = Field(default=None, description="Detect consistently repeating commands and export them as loop groups (default `true`; `false` keeps the authored command layout).", alias="detectLoops")
     number_format: Optional[StrictStr] = Field(default=None, description="Optional number format pattern (`F2` or `0.###`-style).", alias="numberFormat")
     number_precision: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum decimal places for formatted numbers.", alias="numberPrecision")
     optimise_sprites: Optional[StrictBool] = Field(default=None, description="Split sprites whose command count exceeds `commandSplitThreshold` (default `true`).", alias="optimiseSprites")
     use_float_for_move: Optional[StrictBool] = Field(default=None, description="Emit move coordinates as floats (`false` rounds them to integers).", alias="useFloatForMove")
     use_float_for_time: Optional[StrictBool] = Field(default=None, description="Emit command/sample times as floats (`false` truncates to whole ms).", alias="useFloatForTime")
-    __properties: ClassVar[List[str]] = ["numberFormat", "numberPrecision", "optimiseSprites", "useFloatForMove", "useFloatForTime"]
+    __properties: ClassVar[List[str]] = ["detectLoops", "numberFormat", "numberPrecision", "optimiseSprites", "useFloatForMove", "useFloatForTime"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -87,6 +88,11 @@ class ExportSettings(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if detect_loops (nullable) is None
+        # and model_fields_set contains the field
+        if self.detect_loops is None and "detect_loops" in self.model_fields_set:
+            _dict['detectLoops'] = None
+
         # set to None if number_format (nullable) is None
         # and model_fields_set contains the field
         if self.number_format is None and "number_format" in self.model_fields_set:
@@ -124,6 +130,7 @@ class ExportSettings(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "detectLoops": obj.get("detectLoops"),
             "numberFormat": obj.get("numberFormat"),
             "numberPrecision": obj.get("numberPrecision"),
             "optimiseSprites": obj.get("optimiseSprites"),

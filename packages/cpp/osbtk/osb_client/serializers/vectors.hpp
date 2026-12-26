@@ -170,6 +170,18 @@ inline std::string json(const std::vector<sdk::Vector2>& value) {
     });
 }
 
+inline std::string json(const std::vector<SliderSegment>& value) {
+    return detail::array_json(value, [](const SliderSegment& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<HitSample>& value) {
+    return detail::array_json(value, [](const HitSample& item) {
+        return json(item);
+    });
+}
+
 inline std::string json(const std::vector<std::string>& value) {
     return detail::array_json(value, [](const std::string& item) {
         return sdk::detail::quote(item);

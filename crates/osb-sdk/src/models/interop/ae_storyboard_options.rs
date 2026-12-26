@@ -98,6 +98,9 @@ pub struct AeStoryboardOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub default_layer: Option<Option<models::OsbLayer>>,
+    /// Detect consistently repeating commands baked from keyframes and turn them into loop groups (default `true`).
+    #[serde(rename = "detectLoops", skip_serializing_if = "Option::is_none")]
+    pub detect_loops: Option<bool>,
     /// Store generated textures and frames on disk instead of only in memory.
     #[serde(rename = "diskCache", skip_serializing_if = "Option::is_none")]
     pub disk_cache: Option<bool>,
@@ -278,6 +281,7 @@ impl AeStoryboardOptions {
             composition: None,
             cpu_cores: None,
             default_layer: None,
+            detect_loops: None,
             disk_cache: None,
             expand_precompositions: None,
             expression_enabled: None,

@@ -1310,7 +1310,7 @@ public class ApiClient {
         } else {
             BridgeInterceptor binaryBridge = binaryBridge();
             String operation = path.substring(path.lastIndexOf('/') + 1);
-            if (binaryBridge != null) {
+            if (binaryBridge != null && !BridgeInterceptor.isRawIoOp(operation)) {
                 reqBody = buildBinaryRequestBody(operation, body);
             } else {
                 reqBody = serialize(body, contentType);

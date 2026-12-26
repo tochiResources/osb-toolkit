@@ -9,9 +9,10 @@ from osbtk.models.parsing.obj_parse_options import ObjParseOptions
 from osbtk.models.api.parsing.parse_bytes_request import ParseBytesRequest
 from osbtk.models.api.parsing.parse_obj_request import ParseObjRequest
 from osbtk.models.api.parsing.parse_osb_result import ParseOsbResult
+from osbtk.models.api.parsing.parse_storyboard_request import ParseStoryboardRequest
 from osbtk.models.storyboard.storyboard import Storyboard
 from osbtk.models.api.text.text_request import TextRequest
-from osbtk.client.options import ParseBytesOptions, ParseObjOptions, TextRequestOptions, to_kwargs
+from osbtk.client.options import ParseBytesOptions, ParseObjOptions, ParseStoryboardOptions, TextRequestOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
@@ -255,7 +256,7 @@ class Parsing(ABC):
         """Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
 
         Args:
-            text: The text payload.
+            text: The `.osb` or `.osu [Events]` text payload.
 
         Returns:
             The parsed storyboard
@@ -264,11 +265,24 @@ class Parsing(ABC):
 
     @overload
     @classmethod
-    def parse_storyboard(cls, options: TextRequestOptions) -> Storyboard:
+    def parse_storyboard(cls, text: str, *, detectLoops: Optional[bool] = None) -> Storyboard:
         """Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
 
         Args:
-            options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
+            text: The `.osb` or `.osu [Events]` text payload.
+
+        Returns:
+            The parsed storyboard
+        """
+        ...
+
+    @overload
+    @classmethod
+    def parse_storyboard(cls, options: ParseStoryboardOptions) -> Storyboard:
+        """Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
+
+        Args:
+            options: A request parsing storyboard text into the storyboard model.
 
         Returns:
             The parsed storyboard
@@ -282,5 +296,5 @@ class Parsing(ABC):
         Returns:
             The parsed storyboard
         """
-        options = args[0] if args and isinstance(args[0], TextRequestOptions) else TextRequestOptions(*args, **kwargs)
-        return ParsingAPI(cls._configuration()).parse_storyboard(TextRequest(**to_kwargs(options)))
+        options = args[0] if args and isinstance(args[0], ParseStoryboardOptions) else ParseStoryboardOptions(*args, **kwargs)
+        return ParsingAPI(cls._configuration()).parse_storyboard(ParseStoryboardRequest(**to_kwargs(options)))

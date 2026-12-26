@@ -29,12 +29,13 @@ class ImportPlanOptions(BaseModel):
     """ # noqa: E501
     audio_path: Optional[StrictStr] = Field(default=None, description="The audio path (relative to the mapset), used with `includeAudio`.", alias="audioPath")
     composition: Optional[StrictStr] = Field(default=None, description="The composition (base) name; `Storyboard Import` by default.")
+    detect_loops: Optional[StrictBool] = Field(default=True, description="Detect consistently repeating commands and turn them into loop groups before materializing the plan (default `true`).", alias="detectLoops")
     height: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The composition height; 480 by default.")
     include_audio: Optional[StrictBool] = Field(default=False, description="Place the mapset audio so the storyboard can be synced.", alias="includeAudio")
     prefix_layer: Optional[StrictBool] = Field(default=False, description="Prefix each layer name with its storyboard layer (`[Background] bg`).", alias="prefixLayer")
     reuse_sprites: Optional[StrictBool] = Field(default=False, description="Merge layers that share a sprite when their active intervals do not overlap.", alias="reuseSprites")
     width: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The composition width; 854 by default.")
-    __properties: ClassVar[List[str]] = ["audioPath", "composition", "height", "includeAudio", "prefixLayer", "reuseSprites", "width"]
+    __properties: ClassVar[List[str]] = ["audioPath", "composition", "detectLoops", "height", "includeAudio", "prefixLayer", "reuseSprites", "width"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -122,6 +123,7 @@ class ImportPlanOptions(BaseModel):
         _obj = cls.model_validate({
             "audioPath": obj.get("audioPath"),
             "composition": obj.get("composition"),
+            "detectLoops": obj.get("detectLoops") if obj.get("detectLoops") is not None else True,
             "height": obj.get("height"),
             "includeAudio": obj.get("includeAudio") if obj.get("includeAudio") is not None else False,
             "prefixLayer": obj.get("prefixLayer") if obj.get("prefixLayer") is not None else False,

@@ -1,7 +1,10 @@
 import type { Configuration } from '../../../../runtime';
 import { OsuPlayfieldAPI } from '../../../../api/storyboarding/OsuPlayfieldAPI';
 import type { Box2 } from '../../../../models/core/Box2';
+import type { HitObject } from '../../../../models/beatmap/HitObject';
 import type { Vector2 } from '../../../../models/core/Vector2';
+import type { HitObjectPositionOptions } from '../../../options';
+import { isHitObjectPositionOptions } from '../../../options';
 
 /**
  * The stateless osbClient `OsuPlayfield` base client.
@@ -260,5 +263,41 @@ export abstract class OsuPlayfield {
      */
     static getStoryboardWidescreenSize(): Vector2 {
         return new OsuPlayfieldAPI(this.configuration).getStoryboardWidescreenSize();
+    }
+
+    /**
+     * Return a hit object's position in osu! playfield coordinates at a time, following slider paths and repeats.
+     *
+     * @param hitObject The hit object to sample (only this object is sent, not its beatmap).
+     * @param time The query time in milliseconds.
+     *
+     * @returns The hit object's position
+     */
+    static hitObjectPositionAt(hitObject: HitObject, time: number): Vector2;
+    /**
+     * Return a hit object's position in osu! playfield coordinates at a time, following slider paths and repeats.
+     *
+     * @param options A position query against one hit object.
+     *
+     * @returns The hit object's position
+     */
+    static hitObjectPositionAt(options: HitObjectPositionOptions): Vector2;
+    /**
+     * Return a hit object's position in osu! playfield coordinates at a time, following slider paths and repeats.
+     *
+     * @param options A position query against one hit object.
+     *
+     * @returns The hit object's position
+     */
+    static hitObjectPositionAt(...args: unknown[]): Vector2 {
+        const options: HitObjectPositionOptions =
+            args.length === 1 && isHitObjectPositionOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ hitObject: args[0], time: args[1] } as HitObjectPositionOptions)
+            : (() => {
+                  throw new TypeError(`hitObjectPositionAt: unsupported arguments`);
+              })();
+        return new OsuPlayfieldAPI(this.configuration).hitObjectPositionAt(options);
     }
 }

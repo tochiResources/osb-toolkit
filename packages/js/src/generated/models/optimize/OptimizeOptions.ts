@@ -29,6 +29,10 @@ export interface OptimizeOptions {
      */
     deduplicateSprites?: boolean | null;
     /**
+     * Detect consistently repeating commands and turn them into loop groups.
+     */
+    detectLoops?: boolean | null;
+    /**
      * Expand loop groups into repeated top-level commands.
      */
     flattenLoops?: boolean | null;
@@ -85,6 +89,7 @@ export function OptimizeOptionsFromWireTyped(json: any, ignoreDiscriminator: boo
         
         'deduplicate': json['deduplicate'] === undefined ? undefined : json['deduplicate'] === null ? null : json['deduplicate'],
         'deduplicateSprites': json['deduplicateSprites'] === undefined ? undefined : json['deduplicateSprites'] === null ? null : json['deduplicateSprites'],
+        'detectLoops': json['detectLoops'] === undefined ? undefined : json['detectLoops'] === null ? null : json['detectLoops'],
         'flattenLoops': json['flattenLoops'] === undefined ? undefined : json['flattenLoops'] === null ? null : json['flattenLoops'],
         'flattenTriggers': json['flattenTriggers'] === undefined ? undefined : json['flattenTriggers'] === null ? null : json['flattenTriggers'],
         'mergeAdjacent': json['mergeAdjacent'] === undefined ? undefined : json['mergeAdjacent'] === null ? null : json['mergeAdjacent'],
@@ -114,6 +119,7 @@ export function OptimizeOptionsToWireTyped(value?: OptimizeOptions | null, ignor
         
         'deduplicate': value['deduplicate'],
         'deduplicateSprites': value['deduplicateSprites'],
+        'detectLoops': value['detectLoops'],
         'flattenLoops': value['flattenLoops'],
         'flattenTriggers': value['flattenTriggers'],
         'mergeAdjacent': value['mergeAdjacent'],

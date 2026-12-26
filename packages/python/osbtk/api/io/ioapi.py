@@ -8718,7 +8718,7 @@ class IOAPI:
     @validate_call
     def import_osb(
         self,
-        path_request: PathRequest,
+        import_osb_request: ImportOsbRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8736,8 +8736,8 @@ class IOAPI:
 
         Read a .osb storyboard file and parse it into the typed storyboard model.
 
-        :param path_request: (required)
-        :type path_request: PathRequest
+        :param import_osb_request: (required)
+        :type import_osb_request: ImportOsbRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8761,7 +8761,7 @@ class IOAPI:
         """ # noqa: E501
 
         _param = self._import_osb_serialize(
-            path_request=path_request,
+            import_osb_request=import_osb_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8785,7 +8785,7 @@ class IOAPI:
     @validate_call
     def _import_osb_with_http_info(
         self,
-        path_request: PathRequest,
+        import_osb_request: ImportOsbRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8803,8 +8803,8 @@ class IOAPI:
 
         Read a .osb storyboard file and parse it into the typed storyboard model.
 
-        :param path_request: (required)
-        :type path_request: PathRequest
+        :param import_osb_request: (required)
+        :type import_osb_request: ImportOsbRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8828,7 +8828,7 @@ class IOAPI:
         """ # noqa: E501
 
         _param = self._import_osb_serialize(
-            path_request=path_request,
+            import_osb_request=import_osb_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8852,7 +8852,7 @@ class IOAPI:
     @validate_call
     def _import_osb_without_preload_content(
         self,
-        path_request: PathRequest,
+        import_osb_request: ImportOsbRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8870,8 +8870,8 @@ class IOAPI:
 
         Read a .osb storyboard file and parse it into the typed storyboard model.
 
-        :param path_request: (required)
-        :type path_request: PathRequest
+        :param import_osb_request: (required)
+        :type import_osb_request: ImportOsbRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8895,7 +8895,7 @@ class IOAPI:
         """ # noqa: E501
 
         _param = self._import_osb_serialize(
-            path_request=path_request,
+            import_osb_request=import_osb_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8914,7 +8914,7 @@ class IOAPI:
 
     def _import_osb_serialize(
         self,
-        path_request,
+        import_osb_request,
         _request_auth,
         _content_type,
         _headers,
@@ -8940,8 +8940,8 @@ class IOAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if path_request is not None:
-            _body_params = path_request
+        if import_osb_request is not None:
+            _body_params = import_osb_request
 
 
         # set the HTTP header `Accept`

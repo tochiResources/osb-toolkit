@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import moe.tochi.osbtk.model.SliderCurveType;
+import moe.tochi.osbtk.model.SliderSegment;
 import moe.tochi.osbtk.model.Vector2;
 
 import com.google.gson.Gson;
@@ -80,6 +81,11 @@ public class SliderData {
   @javax.annotation.Nonnull
   private Integer repeats;
 
+  public static final String SERIALIZED_NAME_SEGMENTS = "segments";
+  @SerializedName(SERIALIZED_NAME_SEGMENTS)
+  @javax.annotation.Nullable
+  private List<SliderSegment> segments = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_TIP_POSITION = "tipPosition";
   @SerializedName(SERIALIZED_NAME_TIP_POSITION)
   @javax.annotation.Nonnull
@@ -134,7 +140,7 @@ public class SliderData {
   }
 
   /**
-   * The control points.
+   * The control points, relative to the object&#39;s start position. The first point is the implicit &#x60;(0, 0)&#x60; slider start.
    * @return controlPoints
    */
   @javax.annotation.Nonnull
@@ -153,7 +159,7 @@ public class SliderData {
   }
 
   /**
-   * The curve type.
+   * The first segment&#39;s curve type.
    * @return curveType
    */
   @javax.annotation.Nonnull
@@ -222,6 +228,33 @@ public class SliderData {
 
   public void setRepeats(@javax.annotation.Nonnull Integer repeats) {
     this.repeats = repeats;
+  }
+
+
+  public SliderData segments(@javax.annotation.Nullable List<SliderSegment> segments) {
+    this.segments = segments;
+    return this;
+  }
+
+  public SliderData addSegmentsItem(SliderSegment segmentsItem) {
+    if (this.segments == null) {
+      this.segments = new ArrayList<>();
+    }
+    this.segments.add(segmentsItem);
+    return this;
+  }
+
+  /**
+   * The explicit per-segment curve-type descriptors in path order. Always starts at index &#x60;0&#x60;; a new entry marks a shared control point where the next segment starts with its own curve type.
+   * @return segments
+   */
+  @javax.annotation.Nullable
+  public List<SliderSegment> getSegments() {
+    return segments;
+  }
+
+  public void setSegments(@javax.annotation.Nullable List<SliderSegment> segments) {
+    this.segments = segments;
   }
 
 
@@ -298,6 +331,7 @@ public class SliderData {
         Objects.equals(this.pixelLength, sliderData.pixelLength) &&
         Objects.equals(this.repeatCount, sliderData.repeatCount) &&
         Objects.equals(this.repeats, sliderData.repeats) &&
+        Objects.equals(this.segments, sliderData.segments) &&
         Objects.equals(this.tipPosition, sliderData.tipPosition) &&
         Objects.equals(this.travelCount, sliderData.travelCount) &&
         Objects.equals(this.travelDuration, sliderData.travelDuration);
@@ -305,7 +339,7 @@ public class SliderData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(controlPoints, curveType, pixelLength, repeatCount, repeats, tipPosition, travelCount, travelDuration);
+    return Objects.hash(controlPoints, curveType, pixelLength, repeatCount, repeats, segments, tipPosition, travelCount, travelDuration);
   }
 
   @Override
@@ -317,6 +351,7 @@ public class SliderData {
     sb.append("    pixelLength: ").append(toIndentedString(pixelLength)).append("\n");
     sb.append("    repeatCount: ").append(toIndentedString(repeatCount)).append("\n");
     sb.append("    repeats: ").append(toIndentedString(repeats)).append("\n");
+    sb.append("    segments: ").append(toIndentedString(segments)).append("\n");
     sb.append("    tipPosition: ").append(toIndentedString(tipPosition)).append("\n");
     sb.append("    travelCount: ").append(toIndentedString(travelCount)).append("\n");
     sb.append("    travelDuration: ").append(toIndentedString(travelDuration)).append("\n");
@@ -338,7 +373,7 @@ public class SliderData {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("controlPoints", "curveType", "pixelLength", "repeatCount", "repeats", "tipPosition", "travelCount", "travelDuration"));
+    openapiFields = new HashSet<String>(Arrays.asList("controlPoints", "curveType", "pixelLength", "repeatCount", "repeats", "segments", "tipPosition", "travelCount", "travelDuration"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("controlPoints", "curveType", "pixelLength", "repeatCount", "repeats", "tipPosition", "travelCount", "travelDuration"));
@@ -384,6 +419,20 @@ public class SliderData {
       }
       // validate the required field `curveType`
       SliderCurveType.validateJsonElement(jsonObj.get("curveType"));
+      if (jsonObj.get("segments") != null && !jsonObj.get("segments").isJsonNull()) {
+        JsonArray jsonArraysegments = jsonObj.getAsJsonArray("segments");
+        if (jsonArraysegments != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("segments").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `segments` to be an array in the JSON string but got `%s`", jsonObj.get("segments").toString()));
+          }
+
+          // validate the optional field `segments` (array)
+          for (int i = 0; i < jsonArraysegments.size(); i++) {
+            SliderSegment.validateJsonElement(jsonArraysegments.get(i));
+          };
+        }
+      }
       // validate the required field `tipPosition`
       Vector2.validateJsonElement(jsonObj.get("tipPosition"));
   }

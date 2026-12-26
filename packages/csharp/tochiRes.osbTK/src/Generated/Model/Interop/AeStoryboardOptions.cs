@@ -82,6 +82,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="composition">Bake only the composition with this name (every composition when unset)..</param>
         /// <param name="cpuCores">Explicit logical CPU core indices to use..</param>
         /// <param name="defaultLayer">The osu! layer for layers without an assigned one (&#x60;Background&#x60;)..</param>
+        /// <param name="detectLoops">Detect consistently repeating commands baked from keyframes and turn them into loop groups (default &#x60;true&#x60;). (default to true).</param>
         /// <param name="diskCache">Store generated textures and frames on disk instead of only in memory. (default to false).</param>
         /// <param name="expandPrecompositions">Expand precomposition layers into their child layers (default true). (default to true).</param>
         /// <param name="expressionEnabled">Evaluate enabled property expressions into sampled channels (default true). (default to true).</param>
@@ -108,7 +109,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="textureDirectory">Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files..</param>
         /// <param name="texturePrefix">Storyboard path prefix for generated textures (default &#x60;assetPrefix&#x60; + &#x60;ae/&#x60;)..</param>
         /// <param name="textureSupersample">Supersampling factor used for generated shape/solid textures. (default to 1).</param>
-        public AeStoryboardOptions(bool adobeDiskCache = true, List<string> adobeDiskCacheDirectories = default, string adobeDiskCacheDirectory = default, double? animationFrameRate = default, double? animationScale = default, string assetPrefix = @"", string assetStripPrefix = @"", bool autoBakeFrames = true, ProcessingBackend? backend = default, AeBakeFilter bakeFilter = default, bool bakeTextures = true, bool cache = true, List<string> cacheDirectories = default, bool clipToLayer = false, string composition = default, List<int> cpuCores = default, OsbLayer? defaultLayer = default, bool diskCache = false, bool expandPrecompositions = true, bool expressionEnabled = true, AeExpressionErrorMode? expressionErrors = default, int? expressionMaxSteps = default, double? expressionSampleStepMs = default, string gpuAdapter = default, int? gpuIndex = default, bool hardwareAcceleration = true, bool includeInvisible = false, int? maxBakedFrames = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, OcclusionOptions occlusion = default, bool perGlyphText = false, AeProjectionMode? projection = default, bool projectionDepthFade = true, bool projectionWarp = true, double segmentBleedMs = 0D, double segmentOverlapMs = 0D, double? spriteScale = default, string textureDirectory = default, string texturePrefix = default, int textureSupersample = 1)
+        public AeStoryboardOptions(bool adobeDiskCache = true, List<string> adobeDiskCacheDirectories = default, string adobeDiskCacheDirectory = default, double? animationFrameRate = default, double? animationScale = default, string assetPrefix = @"", string assetStripPrefix = @"", bool autoBakeFrames = true, ProcessingBackend? backend = default, AeBakeFilter bakeFilter = default, bool bakeTextures = true, bool cache = true, List<string> cacheDirectories = default, bool clipToLayer = false, string composition = default, List<int> cpuCores = default, OsbLayer? defaultLayer = default, bool detectLoops = true, bool diskCache = false, bool expandPrecompositions = true, bool expressionEnabled = true, AeExpressionErrorMode? expressionErrors = default, int? expressionMaxSteps = default, double? expressionSampleStepMs = default, string gpuAdapter = default, int? gpuIndex = default, bool hardwareAcceleration = true, bool includeInvisible = false, int? maxBakedFrames = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, OcclusionOptions occlusion = default, bool perGlyphText = false, AeProjectionMode? projection = default, bool projectionDepthFade = true, bool projectionWarp = true, double segmentBleedMs = 0D, double segmentOverlapMs = 0D, double? spriteScale = default, string textureDirectory = default, string texturePrefix = default, int textureSupersample = 1)
         {
             this.AdobeDiskCache = adobeDiskCache;
             this.AdobeDiskCacheDirectories = adobeDiskCacheDirectories;
@@ -129,6 +130,7 @@ namespace tochiRes.osbTK.Model
             this.Composition = composition;
             this.CpuCores = cpuCores;
             this.DefaultLayer = defaultLayer;
+            this.DetectLoops = detectLoops;
             this.DiskCache = diskCache;
             this.ExpandPrecompositions = expandPrecompositions;
             this.ExpressionEnabled = expressionEnabled;
@@ -261,6 +263,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Explicit logical CPU core indices to use.</value>
         [DataMember(Name = "cpuCores", EmitDefaultValue = false)]
         public List<int> CpuCores { get; set; }
+
+        /// <summary>
+        /// Detect consistently repeating commands baked from keyframes and turn them into loop groups (default &#x60;true&#x60;).
+        /// </summary>
+        /// <value>Detect consistently repeating commands baked from keyframes and turn them into loop groups (default &#x60;true&#x60;).</value>
+        [DataMember(Name = "detectLoops", EmitDefaultValue = true)]
+        public bool DetectLoops { get; set; }
 
         /// <summary>
         /// Store generated textures and frames on disk instead of only in memory.
@@ -455,6 +464,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Composition: ").Append(Composition).Append("\n");
             sb.Append("  CpuCores: ").Append(CpuCores).Append("\n");
             sb.Append("  DefaultLayer: ").Append(DefaultLayer).Append("\n");
+            sb.Append("  DetectLoops: ").Append(DetectLoops).Append("\n");
             sb.Append("  DiskCache: ").Append(DiskCache).Append("\n");
             sb.Append("  ExpandPrecompositions: ").Append(ExpandPrecompositions).Append("\n");
             sb.Append("  ExpressionEnabled: ").Append(ExpressionEnabled).Append("\n");

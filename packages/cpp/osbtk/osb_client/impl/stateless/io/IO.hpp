@@ -335,13 +335,18 @@ template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, 
     return IOBase::file_size_sync(positional_options);
 }
 
-inline Json IOBase::import_osb(const PathOptions& options) {
+inline Json IOBase::import_osb(const ImportOsbOptions& options) {
     return detail::call(configuration(), "IO.importOsb", request_json(options));
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json IOBase::import_osb(T&& value) {
-    PathOptions positional_options;
+    ImportOsbOptions positional_options;
     positional_options.path = std::forward<T>(value);
+    return IOBase::import_osb(positional_options);
+}
+
+inline Json IOBase::import_osb(std::string path, ImportOsbOptions positional_options) {
+    positional_options.path = path;
     return IOBase::import_osb(positional_options);
 }
 

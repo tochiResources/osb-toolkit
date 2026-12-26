@@ -32,6 +32,7 @@ import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.ParseBytesRequest;
 import moe.tochi.osbtk.model.ParseObjRequest;
 import moe.tochi.osbtk.model.ParseOsbResult;
+import moe.tochi.osbtk.model.ParseStoryboardRequest;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.TextRequest;
 
@@ -715,7 +716,7 @@ public class ParsingAPI {
     }
     /**
      * Build call for parseStoryboard
-     * @param textRequest  (required)
+     * @param parseStoryboardRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -726,7 +727,7 @@ public class ParsingAPI {
         <tr><td> 200 </td><td> The parsed storyboard </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call parseStoryboardCall(@javax.annotation.Nonnull TextRequest textRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call parseStoryboardCall(@javax.annotation.Nonnull ParseStoryboardRequest parseStoryboardRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -740,7 +741,7 @@ public class ParsingAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = textRequest;
+        Object localVarPostBody = parseStoryboardRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Parsing.parseStoryboard";
@@ -772,20 +773,20 @@ public class ParsingAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call parseStoryboardValidateBeforeCall(@javax.annotation.Nonnull TextRequest textRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'textRequest' is set
-        if (textRequest == null) {
-            throw new ApiException("Missing the required parameter 'textRequest' when calling parseStoryboard(Async)");
+    private okhttp3.Call parseStoryboardValidateBeforeCall(@javax.annotation.Nonnull ParseStoryboardRequest parseStoryboardRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'parseStoryboardRequest' is set
+        if (parseStoryboardRequest == null) {
+            throw new ApiException("Missing the required parameter 'parseStoryboardRequest' when calling parseStoryboard(Async)");
         }
 
-        return parseStoryboardCall(textRequest, _callback);
+        return parseStoryboardCall(parseStoryboardRequest, _callback);
 
     }
 
     /**
      * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
      * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
-     * @param textRequest  (required)
+     * @param parseStoryboardRequest  (required)
      * @return Storyboard
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -795,15 +796,15 @@ public class ParsingAPI {
         <tr><td> 200 </td><td> The parsed storyboard </td><td>  -  </td></tr>
      </table>
      */
-    public Storyboard parseStoryboard(@javax.annotation.Nonnull TextRequest textRequest) throws ApiException {
-        ApiResponse<Storyboard> localVarResp = _parseStoryboardWithHttpInfo(textRequest);
+    public Storyboard parseStoryboard(@javax.annotation.Nonnull ParseStoryboardRequest parseStoryboardRequest) throws ApiException {
+        ApiResponse<Storyboard> localVarResp = _parseStoryboardWithHttpInfo(parseStoryboardRequest);
         return localVarResp.getData();
     }
 
     /**
      * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
      * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
-     * @param textRequest  (required)
+     * @param parseStoryboardRequest  (required)
      * @return ApiResponse&lt;Storyboard&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -813,8 +814,8 @@ public class ParsingAPI {
         <tr><td> 200 </td><td> The parsed storyboard </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Storyboard> _parseStoryboardWithHttpInfo(@javax.annotation.Nonnull TextRequest textRequest) throws ApiException {
-        okhttp3.Call localVarCall = parseStoryboardValidateBeforeCall(textRequest, null);
+    protected ApiResponse<Storyboard> _parseStoryboardWithHttpInfo(@javax.annotation.Nonnull ParseStoryboardRequest parseStoryboardRequest) throws ApiException {
+        okhttp3.Call localVarCall = parseStoryboardValidateBeforeCall(parseStoryboardRequest, null);
         Type localVarReturnType = new TypeToken<Storyboard>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -822,7 +823,7 @@ public class ParsingAPI {
     /**
      * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers. (asynchronously)
      * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
-     * @param textRequest  (required)
+     * @param parseStoryboardRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -833,9 +834,9 @@ public class ParsingAPI {
         <tr><td> 200 </td><td> The parsed storyboard </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call parseStoryboardAsync(@javax.annotation.Nonnull TextRequest textRequest, final ApiCallback<Storyboard> _callback) throws ApiException {
+    public okhttp3.Call parseStoryboardAsync(@javax.annotation.Nonnull ParseStoryboardRequest parseStoryboardRequest, final ApiCallback<Storyboard> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = parseStoryboardValidateBeforeCall(textRequest, _callback);
+        okhttp3.Call localVarCall = parseStoryboardValidateBeforeCall(parseStoryboardRequest, _callback);
         Type localVarReturnType = new TypeToken<Storyboard>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

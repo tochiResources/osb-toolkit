@@ -82,10 +82,13 @@ func (c parsingBase) ParseStl(ctx context.Context, options osbClient.ParseBytesO
 // ParseStoryboard: Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
 //
 // ctx: The request context.
-// options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
+// options: A request parsing storyboard text into the storyboard model.
 //
 // returns: The parsed storyboard
-func (c parsingBase) ParseStoryboard(ctx context.Context, options osbClient.TextRequestOptions) (*osb.Storyboard, *http.Response, error) {
-	body := osb.NewTextRequest(options.Text)
-	return c.api().ParseStoryboard(ctx).TextRequest(*body).Execute()
+func (c parsingBase) ParseStoryboard(ctx context.Context, options osbClient.ParseStoryboardOptions) (*osb.Storyboard, *http.Response, error) {
+	body := osb.NewParseStoryboardRequest(options.Text)
+	if options.DetectLoops != nil {
+		body.SetDetectLoops(*options.DetectLoops)
+	}
+	return c.api().ParseStoryboard(ctx).ParseStoryboardRequest(*body).Execute()
 }

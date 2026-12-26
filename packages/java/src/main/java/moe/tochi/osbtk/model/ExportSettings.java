@@ -52,6 +52,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class ExportSettings {
+  public static final String SERIALIZED_NAME_DETECT_LOOPS = "detectLoops";
+  @SerializedName(SERIALIZED_NAME_DETECT_LOOPS)
+  @javax.annotation.Nullable
+  private Boolean detectLoops;
+
   public static final String SERIALIZED_NAME_NUMBER_FORMAT = "numberFormat";
   @SerializedName(SERIALIZED_NAME_NUMBER_FORMAT)
   @javax.annotation.Nullable
@@ -79,6 +84,25 @@ public class ExportSettings {
 
   public ExportSettings() {
   }
+
+  public ExportSettings detectLoops(@javax.annotation.Nullable Boolean detectLoops) {
+    this.detectLoops = detectLoops;
+    return this;
+  }
+
+  /**
+   * Detect consistently repeating commands and export them as loop groups (default &#x60;true&#x60;; &#x60;false&#x60; keeps the authored command layout).
+   * @return detectLoops
+   */
+  @javax.annotation.Nullable
+  public Boolean getDetectLoops() {
+    return detectLoops;
+  }
+
+  public void setDetectLoops(@javax.annotation.Nullable Boolean detectLoops) {
+    this.detectLoops = detectLoops;
+  }
+
 
   public ExportSettings numberFormat(@javax.annotation.Nullable String numberFormat) {
     this.numberFormat = numberFormat;
@@ -186,7 +210,8 @@ public class ExportSettings {
       return false;
     }
     ExportSettings exportSettings = (ExportSettings) o;
-    return Objects.equals(this.numberFormat, exportSettings.numberFormat) &&
+    return Objects.equals(this.detectLoops, exportSettings.detectLoops) &&
+        Objects.equals(this.numberFormat, exportSettings.numberFormat) &&
         Objects.equals(this.numberPrecision, exportSettings.numberPrecision) &&
         Objects.equals(this.optimiseSprites, exportSettings.optimiseSprites) &&
         Objects.equals(this.useFloatForMove, exportSettings.useFloatForMove) &&
@@ -199,7 +224,7 @@ public class ExportSettings {
 
   @Override
   public int hashCode() {
-    return Objects.hash(numberFormat, numberPrecision, optimiseSprites, useFloatForMove, useFloatForTime);
+    return Objects.hash(detectLoops, numberFormat, numberPrecision, optimiseSprites, useFloatForMove, useFloatForTime);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -213,6 +238,7 @@ public class ExportSettings {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ExportSettings {\n");
+    sb.append("    detectLoops: ").append(toIndentedString(detectLoops)).append("\n");
     sb.append("    numberFormat: ").append(toIndentedString(numberFormat)).append("\n");
     sb.append("    numberPrecision: ").append(toIndentedString(numberPrecision)).append("\n");
     sb.append("    optimiseSprites: ").append(toIndentedString(optimiseSprites)).append("\n");
@@ -236,7 +262,7 @@ public class ExportSettings {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("numberFormat", "numberPrecision", "optimiseSprites", "useFloatForMove", "useFloatForTime"));
+    openapiFields = new HashSet<String>(Arrays.asList("detectLoops", "numberFormat", "numberPrecision", "optimiseSprites", "useFloatForMove", "useFloatForTime"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

@@ -78,6 +78,11 @@ public class AeBuildOptions {
   @javax.annotation.Nullable
   private ImportPlanOptions planOptions;
 
+  public static final String SERIALIZED_NAME_PROJECT_PATH = "projectPath";
+  @SerializedName(SERIALIZED_NAME_PROJECT_PATH)
+  @javax.annotation.Nullable
+  private String projectPath;
+
   public AeBuildOptions() {
   }
 
@@ -177,6 +182,25 @@ public class AeBuildOptions {
   }
 
 
+  public AeBuildOptions projectPath(@javax.annotation.Nullable String projectPath) {
+    this.projectPath = projectPath;
+    return this;
+  }
+
+  /**
+   * Project folder used for generated &#x60;.aetoosb&#x60; cache sidecars (for example WAV audio converted for After Effects). Falls back to the mapset folder only when unset.
+   * @return projectPath
+   */
+  @javax.annotation.Nullable
+  public String getProjectPath() {
+    return projectPath;
+  }
+
+  public void setProjectPath(@javax.annotation.Nullable String projectPath) {
+    this.projectPath = projectPath;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -191,7 +215,8 @@ public class AeBuildOptions {
         Objects.equals(this.keyframeOffsetMs, aeBuildOptions.keyframeOffsetMs) &&
         Objects.equals(this.mapsetPath, aeBuildOptions.mapsetPath) &&
         Objects.equals(this.maxLayersPerComp, aeBuildOptions.maxLayersPerComp) &&
-        Objects.equals(this.planOptions, aeBuildOptions.planOptions);
+        Objects.equals(this.planOptions, aeBuildOptions.planOptions) &&
+        Objects.equals(this.projectPath, aeBuildOptions.projectPath);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -200,7 +225,7 @@ public class AeBuildOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(fps, keyframeOffsetMs, mapsetPath, maxLayersPerComp, planOptions);
+    return Objects.hash(fps, keyframeOffsetMs, mapsetPath, maxLayersPerComp, planOptions, projectPath);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -219,6 +244,7 @@ public class AeBuildOptions {
     sb.append("    mapsetPath: ").append(toIndentedString(mapsetPath)).append("\n");
     sb.append("    maxLayersPerComp: ").append(toIndentedString(maxLayersPerComp)).append("\n");
     sb.append("    planOptions: ").append(toIndentedString(planOptions)).append("\n");
+    sb.append("    projectPath: ").append(toIndentedString(projectPath)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -237,7 +263,7 @@ public class AeBuildOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("fps", "keyframeOffsetMs", "mapsetPath", "maxLayersPerComp", "planOptions"));
+    openapiFields = new HashSet<String>(Arrays.asList("fps", "keyframeOffsetMs", "mapsetPath", "maxLayersPerComp", "planOptions", "projectPath"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -270,6 +296,9 @@ public class AeBuildOptions {
       // validate the optional field `planOptions`
       if (jsonObj.get("planOptions") != null && !jsonObj.get("planOptions").isJsonNull()) {
         ImportPlanOptions.validateJsonElement(jsonObj.get("planOptions"));
+      }
+      if ((jsonObj.get("projectPath") != null && !jsonObj.get("projectPath").isJsonNull()) && !jsonObj.get("projectPath").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `projectPath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("projectPath").toString()));
       }
   }
 

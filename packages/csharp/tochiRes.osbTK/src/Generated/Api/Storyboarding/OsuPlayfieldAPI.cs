@@ -209,6 +209,26 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of Vector2</returns>
+        /// <summary>
+        /// Return a hit object&#39;s position in osu! playfield coordinates at a time, following slider paths and repeats.
+        /// </summary>
+        /// <remarks>
+        /// Return a hit object&#39;s position in osu! playfield coordinates at a time, following slider paths and repeats.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="hitObjectPositionRequest"></param>
+        /// <returns>Vector2</returns>
+        Vector2 HitObjectPositionAt(HitObjectPositionRequest hitObjectPositionRequest);
+
+        /// <summary>
+        /// Return a hit object&#39;s position in osu! playfield coordinates at a time, following slider paths and repeats.
+        /// </summary>
+        /// <remarks>
+        /// Return a hit object&#39;s position in osu! playfield coordinates at a time, following slider paths and repeats.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="hitObjectPositionRequest"></param>
+        /// <returns>ApiResponse of Vector2</returns>
         #endregion Synchronous Operations
     }
 
@@ -416,6 +436,28 @@ namespace tochiRes.osbTK.Api
         /// Return the widescreen storyboard canvas size (854x480).
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Vector2)</returns>
+        /// <summary>
+        /// Return a hit object&#39;s position in osu! playfield coordinates at a time, following slider paths and repeats.
+        /// </summary>
+        /// <remarks>
+        /// Return a hit object&#39;s position in osu! playfield coordinates at a time, following slider paths and repeats.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="hitObjectPositionRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Vector2</returns>
+        System.Threading.Tasks.Task<Vector2> HitObjectPositionAtAsync(HitObjectPositionRequest hitObjectPositionRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Return a hit object&#39;s position in osu! playfield coordinates at a time, following slider paths and repeats.
+        /// </summary>
+        /// <remarks>
+        /// Return a hit object&#39;s position in osu! playfield coordinates at a time, following slider paths and repeats.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="hitObjectPositionRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Vector2)</returns>
         #endregion Asynchronous Operations
@@ -1635,6 +1677,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetStoryboardWidescreenSize", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return a hit object&#39;s position in osu! playfield coordinates at a time, following slider paths and repeats. Return a hit object&#39;s position in osu! playfield coordinates at a time, following slider paths and repeats.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="hitObjectPositionRequest"></param>
+        /// <returns>Vector2</returns>
+        public Vector2 HitObjectPositionAt(HitObjectPositionRequest hitObjectPositionRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Vector2> localVarResponse = _HitObjectPositionAtWithHttpInfo(hitObjectPositionRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return a hit object&#39;s position in osu! playfield coordinates at a time, following slider paths and repeats. Return a hit object&#39;s position in osu! playfield coordinates at a time, following slider paths and repeats.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="hitObjectPositionRequest"></param>
+        /// <returns>ApiResponse of Vector2</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Vector2> _HitObjectPositionAtWithHttpInfo(HitObjectPositionRequest hitObjectPositionRequest)
+        {
+            // verify the required parameter 'hitObjectPositionRequest' is set
+            if (hitObjectPositionRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'hitObjectPositionRequest' when calling OsuPlayfieldAPI->HitObjectPositionAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = hitObjectPositionRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Vector2>("/bridge/OsuPlayfield.hitObjectPositionAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("HitObjectPositionAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return a hit object&#39;s position in osu! playfield coordinates at a time, following slider paths and repeats. Return a hit object&#39;s position in osu! playfield coordinates at a time, following slider paths and repeats.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="hitObjectPositionRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Vector2</returns>
+        public async System.Threading.Tasks.Task<Vector2> HitObjectPositionAtAsync(HitObjectPositionRequest hitObjectPositionRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Vector2> localVarResponse = await _HitObjectPositionAtWithHttpInfoAsync(hitObjectPositionRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return a hit object&#39;s position in osu! playfield coordinates at a time, following slider paths and repeats. Return a hit object&#39;s position in osu! playfield coordinates at a time, following slider paths and repeats.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="hitObjectPositionRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Vector2)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Vector2>> _HitObjectPositionAtWithHttpInfoAsync(HitObjectPositionRequest hitObjectPositionRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'hitObjectPositionRequest' is set
+            if (hitObjectPositionRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'hitObjectPositionRequest' when calling OsuPlayfieldAPI->HitObjectPositionAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = hitObjectPositionRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Vector2>("/bridge/OsuPlayfield.hitObjectPositionAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("HitObjectPositionAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

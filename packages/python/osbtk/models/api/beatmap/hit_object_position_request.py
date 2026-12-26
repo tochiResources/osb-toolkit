@@ -19,8 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Union
-from typing_extensions import Annotated
-from osbtk.models.beatmap.beatmap import Beatmap
+from osbtk.models.beatmap.hit_object import HitObject
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,12 +29,11 @@ _MODEL_FIELD_UNSET: Any = object()
 
 class HitObjectPositionRequest(BaseModel):
     """
-    A position query against a beatmap's hit objects.
+    A position query against one hit object.
     """ # noqa: E501
-    beatmap: Beatmap = Field(description="The beatmap whose hit object is queried.")
-    index: Annotated[int, Field(strict=True, ge=0)] = Field(description="The zero-based index in the beatmap's hit-object list.")
+    hit_object: HitObject = Field(description="The hit object to sample (only this object is sent, not its beatmap).", alias="hitObject")
     time: Union[StrictFloat, StrictInt] = Field(description="The query time in milliseconds.")
-    __properties: ClassVar[List[str]] = ["beatmap", "index", "time"]
+    __properties: ClassVar[List[str]] = ["hitObject", "time"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -47,16 +45,13 @@ class HitObjectPositionRequest(BaseModel):
 
     def __init__(
         self,
-        beatmap: Beatmap = _MODEL_FIELD_UNSET,
-        index: int = _MODEL_FIELD_UNSET,
+        hit_object: HitObject = _MODEL_FIELD_UNSET,
         time: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
-        if beatmap is not _MODEL_FIELD_UNSET:
-            data["beatmap"] = beatmap
-        if index is not _MODEL_FIELD_UNSET:
-            data["index"] = index
+        if hit_object is not _MODEL_FIELD_UNSET:
+            data["hit_object"] = hit_object
         if time is not _MODEL_FIELD_UNSET:
             data["time"] = time
         super().__init__(**data)
@@ -105,9 +100,9 @@ class HitObjectPositionRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of beatmap
-        if self.beatmap:
-            _dict['beatmap'] = self.beatmap.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of hit_object
+        if self.hit_object:
+            _dict['hitObject'] = self.hit_object.to_dict()
         return _dict
 
     @classmethod
@@ -120,8 +115,7 @@ class HitObjectPositionRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "beatmap": Beatmap.from_dict(obj["beatmap"]) if obj.get("beatmap") is not None else None,
-            "index": obj.get("index"),
+            "hitObject": HitObject.from_dict(obj["hitObject"]) if obj.get("hitObject") is not None else None,
             "time": obj.get("time")
         })
         return _obj

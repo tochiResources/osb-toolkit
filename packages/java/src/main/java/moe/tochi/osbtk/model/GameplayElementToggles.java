@@ -71,6 +71,11 @@ public class GameplayElementToggles {
   @javax.annotation.Nullable
   private Boolean cursorTrail = true;
 
+  public static final String SERIALIZED_NAME_FOLLOW_POINTS = "followPoints";
+  @SerializedName(SERIALIZED_NAME_FOLLOW_POINTS)
+  @javax.annotation.Nullable
+  private Boolean followPoints = true;
+
   public static final String SERIALIZED_NAME_HITCIRCLE = "hitcircle";
   @SerializedName(SERIALIZED_NAME_HITCIRCLE)
   @javax.annotation.Nullable
@@ -197,6 +202,25 @@ public class GameplayElementToggles {
 
   public void setCursorTrail(@javax.annotation.Nullable Boolean cursorTrail) {
     this.cursorTrail = cursorTrail;
+  }
+
+
+  public GameplayElementToggles followPoints(@javax.annotation.Nullable Boolean followPoints) {
+    this.followPoints = followPoints;
+    return this;
+  }
+
+  /**
+   * Draw follow points between consecutive hit objects.
+   * @return followPoints
+   */
+  @javax.annotation.Nullable
+  public Boolean getFollowPoints() {
+    return followPoints;
+  }
+
+  public void setFollowPoints(@javax.annotation.Nullable Boolean followPoints) {
+    this.followPoints = followPoints;
   }
 
 
@@ -404,6 +428,7 @@ public class GameplayElementToggles {
         Objects.equals(this.comboNumbers, gameplayElementToggles.comboNumbers) &&
         Objects.equals(this.cursor, gameplayElementToggles.cursor) &&
         Objects.equals(this.cursorTrail, gameplayElementToggles.cursorTrail) &&
+        Objects.equals(this.followPoints, gameplayElementToggles.followPoints) &&
         Objects.equals(this.hitcircle, gameplayElementToggles.hitcircle) &&
         Objects.equals(this.hitcircleOverlay, gameplayElementToggles.hitcircleOverlay) &&
         Objects.equals(this.sliderBall, gameplayElementToggles.sliderBall) &&
@@ -418,7 +443,7 @@ public class GameplayElementToggles {
 
   @Override
   public int hashCode() {
-    return Objects.hash(approachCircle, comboNumbers, cursor, cursorTrail, hitcircle, hitcircleOverlay, sliderBall, sliderBody, sliderFollowCircle, sliderReverseArrow, sliderTicks, spinnerBackground, spinnerCircle, spinnerMetre);
+    return Objects.hash(approachCircle, comboNumbers, cursor, cursorTrail, followPoints, hitcircle, hitcircleOverlay, sliderBall, sliderBody, sliderFollowCircle, sliderReverseArrow, sliderTicks, spinnerBackground, spinnerCircle, spinnerMetre);
   }
 
   @Override
@@ -429,6 +454,7 @@ public class GameplayElementToggles {
     sb.append("    comboNumbers: ").append(toIndentedString(comboNumbers)).append("\n");
     sb.append("    cursor: ").append(toIndentedString(cursor)).append("\n");
     sb.append("    cursorTrail: ").append(toIndentedString(cursorTrail)).append("\n");
+    sb.append("    followPoints: ").append(toIndentedString(followPoints)).append("\n");
     sb.append("    hitcircle: ").append(toIndentedString(hitcircle)).append("\n");
     sb.append("    hitcircleOverlay: ").append(toIndentedString(hitcircleOverlay)).append("\n");
     sb.append("    sliderBall: ").append(toIndentedString(sliderBall)).append("\n");
@@ -457,7 +483,7 @@ public class GameplayElementToggles {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("approachCircle", "comboNumbers", "cursor", "cursorTrail", "hitcircle", "hitcircleOverlay", "sliderBall", "sliderBody", "sliderFollowCircle", "sliderReverseArrow", "sliderTicks", "spinnerBackground", "spinnerCircle", "spinnerMetre"));
+    openapiFields = new HashSet<String>(Arrays.asList("approachCircle", "comboNumbers", "cursor", "cursorTrail", "followPoints", "hitcircle", "hitcircleOverlay", "sliderBall", "sliderBody", "sliderFollowCircle", "sliderReverseArrow", "sliderTicks", "spinnerBackground", "spinnerCircle", "spinnerMetre"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

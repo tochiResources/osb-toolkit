@@ -32,6 +32,14 @@ struct ExportStoryboardOptions {
     Storyboard storyboard = {};
 };
 
+/// A request importing an `.osb` file from disk.
+struct ImportOsbOptions {
+    /// The `.osb` file path.
+    std::string path = "";
+    /// Detect consistently repeating commands and turn them into loop groups (default `true`; `false` keeps the authored command layout).
+    std::optional<bool> detect_loops;
+};
+
 /// `IO.injectOsuEvents`: write a storyboard's events into a `.osu` file.
 struct InjectOsuEventsOptions {
     /// Optional writer/export settings.

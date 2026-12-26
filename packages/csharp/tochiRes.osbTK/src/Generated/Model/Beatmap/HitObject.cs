@@ -75,6 +75,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="flags">The raw osu! object-type/flags bitfield. (required).</param>
         /// <param name="kind">The object kind. (required).</param>
         /// <param name="newCombo">Whether the object starts a new combo. (required).</param>
+        /// <param name="nodeSamples">Resolved per-node samples for sliders (head, repeats..., tail)..</param>
         /// <param name="samplePath">The optional custom sample filename. (required).</param>
         /// <param name="sampleSet">The sample set used by the object. (required).</param>
         /// <param name="slider">Slider geometry, when the object is a slider..</param>
@@ -84,7 +85,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="volume">The sample volume (&#x60;0..&#x3D;100&#x60;). (required).</param>
         /// <param name="x">Horizontal playfield position in osu! pixels. (required).</param>
         /// <param name="y">Vertical playfield position in osu! pixels. (required).</param>
-        public HitObject(int additions = default, SampleSet additionsSampleSet = default, Color4 color = default, int colorIndex = default, int comboIndex = default, int comboOffset = default, int customSampleSet = default, Vector2 endPosition = default, double endTime = default, int flags = default, HitObjectKind kind = default, bool newCombo = default, string samplePath = default, SampleSet sampleSet = default, SliderData slider = default, int stackHeight = default, Vector2 stackOffset = default, double startTime = default, double volume = default, double x = default, double y = default)
+        public HitObject(int additions = default, SampleSet additionsSampleSet = default, Color4 color = default, int colorIndex = default, int comboIndex = default, int comboOffset = default, int customSampleSet = default, Vector2 endPosition = default, double endTime = default, int flags = default, HitObjectKind kind = default, bool newCombo = default, List<HitSample> nodeSamples = default, string samplePath = default, SampleSet sampleSet = default, SliderData slider = default, int stackHeight = default, Vector2 stackOffset = default, double startTime = default, double volume = default, double x = default, double y = default)
         {
             this.Additions = additions;
             this.AdditionsSampleSet = additionsSampleSet;
@@ -126,6 +127,7 @@ namespace tochiRes.osbTK.Model
             this.Volume = volume;
             this.X = x;
             this.Y = y;
+            this.NodeSamples = nodeSamples;
             this.Slider = slider;
         }
 
@@ -247,6 +249,13 @@ namespace tochiRes.osbTK.Model
         public bool NewCombo { get; set; }
 
         /// <summary>
+        /// Resolved per-node samples for sliders (head, repeats..., tail).
+        /// </summary>
+        /// <value>Resolved per-node samples for sliders (head, repeats..., tail).</value>
+        [DataMember(Name = "nodeSamples", EmitDefaultValue = false)]
+        public List<HitSample> NodeSamples { get; set; }
+
+        /// <summary>
         /// The optional custom sample filename.
         /// </summary>
         /// <value>The optional custom sample filename.</value>
@@ -322,6 +331,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Flags: ").Append(Flags).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  NewCombo: ").Append(NewCombo).Append("\n");
+            sb.Append("  NodeSamples: ").Append(NodeSamples).Append("\n");
             sb.Append("  SamplePath: ").Append(SamplePath).Append("\n");
             sb.Append("  SampleSet: ").Append(SampleSet).Append("\n");
             sb.Append("  Slider: ").Append(Slider).Append("\n");

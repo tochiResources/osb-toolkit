@@ -53,6 +53,8 @@ type AeStoryboardOptions struct {
 	CpuCores []int32 `json:"cpuCores,omitempty"`
 	// The osu! layer for layers without an assigned one (`Background`).
 	DefaultLayer NullableOsbLayer `json:"defaultLayer,omitempty"`
+	// Detect consistently repeating commands baked from keyframes and turn them into loop groups (default `true`).
+	DetectLoops *bool `json:"detectLoops,omitempty"`
 	// Store generated textures and frames on disk instead of only in memory.
 	DiskCache *bool `json:"diskCache,omitempty"`
 	// Expand precomposition layers into their child layers (default true).
@@ -129,6 +131,8 @@ func NewAeStoryboardOptions() *AeStoryboardOptions {
 	this.Cache = &cache
 	var clipToLayer bool = false
 	this.ClipToLayer = &clipToLayer
+	var detectLoops bool = true
+	this.DetectLoops = &detectLoops
 	var diskCache bool = false
 	this.DiskCache = &diskCache
 	var expandPrecompositions bool = true
@@ -177,6 +181,8 @@ func NewAeStoryboardOptionsWithDefaults() *AeStoryboardOptions {
 	this.Cache = &cache
 	var clipToLayer bool = false
 	this.ClipToLayer = &clipToLayer
+	var detectLoops bool = true
+	this.DetectLoops = &detectLoops
 	var diskCache bool = false
 	this.DiskCache = &diskCache
 	var expandPrecompositions bool = true
@@ -812,6 +818,38 @@ func (o *AeStoryboardOptions) SetDefaultLayerNil() {
 // UnsetDefaultLayer ensures that no value is present for DefaultLayer, not even an explicit nil
 func (o *AeStoryboardOptions) UnsetDefaultLayer() {
 	o.DefaultLayer.Unset()
+}
+
+// GetDetectLoops returns the DetectLoops field value if set, zero value otherwise.
+func (o *AeStoryboardOptions) GetDetectLoops() bool {
+	if o == nil || IsNil(o.DetectLoops) {
+		var ret bool
+		return ret
+	}
+	return *o.DetectLoops
+}
+
+// GetDetectLoopsOk returns a tuple with the DetectLoops field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeStoryboardOptions) GetDetectLoopsOk() (*bool, bool) {
+	if o == nil || IsNil(o.DetectLoops) {
+		return nil, false
+	}
+	return o.DetectLoops, true
+}
+
+// HasDetectLoops returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasDetectLoops() bool {
+	if o != nil && !IsNil(o.DetectLoops) {
+		return true
+	}
+
+	return false
+}
+
+// SetDetectLoops gets a reference to the given bool and assigns it to the DetectLoops field.
+func (o *AeStoryboardOptions) SetDetectLoops(v bool) {
+	o.DetectLoops = &v
 }
 
 // GetDiskCache returns the DiskCache field value if set, zero value otherwise.
@@ -1860,6 +1898,9 @@ func (o AeStoryboardOptions) ToMap() (map[string]interface{}, error) {
 	}
 	if o.DefaultLayer.IsSet() {
 		toSerialize["defaultLayer"] = o.DefaultLayer.Get()
+	}
+	if !IsNil(o.DetectLoops) {
+		toSerialize["detectLoops"] = o.DetectLoops
 	}
 	if !IsNil(o.DiskCache) {
 		toSerialize["diskCache"] = o.DiskCache

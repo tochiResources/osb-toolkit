@@ -19,6 +19,8 @@ var _ MappedNullable = &ExportSettings{}
 
 // ExportSettings Writer/export controls for `.osb` text output.
 type ExportSettings struct {
+	// Detect consistently repeating commands and export them as loop groups (default `true`; `false` keeps the authored command layout).
+	DetectLoops NullableBool `json:"detectLoops,omitempty"`
 	// Optional number format pattern (`F2` or `0.###`-style).
 	NumberFormat NullableString `json:"numberFormat,omitempty"`
 	// Maximum decimal places for formatted numbers.
@@ -46,6 +48,49 @@ func NewExportSettings() *ExportSettings {
 func NewExportSettingsWithDefaults() *ExportSettings {
 	this := ExportSettings{}
 	return &this
+}
+
+// GetDetectLoops returns the DetectLoops field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ExportSettings) GetDetectLoops() bool {
+	if o == nil || IsNil(o.DetectLoops.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.DetectLoops.Get()
+}
+
+// GetDetectLoopsOk returns a tuple with the DetectLoops field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ExportSettings) GetDetectLoopsOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DetectLoops.Get(), o.DetectLoops.IsSet()
+}
+
+// HasDetectLoops returns a boolean if a field has been set.
+func (o *ExportSettings) HasDetectLoops() bool {
+	if o != nil && o.DetectLoops.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDetectLoops gets a reference to the given NullableBool and assigns it to the DetectLoops field.
+func (o *ExportSettings) SetDetectLoops(v bool) {
+	o.DetectLoops.Set(&v)
+}
+
+// SetDetectLoopsNil sets the value for DetectLoops to be an explicit nil
+func (o *ExportSettings) SetDetectLoopsNil() {
+	o.DetectLoops.Set(nil)
+}
+
+// UnsetDetectLoops ensures that no value is present for DetectLoops, not even an explicit nil
+func (o *ExportSettings) UnsetDetectLoops() {
+	o.DetectLoops.Unset()
 }
 
 // GetNumberFormat returns the NumberFormat field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -273,6 +318,9 @@ func (o ExportSettings) MarshalJSON() ([]byte, error) {
 
 func (o ExportSettings) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.DetectLoops.IsSet() {
+		toSerialize["detectLoops"] = o.DetectLoops.Get()
+	}
 	if o.NumberFormat.IsSet() {
 		toSerialize["numberFormat"] = o.NumberFormat.Get()
 	}

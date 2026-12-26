@@ -24,6 +24,11 @@ import {
     BeatmapConfigureRequestToWire,
 } from '../../models/index';
 import {
+    type BeatmapHitsoundRequest,
+    BeatmapHitsoundRequestFromWire,
+    BeatmapHitsoundRequestToWire,
+} from '../../models/index';
+import {
     type BeatmapTimeRequest,
     BeatmapTimeRequestFromWire,
     BeatmapTimeRequestToWire,
@@ -49,14 +54,14 @@ import {
     DifficultyRangeRequestToWire,
 } from '../../models/index';
 import {
-    type HitObjectPositionRequest,
-    HitObjectPositionRequestFromWire,
-    HitObjectPositionRequestToWire,
-} from '../../models/index';
-import {
     type HitObjectsResult,
     HitObjectsResultFromWire,
     HitObjectsResultToWire,
+} from '../../models/index';
+import {
+    type HitsoundsResult,
+    HitsoundsResultFromWire,
+    HitsoundsResultToWire,
 } from '../../models/index';
 import {
     type OptionalControlPointResult,
@@ -82,11 +87,6 @@ import {
     type TimingTicksResult,
     TimingTicksResultFromWire,
     TimingTicksResultToWire,
-} from '../../models/index';
-import {
-    type Vector2,
-    Vector2FromWire,
-    Vector2ToWire,
 } from '../../models/index';
 
 /**
@@ -292,34 +292,6 @@ export class BeatmapAPI {
     }
 
     /**
-     * Return the position of a beatmap\'s hit object at a time, following slider paths and repeats.
-     * @summary Return the position of a beatmap\'s hit object at a time, following slider paths and repeats.
-     * @param hitObjectPositionRequest 
-     */
-    hitObjectPositionAt(
-        hitObjectPositionRequest: HitObjectPositionRequest
-    ): Vector2 {
-        if (hitObjectPositionRequest == null) {
-            throw new runtime.RequiredError(
-                'hitObjectPositionRequest',
-                'Required parameter "hitObjectPositionRequest" was null or undefined when calling hitObjectPositionAt().'
-            );
-        }
-
-        const requestParameters = { hitObjectPositionRequest: hitObjectPositionRequest, };
-        const response = runtime.request(this.configuration, {
-            path: `/bridge/Beatmap.hitObjectPositionAt`,
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: HitObjectPositionRequestToWire(hitObjectPositionRequest),
-            onProgress: (hitObjectPositionRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
-        });
-        return Vector2FromWire(response.json());
-    }
-
-    /**
      * Return the beatmap\'s hit objects with their geometry, timing and sample data.
      * @summary Return the beatmap\'s hit objects with their geometry, timing and sample data.
      * @param beatmapValueRequest 
@@ -345,6 +317,34 @@ export class BeatmapAPI {
             onProgress: (beatmapValueRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
         return HitObjectsResultFromWire(response.json());
+    }
+
+    /**
+     * Resolve a beatmap\'s hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+     * @summary Resolve a beatmap\'s hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+     * @param beatmapHitsoundRequest 
+     */
+    hitsounds(
+        beatmapHitsoundRequest: BeatmapHitsoundRequest
+    ): HitsoundsResult {
+        if (beatmapHitsoundRequest == null) {
+            throw new runtime.RequiredError(
+                'beatmapHitsoundRequest',
+                'Required parameter "beatmapHitsoundRequest" was null or undefined when calling hitsounds().'
+            );
+        }
+
+        const requestParameters = { beatmapHitsoundRequest: beatmapHitsoundRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Beatmap.hitsounds`,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: BeatmapHitsoundRequestToWire(beatmapHitsoundRequest),
+            onProgress: (beatmapHitsoundRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
+        });
+        return HitsoundsResultFromWire(response.json());
     }
 
     /**

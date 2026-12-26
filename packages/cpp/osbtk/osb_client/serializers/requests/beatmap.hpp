@@ -24,6 +24,22 @@ inline std::string request_json(const BeatmapConfigureOptions& value) {
     return body;
 }
 
+inline std::string request_json(const BeatmapHitsoundOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.audio_offset) add("audioOffset", sdk::detail::number(*value.audio_offset));
+    if (value.mapset_path) add("mapsetPath", sdk::detail::quote(*value.mapset_path));
+    if (value.skin_hitsounds) add("skinHitsounds", (*value.skin_hitsounds ? "true" : "false"));
+    if (value.skin_path) add("skinPath", sdk::detail::quote(*value.skin_path));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const BeatmapTimeOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -64,20 +80,6 @@ inline std::string request_json(const DifficultyRangeOptions& value) {
     add("max", sdk::detail::number(value.max));
     add("mid", sdk::detail::number(value.mid));
     add("min", sdk::detail::number(value.min));
-    body += "}";
-    return body;
-}
-
-inline std::string request_json(const HitObjectPositionOptions& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("index", std::to_string(value.index));
-    add("time", sdk::detail::number(value.time));
     body += "}";
     return body;
 }

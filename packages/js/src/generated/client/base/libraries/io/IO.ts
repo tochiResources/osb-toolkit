@@ -11,8 +11,8 @@ import type { IoWriteTextResult } from '../../../../models/api/io/IoWriteTextRes
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
 import type { OszManifest } from '../../../../models/beatmap/OszManifest';
 import type { Storyboard } from '../../../../models/storyboard/Storyboard';
-import type { ExportOsbOptions, ExportOsuOptions, ExportStoryboardOptions, InjectOsuEventsOptions, IoCreateTempDirOptions, IoListEntriesOptions, IoPickerOptions, IoSetModifiedOptions, IoTempPathOptions, IoTransferOptions, IoWriteTextOptions, OszExportOptions, OszImportOptions, PathOptions } from '../../../options';
-import { isExportOsbOptions, isExportOsuOptions, isExportStoryboardOptions, isInjectOsuEventsOptions, isIoCreateTempDirOptions, isIoListEntriesOptions, isIoPickerOptions, isIoSetModifiedOptions, isIoTempPathOptions, isIoTransferOptions, isIoWriteTextOptions, isOszExportOptions, isOszImportOptions, isPathOptions } from '../../../options';
+import type { ExportOsbOptions, ExportOsuOptions, ExportStoryboardOptions, ImportOsbOptions, InjectOsuEventsOptions, IoCreateTempDirOptions, IoListEntriesOptions, IoPickerOptions, IoSetModifiedOptions, IoTempPathOptions, IoTransferOptions, IoWriteTextOptions, OszExportOptions, OszImportOptions, PathOptions } from '../../../options';
+import { isExportOsbOptions, isExportOsuOptions, isExportStoryboardOptions, isImportOsbOptions, isInjectOsuEventsOptions, isIoCreateTempDirOptions, isIoListEntriesOptions, isIoPickerOptions, isIoSetModifiedOptions, isIoTempPathOptions, isIoTransferOptions, isIoWriteTextOptions, isOszExportOptions, isOszImportOptions, isPathOptions } from '../../../options';
 import { syncIOExec } from '../../../../bridge';
 import { ioAppend, ioAppendBlob, ioAppendBlobSync, ioAppendBuffer, ioAppendBufferSync, ioAppendStream, ioAppendStreamSync, ioAppendSync, ioCancelStream, ioCancelStreamSync, ioCloseReadStream, ioCloseReadStreamSync, ioCloseWriteStream, ioCloseWriteStreamSync, ioOpenReadStream, ioOpenReadStreamSync, ioOpenWriteStream, ioOpenWriteStreamSync, ioRead, ioReadBlob, ioReadBlobSync, ioReadBuffer, ioReadBufferSync, ioReadStream, ioReadStreamChunk, ioReadStreamChunkSync, ioReadStreamSync, ioReadSync, ioWrite, ioWriteBlob, ioWriteBlobSync, ioWriteBuffer, ioWriteBufferSync, ioWriteStream, ioWriteStreamChunk, ioWriteStreamChunkSync, ioWriteStreamSync, ioWriteSync } from '../../../../../client/io';
 import type { BytesWriteResult, IOBufferSource, IODataSource, IOStreamChunk, IOStreamSource, IOSyncDataSource } from '@tochii/osb-sdk-wasm/types';
@@ -1715,7 +1715,7 @@ export abstract class IO {
     /**
      * Read a .osb storyboard file and parse it into the typed storyboard model.
      *
-     * @param path The input file path.
+     * @param path The `.osb` file path.
      *
      * @returns The parsed storyboard
      */
@@ -1723,24 +1723,35 @@ export abstract class IO {
     /**
      * Read a .osb storyboard file and parse it into the typed storyboard model.
      *
-     * @param options A request carrying a single file path.
+     * @param path The `.osb` file path.
+     * @param options The remaining options (`detectLoops`).
      *
      * @returns The parsed storyboard
      */
-    static async importOsb(options: PathOptions): Promise<Storyboard>;
+    static async importOsb(path: string, options?: Omit<ImportOsbOptions, 'path'>): Promise<Storyboard>;
     /**
      * Read a .osb storyboard file and parse it into the typed storyboard model.
      *
-     * @param options A request carrying a single file path.
+     * @param options A request importing an `.osb` file from disk.
+     *
+     * @returns The parsed storyboard
+     */
+    static async importOsb(options: ImportOsbOptions): Promise<Storyboard>;
+    /**
+     * Read a .osb storyboard file and parse it into the typed storyboard model.
+     *
+     * @param options A request importing an `.osb` file from disk.
      *
      * @returns The parsed storyboard
      */
     static async importOsb(...args: unknown[]): Promise<Storyboard> {
-        const options: PathOptions =
-            args.length === 1 && isPathOptions(args[0])
+        const options: ImportOsbOptions =
+            args.length === 1 && isImportOsbOptions(args[0])
             ? args[0]
             : args.length === 1
-            ? ({ path: args[0] } as PathOptions)
+            ? ({ path: args[0] } as ImportOsbOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), path: args[0] } as ImportOsbOptions)
             : (() => {
                   throw new TypeError(`importOsb: unsupported arguments`);
               })();

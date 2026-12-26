@@ -577,13 +577,13 @@ func (a *ParsingService) parseStlExecute(r ParsingAPIParseStlRequest) (*Node3d, 
 }
 
 type ParsingAPIParseStoryboardRequest struct {
-	ctx         context.Context
-	ApiService  *ParsingService
-	textRequest *TextRequest
+	ctx                    context.Context
+	ApiService             *ParsingService
+	parseStoryboardRequest *ParseStoryboardRequest
 }
 
-func (r ParsingAPIParseStoryboardRequest) TextRequest(textRequest TextRequest) ParsingAPIParseStoryboardRequest {
-	r.textRequest = &textRequest
+func (r ParsingAPIParseStoryboardRequest) ParseStoryboardRequest(parseStoryboardRequest ParseStoryboardRequest) ParsingAPIParseStoryboardRequest {
+	r.parseStoryboardRequest = &parseStoryboardRequest
 	return r
 }
 
@@ -627,8 +627,8 @@ func (a *ParsingService) parseStoryboardExecute(r ParsingAPIParseStoryboardReque
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.textRequest == nil {
-		return localVarReturnValue, nil, reportError("textRequest is required and must be specified")
+	if r.parseStoryboardRequest == nil {
+		return localVarReturnValue, nil, reportError("parseStoryboardRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -649,7 +649,7 @@ func (a *ParsingService) parseStoryboardExecute(r ParsingAPIParseStoryboardReque
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.textRequest
+	localVarPostBody = r.parseStoryboardRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

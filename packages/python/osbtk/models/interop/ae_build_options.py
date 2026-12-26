@@ -34,7 +34,8 @@ class AeBuildOptions(BaseModel):
     mapset_path: Optional[StrictStr] = Field(default=None, description="Mapset folder used to resolve relative footage, audio and sample paths and read their dimensions. Paths stay as written when unset.", alias="mapsetPath")
     max_layers_per_comp: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Cap layers per composition; overflow layers are placed in nested sub-compositions (`0`/unset = no cap).", alias="maxLayersPerComp")
     plan_options: Optional[ImportPlanOptions] = Field(default=None, description="Plan options used when `storyboard` is converted to an import plan (ignored when `plan` is given directly).", alias="planOptions")
-    __properties: ClassVar[List[str]] = ["fps", "keyframeOffsetMs", "mapsetPath", "maxLayersPerComp", "planOptions"]
+    project_path: Optional[StrictStr] = Field(default=None, description="Project folder used for generated `.aetoosb` cache sidecars (for example WAV audio converted for After Effects). Falls back to the mapset folder only when unset.", alias="projectPath")
+    __properties: ClassVar[List[str]] = ["fps", "keyframeOffsetMs", "mapsetPath", "maxLayersPerComp", "planOptions", "projectPath"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -116,6 +117,11 @@ class AeBuildOptions(BaseModel):
         if self.plan_options is None and "plan_options" in self.model_fields_set:
             _dict['planOptions'] = None
 
+        # set to None if project_path (nullable) is None
+        # and model_fields_set contains the field
+        if self.project_path is None and "project_path" in self.model_fields_set:
+            _dict['projectPath'] = None
+
         return _dict
 
     @classmethod
@@ -132,7 +138,8 @@ class AeBuildOptions(BaseModel):
             "keyframeOffsetMs": obj.get("keyframeOffsetMs"),
             "mapsetPath": obj.get("mapsetPath"),
             "maxLayersPerComp": obj.get("maxLayersPerComp"),
-            "planOptions": ImportPlanOptions.from_dict(obj["planOptions"]) if obj.get("planOptions") is not None else None
+            "planOptions": ImportPlanOptions.from_dict(obj["planOptions"]) if obj.get("planOptions") is not None else None,
+            "projectPath": obj.get("projectPath")
         })
         return _obj
 

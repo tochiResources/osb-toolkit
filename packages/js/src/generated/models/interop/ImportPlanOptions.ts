@@ -29,6 +29,11 @@ export interface ImportPlanOptions {
      */
     composition?: string | null;
     /**
+     * Detect consistently repeating commands and turn them into loop groups
+     * before materializing the plan (default `true`).
+     */
+    detectLoops?: boolean;
+    /**
      * The composition height; 480 by default.
      */
     height?: number | null;
@@ -76,6 +81,7 @@ export function ImportPlanOptionsFromWireTyped(json: any, ignoreDiscriminator: b
         
         'audioPath': json['audioPath'] === undefined ? undefined : json['audioPath'] === null ? null : json['audioPath'],
         'composition': json['composition'] === undefined ? undefined : json['composition'] === null ? null : json['composition'],
+        'detectLoops': json['detectLoops'] == null ? undefined : json['detectLoops'],
         'height': json['height'] === undefined ? undefined : json['height'] === null ? null : json['height'],
         'includeAudio': json['includeAudio'] == null ? undefined : json['includeAudio'],
         'prefixLayer': json['prefixLayer'] == null ? undefined : json['prefixLayer'],
@@ -103,6 +109,7 @@ export function ImportPlanOptionsToWireTyped(value?: ImportPlanOptions | null, i
         
         'audioPath': value['audioPath'],
         'composition': value['composition'],
+        'detectLoops': value['detectLoops'],
         'height': value['height'],
         'includeAudio': value['includeAudio'],
         'prefixLayer': value['prefixLayer'],

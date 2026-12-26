@@ -15,6 +15,7 @@ inline std::string json(const ExportSettings& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.detect_loops) add("detectLoops", (*value.detect_loops ? "true" : "false"));
     if (value.number_format) add("numberFormat", sdk::detail::quote(*value.number_format));
     if (value.number_precision) add("numberPrecision", std::to_string(*value.number_precision));
     if (value.optimise_sprites) add("optimiseSprites", (*value.optimise_sprites ? "true" : "false"));

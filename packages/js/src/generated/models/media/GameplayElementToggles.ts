@@ -37,6 +37,10 @@ export interface GameplayElementToggles {
      */
     cursorTrail?: boolean;
     /**
+     * Draw follow points between consecutive hit objects.
+     */
+    followPoints?: boolean;
+    /**
      * Draw hit circles.
      */
     hitcircle?: boolean;
@@ -106,6 +110,7 @@ export function GameplayElementTogglesFromWireTyped(json: any, ignoreDiscriminat
         'comboNumbers': json['comboNumbers'] == null ? undefined : json['comboNumbers'],
         'cursor': json['cursor'] == null ? undefined : json['cursor'],
         'cursorTrail': json['cursorTrail'] == null ? undefined : json['cursorTrail'],
+        'followPoints': json['followPoints'] == null ? undefined : json['followPoints'],
         'hitcircle': json['hitcircle'] == null ? undefined : json['hitcircle'],
         'hitcircleOverlay': json['hitcircleOverlay'] == null ? undefined : json['hitcircleOverlay'],
         'sliderBall': json['sliderBall'] == null ? undefined : json['sliderBall'],
@@ -140,6 +145,7 @@ export function GameplayElementTogglesToWireTyped(value?: GameplayElementToggles
         'comboNumbers': value['comboNumbers'],
         'cursor': value['cursor'],
         'cursorTrail': value['cursorTrail'],
+        'followPoints': value['followPoints'],
         'hitcircle': value['hitcircle'],
         'hitcircleOverlay': value['hitcircleOverlay'],
         'sliderBall': value['sliderBall'],

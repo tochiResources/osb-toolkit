@@ -62,6 +62,11 @@ public class OptimizeOptions {
   @javax.annotation.Nullable
   private Boolean deduplicateSprites;
 
+  public static final String SERIALIZED_NAME_DETECT_LOOPS = "detectLoops";
+  @SerializedName(SERIALIZED_NAME_DETECT_LOOPS)
+  @javax.annotation.Nullable
+  private Boolean detectLoops;
+
   public static final String SERIALIZED_NAME_FLATTEN_LOOPS = "flattenLoops";
   @SerializedName(SERIALIZED_NAME_FLATTEN_LOOPS)
   @javax.annotation.Nullable
@@ -135,6 +140,25 @@ public class OptimizeOptions {
 
   public void setDeduplicateSprites(@javax.annotation.Nullable Boolean deduplicateSprites) {
     this.deduplicateSprites = deduplicateSprites;
+  }
+
+
+  public OptimizeOptions detectLoops(@javax.annotation.Nullable Boolean detectLoops) {
+    this.detectLoops = detectLoops;
+    return this;
+  }
+
+  /**
+   * Detect consistently repeating commands and turn them into loop groups.
+   * @return detectLoops
+   */
+  @javax.annotation.Nullable
+  public Boolean getDetectLoops() {
+    return detectLoops;
+  }
+
+  public void setDetectLoops(@javax.annotation.Nullable Boolean detectLoops) {
+    this.detectLoops = detectLoops;
   }
 
 
@@ -283,6 +307,7 @@ public class OptimizeOptions {
     OptimizeOptions optimizeOptions = (OptimizeOptions) o;
     return Objects.equals(this.deduplicate, optimizeOptions.deduplicate) &&
         Objects.equals(this.deduplicateSprites, optimizeOptions.deduplicateSprites) &&
+        Objects.equals(this.detectLoops, optimizeOptions.detectLoops) &&
         Objects.equals(this.flattenLoops, optimizeOptions.flattenLoops) &&
         Objects.equals(this.flattenTriggers, optimizeOptions.flattenTriggers) &&
         Objects.equals(this.mergeAdjacent, optimizeOptions.mergeAdjacent) &&
@@ -298,7 +323,7 @@ public class OptimizeOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(deduplicate, deduplicateSprites, flattenLoops, flattenTriggers, mergeAdjacent, removeInvisibleSprites, removeRedundant, sortSprites, splitThreshold);
+    return Objects.hash(deduplicate, deduplicateSprites, detectLoops, flattenLoops, flattenTriggers, mergeAdjacent, removeInvisibleSprites, removeRedundant, sortSprites, splitThreshold);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -314,6 +339,7 @@ public class OptimizeOptions {
     sb.append("class OptimizeOptions {\n");
     sb.append("    deduplicate: ").append(toIndentedString(deduplicate)).append("\n");
     sb.append("    deduplicateSprites: ").append(toIndentedString(deduplicateSprites)).append("\n");
+    sb.append("    detectLoops: ").append(toIndentedString(detectLoops)).append("\n");
     sb.append("    flattenLoops: ").append(toIndentedString(flattenLoops)).append("\n");
     sb.append("    flattenTriggers: ").append(toIndentedString(flattenTriggers)).append("\n");
     sb.append("    mergeAdjacent: ").append(toIndentedString(mergeAdjacent)).append("\n");
@@ -339,7 +365,7 @@ public class OptimizeOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("deduplicate", "deduplicateSprites", "flattenLoops", "flattenTriggers", "mergeAdjacent", "removeInvisibleSprites", "removeRedundant", "sortSprites", "splitThreshold"));
+    openapiFields = new HashSet<String>(Arrays.asList("deduplicate", "deduplicateSprites", "detectLoops", "flattenLoops", "flattenTriggers", "mergeAdjacent", "removeInvisibleSprites", "removeRedundant", "sortSprites", "splitThreshold"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

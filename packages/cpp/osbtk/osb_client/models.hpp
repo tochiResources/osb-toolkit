@@ -48,6 +48,8 @@ struct ImportPlanOptions {
     std::optional<std::string> audio_path;
     /// The composition (base) name; `Storyboard Import` by default.
     std::optional<std::string> composition;
+    /// Detect consistently repeating commands and turn them into loop groups before materializing the plan (default `true`).
+    std::optional<bool> detect_loops;
     /// The composition height; 480 by default.
     std::optional<double> height;
     /// Place the mapset audio so the storyboard can be synced.
@@ -72,6 +74,8 @@ struct AeBuildOptions {
     std::optional<int> max_layers_per_comp;
     /// Plan options used when `storyboard` is converted to an import plan (ignored when `plan` is given directly).
     std::optional<ImportPlanOptions> plan_options;
+    /// Project folder used for generated `.aetoosb` cache sidecars (for example WAV audio converted for After Effects). Falls back to the mapset folder only when unset.
+    std::optional<std::string> project_path;
 };
 
 /// The mapset audio placed in every composition.
@@ -1026,11 +1030,35 @@ struct BeatmapBreak {
     double start_time = 0.0;
 };
 
+/// One resolved sample specification for a hit object or slider node.
+struct HitSample {
+    /// The raw osu! hit-sound bitfield for this node.
+    int additions = 0;
+    /// The effective sample set for the hitsound additions.
+    std::string additions_sample_set = "None";
+    /// The effective custom sample-set index (suffix used when `>= 2`).
+    int custom_sample_set = 0;
+    /// The optional custom sample filename.
+    std::string sample_path = "";
+    /// The effective sample set for the normal sample.
+    std::string sample_set = "None";
+    /// The effective sample volume (`0..=100`).
+    double volume = 0.0;
+};
+
+/// One curve-type segment of a slider path.
+struct SliderSegment {
+    /// The segment's curve type.
+    sdk::SliderCurveType curve_type = {};
+    /// Index into `controlPoints` where this segment begins (the segment runs through the next segment's start index, inclusive).
+    int start_index = 0;
+};
+
 /// The geometry a slider needs to be written back to `.osu`.
 struct SliderData {
-    /// The control points.
+    /// The control points, relative to the object's start position. The first point is the implicit `(0, 0)` slider start.
     std::vector<sdk::Vector2> control_points = {};
-    /// The curve type.
+    /// The first segment's curve type.
     sdk::SliderCurveType curve_type = {};
     /// The pixel length.
     double pixel_length = 0.0;
@@ -1038,6 +1066,8 @@ struct SliderData {
     int repeat_count = 0;
     /// The number of slides (osu! `slides`).
     int repeats = 0;
+    /// The explicit per-segment curve-type descriptors in path order. Always starts at index `0`; a new entry marks a shared control point where the next segment starts with its own curve type.
+    std::optional<std::vector<SliderSegment>> segments;
     /// The final slider tip position.
     sdk::Vector2 tip_position = {};
     /// The number of slider travel segments.
@@ -1072,6 +1102,8 @@ struct HitObject {
     std::string kind = "Circle";
     /// Whether the object starts a new combo.
     bool new_combo = false;
+    /// Resolved per-node samples for sliders (head, repeats..., tail).
+    std::optional<std::vector<HitSample>> node_samples;
     /// The optional custom sample filename.
     std::string sample_path = "";
     /// The sample set used by the object.
@@ -1124,9 +1156,17 @@ struct ControlPointModel {
     /// Converts from the hand-written SDK control point.
     ControlPointModel(const sdk::ControlPoint& source) {
         beat_duration = source.beat_duration;
+        beat_per_measure = source.beat_per_measure;
         bpm = source.bpm;
+        custom_sample_set = source.custom_sample_set;
+        effect_flags = source.effect_flags;
+        is_kiai = source.is_kiai;
+        omit_first_bar_line = source.omit_first_bar_line;
+        sample_set = source.sample_set;
+        speed_multiplier = source.speed_multiplier;
         time = source.time;
         timing_change = source.timing_change;
+        volume = source.volume;
     }
 };
 
@@ -1530,23 +1570,97 @@ struct BeatmapModel {
     BeatmapModel(const sdk::Beatmap& source) {
         approach_rate = source.approach_rate;
         artist = source.artist;
+        artist_unicode = source.artist_unicode.empty() ? std::nullopt : std::optional<std::string>(source.artist_unicode);
         audio_filename = source.audio_filename;
+        audio_lead_in = source.audio_lead_in;
+        background_path = source.background_path;
+        beatmap_set_id = source.beatmap_set_id;
+        bookmarks = source.bookmarks;
+        for (const sdk::BeatmapBreak& item : source.breaks) {
+            BeatmapBreak entry;
+            entry.start_time = item.start_time;
+            entry.end_time = item.end_time;
+            breaks.push_back(entry);
+        }
         circle_size = source.circle_size;
+        combo_colors = source.combo_colors;
+        creator = source.creator;
+        format_version = source.format_version;
+        hp_drain_rate = source.hp_drain_rate;
+        id = source.id;
+        mode = source.mode;
+        overall_difficulty = source.overall_difficulty;
+        preview_time = source.preview_time;
+        slider_multiplier = source.slider_multiplier;
+        slider_tick_rate = source.slider_tick_rate;
+        this->source = source.source.empty() ? std::nullopt : std::optional<std::string>(source.source);
+        stack_leniency = source.stack_leniency;
+        tags = source.tags.empty() ? std::nullopt : std::optional<std::string>(source.tags);
         title = source.title;
+        title_unicode = source.title_unicode.empty() ? std::nullopt : std::optional<std::string>(source.title_unicode);
         version = source.version;
         for (const sdk::ControlPoint& point : source.timing_points) timing_points.emplace_back(point);
         for (const sdk::HitObject& source_object : source.hit_objects) {
             HitObject object;
-            object.start_time = source_object.start_time;
+            object.additions = source_object.additions;
+            object.additions_sample_set = source_object.additions_sample_set;
+            object.color = source_object.color;
+            object.color_index = source_object.color_index;
+            object.combo_index = source_object.combo_index;
+            object.combo_offset = source_object.combo_offset;
+            object.custom_sample_set = source_object.custom_sample_set;
+            object.end_position = source_object.end_position;
             object.end_time = source_object.end_time;
-            object.x = source_object.x;
-            object.y = source_object.y;
+            object.flags = source_object.flags;
             switch (source_object.kind) {
                 case sdk::HitObjectKind::Slider: object.kind = "Slider"; break;
                 case sdk::HitObjectKind::Spinner: object.kind = "Spinner"; break;
                 case sdk::HitObjectKind::Hold: object.kind = "Hold"; break;
                 default: object.kind = "Circle"; break;
             }
+            object.new_combo = source_object.new_combo;
+            object.sample_path = source_object.sample_path;
+            object.sample_set = source_object.sample_set;
+            if (!source_object.node_samples.empty()) {
+                object.node_samples.emplace();
+            }
+            for (const sdk::HitSample& source_sample : source_object.node_samples) {
+                HitSample sample;
+                sample.additions = source_sample.additions;
+                sample.additions_sample_set = source_sample.additions_sample_set;
+                sample.sample_set = source_sample.sample_set;
+                sample.custom_sample_set = source_sample.custom_sample_set;
+                sample.volume = source_sample.volume;
+                sample.sample_path = source_sample.sample_path;
+                object.node_samples->push_back(sample);
+            }
+            if (source_object.slider) {
+                SliderData slider;
+                slider.control_points = source_object.slider->control_points;
+                slider.curve_type = source_object.slider->curve_type;
+                if (!source_object.slider->segments.empty()) {
+                    slider.segments.emplace();
+                }
+                for (const sdk::SliderSegment& source_segment : source_object.slider->segments) {
+                    SliderSegment segment;
+                    segment.start_index = source_segment.start_index;
+                    segment.curve_type = source_segment.curve_type;
+                    slider.segments->push_back(segment);
+                }
+                slider.pixel_length = source_object.slider->pixel_length;
+                slider.repeat_count = source_object.slider->repeat_count;
+                slider.repeats = source_object.slider->repeats;
+                slider.tip_position = source_object.slider->tip_position;
+                slider.travel_count = source_object.slider->travel_count;
+                slider.travel_duration = source_object.slider->travel_duration;
+                object.slider = slider;
+            }
+            object.stack_height = source_object.stack_height;
+            object.stack_offset = source_object.stack_offset;
+            object.start_time = source_object.start_time;
+            object.volume = source_object.volume;
+            object.x = source_object.x;
+            object.y = source_object.y;
             hit_objects.push_back(object);
         }
     }
@@ -1568,6 +1682,8 @@ struct EasingSegment {
 
 /// Writer/export controls for `.osb` text output.
 struct ExportSettings {
+    /// Detect consistently repeating commands and export them as loop groups (default `true`; `false` keeps the authored command layout).
+    std::optional<bool> detect_loops;
     /// Optional number format pattern (`F2` or `0.###`-style).
     std::optional<std::string> number_format;
     /// Maximum decimal places for formatted numbers.
@@ -2146,6 +2262,8 @@ struct AeStoryboardOptions {
     std::optional<std::vector<int>> cpu_cores;
     /// The osu! layer for layers without an assigned one (`Background`).
     std::optional<sdk::OsbLayer> default_layer;
+    /// Detect consistently repeating commands baked from keyframes and turn them into loop groups (default `true`).
+    std::optional<bool> detect_loops;
     /// Store generated textures and frames on disk instead of only in memory.
     std::optional<bool> disk_cache;
     /// Expand precomposition layers into their child layers (default true).
@@ -3152,6 +3270,8 @@ struct GameplayElementToggles {
     std::optional<bool> cursor;
     /// Draw the replay cursor trail.
     std::optional<bool> cursor_trail;
+    /// Draw follow points between consecutive hit objects.
+    std::optional<bool> follow_points;
     /// Draw hit circles.
     std::optional<bool> hitcircle;
     /// Draw the hit-circle overlay.
@@ -3188,6 +3308,8 @@ struct GameplayOptions {
     std::optional<bool> cursor_trail;
     /// Per-element visibility toggles.
     std::optional<GameplayElementToggles> elements;
+    /// Whether to draw follow points between hit objects.
+    std::optional<bool> follow_points;
     /// Whether to draw hit circles.
     std::optional<bool> hitcircle;
     /// Whether to draw the hit-circle overlay.

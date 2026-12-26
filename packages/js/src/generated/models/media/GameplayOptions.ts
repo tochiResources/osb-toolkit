@@ -59,6 +59,10 @@ export interface GameplayOptions {
      */
     elements?: GameplayElementToggles;
     /**
+     * Whether to draw follow points between hit objects.
+     */
+    followPoints?: boolean;
+    /**
      * Whether to draw hit circles.
      */
     hitcircle?: boolean;
@@ -144,6 +148,7 @@ export function GameplayOptionsFromWireTyped(json: any, ignoreDiscriminator: boo
         'cursor': json['cursor'] == null ? undefined : json['cursor'],
         'cursorTrail': json['cursorTrail'] == null ? undefined : json['cursorTrail'],
         'elements': json['elements'] == null ? undefined : GameplayElementTogglesFromWire(json['elements']),
+        'followPoints': json['followPoints'] == null ? undefined : json['followPoints'],
         'hitcircle': json['hitcircle'] == null ? undefined : json['hitcircle'],
         'hitcircleOverlay': json['hitcircleOverlay'] == null ? undefined : json['hitcircleOverlay'],
         'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromWire(json['layer']),
@@ -183,6 +188,7 @@ export function GameplayOptionsToWireTyped(value?: GameplayOptions | null, ignor
         'cursor': value['cursor'],
         'cursorTrail': value['cursorTrail'],
         'elements': GameplayElementTogglesToWire(value['elements']),
+        'followPoints': value['followPoints'],
         'hitcircle': value['hitcircle'],
         'hitcircleOverlay': value['hitcircleOverlay'],
         'layer': OsbLayerToWire(value['layer']),

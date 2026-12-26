@@ -57,19 +57,23 @@ inline double BeatmapBase::hit_object_count() {
     return detail::call(*library_, "Beatmap.hitObjectCount", detail::merge_json("{\"beatmap\":" + detail::encode_json(value_) + "}", "{}")).at("value").number();
 }
 
-inline sdk::Vector2 BeatmapBase::hit_object_position_at(const HitObjectPositionOptions& options) {
-    return sdk::parse_vec2(detail::call(*library_, "Beatmap.hitObjectPositionAt", detail::merge_json("{\"beatmap\":" + detail::encode_json(value_) + "}", request_json(options))));
-}
-
-inline sdk::Vector2 BeatmapBase::hit_object_position_at(int index, double time) {
-    HitObjectPositionOptions positional_options;
-    positional_options.index = index;
-    positional_options.time = time;
-    return BeatmapBase::hit_object_position_at(positional_options);
-}
-
 inline Json BeatmapBase::hit_objects() {
     return detail::call(*library_, "Beatmap.hitObjects", detail::merge_json("{\"beatmap\":" + detail::encode_json(value_) + "}", "{}"));
+}
+
+inline Json BeatmapBase::hitsounds(const BeatmapHitsoundOptions& options) {
+    return detail::call(*library_, "Beatmap.hitsounds", detail::merge_json("{\"beatmap\":" + detail::encode_json(value_) + "}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int>> inline Json BeatmapBase::hitsounds(T&& value) {
+    BeatmapHitsoundOptions positional_options;
+    positional_options.audio_offset = std::forward<T>(value);
+    return BeatmapBase::hitsounds(positional_options);
+}
+
+inline Json BeatmapBase::hitsounds(std::optional<double> audio_offset, BeatmapHitsoundOptions positional_options) {
+    positional_options.audio_offset = audio_offset;
+    return BeatmapBase::hitsounds(positional_options);
 }
 
 inline Beatmap BeatmapBase::info() {

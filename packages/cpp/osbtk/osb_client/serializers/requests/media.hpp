@@ -135,6 +135,8 @@ inline std::string request_json(const StoryboardVideoOptions& value) {
     if (value.replay_mode) add("replayMode", sdk::detail::quote(*value.replay_mode));
     if (value.mods) add("mods", json(*value.mods));
     if (value.storyboard_dim) add("storyboardDim", sdk::detail::number(*value.storyboard_dim));
+    if (value.gameplay_opacity) add("gameplayOpacity", sdk::detail::number(*value.gameplay_opacity));
+    if (value.storyboard_opacity) add("storyboardOpacity", sdk::detail::number(*value.storyboard_opacity));
     if (value.gameplay) add("gameplay", json(*value.gameplay));
     if (value.thumbnail_path) add("thumbnailPath", sdk::detail::quote(*value.thumbnail_path));
     if (value.thumbnail_time) add("thumbnailTime", sdk::detail::number(*value.thumbnail_time));

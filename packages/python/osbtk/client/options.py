@@ -440,6 +440,19 @@ class BeatmapCreateOptions:
     version: Optional[str] = None
 
 @dataclass
+class BeatmapHitsoundOptions:
+    """A request to resolve a beatmap's hitsound timeline."""
+    # Additional timing offset in milliseconds added to every event.
+    audioOffset: Optional[float] = None
+    # The mapset folder (or `.osz` archive / `.osu` file) used for beatmap
+    # hitsound samples that select a custom sample bank.
+    mapsetPath: Optional[str] = None
+    # Prefer the skin's samples over the mapset's samples.
+    skinHitsounds: Optional[bool] = None
+    # A skin folder path or `.osk` archive (default: the bundled skin).
+    skinPath: Optional[str] = None
+
+@dataclass
 class BeatmapNameOptions:
     """A request naming a beatmap difficulty."""
     # The beatmap difficulty name (`version`).
@@ -9983,9 +9996,9 @@ class HelperOptions:
 
 @dataclass
 class HitObjectPositionOptions:
-    """A position query against a beatmap's hit objects."""
-    # The zero-based index in the beatmap's hit-object list.
-    index: int
+    """A position query against one hit object."""
+    # The hit object to sample (only this object is sent, not its beatmap).
+    hitObject: HitObject
     # The query time in milliseconds.
     time: float
 
@@ -10180,6 +10193,15 @@ class ImageResizeOptions:
     width: Optional[int] = None
     # The target height in pixels.
     height: Optional[int] = None
+
+@dataclass
+class ImportOsbOptions:
+    """A request importing an `.osb` file from disk."""
+    # The `.osb` file path.
+    path: str
+    # Detect consistently repeating commands and turn them into loop groups
+    # (default `true`; `false` keeps the authored command layout).
+    detectLoops: Optional[bool] = None
 
 @dataclass
 class ImportPlanBaseNameOptions:
@@ -12549,6 +12571,15 @@ class ParseObjOptions:
     parseOptions: Optional[ObjParseOptions] = None
 
 @dataclass
+class ParseStoryboardOptions:
+    """A request parsing storyboard text into the storyboard model."""
+    # The `.osb` or `.osu [Events]` text payload.
+    text: str
+    # Detect consistently repeating commands and turn them into loop groups
+    # (default `true`; `false` keeps the authored command layout).
+    detectLoops: Optional[bool] = None
+
+@dataclass
 class PathOptions:
     """A request carrying a single file path."""
     # The input file path.
@@ -13675,8 +13706,7 @@ class StoryboardVideoOptions:
     beatmap: Optional[Beatmap] = None
     # The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`.
     # The container follows the output's extension (`.mp4`, `.mov`, `.webm`,
-    # `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264,
-    # HEVC, VP8, VP9, AV1 or ProRes).
+    # `.mkv`, ...).
     codec: Optional[VideoCodec] = None
     # Explicit logical CPU core indices to use.
     cpuCores: Optional[List[int]] = None
@@ -13702,6 +13732,11 @@ class StoryboardVideoOptions:
     fps: Optional[float] = None
     # Gameplay rendering options and per-element visibility toggles.
     gameplay: Optional[GameplayOptions] = None
+    # Opacity of the whole gameplay composite (all hit objects, follow
+    # points, overlays and the replay cursor grouped together), from `0`
+    # (transparent) to `1` (opaque; default). The composite is flattened
+    # before fading, so hit-object pieces never show through each other.
+    gameplayOpacity: Optional[float] = None
     # Preferred GPU adapter name substring.
     gpuAdapter: Optional[str] = None
     # Explicit GPU adapter index.
@@ -13744,9 +13779,10 @@ class StoryboardVideoOptions:
     replayMode: Optional[ReplayMode] = None
     # An `.osr` replay file whose cursor is rendered over the gameplay.
     replayPath: Optional[str] = None
-    # The storyboard playfield width (default `640`).
+    # The storyboard playfield width in pixels (default `854`, the widescreen
+    # field centered on `x = 320` with bounds `-107..747`).
     resolutionX: Optional[float] = None
-    # The storyboard playfield height (default `480`).
+    # The storyboard playfield height in pixels (default `480`).
     resolutionY: Optional[float] = None
     # Use the skin's hitsound samples instead of samples from `mapsetPath`
     # (default `false`).
@@ -13754,13 +13790,18 @@ class StoryboardVideoOptions:
     # A skin folder path or `.osk` archive used to draw hit objects and
     # resolve skin hitsounds (default: the bundled Crystler -reloaded- [mapping] skin).
     skinPath: Optional[str] = None
-    # The start time in seconds (default: the beatmap audio timeline's start,
-    # usually `0`; an explicit negative pre-roll starts at the storyboard's
-    # first command).
+    # The start time in seconds in the beatmap/audio timeline (default: the
+    # beatmap's `PreviewTime` when set, otherwise `0` for a beatmap/audio
+    # timeline or the storyboard's first command without one; negative
+    # storyboard pre-roll is preserved by shifting).
     start: Optional[float] = None
     # How much to darken the storyboard under the gameplay (`0` = none, `1` =
     # fully black); values above `1` are treated as percentages.
     storyboardDim: Optional[float] = None
+    # Opacity of the storyboard composite (all storyboard sprites grouped
+    # together, above and below the gameplay layer), from `0` (transparent)
+    # to `1` (opaque; default). The composite is flattened before fading.
+    storyboardOpacity: Optional[float] = None
     # An explicit thumbnail image path (default: the beatmap background, or a
     # frame at `PreviewTime + 5s` when available).
     thumbnailPath: Optional[str] = None

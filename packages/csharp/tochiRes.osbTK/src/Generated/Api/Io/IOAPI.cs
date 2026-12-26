@@ -672,9 +672,9 @@ namespace tochiRes.osbTK.Api
         /// Read a .osb storyboard file and parse it into the typed storyboard model.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="pathRequest"></param>
+        /// <param name="importOsbRequest"></param>
         /// <returns>Storyboard</returns>
-        Storyboard ImportOsb(PathRequest pathRequest);
+        Storyboard ImportOsb(ImportOsbRequest importOsbRequest);
 
         /// <summary>
         /// Read a .osb storyboard file and parse it into the typed storyboard model.
@@ -683,7 +683,7 @@ namespace tochiRes.osbTK.Api
         /// Read a .osb storyboard file and parse it into the typed storyboard model.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="pathRequest"></param>
+        /// <param name="importOsbRequest"></param>
         /// <returns>ApiResponse of Storyboard</returns>
         /// <summary>
         /// Read a .osu beatmap file and parse it into the typed beatmap model.
@@ -2733,10 +2733,10 @@ namespace tochiRes.osbTK.Api
         /// Read a .osb storyboard file and parse it into the typed storyboard model.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="pathRequest"></param>
+        /// <param name="importOsbRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Storyboard</returns>
-        System.Threading.Tasks.Task<Storyboard> ImportOsbAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<Storyboard> ImportOsbAsync(ImportOsbRequest importOsbRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Read a .osb storyboard file and parse it into the typed storyboard model.
@@ -2745,7 +2745,7 @@ namespace tochiRes.osbTK.Api
         /// Read a .osb storyboard file and parse it into the typed storyboard model.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="pathRequest"></param>
+        /// <param name="importOsbRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Storyboard)</returns>
         /// <summary>
@@ -8143,11 +8143,11 @@ namespace tochiRes.osbTK.Api
         /// Read a .osb storyboard file and parse it into the typed storyboard model. Read a .osb storyboard file and parse it into the typed storyboard model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="pathRequest"></param>
+        /// <param name="importOsbRequest"></param>
         /// <returns>Storyboard</returns>
-        public Storyboard ImportOsb(PathRequest pathRequest)
+        public Storyboard ImportOsb(ImportOsbRequest importOsbRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Storyboard> localVarResponse = _ImportOsbWithHttpInfo(pathRequest);
+            tochiRes.osbTK.Client.ApiResponse<Storyboard> localVarResponse = _ImportOsbWithHttpInfo(importOsbRequest);
             return localVarResponse.Data;
         }
 
@@ -8155,13 +8155,13 @@ namespace tochiRes.osbTK.Api
         /// Read a .osb storyboard file and parse it into the typed storyboard model. Read a .osb storyboard file and parse it into the typed storyboard model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="pathRequest"></param>
+        /// <param name="importOsbRequest"></param>
         /// <returns>ApiResponse of Storyboard</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Storyboard> _ImportOsbWithHttpInfo(PathRequest pathRequest)
+        protected tochiRes.osbTK.Client.ApiResponse<Storyboard> _ImportOsbWithHttpInfo(ImportOsbRequest importOsbRequest)
         {
-            // verify the required parameter 'pathRequest' is set
-            if (pathRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->ImportOsb");
+            // verify the required parameter 'importOsbRequest' is set
+            if (importOsbRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'importOsbRequest' when calling IOAPI->ImportOsb");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -8180,7 +8180,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = pathRequest;
+            localVarRequestOptions.Data = importOsbRequest;
 
 
             // make the HTTP request
@@ -8199,12 +8199,12 @@ namespace tochiRes.osbTK.Api
         /// Read a .osb storyboard file and parse it into the typed storyboard model. Read a .osb storyboard file and parse it into the typed storyboard model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="pathRequest"></param>
+        /// <param name="importOsbRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of Storyboard</returns>
-        public async System.Threading.Tasks.Task<Storyboard> ImportOsbAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Storyboard> ImportOsbAsync(ImportOsbRequest importOsbRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Storyboard> localVarResponse = await _ImportOsbWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Storyboard> localVarResponse = await _ImportOsbWithHttpInfoAsync(importOsbRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -8212,14 +8212,14 @@ namespace tochiRes.osbTK.Api
         /// Read a .osb storyboard file and parse it into the typed storyboard model. Read a .osb storyboard file and parse it into the typed storyboard model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="pathRequest"></param>
+        /// <param name="importOsbRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Storyboard)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Storyboard>> _ImportOsbWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Storyboard>> _ImportOsbWithHttpInfoAsync(ImportOsbRequest importOsbRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'pathRequest' is set
-            if (pathRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->ImportOsb");
+            // verify the required parameter 'importOsbRequest' is set
+            if (importOsbRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'importOsbRequest' when calling IOAPI->ImportOsb");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -8240,7 +8240,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = pathRequest;
+            localVarRequestOptions.Data = importOsbRequest;
 
 
             // make the HTTP request

@@ -31,7 +31,7 @@ type StoryboardVideoRequest struct {
 	Backend *ProcessingBackend `json:"backend,omitempty"`
 	// An optional beatmap model: its audio timeline, metadata, background, hit objects and replay timing are used for the export.
 	Beatmap NullableBeatmap `json:"beatmap,omitempty"`
-	// The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`. The container follows the output's extension (`.mp4`, `.mov`, `.webm`, `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes).
+	// The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`. The container follows the output's extension (`.mp4`, `.mov`, `.webm`, `.mkv`, ...).
 	Codec NullableVideoCodec `json:"codec,omitempty"`
 	// Explicit logical CPU core indices to use.
 	CpuCores []int32 `json:"cpuCores,omitempty"`
@@ -53,6 +53,8 @@ type StoryboardVideoRequest struct {
 	Fps NullableFloat64 `json:"fps,omitempty"`
 	// Gameplay rendering options and per-element visibility toggles.
 	Gameplay NullableGameplayOptions `json:"gameplay,omitempty"`
+	// Opacity of the whole gameplay composite (all hit objects, follow points, overlays and the replay cursor grouped together), from `0` (transparent) to `1` (opaque; default). The composite is flattened before fading, so hit-object pieces never show through each other.
+	GameplayOpacity NullableFloat64 `json:"gameplayOpacity,omitempty"`
 	// Preferred GPU adapter name substring.
 	GpuAdapter NullableString `json:"gpuAdapter,omitempty"`
 	// Explicit GPU adapter index.
@@ -91,9 +93,9 @@ type StoryboardVideoRequest struct {
 	ReplayMode NullableReplayMode `json:"replayMode,omitempty"`
 	// An `.osr` replay file whose cursor is rendered over the gameplay.
 	ReplayPath NullableString `json:"replayPath,omitempty"`
-	// The storyboard playfield width (default `640`).
+	// The storyboard playfield width in pixels (default `854`, the widescreen field centered on `x = 320` with bounds `-107..747`).
 	ResolutionX NullableFloat64 `json:"resolutionX,omitempty"`
-	// The storyboard playfield height (default `480`).
+	// The storyboard playfield height in pixels (default `480`).
 	ResolutionY NullableFloat64 `json:"resolutionY,omitempty"`
 	// The directory textures are resolved against.
 	ResourceDir string `json:"resourceDir"`
@@ -101,10 +103,12 @@ type StoryboardVideoRequest struct {
 	SkinHitsounds NullableBool `json:"skinHitsounds,omitempty"`
 	// A skin folder path or `.osk` archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- [mapping] skin).
 	SkinPath NullableString `json:"skinPath,omitempty"`
-	// The start time in seconds (default: the beatmap audio timeline's start, usually `0`; an explicit negative pre-roll starts at the storyboard's first command).
+	// The start time in seconds in the beatmap/audio timeline (default: the beatmap's `PreviewTime` when set, otherwise `0` for a beatmap/audio timeline or the storyboard's first command without one; negative storyboard pre-roll is preserved by shifting).
 	Start NullableFloat64 `json:"start,omitempty"`
 	// How much to darken the storyboard under the gameplay (`0` = none, `1` = fully black); values above `1` are treated as percentages.
 	StoryboardDim NullableFloat64 `json:"storyboardDim,omitempty"`
+	// Opacity of the storyboard composite (all storyboard sprites grouped together, above and below the gameplay layer), from `0` (transparent) to `1` (opaque; default). The composite is flattened before fading.
+	StoryboardOpacity NullableFloat64 `json:"storyboardOpacity,omitempty"`
 	// The `.osb` storyboard text.
 	Text string `json:"text"`
 	// An explicit thumbnail image path (default: the beatmap background, or a frame at `PreviewTime + 5s` when available).
@@ -809,6 +813,49 @@ func (o *StoryboardVideoRequest) SetGameplayNil() {
 // UnsetGameplay ensures that no value is present for Gameplay, not even an explicit nil
 func (o *StoryboardVideoRequest) UnsetGameplay() {
 	o.Gameplay.Unset()
+}
+
+// GetGameplayOpacity returns the GameplayOpacity field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetGameplayOpacity() float64 {
+	if o == nil || IsNil(o.GameplayOpacity.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.GameplayOpacity.Get()
+}
+
+// GetGameplayOpacityOk returns a tuple with the GameplayOpacity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetGameplayOpacityOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GameplayOpacity.Get(), o.GameplayOpacity.IsSet()
+}
+
+// HasGameplayOpacity returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasGameplayOpacity() bool {
+	if o != nil && o.GameplayOpacity.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGameplayOpacity gets a reference to the given NullableFloat64 and assigns it to the GameplayOpacity field.
+func (o *StoryboardVideoRequest) SetGameplayOpacity(v float64) {
+	o.GameplayOpacity.Set(&v)
+}
+
+// SetGameplayOpacityNil sets the value for GameplayOpacity to be an explicit nil
+func (o *StoryboardVideoRequest) SetGameplayOpacityNil() {
+	o.GameplayOpacity.Set(nil)
+}
+
+// UnsetGameplayOpacity ensures that no value is present for GameplayOpacity, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetGameplayOpacity() {
+	o.GameplayOpacity.Unset()
 }
 
 // GetGpuAdapter returns the GpuAdapter field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1851,6 +1898,49 @@ func (o *StoryboardVideoRequest) UnsetStoryboardDim() {
 	o.StoryboardDim.Unset()
 }
 
+// GetStoryboardOpacity returns the StoryboardOpacity field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetStoryboardOpacity() float64 {
+	if o == nil || IsNil(o.StoryboardOpacity.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.StoryboardOpacity.Get()
+}
+
+// GetStoryboardOpacityOk returns a tuple with the StoryboardOpacity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetStoryboardOpacityOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.StoryboardOpacity.Get(), o.StoryboardOpacity.IsSet()
+}
+
+// HasStoryboardOpacity returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasStoryboardOpacity() bool {
+	if o != nil && o.StoryboardOpacity.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStoryboardOpacity gets a reference to the given NullableFloat64 and assigns it to the StoryboardOpacity field.
+func (o *StoryboardVideoRequest) SetStoryboardOpacity(v float64) {
+	o.StoryboardOpacity.Set(&v)
+}
+
+// SetStoryboardOpacityNil sets the value for StoryboardOpacity to be an explicit nil
+func (o *StoryboardVideoRequest) SetStoryboardOpacityNil() {
+	o.StoryboardOpacity.Set(nil)
+}
+
+// UnsetStoryboardOpacity ensures that no value is present for StoryboardOpacity, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetStoryboardOpacity() {
+	o.StoryboardOpacity.Unset()
+}
+
 // GetText returns the Text field value
 func (o *StoryboardVideoRequest) GetText() string {
 	if o == nil {
@@ -2086,6 +2176,9 @@ func (o StoryboardVideoRequest) ToMap() (map[string]interface{}, error) {
 	if o.Gameplay.IsSet() {
 		toSerialize["gameplay"] = o.Gameplay.Get()
 	}
+	if o.GameplayOpacity.IsSet() {
+		toSerialize["gameplayOpacity"] = o.GameplayOpacity.Get()
+	}
 	if o.GpuAdapter.IsSet() {
 		toSerialize["gpuAdapter"] = o.GpuAdapter.Get()
 	}
@@ -2157,6 +2250,9 @@ func (o StoryboardVideoRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if o.StoryboardDim.IsSet() {
 		toSerialize["storyboardDim"] = o.StoryboardDim.Get()
+	}
+	if o.StoryboardOpacity.IsSet() {
+		toSerialize["storyboardOpacity"] = o.StoryboardOpacity.Get()
 	}
 	toSerialize["text"] = o.Text
 	if o.ThumbnailPath.IsSet() {

@@ -89,8 +89,9 @@ pub use io::{
 };
 pub use layers::*;
 pub use mapset::{
-    Beatmap, BeatmapBreak, ControlPoint, ExportOsuRequest, ExportOsuResult, HitObject,
-    OszExportRequest, OszImportRequest, SampleSet, SliderData,
+    Beatmap, BeatmapBreak, BeatmapHitsoundRequest, ControlPoint, ExportOsuRequest, ExportOsuResult,
+    HitObject, HitSample, HitsoundEvent, HitsoundSample, HitsoundsResult, OszExportRequest,
+    OszImportRequest, SampleSet, SliderData, SliderSegment,
 };
 pub use math::{Box2, Color4, Matrix4, Quaternion, Vector2, Vector3, Vector4};
 pub use math_ops::*;
@@ -128,13 +129,14 @@ pub use request::{
     GeneratorContextRequest, GeneratorObjectRequest, GetFftRequest, GetOriginVectorRequest,
     GroupAddIndexRequest, GroupBoundsRequest, GroupChangePositionRequest,
     GroupClearCommandsRequest, GroupClearRequest, GroupCommandRequest, GroupInitialStateRequest,
-    GroupRequest, GroupReverseDepthRequest, GroupTimeRequest, HandleRequest, InScreenBoundsRequest,
-    LayerConfigureRequest, LayerHandleRequest, LayerObjectRequest, RandomIntRequest, RandomRequest,
-    RandomSeedRequest, SampleConfigureRequest, SampleExcludeRequest, SampleHandleRequest,
-    SampleWriteOsbRequest, Scene3dGenerateRequest, SimplifyRequest, SpriteBoundsRequest,
-    SpriteClearCommandsRequest, SpriteClearRequest, SpriteConfigureRequest, SpriteExcludeRequest,
-    SpriteInitialStateRequest, SpriteNameRequest, SpriteTimeRequest, SpriteWriteOsbRequest,
-    StartLoopGroupRequest, StartTriggerGroupRequest, TextRequest, TimeRequest,
+    GroupRequest, GroupReverseDepthRequest, GroupTimeRequest, HandleRequest, ImportOsbRequest,
+    InScreenBoundsRequest, LayerConfigureRequest, LayerHandleRequest, LayerObjectRequest,
+    ParseStoryboardRequest, RandomIntRequest, RandomRequest, RandomSeedRequest,
+    SampleConfigureRequest, SampleExcludeRequest, SampleHandleRequest, SampleWriteOsbRequest,
+    Scene3dGenerateRequest, SimplifyRequest, SpriteBoundsRequest, SpriteClearCommandsRequest,
+    SpriteClearRequest, SpriteConfigureRequest, SpriteExcludeRequest, SpriteInitialStateRequest,
+    SpriteNameRequest, SpriteTimeRequest, SpriteWriteOsbRequest, StartLoopGroupRequest,
+    StartTriggerGroupRequest, TextRequest, TimeRequest,
 };
 pub use response::{
     AudioDurationResult, BitmapInfo, BoolResult, EasingResult, ErrorResult, FftResult,

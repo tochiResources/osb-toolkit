@@ -145,6 +145,11 @@ public class AeStoryboardOptions {
   @javax.annotation.Nullable
   private OsbLayer defaultLayer;
 
+  public static final String SERIALIZED_NAME_DETECT_LOOPS = "detectLoops";
+  @SerializedName(SERIALIZED_NAME_DETECT_LOOPS)
+  @javax.annotation.Nullable
+  private Boolean detectLoops = true;
+
   public static final String SERIALIZED_NAME_DISK_CACHE = "diskCache";
   @SerializedName(SERIALIZED_NAME_DISK_CACHE)
   @javax.annotation.Nullable
@@ -622,6 +627,25 @@ public class AeStoryboardOptions {
 
   public void setDefaultLayer(@javax.annotation.Nullable OsbLayer defaultLayer) {
     this.defaultLayer = defaultLayer;
+  }
+
+
+  public AeStoryboardOptions detectLoops(@javax.annotation.Nullable Boolean detectLoops) {
+    this.detectLoops = detectLoops;
+    return this;
+  }
+
+  /**
+   * Detect consistently repeating commands baked from keyframes and turn them into loop groups (default &#x60;true&#x60;).
+   * @return detectLoops
+   */
+  @javax.annotation.Nullable
+  public Boolean getDetectLoops() {
+    return detectLoops;
+  }
+
+  public void setDetectLoops(@javax.annotation.Nullable Boolean detectLoops) {
+    this.detectLoops = detectLoops;
   }
 
 
@@ -1154,6 +1178,7 @@ public class AeStoryboardOptions {
         Objects.equals(this.composition, aeStoryboardOptions.composition) &&
         Objects.equals(this.cpuCores, aeStoryboardOptions.cpuCores) &&
         Objects.equals(this.defaultLayer, aeStoryboardOptions.defaultLayer) &&
+        Objects.equals(this.detectLoops, aeStoryboardOptions.detectLoops) &&
         Objects.equals(this.diskCache, aeStoryboardOptions.diskCache) &&
         Objects.equals(this.expandPrecompositions, aeStoryboardOptions.expandPrecompositions) &&
         Objects.equals(this.expressionEnabled, aeStoryboardOptions.expressionEnabled) &&
@@ -1188,7 +1213,7 @@ public class AeStoryboardOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(adobeDiskCache, adobeDiskCacheDirectories, adobeDiskCacheDirectory, animationFrameRate, animationScale, assetPrefix, assetStripPrefix, autoBakeFrames, backend, bakeFilter, bakeTextures, cache, cacheDirectories, clipToLayer, composition, cpuCores, defaultLayer, diskCache, expandPrecompositions, expressionEnabled, expressionErrors, expressionMaxSteps, expressionSampleStepMs, gpuAdapter, gpuIndex, hardwareAcceleration, includeInvisible, maxBakedFrames, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, occlusion, perGlyphText, projection, projectionDepthFade, projectionWarp, segmentBleedMs, segmentOverlapMs, spriteScale, textureDirectory, texturePrefix, textureSupersample);
+    return Objects.hash(adobeDiskCache, adobeDiskCacheDirectories, adobeDiskCacheDirectory, animationFrameRate, animationScale, assetPrefix, assetStripPrefix, autoBakeFrames, backend, bakeFilter, bakeTextures, cache, cacheDirectories, clipToLayer, composition, cpuCores, defaultLayer, detectLoops, diskCache, expandPrecompositions, expressionEnabled, expressionErrors, expressionMaxSteps, expressionSampleStepMs, gpuAdapter, gpuIndex, hardwareAcceleration, includeInvisible, maxBakedFrames, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, occlusion, perGlyphText, projection, projectionDepthFade, projectionWarp, segmentBleedMs, segmentOverlapMs, spriteScale, textureDirectory, texturePrefix, textureSupersample);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1219,6 +1244,7 @@ public class AeStoryboardOptions {
     sb.append("    composition: ").append(toIndentedString(composition)).append("\n");
     sb.append("    cpuCores: ").append(toIndentedString(cpuCores)).append("\n");
     sb.append("    defaultLayer: ").append(toIndentedString(defaultLayer)).append("\n");
+    sb.append("    detectLoops: ").append(toIndentedString(detectLoops)).append("\n");
     sb.append("    diskCache: ").append(toIndentedString(diskCache)).append("\n");
     sb.append("    expandPrecompositions: ").append(toIndentedString(expandPrecompositions)).append("\n");
     sb.append("    expressionEnabled: ").append(toIndentedString(expressionEnabled)).append("\n");
@@ -1263,7 +1289,7 @@ public class AeStoryboardOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("adobeDiskCache", "adobeDiskCacheDirectories", "adobeDiskCacheDirectory", "animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cache", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "occlusion", "perGlyphText", "projection", "projectionDepthFade", "projectionWarp", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"));
+    openapiFields = new HashSet<String>(Arrays.asList("adobeDiskCache", "adobeDiskCacheDirectories", "adobeDiskCacheDirectory", "animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cache", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "detectLoops", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "occlusion", "perGlyphText", "projection", "projectionDepthFade", "projectionWarp", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

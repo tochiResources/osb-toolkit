@@ -27,6 +27,13 @@ import {
     HitObjectKindToWire,
     HitObjectKindToWireTyped,
 } from './HitObjectKind';
+import type { HitSample } from './HitSample';
+import {
+    HitSampleFromWire,
+    HitSampleFromWireTyped,
+    HitSampleToWire,
+    HitSampleToWireTyped,
+} from './HitSample';
 import type { SampleSet } from './SampleSet';
 import {
     SampleSetFromWire,
@@ -103,6 +110,10 @@ export interface HitObject {
      * Whether the object starts a new combo.
      */
     newCombo: boolean;
+    /**
+     * Resolved per-node samples for sliders (head, repeats..., tail).
+     */
+    nodeSamples?: Array<HitSample>;
     /**
      * The optional custom sample filename.
      */
@@ -199,6 +210,7 @@ export function HitObjectFromWireTyped(json: any, ignoreDiscriminator: boolean):
         'flags': json['flags'],
         'kind': HitObjectKindFromWire(json['kind']),
         'newCombo': json['newCombo'],
+        'nodeSamples': json['nodeSamples'] == null ? undefined : ((json['nodeSamples'] as Array<any>).map(HitSampleFromWire)),
         'samplePath': json['samplePath'],
         'sampleSet': SampleSetFromWire(json['sampleSet']),
         'slider': json['slider'] === undefined ? undefined : json['slider'] === null ? null : SliderDataFromWire(json['slider']),
@@ -240,6 +252,7 @@ export function HitObjectToWireTyped(value?: HitObject | null, ignoreDiscriminat
         'flags': value['flags'],
         'kind': HitObjectKindToWire(value['kind']),
         'newCombo': value['newCombo'],
+        'nodeSamples': value['nodeSamples'] == null ? undefined : ((value['nodeSamples'] as Array<any>).map(HitSampleToWire)),
         'samplePath': value['samplePath'],
         'sampleSet': SampleSetToWire(value['sampleSet']),
         'slider': SliderDataToWire(value['slider']),

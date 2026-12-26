@@ -266,6 +266,14 @@ struct CommandVectorCreateOptions {
     double start_time = 0.0;
 };
 
+/// A position query against one hit object.
+struct HitObjectPositionOptions {
+    /// The hit object to sample (only this object is sent, not its beatmap).
+    HitObject hit_object = {};
+    /// The query time in milliseconds.
+    double time = 0.0;
+};
+
 /// Return an anchor origin's offset vector for an image size.
 struct OriginGetOriginVectorOptions {
     /// The image height.
@@ -326,6 +334,14 @@ struct ParseObjOptions {
     std::optional<ObjParseOptions> parse_options;
     /// The OBJ text.
     std::string text = "";
+};
+
+/// A request parsing storyboard text into the storyboard model.
+struct ParseStoryboardOptions {
+    /// The `.osb` or `.osu [Events]` text payload.
+    std::string text = "";
+    /// Detect consistently repeating commands and turn them into loop groups (default `true`; `false` keeps the authored command layout).
+    std::optional<bool> detect_loops;
 };
 
 } // namespace osbtk::osb_client

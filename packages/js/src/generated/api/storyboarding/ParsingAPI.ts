@@ -39,6 +39,11 @@ import {
     ParseOsbResultToWire,
 } from '../../models/index';
 import {
+    type ParseStoryboardRequest,
+    ParseStoryboardRequestFromWire,
+    ParseStoryboardRequestToWire,
+} from '../../models/index';
+import {
     type Storyboard,
     StoryboardFromWire,
     StoryboardToWire,
@@ -198,27 +203,27 @@ export class ParsingAPI {
     /**
      * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
      * @summary Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
-     * @param textRequest 
+     * @param parseStoryboardRequest 
      */
     parseStoryboard(
-        textRequest: TextRequest
+        parseStoryboardRequest: ParseStoryboardRequest
     ): Storyboard {
-        if (textRequest == null) {
+        if (parseStoryboardRequest == null) {
             throw new runtime.RequiredError(
-                'textRequest',
-                'Required parameter "textRequest" was null or undefined when calling parseStoryboard().'
+                'parseStoryboardRequest',
+                'Required parameter "parseStoryboardRequest" was null or undefined when calling parseStoryboard().'
             );
         }
 
-        const requestParameters = { textRequest: textRequest, };
+        const requestParameters = { parseStoryboardRequest: parseStoryboardRequest, };
         const response = runtime.request(this.configuration, {
             path: `/bridge/Parsing.parseStoryboard`,
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: TextRequestToWire(textRequest),
-            onProgress: (textRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
+            body: ParseStoryboardRequestToWire(parseStoryboardRequest),
+            onProgress: (parseStoryboardRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
         return StoryboardFromWire(response.json());
     }

@@ -4,8 +4,12 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.storyboarding.osu_playfield_api import OsuPlayfieldAPI
 from osbtk.models.core.box2 import Box2
+from osbtk.models.beatmap.hit_object import HitObject
+from osbtk.models.api.beatmap.hit_object_position_request import HitObjectPositionRequest
 from osbtk.models.core.vector2 import Vector2
+from osbtk.client.options import HitObjectPositionOptions, to_kwargs
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing import overload
 
 
 class OsuPlayfield(ABC):
@@ -204,3 +208,40 @@ class OsuPlayfield(ABC):
             The widescreen storyboard size (854x480)
         """
         return OsuPlayfieldAPI(cls._configuration()).get_storyboard_widescreen_size()
+
+    @overload
+    @classmethod
+    def hit_object_position_at(cls, hitObject: HitObject, time: float) -> Vector2:
+        """Return a hit object's position in osu! playfield coordinates at a time, following slider paths and repeats.
+
+        Args:
+            hitObject: The hit object to sample (only this object is sent, not its beatmap).
+            time: The query time in milliseconds.
+
+        Returns:
+            The hit object's position
+        """
+        ...
+
+    @overload
+    @classmethod
+    def hit_object_position_at(cls, options: HitObjectPositionOptions) -> Vector2:
+        """Return a hit object's position in osu! playfield coordinates at a time, following slider paths and repeats.
+
+        Args:
+            options: A position query against one hit object.
+
+        Returns:
+            The hit object's position
+        """
+        ...
+
+    @classmethod
+    def hit_object_position_at(cls, *args: object, **kwargs: object) -> Vector2:
+        """Return a hit object's position in osu! playfield coordinates at a time, following slider paths and repeats.
+
+        Returns:
+            The hit object's position
+        """
+        options = args[0] if args and isinstance(args[0], HitObjectPositionOptions) else HitObjectPositionOptions(*args, **kwargs)
+        return OsuPlayfieldAPI(cls._configuration()).hit_object_position_at(HitObjectPositionRequest(**to_kwargs(options)))

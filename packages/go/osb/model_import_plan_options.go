@@ -23,6 +23,8 @@ type ImportPlanOptions struct {
 	AudioPath NullableString `json:"audioPath,omitempty"`
 	// The composition (base) name; `Storyboard Import` by default.
 	Composition NullableString `json:"composition,omitempty"`
+	// Detect consistently repeating commands and turn them into loop groups before materializing the plan (default `true`).
+	DetectLoops *bool `json:"detectLoops,omitempty"`
 	// The composition height; 480 by default.
 	Height NullableFloat64 `json:"height,omitempty"`
 	// Place the mapset audio so the storyboard can be synced.
@@ -41,6 +43,8 @@ type ImportPlanOptions struct {
 // will change when the set of required properties is changed
 func NewImportPlanOptions() *ImportPlanOptions {
 	this := ImportPlanOptions{}
+	var detectLoops bool = true
+	this.DetectLoops = &detectLoops
 	var includeAudio bool = false
 	this.IncludeAudio = &includeAudio
 	var prefixLayer bool = false
@@ -55,6 +59,8 @@ func NewImportPlanOptions() *ImportPlanOptions {
 // but it doesn't guarantee that properties required by API are set
 func NewImportPlanOptionsWithDefaults() *ImportPlanOptions {
 	this := ImportPlanOptions{}
+	var detectLoops bool = true
+	this.DetectLoops = &detectLoops
 	var includeAudio bool = false
 	this.IncludeAudio = &includeAudio
 	var prefixLayer bool = false
@@ -148,6 +154,38 @@ func (o *ImportPlanOptions) SetCompositionNil() {
 // UnsetComposition ensures that no value is present for Composition, not even an explicit nil
 func (o *ImportPlanOptions) UnsetComposition() {
 	o.Composition.Unset()
+}
+
+// GetDetectLoops returns the DetectLoops field value if set, zero value otherwise.
+func (o *ImportPlanOptions) GetDetectLoops() bool {
+	if o == nil || IsNil(o.DetectLoops) {
+		var ret bool
+		return ret
+	}
+	return *o.DetectLoops
+}
+
+// GetDetectLoopsOk returns a tuple with the DetectLoops field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ImportPlanOptions) GetDetectLoopsOk() (*bool, bool) {
+	if o == nil || IsNil(o.DetectLoops) {
+		return nil, false
+	}
+	return o.DetectLoops, true
+}
+
+// HasDetectLoops returns a boolean if a field has been set.
+func (o *ImportPlanOptions) HasDetectLoops() bool {
+	if o != nil && !IsNil(o.DetectLoops) {
+		return true
+	}
+
+	return false
+}
+
+// SetDetectLoops gets a reference to the given bool and assigns it to the DetectLoops field.
+func (o *ImportPlanOptions) SetDetectLoops(v bool) {
+	o.DetectLoops = &v
 }
 
 // GetHeight returns the Height field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -347,6 +385,9 @@ func (o ImportPlanOptions) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Composition.IsSet() {
 		toSerialize["composition"] = o.Composition.Get()
+	}
+	if !IsNil(o.DetectLoops) {
+		toSerialize["detectLoops"] = o.DetectLoops
 	}
 	if o.Height.IsSet() {
 		toSerialize["height"] = o.Height.Get()

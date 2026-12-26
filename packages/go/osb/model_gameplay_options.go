@@ -31,6 +31,8 @@ type GameplayOptions struct {
 	CursorTrail *bool `json:"cursorTrail,omitempty"`
 	// Per-element visibility toggles.
 	Elements *GameplayElementToggles `json:"elements,omitempty"`
+	// Whether to draw follow points between hit objects.
+	FollowPoints *bool `json:"followPoints,omitempty"`
 	// Whether to draw hit circles.
 	Hitcircle *bool `json:"hitcircle,omitempty"`
 	// Whether to draw the hit-circle overlay.
@@ -75,6 +77,8 @@ func NewGameplayOptions() *GameplayOptions {
 	this.Cursor = &cursor
 	var cursorTrail bool = true
 	this.CursorTrail = &cursorTrail
+	var followPoints bool = true
+	this.FollowPoints = &followPoints
 	var hitcircle bool = true
 	this.Hitcircle = &hitcircle
 	var hitcircleOverlay bool = true
@@ -115,6 +119,8 @@ func NewGameplayOptionsWithDefaults() *GameplayOptions {
 	this.Cursor = &cursor
 	var cursorTrail bool = true
 	this.CursorTrail = &cursorTrail
+	var followPoints bool = true
+	this.FollowPoints = &followPoints
 	var hitcircle bool = true
 	this.Hitcircle = &hitcircle
 	var hitcircleOverlay bool = true
@@ -330,6 +336,38 @@ func (o *GameplayOptions) HasElements() bool {
 // SetElements gets a reference to the given GameplayElementToggles and assigns it to the Elements field.
 func (o *GameplayOptions) SetElements(v GameplayElementToggles) {
 	o.Elements = &v
+}
+
+// GetFollowPoints returns the FollowPoints field value if set, zero value otherwise.
+func (o *GameplayOptions) GetFollowPoints() bool {
+	if o == nil || IsNil(o.FollowPoints) {
+		var ret bool
+		return ret
+	}
+	return *o.FollowPoints
+}
+
+// GetFollowPointsOk returns a tuple with the FollowPoints field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GameplayOptions) GetFollowPointsOk() (*bool, bool) {
+	if o == nil || IsNil(o.FollowPoints) {
+		return nil, false
+	}
+	return o.FollowPoints, true
+}
+
+// HasFollowPoints returns a boolean if a field has been set.
+func (o *GameplayOptions) HasFollowPoints() bool {
+	if o != nil && !IsNil(o.FollowPoints) {
+		return true
+	}
+
+	return false
+}
+
+// SetFollowPoints gets a reference to the given bool and assigns it to the FollowPoints field.
+func (o *GameplayOptions) SetFollowPoints(v bool) {
+	o.FollowPoints = &v
 }
 
 // GetHitcircle returns the Hitcircle field value if set, zero value otherwise.
@@ -797,6 +835,9 @@ func (o GameplayOptions) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Elements) {
 		toSerialize["elements"] = o.Elements
+	}
+	if !IsNil(o.FollowPoints) {
+		toSerialize["followPoints"] = o.FollowPoints
 	}
 	if !IsNil(o.Hitcircle) {
 		toSerialize["hitcircle"] = o.Hitcircle

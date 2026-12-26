@@ -442,12 +442,15 @@ func (c iOBase) FileSizeSync(ctx context.Context, options osbClient.PathOptions)
 // ImportOsb: Read a .osb storyboard file and parse it into the typed storyboard model.
 //
 // ctx: The request context.
-// options: A request carrying a single file path.
+// options: A request importing an `.osb` file from disk.
 //
 // returns: The parsed storyboard
-func (c iOBase) ImportOsb(ctx context.Context, options osbClient.PathOptions) (*osb.Storyboard, *http.Response, error) {
-	body := osb.NewPathRequest(options.Path)
-	return c.api().ImportOsb(ctx).PathRequest(*body).Execute()
+func (c iOBase) ImportOsb(ctx context.Context, options osbClient.ImportOsbOptions) (*osb.Storyboard, *http.Response, error) {
+	body := osb.NewImportOsbRequest(options.Path)
+	if options.DetectLoops != nil {
+		body.SetDetectLoops(*options.DetectLoops)
+	}
+	return c.api().ImportOsb(ctx).ImportOsbRequest(*body).Execute()
 }
 
 // ImportOsu: Read a .osu beatmap file and parse it into the typed beatmap model.

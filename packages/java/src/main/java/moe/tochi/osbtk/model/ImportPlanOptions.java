@@ -62,6 +62,11 @@ public class ImportPlanOptions {
   @javax.annotation.Nullable
   private String composition;
 
+  public static final String SERIALIZED_NAME_DETECT_LOOPS = "detectLoops";
+  @SerializedName(SERIALIZED_NAME_DETECT_LOOPS)
+  @javax.annotation.Nullable
+  private Boolean detectLoops = true;
+
   public static final String SERIALIZED_NAME_HEIGHT = "height";
   @SerializedName(SERIALIZED_NAME_HEIGHT)
   @javax.annotation.Nullable
@@ -125,6 +130,25 @@ public class ImportPlanOptions {
 
   public void setComposition(@javax.annotation.Nullable String composition) {
     this.composition = composition;
+  }
+
+
+  public ImportPlanOptions detectLoops(@javax.annotation.Nullable Boolean detectLoops) {
+    this.detectLoops = detectLoops;
+    return this;
+  }
+
+  /**
+   * Detect consistently repeating commands and turn them into loop groups before materializing the plan (default &#x60;true&#x60;).
+   * @return detectLoops
+   */
+  @javax.annotation.Nullable
+  public Boolean getDetectLoops() {
+    return detectLoops;
+  }
+
+  public void setDetectLoops(@javax.annotation.Nullable Boolean detectLoops) {
+    this.detectLoops = detectLoops;
   }
 
 
@@ -235,6 +259,7 @@ public class ImportPlanOptions {
     ImportPlanOptions importPlanOptions = (ImportPlanOptions) o;
     return Objects.equals(this.audioPath, importPlanOptions.audioPath) &&
         Objects.equals(this.composition, importPlanOptions.composition) &&
+        Objects.equals(this.detectLoops, importPlanOptions.detectLoops) &&
         Objects.equals(this.height, importPlanOptions.height) &&
         Objects.equals(this.includeAudio, importPlanOptions.includeAudio) &&
         Objects.equals(this.prefixLayer, importPlanOptions.prefixLayer) &&
@@ -248,7 +273,7 @@ public class ImportPlanOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(audioPath, composition, height, includeAudio, prefixLayer, reuseSprites, width);
+    return Objects.hash(audioPath, composition, detectLoops, height, includeAudio, prefixLayer, reuseSprites, width);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -264,6 +289,7 @@ public class ImportPlanOptions {
     sb.append("class ImportPlanOptions {\n");
     sb.append("    audioPath: ").append(toIndentedString(audioPath)).append("\n");
     sb.append("    composition: ").append(toIndentedString(composition)).append("\n");
+    sb.append("    detectLoops: ").append(toIndentedString(detectLoops)).append("\n");
     sb.append("    height: ").append(toIndentedString(height)).append("\n");
     sb.append("    includeAudio: ").append(toIndentedString(includeAudio)).append("\n");
     sb.append("    prefixLayer: ").append(toIndentedString(prefixLayer)).append("\n");
@@ -287,7 +313,7 @@ public class ImportPlanOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("audioPath", "composition", "height", "includeAudio", "prefixLayer", "reuseSprites", "width"));
+    openapiFields = new HashSet<String>(Arrays.asList("audioPath", "composition", "detectLoops", "height", "includeAudio", "prefixLayer", "reuseSprites", "width"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

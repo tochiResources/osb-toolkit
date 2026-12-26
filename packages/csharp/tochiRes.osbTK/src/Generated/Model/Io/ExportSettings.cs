@@ -37,19 +37,28 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ExportSettings" /> class.
         /// </summary>
+        /// <param name="detectLoops">Detect consistently repeating commands and export them as loop groups (default &#x60;true&#x60;; &#x60;false&#x60; keeps the authored command layout)..</param>
         /// <param name="numberFormat">Optional number format pattern (&#x60;F2&#x60; or &#x60;0.###&#x60;-style)..</param>
         /// <param name="numberPrecision">Maximum decimal places for formatted numbers..</param>
         /// <param name="optimiseSprites">Split sprites whose command count exceeds &#x60;commandSplitThreshold&#x60; (default &#x60;true&#x60;)..</param>
         /// <param name="useFloatForMove">Emit move coordinates as floats (&#x60;false&#x60; rounds them to integers)..</param>
         /// <param name="useFloatForTime">Emit command/sample times as floats (&#x60;false&#x60; truncates to whole ms)..</param>
-        public ExportSettings(string numberFormat = default, int? numberPrecision = default, bool? optimiseSprites = default, bool? useFloatForMove = default, bool? useFloatForTime = default)
+        public ExportSettings(bool? detectLoops = default, string numberFormat = default, int? numberPrecision = default, bool? optimiseSprites = default, bool? useFloatForMove = default, bool? useFloatForTime = default)
         {
+            this.DetectLoops = detectLoops;
             this.NumberFormat = numberFormat;
             this.NumberPrecision = numberPrecision;
             this.OptimiseSprites = optimiseSprites;
             this.UseFloatForMove = useFloatForMove;
             this.UseFloatForTime = useFloatForTime;
         }
+
+        /// <summary>
+        /// Detect consistently repeating commands and export them as loop groups (default &#x60;true&#x60;; &#x60;false&#x60; keeps the authored command layout).
+        /// </summary>
+        /// <value>Detect consistently repeating commands and export them as loop groups (default &#x60;true&#x60;; &#x60;false&#x60; keeps the authored command layout).</value>
+        [DataMember(Name = "detectLoops", EmitDefaultValue = true)]
+        public bool? DetectLoops { get; set; }
 
         /// <summary>
         /// Optional number format pattern (&#x60;F2&#x60; or &#x60;0.###&#x60;-style).
@@ -94,6 +103,7 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class ExportSettings {\n");
+            sb.Append("  DetectLoops: ").Append(DetectLoops).Append("\n");
             sb.Append("  NumberFormat: ").Append(NumberFormat).Append("\n");
             sb.Append("  NumberPrecision: ").Append(NumberPrecision).Append("\n");
             sb.Append("  OptimiseSprites: ").Append(OptimiseSprites).Append("\n");

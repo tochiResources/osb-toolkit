@@ -2605,17 +2605,29 @@ public abstract class Generator : IDisposable
     /// <summary>
     /// Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
     /// </summary>
-    /// <param name="path">The input file path.</param>
+    /// <param name="path">The `.osb` file path.</param>
     /// <returns>The sprite count after import</returns>
     public int ImportOsb(string path) =>
-        this.ImportOsb(new PathOptions { Path = path });
+        this.ImportOsb(new ImportOsbOptions { Path = path });
 
     /// <summary>
     /// Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
     /// </summary>
-    /// <param name="options">A request carrying a single file path.</param>
+    /// <param name="path">The `.osb` file path.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
     /// <returns>The sprite count after import</returns>
-    public int ImportOsb(PathOptions options) => api.ImportOsb(new Model.PathRequest(path: options.Path)).SpriteCount;
+    public int ImportOsb(string path, ImportOsbOptions options)
+    {
+        options.Path = path;
+        return this.ImportOsb(options);
+    }
+
+    /// <summary>
+    /// Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
+    /// </summary>
+    /// <param name="options">A request importing an `.osb` file from disk.</param>
+    /// <returns>The sprite count after import</returns>
+    public int ImportOsb(ImportOsbOptions options) => api.ImportOsb(new Model.ImportOsbRequest(detectLoops: options.DetectLoops, path: options.Path)).SpriteCount;
 
     /// <summary>
     /// Return whether a path is registered as a generator dependency.

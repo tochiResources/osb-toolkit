@@ -9003,13 +9003,13 @@ func (a *GeneratorService) hitObjectsExecute(r GeneratorAPIHitObjectsRequest) (*
 }
 
 type GeneratorAPIImportOsbRequest struct {
-	ctx         context.Context
-	ApiService  *GeneratorService
-	pathRequest *PathRequest
+	ctx              context.Context
+	ApiService       *GeneratorService
+	importOsbRequest *ImportOsbRequest
 }
 
-func (r GeneratorAPIImportOsbRequest) PathRequest(pathRequest PathRequest) GeneratorAPIImportOsbRequest {
-	r.pathRequest = &pathRequest
+func (r GeneratorAPIImportOsbRequest) ImportOsbRequest(importOsbRequest ImportOsbRequest) GeneratorAPIImportOsbRequest {
+	r.importOsbRequest = &importOsbRequest
 	return r
 }
 
@@ -9053,8 +9053,8 @@ func (a *GeneratorService) importOsbExecute(r GeneratorAPIImportOsbRequest) (*Im
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.pathRequest == nil {
-		return localVarReturnValue, nil, reportError("pathRequest is required and must be specified")
+	if r.importOsbRequest == nil {
+		return localVarReturnValue, nil, reportError("importOsbRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -9075,7 +9075,7 @@ func (a *GeneratorService) importOsbExecute(r GeneratorAPIImportOsbRequest) (*Im
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.pathRequest
+	localVarPostBody = r.importOsbRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

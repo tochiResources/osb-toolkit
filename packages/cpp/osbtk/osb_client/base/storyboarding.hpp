@@ -60,10 +60,13 @@ public:
     static Json parse_stl(std::vector<int> bytes, ParseBytesOptions positional_options);
 
     /// Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
-    static Json parse_storyboard(const TextRequestOptions& options);
+    static Json parse_storyboard(const ParseStoryboardOptions& options);
 
     /// Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json parse_storyboard(T&& value);
+
+    /// Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
+    static Json parse_storyboard(std::string text, ParseStoryboardOptions positional_options);
 
 protected:
     /// The shared stateless native bridge configuration.
@@ -601,6 +604,12 @@ public:
 
     /// Return the widescreen storyboard canvas size (854x480).
     static sdk::Vector2 get_storyboard_widescreen_size();
+
+    /// Return a hit object's position in osu! playfield coordinates at a time, following slider paths and repeats.
+    static sdk::Vector2 hit_object_position_at(const HitObjectPositionOptions& options);
+
+    /// Return a hit object's position in osu! playfield coordinates at a time, following slider paths and repeats.
+    static sdk::Vector2 hit_object_position_at(HitObject hit_object, double time);
 
 protected:
     /// The shared stateless native bridge configuration.

@@ -36,9 +36,9 @@ namespace tochiRes.osbTK.Model
     {
 
         /// <summary>
-        /// The curve type.
+        /// The first segment&#39;s curve type.
         /// </summary>
-        /// <value>The curve type.</value>
+        /// <value>The first segment&#39;s curve type.</value>
         [DataMember(Name = "curveType", IsRequired = true, EmitDefaultValue = true)]
         public SliderCurveType CurveType { get; set; }
         /// <summary>
@@ -49,15 +49,16 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="SliderData" /> class.
         /// </summary>
-        /// <param name="controlPoints">The control points. (required).</param>
-        /// <param name="curveType">The curve type. (required).</param>
+        /// <param name="controlPoints">The control points, relative to the object&#39;s start position. The first point is the implicit &#x60;(0, 0)&#x60; slider start. (required).</param>
+        /// <param name="curveType">The first segment&#39;s curve type. (required).</param>
         /// <param name="pixelLength">The pixel length. (required).</param>
         /// <param name="repeatCount">The number of repeats after the initial slide. (required).</param>
         /// <param name="repeats">The number of slides (osu! &#x60;slides&#x60;). (required).</param>
+        /// <param name="segments">The explicit per-segment curve-type descriptors in path order. Always starts at index &#x60;0&#x60;; a new entry marks a shared control point where the next segment starts with its own curve type..</param>
         /// <param name="tipPosition">The final slider tip position. (required).</param>
         /// <param name="travelCount">The number of slider travel segments. (required).</param>
         /// <param name="travelDuration">The duration of one travel segment in milliseconds. (required).</param>
-        public SliderData(List<Vector2> controlPoints = default, SliderCurveType curveType = default, double pixelLength = default, int repeatCount = default, int repeats = default, Vector2 tipPosition = default, int travelCount = default, double travelDuration = default)
+        public SliderData(List<Vector2> controlPoints = default, SliderCurveType curveType = default, double pixelLength = default, int repeatCount = default, int repeats = default, List<SliderSegment> segments = default, Vector2 tipPosition = default, int travelCount = default, double travelDuration = default)
         {
             // to ensure "controlPoints" is required (not null)
             if (controlPoints == null)
@@ -77,12 +78,36 @@ namespace tochiRes.osbTK.Model
             this.TipPosition = tipPosition;
             this.TravelCount = travelCount;
             this.TravelDuration = travelDuration;
+            this.Segments = segments;
         }
 
         /// <summary>
-        /// The control points.
+        /// Initializes a new instance of SliderData with its required fields.
         /// </summary>
-        /// <value>The control points.</value>
+        /// <param name="ControlPoints">The ControlPoints value.</param>
+        /// <param name="CurveType">The CurveType value.</param>
+        /// <param name="PixelLength">The PixelLength value.</param>
+        /// <param name="RepeatCount">The RepeatCount value.</param>
+        /// <param name="Repeats">The Repeats value.</param>
+        /// <param name="TipPosition">The TipPosition value.</param>
+        /// <param name="TravelCount">The TravelCount value.</param>
+        /// <param name="TravelDuration">The TravelDuration value.</param>
+        public SliderData(List<Vector2> ControlPoints, SliderCurveType CurveType, double PixelLength, int RepeatCount, int Repeats, Vector2 TipPosition, int TravelCount, double TravelDuration)
+        {
+            this.ControlPoints = ControlPoints;
+            this.CurveType = CurveType;
+            this.PixelLength = PixelLength;
+            this.RepeatCount = RepeatCount;
+            this.Repeats = Repeats;
+            this.TipPosition = TipPosition;
+            this.TravelCount = TravelCount;
+            this.TravelDuration = TravelDuration;
+        }
+
+        /// <summary>
+        /// The control points, relative to the object&#39;s start position. The first point is the implicit &#x60;(0, 0)&#x60; slider start.
+        /// </summary>
+        /// <value>The control points, relative to the object&#39;s start position. The first point is the implicit &#x60;(0, 0)&#x60; slider start.</value>
         [DataMember(Name = "controlPoints", IsRequired = true, EmitDefaultValue = true)]
         public List<Vector2> ControlPoints { get; set; }
 
@@ -106,6 +131,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The number of slides (osu! &#x60;slides&#x60;).</value>
         [DataMember(Name = "repeats", IsRequired = true, EmitDefaultValue = true)]
         public int Repeats { get; set; }
+
+        /// <summary>
+        /// The explicit per-segment curve-type descriptors in path order. Always starts at index &#x60;0&#x60;; a new entry marks a shared control point where the next segment starts with its own curve type.
+        /// </summary>
+        /// <value>The explicit per-segment curve-type descriptors in path order. Always starts at index &#x60;0&#x60;; a new entry marks a shared control point where the next segment starts with its own curve type.</value>
+        [DataMember(Name = "segments", EmitDefaultValue = false)]
+        public List<SliderSegment> Segments { get; set; }
 
         /// <summary>
         /// The final slider tip position.
@@ -141,6 +173,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  PixelLength: ").Append(PixelLength).Append("\n");
             sb.Append("  RepeatCount: ").Append(RepeatCount).Append("\n");
             sb.Append("  Repeats: ").Append(Repeats).Append("\n");
+            sb.Append("  Segments: ").Append(Segments).Append("\n");
             sb.Append("  TipPosition: ").Append(TipPosition).Append("\n");
             sb.Append("  TravelCount: ").Append(TravelCount).Append("\n");
             sb.Append("  TravelDuration: ").Append(TravelDuration).Append("\n");

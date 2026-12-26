@@ -41,6 +41,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="comboNumbers">Draw combo numbers. (default to true).</param>
         /// <param name="cursor">Draw the replay cursor. (default to true).</param>
         /// <param name="cursorTrail">Draw the replay cursor trail. (default to true).</param>
+        /// <param name="followPoints">Draw follow points between consecutive hit objects. (default to true).</param>
         /// <param name="hitcircle">Draw hit circles. (default to true).</param>
         /// <param name="hitcircleOverlay">Draw the hit-circle overlay. (default to true).</param>
         /// <param name="sliderBall">Draw slider balls. (default to true).</param>
@@ -51,12 +52,13 @@ namespace tochiRes.osbTK.Model
         /// <param name="spinnerBackground">Draw the legacy spinner background. (default to true).</param>
         /// <param name="spinnerCircle">Draw spinner circles and discs. (default to true).</param>
         /// <param name="spinnerMetre">Draw the spinner metre. (default to true).</param>
-        public GameplayElementToggles(bool approachCircle = true, bool comboNumbers = true, bool cursor = true, bool cursorTrail = true, bool hitcircle = true, bool hitcircleOverlay = true, bool sliderBall = true, bool sliderBody = true, bool sliderFollowCircle = true, bool sliderReverseArrow = true, bool sliderTicks = true, bool spinnerBackground = true, bool spinnerCircle = true, bool spinnerMetre = true)
+        public GameplayElementToggles(bool approachCircle = true, bool comboNumbers = true, bool cursor = true, bool cursorTrail = true, bool followPoints = true, bool hitcircle = true, bool hitcircleOverlay = true, bool sliderBall = true, bool sliderBody = true, bool sliderFollowCircle = true, bool sliderReverseArrow = true, bool sliderTicks = true, bool spinnerBackground = true, bool spinnerCircle = true, bool spinnerMetre = true)
         {
             this.ApproachCircle = approachCircle;
             this.ComboNumbers = comboNumbers;
             this.Cursor = cursor;
             this.CursorTrail = cursorTrail;
+            this.FollowPoints = followPoints;
             this.Hitcircle = hitcircle;
             this.HitcircleOverlay = hitcircleOverlay;
             this.SliderBall = sliderBall;
@@ -96,6 +98,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Draw the replay cursor trail.</value>
         [DataMember(Name = "cursorTrail", EmitDefaultValue = true)]
         public bool CursorTrail { get; set; }
+
+        /// <summary>
+        /// Draw follow points between consecutive hit objects.
+        /// </summary>
+        /// <value>Draw follow points between consecutive hit objects.</value>
+        [DataMember(Name = "followPoints", EmitDefaultValue = true)]
+        public bool FollowPoints { get; set; }
 
         /// <summary>
         /// Draw hit circles.
@@ -179,6 +188,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  ComboNumbers: ").Append(ComboNumbers).Append("\n");
             sb.Append("  Cursor: ").Append(Cursor).Append("\n");
             sb.Append("  CursorTrail: ").Append(CursorTrail).Append("\n");
+            sb.Append("  FollowPoints: ").Append(FollowPoints).Append("\n");
             sb.Append("  Hitcircle: ").Append(Hitcircle).Append("\n");
             sb.Append("  HitcircleOverlay: ").Append(HitcircleOverlay).Append("\n");
             sb.Append("  SliderBall: ").Append(SliderBall).Append("\n");
