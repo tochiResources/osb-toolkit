@@ -38,7 +38,8 @@ func NewStatelessSession(configuration *Configuration) *ClientSession {
 }
 
 // NewRuntimeSession creates a live native runtime and a generated API client
-// wired to osbtk_runtime_exec.
+// wired to osbtk_runtime_exec_binary (binary wire requests; operations the
+// runtime does not handle itself skip its JSON value tree).
 func NewRuntimeSession(configuration *Configuration, width, height float64) (*ClientSession, error) {
 	library, err := loadNative()
 	if err != nil {
@@ -58,7 +59,8 @@ func NewRuntimeSession(configuration *Configuration, width, height float64) (*Cl
 		handle:        handle,
 	}
 	resolved.HTTPClient = &http.Client{Transport: bridgeTransport{
-		exec: session.exec,
+		exec:       session.exec,
+		execBinary: session.execBinary,
 	}}
 	session.API = NewClientAPI(resolved)
 	goruntime.SetFinalizer(session, func(value *ClientSession) { value.Close() })
@@ -70,6 +72,13 @@ func (session *ClientSession) exec(request string) (string, error) {
 		return "", errors.New("osb: runtime session is closed")
 	}
 	return session.callExec(request)
+}
+
+func (session *ClientSession) execBinary(request []byte) ([]byte, error) {
+	if session == nil || session.library == nil || session.handle == 0 {
+		return nil, errors.New("osb: runtime session is closed")
+	}
+	return session.library.callRuntimeExecBinary(session.handle, request)
 }
 
 func (session *ClientSession) callExec(request string) (string, error) {

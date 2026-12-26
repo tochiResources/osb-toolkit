@@ -143,6 +143,14 @@ _lib.osbtk_runtime_new.restype = ctypes.c_void_p
 _lib.osbtk_runtime_free.argtypes = [ctypes.c_void_p]
 _lib.osbtk_runtime_exec.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
 _lib.osbtk_runtime_exec.restype = ctypes.c_void_p
+_lib.osbtk_runtime_exec_binary.argtypes = [
+    ctypes.c_void_p,
+    ctypes.c_char_p,
+    ctypes.c_size_t,
+    ctypes.POINTER(ctypes.c_void_p),
+    ctypes.POINTER(ctypes.c_size_t),
+]
+_lib.osbtk_runtime_exec_binary.restype = ctypes.c_int
 
 
 def _take(pointer: int) -> str:
@@ -208,16 +216,21 @@ def call_close(session: int) -> bytes:
     return _binary_result(_lib.osbtk_call_close, session)
 
 
-def exec_value(request: dict[str, Any]) -> dict[str, Any]:
-    """Runs a request dict over the binary frame transport."""
+def _request_bytes(request: dict[str, Any]) -> bytes:
+    """Encodes a request dict, attaching the active filesystem context."""
     from osbtk import wire
 
     if isinstance(request, dict) and "filesystem" not in request:
         from osbtk.bridge import filesystem_context
 
         request = {**request, "filesystem": filesystem_context()}
-    encoded = wire.encode_wire_value(request)
-    response = exec_binary(encoded)
+    return wire.encode_wire_value(request)
+
+
+def _frame_result(response: bytes) -> dict[str, Any]:
+    """Returns the result carried by binary response frames."""
+    from osbtk import wire
+
     for frame in wire.decode_wire_frames(response):
         if frame.kind == wire.FRAME_PROGRESS:
             continue
@@ -230,6 +243,11 @@ def exec_value(request: dict[str, Any]) -> dict[str, Any]:
                 return value
             return {"value": value}
     raise RuntimeError("binary bridge operation returned no result frame")
+
+
+def exec_value(request: dict[str, Any]) -> dict[str, Any]:
+    """Runs a request dict over the binary frame transport."""
+    return _frame_result(exec_binary(_request_bytes(request)))
 
 
 def exec(request_json: str) -> dict[str, Any]:
@@ -304,8 +322,15 @@ class Runtime:
         )
 
     def exec_value(self, request: dict[str, Any]) -> dict[str, Any]:
-        """Runs a request dict against this runtime (runtime handle ABI)."""
-        return self.exec(json.dumps(request))
+        """Runs a request dict against this runtime over the binary transport.
+
+        Operations the runtime does not handle itself (such as ``Beatmap``
+        queries) skip the runtime's JSON value tree.
+        """
+        encoded = _request_bytes(request)
+        return _frame_result(
+            _binary_result(_lib.osbtk_runtime_exec_binary, self._handle, encoded, len(encoded))
+        )
 
     def exec_blob(self, request_json: str, input_bytes: bytes) -> tuple[dict[str, Any], bytes]:
         """Runs a runtime byte-carrying request against the stateless surface."""

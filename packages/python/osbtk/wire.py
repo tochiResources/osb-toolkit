@@ -46,32 +46,99 @@ def _write_len(out: bytearray, length: int) -> None:
     out.extend(struct.pack("<I", length))
 
 
+_PACK_LEN = struct.Struct("<I").pack
+_PACK_TAG_LEN = struct.Struct("<BI").pack
+_PACK_I64 = struct.Struct("<Bq").pack
+_PACK_U64 = struct.Struct("<BQ").pack
+_PACK_F64 = struct.Struct("<Bd").pack
+_I64_MIN = -(1 << 63)
+_I64_END = 1 << 63
+_U64_END = 1 << 64
+_INFINITY = float("inf")
+# Encoded `len + utf8` for map keys, which repeat across every record.
+_KEY_CACHE: dict[str, bytes] = {}
+
+
+def _encoded_key(key: str) -> bytes:
+    cached = _KEY_CACHE.get(key)
+    if cached is None:
+        encoded = key.encode("utf-8")
+        cached = _PACK_LEN(len(encoded)) + encoded
+        if len(_KEY_CACHE) < 4096:
+            _KEY_CACHE[key] = cached
+    return cached
+
+
 def _encode_into(value: Any, out: bytearray) -> None:
+    kind = type(value)
+    # Exact-type fast paths first; subclasses fall through to the checks below.
+    if kind is float:
+        if value != value or value == _INFINITY or value == -_INFINITY:
+            out.append(TAG_NULL)
+        else:
+            out += _PACK_F64(TAG_F64, value)
+        return
+    if kind is int:
+        if _I64_MIN <= value < _I64_END:
+            out += _PACK_I64(TAG_I64, value)
+        elif 0 <= value < _U64_END:
+            out += _PACK_U64(TAG_U64, value)
+        else:
+            raise ValueError("integer is outside the wire 64-bit range")
+        return
+    if kind is dict:
+        _encode_map(value, out)
+        return
+    if kind is list:
+        _encode_list(value, out)
+        return
+    if kind is str:
+        encoded = value.encode("utf-8")
+        if len(encoded) > 0xFFFFFFFF:
+            raise ValueError("wire value is too large")
+        out += _PACK_TAG_LEN(TAG_STR, len(encoded))
+        out += encoded
+        return
     if value is None:
         out.append(TAG_NULL)
         return
+    if kind is bool:
+        out.append(TAG_TRUE if value else TAG_FALSE)
+        return
+    _encode_other(value, out)
+
+
+def _encode_map(value: dict[Any, Any], out: bytearray) -> None:
+    out += _PACK_TAG_LEN(TAG_MAP, len(value))
+    encode = _encode_into
+    encoded_key = _encoded_key
+    for key, item in value.items():
+        if type(key) is not str and not isinstance(key, str):
+            raise TypeError("wire map keys must be strings")
+        out += encoded_key(key)
+        encode(item, out)
+
+
+def _encode_list(value: list[Any] | tuple[Any, ...], out: bytearray) -> None:
+    out += _PACK_TAG_LEN(TAG_ARRAY, len(value))
+    encode = _encode_into
+    for item in value:
+        encode(item, out)
+
+
+def _encode_other(value: Any, out: bytearray) -> None:
     if isinstance(value, bool):
         out.append(TAG_TRUE if value else TAG_FALSE)
         return
     if isinstance(value, int):
-        if -(1 << 63) <= value < (1 << 63):
-            out.append(TAG_I64)
-            out.extend(struct.pack("<q", value))
-        elif 0 <= value < (1 << 64):
-            out.append(TAG_U64)
-            out.extend(struct.pack("<Q", value))
-        else:
-            raise ValueError("integer is outside the wire 64-bit range")
+        _encode_into(int(value), out)
         return
     if isinstance(value, float):
-        if value != value or value in (float("inf"), float("-inf")):
-            out.append(TAG_NULL)
-        else:
-            out.append(TAG_F64)
-            out.extend(struct.pack("<d", value))
+        _encode_into(float(value), out)
         return
     if isinstance(value, str):
-        encoded = value.encode("utf-8")
+        # `str` subclasses (such as string enums) encode their underlying text.
+        encoded = str.encode(value, "utf-8")
         out.append(TAG_STR)
         _write_len(out, len(encoded))
         out.extend(encoded)
@@ -83,21 +150,10 @@ def _encode_into(value: Any, out: bytearray) -> None:
         out.extend(encoded)
         return
     if isinstance(value, (list, tuple)):
-        out.append(TAG_ARRAY)
-        _write_len(out, len(value))
-        for item in value:
-            _encode_into(item, out)
+        _encode_list(value, out)
         return
     if isinstance(value, dict):
-        out.append(TAG_MAP)
-        _write_len(out, len(value))
-        for key, item in value.items():
-            if not isinstance(key, str):
-                raise TypeError("wire map keys must be strings")
-            encoded_key = key.encode("utf-8")
-            _write_len(out, len(encoded_key))
-            out.extend(encoded_key)
-            _encode_into(item, out)
+        _encode_map(value, out)
         return
     # Model-like objects (e.g. pydantic models or option dataclasses) encode via to_dict.
     to_dict = getattr(value, "to_dict", None)

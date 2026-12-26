@@ -17,9 +17,9 @@ namespace tochiRes.osbTK;
 
 /// <summary>
 /// The bridge transport: implements the generated client's HTTP-client interfaces
-/// by routing every call to the native JSON bridge - <c>osbtk_exec</c>, or
-/// <c>osbtk_runtime_exec</c> when a runtime handle is bound - instead of the
-/// network. The operation name is the last path segment, which is exactly the
+/// by routing every call to the native binary bridge - <c>osbtk_exec_binary</c>,
+/// or <c>osbtk_runtime_exec_binary</c> when a runtime handle is bound - instead
+/// of the network. The operation name is the last path segment, which is exactly the
 /// native <c>op</c>.
 /// </summary>
 internal sealed class osbTKTransport : ISynchronousClient, IAsynchronousClient
@@ -175,20 +175,12 @@ internal sealed class osbTKTransport : ISynchronousClient, IAsynchronousClient
         {
             request["filesystem"] = FilesystemContext;
         }
-        string responseJson;
-        JToken token;
-        if (_sb is null)
-        {
-            byte[] responseBytes = NativeFacade.ExecBinary(WireCodec.EncodeObject(request));
-            token = DecodeBinaryResponse(responseBytes);
-            responseJson = token.ToString(Formatting.None);
-        }
-        else
-        {
-            string requestJson = request.ToString(Formatting.None);
-            responseJson = _sb.Exec(requestJson);
-            token = JToken.Parse(responseJson);
-        }
+        byte[] requestBytes = WireCodec.EncodeObject(request);
+        byte[] responseBytes = _sb is null
+            ? NativeFacade.ExecBinary(requestBytes)
+            : _sb.ExecBinary(requestBytes);
+        JToken token = DecodeBinaryResponse(responseBytes);
+        string responseJson = token.ToString(Formatting.None);
 
         if (token is JObject error && error.TryGetValue("error", out JToken? message))
         {

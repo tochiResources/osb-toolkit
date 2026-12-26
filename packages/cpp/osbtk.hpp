@@ -86,6 +86,8 @@ public:
         runtime_new_ = reinterpret_cast<RuntimeNewFn>(symbol("osbtk_runtime_new"));
         runtime_free_ = reinterpret_cast<RuntimeFreeFn>(symbol("osbtk_runtime_free"));
         runtime_exec_ = reinterpret_cast<RuntimeExecFn>(symbol("osbtk_runtime_exec"));
+        runtime_exec_binary_ =
+            reinterpret_cast<RuntimeBinaryFn>(symbol("osbtk_runtime_exec_binary"));
     }
 
     ~Library() { close(); }
@@ -152,6 +154,20 @@ public:
     std::string runtime_exec(void* handle, const std::string& request) const {
         return take(runtime_exec_(handle, request.c_str()));
     }
+    /// Runs a binary wire request against a runtime handle and returns raw
+    /// response frames.
+    std::vector<std::uint8_t> runtime_exec_binary(
+        void* handle, const std::vector<std::uint8_t>& request) const {
+        std::uint8_t* out_data = nullptr;
+        std::size_t out_len = 0;
+        runtime_exec_binary_(
+            handle,
+            request.empty() ? nullptr : request.data(),
+            request.size(),
+            &out_data,
+            &out_len);
+        return take_bytes(out_data, out_len);
+    }
 
 private:
     using VersionFn = char* (*)();
@@ -174,6 +190,12 @@ private:
     using RuntimeNewFn = void* (*)(double, double);
     using RuntimeFreeFn = void (*)(void*);
     using RuntimeExecFn = char* (*)(void*, const char*);
+    using RuntimeBinaryFn = int (*)(
+        void*,
+        const std::uint8_t*,
+        std::size_t,
+        std::uint8_t**,
+        std::size_t*);
 
     void* handle_ = nullptr;
     VersionFn version_ = nullptr;
@@ -188,6 +210,7 @@ private:
     RuntimeNewFn runtime_new_ = nullptr;
     RuntimeFreeFn runtime_free_ = nullptr;
     RuntimeExecFn runtime_exec_ = nullptr;
+    RuntimeBinaryFn runtime_exec_binary_ = nullptr;
 
     static std::string default_library_path() {
         if (const char* configured = std::getenv("OSBTK_NATIVE_LIB")) {
@@ -284,6 +307,13 @@ public:
 
     std::string exec(const std::string& request) const {
         return library_->runtime_exec(handle_, with_filesystem_context(request));
+    }
+
+    /// Runs a binary wire request (see `osbtk/sdk/wire.hpp`) and returns raw
+    /// response frames. Operations the runtime does not handle itself skip its
+    /// JSON value tree.
+    std::vector<std::uint8_t> exec_binary(const std::vector<std::uint8_t>& request) const {
+        return library_->runtime_exec_binary(handle_, request);
     }
 
 private:

@@ -69,7 +69,9 @@ public final class ClientSessions {
             }
         };
         ApiClient created =
-                createApiClient(request -> NativeBridge.runtimeExec(handle, request), null);
+                createApiClient(
+                        request -> NativeBridge.runtimeExec(handle, request),
+                        request -> NativeBridge.runtimeExecBinary(handle, request));
         holder[0] = created;
         ClientSession session = new ClientSession(created, handle, remove);
         RUNTIME_SESSIONS.put(created, session);

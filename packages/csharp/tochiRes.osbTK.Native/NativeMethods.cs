@@ -28,6 +28,7 @@ internal static unsafe class NativeMethods
     private static readonly delegate* unmanaged[Cdecl]<double, double, IntPtr> RuntimeNewFn;
     private static readonly delegate* unmanaged[Cdecl]<IntPtr, void> RuntimeFreeFn;
     private static readonly delegate* unmanaged[Cdecl]<IntPtr, IntPtr, IntPtr> RuntimeExecFn;
+    private static readonly delegate* unmanaged[Cdecl]<IntPtr, byte*, nuint, IntPtr*, nuint*, int> RuntimeExecBinaryFn;
 
     static NativeMethods()
     {
@@ -44,6 +45,7 @@ internal static unsafe class NativeMethods
         RuntimeNewFn = (delegate* unmanaged[Cdecl]<double, double, IntPtr>)Export(library, "osbtk_runtime_new");
         RuntimeFreeFn = (delegate* unmanaged[Cdecl]<IntPtr, void>)Export(library, "osbtk_runtime_free");
         RuntimeExecFn = (delegate* unmanaged[Cdecl]<IntPtr, IntPtr, IntPtr>)Export(library, "osbtk_runtime_exec");
+        RuntimeExecBinaryFn = (delegate* unmanaged[Cdecl]<IntPtr, byte*, nuint, IntPtr*, nuint*, int>)Export(library, "osbtk_runtime_exec_binary");
     }
 
     public static string Version() => Take(VersionFn());
@@ -166,6 +168,22 @@ internal static unsafe class NativeMethods
         finally
         {
             Marshal.FreeHGlobal(input);
+        }
+    }
+
+    /// <summary>
+    /// Runs a binary wire request against a runtime handle and returns framed
+    /// binary response bytes.
+    /// </summary>
+    public static byte[] RuntimeExecBinary(IntPtr sb, byte[] request)
+    {
+        byte[] payload = request ?? Array.Empty<byte>();
+        fixed (byte* requestPtr = payload)
+        {
+            IntPtr data = IntPtr.Zero;
+            nuint dataLength = 0;
+            RuntimeExecBinaryFn(sb, requestPtr, (nuint)payload.Length, &data, &dataLength);
+            return TakeBytes(data, dataLength);
         }
     }
 

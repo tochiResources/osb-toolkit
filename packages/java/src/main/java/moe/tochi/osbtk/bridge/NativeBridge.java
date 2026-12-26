@@ -35,6 +35,7 @@ public final class NativeBridge {
     private static final MethodHandle RUNTIME_NEW;
     private static final MethodHandle RUNTIME_FREE;
     private static final MethodHandle RUNTIME_EXEC;
+    private static final MethodHandle RUNTIME_EXEC_BINARY;
 
     static {
         String library = findLibrary();
@@ -113,6 +114,16 @@ public final class NativeBridge {
                 downcall(
                         "osbtk_runtime_exec",
                         FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.ADDRESS));
+        RUNTIME_EXEC_BINARY =
+                downcall(
+                        "osbtk_runtime_exec_binary",
+                        FunctionDescriptor.of(
+                                ValueLayout.JAVA_INT,
+                                ValueLayout.ADDRESS,
+                                ValueLayout.ADDRESS,
+                                ValueLayout.JAVA_LONG,
+                                ValueLayout.ADDRESS,
+                                ValueLayout.ADDRESS));
     }
 
     private NativeBridge() {}
@@ -260,6 +271,27 @@ public final class NativeBridge {
         try (Arena arena = Arena.ofConfined()) {
             MemorySegment argument = arena.allocateFrom(request);
             return take((MemorySegment) RUNTIME_EXEC.invoke(handle, argument));
+        } catch (Throwable error) {
+            throw new IllegalStateException(error);
+        }
+    }
+
+    /**
+     * Runs a binary wire request against a runtime handle and returns framed
+     * response bytes. Operations the runtime does not handle itself skip its
+     * JSON value tree.
+     */
+    public static byte[] runtimeExecBinary(MemorySegment handle, byte[] request) {
+        byte[] payload = request == null ? new byte[0] : request;
+        try (Arena arena = Arena.ofConfined()) {
+            MemorySegment input = arena.allocate(Math.max(payload.length, 1));
+            if (payload.length > 0) {
+                MemorySegment.copy(payload, 0, input, ValueLayout.JAVA_BYTE, 0, payload.length);
+            }
+            MemorySegment outData = arena.allocate(ValueLayout.ADDRESS);
+            MemorySegment outLen = arena.allocate(ValueLayout.JAVA_LONG);
+            RUNTIME_EXEC_BINARY.invoke(handle, input, (long) payload.length, outData, outLen);
+            return takeBytes(outData, outLen);
         } catch (Throwable error) {
             throw new IllegalStateException(error);
         }

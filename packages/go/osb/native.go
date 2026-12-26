@@ -27,6 +27,8 @@ type nativeLibrary struct {
 	runtimeNew   func(float64, float64) uintptr
 	runtimeFree  func(uintptr)
 	runtimeExec  func(uintptr, *byte) *byte
+	// runtimeExecBinaryFn runs a binary wire request against a runtime handle.
+	runtimeExecBinaryFn func(uintptr, *byte, uintptr, **byte, *uintptr) int32
 }
 
 var (
@@ -116,6 +118,7 @@ func loadNative() (*nativeLibrary, error) {
 		purego.RegisterLibFunc(&library.runtimeNew, handle, "osbtk_runtime_new")
 		purego.RegisterLibFunc(&library.runtimeFree, handle, "osbtk_runtime_free")
 		purego.RegisterLibFunc(&library.runtimeExec, handle, "osbtk_runtime_exec")
+		purego.RegisterLibFunc(&library.runtimeExecBinaryFn, handle, "osbtk_runtime_exec_binary")
 		nativeLib = library
 	})
 	return nativeLib, nativeErr
@@ -195,6 +198,18 @@ func (library *nativeLibrary) callExecBinary(request []byte) ([]byte, error) {
 	var outData *byte
 	var outLen uintptr
 	library.execBinaryFn(&buffer[0], uintptr(len(request)), &outData, &outLen)
+	runtime.KeepAlive(buffer)
+	return library.takeBytes(outData, outLen), nil
+}
+
+func (library *nativeLibrary) callRuntimeExecBinary(handle uintptr, request []byte) ([]byte, error) {
+	buffer := request
+	if len(buffer) == 0 {
+		buffer = []byte{0}
+	}
+	var outData *byte
+	var outLen uintptr
+	library.runtimeExecBinaryFn(handle, &buffer[0], uintptr(len(request)), &outData, &outLen)
 	runtime.KeepAlive(buffer)
 	return library.takeBytes(outData, outLen), nil
 }
