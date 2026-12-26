@@ -249,7 +249,7 @@ class Beatmap(Disposable, ABC):
         """Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
 
         Args:
-            audioOffset: Additional timing offset in milliseconds added to every event.
+            audioOffset: osu!'s audio offset in milliseconds: a positive value moves every event that much earlier relative to the music.
 
         Returns:
             The resolved hitsound timeline
@@ -261,7 +261,7 @@ class Beatmap(Disposable, ABC):
         """Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
 
         Args:
-            audioOffset: Additional timing offset in milliseconds added to every event.
+            audioOffset: osu!'s audio offset in milliseconds: a positive value moves every event that much earlier relative to the music.
 
         Returns:
             The resolved hitsound timeline

@@ -442,7 +442,8 @@ class BeatmapCreateOptions:
 @dataclass
 class BeatmapHitsoundOptions:
     """A request to resolve a beatmap's hitsound timeline."""
-    # Additional timing offset in milliseconds added to every event.
+    # osu!'s audio offset in milliseconds: a positive value moves every
+    # event that much earlier relative to the music.
     audioOffset: Optional[float] = None
     # The mapset folder (or `.osz` archive / `.osu` file) used for beatmap
     # hitsound samples that select a custom sample bank.

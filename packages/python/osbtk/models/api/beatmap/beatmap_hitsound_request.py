@@ -31,7 +31,7 @@ class BeatmapHitsoundRequest(BaseModel):
     """
     A request to resolve a beatmap's hitsound timeline.
     """ # noqa: E501
-    audio_offset: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Additional timing offset in milliseconds added to every event.", alias="audioOffset")
+    audio_offset: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="osu!'s audio offset in milliseconds: a positive value moves every event that much earlier relative to the music.", alias="audioOffset")
     beatmap: Beatmap = Field(description="The beatmap whose hit objects are resolved.")
     mapset_path: Optional[StrictStr] = Field(default=None, description="The mapset folder (or `.osz` archive / `.osu` file) used for beatmap hitsound samples that select a custom sample bank.", alias="mapsetPath")
     skin_hitsounds: Optional[StrictBool] = Field(default=None, description="Prefer the skin's samples over the mapset's samples.", alias="skinHitsounds")

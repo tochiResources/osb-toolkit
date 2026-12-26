@@ -30,7 +30,7 @@ class GameplayOptions(BaseModel):
     Options for rendering the beatmap's osu! hit objects and replay over a video.
     """ # noqa: E501
     approach_circle: Optional[StrictBool] = Field(default=True, description="Whether to draw approach circles.", alias="approachCircle")
-    audio_offset: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="Additional audio/timing offset in milliseconds applied to all hit objects.", alias="audioOffset")
+    audio_offset: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="osu!'s audio offset in milliseconds: a positive value shows hit objects and plays hitsounds that much earlier relative to the music. Media exports move the music instead (later by this many real milliseconds, as osu! does for the whole gameplay clock); gameplay sprites built into a storyboard move their times earlier.", alias="audioOffset")
     combo_numbers: Optional[StrictBool] = Field(default=True, description="Whether to draw combo numbers.", alias="comboNumbers")
     cursor: Optional[StrictBool] = Field(default=True, description="Whether to draw the replay cursor.")
     cursor_trail: Optional[StrictBool] = Field(default=True, description="Whether to draw the replay cursor trail.", alias="cursorTrail")
