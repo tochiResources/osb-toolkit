@@ -282,6 +282,7 @@ Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers,
 
 ```ts [TypeScript]
 const result = Parsing.parseStoryboard(text);
+const result = Parsing.parseStoryboard(text, options);
 ```
 
 ```ts [WebAssembly]
@@ -290,34 +291,39 @@ const result = Parsing.parseStoryboard(options);
 
 ```csharp [C#]
 var result = Parsing.ParseStoryboard(text);
+var result = Parsing.ParseStoryboard(text, options);
 ```
 
 ```java [Java]
 var result = Parsing.parseStoryboard(text);
+var result = Parsing.parseStoryboard(text, options);
 ```
 
 ```python [Python]
 result = Parsing.parse_storyboard(text)
+result = Parsing.parse_storyboard(text, options)
 ```
 
 ```go [Go]
-result, _, err := client.Parsing.ParseStoryboard(ctx, options.TextRequestOptions{Text: text})
+result, _, err := client.Parsing.ParseStoryboard(ctx, options.ParseStoryboardOptions{Text: text})
 ```
 
 ```rust [Rust]
-let result = Parsing::parse_storyboard(TextRequestOptions::new(text))?;
+let result = Parsing::parse_storyboard(ParseStoryboardOptions::new(text))?;
 ```
 
 ```cpp [C++]
 auto result = Parsing::parse_storyboard(text);
+auto result = Parsing::parse_storyboard(text, options);
 ```
 
 :::
 
-**Parameters** (the fields of `TextRequestOptions`)
+**Parameters** (the fields of `ParseStoryboardOptions`)
 
-| Name                                                                        | Type     | Required | Description       |
-| --------------------------------------------------------------------------- | -------- | -------- | ----------------- |
-| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go) | `string` | yes      | The text payload. |
+| Name                                                                                                        | Type                | Required | Description                                                                                                                        |
+| ----------------------------------------------------------------------------------------------------------- | ------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `detectLoops` (TypeScript, WebAssembly, Java, Python) · `DetectLoops` (C#, Go) · `detect_loops` (Rust, C++) | `boolean` \| `null` |          | Detect consistently repeating commands and turn them into loop groups (default `true`; `false` keeps the authored command layout). |
+| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go)                                 | `string`            | yes      | The `.osb` or `.osu [Events]` text payload.                                                                                        |
 
 **Returns** [Storyboard](/reference/sdk/models/s#Storyboard): The parsed storyboard

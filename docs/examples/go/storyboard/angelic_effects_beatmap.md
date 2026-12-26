@@ -28,6 +28,7 @@ import (
 
 	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
+	osbClientCore "github.com/tochiResources/osb-toolkit/packages/go/osb/client/core"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
@@ -37,10 +38,6 @@ import (
 // timing window in the showcase map.
 func AddHitobjectFollow(ctx context.Context, generator *osbClientRuntime.Generator, client *clientkit.Client, hitObjects []osb.HitObject) error {
 	if _, _, err := generator.Seed(ctx, options.RandomSeedOptions{Seed: 0}); err != nil {
-		return err
-	}
-	beatmap, _, err := generator.GetBeatmap(ctx, options.BeatmapNameOptions{Name: "Astral Voyager"})
-	if err != nil {
 		return err
 	}
 	layerName := "spotlights follow"
@@ -168,11 +165,11 @@ func AddHitobjectFollow(ctx context.Context, generator *osbClientRuntime.Generat
 					if complete {
 						segmentEnd = hit.EndTime
 					}
-					startPosition, _, err := beatmap.HitObjectPositionAt(ctx, options.NewHitObjectPositionOptions(int32(index), time))
+					startPosition, _, err := client.OsuPlayfield.HitObjectPositionAt(ctx, options.NewHitObjectPositionOptions(hit, time))
 					if err != nil {
 						return err
 					}
-					endPosition, _, err := beatmap.HitObjectPositionAt(ctx, options.NewHitObjectPositionOptions(int32(index), segmentEnd))
+					endPosition, _, err := client.OsuPlayfield.HitObjectPositionAt(ctx, options.NewHitObjectPositionOptions(hit, segmentEnd))
 					if err != nil {
 						return err
 					}
@@ -258,10 +255,7 @@ func AddHitobjectHighlight(ctx context.Context, generator *osbClientRuntime.Gene
 	if _, _, err := generator.Seed(ctx, options.RandomSeedOptions{Seed: 0}); err != nil {
 		return err
 	}
-	beatmap, _, err := generator.GetBeatmap(ctx, options.BeatmapNameOptions{Name: "Astral Voyager"})
-	if err != nil {
-		return err
-	}
+	playfield := new(osbClientCore.OsuPlayfield)
 	layerName := "spotlights highlight"
 	foreground := osb.OSBLAYER_FOREGROUND
 	layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &foreground})
@@ -317,8 +311,7 @@ func AddHitobjectHighlight(ctx context.Context, generator *osbClientRuntime.Gene
 		}
 
 		positions := map[float64]osb.Vector2{}
-		for hitIndex := range hitObjects {
-			hit := hitObjects[hitIndex]
+		for _, hit := range hitObjects {
 			if startTime != 0 || endTime != 0 {
 				if hit.StartTime < startTime-5 || endTime-5 <= hit.StartTime {
 					continue
@@ -326,7 +319,7 @@ func AddHitobjectHighlight(ctx context.Context, generator *osbClientRuntime.Gene
 			}
 			offset := hit.StackOffset
 			positionAt := func(time float64) (osb.Vector2, error) {
-				position, _, err := beatmap.HitObjectPositionAt(ctx, options.NewHitObjectPositionOptions(int32(hitIndex), time))
+				position, _, err := playfield.HitObjectPositionAt(ctx, options.NewHitObjectPositionOptions(hit, time))
 				if err != nil {
 					return osb.Vector2{}, err
 				}
@@ -399,6 +392,7 @@ import (
 
 	helpers "github.com/tochiResources/osb-toolkit/examples/go"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
+	osbClientCore "github.com/tochiResources/osb-toolkit/packages/go/osb/client/core"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
@@ -410,10 +404,6 @@ AddHitobjectFollow authors the spotlight followers for every configured timing w
 ```go
 func AddHitobjectFollow(ctx context.Context, generator *osbClientRuntime.Generator, client *clientkit.Client, hitObjects []osb.HitObject) error {
 	if _, _, err := generator.Seed(ctx, options.RandomSeedOptions{Seed: 0}); err != nil {
-		return err
-	}
-	beatmap, _, err := generator.GetBeatmap(ctx, options.BeatmapNameOptions{Name: "Astral Voyager"})
-	if err != nil {
 		return err
 	}
 	layerName := "spotlights follow"
@@ -541,11 +531,11 @@ func AddHitobjectFollow(ctx context.Context, generator *osbClientRuntime.Generat
 					if complete {
 						segmentEnd = hit.EndTime
 					}
-					startPosition, _, err := beatmap.HitObjectPositionAt(ctx, options.NewHitObjectPositionOptions(int32(index), time))
+					startPosition, _, err := client.OsuPlayfield.HitObjectPositionAt(ctx, options.NewHitObjectPositionOptions(hit, time))
 					if err != nil {
 						return err
 					}
-					endPosition, _, err := beatmap.HitObjectPositionAt(ctx, options.NewHitObjectPositionOptions(int32(index), segmentEnd))
+					endPosition, _, err := client.OsuPlayfield.HitObjectPositionAt(ctx, options.NewHitObjectPositionOptions(hit, segmentEnd))
 					if err != nil {
 						return err
 					}
@@ -633,10 +623,7 @@ func AddHitobjectHighlight(ctx context.Context, generator *osbClientRuntime.Gene
 	if _, _, err := generator.Seed(ctx, options.RandomSeedOptions{Seed: 0}); err != nil {
 		return err
 	}
-	beatmap, _, err := generator.GetBeatmap(ctx, options.BeatmapNameOptions{Name: "Astral Voyager"})
-	if err != nil {
-		return err
-	}
+	playfield := new(osbClientCore.OsuPlayfield)
 	layerName := "spotlights highlight"
 	foreground := osb.OSBLAYER_FOREGROUND
 	layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &foreground})
@@ -692,8 +679,7 @@ func AddHitobjectHighlight(ctx context.Context, generator *osbClientRuntime.Gene
 		}
 
 		positions := map[float64]osb.Vector2{}
-		for hitIndex := range hitObjects {
-			hit := hitObjects[hitIndex]
+		for _, hit := range hitObjects {
 			if startTime != 0 || endTime != 0 {
 				if hit.StartTime < startTime-5 || endTime-5 <= hit.StartTime {
 					continue
@@ -701,7 +687,7 @@ func AddHitobjectHighlight(ctx context.Context, generator *osbClientRuntime.Gene
 			}
 			offset := hit.StackOffset
 			positionAt := func(time float64) (osb.Vector2, error) {
-				position, _, err := beatmap.HitObjectPositionAt(ctx, options.NewHitObjectPositionOptions(int32(hitIndex), time))
+				position, _, err := playfield.HitObjectPositionAt(ctx, options.NewHitObjectPositionOptions(hit, time))
 				if err != nil {
 					return osb.Vector2{}, err
 				}

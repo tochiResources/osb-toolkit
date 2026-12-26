@@ -487,6 +487,7 @@ The knobs controlling an optimization pass (all default to `false`/none).
 | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- | -------- | -------------------------------------------------------------------------------------------------------------------- |
 | `deduplicate` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Deduplicate` (C#, Go)                                                     | `boolean` \| `null` |          | Remove commands identical to an earlier command of the same type.                                                    |
 | `deduplicateSprites` (TypeScript, WebAssembly, Java, Python) · `DeduplicateSprites` (C#, Go) · `deduplicate_sprites` (Rust, C++)              | `boolean` \| `null` |          | Remove sprites identical to an earlier sprite on the same layer.                                                     |
+| `detectLoops` (TypeScript, WebAssembly, Java, Python) · `DetectLoops` (C#, Go) · `detect_loops` (Rust, C++)                                   | `boolean` \| `null` |          | Detect consistently repeating commands and turn them into loop groups.                                               |
 | `flattenLoops` (TypeScript, WebAssembly, Java, Python) · `FlattenLoops` (C#, Go) · `flatten_loops` (Rust, C++)                                | `boolean` \| `null` |          | Expand loop groups into repeated top-level commands.                                                                 |
 | `flattenTriggers` (TypeScript, WebAssembly, Java, Python) · `FlattenTriggers` (C#, Go) · `flatten_triggers` (Rust, C++)                       | `boolean` \| `null` |          | Expand trigger groups into top-level commands.                                                                       |
 | `mergeAdjacent` (TypeScript, WebAssembly, Java, Python) · `MergeAdjacent` (C#, Go) · `merge_adjacent` (Rust, C++)                             | `boolean` \| `null` |          | Merge a command with the next when they are continuous.                                                              |
@@ -589,19 +590,20 @@ reducing it.
 
 The effect of an optimization pass.
 
-| Name                                                                                                                                | Type      | Required | Description                                       |
-| ----------------------------------------------------------------------------------------------------------------------------------- | --------- | -------- | ------------------------------------------------- |
-| `commandsAfter` (TypeScript, WebAssembly, Java, Python) · `CommandsAfter` (C#, Go) · `commands_after` (Rust, C++)                   | `integer` | yes      | The command count after optimizing.               |
-| `commandsBefore` (TypeScript, WebAssembly, Java, Python) · `CommandsBefore` (C#, Go) · `commands_before` (Rust, C++)                | `integer` | yes      | The command count before optimizing.              |
-| `deduplicated` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Deduplicated` (C#, Go)                                         | `integer` | yes      | Commands removed as duplicates.                   |
-| `loopsFlattened` (TypeScript, WebAssembly, Java, Python) · `LoopsFlattened` (C#, Go) · `loops_flattened` (Rust, C++)                | `integer` | yes      | Loop groups flattened into top-level commands.    |
-| `merged` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Merged` (C#, Go)                                                     | `integer` | yes      | Commands merged into a neighbour.                 |
-| `removed` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Removed` (C#, Go)                                                   | `integer` | yes      | Commands removed as redundant.                    |
-| `split` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Split` (C#, Go)                                                       | `integer` | yes      | Extra commands introduced by splitting.           |
-| `spritesDeduplicated` (TypeScript, WebAssembly, Java, Python) · `SpritesDeduplicated` (C#, Go) · `sprites_deduplicated` (Rust, C++) | `integer` | yes      | Sprites removed as duplicates.                    |
-| `spritesInvisible` (TypeScript, WebAssembly, Java, Python) · `SpritesInvisible` (C#, Go) · `sprites_invisible` (Rust, C++)          | `integer` | yes      | Sprites removed because they are never drawn.     |
-| `spritesSorted` (TypeScript, WebAssembly, Java, Python) · `SpritesSorted` (C#, Go) · `sprites_sorted` (Rust, C++)                   | `integer` | yes      | Sprites reordered by their earliest command time. |
-| `triggersFlattened` (TypeScript, WebAssembly, Java, Python) · `TriggersFlattened` (C#, Go) · `triggers_flattened` (Rust, C++)       | `integer` | yes      | Trigger groups flattened into top-level commands. |
+| Name                                                                                                                                | Type      | Required | Description                                                  |
+| ----------------------------------------------------------------------------------------------------------------------------------- | --------- | -------- | ------------------------------------------------------------ |
+| `commandsAfter` (TypeScript, WebAssembly, Java, Python) · `CommandsAfter` (C#, Go) · `commands_after` (Rust, C++)                   | `integer` | yes      | The command count after optimizing.                          |
+| `commandsBefore` (TypeScript, WebAssembly, Java, Python) · `CommandsBefore` (C#, Go) · `commands_before` (Rust, C++)                | `integer` | yes      | The command count before optimizing.                         |
+| `deduplicated` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Deduplicated` (C#, Go)                                         | `integer` | yes      | Commands removed as duplicates.                              |
+| `loopsDetected` (TypeScript, WebAssembly, Java, Python) · `LoopsDetected` (C#, Go) · `loops_detected` (Rust, C++)                   | `integer` | yes      | Repeating command runs detected and turned into loop groups. |
+| `loopsFlattened` (TypeScript, WebAssembly, Java, Python) · `LoopsFlattened` (C#, Go) · `loops_flattened` (Rust, C++)                | `integer` | yes      | Loop groups flattened into top-level commands.               |
+| `merged` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Merged` (C#, Go)                                                     | `integer` | yes      | Commands merged into a neighbour.                            |
+| `removed` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Removed` (C#, Go)                                                   | `integer` | yes      | Commands removed as redundant.                               |
+| `split` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Split` (C#, Go)                                                       | `integer` | yes      | Extra commands introduced by splitting.                      |
+| `spritesDeduplicated` (TypeScript, WebAssembly, Java, Python) · `SpritesDeduplicated` (C#, Go) · `sprites_deduplicated` (Rust, C++) | `integer` | yes      | Sprites removed as duplicates.                               |
+| `spritesInvisible` (TypeScript, WebAssembly, Java, Python) · `SpritesInvisible` (C#, Go) · `sprites_invisible` (Rust, C++)          | `integer` | yes      | Sprites removed because they are never drawn.                |
+| `spritesSorted` (TypeScript, WebAssembly, Java, Python) · `SpritesSorted` (C#, Go) · `sprites_sorted` (Rust, C++)                   | `integer` | yes      | Sprites reordered by their earliest command time.            |
+| `triggersFlattened` (TypeScript, WebAssembly, Java, Python) · `TriggersFlattened` (C#, Go) · `triggers_flattened` (Rust, C++)       | `integer` | yes      | Trigger groups flattened into top-level commands.            |
 
 ## OptimizeStoryboardRequest {#OptimizeStoryboardRequest}
 

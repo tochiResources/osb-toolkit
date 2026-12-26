@@ -19,5 +19,5 @@ below explains one example section by section and ends with its complete source.
 | [C#](./csharp/) | 51 |
 | [Java](./java/) | 50 |
 | [Go](./go/) | 49 |
-| [Rust](./rust/) | 47 |
+| [Rust](./rust/) | 48 |
 | [C++](./cpp/) | 46 |

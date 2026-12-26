@@ -100,6 +100,17 @@ generated storyboard of 4,000 sprites, and prints one `BENCH {json}` line.
 cargo run --release --manifest-path examples/rust/Cargo.toml --example benchmark
 ```
 
+[`benchmark/media.rs`](./benchmark/media) is the retained media benchmark:
+it exports a 15-second clip from a beatmap's preview time to video, GIF and PNG
+frames and prints a `MEDIA {json}` line. `yarn bench:media` runs it across every
+real storyboard fixture and retains the outputs under `artifacts/media-bench/`;
+it is local-only and never part of CI. See
+[the benchmarks page](https://github.com/tochiResources/osb-toolkit/blob/dev/docs/benchmarks.md#media-export-clips-retained-outputs).
+
+```bash
+yarn bench:media
+```
+
 ## Running
 
 Run any example from the repository root with Cargo's `--manifest-path` option:
@@ -161,6 +172,7 @@ cargo check --manifest-path examples/rust/Cargo.toml --examples
 ```
 
 The shared `helpers::attempt` wrapper captures host or environment failures
-(such as a missing `ffmpeg` for media examples) as an `unavailable` message
-instead of aborting the example. On a native host with the toolkit runtime and
-`ffmpeg` available, all examples run to completion.
+(such as a missing explicit `ffmpegPath` for an unsupported media format) as
+an `unavailable` message instead of aborting the example. Media encoding is
+native-first; on a native host with the toolkit runtime available, all
+examples run to completion without `ffmpeg` unless they explicitly opt into it.

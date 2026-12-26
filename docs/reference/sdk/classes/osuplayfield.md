@@ -19,6 +19,7 @@ A library class: its methods are called on the class itself.
 | [getStoryboardSize](#getStoryboardSize)                         | Return the compact storyboard canvas size used for playfield conversion (640x480).                                                        |
 | [getStoryboardWidescreenBounds](#getStoryboardWidescreenBounds) | Return the widescreen storyboard bounds in storyboard coordinates: (-107, 0) to (747, 480).                                               |
 | [getStoryboardWidescreenSize](#getStoryboardWidescreenSize)     | Return the widescreen storyboard canvas size (854x480).                                                                                   |
+| [hitObjectPositionAt](#hitObjectPositionAt)                     | Return a hit object's position in osu! playfield coordinates at a time, following slider paths and repeats.                               |
 
 ## getCentre {#getCentre}
 
@@ -439,3 +440,52 @@ auto result = OsuPlayfield::get_storyboard_widescreen_size();
 :::
 
 **Returns** [Vector2](/reference/sdk/models/v#Vector2): The widescreen storyboard size (854x480)
+
+## hitObjectPositionAt {#hitObjectPositionAt}
+
+Return a hit object's position in osu! playfield coordinates at a time, following slider paths and repeats.
+
+::: code-group
+
+```ts [TypeScript]
+const result = OsuPlayfield.hitObjectPositionAt(hitObject, time);
+```
+
+```ts [WebAssembly]
+const result = OsuPlayfield.hitObjectPositionAt(options);
+```
+
+```csharp [C#]
+var result = OsuPlayfield.HitObjectPositionAt(hitObject, time);
+```
+
+```java [Java]
+var result = OsuPlayfield.hitObjectPositionAt(hitObject, time);
+```
+
+```python [Python]
+result = OsuPlayfield.hit_object_position_at(hitObject, time)
+```
+
+```go [Go]
+result, _, err := client.OsuPlayfield.HitObjectPositionAt(ctx, options.HitObjectPositionOptions{HitObject: hitObject, Time: time})
+```
+
+```rust [Rust]
+let result = OsuPlayfield::hit_object_position_at(HitObjectPositionOptions::new(hit_object, time))?;
+```
+
+```cpp [C++]
+auto result = OsuPlayfield::hit_object_position_at(hit_object, time);
+```
+
+:::
+
+**Parameters** (the fields of `HitObjectPositionOptions`)
+
+| Name                                                                                                  | Type                                           | Required | Description                                                           |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | --------------------------------------------------------------------- |
+| `hitObject` (TypeScript, WebAssembly, Java, Python) · `HitObject` (C#, Go) · `hit_object` (Rust, C++) | [HitObject](/reference/sdk/models/h#HitObject) | yes      | The hit object to sample (only this object is sent, not its beatmap). |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)                           | `number`                                       | yes      | The query time in milliseconds.                                       |
+
+**Returns** [Vector2](/reference/sdk/models/v#Vector2): The hit object's position

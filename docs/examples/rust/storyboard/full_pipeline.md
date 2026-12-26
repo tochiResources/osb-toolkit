@@ -712,14 +712,13 @@ use osb_sdk::models::{
     OsbOrigin, Vector2,
 };
 use osb_sdk::osb_client::{
-    Beatmap, BeatmapNameOptions, CommandOptions, CreateSpriteOptions, Generator,
-    LayerHandleOptions, Math, RandomIntOptions,
+    CommandOptions, CreateSpriteOptions, Generator, LayerHandleOptions, Math, OsuPlayfield,
+    RandomIntOptions,
 };
 
 #[allow(clippy::too_many_arguments)]
 fn follow(
     generator: &mut Generator,
-    beatmap: &Beatmap,
     layer_name: &str,
     osb_layer: OsbLayer,
     hit_objects: &[HitObject],
@@ -779,8 +778,8 @@ fn follow(
                 if complete {
                     segment_end = hit.end_time;
                 }
-                let start_pos = beatmap.hit_object_position_at((index as i32, time))?;
-                let end_pos = beatmap.hit_object_position_at((index as i32, segment_end))?;
+                let start_pos = OsuPlayfield::hit_object_position_at((hit.clone(), time))?;
+                let end_pos = OsuPlayfield::hit_object_position_at((hit.clone(), segment_end))?;
                 slider_segments.push((time, segment_end, start_pos, end_pos));
                 if complete {
                     break;
@@ -894,7 +893,6 @@ pub fn add_hitobject_follow(
     hit_objects: &[HitObject],
 ) -> Result<(), osb_sdk::Error> {
     generator.seed(0)?;
-    let beatmap = generator.get_beatmap(BeatmapNameOptions::new("Astral Voyager".to_string()))?;
     let layer_name = "spotlights follow";
     let osb_layer = OsbLayer::Background;
 ```
@@ -904,7 +902,6 @@ Short intro/break flashes.
 ```rust
 follow(
     generator,
-    &beatmap,
     layer_name,
     osb_layer,
     hit_objects,
@@ -920,7 +917,6 @@ follow(
 )?;
 follow(
     generator,
-    &beatmap,
     layer_name,
     osb_layer,
     hit_objects,
@@ -936,7 +932,6 @@ follow(
 )?;
 follow(
     generator,
-    &beatmap,
     layer_name,
     osb_layer,
     hit_objects,
@@ -952,7 +947,6 @@ follow(
 )?;
 follow(
     generator,
-    &beatmap,
     layer_name,
     osb_layer,
     hit_objects,
@@ -973,7 +967,6 @@ First highlight phrase and its shifted repeat.
 ```rust
 follow(
     generator,
-    &beatmap,
     layer_name,
     osb_layer,
     hit_objects,
@@ -989,7 +982,6 @@ follow(
 )?;
 follow(
     generator,
-    &beatmap,
     layer_name,
     osb_layer,
     hit_objects,
@@ -1005,7 +997,6 @@ follow(
 )?;
 follow(
     generator,
-    &beatmap,
     layer_name,
     osb_layer,
     hit_objects,
@@ -1021,7 +1012,6 @@ follow(
 )?;
 follow(
     generator,
-    &beatmap,
     layer_name,
     osb_layer,
     hit_objects,
@@ -1037,7 +1027,6 @@ follow(
 )?;
 follow(
     generator,
-    &beatmap,
     layer_name,
     osb_layer,
     hit_objects,
@@ -1055,7 +1044,6 @@ follow(
 let offset = 14545.0;
 follow(
     generator,
-    &beatmap,
     layer_name,
     osb_layer,
     hit_objects,
@@ -1071,7 +1059,6 @@ follow(
 )?;
 follow(
     generator,
-    &beatmap,
     layer_name,
     osb_layer,
     hit_objects,
@@ -1087,7 +1074,6 @@ follow(
 )?;
 follow(
     generator,
-    &beatmap,
     layer_name,
     osb_layer,
     hit_objects,
@@ -1103,7 +1089,6 @@ follow(
 )?;
 follow(
     generator,
-    &beatmap,
     layer_name,
     osb_layer,
     hit_objects,
@@ -1119,7 +1104,6 @@ follow(
 )?;
 follow(
     generator,
-    &beatmap,
     layer_name,
     osb_layer,
     hit_objects,
@@ -1140,7 +1124,6 @@ Post-kiai passage and outro.
 ```rust
 follow(
     generator,
-    &beatmap,
     layer_name,
     osb_layer,
     hit_objects,
@@ -1156,7 +1139,6 @@ follow(
 )?;
 follow(
     generator,
-    &beatmap,
     layer_name,
     osb_layer,
     hit_objects,
@@ -1172,7 +1154,6 @@ follow(
 )?;
 follow(
     generator,
-    &beatmap,
     layer_name,
     osb_layer,
     hit_objects,
@@ -1201,7 +1182,7 @@ use osb_sdk::models::{
     OsbOrigin, Vector2,
 };
 use osb_sdk::osb_client::{
-    BeatmapNameOptions, CommandOptions, CreateSpriteOptions, Generator, LayerHandleOptions,
+    CommandOptions, CreateSpriteOptions, Generator, LayerHandleOptions, OsuPlayfield,
 };
 
 fn set_position(positions: &mut Vec<(f64, Vector2)>, time: f64, value: Vector2) {
@@ -1219,7 +1200,6 @@ pub fn add_hitobject_highlight(
     hit_objects: &[HitObject],
 ) -> Result<(), osb_sdk::Error> {
     generator.seed(0)?;
-    let beatmap = generator.get_beatmap(BeatmapNameOptions::new("Astral Voyager".to_string()))?;
     let sections: [(f64, f64); 8] = [
         (233613.0, 236795.0),
         (237249.0, 240431.0),
@@ -1233,7 +1213,7 @@ pub fn add_hitobject_highlight(
 
     for (start_time, end_time) in sections {
         let mut positions: Vec<(f64, Vector2)> = Vec::new();
-        for (hit_index, hit) in hit_objects.iter().enumerate() {
+        for hit in hit_objects.iter() {
             if start_time != 0.0 || end_time != 0.0 {
                 if hit.start_time < start_time - 5.0 || end_time - 5.0 <= hit.start_time {
                     continue;
@@ -1251,7 +1231,7 @@ pub fn add_hitobject_highlight(
                         time + timestep
                     };
                     let position =
-                        beatmap.hit_object_position_at((hit_index as i32, sampled_time))?;
+                        OsuPlayfield::hit_object_position_at((hit.clone(), sampled_time))?;
                     set_position(
                         &mut positions,
                         time,
@@ -1264,7 +1244,7 @@ pub fn add_hitobject_highlight(
                 }
             } else {
                 let position =
-                    beatmap.hit_object_position_at((hit_index as i32, hit.start_time))?;
+                    OsuPlayfield::hit_object_position_at((hit.clone(), hit.start_time))?;
                 set_position(
                     &mut positions,
                     hit.start_time,

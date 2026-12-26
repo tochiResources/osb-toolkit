@@ -32,6 +32,7 @@ namespace examples::angelic {
 using osbtk::osb_client::Generator;
 using osbtk::osb_client::Layer;
 using osbtk::osb_client::Math;
+using osbtk::osb_client::OsuPlayfield;
 using osbtk::osb_client::Sprite;
 using osbtk::sdk::Color4;
 using osbtk::sdk::CommandRequestKind;
@@ -47,7 +48,70 @@ struct BeatmapHit {
     Vector2 stack_offset = Vector2::Zero;
     std::string kind;
     Color4 color = Color4::White;
+    /// The full SDK model, sent to `OsuPlayfield::hit_object_position_at`.
+    osbtk::osb_client::HitObject model;
 };
+
+namespace detail {
+
+/// Converts a hit object's JSON into the SDK model, keeping the fields that
+/// position sampling reads (kind, timing, position and slider geometry).
+inline osbtk::osb_client::HitObject hit_object_model(const osbtk::sdk::Json& object) {
+    const auto number = [](const osbtk::sdk::Json& json, const char* key, double fallback) {
+        const osbtk::sdk::Json* value = json.find(key);
+        return value != nullptr && value->is_number() ? value->number() : fallback;
+    };
+    const auto curve_type = [](const osbtk::sdk::Json& json) {
+        const osbtk::sdk::Json* value = json.find("curveType");
+        return osbtk::sdk::slider_curve_type_from(
+            value != nullptr && value->is_string() ? value->string() : "");
+    };
+    osbtk::osb_client::HitObject model;
+    model.start_time = number(object, "startTime", 0.0);
+    model.end_time = number(object, "endTime", model.start_time);
+    model.x = number(object, "x", 0.0);
+    model.y = number(object, "y", 0.0);
+    if (const osbtk::sdk::Json* kind = object.find("kind"); kind != nullptr && kind->is_string()) {
+        model.kind = kind->string();
+    }
+    if (const osbtk::sdk::Json* end = object.find("endPosition"); end != nullptr && end->is_object()) {
+        model.end_position = osbtk::sdk::parse_vec2(*end);
+    }
+    if (const osbtk::sdk::Json* slider = object.find("slider");
+        slider != nullptr && slider->is_object()) {
+        osbtk::osb_client::SliderData data;
+        if (const osbtk::sdk::Json* points = slider->find("controlPoints");
+            points != nullptr && points->is_array()) {
+            for (const osbtk::sdk::Json& point : points->array()) {
+                data.control_points.push_back(osbtk::sdk::parse_vec2(point));
+            }
+        }
+        data.curve_type = curve_type(*slider);
+        if (const osbtk::sdk::Json* segments = slider->find("segments");
+            segments != nullptr && segments->is_array()) {
+            std::vector<osbtk::osb_client::SliderSegment> parsed;
+            for (const osbtk::sdk::Json& segment : segments->array()) {
+                osbtk::osb_client::SliderSegment entry;
+                entry.start_index = static_cast<int>(number(segment, "startIndex", 0.0));
+                entry.curve_type = curve_type(segment);
+                parsed.push_back(entry);
+            }
+            data.segments = std::move(parsed);
+        }
+        data.pixel_length = number(*slider, "pixelLength", 0.0);
+        data.repeat_count = static_cast<int>(number(*slider, "repeatCount", 0.0));
+        data.repeats = static_cast<int>(number(*slider, "repeats", 0.0));
+        if (const osbtk::sdk::Json* tip = slider->find("tipPosition"); tip != nullptr) {
+            data.tip_position = osbtk::sdk::parse_vec2(*tip);
+        }
+        data.travel_count = static_cast<int>(number(*slider, "travelCount", 0.0));
+        data.travel_duration = number(*slider, "travelDuration", 0.0);
+        model.slider = std::move(data);
+    }
+    return model;
+}
+
+}  // namespace detail
 
 /// Reads the loaded beatmap's hit objects from the generator runtime.
 inline std::vector<BeatmapHit> load_hit_objects(Generator& generator) {
@@ -75,6 +139,7 @@ inline std::vector<BeatmapHit> load_hit_objects(Generator& generator) {
             color != nullptr && color->is_object()) {
             hit.color = osbtk::sdk::parse_color(*color);
         }
+        hit.model = detail::hit_object_model(object);
         hits.push_back(std::move(hit));
     }
     return hits;
@@ -98,9 +163,6 @@ inline std::string strip_zeroes(std::string value) {
 /// showcase map. Each window uses the same independent RNG seed as Storybrew.
 inline void addHitobjectFollow(Generator& generator, const std::vector<BeatmapHit>& hit_objects) {
     generator.seed(0);
-    osbtk::osb_client::BeatmapNameOptions beatmap_name;
-    beatmap_name.name = "Astral Voyager";
-    auto beatmap = generator.get_beatmap(beatmap_name);
     Layer layer = generator.get_layer("spotlights follow", osbtk::sdk::OsbLayer::Background);
 
     const auto follow = [&](double start_time, double end_time, double fade_out_threshold,
@@ -160,9 +222,9 @@ inline void addHitobjectFollow(Generator& generator, const std::vector<BeatmapHi
                     const bool complete = hit.end_time - segment_end < 5.0;
                     if (complete) segment_end = hit.end_time;
                     const Vector2 start_pos =
-                        beatmap.hit_object_position_at(static_cast<int>(index), time);
+                        OsuPlayfield::hit_object_position_at(hit.model, time);
                     const Vector2 end_pos =
-                        beatmap.hit_object_position_at(static_cast<int>(index), segment_end);
+                        OsuPlayfield::hit_object_position_at(hit.model, segment_end);
                     sprite.command(CommandRequestKind::Move, time, segment_end, start_pos, end_pos);
                     if (complete) break;
                     time += timestep;
@@ -204,9 +266,6 @@ inline void addHitobjectFollow(Generator& generator, const std::vector<BeatmapHi
 inline void addHitobjectHighlight(Generator& generator,
                                   const std::vector<BeatmapHit>& hit_objects) {
     generator.seed(0);
-    osbtk::osb_client::BeatmapNameOptions beatmap_name;
-    beatmap_name.name = "Astral Voyager";
-    auto beatmap = generator.get_beatmap(beatmap_name);
     Layer layer =
         generator.get_layer("spotlights highlight", osbtk::sdk::OsbLayer::Foreground);
 
@@ -225,14 +284,11 @@ inline void addHitobjectHighlight(Generator& generator,
         sprite.command(CommandRequestKind::Color, start_time, Color4::Black);
 
         std::map<double, Vector2> positions;
-        const auto position_at = [&](std::size_t hit_index, double time,
-                                     const Vector2& offset) {
-            const Vector2 position =
-                beatmap.hit_object_position_at(static_cast<int>(hit_index), time);
+        const auto position_at = [](const BeatmapHit& hit, double time, const Vector2& offset) {
+            const Vector2 position = OsuPlayfield::hit_object_position_at(hit.model, time);
             return Vector2{position.x + offset.x, position.y + offset.y};
         };
-        for (std::size_t hit_index = 0; hit_index < hit_objects.size(); ++hit_index) {
-            const BeatmapHit& hit = hit_objects[hit_index];
+        for (const BeatmapHit& hit : hit_objects) {
             if (start_time != 0.0 || end_time != 0.0) {
                 if (hit.start_time < start_time - 5.0 || end_time - 5.0 <= hit.start_time) {
                     continue;
@@ -245,12 +301,12 @@ inline void addHitobjectHighlight(Generator& generator,
                 for (;;) {
                     const bool complete = hit.end_time - (time + timestep) < 5.0;
                     positions[time] = position_at(
-                        hit_index, complete ? hit.end_time : time + timestep, offset);
+                        hit, complete ? hit.end_time : time + timestep, offset);
                     if (complete) break;
                     time += timestep;
                 }
             } else {
-                positions[hit.start_time] = position_at(hit_index, hit.start_time, offset);
+                positions[hit.start_time] = position_at(hit, hit.start_time, offset);
             }
         }
 

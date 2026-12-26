@@ -24,7 +24,7 @@ import java.util.List;
 
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.client.Layer2dSpriteCreateOptions;
-import moe.tochi.osbtk.client.runtime.Beatmap;
+import moe.tochi.osbtk.client.core.OsuPlayfield;
 import moe.tochi.osbtk.client.runtime.Generator;
 import moe.tochi.osbtk.client.runtime.Layer2d;
 import moe.tochi.osbtk.client.runtime.Sprite2d;
@@ -49,42 +49,40 @@ final class AngelicHitobjectFollow {
     static void addHitobjectFollow(Generator generator, List<HitObject> hitObjects)
             throws ApiException {
         generator.seed(0L);
-        Beatmap beatmap = generator.getBeatmap("Astral Voyager");
         Layer2d layer = generator.getLayer2d("spotlights follow", OsbLayer.BACKGROUND);
 
         // ## Follow windows
 
         // Short intro/break flashes.
-        follow(generator, layer, beatmap, hitObjects, 75431.0, 77022.0, 250.0, 0.8, 0.1, false, null, 0.0, 0.0);
-        follow(generator, layer, beatmap, hitObjects, 79976.0, 80772.0, 150.0, 0.8, 0.1, false, null, 0.0, 0.0);
-        follow(generator, layer, beatmap, hitObjects, 82704.0, 84181.0, 250.0, 0.8, 0.1, false, null, 0.0, 0.0);
-        follow(generator, layer, beatmap, hitObjects, 86795.0, 88045.0, 250.0, 0.8, 0.1, false, null, 0.0, 0.0);
+        follow(generator, layer, hitObjects, 75431.0, 77022.0, 250.0, 0.8, 0.1, false, null, 0.0, 0.0);
+        follow(generator, layer, hitObjects, 79976.0, 80772.0, 150.0, 0.8, 0.1, false, null, 0.0, 0.0);
+        follow(generator, layer, hitObjects, 82704.0, 84181.0, 250.0, 0.8, 0.1, false, null, 0.0, 0.0);
+        follow(generator, layer, hitObjects, 86795.0, 88045.0, 250.0, 0.8, 0.1, false, null, 0.0, 0.0);
 
         // First highlight phrase and its shifted repeat.
         List<String> spotlight = List.of("sb/spotlight.png");
-        follow(generator, layer, beatmap, hitObjects, 91795.0, 92590.0, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
-        follow(generator, layer, beatmap, hitObjects, 92704.0, 93499.0, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
-        follow(generator, layer, beatmap, hitObjects, 93613.0, 94408.0, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
-        follow(generator, layer, beatmap, hitObjects, 94522.0, 95317.0, 200.0, 0.8, 0.02, false, null, 0.0, 0.0);
-        follow(generator, layer, beatmap, hitObjects, 95431.0, 96795.0, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
+        follow(generator, layer, hitObjects, 91795.0, 92590.0, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
+        follow(generator, layer, hitObjects, 92704.0, 93499.0, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
+        follow(generator, layer, hitObjects, 93613.0, 94408.0, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
+        follow(generator, layer, hitObjects, 94522.0, 95317.0, 200.0, 0.8, 0.02, false, null, 0.0, 0.0);
+        follow(generator, layer, hitObjects, 95431.0, 96795.0, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
 
         double offset = 14545.0;
-        follow(generator, layer, beatmap, hitObjects, 91795.0 + offset, 92590.0 + offset, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
-        follow(generator, layer, beatmap, hitObjects, 92704.0 + offset, 93499.0 + offset, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
-        follow(generator, layer, beatmap, hitObjects, 93613.0 + offset, 94408.0 + offset, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
-        follow(generator, layer, beatmap, hitObjects, 94522.0 + offset, 95317.0 + offset, 200.0, 0.8, 0.02, false, null, 0.0, 0.0);
-        follow(generator, layer, beatmap, hitObjects, 95431.0 + offset, 96795.0 + offset, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
+        follow(generator, layer, hitObjects, 91795.0 + offset, 92590.0 + offset, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
+        follow(generator, layer, hitObjects, 92704.0 + offset, 93499.0 + offset, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
+        follow(generator, layer, hitObjects, 93613.0 + offset, 94408.0 + offset, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
+        follow(generator, layer, hitObjects, 94522.0 + offset, 95317.0 + offset, 200.0, 0.8, 0.02, false, null, 0.0, 0.0);
+        follow(generator, layer, hitObjects, 95431.0 + offset, 96795.0 + offset, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
 
         // Post-kiai passage and outro.
-        follow(generator, layer, beatmap, hitObjects, 262704.0, 284522.0, 50.0, 0.8, 0.04, false, spotlight, 3.0, 150.0);
-        follow(generator, layer, beatmap, hitObjects, 284522.0, 285885.0, 200.0, 0.8, 0.02, false, List.of("sb/spotlight1.png", "sb/spotlight2.png"), 0.0, 0.0);
-        follow(generator, layer, beatmap, hitObjects, 285885.0, 291795.0, 50.0, 0.8, 0.04, false, spotlight, 3.0, 150.0);
+        follow(generator, layer, hitObjects, 262704.0, 284522.0, 50.0, 0.8, 0.04, false, spotlight, 3.0, 150.0);
+        follow(generator, layer, hitObjects, 284522.0, 285885.0, 200.0, 0.8, 0.02, false, List.of("sb/spotlight1.png", "sb/spotlight2.png"), 0.0, 0.0);
+        follow(generator, layer, hitObjects, 285885.0, 291795.0, 50.0, 0.8, 0.04, false, spotlight, 3.0, 150.0);
     }
 
     private static void follow(
             Generator generator,
             Layer2d layer,
-            Beatmap beatmap,
             List<HitObject> hitObjects,
             double startTime,
             double endTime,
@@ -157,8 +155,8 @@ final class AngelicHitobjectFollow {
                     sprite.move(
                             time,
                             segmentEnd,
-                            beatmap.hitObjectPositionAt(index, time),
-                            beatmap.hitObjectPositionAt(index, segmentEnd));
+                            OsuPlayfield.hitObjectPositionAt(hit, time),
+                            OsuPlayfield.hitObjectPositionAt(hit, segmentEnd));
                     if (complete) {
                         break;
                     }
@@ -181,7 +179,7 @@ import java.util.List;
 
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.client.Layer2dSpriteCreateOptions;
-import moe.tochi.osbtk.client.runtime.Beatmap;
+import moe.tochi.osbtk.client.core.OsuPlayfield;
 import moe.tochi.osbtk.client.runtime.Generator;
 import moe.tochi.osbtk.client.runtime.Layer2d;
 import moe.tochi.osbtk.client.runtime.Sprite2d;
@@ -206,7 +204,6 @@ final class AngelicHitobjectFollow {
     static void addHitobjectFollow(Generator generator, List<HitObject> hitObjects)
             throws ApiException {
         generator.seed(0L);
-        Beatmap beatmap = generator.getBeatmap("Astral Voyager");
         Layer2d layer = generator.getLayer2d("spotlights follow", OsbLayer.BACKGROUND);
 
         // ## Follow windows
@@ -215,42 +212,41 @@ final class AngelicHitobjectFollow {
 Short intro/break flashes.
 
 ```java
-follow(generator, layer, beatmap, hitObjects, 75431.0, 77022.0, 250.0, 0.8, 0.1, false, null, 0.0, 0.0);
-follow(generator, layer, beatmap, hitObjects, 79976.0, 80772.0, 150.0, 0.8, 0.1, false, null, 0.0, 0.0);
-follow(generator, layer, beatmap, hitObjects, 82704.0, 84181.0, 250.0, 0.8, 0.1, false, null, 0.0, 0.0);
-follow(generator, layer, beatmap, hitObjects, 86795.0, 88045.0, 250.0, 0.8, 0.1, false, null, 0.0, 0.0);
+follow(generator, layer, hitObjects, 75431.0, 77022.0, 250.0, 0.8, 0.1, false, null, 0.0, 0.0);
+follow(generator, layer, hitObjects, 79976.0, 80772.0, 150.0, 0.8, 0.1, false, null, 0.0, 0.0);
+follow(generator, layer, hitObjects, 82704.0, 84181.0, 250.0, 0.8, 0.1, false, null, 0.0, 0.0);
+follow(generator, layer, hitObjects, 86795.0, 88045.0, 250.0, 0.8, 0.1, false, null, 0.0, 0.0);
 ```
 
 First highlight phrase and its shifted repeat.
 
 ```java
 List<String> spotlight = List.of("sb/spotlight.png");
-follow(generator, layer, beatmap, hitObjects, 91795.0, 92590.0, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
-follow(generator, layer, beatmap, hitObjects, 92704.0, 93499.0, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
-follow(generator, layer, beatmap, hitObjects, 93613.0, 94408.0, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
-follow(generator, layer, beatmap, hitObjects, 94522.0, 95317.0, 200.0, 0.8, 0.02, false, null, 0.0, 0.0);
-follow(generator, layer, beatmap, hitObjects, 95431.0, 96795.0, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
+follow(generator, layer, hitObjects, 91795.0, 92590.0, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
+follow(generator, layer, hitObjects, 92704.0, 93499.0, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
+follow(generator, layer, hitObjects, 93613.0, 94408.0, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
+follow(generator, layer, hitObjects, 94522.0, 95317.0, 200.0, 0.8, 0.02, false, null, 0.0, 0.0);
+follow(generator, layer, hitObjects, 95431.0, 96795.0, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
 
 double offset = 14545.0;
-follow(generator, layer, beatmap, hitObjects, 91795.0 + offset, 92590.0 + offset, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
-follow(generator, layer, beatmap, hitObjects, 92704.0 + offset, 93499.0 + offset, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
-follow(generator, layer, beatmap, hitObjects, 93613.0 + offset, 94408.0 + offset, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
-follow(generator, layer, beatmap, hitObjects, 94522.0 + offset, 95317.0 + offset, 200.0, 0.8, 0.02, false, null, 0.0, 0.0);
-follow(generator, layer, beatmap, hitObjects, 95431.0 + offset, 96795.0 + offset, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
+follow(generator, layer, hitObjects, 91795.0 + offset, 92590.0 + offset, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
+follow(generator, layer, hitObjects, 92704.0 + offset, 93499.0 + offset, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
+follow(generator, layer, hitObjects, 93613.0 + offset, 94408.0 + offset, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
+follow(generator, layer, hitObjects, 94522.0 + offset, 95317.0 + offset, 200.0, 0.8, 0.02, false, null, 0.0, 0.0);
+follow(generator, layer, hitObjects, 95431.0 + offset, 96795.0 + offset, 200.0, 0.8, 0.02, false, spotlight, 2.0, 0.0);
 ```
 
 Post-kiai passage and outro.
 
 ```java
-    follow(generator, layer, beatmap, hitObjects, 262704.0, 284522.0, 50.0, 0.8, 0.04, false, spotlight, 3.0, 150.0);
-    follow(generator, layer, beatmap, hitObjects, 284522.0, 285885.0, 200.0, 0.8, 0.02, false, List.of("sb/spotlight1.png", "sb/spotlight2.png"), 0.0, 0.0);
-    follow(generator, layer, beatmap, hitObjects, 285885.0, 291795.0, 50.0, 0.8, 0.04, false, spotlight, 3.0, 150.0);
+    follow(generator, layer, hitObjects, 262704.0, 284522.0, 50.0, 0.8, 0.04, false, spotlight, 3.0, 150.0);
+    follow(generator, layer, hitObjects, 284522.0, 285885.0, 200.0, 0.8, 0.02, false, List.of("sb/spotlight1.png", "sb/spotlight2.png"), 0.0, 0.0);
+    follow(generator, layer, hitObjects, 285885.0, 291795.0, 50.0, 0.8, 0.04, false, spotlight, 3.0, 150.0);
 }
 
 private static void follow(
         Generator generator,
         Layer2d layer,
-        Beatmap beatmap,
         List<HitObject> hitObjects,
         double startTime,
         double endTime,
@@ -323,8 +319,8 @@ private static void follow(
                 sprite.move(
                         time,
                         segmentEnd,
-                        beatmap.hitObjectPositionAt(index, time),
-                        beatmap.hitObjectPositionAt(index, segmentEnd));
+                        OsuPlayfield.hitObjectPositionAt(hit, time),
+                        OsuPlayfield.hitObjectPositionAt(hit, segmentEnd));
                 if (complete) {
                     break;
                 }

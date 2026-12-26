@@ -477,17 +477,17 @@ export const OPERATIONS: OperationCoverage[] = [
         call: 'client.method(options)',
     },
     {
-        operation: 'Beatmap.hitObjectPositionAt',
-        tag: 'Beatmap',
-        client: 'client',
-        method: 'hitObjectPositionAt',
-        call: 'client.hitObjectPositionAt(options)',
-    },
-    {
         operation: 'Beatmap.hitObjects',
         tag: 'Beatmap',
         client: 'client',
         method: 'hitObjects',
+        call: 'client.method(options)',
+    },
+    {
+        operation: 'Beatmap.hitsounds',
+        tag: 'Beatmap',
+        client: 'client',
+        method: 'hitsounds',
         call: 'client.method(options)',
     },
     {
@@ -7943,6 +7943,13 @@ export const OPERATIONS: OperationCoverage[] = [
         tag: 'OsuPlayfield',
         client: 'client',
         method: 'getStoryboardWidescreenSize',
+        call: 'client.method(options)',
+    },
+    {
+        operation: 'OsuPlayfield.hitObjectPositionAt',
+        tag: 'OsuPlayfield',
+        client: 'client',
+        method: 'hitObjectPositionAt',
         call: 'client.method(options)',
     },
     {

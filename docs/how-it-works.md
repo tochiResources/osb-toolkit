@@ -21,7 +21,13 @@ segment.
 ## 2. Engine
 
 `crates/osb-runtime` owns the storyboard model: layers, sprites, animations,
-timelines, loops and triggers, 3D scene baking, and render-time sampling.
+timelines, loops and triggers, 3D scene baking, and render-time sampling
+(sprites are drawn only inside their command lifetime). Its compositor also
+supports flattened render passes (`render_passes`) so translucent gameplay and
+storyboard groups fade as whole composites. `crates/osb-gameplay` builds osu!
+hit objects, follow points, replay cursors and skins, mirroring osu!'s legacy
+draw order, snaking, slider body gradient/border, ticks, repeat arrows, follow
+circles, slider balls and spinner layouts.
 `crates/osb-core` provides math, I/O and curve primitives. The capability crates
 add image processing (`osb-image`, `osb-image-gen`), media (`osb-media`,
 built on the pure-Rust `craft-audio`/`craft-media`/`craft-video` codecs from
@@ -35,9 +41,11 @@ generation (`osb-scriptgen`).
 `osbtk_call_open`/`next`/`close`) and the binary-typed request dispatch used by
 every stateless SDK call, including raw byte-carrying IO payloads (`TAG_BYTES`
 wire fields). The JSON `osbtk_runtime_exec` entry point remains only for the
-live runtime handle ABI. `crates/osb-native-js` exposes the Node-API native
-library (`execBinary` / `execBinaryWithProgress` / `callOpen` / `callNext` /
-`callClose` and the runtime handle exports), and `crates/osb-wasm` exposes the
+live runtime handle ABI. The same `osb_native` library also registers a
+Node-API module (`execBinary` / `execBinaryWithProgress` / `callOpen` /
+`callNext` / `callClose` and the runtime handle exports) that the JavaScript
+`/native` entry loads, resolving Node-API from the host process so other SDKs
+load it as a plain C library, and `crates/osb-wasm` exposes the
 matching `execBinary` / `callOpen` / `callNext` / `callClose` exports to
 JavaScript, Node and the browser. They ship as the surfaces the generated SDKs
 drive; stateless JSON bridge fallbacks have been removed.
@@ -53,7 +61,8 @@ only explicitly initialized runtime client; `Layer`, `Group`, `Sprite`,
 `Animation`, `Sample` and `Audio` are factory-created runtime clients.
 
 Generated packages live under `packages/{js,wasm,cpp,csharp,go,java,python}` (with
-the OpenAPI contract in `packages/openapi`). Models, APIs and clean client
+the OpenAPI contract in `packages/openapi`), and the Rust SDK lives in
+`crates/osb-sdk`. Models, APIs and clean client
 classes are grouped into category folders; stateless clean classes live under
 `libraries/<category>`, runtime classes under `runtime/<category>`, and core
 classes under `core/<category>`. Namespace-coupled languages keep their public

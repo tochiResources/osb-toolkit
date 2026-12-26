@@ -317,11 +317,17 @@ fn main() {
         Ok(())
     });
     let parse_ms = median(|| {
-        Parsing::parse_osb(TextRequestOptions { text: osb.clone() })?;
+        Parsing::parse_osb(TextRequestOptions {
+            text: osb.clone(),
+            ..Default::default()
+        })?;
         Ok(())
     });
     let diagnose_ms = median(|| {
-        Diagnostics::diagnose_osb(TextRequestOptions { text: osb.clone() })?;
+        Diagnostics::diagnose_osb(TextRequestOptions {
+            text: osb.clone(),
+            ..Default::default()
+        })?;
         Ok(())
     });
     let optimize_ms = median(|| {
@@ -340,7 +346,7 @@ fn main() {
     let model = if flag_enabled("OSBTK_BENCH_PIPELINE") {
         build_angelic_layer().expect("build the Angelic Layer storyboard")
     } else {
-        Parsing::parse_storyboard(TextRequestOptions { text: osb.clone() }).expect("parse")
+        Parsing::parse_storyboard(osb.clone()).expect("parse")
     };
     let export_path = std::env::temp_dir().join(format!("osbtk-bench-{}.osb", std::process::id()));
     let export_ms = median(|| {
@@ -368,6 +374,20 @@ fn main() {
         .max(1.0) as i32;
     let video_fps = positive_setting("OSBTK_BENCH_VIDEO_FPS", 24.0);
     let video_seconds = positive_setting("OSBTK_BENCH_VIDEO_SECONDS", 0.0);
+    let mut preview_ms = 0.0;
+    let mut beatmap = None;
+    if let Ok(path) = std::env::var("OSBTK_BENCH_BEATMAP") {
+        if !path.is_empty() {
+            let text = std::fs::read_to_string(&path).expect("OSBTK_BENCH_BEATMAP is readable");
+            let parsed = Parsing::parse_osu(TextRequestOptions {
+                text,
+                ..Default::default()
+            })
+            .expect("parse beatmap");
+            preview_ms = parsed.preview_time.unwrap_or(-1.0).max(0.0);
+            beatmap = Some(parsed);
+        }
+    }
     let video_output =
         std::env::temp_dir().join(format!("osbtk-bench-video-{}.mp4", std::process::id()));
     let options = StoryboardVideoOptions {
@@ -377,8 +397,9 @@ fn main() {
         width: video_width,
         height: video_height,
         fps: Some(video_fps),
+        beatmap,
         end: if video_seconds > 0.0 {
-            Some(video_seconds)
+            Some(preview_ms / 1000.0 + video_seconds)
         } else {
             None
         },
@@ -683,11 +704,17 @@ fn main() {
         Ok(())
     });
     let parse_ms = median(|| {
-        Parsing::parse_osb(TextRequestOptions { text: osb.clone() })?;
+        Parsing::parse_osb(TextRequestOptions {
+            text: osb.clone(),
+            ..Default::default()
+        })?;
         Ok(())
     });
     let diagnose_ms = median(|| {
-        Diagnostics::diagnose_osb(TextRequestOptions { text: osb.clone() })?;
+        Diagnostics::diagnose_osb(TextRequestOptions {
+            text: osb.clone(),
+            ..Default::default()
+        })?;
         Ok(())
     });
     let optimize_ms = median(|| {
@@ -706,7 +733,7 @@ The export starts from the storyboard model, the way a script that builds or edi
 let model = if flag_enabled("OSBTK_BENCH_PIPELINE") {
     build_angelic_layer().expect("build the Angelic Layer storyboard")
 } else {
-    Parsing::parse_storyboard(TextRequestOptions { text: osb.clone() }).expect("parse")
+    Parsing::parse_storyboard(osb.clone()).expect("parse")
 };
 let export_path = std::env::temp_dir().join(format!("osbtk-bench-{}.osb", std::process::id()));
 let export_ms = median(|| {
@@ -734,6 +761,20 @@ let video_height = positive_setting("OSBTK_BENCH_VIDEO_HEIGHT", 180.0)
     .max(1.0) as i32;
 let video_fps = positive_setting("OSBTK_BENCH_VIDEO_FPS", 24.0);
 let video_seconds = positive_setting("OSBTK_BENCH_VIDEO_SECONDS", 0.0);
+let mut preview_ms = 0.0;
+let mut beatmap = None;
+if let Ok(path) = std::env::var("OSBTK_BENCH_BEATMAP") {
+    if !path.is_empty() {
+        let text = std::fs::read_to_string(&path).expect("OSBTK_BENCH_BEATMAP is readable");
+        let parsed = Parsing::parse_osu(TextRequestOptions {
+            text,
+            ..Default::default()
+        })
+        .expect("parse beatmap");
+        preview_ms = parsed.preview_time.unwrap_or(-1.0).max(0.0);
+        beatmap = Some(parsed);
+    }
+}
 let video_output =
     std::env::temp_dir().join(format!("osbtk-bench-video-{}.mp4", std::process::id()));
 let options = StoryboardVideoOptions {
@@ -743,8 +784,9 @@ let options = StoryboardVideoOptions {
     width: video_width,
     height: video_height,
     fps: Some(video_fps),
+    beatmap,
     end: if video_seconds > 0.0 {
-        Some(video_seconds)
+        Some(preview_ms / 1000.0 + video_seconds)
     } else {
         None
     },

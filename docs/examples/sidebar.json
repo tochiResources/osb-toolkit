@@ -1432,6 +1432,10 @@
           {
             "text": "Benchmark",
             "link": "/examples/rust/benchmark/benchmark"
+          },
+          {
+            "text": "Media benchmark/retention helper",
+            "link": "/examples/rust/benchmark/media"
           }
         ]
       },

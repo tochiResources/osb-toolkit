@@ -220,6 +220,18 @@ A `Sprite2d.create` / `Sprite3d.create` request (used by generator factories).
 | `titleUnicode` (TypeScript, WebAssembly, Java, Python) · `TitleUnicode` (C#, Go) · `title_unicode` (Rust, C++)                | `string`                                               |          | The map title in its original script.                        |
 | `version` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Version` (C#, Go)                                             | `string`                                               |          | The difficulty name.                                         |
 
+## BeatmapHitsoundRequest {#BeatmapHitsoundRequest}
+
+A request to resolve a beatmap's hitsound timeline.
+
+| Name                                                                                                              | Type                                       | Required | Description                                                                                                             |
+| ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `audioOffset` (TypeScript, WebAssembly, Java, Python) · `AudioOffset` (C#, Go) · `audio_offset` (Rust, C++)       | `number` \| `null`                         |          | Additional timing offset in milliseconds added to every event.                                                          |
+| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go)                                 | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap whose hit objects are resolved.                                                                             |
+| `mapsetPath` (TypeScript, WebAssembly, Java, Python) · `MapsetPath` (C#, Go) · `mapset_path` (Rust, C++)          | `string` \| `null`                         |          | The mapset folder (or `.osz` archive / `.osu` file) used for beatmap hitsound samples that select a custom sample bank. |
+| `skinHitsounds` (TypeScript, WebAssembly, Java, Python) · `SkinHitsounds` (C#, Go) · `skin_hitsounds` (Rust, C++) | `boolean` \| `null`                        |          | Prefer the skin's samples over the mapset's samples.                                                                    |
+| `skinPath` (TypeScript, WebAssembly, Java, Python) · `SkinPath` (C#, Go) · `skin_path` (Rust, C++)                | `string` \| `null`                         |          | A skin folder path or `.osk` archive (default: the bundled skin).                                                       |
+
 ## BeatmapNameRequest {#BeatmapNameRequest}
 
 A request naming a beatmap difficulty.

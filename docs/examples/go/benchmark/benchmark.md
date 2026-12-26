@@ -140,13 +140,17 @@ func median(action func() error) float64 {
 	return times[runs/2]
 }
 
-// videoExport exports the storyboard (full length unless OSBTK_BENCH_VIDEO_SECONDS is set).
-func videoExport(ctx context.Context, client *clientkit.Client, osbText string, resourceDir string) (float64, float64, float64) {
+// videoExport exports from the beatmap preview time (full length unless OSBTK_BENCH_VIDEO_SECONDS is set).
+func videoExport(ctx context.Context, client *clientkit.Client, osbText string, resourceDir string, beatmap *osb.Beatmap) (float64, float64, float64) {
 	output := filepath.Join(os.TempDir(), fmt.Sprintf("osbtk-bench-video-%d.mp4", os.Getpid()))
 	width := int32(math.Max(1, math.Round(positiveSetting("OSBTK_BENCH_VIDEO_WIDTH", 320))))
 	height := int32(math.Max(1, math.Round(positiveSetting("OSBTK_BENCH_VIDEO_HEIGHT", 180))))
 	fps := positiveSetting("OSBTK_BENCH_VIDEO_FPS", 24)
 	seconds := positiveSetting("OSBTK_BENCH_VIDEO_SECONDS", 0)
+	preview := 0.0
+	if beatmap != nil && beatmap.PreviewTime != nil && *beatmap.PreviewTime >= 0 {
+		preview = *beatmap.PreviewTime / 1000
+	}
 	exportOptions := options.StoryboardVideoOptions{
 		Text:        osbText,
 		ResourceDir: resourceDir,
@@ -156,9 +160,10 @@ func videoExport(ctx context.Context, client *clientkit.Client, osbText string, 
 		Fps:         helpers.Ptr(fps),
 		Crf:         helpers.Ptr[int32](40),
 		Preset:      helpers.Ptr(osb.VIDEOPRESET_ULTRAFAST),
+		Beatmap:     beatmap,
 	}
 	if seconds > 0 {
-		exportOptions.End = helpers.Ptr(seconds)
+		exportOptions.End = helpers.Ptr(preview + seconds)
 	}
 	duration := 0.0
 	ms := median(func() error {
@@ -325,7 +330,7 @@ func main() {
 			panic(err)
 		}
 	} else {
-		parsedModel, _, parseErr := client.Parsing.ParseStoryboard(ctx, options.TextRequestOptions{Text: text})
+		parsedModel, _, parseErr := client.Parsing.ParseStoryboard(ctx, options.ParseStoryboardOptions{Text: text})
 		if parseErr != nil {
 			panic(parseErr)
 		}
@@ -345,7 +350,17 @@ func main() {
 	if source := os.Getenv("OSBTK_BENCH_OSB"); source != "" {
 		resourceDir = filepath.Dir(source)
 	}
-	videoMs, videoDuration, videoFps := videoExport(ctx, client, text, resourceDir)
+	var beatmap *osb.Beatmap
+	if beatmapPath := os.Getenv("OSBTK_BENCH_BEATMAP"); beatmapPath != "" {
+		if raw, readErr := os.ReadFile(beatmapPath); readErr == nil {
+			parsedBeatmap, _, parseErr := client.Parsing.ParseOsu(ctx, options.TextRequestOptions{Text: string(raw)})
+			if parseErr != nil {
+				panic(parseErr)
+			}
+			beatmap = parsedBeatmap
+		}
+	}
+	videoMs, videoDuration, videoFps := videoExport(ctx, client, text, resourceDir, beatmap)
 	videoFrames := int(math.Max(1, math.Round(videoDuration*videoFps)))
 	videoJSON := fmt.Sprintf(
 		",\"videoExportMs\":%.1f,\"videoFrames\":%d,\"videoSeconds\":%.3f",
@@ -461,15 +476,19 @@ func median(action func() error) float64 {
 }
 ```
 
-videoExport exports the storyboard (full length unless OSBTK_BENCH_VIDEO_SECONDS is set).
+videoExport exports from the beatmap preview time (full length unless OSBTK_BENCH_VIDEO_SECONDS is set).
 
 ```go
-func videoExport(ctx context.Context, client *clientkit.Client, osbText string, resourceDir string) (float64, float64, float64) {
+func videoExport(ctx context.Context, client *clientkit.Client, osbText string, resourceDir string, beatmap *osb.Beatmap) (float64, float64, float64) {
 	output := filepath.Join(os.TempDir(), fmt.Sprintf("osbtk-bench-video-%d.mp4", os.Getpid()))
 	width := int32(math.Max(1, math.Round(positiveSetting("OSBTK_BENCH_VIDEO_WIDTH", 320))))
 	height := int32(math.Max(1, math.Round(positiveSetting("OSBTK_BENCH_VIDEO_HEIGHT", 180))))
 	fps := positiveSetting("OSBTK_BENCH_VIDEO_FPS", 24)
 	seconds := positiveSetting("OSBTK_BENCH_VIDEO_SECONDS", 0)
+	preview := 0.0
+	if beatmap != nil && beatmap.PreviewTime != nil && *beatmap.PreviewTime >= 0 {
+		preview = *beatmap.PreviewTime / 1000
+	}
 	exportOptions := options.StoryboardVideoOptions{
 		Text:        osbText,
 		ResourceDir: resourceDir,
@@ -479,9 +498,10 @@ func videoExport(ctx context.Context, client *clientkit.Client, osbText string, 
 		Fps:         helpers.Ptr(fps),
 		Crf:         helpers.Ptr[int32](40),
 		Preset:      helpers.Ptr(osb.VIDEOPRESET_ULTRAFAST),
+		Beatmap:     beatmap,
 	}
 	if seconds > 0 {
-		exportOptions.End = helpers.Ptr(seconds)
+		exportOptions.End = helpers.Ptr(preview + seconds)
 	}
 	duration := 0.0
 	ms := median(func() error {
@@ -648,7 +668,7 @@ if os.Getenv("OSBTK_BENCH_PIPELINE") == "1" {
 		panic(err)
 	}
 } else {
-	parsedModel, _, parseErr := client.Parsing.ParseStoryboard(ctx, options.TextRequestOptions{Text: text})
+	parsedModel, _, parseErr := client.Parsing.ParseStoryboard(ctx, options.ParseStoryboardOptions{Text: text})
 	if parseErr != nil {
 		panic(parseErr)
 	}
@@ -668,7 +688,17 @@ resourceDir := "."
 if source := os.Getenv("OSBTK_BENCH_OSB"); source != "" {
 	resourceDir = filepath.Dir(source)
 }
-videoMs, videoDuration, videoFps := videoExport(ctx, client, text, resourceDir)
+var beatmap *osb.Beatmap
+if beatmapPath := os.Getenv("OSBTK_BENCH_BEATMAP"); beatmapPath != "" {
+	if raw, readErr := os.ReadFile(beatmapPath); readErr == nil {
+		parsedBeatmap, _, parseErr := client.Parsing.ParseOsu(ctx, options.TextRequestOptions{Text: string(raw)})
+		if parseErr != nil {
+			panic(parseErr)
+		}
+		beatmap = parsedBeatmap
+	}
+}
+videoMs, videoDuration, videoFps := videoExport(ctx, client, text, resourceDir, beatmap)
 videoFrames := int(math.Max(1, math.Round(videoDuration*videoFps)))
 videoJSON := fmt.Sprintf(
 	",\"videoExportMs\":%.1f,\"videoFrames\":%d,\"videoSeconds\":%.3f",

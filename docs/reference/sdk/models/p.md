@@ -55,6 +55,15 @@ A summary of a parsed `.osb` storyboard.
 | `layerCount` (TypeScript, WebAssembly, Java, Python) · `LayerCount` (C#, Go) · `layer_count` (Rust, C++)    | `integer` | yes      | The number of layers.  |
 | `spriteCount` (TypeScript, WebAssembly, Java, Python) · `SpriteCount` (C#, Go) · `sprite_count` (Rust, C++) | `integer` | yes      | The number of sprites. |
 
+## ParseStoryboardRequest {#ParseStoryboardRequest}
+
+A request parsing storyboard text into the storyboard model.
+
+| Name                                                                                                        | Type                | Required | Description                                                                                                                        |
+| ----------------------------------------------------------------------------------------------------------- | ------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `detectLoops` (TypeScript, WebAssembly, Java, Python) · `DetectLoops` (C#, Go) · `detect_loops` (Rust, C++) | `boolean` \| `null` |          | Detect consistently repeating commands and turn them into loop groups (default `true`; `false` keeps the authored command layout). |
+| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go)                                 | `string`            | yes      | The `.osb` or `.osu [Events]` text payload.                                                                                        |
+
 ## PathRequest {#PathRequest}
 
 A request carrying a single file path.

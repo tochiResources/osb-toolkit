@@ -520,13 +520,14 @@ The exported `.osu` text.
 
 Writer/export controls for `.osb` text output.
 
-| Name                                                                                                                      | Type                | Required | Description                                                                         |
-| ------------------------------------------------------------------------------------------------------------------------- | ------------------- | -------- | ----------------------------------------------------------------------------------- |
-| `numberFormat` (TypeScript, WebAssembly, Java, Python) · `NumberFormat` (C#, Go) · `number_format` (Rust, C++)            | `string` \| `null`  |          | Optional number format pattern (`F2` or `0.###`-style).                             |
-| `numberPrecision` (TypeScript, WebAssembly, Java, Python) · `NumberPrecision` (C#, Go) · `number_precision` (Rust, C++)   | `integer` \| `null` |          | Maximum decimal places for formatted numbers.                                       |
-| `optimiseSprites` (TypeScript, WebAssembly, Java, Python) · `OptimiseSprites` (C#, Go) · `optimise_sprites` (Rust, C++)   | `boolean` \| `null` |          | Split sprites whose command count exceeds `commandSplitThreshold` (default `true`). |
-| `useFloatForMove` (TypeScript, WebAssembly, Java, Python) · `UseFloatForMove` (C#, Go) · `use_float_for_move` (Rust, C++) | `boolean` \| `null` |          | Emit move coordinates as floats (`false` rounds them to integers).                  |
-| `useFloatForTime` (TypeScript, WebAssembly, Java, Python) · `UseFloatForTime` (C#, Go) · `use_float_for_time` (Rust, C++) | `boolean` \| `null` |          | Emit command/sample times as floats (`false` truncates to whole ms).                |
+| Name                                                                                                                      | Type                | Required | Description                                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------------- | ------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `detectLoops` (TypeScript, WebAssembly, Java, Python) · `DetectLoops` (C#, Go) · `detect_loops` (Rust, C++)               | `boolean` \| `null` |          | Detect consistently repeating commands and export them as loop groups (default `true`; `false` keeps the authored command layout). |
+| `numberFormat` (TypeScript, WebAssembly, Java, Python) · `NumberFormat` (C#, Go) · `number_format` (Rust, C++)            | `string` \| `null`  |          | Optional number format pattern (`F2` or `0.###`-style).                                                                            |
+| `numberPrecision` (TypeScript, WebAssembly, Java, Python) · `NumberPrecision` (C#, Go) · `number_precision` (Rust, C++)   | `integer` \| `null` |          | Maximum decimal places for formatted numbers.                                                                                      |
+| `optimiseSprites` (TypeScript, WebAssembly, Java, Python) · `OptimiseSprites` (C#, Go) · `optimise_sprites` (Rust, C++)   | `boolean` \| `null` |          | Split sprites whose command count exceeds `commandSplitThreshold` (default `true`).                                                |
+| `useFloatForMove` (TypeScript, WebAssembly, Java, Python) · `UseFloatForMove` (C#, Go) · `use_float_for_move` (Rust, C++) | `boolean` \| `null` |          | Emit move coordinates as floats (`false` rounds them to integers).                                                                 |
+| `useFloatForTime` (TypeScript, WebAssembly, Java, Python) · `UseFloatForTime` (C#, Go) · `use_float_for_time` (Rust, C++) | `boolean` \| `null` |          | Emit command/sample times as floats (`false` truncates to whole ms).                                                               |
 
 ## ExportStoryboardRequest {#ExportStoryboardRequest}
 

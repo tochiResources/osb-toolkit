@@ -15,6 +15,7 @@ built live model is read back with `Generator.storyboard()`.
 - [TypeScript authoring](#typescript-authoring)
 - [Generated package and category layout](#generated-package-and-category-layout)
 - [osu! storyboard and playfield conventions](#osu-storyboard-and-playfield-conventions)
+- [Beatmaps, timing and hitsounds](#beatmaps-timing-and-hitsounds)
 - [Model collection indexes and sorter keys](#model-collection-indexes-and-sorter-keys)
 - [`.osb` parsing and export](#osb-parsing-and-export)
 - [Rust](#rust)
@@ -101,10 +102,10 @@ The generated SDK packages live beside the other packages in `packages/`:
 
 OpenAPI models, API files and clean clients are organized by semantic
 categories (`audio`, `beatmap`, `color`, `command`, `core`, `curve`,
-`diagnostics`, `easing`, `image`, `io`, `keyframe`, `loops`, `media`,
-`optimize`, `orientation`, `parsing`, `procedural`, `scene`, `storyboard`,
-`subdivision`, `text`, `timeline`) as described by
-`scripts/generate-openapi/layout.ts`. API request and result models (names
+`diagnostics`, `easing`, `effects`, `image`, `interop`, `io`, `keyframe`,
+`loops`, `media`, `optimize`, `orientation`, `parsing`, `procedural`,
+`project`, `scene`, `storyboard`, `storyboarding`, `subdivision`, `text`,
+`timeline`) as described by `scripts/generate-openapi/layout.ts`. API request and result models (names
 ending in `Request` or `Result`) are grouped under an additional
 `models/api/<category>` subfolder in the folder-based SDKs (for example
 `packages/js/src/generated/models/api/scene/WorldCreateRequest.ts`,
@@ -252,6 +253,68 @@ let offset = OsuPlayfield::STORYBOARD_OFFSET;
 auto field = osbtk::osb_client::StoryboardField::SizeWidescreen;
 auto offset = osbtk::osb_client::OsuPlayfield::StoryboardOffset;
 ```
+
+## Beatmaps, timing and hitsounds
+
+`Parsing.parseOsu` reads an `.osu` file into the typed `Beatmap` model
+(metadata, difficulty, control points, combo colours, breaks, hit objects and
+`formatVersion`); `Parsing.exportOsu` writes it back. The parser mirrors osu!'s
+legacy decoding rules:
+
+- Files with `formatVersion` `1..=4` receive osu!'s `+24ms` timing offset on
+  `PreviewTime`, timing points, breaks, `[Events]` timing and hit-object
+  start/end times. `exportOsu` subtracts it again so round-trips preserve the
+  original timestamps.
+- `ApproachRate` falls back to `OverallDifficulty` when omitted; malformed or
+  out-of-range timing and difficulty values are clamped the same way as osu!
+  (beat length `6..=60000ms`, slider multiplier limits, hit-object volumes
+  `0..=100`, green-line speeds `0.1..=10`).
+- Slider `controlPoints` are stored **relative to the object's start position**
+  with an implicit `(0, 0)` first point. For example an `.osu` slider
+  `B|100:100|200:0` at `(250, 100)` has relative points `(0,0)`, `(-150, 0)`,
+  `(-50, -100)`. `exportOsu` converts them back to absolute `.osu` points and
+  omits the implicit first point. `SliderData` also exposes `pixelLength` (the
+  effective slider distance), `repeats`, `travelCount`, `repeatCount`,
+  `travelDuration` and `tipPosition`.
+- Multi-segment sliders preserve every segment's curve type in
+  `SliderData.segments` (`{ startIndex, curveType }` entries in path order,
+  starting at index `0`; a new entry marks the shared control point where the
+  next segment starts). The parser follows osu!'s path-string rules: explicit
+  `|B|`/`|C|`/`|L|`/`|P|` descriptors, implicit segments created by repeated
+  control points (legacy Catmull sliders merge adjacent implicit segments before
+  format v128), and PerfectCurve edge cases (segments other than three points
+  or collinear triples fall back to Bezier/Linear). `exportOsu` mirrors osu!'s
+  legacy path encoder, emitting explicit descriptors where needed and duplicate
+  coordinates for same-type implicit segments.
+- Slider ticks, repeats and edge hitsounds follow osu!'s timing: beatmap
+  `SliderMultiplier`/`SliderTickRate`, control-point offsets, reverse spans and
+  the legacy tick-distance rules. `HitObject.nodeSamples` exposes the resolved
+  per-node samples (head, repeats, tail) used for slider hitsound playback.
+
+`Beatmap.hitsounds` resolves the sample bank and scheduled hitsound timeline
+for a `Beatmap` without returning audio bytes:
+
+```ts
+import { Beatmap } from '@tochii/osb-sdk-js';
+
+const parsed = client.parsing.parseOsu({ text: osuText });
+const beatmap = new Beatmap(parsed);
+const { samples, events } = beatmap.hitsounds({
+  mapsetPath: 'path/to/mapset', // optional: mapset custom samples
+  skinPath: 'path/to/skin.osk', // optional: defaults to the bundled skin
+  skinHitsounds: false, // prefer mapset samples (default false)
+  audioOffset: 0, // optional additional ms offset
+});
+beatmap.dispose();
+```
+
+Each `samples[]` entry has a `name` source key (`mapset:...` or `skin:...`) and
+`extension`; each `events[]` entry has `time`, `sample` index, `volume`
+(`0..=1`) and an optional `duration` for looped sounds. Custom sample banks
+follow osu!: unbundled user skins ignore custom-bank suffix files, while mapset
+samples are consulted only when the effective custom sample set is `>= 1`
+(with suffixed mapset files preferred for sets `>= 2`). `LayeredHitSounds: 0`
+in a skin suppresses layered normal samples while keeping additions.
 
 ## Model collection indexes and sorter keys
 
@@ -823,24 +886,66 @@ or the object values without generating a storyboard.
 
 `Media.exportStoryboardVideo`, `Media.exportStoryboardGIF` and
 `Media.exportStoryboardFrames` render the storyboard in the native engine and
-encode or write it directly. Frame rendering uses the GPU compositor when
-`hardwareAcceleration` is enabled (the default) and a hardware adapter is
-available; `backend` (`auto`/`cpu`/`gpu`), `gpuIndex`, `gpuAdapter`,
-`cpuCores`, `maxCpuCores`, `maxGpuFrames`, `maxGpuVramMb` and `maxMemoryMb`
-select and bound the processing resources. Setting `hardwareAcceleration: false`
-forces CPU rendering.
+encode or write it directly. Frames are mapped uniformly from the storyboard
+field to the output while preserving aspect ratio, centered on the storyboard
+centre `(320, 240)`. The default field is the widescreen canvas `854x480`
+(`x` bounds `-107..747`); the compact `640x480` field (`0..640`) is available
+through `resolutionX`/`resolutionY`. Widescreen storyboard coordinates
+therefore fill a 16:9 output without stretching, and gameplay/hitsound overlays
+cover the full visible screen.
+
+Gameplay is drawn on the `Foreground` layer by default (configurable through
+`GameplayOptions.layer`). When a beatmap is supplied, hit objects, follow
+points and hitsounds are enabled by default, but the active mods default to
+Cinema (`["CN"]`) when neither `replayPath` nor `replayMode` is given, which
+hides gameplay; pass `mods: []` to render visible NoMod gameplay, or
+`replayMode: "auto"` (or `"autopilot"`) to generate an autopilot/autoplay cursor over
+visible gameplay. Every gameplay element has a `GameplayOptions.elements`
+toggle (`followPoints` covers the points drawn between consecutive hit
+objects), and the flat legacy toggle fields override the nested ones.
+`skinPath` selects the skin used for hit objects, follow points and fallback
+hitsounds, while `mapsetPath` supplies mapset custom hitsound samples.
+`hitsounds` defaults to enabled with a beatmap; `skinHitsounds: true` prefers
+the skin's hitsound samples over the mapset's. Storyboard sprites are drawn
+only during their command lifetime and follow points follow osu!'s
+spacing/fade/travel timing. Hit objects render with osu!'s legacy compositing:
+slider bodies use the skin's border/gradient cross-section with snaking and
+repeat arrows, ticks, head/tail circles, follow circles and rotating slider
+balls layered in osu!'s draw order, and spinners follow the legacy new/old
+style layouts (including the progress glow and approach circle).
+
+`gameplayOpacity` and `storyboardOpacity` (each `0`-`1`, default `1`) fade the
+whole gameplay composite and the whole storyboard composite respectively. The
+opacity is applied to the flattened composite rather than to individual
+sprites, so grouped pieces (hit circle + overlay + number + approach circle,
+slider body + ball + follow circle + ticks + repeat arrows + head/tail, spinner
+parts, cursor and trail, follow points) composite normally inside their group
+before fading as one element, and storyboard sprites keep their internal
+occlusion. Storyboard sprites above the gameplay layer stay above it.
+
+Frame rendering uses the GPU compositor when `hardwareAcceleration` is enabled
+(the default), `backend` is not `cpu`, and a hardware adapter is found. The
+default `backend` is `auto`: it selects a hardware adapter when available and
+otherwise falls back to CPU rendering. Software adapters returned by
+`Media.gpuAdapters` are used only when explicitly selected with `gpuIndex` or
+`gpuAdapter`; `backend: gpu` requests GPU-only processing. `hardwareAcceleration:
+false` or `backend: cpu` forces CPU rendering and reports GPU-only AE effects as
+skipped. `cpuCores`, `maxCpuCores`, `maxGpuFrames`, `maxGpuVramMb` and
+`maxMemoryMb` bound the processing resources.
 
 Video encoding is native-first through the pure-Rust `craft-libs` codecs:
 MP4/MOV with H.264, HEVC, AV1 or ProRes video and AAC or PCM audio, and
 WebM/Matroska with VP8, VP9 or AV1 video and Opus audio. `Media.info` probes
 media with pure Rust first (ISO BMFF MP4/MOV, Matroska/WebM, Ogg, WAV, AIFF,
 FLAC, MP3, ADTS/AAC and images), and hitsounds are decoded natively too.
-`ffmpeg` and `ffprobe` are explicit opt-in fallbacks: only requests with an
-explicit `ffmpegPath`/`ffprobePath` or `Media.setTools` configured, or formats
-outside the native codec set, launch the system tools. Storyboard rendering,
-video encoding, frame extraction, audio extraction and probing all run through
-the native Rust implementation in every host, including WASM; there is no
-host-side Mediabunny, WebCodecs, Canvas or WebAudio fallback.
+`ffmpeg` and `ffprobe` are explicit opt-in fallbacks: system tools are only
+launched when `ffmpegPath`/`ffprobePath` is set or `Media.setTools` configures
+them. Without an explicit opt-in, unsupported formats return an error. Storyboard
+rendering, video encoding, frame extraction, audio extraction and probing all
+run through the native Rust implementation in every host, including WASM. No
+host-side Mediabunny, WebCodecs, Canvas or WebAudio fallback is used;
+`StoryboardVideo.webSettings()` remains a legacy helper returning WebCodecs
+encoder hints rather than an automatic export path.
 
 ## After Effects baking and native storyboard features
 

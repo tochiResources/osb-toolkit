@@ -1675,6 +1675,7 @@ Read a .osb storyboard file and parse it into the typed storyboard model.
 
 ```ts [TypeScript]
 const result = await IO.importOsb(path);
+const result = await IO.importOsb(path, options);
 ```
 
 ```ts [WebAssembly]
@@ -1683,35 +1684,40 @@ const result = IO.importOsb(options);
 
 ```csharp [C#]
 var result = IO.ImportOsb(path);
+var result = IO.ImportOsb(path, options);
 ```
 
 ```java [Java]
 var result = IO.importOsb(path);
+var result = IO.importOsb(path, options);
 ```
 
 ```python [Python]
 result = IO.import_osb(path)
+result = IO.import_osb(path, options)
 ```
 
 ```go [Go]
-result, _, err := client.IO.ImportOsb(ctx, options.PathOptions{Path: path})
+result, _, err := client.IO.ImportOsb(ctx, options.ImportOsbOptions{Path: path})
 ```
 
 ```rust [Rust]
-let result = IO::import_osb(PathOptions::new(path))?;
+let result = IO::import_osb(ImportOsbOptions::new(path))?;
 ```
 
 ```cpp [C++]
 auto result = IO::import_osb(path);
+auto result = IO::import_osb(path, options);
 ```
 
 :::
 
-**Parameters** (the fields of `PathOptions`)
+**Parameters** (the fields of `ImportOsbOptions`)
 
-| Name                                                                        | Type     | Required | Description          |
-| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                                                        | Type                | Required | Description                                                                                                                        |
+| ----------------------------------------------------------------------------------------------------------- | ------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `detectLoops` (TypeScript, WebAssembly, Java, Python) · `DetectLoops` (C#, Go) · `detect_loops` (Rust, C++) | `boolean` \| `null` |          | Detect consistently repeating commands and turn them into loop groups (default `true`; `false` keeps the authored command layout). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string`            | yes      | The `.osb` file path.                                                                                                              |
 
 **Returns** [Storyboard](/reference/sdk/models/s#Storyboard): The parsed storyboard
 

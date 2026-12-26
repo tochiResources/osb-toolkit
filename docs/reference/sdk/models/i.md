@@ -309,6 +309,15 @@ What an import layer is.
 
 One of `"sprite"`, `"animation"`, `"sample"`.
 
+## ImportOsbRequest {#ImportOsbRequest}
+
+A request importing an `.osb` file from disk.
+
+| Name                                                                                                        | Type                | Required | Description                                                                                                                        |
+| ----------------------------------------------------------------------------------------------------------- | ------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `detectLoops` (TypeScript, WebAssembly, Java, Python) · `DetectLoops` (C#, Go) · `detect_loops` (Rust, C++) | `boolean` \| `null` |          | Detect consistently repeating commands and turn them into loop groups (default `true`; `false` keeps the authored command layout). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string`            | yes      | The `.osb` file path.                                                                                                              |
+
 ## ImportOsbResult {#ImportOsbResult}
 
 The result of importing a `.osb` storyboard.
@@ -388,15 +397,16 @@ One planned host layer.
 
 Options for [`plan`].
 
-| Name                                                                                                           | Type               | Required | Description                                                                  |
-| -------------------------------------------------------------------------------------------------------------- | ------------------ | -------- | ---------------------------------------------------------------------------- |
-| `audioPath` (TypeScript, WebAssembly, Java, Python) · `AudioPath` (C#, Go) · `audio_path` (Rust, C++)          | `string` \| `null` |          | The audio path (relative to the mapset), used with `includeAudio`.           |
-| `composition` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Composition` (C#, Go)                      | `string` \| `null` |          | The composition (base) name; `Storyboard Import` by default.                 |
-| `height` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Height` (C#, Go)                                | `number` \| `null` |          | The composition height; 480 by default.                                      |
-| `includeAudio` (TypeScript, WebAssembly, Java, Python) · `IncludeAudio` (C#, Go) · `include_audio` (Rust, C++) | `boolean`          |          | Place the mapset audio so the storyboard can be synced.                      |
-| `prefixLayer` (TypeScript, WebAssembly, Java, Python) · `PrefixLayer` (C#, Go) · `prefix_layer` (Rust, C++)    | `boolean`          |          | Prefix each layer name with its storyboard layer (`[Background] bg`).        |
-| `reuseSprites` (TypeScript, WebAssembly, Java, Python) · `ReuseSprites` (C#, Go) · `reuse_sprites` (Rust, C++) | `boolean`          |          | Merge layers that share a sprite when their active intervals do not overlap. |
-| `width` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Width` (C#, Go)                                  | `number` \| `null` |          | The composition width; 854 by default.                                       |
+| Name                                                                                                           | Type               | Required | Description                                                                                                           |
+| -------------------------------------------------------------------------------------------------------------- | ------------------ | -------- | --------------------------------------------------------------------------------------------------------------------- |
+| `audioPath` (TypeScript, WebAssembly, Java, Python) · `AudioPath` (C#, Go) · `audio_path` (Rust, C++)          | `string` \| `null` |          | The audio path (relative to the mapset), used with `includeAudio`.                                                    |
+| `composition` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Composition` (C#, Go)                      | `string` \| `null` |          | The composition (base) name; `Storyboard Import` by default.                                                          |
+| `detectLoops` (TypeScript, WebAssembly, Java, Python) · `DetectLoops` (C#, Go) · `detect_loops` (Rust, C++)    | `boolean`          |          | Detect consistently repeating commands and turn them into loop groups before materializing the plan (default `true`). |
+| `height` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Height` (C#, Go)                                | `number` \| `null` |          | The composition height; 480 by default.                                                                               |
+| `includeAudio` (TypeScript, WebAssembly, Java, Python) · `IncludeAudio` (C#, Go) · `include_audio` (Rust, C++) | `boolean`          |          | Place the mapset audio so the storyboard can be synced.                                                               |
+| `prefixLayer` (TypeScript, WebAssembly, Java, Python) · `PrefixLayer` (C#, Go) · `prefix_layer` (Rust, C++)    | `boolean`          |          | Prefix each layer name with its storyboard layer (`[Background] bg`).                                                 |
+| `reuseSprites` (TypeScript, WebAssembly, Java, Python) · `ReuseSprites` (C#, Go) · `reuse_sprites` (Rust, C++) | `boolean`          |          | Merge layers that share a sprite when their active intervals do not overlap.                                          |
+| `width` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Width` (C#, Go)                                  | `number` \| `null` |          | The composition width; 854 by default.                                                                                |
 
 ## ImportStructure {#ImportStructure}
 

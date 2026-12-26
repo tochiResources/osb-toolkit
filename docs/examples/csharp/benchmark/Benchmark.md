@@ -130,11 +130,16 @@ public static class Benchmark
         return osb.ToString();
     }
 
-    /// <summary>The median of <see cref="Runs"/> timed runs after the warm-ups, in milliseconds.</summary>
-    /// <summary>Exports the storyboard (full length unless OSBTK_BENCH_VIDEO_SECONDS is set).</summary>
-    private static (double Milliseconds, double Duration) VideoExport(string osb, string resourceDir)
+    /// <summary>Exports from the beatmap preview time (full length unless OSBTK_BENCH_VIDEO_SECONDS is set).</summary>
+    private static (double Milliseconds, double Duration) VideoExport(
+        string osb,
+        string resourceDir,
+        tochiRes.osbTK.Model.Beatmap? beatmap
+    )
     {
         string output = Path.Combine(Path.GetTempPath(), $"osbtk-bench-video-{Environment.ProcessId}.mp4");
+        double previewSeconds =
+            beatmap != null && beatmap.PreviewTime >= 0 ? beatmap.PreviewTime / 1000.0 : 0;
         var options = new StoryboardVideoOptions
         {
             Text = osb,
@@ -143,7 +148,8 @@ public static class Benchmark
             Width = VideoWidth,
             Height = VideoHeight,
             Fps = VideoFps,
-            End = VideoSeconds > 0 ? VideoSeconds : null,
+            Beatmap = beatmap,
+            End = VideoSeconds > 0 ? previewSeconds + VideoSeconds : null,
             Crf = 40,
             Preset = VideoPreset.Ultrafast,
         };
@@ -321,7 +327,12 @@ public static class Benchmark
             !string.IsNullOrEmpty(source)
                 ? Path.GetDirectoryName(Path.GetFullPath(source))!
                 : Directory.GetCurrentDirectory();
-        var video = VideoExport(osb, resourceDir);
+        string? beatmapPath = Environment.GetEnvironmentVariable("OSBTK_BENCH_BEATMAP");
+        tochiRes.osbTK.Model.Beatmap? beatmap =
+            !string.IsNullOrEmpty(beatmapPath) && File.Exists(beatmapPath)
+                ? tochiRes.osbTK.Client.Core.Parsing.ParseOsu(File.ReadAllText(beatmapPath))
+                : null;
+        var video = VideoExport(osb, resourceDir, beatmap);
         int videoFrames = Math.Max(1, (int)Math.Round(video.Duration * VideoFps));
         string videoJson = FormattableString.Invariant(
             $",\"videoExportMs\":{video.Milliseconds:F1},\"videoFrames\":{videoFrames},\"videoSeconds\":{video.Duration:F3}"
@@ -422,11 +433,16 @@ public static class Benchmark
         return osb.ToString();
     }
 
-    /// <summary>The median of <see cref="Runs"/> timed runs after the warm-ups, in milliseconds.</summary>
-    /// <summary>Exports the storyboard (full length unless OSBTK_BENCH_VIDEO_SECONDS is set).</summary>
-    private static (double Milliseconds, double Duration) VideoExport(string osb, string resourceDir)
+    /// <summary>Exports from the beatmap preview time (full length unless OSBTK_BENCH_VIDEO_SECONDS is set).</summary>
+    private static (double Milliseconds, double Duration) VideoExport(
+        string osb,
+        string resourceDir,
+        tochiRes.osbTK.Model.Beatmap? beatmap
+    )
     {
         string output = Path.Combine(Path.GetTempPath(), $"osbtk-bench-video-{Environment.ProcessId}.mp4");
+        double previewSeconds =
+            beatmap != null && beatmap.PreviewTime >= 0 ? beatmap.PreviewTime / 1000.0 : 0;
         var options = new StoryboardVideoOptions
         {
             Text = osb,
@@ -435,7 +451,8 @@ public static class Benchmark
             Width = VideoWidth,
             Height = VideoHeight,
             Fps = VideoFps,
-            End = VideoSeconds > 0 ? VideoSeconds : null,
+            Beatmap = beatmap,
+            End = VideoSeconds > 0 ? previewSeconds + VideoSeconds : null,
             Crf = 40,
             Preset = VideoPreset.Ultrafast,
         };
@@ -617,7 +634,12 @@ string resourceDir =
     !string.IsNullOrEmpty(source)
         ? Path.GetDirectoryName(Path.GetFullPath(source))!
         : Directory.GetCurrentDirectory();
-var video = VideoExport(osb, resourceDir);
+string? beatmapPath = Environment.GetEnvironmentVariable("OSBTK_BENCH_BEATMAP");
+tochiRes.osbTK.Model.Beatmap? beatmap =
+    !string.IsNullOrEmpty(beatmapPath) && File.Exists(beatmapPath)
+        ? tochiRes.osbTK.Client.Core.Parsing.ParseOsu(File.ReadAllText(beatmapPath))
+        : null;
+var video = VideoExport(osb, resourceDir, beatmap);
 int videoFrames = Math.Max(1, (int)Math.Round(video.Duration * VideoFps));
 string videoJson = FormattableString.Invariant(
     $",\"videoExportMs\":{video.Milliseconds:F1},\"videoFrames\":{videoFrames},\"videoSeconds\":{video.Duration:F3}"

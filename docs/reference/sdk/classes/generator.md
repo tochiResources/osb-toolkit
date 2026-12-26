@@ -5031,6 +5031,7 @@ Import a .osb storyboard file (read through `IO.importOsb`) into the active stor
 
 ```ts [TypeScript]
 const result = generator.importOsb(path);
+const result = generator.importOsb(path, options);
 ```
 
 ```ts [WebAssembly]
@@ -5039,35 +5040,40 @@ const result = generator.importOsb(options);
 
 ```csharp [C#]
 var result = generator.ImportOsb(path);
+var result = generator.ImportOsb(path, options);
 ```
 
 ```java [Java]
 var result = generator.importOsb(path);
+var result = generator.importOsb(path, options);
 ```
 
 ```python [Python]
 result = generator.import_osb(path)
+result = generator.import_osb(path, options)
 ```
 
 ```go [Go]
-result, _, err := generator.ImportOsb(ctx, options.PathOptions{Path: path})
+result, _, err := generator.ImportOsb(ctx, options.ImportOsbOptions{Path: path})
 ```
 
 ```rust [Rust]
-let result = generator.import_osb(PathOptions::new(path))?;
+let result = generator.import_osb(ImportOsbOptions::new(path))?;
 ```
 
 ```cpp [C++]
 auto result = generator.import_osb(path);
+auto result = generator.import_osb(path, options);
 ```
 
 :::
 
-**Parameters** (the fields of `PathOptions`)
+**Parameters** (the fields of `ImportOsbOptions`)
 
-| Name                                                                        | Type     | Required | Description          |
-| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                                                        | Type                | Required | Description                                                                                                                        |
+| ----------------------------------------------------------------------------------------------------------- | ------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `detectLoops` (TypeScript, WebAssembly, Java, Python) · `DetectLoops` (C#, Go) · `detect_loops` (Rust, C++) | `boolean` \| `null` |          | Detect consistently repeating commands and turn them into loop groups (default `true`; `false` keeps the authored command layout). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string`            | yes      | The `.osb` file path.                                                                                                              |
 
 **Returns** [ImportOsbResult](/reference/sdk/models/i#ImportOsbResult): The sprite count after import
 

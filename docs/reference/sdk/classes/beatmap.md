@@ -7,21 +7,21 @@ outline: [2]
 
 A runtime object: its methods are called on an instance, which holds its state in the native engine.
 
-| Method                                      | Summary                                                                                      |
-| ------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| [beatDurationAt](#beatDurationAt)           | Return the beat duration in milliseconds from the timing point active at a time.             |
-| [bpmAt](#bpmAt)                             | Return the beats per minute from the timing point active at a time.                          |
-| [configure](#configure)                     | Update the beatmap runtime value's metadata fields and return it.                            |
-| [controlPointAt](#controlPointAt)           | Return the control point active at a time, or no result when none applies.                   |
-| [controlPoints](#controlPoints)             | Return every timing and inherited control point in playback order.                           |
-| [difficultyRange](#difficultyRange)         | Scale a difficulty setting between min, mid and max across difficulty 0..10.                 |
-| [hitObjectCount](#hitObjectCount)           | Return the number of hit objects in the beatmap.                                             |
-| [hitObjectPositionAt](#hitObjectPositionAt) | Return the position of a beatmap's hit object at a time, following slider paths and repeats. |
-| [hitObjects](#hitObjects)                   | Return the beatmap's hit objects with their geometry, timing and sample data.                |
-| [info](#info)                               | Return the beatmap's metadata, timing points and hit objects.                                |
-| [timingPointAt](#timingPointAt)             | Return the red (uninherited) timing point active at a time.                                  |
-| [timingPoints](#timingPoints)               | Return all red timing points in the beatmap.                                                 |
-| [timingTicks](#timingTicks)                 | Generate snap ticks across a time range using the beatmap's timing points.                   |
+| Method                              | Summary                                                                                                                         |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| [beatDurationAt](#beatDurationAt)   | Return the beat duration in milliseconds from the timing point active at a time.                                                |
+| [bpmAt](#bpmAt)                     | Return the beats per minute from the timing point active at a time.                                                             |
+| [configure](#configure)             | Update the beatmap runtime value's metadata fields and return it.                                                               |
+| [controlPointAt](#controlPointAt)   | Return the control point active at a time, or no result when none applies.                                                      |
+| [controlPoints](#controlPoints)     | Return every timing and inherited control point in playback order.                                                              |
+| [difficultyRange](#difficultyRange) | Scale a difficulty setting between min, mid and max across difficulty 0..10.                                                    |
+| [hitObjectCount](#hitObjectCount)   | Return the number of hit objects in the beatmap.                                                                                |
+| [hitObjects](#hitObjects)           | Return the beatmap's hit objects with their geometry, timing and sample data.                                                   |
+| [hitsounds](#hitsounds)             | Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset. |
+| [info](#info)                       | Return the beatmap's metadata, timing points and hit objects.                                                                   |
+| [timingPointAt](#timingPointAt)     | Return the red (uninherited) timing point active at a time.                                                                     |
+| [timingPoints](#timingPoints)       | Return all red timing points in the beatmap.                                                                                    |
+| [timingTicks](#timingTicks)         | Generate snap ticks across a time range using the beatmap's timing points.                                                      |
 
 ## beatDurationAt {#beatDurationAt}
 
@@ -370,56 +370,6 @@ auto result = beatmap.hit_object_count();
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The number of hit objects
 
-## hitObjectPositionAt {#hitObjectPositionAt}
-
-Return the position of a beatmap's hit object at a time, following slider paths and repeats.
-
-::: code-group
-
-```ts [TypeScript]
-const result = beatmap.hitObjectPositionAt(index, time);
-```
-
-```ts [WebAssembly]
-const result = beatmap.hitObjectPositionAt(options);
-```
-
-```csharp [C#]
-var result = beatmap.HitObjectPositionAt(index, time);
-```
-
-```java [Java]
-var result = beatmap.hitObjectPositionAt(index, time);
-```
-
-```python [Python]
-result = beatmap.hit_object_position_at(index, time)
-```
-
-```go [Go]
-result, _, err := beatmap.HitObjectPositionAt(ctx, options.HitObjectPositionOptions{Index: index, Time: time})
-```
-
-```rust [Rust]
-let result = beatmap.hit_object_position_at(HitObjectPositionOptions::new(index, time))?;
-```
-
-```cpp [C++]
-auto result = beatmap.hit_object_position_at(index, time);
-```
-
-:::
-
-**Parameters** (the fields of `HitObjectPositionOptions`)
-
-| Name                                                                              | Type                                       | Required | Description                                            |
-| --------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------------------------------ |
-| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap whose hit object is queried.               |
-| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go)     | `integer`                                  | yes      | The zero-based index in the beatmap's hit-object list. |
-| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)       | `number`                                   | yes      | The query time in milliseconds.                        |
-
-**Returns** [Vector2](/reference/sdk/models/v#Vector2): The hit object's position
-
 ## hitObjects {#hitObjects}
 
 Return the beatmap's hit objects with their geometry, timing and sample data.
@@ -467,6 +417,68 @@ auto result = beatmap.hit_objects();
 | `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model. |
 
 **Returns** [HitObjectsResult](/reference/sdk/models/h#HitObjectsResult): The beatmap's hit objects
+
+## hitsounds {#hitsounds}
+
+Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
+
+::: code-group
+
+```ts [TypeScript]
+const result = beatmap.hitsounds();
+const result = beatmap.hitsounds(audioOffset);
+const result = beatmap.hitsounds(audioOffset, options);
+```
+
+```ts [WebAssembly]
+const result = beatmap.hitsounds(options);
+```
+
+```csharp [C#]
+var result = beatmap.Hitsounds();
+var result = beatmap.Hitsounds(audioOffset);
+var result = beatmap.Hitsounds(audioOffset, options);
+```
+
+```java [Java]
+var result = beatmap.hitsounds();
+var result = beatmap.hitsounds(audioOffset);
+var result = beatmap.hitsounds(audioOffset, options);
+```
+
+```python [Python]
+result = beatmap.hitsounds()
+result = beatmap.hitsounds(audioOffset)
+result = beatmap.hitsounds(audioOffset, options)
+```
+
+```go [Go]
+result, _, err := beatmap.Hitsounds(ctx, options.BeatmapHitsoundOptions{})
+```
+
+```rust [Rust]
+let result = beatmap.hitsounds(BeatmapHitsoundOptions::default())?;
+```
+
+```cpp [C++]
+auto result = beatmap.hitsounds();
+auto result = beatmap.hitsounds(audio_offset);
+auto result = beatmap.hitsounds(audio_offset, options);
+```
+
+:::
+
+**Parameters** (the fields of `BeatmapHitsoundOptions`)
+
+| Name                                                                                                              | Type                                       | Required | Description                                                                                                             |
+| ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `audioOffset` (TypeScript, WebAssembly, Java, Python) · `AudioOffset` (C#, Go) · `audio_offset` (Rust, C++)       | `number` \| `null`                         |          | Additional timing offset in milliseconds added to every event.                                                          |
+| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go)                                 | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap whose hit objects are resolved.                                                                             |
+| `mapsetPath` (TypeScript, WebAssembly, Java, Python) · `MapsetPath` (C#, Go) · `mapset_path` (Rust, C++)          | `string` \| `null`                         |          | The mapset folder (or `.osz` archive / `.osu` file) used for beatmap hitsound samples that select a custom sample bank. |
+| `skinHitsounds` (TypeScript, WebAssembly, Java, Python) · `SkinHitsounds` (C#, Go) · `skin_hitsounds` (Rust, C++) | `boolean` \| `null`                        |          | Prefer the skin's samples over the mapset's samples.                                                                    |
+| `skinPath` (TypeScript, WebAssembly, Java, Python) · `SkinPath` (C#, Go) · `skin_path` (Rust, C++)                | `string` \| `null`                         |          | A skin folder path or `.osk` archive (default: the bundled skin).                                                       |
+
+**Returns** [HitsoundsResult](/reference/sdk/models/h#HitsoundsResult): The resolved hitsound timeline
 
 ## info {#info}
 

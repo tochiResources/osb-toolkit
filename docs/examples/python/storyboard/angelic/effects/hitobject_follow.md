@@ -27,8 +27,7 @@ slide along slider paths sampled by the runtime generator.
 
 from __future__ import annotations
 
-from osbtk import Generator, Math
-from osbtk.client.options import BeatmapNameOptions
+from osbtk import Generator, Math, OsuPlayfield
 from osbtk.models import (
     Color4,
     HitObject,
@@ -44,7 +43,6 @@ def add_hitobject_follow(
     generator: Generator, hit_objects: list[HitObject]
 ) -> None:
     generator.seed(0)
-    beatmap = generator.get_beatmap(BeatmapNameOptions(name="Astral Voyager"))
     layer = generator.get_layer2d("spotlights follow", OsbLayer.BACKGROUND)
 
     def follow(
@@ -119,8 +117,8 @@ def add_hitobject_follow(
                     sprite.move(
                         time,
                         segment_end,
-                        beatmap.hit_object_position_at(index, time),
-                        beatmap.hit_object_position_at(index, segment_end),
+                        OsuPlayfield.hit_object_position_at(hit, time),
+                        OsuPlayfield.hit_object_position_at(hit, segment_end),
                     )
                     if complete:
                         break
@@ -175,8 +173,7 @@ def add_hitobject_follow(
 ```python
 from __future__ import annotations
 
-from osbtk import Generator, Math
-from osbtk.client.options import BeatmapNameOptions
+from osbtk import Generator, Math, OsuPlayfield
 from osbtk.models import (
     Color4,
     HitObject,
@@ -192,7 +189,6 @@ def add_hitobject_follow(
     generator: Generator, hit_objects: list[HitObject]
 ) -> None:
     generator.seed(0)
-    beatmap = generator.get_beatmap(BeatmapNameOptions(name="Astral Voyager"))
     layer = generator.get_layer2d("spotlights follow", OsbLayer.BACKGROUND)
 
     def follow(
@@ -267,8 +263,8 @@ def add_hitobject_follow(
                     sprite.move(
                         time,
                         segment_end,
-                        beatmap.hit_object_position_at(index, time),
-                        beatmap.hit_object_position_at(index, segment_end),
+                        OsuPlayfield.hit_object_position_at(hit, time),
+                        OsuPlayfield.hit_object_position_at(hit, segment_end),
                     )
                     if complete:
                         break

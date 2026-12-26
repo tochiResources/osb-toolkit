@@ -37,22 +37,23 @@ Shared gameplay creation options for an autopilot/replay cursor operation.
 
 Visibility toggles for the individual osu! gameplay elements.
 
-| Name                                                                                                                              | Type      | Required | Description                         |
-| --------------------------------------------------------------------------------------------------------------------------------- | --------- | -------- | ----------------------------------- |
-| `approachCircle` (TypeScript, WebAssembly, Java, Python) · `ApproachCircle` (C#, Go) · `approach_circle` (Rust, C++)              | `boolean` |          | Draw approach circles.              |
-| `comboNumbers` (TypeScript, WebAssembly, Java, Python) · `ComboNumbers` (C#, Go) · `combo_numbers` (Rust, C++)                    | `boolean` |          | Draw combo numbers.                 |
-| `cursor` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Cursor` (C#, Go)                                                   | `boolean` |          | Draw the replay cursor.             |
-| `cursorTrail` (TypeScript, WebAssembly, Java, Python) · `CursorTrail` (C#, Go) · `cursor_trail` (Rust, C++)                       | `boolean` |          | Draw the replay cursor trail.       |
-| `hitcircle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Hitcircle` (C#, Go)                                             | `boolean` |          | Draw hit circles.                   |
-| `hitcircleOverlay` (TypeScript, WebAssembly, Java, Python) · `HitcircleOverlay` (C#, Go) · `hitcircle_overlay` (Rust, C++)        | `boolean` |          | Draw the hit-circle overlay.        |
-| `sliderBall` (TypeScript, WebAssembly, Java, Python) · `SliderBall` (C#, Go) · `slider_ball` (Rust, C++)                          | `boolean` |          | Draw slider balls.                  |
-| `sliderBody` (TypeScript, WebAssembly, Java, Python) · `SliderBody` (C#, Go) · `slider_body` (Rust, C++)                          | `boolean` |          | Draw slider bodies.                 |
-| `sliderFollowCircle` (TypeScript, WebAssembly, Java, Python) · `SliderFollowCircle` (C#, Go) · `slider_follow_circle` (Rust, C++) | `boolean` |          | Draw slider follow circles.         |
-| `sliderReverseArrow` (TypeScript, WebAssembly, Java, Python) · `SliderReverseArrow` (C#, Go) · `slider_reverse_arrow` (Rust, C++) | `boolean` |          | Draw slider reverse arrows.         |
-| `sliderTicks` (TypeScript, WebAssembly, Java, Python) · `SliderTicks` (C#, Go) · `slider_ticks` (Rust, C++)                       | `boolean` |          | Draw slider ticks.                  |
-| `spinnerBackground` (TypeScript, WebAssembly, Java, Python) · `SpinnerBackground` (C#, Go) · `spinner_background` (Rust, C++)     | `boolean` |          | Draw the legacy spinner background. |
-| `spinnerCircle` (TypeScript, WebAssembly, Java, Python) · `SpinnerCircle` (C#, Go) · `spinner_circle` (Rust, C++)                 | `boolean` |          | Draw spinner circles and discs.     |
-| `spinnerMetre` (TypeScript, WebAssembly, Java, Python) · `SpinnerMetre` (C#, Go) · `spinner_metre` (Rust, C++)                    | `boolean` |          | Draw the spinner metre.             |
+| Name                                                                                                                              | Type      | Required | Description                                         |
+| --------------------------------------------------------------------------------------------------------------------------------- | --------- | -------- | --------------------------------------------------- |
+| `approachCircle` (TypeScript, WebAssembly, Java, Python) · `ApproachCircle` (C#, Go) · `approach_circle` (Rust, C++)              | `boolean` |          | Draw approach circles.                              |
+| `comboNumbers` (TypeScript, WebAssembly, Java, Python) · `ComboNumbers` (C#, Go) · `combo_numbers` (Rust, C++)                    | `boolean` |          | Draw combo numbers.                                 |
+| `cursor` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Cursor` (C#, Go)                                                   | `boolean` |          | Draw the replay cursor.                             |
+| `cursorTrail` (TypeScript, WebAssembly, Java, Python) · `CursorTrail` (C#, Go) · `cursor_trail` (Rust, C++)                       | `boolean` |          | Draw the replay cursor trail.                       |
+| `followPoints` (TypeScript, WebAssembly, Java, Python) · `FollowPoints` (C#, Go) · `follow_points` (Rust, C++)                    | `boolean` |          | Draw follow points between consecutive hit objects. |
+| `hitcircle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Hitcircle` (C#, Go)                                             | `boolean` |          | Draw hit circles.                                   |
+| `hitcircleOverlay` (TypeScript, WebAssembly, Java, Python) · `HitcircleOverlay` (C#, Go) · `hitcircle_overlay` (Rust, C++)        | `boolean` |          | Draw the hit-circle overlay.                        |
+| `sliderBall` (TypeScript, WebAssembly, Java, Python) · `SliderBall` (C#, Go) · `slider_ball` (Rust, C++)                          | `boolean` |          | Draw slider balls.                                  |
+| `sliderBody` (TypeScript, WebAssembly, Java, Python) · `SliderBody` (C#, Go) · `slider_body` (Rust, C++)                          | `boolean` |          | Draw slider bodies.                                 |
+| `sliderFollowCircle` (TypeScript, WebAssembly, Java, Python) · `SliderFollowCircle` (C#, Go) · `slider_follow_circle` (Rust, C++) | `boolean` |          | Draw slider follow circles.                         |
+| `sliderReverseArrow` (TypeScript, WebAssembly, Java, Python) · `SliderReverseArrow` (C#, Go) · `slider_reverse_arrow` (Rust, C++) | `boolean` |          | Draw slider reverse arrows.                         |
+| `sliderTicks` (TypeScript, WebAssembly, Java, Python) · `SliderTicks` (C#, Go) · `slider_ticks` (Rust, C++)                       | `boolean` |          | Draw slider ticks.                                  |
+| `spinnerBackground` (TypeScript, WebAssembly, Java, Python) · `SpinnerBackground` (C#, Go) · `spinner_background` (Rust, C++)     | `boolean` |          | Draw the legacy spinner background.                 |
+| `spinnerCircle` (TypeScript, WebAssembly, Java, Python) · `SpinnerCircle` (C#, Go) · `spinner_circle` (Rust, C++)                 | `boolean` |          | Draw spinner circles and discs.                     |
+| `spinnerMetre` (TypeScript, WebAssembly, Java, Python) · `SpinnerMetre` (C#, Go) · `spinner_metre` (Rust, C++)                    | `boolean` |          | Draw the spinner metre.                             |
 
 ## GameplayOptions {#GameplayOptions}
 
@@ -66,6 +67,7 @@ Options for rendering the beatmap's osu! hit objects and replay over a video.
 | `cursor` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Cursor` (C#, Go)                                                   | `boolean`                                                                |          | Whether to draw the replay cursor.                                         |
 | `cursorTrail` (TypeScript, WebAssembly, Java, Python) · `CursorTrail` (C#, Go) · `cursor_trail` (Rust, C++)                       | `boolean`                                                                |          | Whether to draw the replay cursor trail.                                   |
 | `elements` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Elements` (C#, Go)                                               | [GameplayElementToggles](/reference/sdk/models/g#GameplayElementToggles) |          | Per-element visibility toggles.                                            |
+| `followPoints` (TypeScript, WebAssembly, Java, Python) · `FollowPoints` (C#, Go) · `follow_points` (Rust, C++)                    | `boolean`                                                                |          | Whether to draw follow points between hit objects.                         |
 | `hitcircle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Hitcircle` (C#, Go)                                             | `boolean`                                                                |          | Whether to draw hit circles.                                               |
 | `hitcircleOverlay` (TypeScript, WebAssembly, Java, Python) · `HitcircleOverlay` (C#, Go) · `hitcircle_overlay` (Rust, C++)        | `boolean`                                                                |          | Whether to draw the hit-circle overlay.                                    |
 | `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                                                     | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null`                   |          | The storyboard layer the gameplay is drawn on (default `Foreground`).      |

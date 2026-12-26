@@ -58,6 +58,7 @@ A single beatmap hit object.
 | `flags` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Flags` (C#, Go)                                                     | `integer`                                                  | yes      | The raw osu! object-type/flags bitfield.                                   |
 | `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)                                                       | [HitObjectKind](/reference/sdk/models/h#HitObjectKind)     | yes      | The object kind.                                                           |
 | `newCombo` (TypeScript, WebAssembly, Java, Python) · `NewCombo` (C#, Go) · `new_combo` (Rust, C++)                                | `boolean`                                                  | yes      | Whether the object starts a new combo.                                     |
+| `nodeSamples` (TypeScript, WebAssembly, Java, Python) · `NodeSamples` (C#, Go) · `node_samples` (Rust, C++)                       | [HitSample](/reference/sdk/models/h#HitSample)[]           |          | Resolved per-node samples for sliders (head, repeats..., tail).            |
 | `samplePath` (TypeScript, WebAssembly, Java, Python) · `SamplePath` (C#, Go) · `sample_path` (Rust, C++)                          | `string`                                                   | yes      | The optional custom sample filename.                                       |
 | `sampleSet` (TypeScript, WebAssembly, Java, Python) · `SampleSet` (C#, Go) · `sample_set` (Rust, C++)                             | [SampleSet](/reference/sdk/models/s#SampleSet)             | yes      | The sample set used by the object.                                         |
 | `slider` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Slider` (C#, Go)                                                   | [SliderData](/reference/sdk/models/s#SliderData) \| `null` |          | Slider geometry, when the object is a slider.                              |
@@ -76,13 +77,12 @@ One of `"Circle"`, `"Slider"`, `"Spinner"`, `"Hold"`.
 
 ## HitObjectPositionRequest {#HitObjectPositionRequest}
 
-A position query against a beatmap's hit objects.
+A position query against one hit object.
 
-| Name                                                                              | Type                                       | Required | Description                                            |
-| --------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------------------------------ |
-| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap whose hit object is queried.               |
-| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go)     | `integer`                                  | yes      | The zero-based index in the beatmap's hit-object list. |
-| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)       | `number`                                   | yes      | The query time in milliseconds.                        |
+| Name                                                                                                  | Type                                           | Required | Description                                                           |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | --------------------------------------------------------------------- |
+| `hitObject` (TypeScript, WebAssembly, Java, Python) · `HitObject` (C#, Go) · `hit_object` (Rust, C++) | [HitObject](/reference/sdk/models/h#HitObject) | yes      | The hit object to sample (only this object is sent, not its beatmap). |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)                           | `number`                                       | yes      | The query time in milliseconds.                                       |
 
 ## HitObjectsResult {#HitObjectsResult}
 
@@ -91,3 +91,45 @@ A list of hit objects.
 | Name                                                                                                     | Type                                             | Required | Description      |
 | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | ---------------- |
 | `hitObjects` (TypeScript, WebAssembly, Java, Python) · `HitObjects` (C#, Go) · `hit_objects` (Rust, C++) | [HitObject](/reference/sdk/models/h#HitObject)[] | yes      | The hit objects. |
+
+## HitSample {#HitSample}
+
+One resolved sample specification for a hit object or slider node.
+
+| Name                                                                                                                              | Type                                           | Required | Description                                                      |
+| --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | ---------------------------------------------------------------- |
+| `additions` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Additions` (C#, Go)                                             | `integer`                                      | yes      | The raw osu! hit-sound bitfield for this node.                   |
+| `additionsSampleSet` (TypeScript, WebAssembly, Java, Python) · `AdditionsSampleSet` (C#, Go) · `additions_sample_set` (Rust, C++) | [SampleSet](/reference/sdk/models/s#SampleSet) | yes      | The effective sample set for the hitsound additions.             |
+| `customSampleSet` (TypeScript, WebAssembly, Java, Python) · `CustomSampleSet` (C#, Go) · `custom_sample_set` (Rust, C++)          | `integer`                                      | yes      | The effective custom sample-set index (suffix used when `>= 2`). |
+| `samplePath` (TypeScript, WebAssembly, Java, Python) · `SamplePath` (C#, Go) · `sample_path` (Rust, C++)                          | `string`                                       | yes      | The optional custom sample filename.                             |
+| `sampleSet` (TypeScript, WebAssembly, Java, Python) · `SampleSet` (C#, Go) · `sample_set` (Rust, C++)                             | [SampleSet](/reference/sdk/models/s#SampleSet) | yes      | The effective sample set for the normal sample.                  |
+| `volume` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Volume` (C#, Go)                                                   | `number`                                       | yes      | The effective sample volume (`0..=100`).                         |
+
+## HitsoundEvent {#HitsoundEvent}
+
+One scheduled hitsound event.
+
+| Name                                                                                | Type               | Required | Description                                           |
+| ----------------------------------------------------------------------------------- | ------------------ | -------- | ----------------------------------------------------- |
+| `duration` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Duration` (C#, Go) | `number` \| `null` |          | When set, loop the sample for this many milliseconds. |
+| `sample` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sample` (C#, Go)     | `integer`          | yes      | The index into `samples`.                             |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)         | `number`           | yes      | The event start time in milliseconds.                 |
+| `volume` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Volume` (C#, Go)     | `number`           | yes      | The playback volume (`0..=1`).                        |
+
+## HitsoundSample {#HitsoundSample}
+
+One resolved hitsound sample.
+
+| Name                                                                                  | Type     | Required | Description                                                    |
+| ------------------------------------------------------------------------------------- | -------- | -------- | -------------------------------------------------------------- |
+| `extension` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Extension` (C#, Go) | `string` | yes      | The sample file extension.                                     |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)           | `string` | yes      | The resolved sample's source key (`mapset:...` or `skin:...`). |
+
+## HitsoundsResult {#HitsoundsResult}
+
+A resolved beatmap hitsound timeline.
+
+| Name                                                                              | Type                                                       | Required | Description                                         |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | --------------------------------------------------- |
+| `events` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Events` (C#, Go)   | [HitsoundEvent](/reference/sdk/models/h#HitsoundEvent)[]   | yes      | The scheduled sample events in chronological order. |
+| `samples` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Samples` (C#, Go) | [HitsoundSample](/reference/sdk/models/h#HitsoundSample)[] | yes      | The resolved sample bank.                           |
