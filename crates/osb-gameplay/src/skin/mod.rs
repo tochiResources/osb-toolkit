@@ -266,7 +266,8 @@ impl Skin {
         let mut default_skin = true;
         for index in 0..1024 {
             let frame_name = format!("{component}{separator}{index}");
-            let Some((file_key, bytes, ratio, frame_default)) = self.lookup_file(&frame_name) else {
+            let Some((file_key, bytes, ratio, frame_default)) = self.lookup_file(&frame_name)
+            else {
                 break;
             };
             let Some(texture) = decode(&bytes) else {
@@ -319,7 +320,11 @@ impl Skin {
 }
 
 /// Looks up `component` in a single skin file index (no cross-skin fallback).
-fn lookup_in(files: &SkinFiles, component: &str, default_skin: bool) -> Option<(String, Vec<u8>, f64, bool)> {
+fn lookup_in(
+    files: &SkinFiles,
+    component: &str,
+    default_skin: bool,
+) -> Option<(String, Vec<u8>, f64, bool)> {
     let last = component.rsplit('/').next().unwrap_or(component);
     for name in [component, last] {
         let lookup = name.replace("@2x", "");

@@ -294,7 +294,8 @@ mod tests {
 
     #[test]
     fn cached_wav_is_decoded_once_and_reloaded_after_a_change() {
-        let directory = std::env::temp_dir().join(format!("osbtk-wav-cache-{}", std::process::id()));
+        let directory =
+            std::env::temp_dir().join(format!("osbtk-wav-cache-{}", std::process::id()));
         std::fs::create_dir_all(&directory).unwrap();
         let path = directory.join("song.wav");
         std::fs::write(&path, wav_bytes(800)).unwrap();

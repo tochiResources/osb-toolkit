@@ -20,8 +20,13 @@ fn collect(directory: &Path, names: &mut BTreeSet<String>) {
             collect(&path, names);
             continue;
         }
-        let file_name = path.file_name().and_then(|name| name.to_str()).unwrap_or("");
-        if !file_name.ends_with(".rs") || file_name == "tests.rs" || file_name.ends_with("_tests.rs")
+        let file_name = path
+            .file_name()
+            .and_then(|name| name.to_str())
+            .unwrap_or("");
+        if !file_name.ends_with(".rs")
+            || file_name == "tests.rs"
+            || file_name.ends_with("_tests.rs")
         {
             continue;
         }
@@ -47,11 +52,16 @@ fn collect(directory: &Path, names: &mut BTreeSet<String>) {
 }
 
 fn main() {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("src").join("runtime");
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("src")
+        .join("runtime");
     println!("cargo:rerun-if-changed={}", root.display());
     let mut names = BTreeSet::new();
     collect(&root, &mut names);
-    let body: String = names.iter().map(|name| format!("    {name:?},\n")).collect();
+    let body: String = names
+        .iter()
+        .map(|name| format!("    {name:?},\n"))
+        .collect();
     let out = Path::new(&std::env::var("OUT_DIR").unwrap()).join("runtime_op_names.rs");
     std::fs::write(
         out,

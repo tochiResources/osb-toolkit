@@ -506,7 +506,12 @@ fn gameplay_uses_skin_combo_colours_when_the_beatmap_has_none() {
         .sprites()
         .iter()
         .filter(|sprite| sprite.texture_path.contains("hitcircle"))
-        .map(|sprite| (sprite.lifetime_span().map_or(0.0, |span| span.0), sprite.initial_color))
+        .map(|sprite| {
+            (
+                sprite.lifetime_span().map_or(0.0, |span| span.0),
+                sprite.initial_color,
+            )
+        })
         .collect();
     // Draw order puts earlier objects on top; compare in object (time) order.
     let mut colors = colors;
@@ -1008,7 +1013,10 @@ fn slider_pieces_follow_osu_legacy_draw_order_and_tail_position() {
     // left corner at 2 texels per storyboard unit, drawn untinted.
     let object = &map.hit_objects[0];
     let body_sprite = &sprites[body];
-    assert_eq!(body_sprite.origin, osb_runtime::storyboarding::OsbOrigin::TopLeft);
+    assert_eq!(
+        body_sprite.origin,
+        osb_runtime::storyboarding::OsbOrigin::TopLeft
+    );
     assert!((body_sprite.initial_scale.x - 0.5).abs() < 1e-9);
     assert!((body_sprite.initial_scale.y - 0.5).abs() < 1e-9);
     assert_eq!(body_sprite.initial_color, osb_runtime::math::Color4::WHITE);
@@ -1101,7 +1109,9 @@ fn follow_circle_and_ball_use_legacy_sizes_and_ball_rotation() {
 
 const SLIDER_BODY_MAP: &str = "osu file format v14\n\n[General]\nAudioFilename: song.mp3\n\n[Difficulty]\nApproachRate: 5\nCircleSize: 5\nOverallDifficulty: 5\nSliderMultiplier: 1.4\nSliderTickRate: 1\n\n[TimingPoints]\n0,500,4,1,0,80,1,0\n\n[HitObjects]\n100,100,2000,6,0,L|400:100,1,300\n";
 
-fn body_sprites(scene: &mut crate::hitobjects::GameplayScene) -> Vec<osb_runtime::storyboarding::OsbSprite> {
+fn body_sprites(
+    scene: &mut crate::hitobjects::GameplayScene,
+) -> Vec<osb_runtime::storyboarding::OsbSprite> {
     scene
         .storyboard
         .layer(OsbLayer::Foreground)
@@ -1273,13 +1283,18 @@ fn earlier_hit_objects_draw_above_later_ones_like_osu() {
     // Hit circles are created in time order, so the later circle is first in
     // draw order (below) and the earlier one on top.
     let fade_start = |index: usize| -> f64 { span(index).0 };
-    assert!(fade_start(circles[0]) > fade_start(circles[1]), "later circle drawn first");
+    assert!(
+        fade_start(circles[0]) > fade_start(circles[1]),
+        "later circle drawn first"
+    );
 
     // Hit-circle approach circles (the spinner's own one stays with the spinner).
     let is_approach = |sprite: &osb_runtime::storyboarding::OsbSprite| {
         sprite.texture_path.contains("approachcircle") && !sprite.texture_path.contains("spinner")
     };
-    let approach: Vec<usize> = (0..sprites.len()).filter(|&i| is_approach(&sprites[i])).collect();
+    let approach: Vec<usize> = (0..sprites.len())
+        .filter(|&i| is_approach(&sprites[i]))
+        .collect();
     assert_eq!(approach.len(), 3);
     let last_object_sprite = sprites
         .iter()
@@ -1290,7 +1305,9 @@ fn earlier_hit_objects_draw_above_later_ones_like_osu() {
         .unwrap();
     assert!(approach.iter().all(|&index| index > last_object_sprite));
     // Approach circles keep time order among themselves.
-    assert!(approach.windows(2).all(|pair| fade_start(pair[0]) < fade_start(pair[1])));
+    assert!(approach
+        .windows(2)
+        .all(|pair| fade_start(pair[0]) < fade_start(pair[1])));
 
     let spinner = positions("spinner-");
     let follow = positions("followpoint");

@@ -182,8 +182,12 @@ pub unsafe extern "C" fn osbtk_runtime_exec_binary(
         crate::exec::json_result_frame(&error_json("null runtime"))
     } else {
         let runtime = &mut *runtime;
-        catch_unwind(AssertUnwindSafe(|| crate::runtime_exec_binary(runtime, bytes)))
-            .unwrap_or_else(|_| crate::exec::json_result_frame(&error_json("runtime operation panicked")))
+        catch_unwind(AssertUnwindSafe(|| {
+            crate::runtime_exec_binary(runtime, bytes)
+        }))
+        .unwrap_or_else(|_| {
+            crate::exec::json_result_frame(&error_json("runtime operation panicked"))
+        })
     };
     if !out_data.is_null() && !out_len.is_null() {
         let len = result.len();

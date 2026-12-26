@@ -551,10 +551,7 @@ impl<'de> Deserializer<'de> for &mut WireDeserializer<'de> {
         self.deserialize_any(visitor)
     }
 
-    fn deserialize_ignored_any<V: Visitor<'de>>(
-        self,
-        visitor: V,
-    ) -> Result<V::Value, WireDeError> {
+    fn deserialize_ignored_any<V: Visitor<'de>>(self, visitor: V) -> Result<V::Value, WireDeError> {
         self.skip_value()?;
         visitor.visit_unit()
     }

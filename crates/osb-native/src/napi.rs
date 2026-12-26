@@ -91,7 +91,11 @@ mod host {
         for module in &modules {
             // SAFETY: plain Win32 lookups with NUL-terminated names.
             let handle = unsafe {
-                GetModuleHandleW(module.as_ref().map_or(std::ptr::null(), |name| name.as_ptr()))
+                GetModuleHandleW(
+                    module
+                        .as_ref()
+                        .map_or(std::ptr::null(), |name| name.as_ptr()),
+                )
             };
             if handle.is_null() {
                 continue;

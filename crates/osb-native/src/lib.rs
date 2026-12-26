@@ -40,8 +40,7 @@ pub use exec::{
 pub use ffi::{
     osbtk_bytes_free, osbtk_call_close, osbtk_call_next, osbtk_call_open, osbtk_exec,
     osbtk_exec_binary, osbtk_exec_blob, osbtk_runtime_exec, osbtk_runtime_exec_binary,
-    osbtk_runtime_free, osbtk_runtime_new,
-    osbtk_string_free, osbtk_version,
+    osbtk_runtime_free, osbtk_runtime_new, osbtk_string_free, osbtk_version,
 };
 pub use osb_api::{openapi, openapi_json};
 pub use runtime::{runtime_exec, runtime_exec_binary, runtime_exec_with_progress, OsbTKRuntime};

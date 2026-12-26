@@ -47,7 +47,10 @@ pub(super) fn beatmap_bpm_at(value: &Value) -> String {
 
 pub(super) fn beatmap_beat_duration_at_typed(request: BeatmapTimeRequest) -> String {
     to_json(&ScalarResult {
-        value: request.beatmap.to_runtime_timing().beat_duration_at(request.time),
+        value: request
+            .beatmap
+            .to_runtime_timing()
+            .beat_duration_at(request.time),
     })
 }
 

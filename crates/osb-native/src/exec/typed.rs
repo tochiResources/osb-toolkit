@@ -378,10 +378,12 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
         OP_BEATMAP_TIMING_TICKS => {
             decode_call::<TimingTickRequest>(request, super::beatmap_timing_ticks_typed)
         }
-        OP_OSU_PLAYFIELD_HIT_OBJECT_POSITION_AT => decode_call::<osb_api::HitObjectPositionRequest>(
-            request,
-            super::osu_playfield_hit_object_position_at_typed,
-        ),
+        OP_OSU_PLAYFIELD_HIT_OBJECT_POSITION_AT => {
+            decode_call::<osb_api::HitObjectPositionRequest>(
+                request,
+                super::osu_playfield_hit_object_position_at_typed,
+            )
+        }
         OP_BEATMAP_HITSOUNDS => {
             decode_call::<osb_api::BeatmapHitsoundRequest>(request, super::beatmap_hitsounds_typed)
         }
