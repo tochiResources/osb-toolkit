@@ -61,6 +61,22 @@ fn parses_a_beatmap_summary() {
 }
 
 #[test]
+fn parses_multi_segment_slider_segments_through_wire() {
+    let request = serde_json::json!({
+        "op": "Parsing.parseOsu",
+        "text": "osu file format v128\n\n[HitObjects]\n63,301,1000,6,0,P|224:57|B|439:298|131:316|322:169|155:194,1,1040\n"
+    })
+    .to_string();
+    let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+    let slider = &value["hitObjects"][0]["slider"];
+    assert_eq!(slider["curveType"], "perfect");
+    assert_eq!(slider["segments"][0]["startIndex"], 0);
+    assert_eq!(slider["segments"][0]["curveType"], "perfect");
+    assert_eq!(slider["segments"][1]["startIndex"], 2);
+    assert_eq!(slider["segments"][1]["curveType"], "bezier");
+}
+
+#[test]
 fn parses_an_osb_summary() {
     let request = serde_json::json!({
         "op": "Parsing.parseOsb",
@@ -1326,7 +1342,7 @@ fn standalone_reduce_ops_bake_selected_easings() {
 }
 
 #[test]
-fn queries_beatmap_hit_object_positions() {
+fn queries_hit_object_positions() {
     let osu = "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n[Difficulty]\nSliderMultiplier: 1\n[TimingPoints]\n0,500,4,2,1,100,1,0\n[HitObjects]\n100,100,1000,1,0\n";
     let mut beatmap: Value = serde_json::from_str(&exec(
         &serde_json::json!({ "op": "Parsing.parseOsu", "text": osu }).to_string(),
@@ -1336,7 +1352,7 @@ fn queries_beatmap_hit_object_positions() {
     beatmap["hitObjects"][0]["endTime"] = serde_json::json!(1500.0);
     beatmap["hitObjects"][0]["slider"] = serde_json::json!({
         "curveType": "linear",
-        "controlPoints": [{ "x": 100.0, "y": 100.0 }, { "x": 200.0, "y": 100.0 }],
+        "controlPoints": [{ "x": 0.0, "y": 0.0 }, { "x": 100.0, "y": 0.0 }],
         "pixelLength": 100.0,
         "repeats": 1,
         "repeatCount": 0,
@@ -1346,9 +1362,8 @@ fn queries_beatmap_hit_object_positions() {
     });
     let position: Value = serde_json::from_str(&exec(
         &serde_json::json!({
-            "op": "Beatmap.hitObjectPositionAt",
-            "beatmap": beatmap,
-            "index": 0,
+            "op": "OsuPlayfield.hitObjectPositionAt",
+            "hitObject": beatmap["hitObjects"][0],
             "time": 1250.0
         })
         .to_string(),
@@ -1362,16 +1377,6 @@ fn queries_beatmap_hit_object_positions() {
         (position["y"].as_f64().unwrap() - 100.0).abs() < 1e-6,
         "{position}"
     );
-    let error = exec(
-        &serde_json::json!({
-            "op": "Beatmap.hitObjectPositionAt",
-            "beatmap": beatmap,
-            "index": 1,
-            "time": 0.0
-        })
-        .to_string(),
-    );
-    assert!(error.contains("index is out of range"), "{error}");
 }
 
 #[test]
@@ -1553,8 +1558,8 @@ fn binary_dispatch_covers_easing_and_command_factories() {
     let framed = exec_binary(&origin);
     let (kind, payload) = split_wire_frame(&framed);
     assert_eq!(kind, crate::wire::FRAME_RESULT);
-    let resolved = crate::wire_de::from_wire_bytes::<osb_api::helper::Vector2Result>(payload)
-        .unwrap();
+    let resolved =
+        crate::wire_de::from_wire_bytes::<osb_api::helper::Vector2Result>(payload).unwrap();
     assert!((resolved.value.x - 50.0).abs() < 1e-6, "{resolved:?}");
 
     let move_command = crate::wire::encode_value_bytes(&serde_json::json!({
@@ -1569,8 +1574,7 @@ fn binary_dispatch_covers_easing_and_command_factories() {
     let framed = exec_binary(&move_command);
     let (kind, payload) = split_wire_frame(&framed);
     assert_eq!(kind, crate::wire::FRAME_RESULT);
-    let command =
-        crate::wire_de::from_wire_bytes::<osb_api::StoryboardCommand>(payload).unwrap();
+    let command = crate::wire_de::from_wire_bytes::<osb_api::StoryboardCommand>(payload).unwrap();
     assert_eq!(command.kind, osb_api::StoryboardCommandKind::Move);
     assert_eq!(command.start_time, 100.0);
     assert_eq!(command.end_time, 200.0);
@@ -1591,7 +1595,9 @@ fn binary_dispatch_handles_layer_create_and_object_child_alias() {
     let node = crate::wire_de::from_wire_bytes::<osb_api::Node2d>(payload).unwrap();
     assert_eq!(node.layer, Some(osb_api::OsbLayer::Foreground));
     assert_eq!(
-        node.sprite.as_ref().map(|sprite| sprite.texture_path.as_str()),
+        node.sprite
+            .as_ref()
+            .map(|sprite| sprite.texture_path.as_str()),
         Some("sb/dot.png")
     );
 
@@ -1793,10 +1799,133 @@ fn binary_responses_keep_byte_fields_as_wire_bytes() {
     let payload = crate::wire_serde::to_wire_bytes(&result).unwrap();
     assert!(payload
         .windows(9)
-        .any(|window| window
-            == [crate::wire::TAG_BYTES, 4, 0, 0, 0, 0, 1, 2, 255]));
+        .any(|window| window == [crate::wire::TAG_BYTES, 4, 0, 0, 0, 0, 1, 2, 255]));
     let decoded: osb_api::after_effects::AeWriteResult =
         crate::wire_de::from_wire_bytes(&payload).unwrap();
     assert_eq!(decoded.bytes, vec![0, 1, 2, 255]);
+}
+
+#[test]
+fn beatmap_api_exposes_slider_samples_and_hitsound_timeline() {
+    let osu = "osu file format v14\n\n[General]\nAudioFilename: song.mp3\n\n[Difficulty]\nOverallDifficulty: 10\nSliderMultiplier: 1.4\nSliderTickRate: 1\n\n[TimingPoints]\n0,500,4,1,0,80,1,0\n\n[HitObjects]\n200,200,500,2,0,L|400:200,2,280,0|8|0,0:0|2:0:2:50|0:0,0:0:0:0:\n";
+    let beatmap: Value = serde_json::from_str(&exec(
+        &serde_json::json!({ "op": "Parsing.parseOsu", "text": osu }).to_string(),
+    ))
+    .unwrap();
+    let object = &beatmap["hitObjects"][0];
+    assert_eq!(object["slider"]["controlPoints"][0]["x"], 0.0);
+    assert_eq!(object["slider"]["controlPoints"][1]["x"], 200.0);
+    assert!((object["slider"]["pixelLength"].as_f64().unwrap() - 280.0).abs() < 1e-9);
+    assert_eq!(object["endPosition"]["x"], 480.0);
+    let nodes = object["nodeSamples"].as_array().expect("node samples");
+    assert_eq!(nodes.len(), 3);
+    assert_eq!(nodes[1]["additions"], 8);
+    assert_eq!(nodes[1]["customSampleSet"], 2);
+    assert_eq!(nodes[1]["volume"], 50.0);
+    let result: Value = serde_json::from_str(&exec(
+        &serde_json::json!({
+            "op": "Beatmap.hitsounds",
+            "beatmap": beatmap,
+            "skinHitsounds": true
+        })
+        .to_string(),
+    ))
+    .unwrap();
+    let samples = result["samples"].as_array().expect("samples");
+    assert!(!samples.is_empty());
+    assert!(samples
+        .iter()
+        .any(|sample| sample["name"].as_str().unwrap().ends_with("slidertick.wav")));
+    assert!(samples
+        .iter()
+        .any(|sample| sample["name"].as_str().unwrap().ends_with("hitclap.wav")));
+    let events = result["events"].as_array().expect("events");
+    assert!(events.iter().any(|event| event["time"] == 500.0));
+    let error = exec(
+        &serde_json::json!({
+            "op": "Beatmap.hitsounds",
+            "beatmap": beatmap,
+            "skinPath": "Z:/definitely-not-a-skin"
+        })
+        .to_string(),
+    );
+    assert!(error.contains("skin"), "{error}");
+}
+
+#[test]
+fn beatmap_hitsounds_request_round_trips_wire_types() {
+    let osu = "osu file format v14\n\n[TimingPoints]\n0,500,4,1,0,80,1,0\n\n[HitObjects]\n256,192,500,1,0,0:0:0:0:\n";
+    let beatmap: Value = serde_json::from_str(&exec(
+        &serde_json::json!({ "op": "Parsing.parseOsu", "text": osu }).to_string(),
+    ))
+    .unwrap();
+    let request = osb_api::BeatmapHitsoundRequest {
+        beatmap: serde_json::from_value(beatmap).unwrap(),
+        skin_path: None,
+        mapset_path: None,
+        skin_hitsounds: Some(false),
+        audio_offset: Some(25.0),
+    };
+    let result = serde_json::from_str::<osb_api::HitsoundsResult>(&exec(
+        &serde_json::to_value(serde_json::json!({
+            "op": "Beatmap.hitsounds",
+            "beatmap": request.beatmap,
+            "skinHitsounds": false,
+            "audioOffset": 25.0
+        }))
+        .unwrap()
+        .to_string(),
+    ))
+    .unwrap();
+    assert!(result.events.iter().any(|event| event.time == 525.0));
+    assert!(result.samples.iter().all(|sample| !sample.name.is_empty()));
+    let encoded = serde_json::to_value(&result).unwrap();
+    assert!(encoded["samples"].is_array());
+    assert!(encoded["events"].is_array());
+}
+
+/// Runs a request over the binary transport and returns its result value.
+fn exec_binary_value(request: Value) -> Value {
+    let framed = exec_binary(&crate::wire::encode_value_bytes(&request).unwrap());
+    assert_eq!(framed[0], crate::wire::FRAME_RESULT);
+    crate::wire::decode_value(&framed[5..]).unwrap()
+}
+
+#[test]
+fn binary_transport_matches_json_for_operations_that_compose_other_operations() {
+    // These handlers parse the text result of an inner operation; under the
+    // binary sink that text must still be JSON.
+    let camera = serde_json::json!({
+        "position": [{ "time": 0.0, "value": [0.0, 0.0, 5.0] }],
+        "nearClip": [{ "time": 0.0, "value": 1.0 }],
+        "farClip": [{ "time": 0.0, "value": 10.0 }]
+    });
+    let sprite: Value = serde_json::from_str(&exec(
+        &serde_json::json!({
+            "op": "Layer3d.createSprite",
+            "layer": { "layer": 3, "name": "Foreground", "osbLayer": "Foreground" },
+            "texturePath": "sb/a.png"
+        })
+        .to_string(),
+    ))
+    .unwrap();
+    assert!(sprite.get("error").is_none(), "{sprite}");
+    let mut moved = sprite.clone();
+    moved["opacity"] = serde_json::json!([{ "time": 0.0, "value": 0.25 }]);
+    for request in [
+        serde_json::json!({ "op": "Camera3d.opacityAt", "camera": camera, "time": 5.0 }),
+        serde_json::json!({ "op": "Camera3d.positionAt", "camera": camera, "time": 0.0 }),
+        serde_json::json!({ "op": "Sprite3d.opacityAt", "object": moved, "time": 0.0 }),
+        serde_json::json!({ "op": "Sprite3d.positionAt", "object": moved, "time": 0.0 }),
+        serde_json::json!({
+            "op": "Layer3d.createSprite",
+            "layer": { "layer": 3, "name": "Foreground", "osbLayer": "Foreground" },
+            "texturePath": "sb/a.png"
+        }),
+    ] {
+        let expected: Value = serde_json::from_str(&exec(&request.to_string())).unwrap();
+        assert!(expected.get("error").is_none(), "{request}: {expected}");
+        assert_eq!(exec_binary_value(request.clone()), expected, "{request}");
+    }
 }
 

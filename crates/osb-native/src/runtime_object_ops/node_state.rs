@@ -108,7 +108,9 @@ pub(super) fn node2d_info(node: &Node2d) -> Value {
 }
 
 pub(super) fn node2d_state(node: &Node2d, time: f64) -> Value {
-    let base = crate::scene_ops::object2d_state_at(&json!({ "node": node, "time": time }));
+    let base = crate::without_wire_sink(|| {
+        crate::scene_ops::object2d_state_at(&json!({ "node": node, "time": time }))
+    });
     let mut value: Value = serde_json::from_str(&base).unwrap_or_else(|_| json!({}));
     let object = value.as_object_mut().expect("object state");
     let origin = node2d_info(node)["origin"].clone();
@@ -406,7 +408,9 @@ pub(super) fn node3d_info(node: &Node3d) -> Value {
 }
 
 pub(super) fn node3d_state(node: &Node3d, time: f64) -> Value {
-    let base = crate::scene_ops::object3d_state_at(&json!({ "node": node, "time": time }));
+    let base = crate::without_wire_sink(|| {
+        crate::scene_ops::object3d_state_at(&json!({ "node": node, "time": time }))
+    });
     let mut value: Value = serde_json::from_str(&base).unwrap_or_else(|_| json!({}));
     let position = keyframe_lerp3(&node.position, time, [0.0, 0.0, 0.0]);
     let scale = keyframe_lerp3(&node.scale, time, [1.0, 1.0, 1.0]);

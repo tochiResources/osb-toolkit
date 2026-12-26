@@ -295,7 +295,7 @@ pub(super) fn vector2_field(state: &Value, key: &str) -> [f64; 2] {
 
 pub(super) fn camera_at(tag: &str, name: &str, value: &Value) -> String {
     let is3d = tag.ends_with("3d");
-    let state_text = match state_operation(tag, value) {
+    let state_text = match crate::without_wire_sink(|| state_operation(tag, value)) {
         Some(state_text) => state_text,
         None => return error_json("missing camera"),
     };

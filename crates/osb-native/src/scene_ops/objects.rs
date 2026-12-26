@@ -20,7 +20,12 @@ pub fn object2d_add_children(value: &Value) -> String {
 /// `Layer2d.create*` / `Layer3d.create*`: build the object value and assign
 /// the osu! layer of the layer it is created on.
 pub fn layer_object_value(op: &str, value: &Value, osb_layer: osb_api::OsbLayer) -> String {
-    let response = match op {
+    let response = crate::without_wire_sink(|| layer_object_response(op, value));
+    attach_osb_layer(response, osb_layer)
+}
+
+fn layer_object_response(op: &str, value: &Value) -> String {
+    match op {
         "Layer2d.createSprite" | "Layer2d.createAnimation" => scene2d_create_sprite(value),
         "Layer2d.createLine" => line2d_create(value),
         "Layer2d.createTriangle" => triangle2d_create(value),
@@ -30,9 +35,8 @@ pub fn layer_object_value(op: &str, value: &Value, osb_layer: osb_api::OsbLayer)
         "Layer3d.createLineEx" => line3d_ex_create(value),
         "Layer3d.createTriangle" => triangle3d_create(value),
         "Layer3d.createMesh" => mesh3d_create(value),
-        _ => return error_json(&format!("unsupported layer factory: {op}")),
-    };
-    attach_osb_layer(response, osb_layer)
+        _ => error_json(&format!("unsupported layer factory: {op}")),
+    }
 }
 
 fn attach_osb_layer(response: String, osb_layer: osb_api::OsbLayer) -> String {
@@ -62,9 +66,7 @@ fn layer3d_node_result(result: Result<Node3d, String>, layer: osb_api::OsbLayer)
     }
 }
 
-pub fn layer2d_create_sprite_typed(
-    request: osb_api::layers::Layer2dSpriteCreateRequest,
-) -> String {
+pub fn layer2d_create_sprite_typed(request: osb_api::layers::Layer2dSpriteCreateRequest) -> String {
     let layer = request.layer.osb_layer;
     let mut node = scene2d_sprite_node(request.options);
     node.layer = Some(layer);
@@ -94,9 +96,7 @@ pub fn layer2d_create_mesh_typed(request: osb_api::layers::Layer2dMeshCreateRequ
     to_json(&node)
 }
 
-pub fn layer3d_create_sprite_typed(
-    request: osb_api::layers::Layer3dSpriteCreateRequest,
-) -> String {
+pub fn layer3d_create_sprite_typed(request: osb_api::layers::Layer3dSpriteCreateRequest) -> String {
     let layer = request.layer.osb_layer;
     layer3d_node_result(node3d_sprite_typed(request.options), layer)
 }
@@ -201,7 +201,7 @@ pub fn stateless_axis_layer(value: &Value) -> String {
 /// Stateless `StoryboardObjectGenerator.createEffectLayer*`: resolve a layer
 /// handle without a live runtime and return the effect-layer wire model.
 pub fn stateless_effect_layer(value: &Value, dimension: Option<u8>) -> String {
-    let mut shape = match stateless_axis_layer(value) {
+    let mut shape = match crate::without_wire_sink(|| stateless_axis_layer(value)) {
         response if response.contains("\"error\"") => return response,
         response => match serde_json::from_str::<Value>(&response) {
             Ok(shape) => shape,
