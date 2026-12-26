@@ -7,7 +7,7 @@
 use serde::{ser, Serialize};
 
 use crate::wire::{
-    TAG_ARRAY, TAG_BYTES, TAG_FALSE, TAG_F64, TAG_I64, TAG_MAP, TAG_NULL, TAG_STR, TAG_TRUE,
+    TAG_ARRAY, TAG_BYTES, TAG_F64, TAG_FALSE, TAG_I64, TAG_MAP, TAG_NULL, TAG_STR, TAG_TRUE,
     TAG_U64,
 };
 
@@ -202,7 +202,11 @@ impl<'a> ser::Serializer for &'a mut WireSerializer<'_> {
         value.serialize(self)
     }
     fn serialize_seq(self, _len: Option<usize>) -> Result<Self::SerializeSeq, WireError> {
-        Ok(CompoundSeq { out: self.out, items: Vec::new(), count: 0 })
+        Ok(CompoundSeq {
+            out: self.out,
+            items: Vec::new(),
+            count: 0,
+        })
     }
     fn serialize_tuple(self, len: usize) -> Result<Self::SerializeTuple, WireError> {
         let seq = self.serialize_seq(Some(len))?;
@@ -229,14 +233,22 @@ impl<'a> ser::Serializer for &'a mut WireSerializer<'_> {
         self.serialize_seq(Some(len))
     }
     fn serialize_map(self, _len: Option<usize>) -> Result<Self::SerializeMap, WireError> {
-        Ok(CompoundMap { entries: Vec::new(), out: self.out, variant: None })
+        Ok(CompoundMap {
+            entries: Vec::new(),
+            out: self.out,
+            variant: None,
+        })
     }
     fn serialize_struct(
         self,
         _name: &'static str,
         _len: usize,
     ) -> Result<Self::SerializeStruct, WireError> {
-        Ok(CompoundMap { entries: Vec::new(), out: self.out, variant: None })
+        Ok(CompoundMap {
+            entries: Vec::new(),
+            out: self.out,
+            variant: None,
+        })
     }
     fn serialize_struct_variant(
         self,
@@ -245,7 +257,11 @@ impl<'a> ser::Serializer for &'a mut WireSerializer<'_> {
         variant: &'static str,
         _len: usize,
     ) -> Result<Self::SerializeStructVariant, WireError> {
-        Ok(CompoundMap { entries: Vec::new(), out: self.out, variant: Some(variant) })
+        Ok(CompoundMap {
+            entries: Vec::new(),
+            out: self.out,
+            variant: Some(variant),
+        })
     }
 }
 
@@ -301,15 +317,16 @@ impl ser::SerializeTupleVariant for CompoundSeq<'_> {
 
 impl CompoundMap<'_> {
     fn finish(self) -> Result<(), WireError> {
-        let write_map = |out: &mut Vec<u8>, entries: &[(String, Vec<u8>)]| -> Result<(), WireError> {
-            out.push(TAG_MAP);
-            write_len(out, entries.len())?;
-            for (key, value) in entries {
-                write_key(out, key)?;
-                out.extend_from_slice(value);
-            }
-            Ok(())
-        };
+        let write_map =
+            |out: &mut Vec<u8>, entries: &[(String, Vec<u8>)]| -> Result<(), WireError> {
+                out.push(TAG_MAP);
+                write_len(out, entries.len())?;
+                for (key, value) in entries {
+                    write_key(out, key)?;
+                    out.extend_from_slice(value);
+                }
+                Ok(())
+            };
         if let Some(variant) = self.variant {
             self.out.push(TAG_MAP);
             write_len(self.out, 1)?;
@@ -440,4 +457,3 @@ mod tests {
         assert_eq!(decoded["bytes"], serde_json::json!([1, 2, 3]));
     }
 }
-

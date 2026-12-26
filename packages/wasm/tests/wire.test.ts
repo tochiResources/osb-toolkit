@@ -31,6 +31,19 @@ describe('binary wire conformance', () => {
     expect(generator.next().done).toBe(true);
   });
 
+  it('round-trips integer extremes, non-ASCII text and skipped object fields', () => {
+    const value = {
+      ints: [0, 1, -1, 4294967295, 4294967296, -4294967297, Number.MAX_SAFE_INTEGER, Number.MIN_SAFE_INTEGER],
+      text: ['', 'ascii', 'café', '日本語', '🎵 note', 'x'.repeat(40) + 'é'],
+      'ключ': 'значение',
+      skipped: undefined,
+      fn: () => 1,
+    };
+    const decoded = decodeWireValue(encodeWireValue(value));
+    expect(decoded).toEqual({ ints: value.ints, text: value.text, 'ключ': 'значение' });
+    expect(Object.keys(decoded as object)).toEqual(['ints', 'text', 'ключ']);
+  });
+
   it('exports the protocol compatibility constants', () => {
     expect(WIRE_PROTOCOL_VERSION).toBe(1);
     expect(WIRE_SCHEMA_HASH).toBe('osbtk-wire-v1');

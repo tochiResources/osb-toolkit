@@ -1928,3 +1928,54 @@ fn effect_layer_updates_refresh_existing_sprites_without_duplicates() {
         1
     );
 }
+
+/// Runs a request through the binary runtime entry and returns its result.
+fn run_binary(runtime: &mut OsbTKRuntime, request: Value) -> Value {
+    let bytes = crate::wire::encode_value_bytes(&request).unwrap();
+    let frames = runtime_exec_binary(runtime, &bytes);
+    assert_eq!(frames[0], crate::wire::FRAME_RESULT);
+    crate::wire::decode_value(&frames[5..]).unwrap()
+}
+
+#[test]
+fn binary_runtime_entry_matches_the_json_entry() {
+    let osu = "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n[Difficulty]\nSliderMultiplier: 1\n[TimingPoints]\n0,500,4,2,1,100,1,0\n[HitObjects]\n100,100,1000,1,0\n";
+    let beatmap: Value = serde_json::from_str(&crate::exec::exec(
+        &serde_json::json!({ "op": "Parsing.parseOsu", "text": osu }).to_string(),
+    ))
+    .unwrap();
+    assert!(!needs_runtime("Beatmap.bpmAt"));
+    assert!(needs_runtime("Layer2d.createSprite"));
+    assert!(needs_runtime("Sprite2d.move"));
+    assert!(needs_runtime("Generator.getLayer2d"));
+
+    let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+    // A pure operation goes straight to typed dispatch, by name or by id.
+    let by_name = serde_json::json!({ "op": "Beatmap.bpmAt", "beatmap": beatmap, "time": 10.0 });
+    let by_id = serde_json::json!({
+        "opId": crate::op_ids::OP_BEATMAP_BPM_AT,
+        "beatmap": beatmap,
+        "time": 10.0
+    });
+    let expected = run(&mut runtime, by_name.clone());
+    assert_eq!(expected["value"], 120.0);
+    assert_eq!(run_binary(&mut runtime, by_name), expected);
+    assert_eq!(run_binary(&mut runtime, by_id), expected);
+
+    // Runtime operations still reach the runtime state.
+    let layer = run_binary(
+        &mut runtime,
+        serde_json::json!({ "op": "Generator.getLayer2d", "name": "Foreground" }),
+    );
+    let sprite = run_binary(
+        &mut runtime,
+        serde_json::json!({ "op": "Layer2d.createSprite", "layer": layer, "texturePath": "sb/a.png" }),
+    );
+    assert!(sprite.get("error").is_none(), "{sprite}");
+    assert_eq!(
+        run_binary(&mut runtime, serde_json::json!({ "op": "Nope.missing" }))["error"]
+            .as_str()
+            .map(|error| error.contains("unknown")),
+        Some(true)
+    );
+}

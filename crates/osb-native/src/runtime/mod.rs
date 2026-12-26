@@ -202,12 +202,59 @@ pub fn runtime_exec_with_progress(
     )
 }
 
+include!(concat!(env!("OUT_DIR"), "/runtime_op_names.rs"));
+
+/// Whether the runtime handles `op` itself; every other operation is a pure
+/// function of its request and runs through the stateless dispatcher.
+pub(crate) fn needs_runtime(op: &str) -> bool {
+    let tag = op.split_once('.').map_or(op, |(tag, _)| tag);
+    layer_objects::object_dimension(tag).is_some()
+        || RUNTIME_OP_NAMES.binary_search(&op).is_ok()
+        || op.starts_with("Generator.configureSampling")
+        || crate::generate::FACTORIES.contains(&op)
+        || is_sprite_easing_at(op)
+}
+
+/// Runs a binary wire request against a runtime handle and returns framed
+/// binary response bytes.
+///
+/// Operations the runtime does not handle itself (pure functions such as the
+/// `Beatmap.*` queries) skip the JSON value tree and decode straight into
+/// their typed request; runtime operations decode into a value tree once.
+pub fn runtime_exec_binary(runtime: &mut OsbTKRuntime, request: &[u8]) -> Vec<u8> {
+    let head = match crate::wire_de::request_head(request) {
+        Ok(head) => head,
+        Err(error) => return crate::exec::json_result_frame(&error_json(&error)),
+    };
+    let operation = head.operation().unwrap_or_default();
+    if !needs_runtime(&operation) {
+        if let Some(response) = crate::exec::try_exec_binary_typed(request, &head) {
+            return response;
+        }
+    }
+    let mut value: Value = match crate::wire_de::decode_value_bytes(request) {
+        Ok(value) => value,
+        Err(error) => return crate::exec::json_result_frame(&error_json(&error)),
+    };
+    if let Some(object) = value.as_object_mut() {
+        object
+            .entry("op")
+            .or_insert_with(|| Value::String(operation.clone()));
+    }
+    crate::exec::json_result_frame(&runtime_exec_value(runtime, value))
+}
+
 /// Runs a JSON request against a runtime handle.
 pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
     let value: Value = match serde_json::from_str(request) {
         Ok(value) => value,
         Err(error) => return error_json(&error.to_string()),
     };
+    runtime_exec_value(runtime, value)
+}
+
+/// Runs a request value against a runtime handle.
+fn runtime_exec_value(runtime: &mut OsbTKRuntime, value: Value) -> String {
     let _filesystem = match crate::exec::request_filesystem(&value) {
         Ok(context) => osb_core::io::with_filesystem(context),
         Err(error) => return error_json(&error),
@@ -519,10 +566,15 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
             audio_duration: runtime.context.audio_duration(),
         }),
         other => {
-            let updated = value.to_string();
-            match crate::exec::exec(&updated) {
-                response if !response.contains("unknown op") => response,
-                _ => error_json(&format!("unknown runtime op: {other}")),
+            let response = if crate::exec::has_direct_text_path(other) {
+                crate::exec::exec(&value.to_string())
+            } else {
+                crate::exec::exec_value(value)
+            };
+            if response.contains("unknown op") {
+                error_json(&format!("unknown runtime op: {other}"))
+            } else {
+                response
             }
         }
     }

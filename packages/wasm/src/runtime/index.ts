@@ -42,7 +42,7 @@ export class Runtime implements Disposable {
 
   /** Runs a JSON request against this runtime. */
   exec(request: Json, onProgress?: import('./progress.js').ProgressCallback): Json {
-    return JSON.parse(this.inner.exec(JSON.stringify(request), onProgress)) as Json;
+    return this.inner.exec(request, onProgress);
   }
 
   /** Releases the underlying native runtime. Safe to call more than once. */

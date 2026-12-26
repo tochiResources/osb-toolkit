@@ -393,14 +393,27 @@ type AsyncWasmModule = typeof Wasm & {
 };
 
 interface NativeRuntimeHandle {
-  exec(request: string, onProgress?: ProgressCallback): string;
+  exec(request: Json, onProgress?: ProgressCallback): Json;
   free(): void;
 }
 
 interface WasmRuntimeHandle {
   exec(request: string): string;
+  execBinary?(request: Uint8Array): Uint8Array;
   execWithProgress?(request: string, callback: (eventJson: string) => void): string;
   free(): void;
+}
+
+/** Returns the result carried by binary runtime response frames. */
+function runtimeFrameResult(resultBytes: Uint8Array): Json {
+  for (const frame of decodeWireFrames(resultBytes)) {
+    if (frame.kind === FRAME_RESULT) return frame.value as Json;
+    if (frame.kind === FRAME_ERROR) {
+      const value = frame.value as { error?: unknown } | null;
+      return { error: typeof value?.error === 'string' ? value.error : 'runtime operation failed' };
+    }
+  }
+  return { error: 'runtime operation returned no result frame' };
 }
 
 let loaded: typeof Wasm | undefined;
@@ -730,12 +743,14 @@ export function invokeBlob(request: Json, input: Uint8Array): { meta: Json; byte
 export function createNativeRuntime(width: number, height: number): NativeRuntimeHandle {
   const inner = new (wasm().Runtime)(width, height) as WasmRuntimeHandle;
   return {
-    exec(request: string, onProgress?: ProgressCallback): string {
-      const parsed = JSON.parse(request) as Json;
-      const prepared = prepareBridgeRequest(parsed);
+    exec(request: Json, onProgress?: ProgressCallback): Json {
+      const prepared = prepareBridgeRequest(request);
       const errors: unknown[] = [];
       let response: Json;
-      if (onProgress && typeof inner.execWithProgress === 'function') {
+      if (!onProgress && typeof inner.execBinary === 'function') {
+        // Binary wire: pure operations skip the runtime's JSON value tree.
+        response = runtimeFrameResult(inner.execBinary(encodeWireValue(prepared)));
+      } else if (onProgress && typeof inner.execWithProgress === 'function') {
         const handler = (eventJson: string): void => {
           try {
             onProgress(parseProgressEvent(eventJson));
@@ -748,7 +763,7 @@ export function createNativeRuntime(width: number, height: number): NativeRuntim
         response = JSON.parse(inner.exec(JSON.stringify(prepared))) as Json;
       }
       if (errors.length > 0) throw errors[0];
-      return JSON.stringify(transformBridgeResponse(response));
+      return transformBridgeResponse(response);
     },
     free(): void {
       inner.free();

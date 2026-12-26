@@ -8,14 +8,11 @@
 use std::fmt;
 
 use serde::de::value::StrDeserializer;
-use serde::de::{
-    self, DeserializeSeed, EnumAccess, MapAccess, SeqAccess, VariantAccess,
-    Visitor,
-};
+use serde::de::{self, DeserializeSeed, EnumAccess, MapAccess, SeqAccess, VariantAccess, Visitor};
 use serde::Deserializer;
 
 use crate::wire::{
-    TAG_ARRAY, TAG_BYTES, TAG_FALSE, TAG_F64, TAG_I64, TAG_MAP, TAG_NULL, TAG_STR, TAG_TRUE,
+    TAG_ARRAY, TAG_BYTES, TAG_F64, TAG_FALSE, TAG_I64, TAG_MAP, TAG_NULL, TAG_STR, TAG_TRUE,
     TAG_U64,
 };
 
@@ -50,7 +47,9 @@ impl RequestHead {
         if let Some(op) = self.op.as_deref().filter(|op| !op.is_empty()) {
             return Some(op.to_string());
         }
-        self.op_id.and_then(crate::op_ids::op_name).map(str::to_string)
+        self.op_id
+            .and_then(crate::op_ids::op_name)
+            .map(str::to_string)
     }
 }
 
@@ -118,10 +117,7 @@ impl<'de> WireDeserializer<'de> {
     pub fn skip_value(&mut self) -> Result<(), WireDeError> {
         enum Frame {
             Array(usize),
-            Map {
-                remaining: usize,
-                expect_key: bool,
-            },
+            Map { remaining: usize, expect_key: bool },
         }
         let mut stack: Vec<Frame> = Vec::new();
         'value: loop {
@@ -201,12 +197,26 @@ impl<'de> WireDeserializer<'de> {
     }
 }
 
-struct WireSeqAccess<'de> {
-    de: WireDeserializer<'de>,
+/// Sequence access over the shared cursor: each element is decoded in place,
+/// so nested values are read once instead of being skipped to find their end
+/// and then decoded again.
+struct WireSeqAccess<'a, 'de> {
+    de: &'a mut WireDeserializer<'de>,
     remaining: usize,
 }
 
-impl<'de> SeqAccess<'de> for WireSeqAccess<'de> {
+impl WireSeqAccess<'_, '_> {
+    /// Skips elements the visitor left unread, keeping the cursor aligned.
+    fn finish(&mut self) -> Result<(), WireDeError> {
+        while self.remaining > 0 {
+            self.remaining -= 1;
+            self.de.skip_value()?;
+        }
+        Ok(())
+    }
+}
+
+impl<'de> SeqAccess<'de> for WireSeqAccess<'_, 'de> {
     type Error = WireDeError;
 
     fn next_element_seed<T: DeserializeSeed<'de>>(
@@ -217,8 +227,7 @@ impl<'de> SeqAccess<'de> for WireSeqAccess<'de> {
             return Ok(None);
         }
         self.remaining -= 1;
-        let raw = self.de.read_raw_value()?;
-        seed.deserialize(WireDeserializer::new(raw)).map(Some)
+        seed.deserialize(&mut *self.de).map(Some)
     }
 
     fn size_hint(&self) -> Option<usize> {
@@ -226,23 +235,48 @@ impl<'de> SeqAccess<'de> for WireSeqAccess<'de> {
     }
 }
 
-struct WireMapAccess<'de> {
-    de: WireDeserializer<'de>,
+/// Map access over the shared cursor (see [`WireSeqAccess`]).
+struct WireMapAccess<'a, 'de> {
+    de: &'a mut WireDeserializer<'de>,
     remaining: usize,
+    /// A key was read whose value has not been decoded yet.
+    value_pending: bool,
 }
 
-impl<'de> MapAccess<'de> for WireMapAccess<'de> {
+impl WireMapAccess<'_, '_> {
+    /// Skips entries the visitor left unread, keeping the cursor aligned.
+    fn finish(&mut self) -> Result<(), WireDeError> {
+        if self.value_pending {
+            self.value_pending = false;
+            self.de.skip_value()?;
+        }
+        while self.remaining > 0 {
+            self.remaining -= 1;
+            let len = self.de.read_len()?;
+            self.de.take(len)?;
+            self.de.skip_value()?;
+        }
+        Ok(())
+    }
+}
+
+impl<'de> MapAccess<'de> for WireMapAccess<'_, 'de> {
     type Error = WireDeError;
 
     fn next_key_seed<K: DeserializeSeed<'de>>(
         &mut self,
         seed: K,
     ) -> Result<Option<K::Value>, WireDeError> {
+        if self.value_pending {
+            self.value_pending = false;
+            self.de.skip_value()?;
+        }
         if self.remaining == 0 {
             return Ok(None);
         }
         self.remaining -= 1;
         let key = self.de.read_str_bytes()?;
+        self.value_pending = true;
         seed.deserialize(StrDeserializer::<WireDeError>::new(key))
             .map(Some)
     }
@@ -251,8 +285,8 @@ impl<'de> MapAccess<'de> for WireMapAccess<'de> {
         &mut self,
         seed: V,
     ) -> Result<V::Value, WireDeError> {
-        let raw = self.de.read_raw_value()?;
-        seed.deserialize(WireDeserializer::new(raw))
+        self.value_pending = false;
+        seed.deserialize(&mut *self.de)
     }
 
     fn size_hint(&self) -> Option<usize> {
@@ -366,10 +400,10 @@ impl<'de> VariantAccess<'de> for TaggedVariantAccess<'de> {
     }
 }
 
-impl<'de> Deserializer<'de> for WireDeserializer<'de> {
+impl<'de> Deserializer<'de> for &mut WireDeserializer<'de> {
     type Error = WireDeError;
 
-    fn deserialize_any<V: Visitor<'de>>(mut self, visitor: V) -> Result<V::Value, WireDeError> {
+    fn deserialize_any<V: Visitor<'de>>(self, visitor: V) -> Result<V::Value, WireDeError> {
         let tag = self.read_u8()?;
         match tag {
             TAG_NULL => visitor.visit_unit(),
@@ -384,8 +418,8 @@ impl<'de> Deserializer<'de> for WireDeserializer<'de> {
                 }
                 let len = self.read_len()?;
                 let raw = self.take(len)?;
-                let text = std::str::from_utf8(raw)
-                    .map_err(|error| WireDeError(error.to_string()))?;
+                let text =
+                    std::str::from_utf8(raw).map_err(|error| WireDeError(error.to_string()))?;
                 visitor.visit_borrowed_str(text)
             }
             TAG_BYTES => {
@@ -395,26 +429,30 @@ impl<'de> Deserializer<'de> for WireDeserializer<'de> {
             }
             TAG_ARRAY => {
                 let len = self.read_len()?;
-                visitor.visit_seq(WireSeqAccess {
+                let mut access = WireSeqAccess {
                     de: self,
                     remaining: len,
-                })
+                };
+                let value = visitor.visit_seq(&mut access)?;
+                access.finish()?;
+                Ok(value)
             }
             TAG_MAP => {
                 let len = self.read_len()?;
-                visitor.visit_map(WireMapAccess {
+                let mut access = WireMapAccess {
                     de: self,
                     remaining: len,
-                })
+                    value_pending: false,
+                };
+                let value = visitor.visit_map(&mut access)?;
+                access.finish()?;
+                Ok(value)
             }
             other => Err(WireDeError(format!("unknown wire value tag: {other}"))),
         }
     }
 
-    fn deserialize_option<V: Visitor<'de>>(
-        mut self,
-        visitor: V,
-    ) -> Result<V::Value, WireDeError> {
+    fn deserialize_option<V: Visitor<'de>>(self, visitor: V) -> Result<V::Value, WireDeError> {
         if self.peek_tag()? == TAG_NULL {
             self.read_u8()?;
             visitor.visit_none()
@@ -478,7 +516,7 @@ impl<'de> Deserializer<'de> for WireDeserializer<'de> {
     }
 
     fn deserialize_enum<V: Visitor<'de>>(
-        mut self,
+        self,
         _name: &'static str,
         _variants: &'static [&'static str],
         visitor: V,
@@ -509,15 +547,12 @@ impl<'de> Deserializer<'de> for WireDeserializer<'de> {
         }
     }
 
-    fn deserialize_identifier<V: Visitor<'de>>(
-        self,
-        visitor: V,
-    ) -> Result<V::Value, WireDeError> {
+    fn deserialize_identifier<V: Visitor<'de>>(self, visitor: V) -> Result<V::Value, WireDeError> {
         self.deserialize_any(visitor)
     }
 
     fn deserialize_ignored_any<V: Visitor<'de>>(
-        mut self,
+        self,
         visitor: V,
     ) -> Result<V::Value, WireDeError> {
         self.skip_value()?;
@@ -530,16 +565,67 @@ impl<'de> Deserializer<'de> for WireDeserializer<'de> {
     }
 }
 
-/// Decodes a complete typed value directly from binary wire bytes.
-pub fn from_wire_bytes<'de, T: serde::Deserialize<'de>>(
-    bytes: &'de [u8],
-) -> Result<T, String> {
-    let mut probe = WireDeserializer::new(bytes);
-    let first = probe.read_raw_value().map_err(|error| error.to_string())?;
-    if !probe.bytes.is_empty() {
+/// A by-value deserializer over one wire value (used for enum payloads);
+/// forwards to the shared-cursor implementation.
+macro_rules! forward_by_value {
+    ($($method:ident($($arg:ident: $ty:ty),*)),* $(,)?) => {
+        $(
+            fn $method<V: Visitor<'de>>(
+                mut self,
+                $($arg: $ty,)*
+                visitor: V,
+            ) -> Result<V::Value, WireDeError> {
+                (&mut self).$method($($arg,)* visitor)
+            }
+        )*
+    };
+}
+
+impl<'de> Deserializer<'de> for WireDeserializer<'de> {
+    type Error = WireDeError;
+
+    forward_by_value! {
+        deserialize_any(),
+        deserialize_bool(),
+        deserialize_i8(),
+        deserialize_i16(),
+        deserialize_i32(),
+        deserialize_i64(),
+        deserialize_i128(),
+        deserialize_u8(),
+        deserialize_u16(),
+        deserialize_u32(),
+        deserialize_u64(),
+        deserialize_u128(),
+        deserialize_f32(),
+        deserialize_f64(),
+        deserialize_char(),
+        deserialize_str(),
+        deserialize_string(),
+        deserialize_bytes(),
+        deserialize_byte_buf(),
+        deserialize_option(),
+        deserialize_unit(),
+        deserialize_unit_struct(name: &'static str),
+        deserialize_newtype_struct(name: &'static str),
+        deserialize_seq(),
+        deserialize_tuple(len: usize),
+        deserialize_tuple_struct(name: &'static str, len: usize),
+        deserialize_map(),
+        deserialize_struct(name: &'static str, fields: &'static [&'static str]),
+        deserialize_enum(name: &'static str, variants: &'static [&'static str]),
+        deserialize_identifier(),
+        deserialize_ignored_any(),
+    }
+}
+
+/// Decodes a complete typed value directly from binary wire bytes in one pass.
+pub fn from_wire_bytes<'de, T: serde::Deserialize<'de>>(bytes: &'de [u8]) -> Result<T, String> {
+    let mut de = WireDeserializer::new(bytes);
+    let value = T::deserialize(&mut de).map_err(|error| error.to_string())?;
+    if !de.bytes.is_empty() {
         return Err("wire value has trailing bytes".to_string());
     }
-    let value = T::deserialize(WireDeserializer::new(first)).map_err(|error| error.to_string())?;
     Ok(value)
 }
 
@@ -547,9 +633,7 @@ pub fn from_wire_bytes<'de, T: serde::Deserialize<'de>>(
 /// building a value tree.
 pub fn request_head(bytes: &[u8]) -> Result<RequestHead, String> {
     let mut de = WireDeserializer::new(bytes);
-    let tag = de
-        .peek_tag()
-        .map_err(|error| error.to_string())?;
+    let tag = de.peek_tag().map_err(|error| error.to_string())?;
     if tag != TAG_MAP {
         return Err("wire request must be a map".to_string());
     }
@@ -558,9 +642,7 @@ pub fn request_head(bytes: &[u8]) -> Result<RequestHead, String> {
     let mut head = RequestHead::default();
     for _ in 0..len {
         let key = de.read_str_bytes().map_err(|error| error.to_string())?;
-        let raw = de
-            .read_raw_value()
-            .map_err(|error| error.to_string())?;
+        let raw = de.read_raw_value().map_err(|error| error.to_string())?;
         match key {
             "op" => {
                 let mut value = WireDeserializer::new(raw);
@@ -774,4 +856,3 @@ mod tests {
         }
     }
 }
-

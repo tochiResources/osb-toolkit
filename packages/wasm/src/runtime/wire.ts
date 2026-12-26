@@ -74,9 +74,13 @@ class WireWriter {
     this.length += 8;
   }
 
+  /** Writes a safe integer as a little-endian two's-complement i64 without `BigInt`. */
   i64(value: number): void {
     this.ensure(8);
-    this.view.setBigInt64(this.length, BigInt(Math.trunc(value)), true);
+    const integer = Math.trunc(value);
+    const high = Math.floor(integer / 4294967296);
+    this.view.setUint32(this.length, integer - high * 4294967296, true);
+    this.view.setInt32(this.length + 4, high, true);
     this.length += 8;
   }
 
@@ -90,6 +94,39 @@ class WireWriter {
     this.ensure(value.length);
     this.data.set(value, this.length);
     this.length += value.length;
+  }
+
+  /** Writes a length-prefixed UTF-8 string straight into the buffer. */
+  str(value: string): void {
+    const count = value.length;
+    // Every UTF-16 unit encodes to at most three UTF-8 bytes.
+    this.ensure(4 + count * 3);
+    const start = this.length + 4;
+    const data = this.data;
+    let index = 0;
+    for (; index < count; index++) {
+      const code = value.charCodeAt(index);
+      if (code >= 0x80) break;
+      data[start + index] = code;
+    }
+    let written = index;
+    if (index < count) {
+      written += textEncoder.encodeInto(value.slice(index), data.subarray(start + index)).written;
+    }
+    this.view.setUint32(this.length, written, true);
+    this.length = start + written;
+  }
+
+  /** Reserves a u32 slot to patch later, returning its offset. */
+  reserveU32(): number {
+    this.ensure(4);
+    const offset = this.length;
+    this.length += 4;
+    return offset;
+  }
+
+  patchU32(offset: number, value: number): void {
+    this.view.setUint32(offset, value >>> 0, true);
   }
 
   finish(): Uint8Array {
@@ -149,9 +186,7 @@ function encodeInto(value: unknown, out: WireWriter): void {
   }
   if (typeof value === 'string') {
     out.byte(WIRE_STR);
-    const encoded = textEncoder.encode(value);
-    out.u32(encoded.length);
-    out.bytes(encoded);
+    out.str(value);
     return;
   }
   const bytes = asBytes(value);
@@ -174,18 +209,18 @@ function encodeInto(value: unknown, out: WireWriter): void {
       encodeInto((source.toJSON as () => unknown)(), out);
       return;
     }
-    const keys = Object.keys(source).filter(key => {
-      const item = source[key];
-      return item !== undefined && typeof item !== 'function' && typeof item !== 'symbol';
-    });
     out.byte(WIRE_MAP);
-    out.u32(keys.length);
-    for (const key of keys) {
-      const encodedKey = textEncoder.encode(key);
-      out.u32(encodedKey.length);
-      out.bytes(encodedKey);
-      encodeInto(source[key], out);
+    const countOffset = out.reserveU32();
+    let count = 0;
+    for (const key in source) {
+      if (!Object.prototype.hasOwnProperty.call(source, key)) continue;
+      const item = source[key];
+      if (item === undefined || typeof item === 'function' || typeof item === 'symbol') continue;
+      out.str(key);
+      encodeInto(item, out);
+      count++;
     }
+    out.patchU32(countOffset, count);
     return;
   }
   out.byte(WIRE_NULL);
@@ -224,17 +259,38 @@ class WireReader {
     this.offset += 8;
     return value;
   }
+  /** Reads a little-endian i64 as a number without `BigInt`. */
   i64(): number {
     this.need(8);
-    const value = this.view.getBigInt64(this.offset, true);
+    const low = this.view.getUint32(this.offset, true);
+    const high = this.view.getInt32(this.offset + 4, true);
     this.offset += 8;
-    return Number(value);
+    return high * 4294967296 + low;
   }
   u64(): number {
     this.need(8);
-    const value = this.view.getBigUint64(this.offset, true);
+    const low = this.view.getUint32(this.offset, true);
+    const high = this.view.getUint32(this.offset + 4, true);
     this.offset += 8;
-    return Number(value);
+    return high * 4294967296 + low;
+  }
+  /** Reads a length-prefixed UTF-8 string, decoding short ASCII inline. */
+  str(): string {
+    const count = this.u32();
+    this.need(count);
+    const start = this.offset;
+    this.offset += count;
+    if (count <= 32) {
+      const data = this.data;
+      let text = '';
+      for (let index = start; index < start + count; index++) {
+        const byte = data[index]!;
+        if (byte >= 0x80) return textDecoder.decode(data.subarray(start, start + count));
+        text += String.fromCharCode(byte);
+      }
+      return text;
+    }
+    return textDecoder.decode(this.data.subarray(start, start + count));
   }
   slice(count: number): Uint8Array {
     this.need(count);
@@ -260,7 +316,7 @@ function decodeFrom(reader: WireReader): unknown {
     case WIRE_F64:
       return reader.f64();
     case WIRE_STR:
-      return textDecoder.decode(reader.slice(reader.u32()));
+      return reader.str();
     case WIRE_BYTES:
       return reader.slice(reader.u32()).slice();
     case WIRE_ARRAY: {
@@ -273,7 +329,7 @@ function decodeFrom(reader: WireReader): unknown {
       const count = reader.u32();
       const out: Record<string, unknown> = {};
       for (let index = 0; index < count; index++) {
-        const key = textDecoder.decode(reader.slice(reader.u32()));
+        const key = reader.str();
         out[key] = decodeFrom(reader);
       }
       return out;

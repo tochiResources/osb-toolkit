@@ -69,6 +69,13 @@ impl Runtime {
         runtime_exec(&mut self.inner, request_json)
     }
 
+    /// Runs a binary wire request and returns framed binary response bytes.
+    /// Operations the runtime does not handle itself skip the JSON value tree.
+    #[wasm_bindgen(js_name = execBinary)]
+    pub fn exec_binary(&mut self, request: Vec<u8>) -> Vec<u8> {
+        osb_native::runtime_exec_binary(&mut self.inner, &request)
+    }
+
     /// Runs a JSON request and forwards progress events as JSON strings.
     #[wasm_bindgen(js_name = execWithProgress)]
     pub fn exec_with_progress(&mut self, request_json: &str, callback: &Function) -> String {

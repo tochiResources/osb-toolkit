@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,7 +27,17 @@ function extension(): string {
   return process.platform === 'win32' ? 'dll' : process.platform === 'darwin' ? 'dylib' : 'so';
 }
 
-const installedLibrary = join(packageDir, 'native', targetId(), `osb_native_js.${extension()}`);
+function libraryName(): string {
+  return process.platform === 'win32' ? 'osb_native.dll' : `libosb_native.${extension()}`;
+}
+
+const repoRoot = resolve(packageDir, '..', '..');
+const installedLibrary = join(packageDir, 'native', targetId(), libraryName());
+/** The shared library the loader picks in this checkout: the newest cargo build. */
+const builtLibrary = ['release', 'debug']
+  .map(profile => join(repoRoot, 'target', profile, libraryName()))
+  .filter(path => existsSync(path))
+  .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)[0]!;
 const temporary: string[] = [];
 
 function tempFile(name: string, contents?: string): string {
@@ -41,7 +51,7 @@ function tempFile(name: string, contents?: string): string {
 function withEnvironment(values: Record<string, string | undefined>, run: () => void): void {
   const merged: Record<string, string | undefined> = {
     OSBTK_NATIVE_PATH: undefined,
-    OSBTK_NATIVE_ADDON: undefined,
+    OSBTK_NATIVE_LIB: undefined,
     ...values,
   };
   const saved = new Map<string, string | undefined>();
@@ -78,8 +88,10 @@ afterEach(() => {
 });
 
 describe('native library loader', () => {
-  it('loads the installed native library through process.dlopen', () => {
-    expect(existsSync(installedLibrary)).toBe(true);
+  it('loads the cargo-built shared osb_native library in a checkout through process.dlopen', () => {
+    // A checkout installs no package copy; the loader uses `target/` directly.
+    expect(existsSync(installedLibrary)).toBe(false);
+    expect(builtLibrary).toBeDefined();
     const original = process.dlopen;
     let calls = 0;
     let loadedPath: string | undefined;
@@ -93,32 +105,30 @@ describe('native library loader', () => {
       const addon = nativeAddon();
       expect(addon?.version()).toMatch(/^\d+\.\d+\.\d+/);
       expect(calls).toBe(1);
-      expect(loadedPath).toBe(installedLibrary);
+      expect(loadedPath).toBe(builtLibrary);
     } finally {
       process.dlopen = original;
       resetNativeAddonProbe();
     }
   });
 
-  it('resolves explicit relative paths and OSBTK_NATIVE_ADDON from the working directory', () => {
+  it('resolves explicit relative OSBTK_NATIVE_PATH and OSBTK_NATIVE_LIB from the working directory', () => {
     withEnvironment({}, () => {
-      const relativePath = relative(process.cwd(), installedLibrary);
+      const relativePath = relative(process.cwd(), builtLibrary);
       process.env.OSBTK_NATIVE_PATH = relativePath;
       const addon = requireNativeAddon();
       expect(addon.version()).toMatch(/^\d+\.\d+\.\d+/);
     });
     withEnvironment({}, () => {
-      const relativePath = relative(process.cwd(), installedLibrary);
-      process.env.OSBTK_NATIVE_ADDON = relativePath;
-      const addon = requireNativeAddon();
-      expect(addon.version()).toMatch(/^\d+\.\d+\.\d+/);
+      process.env.OSBTK_NATIVE_LIB = relative(process.cwd(), builtLibrary);
+      expect(requireNativeAddon().version()).toMatch(/^\d+\.\d+\.\d+/);
     });
   });
 
   it('prefers __osbtk_native_path over environment overrides', () => {
     withEnvironment({}, () => {
       const globals = globalThis as { __osbtk_native_path?: string };
-      globals.__osbtk_native_path = installedLibrary;
+      globals.__osbtk_native_path = builtLibrary;
       process.env.OSBTK_NATIVE_PATH = join(tmpdir(), 'missing-native-library');
       expect(requireNativeAddon().version()).toMatch(/^\d+\.\d+\.\d+/);
     });
@@ -129,7 +139,7 @@ describe('native library loader', () => {
       const missing = resolve(
         tmpdir(),
         'osbtk-missing-native-library',
-        `osb_native_js.${extension()}`
+        libraryName()
       );
       process.env.OSBTK_NATIVE_PATH = missing;
       let caught: unknown;
@@ -147,14 +157,14 @@ describe('native library loader', () => {
       expect(error.cause).toBeInstanceOf(Error);
       expect((error.cause as { code?: string }).code).toBe('ERR_DLOPEN_FAILED');
 
-      process.env.OSBTK_NATIVE_PATH = installedLibrary;
+      process.env.OSBTK_NATIVE_PATH = builtLibrary;
       expect(requireNativeAddon().version()).toMatch(/^\d+\.\d+\.\d+/);
     });
   });
 
   it('throws the real loader error for a corrupt explicit library', () => {
     withEnvironment({}, () => {
-      const corrupt = tempFile(`osb_native_js.${extension()}`, 'not a native library');
+      const corrupt = tempFile(libraryName(), 'not a native library');
       process.env.OSBTK_NATIVE_PATH = corrupt;
       let caught: unknown;
       try {
@@ -189,6 +199,7 @@ describe('native library loader', () => {
       expect(error.message).toContain('execBinary');
       expect(error.message).toContain('createRuntime');
       expect(error.message).toContain('runtimeExec');
+      expect(error.message).toContain('runtimeExecBinary');
       expect(error.message).toContain('runtimeFree');
     } finally {
       delete globals.__osbtk_native;
@@ -203,6 +214,7 @@ describe('native library loader', () => {
         execBinary: () => new Uint8Array(),
         createRuntime: () => ({}),
         runtimeExec: () => '{}',
+        runtimeExecBinary: () => new Uint8Array(),
         runtimeFree: () => {},
       };
       (globalThis as { __osbtk_native?: unknown }).__osbtk_native = fake;

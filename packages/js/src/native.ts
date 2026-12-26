@@ -1,8 +1,10 @@
-// Native Node-API transport backed by `crates/osb-native-js` (the Rust
-// `osb-sdk` compiled as a native shared library: `.dll` on Windows, `.so` on
-// Linux, `.dylib` on macOS). It is exclusive to the `@tochii/osb-sdk-js/native`
-// entry point, which requires the platform library installed by the package
-// postinstall script and loads it directly with `process.dlopen`.
+// Native Node-API transport backed by `crates/osb-native`: the same shared
+// library (`osb_native.dll`, `libosb_native.so`, `libosb_native.dylib`) the C#,
+// C++, Go, Java and Python SDKs load, which also registers a Node-API module.
+// It is exclusive to the `@tochii/osb-sdk-js/native` entry point and is loaded
+// directly with `process.dlopen` from an explicit path, the package's
+// `native/<target>/` directory (installed by postinstall), or the nearest cargo
+// `target/{release,debug}` directory in a repository checkout.
 import {
   decodeWireFrames,
   encodeWireValue,
@@ -26,6 +28,7 @@ interface NativeAddon {
   callClose?(session: number): Uint8Array;
   createRuntime(width: number, height: number): unknown;
   runtimeExec(handle: unknown, request: string): string;
+  runtimeExecBinary(handle: unknown, request: Uint8Array): Uint8Array;
   runtimeExecWithProgress?(
     handle: unknown,
     request: string,
@@ -47,6 +50,7 @@ interface PathApi {
 
 interface FsApi {
   existsSync(path: string): boolean;
+  statSync?(path: string): { mtimeMs: number; isFile(): boolean };
 }
 
 interface ResolvingRequire {
@@ -65,6 +69,8 @@ interface NativeProcessApi {
 interface NativeScope {
   __osbtk_native?: unknown;
   __osbtk_native_path?: string;
+  /** Set to `false` to ignore cargo build outputs in a repository checkout. */
+  __osbtk_native_checkout?: boolean;
   __osbtk_io_environment?: string;
   process?: NativeProcessApi;
 }
@@ -79,6 +85,7 @@ const NATIVE_EXPORTS = [
   'execBinary',
   'createRuntime',
   'runtimeExec',
+  'runtimeExecBinary',
   'runtimeFree',
 ] as const;
 
@@ -125,11 +132,11 @@ function nativeLibraryFileName(target: string): string | undefined {
   const os = target.slice(0, target.indexOf('-'));
   switch (os) {
     case 'windows':
-      return 'osb_native_js.dll';
+      return 'osb_native.dll';
     case 'macos':
-      return 'osb_native_js.dylib';
+      return 'libosb_native.dylib';
     case 'linux':
-      return 'osb_native_js.so';
+      return 'libosb_native.so';
     default:
       return undefined;
   }
@@ -185,6 +192,29 @@ interface NativeCandidate {
   explicit: boolean;
 }
 
+function isFile(fs: FsApi | undefined, path: string): boolean {
+  if (!fs) return false;
+  try {
+    return fs.statSync ? fs.statSync(path).isFile() : fs.existsSync(path);
+  } catch {
+    return false;
+  }
+}
+
+function modifiedAt(fs: FsApi, path: string): number {
+  try {
+    return fs.statSync?.(path).mtimeMs ?? 0;
+  } catch {
+    return 0;
+  }
+}
+
+/**
+ * Picks the library to load: an explicit path (always used, even when
+ * missing, so load errors name it), the package-installed copy, or the most
+ * recently built cargo output in the nearest `target/` directory above the
+ * package (a repository checkout).
+ */
 function nativeCandidate(require: ResolvingRequire): NativeCandidate | undefined {
   const scope = globalThis as NativeScope;
   const env = scope.process?.env ?? {};
@@ -192,7 +222,7 @@ function nativeCandidate(require: ResolvingRequire): NativeCandidate | undefined
   const configured = [
     scope.__osbtk_native_path,
     env.OSBTK_NATIVE_PATH,
-    env.OSBTK_NATIVE_ADDON,
+    env.OSBTK_NATIVE_LIB,
   ].find((value): value is string => typeof value === 'string' && value.length > 0);
   if (configured) {
     return { path: pathApi ? pathApi.resolve(configured) : configured, explicit: true };
@@ -201,16 +231,23 @@ function nativeCandidate(require: ResolvingRequire): NativeCandidate | undefined
   const fileName = target ? nativeLibraryFileName(target) : undefined;
   const root = packageRoot(require, pathApi);
   if (!target || !fileName || !root || !pathApi) return undefined;
-  return {
-    path: pathApi.join(root, 'native', target, fileName),
-    explicit: false,
-  };
-}
-
-function installedCandidateExists(require: ResolvingRequire, candidate: NativeCandidate): boolean {
-  if (candidate.explicit) return true;
   const fs = requireBuiltin<FsApi>(require, 'node:fs');
-  return fs ? fs.existsSync(candidate.path) : true;
+  const installed = pathApi.join(root, 'native', target, fileName);
+  if (!fs || isFile(fs, installed)) return { path: installed, explicit: false };
+  if (scope.__osbtk_native_checkout === false) return undefined;
+
+  let directory = root;
+  for (;;) {
+    const built = ['release', 'debug']
+      .map(profile => pathApi.join(directory, 'target', profile, fileName))
+      .filter(path => isFile(fs, path))
+      .sort((a, b) => modifiedAt(fs, b) - modifiedAt(fs, a));
+    if (built.length > 0) return { path: built[0]!, explicit: false };
+    const parent = pathApi.dirname(directory);
+    if (parent === directory) break;
+    directory = parent;
+  }
+  return undefined;
 }
 
 function loadNativeLibrary(candidate: NativeCandidate): NativeAddon {
@@ -288,7 +325,6 @@ export function nativeAddon(): NativeAddon | undefined {
   if (!require) return undefined;
   const candidate = nativeCandidate(require);
   if (!candidate) return undefined;
-  if (!installedCandidateExists(require, candidate)) return undefined;
   const addon = loadNativeLibrary(candidate);
   probed = addon;
   return addon;
@@ -322,7 +358,8 @@ export function requireNativeAddon(): NativeAddon {
       : `native/${target}/${fileName}`;
   const message =
     `the native osbTK SDK library (${fileName}, ${target}) is unavailable; ` +
-    `the @tochii/osb-sdk-js postinstall script installs it at ${expected}, or set ` +
+    `the @tochii/osb-sdk-js postinstall script installs it at ${expected}, ` +
+    'a repository checkout uses `cargo build -p osb-native --release`, or set ' +
     'OSBTK_NATIVE_PATH to the downloaded native library';
   throw createNativeAddonError('OSBTK_NATIVE_ADDON_UNAVAILABLE', message);
 }
@@ -335,6 +372,20 @@ function progressHandler(onProgress: ProgressCallback, errors: unknown[]): (even
       errors.push(error);
     }
   };
+}
+
+/** Returns the result carried by binary bridge response frames. */
+function binaryFrameResult(resultBytes: Uint8Array): unknown {
+  for (const frame of decodeWireFrames(resultBytes)) {
+    if (frame.kind === FRAME_ERROR) {
+      const value = frame.value as { error?: unknown } | null;
+      throw new Error(
+        typeof value?.error === 'string' ? value.error : 'binary bridge operation failed'
+      );
+    }
+    if (frame.kind === FRAME_RESULT) return frame.value;
+  }
+  throw new Error('binary bridge operation returned no result frame');
 }
 
 /** Runs a bridge request directly against the native Rust SDK. */
@@ -360,16 +411,7 @@ export function nativeBridgeExec(request: unknown, onProgress?: ProgressCallback
       ? addon.execBinaryWithProgress(encoded, handleFrame)
       : addon.execBinary(encoded);
   if (errors.length > 0) throw errors[0];
-  for (const frame of decodeWireFrames(resultBytes)) {
-    if (frame.kind === FRAME_ERROR) {
-      const value = frame.value as { error?: unknown } | null;
-      throw new Error(
-        typeof value?.error === 'string' ? value.error : 'binary bridge operation failed'
-      );
-    }
-    if (frame.kind === FRAME_RESULT) return frame.value;
-  }
-  throw new Error('binary bridge operation returned no result frame');
+  return binaryFrameResult(resultBytes);
 }
 
 function binaryRawIoRequest(request: unknown, input: Uint8Array): Record<string, unknown> {
@@ -418,18 +460,18 @@ export function createNativeBridgeRuntime(width: number, height: number): Native
   return {
     exec(request: unknown, onProgress?: ProgressCallback): unknown {
       if (disposed) throw new Error('the native osbTK runtime has been disposed');
-      const encoded = JSON.stringify(request);
       if (typeof onProgress === 'function' && typeof addon.runtimeExecWithProgress === 'function') {
         const errors: unknown[] = [];
         const result = addon.runtimeExecWithProgress(
           handle,
-          encoded,
+          JSON.stringify(request),
           progressHandler(onProgress, errors)
         );
         if (errors.length > 0) throw errors[0];
         return JSON.parse(result) as unknown;
       }
-      return JSON.parse(addon.runtimeExec(handle, encoded)) as unknown;
+      // Binary wire: pure operations skip the runtime's JSON value tree.
+      return binaryFrameResult(addon.runtimeExecBinary(handle, encodeWireValue(request)));
     },
     dispose(): void {
       if (disposed) return;

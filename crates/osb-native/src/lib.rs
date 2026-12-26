@@ -19,6 +19,7 @@ mod helpers;
 mod interop_ops;
 mod json;
 mod math_ops;
+mod napi;
 mod object3d_ops;
 pub mod op_ids;
 mod runtime;
@@ -38,17 +39,18 @@ pub use exec::{
 };
 pub use ffi::{
     osbtk_bytes_free, osbtk_call_close, osbtk_call_next, osbtk_call_open, osbtk_exec,
-    osbtk_exec_binary, osbtk_exec_blob, osbtk_runtime_exec, osbtk_runtime_free,
-    osbtk_runtime_new, osbtk_string_free, osbtk_version,
+    osbtk_exec_binary, osbtk_exec_blob, osbtk_runtime_exec, osbtk_runtime_exec_binary,
+    osbtk_runtime_free, osbtk_runtime_new,
+    osbtk_string_free, osbtk_version,
 };
+pub use osb_api::{openapi, openapi_json};
+pub use runtime::{runtime_exec, runtime_exec_binary, runtime_exec_with_progress, OsbTKRuntime};
 pub use wire::{
     decode_value as decode_wire_value, encode_frame as encode_wire_frame,
     encode_value_bytes as encode_wire_value, FRAME_END, FRAME_ERROR, FRAME_PROGRESS, FRAME_RESULT,
     WIRE_PROTOCOL_VERSION, WIRE_SCHEMA_HASH,
 };
 pub use wire_de::from_wire_bytes as decode_wire_typed;
-pub use osb_api::{openapi, openapi_json};
-pub use runtime::{runtime_exec, runtime_exec_with_progress, OsbTKRuntime};
 
 use std::cell::RefCell;
 
@@ -65,6 +67,16 @@ pub(crate) fn with_wire_sink<T>(action: impl FnOnce() -> T) -> (T, Option<Vec<u8
     let result = action();
     let captured = WIRE_SINK.with(|slot| slot.replace(previous));
     (result, captured)
+}
+
+/// Runs `action` with the binary wire sink suspended, so `to_json` inside it
+/// returns JSON text. Use it around an inner operation whose text result the
+/// caller parses: under an active sink that text would be the wire sentinel.
+pub(crate) fn without_wire_sink<T>(action: impl FnOnce() -> T) -> T {
+    let suspended = WIRE_SINK.with(|slot| slot.replace(None));
+    let result = action();
+    WIRE_SINK.with(|slot| slot.replace(suspended));
+    result
 }
 
 /// The error envelope shared by every entry point.
@@ -91,6 +103,11 @@ pub(crate) fn to_json<T: serde::Serialize>(value: &T) -> String {
         let _ = encoded;
         return WIRE_SENTINEL.to_string();
     }
-    serde_json::to_string(value)
-        .unwrap_or_else(|error| format!("{{\"error\":{}}}", serde_json::to_string(&error.to_string()).unwrap_or_else(|_| "\"serialization failed\"".to_string())))
+    serde_json::to_string(value).unwrap_or_else(|error| {
+        format!(
+            "{{\"error\":{}}}",
+            serde_json::to_string(&error.to_string())
+                .unwrap_or_else(|_| "\"serialization failed\"".to_string())
+        )
+    })
 }

@@ -24,6 +24,10 @@ describe('@tochii/osb-sdk-js/node', () => {
         nativeCalls += 1;
         return '{}';
       },
+      runtimeExecBinary: () => {
+        nativeCalls += 1;
+        return new Uint8Array();
+      },
       runtimeFree: () => {
         nativeCalls += 1;
       },

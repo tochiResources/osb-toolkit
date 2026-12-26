@@ -147,8 +147,57 @@ pub unsafe extern "C" fn osbtk_exec_binary(
     1
 }
 
+/// Runs one binary wire request against a runtime handle and returns framed
+/// binary response bytes through `out_data` / `out_len` (release them with
+/// [`osbtk_bytes_free`]). Operations the runtime does not handle itself skip
+/// the JSON value tree and run through the typed dispatcher.
+///
+/// Returns 1 when response bytes were written.
+///
+/// # Safety
+///
+/// `runtime` must come from [`osbtk_runtime_new`] and not be freed; `request`
+/// must point to `request_len` readable bytes (or be null when the length is
+/// zero); `out_data` and `out_len` must be valid writable pointers.
+#[no_mangle]
+pub unsafe extern "C" fn osbtk_runtime_exec_binary(
+    runtime: *mut OsbTKRuntime,
+    request: *const u8,
+    request_len: usize,
+    out_data: *mut *mut u8,
+    out_len: *mut usize,
+) -> i32 {
+    if !out_data.is_null() {
+        *out_data = std::ptr::null_mut();
+    }
+    if !out_len.is_null() {
+        *out_len = 0;
+    }
+    let bytes = if request_len == 0 || request.is_null() {
+        &[][..]
+    } else {
+        std::slice::from_raw_parts(request, request_len)
+    };
+    let result = if runtime.is_null() {
+        crate::exec::json_result_frame(&error_json("null runtime"))
+    } else {
+        let runtime = &mut *runtime;
+        catch_unwind(AssertUnwindSafe(|| crate::runtime_exec_binary(runtime, bytes)))
+            .unwrap_or_else(|_| crate::exec::json_result_frame(&error_json("runtime operation panicked")))
+    };
+    if !out_data.is_null() && !out_len.is_null() {
+        let len = result.len();
+        if len > 0 {
+            *out_data = Box::into_raw(result.into_boxed_slice()).cast::<u8>();
+        }
+        *out_len = len;
+    }
+    1
+}
+
 /// Releases raw bytes returned by [`osbtk_exec_blob`], [`osbtk_exec_binary`],
-/// [`osbtk_call_open`], [`osbtk_call_next`] or [`osbtk_call_close`].
+/// [`osbtk_runtime_exec_binary`], [`osbtk_call_open`], [`osbtk_call_next`] or
+/// [`osbtk_call_close`].
 ///
 /// # Safety
 ///
@@ -162,11 +211,7 @@ pub unsafe extern "C" fn osbtk_bytes_free(ptr: *mut u8, len: usize) {
     }
 }
 
-unsafe fn write_byte_result(
-    result: Vec<u8>,
-    out_data: *mut *mut u8,
-    out_len: *mut usize,
-) -> i32 {
+unsafe fn write_byte_result(result: Vec<u8>, out_data: *mut *mut u8, out_len: *mut usize) -> i32 {
     if !out_data.is_null() {
         *out_data = std::ptr::null_mut();
     }
@@ -315,6 +360,36 @@ mod tests {
 
         let null = unsafe { take(osbtk_exec(std::ptr::null())) };
         assert!(serde_json::from_str::<serde_json::Value>(&null).unwrap()["error"].is_string());
+    }
+
+    #[test]
+    fn runtime_exec_binary_round_trips_through_the_c_abi() {
+        let request = crate::wire::encode_value_bytes(&serde_json::json!({
+            "op": "Generator.getLayer2d",
+            "name": "Foreground"
+        }))
+        .unwrap();
+        let run = |runtime: *mut OsbTKRuntime| unsafe {
+            let mut data = std::ptr::null_mut();
+            let mut len = 0usize;
+            let written = osbtk_runtime_exec_binary(
+                runtime,
+                request.as_ptr(),
+                request.len(),
+                &mut data,
+                &mut len,
+            );
+            assert_eq!(written, 1);
+            let bytes = std::slice::from_raw_parts(data, len).to_vec();
+            osbtk_bytes_free(data, len);
+            assert_eq!(bytes[0], crate::wire::FRAME_RESULT);
+            crate::wire::decode_value(&bytes[5..]).unwrap()
+        };
+        let runtime = osbtk_runtime_new(640.0, 480.0);
+        let layer = run(runtime);
+        assert!(layer.get("error").is_none(), "{layer}");
+        unsafe { osbtk_runtime_free(runtime) };
+        assert!(run(std::ptr::null_mut())["error"].is_string());
     }
 
     #[test]

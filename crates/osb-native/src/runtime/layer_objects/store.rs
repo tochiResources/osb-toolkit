@@ -205,7 +205,7 @@ pub(super) fn backing_sprite(runtime: &OsbTKRuntime, id: u64) -> Option<SpriteHa
 }
 
 /// `2` or `3` for the object tags a stored value can be passed to.
-pub(super) fn object_dimension(tag: &str) -> Option<u8> {
+pub(crate) fn object_dimension(tag: &str) -> Option<u8> {
     match tag {
         "Object2d" | "Node2d" | "Sprite2d" | "Animation2d" | "Line2d" | "Triangle2d" | "Mesh2d" => {
             Some(2)

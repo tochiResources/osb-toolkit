@@ -199,14 +199,46 @@ fn resolve_operation(value: &Value) -> String {
         .to_string()
 }
 
+/// Frames a JSON response as a binary result frame.
+pub(crate) fn json_result_frame(result_json: &str) -> Vec<u8> {
+    binary_result_frame(result_json, None)
+}
+
+/// Runs a binary request through the typed dispatcher only, returning `None`
+/// (with nothing executed) when no typed handler exists for its operation.
+pub(crate) fn try_exec_binary_typed(
+    request: &[u8],
+    head: &crate::wire_de::RequestHead,
+) -> Option<Vec<u8>> {
+    let op_id = operation_id(head)?;
+    let context = binary_filesystem_context(head).ok()?;
+    let _filesystem = osb_core::io::with_filesystem(context);
+    let (result, captured) = crate::with_wire_sink(|| typed::dispatch(op_id, request));
+    result.map(|result| binary_result_frame(&result, captured))
+}
+
+/// Operations whose JSON text `exec` handles before building a value tree.
+pub(crate) fn has_direct_text_path(operation: &str) -> bool {
+    const DIRECT_TEXT_OPS: [&str; 7] = [
+        "IO.exportStoryboard",
+        "IO.exportStoryboardSync",
+        "ImportPlan.create",
+        "AfterEffects.buildAep",
+        "AfterEffects.writeAep",
+        "AfterEffects.writeAepx",
+        "AfterEffects.parseDocument",
+    ];
+    DIRECT_TEXT_OPS.contains(&operation)
+}
+
 fn binary_result_frame(result_json: &str, captured: Option<Vec<u8>>) -> Vec<u8> {
     if let Some(payload) = captured.filter(|bytes| !bytes.is_empty()) {
         return crate::wire::encode_frame_payload(crate::wire::FRAME_RESULT, &payload)
             .unwrap_or_else(|error| binary_error_frame(&error));
     }
-    let value = serde_json::from_str::<Value>(result_json).unwrap_or_else(|error| {
-        serde_json::json!({ "error": format!("invalid bridge response: {error}") })
-    });
+    let value = serde_json::from_str::<Value>(result_json).unwrap_or_else(
+        |error| serde_json::json!({ "error": format!("invalid bridge response: {error}") }),
+    );
     let mut out = Vec::new();
     let _ = crate::wire::push_frame(&mut out, crate::wire::FRAME_RESULT, &value);
     out
@@ -357,11 +389,10 @@ pub fn call_open(request: &[u8]) -> Vec<u8> {
 pub fn call_next(session: u32) -> Vec<u8> {
     match crate::session::next(session) {
         Ok(Some(frame)) => frame,
-        Ok(None) => crate::wire::encode_frame_payload(
-            crate::wire::FRAME_END,
-            &[crate::wire::TAG_NULL],
-        )
-        .unwrap_or_default(),
+        Ok(None) => {
+            crate::wire::encode_frame_payload(crate::wire::FRAME_END, &[crate::wire::TAG_NULL])
+                .unwrap_or_default()
+        }
         Err(error) => binary_error_kind_frame(&error),
     }
 }
@@ -375,10 +406,7 @@ pub fn call_close(session: u32) -> Vec<u8> {
     )
 }
 
-fn run_binary(
-    request: &[u8],
-    on_frame: Option<Box<dyn FnMut(&[u8]) + 'static>>,
-) -> Vec<u8> {
+fn run_binary(request: &[u8], on_frame: Option<Box<dyn FnMut(&[u8]) + 'static>>) -> Vec<u8> {
     let head = match crate::wire_de::request_head(request) {
         Ok(head) => head,
         Err(error) => return binary_error_frame(&error),
@@ -431,10 +459,7 @@ pub fn exec_binary(request: &[u8]) -> Vec<u8> {
 }
 
 /// Runs a binary wire request while forwarding binary progress frames.
-pub fn exec_binary_with_progress(
-    request: &[u8],
-    on_frame: impl FnMut(&[u8]) + 'static,
-) -> Vec<u8> {
+pub fn exec_binary_with_progress(request: &[u8], on_frame: impl FnMut(&[u8]) + 'static) -> Vec<u8> {
     run_binary(request, Some(Box::new(on_frame)))
 }
 
@@ -479,6 +504,7 @@ pub fn exec_value(value: Value) -> String {
         "StoryboardField.getBoundsWidescreen" => {
             to_json(&osb_runtime::common::StoryboardField::BOUNDS_WIDESCREEN)
         }
+        "OsuPlayfield.hitObjectPositionAt" => osu_playfield_hit_object_position_at(&value),
         "OsuPlayfield.getSize" => to_json(&osb_runtime::common::OsuPlayfield::SIZE),
         "OsuPlayfield.getCentre" => to_json(&osb_runtime::common::OsuPlayfield::CENTRE),
         "OsuPlayfield.getPlayfieldCentre" => {
@@ -714,7 +740,7 @@ pub fn exec_value(value: Value) -> String {
         "Beatmap.controlPoints" => beatmap_control_points(&value),
         "Beatmap.timingPoints" => beatmap_timing_points(&value),
         "Beatmap.timingTicks" => beatmap_timing_ticks(&value),
-        "Beatmap.hitObjectPositionAt" => beatmap_hit_object_position_at(&value),
+        "Beatmap.hitsounds" => beatmap_hitsounds(&value),
         "ControlPoint.bpm" => control_point_bpm(&value),
         "ControlPoint.isInherited" => control_point_is_inherited(&value),
         "Optimize.optimizeOsb" => optimize_osb_op(&value),
@@ -994,6 +1020,6 @@ mod optimize;
 use optimize::*;
 mod media;
 use media::*;
-mod typed;
 mod effect_typed;
 mod runtime_typed;
+mod typed;

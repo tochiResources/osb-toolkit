@@ -6,6 +6,7 @@ edition = "2021"
 license = "MIT"
 repository = "https://github.com/tochiResources/osb-toolkit"
 authors = ["T0chi"]
+build = "build.rs"
 
 [lib]
 crate-type = ["cdylib", "rlib"]
