@@ -6,7 +6,7 @@ import java.util.TreeMap;
 
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.client.Layer2dSpriteCreateOptions;
-import moe.tochi.osbtk.client.runtime.Beatmap;
+import moe.tochi.osbtk.client.core.OsuPlayfield;
 import moe.tochi.osbtk.client.runtime.Generator;
 import moe.tochi.osbtk.client.runtime.Layer2d;
 import moe.tochi.osbtk.client.runtime.Sprite2d;
@@ -30,7 +30,6 @@ final class AngelicHitobjectHighlight {
     static void addHitobjectHighlight(Generator generator, List<HitObject> hitObjects)
             throws ApiException {
         generator.seed(0L);
-        Beatmap beatmap = generator.getBeatmap("Astral Voyager");
         Layer2d layer = generator.getLayer2d("spotlights highlight", OsbLayer.FOREGROUND);
 
         // ## Highlight sections
@@ -62,8 +61,7 @@ final class AngelicHitobjectHighlight {
             sprite.color(startTime, Color4.BLACK);
 
             TreeMap<Double, Vector2> positions = new TreeMap<>();
-            for (int hitIndex = 0; hitIndex < hitObjects.size(); hitIndex++) {
-                HitObject hit = hitObjects.get(hitIndex);
+            for (HitObject hit : hitObjects) {
                 if (startTime != 0.0 || endTime != 0.0) {
                     if (hit.getStartTime() < startTime - 5.0
                             || endTime - 5.0 <= hit.getStartTime()) {
@@ -79,7 +77,7 @@ final class AngelicHitobjectHighlight {
                     while (true) {
                         boolean complete = hit.getEndTime() - (time + timestep) < 5.0;
                         double sampleTime = complete ? hit.getEndTime() : time + timestep;
-                        Vector2 position = beatmap.hitObjectPositionAt(hitIndex, sampleTime);
+                        Vector2 position = OsuPlayfield.hitObjectPositionAt(hit, sampleTime);
                         positions.put(
                                 time,
                                 new Vector2(position.getX() + offsetX, position.getY() + offsetY));
@@ -90,7 +88,7 @@ final class AngelicHitobjectHighlight {
                     }
                 } else {
                     Vector2 position =
-                            beatmap.hitObjectPositionAt(hitIndex, hit.getStartTime());
+                            OsuPlayfield.hitObjectPositionAt(hit, hit.getStartTime());
                     positions.put(
                             hit.getStartTime(),
                             new Vector2(position.getX() + offsetX, position.getY() + offsetY));

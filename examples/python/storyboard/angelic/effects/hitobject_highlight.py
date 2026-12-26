@@ -7,8 +7,7 @@ section, with stack offsets and slider segments sampled at beat divisor 16.
 
 from __future__ import annotations
 
-from osbtk import Generator
-from osbtk.client.options import BeatmapNameOptions
+from osbtk import Generator, OsuPlayfield
 from osbtk.models import (
     Color4,
     HitObject,
@@ -23,7 +22,6 @@ def add_hitobject_highlight(
     generator: Generator, hit_objects: list[HitObject]
 ) -> None:
     generator.seed(0)
-    beatmap = generator.get_beatmap(BeatmapNameOptions(name="Astral Voyager"))
     layer = generator.get_layer2d("spotlights highlight", OsbLayer.FOREGROUND)
 
     # ## Highlight sections
@@ -50,7 +48,7 @@ def add_hitobject_highlight(
 
         positions: dict[float, Vector2] = {}
 
-        for hit_index, hit in enumerate(hit_objects):
+        for hit in hit_objects:
             if start_time != 0 or end_time != 0:
                 if hit.start_time < start_time - 5 or end_time - 5 <= hit.start_time:
                     continue
@@ -62,7 +60,7 @@ def add_hitobject_highlight(
             )
 
             def position_at(time: float) -> Vector2:
-                position = beatmap.hit_object_position_at(hit_index, time)
+                position = OsuPlayfield.hit_object_position_at(hit, time)
                 return Vector2(
                     position.x + offset.x,
                     position.y + offset.y,

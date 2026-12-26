@@ -113,6 +113,18 @@ pub(crate) fn osu_playfield_get_hitobject_stacking_offset() {}
 
 #[utoipa::path(
     post,
+    path = "/bridge/OsuPlayfield.hitObjectPositionAt",
+    tag = "OsuPlayfield",
+    operation_id = "OsuPlayfield.hitObjectPositionAt",
+    description = "Return a hit object's position in osu! playfield coordinates at a time, following slider paths and repeats.",
+    request_body = crate::runtime_classes::HitObjectPositionRequest,
+    responses((status = 200, description = "The hit object's position", body = Vector2))
+)]
+#[allow(dead_code)]
+pub(crate) fn osu_playfield_hit_object_position_at() {}
+
+#[utoipa::path(
+    post,
     path = "/bridge/Beatmap.timingPointAt",
     tag = "Beatmap",
     operation_id = "Beatmap.timingPointAt",
@@ -245,12 +257,12 @@ pub(crate) fn beatmap_timing_ticks() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Beatmap.hitObjectPositionAt",
+    path = "/bridge/Beatmap.hitsounds",
     tag = "Beatmap",
-    operation_id = "Beatmap.hitObjectPositionAt",
-    description = "Return the position of a beatmap's hit object at a time, following slider paths and repeats.",
-    request_body = crate::runtime_classes::HitObjectPositionRequest,
-    responses((status = 200, description = "The hit object's position", body = Vector2))
+    operation_id = "Beatmap.hitsounds",
+    description = "Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.",
+    request_body = crate::mapset::BeatmapHitsoundRequest,
+    responses((status = 200, description = "The resolved hitsound timeline", body = crate::mapset::HitsoundsResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn beatmap_hit_object_position_at() {}
+pub(crate) fn beatmap_hitsounds() {}

@@ -68,7 +68,9 @@ describe('Angelic Layer storyboard pipeline', { timeout: 120_000 }, () => {
     const expected = summarize(fixture);
     const built = summarize(actual);
     expect(expected.sprites).toBe(6650);
-    expect(expected.commands).toBe(186187);
+    // 186187 authored entries; loop detection collapses a 60-command fade run
+    // in the fixture into one loop group.
+    expect(expected.commands).toBe(186128);
 
     expect([...actual.layers.map(layer => layer.osbLayer)].sort()).toEqual(
       [...fixture.layers.map(layer => layer.osbLayer)].sort()

@@ -9,6 +9,7 @@ import {
     CoreMath,
     OsbEasing,
     OsbOrigin,
+    OsuPlayfield,
     type Generator,
     type HitObject,
 } from "@tochii/osb-sdk-js";
@@ -20,7 +21,6 @@ import {
  */
 export function addHitobjectFollow(generator: Generator, hitObjects: HitObject[]): void {
     generator.seed(0);
-    const beatmap = generator.getBeatmap("Astral Voyager");
     const layer = generator.getLayer2d("spotlights follow", "Background");
 
     const follow = (
@@ -85,8 +85,8 @@ export function addHitobjectFollow(generator: Generator, hitObjects: HitObject[]
                     sprite.move(
                         time,
                         segmentEnd,
-                        beatmap.hitObjectPositionAt(index, time),
-                        beatmap.hitObjectPositionAt(index, segmentEnd),
+                        OsuPlayfield.hitObjectPositionAt(hit, time),
+                        OsuPlayfield.hitObjectPositionAt(hit, segmentEnd),
                     );
                     if (complete) break;
                     time += timestep;

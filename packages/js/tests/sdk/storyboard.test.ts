@@ -263,6 +263,13 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
     expect(beatmap.timingPoints[0]?.volume).toBe(60);
     expect(beatmap.hitObjects[0]?.endPosition).toBeDefined();
     expect(beatmap.hitObjects[0]?.slider?.travelCount).toBe(2);
+    expect(beatmap.hitObjects[0]?.slider?.controlPoints).toEqual([
+      { x: 0, y: 0 },
+      { x: 100, y: 100 },
+      { x: 200, y: 0 },
+    ]);
+    expect(beatmap.hitObjects[0]?.nodeSamples).toHaveLength(3);
+    expect(beatmap.hitObjects[0]?.nodeSamples?.[0]?.sampleSet).toBe('Soft');
     const exported = await IO.exportOsu({ beatmap });
     expect(exported.text).toContain('osu file format v13');
     expect(exported.text).toContain('1000,500,4,2,0,60,1,8');
@@ -278,6 +285,24 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
     );
     const report = await client.diagnostics.diagnoseOsu({ text: exported.text });
     expect(report.errorCount).toBe(0);
+  });
+
+  it('preserves multi-segment slider curve descriptors', async () => {
+    const text =
+      'osu file format v128\n\n[HitObjects]\n' +
+      '63,301,1000,6,0,P|224:57|B|439:298|131:316|322:169|155:194,1,1040\n';
+    const beatmap = await Parsing.parseOsu({ text });
+    expect(beatmap.hitObjects[0]?.slider?.curveType).toBe('perfect');
+    expect(beatmap.hitObjects[0]?.slider?.segments).toEqual([
+      { startIndex: 0, curveType: 'perfect' },
+      { startIndex: 2, curveType: 'bezier' },
+    ]);
+    const exported = await IO.exportOsu({ beatmap });
+    expect(exported.text).toContain('P|224:57|B|439:298');
+    const reparsed = await Parsing.parseOsu({ text: exported.text });
+    expect(reparsed.hitObjects[0]?.slider?.segments).toEqual(
+      beatmap.hitObjects[0]?.slider?.segments
+    );
   });
 
   it('surfaces image errors', async () => {

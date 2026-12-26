@@ -378,8 +378,15 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
     expect(await beatmapClient.beatDurationAt(100)).toBeCloseTo(500, 6);
     expect((await beatmapClient.info()).value.title).toBe('Test');
     expect((await beatmapClient.hitObjects()).hitObjects).toHaveLength(1);
-    expect(await beatmapClient.hitObjectPositionAt(0, 100)).toEqual({ x: 100, y: 100 });
+    expect(await client.osuPlayfield.hitObjectPositionAt(beatmap.hitObjects[0]!, 100)).toEqual({
+      x: 100,
+      y: 100,
+    });
     expect((await beatmapClient.controlPoints()).controlPoints).toHaveLength(2);
+    const timeline = await beatmapClient.hitsounds({ skinHitsounds: true });
+    expect(timeline.samples.length).toBeGreaterThan(0);
+    expect(timeline.events.length).toBeGreaterThan(0);
+    expect(timeline.samples[0]?.extension).toBeTruthy();
     expect((await beatmapClient.timingPoints()).timingPoints).toHaveLength(1);
     expect(
       (await beatmapClient.timingTicks({ startTime: 0, endTime: 1000, snapDivisor: 4 })).ticks

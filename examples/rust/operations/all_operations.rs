@@ -458,18 +458,18 @@ const OPERATIONS: &[OperationCoverage] = &[
         call: "client.hit_object_count(options)",
     },
     OperationCoverage {
-        operation: "Beatmap.hitObjectPositionAt",
-        tag: "Beatmap",
-        client: "client",
-        method: "hit_object_position_at",
-        call: "client.hit_object_position_at(options)",
-    },
-    OperationCoverage {
         operation: "Beatmap.hitObjects",
         tag: "Beatmap",
         client: "client",
         method: "hit_objects",
         call: "client.hit_objects(options)",
+    },
+    OperationCoverage {
+        operation: "Beatmap.hitsounds",
+        tag: "Beatmap",
+        client: "client",
+        method: "hitsounds",
+        call: "client.hitsounds(options)",
     },
     OperationCoverage {
         operation: "Beatmap.info",
@@ -7925,6 +7925,13 @@ const OPERATIONS: &[OperationCoverage] = &[
         client: "client",
         method: "get_storyboard_widescreen_size",
         call: "client.get_storyboard_widescreen_size(options)",
+    },
+    OperationCoverage {
+        operation: "OsuPlayfield.hitObjectPositionAt",
+        tag: "OsuPlayfield",
+        client: "client",
+        method: "hit_object_position_at",
+        call: "client.hit_object_position_at(options)",
     },
     OperationCoverage {
         operation: "PaintEffects.createPaint",

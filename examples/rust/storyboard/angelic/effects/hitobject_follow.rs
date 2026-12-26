@@ -9,14 +9,13 @@ use osb_sdk::models::{
     OsbOrigin, Vector2,
 };
 use osb_sdk::osb_client::{
-    Beatmap, BeatmapNameOptions, CommandOptions, CreateSpriteOptions, Generator,
-    LayerHandleOptions, Math, RandomIntOptions,
+    CommandOptions, CreateSpriteOptions, Generator, LayerHandleOptions, Math, OsuPlayfield,
+    RandomIntOptions,
 };
 
 #[allow(clippy::too_many_arguments)]
 fn follow(
     generator: &mut Generator,
-    beatmap: &Beatmap,
     layer_name: &str,
     osb_layer: OsbLayer,
     hit_objects: &[HitObject],
@@ -76,8 +75,8 @@ fn follow(
                 if complete {
                     segment_end = hit.end_time;
                 }
-                let start_pos = beatmap.hit_object_position_at((index as i32, time))?;
-                let end_pos = beatmap.hit_object_position_at((index as i32, segment_end))?;
+                let start_pos = OsuPlayfield::hit_object_position_at((hit.clone(), time))?;
+                let end_pos = OsuPlayfield::hit_object_position_at((hit.clone(), segment_end))?;
                 slider_segments.push((time, segment_end, start_pos, end_pos));
                 if complete {
                     break;
@@ -191,14 +190,12 @@ pub fn add_hitobject_follow(
     hit_objects: &[HitObject],
 ) -> Result<(), osb_sdk::Error> {
     generator.seed(0)?;
-    let beatmap = generator.get_beatmap(BeatmapNameOptions::new("Astral Voyager".to_string()))?;
     let layer_name = "spotlights follow";
     let osb_layer = OsbLayer::Background;
 
     // Short intro/break flashes.
     follow(
         generator,
-        &beatmap,
         layer_name,
         osb_layer,
         hit_objects,
@@ -214,7 +211,6 @@ pub fn add_hitobject_follow(
     )?;
     follow(
         generator,
-        &beatmap,
         layer_name,
         osb_layer,
         hit_objects,
@@ -230,7 +226,6 @@ pub fn add_hitobject_follow(
     )?;
     follow(
         generator,
-        &beatmap,
         layer_name,
         osb_layer,
         hit_objects,
@@ -246,7 +241,6 @@ pub fn add_hitobject_follow(
     )?;
     follow(
         generator,
-        &beatmap,
         layer_name,
         osb_layer,
         hit_objects,
@@ -264,7 +258,6 @@ pub fn add_hitobject_follow(
     // First highlight phrase and its shifted repeat.
     follow(
         generator,
-        &beatmap,
         layer_name,
         osb_layer,
         hit_objects,
@@ -280,7 +273,6 @@ pub fn add_hitobject_follow(
     )?;
     follow(
         generator,
-        &beatmap,
         layer_name,
         osb_layer,
         hit_objects,
@@ -296,7 +288,6 @@ pub fn add_hitobject_follow(
     )?;
     follow(
         generator,
-        &beatmap,
         layer_name,
         osb_layer,
         hit_objects,
@@ -312,7 +303,6 @@ pub fn add_hitobject_follow(
     )?;
     follow(
         generator,
-        &beatmap,
         layer_name,
         osb_layer,
         hit_objects,
@@ -328,7 +318,6 @@ pub fn add_hitobject_follow(
     )?;
     follow(
         generator,
-        &beatmap,
         layer_name,
         osb_layer,
         hit_objects,
@@ -346,7 +335,6 @@ pub fn add_hitobject_follow(
     let offset = 14545.0;
     follow(
         generator,
-        &beatmap,
         layer_name,
         osb_layer,
         hit_objects,
@@ -362,7 +350,6 @@ pub fn add_hitobject_follow(
     )?;
     follow(
         generator,
-        &beatmap,
         layer_name,
         osb_layer,
         hit_objects,
@@ -378,7 +365,6 @@ pub fn add_hitobject_follow(
     )?;
     follow(
         generator,
-        &beatmap,
         layer_name,
         osb_layer,
         hit_objects,
@@ -394,7 +380,6 @@ pub fn add_hitobject_follow(
     )?;
     follow(
         generator,
-        &beatmap,
         layer_name,
         osb_layer,
         hit_objects,
@@ -410,7 +395,6 @@ pub fn add_hitobject_follow(
     )?;
     follow(
         generator,
-        &beatmap,
         layer_name,
         osb_layer,
         hit_objects,
@@ -428,7 +412,6 @@ pub fn add_hitobject_follow(
     // Post-kiai passage and outro.
     follow(
         generator,
-        &beatmap,
         layer_name,
         osb_layer,
         hit_objects,
@@ -444,7 +427,6 @@ pub fn add_hitobject_follow(
     )?;
     follow(
         generator,
-        &beatmap,
         layer_name,
         osb_layer,
         hit_objects,
@@ -460,7 +442,6 @@ pub fn add_hitobject_follow(
     )?;
     follow(
         generator,
-        &beatmap,
         layer_name,
         osb_layer,
         hit_objects,

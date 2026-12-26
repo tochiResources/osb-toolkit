@@ -7,10 +7,10 @@
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 
-using BeatmapRuntime = tochiRes.osbTK.Client.Runtime.Beatmap;
 using CoreMath = tochiRes.osbTK.Client.Core.Math;
 using Generator = tochiRes.osbTK.Client.Runtime.Generator;
 using Layer2d = tochiRes.osbTK.Client.Runtime.Layer2d;
+using OsuPlayfield = tochiRes.osbTK.Client.Core.OsuPlayfield;
 using Sprite2d = tochiRes.osbTK.Client.Runtime.Sprite2d;
 
 namespace OsbExamples.Storyboard.Angelic;
@@ -20,7 +20,6 @@ internal static class AngelicHitobjectFollow
     public static void AddHitobjectFollow(Generator generator, List<HitObject> hitObjects)
     {
         generator.Seed(0);
-        BeatmapRuntime beatmap = generator.GetBeatmap("Astral Voyager");
         Layer2d layer = generator.GetLayer2d("spotlights follow", OsbLayer.Background);
 
         void Follow(
@@ -109,8 +108,8 @@ internal static class AngelicHitobjectFollow
                         sprite.Move(
                             time,
                             segmentEnd,
-                            beatmap.HitObjectPositionAt(index, time),
-                            beatmap.HitObjectPositionAt(index, segmentEnd)
+                            OsuPlayfield.HitObjectPositionAt(hit, time),
+                            OsuPlayfield.HitObjectPositionAt(hit, segmentEnd)
                         );
                         if (complete)
                         {

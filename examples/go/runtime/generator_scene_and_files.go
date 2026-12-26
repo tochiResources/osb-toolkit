@@ -61,7 +61,7 @@ func main() {
 		if err := helpers.WriteText(osbPath, "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n"); err != nil {
 			panic(err)
 		}
-		imported, _, err := sb.ImportOsb(ctx, options.PathOptions{Path: osbPath})
+		imported, _, err := sb.ImportOsb(ctx, options.ImportOsbOptions{Path: osbPath})
 		if err != nil {
 			panic(err)
 		}

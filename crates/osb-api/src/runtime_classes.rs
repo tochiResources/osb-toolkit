@@ -191,14 +191,12 @@ pub struct HitObjectsResult {
     pub hit_objects: Vec<HitObject>,
 }
 
-/// A position query against a beatmap's hit objects.
+/// A position query against one hit object.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct HitObjectPositionRequest {
-    /// The beatmap whose hit object is queried.
-    pub beatmap: Beatmap,
-    /// The zero-based index in the beatmap's hit-object list.
-    pub index: usize,
+    /// The hit object to sample (only this object is sent, not its beatmap).
+    pub hit_object: HitObject,
     /// The query time in milliseconds.
     pub time: f64,
 }

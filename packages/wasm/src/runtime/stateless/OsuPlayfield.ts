@@ -76,4 +76,11 @@ export class OsuPlayfield {
   static getStoryboardWidescreenSize(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'OsuPlayfield.getStoryboardWidescreenSize' });
   }
+
+  /**
+   * Return a hit object's position in osu! playfield coordinates at a time, following slider paths and repeats.
+   */
+  static hitObjectPositionAt(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'OsuPlayfield.hitObjectPositionAt' });
+  }
 }

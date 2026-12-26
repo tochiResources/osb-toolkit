@@ -7,6 +7,7 @@
 import {
     Color4,
     OsbOrigin,
+    OsuPlayfield,
     type Generator,
     type HitObject,
     type Vector2,
@@ -19,7 +20,6 @@ import {
  */
 export function addHitobjectHighlight(generator: Generator, hitObjects: HitObject[]): void {
     generator.seed(0);
-    const beatmap = generator.getBeatmap("Astral Voyager");
     const layer = generator.getLayer2d("spotlights highlight", "Foreground");
 
     // ## Highlight sections
@@ -48,15 +48,14 @@ export function addHitobjectHighlight(generator: Generator, hitObjects: HitObjec
 
         const positions = new Map<number, Vector2>();
 
-        for (let hitIndex = 0; hitIndex < hitObjects.length; hitIndex++) {
-            const hit = hitObjects[hitIndex]!;
+        for (const hit of hitObjects) {
             if (startTime !== 0 || endTime !== 0) {
                 if (hit.startTime < startTime - 5 || endTime - 5 <= hit.startTime) continue;
             }
 
             const offset = hit.stackOffset ?? { x: 0, y: 0 };
             const positionAt = (time: number) => {
-                const position = beatmap.hitObjectPositionAt(hitIndex, time);
+                const position = OsuPlayfield.hitObjectPositionAt(hit, time);
                 return {
                     x: position.x + offset.x,
                     y: position.y + offset.y,
