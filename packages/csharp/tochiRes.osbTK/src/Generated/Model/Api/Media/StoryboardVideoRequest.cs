@@ -130,6 +130,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="resolutionX">The storyboard playfield width in pixels (default &#x60;854&#x60;, the widescreen field centered on &#x60;x &#x3D; 320&#x60; with bounds &#x60;-107..747&#x60;)..</param>
         /// <param name="resolutionY">The storyboard playfield height in pixels (default &#x60;480&#x60;)..</param>
         /// <param name="resourceDir">The directory textures are resolved against. (required).</param>
+        /// <param name="segments">Export several time ranges at once: one video/GIF file or frame directory per segment. Each segment&#39;s missing &#x60;start&#x60;/&#x60;end&#x60; falls back to the request&#39;s..</param>
         /// <param name="skinHitsounds">Use the skin&#39;s hitsound samples instead of samples from &#x60;mapsetPath&#x60; (default &#x60;false&#x60;)..</param>
         /// <param name="skinPath">A skin folder path or &#x60;.osk&#x60; archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- [mapping] skin)..</param>
         /// <param name="start">The start time in seconds in the beatmap/audio timeline (default: the beatmap&#39;s &#x60;PreviewTime&#x60; when set, otherwise &#x60;0&#x60; for a beatmap/audio timeline or the storyboard&#39;s first command without one; negative storyboard pre-roll is preserved by shifting)..</param>
@@ -138,9 +139,11 @@ namespace tochiRes.osbTK.Model
         /// <param name="text">The &#x60;.osb&#x60; storyboard text. (required).</param>
         /// <param name="thumbnailPath">An explicit thumbnail image path (default: the beatmap background, or a frame at &#x60;PreviewTime + 5s&#x60; when available)..</param>
         /// <param name="thumbnailTime">The thumbnail frame time in seconds (overrides &#x60;PreviewTime + 5s&#x60;)..</param>
+        /// <param name="time">&#x60;Media.exportStoryboardFrames&#x60; only: export just the frame at this time in seconds (same timeline as &#x60;start&#x60;)..</param>
+        /// <param name="times">&#x60;Media.exportStoryboardFrames&#x60; only: export just the frames at these times in seconds (same timeline as &#x60;start&#x60;), one file each..</param>
         /// <param name="videoBitrate">The video bitrate in kbit/s (unset: quality-based, from &#x60;crf&#x60;)..</param>
         /// <param name="width">The output width in pixels. (required).</param>
-        public StoryboardVideoRequest(int? audioBitrate = default, AudioCodec? audioCodec = default, string audioPath = default, ProcessingBackend? backend = default, Beatmap beatmap = default, VideoCodec? codec = default, List<int> cpuCores = default, int? crf = default, bool? embedMetadata = default, bool? embedThumbnail = default, double? end = default, string ffmpegPath = default, string ffprobePath = default, FrameImageFormat? format = default, double? fps = default, GameplayOptions gameplay = default, double? gameplayOpacity = default, string gpuAdapter = default, int? gpuIndex = default, bool hardwareAcceleration = true, int height = default, bool? hitobjects = default, bool? hitsounds = default, int? jpegQuality = default, string mapsetPath = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, List<string> mods = default, string output = default, string outputDir = default, PixelFormat? pixelFormat = default, VideoPreset? preset = default, ReplayMode? replayMode = default, string replayPath = default, double? resolutionX = default, double? resolutionY = default, string resourceDir = default, bool? skinHitsounds = default, string skinPath = default, double? start = default, double? storyboardDim = default, double? storyboardOpacity = default, string text = default, string thumbnailPath = default, double? thumbnailTime = default, int? videoBitrate = default, int width = default)
+        public StoryboardVideoRequest(int? audioBitrate = default, AudioCodec? audioCodec = default, string audioPath = default, ProcessingBackend? backend = default, Beatmap beatmap = default, VideoCodec? codec = default, List<int> cpuCores = default, int? crf = default, bool? embedMetadata = default, bool? embedThumbnail = default, double? end = default, string ffmpegPath = default, string ffprobePath = default, FrameImageFormat? format = default, double? fps = default, GameplayOptions gameplay = default, double? gameplayOpacity = default, string gpuAdapter = default, int? gpuIndex = default, bool hardwareAcceleration = true, int height = default, bool? hitobjects = default, bool? hitsounds = default, int? jpegQuality = default, string mapsetPath = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, List<string> mods = default, string output = default, string outputDir = default, PixelFormat? pixelFormat = default, VideoPreset? preset = default, ReplayMode? replayMode = default, string replayPath = default, double? resolutionX = default, double? resolutionY = default, string resourceDir = default, List<ExportSegment> segments = default, bool? skinHitsounds = default, string skinPath = default, double? start = default, double? storyboardDim = default, double? storyboardOpacity = default, string text = default, string thumbnailPath = default, double? thumbnailTime = default, double? time = default, List<double> times = default, int? videoBitrate = default, int width = default)
         {
             this.Height = height;
             // to ensure "output" is required (not null)
@@ -198,6 +201,7 @@ namespace tochiRes.osbTK.Model
             this.ReplayPath = replayPath;
             this.ResolutionX = resolutionX;
             this.ResolutionY = resolutionY;
+            this.Segments = segments;
             this.SkinHitsounds = skinHitsounds;
             this.SkinPath = skinPath;
             this.Start = start;
@@ -205,6 +209,8 @@ namespace tochiRes.osbTK.Model
             this.StoryboardOpacity = storyboardOpacity;
             this.ThumbnailPath = thumbnailPath;
             this.ThumbnailTime = thumbnailTime;
+            this.Time = time;
+            this.Times = times;
             this.VideoBitrate = videoBitrate;
         }
 
@@ -450,6 +456,13 @@ namespace tochiRes.osbTK.Model
         public string ResourceDir { get; set; }
 
         /// <summary>
+        /// Export several time ranges at once: one video/GIF file or frame directory per segment. Each segment&#39;s missing &#x60;start&#x60;/&#x60;end&#x60; falls back to the request&#39;s.
+        /// </summary>
+        /// <value>Export several time ranges at once: one video/GIF file or frame directory per segment. Each segment&#39;s missing &#x60;start&#x60;/&#x60;end&#x60; falls back to the request&#39;s.</value>
+        [DataMember(Name = "segments", EmitDefaultValue = true)]
+        public List<ExportSegment> Segments { get; set; }
+
+        /// <summary>
         /// Use the skin&#39;s hitsound samples instead of samples from &#x60;mapsetPath&#x60; (default &#x60;false&#x60;).
         /// </summary>
         /// <value>Use the skin&#39;s hitsound samples instead of samples from &#x60;mapsetPath&#x60; (default &#x60;false&#x60;).</value>
@@ -504,6 +517,20 @@ namespace tochiRes.osbTK.Model
         /// <value>The thumbnail frame time in seconds (overrides &#x60;PreviewTime + 5s&#x60;).</value>
         [DataMember(Name = "thumbnailTime", EmitDefaultValue = true)]
         public double? ThumbnailTime { get; set; }
+
+        /// <summary>
+        /// &#x60;Media.exportStoryboardFrames&#x60; only: export just the frame at this time in seconds (same timeline as &#x60;start&#x60;).
+        /// </summary>
+        /// <value>&#x60;Media.exportStoryboardFrames&#x60; only: export just the frame at this time in seconds (same timeline as &#x60;start&#x60;).</value>
+        [DataMember(Name = "time", EmitDefaultValue = true)]
+        public double? Time { get; set; }
+
+        /// <summary>
+        /// &#x60;Media.exportStoryboardFrames&#x60; only: export just the frames at these times in seconds (same timeline as &#x60;start&#x60;), one file each.
+        /// </summary>
+        /// <value>&#x60;Media.exportStoryboardFrames&#x60; only: export just the frames at these times in seconds (same timeline as &#x60;start&#x60;), one file each.</value>
+        [DataMember(Name = "times", EmitDefaultValue = true)]
+        public List<double> Times { get; set; }
 
         /// <summary>
         /// The video bitrate in kbit/s (unset: quality-based, from &#x60;crf&#x60;).
@@ -566,6 +593,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  ResolutionX: ").Append(ResolutionX).Append("\n");
             sb.Append("  ResolutionY: ").Append(ResolutionY).Append("\n");
             sb.Append("  ResourceDir: ").Append(ResourceDir).Append("\n");
+            sb.Append("  Segments: ").Append(Segments).Append("\n");
             sb.Append("  SkinHitsounds: ").Append(SkinHitsounds).Append("\n");
             sb.Append("  SkinPath: ").Append(SkinPath).Append("\n");
             sb.Append("  Start: ").Append(Start).Append("\n");
@@ -574,6 +602,8 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Text: ").Append(Text).Append("\n");
             sb.Append("  ThumbnailPath: ").Append(ThumbnailPath).Append("\n");
             sb.Append("  ThumbnailTime: ").Append(ThumbnailTime).Append("\n");
+            sb.Append("  Time: ").Append(Time).Append("\n");
+            sb.Append("  Times: ").Append(Times).Append("\n");
             sb.Append("  VideoBitrate: ").Append(VideoBitrate).Append("\n");
             sb.Append("  Width: ").Append(Width).Append("\n");
             sb.Append("}\n");

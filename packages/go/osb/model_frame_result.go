@@ -23,10 +23,14 @@ var _ MappedNullable = &FrameResult{}
 type FrameResult struct {
 	// The number of frames written.
 	Count int32 `json:"count"`
+	// The files written for `time`/`times`, in the order the times were given.
+	Files []string `json:"files,omitempty"`
 	// The directory the frames were written into.
 	OutputDir string `json:"outputDir"`
 	// The frame filename pattern (`frame_%04d.png`).
 	Pattern string `json:"pattern"`
+	// One entry per exported segment when `segments` was given; `count` is then their total.
+	Segments []ExportedSegment `json:"segments,omitempty"`
 }
 
 type _FrameResult FrameResult
@@ -73,6 +77,38 @@ func (o *FrameResult) GetCountOk() (*int32, bool) {
 // SetCount sets field value
 func (o *FrameResult) SetCount(v int32) {
 	o.Count = v
+}
+
+// GetFiles returns the Files field value if set, zero value otherwise.
+func (o *FrameResult) GetFiles() []string {
+	if o == nil || IsNil(o.Files) {
+		var ret []string
+		return ret
+	}
+	return o.Files
+}
+
+// GetFilesOk returns a tuple with the Files field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FrameResult) GetFilesOk() ([]string, bool) {
+	if o == nil || IsNil(o.Files) {
+		return nil, false
+	}
+	return o.Files, true
+}
+
+// HasFiles returns a boolean if a field has been set.
+func (o *FrameResult) HasFiles() bool {
+	if o != nil && !IsNil(o.Files) {
+		return true
+	}
+
+	return false
+}
+
+// SetFiles gets a reference to the given []string and assigns it to the Files field.
+func (o *FrameResult) SetFiles(v []string) {
+	o.Files = v
 }
 
 // GetOutputDir returns the OutputDir field value
@@ -123,6 +159,38 @@ func (o *FrameResult) SetPattern(v string) {
 	o.Pattern = v
 }
 
+// GetSegments returns the Segments field value if set, zero value otherwise.
+func (o *FrameResult) GetSegments() []ExportedSegment {
+	if o == nil || IsNil(o.Segments) {
+		var ret []ExportedSegment
+		return ret
+	}
+	return o.Segments
+}
+
+// GetSegmentsOk returns a tuple with the Segments field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FrameResult) GetSegmentsOk() ([]ExportedSegment, bool) {
+	if o == nil || IsNil(o.Segments) {
+		return nil, false
+	}
+	return o.Segments, true
+}
+
+// HasSegments returns a boolean if a field has been set.
+func (o *FrameResult) HasSegments() bool {
+	if o != nil && !IsNil(o.Segments) {
+		return true
+	}
+
+	return false
+}
+
+// SetSegments gets a reference to the given []ExportedSegment and assigns it to the Segments field.
+func (o *FrameResult) SetSegments(v []ExportedSegment) {
+	o.Segments = v
+}
+
 func (o FrameResult) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -134,8 +202,14 @@ func (o FrameResult) MarshalJSON() ([]byte, error) {
 func (o FrameResult) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["count"] = o.Count
+	if !IsNil(o.Files) {
+		toSerialize["files"] = o.Files
+	}
 	toSerialize["outputDir"] = o.OutputDir
 	toSerialize["pattern"] = o.Pattern
+	if !IsNil(o.Segments) {
+		toSerialize["segments"] = o.Segments
+	}
 	return toSerialize, nil
 }
 

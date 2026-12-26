@@ -50,6 +50,7 @@ import type { EasingBake } from '../models/easing/EasingBake';
 import type { EasingIntensity } from '../models/storyboard/EasingIntensity';
 import type { EasingSegment } from '../models/easing/EasingSegment';
 import type { Effect } from '../models/effects/Effect';
+import type { ExportSegment } from '../models/media/ExportSegment';
 import type { ExportSettings } from '../models/io/ExportSettings';
 import type { FadeSampling } from '../models/storyboard/FadeSampling';
 import type { FilesystemContext } from '../models/core/FilesystemContext';
@@ -31201,6 +31202,12 @@ export interface StoryboardVideoOptions {
      */
     resourceDir: string;
     /**
+     * Export several time ranges at once: one video/GIF file or frame
+     * directory per segment. Each segment's missing `start`/`end` falls back
+     * to the request's.
+     */
+    segments?: ExportSegment[] | null;
+    /**
      * Use the skin's hitsound samples instead of samples from `mapsetPath`
      * (default `false`).
      */
@@ -31241,6 +31248,16 @@ export interface StoryboardVideoOptions {
      * The thumbnail frame time in seconds (overrides `PreviewTime + 5s`).
      */
     thumbnailTime?: number | null;
+    /**
+     * `Media.exportStoryboardFrames` only: export just the frame at this time
+     * in seconds (same timeline as `start`).
+     */
+    time?: number | null;
+    /**
+     * `Media.exportStoryboardFrames` only: export just the frames at these
+     * times in seconds (same timeline as `start`), one file each.
+     */
+    times?: number[] | null;
     /**
      * The video bitrate in kbit/s (unset: quality-based, from `crf`).
      */

@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.AudioCodec;
 import moe.tochi.osbtk.model.Beatmap;
+import moe.tochi.osbtk.model.ExportSegment;
 import moe.tochi.osbtk.model.FrameImageFormat;
 import moe.tochi.osbtk.model.GameplayOptions;
 import moe.tochi.osbtk.model.PixelFormat;
@@ -193,6 +194,12 @@ public final class StoryboardVideoOptions {
      */
     public final String resourceDir;
     /**
+     * Export several time ranges at once: one video/GIF file or frame
+     * directory per segment. Each segment's missing `start`/`end` falls back
+     * to the request's.
+     */
+    public final List<ExportSegment> segments;
+    /**
      * Use the skin's hitsound samples instead of samples from `mapsetPath`
      * (default `false`).
      */
@@ -233,6 +240,16 @@ public final class StoryboardVideoOptions {
      * The thumbnail frame time in seconds (overrides `PreviewTime + 5s`).
      */
     public final Double thumbnailTime;
+    /**
+     * `Media.exportStoryboardFrames` only: export just the frame at this time
+     * in seconds (same timeline as `start`).
+     */
+    public final Double time;
+    /**
+     * `Media.exportStoryboardFrames` only: export just the frames at these
+     * times in seconds (same timeline as `start`), one file each.
+     */
+    public final List<Double> times;
     /**
      * The video bitrate in kbit/s (unset: quality-based, from `crf`).
      */
@@ -282,6 +299,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = builder.resolutionX;
         this.resolutionY = builder.resolutionY;
         this.resourceDir = builder.resourceDir;
+        this.segments = builder.segments;
         this.skinHitsounds = builder.skinHitsounds;
         this.skinPath = builder.skinPath;
         this.start = builder.start;
@@ -290,6 +308,8 @@ public final class StoryboardVideoOptions {
         this.text = builder.text;
         this.thumbnailPath = builder.thumbnailPath;
         this.thumbnailTime = builder.thumbnailTime;
+        this.time = builder.time;
+        this.times = builder.times;
         this.videoBitrate = builder.videoBitrate;
         this.width = builder.width;
     }
@@ -342,6 +362,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -350,6 +371,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -402,6 +425,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -410,6 +434,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -462,6 +488,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -470,6 +497,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -522,6 +551,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -530,6 +560,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -582,6 +614,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -590,6 +623,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -642,6 +677,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -650,6 +686,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -702,6 +740,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -710,6 +749,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -762,6 +803,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -770,6 +812,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -822,6 +866,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -830,6 +875,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -882,6 +929,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -890,6 +938,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -942,6 +992,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -950,6 +1001,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -1002,6 +1055,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -1010,6 +1064,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -1062,6 +1118,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -1070,6 +1127,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -1122,6 +1181,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -1130,6 +1190,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -1182,6 +1244,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -1190,6 +1253,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -1242,6 +1307,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -1250,6 +1316,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -1302,6 +1370,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -1310,6 +1379,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -1362,6 +1433,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -1370,6 +1442,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -1422,6 +1496,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -1430,6 +1505,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -1482,6 +1559,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -1490,6 +1568,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -1542,6 +1622,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -1550,6 +1631,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -1602,6 +1685,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -1610,6 +1694,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -1662,6 +1748,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -1670,6 +1757,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -1722,6 +1811,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -1730,6 +1820,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -1782,6 +1874,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -1790,6 +1883,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -1842,6 +1937,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -1850,6 +1946,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -1902,6 +2000,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -1910,6 +2009,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -1962,6 +2063,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -1970,6 +2072,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -2022,6 +2126,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -2030,6 +2135,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -2082,6 +2189,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -2090,6 +2198,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -2142,6 +2252,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -2150,6 +2261,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -2202,6 +2315,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -2210,6 +2324,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -2262,6 +2378,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -2270,6 +2387,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -2322,6 +2441,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -2330,6 +2450,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -2382,6 +2504,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = null;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -2390,6 +2513,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -2442,6 +2567,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = resolutionX;
         this.resolutionY = null;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -2450,6 +2576,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -2502,6 +2630,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = resolutionX;
         this.resolutionY = resolutionY;
         this.resourceDir = resourceDir;
+        this.segments = null;
         this.skinHitsounds = null;
         this.skinPath = null;
         this.start = null;
@@ -2510,6 +2639,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -2517,7 +2648,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Double gameplayOpacity, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, Boolean skinHitsounds) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Double gameplayOpacity, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, List<ExportSegment> segments) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -2562,6 +2693,70 @@ public final class StoryboardVideoOptions {
         this.resolutionX = resolutionX;
         this.resolutionY = resolutionY;
         this.resourceDir = resourceDir;
+        this.segments = segments;
+        this.skinHitsounds = null;
+        this.skinPath = null;
+        this.start = null;
+        this.storyboardDim = null;
+        this.storyboardOpacity = null;
+        this.text = text;
+        this.thumbnailPath = null;
+        this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
+        this.videoBitrate = null;
+        this.width = width;
+    }
+
+    /**
+     * Creates options for `StoryboardVideoOptions` with positional values.
+     */
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Double gameplayOpacity, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, List<ExportSegment> segments, Boolean skinHitsounds) {
+        java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
+        this.audioBitrate = audioBitrate;
+        this.audioCodec = audioCodec;
+        this.audioPath = audioPath;
+        this.backend = backend;
+        this.beatmap = beatmap;
+        this.codec = codec;
+        this.cpuCores = cpuCores;
+        this.crf = crf;
+        this.embedMetadata = embedMetadata;
+        this.embedThumbnail = embedThumbnail;
+        this.end = end;
+        this.ffmpegPath = ffmpegPath;
+        this.ffprobePath = ffprobePath;
+        this.format = format;
+        this.fps = fps;
+        this.gameplay = gameplay;
+        this.gameplayOpacity = gameplayOpacity;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
+        this.height = height;
+        this.hitobjects = hitobjects;
+        this.hitsounds = hitsounds;
+        this.jpegQuality = jpegQuality;
+        this.mapsetPath = mapsetPath;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = maxGpuVramMb;
+        this.maxMemoryMb = maxMemoryMb;
+        this.mods = mods;
+        this.output = output;
+        this.outputDir = outputDir;
+        this.pixelFormat = pixelFormat;
+        this.preset = preset;
+        this.replayMode = replayMode;
+        this.replayPath = replayPath;
+        this.resolutionX = resolutionX;
+        this.resolutionY = resolutionY;
+        this.resourceDir = resourceDir;
+        this.segments = segments;
         this.skinHitsounds = skinHitsounds;
         this.skinPath = null;
         this.start = null;
@@ -2570,6 +2765,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -2577,7 +2774,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Double gameplayOpacity, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, Boolean skinHitsounds, String skinPath) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Double gameplayOpacity, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, List<ExportSegment> segments, Boolean skinHitsounds, String skinPath) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -2622,6 +2819,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = resolutionX;
         this.resolutionY = resolutionY;
         this.resourceDir = resourceDir;
+        this.segments = segments;
         this.skinHitsounds = skinHitsounds;
         this.skinPath = skinPath;
         this.start = null;
@@ -2630,6 +2828,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -2637,7 +2837,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Double gameplayOpacity, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, Boolean skinHitsounds, String skinPath, Double start) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Double gameplayOpacity, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, List<ExportSegment> segments, Boolean skinHitsounds, String skinPath, Double start) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -2682,6 +2882,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = resolutionX;
         this.resolutionY = resolutionY;
         this.resourceDir = resourceDir;
+        this.segments = segments;
         this.skinHitsounds = skinHitsounds;
         this.skinPath = skinPath;
         this.start = start;
@@ -2690,6 +2891,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -2697,7 +2900,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Double gameplayOpacity, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, Boolean skinHitsounds, String skinPath, Double start, Double storyboardDim) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Double gameplayOpacity, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, List<ExportSegment> segments, Boolean skinHitsounds, String skinPath, Double start, Double storyboardDim) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -2742,6 +2945,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = resolutionX;
         this.resolutionY = resolutionY;
         this.resourceDir = resourceDir;
+        this.segments = segments;
         this.skinHitsounds = skinHitsounds;
         this.skinPath = skinPath;
         this.start = start;
@@ -2750,6 +2954,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -2757,7 +2963,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Double gameplayOpacity, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, Boolean skinHitsounds, String skinPath, Double start, Double storyboardDim, Double storyboardOpacity) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Double gameplayOpacity, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, List<ExportSegment> segments, Boolean skinHitsounds, String skinPath, Double start, Double storyboardDim, Double storyboardOpacity) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -2802,6 +3008,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = resolutionX;
         this.resolutionY = resolutionY;
         this.resourceDir = resourceDir;
+        this.segments = segments;
         this.skinHitsounds = skinHitsounds;
         this.skinPath = skinPath;
         this.start = start;
@@ -2810,6 +3017,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = null;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -2817,7 +3026,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Double gameplayOpacity, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, Boolean skinHitsounds, String skinPath, Double start, Double storyboardDim, Double storyboardOpacity, String thumbnailPath) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Double gameplayOpacity, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, List<ExportSegment> segments, Boolean skinHitsounds, String skinPath, Double start, Double storyboardDim, Double storyboardOpacity, String thumbnailPath) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -2862,6 +3071,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = resolutionX;
         this.resolutionY = resolutionY;
         this.resourceDir = resourceDir;
+        this.segments = segments;
         this.skinHitsounds = skinHitsounds;
         this.skinPath = skinPath;
         this.start = start;
@@ -2870,6 +3080,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = thumbnailPath;
         this.thumbnailTime = null;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -2877,7 +3089,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Double gameplayOpacity, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, Boolean skinHitsounds, String skinPath, Double start, Double storyboardDim, Double storyboardOpacity, String thumbnailPath, Double thumbnailTime) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Double gameplayOpacity, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, List<ExportSegment> segments, Boolean skinHitsounds, String skinPath, Double start, Double storyboardDim, Double storyboardOpacity, String thumbnailPath, Double thumbnailTime) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -2922,6 +3134,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = resolutionX;
         this.resolutionY = resolutionY;
         this.resourceDir = resourceDir;
+        this.segments = segments;
         this.skinHitsounds = skinHitsounds;
         this.skinPath = skinPath;
         this.start = start;
@@ -2930,6 +3143,8 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = thumbnailPath;
         this.thumbnailTime = thumbnailTime;
+        this.time = null;
+        this.times = null;
         this.videoBitrate = null;
         this.width = width;
     }
@@ -2937,7 +3152,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Double gameplayOpacity, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, Boolean skinHitsounds, String skinPath, Double start, Double storyboardDim, Double storyboardOpacity, String thumbnailPath, Double thumbnailTime, Integer videoBitrate) {
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Double gameplayOpacity, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, List<ExportSegment> segments, Boolean skinHitsounds, String skinPath, Double start, Double storyboardDim, Double storyboardOpacity, String thumbnailPath, Double thumbnailTime, Double time) {
         java.util.Objects.requireNonNull(text, "text");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
         java.util.Objects.requireNonNull(output, "output");
@@ -2982,6 +3197,7 @@ public final class StoryboardVideoOptions {
         this.resolutionX = resolutionX;
         this.resolutionY = resolutionY;
         this.resourceDir = resourceDir;
+        this.segments = segments;
         this.skinHitsounds = skinHitsounds;
         this.skinPath = skinPath;
         this.start = start;
@@ -2990,6 +3206,134 @@ public final class StoryboardVideoOptions {
         this.text = text;
         this.thumbnailPath = thumbnailPath;
         this.thumbnailTime = thumbnailTime;
+        this.time = time;
+        this.times = null;
+        this.videoBitrate = null;
+        this.width = width;
+    }
+
+    /**
+     * Creates options for `StoryboardVideoOptions` with positional values.
+     */
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Double gameplayOpacity, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, List<ExportSegment> segments, Boolean skinHitsounds, String skinPath, Double start, Double storyboardDim, Double storyboardOpacity, String thumbnailPath, Double thumbnailTime, Double time, List<Double> times) {
+        java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
+        this.audioBitrate = audioBitrate;
+        this.audioCodec = audioCodec;
+        this.audioPath = audioPath;
+        this.backend = backend;
+        this.beatmap = beatmap;
+        this.codec = codec;
+        this.cpuCores = cpuCores;
+        this.crf = crf;
+        this.embedMetadata = embedMetadata;
+        this.embedThumbnail = embedThumbnail;
+        this.end = end;
+        this.ffmpegPath = ffmpegPath;
+        this.ffprobePath = ffprobePath;
+        this.format = format;
+        this.fps = fps;
+        this.gameplay = gameplay;
+        this.gameplayOpacity = gameplayOpacity;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
+        this.height = height;
+        this.hitobjects = hitobjects;
+        this.hitsounds = hitsounds;
+        this.jpegQuality = jpegQuality;
+        this.mapsetPath = mapsetPath;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = maxGpuVramMb;
+        this.maxMemoryMb = maxMemoryMb;
+        this.mods = mods;
+        this.output = output;
+        this.outputDir = outputDir;
+        this.pixelFormat = pixelFormat;
+        this.preset = preset;
+        this.replayMode = replayMode;
+        this.replayPath = replayPath;
+        this.resolutionX = resolutionX;
+        this.resolutionY = resolutionY;
+        this.resourceDir = resourceDir;
+        this.segments = segments;
+        this.skinHitsounds = skinHitsounds;
+        this.skinPath = skinPath;
+        this.start = start;
+        this.storyboardDim = storyboardDim;
+        this.storyboardOpacity = storyboardOpacity;
+        this.text = text;
+        this.thumbnailPath = thumbnailPath;
+        this.thumbnailTime = thumbnailTime;
+        this.time = time;
+        this.times = times;
+        this.videoBitrate = null;
+        this.width = width;
+    }
+
+    /**
+     * Creates options for `StoryboardVideoOptions` with positional values.
+     */
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, Integer audioBitrate, AudioCodec audioCodec, String audioPath, ProcessingBackend backend, Beatmap beatmap, VideoCodec codec, List<Integer> cpuCores, Integer crf, Boolean embedMetadata, Boolean embedThumbnail, Double end, String ffmpegPath, String ffprobePath, FrameImageFormat format, Double fps, GameplayOptions gameplay, Double gameplayOpacity, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, Boolean hitobjects, Boolean hitsounds, Integer jpegQuality, String mapsetPath, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, List<String> mods, String outputDir, PixelFormat pixelFormat, VideoPreset preset, ReplayMode replayMode, String replayPath, Double resolutionX, Double resolutionY, List<ExportSegment> segments, Boolean skinHitsounds, String skinPath, Double start, Double storyboardDim, Double storyboardOpacity, String thumbnailPath, Double thumbnailTime, Double time, List<Double> times, Integer videoBitrate) {
+        java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
+        this.audioBitrate = audioBitrate;
+        this.audioCodec = audioCodec;
+        this.audioPath = audioPath;
+        this.backend = backend;
+        this.beatmap = beatmap;
+        this.codec = codec;
+        this.cpuCores = cpuCores;
+        this.crf = crf;
+        this.embedMetadata = embedMetadata;
+        this.embedThumbnail = embedThumbnail;
+        this.end = end;
+        this.ffmpegPath = ffmpegPath;
+        this.ffprobePath = ffprobePath;
+        this.format = format;
+        this.fps = fps;
+        this.gameplay = gameplay;
+        this.gameplayOpacity = gameplayOpacity;
+        this.gpuAdapter = gpuAdapter;
+        this.gpuIndex = gpuIndex;
+        this.hardwareAcceleration = hardwareAcceleration;
+        this.height = height;
+        this.hitobjects = hitobjects;
+        this.hitsounds = hitsounds;
+        this.jpegQuality = jpegQuality;
+        this.mapsetPath = mapsetPath;
+        this.maxCpuCores = maxCpuCores;
+        this.maxGpuFrames = maxGpuFrames;
+        this.maxGpuVramMb = maxGpuVramMb;
+        this.maxMemoryMb = maxMemoryMb;
+        this.mods = mods;
+        this.output = output;
+        this.outputDir = outputDir;
+        this.pixelFormat = pixelFormat;
+        this.preset = preset;
+        this.replayMode = replayMode;
+        this.replayPath = replayPath;
+        this.resolutionX = resolutionX;
+        this.resolutionY = resolutionY;
+        this.resourceDir = resourceDir;
+        this.segments = segments;
+        this.skinHitsounds = skinHitsounds;
+        this.skinPath = skinPath;
+        this.start = start;
+        this.storyboardDim = storyboardDim;
+        this.storyboardOpacity = storyboardOpacity;
+        this.text = text;
+        this.thumbnailPath = thumbnailPath;
+        this.thumbnailTime = thumbnailTime;
+        this.time = time;
+        this.times = times;
         this.videoBitrate = videoBitrate;
         this.width = width;
     }
@@ -3046,6 +3390,7 @@ public final class StoryboardVideoOptions {
         private Double resolutionX;
         private Double resolutionY;
         private String resourceDir;
+        private List<ExportSegment> segments;
         private Boolean skinHitsounds;
         private String skinPath;
         private Double start;
@@ -3054,6 +3399,8 @@ public final class StoryboardVideoOptions {
         private String text;
         private String thumbnailPath;
         private Double thumbnailTime;
+        private Double time;
+        private List<Double> times;
         private Integer videoBitrate;
         private Integer width;
 
@@ -3390,6 +3737,16 @@ public final class StoryboardVideoOptions {
         }
 
         /**
+         * Export several time ranges at once: one video/GIF file or frame
+         * directory per segment. Each segment's missing `start`/`end` falls back
+         * to the request's.
+         */
+        public Builder segments(List<ExportSegment> value) {
+            this.segments = value;
+            return this;
+        }
+
+        /**
          * Use the skin's hitsound samples instead of samples from `mapsetPath`
          * (default `false`).
          */
@@ -3459,6 +3816,24 @@ public final class StoryboardVideoOptions {
          */
         public Builder thumbnailTime(Double value) {
             this.thumbnailTime = value;
+            return this;
+        }
+
+        /**
+         * `Media.exportStoryboardFrames` only: export just the frame at this time
+         * in seconds (same timeline as `start`).
+         */
+        public Builder time(Double value) {
+            this.time = value;
+            return this;
+        }
+
+        /**
+         * `Media.exportStoryboardFrames` only: export just the frames at these
+         * times in seconds (same timeline as `start`), one file each.
+         */
+        public Builder times(List<Double> value) {
+            this.times = value;
             return this;
         }
 

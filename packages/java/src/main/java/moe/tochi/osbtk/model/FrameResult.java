@@ -20,7 +20,10 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import moe.tochi.osbtk.model.ExportedSegment;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -56,6 +59,11 @@ public class FrameResult {
   @javax.annotation.Nonnull
   private Integer count;
 
+  public static final String SERIALIZED_NAME_FILES = "files";
+  @SerializedName(SERIALIZED_NAME_FILES)
+  @javax.annotation.Nullable
+  private List<String> files = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_OUTPUT_DIR = "outputDir";
   @SerializedName(SERIALIZED_NAME_OUTPUT_DIR)
   @javax.annotation.Nonnull
@@ -65,6 +73,11 @@ public class FrameResult {
   @SerializedName(SERIALIZED_NAME_PATTERN)
   @javax.annotation.Nonnull
   private String pattern;
+
+  public static final String SERIALIZED_NAME_SEGMENTS = "segments";
+  @SerializedName(SERIALIZED_NAME_SEGMENTS)
+  @javax.annotation.Nullable
+  private List<ExportedSegment> segments = new ArrayList<>();
 
   public FrameResult() {
   }
@@ -98,6 +111,33 @@ public class FrameResult {
 
   public void setCount(@javax.annotation.Nonnull Integer count) {
     this.count = count;
+  }
+
+
+  public FrameResult files(@javax.annotation.Nullable List<String> files) {
+    this.files = files;
+    return this;
+  }
+
+  public FrameResult addFilesItem(String filesItem) {
+    if (this.files == null) {
+      this.files = new ArrayList<>();
+    }
+    this.files.add(filesItem);
+    return this;
+  }
+
+  /**
+   * The files written for &#x60;time&#x60;/&#x60;times&#x60;, in the order the times were given.
+   * @return files
+   */
+  @javax.annotation.Nullable
+  public List<String> getFiles() {
+    return files;
+  }
+
+  public void setFiles(@javax.annotation.Nullable List<String> files) {
+    this.files = files;
   }
 
 
@@ -139,6 +179,33 @@ public class FrameResult {
   }
 
 
+  public FrameResult segments(@javax.annotation.Nullable List<ExportedSegment> segments) {
+    this.segments = segments;
+    return this;
+  }
+
+  public FrameResult addSegmentsItem(ExportedSegment segmentsItem) {
+    if (this.segments == null) {
+      this.segments = new ArrayList<>();
+    }
+    this.segments.add(segmentsItem);
+    return this;
+  }
+
+  /**
+   * One entry per exported segment when &#x60;segments&#x60; was given; &#x60;count&#x60; is then their total.
+   * @return segments
+   */
+  @javax.annotation.Nullable
+  public List<ExportedSegment> getSegments() {
+    return segments;
+  }
+
+  public void setSegments(@javax.annotation.Nullable List<ExportedSegment> segments) {
+    this.segments = segments;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -150,13 +217,15 @@ public class FrameResult {
     }
     FrameResult frameResult = (FrameResult) o;
     return Objects.equals(this.count, frameResult.count) &&
+        Objects.equals(this.files, frameResult.files) &&
         Objects.equals(this.outputDir, frameResult.outputDir) &&
-        Objects.equals(this.pattern, frameResult.pattern);
+        Objects.equals(this.pattern, frameResult.pattern) &&
+        Objects.equals(this.segments, frameResult.segments);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(count, outputDir, pattern);
+    return Objects.hash(count, files, outputDir, pattern, segments);
   }
 
   @Override
@@ -164,8 +233,10 @@ public class FrameResult {
     StringBuilder sb = new StringBuilder();
     sb.append("class FrameResult {\n");
     sb.append("    count: ").append(toIndentedString(count)).append("\n");
+    sb.append("    files: ").append(toIndentedString(files)).append("\n");
     sb.append("    outputDir: ").append(toIndentedString(outputDir)).append("\n");
     sb.append("    pattern: ").append(toIndentedString(pattern)).append("\n");
+    sb.append("    segments: ").append(toIndentedString(segments)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -184,7 +255,7 @@ public class FrameResult {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("count", "outputDir", "pattern"));
+    openapiFields = new HashSet<String>(Arrays.asList("count", "files", "outputDir", "pattern", "segments"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("count", "outputDir", "pattern"));
@@ -218,11 +289,29 @@ public class FrameResult {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("files") != null && !jsonObj.get("files").isJsonNull() && !jsonObj.get("files").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `files` to be an array in the JSON string but got `%s`", jsonObj.get("files").toString()));
+      }
       if (!jsonObj.get("outputDir").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `outputDir` to be a primitive type in the JSON string but got `%s`", jsonObj.get("outputDir").toString()));
       }
       if (!jsonObj.get("pattern").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `pattern` to be a primitive type in the JSON string but got `%s`", jsonObj.get("pattern").toString()));
+      }
+      if (jsonObj.get("segments") != null && !jsonObj.get("segments").isJsonNull()) {
+        JsonArray jsonArraysegments = jsonObj.getAsJsonArray("segments");
+        if (jsonArraysegments != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("segments").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `segments` to be an array in the JSON string but got `%s`", jsonObj.get("segments").toString()));
+          }
+
+          // validate the optional field `segments` (array)
+          for (int i = 0; i < jsonArraysegments.size(); i++) {
+            ExportedSegment.validateJsonElement(jsonArraysegments.get(i));
+          };
+        }
       }
   }
 

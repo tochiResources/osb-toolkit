@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../../runtime';
+import type { ExportedSegment } from './ExportedSegment';
+import {
+    ExportedSegmentFromWire,
+    ExportedSegmentFromWireTyped,
+    ExportedSegmentToWire,
+    ExportedSegmentToWireTyped,
+} from './ExportedSegment';
 
 /**
  * Media metadata.
@@ -36,6 +43,11 @@ export interface MediaInfo {
      * The video height in pixels (`0` for audio-only).
      */
     height: number;
+    /**
+     * One entry per exported segment when a storyboard export is given
+     * `segments`; `duration` is then their total.
+     */
+    segments?: Array<ExportedSegment>;
     /**
      * The video codec name, when present.
      */
@@ -78,6 +90,7 @@ export function MediaInfoFromWireTyped(json: any, ignoreDiscriminator: boolean):
         'duration': json['duration'],
         'format': json['format'],
         'height': json['height'],
+        'segments': json['segments'] == null ? undefined : ((json['segments'] as Array<any>).map(ExportedSegmentFromWire)),
         'videoCodec': json['videoCodec'] === undefined ? undefined : json['videoCodec'] === null ? null : json['videoCodec'],
         'width': json['width'],
     };
@@ -104,6 +117,7 @@ export function MediaInfoToWireTyped(value?: MediaInfo | null, ignoreDiscriminat
         'duration': value['duration'],
         'format': value['format'],
         'height': value['height'],
+        'segments': value['segments'] == null ? undefined : ((value['segments'] as Array<any>).map(ExportedSegmentToWire)),
         'videoCodec': value['videoCodec'],
         'width': value['width'],
     };

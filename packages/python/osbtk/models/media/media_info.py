@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from osbtk.models.media.exported_segment import ExportedSegment
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -35,9 +36,10 @@ class MediaInfo(BaseModel):
     duration: Union[StrictFloat, StrictInt] = Field(description="The duration in seconds (`0` when unknown).")
     format: StrictStr = Field(description="The container/format name.")
     height: Annotated[int, Field(strict=True, ge=0)] = Field(description="The video height in pixels (`0` for audio-only).")
+    segments: Optional[List[ExportedSegment]] = Field(default=None, description="One entry per exported segment when a storyboard export is given `segments`; `duration` is then their total.")
     video_codec: Optional[StrictStr] = Field(default=None, description="The video codec name, when present.", alias="videoCodec")
     width: Annotated[int, Field(strict=True, ge=0)] = Field(description="The video width in pixels (`0` for audio-only).")
-    __properties: ClassVar[List[str]] = ["audioCodec", "duration", "format", "height", "videoCodec", "width"]
+    __properties: ClassVar[List[str]] = ["audioCodec", "duration", "format", "height", "segments", "videoCodec", "width"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -110,6 +112,12 @@ class MediaInfo(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in segments (list)
+        _items = []
+        if self.segments:
+            for _item_segments in self.segments:
+                _items.append(_item_segments.to_dict() if _item_segments is not None else None)
+            _dict['segments'] = _items
         # set to None if audio_codec (nullable) is None
         # and model_fields_set contains the field
         if self.audio_codec is None and "audio_codec" in self.model_fields_set:
@@ -136,6 +144,7 @@ class MediaInfo(BaseModel):
             "duration": obj.get("duration"),
             "format": obj.get("format"),
             "height": obj.get("height"),
+            "segments": [ExportedSegment.from_dict(_item) for _item in obj["segments"]] if obj.get("segments") is not None else None,
             "videoCodec": obj.get("videoCodec"),
             "width": obj.get("width")
         })

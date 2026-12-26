@@ -299,6 +299,14 @@ pub struct StoryboardVideoRequest {
     /// The directory textures are resolved against.
     #[serde(rename = "resourceDir")]
     pub resource_dir: String,
+    /// Export several time ranges at once: one video/GIF file or frame directory per segment. Each segment's missing `start`/`end` falls back to the request's.
+    #[serde(
+        rename = "segments",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub segments: Option<Option<Vec<models::ExportSegment>>>,
     /// Use the skin's hitsound samples instead of samples from `mapsetPath` (default `false`).
     #[serde(
         rename = "skinHitsounds",
@@ -358,6 +366,22 @@ pub struct StoryboardVideoRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub thumbnail_time: Option<Option<f64>>,
+    /// `Media.exportStoryboardFrames` only: export just the frame at this time in seconds (same timeline as `start`).
+    #[serde(
+        rename = "time",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub time: Option<Option<f64>>,
+    /// `Media.exportStoryboardFrames` only: export just the frames at these times in seconds (same timeline as `start`), one file each.
+    #[serde(
+        rename = "times",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub times: Option<Option<Vec<f64>>>,
     /// The video bitrate in kbit/s (unset: quality-based, from `crf`).
     #[serde(
         rename = "videoBitrate",
@@ -420,6 +444,7 @@ impl StoryboardVideoRequest {
             resolution_x: None,
             resolution_y: None,
             resource_dir,
+            segments: None,
             skin_hitsounds: None,
             skin_path: None,
             start: None,
@@ -428,6 +453,8 @@ impl StoryboardVideoRequest {
             text,
             thumbnail_path: None,
             thumbnail_time: None,
+            time: None,
+            times: None,
             video_bitrate: None,
             width,
         }

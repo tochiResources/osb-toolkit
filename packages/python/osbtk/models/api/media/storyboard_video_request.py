@@ -22,6 +22,7 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from osbtk.models.media.audio_codec import AudioCodec
 from osbtk.models.beatmap.beatmap import Beatmap
+from osbtk.models.media.export_segment import ExportSegment
 from osbtk.models.media.frame_image_format import FrameImageFormat
 from osbtk.models.media.gameplay_options import GameplayOptions
 from osbtk.models.media.pixel_format import PixelFormat
@@ -79,6 +80,7 @@ class StoryboardVideoRequest(BaseModel):
     resolution_x: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The storyboard playfield width in pixels (default `854`, the widescreen field centered on `x = 320` with bounds `-107..747`).", alias="resolutionX")
     resolution_y: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The storyboard playfield height in pixels (default `480`).", alias="resolutionY")
     resource_dir: StrictStr = Field(description="The directory textures are resolved against.", alias="resourceDir")
+    segments: Optional[List[ExportSegment]] = Field(default=None, description="Export several time ranges at once: one video/GIF file or frame directory per segment. Each segment's missing `start`/`end` falls back to the request's.")
     skin_hitsounds: Optional[StrictBool] = Field(default=None, description="Use the skin's hitsound samples instead of samples from `mapsetPath` (default `false`).", alias="skinHitsounds")
     skin_path: Optional[StrictStr] = Field(default=None, description="A skin folder path or `.osk` archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- [mapping] skin).", alias="skinPath")
     start: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The start time in seconds in the beatmap/audio timeline (default: the beatmap's `PreviewTime` when set, otherwise `0` for a beatmap/audio timeline or the storyboard's first command without one; negative storyboard pre-roll is preserved by shifting).")
@@ -87,9 +89,11 @@ class StoryboardVideoRequest(BaseModel):
     text: StrictStr = Field(description="The `.osb` storyboard text.")
     thumbnail_path: Optional[StrictStr] = Field(default=None, description="An explicit thumbnail image path (default: the beatmap background, or a frame at `PreviewTime + 5s` when available).", alias="thumbnailPath")
     thumbnail_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The thumbnail frame time in seconds (overrides `PreviewTime + 5s`).", alias="thumbnailTime")
+    time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="`Media.exportStoryboardFrames` only: export just the frame at this time in seconds (same timeline as `start`).")
+    times: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="`Media.exportStoryboardFrames` only: export just the frames at these times in seconds (same timeline as `start`), one file each.")
     video_bitrate: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The video bitrate in kbit/s (unset: quality-based, from `crf`).", alias="videoBitrate")
     width: Annotated[int, Field(strict=True, ge=0)] = Field(description="The output width in pixels.")
-    __properties: ClassVar[List[str]] = ["audioBitrate", "audioCodec", "audioPath", "backend", "beatmap", "codec", "cpuCores", "crf", "embedMetadata", "embedThumbnail", "end", "ffmpegPath", "ffprobePath", "format", "fps", "gameplay", "gameplayOpacity", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "height", "hitobjects", "hitsounds", "jpegQuality", "mapsetPath", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "mods", "output", "outputDir", "pixelFormat", "preset", "replayMode", "replayPath", "resolutionX", "resolutionY", "resourceDir", "skinHitsounds", "skinPath", "start", "storyboardDim", "storyboardOpacity", "text", "thumbnailPath", "thumbnailTime", "videoBitrate", "width"]
+    __properties: ClassVar[List[str]] = ["audioBitrate", "audioCodec", "audioPath", "backend", "beatmap", "codec", "cpuCores", "crf", "embedMetadata", "embedThumbnail", "end", "ffmpegPath", "ffprobePath", "format", "fps", "gameplay", "gameplayOpacity", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "height", "hitobjects", "hitsounds", "jpegQuality", "mapsetPath", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "mods", "output", "outputDir", "pixelFormat", "preset", "replayMode", "replayPath", "resolutionX", "resolutionY", "resourceDir", "segments", "skinHitsounds", "skinPath", "start", "storyboardDim", "storyboardOpacity", "text", "thumbnailPath", "thumbnailTime", "time", "times", "videoBitrate", "width"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -171,6 +175,12 @@ class StoryboardVideoRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of gameplay
         if self.gameplay:
             _dict['gameplay'] = self.gameplay.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in segments (list)
+        _items = []
+        if self.segments:
+            for _item_segments in self.segments:
+                _items.append(_item_segments.to_dict() if _item_segments is not None else None)
+            _dict['segments'] = _items
         # set to None if audio_bitrate (nullable) is None
         # and model_fields_set contains the field
         if self.audio_bitrate is None and "audio_bitrate" in self.model_fields_set:
@@ -336,6 +346,11 @@ class StoryboardVideoRequest(BaseModel):
         if self.resolution_y is None and "resolution_y" in self.model_fields_set:
             _dict['resolutionY'] = None
 
+        # set to None if segments (nullable) is None
+        # and model_fields_set contains the field
+        if self.segments is None and "segments" in self.model_fields_set:
+            _dict['segments'] = None
+
         # set to None if skin_hitsounds (nullable) is None
         # and model_fields_set contains the field
         if self.skin_hitsounds is None and "skin_hitsounds" in self.model_fields_set:
@@ -370,6 +385,16 @@ class StoryboardVideoRequest(BaseModel):
         # and model_fields_set contains the field
         if self.thumbnail_time is None and "thumbnail_time" in self.model_fields_set:
             _dict['thumbnailTime'] = None
+
+        # set to None if time (nullable) is None
+        # and model_fields_set contains the field
+        if self.time is None and "time" in self.model_fields_set:
+            _dict['time'] = None
+
+        # set to None if times (nullable) is None
+        # and model_fields_set contains the field
+        if self.times is None and "times" in self.model_fields_set:
+            _dict['times'] = None
 
         # set to None if video_bitrate (nullable) is None
         # and model_fields_set contains the field
@@ -427,6 +452,7 @@ class StoryboardVideoRequest(BaseModel):
             "resolutionX": obj.get("resolutionX"),
             "resolutionY": obj.get("resolutionY"),
             "resourceDir": obj.get("resourceDir"),
+            "segments": [ExportSegment.from_dict(_item) for _item in obj["segments"]] if obj.get("segments") is not None else None,
             "skinHitsounds": obj.get("skinHitsounds"),
             "skinPath": obj.get("skinPath"),
             "start": obj.get("start"),
@@ -435,6 +461,8 @@ class StoryboardVideoRequest(BaseModel):
             "text": obj.get("text"),
             "thumbnailPath": obj.get("thumbnailPath"),
             "thumbnailTime": obj.get("thumbnailTime"),
+            "time": obj.get("time"),
+            "times": obj.get("times"),
             "videoBitrate": obj.get("videoBitrate"),
             "width": obj.get("width")
         })

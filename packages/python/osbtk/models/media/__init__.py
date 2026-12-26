@@ -5,6 +5,8 @@ from importlib import import_module
 
 _EXPORTS = {
     "AudioCodec": "audio_codec",
+    "ExportedSegment": "exported_segment",
+    "ExportSegment": "export_segment",
     "FrameImageFormat": "frame_image_format",
     "GameplayCreateOptions": "gameplay_create_options",
     "GameplayCursorCreateOptions": "gameplay_cursor_create_options",

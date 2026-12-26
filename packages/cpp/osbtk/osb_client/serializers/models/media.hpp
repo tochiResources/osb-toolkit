@@ -66,4 +66,19 @@ inline std::string json(const GameplayOptions& value) {
     return body;
 }
 
+inline std::string json(const ExportSegment& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.end) add("end", sdk::detail::number(*value.end));
+    if (value.output) add("output", sdk::detail::quote(*value.output));
+    if (value.start) add("start", sdk::detail::number(*value.start));
+    body += "}";
+    return body;
+}
+
 } // namespace osbtk::osb_client

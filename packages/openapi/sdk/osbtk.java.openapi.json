@@ -46629,6 +46629,35 @@
         ],
         "type": "object"
       },
+      "ExportSegment": {
+        "description": "A time range of a storyboard export (`Media.exportStoryboardVideo`,\n`Media.exportStoryboardGIF`, `Media.exportStoryboardFrames`).",
+        "properties": {
+          "end": {
+            "description": "The end time in seconds, like the request's `end` (default: the\nrequest's `end`).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "output": {
+            "description": "This segment's video/GIF file or frame directory (default: the\nrequest's output with a `_01`, `_02`, ... suffix for files, or a\n`segment_01`, `segment_02`, ... subdirectory for frames).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "start": {
+            "description": "The start time in seconds, like the request's `start` (default: the\nrequest's `start`).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
       "ExportSettings": {
         "description": "Writer/export controls for `.osb` text output.",
         "properties": {
@@ -46701,6 +46730,44 @@
         },
         "required": [
           "storyboard"
+        ],
+        "type": "object"
+      },
+      "ExportedSegment": {
+        "description": "One segment written by a storyboard export.",
+        "properties": {
+          "duration": {
+            "description": "The segment's duration in seconds.",
+            "format": "double",
+            "type": "number"
+          },
+          "end": {
+            "description": "The resolved end time in seconds (beatmap/audio timeline).",
+            "format": "double",
+            "type": "number"
+          },
+          "frames": {
+            "description": "The number of frames rendered.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "output": {
+            "description": "The video/GIF file or the frame directory written.",
+            "type": "string"
+          },
+          "start": {
+            "description": "The resolved start time in seconds (beatmap/audio timeline).",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "output",
+          "start",
+          "end",
+          "duration",
+          "frames"
         ],
         "type": "object"
       },
@@ -47129,6 +47196,13 @@
             "minimum": 0,
             "type": "integer"
           },
+          "files": {
+            "description": "The files written for `time`/`times`, in the order the times were given.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "outputDir": {
             "description": "The directory the frames were written into.",
             "type": "string"
@@ -47136,6 +47210,13 @@
           "pattern": {
             "description": "The frame filename pattern (`frame_%04d.png`).",
             "type": "string"
+          },
+          "segments": {
+            "description": "One entry per exported segment when `segments` was given; `count` is\nthen their total.",
+            "items": {
+              "$ref": "#/components/schemas/ExportedSegment"
+            },
+            "type": "array"
           }
         },
         "required": [
@@ -55886,6 +55967,13 @@
             "format": "int32",
             "minimum": 0,
             "type": "integer"
+          },
+          "segments": {
+            "description": "One entry per exported segment when a storyboard export is given\n`segments`; `duration` is then their total.",
+            "items": {
+              "$ref": "#/components/schemas/ExportedSegment"
+            },
+            "type": "array"
           },
           "videoCodec": {
             "description": "The video codec name, when present.",
@@ -68552,6 +68640,16 @@
             "description": "The directory textures are resolved against.",
             "type": "string"
           },
+          "segments": {
+            "description": "Export several time ranges at once: one video/GIF file or frame\ndirectory per segment. Each segment's missing `start`/`end` falls back\nto the request's.",
+            "items": {
+              "$ref": "#/components/schemas/ExportSegment"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
           "skinHitsounds": {
             "description": "Use the skin's hitsound samples instead of samples from `mapsetPath`\n(default `false`).",
             "type": [
@@ -68606,6 +68704,25 @@
             "format": "double",
             "type": [
               "number",
+              "null"
+            ]
+          },
+          "time": {
+            "description": "`Media.exportStoryboardFrames` only: export just the frame at this time\nin seconds (same timeline as `start`).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "times": {
+            "description": "`Media.exportStoryboardFrames` only: export just the frames at these\ntimes in seconds (same timeline as `start`), one file each.",
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": [
+              "array",
               "null"
             ]
           },
@@ -113807,7 +113924,7 @@
     },
     "/bridge/Media.exportStoryboardFrames": {
       "post": {
-        "description": "Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.",
+        "description": "Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Pass `segments` (a list of `{ start, end, output }`) to export several time ranges, one frame directory each, or `time`/`times` to export only the frames at those times (listed in the result's `files`). Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.",
         "operationId": "Media.exportStoryboardFrames",
         "requestBody": {
           "content": {
@@ -113834,7 +113951,7 @@
         "tags": [
           "Media"
         ],
-        "summary": "Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.",
+        "summary": "Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Pass `segments` (a list of `{ start, end, output }`) to export several time ranges, one frame directory each, or `time`/`times` to export only the frames at those times (listed in the result's `files`). Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.",
         "x-osbtk-sdk-method": {
           "class": "Media",
           "method": "exportStoryboardFrames",
@@ -113949,6 +114066,7 @@
                   "replayPath",
                   "resolutionX",
                   "resolutionY",
+                  "segments",
                   "skinHitsounds",
                   "skinPath",
                   "start",
@@ -113956,6 +114074,8 @@
                   "storyboardOpacity",
                   "thumbnailPath",
                   "thumbnailTime",
+                  "time",
+                  "times",
                   "videoBitrate"
                 ]
               }
@@ -113966,7 +114086,7 @@
     },
     "/bridge/Media.exportStoryboardGIF": {
       "post": {
-        "description": "Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.",
+        "description": "Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Pass `segments` (a list of `{ start, end, output }`) to export several time ranges at once, one GIF each, listed in the result's `segments`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.",
         "operationId": "Media.exportStoryboardGIF",
         "requestBody": {
           "content": {
@@ -113993,7 +114113,7 @@
         "tags": [
           "Media"
         ],
-        "summary": "Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.",
+        "summary": "Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Pass `segments` (a list of `{ start, end, output }`) to export several time ranges at once, one GIF each, listed in the result's `segments`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.",
         "x-osbtk-sdk-method": {
           "class": "Media",
           "method": "exportStoryboardGIF",
@@ -114108,6 +114228,7 @@
                   "replayPath",
                   "resolutionX",
                   "resolutionY",
+                  "segments",
                   "skinHitsounds",
                   "skinPath",
                   "start",
@@ -114115,6 +114236,8 @@
                   "storyboardOpacity",
                   "thumbnailPath",
                   "thumbnailTime",
+                  "time",
+                  "times",
                   "videoBitrate"
                 ]
               }
@@ -114125,7 +114248,7 @@
     },
     "/bridge/Media.exportStoryboardVideo": {
       "post": {
-        "description": "Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), embed metadata and cover art, and use the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit opt-in fallback (`ffmpegPath` or `Media.setTools`) for unsupported combinations.",
+        "description": "Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), embed metadata and cover art, and use the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit opt-in fallback (`ffmpegPath` or `Media.setTools`) for unsupported combinations. Pass `segments` (a list of `{ start, end, output }`) to export several time ranges at once, one file each, listed in the result's `segments`.",
         "operationId": "Media.exportStoryboardVideo",
         "requestBody": {
           "content": {
@@ -114152,7 +114275,7 @@
         "tags": [
           "Media"
         ],
-        "summary": "Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), embed metadata and cover art, and use the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit opt-in fallback (`ffmpegPath` or `Media.setTools`) for unsupported combinations.",
+        "summary": "Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), embed metadata and cover art, and use the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit opt-in fallback (`ffmpegPath` or `Media.setTools`) for unsupported combinations. Pass `segments` (a list of `{ start, end, output }`) to export several time ranges at once, one file each, listed in the result's `segments`.",
         "x-osbtk-sdk-method": {
           "class": "Media",
           "method": "exportStoryboardVideo",
@@ -114267,6 +114390,7 @@
                   "replayPath",
                   "resolutionX",
                   "resolutionY",
+                  "segments",
                   "skinHitsounds",
                   "skinPath",
                   "start",
@@ -114274,6 +114398,8 @@
                   "storyboardOpacity",
                   "thumbnailPath",
                   "thumbnailTime",
+                  "time",
+                  "times",
                   "videoBitrate"
                 ]
               }

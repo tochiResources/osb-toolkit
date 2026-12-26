@@ -58,6 +58,7 @@ from osbtk.models.storyboard.easing_intensity import EasingIntensity
 from osbtk.models.easing.easing_segment import EasingSegment
 from osbtk.models.easing.easing_value import EasingValue
 from osbtk.models.effects.effect import Effect
+from osbtk.models.media.export_segment import ExportSegment
 from osbtk.models.io.export_settings import ExportSettings
 from osbtk.models.storyboard.fade_sampling import FadeSampling
 from osbtk.models.core.filesystem_context import FilesystemContext
@@ -13785,6 +13786,10 @@ class StoryboardVideoOptions:
     resolutionX: Optional[float] = None
     # The storyboard playfield height in pixels (default `480`).
     resolutionY: Optional[float] = None
+    # Export several time ranges at once: one video/GIF file or frame
+    # directory per segment. Each segment's missing `start`/`end` falls back
+    # to the request's.
+    segments: Optional[List[ExportSegment]] = None
     # Use the skin's hitsound samples instead of samples from `mapsetPath`
     # (default `false`).
     skinHitsounds: Optional[bool] = None
@@ -13808,6 +13813,12 @@ class StoryboardVideoOptions:
     thumbnailPath: Optional[str] = None
     # The thumbnail frame time in seconds (overrides `PreviewTime + 5s`).
     thumbnailTime: Optional[float] = None
+    # `Media.exportStoryboardFrames` only: export just the frame at this time
+    # in seconds (same timeline as `start`).
+    time: Optional[float] = None
+    # `Media.exportStoryboardFrames` only: export just the frames at these
+    # times in seconds (same timeline as `start`), one file each.
+    times: Optional[List[float]] = None
     # The video bitrate in kbit/s (unset: quality-based, from `crf`).
     videoBitrate: Optional[int] = None
 

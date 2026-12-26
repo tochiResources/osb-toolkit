@@ -550,14 +550,15 @@ The GPU adapters visible to the toolkit's compute compositor.
 
 Media metadata.
 
-| Name                                                                                                     | Type               | Required | Description                                      |
-| -------------------------------------------------------------------------------------------------------- | ------------------ | -------- | ------------------------------------------------ |
-| `audioCodec` (TypeScript, WebAssembly, Java, Python) · `AudioCodec` (C#, Go) · `audio_codec` (Rust, C++) | `string` \| `null` |          | The audio codec name, when present.              |
-| `duration` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Duration` (C#, Go)                      | `number`           | yes      | The duration in seconds (`0` when unknown).      |
-| `format` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Format` (C#, Go)                          | `string`           | yes      | The container/format name.                       |
-| `height` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Height` (C#, Go)                          | `integer`          | yes      | The video height in pixels (`0` for audio-only). |
-| `videoCodec` (TypeScript, WebAssembly, Java, Python) · `VideoCodec` (C#, Go) · `video_codec` (Rust, C++) | `string` \| `null` |          | The video codec name, when present.              |
-| `width` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Width` (C#, Go)                            | `integer`          | yes      | The video width in pixels (`0` for audio-only).  |
+| Name                                                                                                     | Type                                                         | Required | Description                                                                                                  |
+| -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------ |
+| `audioCodec` (TypeScript, WebAssembly, Java, Python) · `AudioCodec` (C#, Go) · `audio_codec` (Rust, C++) | `string` \| `null`                                           |          | The audio codec name, when present.                                                                          |
+| `duration` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Duration` (C#, Go)                      | `number`                                                     | yes      | The duration in seconds (`0` when unknown).                                                                  |
+| `format` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Format` (C#, Go)                          | `string`                                                     | yes      | The container/format name.                                                                                   |
+| `height` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Height` (C#, Go)                          | `integer`                                                    | yes      | The video height in pixels (`0` for audio-only).                                                             |
+| `segments` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Segments` (C#, Go)                      | [ExportedSegment](/reference/sdk/models/e#ExportedSegment)[] |          | One entry per exported segment when a storyboard export is given `segments`; `duration` is then their total. |
+| `videoCodec` (TypeScript, WebAssembly, Java, Python) · `VideoCodec` (C#, Go) · `video_codec` (Rust, C++) | `string` \| `null`                                           |          | The video codec name, when present.                                                                          |
+| `width` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Width` (C#, Go)                            | `integer`                                                    | yes      | The video width in pixels (`0` for audio-only).                                                              |
 
 ## MediaInfoRequest {#MediaInfoRequest}
 

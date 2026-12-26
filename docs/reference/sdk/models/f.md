@@ -109,11 +109,13 @@ An animation frame query result.
 
 The result of a frame extraction.
 
-| Name                                                                                                  | Type      | Required | Description                                    |
-| ----------------------------------------------------------------------------------------------------- | --------- | -------- | ---------------------------------------------- |
-| `count` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Count` (C#, Go)                         | `integer` | yes      | The number of frames written.                  |
-| `outputDir` (TypeScript, WebAssembly, Java, Python) · `OutputDir` (C#, Go) · `output_dir` (Rust, C++) | `string`  | yes      | The directory the frames were written into.    |
-| `pattern` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Pattern` (C#, Go)                     | `string`  | yes      | The frame filename pattern (`frame_%04d.png`). |
+| Name                                                                                                  | Type                                                         | Required | Description                                                                            |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | -------------------------------------------------------------------------------------- |
+| `count` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Count` (C#, Go)                         | `integer`                                                    | yes      | The number of frames written.                                                          |
+| `files` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Files` (C#, Go)                         | `string`[]                                                   |          | The files written for `time`/`times`, in the order the times were given.               |
+| `outputDir` (TypeScript, WebAssembly, Java, Python) · `OutputDir` (C#, Go) · `output_dir` (Rust, C++) | `string`                                                     | yes      | The directory the frames were written into.                                            |
+| `pattern` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Pattern` (C#, Go)                     | `string`                                                     | yes      | The frame filename pattern (`frame_%04d.png`).                                         |
+| `segments` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Segments` (C#, Go)                   | [ExportedSegment](/reference/sdk/models/e#ExportedSegment)[] |          | One entry per exported segment when `segments` was given; `count` is then their total. |
 
 ## FrameStats {#FrameStats}
 

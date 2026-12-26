@@ -27,6 +27,13 @@ import {
     BeatmapToWire,
     BeatmapToWireTyped,
 } from '../../beatmap/Beatmap';
+import type { ExportSegment } from '../../media/ExportSegment';
+import {
+    ExportSegmentFromWire,
+    ExportSegmentFromWireTyped,
+    ExportSegmentToWire,
+    ExportSegmentToWireTyped,
+} from '../../media/ExportSegment';
 import type { FrameImageFormat } from '../../media/FrameImageFormat';
 import {
     FrameImageFormatFromWire,
@@ -260,6 +267,12 @@ export interface StoryboardVideoRequest {
      */
     resourceDir: string;
     /**
+     * Export several time ranges at once: one video/GIF file or frame
+     * directory per segment. Each segment's missing `start`/`end` falls back
+     * to the request's.
+     */
+    segments?: Array<ExportSegment> | null;
+    /**
      * Use the skin's hitsound samples instead of samples from `mapsetPath`
      * (default `false`).
      */
@@ -300,6 +313,16 @@ export interface StoryboardVideoRequest {
      * The thumbnail frame time in seconds (overrides `PreviewTime + 5s`).
      */
     thumbnailTime?: number | null;
+    /**
+     * `Media.exportStoryboardFrames` only: export just the frame at this time
+     * in seconds (same timeline as `start`).
+     */
+    time?: number | null;
+    /**
+     * `Media.exportStoryboardFrames` only: export just the frames at these
+     * times in seconds (same timeline as `start`), one file each.
+     */
+    times?: Array<number> | null;
     /**
      * The video bitrate in kbit/s (unset: quality-based, from `crf`).
      */
@@ -380,6 +403,7 @@ export function StoryboardVideoRequestFromWireTyped(json: any, ignoreDiscriminat
         'resolutionX': json['resolutionX'] === undefined ? undefined : json['resolutionX'] === null ? null : json['resolutionX'],
         'resolutionY': json['resolutionY'] === undefined ? undefined : json['resolutionY'] === null ? null : json['resolutionY'],
         'resourceDir': json['resourceDir'],
+        'segments': json['segments'] === undefined ? undefined : json['segments'] === null ? null : ((json['segments'] as Array<any>).map(ExportSegmentFromWire)),
         'skinHitsounds': json['skinHitsounds'] === undefined ? undefined : json['skinHitsounds'] === null ? null : json['skinHitsounds'],
         'skinPath': json['skinPath'] === undefined ? undefined : json['skinPath'] === null ? null : json['skinPath'],
         'start': json['start'] === undefined ? undefined : json['start'] === null ? null : json['start'],
@@ -388,6 +412,8 @@ export function StoryboardVideoRequestFromWireTyped(json: any, ignoreDiscriminat
         'text': json['text'],
         'thumbnailPath': json['thumbnailPath'] === undefined ? undefined : json['thumbnailPath'] === null ? null : json['thumbnailPath'],
         'thumbnailTime': json['thumbnailTime'] === undefined ? undefined : json['thumbnailTime'] === null ? null : json['thumbnailTime'],
+        'time': json['time'] === undefined ? undefined : json['time'] === null ? null : json['time'],
+        'times': json['times'] === undefined ? undefined : json['times'] === null ? null : json['times'],
         'videoBitrate': json['videoBitrate'] === undefined ? undefined : json['videoBitrate'] === null ? null : json['videoBitrate'],
         'width': json['width'],
     };
@@ -449,6 +475,7 @@ export function StoryboardVideoRequestToWireTyped(value?: StoryboardVideoRequest
         'resolutionX': value['resolutionX'],
         'resolutionY': value['resolutionY'],
         'resourceDir': value['resourceDir'],
+        'segments': value['segments'] == null ? undefined : ((value['segments'] as Array<any>).map(ExportSegmentToWire)),
         'skinHitsounds': value['skinHitsounds'],
         'skinPath': value['skinPath'],
         'start': value['start'],
@@ -457,6 +484,8 @@ export function StoryboardVideoRequestToWireTyped(value?: StoryboardVideoRequest
         'text': value['text'],
         'thumbnailPath': value['thumbnailPath'],
         'thumbnailTime': value['thumbnailTime'],
+        'time': value['time'],
+        'times': value['times'],
         'videoBitrate': value['videoBitrate'],
         'width': value['width'],
     };

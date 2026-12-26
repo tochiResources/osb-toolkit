@@ -4380,6 +4380,16 @@ struct SqliteFileColumns {
     std::optional<std::string> path;
 };
 
+/// A time range of a storyboard export (`Media.exportStoryboardVideo`, `Media.exportStoryboardGIF`, `Media.exportStoryboardFrames`).
+struct ExportSegment {
+    /// The end time in seconds, like the request's `end` (default: the request's `end`).
+    std::optional<double> end;
+    /// This segment's video/GIF file or frame directory (default: the request's output with a `_01`, `_02`, ... suffix for files, or a `segment_01`, `segment_02`, ... subdirectory for frames).
+    std::optional<std::string> output;
+    /// The start time in seconds, like the request's `start` (default: the request's `start`).
+    std::optional<double> start;
+};
+
 /// A bitmap glyph atlas keyed by character.
 struct GlyphAtlas {
     /// The glyphs keyed by character.

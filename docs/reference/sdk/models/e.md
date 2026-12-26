@@ -491,6 +491,18 @@ The error envelope returned when an operation fails.
 | ----------------------------------------------------------------------------- | -------- | -------- | ------------------------------- |
 | `error` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Error` (C#, Go) | `string` | yes      | A human-readable error message. |
 
+## ExportedSegment {#ExportedSegment}
+
+One segment written by a storyboard export.
+
+| Name                                                                                | Type      | Required | Description                                                  |
+| ----------------------------------------------------------------------------------- | --------- | -------- | ------------------------------------------------------------ |
+| `duration` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Duration` (C#, Go) | `number`  | yes      | The segment's duration in seconds.                           |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)           | `number`  | yes      | The resolved end time in seconds (beatmap/audio timeline).   |
+| `frames` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Frames` (C#, Go)     | `integer` | yes      | The number of frames rendered.                               |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go)     | `string`  | yes      | The video/GIF file or the frame directory written.           |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number`  | yes      | The resolved start time in seconds (beatmap/audio timeline). |
+
 ## ExportOsbRequest {#ExportOsbRequest}
 
 A direct `.osb` export request from raw text.
@@ -515,6 +527,17 @@ The exported `.osu` text.
 | Name                                                                        | Type     | Required | Description                 |
 | --------------------------------------------------------------------------- | -------- | -------- | --------------------------- |
 | `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go) | `string` | yes      | The serialized `.osu` text. |
+
+## ExportSegment {#ExportSegment}
+
+A time range of a storyboard export (`Media.exportStoryboardVideo`,
+`Media.exportStoryboardGIF`, `Media.exportStoryboardFrames`).
+
+| Name                                                                            | Type               | Required | Description                                                                                                                                                                               |
+| ------------------------------------------------------------------------------- | ------------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)       | `number` \| `null` |          | The end time in seconds, like the request's `end` (default: the request's `end`).                                                                                                         |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go) | `string` \| `null` |          | This segment's video/GIF file or frame directory (default: the request's output with a `_01`, `_02`, ... suffix for files, or a `segment_01`, `segment_02`, ... subdirectory for frames). |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)   | `number` \| `null` |          | The start time in seconds, like the request's `start` (default: the request's `start`).                                                                                                   |
 
 ## ExportSettings {#ExportSettings}
 

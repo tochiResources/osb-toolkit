@@ -25,6 +25,7 @@ import java.util.Arrays;
 import java.util.List;
 import moe.tochi.osbtk.model.AudioCodec;
 import moe.tochi.osbtk.model.Beatmap;
+import moe.tochi.osbtk.model.ExportSegment;
 import moe.tochi.osbtk.model.FrameImageFormat;
 import moe.tochi.osbtk.model.GameplayOptions;
 import moe.tochi.osbtk.model.PixelFormat;
@@ -258,6 +259,11 @@ public class StoryboardVideoRequest {
   @javax.annotation.Nonnull
   private String resourceDir;
 
+  public static final String SERIALIZED_NAME_SEGMENTS = "segments";
+  @SerializedName(SERIALIZED_NAME_SEGMENTS)
+  @javax.annotation.Nullable
+  private List<ExportSegment> segments;
+
   public static final String SERIALIZED_NAME_SKIN_HITSOUNDS = "skinHitsounds";
   @SerializedName(SERIALIZED_NAME_SKIN_HITSOUNDS)
   @javax.annotation.Nullable
@@ -297,6 +303,16 @@ public class StoryboardVideoRequest {
   @SerializedName(SERIALIZED_NAME_THUMBNAIL_TIME)
   @javax.annotation.Nullable
   private Double thumbnailTime;
+
+  public static final String SERIALIZED_NAME_TIME = "time";
+  @SerializedName(SERIALIZED_NAME_TIME)
+  @javax.annotation.Nullable
+  private Double time;
+
+  public static final String SERIALIZED_NAME_TIMES = "times";
+  @SerializedName(SERIALIZED_NAME_TIMES)
+  @javax.annotation.Nullable
+  private List<Double> times;
 
   public static final String SERIALIZED_NAME_VIDEO_BITRATE = "videoBitrate";
   @SerializedName(SERIALIZED_NAME_VIDEO_BITRATE)
@@ -1093,6 +1109,33 @@ public class StoryboardVideoRequest {
   }
 
 
+  public StoryboardVideoRequest segments(@javax.annotation.Nullable List<ExportSegment> segments) {
+    this.segments = segments;
+    return this;
+  }
+
+  public StoryboardVideoRequest addSegmentsItem(ExportSegment segmentsItem) {
+    if (this.segments == null) {
+      this.segments = new ArrayList<>();
+    }
+    this.segments.add(segmentsItem);
+    return this;
+  }
+
+  /**
+   * Export several time ranges at once: one video/GIF file or frame directory per segment. Each segment&#39;s missing &#x60;start&#x60;/&#x60;end&#x60; falls back to the request&#39;s.
+   * @return segments
+   */
+  @javax.annotation.Nullable
+  public List<ExportSegment> getSegments() {
+    return segments;
+  }
+
+  public void setSegments(@javax.annotation.Nullable List<ExportSegment> segments) {
+    this.segments = segments;
+  }
+
+
   public StoryboardVideoRequest skinHitsounds(@javax.annotation.Nullable Boolean skinHitsounds) {
     this.skinHitsounds = skinHitsounds;
     return this;
@@ -1245,6 +1288,52 @@ public class StoryboardVideoRequest {
   }
 
 
+  public StoryboardVideoRequest time(@javax.annotation.Nullable Double time) {
+    this.time = time;
+    return this;
+  }
+
+  /**
+   * &#x60;Media.exportStoryboardFrames&#x60; only: export just the frame at this time in seconds (same timeline as &#x60;start&#x60;).
+   * @return time
+   */
+  @javax.annotation.Nullable
+  public Double getTime() {
+    return time;
+  }
+
+  public void setTime(@javax.annotation.Nullable Double time) {
+    this.time = time;
+  }
+
+
+  public StoryboardVideoRequest times(@javax.annotation.Nullable List<Double> times) {
+    this.times = times;
+    return this;
+  }
+
+  public StoryboardVideoRequest addTimesItem(Double timesItem) {
+    if (this.times == null) {
+      this.times = new ArrayList<>();
+    }
+    this.times.add(timesItem);
+    return this;
+  }
+
+  /**
+   * &#x60;Media.exportStoryboardFrames&#x60; only: export just the frames at these times in seconds (same timeline as &#x60;start&#x60;), one file each.
+   * @return times
+   */
+  @javax.annotation.Nullable
+  public List<Double> getTimes() {
+    return times;
+  }
+
+  public void setTimes(@javax.annotation.Nullable List<Double> times) {
+    this.times = times;
+  }
+
+
   public StoryboardVideoRequest videoBitrate(@javax.annotation.Nullable Integer videoBitrate) {
     this.videoBitrate = videoBitrate;
     return this;
@@ -1334,6 +1423,7 @@ public class StoryboardVideoRequest {
         Objects.equals(this.resolutionX, storyboardVideoRequest.resolutionX) &&
         Objects.equals(this.resolutionY, storyboardVideoRequest.resolutionY) &&
         Objects.equals(this.resourceDir, storyboardVideoRequest.resourceDir) &&
+        Objects.equals(this.segments, storyboardVideoRequest.segments) &&
         Objects.equals(this.skinHitsounds, storyboardVideoRequest.skinHitsounds) &&
         Objects.equals(this.skinPath, storyboardVideoRequest.skinPath) &&
         Objects.equals(this.start, storyboardVideoRequest.start) &&
@@ -1342,6 +1432,8 @@ public class StoryboardVideoRequest {
         Objects.equals(this.text, storyboardVideoRequest.text) &&
         Objects.equals(this.thumbnailPath, storyboardVideoRequest.thumbnailPath) &&
         Objects.equals(this.thumbnailTime, storyboardVideoRequest.thumbnailTime) &&
+        Objects.equals(this.time, storyboardVideoRequest.time) &&
+        Objects.equals(this.times, storyboardVideoRequest.times) &&
         Objects.equals(this.videoBitrate, storyboardVideoRequest.videoBitrate) &&
         Objects.equals(this.width, storyboardVideoRequest.width);
   }
@@ -1352,7 +1444,7 @@ public class StoryboardVideoRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(audioBitrate, audioCodec, audioPath, backend, beatmap, codec, cpuCores, crf, embedMetadata, embedThumbnail, end, ffmpegPath, ffprobePath, format, fps, gameplay, gameplayOpacity, gpuAdapter, gpuIndex, hardwareAcceleration, height, hitobjects, hitsounds, jpegQuality, mapsetPath, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, mods, output, outputDir, pixelFormat, preset, replayMode, replayPath, resolutionX, resolutionY, resourceDir, skinHitsounds, skinPath, start, storyboardDim, storyboardOpacity, text, thumbnailPath, thumbnailTime, videoBitrate, width);
+    return Objects.hash(audioBitrate, audioCodec, audioPath, backend, beatmap, codec, cpuCores, crf, embedMetadata, embedThumbnail, end, ffmpegPath, ffprobePath, format, fps, gameplay, gameplayOpacity, gpuAdapter, gpuIndex, hardwareAcceleration, height, hitobjects, hitsounds, jpegQuality, mapsetPath, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, mods, output, outputDir, pixelFormat, preset, replayMode, replayPath, resolutionX, resolutionY, resourceDir, segments, skinHitsounds, skinPath, start, storyboardDim, storyboardOpacity, text, thumbnailPath, thumbnailTime, time, times, videoBitrate, width);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1405,6 +1497,7 @@ public class StoryboardVideoRequest {
     sb.append("    resolutionX: ").append(toIndentedString(resolutionX)).append("\n");
     sb.append("    resolutionY: ").append(toIndentedString(resolutionY)).append("\n");
     sb.append("    resourceDir: ").append(toIndentedString(resourceDir)).append("\n");
+    sb.append("    segments: ").append(toIndentedString(segments)).append("\n");
     sb.append("    skinHitsounds: ").append(toIndentedString(skinHitsounds)).append("\n");
     sb.append("    skinPath: ").append(toIndentedString(skinPath)).append("\n");
     sb.append("    start: ").append(toIndentedString(start)).append("\n");
@@ -1413,6 +1506,8 @@ public class StoryboardVideoRequest {
     sb.append("    text: ").append(toIndentedString(text)).append("\n");
     sb.append("    thumbnailPath: ").append(toIndentedString(thumbnailPath)).append("\n");
     sb.append("    thumbnailTime: ").append(toIndentedString(thumbnailTime)).append("\n");
+    sb.append("    time: ").append(toIndentedString(time)).append("\n");
+    sb.append("    times: ").append(toIndentedString(times)).append("\n");
     sb.append("    videoBitrate: ").append(toIndentedString(videoBitrate)).append("\n");
     sb.append("    width: ").append(toIndentedString(width)).append("\n");
     sb.append("}");
@@ -1433,7 +1528,7 @@ public class StoryboardVideoRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("audioBitrate", "audioCodec", "audioPath", "backend", "beatmap", "codec", "cpuCores", "crf", "embedMetadata", "embedThumbnail", "end", "ffmpegPath", "ffprobePath", "format", "fps", "gameplay", "gameplayOpacity", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "height", "hitobjects", "hitsounds", "jpegQuality", "mapsetPath", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "mods", "output", "outputDir", "pixelFormat", "preset", "replayMode", "replayPath", "resolutionX", "resolutionY", "resourceDir", "skinHitsounds", "skinPath", "start", "storyboardDim", "storyboardOpacity", "text", "thumbnailPath", "thumbnailTime", "videoBitrate", "width"));
+    openapiFields = new HashSet<String>(Arrays.asList("audioBitrate", "audioCodec", "audioPath", "backend", "beatmap", "codec", "cpuCores", "crf", "embedMetadata", "embedThumbnail", "end", "ffmpegPath", "ffprobePath", "format", "fps", "gameplay", "gameplayOpacity", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "height", "hitobjects", "hitsounds", "jpegQuality", "mapsetPath", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "mods", "output", "outputDir", "pixelFormat", "preset", "replayMode", "replayPath", "resolutionX", "resolutionY", "resourceDir", "segments", "skinHitsounds", "skinPath", "start", "storyboardDim", "storyboardOpacity", "text", "thumbnailPath", "thumbnailTime", "time", "times", "videoBitrate", "width"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("height", "output", "resourceDir", "text", "width"));
@@ -1538,6 +1633,20 @@ public class StoryboardVideoRequest {
       if (!jsonObj.get("resourceDir").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `resourceDir` to be a primitive type in the JSON string but got `%s`", jsonObj.get("resourceDir").toString()));
       }
+      if (jsonObj.get("segments") != null && !jsonObj.get("segments").isJsonNull()) {
+        JsonArray jsonArraysegments = jsonObj.getAsJsonArray("segments");
+        if (jsonArraysegments != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("segments").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `segments` to be an array in the JSON string but got `%s`", jsonObj.get("segments").toString()));
+          }
+
+          // validate the optional field `segments` (array)
+          for (int i = 0; i < jsonArraysegments.size(); i++) {
+            ExportSegment.validateJsonElement(jsonArraysegments.get(i));
+          };
+        }
+      }
       if ((jsonObj.get("skinPath") != null && !jsonObj.get("skinPath").isJsonNull()) && !jsonObj.get("skinPath").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `skinPath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("skinPath").toString()));
       }
@@ -1546,6 +1655,10 @@ public class StoryboardVideoRequest {
       }
       if ((jsonObj.get("thumbnailPath") != null && !jsonObj.get("thumbnailPath").isJsonNull()) && !jsonObj.get("thumbnailPath").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `thumbnailPath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("thumbnailPath").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("times") != null && !jsonObj.get("times").isJsonNull() && !jsonObj.get("times").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `times` to be an array in the JSON string but got `%s`", jsonObj.get("times").toString()));
       }
   }
 

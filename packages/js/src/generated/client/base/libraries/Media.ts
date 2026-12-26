@@ -103,7 +103,7 @@ export abstract class Media {
     }
 
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Pass `segments` (a list of `{ start, end, output }`) to export several time ranges, one frame directory each, or `time`/`times` to export only the frames at those times (listed in the result's `files`). Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
      *
      * @param text The `.osb` storyboard text.
      * @param resourceDir The directory textures are resolved against.
@@ -115,20 +115,20 @@ export abstract class Media {
      */
     static exportStoryboardFrames(text: string, resourceDir: string, output: string, width: number, height: number): FrameResult;
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Pass `segments` (a list of `{ start, end, output }`) to export several time ranges, one frame directory each, or `time`/`times` to export only the frames at those times (listed in the result's `files`). Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
      *
      * @param text The `.osb` storyboard text.
      * @param resourceDir The directory textures are resolved against.
      * @param output The output path: the video/GIF file, or the output directory for exported frames.
      * @param width The output width in pixels.
      * @param height The output height in pixels.
-     * @param options The remaining options (`audioBitrate`, `audioCodec`, `audioPath`, `backend`, `beatmap`, `codec`, `cpuCores`, `crf`, `embedMetadata`, `embedThumbnail`, `end`, `ffmpegPath`, `ffprobePath`, `format`, `fps`, `gameplay`, `gameplayOpacity`, `gpuAdapter`, `gpuIndex`, `hardwareAcceleration`, `hitobjects`, `hitsounds`, `jpegQuality`, `mapsetPath`, `maxCpuCores`, `maxGpuFrames`, `maxGpuVramMb`, `maxMemoryMb`, `mods`, `outputDir`, `pixelFormat`, `preset`, `replayMode`, `replayPath`, `resolutionX`, `resolutionY`, `skinHitsounds`, `skinPath`, `start`, `storyboardDim`, `storyboardOpacity`, `thumbnailPath`, `thumbnailTime`, `videoBitrate`).
+     * @param options The remaining options (`audioBitrate`, `audioCodec`, `audioPath`, `backend`, `beatmap`, `codec`, `cpuCores`, `crf`, `embedMetadata`, `embedThumbnail`, `end`, `ffmpegPath`, `ffprobePath`, `format`, `fps`, `gameplay`, `gameplayOpacity`, `gpuAdapter`, `gpuIndex`, `hardwareAcceleration`, `hitobjects`, `hitsounds`, `jpegQuality`, `mapsetPath`, `maxCpuCores`, `maxGpuFrames`, `maxGpuVramMb`, `maxMemoryMb`, `mods`, `outputDir`, `pixelFormat`, `preset`, `replayMode`, `replayPath`, `resolutionX`, `resolutionY`, `segments`, `skinHitsounds`, `skinPath`, `start`, `storyboardDim`, `storyboardOpacity`, `thumbnailPath`, `thumbnailTime`, `time`, `times`, `videoBitrate`).
      *
      * @returns The exported frame count, directory and filename pattern
      */
     static exportStoryboardFrames(text: string, resourceDir: string, output: string, width: number, height: number, options?: Omit<StoryboardVideoOptions, 'text' | 'resourceDir' | 'output' | 'width' | 'height'>): FrameResult;
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Pass `segments` (a list of `{ start, end, output }`) to export several time ranges, one frame directory each, or `time`/`times` to export only the frames at those times (listed in the result's `files`). Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
      *
      * @param options A storyboard-to-video export request.
      *
@@ -136,7 +136,7 @@ export abstract class Media {
      */
     static exportStoryboardFrames(options: StoryboardVideoOptions): FrameResult;
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Pass `segments` (a list of `{ start, end, output }`) to export several time ranges, one frame directory each, or `time`/`times` to export only the frames at those times (listed in the result's `files`). Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
      *
      * @param options A storyboard-to-video export request.
      *
@@ -157,7 +157,7 @@ export abstract class Media {
     }
 
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Pass `segments` (a list of `{ start, end, output }`) to export several time ranges at once, one GIF each, listed in the result's `segments`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
      *
      * @param text The `.osb` storyboard text.
      * @param resourceDir The directory textures are resolved against.
@@ -169,20 +169,20 @@ export abstract class Media {
      */
     static exportStoryboardGIF(text: string, resourceDir: string, output: string, width: number, height: number): MediaInfo;
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Pass `segments` (a list of `{ start, end, output }`) to export several time ranges at once, one GIF each, listed in the result's `segments`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
      *
      * @param text The `.osb` storyboard text.
      * @param resourceDir The directory textures are resolved against.
      * @param output The output path: the video/GIF file, or the output directory for exported frames.
      * @param width The output width in pixels.
      * @param height The output height in pixels.
-     * @param options The remaining options (`audioBitrate`, `audioCodec`, `audioPath`, `backend`, `beatmap`, `codec`, `cpuCores`, `crf`, `embedMetadata`, `embedThumbnail`, `end`, `ffmpegPath`, `ffprobePath`, `format`, `fps`, `gameplay`, `gameplayOpacity`, `gpuAdapter`, `gpuIndex`, `hardwareAcceleration`, `hitobjects`, `hitsounds`, `jpegQuality`, `mapsetPath`, `maxCpuCores`, `maxGpuFrames`, `maxGpuVramMb`, `maxMemoryMb`, `mods`, `outputDir`, `pixelFormat`, `preset`, `replayMode`, `replayPath`, `resolutionX`, `resolutionY`, `skinHitsounds`, `skinPath`, `start`, `storyboardDim`, `storyboardOpacity`, `thumbnailPath`, `thumbnailTime`, `videoBitrate`).
+     * @param options The remaining options (`audioBitrate`, `audioCodec`, `audioPath`, `backend`, `beatmap`, `codec`, `cpuCores`, `crf`, `embedMetadata`, `embedThumbnail`, `end`, `ffmpegPath`, `ffprobePath`, `format`, `fps`, `gameplay`, `gameplayOpacity`, `gpuAdapter`, `gpuIndex`, `hardwareAcceleration`, `hitobjects`, `hitsounds`, `jpegQuality`, `mapsetPath`, `maxCpuCores`, `maxGpuFrames`, `maxGpuVramMb`, `maxMemoryMb`, `mods`, `outputDir`, `pixelFormat`, `preset`, `replayMode`, `replayPath`, `resolutionX`, `resolutionY`, `segments`, `skinHitsounds`, `skinPath`, `start`, `storyboardDim`, `storyboardOpacity`, `thumbnailPath`, `thumbnailTime`, `time`, `times`, `videoBitrate`).
      *
      * @returns The exported GIF's metadata
      */
     static exportStoryboardGIF(text: string, resourceDir: string, output: string, width: number, height: number, options?: Omit<StoryboardVideoOptions, 'text' | 'resourceDir' | 'output' | 'width' | 'height'>): MediaInfo;
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Pass `segments` (a list of `{ start, end, output }`) to export several time ranges at once, one GIF each, listed in the result's `segments`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
      *
      * @param options A storyboard-to-video export request.
      *
@@ -190,7 +190,7 @@ export abstract class Media {
      */
     static exportStoryboardGIF(options: StoryboardVideoOptions): MediaInfo;
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Pass `segments` (a list of `{ start, end, output }`) to export several time ranges at once, one GIF each, listed in the result's `segments`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
      *
      * @param options A storyboard-to-video export request.
      *
@@ -211,7 +211,7 @@ export abstract class Media {
     }
 
     /**
-     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), embed metadata and cover art, and use the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit opt-in fallback (`ffmpegPath` or `Media.setTools`) for unsupported combinations.
+     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), embed metadata and cover art, and use the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit opt-in fallback (`ffmpegPath` or `Media.setTools`) for unsupported combinations. Pass `segments` (a list of `{ start, end, output }`) to export several time ranges at once, one file each, listed in the result's `segments`.
      *
      * @param text The `.osb` storyboard text.
      * @param resourceDir The directory textures are resolved against.
@@ -223,20 +223,20 @@ export abstract class Media {
      */
     static async exportStoryboardVideo(text: string, resourceDir: string, output: string, width: number, height: number): Promise<MediaInfo>;
     /**
-     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), embed metadata and cover art, and use the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit opt-in fallback (`ffmpegPath` or `Media.setTools`) for unsupported combinations.
+     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), embed metadata and cover art, and use the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit opt-in fallback (`ffmpegPath` or `Media.setTools`) for unsupported combinations. Pass `segments` (a list of `{ start, end, output }`) to export several time ranges at once, one file each, listed in the result's `segments`.
      *
      * @param text The `.osb` storyboard text.
      * @param resourceDir The directory textures are resolved against.
      * @param output The output path: the video/GIF file, or the output directory for exported frames.
      * @param width The output width in pixels.
      * @param height The output height in pixels.
-     * @param options The remaining options (`audioBitrate`, `audioCodec`, `audioPath`, `backend`, `beatmap`, `codec`, `cpuCores`, `crf`, `embedMetadata`, `embedThumbnail`, `end`, `ffmpegPath`, `ffprobePath`, `format`, `fps`, `gameplay`, `gameplayOpacity`, `gpuAdapter`, `gpuIndex`, `hardwareAcceleration`, `hitobjects`, `hitsounds`, `jpegQuality`, `mapsetPath`, `maxCpuCores`, `maxGpuFrames`, `maxGpuVramMb`, `maxMemoryMb`, `mods`, `outputDir`, `pixelFormat`, `preset`, `replayMode`, `replayPath`, `resolutionX`, `resolutionY`, `skinHitsounds`, `skinPath`, `start`, `storyboardDim`, `storyboardOpacity`, `thumbnailPath`, `thumbnailTime`, `videoBitrate`).
+     * @param options The remaining options (`audioBitrate`, `audioCodec`, `audioPath`, `backend`, `beatmap`, `codec`, `cpuCores`, `crf`, `embedMetadata`, `embedThumbnail`, `end`, `ffmpegPath`, `ffprobePath`, `format`, `fps`, `gameplay`, `gameplayOpacity`, `gpuAdapter`, `gpuIndex`, `hardwareAcceleration`, `hitobjects`, `hitsounds`, `jpegQuality`, `mapsetPath`, `maxCpuCores`, `maxGpuFrames`, `maxGpuVramMb`, `maxMemoryMb`, `mods`, `outputDir`, `pixelFormat`, `preset`, `replayMode`, `replayPath`, `resolutionX`, `resolutionY`, `segments`, `skinHitsounds`, `skinPath`, `start`, `storyboardDim`, `storyboardOpacity`, `thumbnailPath`, `thumbnailTime`, `time`, `times`, `videoBitrate`).
      *
      * @returns The exported video's metadata
      */
     static async exportStoryboardVideo(text: string, resourceDir: string, output: string, width: number, height: number, options?: Omit<StoryboardVideoOptions, 'text' | 'resourceDir' | 'output' | 'width' | 'height'>): Promise<MediaInfo>;
     /**
-     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), embed metadata and cover art, and use the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit opt-in fallback (`ffmpegPath` or `Media.setTools`) for unsupported combinations.
+     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), embed metadata and cover art, and use the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit opt-in fallback (`ffmpegPath` or `Media.setTools`) for unsupported combinations. Pass `segments` (a list of `{ start, end, output }`) to export several time ranges at once, one file each, listed in the result's `segments`.
      *
      * @param options A storyboard-to-video export request.
      *
@@ -244,7 +244,7 @@ export abstract class Media {
      */
     static async exportStoryboardVideo(options: StoryboardVideoOptions): Promise<MediaInfo>;
     /**
-     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), embed metadata and cover art, and use the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit opt-in fallback (`ffmpegPath` or `Media.setTools`) for unsupported combinations.
+     * Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), embed metadata and cover art, and use the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit opt-in fallback (`ffmpegPath` or `Media.setTools`) for unsupported combinations. Pass `segments` (a list of `{ start, end, output }`) to export several time ranges at once, one file each, listed in the result's `segments`.
      *
      * @param options A storyboard-to-video export request.
      *

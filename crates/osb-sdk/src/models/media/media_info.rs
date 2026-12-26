@@ -31,6 +31,9 @@ pub struct MediaInfo {
     /// The video height in pixels (`0` for audio-only).
     #[serde(rename = "height")]
     pub height: i32,
+    /// One entry per exported segment when a storyboard export is given `segments`; `duration` is then their total.
+    #[serde(rename = "segments", skip_serializing_if = "Option::is_none")]
+    pub segments: Option<Vec<models::ExportedSegment>>,
     /// The video codec name, when present.
     #[serde(
         rename = "videoCodec",
@@ -52,6 +55,7 @@ impl MediaInfo {
             duration,
             format,
             height,
+            segments: None,
             video_codec: None,
             width,
         }

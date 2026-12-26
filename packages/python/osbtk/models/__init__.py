@@ -1199,6 +1199,8 @@ from osbtk.models.keyframe.keyframe4 import Keyframe4
 from osbtk.models.loops.loop_detection_output import LoopDetectionOutput
 from osbtk.models.loops.loop_sample import LoopSample
 from osbtk.models.media.audio_codec import AudioCodec
+from osbtk.models.media.export_segment import ExportSegment
+from osbtk.models.media.exported_segment import ExportedSegment
 from osbtk.models.media.frame_image_format import FrameImageFormat
 from osbtk.models.media.gameplay_create_options import GameplayCreateOptions
 from osbtk.models.media.gameplay_cursor_create_options import GameplayCursorCreateOptions

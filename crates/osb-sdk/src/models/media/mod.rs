@@ -1,5 +1,9 @@
 mod audio_codec;
 pub use self::audio_codec::AudioCodec;
+mod export_segment;
+pub use self::export_segment::ExportSegment;
+mod exported_segment;
+pub use self::exported_segment::ExportedSegment;
 mod frame_image_format;
 pub use self::frame_image_format::FrameImageFormat;
 mod gameplay_create_options;

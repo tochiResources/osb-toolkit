@@ -30135,6 +30135,9 @@ pub struct StoryboardVideoOptions {
     /// The storyboard playfield height in pixels (default `480`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub resolution_y: Option<f64>,
+    /// Export several time ranges at once: one video/GIF file or frame directory per segment. Each segment's missing `start`/`end` falls back to the request's.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub segments: Option<Vec<models::ExportSegment>>,
     /// Use the skin's hitsound samples instead of samples from `mapsetPath` (default `false`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub skin_hitsounds: Option<bool>,
@@ -30156,6 +30159,12 @@ pub struct StoryboardVideoOptions {
     /// The thumbnail frame time in seconds (overrides `PreviewTime + 5s`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub thumbnail_time: Option<f64>,
+    /// `Media.exportStoryboardFrames` only: export just the frame at this time in seconds (same timeline as `start`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time: Option<f64>,
+    /// `Media.exportStoryboardFrames` only: export just the frames at these times in seconds (same timeline as `start`), one file each.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub times: Option<Vec<f64>>,
     /// The video bitrate in kbit/s (unset: quality-based, from `crf`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub video_bitrate: Option<i32>,
@@ -58777,7 +58786,7 @@ impl Media {
         })
     }
 
-    /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
+    /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Pass `segments` (a list of `{ start, end, output }`) to export several time ranges, one frame directory each, or `time`/`times` to export only the frames at those times (listed in the result's `files`). Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
     pub fn export_storyboard_frames(
         options: impl Into<StoryboardVideoOptions>,
     ) -> Result<models::FrameResult, Error> {
@@ -58835,7 +58844,7 @@ impl Media {
         })
     }
 
-    /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
+    /// Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Pass `segments` (a list of `{ start, end, output }`) to export several time ranges at once, one GIF each, listed in the result's `segments`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
     pub fn export_storyboard_gif(
         options: impl Into<StoryboardVideoOptions>,
     ) -> Result<models::MediaInfo, Error> {
@@ -58893,7 +58902,7 @@ impl Media {
         })
     }
 
-    /// Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), embed metadata and cover art, and use the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit opt-in fallback (`ffmpegPath` or `Media.setTools`) for unsupported combinations.
+    /// Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), embed metadata and cover art, and use the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit opt-in fallback (`ffmpegPath` or `Media.setTools`) for unsupported combinations. Pass `segments` (a list of `{ start, end, output }`) to export several time ranges at once, one file each, listed in the result's `segments`.
     pub fn export_storyboard_video(
         options: impl Into<StoryboardVideoOptions>,
     ) -> Result<models::MediaInfo, Error> {

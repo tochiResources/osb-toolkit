@@ -15474,6 +15474,10 @@ type StoryboardVideoOptions struct {
 	ResolutionY *float64
 	// The directory textures are resolved against.
 	ResourceDir string
+	// Export several time ranges at once: one video/GIF file or frame
+	// directory per segment. Each segment's missing `start`/`end` falls back
+	// to the request's.
+	Segments []osb.ExportSegment
 	// Use the skin's hitsound samples instead of samples from `mapsetPath`
 	// (default `false`).
 	SkinHitsounds *bool
@@ -15499,6 +15503,12 @@ type StoryboardVideoOptions struct {
 	ThumbnailPath *string
 	// The thumbnail frame time in seconds (overrides `PreviewTime + 5s`).
 	ThumbnailTime *float64
+	// `Media.exportStoryboardFrames` only: export just the frame at this time
+	// in seconds (same timeline as `start`).
+	Time *float64
+	// `Media.exportStoryboardFrames` only: export just the frames at these
+	// times in seconds (same timeline as `start`), one file each.
+	Times []float64
 	// The video bitrate in kbit/s (unset: quality-based, from `crf`).
 	VideoBitrate *int32
 	// The output width in pixels.

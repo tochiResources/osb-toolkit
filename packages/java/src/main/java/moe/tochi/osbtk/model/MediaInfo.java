@@ -20,7 +20,10 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import moe.tochi.osbtk.model.ExportedSegment;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -71,6 +74,11 @@ public class MediaInfo {
   @SerializedName(SERIALIZED_NAME_HEIGHT)
   @javax.annotation.Nonnull
   private Integer height;
+
+  public static final String SERIALIZED_NAME_SEGMENTS = "segments";
+  @SerializedName(SERIALIZED_NAME_SEGMENTS)
+  @javax.annotation.Nullable
+  private List<ExportedSegment> segments = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_VIDEO_CODEC = "videoCodec";
   @SerializedName(SERIALIZED_NAME_VIDEO_CODEC)
@@ -176,6 +184,33 @@ public class MediaInfo {
   }
 
 
+  public MediaInfo segments(@javax.annotation.Nullable List<ExportedSegment> segments) {
+    this.segments = segments;
+    return this;
+  }
+
+  public MediaInfo addSegmentsItem(ExportedSegment segmentsItem) {
+    if (this.segments == null) {
+      this.segments = new ArrayList<>();
+    }
+    this.segments.add(segmentsItem);
+    return this;
+  }
+
+  /**
+   * One entry per exported segment when a storyboard export is given &#x60;segments&#x60;; &#x60;duration&#x60; is then their total.
+   * @return segments
+   */
+  @javax.annotation.Nullable
+  public List<ExportedSegment> getSegments() {
+    return segments;
+  }
+
+  public void setSegments(@javax.annotation.Nullable List<ExportedSegment> segments) {
+    this.segments = segments;
+  }
+
+
   public MediaInfo videoCodec(@javax.annotation.Nullable String videoCodec) {
     this.videoCodec = videoCodec;
     return this;
@@ -229,6 +264,7 @@ public class MediaInfo {
         Objects.equals(this.duration, mediaInfo.duration) &&
         Objects.equals(this.format, mediaInfo.format) &&
         Objects.equals(this.height, mediaInfo.height) &&
+        Objects.equals(this.segments, mediaInfo.segments) &&
         Objects.equals(this.videoCodec, mediaInfo.videoCodec) &&
         Objects.equals(this.width, mediaInfo.width);
   }
@@ -239,7 +275,7 @@ public class MediaInfo {
 
   @Override
   public int hashCode() {
-    return Objects.hash(audioCodec, duration, format, height, videoCodec, width);
+    return Objects.hash(audioCodec, duration, format, height, segments, videoCodec, width);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -257,6 +293,7 @@ public class MediaInfo {
     sb.append("    duration: ").append(toIndentedString(duration)).append("\n");
     sb.append("    format: ").append(toIndentedString(format)).append("\n");
     sb.append("    height: ").append(toIndentedString(height)).append("\n");
+    sb.append("    segments: ").append(toIndentedString(segments)).append("\n");
     sb.append("    videoCodec: ").append(toIndentedString(videoCodec)).append("\n");
     sb.append("    width: ").append(toIndentedString(width)).append("\n");
     sb.append("}");
@@ -277,7 +314,7 @@ public class MediaInfo {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("audioCodec", "duration", "format", "height", "videoCodec", "width"));
+    openapiFields = new HashSet<String>(Arrays.asList("audioCodec", "duration", "format", "height", "segments", "videoCodec", "width"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("duration", "format", "height", "width"));
@@ -316,6 +353,20 @@ public class MediaInfo {
       }
       if (!jsonObj.get("format").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `format` to be a primitive type in the JSON string but got `%s`", jsonObj.get("format").toString()));
+      }
+      if (jsonObj.get("segments") != null && !jsonObj.get("segments").isJsonNull()) {
+        JsonArray jsonArraysegments = jsonObj.getAsJsonArray("segments");
+        if (jsonArraysegments != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("segments").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `segments` to be an array in the JSON string but got `%s`", jsonObj.get("segments").toString()));
+          }
+
+          // validate the optional field `segments` (array)
+          for (int i = 0; i < jsonArraysegments.size(); i++) {
+            ExportedSegment.validateJsonElement(jsonArraysegments.get(i));
+          };
+        }
       }
       if ((jsonObj.get("videoCodec") != null && !jsonObj.get("videoCodec").isJsonNull()) && !jsonObj.get("videoCodec").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `videoCodec` to be a primitive type in the JSON string but got `%s`", jsonObj.get("videoCodec").toString()));

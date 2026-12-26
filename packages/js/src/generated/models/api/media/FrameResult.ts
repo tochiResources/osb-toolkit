@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
+import type { ExportedSegment } from '../../media/ExportedSegment';
+import {
+    ExportedSegmentFromWire,
+    ExportedSegmentFromWireTyped,
+    ExportedSegmentToWire,
+    ExportedSegmentToWireTyped,
+} from '../../media/ExportedSegment';
 
 /**
  * The result of a frame extraction.
@@ -25,6 +32,10 @@ export interface FrameResult {
      */
     count: number;
     /**
+     * The files written for `time`/`times`, in the order the times were given.
+     */
+    files?: Array<string>;
+    /**
      * The directory the frames were written into.
      */
     outputDir: string;
@@ -32,6 +43,11 @@ export interface FrameResult {
      * The frame filename pattern (`frame_%04d.png`).
      */
     pattern: string;
+    /**
+     * One entry per exported segment when `segments` was given; `count` is
+     * then their total.
+     */
+    segments?: Array<ExportedSegment>;
 }
 
 
@@ -62,8 +78,10 @@ export function FrameResultFromWireTyped(json: any, ignoreDiscriminator: boolean
     return {
         
         'count': json['count'],
+        'files': json['files'] == null ? undefined : json['files'],
         'outputDir': json['outputDir'],
         'pattern': json['pattern'],
+        'segments': json['segments'] == null ? undefined : ((json['segments'] as Array<any>).map(ExportedSegmentFromWire)),
     };
 }
 
@@ -85,8 +103,10 @@ export function FrameResultToWireTyped(value?: FrameResult | null, ignoreDiscrim
     return {
         
         'count': value['count'],
+        'files': value['files'],
         'outputDir': value['outputDir'],
         'pattern': value['pattern'],
+        'segments': value['segments'] == null ? undefined : ((value['segments'] as Array<any>).map(ExportedSegmentToWire)),
     };
 }
 

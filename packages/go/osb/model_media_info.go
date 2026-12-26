@@ -29,6 +29,8 @@ type MediaInfo struct {
 	Format string `json:"format"`
 	// The video height in pixels (`0` for audio-only).
 	Height int32 `json:"height"`
+	// One entry per exported segment when a storyboard export is given `segments`; `duration` is then their total.
+	Segments []ExportedSegment `json:"segments,omitempty"`
 	// The video codec name, when present.
 	VideoCodec NullableString `json:"videoCodec,omitempty"`
 	// The video width in pixels (`0` for audio-only).
@@ -173,6 +175,38 @@ func (o *MediaInfo) SetHeight(v int32) {
 	o.Height = v
 }
 
+// GetSegments returns the Segments field value if set, zero value otherwise.
+func (o *MediaInfo) GetSegments() []ExportedSegment {
+	if o == nil || IsNil(o.Segments) {
+		var ret []ExportedSegment
+		return ret
+	}
+	return o.Segments
+}
+
+// GetSegmentsOk returns a tuple with the Segments field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MediaInfo) GetSegmentsOk() ([]ExportedSegment, bool) {
+	if o == nil || IsNil(o.Segments) {
+		return nil, false
+	}
+	return o.Segments, true
+}
+
+// HasSegments returns a boolean if a field has been set.
+func (o *MediaInfo) HasSegments() bool {
+	if o != nil && !IsNil(o.Segments) {
+		return true
+	}
+
+	return false
+}
+
+// SetSegments gets a reference to the given []ExportedSegment and assigns it to the Segments field.
+func (o *MediaInfo) SetSegments(v []ExportedSegment) {
+	o.Segments = v
+}
+
 // GetVideoCodec returns the VideoCodec field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *MediaInfo) GetVideoCodec() string {
 	if o == nil || IsNil(o.VideoCodec.Get()) {
@@ -256,6 +290,9 @@ func (o MediaInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize["duration"] = o.Duration
 	toSerialize["format"] = o.Format
 	toSerialize["height"] = o.Height
+	if !IsNil(o.Segments) {
+		toSerialize["segments"] = o.Segments
+	}
 	if o.VideoCodec.IsSet() {
 		toSerialize["videoCodec"] = o.VideoCodec.Get()
 	}

@@ -43,9 +43,11 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="FrameResult" /> class.
         /// </summary>
         /// <param name="count">The number of frames written. (required).</param>
+        /// <param name="files">The files written for &#x60;time&#x60;/&#x60;times&#x60;, in the order the times were given..</param>
         /// <param name="outputDir">The directory the frames were written into. (required).</param>
         /// <param name="pattern">The frame filename pattern (&#x60;frame_%04d.png&#x60;). (required).</param>
-        public FrameResult(int count = default, string outputDir = default, string pattern = default)
+        /// <param name="segments">One entry per exported segment when &#x60;segments&#x60; was given; &#x60;count&#x60; is then their total..</param>
+        public FrameResult(int count = default, List<string> files = default, string outputDir = default, string pattern = default, List<ExportedSegment> segments = default)
         {
             this.Count = count;
             // to ensure "outputDir" is required (not null)
@@ -60,6 +62,21 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("pattern is a required property for FrameResult and cannot be null");
             }
             this.Pattern = pattern;
+            this.Files = files;
+            this.Segments = segments;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of FrameResult with its required fields.
+        /// </summary>
+        /// <param name="Count">The Count value.</param>
+        /// <param name="OutputDir">The OutputDir value.</param>
+        /// <param name="Pattern">The Pattern value.</param>
+        public FrameResult(int Count, string OutputDir, string Pattern)
+        {
+            this.Count = Count;
+            this.OutputDir = OutputDir;
+            this.Pattern = Pattern;
         }
 
         /// <summary>
@@ -68,6 +85,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The number of frames written.</value>
         [DataMember(Name = "count", IsRequired = true, EmitDefaultValue = true)]
         public int Count { get; set; }
+
+        /// <summary>
+        /// The files written for &#x60;time&#x60;/&#x60;times&#x60;, in the order the times were given.
+        /// </summary>
+        /// <value>The files written for &#x60;time&#x60;/&#x60;times&#x60;, in the order the times were given.</value>
+        [DataMember(Name = "files", EmitDefaultValue = false)]
+        public List<string> Files { get; set; }
 
         /// <summary>
         /// The directory the frames were written into.
@@ -84,6 +108,13 @@ namespace tochiRes.osbTK.Model
         public string Pattern { get; set; }
 
         /// <summary>
+        /// One entry per exported segment when &#x60;segments&#x60; was given; &#x60;count&#x60; is then their total.
+        /// </summary>
+        /// <value>One entry per exported segment when &#x60;segments&#x60; was given; &#x60;count&#x60; is then their total.</value>
+        [DataMember(Name = "segments", EmitDefaultValue = false)]
+        public List<ExportedSegment> Segments { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -92,8 +123,10 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class FrameResult {\n");
             sb.Append("  Count: ").Append(Count).Append("\n");
+            sb.Append("  Files: ").Append(Files).Append("\n");
             sb.Append("  OutputDir: ").Append(OutputDir).Append("\n");
             sb.Append("  Pattern: ").Append(Pattern).Append("\n");
+            sb.Append("  Segments: ").Append(Segments).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

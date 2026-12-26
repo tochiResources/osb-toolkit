@@ -41,7 +41,7 @@ func (c mediaBase) EncodeVideo(ctx context.Context, options osbClient.EncodeVide
 	return c.api().EncodeVideo(ctx).EncodeVideoRequest(*body).Execute()
 }
 
-// ExportStoryboardFrames: Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
+// ExportStoryboardFrames: Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern. Pass `segments` (a list of `{ start, end, output }`) to export several time ranges, one frame directory each, or `time`/`times` to export only the frames at those times (listed in the result's `files`). Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
 //
 // ctx: The request context.
 // options: A storyboard-to-video export request.
@@ -157,6 +157,9 @@ func (c mediaBase) ExportStoryboardFrames(ctx context.Context, options osbClient
 	if options.ResolutionY != nil {
 		body.SetResolutionY(*options.ResolutionY)
 	}
+	if options.Segments != nil {
+		body.SetSegments(options.Segments)
+	}
 	if options.SkinHitsounds != nil {
 		body.SetSkinHitsounds(*options.SkinHitsounds)
 	}
@@ -178,13 +181,19 @@ func (c mediaBase) ExportStoryboardFrames(ctx context.Context, options osbClient
 	if options.ThumbnailTime != nil {
 		body.SetThumbnailTime(*options.ThumbnailTime)
 	}
+	if options.Time != nil {
+		body.SetTime(*options.Time)
+	}
+	if options.Times != nil {
+		body.SetTimes(options.Times)
+	}
 	if options.VideoBitrate != nil {
 		body.SetVideoBitrate(*options.VideoBitrate)
 	}
 	return c.api().ExportStoryboardFrames(ctx).StoryboardVideoRequest(*body).Execute()
 }
 
-// ExportStoryboardGIF: Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
+// ExportStoryboardGIF: Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`. Pass `segments` (a list of `{ start, end, output }`) to export several time ranges at once, one GIF each, listed in the result's `segments`. Uses the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available.
 //
 // ctx: The request context.
 // options: A storyboard-to-video export request.
@@ -300,6 +309,9 @@ func (c mediaBase) ExportStoryboardGIF(ctx context.Context, options osbClient.St
 	if options.ResolutionY != nil {
 		body.SetResolutionY(*options.ResolutionY)
 	}
+	if options.Segments != nil {
+		body.SetSegments(options.Segments)
+	}
 	if options.SkinHitsounds != nil {
 		body.SetSkinHitsounds(*options.SkinHitsounds)
 	}
@@ -321,13 +333,19 @@ func (c mediaBase) ExportStoryboardGIF(ctx context.Context, options osbClient.St
 	if options.ThumbnailTime != nil {
 		body.SetThumbnailTime(*options.ThumbnailTime)
 	}
+	if options.Time != nil {
+		body.SetTime(*options.Time)
+	}
+	if options.Times != nil {
+		body.SetTimes(options.Times)
+	}
 	if options.VideoBitrate != nil {
 		body.SetVideoBitrate(*options.VideoBitrate)
 	}
 	return c.api().ExportStoryboardGIF(ctx).StoryboardVideoRequest(*body).Execute()
 }
 
-// ExportStoryboardVideo: Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), embed metadata and cover art, and use the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit opt-in fallback (`ffmpegPath` or `Media.setTools`) for unsupported combinations.
+// ExportStoryboardVideo: Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Pure-Rust codecs encode MP4/MOV (H.264, HEVC, AV1, ProRes; AAC/PCM) and WebM/Matroska (VP8, VP9, AV1; Opus), embed metadata and cover art, and use the GPU compositor when `hardwareAcceleration` is enabled and a hardware adapter is available; `ffmpeg` is an explicit opt-in fallback (`ffmpegPath` or `Media.setTools`) for unsupported combinations. Pass `segments` (a list of `{ start, end, output }`) to export several time ranges at once, one file each, listed in the result's `segments`.
 //
 // ctx: The request context.
 // options: A storyboard-to-video export request.
@@ -443,6 +461,9 @@ func (c mediaBase) ExportStoryboardVideo(ctx context.Context, options osbClient.
 	if options.ResolutionY != nil {
 		body.SetResolutionY(*options.ResolutionY)
 	}
+	if options.Segments != nil {
+		body.SetSegments(options.Segments)
+	}
 	if options.SkinHitsounds != nil {
 		body.SetSkinHitsounds(*options.SkinHitsounds)
 	}
@@ -463,6 +484,12 @@ func (c mediaBase) ExportStoryboardVideo(ctx context.Context, options osbClient.
 	}
 	if options.ThumbnailTime != nil {
 		body.SetThumbnailTime(*options.ThumbnailTime)
+	}
+	if options.Time != nil {
+		body.SetTime(*options.Time)
+	}
+	if options.Times != nil {
+		body.SetTimes(options.Times)
 	}
 	if options.VideoBitrate != nil {
 		body.SetVideoBitrate(*options.VideoBitrate)

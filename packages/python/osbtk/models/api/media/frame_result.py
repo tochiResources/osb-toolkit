@@ -18,8 +18,9 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from osbtk.models.media.exported_segment import ExportedSegment
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -32,9 +33,11 @@ class FrameResult(BaseModel):
     The result of a frame extraction.
     """ # noqa: E501
     count: Annotated[int, Field(strict=True, ge=0)] = Field(description="The number of frames written.")
+    files: Optional[List[StrictStr]] = Field(default=None, description="The files written for `time`/`times`, in the order the times were given.")
     output_dir: StrictStr = Field(description="The directory the frames were written into.", alias="outputDir")
     pattern: StrictStr = Field(description="The frame filename pattern (`frame_%04d.png`).")
-    __properties: ClassVar[List[str]] = ["count", "outputDir", "pattern"]
+    segments: Optional[List[ExportedSegment]] = Field(default=None, description="One entry per exported segment when `segments` was given; `count` is then their total.")
+    __properties: ClassVar[List[str]] = ["count", "files", "outputDir", "pattern", "segments"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -104,6 +107,12 @@ class FrameResult(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in segments (list)
+        _items = []
+        if self.segments:
+            for _item_segments in self.segments:
+                _items.append(_item_segments.to_dict() if _item_segments is not None else None)
+            _dict['segments'] = _items
         return _dict
 
     @classmethod
@@ -117,8 +126,10 @@ class FrameResult(BaseModel):
 
         _obj = cls.model_validate({
             "count": obj.get("count"),
+            "files": obj.get("files"),
             "outputDir": obj.get("outputDir"),
-            "pattern": obj.get("pattern")
+            "pattern": obj.get("pattern"),
+            "segments": [ExportedSegment.from_dict(_item) for _item in obj["segments"]] if obj.get("segments") is not None else None
         })
         return _obj
 

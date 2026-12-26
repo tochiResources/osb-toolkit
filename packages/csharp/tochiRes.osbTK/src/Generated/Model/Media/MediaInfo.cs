@@ -46,9 +46,10 @@ namespace tochiRes.osbTK.Model
         /// <param name="duration">The duration in seconds (&#x60;0&#x60; when unknown). (required).</param>
         /// <param name="format">The container/format name. (required).</param>
         /// <param name="height">The video height in pixels (&#x60;0&#x60; for audio-only). (required).</param>
+        /// <param name="segments">One entry per exported segment when a storyboard export is given &#x60;segments&#x60;; &#x60;duration&#x60; is then their total..</param>
         /// <param name="videoCodec">The video codec name, when present..</param>
         /// <param name="width">The video width in pixels (&#x60;0&#x60; for audio-only). (required).</param>
-        public MediaInfo(string audioCodec = default, double duration = default, string format = default, int height = default, string videoCodec = default, int width = default)
+        public MediaInfo(string audioCodec = default, double duration = default, string format = default, int height = default, List<ExportedSegment> segments = default, string videoCodec = default, int width = default)
         {
             this.Duration = duration;
             // to ensure "format" is required (not null)
@@ -60,6 +61,7 @@ namespace tochiRes.osbTK.Model
             this.Height = height;
             this.Width = width;
             this.AudioCodec = audioCodec;
+            this.Segments = segments;
             this.VideoCodec = videoCodec;
         }
 
@@ -107,6 +109,13 @@ namespace tochiRes.osbTK.Model
         public int Height { get; set; }
 
         /// <summary>
+        /// One entry per exported segment when a storyboard export is given &#x60;segments&#x60;; &#x60;duration&#x60; is then their total.
+        /// </summary>
+        /// <value>One entry per exported segment when a storyboard export is given &#x60;segments&#x60;; &#x60;duration&#x60; is then their total.</value>
+        [DataMember(Name = "segments", EmitDefaultValue = false)]
+        public List<ExportedSegment> Segments { get; set; }
+
+        /// <summary>
         /// The video codec name, when present.
         /// </summary>
         /// <value>The video codec name, when present.</value>
@@ -132,6 +141,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Duration: ").Append(Duration).Append("\n");
             sb.Append("  Format: ").Append(Format).Append("\n");
             sb.Append("  Height: ").Append(Height).Append("\n");
+            sb.Append("  Segments: ").Append(Segments).Append("\n");
             sb.Append("  VideoCodec: ").Append(VideoCodec).Append("\n");
             sb.Append("  Width: ").Append(Width).Append("\n");
             sb.Append("}\n");

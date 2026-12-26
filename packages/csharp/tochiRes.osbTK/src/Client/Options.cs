@@ -122596,6 +122596,13 @@ public sealed class StoryboardVideoOptions
     public string ResourceDir { get; set; }
 
     /// <summary>
+    /// Export several time ranges at once: one video/GIF file or frame
+    /// directory per segment. Each segment's missing `start`/`end` falls back
+    /// to the request's.
+    /// </summary>
+    public List<ExportSegment> Segments { get; set; }
+
+    /// <summary>
     /// Use the skin's hitsound samples instead of samples from `mapsetPath`
     /// (default `false`).
     /// </summary>
@@ -122643,6 +122650,18 @@ public sealed class StoryboardVideoOptions
     /// The thumbnail frame time in seconds (overrides `PreviewTime + 5s`).
     /// </summary>
     public double? ThumbnailTime { get; set; }
+
+    /// <summary>
+    /// `Media.exportStoryboardFrames` only: export just the frame at this time
+    /// in seconds (same timeline as `start`).
+    /// </summary>
+    public double? Time { get; set; }
+
+    /// <summary>
+    /// `Media.exportStoryboardFrames` only: export just the frames at these
+    /// times in seconds (same timeline as `start`), one file each.
+    /// </summary>
+    public List<double> Times { get; set; }
 
     /// <summary>
     /// The video bitrate in kbit/s (unset: quality-based, from `crf`).
@@ -123772,7 +123791,7 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, ProcessingBackend? Backend, Beatmap Beatmap, VideoCodec? Codec, List<int> CpuCores, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, double? GameplayOpacity, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, List<string> Mods, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, ReplayMode? ReplayMode, string ReplayPath, double? ResolutionX, double? ResolutionY, bool? SkinHitsounds)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, ProcessingBackend? Backend, Beatmap Beatmap, VideoCodec? Codec, List<int> CpuCores, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, double? GameplayOpacity, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, List<string> Mods, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, ReplayMode? ReplayMode, string ReplayPath, double? ResolutionX, double? ResolutionY, List<ExportSegment> Segments)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
@@ -123815,13 +123834,63 @@ public sealed class StoryboardVideoOptions
         this.ReplayPath = ReplayPath;
         this.ResolutionX = ResolutionX;
         this.ResolutionY = ResolutionY;
+        this.Segments = Segments;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, ProcessingBackend? Backend, Beatmap Beatmap, VideoCodec? Codec, List<int> CpuCores, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, double? GameplayOpacity, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, List<string> Mods, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, ReplayMode? ReplayMode, string ReplayPath, double? ResolutionX, double? ResolutionY, List<ExportSegment> Segments, bool? SkinHitsounds)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+        this.AudioPath = AudioPath;
+        this.Backend = Backend;
+        this.Beatmap = Beatmap;
+        this.Codec = Codec;
+        this.CpuCores = CpuCores;
+        this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
+        this.End = End;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
+        this.Format = Format;
+        this.Fps = Fps;
+        this.Gameplay = Gameplay;
+        this.GameplayOpacity = GameplayOpacity;
+        this.GpuAdapter = GpuAdapter;
+        this.GpuIndex = GpuIndex;
+        this.HardwareAcceleration = HardwareAcceleration;
+        this.Hitobjects = Hitobjects;
+        this.Hitsounds = Hitsounds;
+        this.JpegQuality = JpegQuality;
+        this.MapsetPath = MapsetPath;
+        this.MaxCpuCores = MaxCpuCores;
+        this.MaxGpuFrames = MaxGpuFrames;
+        this.MaxGpuVramMb = MaxGpuVramMb;
+        this.MaxMemoryMb = MaxMemoryMb;
+        this.Mods = Mods;
+        this.OutputDir = OutputDir;
+        this.PixelFormat = PixelFormat;
+        this.Preset = Preset;
+        this.ReplayMode = ReplayMode;
+        this.ReplayPath = ReplayPath;
+        this.ResolutionX = ResolutionX;
+        this.ResolutionY = ResolutionY;
+        this.Segments = Segments;
         this.SkinHitsounds = SkinHitsounds;
     }
 
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, ProcessingBackend? Backend, Beatmap Beatmap, VideoCodec? Codec, List<int> CpuCores, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, double? GameplayOpacity, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, List<string> Mods, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, ReplayMode? ReplayMode, string ReplayPath, double? ResolutionX, double? ResolutionY, bool? SkinHitsounds, string SkinPath)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, ProcessingBackend? Backend, Beatmap Beatmap, VideoCodec? Codec, List<int> CpuCores, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, double? GameplayOpacity, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, List<string> Mods, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, ReplayMode? ReplayMode, string ReplayPath, double? ResolutionX, double? ResolutionY, List<ExportSegment> Segments, bool? SkinHitsounds, string SkinPath)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
@@ -123864,6 +123933,7 @@ public sealed class StoryboardVideoOptions
         this.ReplayPath = ReplayPath;
         this.ResolutionX = ResolutionX;
         this.ResolutionY = ResolutionY;
+        this.Segments = Segments;
         this.SkinHitsounds = SkinHitsounds;
         this.SkinPath = SkinPath;
     }
@@ -123871,7 +123941,7 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, ProcessingBackend? Backend, Beatmap Beatmap, VideoCodec? Codec, List<int> CpuCores, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, double? GameplayOpacity, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, List<string> Mods, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, ReplayMode? ReplayMode, string ReplayPath, double? ResolutionX, double? ResolutionY, bool? SkinHitsounds, string SkinPath, double? Start)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, ProcessingBackend? Backend, Beatmap Beatmap, VideoCodec? Codec, List<int> CpuCores, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, double? GameplayOpacity, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, List<string> Mods, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, ReplayMode? ReplayMode, string ReplayPath, double? ResolutionX, double? ResolutionY, List<ExportSegment> Segments, bool? SkinHitsounds, string SkinPath, double? Start)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
@@ -123914,6 +123984,7 @@ public sealed class StoryboardVideoOptions
         this.ReplayPath = ReplayPath;
         this.ResolutionX = ResolutionX;
         this.ResolutionY = ResolutionY;
+        this.Segments = Segments;
         this.SkinHitsounds = SkinHitsounds;
         this.SkinPath = SkinPath;
         this.Start = Start;
@@ -123922,7 +123993,7 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, ProcessingBackend? Backend, Beatmap Beatmap, VideoCodec? Codec, List<int> CpuCores, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, double? GameplayOpacity, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, List<string> Mods, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, ReplayMode? ReplayMode, string ReplayPath, double? ResolutionX, double? ResolutionY, bool? SkinHitsounds, string SkinPath, double? Start, double? StoryboardDim)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, ProcessingBackend? Backend, Beatmap Beatmap, VideoCodec? Codec, List<int> CpuCores, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, double? GameplayOpacity, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, List<string> Mods, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, ReplayMode? ReplayMode, string ReplayPath, double? ResolutionX, double? ResolutionY, List<ExportSegment> Segments, bool? SkinHitsounds, string SkinPath, double? Start, double? StoryboardDim)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
@@ -123965,6 +124036,7 @@ public sealed class StoryboardVideoOptions
         this.ReplayPath = ReplayPath;
         this.ResolutionX = ResolutionX;
         this.ResolutionY = ResolutionY;
+        this.Segments = Segments;
         this.SkinHitsounds = SkinHitsounds;
         this.SkinPath = SkinPath;
         this.Start = Start;
@@ -123974,7 +124046,7 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, ProcessingBackend? Backend, Beatmap Beatmap, VideoCodec? Codec, List<int> CpuCores, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, double? GameplayOpacity, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, List<string> Mods, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, ReplayMode? ReplayMode, string ReplayPath, double? ResolutionX, double? ResolutionY, bool? SkinHitsounds, string SkinPath, double? Start, double? StoryboardDim, double? StoryboardOpacity)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, ProcessingBackend? Backend, Beatmap Beatmap, VideoCodec? Codec, List<int> CpuCores, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, double? GameplayOpacity, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, List<string> Mods, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, ReplayMode? ReplayMode, string ReplayPath, double? ResolutionX, double? ResolutionY, List<ExportSegment> Segments, bool? SkinHitsounds, string SkinPath, double? Start, double? StoryboardDim, double? StoryboardOpacity)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
@@ -124017,6 +124089,7 @@ public sealed class StoryboardVideoOptions
         this.ReplayPath = ReplayPath;
         this.ResolutionX = ResolutionX;
         this.ResolutionY = ResolutionY;
+        this.Segments = Segments;
         this.SkinHitsounds = SkinHitsounds;
         this.SkinPath = SkinPath;
         this.Start = Start;
@@ -124027,7 +124100,7 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, ProcessingBackend? Backend, Beatmap Beatmap, VideoCodec? Codec, List<int> CpuCores, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, double? GameplayOpacity, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, List<string> Mods, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, ReplayMode? ReplayMode, string ReplayPath, double? ResolutionX, double? ResolutionY, bool? SkinHitsounds, string SkinPath, double? Start, double? StoryboardDim, double? StoryboardOpacity, string ThumbnailPath)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, ProcessingBackend? Backend, Beatmap Beatmap, VideoCodec? Codec, List<int> CpuCores, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, double? GameplayOpacity, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, List<string> Mods, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, ReplayMode? ReplayMode, string ReplayPath, double? ResolutionX, double? ResolutionY, List<ExportSegment> Segments, bool? SkinHitsounds, string SkinPath, double? Start, double? StoryboardDim, double? StoryboardOpacity, string ThumbnailPath)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
@@ -124070,6 +124143,7 @@ public sealed class StoryboardVideoOptions
         this.ReplayPath = ReplayPath;
         this.ResolutionX = ResolutionX;
         this.ResolutionY = ResolutionY;
+        this.Segments = Segments;
         this.SkinHitsounds = SkinHitsounds;
         this.SkinPath = SkinPath;
         this.Start = Start;
@@ -124081,7 +124155,7 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, ProcessingBackend? Backend, Beatmap Beatmap, VideoCodec? Codec, List<int> CpuCores, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, double? GameplayOpacity, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, List<string> Mods, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, ReplayMode? ReplayMode, string ReplayPath, double? ResolutionX, double? ResolutionY, bool? SkinHitsounds, string SkinPath, double? Start, double? StoryboardDim, double? StoryboardOpacity, string ThumbnailPath, double? ThumbnailTime)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, ProcessingBackend? Backend, Beatmap Beatmap, VideoCodec? Codec, List<int> CpuCores, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, double? GameplayOpacity, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, List<string> Mods, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, ReplayMode? ReplayMode, string ReplayPath, double? ResolutionX, double? ResolutionY, List<ExportSegment> Segments, bool? SkinHitsounds, string SkinPath, double? Start, double? StoryboardDim, double? StoryboardOpacity, string ThumbnailPath, double? ThumbnailTime)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
@@ -124124,6 +124198,7 @@ public sealed class StoryboardVideoOptions
         this.ReplayPath = ReplayPath;
         this.ResolutionX = ResolutionX;
         this.ResolutionY = ResolutionY;
+        this.Segments = Segments;
         this.SkinHitsounds = SkinHitsounds;
         this.SkinPath = SkinPath;
         this.Start = Start;
@@ -124136,7 +124211,7 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, ProcessingBackend? Backend, Beatmap Beatmap, VideoCodec? Codec, List<int> CpuCores, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, double? GameplayOpacity, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, List<string> Mods, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, ReplayMode? ReplayMode, string ReplayPath, double? ResolutionX, double? ResolutionY, bool? SkinHitsounds, string SkinPath, double? Start, double? StoryboardDim, double? StoryboardOpacity, string ThumbnailPath, double? ThumbnailTime, int? VideoBitrate)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, ProcessingBackend? Backend, Beatmap Beatmap, VideoCodec? Codec, List<int> CpuCores, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, double? GameplayOpacity, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, List<string> Mods, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, ReplayMode? ReplayMode, string ReplayPath, double? ResolutionX, double? ResolutionY, List<ExportSegment> Segments, bool? SkinHitsounds, string SkinPath, double? Start, double? StoryboardDim, double? StoryboardOpacity, string ThumbnailPath, double? ThumbnailTime, double? Time)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
@@ -124179,6 +124254,7 @@ public sealed class StoryboardVideoOptions
         this.ReplayPath = ReplayPath;
         this.ResolutionX = ResolutionX;
         this.ResolutionY = ResolutionY;
+        this.Segments = Segments;
         this.SkinHitsounds = SkinHitsounds;
         this.SkinPath = SkinPath;
         this.Start = Start;
@@ -124186,6 +124262,123 @@ public sealed class StoryboardVideoOptions
         this.StoryboardOpacity = StoryboardOpacity;
         this.ThumbnailPath = ThumbnailPath;
         this.ThumbnailTime = ThumbnailTime;
+        this.Time = Time;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, ProcessingBackend? Backend, Beatmap Beatmap, VideoCodec? Codec, List<int> CpuCores, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, double? GameplayOpacity, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, List<string> Mods, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, ReplayMode? ReplayMode, string ReplayPath, double? ResolutionX, double? ResolutionY, List<ExportSegment> Segments, bool? SkinHitsounds, string SkinPath, double? Start, double? StoryboardDim, double? StoryboardOpacity, string ThumbnailPath, double? ThumbnailTime, double? Time, List<double> Times)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+        this.AudioPath = AudioPath;
+        this.Backend = Backend;
+        this.Beatmap = Beatmap;
+        this.Codec = Codec;
+        this.CpuCores = CpuCores;
+        this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
+        this.End = End;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
+        this.Format = Format;
+        this.Fps = Fps;
+        this.Gameplay = Gameplay;
+        this.GameplayOpacity = GameplayOpacity;
+        this.GpuAdapter = GpuAdapter;
+        this.GpuIndex = GpuIndex;
+        this.HardwareAcceleration = HardwareAcceleration;
+        this.Hitobjects = Hitobjects;
+        this.Hitsounds = Hitsounds;
+        this.JpegQuality = JpegQuality;
+        this.MapsetPath = MapsetPath;
+        this.MaxCpuCores = MaxCpuCores;
+        this.MaxGpuFrames = MaxGpuFrames;
+        this.MaxGpuVramMb = MaxGpuVramMb;
+        this.MaxMemoryMb = MaxMemoryMb;
+        this.Mods = Mods;
+        this.OutputDir = OutputDir;
+        this.PixelFormat = PixelFormat;
+        this.Preset = Preset;
+        this.ReplayMode = ReplayMode;
+        this.ReplayPath = ReplayPath;
+        this.ResolutionX = ResolutionX;
+        this.ResolutionY = ResolutionY;
+        this.Segments = Segments;
+        this.SkinHitsounds = SkinHitsounds;
+        this.SkinPath = SkinPath;
+        this.Start = Start;
+        this.StoryboardDim = StoryboardDim;
+        this.StoryboardOpacity = StoryboardOpacity;
+        this.ThumbnailPath = ThumbnailPath;
+        this.ThumbnailTime = ThumbnailTime;
+        this.Time = Time;
+        this.Times = Times;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, ProcessingBackend? Backend, Beatmap Beatmap, VideoCodec? Codec, List<int> CpuCores, int? Crf, bool? EmbedMetadata, bool? EmbedThumbnail, double? End, string FfmpegPath, string FfprobePath, FrameImageFormat? Format, double? Fps, GameplayOptions Gameplay, double? GameplayOpacity, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, bool? Hitobjects, bool? Hitsounds, int? JpegQuality, string MapsetPath, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, List<string> Mods, string OutputDir, PixelFormat? PixelFormat, VideoPreset? Preset, ReplayMode? ReplayMode, string ReplayPath, double? ResolutionX, double? ResolutionY, List<ExportSegment> Segments, bool? SkinHitsounds, string SkinPath, double? Start, double? StoryboardDim, double? StoryboardOpacity, string ThumbnailPath, double? ThumbnailTime, double? Time, List<double> Times, int? VideoBitrate)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+        this.AudioPath = AudioPath;
+        this.Backend = Backend;
+        this.Beatmap = Beatmap;
+        this.Codec = Codec;
+        this.CpuCores = CpuCores;
+        this.Crf = Crf;
+        this.EmbedMetadata = EmbedMetadata;
+        this.EmbedThumbnail = EmbedThumbnail;
+        this.End = End;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
+        this.Format = Format;
+        this.Fps = Fps;
+        this.Gameplay = Gameplay;
+        this.GameplayOpacity = GameplayOpacity;
+        this.GpuAdapter = GpuAdapter;
+        this.GpuIndex = GpuIndex;
+        this.HardwareAcceleration = HardwareAcceleration;
+        this.Hitobjects = Hitobjects;
+        this.Hitsounds = Hitsounds;
+        this.JpegQuality = JpegQuality;
+        this.MapsetPath = MapsetPath;
+        this.MaxCpuCores = MaxCpuCores;
+        this.MaxGpuFrames = MaxGpuFrames;
+        this.MaxGpuVramMb = MaxGpuVramMb;
+        this.MaxMemoryMb = MaxMemoryMb;
+        this.Mods = Mods;
+        this.OutputDir = OutputDir;
+        this.PixelFormat = PixelFormat;
+        this.Preset = Preset;
+        this.ReplayMode = ReplayMode;
+        this.ReplayPath = ReplayPath;
+        this.ResolutionX = ResolutionX;
+        this.ResolutionY = ResolutionY;
+        this.Segments = Segments;
+        this.SkinHitsounds = SkinHitsounds;
+        this.SkinPath = SkinPath;
+        this.Start = Start;
+        this.StoryboardDim = StoryboardDim;
+        this.StoryboardOpacity = StoryboardOpacity;
+        this.ThumbnailPath = ThumbnailPath;
+        this.ThumbnailTime = ThumbnailTime;
+        this.Time = Time;
+        this.Times = Times;
         this.VideoBitrate = VideoBitrate;
     }
 }

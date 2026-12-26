@@ -99,6 +99,8 @@ type StoryboardVideoRequest struct {
 	ResolutionY NullableFloat64 `json:"resolutionY,omitempty"`
 	// The directory textures are resolved against.
 	ResourceDir string `json:"resourceDir"`
+	// Export several time ranges at once: one video/GIF file or frame directory per segment. Each segment's missing `start`/`end` falls back to the request's.
+	Segments []ExportSegment `json:"segments,omitempty"`
 	// Use the skin's hitsound samples instead of samples from `mapsetPath` (default `false`).
 	SkinHitsounds NullableBool `json:"skinHitsounds,omitempty"`
 	// A skin folder path or `.osk` archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- [mapping] skin).
@@ -115,6 +117,10 @@ type StoryboardVideoRequest struct {
 	ThumbnailPath NullableString `json:"thumbnailPath,omitempty"`
 	// The thumbnail frame time in seconds (overrides `PreviewTime + 5s`).
 	ThumbnailTime NullableFloat64 `json:"thumbnailTime,omitempty"`
+	// `Media.exportStoryboardFrames` only: export just the frame at this time in seconds (same timeline as `start`).
+	Time NullableFloat64 `json:"time,omitempty"`
+	// `Media.exportStoryboardFrames` only: export just the frames at these times in seconds (same timeline as `start`), one file each.
+	Times []float64 `json:"times,omitempty"`
 	// The video bitrate in kbit/s (unset: quality-based, from `crf`).
 	VideoBitrate NullableInt32 `json:"videoBitrate,omitempty"`
 	// The output width in pixels.
@@ -1726,6 +1732,39 @@ func (o *StoryboardVideoRequest) SetResourceDir(v string) {
 	o.ResourceDir = v
 }
 
+// GetSegments returns the Segments field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetSegments() []ExportSegment {
+	if o == nil {
+		var ret []ExportSegment
+		return ret
+	}
+	return o.Segments
+}
+
+// GetSegmentsOk returns a tuple with the Segments field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetSegmentsOk() ([]ExportSegment, bool) {
+	if o == nil || IsNil(o.Segments) {
+		return nil, false
+	}
+	return o.Segments, true
+}
+
+// HasSegments returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasSegments() bool {
+	if o != nil && !IsNil(o.Segments) {
+		return true
+	}
+
+	return false
+}
+
+// SetSegments gets a reference to the given []ExportSegment and assigns it to the Segments field.
+func (o *StoryboardVideoRequest) SetSegments(v []ExportSegment) {
+	o.Segments = v
+}
+
 // GetSkinHitsounds returns the SkinHitsounds field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *StoryboardVideoRequest) GetSkinHitsounds() bool {
 	if o == nil || IsNil(o.SkinHitsounds.Get()) {
@@ -2051,6 +2090,82 @@ func (o *StoryboardVideoRequest) UnsetThumbnailTime() {
 	o.ThumbnailTime.Unset()
 }
 
+// GetTime returns the Time field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetTime() float64 {
+	if o == nil || IsNil(o.Time.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.Time.Get()
+}
+
+// GetTimeOk returns a tuple with the Time field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetTimeOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Time.Get(), o.Time.IsSet()
+}
+
+// HasTime returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasTime() bool {
+	if o != nil && o.Time.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTime gets a reference to the given NullableFloat64 and assigns it to the Time field.
+func (o *StoryboardVideoRequest) SetTime(v float64) {
+	o.Time.Set(&v)
+}
+
+// SetTimeNil sets the value for Time to be an explicit nil
+func (o *StoryboardVideoRequest) SetTimeNil() {
+	o.Time.Set(nil)
+}
+
+// UnsetTime ensures that no value is present for Time, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetTime() {
+	o.Time.Unset()
+}
+
+// GetTimes returns the Times field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetTimes() []float64 {
+	if o == nil {
+		var ret []float64
+		return ret
+	}
+	return o.Times
+}
+
+// GetTimesOk returns a tuple with the Times field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetTimesOk() ([]float64, bool) {
+	if o == nil || IsNil(o.Times) {
+		return nil, false
+	}
+	return o.Times, true
+}
+
+// HasTimes returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasTimes() bool {
+	if o != nil && !IsNil(o.Times) {
+		return true
+	}
+
+	return false
+}
+
+// SetTimes gets a reference to the given []float64 and assigns it to the Times field.
+func (o *StoryboardVideoRequest) SetTimes(v []float64) {
+	o.Times = v
+}
+
 // GetVideoBitrate returns the VideoBitrate field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *StoryboardVideoRequest) GetVideoBitrate() int32 {
 	if o == nil || IsNil(o.VideoBitrate.Get()) {
@@ -2239,6 +2354,9 @@ func (o StoryboardVideoRequest) ToMap() (map[string]interface{}, error) {
 		toSerialize["resolutionY"] = o.ResolutionY.Get()
 	}
 	toSerialize["resourceDir"] = o.ResourceDir
+	if o.Segments != nil {
+		toSerialize["segments"] = o.Segments
+	}
 	if o.SkinHitsounds.IsSet() {
 		toSerialize["skinHitsounds"] = o.SkinHitsounds.Get()
 	}
@@ -2260,6 +2378,12 @@ func (o StoryboardVideoRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if o.ThumbnailTime.IsSet() {
 		toSerialize["thumbnailTime"] = o.ThumbnailTime.Get()
+	}
+	if o.Time.IsSet() {
+		toSerialize["time"] = o.Time.Get()
+	}
+	if o.Times != nil {
+		toSerialize["times"] = o.Times
 	}
 	if o.VideoBitrate.IsSet() {
 		toSerialize["videoBitrate"] = o.VideoBitrate.Get()

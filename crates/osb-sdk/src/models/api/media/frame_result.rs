@@ -17,12 +17,18 @@ pub struct FrameResult {
     /// The number of frames written.
     #[serde(rename = "count")]
     pub count: i32,
+    /// The files written for `time`/`times`, in the order the times were given.
+    #[serde(rename = "files", skip_serializing_if = "Option::is_none")]
+    pub files: Option<Vec<String>>,
     /// The directory the frames were written into.
     #[serde(rename = "outputDir")]
     pub output_dir: String,
     /// The frame filename pattern (`frame_%04d.png`).
     #[serde(rename = "pattern")]
     pub pattern: String,
+    /// One entry per exported segment when `segments` was given; `count` is then their total.
+    #[serde(rename = "segments", skip_serializing_if = "Option::is_none")]
+    pub segments: Option<Vec<models::ExportedSegment>>,
 }
 
 impl FrameResult {
@@ -30,8 +36,10 @@ impl FrameResult {
     pub fn new(count: i32, output_dir: String, pattern: String) -> FrameResult {
         FrameResult {
             count,
+            files: None,
             output_dir,
             pattern,
+            segments: None,
         }
     }
 }
