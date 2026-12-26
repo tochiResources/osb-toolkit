@@ -340,7 +340,8 @@ type BeatmapCreateOptions struct {
 
 // A request to resolve a beatmap's hitsound timeline.
 type BeatmapHitsoundOptions struct {
-	// Additional timing offset in milliseconds added to every event.
+	// osu!'s audio offset in milliseconds: a positive value moves every
+	// event that much earlier relative to the music.
 	AudioOffset *float64
 	// The mapset folder (or `.osz` archive / `.osu` file) used for beatmap
 	// hitsound samples that select a custom sample bank.

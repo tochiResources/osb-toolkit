@@ -26,7 +26,7 @@ struct BeatmapConfigureOptions {
 
 /// A request to resolve a beatmap's hitsound timeline.
 struct BeatmapHitsoundOptions {
-    /// Additional timing offset in milliseconds added to every event.
+    /// osu!'s audio offset in milliseconds: a positive value moves every event that much earlier relative to the music.
     std::optional<double> audio_offset;
     /// The mapset folder (or `.osz` archive / `.osu` file) used for beatmap hitsound samples that select a custom sample bank.
     std::optional<std::string> mapset_path;

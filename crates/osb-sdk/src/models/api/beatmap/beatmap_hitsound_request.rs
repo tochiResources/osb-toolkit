@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 /// BeatmapHitsoundRequest : A request to resolve a beatmap's hitsound timeline.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct BeatmapHitsoundRequest {
-    /// Additional timing offset in milliseconds added to every event.
+    /// osu!'s audio offset in milliseconds: a positive value moves every event that much earlier relative to the music.
     #[serde(
         rename = "audioOffset",
         default,

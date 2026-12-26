@@ -267,7 +267,7 @@ public abstract class Beatmap implements AutoCloseable {
     /**
      * Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
      *
-     * @param audioOffset Additional timing offset in milliseconds added to every event.
+     * @param audioOffset osu!'s audio offset in milliseconds: a positive value moves every event that much earlier relative to the music.
      *
      * @return The resolved hitsound timeline
      */
@@ -278,7 +278,7 @@ public abstract class Beatmap implements AutoCloseable {
     /**
      * Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
      *
-     * @param audioOffset Additional timing offset in milliseconds added to every event.
+     * @param audioOffset osu!'s audio offset in milliseconds: a positive value moves every event that much earlier relative to the music.
      * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The resolved hitsound timeline

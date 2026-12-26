@@ -9102,7 +9102,7 @@
         "description": "A request to resolve a beatmap's hitsound timeline.",
         "properties": {
           "audioOffset": {
-            "description": "Additional timing offset in milliseconds added to every event.",
+            "description": "osu!'s audio offset in milliseconds: a positive value moves every\nevent that much earlier relative to the music.",
             "format": "double",
             "type": [
               "number",
@@ -52478,7 +52478,7 @@
           },
           "audioOffset": {
             "default": 0,
-            "description": "Additional audio/timing offset in milliseconds applied to all hit objects.",
+            "description": "osu!'s audio offset in milliseconds: a positive value shows hit objects\nand plays hitsounds that much earlier relative to the music. Media\nexports move the music instead (later by this many real milliseconds,\nas osu! does for the whole gameplay clock); gameplay sprites built into\na storyboard move their times earlier.",
             "format": "double",
             "type": "number",
             "x-osbtk-sdk-name": "AudioOffset"

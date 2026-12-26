@@ -8,7 +8,8 @@ import java.util.Map;
  */
 public final class BeatmapHitsoundOptions {
     /**
-     * Additional timing offset in milliseconds added to every event.
+     * osu!'s audio offset in milliseconds: a positive value moves every
+     * event that much earlier relative to the music.
      */
     public final Double audioOffset;
     /**
@@ -101,7 +102,8 @@ public final class BeatmapHitsoundOptions {
         private String skinPath;
 
         /**
-         * Additional timing offset in milliseconds added to every event.
+         * osu!'s audio offset in milliseconds: a positive value moves every
+         * event that much earlier relative to the music.
          */
         public Builder audioOffset(Double value) {
             this.audioOffset = value;

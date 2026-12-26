@@ -95,7 +95,7 @@ public class BeatmapHitsoundRequest {
   }
 
   /**
-   * Additional timing offset in milliseconds added to every event.
+   * osu!&#39;s audio offset in milliseconds: a positive value moves every event that much earlier relative to the music.
    * @return audioOffset
    */
   @javax.annotation.Nullable

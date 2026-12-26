@@ -173,7 +173,7 @@ public abstract class Beatmap : IDisposable
     /// <summary>
     /// Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
     /// </summary>
-    /// <param name="audioOffset">Additional timing offset in milliseconds added to every event.</param>
+    /// <param name="audioOffset">osu!'s audio offset in milliseconds: a positive value moves every event that much earlier relative to the music.</param>
     /// <returns>The resolved hitsound timeline</returns>
     public Model.HitsoundsResult Hitsounds(double? audioOffset) =>
         this.Hitsounds(new BeatmapHitsoundOptions { AudioOffset = audioOffset });
@@ -181,7 +181,7 @@ public abstract class Beatmap : IDisposable
     /// <summary>
     /// Resolve a beatmap's hitsound sample bank and scheduled events from its hit objects, control points and optional skin or mapset.
     /// </summary>
-    /// <param name="audioOffset">Additional timing offset in milliseconds added to every event.</param>
+    /// <param name="audioOffset">osu!'s audio offset in milliseconds: a positive value moves every event that much earlier relative to the music.</param>
     /// <param name="options">The remaining options; the positional values above take precedence.</param>
     /// <returns>The resolved hitsound timeline</returns>
     public Model.HitsoundsResult Hitsounds(double? audioOffset, BeatmapHitsoundOptions options)

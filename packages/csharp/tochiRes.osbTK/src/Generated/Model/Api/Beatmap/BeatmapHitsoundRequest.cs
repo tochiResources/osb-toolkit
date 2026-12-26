@@ -42,7 +42,7 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="BeatmapHitsoundRequest" /> class.
         /// </summary>
-        /// <param name="audioOffset">Additional timing offset in milliseconds added to every event..</param>
+        /// <param name="audioOffset">osu!&#39;s audio offset in milliseconds: a positive value moves every event that much earlier relative to the music..</param>
         /// <param name="beatmap">The beatmap whose hit objects are resolved. (required).</param>
         /// <param name="mapsetPath">The mapset folder (or &#x60;.osz&#x60; archive / &#x60;.osu&#x60; file) used for beatmap hitsound samples that select a custom sample bank..</param>
         /// <param name="skinHitsounds">Prefer the skin&#39;s samples over the mapset&#39;s samples..</param>
@@ -71,9 +71,9 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
-        /// Additional timing offset in milliseconds added to every event.
+        /// osu!&#39;s audio offset in milliseconds: a positive value moves every event that much earlier relative to the music.
         /// </summary>
-        /// <value>Additional timing offset in milliseconds added to every event.</value>
+        /// <value>osu!&#39;s audio offset in milliseconds: a positive value moves every event that much earlier relative to the music.</value>
         [DataMember(Name = "audioOffset", EmitDefaultValue = true)]
         public double? AudioOffset { get; set; }
 

@@ -45,7 +45,7 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="GameplayOptions" /> class.
         /// </summary>
         /// <param name="approachCircle">Whether to draw approach circles. (default to true).</param>
-        /// <param name="audioOffset">Additional audio/timing offset in milliseconds applied to all hit objects. (default to 0D).</param>
+        /// <param name="audioOffset">osu!&#39;s audio offset in milliseconds: a positive value shows hit objects and plays hitsounds that much earlier relative to the music. Media exports move the music instead (later by this many real milliseconds, as osu! does for the whole gameplay clock); gameplay sprites built into a storyboard move their times earlier. (default to 0D).</param>
         /// <param name="comboNumbers">Whether to draw combo numbers. (default to true).</param>
         /// <param name="cursor">Whether to draw the replay cursor. (default to true).</param>
         /// <param name="cursorTrail">Whether to draw the replay cursor trail. (default to true).</param>
@@ -96,9 +96,9 @@ namespace tochiRes.osbTK.Model
         public bool ApproachCircle { get; set; }
 
         /// <summary>
-        /// Additional audio/timing offset in milliseconds applied to all hit objects.
+        /// osu!&#39;s audio offset in milliseconds: a positive value shows hit objects and plays hitsounds that much earlier relative to the music. Media exports move the music instead (later by this many real milliseconds, as osu! does for the whole gameplay clock); gameplay sprites built into a storyboard move their times earlier.
         /// </summary>
-        /// <value>Additional audio/timing offset in milliseconds applied to all hit objects.</value>
+        /// <value>osu!&#39;s audio offset in milliseconds: a positive value shows hit objects and plays hitsounds that much earlier relative to the music. Media exports move the music instead (later by this many real milliseconds, as osu! does for the whole gameplay clock); gameplay sprites built into a storyboard move their times earlier.</value>
         [DataMember(Name = "audioOffset", EmitDefaultValue = false)]
         public double AudioOffset { get; set; }
 

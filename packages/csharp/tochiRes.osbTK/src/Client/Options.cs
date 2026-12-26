@@ -2145,7 +2145,8 @@ public sealed class BeatmapCreateOptions
 public sealed class BeatmapHitsoundOptions
 {
     /// <summary>
-    /// Additional timing offset in milliseconds added to every event.
+    /// osu!'s audio offset in milliseconds: a positive value moves every
+    /// event that much earlier relative to the music.
     /// </summary>
     public double? AudioOffset { get; set; }
 
