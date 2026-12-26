@@ -115,6 +115,53 @@ fn samples_move_and_fade() {
 }
 
 #[test]
+fn sample_values_outside_the_command_lifetime() {
+    let mut sprite = OsbSprite::new("sb/a.png", OsbOrigin::Centre);
+    sprite.fade(0.0, 100.0, 0.0, 1.0, OsbEasing::None);
+    sprite.move_x(0.0, 100.0, 0.0, 100.0, OsbEasing::None);
+
+    assert_eq!(sprite.lifetime_span(), Some((0.0, 100.0)));
+    assert!(sprite.is_alive_at(0.0));
+    assert!(sprite.is_alive_at(50.0));
+    assert!(sprite.is_alive_at(100.0));
+    assert!(!sprite.is_alive_at(500.0));
+    // Sampling still holds the last value; drawing applies the lifetime.
+    assert!((sprite.opacity_at(500.0) - 1.0).abs() < 1e-9);
+
+    // The first alpha command starting at zero starts the lifetime even when
+    // a transform starts earlier.
+    let mut zero_alpha = OsbSprite::new("sb/a.png", OsbOrigin::Centre);
+    zero_alpha.move_x(0.0, 500.0, 0.0, 50.0, OsbEasing::None);
+    zero_alpha.fade(100.0, 200.0, 0.0, 1.0, OsbEasing::None);
+    zero_alpha.fade(200.0, 300.0, 1.0, 0.0, OsbEasing::None);
+    assert_eq!(zero_alpha.lifetime_span(), Some((100.0, 500.0)));
+    assert!(!zero_alpha.is_alive_at(50.0));
+
+    // A non-zero first alpha leaves the earliest command in charge.
+    let mut visible_alpha = OsbSprite::new("sb/a.png", OsbOrigin::Centre);
+    visible_alpha.move_x(0.0, 500.0, 0.0, 50.0, OsbEasing::None);
+    visible_alpha.fade(100.0, 200.0, 1.0, 0.0, OsbEasing::None);
+    assert_eq!(visible_alpha.lifetime_span(), Some((0.0, 500.0)));
+
+    // Loop lifetime covers every iteration and excludes triggers.
+    let mut looped = OsbSprite::new("sb/a.png", OsbOrigin::Centre);
+    {
+        let group = looped.loop_(0.0, 0.0, 3, OsbLoopType::LoopForever);
+        group.fade(0.0, 100.0, 0.0, 1.0, OsbEasing::None);
+        group.move_(
+            0.0,
+            100.0,
+            Vec2::new(0.0, 0.0),
+            Vec2::new(10.0, 0.0),
+            OsbEasing::None,
+        );
+    }
+    assert_eq!(looped.lifetime_span(), Some((0.0, 300.0)));
+    assert!(looped.is_alive_at(250.0));
+    assert!(!looped.is_alive_at(350.0));
+}
+
+#[test]
 fn loop_repeats_local_time() {
     let mut sprite = OsbSprite::new("sb/bar.png", OsbOrigin::Centre);
     {

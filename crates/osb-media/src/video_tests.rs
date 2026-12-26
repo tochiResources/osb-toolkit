@@ -1,5 +1,6 @@
 use super::*;
 use osb_api::media::{StoryboardVideoRequest, VideoPreset};
+use osb_runtime::storyboarding::OsbLayer;
 
 #[test]
 fn exports_a_storyboard_to_video() {
@@ -108,6 +109,151 @@ fn defaults_to_the_storyboard_command_range() {
     let frames = StoryboardFrames::new(&clipped).unwrap();
     assert_eq!(frames.start(), 0.75);
     assert_eq!(frames.frame_count(), 5);
+}
+
+#[test]
+fn preview_time_is_absolute_and_ignores_lead_in_and_control_point_offsets() {
+    let text = "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nAudioLeadIn: 2000\nPreviewTime: 5000\n\n[TimingPoints]\n1277,500,4,1,70,1,0\n\n[HitObjects]\n256,192,1000,1,0,0:0:0:0:\n";
+    let beatmap = osb_runtime::mapset::parse_osu(text).unwrap();
+    assert_eq!(beatmap.audio_lead_in, 2000.0);
+    assert_eq!(beatmap.timing_points[0].time, 1277.0);
+    assert_eq!(beatmap.resolved_preview_time_ms(), Some(5000.0));
+
+    let unset = osb_runtime::mapset::parse_osu(
+        "osu file format v4\n\n[General]\nAudioFilename: song.mp3\nPreviewTime: -1\n",
+    )
+    .unwrap();
+    assert_eq!(unset.resolved_preview_time_ms(), None);
+
+    // Pre-v5 beatmaps receive osu!'s +24ms legacy timing offset.
+    let legacy = osb_runtime::mapset::parse_osu(
+        "osu file format v4\n\n[General]\nAudioFilename: song.mp3\nPreviewTime: 5000\n\n[TimingPoints]\n100,500,4,1,0,70,1,0\n",
+    )
+    .unwrap();
+    assert_eq!(legacy.timing_points[0].time, 124.0);
+    assert_eq!(legacy.resolved_preview_time_ms(), Some(5024.0));
+    let round_trip = osb_runtime::mapset::export_osu(&legacy);
+    assert!(round_trip.contains("PreviewTime: 5000"), "{round_trip}");
+    assert!(round_trip.contains("100,500,4,1,0,70,1,0"), "{round_trip}");
+}
+
+#[test]
+fn defaults_video_preview_exports_to_the_beatmap_preview_time() {
+    let beatmap_text = |preview: &str, lead_in: Option<&str>, first_hit: &str| {
+        format!(
+            "osu file format v14\n\n[General]\nAudioFilename: song.mp3\n{}\nPreviewTime: {preview}\n\n[TimingPoints]\n1277,500,4,1,70,1,0\n\n[HitObjects]\n256,192,{first_hit},1,0,0:0:0:0:\n",
+            lead_in
+                .map(|value| format!("AudioLeadIn: {value}"))
+                .unwrap_or_default()
+        )
+    };
+    let request = |beatmap: &str| StoryboardVideoRequest {
+        text: "[Events]\nSprite,Foreground,Centre,\"dot.png\",320,240\n F,0,0,10000,1,1\n"
+            .to_string(),
+        resource_dir: ".".to_string(),
+        output: "out.mp4".to_string(),
+        beatmap: Some(osb_api::Beatmap::from(
+            &osb_runtime::mapset::parse_osu(beatmap).unwrap(),
+        )),
+        width: 16,
+        height: 16,
+        fps: Some(10.0),
+        ..Default::default()
+    };
+
+    // No negative pre-roll: PreviewTime is the absolute audio timestamp, even
+    // with a positive AudioLeadIn and a first control point offset.
+    let plain = request(&beatmap_text("5000", Some("2000"), "5000"));
+    let frames = StoryboardFrames::new(&plain).unwrap();
+    assert_eq!(frames.start(), 5.0);
+    assert_eq!(frames.audio_start, 5.0);
+    assert_eq!(frames.frame_count(), 50);
+    let gif_frames = StoryboardFrames::new_without_media(&plain).unwrap();
+    assert_eq!(gif_frames.start(), 5.0);
+    assert_eq!(gif_frames.frame_count(), 50);
+
+    // AudioLeadIn pushes the timeline pre-roll 1s before zero when it exceeds
+    // the first hit time; the local frame start (and audio offset) shifts by
+    // the same 1s so audio still starts at the preview position.
+    let shifted = request(&beatmap_text("5000", Some("2000"), "1000"));
+    let frames = StoryboardFrames::new(&shifted).unwrap();
+    assert_eq!(frames.start(), 6.0);
+    assert_eq!(frames.audio_start, 5.0);
+    assert_eq!(frames.frame_count(), 50);
+
+    // An explicit start overrides the beatmap preview.
+    let mut explicit = plain.clone();
+    explicit.start = Some(2.0);
+    let frames = StoryboardFrames::new(&explicit).unwrap();
+    assert_eq!(frames.start(), 2.0);
+    assert_eq!(frames.audio_start, 2.0);
+
+    // Without PreviewTime, the audio timeline still starts at zero.
+    let no_preview = request(&beatmap_text("-1", Some("0"), "1000"));
+    let frames = StoryboardFrames::new(&no_preview).unwrap();
+    assert_eq!(frames.start(), 0.0);
+    assert_eq!(frames.audio_start, 0.0);
+}
+
+#[test]
+fn fractional_preview_window_does_not_round_up_an_extra_frame() {
+    let beatmap = osb_runtime::mapset::parse_osu(
+        "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nPreviewTime: 258653\n\n[TimingPoints]\n1277,500,4,1,70,1,0\n",
+    )
+    .unwrap();
+    let request = StoryboardVideoRequest {
+        text: "[Events]\nSprite,Foreground,Centre,\"dot.png\",320,240\n F,0,0,300000,1,1\n"
+            .to_string(),
+        resource_dir: ".".to_string(),
+        output: "frames".to_string(),
+        beatmap: Some(osb_api::Beatmap::from(&beatmap)),
+        width: 16,
+        height: 16,
+        fps: Some(24.0),
+        end: Some(258653.0 / 1000.0 + 0.5),
+        ..Default::default()
+    };
+    let frames = StoryboardFrames::new_without_media(&request).unwrap();
+    assert!((frames.start() - 258.653).abs() < 1e-9);
+    assert_eq!(frames.frame_count(), 12);
+}
+
+#[test]
+fn preview_time_defaults_gif_and_frame_exports_to_the_preview_window() {
+    let directory = osb_core::io::temp_dir_guard("osbtk-media-preview").unwrap();
+    image::RgbaImage::from_pixel(8, 8, image::Rgba([255, 0, 0, 255]))
+        .save(directory.join("dot.png"))
+        .unwrap();
+    let runtime = osb_runtime::mapset::parse_osu(
+        "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nAudioLeadIn: 0\nPreviewTime: 5000\n\n[TimingPoints]\n1277,500,4,1,70,1,0\n\n[HitObjects]\n256,192,1000,1,0,0:0:0:0:\n",
+    )
+    .unwrap();
+    let beatmap = osb_api::Beatmap::from(&runtime);
+    let gif = directory.join("preview.gif");
+    let gif_request = StoryboardVideoRequest {
+        text: "[Events]\nSprite,Foreground,Centre,\"dot.png\",320,240\n F,0,0,6000,1,1\n"
+            .to_string(),
+        resource_dir: directory.to_string_lossy().into_owned(),
+        output: gif.to_string_lossy().into_owned(),
+        beatmap: Some(beatmap.clone()),
+        width: 16,
+        height: 16,
+        fps: Some(10.0),
+        ..Default::default()
+    };
+    let info = export_storyboard_gif(&gif_request).unwrap();
+    assert!((info.duration - 1.0).abs() < 0.01, "{}", info.duration);
+    assert!(gif.exists());
+
+    let frames_dir = directory.join("frames");
+    let mut frame_request = gif_request;
+    frame_request.output = frames_dir.to_string_lossy().into_owned();
+    let result = export_storyboard_frames(&frame_request).unwrap();
+    assert_eq!(result.count, 10);
+    assert!(frames_dir.join("frame_0000.png").exists());
+    assert!(frames_dir.join("frame_0009.png").exists());
+    assert!(!frames_dir.join("frame_0010.png").exists());
+    let _ = osb_core::io::remove_dir_all(&directory);
 }
 
 #[test]
@@ -490,6 +636,66 @@ fn cinema_is_the_default_mod_and_auto_replay_mode_shows_the_cursor() {
 }
 
 #[test]
+fn gameplay_exports_include_follow_points_and_auto_cursor() {
+    let directory = osb_core::io::temp_dir_guard("osbtk-media-follow-points").unwrap();
+    image::RgbaImage::from_pixel(8, 8, image::Rgba([255, 0, 0, 255]))
+        .save(directory.join("dot.png"))
+        .unwrap();
+    let runtime = osb_runtime::mapset::parse_osu(
+        "osu file format v14\n\n[General]\nAudioFilename: song.wav\n\n[Difficulty]\nApproachRate: 5\nCircleSize: 4\nOverallDifficulty: 5\n\n[TimingPoints]\n0,500,4,1,0,80,1,0\n\n[HitObjects]\n100,100,1000,1,0,0:0:0:0:\n300,100,3000,1,0,0:0:0:0:\n",
+    )
+    .unwrap();
+    let request = |follow_points: bool| StoryboardVideoRequest {
+        text: "[Events]\nSprite,Foreground,Centre,\"dot.png\",320,240\n F,0,0,400,1,1\n"
+            .to_string(),
+        resource_dir: directory.to_string_lossy().into_owned(),
+        output: "follow-points.mp4".to_string(),
+        beatmap: Some(osb_api::Beatmap::from(&runtime)),
+        mods: Some(Vec::new()),
+        replay_mode: Some(osb_api::media::ReplayMode::Auto),
+        hitsounds: Some(false),
+        gameplay: Some(osb_api::GameplayOptions {
+            elements: osb_api::GameplayElementToggles {
+                follow_points,
+                ..Default::default()
+            },
+            ..Default::default()
+        }),
+        width: 32,
+        height: 32,
+        fps: Some(10.0),
+        start: Some(0.0),
+        end: Some(4.0),
+        ..Default::default()
+    };
+    let frames = StoryboardFrames::new_without_media(&request(true)).unwrap();
+    let paths = sprite_paths(&frames);
+    assert!(
+        paths.iter().any(|path| path.contains("followpoint")),
+        "{paths:?}"
+    );
+    assert!(
+        paths.iter().any(|path| path.contains("cursor")),
+        "{paths:?}"
+    );
+    let frames = StoryboardFrames::new_without_media(&request(false)).unwrap();
+    let paths = sprite_paths(&frames);
+    assert!(
+        !paths.iter().any(|path| path.contains("followpoint")),
+        "{paths:?}"
+    );
+    assert!(
+        paths.iter().any(|path| path.contains("hitcircle")),
+        "{paths:?}"
+    );
+    assert!(
+        paths.iter().any(|path| path.contains("cursor")),
+        "{paths:?}"
+    );
+    let _ = osb_core::io::remove_dir_all(&directory);
+}
+
+#[test]
 fn rate_mods_scale_the_export_timeline_and_audio() {
     let mut request = storyboard("out.mp4");
     request.mods = Some(vec!["DT".to_string()]);
@@ -720,6 +926,14 @@ fn storyboard_export_resolves_hardware_acceleration_setting() {
         .save(directory.join("dot.png"))
         .unwrap();
     let mut request = native_request(&directory, "gpu.gif", None);
+    assert!(request.hardware_acceleration);
+    let default_frames = StoryboardFrames::new(&request).unwrap();
+    assert_eq!(
+        default_frames.resolution,
+        osb_runtime::common::StoryboardField::SIZE_WIDESCREEN
+    );
+    let expected = osb_gpu::probe(&osb_gpu::GpuOptions::default()).is_some();
+    assert_eq!(default_frames.hardware_accelerated(), expected);
     request.hardware_acceleration = false;
     assert!(!StoryboardFrames::new(&request)
         .unwrap()
@@ -751,4 +965,264 @@ fn says_where_to_get_ffmpeg_when_it_is_missing() {
     })
     .unwrap_err();
     assert!(error.contains("`ffprobePath`"), "{error}");
+}
+
+#[test]
+fn gif_and_frame_exports_include_skin_gameplay_on_the_foreground_layer() {
+    let directory = osb_core::io::temp_dir_guard("osbtk-media-gif-gameplay").unwrap();
+    let skin = directory.join("skin");
+    std::fs::create_dir_all(&skin).unwrap();
+    std::fs::write(skin.join("skin.ini"), "[Colours]\nCombo1: 255, 0, 0\n").unwrap();
+    let runtime = osb_runtime::mapset::parse_osu(
+        "osu file format v14\n\n[General]\nAudioFilename: song.wav\n\n[Difficulty]\nApproachRate: 8\nCircleSize: 4\nOverallDifficulty: 7\n\n[TimingPoints]\n0,500,4,1,0,80,1,0\n\n[HitObjects]\n128,96,500,1,0,0:0:0:0:\n256,192,1000,2,0,L|356:192,1,100,0:0:0:0:\n",
+    )
+    .unwrap();
+    let mut request = StoryboardVideoRequest {
+        text: "[Events]\nSprite,Overlay,Centre,\"dot.png\",320,240\n F,0,0,400,1,1\n".to_string(),
+        output: directory.join("frames").to_string_lossy().into_owned(),
+        beatmap: Some(osb_api::Beatmap::from(&runtime)),
+        skin_path: Some(skin.to_string_lossy().into_owned()),
+        mods: Some(Vec::new()),
+        hitsounds: Some(false),
+        width: 16,
+        height: 16,
+        fps: Some(5.0),
+        start: Some(0.0),
+        end: Some(0.4),
+        ..Default::default()
+    };
+    let mut frames = StoryboardFrames::new_without_media(&request).unwrap();
+    assert_eq!(frames.frame_count(), 2);
+    let foreground = frames.storyboard.layer(OsbLayer::Foreground);
+    assert!(
+        foreground
+            .sprites()
+            .iter()
+            .any(|sprite| sprite.texture_path.contains("hitcircle")),
+        "gameplay should be rendered on the Foreground layer by default"
+    );
+    assert!(
+        foreground.sprites().iter().any(|sprite| {
+            sprite.texture_path.contains("hitcircle")
+                && sprite.initial_color.r > 0.99
+                && sprite.initial_color.g < 0.01
+        }),
+        "skin combo colour should tint hit circles"
+    );
+    let overlay = frames.storyboard.layer(OsbLayer::Overlay);
+    assert!(
+        overlay
+            .sprites()
+            .iter()
+            .all(|sprite| !sprite.texture_path.contains("hitcircle")),
+        "gameplay should not be drawn on the Overlay layer by default"
+    );
+
+    let result = export_storyboard_frames(&request).unwrap();
+    assert_eq!(result.count, 2);
+    assert!(directory.join("frames/frame_0000.png").exists());
+    assert!(directory.join("frames/frame_0001.png").exists());
+    let gif = directory.join("storyboard.gif");
+    request.output = gif.to_string_lossy().into_owned();
+    let info = export_storyboard_gif(&request).unwrap();
+    assert_eq!(info.format, "gif");
+    assert_eq!((info.width, info.height), (16, 16));
+    assert!(gif.exists());
+}
+
+#[test]
+fn media_gameplay_options_merge_flat_nested_dim_and_element_toggles() {
+    let runtime = osb_runtime::mapset::parse_osu(
+        "osu file format v14\n\n[General]\nAudioFilename: song.wav\n\n[Difficulty]\nApproachRate: 8\nCircleSize: 4\n\n[TimingPoints]\n0,500,4,1,0,80,1,0\n\n[HitObjects]\n128,96,500,1,0,0:0:0:0:\n",
+    )
+    .unwrap();
+    let beatmap = osb_api::Beatmap::from(&runtime);
+    let mut request = StoryboardVideoRequest {
+        text: "[Events]\nSprite,Foreground,Centre,\"dot.png\",320,240\n F,0,0,400,1,1\n"
+            .to_string(),
+        output: "out.mp4".to_string(),
+        beatmap: Some(beatmap),
+        mods: Some(Vec::new()),
+        hitsounds: Some(false),
+        width: 16,
+        height: 16,
+        fps: Some(5.0),
+        start: Some(0.0),
+        end: Some(0.2),
+        storyboard_dim: Some(50.0),
+        ..Default::default()
+    };
+    request.gameplay = Some(osb_api::GameplayOptions {
+        elements: osb_api::GameplayElementToggles {
+            approach_circle: false,
+            ..Default::default()
+        },
+        ..Default::default()
+    });
+    let mut frames = StoryboardFrames::new_without_media(&request).unwrap();
+    let sprites: Vec<_> = frames
+        .storyboard
+        .layer(OsbLayer::Foreground)
+        .sprites()
+        .to_vec();
+    assert!(!sprites
+        .iter()
+        .any(|sprite| sprite.texture_path.contains("approachcircle")));
+    let dim = sprites
+        .iter()
+        .find(|sprite| {
+            sprite.initial_color.r == 0.0
+                && sprite.initial_color.g == 0.0
+                && sprite.initial_color.b == 0.0
+        })
+        .expect("dim overlay");
+    assert!((dim.initial_color.a - 0.5).abs() < 1e-9);
+
+    request.storyboard_dim = None;
+    request.gameplay = Some(osb_api::GameplayOptions {
+        storyboard_dim: Some(25.0),
+        approach_circle: false,
+        ..Default::default()
+    });
+    let mut frames = StoryboardFrames::new_without_media(&request).unwrap();
+    let sprites: Vec<_> = frames
+        .storyboard
+        .layer(OsbLayer::Foreground)
+        .sprites()
+        .to_vec();
+    assert!(!sprites
+        .iter()
+        .any(|sprite| sprite.texture_path.contains("approachcircle")));
+    let dim = sprites
+        .iter()
+        .find(|sprite| {
+            sprite.initial_color.r == 0.0
+                && sprite.initial_color.g == 0.0
+                && sprite.initial_color.b == 0.0
+        })
+        .expect("dim overlay");
+    assert!((dim.initial_color.a - 0.25).abs() < 1e-9);
+}
+
+#[test]
+fn storyboard_frames_prepare_slider_hitsounds_with_ticks() {
+    let directory = osb_core::io::temp_dir_guard("osbtk-media-slider-hitsounds").unwrap();
+    let runtime = osb_runtime::mapset::parse_osu(
+        "osu file format v14\n\n[General]\nAudioFilename: song.wav\n\n[TimingPoints]\n0,500,4,2,0,80,1,0\n\n[HitObjects]\n200,200,500,2,0,L|400:200,2,280,0|8|0,0:0|2:0:2:50|0:0,0:0:0:0:\n",
+    )
+    .unwrap();
+    let request = StoryboardVideoRequest {
+        text: "[Events]\nSprite,Foreground,Centre,\"dot.png\",320,240\n F,0,0,400,1,1\n"
+            .to_string(),
+        output: directory.join("out.mp4").to_string_lossy().into_owned(),
+        beatmap: Some(osb_api::Beatmap::from(&runtime)),
+        mods: Some(Vec::new()),
+        hitobjects: Some(false),
+        hitsounds: Some(true),
+        skin_hitsounds: Some(true),
+        width: 16,
+        height: 16,
+        fps: Some(5.0),
+        start: Some(0.0),
+        end: Some(2.5),
+        embed_metadata: Some(false),
+        embed_thumbnail: Some(false),
+        ..Default::default()
+    };
+    let frames = StoryboardFrames::new(&request).unwrap();
+    let track = frames.hitsound_path.as_deref().expect("hitsound track");
+    assert!(std::path::Path::new(track).exists(), "{track}");
+    let args = frames.ffmpeg_args(&request).join(" ");
+    assert!(args.contains(track), "{args}");
+    assert!(args.contains("-map 1:a:0"), "{args}");
+}
+
+#[test]
+fn opacity_options_fade_flattened_storyboard_and_gameplay_composites() {
+    let directory = osb_core::io::temp_dir_guard("osbtk-media-opacity").unwrap();
+    image::RgbaImage::from_pixel(8, 8, image::Rgba([255, 0, 0, 255]))
+        .save(directory.join("red.png"))
+        .unwrap();
+    image::RgbaImage::from_pixel(8, 8, image::Rgba([0, 0, 255, 255]))
+        .save(directory.join("blue.png"))
+        .unwrap();
+    image::RgbaImage::from_pixel(854, 480, image::Rgba([255, 0, 0, 255]))
+        .save(directory.join("redbg.png"))
+        .unwrap();
+
+    // Two opaque overlapping storyboard sprites grouped at 50% opacity: the
+    // blue sprite must hide the red one inside the group rather than blending
+    // with the red's per-sprite fade (which would produce purple).
+    let request = |storyboard_opacity: Option<f64>| {
+        StoryboardVideoRequest {
+        text: "[Events]\nSprite,Foreground,Centre,\"red.png\",4,4\nSprite,Foreground,Centre,\"blue.png\",4,4\n"
+            .to_string(),
+        resource_dir: directory.to_string_lossy().into_owned(),
+        output: "opacity.png".to_string(),
+        width: 8,
+        height: 8,
+        resolution_x: Some(8.0),
+        resolution_y: Some(8.0),
+        fps: Some(10.0),
+        start: Some(0.0),
+        end: Some(0.1),
+        storyboard_opacity,
+        ..Default::default()
+    }
+    };
+    let frames = StoryboardFrames::new_without_media(&request(None)).unwrap();
+    assert_eq!(&frames.render(0)[0..4], &[0, 0, 255, 255]);
+    let frames = StoryboardFrames::new_without_media(&request(Some(0.5))).unwrap();
+    assert_eq!(&frames.render(0)[0..4], &[0, 0, 255, 128]);
+    let frames = StoryboardFrames::new_without_media(&request(Some(0.0))).unwrap();
+    assert_eq!(&frames.render(0)[0..4], &[0, 0, 0, 0]);
+
+    // Gameplay composite opacity blends the whole hit-object group over the
+    // storyboard background.
+    let runtime = osb_runtime::mapset::parse_osu(
+        "osu file format v14\n\n[General]\nAudioFilename: song.wav\n\n[Difficulty]\nApproachRate: 5\nCircleSize: 0\nOverallDifficulty: 5\n\n[TimingPoints]\n0,500,4,1,0,80,1,0\n\n[HitObjects]\n256,96,1000,1,0,0:0:0:0:\n",
+    )
+    .unwrap();
+    let gameplay_request = |gameplay_opacity: Option<f64>| StoryboardVideoRequest {
+        text: "[Events]\nSprite,Background,TopLeft,\"redbg.png\",0,0\n".to_string(),
+        resource_dir: directory.to_string_lossy().into_owned(),
+        output: "gameplay-opacity.png".to_string(),
+        beatmap: Some(osb_api::Beatmap::from(&runtime)),
+        mods: Some(Vec::new()),
+        replay_mode: Some(osb_api::media::ReplayMode::None),
+        hitsounds: Some(false),
+        width: 320,
+        height: 180,
+        fps: Some(10.0),
+        start: Some(0.0),
+        end: Some(1.1),
+        gameplay_opacity,
+        ..Default::default()
+    };
+    let pixel = |frame: &[u8], x: usize, y: usize| -> [u8; 4] {
+        let index = (y * 320 + x) * 4;
+        [
+            frame[index],
+            frame[index + 1],
+            frame[index + 2],
+            frame[index + 3],
+        ]
+    };
+    // Playfield (256, 96) maps to storyboard (320, 152) -> output (160, 57).
+    let frames = StoryboardFrames::new_without_media(&gameplay_request(None)).unwrap();
+    let opaque = pixel(&frames.render(0), 160, 57);
+    assert!(opaque[1] > 150, "{opaque:?}");
+    let frames = StoryboardFrames::new_without_media(&gameplay_request(Some(0.5))).unwrap();
+    let half = pixel(&frames.render(0), 160, 57);
+    assert!(
+        half[1] > 30 && half[1] < opaque[1] - 20,
+        "{half:?} vs {opaque:?}"
+    );
+    let frames = StoryboardFrames::new_without_media(&gameplay_request(Some(0.0))).unwrap();
+    let transparent = pixel(&frames.render(0), 160, 57);
+    assert!(
+        transparent[0] > 200 && transparent[1] < 40,
+        "{transparent:?}"
+    );
+    let _ = osb_core::io::remove_dir_all(&directory);
 }

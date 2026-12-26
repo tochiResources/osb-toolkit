@@ -13,11 +13,13 @@
 //   --width N --height N --fps N --start S --end S --audio FILE --crf N
 //   --preset ultrafast|veryfast|faster|fast|medium|slow|slower|veryslow
 //
-// Full-map preset (Angelic Layer fixture, 1920x1080, complete 321 s map):
+// Full-map preset (Angelic Layer fixture, 1920x1080, preview time to 321 s):
 //   yarn render:video:full [resourceDir] [output.mp4]
-// It uses the hardest `.osu` in the resource folder (override with
-// `--beatmap FILE`) to render the gameplay hit objects and mix map/skin
-// hitsounds; pass `--no-hitobjects` or `--no-hitsounds` to disable those.
+// Exports start at the beatmap's PreviewTime by default; pass `--start S` to
+// override (for example `--start 0` for the start of the map). The preset
+// uses the hardest `.osu` in the resource folder (override with `--beatmap
+// FILE`) to render the gameplay hit objects and mix map/skin hitsounds; pass
+// `--no-hitobjects` or `--no-hitsounds` to disable those.
 // The resource directory defaults to `fixtures/storyboards/2301567` (or
 // `OSBTK_VIDEO_RESOURCE_DIR`); pass another mapset folder so textures and the
 // map audio are available. Flags override the defaults:
@@ -493,7 +495,8 @@ interface RenderDefaults {
     width: number;
     height: number;
     fps: number;
-    start: number;
+    /** Explicit start time in seconds; omit to use the beatmap preview time. */
+    start?: number;
     end?: number;
     audioPath?: string;
     beatmapPath?: string;
@@ -557,12 +560,17 @@ async function renderFile(
     const width = Math.round(numberOption("--width", defaults.width));
     const height = Math.round(numberOption("--height", defaults.height));
     const fps = numberOption("--fps", defaults.fps);
-    const start = numberOption("--start", defaults.start);
+    const startOption = option("--start");
+    const start =
+        startOption !== undefined
+            ? Number.parseFloat(startOption)
+            : defaults.start;
     const crf = Math.round(numberOption("--crf", defaults.crf ?? 20));
     const endOption = option("--end");
     const end = endOption !== undefined ? Number.parseFloat(endOption) : defaults.end;
     const audioPath = option("--audio") ?? defaults.audioPath;
-    const beatmapPath = option("--beatmap") ?? defaults.beatmapPath;
+    const beatmapPath =
+        option("--beatmap") ?? defaults.beatmapPath ?? findHardestBeatmap(resourceDir);
     const beatmap = beatmapPath ? loadBeatmap(beatmapPath) : undefined;
     const mapsetPath = option("--mapset") ?? defaults.mapsetPath;
     const hitobjects = process.argv.includes("--no-hitobjects")
@@ -591,7 +599,7 @@ async function renderFile(
         width,
         height,
         fps,
-        start,
+        ...(start !== undefined && Number.isFinite(start) ? { start } : {}),
         crf,
         ...(end !== undefined && Number.isFinite(end) ? { end } : {}),
         ...(audioPath ? { audioPath } : {}),
@@ -674,7 +682,6 @@ async function renderExisting(positional: string[]): Promise<void> {
         width: 640,
         height: 480,
         fps: 30,
-        start: 0,
     });
 }
 
@@ -710,7 +717,6 @@ async function renderFull(positional: string[]): Promise<void> {
         width: 1920,
         height: 1080,
         fps: 30,
-        start: 0,
         end: 321,
         audioPath,
         beatmapPath,

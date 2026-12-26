@@ -98,6 +98,19 @@ pub struct OsbSprite {
     active_group: Option<ActiveGroup>,
 }
 
+impl Loop {
+    /// A loop group spanning `[start_time, end_time]`, repeated `count` times.
+    pub fn new(start_time: f64, end_time: f64, count: i32, loop_type: OsbLoopType) -> Self {
+        Loop {
+            start_time,
+            end_time,
+            loop_type,
+            count,
+            commands: HashMap::new(),
+        }
+    }
+}
+
 impl OsbSprite {
     pub fn new(texture_path: impl Into<String>, origin: OsbOrigin) -> Self {
         OsbSprite {

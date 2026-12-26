@@ -3,6 +3,7 @@ use std::collections::HashMap;
 use rayon::prelude::*;
 
 use crate::assets::TextureStore;
+use crate::common::StoryboardField;
 use crate::math::Vec2;
 use crate::storyboarding::{OsbOrigin, Storyboard};
 
@@ -49,8 +50,91 @@ impl RenderOptions {
     }
 }
 
+/// One flattened rendering group for [`render_passes`]: every sprite of
+/// `storyboard` is composited together first, then the group's resulting
+/// image is blended at `opacity`.
+pub struct RenderPass<'a> {
+    pub storyboard: &'a Storyboard,
+    pub opacity: f64,
+}
+
+impl<'a> RenderPass<'a> {
+    pub fn new(storyboard: &'a Storyboard, opacity: f64) -> Self {
+        RenderPass {
+            storyboard,
+            opacity,
+        }
+    }
+}
+
+/// Renders several flattened groups in order, blending each group's composite
+/// at its own opacity. This keeps translucent groups from showing through
+/// their own overlapping sprites (unlike multiplying each sprite's alpha).
+pub fn render_passes(
+    passes: &[RenderPass<'_>],
+    resolution: Vec2,
+    textures: &TextureStore,
+    options: RenderOptions,
+) -> Vec<u8> {
+    let width = options.width as usize;
+    let height = options.height as usize;
+    if width == 0 || height == 0 {
+        return Vec::new();
+    }
+    let mut output = vec![0u8; width * height * 4];
+    let mut has_content = false;
+    for pass in passes {
+        let opacity = pass.opacity.clamp(0.0, 1.0);
+        if opacity <= 0.0 || !opacity.is_finite() {
+            continue;
+        }
+        let source = render(pass.storyboard, resolution, textures, options.clone());
+        if !has_content && opacity >= 1.0 {
+            output = source;
+            has_content = true;
+            continue;
+        }
+        blend_over(&mut output, &source, opacity);
+        has_content = true;
+    }
+    output
+}
+
+/// Source-over blends a non-premultiplied RGBA `source` frame over `output`
+/// with the source alpha multiplied by `opacity`.
+fn blend_over(output: &mut [u8], source: &[u8], opacity: f64) {
+    for index in (0..output.len().min(source.len())).step_by(4) {
+        let dst = &mut output[index..index + 4];
+        let src = &source[index..index + 4];
+        let source_alpha = src[3] as f64 / 255.0 * opacity;
+        if source_alpha <= 0.0 {
+            continue;
+        }
+        let dst_alpha = dst[3] as f64 / 255.0;
+        let inv = 1.0 - source_alpha;
+        let out_alpha = source_alpha + dst_alpha * inv;
+        if out_alpha <= 0.0 {
+            dst.copy_from_slice(&[0, 0, 0, 0]);
+            continue;
+        }
+        let dst_weight = dst_alpha * inv;
+        for channel in 0..3 {
+            let src_c = src[channel] as f64 / 255.0;
+            let dst_c = dst[channel] as f64 / 255.0;
+            dst[channel] = clamp8((src_c * source_alpha + dst_c * dst_weight) / out_alpha);
+        }
+        dst[3] = clamp8(out_alpha);
+    }
+}
+
 /// Composites every visible sprite of `storyboard` into an RGBA8 frame at
-/// `options.time`, scaling from the storyboard `resolution`.
+/// `options.time`, uniformly scaling the storyboard `resolution` field to fit
+/// the output while preserving aspect ratio.
+///
+/// Storyboard coordinates are always centered on [`StoryboardField::CENTRE`]
+/// (`320, 240`). A `640x480` compact field spans `0..640 x 0..480`; the default
+/// `854x480` widescreen field spans `(-107, 0)..(747, 480)`, so widescreen
+/// content fills a 16:9 output without stretching.
 ///
 /// The frame is split into horizontal bands that render concurrently; each
 /// band draws every sprite clipped to its rows, matching single-threaded output.
@@ -65,24 +149,15 @@ pub fn render(
     if width == 0 || height == 0 {
         return Vec::new();
     }
+    let (scale, offset) = view_transform(resolution, options.width, options.height);
     if let Some(gpu_options) = &options.gpu {
-        if let Ok(Some(frame)) = render_gpu(storyboard, resolution, textures, &options, gpu_options)
+        if let Ok(Some(frame)) =
+            render_gpu(storyboard, textures, &options, gpu_options, scale, offset)
         {
             return frame;
         }
     }
     let mut frame = vec![0u8; width * height * 4];
-
-    let scale_x = if resolution.x == 0.0 {
-        1.0
-    } else {
-        options.width as f64 / resolution.x
-    };
-    let scale_y = if resolution.y == 0.0 {
-        1.0
-    } else {
-        options.height as f64 / resolution.y
-    };
 
     let bands = resolve_bands(options.concurrency, height);
     let rows_per_band = height.div_ceil(bands);
@@ -96,7 +171,7 @@ pub fn render(
             let band_rows = chunk.len() / (width * 4);
             for layer in storyboard.layers() {
                 for sprite in layer.sprites() {
-                    if sprite.exclude {
+                    if sprite.exclude || !sprite.is_alive_at(options.time) {
                         continue;
                     }
                     let animation_path = sprite.animation_texture_path_at(options.time);
@@ -108,8 +183,8 @@ pub fn render(
                         continue;
                     };
                     draw_sprite(
-                        chunk, width, row_start, band_rows, &options, sprite, texture, scale_x,
-                        scale_y,
+                        chunk, width, row_start, band_rows, &options, sprite, texture, scale,
+                        offset,
                     );
                 }
             }
@@ -118,19 +193,52 @@ pub fn render(
     frame
 }
 
+/// Uniform scale and output-space offset for a playfield `resolution`: the
+/// storyboard stays aspect-correct, centered in the output frame.
+fn view_transform(resolution: Vec2, width: u32, height: u32) -> (f64, Vec2) {
+    let field_x = if resolution.x.is_finite() && resolution.x > 0.0 {
+        resolution.x
+    } else {
+        width as f64
+    };
+    let field_y = if resolution.y.is_finite() && resolution.y > 0.0 {
+        resolution.y
+    } else {
+        height as f64
+    };
+    let scale = (width as f64 / field_x).min(height as f64 / field_y);
+    // The canonical widescreen field (854x480) is centered on the storyboard
+    // centre (320, 240), so its bounds span -107..747 in x. Other/custom field
+    // sizes keep a zero-based coordinate domain centered on their own half size.
+    let (center_x, center_y) = if (field_x - StoryboardField::SIZE_WIDESCREEN.x).abs() < 0.5
+        && (field_y - StoryboardField::HEIGHT).abs() < 0.5
+    {
+        (StoryboardField::CENTRE.x, StoryboardField::CENTRE.y)
+    } else {
+        (field_x * 0.5, field_y * 0.5)
+    };
+    let offset = Vec2::new(
+        width as f64 * 0.5 - center_x * scale,
+        height as f64 * 0.5 - center_y * scale,
+    );
+    (scale, offset)
+}
+
+#[allow(clippy::too_many_arguments)]
 fn render_gpu(
     storyboard: &Storyboard,
-    resolution: Vec2,
     textures: &TextureStore,
     options: &RenderOptions,
     gpu_options: &osb_gpu::GpuOptions,
+    view_scale: f64,
+    offset: Vec2,
 ) -> Result<Option<Vec<u8>>, osb_gpu::GpuError> {
     let mut texture_indices: HashMap<String, usize> = HashMap::new();
     let mut gpu_textures: Vec<osb_gpu::SpriteTexture<'_>> = Vec::new();
     let mut gpu_sprites: Vec<osb_gpu::RenderSprite> = Vec::new();
     for layer in storyboard.layers() {
         for sprite in layer.sprites() {
-            if sprite.exclude {
+            if sprite.exclude || !sprite.is_alive_at(options.time) {
                 continue;
             }
             let animation_path = sprite.animation_texture_path_at(options.time);
@@ -173,10 +281,14 @@ fn render_gpu(
                 texture.width as f64,
                 texture.height as f64,
             ) + sprite.anchor_at(options.time);
+            let screen_position = Vec2::new(
+                offset.x + position.x * view_scale,
+                offset.y + position.y * view_scale,
+            );
             gpu_sprites.push(osb_gpu::RenderSprite {
                 texture: index,
-                position: [position.x as f32, position.y as f32],
-                scale: [scale.x as f32, scale.y as f32],
+                position: [screen_position.x as f32, screen_position.y as f32],
+                scale: [(scale.x * view_scale) as f32, (scale.y * view_scale) as f32],
                 anchor: [anchor_vec.x as f32, anchor_vec.y as f32],
                 rotation: rotation as f32,
                 color: [
@@ -191,11 +303,14 @@ fn render_gpu(
             });
         }
     }
+    // Sprites were transformed into output pixel space above, so the GPU
+    // viewport resolution is the output size itself.
+    let viewport = [options.width as f32, options.height as f32];
     osb_gpu::render_sprites(
         gpu_options,
         options.width,
         options.height,
-        [resolution.x as f32, resolution.y as f32],
+        viewport,
         &gpu_textures,
         &gpu_sprites,
     )
@@ -221,9 +336,12 @@ fn draw_sprite(
     options: &RenderOptions,
     sprite: &crate::storyboarding::OsbSprite,
     texture: &crate::assets::Texture,
-    scale_x: f64,
-    scale_y: f64,
+    view_scale: f64,
+    offset: Vec2,
 ) {
+    if !sprite.is_alive_at(options.time) {
+        return;
+    }
     let opacity = sprite.opacity_at(options.time);
     if opacity <= 0.0 {
         return;
@@ -254,7 +372,10 @@ fn draw_sprite(
     let (sin, cos) = (-rotation).sin_cos();
 
     let to_texel = |output_x: f64, output_y: f64| -> Option<Vec2> {
-        let osu = Vec2::new(output_x / scale_x, output_y / scale_y);
+        let osu = Vec2::new(
+            (output_x - offset.x) / view_scale,
+            (output_y - offset.y) / view_scale,
+        );
         let v = osu - position;
         let u = Vec2::new(v.x * cos - v.y * sin, v.x * sin + v.y * cos);
         let local = Vec2::new(u.x + anchor.x, u.y + anchor.y);
@@ -287,8 +408,8 @@ fn draw_sprite(
             corner.x * rot_sin + corner.y * rot_cos,
         );
         let output = Vec2::new(
-            (position.x + rotated.x) * scale_x,
-            (position.y + rotated.y) * scale_y,
+            offset.x + (position.x + rotated.x) * view_scale,
+            offset.y + (position.y + rotated.y) * view_scale,
         );
         min_x = min_x.min(output.x);
         min_y = min_y.min(output.y);
@@ -366,10 +487,13 @@ mod tests {
         let mut storyboard = Storyboard::new();
         storyboard
             .layer(OsbLayer::Background)
-            .create_sprite("sb/white.png", OsbOrigin::TopLeft)
+            .create_sprite_at("sb/white.png", OsbOrigin::TopLeft, Vec2::ZERO)
             .fade(0.0, 1.0, 1.0, 1.0, crate::animations::OsbEasing::None);
         let mut textures = TextureStore::new();
-        textures.insert("sb/white.png", Texture::new(1, 1, vec![255, 0, 0, 255]));
+        textures.insert(
+            "sb/white.png",
+            Texture::new(2, 2, [255, 0, 0, 255].repeat(4)),
+        );
         render(
             &storyboard,
             Vec2::new(2.0, 2.0),
@@ -385,9 +509,132 @@ mod tests {
     }
 
     #[test]
+    fn sprites_are_not_drawn_outside_their_command_lifetime() {
+        let mut storyboard = Storyboard::new();
+        storyboard
+            .layer(OsbLayer::Background)
+            .create_sprite_at("sb/white.png", OsbOrigin::TopLeft, Vec2::ZERO)
+            .fade(0.0, 100.0, 1.0, 1.0, crate::animations::OsbEasing::None);
+        let mut textures = TextureStore::new();
+        textures.insert(
+            "sb/white.png",
+            Texture::new(2, 2, [255, 0, 0, 255].repeat(4)),
+        );
+        let options = |time: f64| RenderOptions {
+            width: 2,
+            height: 2,
+            time,
+            concurrency: Concurrency::Off,
+            gpu: None,
+        };
+        let inside = render(&storyboard, Vec2::new(2.0, 2.0), &textures, options(50.0));
+        assert_eq!(&inside[0..4], &[255, 0, 0, 255]);
+        let after = render(&storyboard, Vec2::new(2.0, 2.0), &textures, options(500.0));
+        assert!(after.iter().all(|&byte| byte == 0));
+    }
+
+    #[test]
     fn solid_sprite_fills_expected_region() {
         let frame = solid_frame(Concurrency::Off);
         assert_eq!(&frame[0..4], &[255, 0, 0, 255]);
+    }
+
+    fn square_sprite(origin: OsbOrigin, position: Vec2, side: u32) -> (Storyboard, TextureStore) {
+        let mut storyboard = Storyboard::new();
+        storyboard
+            .layer(OsbLayer::Foreground)
+            .create_sprite_at("sb/square.png", origin, position);
+        let mut textures = TextureStore::new();
+        let mut pixels = Vec::new();
+        for _ in 0..side * side {
+            pixels.extend_from_slice(&[255, 0, 0, 255]);
+        }
+        textures.insert("sb/square.png", Texture::new(side, side, pixels));
+        (storyboard, textures)
+    }
+
+    fn red_bounds(frame: &[u8], width: u32, height: u32) -> Option<(u32, u32, u32, u32)> {
+        let mut bounds: Option<(u32, u32, u32, u32)> = None;
+        for y in 0..height {
+            for x in 0..width {
+                let index = ((y * width + x) * 4) as usize;
+                if frame[index] > 200 && frame[index + 3] > 0 {
+                    bounds = Some(match bounds {
+                        Some((min_x, min_y, max_x, max_y)) => {
+                            (min_x.min(x), min_y.min(y), max_x.max(x), max_y.max(y))
+                        }
+                        None => (x, y, x, y),
+                    });
+                }
+            }
+        }
+        bounds
+    }
+
+    #[test]
+    fn render_preserves_aspect_ratio_and_centers_the_playfield() {
+        let (storyboard, textures) = square_sprite(OsbOrigin::TopLeft, Vec2::ZERO, 32);
+        let frame = render(
+            &storyboard,
+            Vec2::new(640.0, 480.0),
+            &textures,
+            RenderOptions::new(640, 360, 0.0),
+        );
+        let Some((min_x, min_y, max_x, max_y)) = red_bounds(&frame, 640, 360) else {
+            panic!("sprite was not drawn");
+        };
+        // A 640x480 playfield fits a 640x360 frame at 0.75 scale with an
+        // 80px horizontal margin: the 32px square stays 24x24 at (80, 0).
+        assert_eq!(
+            (min_x, min_y, max_x - min_x + 1, max_y - min_y + 1),
+            (80, 0, 24, 24)
+        );
+
+        let (storyboard, textures) = square_sprite(OsbOrigin::Centre, Vec2::new(320.0, 240.0), 32);
+        let frame = render(
+            &storyboard,
+            Vec2::new(640.0, 480.0),
+            &textures,
+            RenderOptions::new(640, 360, 0.0),
+        );
+        let Some((min_x, min_y, max_x, max_y)) = red_bounds(&frame, 640, 360) else {
+            panic!("centred sprite was not drawn");
+        };
+        assert_eq!(
+            (min_x, min_y, max_x - min_x + 1, max_y - min_y + 1),
+            (308, 168, 24, 24)
+        );
+
+        // The widescreen field spans x = -107..747 around the same centre.
+        let (storyboard, textures) = square_sprite(OsbOrigin::TopLeft, Vec2::new(-107.0, 0.0), 32);
+        let frame = render(
+            &storyboard,
+            StoryboardField::SIZE_WIDESCREEN,
+            &textures,
+            RenderOptions::new(640, 360, 0.0),
+        );
+        let Some((min_x, min_y, max_x, max_y)) = red_bounds(&frame, 640, 360) else {
+            panic!("widescreen sprite was not drawn");
+        };
+        assert_eq!(
+            (min_x, min_y, max_x - min_x + 1, max_y - min_y + 1),
+            (0, 0, 24, 24)
+        );
+
+        let (storyboard, textures) = square_sprite(OsbOrigin::Centre, Vec2::new(320.0, 240.0), 32);
+        let gpu_frame = render(
+            &storyboard,
+            Vec2::new(640.0, 480.0),
+            &textures,
+            RenderOptions::new(640, 360, 0.0).with_gpu(Some(osb_gpu::GpuOptions::default())),
+        );
+        let Some((min_x, min_y, max_x, max_y)) = red_bounds(&gpu_frame, 640, 360) else {
+            panic!("gpu or fallback sprite was not drawn");
+        };
+        assert_eq!(
+            (min_x, min_y, max_x - min_x + 1, max_y - min_y + 1),
+            (308, 168, 24, 24)
+        );
     }
 
     #[test]
@@ -420,9 +667,11 @@ mod tests {
 
     fn top_left_red_frame(anchor: Vec2) -> Vec<u8> {
         let mut storyboard = Storyboard::new();
-        let sprite = storyboard
-            .layer(OsbLayer::Background)
-            .create_sprite("sb/corner.png", OsbOrigin::TopLeft);
+        let sprite = storyboard.layer(OsbLayer::Background).create_sprite_at(
+            "sb/corner.png",
+            OsbOrigin::TopLeft,
+            Vec2::ZERO,
+        );
         sprite.set_anchor(anchor);
         let mut textures = TextureStore::new();
         // A 2x2 texture with only the top-left texel opaque red.
@@ -440,6 +689,64 @@ mod tests {
             &textures,
             RenderOptions::new(4, 4, 0.0),
         )
+    }
+
+    #[test]
+    fn grouped_passes_blend_whole_composites_at_their_opacity() {
+        let mut textures = TextureStore::new();
+        textures.insert("sb/red.png", Texture::new(2, 2, [255, 0, 0, 255].repeat(4)));
+        textures.insert(
+            "sb/blue.png",
+            Texture::new(2, 2, [0, 0, 255, 255].repeat(4)),
+        );
+        let mut first = Storyboard::new();
+        first.layer(OsbLayer::Foreground).create_sprite_at(
+            "sb/red.png",
+            OsbOrigin::TopLeft,
+            Vec2::ZERO,
+        );
+        first.layer(OsbLayer::Foreground).create_sprite_at(
+            "sb/blue.png",
+            OsbOrigin::TopLeft,
+            Vec2::ZERO,
+        );
+        let options = RenderOptions {
+            width: 2,
+            height: 2,
+            time: 0.0,
+            concurrency: Concurrency::Off,
+            gpu: None,
+        };
+        let frame = render_passes(
+            &[RenderPass::new(&first, 0.5)],
+            Vec2::new(2.0, 2.0),
+            &textures,
+            options.clone(),
+        );
+        // The blue sprite hides the red sprite inside the group; the group
+        // itself is then half-transparent, so no red bleeds through.
+        assert_eq!(&frame[0..4], &[0, 0, 255, 128]);
+
+        let mut second = Storyboard::new();
+        second.layer(OsbLayer::Foreground).create_sprite_at(
+            "sb/red.png",
+            OsbOrigin::TopLeft,
+            Vec2::ZERO,
+        );
+        let mut third = Storyboard::new();
+        third.layer(OsbLayer::Foreground).create_sprite_at(
+            "sb/blue.png",
+            OsbOrigin::TopLeft,
+            Vec2::ZERO,
+        );
+        let frame = render_passes(
+            &[RenderPass::new(&second, 1.0), RenderPass::new(&third, 0.5)],
+            Vec2::new(2.0, 2.0),
+            &textures,
+            options,
+        );
+        // Half-opaque blue over opaque red blends the two passes over each other.
+        assert_eq!(&frame[0..4], &[128, 0, 128, 255]);
     }
 
     #[test]

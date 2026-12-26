@@ -81,11 +81,19 @@ impl Default for ProcessingSettings {
 
 impl ProcessingSettings {
     pub fn gpu_options(&self) -> osb_gpu::GpuOptions {
+        // Auto mode only picks hardware adapters. Software adapters listed by
+        // `Media.gpuAdapters` become selectable when the caller explicitly
+        // names one with `gpuIndex` or `gpuAdapter`.
+        let explicit_selection = self.gpu_index.is_some()
+            || self
+                .gpu_adapter
+                .as_deref()
+                .is_some_and(|name| !name.trim().is_empty());
         osb_gpu::GpuOptions {
             adapter_name: self.gpu_adapter.clone(),
             adapter_index: self.gpu_index,
             max_vram_mb: self.max_gpu_vram_mb,
-            allow_software: false,
+            allow_software: explicit_selection,
         }
     }
 }
@@ -262,6 +270,27 @@ mod tests {
         assert!(no_hardware
             .gpu_only_skip_reason()
             .contains("hardware acceleration"));
+
+        let auto_options = ProcessingSettings::default().gpu_options();
+        assert!(!auto_options.allow_software);
+        let explicit = ProcessingSettings {
+            gpu_index: Some(0),
+            ..Default::default()
+        }
+        .gpu_options();
+        assert!(explicit.allow_software);
+        let named = ProcessingSettings {
+            gpu_adapter: Some("llvmpipe".to_string()),
+            ..Default::default()
+        }
+        .gpu_options();
+        assert!(named.allow_software);
+        let blank = ProcessingSettings {
+            gpu_adapter: Some("   ".to_string()),
+            ..Default::default()
+        }
+        .gpu_options();
+        assert!(!blank.allow_software);
     }
 
     #[test]

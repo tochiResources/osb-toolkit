@@ -57,6 +57,9 @@ pub struct GameplayElementToggles {
     /// Draw the replay cursor trail.
     #[serde(default = "default_true")]
     pub cursor_trail: bool,
+    /// Draw follow points between consecutive hit objects.
+    #[serde(default = "default_true")]
+    pub follow_points: bool,
 }
 
 impl Default for GameplayElementToggles {
@@ -76,6 +79,7 @@ impl Default for GameplayElementToggles {
             spinner_metre: true,
             cursor: true,
             cursor_trail: true,
+            follow_points: true,
         }
     }
 }
@@ -139,6 +143,9 @@ pub struct GameplayOptions {
     /// Whether to draw the replay cursor trail.
     #[serde(default = "default_true")]
     pub cursor_trail: bool,
+    /// Whether to draw follow points between hit objects.
+    #[serde(default = "default_true")]
+    pub follow_points: bool,
 }
 
 impl Default for GameplayOptions {
@@ -163,6 +170,7 @@ impl Default for GameplayOptions {
             spinner_metre: true,
             cursor: true,
             cursor_trail: true,
+            follow_points: true,
         }
     }
 }

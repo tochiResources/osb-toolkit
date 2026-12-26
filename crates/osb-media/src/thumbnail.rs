@@ -47,7 +47,11 @@ pub fn prepare(
         let preferred_ms = request
             .thumbnail_time
             .map(|seconds| seconds * 1000.0)
-            .or_else(|| (beatmap.preview_time >= 0.0).then_some(beatmap.preview_time + 5000.0));
+            .or_else(|| {
+                beatmap
+                    .resolved_preview_time_ms()
+                    .map(|preview| preview + 5000.0)
+            });
         if let Some(preferred_ms) = preferred_ms {
             let local_ms = preferred_ms + shift_ms;
             if local_ms >= local_start_ms && local_ms <= local_end_ms {

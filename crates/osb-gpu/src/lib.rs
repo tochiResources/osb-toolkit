@@ -464,8 +464,13 @@ impl Gpu {
             return Ok(None);
         }
         if textures.iter().any(|texture| {
-            texture.width > max_dim || texture.height > max_dim || texture.pixels.is_empty()
+            let expected = u64::from(texture.width) * u64::from(texture.height) * 4;
+            let malformed =
+                texture.width > 0 && texture.height > 0 && texture.pixels.len() as u64 != expected;
+            texture.width > max_dim || texture.height > max_dim || malformed
         }) {
+            // Returning `None` makes the caller fall back to CPU compositing
+            // instead of feeding invalid dimensions/buffers to wgpu.
             return Ok(None);
         }
         if sprites.is_empty() {
@@ -1168,10 +1173,17 @@ mod tests {
             ..Default::default()
         };
         let frame = gpu
-            .render_sprites(2, 2, [2.0, 2.0], &textures, &[sprite])
+            .render_sprites(2, 2, [2.0, 2.0], &textures, &[sprite.clone()])
             .unwrap()
             .unwrap();
         assert_eq!(&frame[..4], &[255, 0, 0, 255]);
+        // Malformed texture buffers decline GPU compositing so the runtime
+        // can fall back to CPU instead of panicking inside wgpu.
+        let malformed = [SpriteTexture::new(2, 2, &texture)];
+        assert!(gpu
+            .render_sprites(2, 2, [2.0, 2.0], &malformed, &[sprite])
+            .unwrap()
+            .is_none());
     }
 
     #[test]

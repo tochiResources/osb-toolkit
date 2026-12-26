@@ -41,6 +41,7 @@ export interface GameplayElementTogglesRequest {
   spinnerMetre?: boolean;
   cursor?: boolean;
   cursorTrail?: boolean;
+  followPoints?: boolean;
 }
 
 /** Gameplay rendering options accepted by `Media.exportStoryboardVideo`. */
@@ -123,6 +124,10 @@ export interface StoryboardVideoExportRequest {
   skinHitsounds?: boolean | null;
   mapsetPath?: string | null;
   storyboardDim?: number | null;
+  /** Opacity of the flattened gameplay composite (`0`..`1`, default `1`). */
+  gameplayOpacity?: number | null;
+  /** Opacity of the flattened storyboard composite (`0`..`1`, default `1`). */
+  storyboardOpacity?: number | null;
   gameplay?: GameplayOptionsRequest | null;
   mods?: string[] | null;
   replayMode?: string | null;

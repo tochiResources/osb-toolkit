@@ -3,4 +3,6 @@
 pub mod bakes;
 mod compositor;
 
-pub use compositor::{origin_anchor, render, Concurrency, RenderOptions};
+pub use compositor::{
+    origin_anchor, render, render_passes, Concurrency, RenderOptions, RenderPass,
+};

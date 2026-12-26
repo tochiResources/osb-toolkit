@@ -259,4 +259,106 @@ impl OsbSprite {
     pub fn time_span(&self) -> (f64, f64) {
         self.command_time_span().unwrap_or((0.0, 0.0))
     }
+
+    /// The time window during which osu! draws the sprite, matching
+    /// `StoryboardSprite.StartTime` and `EndTimeForDisplay`:
+    ///
+    /// - The start is the first alpha (`F`) command's start when that command
+    ///   starts at zero; otherwise it is the earliest transform (top-level or
+    ///   loop) time.
+    /// - The end is the latest top-level command end or the end of the last
+    ///   loop iteration (`loop start + command span * iterations`).
+    ///
+    /// Triggers are excluded (they fire from hit objects, not as part of the
+    /// sprite's own lifetime). Returns `None` for command-less sprites, which
+    /// callers may keep drawing unconditionally.
+    pub fn lifetime_span(&self) -> Option<(f64, f64)> {
+        fn bounds(commands: &HashMap<CommandType, Vec<Command>>) -> Option<(f64, f64)> {
+            let mut start = f64::INFINITY;
+            let mut end = f64::NEG_INFINITY;
+            for command in commands.values().flatten() {
+                if command.start_time.is_finite() {
+                    start = start.min(command.start_time);
+                }
+                if command.end_time.is_finite() {
+                    end = end.max(command.end_time.max(command.start_time));
+                }
+            }
+            (start.is_finite() && end.is_finite()).then_some((start, end))
+        }
+
+        let mut alpha_start: Option<(f64, bool)> = None;
+        let mut consider_alpha = |time: f64, zero: bool| {
+            if time.is_finite() && alpha_start.is_none_or(|(current, _)| time < current) {
+                alpha_start = Some((time, zero));
+            }
+        };
+        if let Some(commands) = self.commands.get(&CommandType::Fade) {
+            if let Some(command) = commands
+                .iter()
+                .filter(|command| command.start_time.is_finite())
+                .min_by(|a, b| a.start_time.total_cmp(&b.start_time))
+            {
+                consider_alpha(command.start_time, command.start_value.as_scalar() == 0.0);
+            }
+        }
+        for group in &self.loops {
+            if let Some(commands) = group.commands.get(&CommandType::Fade) {
+                if let Some(command) = commands
+                    .iter()
+                    .filter(|command| command.start_time.is_finite())
+                    .min_by(|a, b| a.start_time.total_cmp(&b.start_time))
+                {
+                    consider_alpha(
+                        group.start_time + command.start_time,
+                        command.start_value.as_scalar() == 0.0,
+                    );
+                }
+            }
+        }
+
+        let mut earliest_transform = f64::INFINITY;
+        for commands in self.commands.values() {
+            for command in commands {
+                if command.start_time.is_finite() {
+                    earliest_transform = earliest_transform.min(command.start_time);
+                }
+            }
+        }
+        for group in &self.loops {
+            if let Some((first, _)) = bounds(&group.commands) {
+                earliest_transform = earliest_transform.min(group.start_time + first);
+            }
+        }
+        let start = match alpha_start {
+            Some((time, true)) => time,
+            _ => earliest_transform,
+        };
+
+        let mut end = f64::NEG_INFINITY;
+        for commands in self.commands.values() {
+            for command in commands {
+                if command.end_time.is_finite() {
+                    end = end.max(command.end_time.max(command.start_time));
+                }
+            }
+        }
+        for group in &self.loops {
+            let Some((first, last)) = bounds(&group.commands) else {
+                continue;
+            };
+            let duration = (last - first).max(0.0);
+            let iterations = group.count.max(1) as f64;
+            end = end.max(group.start_time + first + duration * iterations);
+        }
+
+        (start.is_finite() && end.is_finite()).then_some((start, end))
+    }
+
+    /// Whether the sprite is within its drawing lifetime at `time`.
+    /// Command-less sprites are treated as alive at every time.
+    pub fn is_alive_at(&self, time: f64) -> bool {
+        self.lifetime_span()
+            .is_none_or(|(start, end)| time >= start && time <= end)
+    }
 }

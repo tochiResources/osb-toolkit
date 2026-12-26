@@ -881,7 +881,7 @@ fn ebml_string(id: u32, value: &str) -> Vec<u8> {
 
 fn matroska_tags(metadata: &VideoMetadata) -> Vec<u8> {
     use craft_media::matroska::element_ids::{
-        SIMPLE_TAG, TAG, TAG_DEFAULT, TAG_LANGUAGE, TAG_NAME, TAG_STRING, TAGS, TARGETS,
+        SIMPLE_TAG, TAG, TAGS, TAG_DEFAULT, TAG_LANGUAGE, TAG_NAME, TAG_STRING, TARGETS,
         TARGET_TYPE_VALUE,
     };
     let mut simple = Vec::new();
@@ -930,10 +930,7 @@ fn matroska_tags(metadata: &VideoMetadata) -> Vec<u8> {
         push("BEATMAP_SET_ID", &metadata.beatmap_set_id.to_string());
     }
     let mut tag = Vec::new();
-    tag.extend_from_slice(&ebml_element(
-        TARGETS,
-        &ebml_uint(TARGET_TYPE_VALUE, 50),
-    ));
+    tag.extend_from_slice(&ebml_element(TARGETS, &ebml_uint(TARGET_TYPE_VALUE, 50)));
     tag.extend_from_slice(&simple);
     ebml_element(TAGS, &ebml_element(TAG, &tag))
 }
@@ -1221,8 +1218,8 @@ fn export_isobmff(
         .map_err(|error| format!("mp4: {error}"))?
         .into_inner();
     if let Some(path) = frames.thumbnail() {
-        let thumbnail = osb_core::io::read(path)
-            .map_err(|error| format!("thumbnail {path}: {error}"))?;
+        let thumbnail =
+            osb_core::io::read(path).map_err(|error| format!("thumbnail {path}: {error}"))?;
         embed_mp4_cover_art(&mut bytes, &thumbnail)?;
     }
     if let Some(parent) = Path::new(&request.output).parent() {
@@ -1375,10 +1372,9 @@ fn export_matroska(
         .into_inner();
     let metadata = frames.metadata();
     let thumbnail = match frames.thumbnail() {
-        Some(path) => Some(
-            osb_core::io::read(path)
-                .map_err(|error| format!("thumbnail {path}: {error}"))?,
-        ),
+        Some(path) => {
+            Some(osb_core::io::read(path).map_err(|error| format!("thumbnail {path}: {error}"))?)
+        }
         None => None,
     };
     if metadata.is_some() || thumbnail.is_some() {

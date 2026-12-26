@@ -21,10 +21,11 @@ use osb_gameplay::types::mods::ActiveMods;
 use osb_gameplay::types::options::{ElementToggles, GameplayOptions as CoreGameplayOptions};
 use osb_gameplay::types::replay::Replay;
 use osb_runtime::assets::{Texture, TextureStore};
+use osb_runtime::common::StoryboardField;
 use osb_runtime::mapset::Beatmap as RuntimeBeatmap;
 use osb_runtime::math::Vec2;
-use osb_runtime::render::{render, RenderOptions};
-use osb_runtime::storyboarding::{import_osb, OsbLayer, Storyboard};
+use osb_runtime::render::{render, render_passes, RenderOptions, RenderPass};
+use osb_runtime::storyboarding::{import_osb, OsbLayer, OsbSprite, Storyboard};
 
 use crate::hitsounds::render_track as render_hitsound_track;
 use crate::mods::{generated_replay, resolve_mods};
@@ -56,6 +57,16 @@ pub struct StoryboardFrames {
     pub(crate) hitsound_temp: Option<PathBuf>,
     /// GPU compositor options when hardware acceleration is enabled and available.
     pub(crate) gpu: Option<osb_gpu::GpuOptions>,
+    /// Flattened composite groups used when gameplay and/or storyboard opacity
+    /// is below one; empty for the normal single-pass render.
+    pub(crate) parts: Vec<RenderPart>,
+}
+
+/// One flattened render group (the storyboard composite or the gameplay
+/// composite) with the opacity applied after the group is flattened.
+pub(crate) struct RenderPart {
+    pub(crate) storyboard: Storyboard,
+    pub(crate) opacity: f64,
 }
 
 impl Drop for StoryboardFrames {
@@ -89,14 +100,22 @@ impl StoryboardFrames {
             return Err(format!("fps must be above 0, got {fps}"));
         }
         let resolution = Vec2::new(
-            request.resolution_x.unwrap_or(640.0),
-            request.resolution_y.unwrap_or(480.0),
+            request
+                .resolution_x
+                .unwrap_or(StoryboardField::SIZE_WIDESCREEN.x),
+            request.resolution_y.unwrap_or(StoryboardField::HEIGHT),
         );
         let mods = resolve_mods(request)?;
         let audio_rate = mods.rate();
         let time_factor = 1.0 / audio_rate;
         let mut storyboard = Storyboard::new();
         import_osb(&mut storyboard, &request.text);
+        // Number of authored storyboard sprites on each layer before any
+        // gameplay/replay/mod sprites are appended.
+        let authored_layer_counts: Vec<usize> = storyboard
+            .layers()
+            .map(|layer| layer.sprites().len())
+            .collect();
         // Pre-roll is defined by the authored storyboard, not by gameplay
         // sprites (e.g. an approach circle whose fade starts before the song).
         let authored_range = storyboard_range(&storyboard)
@@ -110,7 +129,8 @@ impl StoryboardFrames {
         let visual_gameplay = gameplay_enabled && !mods.cinema();
         let hitsounds_enabled = request.hitsounds.unwrap_or(beatmap.is_some());
         let use_skin_hitsounds = request.skin_hitsounds.unwrap_or(false);
-        let gameplay_options = gameplay_options(request, resolution, mods.clone());
+        let mut gameplay_options = gameplay_options(request, resolution, mods.clone());
+        gameplay_options.time_window = gameplay_window(request, beatmap.as_ref(), audio_rate);
         let mut replay = load_replay(request, beatmap.as_ref())?;
         if replay.is_none() {
             replay = generated_replay(request, beatmap.as_ref(), &mods);
@@ -202,8 +222,17 @@ impl StoryboardFrames {
         let shift_seconds = shift_ms / 1000.0;
         let audio_path = resolve_audio(request, beatmap.as_ref());
         let has_audio_timeline = beatmap.is_some() || audio_path.is_some();
+        // The beatmap's PreviewTime is in the audio timeline. Map it onto the
+        // shifted storyboard timeline with the same pre-roll shift used for
+        // lead-in / negative storyboard events.
+        let preview_start_ms = beatmap
+            .as_ref()
+            .and_then(|map| map.resolved_preview_time_ms())
+            .map(|preview| (preview + shift_ms).max(0.0));
         let start_ms = if let Some(start) = request.start {
             (start * 1000.0 + shift_ms).max(0.0)
+        } else if let Some(preview) = preview_start_ms {
+            preview
         } else if has_audio_timeline || shift_ms > 0.0 {
             0.0
         } else {
@@ -220,7 +249,12 @@ impl StoryboardFrames {
         }
         .max(start_ms + 1000.0 / fps);
         let audio_start = (start_ms / 1000.0 - shift_seconds) * audio_rate;
-        let count = (((end_ms - start_ms) / 1000.0 * fps).ceil() as u64).max(1);
+        // `start_ms`/`end_ms` carry absolute timeline offsets (for example a
+        // beatmap PreviewTime in seconds plus a clip duration), so subtract a
+        // tiny frame-count tolerance before `ceil` to keep an exact N-frame
+        // window from rounding up to N + 1 frames.
+        let frame_span = ((end_ms - start_ms) / 1000.0 * fps).max(0.0);
+        let count = ((frame_span - 1e-9).ceil() as u64).max(1);
         let metadata = if prepare_media && request.embed_metadata.unwrap_or(beatmap.is_some()) {
             beatmap.as_ref().map(VideoMetadata::from_beatmap)
         } else {
@@ -270,6 +304,18 @@ impl StoryboardFrames {
         let gpu = resolved_processing
             .use_gpu
             .then(|| processing_settings.gpu_options());
+        let gameplay_opacity = request.gameplay_opacity.unwrap_or(1.0).clamp(0.0, 1.0);
+        let storyboard_opacity = request.storyboard_opacity.unwrap_or(1.0).clamp(0.0, 1.0);
+        let parts = if gameplay_opacity < 1.0 || storyboard_opacity < 1.0 {
+            build_render_parts(
+                &storyboard,
+                &authored_layer_counts,
+                storyboard_opacity,
+                gameplay_opacity,
+            )
+        } else {
+            Vec::new()
+        };
         let mut frames = StoryboardFrames {
             storyboard,
             textures,
@@ -290,6 +336,7 @@ impl StoryboardFrames {
             hitsound_path: hitsound_track.as_ref().map(|track| track.path.clone()),
             hitsound_temp: hitsound_track.map(|track| track.temp_path),
             gpu,
+            parts,
         };
         let want_thumbnail = prepare_media
             && request
@@ -300,14 +347,8 @@ impl StoryboardFrames {
             let end_ms = start_ms + frames.count as f64 / frames.fps * 1000.0;
             let width = frames.width;
             let height = frames.height;
-            let gpu_options = frames.gpu.clone();
             let mut render_at = |time_ms: f64, width: u32, height: u32| -> Vec<u8> {
-                render(
-                    &frames.storyboard,
-                    frames.resolution,
-                    &frames.textures,
-                    RenderOptions::new(width, height, time_ms).with_gpu(gpu_options.clone()),
-                )
+                frames.render_at(time_ms, width, height)
             };
             if let Some(prepared) = prepare_thumbnail(
                 request,
@@ -361,13 +402,18 @@ impl StoryboardFrames {
     /// The `index`th frame as `width * height * 4` RGBA bytes.
     pub fn render(&self, index: u64) -> Vec<u8> {
         let time = (self.start + index as f64 / self.fps) * 1000.0;
-        render_at_time(
+        self.render_at(time, self.width, self.height)
+    }
+
+    fn render_at(&self, time_ms: f64, width: u32, height: u32) -> Vec<u8> {
+        render_with_parts(
             &self.storyboard,
+            &self.parts,
             &self.textures,
             self.resolution,
-            self.width,
-            self.height,
-            time,
+            width,
+            height,
+            time_ms,
             self.gpu.as_ref(),
         )
     }
@@ -386,9 +432,60 @@ impl StoryboardFrames {
     }
 }
 
-#[allow(clippy::too_many_arguments)]
-fn render_at_time(
+/// Splits the combined storyboard into flattened storyboard and gameplay
+/// composite groups (in draw order), applying each group's opacity when it is
+/// blended. Contiguous sprites of the same group are merged into one pass so
+/// storyboard sprites can sit both below and above the gameplay layer.
+fn build_render_parts(
     storyboard: &Storyboard,
+    authored_layer_counts: &[usize],
+    storyboard_opacity: f64,
+    gameplay_opacity: f64,
+) -> Vec<RenderPart> {
+    let mut groups: Vec<(bool, Vec<OsbSprite>)> = Vec::new();
+    let mut push = |gameplay: bool, sprites: &[OsbSprite]| {
+        if sprites.is_empty() {
+            return;
+        }
+        if let Some((last_gameplay, last_sprites)) = groups.last_mut() {
+            if *last_gameplay == gameplay {
+                last_sprites.extend(sprites.iter().cloned());
+                return;
+            }
+        }
+        groups.push((gameplay, sprites.to_vec()));
+    };
+    for (index, layer) in storyboard.layers().enumerate() {
+        let sprites = layer.sprites();
+        let authored = authored_layer_counts
+            .get(index)
+            .copied()
+            .unwrap_or(sprites.len())
+            .min(sprites.len());
+        push(false, &sprites[..authored]);
+        push(true, &sprites[authored..]);
+    }
+    groups
+        .into_iter()
+        .map(|(gameplay, sprites)| {
+            let mut part = Storyboard::new();
+            part.layer(OsbLayer::Foreground).replace_sprites(sprites);
+            RenderPart {
+                storyboard: part,
+                opacity: if gameplay {
+                    gameplay_opacity
+                } else {
+                    storyboard_opacity
+                },
+            }
+        })
+        .collect()
+}
+
+#[allow(clippy::too_many_arguments)]
+fn render_with_parts(
+    storyboard: &Storyboard,
+    parts: &[RenderPart],
     textures: &TextureStore,
     resolution: Vec2,
     width: u32,
@@ -396,12 +493,15 @@ fn render_at_time(
     time_ms: f64,
     gpu: Option<&osb_gpu::GpuOptions>,
 ) -> Vec<u8> {
-    render(
-        storyboard,
-        resolution,
-        textures,
-        RenderOptions::new(width, height, time_ms).with_gpu(gpu.cloned()),
-    )
+    let options = RenderOptions::new(width, height, time_ms).with_gpu(gpu.cloned());
+    if parts.is_empty() {
+        return render(storyboard, resolution, textures, options);
+    }
+    let passes: Vec<RenderPass<'_>> = parts
+        .iter()
+        .map(|part| RenderPass::new(&part.storyboard, part.opacity))
+        .collect();
+    render_passes(&passes, resolution, textures, options)
 }
 
 fn load_replay(
@@ -421,6 +521,33 @@ fn load_replay(
         .map(|map| if map.format_version < 5 { 24.0 } else { 0.0 })
         .unwrap_or(0.0);
     Ok(Some(parse_replay_with_offset(&bytes, offset)?))
+}
+
+/// The export window in unscaled beatmap milliseconds, used to skip building
+/// hit objects that can never be on screen. Mirrors the `start_ms`/`end_ms`
+/// resolution below (request times are audio seconds; rate mods scale the
+/// beatmap timeline afterwards). Unbounded sides stay open.
+fn gameplay_window(
+    request: &StoryboardVideoRequest,
+    beatmap: Option<&RuntimeBeatmap>,
+    audio_rate: f64,
+) -> Option<(f64, f64)> {
+    let rate = if audio_rate.is_finite() && audio_rate > 0.0 {
+        audio_rate
+    } else {
+        1.0
+    };
+    let start = match request.start {
+        Some(start) => Some(start * 1000.0 * rate),
+        None => beatmap.and_then(|map| map.resolved_preview_time_ms()),
+    };
+    let end = request.end.map(|end| end * 1000.0 * rate);
+    if start.is_none() && end.is_none() {
+        return None;
+    }
+    let start = start.filter(|value| value.is_finite()).unwrap_or(f64::NEG_INFINITY);
+    let end = end.filter(|value| value.is_finite()).unwrap_or(f64::INFINITY);
+    (start <= end).then_some((start, end))
 }
 
 fn gameplay_options(
@@ -446,6 +573,7 @@ fn gameplay_options(
         spinner_metre: toggle(elements.spinner_metre, wire.spinner_metre),
         cursor: toggle(elements.cursor, wire.cursor),
         cursor_trail: toggle(elements.cursor_trail, wire.cursor_trail),
+        follow_points: toggle(elements.follow_points, wire.follow_points),
     };
     let dim = request
         .storyboard_dim
@@ -454,13 +582,14 @@ fn gameplay_options(
         .unwrap_or(0.0)
         .clamp(0.0, 1.0);
     CoreGameplayOptions {
-        layer: wire.layer.unwrap_or(OsbLayer::Overlay),
+        layer: wire.layer.unwrap_or(OsbLayer::Foreground),
         scale: if wire.scale > 0.0 { wire.scale } else { 1.0 },
         audio_offset: wire.audio_offset,
         elements: toggles,
         storyboard_dim: dim,
         resolution,
         mods,
+        time_window: None,
     }
 }
 
@@ -545,7 +674,11 @@ pub fn export_storyboard_video(request: &StoryboardVideoRequest) -> Result<Media
             return crate::native_video::export(request, &frames);
         }
         let configured = crate::tools::tools();
-        if configured.ffmpeg.as_deref().is_none_or(|path| path.trim().is_empty()) {
+        if configured
+            .ffmpeg
+            .as_deref()
+            .is_none_or(|path| path.trim().is_empty())
+        {
             return Err(format!(
                 "Media.exportStoryboardVideo: native codecs do not cover this request (codec {:?}, output {}); set `ffmpegPath` or `Media.setTools` to use ffmpeg",
                 request.codec,

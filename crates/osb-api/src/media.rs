@@ -433,6 +433,27 @@ pub struct StoryboardVideoRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub storyboard_dim: Option<f64>,
+    /// Opacity of the whole gameplay composite (all hit objects, follow
+    /// points, overlays and the replay cursor grouped together), from `0`
+    /// (transparent) to `1` (opaque; default). The composite is flattened
+    /// before fading, so hit-object pieces never show through each other.
+    #[serde(
+        default,
+        alias = "hitObjectOpacity",
+        alias = "hitobjectsOpacity",
+        alias = "gameplayAlpha",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub gameplay_opacity: Option<f64>,
+    /// Opacity of the storyboard composite (all storyboard sprites grouped
+    /// together, above and below the gameplay layer), from `0` (transparent)
+    /// to `1` (opaque; default). The composite is flattened before fading.
+    #[serde(
+        default,
+        alias = "storyboardAlpha",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub storyboard_opacity: Option<f64>,
     /// Gameplay rendering options and per-element visibility toggles.
     #[serde(
         default,
@@ -471,18 +492,20 @@ pub struct StoryboardVideoRequest {
     pub width: u32,
     /// The output height in pixels.
     pub height: u32,
-    /// The storyboard playfield width (default `640`).
+    /// The storyboard playfield width in pixels (default `854`, the widescreen
+    /// field centered on `x = 320` with bounds `-107..747`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub resolution_x: Option<f64>,
-    /// The storyboard playfield height (default `480`).
+    /// The storyboard playfield height in pixels (default `480`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub resolution_y: Option<f64>,
     /// The frame rate (default `60`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub fps: Option<f64>,
-    /// The start time in seconds (default: the beatmap audio timeline's start,
-    /// usually `0`; an explicit negative pre-roll starts at the storyboard's
-    /// first command).
+    /// The start time in seconds in the beatmap/audio timeline (default: the
+    /// beatmap's `PreviewTime` when set, otherwise `0` for a beatmap/audio
+    /// timeline or the storyboard's first command without one; negative
+    /// storyboard pre-roll is preserved by shifting).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start: Option<f64>,
     /// The end time in seconds (default: the last command's end time, even past the soundtrack).
@@ -587,6 +610,8 @@ impl Default for StoryboardVideoRequest {
             skin_hitsounds: None,
             mapset_path: None,
             storyboard_dim: None,
+            gameplay_opacity: None,
+            storyboard_opacity: None,
             gameplay: None,
             thumbnail_path: None,
             thumbnail_time: None,
