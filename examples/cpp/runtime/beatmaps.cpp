@@ -1,12 +1,13 @@
-// Runtime beatmap loading, mapset context queries and the Beatmap/ControlPoint clients.
+// Runtime mapset loading, mapset context queries and the Beatmap/ControlPoint clients.
+// Load a mapset folder with load_mapset and pick a difficulty by name with
+// get_beatmap; load a single .osu file only when that one file is wanted.
 #include "../helpers.hpp"
 
 int main() {
     try {
         examples::Library lib(examples::find_library());
         examples::TempDir temp("runtime-beatmaps");
-        const std::string osu_path = temp.file("map.osu");
-        examples::write_text(osu_path, examples::OSU);
+        examples::write_text(temp.file("map.osu"), examples::OSU);
 
         osbtk::osb_client::create_storyboard(
             lib,
@@ -17,12 +18,9 @@ int main() {
 
                 osbtk::osb_client::TextRequestOptions osu_text;
                 osu_text.text = examples::OSU;
-                const osbtk::sdk::Json loaded = generator.load_beatmap(osu_text);
-                const auto loaded_file = examples::attempt("Generator.loadBeatmapFile", [&] {
-                    osbtk::osb_client::PathOptions path;
-                    path.path = osu_path;
-                    return generator.load_beatmap_file(path);
-                });
+                osbtk::osb_client::PathOptions mapset_path;
+                mapset_path.path = temp.path.string();
+                const osbtk::sdk::Json mapset = generator.load_mapset(mapset_path);
                 const double beatmap_count = generator.beatmap_count();
                 const osbtk::sdk::Json beatmaps = generator.beatmaps();
                 osbtk::osb_client::BeatmapNameOptions name_options;
@@ -77,12 +75,7 @@ int main() {
                 const double cp_bpm = control_point_client.bpm();
                 const bool cp_inherited = control_point_client.is_inherited();
 
-                examples::print_field("loaded", loaded.at("hitObjects").number());
-                if (loaded_file.ok) {
-                    examples::print_field("loadedFile", loaded_file.value.at("hitObjects").number());
-                } else {
-                    examples::print_field("loadedFile", "unavailable: " + loaded_file.error);
-                }
+                examples::print_field("mapset", mapset.at("count").number());
                 examples::print_field("beatmapCount", beatmap_count);
                 examples::print_field("beatmaps", beatmaps.at("count").number());
                 examples::print_field("selected", selected);

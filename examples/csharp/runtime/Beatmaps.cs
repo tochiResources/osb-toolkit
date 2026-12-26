@@ -1,4 +1,4 @@
-// Runtime beatmap loading, mapset context queries and the Beatmap/ControlPoint clients.
+// Runtime mapset loading, mapset context queries and the Beatmap/ControlPoint clients.
 
 using tochiRes.osbTK;
 using tochiRes.osbTK.Client;
@@ -20,19 +20,16 @@ public static class Beatmaps
     public static void Main()
     {
         string root = ExampleHelpers.CreateTempRoot("runtime-beatmaps");
-        string osuPath = Path.Combine(root, "map.osu");
-        File.WriteAllText(osuPath, ExampleHelpers.Osu);
+        // Load the mapset folder and pick a difficulty by name; load a single
+        // `.osu` file only when that one file is wanted.
+        File.WriteAllText(Path.Combine(root, "map.osu"), ExampleHelpers.Osu);
         try
         {
             Storyboarding.CreateStoryboard(
                 new Storyboarding.StoryboardOptions { Width = 640, Height = 480 },
                 sb =>
                 {
-                    LoadBeatmapResult loaded = sb.LoadBeatmap(ExampleHelpers.Osu);
-                    object loadedFile = ExampleHelpers.Attempt(
-                        "Generator.loadBeatmapFile",
-                        () => sb.LoadBeatmapFile(osuPath)
-                    );
+                    BeatmapsResult mapset = sb.LoadMapset(root);
                     double beatmapCount = sb.BeatmapCount();
                     BeatmapsResult beatmaps = sb.Beatmaps();
                     bool selected = sb.SelectBeatmap("Normal");
@@ -89,8 +86,7 @@ public static class Beatmaps
                     ExampleHelpers.Print(
                         new
                         {
-                            loaded = loaded.HitObjects,
-                            loadedFile,
+                            mapset = mapset.Beatmaps.Select(map => map.VarVersion).ToList(),
                             beatmapCount,
                             beatmaps = beatmaps.Count,
                             selected,

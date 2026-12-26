@@ -1,5 +1,7 @@
-// Runtime beatmap loading, mapset context queries and the Beatmap/ControlPoint
-// model surface.
+// Runtime mapset loading, mapset context queries and the Beatmap/ControlPoint
+// model surface. Load a mapset folder with `Generator.loadMapset` and pick a
+// difficulty by name with `Generator.getBeatmap`; load a single `.osu` file
+// only when that one file is wanted.
 //
 // Run from the repository root:
 //   cargo run --manifest-path examples/rust/Cargo.toml --example beatmaps
@@ -7,30 +9,24 @@
 #[path = "../helpers.rs"]
 mod helpers;
 
-use helpers::{attempt, create_temp_root, describe, OSU};
+use helpers::{create_temp_root, OSU};
 use osb_sdk::io;
 use osb_sdk::models::{
     Beatmap, BeatmapsResult, BoolResult, ControlPoint, ControlPointsResult, HitObjectsResult,
-    LoadBeatmapResult, ScalarResult, TimingPointsResult, TimingTicksResult,
+    ScalarResult, TimingPointsResult, TimingTicksResult,
 };
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let root = create_temp_root("runtime-beatmaps")?;
-    let osu_path = root.join("map.osu");
-    io::write_string(&osu_path, OSU)?;
-    let osu_text_path = osu_path.to_string_lossy().to_string();
+    io::write_string(&root.join("map.osu"), OSU)?;
+    let mapset_path = root.to_string_lossy().to_string();
     let summary = osb_sdk::create_storyboard(
         |sb| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
-            let loaded = sb.load_beatmap(OSU)?;
-            let loaded_file = attempt("Generator.loadBeatmapFile", || {
-                sb.exec::<LoadBeatmapResult>(json!({
-                    "op": "Generator.loadBeatmapFile",
-                    "path": osu_text_path,
-                }))
-                .map(|result| result.hit_objects)
-                .map_err(|error| error.to_string())
-            });
+            let mapset: BeatmapsResult = sb.exec(json!({
+                "op": "Generator.loadMapset",
+                "path": mapset_path,
+            }))?;
             let beatmap_count = sb
                 .exec::<ScalarResult>(json!({ "op": "Generator.beatmapCount" }))?
                 .value as i32;
@@ -63,8 +59,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let cp_inherited = !control_point.timing_change;
 
             let summary = json!({
-                "loaded": loaded.hit_objects,
-                "loadedFile": describe(&loaded_file),
+                "mapset": mapset.beatmaps.iter().map(|beatmap| beatmap.version.clone()).collect::<Vec<_>>(),
                 "beatmapCount": beatmap_count,
                 "beatmaps": beatmaps.count,
                 "selected": selected,

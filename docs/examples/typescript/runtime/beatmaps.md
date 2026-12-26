@@ -1,6 +1,6 @@
 ---
 title: "Beatmaps (TypeScript)"
-description: "Runtime beatmap loading, mapset context queries and the Beatmap/ControlPoint clients."
+description: "Runtime mapset loading, mapset context queries and the Beatmap/ControlPoint clients. Load a mapset folder with loadMapset and pick a difficulty by name with getBeatmap; load a single .osu file only when that one file is wanted."
 outline: deep
 editLink: false
 ---
@@ -9,7 +9,7 @@ editLink: false
 
 # Beatmaps
 
-Runtime beatmap loading, mapset context queries and the Beatmap/ControlPoint clients.
+Runtime mapset loading, mapset context queries and the Beatmap/ControlPoint clients. Load a mapset folder with `loadMapset` and pick a difficulty by name with `getBeatmap`; load a single `.osu` file only when that one file is wanted.
 
 Source: [`examples/typescript/runtime/beatmaps.ts`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/typescript/runtime/beatmaps.ts)
 
@@ -28,20 +28,16 @@ import {
     createClient,
 } from "@tochii/osb-sdk-js";
 
-import { OSU, attempt, createTempRoot } from "../helpers";
+import { OSU, createTempRoot } from "../helpers";
 
 const client = createClient();
 
 async function main(): Promise<void> {
     const root = await createTempRoot("runtime-beatmaps", client);
-    const osuPath = join(root, "map.osu");
-    await client.io.writeString(osuPath, OSU);
+    await client.io.writeString(join(root, "map.osu"), OSU);
     try {
         createStoryboard({ width: 640, height: 480 }, (generator) => {
-            const loaded = generator.loadBeatmap(OSU);
-            const loadedFile = attempt("Generator.loadBeatmapFile", () =>
-                generator.loadBeatmapFile(osuPath),
-            );
+            const mapset = generator.loadMapset(root);
             const beatmapCount = generator.beatmapCount();
             const beatmaps = generator.beatmaps();
             const selected = generator.selectBeatmap("Normal");
@@ -86,9 +82,7 @@ async function main(): Promise<void> {
             cp.dispose();
 
             console.log({
-                loaded: loaded.hitObjects,
-                loadedFile:
-                    "hitObjects" in loadedFile ? loadedFile.hitObjects : loadedFile.unavailable,
+                mapset: mapset.beatmaps.map((map) => map.version),
                 beatmapCount,
                 beatmaps: beatmaps.count,
                 selected,

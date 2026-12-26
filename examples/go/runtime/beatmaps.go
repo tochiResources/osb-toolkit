@@ -1,6 +1,8 @@
 //go:build ignore
 
-// Runtime beatmap loading, mapset context queries and the Beatmap/ControlPoint clients.
+// Runtime mapset loading, mapset context queries and the Beatmap/ControlPoint clients.
+// Load a mapset folder with LoadMapset and pick a difficulty by name with
+// GetBeatmap; load a single .osu file only when that one file is wanted.
 //
 // Run from examples/go:
 //   go run ./runtime/beatmaps.go
@@ -22,20 +24,19 @@ func main() {
 	ctx := context.Background()
 	root := helpers.CreateTempRoot("runtime-beatmaps")
 	defer helpers.RemoveDirAll(root)
-	osuPath := filepath.Join(root, "map.osu")
-	if err := helpers.WriteText(osuPath, helpers.OSU); err != nil {
+	if err := helpers.WriteText(filepath.Join(root, "map.osu"), helpers.OSU); err != nil {
 		panic(err)
 	}
 
 	err := clientkit.CreateStoryboard(func(sb *osbClientRuntime.Generator) error {
-		loaded, _, err := sb.LoadBeatmap(ctx, options.TextRequestOptions{Text: helpers.OSU})
+		mapset, _, err := sb.LoadMapset(ctx, options.PathOptions{Path: root})
 		if err != nil {
 			panic(err)
 		}
-		loadedFile := helpers.Attempt("Generator.loadBeatmapFile", func() (*osb.LoadBeatmapResult, error) {
-			value, _, err := sb.LoadBeatmapFile(ctx, options.PathOptions{Path: osuPath})
-			return value, err
-		})
+		mapsetVersions := make([]string, 0, len(mapset.Beatmaps))
+		for _, beatmap := range mapset.Beatmaps {
+			mapsetVersions = append(mapsetVersions, beatmap.Version)
+		}
 		beatmapCount, _, err := sb.BeatmapCount(ctx)
 		if err != nil {
 			panic(err)
@@ -152,8 +153,7 @@ func main() {
 		timingPointTime := helpers.AsModel[osb.ControlPoint](beatmapTimingPoint.Value()).Time
 
 		helpers.Print(map[string]any{
-			"loaded":            loaded.HitObjects,
-			"loadedFile":        loadedFile,
+			"mapset":            mapsetVersions,
 			"beatmapCount":      beatmapCount,
 			"beatmaps":          beatmaps.Count,
 			"selected":          selected,

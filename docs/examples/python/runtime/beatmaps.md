@@ -1,6 +1,6 @@
 ---
 title: "Beatmaps (Python)"
-description: "Generator beatmap loading, mapset context queries and the Beatmap/ControlPoint clients."
+description: "Generator mapset loading, mapset context queries and the Beatmap/ControlPoint clients."
 outline: deep
 editLink: false
 ---
@@ -9,9 +9,11 @@ editLink: false
 
 # Beatmaps
 
-Generator beatmap loading, mapset context queries and the Beatmap/ControlPoint clients.
+Generator mapset loading, mapset context queries and the Beatmap/ControlPoint clients.
 
 Source: [`examples/python/runtime/beatmaps.py`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/python/runtime/beatmaps.py)
+
+Load a mapset folder with `load_mapset` and pick a difficulty by name with `get_beatmap`; load a single `.osu` file only when that one file is wanted.
 
 Run from the repository root:
 
@@ -27,7 +29,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from helpers import OSU, as_model, attempt, create_temp_root, remove_tree, write_text
+from helpers import OSU, as_model, create_temp_root, remove_tree, write_text
 
 from osbtk import Generator, StoryboardOptions, create_storyboard
 from osbtk.client import ControlPoint
@@ -36,7 +38,6 @@ from osbtk.client.options import (
     BeatmapTimeOptions,
     DifficultyRangeOptions,
     PathOptions,
-    TextRequestOptions,
     TimeOptions,
     TimingTickOptions,
     TimingTickSpanOptions,
@@ -46,16 +47,11 @@ from osbtk.models import Beatmap as BeatmapModel, ControlPoint as ControlPointMo
 
 def main() -> None:
     root = create_temp_root("runtime-beatmaps")
-    osu_path = root / "map.osu"
-    write_text(osu_path, OSU)
+    write_text(root / "map.osu", OSU)
 
     def run_example(sb: Generator) -> None:
         generator = sb
-        loaded = generator.load_beatmap(TextRequestOptions(text=OSU))
-        loaded_file = attempt(
-            "Generator.loadBeatmapFile",
-            lambda: generator.load_beatmap_file(PathOptions(path=str(osu_path))),
-        )
+        mapset = generator.load_mapset(PathOptions(path=str(root)))
         beatmap_count = generator.beatmap_count()
         beatmaps = generator.beatmaps()
         selected = generator.select_beatmap(BeatmapNameOptions(name="Normal"))
@@ -95,12 +91,7 @@ def main() -> None:
 
         print(
             {
-                "loaded": loaded.hit_objects,
-                "loadedFile": (
-                    loaded_file["unavailable"]
-                    if isinstance(loaded_file, dict)
-                    else loaded_file.hit_objects
-                ),
+                "mapset": [beatmap.version for beatmap in mapset.beatmaps],
                 "beatmapCount": beatmap_count,
                 "beatmaps": beatmaps.count,
                 "selected": selected,

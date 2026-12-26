@@ -13,30 +13,28 @@ import moe.tochi.osbtk.model.BeatmapsResult;
 import moe.tochi.osbtk.model.ControlPoint;
 import moe.tochi.osbtk.model.ControlPointsResult;
 import moe.tochi.osbtk.model.HitObjectsResult;
-import moe.tochi.osbtk.model.LoadBeatmapResult;
 import moe.tochi.osbtk.model.OptionalControlPointResult;
 import moe.tochi.osbtk.model.TimingPointsResult;
 import moe.tochi.osbtk.model.TimingTicksResult;
 import examples.Examples;
 
-/** Runtime beatmap loading, mapset context queries and the Beatmap/ControlPoint clients. */
+/**
+ * Runtime mapset loading, mapset context queries and the Beatmap/ControlPoint clients. Load a
+ * mapset folder with {@code loadMapset} and pick a difficulty by name with {@code getBeatmap};
+ * load a single {@code .osu} file only when that one file is wanted.
+ */
 public final class Beatmaps {
     private Beatmaps() {}
 
     public static void main(String[] args) throws Exception {
         Path root = Examples.createTempRoot("runtime-beatmaps");
         try {
-            Path osuPath = root.resolve("map.osu");
-            Files.writeString(osuPath, Examples.OSU);
+            Files.writeString(root.resolve("map.osu"), Examples.OSU);
 
             osb.Storyboarding.createStoryboard(
                     StoryboardOptions.builder().width(640.0).height(480.0).build(),
                     sb -> {
-                        LoadBeatmapResult loaded = sb.loadBeatmap(Examples.OSU);
-                        Object loadedFile =
-                                Examples.attempt(
-                                        "Generator.loadBeatmapFile",
-                                        () -> sb.loadBeatmapFile(osuPath.toString()));
+                        BeatmapsResult mapset = sb.loadMapset(root.toString());
                         double beatmapCount = sb.beatmapCount();
                         BeatmapsResult beatmaps = sb.beatmaps();
                         boolean selected = sb.selectBeatmap("Normal");
@@ -96,8 +94,10 @@ public final class Beatmaps {
 
                             System.out.println(
                                     Examples.map(
-                                            "loaded", loaded.getHitObjects(),
-                                            "loadedFile", loadedFile,
+                                            "mapset",
+                                                    mapset.getBeatmaps().stream()
+                                                            .map(Beatmap::getVersion)
+                                                            .toList(),
                                             "beatmapCount", beatmapCount,
                                             "beatmaps", beatmaps.getCount(),
                                             "selected", selected,
