@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 
 import { DEFAULT_FMT_IGNORE_PATTERNS, DEFAULT_LINT_IGNORE_PATTERNS } from '@deltabox/toolchain';
 import type { CiChangelogConfig, GitHubWorkflowSetting } from '@deltabox/toolchain';
-import { dbx } from '@deltabox/toolchain/vite';
+import { dbx, viteFmt, viteLint } from '@deltabox/toolchain/vite';
 import { defineConfig } from 'vite-plus';
 
 const vscode = {
@@ -23,43 +23,6 @@ export default defineConfig({
                     nodeVersion: '22',
                     packageManager: 'yarn',
                     packageManagerVersion: '4.17.1',
-                },
-                fmt: {
-                    vscode,
-                    oxc: {
-                        ignorePatterns: [
-                            ...DEFAULT_FMT_IGNORE_PATTERNS,
-                            '**/vite.config.ts',
-                            '**/.generated/**',
-                            '**/generated/**',
-                            'packages/js/src/generated/**',
-                            '**/conformance/golden/**',
-                            '**/extensions/**',
-                            'packages/*/src/build/**',
-                            'packages/wasm/wasm/**',
-                            '**/.vitepress/cache/**',
-                            'docs/examples/**',
-                            '*.json',
-                            'docs/*/*.json',
-                            '**/tsconfig*.json',
-                            '**/CHANGELOG.md',
-                            'commitlint.config.mjs',
-                        ],
-                    },
-                },
-                lint: {
-                    vscode,
-                    oxc: {
-                        // Build output only; generated SDK sources are linted.
-                        ignorePatterns: [
-                            ...DEFAULT_LINT_IGNORE_PATTERNS,
-                            'packages/wasm/wasm/**',
-                            '**/.vitepress/cache/**',
-                        ],
-                        rules: {
-                            eqeqeq: 'allow',
-                        }
-                    }
                 },
                 tsconfig: {
                     indent: 4,
@@ -234,6 +197,43 @@ export default defineConfig({
             },
         }),
     ],
+    fmt: viteFmt({
+        vscode,
+        oxc: {
+            ignorePatterns: [
+                ...DEFAULT_FMT_IGNORE_PATTERNS,
+                '**/vite.config.ts',
+                '**/.generated/**',
+                '**/generated/**',
+                'packages/js/src/generated/**',
+                '**/conformance/golden/**',
+                '**/extensions/**',
+                'packages/*/src/build/**',
+                'packages/wasm/wasm/**',
+                '**/.vitepress/cache/**',
+                'docs/examples/**',
+                '*.json',
+                'docs/*/*.json',
+                '**/tsconfig*.json',
+                '**/CHANGELOG.md',
+                'commitlint.config.mjs',
+            ],
+        },
+    }),
+    lint: viteLint({
+        vscode,
+        oxc: {
+            // Build output only; generated SDK sources are linted.
+            ignorePatterns: [
+                ...DEFAULT_LINT_IGNORE_PATTERNS,
+                'packages/wasm/wasm/**',
+                '**/.vitepress/cache/**',
+            ],
+            rules: {
+                eqeqeq: 'allow',
+            },
+        },
+    }),
     resolve: { tsconfigPaths: true },
 });
 
