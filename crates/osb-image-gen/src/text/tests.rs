@@ -13,6 +13,13 @@ fn annotates_words_sentences_and_paragraphs() {
 }
 
 #[test]
+fn loaded_fonts_are_reused_across_calls() {
+    let first = load_font(&TextFont::default()).unwrap();
+    let second = load_font(&TextFont::default()).unwrap();
+    assert!(std::sync::Arc::ptr_eq(&first, &second));
+}
+
+#[test]
 fn measures_builtin_text_and_wraps() {
     let font = load_font(&TextFont::default()).unwrap();
     let style = TextStyle {

@@ -30,7 +30,7 @@ pub(super) fn fft_typed(request: osb_api::FftRequest) -> String {
         || request.stretch.is_some()
         || request.floating_point_values.is_some()
         || request.length_multiplier.is_some();
-    match AudioBuffer::from_wav_file(&request.path) {
+    match AudioBuffer::from_wav_file_cached(&request.path) {
         Ok(audio) => {
             let magnitudes = if advanced {
                 audio.get_fft_advanced(

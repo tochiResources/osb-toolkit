@@ -43,8 +43,53 @@ impl LoadedFont {
     }
 }
 
-/// Loads the font a style asks for.
-pub fn load_font(font: &TextFont) -> Result<LoadedFont, String> {
+/// Fonts loaded so far, keyed by source (path or family), face index and the
+/// file's modification time (paths only), so repeated text measurement and
+/// rendering skip the font lookup, file read and parse.
+type FontCache = Mutex<HashMap<(String, u32, u64), Arc<LoadedFont>>>;
+
+/// At most this many faces stay cached; the cache is cleared when it fills.
+const FONT_CACHE_CAPACITY: usize = 32;
+
+fn font_cache() -> &'static FontCache {
+    static CACHE: OnceLock<FontCache> = OnceLock::new();
+    CACHE.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+/// Loads the font a style asks for, reusing an already loaded face.
+///
+/// A font given by path is reloaded when its modification time changes;
+/// installed families are resolved once per process.
+pub fn load_font(font: &TextFont) -> Result<Arc<LoadedFont>, String> {
+    let key = match (&font.path, &font.family) {
+        (Some(path), _) => (
+            format!("path:{path}"),
+            font.index.unwrap_or(0),
+            osb_core::io::modified_ms(path)
+                .map(f64::to_bits)
+                .unwrap_or(0),
+        ),
+        (None, Some(family)) => (format!("family:{}", normalize(family)), 0, 0),
+        (None, None) => ("builtin".to_string(), 0, 0),
+    };
+    if let Some(cached) = font_cache()
+        .lock()
+        .ok()
+        .and_then(|cache| cache.get(&key).cloned())
+    {
+        return Ok(cached);
+    }
+    let loaded = Arc::new(load_font_uncached(font)?);
+    if let Ok(mut cache) = font_cache().lock() {
+        if cache.len() >= FONT_CACHE_CAPACITY {
+            cache.clear();
+        }
+        cache.insert(key, Arc::clone(&loaded));
+    }
+    Ok(loaded)
+}
+
+fn load_font_uncached(font: &TextFont) -> Result<LoadedFont, String> {
     if let Some(path) = &font.path {
         let data = osb_core::io::read(path)
             .map_err(|error| format!("cannot read font {path}: {error}"))?;

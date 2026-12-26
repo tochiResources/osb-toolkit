@@ -22,7 +22,7 @@ pub struct Context {
     pub resolution: Vec2,
     beatmaps: Vec<Beatmap>,
     beatmap_index: Option<usize>,
-    audio: Option<AudioBuffer>,
+    audio: Option<std::sync::Arc<AudioBuffer>>,
     asset_root: Option<PathBuf>,
     project_root: Option<PathBuf>,
     storyboard_folder: String,
@@ -118,7 +118,7 @@ impl Context {
     }
 
     pub fn set_audio(&mut self, audio: AudioBuffer) {
-        self.audio = Some(audio);
+        self.audio = Some(std::sync::Arc::new(audio));
     }
 
     /// Sets the directory that relative mapset asset paths resolve against.
@@ -277,7 +277,7 @@ impl Context {
     pub fn audio_duration(&self) -> f64 {
         self.audio
             .as_ref()
-            .map(AudioBuffer::duration)
+            .map(|audio| audio.duration())
             .unwrap_or(0.0)
     }
 
@@ -295,10 +295,11 @@ impl Context {
         }
     }
 
-    fn load_audio(&self, path: Option<&str>) -> Option<AudioBuffer> {
+    /// The WAV at `path` (decoded once and shared), or the loaded audio.
+    fn load_audio(&self, path: Option<&str>) -> Option<std::sync::Arc<AudioBuffer>> {
         if let Some(path) = path.filter(|path| !path.is_empty()) {
             let resolved = self.resolve_asset(path);
-            return AudioBuffer::from_wav_file(resolved).ok();
+            return AudioBuffer::from_wav_file_cached(resolved).ok();
         }
         self.audio.clone()
     }
@@ -366,7 +367,7 @@ impl Context {
     pub fn audio_sample_rate(&self) -> f64 {
         self.audio
             .as_ref()
-            .map(AudioBuffer::frequency)
+            .map(|audio| audio.frequency())
             .unwrap_or(0.0)
     }
 

@@ -56,7 +56,7 @@ pub(crate) fn timeline_context_info_at(
         .or_else(|| timeline.mapsets.first());
     let bpm = beatmap
         .as_ref()
-        .map(|beatmap| beatmap.to_runtime().bpm_at(time.unwrap_or(0.0)));
+        .map(|beatmap| beatmap.to_runtime_timing().bpm_at(time.unwrap_or(0.0)));
     TimelineContextInfo {
         name: timeline.name.clone(),
         index: timeline.index,
@@ -280,9 +280,7 @@ pub fn timeline_assign_mapset(value: &Value) -> String {
     }
 }
 
-pub fn timeline_assign_difficulty_typed(
-    request: TimelineContextAssignDifficultyRequest,
-) -> String {
+pub fn timeline_assign_difficulty_typed(request: TimelineContextAssignDifficultyRequest) -> String {
     let mut timeline = request.timeline;
     assign_difficulty(
         &mut timeline,
@@ -313,9 +311,7 @@ pub fn timeline_select_mapset(value: &Value) -> String {
     }
 }
 
-pub fn timeline_select_difficulty_typed(
-    request: TimelineContextSelectDifficultyRequest,
-) -> String {
+pub fn timeline_select_difficulty_typed(request: TimelineContextSelectDifficultyRequest) -> String {
     let mut timeline = request.timeline;
     select_difficulty(
         &mut timeline,

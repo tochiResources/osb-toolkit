@@ -43,6 +43,46 @@ impl AudioBuffer {
         parse_wav(&bytes)
     }
 
+    /// Decodes a WAV file once per path and modification time and shares the
+    /// buffer, so per-frame FFT sampling does not re-read and re-decode it.
+    pub fn from_wav_file_cached(
+        path: impl AsRef<std::path::Path>,
+    ) -> RuntimeResult<std::sync::Arc<Self>> {
+        use std::path::PathBuf;
+        use std::sync::{Arc, Mutex, OnceLock};
+
+        /// Decoded songs are large; keep only the few most recently decoded.
+        const CAPACITY: usize = 4;
+        type Cache = Mutex<Vec<((PathBuf, u64), Arc<AudioBuffer>)>>;
+        static CACHE: OnceLock<Cache> = OnceLock::new();
+
+        let path = path.as_ref();
+        let key = (
+            path.to_path_buf(),
+            osb_core::io::modified_ms(path)
+                .map(f64::to_bits)
+                .unwrap_or(0),
+        );
+        let cache = CACHE.get_or_init(|| Mutex::new(Vec::new()));
+        if let Ok(mut entries) = cache.lock() {
+            if let Some(position) = entries.iter().position(|(entry, _)| *entry == key) {
+                let entry = entries.remove(position);
+                let buffer = Arc::clone(&entry.1);
+                entries.push(entry);
+                return Ok(buffer);
+            }
+        }
+        let buffer = Arc::new(Self::from_wav_file(path)?);
+        if let Ok(mut entries) = cache.lock() {
+            entries.retain(|(entry, _)| entry.0 != key.0);
+            if entries.len() >= CAPACITY {
+                entries.remove(0);
+            }
+            entries.push((key, Arc::clone(&buffer)));
+        }
+        Ok(buffer)
+    }
+
     /// FFT magnitudes at `time` (milliseconds).
     ///
     /// Returns `magnitudes` normalized bins (`0.0..=1.0`) after applying `easing`;
@@ -231,6 +271,52 @@ fn parse_wav(bytes: &[u8]) -> RuntimeResult<AudioBuffer> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A mono 16-bit PCM WAV with `samples` frames at 8 kHz.
+    fn wav_bytes(samples: usize) -> Vec<u8> {
+        let data = samples * 2;
+        let mut bytes = Vec::new();
+        bytes.extend_from_slice(b"RIFF");
+        bytes.extend_from_slice(&((36 + data) as u32).to_le_bytes());
+        bytes.extend_from_slice(b"WAVEfmt ");
+        bytes.extend_from_slice(&16u32.to_le_bytes());
+        bytes.extend_from_slice(&1u16.to_le_bytes());
+        bytes.extend_from_slice(&1u16.to_le_bytes());
+        bytes.extend_from_slice(&8000u32.to_le_bytes());
+        bytes.extend_from_slice(&16000u32.to_le_bytes());
+        bytes.extend_from_slice(&2u16.to_le_bytes());
+        bytes.extend_from_slice(&16u16.to_le_bytes());
+        bytes.extend_from_slice(b"data");
+        bytes.extend_from_slice(&(data as u32).to_le_bytes());
+        bytes.resize(44 + data, 0);
+        bytes
+    }
+
+    #[test]
+    fn cached_wav_is_decoded_once_and_reloaded_after_a_change() {
+        let directory = std::env::temp_dir().join(format!("osbtk-wav-cache-{}", std::process::id()));
+        std::fs::create_dir_all(&directory).unwrap();
+        let path = directory.join("song.wav");
+        std::fs::write(&path, wav_bytes(800)).unwrap();
+
+        let first = AudioBuffer::from_wav_file_cached(&path).unwrap();
+        let second = AudioBuffer::from_wav_file_cached(&path).unwrap();
+        assert!(std::sync::Arc::ptr_eq(&first, &second));
+        assert!((first.duration() - 0.1).abs() < 1e-9);
+
+        std::fs::write(&path, wav_bytes(1600)).unwrap();
+        let modified = std::time::SystemTime::now() + std::time::Duration::from_secs(5);
+        std::fs::File::options()
+            .write(true)
+            .open(&path)
+            .unwrap()
+            .set_modified(modified)
+            .unwrap();
+        let reloaded = AudioBuffer::from_wav_file_cached(&path).unwrap();
+        assert!(!std::sync::Arc::ptr_eq(&first, &reloaded));
+        assert!((reloaded.duration() - 0.2).abs() < 1e-9);
+        std::fs::remove_dir_all(&directory).ok();
+    }
 
     #[test]
     fn fft_of_silence_is_zero() {

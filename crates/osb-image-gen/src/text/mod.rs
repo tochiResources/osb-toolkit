@@ -3,7 +3,7 @@
 
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
-use std::sync::{Mutex, OnceLock};
+use std::sync::{Arc, Mutex, OnceLock};
 
 use ab_glyph::{Font, FontVec, PxScale, ScaleFont};
 use image::{DynamicImage, Rgba, RgbaImage};

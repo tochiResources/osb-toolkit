@@ -34,10 +34,20 @@ fn save_image(image: &DynamicImage, output: &str) -> Result<(), String> {
         .map_err(|error| error.to_string())
 }
 
-/// Reads an image's metadata.
+/// Reads an image's metadata from its header, without decoding the pixels
+/// (an animated GIF still decodes its frames to count them).
 pub fn image_info(path: &str) -> Result<ImageInfo, String> {
-    let image = load_image(path)?;
-    Ok(info(&image, path))
+    use image::ImageDecoder;
+
+    let bytes = osb_core::io::read(path).map_err(|error| error.to_string())?;
+    let decoder = image::ImageReader::new(std::io::Cursor::new(&bytes))
+        .with_guessed_format()
+        .map_err(|error| error.to_string())?
+        .into_decoder()
+        .map_err(|error| error.to_string())?;
+    let (width, height) = decoder.dimensions();
+    let color: image::ColorType = decoder.color_type();
+    Ok(info_from(width, height, color, path, Some(&bytes)))
 }
 
 /// Reads `path`, applies `options`, writes `output`, and returns the result's
@@ -263,15 +273,26 @@ fn derived(other: u32, source: u32, target: u32) -> u32 {
 }
 
 fn info(image: &DynamicImage, path: &str) -> ImageInfo {
+    info_from(image.width(), image.height(), image.color(), path, None)
+}
+
+/// Builds [`ImageInfo`]; `bytes` are the file's contents when already read.
+fn info_from(
+    width: u32,
+    height: u32,
+    color: image::ColorType,
+    path: &str,
+    bytes: Option<&[u8]>,
+) -> ImageInfo {
     let format = std::path::Path::new(path)
         .extension()
         .and_then(|extension| extension.to_str())
         .map(|extension| extension.to_ascii_uppercase())
         .unwrap_or_default();
-    let color = image.color();
     let frames = if format == "GIF" {
-        osb_core::io::read(path)
-            .ok()
+        bytes
+            .map(<[u8]>::to_vec)
+            .or_else(|| osb_core::io::read(path).ok())
             .and_then(|bytes| image::codecs::gif::GifDecoder::new(std::io::Cursor::new(bytes)).ok())
             .map(|decoder| {
                 use image::AnimationDecoder;
@@ -282,8 +303,8 @@ fn info(image: &DynamicImage, path: &str) -> ImageInfo {
         1
     };
     ImageInfo {
-        width: image.width(),
-        height: image.height(),
+        width,
+        height,
         format,
         color: format!("{color:?}"),
         alpha: color.has_alpha(),
