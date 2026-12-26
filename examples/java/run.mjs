@@ -138,8 +138,13 @@ function main() {
 
   if (arg === '--run-all') {
     const all = listJavaFiles(here);
-    compile(all);
-    const examples = all.filter(file => relative(here, file) !== 'Examples.java').sort();
+    const selected = all.filter(
+      file => !relative(here, file).replaceAll('\\', '/').startsWith('benchmark/')
+    );
+    compile(selected);
+    const examples = selected
+      .filter(file => relative(here, file) !== 'Examples.java')
+      .sort();
     for (const file of examples) {
       const className = classNameFor(file);
       console.log(`\n=== ${className} ===`);

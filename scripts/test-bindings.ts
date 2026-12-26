@@ -1,4 +1,4 @@
-// `yarn test:bindings`: every SDK's tests against one native build.
+// `yarn test:bindings`: every native-binding SDK's tests against one build.
 //
 // Trims the Rust caches (`clean:partial`, which keeps recently used build
 // directories), builds the release native library once, then runs each

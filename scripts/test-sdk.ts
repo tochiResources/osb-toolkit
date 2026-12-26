@@ -172,7 +172,7 @@ function testCpp(targetDir: string, manifest: SdkManifest, testDir: string): num
   const outDir = join(testDir, 'cpp-build');
   const script = join(root, 'examples', 'cpp', 'build.ps1');
   const shell = process.platform === 'win32' ? 'powershell' : 'pwsh';
-  run(shell, ['-NoProfile', '-File', script, '-All'], {
+  run(shell, ['-NoProfile', '-File', script, '-All', '-NoBenchmarks'], {
     cwd: root,
     env: {
       OSBTK_CPP_INCLUDE: includeDir,
@@ -284,9 +284,14 @@ function testRust(targetDir: string, manifest: SdkManifest, testDir: string): nu
     `osb-sdk = { path = "${stagedCrate}" }`
   );
   writeFileSync(cargoPath, cargoToml, 'utf8');
-  const names = [...cargoToml.matchAll(/\[\[example\]\]\s*\nname\s*=\s*"([^"]+)"/g)].map(
-    match => match[1]!
-  );
+  // Benchmark and operation-cycle examples are local tools, not SDK tests.
+  const names = [
+    ...cargoToml.matchAll(
+      /\[\[example\]\]\s*\nname\s*=\s*"([^"]+)"\s*\npath\s*=\s*"([^"]+)"/g
+    ),
+  ]
+    .filter(match => /^(storyboard|runtime|libraries)\//.test(match[2]!))
+    .map(match => match[1]!);
   const profileArgs = manifest.profile === 'release' ? ['--release'] : [];
   for (const name of names) {
     console.log(`=== rust ${name} ===`);

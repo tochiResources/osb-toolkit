@@ -13,6 +13,7 @@ param(
     [switch]$All,
     [switch]$List,
     [switch]$NoRun,
+    [switch]$NoBenchmarks,
     [switch]$Clean,
     [switch]$Release
 )
@@ -29,7 +30,11 @@ function Stop-BuildTelemetry {
 trap { Stop-BuildTelemetry; break }
 $root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $out = if ($env:OSBTK_CPP_OUT) { $env:OSBTK_CPP_OUT } else { Join-Path $PSScriptRoot "build" }
-$categories = @("storyboard", "runtime", "libraries", "operations", "benchmark")
+$categories = if ($NoBenchmarks) {
+    @("storyboard", "runtime", "libraries", "operations")
+} else {
+    @("storyboard", "runtime", "libraries", "operations", "benchmark")
+}
 
 if ($Clean) {
     if (Test-Path $out) { Remove-Item -Recurse -Force $out }

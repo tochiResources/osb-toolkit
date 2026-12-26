@@ -83,16 +83,6 @@ export default defineConfig({
                         if (result.status !== 0) {
                             throw new Error(`yarn sdk:changelog failed with exit code ${result.status ?? 1}`);
                         }
-                        const prune = spawnSync('yarn', ['native:prune'], {
-                            cwd: info.cwd,
-                            env: process.env,
-                            stdio: 'inherit',
-                            shell: process.platform === 'win32',
-                        });
-                        if (prune.error) throw prune.error;
-                        if (prune.status !== 0) {
-                            throw new Error(`yarn native:prune failed with exit code ${prune.status ?? 1}`);
-                        }
                     },
                 },
                 ci: {
@@ -146,6 +136,26 @@ export default defineConfig({
                                     uses: 'actions/setup-dotnet@v6',
                                     with: { 'dotnet-version': '8.0.x\n10.0.x' },
                                 },
+                                {
+                                    uses: 'actions/setup-go@v7',
+                                    with: {
+                                        'go-version': '1.25.x',
+                                        'cache-dependency-path': 'packages/go/go.sum',
+                                    },
+                                },
+                                {
+                                    uses: 'actions/setup-java@v6',
+                                    with: {
+                                        distribution: 'temurin',
+                                        'java-version': '25',
+                                        cache: 'maven',
+                                        'cache-dependency-path': 'packages/java/pom.xml',
+                                    },
+                                },
+                                {
+                                    uses: 'stCarolas/setup-maven@v5',
+                                    with: { 'maven-version': '3.9.9' },
+                                },
                                 installWasmBindgen(),
                                 {
                                     name: 'Install clang for the WASM SQLite',
@@ -165,9 +175,12 @@ export default defineConfig({
                                 { name: 'Test the TypeScript packages', run: 'yarn test' },
                                 { name: 'Test the Rust workspace', run: 'yarn test:rust' },
                                 { name: 'Build the native library', run: 'yarn build:native' },
-                                { name: 'Test the C# SDK', run: 'yarn test:csharp' },
+                                { name: 'Test the C# native bindings', run: 'yarn test:csharp' },
+                                { name: 'Test the C# SDK', run: 'yarn test:sdk' },
                                 { name: 'Test the C++ SDK', run: 'yarn test:cpp' },
                                 { name: 'Test the Python SDK', run: 'yarn test:python' },
+                                { name: 'Test the Go SDK', run: 'yarn test:go' },
+                                { name: 'Test the Java SDK', run: 'yarn test:java' },
                                 { name: 'Test the WASM SDK', run: 'yarn test:wasm' },
                             ],
                         },
@@ -685,11 +698,10 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                             },
                         },
                         {
-                            name: 'Collect native addon artifacts',
+                            name: 'Collect native library release assets',
                             run: `set -euo pipefail
-yarn native:prune
 mkdir -p libs/native
-find dist/sdk -type f -path '*/native-addon/osb_native_js-*' -exec cp -f {} libs/native/ \\;
+find dist/sdk -type f -path '*/native-addon/osb_native-*' -exec cp -f {} libs/native/ \\;
 ls -la libs/native`,
                         },
                         {

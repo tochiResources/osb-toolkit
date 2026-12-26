@@ -270,12 +270,11 @@ jobs:
           pattern: sdk-*
           path: dist/sdk
           merge-multiple: true
-      - name: Collect native addon artifacts
+      - name: Collect native library release assets
         run: |-
           set -euo pipefail
-          yarn native:prune
           mkdir -p libs/native
-          find dist/sdk -type f -path '*/native-addon/osb_native_js-*' -exec cp -f {} libs/native/ \;
+          find dist/sdk -type f -path '*/native-addon/osb_native-*' -exec cp -f {} libs/native/ \;
           ls -la libs/native
       - name: Extract release notes
         env:

@@ -30,6 +30,19 @@ jobs:
           dotnet-version: |-
             8.0.x
             10.0.x
+      - uses: actions/setup-go@v7
+        with:
+          go-version: 1.25.x
+          cache-dependency-path: packages/go/go.sum
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+          cache-dependency-path: packages/java/pom.xml
+      - uses: stCarolas/setup-maven@v5
+        with:
+          maven-version: 3.9.9
       - name: Install wasm-bindgen
         uses: taiki-e/install-action@v2
         with:
@@ -75,12 +88,18 @@ jobs:
         run: yarn test:rust
       - name: Build the native library
         run: yarn build:native
-      - name: Test the C# SDK
+      - name: Test the C# native bindings
         run: yarn test:csharp
+      - name: Test the C# SDK
+        run: yarn test:sdk
       - name: Test the C++ SDK
         run: yarn test:cpp
       - name: Test the Python SDK
         run: yarn test:python
+      - name: Test the Go SDK
+        run: yarn test:go
+      - name: Test the Java SDK
+        run: yarn test:java
       - name: Test the WASM SDK
         run: yarn test:wasm
     env:
