@@ -93,6 +93,6 @@
         "puppeteer": "^25.14.0",
         "tsx": "catalog:",
         "typescript": "catalog:",
-        "vite-plus": "^1.10.0"
+        "vite-plus": "^1.12.0"
     }
 }
