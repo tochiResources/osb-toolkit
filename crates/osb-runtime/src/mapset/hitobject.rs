@@ -3,6 +3,40 @@ use crate::math::{Color4, Vec2};
 use super::control_point::SampleSet;
 use super::slider::SliderPath;
 
+/// One hit sample resolved for a hit object or a slider node.
+///
+/// Mirrors osu!'s `HitSampleInfo`/`LegacyHitSampleInfo`: the additions bitfield
+/// selects the extra hit samples layered onto the normal sample, while the
+/// separate sample sets select the bank for the normal sample and additions.
+#[derive(Debug, Clone, PartialEq)]
+pub struct HitSample {
+    /// The raw osu! hit-sound bitfield for this node.
+    pub additions: u32,
+    /// The effective sample set for the normal sample.
+    pub sample_set: SampleSet,
+    /// The effective sample set for the hitsound additions.
+    pub additions_sample_set: SampleSet,
+    /// The effective custom sample-set index (suffix used when `>= 2`).
+    pub custom_sample_set: i32,
+    /// The effective sample volume (`0..=100`).
+    pub volume: f64,
+    /// The optional custom sample filename.
+    pub sample_path: String,
+}
+
+impl Default for HitSample {
+    fn default() -> Self {
+        HitSample {
+            additions: 0,
+            sample_set: SampleSet::Normal,
+            additions_sample_set: SampleSet::Normal,
+            custom_sample_set: 0,
+            volume: 100.0,
+            sample_path: String::new(),
+        }
+    }
+}
+
 /// The kind-specific data of a hit object.
 #[derive(Debug, Clone)]
 pub enum HitObjectKind {
@@ -40,6 +74,12 @@ pub struct HitObject {
     pub volume: f64,
     /// The optional custom sample filename.
     pub sample_path: String,
+    /// The resolved per-node samples of a slider (head, repeats..., tail).
+    ///
+    /// Empty for non-sliders and for sliders constructed without per-node
+    /// data; hitsound consumers then fall back to the object-level sample
+    /// fields above.
+    pub node_samples: Vec<HitSample>,
     /// Whether this object starts a new combo (osu! `kind` bit 2).
     pub new_combo: bool,
     /// The combo offset encoded in the object flags (`0..=7`).
@@ -66,6 +106,7 @@ impl HitObject {
             custom_sample_set: 0,
             volume: 100.0,
             sample_path: String::new(),
+            node_samples: Vec::new(),
             new_combo: false,
             combo_offset: 0,
             combo_index: 0,
@@ -95,7 +136,7 @@ impl HitObject {
                 } else {
                     1.0 - local
                 };
-                path.position_at(path_progress)
+                self.position + path.position_at(path_progress)
             }
             _ => self.position,
         }

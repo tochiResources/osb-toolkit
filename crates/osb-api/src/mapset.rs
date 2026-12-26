@@ -61,6 +61,50 @@ impl From<&RuntimeControlPoint> for ControlPoint {
     }
 }
 
+/// One resolved sample specification for a hit object or slider node.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct HitSample {
+    /// The raw osu! hit-sound bitfield for this node.
+    pub additions: u32,
+    /// The effective sample set for the normal sample.
+    pub sample_set: SampleSet,
+    /// The effective sample set for the hitsound additions.
+    pub additions_sample_set: SampleSet,
+    /// The effective custom sample-set index (suffix used when `>= 2`).
+    pub custom_sample_set: i32,
+    /// The effective sample volume (`0..=100`).
+    pub volume: f64,
+    /// The optional custom sample filename.
+    pub sample_path: String,
+}
+
+impl From<&osb_runtime::mapset::HitSample> for HitSample {
+    fn from(sample: &osb_runtime::mapset::HitSample) -> Self {
+        HitSample {
+            additions: sample.additions,
+            sample_set: sample.sample_set,
+            additions_sample_set: sample.additions_sample_set,
+            custom_sample_set: sample.custom_sample_set,
+            volume: sample.volume,
+            sample_path: sample.sample_path.clone(),
+        }
+    }
+}
+
+impl HitSample {
+    pub fn to_runtime(&self) -> osb_runtime::mapset::HitSample {
+        osb_runtime::mapset::HitSample {
+            additions: self.additions,
+            sample_set: self.sample_set,
+            additions_sample_set: self.additions_sample_set,
+            custom_sample_set: self.custom_sample_set,
+            volume: self.volume,
+            sample_path: self.sample_path.clone(),
+        }
+    }
+}
+
 /// A single beatmap hit object.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
@@ -89,6 +133,9 @@ pub struct HitObject {
     pub volume: f64,
     /// The optional custom sample filename.
     pub sample_path: String,
+    /// Resolved per-node samples for sliders (head, repeats..., tail).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub node_samples: Vec<HitSample>,
     /// Whether the object starts a new combo.
     pub new_combo: bool,
     /// The combo offset encoded in the object flags (`0..=7`).
@@ -110,13 +157,30 @@ pub struct HitObject {
     pub slider: Option<SliderData>,
 }
 
+/// One curve-type segment of a slider path.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SliderSegment {
+    /// Index into `controlPoints` where this segment begins (the segment runs
+    /// through the next segment's start index, inclusive).
+    pub start_index: u32,
+    /// The segment's curve type.
+    pub curve_type: SliderCurveType,
+}
+
 /// The geometry a slider needs to be written back to `.osu`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct SliderData {
-    /// The curve type.
+    /// The first segment's curve type.
     pub curve_type: SliderCurveType,
-    /// The control points.
+    /// The explicit per-segment curve-type descriptors in path order. Always
+    /// starts at index `0`; a new entry marks a shared control point where the
+    /// next segment starts with its own curve type.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub segments: Vec<SliderSegment>,
+    /// The control points, relative to the object's start position. The first
+    /// point is the implicit `(0, 0)` slider start.
     pub control_points: Vec<Vector2>,
     /// The number of slides (osu! `slides`).
     pub repeats: u32,
@@ -132,19 +196,48 @@ pub struct SliderData {
     pub tip_position: Vector2,
 }
 
+fn slider_curve_type(curve: osb_runtime::mapset::CurveType) -> SliderCurveType {
+    match curve {
+        osb_runtime::mapset::CurveType::Linear => SliderCurveType::Linear,
+        osb_runtime::mapset::CurveType::Bezier => SliderCurveType::Bezier,
+        osb_runtime::mapset::CurveType::Catmull => SliderCurveType::Catmull,
+        osb_runtime::mapset::CurveType::Perfect => SliderCurveType::Perfect,
+    }
+}
+
+fn runtime_curve_type(curve: SliderCurveType) -> osb_runtime::mapset::CurveType {
+    match curve {
+        SliderCurveType::Linear => osb_runtime::mapset::CurveType::Linear,
+        SliderCurveType::Bezier => osb_runtime::mapset::CurveType::Bezier,
+        SliderCurveType::Catmull => osb_runtime::mapset::CurveType::Catmull,
+        SliderCurveType::Perfect => osb_runtime::mapset::CurveType::Perfect,
+    }
+}
+
 impl From<&osb_runtime::mapset::HitObject> for HitObject {
     fn from(hit_object: &osb_runtime::mapset::HitObject) -> Self {
         let travel_count = hit_object.repeats.max(1);
         let duration = (hit_object.end_time - hit_object.start_time).max(0.0);
-        let end = hit_object.position_at_time(hit_object.end_time);
+        // Matches osu!'s `OsuHitObject.EndPosition` / `Slider.EndPosition`:
+        // for a slider this is always the tip at path progress 1 (independent
+        // of repeat count), not the position at the end time.
+        let end = match &hit_object.kind {
+            osb_runtime::mapset::HitObjectKind::Slider(path) => {
+                hit_object.position + path.position_at(1.0)
+            }
+            _ => hit_object.position,
+        };
         let slider = match &hit_object.kind {
             osb_runtime::mapset::HitObjectKind::Slider(path) => Some(SliderData {
-                curve_type: match path.curve_type {
-                    osb_runtime::mapset::CurveType::Linear => SliderCurveType::Linear,
-                    osb_runtime::mapset::CurveType::Bezier => SliderCurveType::Bezier,
-                    osb_runtime::mapset::CurveType::Catmull => SliderCurveType::Catmull,
-                    osb_runtime::mapset::CurveType::Perfect => SliderCurveType::Perfect,
-                },
+                curve_type: slider_curve_type(path.curve_type),
+                segments: path
+                    .segments()
+                    .into_iter()
+                    .map(|(start_index, curve_type)| SliderSegment {
+                        start_index: start_index as u32,
+                        curve_type: slider_curve_type(curve_type),
+                    })
+                    .collect(),
                 control_points: path
                     .control_points
                     .iter()
@@ -154,7 +247,11 @@ impl From<&osb_runtime::mapset::HitObject> for HitObject {
                     })
                     .collect(),
                 repeats: hit_object.repeats,
-                pixel_length: path.expected_distance,
+                pixel_length: if path.expected_distance > 0.0 {
+                    path.expected_distance
+                } else {
+                    path.distance()
+                },
                 travel_count,
                 repeat_count: travel_count.saturating_sub(1),
                 travel_duration: duration / travel_count as f64,
@@ -175,6 +272,11 @@ impl From<&osb_runtime::mapset::HitObject> for HitObject {
             custom_sample_set: hit_object.custom_sample_set,
             volume: hit_object.volume,
             sample_path: hit_object.sample_path.clone(),
+            node_samples: hit_object
+                .node_samples
+                .iter()
+                .map(HitSample::from)
+                .collect(),
             new_combo: hit_object.new_combo,
             combo_offset: hit_object.combo_offset,
             combo_index: hit_object.combo_index as i32,
@@ -200,20 +302,24 @@ impl HitObject {
             HitObjectKind::Hold => osb_runtime::mapset::HitObjectKind::Hold,
             HitObjectKind::Slider => match &self.slider {
                 Some(slider) => {
-                    let curve_type = match slider.curve_type {
-                        SliderCurveType::Bezier => osb_runtime::mapset::CurveType::Bezier,
-                        SliderCurveType::Catmull => osb_runtime::mapset::CurveType::Catmull,
-                        SliderCurveType::Perfect => osb_runtime::mapset::CurveType::Perfect,
-                        SliderCurveType::Linear => osb_runtime::mapset::CurveType::Linear,
-                    };
+                    let points: Vec<osb_runtime::math::Vec2> = slider
+                        .control_points
+                        .iter()
+                        .map(|point| osb_runtime::math::Vec2::new(point.x, point.y))
+                        .collect();
+                    let mut types = vec![None; points.len()];
+                    if let Some(first) = types.first_mut() {
+                        *first = Some(runtime_curve_type(slider.curve_type));
+                    }
+                    for segment in &slider.segments {
+                        if let Some(slot) = types.get_mut(segment.start_index as usize) {
+                            *slot = Some(runtime_curve_type(segment.curve_type));
+                        }
+                    }
                     osb_runtime::mapset::HitObjectKind::Slider(
-                        osb_runtime::mapset::SliderPath::new(
-                            slider
-                                .control_points
-                                .iter()
-                                .map(|point| osb_runtime::math::Vec2::new(point.x, point.y))
-                                .collect(),
-                            curve_type,
+                        osb_runtime::mapset::SliderPath::from_types(
+                            points,
+                            types,
                             slider.pixel_length,
                         ),
                     )
@@ -234,6 +340,11 @@ impl HitObject {
         hit_object.custom_sample_set = self.custom_sample_set;
         hit_object.volume = self.volume;
         hit_object.sample_path = self.sample_path.clone();
+        hit_object.node_samples = self
+            .node_samples
+            .iter()
+            .map(HitSample::to_runtime)
+            .collect();
         hit_object.new_combo = self.new_combo;
         hit_object.combo_offset = self.combo_offset;
         hit_object.combo_index = self.combo_index.max(0) as usize;
@@ -392,6 +503,17 @@ impl From<&RuntimeBeatmap> for Beatmap {
 impl Beatmap {
     /// Converts the wire model back to the runtime model for serialization.
     pub fn to_runtime(&self) -> RuntimeBeatmap {
+        let mut beatmap = self.to_runtime_timing();
+        beatmap.hit_objects = self.hit_objects.iter().map(HitObject::to_runtime).collect();
+        beatmap
+    }
+
+    /// Converts everything except the hit objects, which stay empty.
+    ///
+    /// Timing queries (`bpm_at`, `timing_point_at`, `timing_ticks`, ...) only
+    /// read the control points; skipping the hit objects avoids rebuilding
+    /// every slider path for a single lookup.
+    pub fn to_runtime_timing(&self) -> RuntimeBeatmap {
         RuntimeBeatmap {
             format_version: self.format_version,
             id: self.id,
@@ -443,9 +565,69 @@ impl Beatmap {
                     effect_flags: point.effect_flags,
                 })
                 .collect(),
-            hit_objects: self.hit_objects.iter().map(HitObject::to_runtime).collect(),
+            hit_objects: Vec::new(),
         }
     }
+}
+
+/// A request to resolve a beatmap's hitsound timeline.
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct BeatmapHitsoundRequest {
+    /// The beatmap whose hit objects are resolved.
+    pub beatmap: Beatmap,
+    /// A skin folder path or `.osk` archive (default: the bundled skin).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub skin_path: Option<String>,
+    /// The mapset folder (or `.osz` archive / `.osu` file) used for beatmap
+    /// hitsound samples that select a custom sample bank.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mapset_path: Option<String>,
+    /// Prefer the skin's samples over the mapset's samples.
+    #[serde(
+        default,
+        alias = "useSkinHitsounds",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub skin_hitsounds: Option<bool>,
+    /// Additional timing offset in milliseconds added to every event.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub audio_offset: Option<f64>,
+}
+
+/// One resolved hitsound sample.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct HitsoundSample {
+    /// The resolved sample's source key (`mapset:...` or `skin:...`).
+    pub name: String,
+    /// The sample file extension.
+    pub extension: String,
+}
+
+/// One scheduled hitsound event.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct HitsoundEvent {
+    /// The event start time in milliseconds.
+    pub time: f64,
+    /// The index into `samples`.
+    pub sample: u32,
+    /// The playback volume (`0..=1`).
+    pub volume: f64,
+    /// When set, loop the sample for this many milliseconds.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub duration: Option<f64>,
+}
+
+/// A resolved beatmap hitsound timeline.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct HitsoundsResult {
+    /// The resolved sample bank.
+    pub samples: Vec<HitsoundSample>,
+    /// The scheduled sample events in chronological order.
+    pub events: Vec<HitsoundEvent>,
 }
 
 /// A request to export a beatmap as `.osu` text.

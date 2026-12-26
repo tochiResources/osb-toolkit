@@ -1,7 +1,7 @@
 use crate::math::{Color4, Vec2};
 
 use super::control_point::ControlPoint;
-use super::hitobject::HitObject;
+use super::hitobject::{HitObject, HitObjectKind};
 use super::stacking;
 
 /// The tolerance (in milliseconds) used when collecting timing ticks around a
@@ -19,6 +19,17 @@ pub struct TimingTick {
     pub beat_count: i32,
     /// The subdivision/tick index since the governing timing point.
     pub tick_count: i32,
+}
+
+/// A slider tick position/time produced by [`Beatmap::slider_ticks`].
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct SliderTick {
+    /// The tick time in milliseconds.
+    pub time: f64,
+    /// The zero-based span the tick belongs to.
+    pub span_index: u32,
+    /// The progress along the slider path from its start (`0..=1`).
+    pub path_progress: f64,
 }
 
 /// A break interval from the `.osu` `[Events]` section.
@@ -101,6 +112,24 @@ impl Beatmap {
     /// All control points (red and green lines).
     pub fn control_points(&self) -> &[ControlPoint] {
         &self.timing_points
+    }
+
+    /// The resolved audio-timeline preview time in milliseconds, or `None`
+    /// when the beatmap did not set `PreviewTime` (`-1`).
+    ///
+    /// `.osu` `PreviewTime` is already an absolute timestamp in the audio /
+    /// beatmap timeline, so it is used as authored. `AudioLeadIn` is a gameplay
+    /// pre-roll (used when shifting the export timeline in
+    /// [`crate::mapset::Beatmap`]-based video export) and the first control
+    /// point time is a beatmap offset; neither is added to `PreviewTime`.
+    /// This parser also keeps every `.osu` timestamp verbatim (including
+    /// pre-v5 formats), so no legacy timing-point offset is applied here
+    /// either.
+    pub fn resolved_preview_time_ms(&self) -> Option<f64> {
+        if !self.preview_time.is_finite() || self.preview_time < 0.0 {
+            return None;
+        }
+        Some(self.preview_time)
     }
 
     /// The red (uninherited) timing points, in file order.
@@ -189,36 +218,68 @@ impl Beatmap {
             .iter()
             .filter(|point| point.timing_change && point.time <= time)
             .max_by(|a, b| a.time.total_cmp(&b.time))
-            .or_else(|| self.timing_points.iter().find(|point| point.timing_change))
+            .or_else(|| {
+                self.timing_points
+                    .iter()
+                    .filter(|point| point.timing_change)
+                    .min_by(|a, b| a.time.total_cmp(&b.time))
+            })
     }
 
-    /// The active red timing point at `time`, defaulting to 120 BPM when absent
-    /// (never returns null).
+    /// The active red timing point at `time`, defaulting to 60 BPM when absent
+    /// (never returns null), matching osu!'s `TimingControlPoint.DEFAULT`.
     pub fn timing_point_at_value(&self, time: f64) -> ControlPoint {
         self.timing_point_at(time)
             .copied()
-            .unwrap_or_else(|| ControlPoint::new(0.0, 500.0, true))
+            .unwrap_or_else(|| ControlPoint::new(0.0, 1000.0, true))
     }
 
     /// The active control point (red or green) at `time`.
+    ///
+    /// osu! keeps timing, difficulty, sample and effect control points in
+    /// separate lists merged by time. At an equal timestamp a non-timing
+    /// (green) line overrides the timing line for difficulty/sample/effect
+    /// lookups, so prefer the green line on ties.
     pub fn control_point_at(&self, time: f64) -> Option<&ControlPoint> {
-        self.timing_points
-            .iter()
-            .filter(|point| point.time <= time)
-            .max_by(|a, b| a.time.total_cmp(&b.time))
-            .or_else(|| self.timing_points.first())
+        let mut best: Option<(usize, &ControlPoint)> = None;
+        for (index, point) in self.timing_points.iter().enumerate() {
+            if point.time > time {
+                continue;
+            }
+            let replace = match best {
+                None => true,
+                Some((best_index, best_point)) => {
+                    if point.time > best_point.time {
+                        true
+                    } else if point.time < best_point.time {
+                        false
+                    } else if !point.timing_change && best_point.timing_change {
+                        true
+                    } else if point.timing_change == best_point.timing_change && index > best_index
+                    {
+                        true
+                    } else {
+                        false
+                    }
+                }
+            };
+            if replace {
+                best = Some((index, point));
+            }
+        }
+        best.map(|(_, point)| point).or_else(|| {
+            self.timing_points
+                .iter()
+                .min_by(|a, b| a.time.total_cmp(&b.time))
+        })
     }
 
     pub fn bpm_at(&self, time: f64) -> f64 {
-        self.timing_point_at(time)
-            .map(ControlPoint::bpm)
-            .unwrap_or(0.0)
+        self.timing_point_at_value(time).bpm()
     }
 
     pub fn beat_duration_at(&self, time: f64) -> f64 {
-        self.timing_point_at(time)
-            .map(|p| p.beat_duration)
-            .unwrap_or(0.0)
+        self.timing_point_at_value(time).beat_duration
     }
 
     /// Applies stacking to the parsed hit objects and records each object's
@@ -228,6 +289,7 @@ impl Beatmap {
             &mut self.hit_objects,
             self.stack_leniency,
             self.approach_rate,
+            self.format_version,
         );
         let circle_size = self.circle_size;
         for object in &mut self.hit_objects {
@@ -242,21 +304,102 @@ impl Beatmap {
         } else {
             self.combo_colors.clone()
         };
-        let mut color_index = 0usize;
+        let mut color_index: i32 = -1;
         let mut combo_index = 0usize;
         for (index, object) in self.hit_objects.iter_mut().enumerate() {
             if index == 0 || object.new_combo {
-                if index > 0 {
-                    color_index += 1;
-                }
                 combo_index = 1;
+                color_index += 1 + object.combo_offset;
             } else {
                 combo_index += 1;
             }
             object.combo_index = combo_index;
-            object.combo_color_index = color_index % palette.len();
-            object.color = palette[color_index % palette.len()];
+            object.combo_color_index = color_index.max(0) as usize;
+            let wrapped = color_index.rem_euclid(palette.len() as i32) as usize;
+            object.color = palette[wrapped];
         }
+    }
+
+    /// The slider tick events for `object`, matching osu!'s
+    /// `SliderEventGenerator`: ticks are generated from the start of the path
+    /// for every span (mirrored in time for reversed spans), stop `10ms` (in
+    /// path distance) before the end, and respect the pre-v8 tick-distance
+    /// multiplier.
+    pub fn slider_ticks(&self, object: &HitObject) -> Vec<SliderTick> {
+        let HitObjectKind::Slider(path) = &object.kind else {
+            return Vec::new();
+        };
+        let span_count = object.repeats.max(1) as usize;
+        let duration = object.duration();
+        if duration <= 0.0 || span_count == 0 {
+            return Vec::new();
+        }
+        let beat_length = self.timing_point_at_value(object.start_time).beat_duration;
+        if !beat_length.is_finite() || beat_length <= 0.0 {
+            return Vec::new();
+        }
+        let speed = self
+            .control_point_at(object.start_time)
+            .map(|point| {
+                if point.timing_change {
+                    1.0
+                } else {
+                    point.speed_multiplier
+                }
+            })
+            .filter(|value| value.is_finite())
+            .unwrap_or(1.0)
+            .clamp(0.1, 10.0);
+        let tick_rate = self.slider_tick_rate;
+        if self.slider_multiplier <= 0.0 || tick_rate <= 0.0 {
+            return Vec::new();
+        }
+        let scoring_distance = 100.0 * self.slider_multiplier * speed;
+        let velocity = scoring_distance / beat_length;
+        if !velocity.is_finite() || velocity <= 0.0 {
+            return Vec::new();
+        }
+        let length = path.distance().min(100_000.0);
+        if length <= 0.0 {
+            return Vec::new();
+        }
+        let multiplier = if self.format_version > 0 && self.format_version < 8 {
+            1.0 / speed
+        } else {
+            1.0
+        };
+        let tick_distance = (scoring_distance / tick_rate * multiplier).clamp(0.0, length);
+        if tick_distance <= 0.0 {
+            return Vec::new();
+        }
+        let min_distance_from_end = velocity * 10.0;
+        let span_duration = duration / span_count as f64;
+        let mut ticks = Vec::new();
+        let mut distance = tick_distance;
+        let mut guard = 0usize;
+        while distance <= length && distance < length - min_distance_from_end {
+            if guard >= 65_536 {
+                break;
+            }
+            guard += 1;
+            let path_progress = distance / length;
+            for span in 0..span_count {
+                let time_progress = if span % 2 == 0 {
+                    path_progress
+                } else {
+                    1.0 - path_progress
+                };
+                ticks.push(SliderTick {
+                    time: object.start_time
+                        + span as f64 * span_duration
+                        + time_progress * span_duration,
+                    span_index: span as u32,
+                    path_progress,
+                });
+            }
+            distance += tick_distance;
+        }
+        ticks
     }
 
     /// The stacked visual position of a hit object.
@@ -280,6 +423,7 @@ fn default_combo_colors() -> Vec<Color4> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::mapset::{CurveType, SampleSet, SliderPath};
 
     #[test]
     fn maps_difficulty_ranges() {
@@ -324,5 +468,107 @@ mod tests {
         assert!(beatmap.timing_ticks(100.0, 1000.0, 1).len() == 2);
         assert!(beatmap.timing_ticks(100.0, 1000.0, 0).is_empty());
         assert!(beatmap.timing_ticks(1000.0, 100.0, 4).is_empty());
+    }
+
+    #[test]
+    fn control_points_prefer_green_on_ties_and_default_to_osu_timing() {
+        let empty = Beatmap::new();
+        assert_eq!(empty.bpm_at(0.0), 60.0);
+        assert_eq!(empty.beat_duration_at(0.0), 1000.0);
+        let parsed = crate::mapset::parse_osu(
+            "osu file format v14\n\n[TimingPoints]\n1000,500,4,1,0,80,1,0\n1000,-50,4,2,3,60,0,0\n",
+        )
+        .unwrap();
+        let active = parsed.control_point_at(1500.0).unwrap();
+        assert!(!active.timing_change);
+        assert!((active.speed_multiplier - 2.0).abs() < 1e-9);
+        assert_eq!(active.sample_set, SampleSet::Soft);
+        assert_eq!(active.custom_sample_set, 3);
+        assert_eq!(active.volume, 60.0);
+        assert_eq!(parsed.timing_point_at(1500.0).unwrap().beat_duration, 500.0);
+        assert_eq!(parsed.bpm_at(1500.0), 120.0);
+    }
+
+    #[test]
+    fn slider_ticks_mirror_reversed_spans_and_respect_version_tick_rate() {
+        let mut beatmap = Beatmap::new();
+        beatmap.timing_points = vec![ControlPoint::new(0.0, 500.0, true)];
+        beatmap.slider_multiplier = 1.0;
+        beatmap.slider_tick_rate = 1.0;
+        beatmap.format_version = 14;
+        let path = SliderPath::new(
+            vec![Vec2::ZERO, Vec2::new(300.0, 0.0)],
+            CurveType::Linear,
+            0.0,
+        );
+        let mut object = HitObject::new(0.0, 3000.0, Vec2::ZERO, HitObjectKind::Slider(path));
+        object.repeats = 2;
+        let ticks = beatmap.slider_ticks(&object);
+        assert_eq!(ticks.len(), 4);
+        assert_eq!(ticks[0].span_index, 0);
+        assert!((ticks[0].time - 500.0).abs() < 1e-6);
+        assert_eq!(ticks[1].span_index, 1);
+        assert!((ticks[1].time - 2500.0).abs() < 1e-6);
+        assert!((ticks[2].time - 1000.0).abs() < 1e-6);
+        assert!((ticks[3].time - 2000.0).abs() < 1e-6);
+        assert!((ticks[3].path_progress - 2.0 / 3.0).abs() < 1e-6);
+
+        // Before v8, slider velocity does not scale tick distance.
+        let mut legacy = Beatmap::new();
+        legacy.timing_points = vec![ControlPoint::new(0.0, 500.0, true), {
+            let mut green = ControlPoint::new(0.0, 0.0, false);
+            green.speed_multiplier = 2.0;
+            green
+        }];
+        legacy.slider_multiplier = 1.0;
+        legacy.slider_tick_rate = 1.0;
+        legacy.format_version = 7;
+        let path = SliderPath::new(
+            vec![Vec2::ZERO, Vec2::new(200.0, 0.0)],
+            CurveType::Linear,
+            0.0,
+        );
+        let object = HitObject::new(0.0, 500.0, Vec2::ZERO, HitObjectKind::Slider(path));
+        let legacy_ticks = legacy.slider_ticks(&object);
+        assert_eq!(legacy_ticks.len(), 1);
+        assert!((legacy_ticks[0].time - 250.0).abs() < 1e-6);
+
+        // Newer formats clamp tick distance to the path length, and ticks too
+        // close to the end (within 10ms of travel) are dropped.
+        legacy.format_version = 14;
+        assert!(legacy.slider_ticks(&object).is_empty());
+    }
+
+    #[test]
+    fn apply_colors_uses_combo_offsets() {
+        let mut beatmap = Beatmap::new();
+        beatmap.combo_colors = vec![
+            Color4::from_rgb(1.0, 0.0, 0.0),
+            Color4::from_rgb(0.0, 1.0, 0.0),
+            Color4::from_rgb(0.0, 0.0, 1.0),
+            Color4::from_rgb(1.0, 1.0, 0.0),
+        ];
+        let mut first = HitObject::new(0.0, 0.0, Vec2::ZERO, HitObjectKind::Circle);
+        first.new_combo = true;
+        let mut second = HitObject::new(10.0, 10.0, Vec2::ZERO, HitObjectKind::Circle);
+        second.new_combo = true;
+        second.combo_offset = 2;
+        let third = HitObject::new(20.0, 20.0, Vec2::ZERO, HitObjectKind::Circle);
+        beatmap.hit_objects = vec![first, second, third];
+        beatmap.apply_colors();
+        assert_eq!(beatmap.hit_objects[0].combo_color_index, 0);
+        assert_eq!(beatmap.hit_objects[0].combo_index, 1);
+        assert_eq!(beatmap.hit_objects[1].combo_color_index, 3);
+        assert_eq!(beatmap.hit_objects[1].combo_index, 1);
+        assert_eq!(beatmap.hit_objects[2].combo_color_index, 3);
+        assert_eq!(beatmap.hit_objects[2].combo_index, 2);
+        assert_eq!(beatmap.hit_objects[1].color, beatmap.combo_colors[3]);
+        assert_eq!(beatmap.hit_objects[2].color, beatmap.combo_colors[3]);
+        let mut fourth = HitObject::new(30.0, 30.0, Vec2::ZERO, HitObjectKind::Circle);
+        fourth.new_combo = true;
+        beatmap.hit_objects.push(fourth);
+        beatmap.apply_colors();
+        assert_eq!(beatmap.hit_objects[3].combo_color_index, 4);
+        assert_eq!(beatmap.hit_objects[3].color, beatmap.combo_colors[0]);
     }
 }

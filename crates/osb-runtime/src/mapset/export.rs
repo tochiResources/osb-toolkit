@@ -7,6 +7,7 @@
 
 use std::fmt::Write;
 
+use crate::mapset::parser::EARLY_VERSION_TIMING_OFFSET;
 use crate::mapset::Beatmap;
 use crate::mapset::ControlPoint;
 use crate::mapset::{HitObject, HitObjectKind};
@@ -19,13 +20,23 @@ pub fn export_osu(beatmap: &Beatmap) -> String {
     } else {
         beatmap.format_version
     };
+    let timing_offset = if version > 0 && version < 5 {
+        EARLY_VERSION_TIMING_OFFSET
+    } else {
+        0.0
+    };
     let _ = writeln!(out, "osu file format v{version}");
     out.push('\n');
 
     out.push_str("[General]\n");
     let _ = writeln!(out, "AudioFilename: {}", beatmap.audio_filename);
     let _ = writeln!(out, "AudioLeadIn: {}", number(beatmap.audio_lead_in));
-    let _ = writeln!(out, "PreviewTime: {}", number(beatmap.preview_time));
+    let preview_time = if beatmap.preview_time >= 0.0 {
+        beatmap.preview_time - timing_offset
+    } else {
+        beatmap.preview_time
+    };
+    let _ = writeln!(out, "PreviewTime: {}", number(preview_time));
     let _ = writeln!(out, "Mode: {}", beatmap.mode);
     let _ = writeln!(out, "StackLeniency: {}", number(beatmap.stack_leniency));
     out.push('\n');
@@ -88,15 +99,15 @@ pub fn export_osu(beatmap: &Beatmap) -> String {
         let _ = writeln!(
             out,
             "2,{},{},0",
-            number(item.start_time),
-            number(item.end_time)
+            number(item.start_time - timing_offset),
+            number(item.end_time - timing_offset)
         );
     }
     out.push('\n');
 
     out.push_str("[TimingPoints]\n");
     for point in &beatmap.timing_points {
-        out.push_str(&timing_point_line(point));
+        out.push_str(&timing_point_line(point, timing_offset));
         out.push('\n');
     }
     out.push('\n');
@@ -121,7 +132,7 @@ pub fn export_osu(beatmap: &Beatmap) -> String {
     let tracking = osb_core::progress::active();
     osb_core::progress::report("export", 0.0, Some(total as f64));
     for (index, object) in beatmap.hit_objects.iter().enumerate() {
-        out.push_str(&hit_object_line(object));
+        out.push_str(&hit_object_line(object, timing_offset));
         out.push('\n');
         if tracking {
             osb_core::progress::report_with_message(
@@ -153,7 +164,7 @@ pub fn optimize_osu(text: &str) -> Result<(String, usize, usize), String> {
     Ok((export_osu(&beatmap), before, after))
 }
 
-fn timing_point_line(point: &ControlPoint) -> String {
+fn timing_point_line(point: &ControlPoint, timing_offset: f64) -> String {
     let beat = if point.timing_change {
         point.beat_duration
     } else {
@@ -166,7 +177,7 @@ fn timing_point_line(point: &ControlPoint) -> String {
         | if point.omit_first_bar_line { 8 } else { 0 };
     format!(
         "{},{},{},{},{},{},{},{}",
-        number(point.time),
+        number(point.time - timing_offset),
         number(beat),
         point.beat_per_measure,
         point.sample_set.index(),
@@ -188,52 +199,136 @@ fn hit_sample(object: &HitObject) -> String {
     )
 }
 
-fn hit_object_line(object: &HitObject) -> String {
+fn hit_object_line(object: &HitObject, timing_offset: f64) -> String {
     let (x, y) = (number(object.position.x), number(object.position.y));
-    let time = number(object.start_time);
+    let time = number(object.start_time - timing_offset);
     let new_combo = if object.new_combo { 4 } else { 0 };
+    let combo_offset = ((object.combo_offset.clamp(0, 7) as u32) << 4) & !4;
     let sample = hit_sample(object);
     let additions = object.additions;
     match &object.kind {
         HitObjectKind::Circle => {
-            format!("{x},{y},{time},{},{additions},{sample}", 1 | new_combo)
+            format!(
+                "{x},{y},{time},{},{additions},{sample}",
+                1 | new_combo | combo_offset
+            )
         }
         HitObjectKind::Slider(path) => {
-            let definition = slider_definition(path);
+            let definition = slider_definition(path, object.position);
+            let edge_sounds = slider_edge_sounds(object);
+            let edge_sets = slider_edge_sets(object);
+            let pixel_length = if path.expected_distance > 0.0 {
+                path.expected_distance
+            } else {
+                path.distance()
+            };
             format!(
-                "{x},{y},{time},{},{additions},{},{},{},,,{sample}",
-                { 2 | new_combo },
+                "{x},{y},{time},{},{additions},{},{},{},{},{},{sample}",
+                { 2 | new_combo | combo_offset },
                 definition,
                 object.repeats.max(1),
-                number(path.expected_distance)
+                number(pixel_length),
+                edge_sounds,
+                edge_sets
             )
         }
         HitObjectKind::Spinner => format!(
             "{x},{y},{time},{},{additions},{},{sample}",
-            8 | new_combo,
-            number(object.end_time)
+            8 | new_combo | combo_offset,
+            number(object.end_time - timing_offset)
         ),
         HitObjectKind::Hold => format!(
             "{x},{y},{time},{},{additions},{}:{sample}",
-            { 128 | new_combo },
-            number(object.end_time)
+            { 128 | new_combo | combo_offset },
+            number(object.end_time - timing_offset)
         ),
     }
 }
 
-fn slider_definition(path: &crate::mapset::SliderPath) -> String {
-    let curve = match path.curve_type {
-        crate::mapset::CurveType::Linear => 'L',
-        crate::mapset::CurveType::Bezier => 'B',
-        crate::mapset::CurveType::Catmull => 'C',
-        crate::mapset::CurveType::Perfect => 'P',
-    };
-    let points: Vec<String> = path
-        .control_points
+fn slider_definition(path: &crate::mapset::SliderPath, position: crate::math::Vec2) -> String {
+    use crate::mapset::CurveType;
+    fn type_char(kind: CurveType) -> &'static str {
+        match kind {
+            CurveType::Linear => "L",
+            CurveType::Bezier => "B",
+            CurveType::Catmull => "C",
+            CurveType::Perfect => "P",
+        }
+    }
+    // Port of osu!'s `LegacyBeatmapEncoder.addPathData`: explicit segment
+    // descriptors are emitted in place; a new segment with the same type is
+    // encoded as an implicit duplicate coordinate except for consecutive
+    // PerfectCurve segments (and duplicate-point edge cases), which need an
+    // explicit descriptor to survive legacy decoding.
+    let mut parts: Vec<String> = Vec::new();
+    let mut last_type: Option<CurveType> = None;
+    for (index, point) in path.control_points.iter().enumerate() {
+        if let Some(kind) = path.control_point_types.get(index).copied().flatten() {
+            let mut needs_explicit = last_type != Some(kind) || kind == CurveType::Perfect;
+            if index > 1 {
+                let previous = path.control_points[index - 1];
+                let before_previous = path.control_points[index - 2];
+                let first_x = (position.x + previous.x).trunc();
+                let first_y = (position.y + previous.y).trunc();
+                let second_x = (position.x + before_previous.x).trunc();
+                let second_y = (position.y + before_previous.y).trunc();
+                if first_x == second_x && first_y == second_y {
+                    needs_explicit = true;
+                }
+            }
+            if needs_explicit {
+                parts.push(type_char(kind).to_string());
+                last_type = Some(kind);
+            } else {
+                parts.push(format!(
+                    "{}:{}",
+                    number(point.x + position.x),
+                    number(point.y + position.y)
+                ));
+            }
+        }
+        if index != 0 {
+            parts.push(format!(
+                "{}:{}",
+                number(point.x + position.x),
+                number(point.y + position.y)
+            ));
+        }
+    }
+    parts.join("|")
+}
+
+fn slider_edge_sounds(object: &HitObject) -> String {
+    if object.node_samples.is_empty() {
+        return String::new();
+    }
+    object
+        .node_samples
         .iter()
-        .map(|point| format!("{}:{}", number(point.x), number(point.y)))
-        .collect();
-    format!("{curve}|{}", points.join("|"))
+        .map(|sample| (sample.additions & 0x0E).to_string())
+        .collect::<Vec<_>>()
+        .join("|")
+}
+
+fn slider_edge_sets(object: &HitObject) -> String {
+    if object.node_samples.is_empty() {
+        return String::new();
+    }
+    object
+        .node_samples
+        .iter()
+        .map(|sample| {
+            format!(
+                "{}:{}:{}:{}:{}",
+                sample.sample_set.index(),
+                sample.additions_sample_set.index(),
+                sample.custom_sample_set,
+                number(sample.volume),
+                sample.sample_path
+            )
+        })
+        .collect::<Vec<_>>()
+        .join("|")
 }
 
 fn channel(value: f64) -> u8 {
@@ -258,6 +353,27 @@ mod tests {
     use crate::mapset::parse_osu;
 
     const SAMPLE: &str = "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n\n[Metadata]\nTitle:Test\nArtist:Artist\nCreator:Mapper\nVersion:Hard\n\n[Difficulty]\nApproachRate:9\nCircleSize:4\nOverallDifficulty:8\nSliderMultiplier:1.8\nSliderTickRate:1\n\n[Events]\n0,0,\"bg.jpg\",0,0\n\n[TimingPoints]\n1000,500,4,2,0,60,1,0\n\n[HitObjects]\n100,100,1000,1,0,0:0:0:0:\n200,200,1500,2,0,B|300:300|400:200,2,140\n256,192,3000,8,0,4000,0:0:0:0:\n";
+
+    #[test]
+    fn reimports_multi_segment_slider_paths() {
+        let text = "osu file format v128\n\n[HitObjects]\n63,301,1000,6,0,P|224:57|B|439:298|131:316|322:169|155:194,1,1040\n32,192,3000,6,0,B|32:384|256:384|256:192|256:192|256:0|512:0|512:192,1,800\n0,0,6000,2,0,P|75:145|170:75|170:75|300:145|410:20,1,475\n";
+        let beatmap = parse_osu(text).unwrap();
+        let exported = export_osu(&beatmap);
+        let round_trip = parse_osu(&exported).unwrap();
+        for (before, after) in beatmap.hit_objects.iter().zip(&round_trip.hit_objects) {
+            let (HitObjectKind::Slider(before), HitObjectKind::Slider(after)) =
+                (&before.kind, &after.kind)
+            else {
+                panic!("expected sliders");
+            };
+            assert_eq!(before.control_points, after.control_points, "{exported}");
+            assert_eq!(
+                before.control_point_types, after.control_point_types,
+                "{exported}"
+            );
+        }
+        assert!(exported.contains("P|224:57|B|439:298"), "{exported}");
+    }
 
     #[test]
     fn reimports_an_exported_map() {
@@ -304,8 +420,9 @@ mod tests {
         assert!(round_trip.timing_points[0].is_kiai);
         let object = &round_trip.hit_objects[0];
         assert_eq!(object.additions, 4);
-        assert_eq!(object.sample_set, crate::mapset::SampleSet::Drum);
-        assert_eq!(object.custom_sample_set, 3);
+        // Re-exporting a custom filename yields a FileHitSampleInfo again.
+        assert_eq!(object.sample_set, crate::mapset::SampleSet::Normal);
+        assert_eq!(object.custom_sample_set, 1);
         assert_eq!(object.volume, 55.0);
         assert_eq!(object.sample_path, "hit.wav");
     }
