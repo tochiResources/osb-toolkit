@@ -1,7 +1,7 @@
 //! Storyboard overlays added by gameplay mods (Flashlight, Blinds).
 
 use osb_runtime::assets::{Texture, TextureStore};
-use osb_runtime::common::OsuPlayfield;
+use osb_runtime::common::{OsuPlayfield, StoryboardField};
 use osb_runtime::math::{Color4, Vec2};
 use osb_runtime::storyboarding::{OsbOrigin, Storyboard};
 
@@ -134,6 +134,25 @@ fn spotlight_texture(width: u32, height: u32, radius: f64) -> Texture {
     Texture::new(width, height, pixels)
 }
 
+/// The full visible screen rectangle in storyboard coordinates: at least the
+/// playfield itself, widened symmetrically around the storyboard centre to the
+/// widescreen field so overlays cover 16:9 output instead of only the centered
+/// compact area.
+pub(super) fn fullscreen_bounds(resolution: Vec2) -> (Vec2, Vec2) {
+    let width = resolution.x.max(1.0);
+    let height = resolution.y.max(1.0);
+    let widescreen_width = height * StoryboardField::SIZE_WIDESCREEN.x / StoryboardField::HEIGHT;
+    let screen_width = width.max(widescreen_width);
+    let screen_height =
+        height.max(screen_width * StoryboardField::HEIGHT / StoryboardField::SIZE_WIDESCREEN.x);
+    let center = StoryboardField::CENTRE;
+    let position = Vec2::new(
+        center.x - screen_width * 0.5,
+        center.y - screen_height * 0.5,
+    );
+    (position, Vec2::new(screen_width, screen_height))
+}
+
 fn add_blinds(
     storyboard: &mut Storyboard,
     textures: &mut TextureStore,
@@ -143,8 +162,9 @@ fn add_blinds(
     if textures.get(key).is_none() {
         textures.insert(key, Texture::new(1, 1, vec![255, 255, 255, 255]));
     }
-    let width = options.resolution.x.max(1.0);
-    let height = options.resolution.y.max(1.0);
+    let (origin, screen) = fullscreen_bounds(options.resolution);
+    let width = screen.x;
+    let height = screen.y;
     let side = width * 0.14;
     let color = Color4 {
         r: 0.0,
@@ -153,10 +173,14 @@ fn add_blinds(
         a: 1.0,
     };
     let layer = storyboard.layer(options.layer);
-    let left = layer.create_sprite_at(key, OsbOrigin::TopLeft, Vec2::ZERO);
+    let left = layer.create_sprite_at(key, OsbOrigin::TopLeft, origin);
     left.initial_scale = Vec2::new(side, height);
     left.initial_color = color;
-    let right = layer.create_sprite_at(key, OsbOrigin::TopLeft, Vec2::new(width - side, 0.0));
+    let right = layer.create_sprite_at(
+        key,
+        OsbOrigin::TopLeft,
+        Vec2::new(origin.x + width - side, origin.y),
+    );
     right.initial_scale = Vec2::new(side, height);
     right.initial_color = color;
     2

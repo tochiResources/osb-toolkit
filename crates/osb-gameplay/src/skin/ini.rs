@@ -24,10 +24,11 @@ impl SkinConfig {
         };
         let mut section = "General".to_string();
         for raw in text.lines() {
-            let line = raw.trim_end_matches('\r').trim();
-            if line.is_empty() || line.starts_with("//") {
+            let raw = strip_comments(raw.trim_end_matches('\r')).trim();
+            if raw.is_empty() || raw.starts_with("//") {
                 continue;
             }
+            let line = raw;
             if line.starts_with('[') && line.ends_with(']') {
                 section = line[1..line.len() - 1].trim().to_string();
                 continue;
@@ -141,21 +142,36 @@ impl SkinConfig {
     pub fn slider_ball_tint(&self) -> bool {
         self.get_bool("AllowSliderBallTint", false)
     }
+
+    pub fn layered_hit_sounds(&self) -> bool {
+        self.get_bool("LayeredHitSounds", true)
+    }
+}
+
+fn strip_comments(line: &str) -> &str {
+    match line.find("//") {
+        Some(index) if index > 0 => &line[..index],
+        _ => line,
+    }
 }
 
 fn parse_color(value: &str) -> Option<Color4> {
-    let channels: Vec<f64> = value
-        .split(',')
-        .filter_map(|part| part.trim().parse::<f64>().ok())
-        .collect();
-    if channels.len() < 3 {
+    let value = strip_comments(value).trim();
+    // osu!'s legacy skin decoder parses `[Colours]` with `allowAlpha: false`:
+    // colours must be 3 or 4 8-bit integers and any fourth channel is ignored.
+    let parts: Vec<&str> = value.split(',').map(str::trim).collect();
+    if parts.len() != 3 && parts.len() != 4 {
         return None;
     }
-    let alpha = channels.get(3).copied().unwrap_or(255.0);
+    let parse_channel = |text: &str| {
+        text.parse::<u8>()
+            .ok()
+            .map(|channel| channel as f64 / 255.0)
+    };
     Some(Color4 {
-        r: (channels[0] / 255.0).clamp(0.0, 1.0),
-        g: (channels[1] / 255.0).clamp(0.0, 1.0),
-        b: (channels[2] / 255.0).clamp(0.0, 1.0),
-        a: (alpha / 255.0).clamp(0.0, 1.0),
+        r: parse_channel(parts[0])?,
+        g: parse_channel(parts[1])?,
+        b: parse_channel(parts[2])?,
+        a: 1.0,
     })
 }

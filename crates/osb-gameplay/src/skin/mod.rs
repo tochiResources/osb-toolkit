@@ -34,6 +34,9 @@ pub struct SkinSprite {
     pub frame_delay: f64,
     /// Whether the animation loops.
     pub looping: bool,
+    /// Whether the texture comes from the bundled default skin (or its
+    /// procedural fallback) rather than a user-supplied skin file.
+    pub default_skin: bool,
 }
 
 impl SkinSprite {
@@ -184,23 +187,19 @@ impl Skin {
         resolved
     }
 
-    fn lookup_file(&self, component: &str) -> Option<(String, Vec<u8>, f64)> {
-        let files = self.files.as_ref()?;
-        let last = component.rsplit('/').next().unwrap_or(component);
-        for name in [component, last] {
-            let lookup = name.replace("@2x", "");
-            if let Some(second) = at2x(&lookup) {
-                if let Some(key) = find_key(files, &second) {
-                    if let Some(bytes) = files.read(&key) {
-                        return Some((key, bytes, 2.0));
-                    }
-                }
+    fn lookup_file(&self, component: &str) -> Option<(String, Vec<u8>, f64, bool)> {
+        if let Some(files) = self.files.as_ref() {
+            let default_skin = files.is_embedded();
+            if let Some(found) = lookup_in(files, component, default_skin) {
+                return Some(found);
             }
-            if let Some(key) = find_key(files, &lookup) {
-                if let Some(bytes) = files.read(&key) {
-                    return Some((key, bytes, 1.0));
-                }
-            }
+        }
+        // osu! falls back to the bundled legacy default texture when a custom
+        // skin omits `reversearrow`, and still treats it as a default-skin
+        // texture (so the accent tint rule applies).
+        if normalize_key(component).rsplit('/').next() == Some("reversearrow") {
+            let default_files = SkinFiles::embedded();
+            return lookup_in(&default_files, component, true);
         }
         None
     }
@@ -211,7 +210,7 @@ impl Skin {
         cache_key: &str,
         store: &mut TextureStore,
     ) -> Option<SkinSprite> {
-        if let Some((file_key, bytes, ratio)) = self.lookup_file(component) {
+        if let Some((file_key, bytes, ratio, default_skin)) = self.lookup_file(component) {
             let texture = decode(&bytes)?;
             let path = format!(
                 "@skin/{}.{}",
@@ -230,6 +229,7 @@ impl Skin {
                 frame_count: 1,
                 frame_delay: 0.0,
                 looping: false,
+                default_skin,
             });
         }
         let texture = procedural::produce(component)?;
@@ -249,6 +249,7 @@ impl Skin {
             frame_count: 1,
             frame_delay: 0.0,
             looping: false,
+            default_skin: true,
         })
     }
 
@@ -262,17 +263,21 @@ impl Skin {
         store: &mut TextureStore,
     ) -> Option<SkinSprite> {
         let mut frames = Vec::new();
+        let mut default_skin = true;
         for index in 0..1024 {
             let frame_name = format!("{component}{separator}{index}");
-            let Some((file_key, bytes, ratio)) = self.lookup_file(&frame_name) else {
+            let Some((file_key, bytes, ratio, frame_default)) = self.lookup_file(&frame_name) else {
                 break;
             };
             let Some(texture) = decode(&bytes) else {
                 break;
             };
+            if index == 0 {
+                default_skin = frame_default;
+            }
             frames.push((file_key, texture, ratio));
         }
-        if frames.len() <= 1 {
+        if frames.is_empty() {
             return self.texture(component, store);
         }
         let id = self.next_animation_id;
@@ -308,8 +313,30 @@ impl Skin {
             frame_count,
             frame_delay,
             looping,
+            default_skin,
         })
     }
+}
+
+/// Looks up `component` in a single skin file index (no cross-skin fallback).
+fn lookup_in(files: &SkinFiles, component: &str, default_skin: bool) -> Option<(String, Vec<u8>, f64, bool)> {
+    let last = component.rsplit('/').next().unwrap_or(component);
+    for name in [component, last] {
+        let lookup = name.replace("@2x", "");
+        if let Some(second) = at2x(&lookup) {
+            if let Some(key) = find_key(files, &second) {
+                if let Some(bytes) = files.read(&key) {
+                    return Some((key, bytes, 2.0, default_skin));
+                }
+            }
+        }
+        if let Some(key) = find_key(files, &lookup) {
+            if let Some(bytes) = files.read(&key) {
+                return Some((key, bytes, 1.0, default_skin));
+            }
+        }
+    }
+    None
 }
 
 fn decode(bytes: &[u8]) -> Option<Texture> {

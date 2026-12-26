@@ -3,6 +3,7 @@
 
 mod circle;
 mod cursor;
+mod follow_points;
 mod overlays;
 mod slider;
 mod spinner;
@@ -36,6 +37,11 @@ pub fn circle_radius(circle_size: f64) -> f64 {
 }
 
 /// The time fade-in for a preempt value.
+const HIDDEN_FADE_IN_MULTIPLIER: f64 = 0.4;
+/// Slack around an object's lifetime when culling against a render window;
+/// covers every post-hit fade/scale (at most ~1s) with room to spare.
+const WINDOW_MARGIN: f64 = 2000.0;
+
 pub fn fade_in_time(preempt: f64) -> f64 {
     400.0 * (preempt / 450.0).min(1.0)
 }
@@ -76,8 +82,18 @@ pub fn append_gameplay(
 ) -> GameplayStats {
     let before = storyboard.sprite_count();
     let approach = approach_time(beatmap.approach_rate);
-    let fade_in = fade_in_time(approach);
+    // `OsuModHidden.ApplyToBeatmap`: `TimeFadeIn = TimePreempt * 0.4`.
+    let fade_in = if options.mods.hidden() {
+        approach * HIDDEN_FADE_IN_MULTIPLIER
+    } else {
+        fade_in_time(approach)
+    };
     let radius = circle_radius(beatmap.circle_size) * options.scale;
+    let skin_palette = if beatmap.combo_colors.is_empty() && !options.mods.synesthesia() {
+        skin.config().combo_colors.clone()
+    } else {
+        Vec::new()
+    };
     let mut ctx = Build {
         storyboard,
         textures,
@@ -87,19 +103,110 @@ pub fn append_gameplay(
         approach,
         fade_in,
         radius,
+        approach_sprites: Vec::new(),
     };
+    let layer = ctx.layer();
+    let block_start = ctx.storyboard.layer(layer).len();
     ctx.add_dim_overlay();
-    let objects: Vec<HitObject> = beatmap.hit_objects.clone();
+    let follow_start = ctx.storyboard.layer(layer).len();
+    // Follow points sit behind the hit objects (osu! adds its FollowPoints
+    // renderer before the HitObjectContainer).
+    follow_points::add_follow_points(&mut ctx);
+    let follow_end = ctx.storyboard.layer(layer).len();
+    let mut groups: Vec<ObjectSprites> = Vec::new();
+    let mut objects: Vec<HitObject> = beatmap.hit_objects.clone();
+    if !skin_palette.is_empty() {
+        for object in &mut objects {
+            object.color = skin_palette[object.combo_color_index % skin_palette.len()];
+        }
+    }
     for object in &objects {
+        if !ctx.overlaps_window(object) {
+            continue;
+        }
+        let first = ctx.storyboard.layer(layer).len();
         match &object.kind {
             HitObjectKind::Spinner => spinner::add_spinner(&mut ctx, object),
             HitObjectKind::Slider(_) => slider::add_slider(&mut ctx, object),
             _ => circle::add_circle(&mut ctx, object),
         }
+        groups.push(ObjectSprites {
+            range: first..ctx.storyboard.layer(layer).len(),
+            spinner: matches!(object.kind, HitObjectKind::Spinner),
+        });
     }
+    let approach_sprites = std::mem::take(&mut ctx.approach_sprites);
+    let layer_sprites = ctx.storyboard.layer(layer).sprites_mut();
+    order_like_osu(
+        &mut layer_sprites[block_start..],
+        block_start,
+        follow_start..follow_end,
+        &groups,
+        &approach_sprites,
+    );
     GameplayStats {
         hit_objects: objects.len(),
         sprites_created: storyboard.sprite_count().saturating_sub(before),
+    }
+}
+
+/// The contiguous layer sprites one hit object created.
+struct ObjectSprites {
+    range: std::ops::Range<usize>,
+    spinner: bool,
+}
+
+/// Reorders the gameplay block (`block`, starting at layer index `offset`) to
+/// osu!'s `OsuPlayfield` layering, bottom to top: dim overlay, spinners
+/// (proxied below everything), follow points, the remaining hit objects with
+/// the *earliest* on top (`HitObjectContainer` sorts by descending start
+/// time), then every approach circle (the `approachCircles` proxy layer).
+/// Objects are visited in beatmap (start-time) order, and each object's own
+/// sprites keep their relative order.
+fn order_like_osu(
+    block: &mut [OsbSprite],
+    offset: usize,
+    follow_points: std::ops::Range<usize>,
+    groups: &[ObjectSprites],
+    approach_sprites: &[usize],
+) {
+    let approach: std::collections::HashSet<usize> = approach_sprites.iter().copied().collect();
+    let mut order: Vec<usize> = Vec::with_capacity(block.len());
+    order.extend(offset..follow_points.start);
+    for group in groups.iter().filter(|group| group.spinner) {
+        order.extend(group.range.clone());
+    }
+    order.extend(follow_points.clone());
+    for group in groups.iter().rev().filter(|group| !group.spinner) {
+        order.extend(group.range.clone().filter(|index| !approach.contains(index)));
+    }
+    order.extend(approach_sprites.iter().copied());
+    debug_assert_eq!(order.len(), block.len());
+    if order.len() != block.len() {
+        return;
+    }
+    permute_in_place(block, order.iter().map(|index| index - offset));
+}
+
+/// Rearranges `items` so position `k` holds the element originally at
+/// `sources[k]` (a permutation), using swaps only.
+fn permute_in_place<T>(items: &mut [T], sources: impl Iterator<Item = usize>) {
+    let count = items.len();
+    // position_of[original] = where that original element currently sits;
+    // original_at[position] = which original element sits there.
+    let mut position_of: Vec<usize> = (0..count).collect();
+    let mut original_at: Vec<usize> = (0..count).collect();
+    for (target, source) in sources.enumerate() {
+        let current = position_of[source];
+        if current == target {
+            continue;
+        }
+        items.swap(target, current);
+        let displaced = original_at[target];
+        original_at[target] = source;
+        original_at[current] = displaced;
+        position_of[source] = target;
+        position_of[displaced] = current;
     }
 }
 
@@ -113,7 +220,12 @@ pub fn append_spinners(
 ) -> GameplayStats {
     let before = storyboard.sprite_count();
     let approach = approach_time(beatmap.approach_rate);
-    let fade_in = fade_in_time(approach);
+    // `OsuModHidden.ApplyToBeatmap`: `TimeFadeIn = TimePreempt * 0.4`.
+    let fade_in = if options.mods.hidden() {
+        approach * HIDDEN_FADE_IN_MULTIPLIER
+    } else {
+        fade_in_time(approach)
+    };
     let radius = circle_radius(beatmap.circle_size) * options.scale;
     let mut ctx = Build {
         storyboard,
@@ -124,6 +236,7 @@ pub fn append_spinners(
         approach,
         fade_in,
         radius,
+        approach_sprites: Vec::new(),
     };
     let objects: Vec<HitObject> = beatmap
         .hit_objects
@@ -160,6 +273,9 @@ pub(super) struct Build<'a> {
     pub approach: f64,
     pub fade_in: f64,
     pub radius: f64,
+    /// Layer indices of approach circles, which osu! draws in a proxy layer
+    /// above every hit object (see [`order_like_osu`]).
+    pub approach_sprites: Vec<usize>,
 }
 
 impl Build<'_> {
@@ -180,6 +296,17 @@ impl Build<'_> {
         } else {
             None
         }
+    }
+
+    /// Whether the object's visible lifetime (preempt before its start to the
+    /// longest post-hit fade after its end) overlaps the render window.
+    pub fn overlaps_window(&self, object: &HitObject) -> bool {
+        let Some((window_start, window_end)) = self.options.time_window else {
+            return true;
+        };
+        let visible_start = self.start(object) - self.approach - WINDOW_MARGIN;
+        let visible_end = self.end(object).max(self.start(object)) + WINDOW_MARGIN;
+        visible_end >= window_start && visible_start <= window_end
     }
 
     pub fn start(&self, object: &HitObject) -> f64 {
@@ -253,9 +380,10 @@ impl Build<'_> {
             );
         }
         let resolution = self.options.resolution;
+        let (origin, size) = overlays::fullscreen_bounds(resolution);
         let layer = self.storyboard.layer(self.layer());
-        let sprite = layer.create_sprite_at("@osb/white.png", OsbOrigin::TopLeft, Vec2::ZERO);
-        sprite.initial_scale = Vec2::new(resolution.x.max(1.0), resolution.y.max(1.0));
+        let sprite = layer.create_sprite_at("@osb/white.png", OsbOrigin::TopLeft, origin);
+        sprite.initial_scale = Vec2::new(size.x.max(1.0), size.y.max(1.0));
         sprite.initial_color = Color4 {
             r: 0.0,
             g: 0.0,
@@ -263,16 +391,6 @@ impl Build<'_> {
             a: dim,
         };
         true
-    }
-
-    pub fn white_pixel(&mut self) -> &'static str {
-        if self.textures.get("@osb/white.png").is_none() {
-            self.textures.insert(
-                "@osb/white.png",
-                Texture::new(1, 1, vec![255, 255, 255, 255]),
-            );
-        }
-        "@osb/white.png"
     }
 }
 
@@ -309,63 +427,6 @@ pub(super) fn configure_visible(
     }
 }
 
-/// Configures a hit-circle sprite with the active visibility/scale/rotation
-/// mods (Hidden, Grow/Deflate, Spin In).
-#[allow(clippy::too_many_arguments)]
-pub(super) fn configure_circle_sprite(
-    sprite: &mut OsbSprite,
-    scale: f64,
-    start: f64,
-    visible_start: f64,
-    fade_in: f64,
-    approach: f64,
-    hidden: bool,
-    spin_in: bool,
-    start_scale: Option<f64>,
-) {
-    if spin_in {
-        sprite.initial_opacity = 1.0;
-        sprite.initial_scale = Vec2::new(scale * 2.0, 0.0);
-        sprite.scale(
-            visible_start,
-            start,
-            scale * 2.0,
-            scale,
-            OsbEasing::InOutSine,
-        );
-        sprite.initial_rotation = 360.0;
-        sprite.rotate(visible_start, start, 360.0, 0.0, OsbEasing::InOutSine);
-        sprite.fade(start, start + 240.0, 1.0, 0.0, OsbEasing::None);
-    } else if hidden {
-        sprite.initial_scale = Vec2::new(scale, scale);
-        sprite.fade(
-            visible_start,
-            visible_start + fade_in.max(1.0),
-            0.0,
-            1.0,
-            OsbEasing::None,
-        );
-        let fade_start = visible_start + fade_in;
-        let duration = (approach * 0.3).max(1.0);
-        sprite.fade(fade_start, fade_start + duration, 1.0, 0.0, OsbEasing::None);
-    } else if let Some(start_scale) = start_scale {
-        let from = scale * start_scale;
-        sprite.initial_scale = Vec2::new(from, from);
-        sprite.fade(
-            visible_start,
-            visible_start + fade_in.max(1.0),
-            0.0,
-            1.0,
-            OsbEasing::None,
-        );
-        sprite.scale(visible_start, start, from, scale, OsbEasing::OutSine);
-        sprite.fade(start, start + 240.0, 1.0, 0.0, OsbEasing::None);
-    } else {
-        configure_visible(sprite, scale, visible_start, fade_in, start, 240.0);
-        sprite.scale(start, start + 240.0, scale, scale * 1.4, OsbEasing::Out);
-    }
-}
-
 pub(super) fn enabled(toggles: &ElementToggles, component: &str) -> bool {
     match component {
         "hitcircle" => toggles.hitcircle,
@@ -382,6 +443,7 @@ pub(super) fn enabled(toggles: &ElementToggles, component: &str) -> bool {
         "spinner_metre" => toggles.spinner_metre,
         "cursor" => toggles.cursor,
         "cursor_trail" => toggles.cursor_trail,
+        "follow_points" => toggles.follow_points,
         _ => true,
     }
 }

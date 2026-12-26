@@ -6,7 +6,7 @@ use std::collections::HashMap;
 use std::io::Read;
 use std::path::{Path, PathBuf};
 
-use osb_runtime::mapset::{Beatmap, HitObject, HitObjectKind, SampleSet};
+use osb_runtime::mapset::{Beatmap, HitObject, HitObjectKind, HitSample, SampleSet};
 
 use crate::skin::Skin;
 use crate::types::hitsounds::{HitsoundEvent, HitsoundMix, HitsoundOptions, HitsoundSample};
@@ -57,130 +57,190 @@ struct Builder<'a> {
 #[derive(Debug, Clone)]
 struct SampleSpec {
     name: String,
-    bank: String,
+    bank: &'static str,
     suffix: Option<String>,
     volume: f64,
     filename: Option<String>,
+    mapset_allowed: bool,
+    /// Whether the sample is the automatically layered normal sample (`IsLayered`).
+    layered: bool,
 }
 
 impl Builder<'_> {
-    fn add_object(&mut self, object: &HitObject) {
-        let start = object.start_time + self.offset;
-        let end = object.end_time + self.offset;
-        let samples = self.object_samples(object);
-        match &object.kind {
-            HitObjectKind::Slider(_) => self.add_slider(object, start, end, &samples),
-            HitObjectKind::Spinner => self.add_spinner(start, end, &samples),
-            _ => {
-                for spec in &samples {
-                    self.emit(start, spec, None);
-                }
-            }
-        }
-    }
-
-    fn object_samples(&self, object: &HitObject) -> Vec<SampleSpec> {
-        let bank = bank_name(object.sample_set);
-        let additions_bank = bank_name(object.additions_sample_set);
-        let suffix = suffix(object.custom_sample_set);
-        let volume = (object.volume / 100.0).clamp(0.0, 1.0);
+    fn sample_specs(&self, sample: &HitSample) -> Vec<SampleSpec> {
+        let bank = bank_name(sample.sample_set);
+        let additions_bank = bank_name(sample.additions_sample_set);
+        let suffix = suffix(sample.custom_sample_set);
+        let volume = (sample.volume / 100.0).clamp(0.0, 1.0);
         let mut specs = Vec::new();
-        if object.sample_path.trim().is_empty() {
+        let layered = sample.additions != 0 && (sample.additions & 1) == 0;
+        let filename = sample.sample_path.trim();
+        if !filename.is_empty() {
             specs.push(SampleSpec {
-                name: "hitnormal".to_string(),
-                bank: bank.to_string(),
+                name: String::new(),
+                bank,
                 suffix: suffix.clone(),
                 volume,
-                filename: None,
+                filename: Some(filename.to_string()),
+                mapset_allowed: true,
+                layered: false,
             });
         } else {
             specs.push(SampleSpec {
-                name: String::new(),
-                bank: bank.to_string(),
+                name: "hitnormal".to_string(),
+                bank,
                 suffix: suffix.clone(),
                 volume,
-                filename: Some(object.sample_path.trim().to_string()),
+                filename: None,
+                mapset_allowed: sample.custom_sample_set >= 1,
+                layered,
             });
         }
         for (flag, name) in [(4, "hitfinish"), (2, "hitwhistle"), (8, "hitclap")] {
-            if object.additions & flag != 0 {
+            if sample.additions & flag != 0 {
                 specs.push(SampleSpec {
                     name: name.to_string(),
-                    bank: additions_bank.to_string(),
+                    bank: additions_bank,
                     suffix: suffix.clone(),
                     volume,
                     filename: None,
+                    mapset_allowed: sample.custom_sample_set >= 1,
+                    layered: false,
                 });
             }
         }
         specs
     }
 
-    fn add_slider(&mut self, object: &HitObject, start: f64, end: f64, samples: &[SampleSpec]) {
-        let duration = (end - start).max(0.0);
-        let repeats = object.repeats.max(1);
-        let span = duration / repeats as f64;
-        for spec in samples {
-            self.emit(start, spec, None);
-        }
-        if duration > 0.0 {
-            // Slider ticks use the `slidertick` sample of the first normal sample.
-            let beat_length = self
-                .beatmap
-                .timing_point_at(object.start_time)
-                .map(|point| point.beat_duration)
-                .unwrap_or(500.0);
-            let interval = beat_length / self.beatmap.slider_tick_rate.max(1e-6);
-            if let Some(normal) = samples.first() {
-                let tick = rename(normal, "slidertick");
-                let slide = rename(normal, "sliderslide");
-                self.emit(start, &slide, Some(duration));
-                if interval > 0.0 {
-                    for span_index in 0..repeats {
-                        let span_start = start + span_index as f64 * span;
-                        let mut tick_index = 1usize;
-                        while tick_index < 512 {
-                            let time = span_start + tick_index as f64 * interval;
-                            if time >= span_start + span - 1.0 {
-                                break;
-                            }
-                            self.emit(time, &tick, None);
-                            tick_index += 1;
-                        }
-                    }
-                }
-                if let Some(whistle) = samples.iter().find(|spec| spec.name == "hitwhistle") {
-                    let slider_whistle = rename(whistle, "sliderwhistle");
-                    self.emit(start, &slider_whistle, Some(duration));
-                }
-            }
-            for repeat in 1..repeats {
-                let time = start + repeat as f64 * span;
-                for spec in samples {
-                    self.emit(time, spec, None);
-                }
-            }
-        }
-        for spec in samples {
-            self.emit(end, spec, None);
+    fn object_sample(&self, object: &HitObject) -> HitSample {
+        HitSample {
+            additions: object.additions,
+            sample_set: object.sample_set,
+            additions_sample_set: object.additions_sample_set,
+            custom_sample_set: object.custom_sample_set,
+            volume: object.volume,
+            sample_path: object.sample_path.clone(),
         }
     }
 
-    fn add_spinner(&mut self, start: f64, end: f64, samples: &[SampleSpec]) {
+    fn node_sample(&self, object: &HitObject, index: usize) -> HitSample {
+        object
+            .node_samples
+            .get(index)
+            .cloned()
+            .unwrap_or_else(|| self.object_sample(object))
+    }
+
+    fn add_object(&mut self, object: &HitObject) {
+        let start = object.start_time + self.offset;
+        let end = object.end_time + self.offset;
+        match &object.kind {
+            HitObjectKind::Slider(_) => self.add_slider(object, start, end),
+            HitObjectKind::Spinner => self.add_spinner(object, start, end),
+            _ => {
+                let sample = self.object_sample(object);
+                for spec in self.sample_specs(&sample) {
+                    self.emit(start, &spec, None);
+                }
+            }
+        }
+    }
+
+    fn add_slider(&mut self, object: &HitObject, start: f64, end: f64) {
         let duration = (end - start).max(0.0);
-        for spec in samples {
+        let spans = object.repeats.max(1);
+        let span_duration = duration / spans as f64;
+        let default_sample = self.object_sample(object);
+        let default_specs = self.sample_specs(&default_sample);
+
+        let head_sample = self.node_sample(object, 0);
+        for spec in self.sample_specs(&head_sample) {
+            self.emit(start, &spec, None);
+        }
+
+        if duration > 0.0 {
+            let tick_source = default_specs
+                .iter()
+                .find(|spec| spec.name == "hitnormal")
+                .or_else(|| default_specs.first());
+            if let Some(source) = tick_source {
+                let tick = rename(source, "slidertick");
+                for event in self.beatmap.slider_ticks(object) {
+                    self.emit(event.time + self.offset, &tick, None);
+                }
+            }
+            for source in &default_specs {
+                if source.name == "hitnormal" {
+                    let slide = rename(source, "sliderslide");
+                    self.emit(start, &slide, Some(duration));
+                }
+            }
+            for source in &default_specs {
+                if source.name == "hitwhistle" {
+                    let whistle = rename(source, "sliderwhistle");
+                    self.emit(start, &whistle, Some(duration));
+                }
+            }
+            for repeat in 1..spans {
+                let time = start + repeat as f64 * span_duration;
+                let sample = self.node_sample(object, repeat as usize);
+                for spec in self.sample_specs(&sample) {
+                    self.emit(time, &spec, None);
+                }
+            }
+        }
+
+        let tail_sample = self.node_sample(object, spans as usize);
+        for spec in self.sample_specs(&tail_sample) {
+            self.emit(end, &spec, None);
+        }
+    }
+
+    fn add_spinner(&mut self, object: &HitObject, start: f64, end: f64) {
+        let duration = (end - start).max(0.0);
+        let default_sample = self.object_sample(object);
+        let default_specs = self.sample_specs(&default_sample);
+        for spec in &default_specs {
             self.emit(start, spec, None);
         }
-        if let Some(normal) = samples.first() {
-            if duration > 0.0 {
-                let spin = rename(normal, "spinnerspin");
+        if duration > 0.0 {
+            if let Some(reference) = default_specs.first() {
+                let spin = rename(reference, "spinnerspin");
                 self.emit(start, &spin, Some(duration));
+            }
+            let min_rps =
+                0.6 * Beatmap::difficulty_range(self.beatmap.overall_difficulty, 3.0, 5.0, 7.5);
+            let seconds = duration / 1000.0;
+            let spins_required = (seconds * min_rps).max(0.0).floor() as usize;
+            let maximum_bonus = ((8.0 - min_rps).max(0.0) * seconds).floor() as usize;
+            let total = spins_required + maximum_bonus;
+            if total > 0 {
+                let bonus = default_specs
+                    .iter()
+                    .find(|spec| spec.name == "hitnormal")
+                    .map(|spec| rename(spec, "spinnerbonus"))
+                    .unwrap_or_else(|| SampleSpec {
+                        name: "spinnerbonus".to_string(),
+                        bank: "normal",
+                        suffix: None,
+                        volume: 1.0,
+                        filename: None,
+                        mapset_allowed: false,
+                        layered: false,
+                    });
+                for index in spins_required..total {
+                    let time = start + (index as f64 + 1.0) / total as f64 * duration;
+                    self.emit(time, &bonus, None);
+                }
             }
         }
     }
 
     fn emit(&mut self, time: f64, spec: &SampleSpec, duration: Option<f64>) {
         if spec.volume <= 0.0 {
+            return;
+        }
+        if spec.layered && !self.skin.config().layered_hit_sounds() {
             return;
         }
         let Some((key, sample)) = self.resolve(spec) else {
@@ -204,21 +264,24 @@ impl Builder<'_> {
     }
 
     fn resolve(&self, spec: &SampleSpec) -> Option<(String, HitsoundSample)> {
-        let lookup = lookup_names(spec);
-        if let Some(mapset) = self.mapset.filter(|_| !self.use_skin_hitsounds) {
-            if let Some((key, bytes)) = mapset.read_audio(&lookup) {
-                let name = format!("mapset:{key}");
-                let extension = extension_of(&key);
-                return Some((
-                    name.clone(),
-                    HitsoundSample {
-                        name,
-                        extension,
-                        bytes,
-                    },
-                ));
+        if !self.use_skin_hitsounds && spec.mapset_allowed {
+            if let Some(mapset) = self.mapset {
+                let lookup = lookup_names(spec, true);
+                if let Some((key, bytes)) = mapset.read_audio(&lookup) {
+                    let name = format!("mapset:{key}");
+                    let extension = extension_of(&key);
+                    return Some((
+                        name.clone(),
+                        HitsoundSample {
+                            name,
+                            extension,
+                            bytes,
+                        },
+                    ));
+                }
             }
         }
+        let lookup = lookup_names(spec, false);
         if let Some((key, bytes)) = self.skin.sample(&lookup) {
             let name = format!("skin:{key}");
             let extension = extension_of(&key);
@@ -235,7 +298,7 @@ impl Builder<'_> {
     }
 }
 
-fn lookup_names(spec: &SampleSpec) -> Vec<String> {
+fn lookup_names(spec: &SampleSpec, for_mapset: bool) -> Vec<String> {
     if let Some(filename) = &spec.filename {
         let mut names = vec![filename.clone()];
         if let Some((stem, _)) = filename.rsplit_once('.') {
@@ -244,8 +307,10 @@ fn lookup_names(spec: &SampleSpec) -> Vec<String> {
         return names;
     }
     let mut names = Vec::new();
-    if let Some(suffix) = &spec.suffix {
-        names.push(format!("{}-{}{}", spec.bank, spec.name, suffix));
+    if for_mapset {
+        if let Some(suffix) = &spec.suffix {
+            names.push(format!("{}-{}{}", spec.bank, spec.name, suffix));
+        }
     }
     names.push(format!("{}-{}", spec.bank, spec.name));
     names.push(spec.name.clone());
@@ -341,19 +406,31 @@ impl MapsetFiles {
     }
 
     fn read_audio(&self, lookup_names: &[String]) -> Option<(String, Vec<u8>)> {
+        let read_suffix = |suffix: &str| -> Option<(String, Vec<u8>)> {
+            if let Some(bytes) = self.read_key(suffix) {
+                return Some((suffix.to_string(), bytes));
+            }
+            let marker = format!("/{suffix}");
+            let key = self
+                .names
+                .keys()
+                .find(|key| key.ends_with(&marker))?
+                .clone();
+            self.read_key(&key).map(|bytes| (key, bytes))
+        };
         for name in lookup_names {
             let normalized = name.replace('\\', "/").to_ascii_lowercase();
             let basename = normalized.rsplit('/').next().unwrap_or(&normalized);
             for candidate in [normalized.as_str(), basename] {
                 if candidate.contains('.') {
-                    if let Some(bytes) = self.read_key(candidate) {
-                        return Some((candidate.to_string(), bytes));
+                    if let Some(found) = read_suffix(candidate) {
+                        return Some(found);
                     }
                 }
                 for extension in AUDIO_EXTENSIONS {
                     let key = format!("{candidate}.{extension}");
-                    if let Some(bytes) = self.read_key(&key) {
-                        return Some((key, bytes));
+                    if let Some(found) = read_suffix(&key) {
+                        return Some(found);
                     }
                 }
             }

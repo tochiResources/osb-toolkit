@@ -1,6 +1,6 @@
 //! Applies osu!standard gameplay mods to beatmaps, storyboards and replays.
 
-use osb_runtime::mapset::{Beatmap, HitObjectKind};
+use osb_runtime::mapset::{Beatmap, HitObjectKind, SliderPath};
 use osb_runtime::math::Color4;
 
 use crate::types::mods::ActiveMods;
@@ -28,17 +28,25 @@ pub fn apply_mods_to_beatmap(beatmap: &mut Beatmap, mods: &ActiveMods) {
     if mods.synesthesia() {
         color_by_beat(beatmap);
     }
+    // osu! applies mods before the beatmap processor post-processes stacking,
+    // so EZ/HR difficulty changes and HR/Mirror position/path reflections must
+    // be reflected in the final stack offsets.
+    beatmap.apply_stacking();
 }
 
 fn reflect_vertical(beatmap: &mut Beatmap) {
     const HEIGHT: f64 = 384.0;
     for object in &mut beatmap.hit_objects {
         object.position.y = HEIGHT - object.position.y;
-        object.stack_offset.y = -object.stack_offset.y;
         if let HitObjectKind::Slider(path) = &mut object.kind {
-            for point in &mut path.control_points {
-                point.y = HEIGHT - point.y;
-            }
+            let reflected: Vec<_> = path
+                .control_points
+                .iter()
+                .map(|point| osb_runtime::math::Vec2::new(point.x, -point.y))
+                .collect();
+            let types = path.control_point_types.clone();
+            let expected = path.expected_distance;
+            *path = SliderPath::from_types(reflected, types, expected);
         }
     }
 }
@@ -47,11 +55,15 @@ fn reflect_horizontal(beatmap: &mut Beatmap) {
     const WIDTH: f64 = 512.0;
     for object in &mut beatmap.hit_objects {
         object.position.x = WIDTH - object.position.x;
-        object.stack_offset.x = -object.stack_offset.x;
         if let HitObjectKind::Slider(path) = &mut object.kind {
-            for point in &mut path.control_points {
-                point.x = WIDTH - point.x;
-            }
+            let reflected: Vec<_> = path
+                .control_points
+                .iter()
+                .map(|point| osb_runtime::math::Vec2::new(-point.x, point.y))
+                .collect();
+            let types = path.control_point_types.clone();
+            let expected = path.expected_distance;
+            *path = SliderPath::from_types(reflected, types, expected);
         }
     }
 }

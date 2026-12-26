@@ -128,6 +128,7 @@ fn core_gameplay_options(
         spinner_metre: toggle(elements.spinner_metre, wire.spinner_metre),
         cursor: toggle(elements.cursor, wire.cursor),
         cursor_trail: toggle(elements.cursor_trail, wire.cursor_trail),
+        follow_points: toggle(elements.follow_points, wire.follow_points),
     };
     let dim = wire
         .storyboard_dim
@@ -154,6 +155,7 @@ fn core_gameplay_options(
         storyboard_dim: dim,
         resolution,
         mods,
+        time_window: None,
     }
 }
 

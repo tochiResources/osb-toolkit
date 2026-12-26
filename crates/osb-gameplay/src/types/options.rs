@@ -1,3 +1,4 @@
+use osb_runtime::common::StoryboardField;
 use osb_runtime::math::Vec2;
 use osb_runtime::storyboarding::OsbLayer;
 
@@ -18,6 +19,7 @@ pub struct ElementToggles {
     pub spinner_metre: bool,
     pub cursor: bool,
     pub cursor_trail: bool,
+    pub follow_points: bool,
 }
 
 impl Default for ElementToggles {
@@ -37,6 +39,7 @@ impl Default for ElementToggles {
             spinner_metre: true,
             cursor: true,
             cursor_trail: true,
+            follow_points: true,
         }
     }
 }
@@ -59,18 +62,24 @@ pub struct GameplayOptions {
     pub resolution: Vec2,
     /// The active gameplay mods.
     pub mods: crate::types::mods::ActiveMods,
+    /// Optional `[start, end]` render window in beatmap milliseconds. Hit
+    /// objects whose whole visible lifetime lies outside it are skipped, so
+    /// clip exports do not build (or rasterize slider bodies for) the entire
+    /// map. `None` builds every object.
+    pub time_window: Option<(f64, f64)>,
 }
 
 impl Default for GameplayOptions {
     fn default() -> Self {
         GameplayOptions {
-            layer: OsbLayer::Overlay,
+            layer: OsbLayer::Foreground,
             scale: 1.0,
             audio_offset: 0.0,
             elements: ElementToggles::default(),
             storyboard_dim: 0.0,
-            resolution: Vec2::new(640.0, 480.0),
+            resolution: StoryboardField::SIZE_WIDESCREEN,
             mods: crate::types::mods::ActiveMods::empty(),
+            time_window: None,
         }
     }
 }

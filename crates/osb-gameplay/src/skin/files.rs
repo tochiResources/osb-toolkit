@@ -6,7 +6,7 @@ use std::io::Read;
 use std::path::{Path, PathBuf};
 
 const IMAGE_EXTENSIONS: [&str; 5] = ["png", "jpg", "jpeg", "bmp", "gif"];
-const AUDIO_EXTENSIONS: [&str; 4] = ["wav", "mp3", "ogg", "flac"];
+const AUDIO_EXTENSIONS: [&str; 5] = ["wav", "mp3", "ogg", "flac", "m4a"];
 
 pub(super) fn normalize_key(path: &str) -> String {
     path.replace('\\', "/")
@@ -83,6 +83,11 @@ impl SkinFiles {
         self.names.keys()
     }
 
+    /// Whether this index is the bundled default skin rather than a user skin.
+    pub(super) fn is_embedded(&self) -> bool {
+        matches!(self.source, Source::Embedded)
+    }
+
     pub(super) fn contains(&self, key: &str) -> bool {
         self.names.contains_key(key)
     }
@@ -108,14 +113,32 @@ impl SkinFiles {
 
     /// Reads the first matching audio sample (`.wav`, `.mp3`, `.ogg`, `.flac`).
     pub(super) fn read_audio(&self, lookup_names: &[String]) -> Option<(String, Vec<u8>)> {
+        let read_suffix = |suffix: &str| -> Option<(String, Vec<u8>)> {
+            if self.contains(suffix) {
+                return self.read(suffix).map(|bytes| (suffix.to_string(), bytes));
+            }
+            let marker = format!("/{suffix}");
+            let key = self
+                .names
+                .keys()
+                .find(|key| key.ends_with(&marker))?
+                .clone();
+            self.read(&key).map(|bytes| (key, bytes))
+        };
         for name in lookup_names {
             let normalized = normalize_key(name);
             let basename = normalized.rsplit('/').next().unwrap_or(&normalized);
             for candidate in [normalized.as_str(), basename] {
+                if candidate.contains('.') {
+                    if let Some(found) = read_suffix(candidate) {
+                        return Some(found);
+                    }
+                    continue;
+                }
                 for extension in AUDIO_EXTENSIONS {
                     let key = format!("{candidate}.{extension}");
-                    if let Some(bytes) = self.read(&key) {
-                        return Some((key, bytes));
+                    if let Some(found) = read_suffix(&key) {
+                        return Some(found);
                     }
                 }
             }
