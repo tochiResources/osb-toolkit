@@ -590,7 +590,8 @@ pub struct BeatmapHitsoundRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub skin_hitsounds: Option<bool>,
-    /// Additional timing offset in milliseconds added to every event.
+    /// osu!'s audio offset in milliseconds: a positive value moves every
+    /// event that much earlier relative to the music.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub audio_offset: Option<f64>,
 }

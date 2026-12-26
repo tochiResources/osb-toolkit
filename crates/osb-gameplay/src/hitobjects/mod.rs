@@ -178,7 +178,12 @@ fn order_like_osu(
     }
     order.extend(follow_points.clone());
     for group in groups.iter().rev().filter(|group| !group.spinner) {
-        order.extend(group.range.clone().filter(|index| !approach.contains(index)));
+        order.extend(
+            group
+                .range
+                .clone()
+                .filter(|index| !approach.contains(index)),
+        );
     }
     order.extend(approach_sprites.iter().copied());
     debug_assert_eq!(order.len(), block.len());
@@ -310,11 +315,11 @@ impl Build<'_> {
     }
 
     pub fn start(&self, object: &HitObject) -> f64 {
-        object.start_time + self.options.audio_offset
+        object.start_time - self.options.audio_offset
     }
 
     pub fn end(&self, object: &HitObject) -> f64 {
-        object.end_time + self.options.audio_offset
+        object.end_time - self.options.audio_offset
     }
 
     pub fn position(&self, object: &HitObject) -> Vec2 {

@@ -1877,7 +1877,8 @@ fn beatmap_hitsounds_request_round_trips_wire_types() {
         .to_string(),
     ))
     .unwrap();
-    assert!(result.events.iter().any(|event| event.time == 525.0));
+    // osu!'s audio offset: a positive value plays hitsounds earlier.
+    assert!(result.events.iter().any(|event| event.time == 475.0));
     assert!(result.samples.iter().all(|sample| !sample.name.is_empty()));
     let encoded = serde_json::to_value(&result).unwrap();
     assert!(encoded["samples"].is_array());
@@ -1928,4 +1929,3 @@ fn binary_transport_matches_json_for_operations_that_compose_other_operations() 
         assert_eq!(exec_binary_value(request.clone()), expected, "{request}");
     }
 }
-

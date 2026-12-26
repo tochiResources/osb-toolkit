@@ -233,6 +233,11 @@ dependencies = [
 ]
 
 [[package]]
+name = "craft-audio-dsp"
+version = "0.1.0"
+source = "git+https://github.com/storytold/craft-libs?rev=a754ce614e68eaa6f767c8ede383085666f89264#a754ce614e68eaa6f767c8ede383085666f89264"
+
+[[package]]
 name = "craft-media"
 version = "0.1.0"
 source = "git+https://github.com/storytold/craft-libs?rev=a754ce614e68eaa6f767c8ede383085666f89264#a754ce614e68eaa6f767c8ede383085666f89264"
@@ -1348,6 +1353,7 @@ name = "osb-media"
 version = "0.17.0"
 dependencies = [
  "craft-audio",
+ "craft-audio-dsp",
  "craft-media",
  "craft-video",
  "image",

@@ -188,11 +188,50 @@ fn defaults_video_preview_exports_to_the_beatmap_preview_time() {
     assert_eq!(frames.start(), 2.0);
     assert_eq!(frames.audio_start, 2.0);
 
-    // Without PreviewTime, the audio timeline still starts at zero.
+    // Without PreviewTime the export starts where osu!'s gameplay clock does:
+    // the first object minus max(2000, preempt), here 1000 - 2000 = -1 s.
     let no_preview = request(&beatmap_text("-1", Some("0"), "1000"));
     let frames = StoryboardFrames::new(&no_preview).unwrap();
     assert_eq!(frames.start(), 0.0);
+    assert_eq!(frames.audio_start, -1.0);
+
+    // A first object after the 2 s ruleset lead-in needs no pre-roll.
+    let late = request(&beatmap_text("-1", None, "3000"));
+    let frames = StoryboardFrames::new(&late).unwrap();
     assert_eq!(frames.audio_start, 0.0);
+
+    // At DoubleTime the 2 s lead-in is 2 s of track time: 1000 - 2000 = -1 s
+    // of track, -2/3 s of output.
+    let mut doubled = no_preview.clone();
+    doubled.mods = Some(vec!["DT".to_string()]);
+    let frames = StoryboardFrames::new(&doubled).unwrap();
+    assert!(
+        (frames.audio_start + 1.0).abs() < 1e-9,
+        "{}",
+        frames.audio_start
+    );
+
+    // osu!'s audio offset moves the music, not the visuals: +50 ms plays the
+    // track 50 real ms later (at DT, 75 ms of track).
+    let mut offset = plain.clone();
+    offset.gameplay = Some(osb_api::media_options::GameplayOptions {
+        audio_offset: 50.0,
+        ..Default::default()
+    });
+    let frames = StoryboardFrames::new(&offset).unwrap();
+    assert_eq!(frames.start(), 5.0);
+    assert!(
+        (frames.audio_start - 4.95).abs() < 1e-9,
+        "{}",
+        frames.audio_start
+    );
+    offset.mods = Some(vec!["DT".to_string()]);
+    let frames = StoryboardFrames::new(&offset).unwrap();
+    assert!(
+        (frames.audio_start - (5.0 - 0.075)).abs() < 1e-9,
+        "{}",
+        frames.audio_start
+    );
 }
 
 #[test]
@@ -434,7 +473,9 @@ fn mixes_beatmap_hitsounds_and_pre_roll_into_a_video() {
     drop(frames);
     let info = export_storyboard_video(&request).unwrap();
     assert_eq!(info.audio_codec.as_deref(), Some("aac"));
-    assert!((info.duration - 1.0).abs() < 0.2, "{}", info.duration);
+    // osu! starts the gameplay clock 2 s before the first object (200 ms), so
+    // the export runs from -1.8 s to the storyboard's end at 0.5 s.
+    assert!((info.duration - 2.3).abs() < 0.2, "{}", info.duration);
 }
 
 #[test]

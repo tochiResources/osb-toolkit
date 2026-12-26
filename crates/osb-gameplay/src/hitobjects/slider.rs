@@ -257,7 +257,7 @@ fn follow_circle_pulses(
         .beatmap
         .slider_ticks(object)
         .into_iter()
-        .map(|tick| tick.time + offset)
+        .map(|tick| tick.time - offset)
         .collect();
     for repeat_index in 0..span_count.saturating_sub(1) {
         pulses.push(start + (repeat_index + 1) as f64 * span_duration);
@@ -462,9 +462,7 @@ fn rasterize_circle_region(
         if !valid {
             continue;
         }
-        let Some((px_start, px_end)) =
-            row_span_for_range(lo, hi, origin_x, density, width)
-        else {
+        let Some((px_start, px_end)) = row_span_for_range(lo, hi, origin_x, density, width) else {
             continue;
         };
         let row = py * width;
@@ -533,8 +531,12 @@ fn rasterize_body_chunks(
         }
     }
 
-    let (mut min_x, mut max_x, mut min_y, mut max_y) =
-        (f64::INFINITY, f64::NEG_INFINITY, f64::INFINITY, f64::NEG_INFINITY);
+    let (mut min_x, mut max_x, mut min_y, mut max_y) = (
+        f64::INFINITY,
+        f64::NEG_INFINITY,
+        f64::INFINITY,
+        f64::NEG_INFINITY,
+    );
     for point in &pts {
         min_x = min_x.min(point.x);
         max_x = max_x.max(point.x);
@@ -559,10 +561,10 @@ fn rasterize_body_chunks(
     let inv_density = 1.0 / density;
     let origin_x = (min_x * density).floor() / density;
     let origin_y = (min_y * density).floor() / density;
-    let width = (((max_x - origin_x) * density).ceil() as u32)
-        .clamp(1, BODY_MAX_TEXTURE_DIM as u32);
-    let height = (((max_y - origin_y) * density).ceil() as u32)
-        .clamp(1, BODY_MAX_TEXTURE_DIM as u32);
+    let width =
+        (((max_x - origin_x) * density).ceil() as u32).clamp(1, BODY_MAX_TEXTURE_DIM as u32);
+    let height =
+        (((max_y - origin_y) * density).ceil() as u32).clamp(1, BODY_MAX_TEXTURE_DIM as u32);
     let width_usize = width as usize;
     let height_usize = height as usize;
     let pixel_count = width_usize.saturating_mul(height_usize);
@@ -638,14 +640,7 @@ fn rasterize_body_chunks(
                 let perp = -dx * uy + dy * ux;
                 let dist2 = perp * perp;
                 if dist2 <= reach_sq {
-                    update_body_pixel(
-                        &mut best,
-                        &mut owner,
-                        &mut touched,
-                        row + px,
-                        dist2,
-                        chunk,
-                    );
+                    update_body_pixel(&mut best, &mut owner, &mut touched, row + px, dist2, chunk);
                 }
             }
         }
@@ -900,9 +895,15 @@ fn add_body(
         // the path end back toward the start.
         let snake_out = if snaking_out {
             let (from, to) = if final_span_index.is_multiple_of(2) {
-                (final_span_start + span_duration * chunk.u0, final_span_start + span_duration * chunk.u1)
+                (
+                    final_span_start + span_duration * chunk.u0,
+                    final_span_start + span_duration * chunk.u1,
+                )
             } else {
-                (final_span_start + span_duration * (1.0 - chunk.u1), final_span_start + span_duration * (1.0 - chunk.u0))
+                (
+                    final_span_start + span_duration * (1.0 - chunk.u1),
+                    final_span_start + span_duration * (1.0 - chunk.u0),
+                )
             };
             Some((from, to, 1.0, 0.0))
         } else {
@@ -1117,7 +1118,7 @@ fn add_ticks(
     let offset = ctx.options.audio_offset;
     let approach = ctx.approach;
     for tick in ctx.beatmap.slider_ticks(object) {
-        let time = tick.time + offset;
+        let time = tick.time - offset;
         let span_start = start + tick.span_index as f64 * span_duration;
         let tick_offset = if tick.span_index > 0 {
             200.0

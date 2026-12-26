@@ -39,6 +39,7 @@ pub struct HitsoundOptions {
     pub mapset_path: Option<String>,
     /// Always use the skin's hitsound files instead of the mapset's.
     pub use_skin_hitsounds: bool,
-    /// Additional timing offset in milliseconds added to every event.
+    /// osu!'s audio offset in milliseconds: a positive value moves every event
+    /// that much earlier.
     pub audio_offset: f64,
 }

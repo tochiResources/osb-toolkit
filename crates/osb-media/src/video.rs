@@ -131,6 +131,12 @@ impl StoryboardFrames {
         let use_skin_hitsounds = request.skin_hitsounds.unwrap_or(false);
         let mut gameplay_options = gameplay_options(request, resolution, mods.clone());
         gameplay_options.time_window = gameplay_window(request, beatmap.as_ref(), audio_rate);
+        // osu!'s audio offset moves the whole gameplay clock (storyboard, hit
+        // objects and hitsounds) by a constant real-time amount relative to the
+        // music (`OffsetCorrectionClock`), so exports keep every visual and
+        // hitsound in place and move the music instead.
+        let user_audio_offset_ms = gameplay_options.audio_offset;
+        gameplay_options.audio_offset = 0.0;
         let mut replay = load_replay(request, beatmap.as_ref())?;
         if replay.is_none() {
             replay = generated_replay(request, beatmap.as_ref(), &mods);
@@ -202,15 +208,34 @@ impl StoryboardFrames {
         }
 
         let content_range = storyboard_range(&storyboard);
-        let first_hit_lead_in = beatmap.as_ref().and_then(|map| {
-            map.hit_objects
-                .first()
-                .map(|object| object.start_time - map.audio_lead_in)
-        });
-        let shift_source = [authored_range.map(|(start, _)| start), first_hit_lead_in]
-            .into_iter()
-            .flatten()
-            .fold(f64::INFINITY, f64::min);
+        // osu!'s gameplay clock starts at the earliest of zero, the ruleset's
+        // gameplay start time (the first object minus `max(2000, preempt)` in
+        // osu!standard), the first storyboard event and the first object minus
+        // a positive `AudioLeadIn` (`MasterGameplayClockContainer`). Times here
+        // are already on the rate-scaled output timeline.
+        let (gameplay_start, first_hit_lead_in) = beatmap
+            .as_ref()
+            .and_then(|map| map.hit_objects.first().map(|object| (map, object)))
+            .map(|(map, object)| {
+                let preempt = if map.mode == 0 {
+                    osb_gameplay::hitobjects::approach_time(map.approach_rate) * time_factor
+                } else {
+                    0.0
+                };
+                let gameplay_start = object.start_time - (2000.0 * time_factor).max(preempt);
+                let lead_in =
+                    (map.audio_lead_in > 0.0).then(|| object.start_time - map.audio_lead_in);
+                (Some(gameplay_start), lead_in)
+            })
+            .unwrap_or((None, None));
+        let shift_source = [
+            authored_range.map(|(start, _)| start),
+            gameplay_start,
+            first_hit_lead_in,
+        ]
+        .into_iter()
+        .flatten()
+        .fold(f64::INFINITY, f64::min);
         let shift_ms = if shift_source.is_finite() && shift_source < 0.0 {
             -shift_source
         } else {
@@ -248,7 +273,8 @@ impl StoryboardFrames {
                 .unwrap_or(start_ms + 1000.0 / fps)
         }
         .max(start_ms + 1000.0 / fps);
-        let audio_start = (start_ms / 1000.0 - shift_seconds) * audio_rate;
+        let audio_start =
+            (start_ms / 1000.0 - shift_seconds - user_audio_offset_ms / 1000.0) * audio_rate;
         // `start_ms`/`end_ms` carry absolute timeline offsets (for example a
         // beatmap PreviewTime in seconds plus a clip duration), so subtract a
         // tiny frame-count tolerance before `ceil` to keep an exact N-frame
@@ -268,7 +294,7 @@ impl StoryboardFrames {
                     &HitsoundOptions {
                         mapset_path: request.mapset_path.clone(),
                         use_skin_hitsounds,
-                        audio_offset: gameplay_options.audio_offset * time_factor,
+                        audio_offset: 0.0,
                     },
                 )?;
                 let ffmpeg = request
@@ -545,8 +571,12 @@ fn gameplay_window(
     if start.is_none() && end.is_none() {
         return None;
     }
-    let start = start.filter(|value| value.is_finite()).unwrap_or(f64::NEG_INFINITY);
-    let end = end.filter(|value| value.is_finite()).unwrap_or(f64::INFINITY);
+    let start = start
+        .filter(|value| value.is_finite())
+        .unwrap_or(f64::NEG_INFINITY);
+    let end = end
+        .filter(|value| value.is_finite())
+        .unwrap_or(f64::INFINITY);
     (start <= end).then_some((start, end))
 }
 

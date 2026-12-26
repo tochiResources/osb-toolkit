@@ -94,7 +94,11 @@ pub struct GameplayOptions {
     /// Global hit-object scale multiplier (default `1`).
     #[serde(default = "default_one")]
     pub scale: f64,
-    /// Additional audio/timing offset in milliseconds applied to all hit objects.
+    /// osu!'s audio offset in milliseconds: a positive value shows hit objects
+    /// and plays hitsounds that much earlier relative to the music. Media
+    /// exports move the music instead (later by this many real milliseconds,
+    /// as osu! does for the whole gameplay clock); gameplay sprites built into
+    /// a storyboard move their times earlier.
     pub audio_offset: f64,
     /// Darken the storyboard by this amount (`0` = none, `1` = fully black).
     #[serde(skip_serializing_if = "Option::is_none")]

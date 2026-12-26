@@ -95,7 +95,7 @@ pub struct OsuPreviewOptions {
     pub elements: ElementToggles,
     /// Global hit-object scale multiplier.
     pub scale: f64,
-    /// Additional audio offset in ms applied to all object times.
+    /// osu!'s audio offset in ms: a positive value moves every object earlier.
     pub audio_offset: f64,
 }
 
@@ -117,6 +117,12 @@ impl Default for OsuPreviewOptions {
 pub struct PreviewStats {
     pub hit_objects: usize,
     pub sprites_created: usize,
+}
+
+/// osu!'s hit-circle fade-in time for a `preempt` (`OsuHitObject.TimeFadeIn`):
+/// 400 ms, shortened for preempts under 450 ms.
+pub fn fade_in_time(preempt: f64) -> f64 {
+    400.0 * (preempt / 450.0).min(1.0)
 }
 
 /// osu!'s approach (preempt) time in milliseconds for `approach_rate`.
@@ -171,8 +177,8 @@ fn build_object(
     stats: &mut PreviewStats,
 ) {
     let offset = options.audio_offset;
-    let start = object.start_time + offset;
-    let end = object.end_time + offset;
+    let start = object.start_time - offset;
+    let end = object.end_time - offset;
     let position =
         crate::common::OsuPlayfield::playfield_to_storyboard(object.position + object.stack_offset);
 
@@ -193,7 +199,7 @@ fn build_object(
         );
         sprite.fade(
             start - approach,
-            start,
+            start - approach + fade_in_time(approach),
             0.0,
             1.0,
             crate::animations::OsbEasing::None,
@@ -225,7 +231,7 @@ fn build_object(
         let sprite = storyboard.sprite_mut(handle);
         sprite.fade(
             start - approach,
-            start - approach + 200.0,
+            start - approach + (fade_in_time(approach) * 2.0).min(approach),
             0.0,
             1.0,
             crate::animations::OsbEasing::None,
@@ -235,7 +241,7 @@ fn build_object(
             start,
             4.0,
             1.0,
-            crate::animations::OsbEasing::Out,
+            crate::animations::OsbEasing::None,
         );
         sprite.fade(
             start,
@@ -330,7 +336,7 @@ fn build_object(
             let sprite = storyboard.sprite_mut(handle);
             sprite.fade(
                 start - approach,
-                start,
+                start - approach + fade_in_time(approach),
                 0.0,
                 1.0,
                 crate::animations::OsbEasing::None,
@@ -520,6 +526,51 @@ mod tests {
         beatmap.circle_size = 4.0;
         beatmap.hit_objects = objects;
         beatmap
+    }
+
+    #[test]
+    fn hitcircle_and_approach_circle_fade_in_like_osu() {
+        // AR5: 1200 ms preempt, so osu! fades the circle in over 400 ms and the
+        // approach circle over 800 ms, and scales the approach circle linearly.
+        let mut storyboard = Storyboard::new();
+        let mut context = Context::new(854.0, 480.0);
+        context.set_beatmap(map_with(vec![HitObject::new(
+            2000.0,
+            2000.0,
+            Vec2::new(256.0, 192.0),
+            HitObjectKind::Circle,
+        )]));
+        let mut sb = Runtime::new(&mut storyboard, &mut context);
+        build_preview(&mut sb, &OsuPreviewOptions::default());
+        let sprites = storyboard.layer(OsbLayer::Foreground).sprites();
+        let (circle, approach) = (&sprites[0], &sprites[1]);
+        assert!((circle.opacity_at(1000.0) - 0.5).abs() < 1e-6);
+        assert!((circle.opacity_at(1200.0) - 1.0).abs() < 1e-6);
+        assert!((approach.opacity_at(1200.0) - 0.5).abs() < 1e-6);
+        assert!((approach.opacity_at(1600.0) - 1.0).abs() < 1e-6);
+        assert!((fade_in_time(300.0) - 400.0 * 300.0 / 450.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn audio_offset_moves_objects_earlier_like_osu() {
+        let mut storyboard = Storyboard::new();
+        let mut context = Context::new(854.0, 480.0);
+        context.set_beatmap(map_with(vec![HitObject::new(
+            2000.0,
+            2000.0,
+            Vec2::new(256.0, 192.0),
+            HitObjectKind::Circle,
+        )]));
+        let mut sb = Runtime::new(&mut storyboard, &mut context);
+        let options = OsuPreviewOptions {
+            audio_offset: 100.0,
+            ..OsuPreviewOptions::default()
+        };
+        build_preview(&mut sb, &options);
+        let circle = &storyboard.layer(OsbLayer::Foreground).sprites()[0];
+        // The circle is hit (and starts fading out) at 1900 ms, not 2000 ms.
+        assert!((circle.opacity_at(1900.0) - 1.0).abs() < 1e-6);
+        assert!(circle.opacity_at(2000.0) < 1.0);
     }
 
     #[test]

@@ -303,7 +303,7 @@ const { samples, events } = beatmap.hitsounds({
   mapsetPath: 'path/to/mapset', // optional: mapset custom samples
   skinPath: 'path/to/skin.osk', // optional: defaults to the bundled skin
   skinHitsounds: false, // prefer mapset samples (default false)
-  audioOffset: 0, // optional additional ms offset
+  audioOffset: 0, // optional osu! audio offset in ms (positive = objects earlier)
 });
 beatmap.dispose();
 ```

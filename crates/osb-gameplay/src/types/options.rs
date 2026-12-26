@@ -51,7 +51,8 @@ pub struct GameplayOptions {
     pub layer: OsbLayer,
     /// Global hit-object scale multiplier.
     pub scale: f64,
-    /// Additional timing offset in milliseconds applied to hit-object times.
+    /// osu!'s audio offset in milliseconds: a positive value moves hit objects
+    /// that much earlier.
     pub audio_offset: f64,
     /// Visibility toggles.
     pub elements: ElementToggles,

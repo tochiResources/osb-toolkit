@@ -132,8 +132,8 @@ impl Builder<'_> {
     }
 
     fn add_object(&mut self, object: &HitObject) {
-        let start = object.start_time + self.offset;
-        let end = object.end_time + self.offset;
+        let start = object.start_time - self.offset;
+        let end = object.end_time - self.offset;
         match &object.kind {
             HitObjectKind::Slider(_) => self.add_slider(object, start, end),
             HitObjectKind::Spinner => self.add_spinner(object, start, end),
@@ -166,7 +166,7 @@ impl Builder<'_> {
             if let Some(source) = tick_source {
                 let tick = rename(source, "slidertick");
                 for event in self.beatmap.slider_ticks(object) {
-                    self.emit(event.time + self.offset, &tick, None);
+                    self.emit(event.time - self.offset, &tick, None);
                 }
             }
             for source in &default_specs {
