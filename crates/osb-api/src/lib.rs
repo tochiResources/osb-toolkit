@@ -96,9 +96,10 @@ pub use mapset::{
 pub use math::{Box2, Color4, Matrix4, Quaternion, Vector2, Vector3, Vector4};
 pub use math_ops::*;
 pub use media::{
-    EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest, FrameImageFormat, FrameResult,
-    MediaGpuAdapter, MediaGpuAdaptersResult, MediaInfo, MediaInfoRequest, MediaSetToolsRequest,
-    MediaTools, ReplayMode, ResolvedMediaTools, StoryboardVideoRequest,
+    EncodeVideoRequest, ExportSegment, ExportedSegment, ExtractAudioRequest, ExtractFramesRequest,
+    FrameImageFormat, FrameResult, MediaGpuAdapter, MediaGpuAdaptersResult, MediaInfo,
+    MediaInfoRequest, MediaSetToolsRequest, MediaTools, ReplayMode, ResolvedMediaTools,
+    StoryboardVideoRequest,
 };
 pub use media_options::{GameplayElementToggles, GameplayOptions};
 pub use model::{

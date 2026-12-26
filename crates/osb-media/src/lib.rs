@@ -17,6 +17,7 @@ mod native_audio;
 mod native_frames;
 mod native_video;
 mod probe;
+mod segments;
 mod thumbnail;
 pub mod tools;
 pub mod types;
@@ -168,6 +169,7 @@ fn parse_info(value: &serde_json::Value) -> MediaInfo {
         .unwrap_or_default()
         .to_string();
     let mut info = MediaInfo {
+        segments: Vec::new(),
         duration,
         width: 0,
         height: 0,
@@ -270,6 +272,8 @@ fn extract_frames_with_ffmpeg(request: &ExtractFramesRequest) -> Result<FrameRes
         })
         .unwrap_or(0);
     Ok(FrameResult {
+        segments: Vec::new(),
+        files: Vec::new(),
         count,
         output_dir: request.output_dir.clone(),
         pattern: "frame_%04d.png".to_string(),

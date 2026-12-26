@@ -1234,6 +1234,7 @@ fn export_isobmff(
         _ => "unknown",
     });
     Ok(MediaInfo {
+        segments: Vec::new(),
         duration: frames.frame_count() as f64 / fps,
         width: request.width,
         height: request.height,
@@ -1392,6 +1393,7 @@ fn export_matroska(
     }
     osb_core::io::write(&request.output, &bytes).map_err(|error| error.to_string())?;
     Ok(MediaInfo {
+        segments: Vec::new(),
         duration: frames.frame_count() as f64 / fps,
         width: request.width,
         height: request.height,

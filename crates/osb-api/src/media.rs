@@ -166,7 +166,7 @@ impl PixelFormat {
 }
 
 /// Media metadata.
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct MediaInfo {
     /// The duration in seconds (`0` when unknown).
@@ -183,6 +183,51 @@ pub struct MediaInfo {
     /// The audio codec name, when present.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub audio_codec: Option<String>,
+    /// One entry per exported segment when a storyboard export is given
+    /// `segments`; `duration` is then their total.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub segments: Vec<ExportedSegment>,
+}
+
+/// A time range of a storyboard export (`Media.exportStoryboardVideo`,
+/// `Media.exportStoryboardGIF`, `Media.exportStoryboardFrames`).
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct ExportSegment {
+    /// The start time in seconds, like the request's `start` (default: the
+    /// request's `start`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub start: Option<f64>,
+    /// The end time in seconds, like the request's `end` (default: the
+    /// request's `end`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub end: Option<f64>,
+    /// This segment's video/GIF file or frame directory (default: the
+    /// request's output with a `_01`, `_02`, ... suffix for files, or a
+    /// `segment_01`, `segment_02`, ... subdirectory for frames).
+    #[serde(
+        default,
+        alias = "path",
+        alias = "outputPath",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub output: Option<String>,
+}
+
+/// One segment written by a storyboard export.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct ExportedSegment {
+    /// The video/GIF file or the frame directory written.
+    pub output: String,
+    /// The resolved start time in seconds (beatmap/audio timeline).
+    pub start: f64,
+    /// The resolved end time in seconds (beatmap/audio timeline).
+    pub end: f64,
+    /// The segment's duration in seconds.
+    pub duration: f64,
+    /// The number of frames rendered.
+    pub frames: u32,
 }
 
 /// A frame-extraction request (video -> image sequence).
@@ -220,7 +265,7 @@ pub struct ExtractFramesRequest {
 }
 
 /// The result of a frame extraction.
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct FrameResult {
     /// The number of frames written.
@@ -229,6 +274,13 @@ pub struct FrameResult {
     pub output_dir: String,
     /// The frame filename pattern (`frame_%04d.png`).
     pub pattern: String,
+    /// One entry per exported segment when `segments` was given; `count` is
+    /// then their total.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub segments: Vec<ExportedSegment>,
+    /// The files written for `time`/`times`, in the order the times were given.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub files: Vec<String>,
 }
 
 /// An image-sequence encoding request (frames -> video).
@@ -511,6 +563,24 @@ pub struct StoryboardVideoRequest {
     /// The end time in seconds (default: the last command's end time, even past the soundtrack).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end: Option<f64>,
+    /// Export several time ranges at once: one video/GIF file or frame
+    /// directory per segment. Each segment's missing `start`/`end` falls back
+    /// to the request's.
+    #[serde(
+        default,
+        alias = "ranges",
+        alias = "clips",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub segments: Option<Vec<ExportSegment>>,
+    /// `Media.exportStoryboardFrames` only: export just the frame at this time
+    /// in seconds (same timeline as `start`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub time: Option<f64>,
+    /// `Media.exportStoryboardFrames` only: export just the frames at these
+    /// times in seconds (same timeline as `start`), one file each.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub times: Option<Vec<f64>>,
     /// The output pixel format (default `yuv420p`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pixel_format: Option<PixelFormat>,
@@ -624,6 +694,9 @@ impl Default for StoryboardVideoRequest {
             fps: None,
             start: None,
             end: None,
+            segments: None,
+            time: None,
+            times: None,
             pixel_format: None,
             crf: None,
             codec: None,

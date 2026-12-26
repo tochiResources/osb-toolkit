@@ -2272,6 +2272,8 @@ use crate::{conventions, curve, enums, mapset, math, model, request, response, s
         crate::media::ExtractFramesRequest,
         crate::media::FrameImageFormat,
         crate::media::FrameResult,
+        crate::media::ExportSegment,
+        crate::media::ExportedSegment,
         crate::media::EncodeVideoRequest,
         crate::media::ExtractAudioRequest,
         crate::media::StoryboardVideoRequest,

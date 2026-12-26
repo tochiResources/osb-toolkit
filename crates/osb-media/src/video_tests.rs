@@ -1267,3 +1267,114 @@ fn opacity_options_fade_flattened_storyboard_and_gameplay_composites() {
     );
     let _ = osb_core::io::remove_dir_all(&directory);
 }
+
+fn half_visible_request(
+    directory: &std::path::Path,
+    output: &std::path::Path,
+) -> StoryboardVideoRequest {
+    // Large enough to cover the whole field, so every output pixel shows it.
+    let dot = directory.join("dot.png");
+    image::RgbaImage::from_pixel(900, 500, image::Rgba([0, 200, 100, 255]))
+        .save(&dot)
+        .unwrap();
+    StoryboardVideoRequest {
+        // Visible only from 200 ms to 400 ms.
+        text: "[Events]\nSprite,Foreground,Centre,\"dot.png\",320,240\n F,0,0,0,0,0\n F,0,200,400,1,1\n"
+            .to_string(),
+        resource_dir: directory.to_string_lossy().into_owned(),
+        output: output.to_string_lossy().into_owned(),
+        width: 16,
+        height: 16,
+        fps: Some(10.0),
+        ..Default::default()
+    }
+}
+
+#[test]
+fn exports_one_gif_and_frame_directory_per_segment() {
+    let directory = osb_core::io::temp_dir_guard("osbtk-media-segments").unwrap();
+    let gif = directory.join("clip.gif");
+    let mut request = half_visible_request(&directory, &gif);
+    request.segments = Some(vec![
+        osb_api::media::ExportSegment {
+            start: Some(0.0),
+            end: Some(0.2),
+            output: None,
+        },
+        osb_api::media::ExportSegment {
+            start: Some(0.2),
+            end: Some(0.4),
+            output: Some(directory.join("second.gif").to_string_lossy().into_owned()),
+        },
+    ]);
+    let info = export_storyboard_gif(&request).unwrap();
+    assert_eq!(info.segments.len(), 2);
+    assert!((info.duration - 0.4).abs() < 1e-9, "{}", info.duration);
+    assert!(osb_core::io::is_file(directory.join("clip_01.gif")));
+    assert!(osb_core::io::is_file(directory.join("second.gif")));
+    assert!(!osb_core::io::exists(&gif));
+    assert!((info.segments[1].start - 0.2).abs() < 1e-9);
+    assert!((info.segments[1].end - 0.4).abs() < 1e-9);
+    assert_eq!(info.segments[1].frames, 2);
+
+    let frames_dir = directory.join("frames");
+    let mut frames_request = request.clone();
+    frames_request.output = frames_dir.to_string_lossy().into_owned();
+    frames_request.segments.as_mut().unwrap()[1].output = None;
+    let result = export_storyboard_frames(&frames_request).unwrap();
+    assert_eq!(result.count, 4);
+    assert_eq!(result.segments.len(), 2);
+    assert!(osb_core::io::is_file(
+        frames_dir.join("segment_01").join("frame_0001.png")
+    ));
+    assert!(osb_core::io::is_file(
+        frames_dir.join("segment_02").join("frame_0001.png")
+    ));
+
+    request.segments = Some(vec![osb_api::media::ExportSegment {
+        start: Some(0.3),
+        end: Some(0.1),
+        output: None,
+    }]);
+    assert!(export_storyboard_gif(&request)
+        .unwrap_err()
+        .contains("must be after"));
+    let _ = osb_core::io::remove_dir_all(&directory);
+}
+
+#[test]
+fn exports_only_the_frames_at_the_given_times() {
+    let directory = osb_core::io::temp_dir_guard("osbtk-media-frame-times").unwrap();
+    let frames_dir = directory.join("frames");
+    let mut request = half_visible_request(&directory, &frames_dir);
+    request.time = Some(0.1);
+    request.times = Some(vec![0.3]);
+    let result = export_storyboard_frames(&request).unwrap();
+    assert_eq!(result.count, 2);
+    assert_eq!(result.files.len(), 2);
+    let centre_alpha = |path: &str| image::open(path).unwrap().to_rgba8().get_pixel(8, 8).0[3];
+    // 100 ms is before the sprite fades in; 300 ms is inside its visible range.
+    assert_eq!(centre_alpha(&result.files[0]), 0);
+    assert!(centre_alpha(&result.files[1]) > 200);
+    assert!(!osb_core::io::exists(frames_dir.join("frame_0002.png")));
+
+    request.segments = Some(vec![osb_api::media::ExportSegment::default()]);
+    assert!(export_storyboard_frames(&request)
+        .unwrap_err()
+        .contains("not both"));
+    let mut gif_request = request.clone();
+    gif_request.segments = None;
+    gif_request.output = directory.join("x.gif").to_string_lossy().into_owned();
+    assert!(export_storyboard_gif(&gif_request)
+        .unwrap_err()
+        .contains("only apply"));
+    let _ = osb_core::io::remove_dir_all(&directory);
+}
+
+#[test]
+fn numbers_segment_files_before_the_extension() {
+    use crate::segments::numbered_file;
+    assert_eq!(numbered_file("out/preview.mp4", 1, 2), "out/preview_01.mp4");
+    assert_eq!(numbered_file(r"C:\a.b\clip", 12, 2), r"C:\a.b\clip_12");
+    assert_eq!(numbered_file(".hidden", 3, 3), ".hidden_003");
+}

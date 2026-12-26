@@ -357,6 +357,8 @@ pub(crate) fn extract(request: &ExtractFramesRequest) -> Result<FrameResult, Str
     let count = request.count;
     if count == Some(0) {
         return Ok(FrameResult {
+            segments: Vec::new(),
+            files: Vec::new(),
             count: 0,
             output_dir: request.output_dir.clone(),
             pattern: "frame_%04d.png".to_string(),
@@ -454,6 +456,8 @@ pub(crate) fn extract(request: &ExtractFramesRequest) -> Result<FrameResult, Str
     }
     writer.finish()?;
     Ok(FrameResult {
+        segments: Vec::new(),
+        files: Vec::new(),
         count: writer.written,
         output_dir: request.output_dir.clone(),
         pattern: "frame_%04d.png".to_string(),

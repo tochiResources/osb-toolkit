@@ -11,6 +11,7 @@ import { reportHostProgress } from '../runtime/progress.js';
 import type { ProgressCallback } from '../runtime/progress.js';
 import { createStoryboardVideo, invoke, mediaProbeArgs, parseMediaProbe } from '../runtime/wasm.js';
 import type {
+  ExportedSegment,
   MediaInfo,
   MediaInfoRequest,
   StoryboardVideoExportRequest,
@@ -310,12 +311,70 @@ async function encodeFrames(
   if (writeFailure) throw new Error(`ffmpeg: ${writeFailure.message}`);
 }
 
-/** Renders a storyboard to a video with the system ffmpeg on Node. */
+/** Renders a storyboard to a video with the system ffmpeg on Node (one file per segment). */
 export async function exportStoryboardVideo(
   request: StoryboardVideoExportRequest,
   onProgress?: ProgressCallback
 ): Promise<MediaInfo> {
   const progress = onProgress ?? request.onProgress;
+  if (request.time != null || request.times != null) {
+    throw new Error(
+      '`time`/`times` only apply to `Media.exportStoryboardFrames`; use `start`/`end` or `segments`'
+    );
+  }
+  const segments = request.segments;
+  if (segments == null) return await exportOneVideo(request, progress);
+  if (segments.length === 0) {
+    throw new Error('`segments` is empty: pass at least one `{ start, end }`');
+  }
+  const digits = Math.max(2, String(segments.length).length);
+  const outputs = new Set<string>();
+  const exported: ExportedSegment[] = [];
+  let total: MediaInfo | undefined;
+  for (const [index, segment] of segments.entries()) {
+    const number = index + 1;
+    const start = segment.start ?? request.start ?? null;
+    const end = segment.end ?? request.end ?? null;
+    if (start != null && end != null && end <= start) {
+      throw new Error(`segment ${number}: \`end\` (${end}) must be after \`start\` (${start})`);
+    }
+    const output = segment.output?.trim() || numberedFile(request.output, number, digits);
+    if (outputs.has(output)) {
+      throw new Error(`segment ${number}: another segment already writes \`${output}\``);
+    }
+    outputs.add(output);
+    const one: StoryboardVideoExportRequest = { ...request, segments: null, start, end, output };
+    let info: MediaInfo;
+    try {
+      info = await exportOneVideo(one, progress);
+    } catch (error) {
+      throw new Error(`segment ${number}: ${error instanceof Error ? error.message : String(error)}`);
+    }
+    const resolvedStart = start ?? 0;
+    exported.push({
+      output,
+      start: resolvedStart,
+      end: resolvedStart + info.duration,
+      duration: info.duration,
+      frames: Math.round(info.duration * (request.fps ?? 60)),
+    });
+    total = total ? { ...total, duration: total.duration + info.duration } : { ...info };
+  }
+  return { ...(total as MediaInfo), segments: exported };
+}
+
+/** `out/preview.mp4` -> `out/preview_01.mp4` (the native exporter's naming). */
+function numberedFile(file: string, number: number, digits: number): string {
+  const nameStart = Math.max(file.lastIndexOf('/'), file.lastIndexOf('\\')) + 1;
+  const dot = file.lastIndexOf('.');
+  const suffix = `_${String(number).padStart(digits, '0')}`;
+  return dot > nameStart ? `${file.slice(0, dot)}${suffix}${file.slice(dot)}` : `${file}${suffix}`;
+}
+
+async function exportOneVideo(
+  request: StoryboardVideoExportRequest,
+  progress?: ProgressCallback
+): Promise<MediaInfo> {
   const frames = createStoryboardVideo(request);
   try {
     const args = JSON.parse(frames.ffmpegArgs()) as string[];

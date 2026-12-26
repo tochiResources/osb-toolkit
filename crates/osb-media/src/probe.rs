@@ -101,6 +101,7 @@ fn probe_image(bytes: &[u8]) -> Result<Option<MediaInfo>, String> {
         .into_dimensions()
         .map_err(|error| format!("image probe: {error}"))?;
     Ok(Some(MediaInfo {
+        segments: Vec::new(),
         duration: 0.0,
         width,
         height,
@@ -113,6 +114,7 @@ fn probe_image(bytes: &[u8]) -> Result<Option<MediaInfo>, String> {
 fn probe_isobmff(bytes: &[u8]) -> Result<MediaInfo, String> {
     let file = craft_media::isobmff::open(bytes).map_err(|error| error.to_string())?;
     let mut info = MediaInfo {
+        segments: Vec::new(),
         duration: if file.timescale > 0 {
             file.duration as f64 / file.timescale as f64
         } else {
@@ -153,6 +155,7 @@ fn probe_isobmff(bytes: &[u8]) -> Result<MediaInfo, String> {
 fn probe_matroska(bytes: &[u8]) -> Result<MediaInfo, String> {
     let file = craft_media::matroska::open(bytes).map_err(|error| error.to_string())?;
     let mut info = MediaInfo {
+        segments: Vec::new(),
         duration: file
             .info
             .duration
@@ -216,6 +219,7 @@ fn probe_audio(
         _ => "unknown",
     };
     Ok(MediaInfo {
+        segments: Vec::new(),
         duration: info.duration_secs(),
         width: 0,
         height: 0,

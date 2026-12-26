@@ -894,6 +894,28 @@ through `resolutionX`/`resolutionY`. Widescreen storyboard coordinates
 therefore fill a 16:9 output without stretching, and gameplay/hitsound overlays
 cover the full visible screen.
 
+Each export covers one `start`/`end` window by default. Pass `segments` to
+export several windows in one call: each `{ start, end, output }` gets its own
+video or GIF file (named `clip_01.mp4`, `clip_02.mp4`, ... after `output` when
+the segment has no `output` of its own) or, for frames, its own directory
+(`segment_01`, `segment_02`, ...). A segment without `start` or `end` falls
+back to the request's, and the result lists every segment written.
+`Media.exportStoryboardFrames` also takes `time` or `times` (seconds, on the
+same timeline as `start`) to write only the frames at those times, one file
+each, listed in the result's `files`:
+
+```ts
+await client.media.exportStoryboardVideo(osb, root, 'out/clip.mp4', 1280, 720, {
+  segments: [
+    { start: 10, end: 15 },
+    { start: 42, end: 47, output: 'out/chorus.mp4' },
+  ],
+});
+await client.media.exportStoryboardFrames(osb, root, 'out/stills', 1280, 720, {
+  times: [12.5, 44],
+});
+```
+
 Gameplay is drawn on the `Foreground` layer by default (configurable through
 `GameplayOptions.layer`). When a beatmap is supplied, hit objects, follow
 points and hitsounds are enabled by default, but the active mods default to

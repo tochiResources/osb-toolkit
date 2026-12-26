@@ -10,7 +10,7 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
-use osb_api::media::{MediaInfo, MediaInfoRequest, StoryboardVideoRequest};
+use osb_api::media::{ExportedSegment, MediaInfo, MediaInfoRequest, StoryboardVideoRequest};
 use osb_gameplay::hitobjects::{append_gameplay, append_mod_overlays, append_replay_sprites};
 use osb_gameplay::hitsounds::collect_hitsounds;
 use osb_gameplay::mods::{apply_mods_to_beatmap, scale_beatmap_times, scale_replay_times};
@@ -43,6 +43,8 @@ pub struct StoryboardFrames {
     pub(crate) fps: f64,
     /// Local start time in seconds in the shifted storyboard timeline.
     pub(crate) start: f64,
+    /// The pre-roll shift in milliseconds added to every storyboard time.
+    pub(crate) shift_ms: f64,
     pub(crate) count: u64,
     /// Beatmap/audio timeline time in seconds that maps to video time zero.
     pub(crate) audio_start: f64,
@@ -350,6 +352,7 @@ impl StoryboardFrames {
             height: request.height.max(1),
             fps,
             start: start_ms / 1000.0,
+            shift_ms,
             count,
             audio_start,
             audio_rate,
@@ -423,6 +426,26 @@ impl StoryboardFrames {
     /// The prepared embedded thumbnail path, when present.
     pub fn thumbnail_path(&self) -> Option<&str> {
         self.thumbnail_path.as_deref()
+    }
+
+    /// The frame at `seconds` on the request's `start`/`end` timeline (the
+    /// beatmap/audio timeline) as `width * height * 4` RGBA bytes.
+    pub fn render_time(&self, seconds: f64) -> Vec<u8> {
+        let time = (seconds * 1000.0 + self.shift_ms).max(0.0);
+        self.render_at(time, self.width, self.height)
+    }
+
+    /// The exported window, on the request's `start`/`end` timeline.
+    pub(crate) fn exported_segment(&self, output: &str) -> ExportedSegment {
+        let duration = self.count as f64 / self.fps;
+        let start = self.start - self.shift_ms / 1000.0;
+        ExportedSegment {
+            output: output.to_string(),
+            start,
+            end: start + duration,
+            duration,
+            frames: self.count.min(u64::from(u32::MAX)) as u32,
+        }
     }
 
     /// The `index`th frame as `width * height * 4` RGBA bytes.
@@ -698,10 +721,18 @@ fn mapset_folder(path: &str) -> PathBuf {
 /// is set or the requested container/codec combination is not covered natively (for example
 /// hardware encoders or embedded thumbnails).
 pub fn export_storyboard_video(request: &StoryboardVideoRequest) -> Result<MediaInfo, String> {
+    crate::segments::export_files(request, export_storyboard_video_segment)
+}
+
+/// Exports one video window and reports it as a segment.
+fn export_storyboard_video_segment(
+    request: &StoryboardVideoRequest,
+) -> Result<(MediaInfo, ExportedSegment), String> {
     if request.ffmpeg_path.is_none() {
         if crate::native_video::handles(request) {
             let frames = StoryboardFrames::new(request)?;
-            return crate::native_video::export(request, &frames);
+            let segment = frames.exported_segment(&request.output);
+            return crate::native_video::export(request, &frames).map(|info| (info, segment));
         }
         let configured = crate::tools::tools();
         if configured
@@ -721,9 +752,10 @@ pub fn export_storyboard_video(request: &StoryboardVideoRequest) -> Result<Media
 
 fn export_storyboard_video_with_ffmpeg(
     request: &StoryboardVideoRequest,
-) -> Result<MediaInfo, String> {
+) -> Result<(MediaInfo, ExportedSegment), String> {
     let ffmpeg = crate::tools::ffmpeg(request.ffmpeg_path.as_deref())?;
     let frames = StoryboardFrames::new(request)?;
+    let segment = frames.exported_segment(&request.output);
     if let Some(parent) = Path::new(&request.output).parent() {
         if !parent.as_os_str().is_empty() {
             osb_core::io::create_dir_all(parent).map_err(|error| error.to_string())?;
@@ -774,6 +806,7 @@ fn export_storyboard_video_with_ffmpeg(
         path: request.output.clone(),
         ffprobe_path: request.ffprobe_path.clone(),
     })
+    .map(|info| (info, segment))
 }
 
 fn load_textures(storyboard: &Storyboard, resource_dir: &str, textures: &mut TextureStore) {

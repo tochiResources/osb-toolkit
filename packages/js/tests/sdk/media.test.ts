@@ -185,6 +185,39 @@ describe('media video export (Node ffmpeg)', () => {
     }
   });
 
+  it('exports one GIF per segment and only the frames at the given times', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'osbtk-media-segments-')).replaceAll('\\', '/');
+    try {
+      await renderDot(root);
+      const gif = join(root, 'clip.gif').replaceAll('\\', '/');
+      const info = await client.media.exportStoryboardGIF(OSB, root, gif, 32, 24, {
+        fps: 5,
+        segments: [
+          { start: 0, end: 0.2 },
+          { start: 0.2, end: 0.4 },
+        ],
+      });
+      expect(info.segments?.map(segment => segment.output)).toEqual([
+        join(root, 'clip_01.gif').replaceAll('\\', '/'),
+        join(root, 'clip_02.gif').replaceAll('\\', '/'),
+      ]);
+      expect(info.duration).toBeCloseTo(0.4, 6);
+      expect(existsSync(join(root, 'clip_01.gif'))).toBe(true);
+      expect(existsSync(join(root, 'clip_02.gif'))).toBe(true);
+
+      const framesDir = join(root, 'frames');
+      const frames = await client.media.exportStoryboardFrames(OSB, root, framesDir, 32, 24, {
+        times: [0.1, 0.3, 0.35],
+      });
+      expect(frames.count).toBe(3);
+      expect(frames.files).toHaveLength(3);
+      expect(existsSync(join(framesDir, 'frame_0002.png'))).toBe(true);
+      expect(existsSync(join(framesDir, 'frame_0003.png'))).toBe(false);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it.skipIf(!hasFfmpeg())(
     'exports gameplay with shared options, mods, replay, hitsounds and spinners',
     async () => {

@@ -9,6 +9,25 @@ export interface MediaInfo {
   format: string;
   videoCodec?: string;
   audioCodec?: string;
+  /** One entry per exported segment when the export was given `segments`. */
+  segments?: ExportedSegment[];
+}
+
+/** A time range of a storyboard export (seconds, like `start`/`end`). */
+export interface ExportSegment {
+  start?: number | null;
+  end?: number | null;
+  /** This segment's file (default: the output with a `_01`, `_02`, ... suffix). */
+  output?: string | null;
+}
+
+/** One segment written by a storyboard export. */
+export interface ExportedSegment {
+  output: string;
+  start: number;
+  end: number;
+  duration: number;
+  frames: number;
 }
 
 /** Beatmap metadata embedded into an exported video. */
@@ -142,6 +161,12 @@ export interface StoryboardVideoExportRequest {
   fps?: number | null;
   start?: number | null;
   end?: number | null;
+  /** Export several time ranges, one file (or frame directory) each. */
+  segments?: ExportSegment[] | null;
+  /** `Media.exportStoryboardFrames` only: the time of the one frame to export. */
+  time?: number | null;
+  /** `Media.exportStoryboardFrames` only: the times of the frames to export. */
+  times?: number[] | null;
   pixelFormat?: string | null;
   crf?: number | null;
   codec?: string | null;

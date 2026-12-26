@@ -27,6 +27,8 @@ import type {
 } from './types.js';
 
 export type {
+  ExportSegment,
+  ExportedSegment,
   GameplayElementTogglesRequest,
   GameplayOptionsRequest,
   MediaInfo,
