@@ -33,8 +33,8 @@ function targetId(): string {
 }
 
 function libraryName(): string {
-  const ext = process.platform === 'win32' ? 'dll' : process.platform === 'darwin' ? 'dylib' : 'so';
-  return `osb_native_js.${ext}`;
+  if (process.platform === 'win32') return 'osb_native.dll';
+  return `libosb_native.${process.platform === 'darwin' ? 'dylib' : 'so'}`;
 }
 
 function stagePackage(name: string): { staging: string; packageJson: string } {
@@ -48,7 +48,7 @@ async function runStagedImport(staging: string, scriptBody: string): Promise<unk
   const nativeUrl = pathToFileURL(join(staging, 'dist', 'native.js')).href;
   const env = { ...process.env };
   delete env.OSBTK_NATIVE_PATH;
-  delete env.OSBTK_NATIVE_ADDON;
+  delete env.OSBTK_NATIVE_LIB;
   const script = `
     const nativeUrl = ${JSON.stringify(nativeUrl)};
     ${scriptBody}
@@ -114,6 +114,8 @@ describe('@tochii/osb-sdk-js/native', () => {
       const result = await runStagedImport(
         staging,
         `
+          // Ignore this checkout's cargo build so the library is truly missing.
+          globalThis.__osbtk_native_checkout = false;
           let error;
           try {
             await import(${JSON.stringify(nativeUrl)});

@@ -551,7 +551,7 @@ function nativeReleaseAssets(): string[] {
   const libsDir = join(root, 'libs', 'native');
   if (!existsSync(libsDir)) return [];
   return readdirSync(libsDir)
-    .filter(file => /^osb_native_js-.+\.(?:dll|dylib|so)$/.test(file))
+    .filter(file => /^osb_native-.+\.(?:dll|dylib|so)$/.test(file))
     .sort()
     .map(file => join(libsDir, file));
 }

@@ -1382,13 +1382,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "osb-native-js"
-version = "0.17.0"
-dependencies = [
- "osb-sdk",
-]
-
-[[package]]
 name = "osb-project"
 version = "0.17.0"
 dependencies = [

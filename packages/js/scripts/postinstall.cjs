@@ -1,10 +1,13 @@
-// Installs the native Node-API library used by `@tochii/osb-sdk-js/native`.
+// Installs the native library used by `@tochii/osb-sdk-js/native`: the shared
+// `osb_native` library every native osbTK SDK loads (it also registers the
+// Node-API module the JS loader opens with `process.dlopen`).
 //
-// The native library is not bundled in the npm tarball. This script looks for
-// the version- and target-suffixed artifact in the repository's `libs/native/`
-// directory first (useful in a workspace checkout), then downloads it from the
-// matching GitHub release. Package managers often disable lifecycle scripts by
-// default; enable postinstall scripts when using the `/native` entry point.
+// The native library is not bundled in the npm tarball. Inside a repository
+// checkout nothing is installed: the loader uses the cargo build output
+// (`cargo build -p osb-native --release`) directly. Otherwise the version- and
+// target-suffixed artifact is downloaded from the matching GitHub release.
+// Package managers often disable lifecycle scripts by default; enable
+// postinstall scripts when using the `/native` entry point.
 'use strict';
 
 const fs = require('node:fs');
@@ -44,26 +47,32 @@ function extensionForTarget(target) {
 }
 
 function artifactName(target) {
-  return `osb_native_js-${version}-${target}.${extensionForTarget(target)}`;
+  return `osb_native-${version}-${target}.${extensionForTarget(target)}`;
 }
 
 function installedName(target) {
-  return `osb_native_js.${extensionForTarget(target)}`;
+  return target.startsWith('windows-')
+    ? 'osb_native.dll'
+    : `libosb_native.${extensionForTarget(target)}`;
 }
 
-function repoRoots() {
-  const roots = [];
-  const candidates = [path.resolve(packageDir, '..', '..'), process.cwd()];
-  for (const candidate of candidates) {
+/** The repository checkout containing this package, when installed from one. */
+function checkoutRoot() {
+  let directory;
+  try {
     // Resolve workspace symlinks so packages/js points at the checkout root.
-    try {
-      const real = fs.realpathSync(candidate);
-      if (!roots.includes(real)) roots.push(real);
-    } catch {
-      // Ignore missing paths.
-    }
+    directory = fs.realpathSync(packageDir);
+  } catch {
+    return undefined;
   }
-  return roots;
+  for (;;) {
+    if (fs.existsSync(path.join(directory, 'crates', 'osb-native', 'Cargo.toml'))) {
+      return directory;
+    }
+    const parent = path.dirname(directory);
+    if (parent === directory) return undefined;
+    directory = parent;
+  }
 }
 
 function download(url, destination, redirects = 5) {
@@ -117,10 +126,6 @@ function download(url, destination, redirects = 5) {
   });
 }
 
-function removeLegacyAddon(directory) {
-  fs.rmSync(path.join(directory, 'osb_native_js.node'), { force: true });
-}
-
 async function main() {
   if (process.env.OSBTK_SKIP_NATIVE_POSTINSTALL) {
     console.log('osb-sdk-js: skipping native library installation');
@@ -138,14 +143,15 @@ async function main() {
   const destination = path.join(directory, installedName(target));
   const stamp = path.join(directory, 'artifact.txt');
 
-  for (const root of repoRoots()) {
-    const source = path.join(root, 'libs', 'native', fileName);
-    if (!fs.existsSync(source)) continue;
-    fs.mkdirSync(path.dirname(destination), { recursive: true });
-    fs.copyFileSync(source, destination);
-    fs.writeFileSync(stamp, `${fileName}\n`, 'utf8');
-    removeLegacyAddon(directory);
-    console.log(`osb-sdk-js: installed native library ${fileName} from ${source}`);
+  const checkout = process.env.OSBTK_NATIVE_URL ? undefined : checkoutRoot();
+  if (checkout) {
+    // A checkout loads `target/{release,debug}` directly; drop any installed
+    // copy so it can never shadow a fresh cargo build.
+    fs.rmSync(destination, { force: true });
+    fs.rmSync(stamp, { force: true });
+    console.log(
+      `osb-sdk-js: repository checkout at ${checkout}; the native transport loads the cargo-built osb_native library`
+    );
     return;
   }
   if (
@@ -153,7 +159,6 @@ async function main() {
     fs.existsSync(stamp) &&
     fs.readFileSync(stamp, 'utf8').trim() === fileName
   ) {
-    removeLegacyAddon(directory);
     return;
   }
 
@@ -169,7 +174,6 @@ async function main() {
     try {
       await download(url, destination);
       fs.writeFileSync(stamp, `${fileName}\n`, 'utf8');
-      removeLegacyAddon(directory);
       console.log(`osb-sdk-js: downloaded native library ${fileName} from ${url}`);
       return;
     } catch (error) {
@@ -179,8 +183,8 @@ async function main() {
   throw new Error(
     `osb-sdk-js: unable to install the native library ${fileName} for ${target}.\n` +
       `Tried:\n${failures.map(line => `  - ${line}`).join('\n')}\n` +
-      'Build it locally with `yarn build:js-native:release`, copy a matching file into ' +
-      'libs/native/, or set OSBTK_NATIVE_URL.'
+      'Build it with `cargo build -p osb-native --release` and set OSBTK_NATIVE_PATH to it, ' +
+      'or set OSBTK_NATIVE_URL.'
   );
 }
 

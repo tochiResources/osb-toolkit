@@ -55,16 +55,17 @@ export default defineConfig({
   run: {
     tasks: {
       build: {
-        command: 'vp pack && tsx ../../scripts/build-js-native.ts --skip-pack',
+        command: 'vp pack',
         cache: { input: [{ auto: true }, '!dist/**'], output: ['dist/**'] },
       },
       'build:release': {
-        command: 'vp pack && tsx ../../scripts/build-js-native.ts --skip-pack --release',
+        command: 'vp pack',
         cache: { input: [{ auto: true }, '!dist/**'], output: ['dist/**'] },
       },
       test: {
         command:
-          'yarn workspace @tochii/osb-sdk-wasm build:pkg && vp pack && tsx ../../scripts/build-js-native.ts --skip-pack && vp test run',
+          // `/native` tests load the shared osb_native library from `target/`.
+          'yarn workspace @tochii/osb-sdk-wasm build:pkg && vp pack && tsx ../../scripts/ensure-native.ts && vp test run',
         cache: { input: [{ auto: true }], output: [] },
       },
       typecheck: {

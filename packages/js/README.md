@@ -39,8 +39,9 @@ Full documentation, guides, examples and the API reference live at
 npm install @tochii/osb-sdk-js
 ```
 
-Use `@tochii/osb-sdk-js` for the default WASM entry point, or `/native` with a
-matching `osb-native-js` library for native FFI. Other entry points cover
+Use `@tochii/osb-sdk-js` for the default WASM entry point, or `/native` with
+the shared `osb_native` library (the one every native osbTK SDK uses) for
+native FFI. Other entry points cover
 async WASM loading and Node or browser IO hosts; see the
 [documentation](https://osbtk.tochi.moe/getting-started) for all entry points,
 native installation and progress callbacks.

@@ -44,10 +44,13 @@ one behavior and one storyboard model.
   commands, loops/triggers and deterministic RNG.
 - **2D and 3D** — scene values, nodes, cameras, worlds, timelines, Sprite2d and
   Sprite3d authoring plus scene baking.
-- **Beatmaps and timing** — `.osu` parsing/loading, mapset context, hit objects
-  and generator timing queries.
-- **Media and export** — `.osb` parsing/optimization/diagnostics, image
-  processing, SQLite and After Effects interop, and storyboard video export.
+- **Beatmaps and timing** - `.osu` parsing/loading, mapset context, hit objects,
+  multi-segment slider geometry, `Beatmap.hitsounds` timelines and generator
+  timing queries.
+- **Media and export** - `.osb` parsing/optimization/diagnostics, image
+  processing, SQLite and After Effects interop, and storyboard video/GIF/frame
+  export with gameplay hit objects, follow points, autopilot cursors, skins and
+  hitsounds.
 - **Fast by default** — a native Rust engine with WebAssembly for browser and
   Node hosts, native FFI for in-process calls, and transactional runtimes.
 - **Examples and benchmarks** — runnable examples for every SDK and a shared

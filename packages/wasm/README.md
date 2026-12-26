@@ -24,8 +24,9 @@ Full documentation, guides, examples and the API reference live at
 <details>
 <summary><strong>Features</strong></summary>
 
-- WebAssembly 1.0 (MVP) runtime for Node 12+ and Adobe CEP hosts
-- Synchronous and async WASM initialization entry points
+- WebAssembly 1.0 (MVP) runtime for Node `>=22.5.0` and Adobe CEP hosts
+- Synchronous and async WASM initialization entry points (`/runtime`, `/node`,
+  `/browser`, `/async`, `/async/node`, `/async/browser`, `/types/*`)
 - Node, browser and in-memory filesystem hosts
 - Generated stateless clients for storyboard, media, parsing and image APIs
 - ESM and CommonJS builds with TypeScript declarations

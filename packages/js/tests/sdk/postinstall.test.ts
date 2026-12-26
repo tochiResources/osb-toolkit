@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import {
   cpSync,
   existsSync,
@@ -8,6 +8,8 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,41 +36,75 @@ function extension(): string {
   return process.platform === 'win32' ? 'dll' : process.platform === 'darwin' ? 'dylib' : 'so';
 }
 
-describe('@tochii/osb-sdk-js postinstall', () => {
-  it('installs and refreshes the native library from the repository libs/native directory', () => {
-    const root = mkdtempSync(join(tmpdir(), 'osbtk-postinstall-'));
-    const fakePackage = join(root, 'packages', 'js');
-    const version = (
-      JSON.parse(readFileSync(join(packageDir, 'package.json'), 'utf8')) as { version: string }
-    ).version;
-    const suffix = extension();
-    const fileName = `osb_native_js-${version}-${targetId()}.${suffix}`;
-    const libsDir = join(root, 'libs', 'native');
-    const nativeDir = join(fakePackage, 'native', targetId());
-    const destination = join(nativeDir, `osb_native_js.${suffix}`);
-    const legacyDestination = join(nativeDir, 'osb_native_js.node');
-    try {
-      mkdirSync(join(fakePackage, 'scripts'), { recursive: true });
-      mkdirSync(libsDir, { recursive: true });
-      mkdirSync(nativeDir, { recursive: true });
-      writeFileSync(join(fakePackage, 'package.json'), JSON.stringify({ version }));
-      writeFileSync(legacyDestination, 'legacy node addon');
-      cpSync(
-        join(packageDir, 'scripts', 'postinstall.cjs'),
-        join(fakePackage, 'scripts', 'postinstall.cjs')
-      );
-      const script = join(fakePackage, 'scripts', 'postinstall.cjs');
-      writeFileSync(join(libsDir, fileName), 'first build');
-      execFileSync(process.execPath, [script], { cwd: root, encoding: 'utf8' });
-      expect(readFileSync(destination, 'utf8')).toBe('first build');
-      expect(existsSync(legacyDestination)).toBe(false);
+function libraryName(): string {
+  return process.platform === 'win32' ? 'osb_native.dll' : `libosb_native.${extension()}`;
+}
 
-      // A newer local build must replace the previously installed library.
-      writeFileSync(join(libsDir, fileName), 'second build');
-      execFileSync(process.execPath, [script], { cwd: root, encoding: 'utf8' });
-      expect(readFileSync(destination, 'utf8')).toBe('second build');
+const version = (
+  JSON.parse(readFileSync(join(packageDir, 'package.json'), 'utf8')) as { version: string }
+).version;
+
+/** Copies the postinstall script into a throwaway package under `root`. */
+function fakePackage(root: string): { script: string; nativeDir: string } {
+  const directory = join(root, 'packages', 'js');
+  mkdirSync(join(directory, 'scripts'), { recursive: true });
+  writeFileSync(join(directory, 'package.json'), JSON.stringify({ version }));
+  const script = join(directory, 'scripts', 'postinstall.cjs');
+  cpSync(join(packageDir, 'scripts', 'postinstall.cjs'), script);
+  const nativeDir = join(directory, 'native', targetId());
+  mkdirSync(nativeDir, { recursive: true });
+  return { script, nativeDir };
+}
+
+function runScript(script: string, env: Record<string, string | undefined> = {}): Promise<number> {
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [script], {
+      env: { ...process.env, OSBTK_SKIP_NATIVE_POSTINSTALL: '', ...env },
+      stdio: 'ignore',
+    });
+    child.on('error', reject);
+    child.on('exit', code => resolve(code ?? 1));
+  });
+}
+
+describe('@tochii/osb-sdk-js postinstall', () => {
+  it('installs nothing in a repository checkout and drops any installed copy', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'osbtk-postinstall-'));
+    try {
+      mkdirSync(join(root, 'crates', 'osb-native'), { recursive: true });
+      writeFileSync(join(root, 'crates', 'osb-native', 'Cargo.toml'), '[package]\n');
+      const { script, nativeDir } = fakePackage(root);
+      const stale = join(nativeDir, libraryName());
+      writeFileSync(stale, 'old');
+
+      expect(await runScript(script, { OSBTK_NATIVE_URL: '' })).toBe(0);
+      expect(existsSync(stale)).toBe(false);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('downloads the shared osb_native release artifact outside a checkout', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'osbtk-postinstall-'));
+    const requested: string[] = [];
+    const server = createServer((request, response) => {
+      requested.push(request.url ?? '');
+      response.writeHead(200);
+      response.end('shared native library');
+    });
+    await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve));
+    try {
+      const { script, nativeDir } = fakePackage(root);
+      const { port } = server.address() as AddressInfo;
+      const fileName = `osb_native-${version}-${targetId()}.${extension()}`;
+      const url = `http://127.0.0.1:${port}/${fileName}`;
+
+      expect(await runScript(script, { OSBTK_NATIVE_URL: url })).toBe(0);
+      expect(requested).toEqual([`/${fileName}`]);
+      expect(readFileSync(join(nativeDir, libraryName()), 'utf8')).toBe('shared native library');
       expect(readFileSync(join(nativeDir, 'artifact.txt'), 'utf8').trim()).toBe(fileName);
     } finally {
+      server.close();
       rmSync(root, { recursive: true, force: true });
     }
   });

@@ -2,7 +2,7 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-import { buildNativeAddon } from './native-addon';
+import { stageNativeReleaseAsset } from './native-addon';
 import {
   allTargets,
   bindgenWasm,
@@ -641,11 +641,20 @@ function buildTarget(target: SdkTarget, options: BuildOptions): void {
       manifest.artifacts.wasm = 'wasm';
     }
     if (components.has('js')) {
-      const addon = buildNativeAddon(target, options.profile, {
-        dryRun: options.dryRun,
-        stageDir: targetDir,
-      });
-      manifest.artifacts.nativeAddon = addon.stagedRelative;
+      // `/native` loads the shared osb_native library; stage it as the
+      // release asset the JS postinstall script downloads.
+      if (!options.dryRun && !existsSync(nativePath)) {
+        const relative = buildNative(target, targetDir, options.profile, options.dryRun);
+        manifest.artifacts.native = relative;
+        nativePath = join(targetDir, relative);
+      }
+      manifest.artifacts.nativeAddon = stageNativeReleaseAsset(
+        packageVersions().js,
+        target,
+        targetDir,
+        nativePath,
+        { dryRun: options.dryRun }
+      );
     }
   }
 
