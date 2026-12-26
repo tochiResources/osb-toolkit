@@ -212,6 +212,23 @@ impl From<&[u8]> for Blob {
     }
 }
 
+/// The audio file extensions the toolkit decodes (lower case, no dot): WAV,
+/// AIFF, FLAC, MPEG audio, Ogg (Vorbis/Opus), AAC/ALAC in MP4, raw AAC,
+/// AC-3/E-AC-3, CAF and Matroska/WebM audio.
+pub const AUDIO_EXTENSIONS: &[&str] = &[
+    "wav", "wave", "bwf", "rf64", "aif", "aiff", "aifc", "flac", "mp3", "mp2", "mp1", "mpa", "ogg",
+    "oga", "opus", "m4a", "m4b", "aac", "adts", "ac3", "eac3", "ec3", "caf", "mka", "weba",
+];
+
+/// The extensions osu! tries, in order, for a sample named without one
+/// (`Skin` adds `ogg` after the sample store's `wav` and `mp3`).
+pub const SAMPLE_LOOKUP_EXTENSIONS: [&str; 3] = ["wav", "mp3", "ogg"];
+
+/// Whether `path` has an audio file extension the toolkit decodes.
+pub fn is_audio_path(path: impl AsRef<Path>) -> bool {
+    extension(path.as_ref()).is_some_and(|extension| AUDIO_EXTENSIONS.contains(&extension.as_str()))
+}
+
 /// The MIME type inferred from a path's extension.
 pub fn mime_type_for(path: impl AsRef<Path>) -> &'static str {
     match extension(path.as_ref()).as_deref() {
@@ -223,11 +240,19 @@ pub fn mime_type_for(path: impl AsRef<Path>) -> &'static str {
         Some("svg") => "image/svg+xml",
         Some("ico") => "image/x-icon",
         Some("tif" | "tiff") => "image/tiff",
-        Some("mp3") => "audio/mpeg",
-        Some("wav") => "audio/wav",
-        Some("ogg") => "audio/ogg",
+        Some("mp3" | "mp2" | "mp1" | "mpa") => "audio/mpeg",
+        Some("wav" | "wave" | "bwf" | "rf64") => "audio/wav",
+        Some("ogg" | "oga") => "audio/ogg",
+        Some("opus") => "audio/opus",
         Some("flac") => "audio/flac",
-        Some("m4a") => "audio/mp4",
+        Some("m4a" | "m4b") => "audio/mp4",
+        Some("aac" | "adts") => "audio/aac",
+        Some("aif" | "aiff" | "aifc") => "audio/aiff",
+        Some("ac3") => "audio/ac3",
+        Some("eac3" | "ec3") => "audio/eac3",
+        Some("caf") => "audio/x-caf",
+        Some("mka") => "audio/x-matroska",
+        Some("weba") => "audio/webm",
         Some("mp4") => "video/mp4",
         Some("webm") => "video/webm",
         Some("mov") => "video/quicktime",

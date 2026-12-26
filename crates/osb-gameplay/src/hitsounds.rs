@@ -11,8 +11,6 @@ use osb_runtime::mapset::{Beatmap, HitObject, HitObjectKind, HitSample, SampleSe
 use crate::skin::Skin;
 use crate::types::hitsounds::{HitsoundEvent, HitsoundMix, HitsoundOptions, HitsoundSample};
 
-const AUDIO_EXTENSIONS: [&str; 5] = ["wav", "mp3", "ogg", "flac", "m4a"];
-
 /// Resolves the beatmap's hitsounds into a sample bank and event timeline.
 pub fn collect_hitsounds(
     beatmap: &Beatmap,
@@ -427,7 +425,7 @@ impl MapsetFiles {
                         return Some(found);
                     }
                 }
-                for extension in AUDIO_EXTENSIONS {
+                for extension in osb_core::io::SAMPLE_LOOKUP_EXTENSIONS {
                     let key = format!("{candidate}.{extension}");
                     if let Some(found) = read_suffix(&key) {
                         return Some(found);
@@ -482,7 +480,5 @@ fn index_mapset(root: &Path, names: &mut HashMap<String, String>) -> Result<(), 
 }
 
 fn is_audio_key(key: &str) -> bool {
-    key.rsplit_once('.')
-        .map(|(_, extension)| AUDIO_EXTENSIONS.contains(&extension))
-        .unwrap_or(false)
+    osb_core::io::is_audio_path(key)
 }

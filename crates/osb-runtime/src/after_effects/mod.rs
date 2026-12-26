@@ -452,6 +452,8 @@ mod tests;
 #[cfg(test)]
 mod tests_phase4;
 
+mod audio_cache;
+pub use audio_cache::*;
 mod details;
 pub use details::*;
 mod extract;

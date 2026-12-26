@@ -6,7 +6,6 @@ use std::io::Read;
 use std::path::{Path, PathBuf};
 
 const IMAGE_EXTENSIONS: [&str; 5] = ["png", "jpg", "jpeg", "bmp", "gif"];
-const AUDIO_EXTENSIONS: [&str; 5] = ["wav", "mp3", "ogg", "flac", "m4a"];
 
 pub(super) fn normalize_key(path: &str) -> String {
     path.replace('\\', "/")
@@ -111,7 +110,8 @@ impl SkinFiles {
         }
     }
 
-    /// Reads the first matching audio sample (`.wav`, `.mp3`, `.ogg`, `.flac`).
+    /// Reads the first matching audio sample: a name with an extension as-is,
+    /// otherwise osu!'s lookup order (`.wav`, `.mp3`, `.ogg`).
     pub(super) fn read_audio(&self, lookup_names: &[String]) -> Option<(String, Vec<u8>)> {
         let read_suffix = |suffix: &str| -> Option<(String, Vec<u8>)> {
             if self.contains(suffix) {
@@ -135,7 +135,7 @@ impl SkinFiles {
                     }
                     continue;
                 }
-                for extension in AUDIO_EXTENSIONS {
+                for extension in osb_core::io::SAMPLE_LOOKUP_EXTENSIONS {
                     let key = format!("{candidate}.{extension}");
                     if let Some(found) = read_suffix(&key) {
                         return Some(found);
@@ -173,7 +173,8 @@ fn wanted(key: &str) -> bool {
     }
     key.rsplit_once('.')
         .map(|(_, extension)| {
-            IMAGE_EXTENSIONS.contains(&extension) || AUDIO_EXTENSIONS.contains(&extension)
+            IMAGE_EXTENSIONS.contains(&extension)
+                || osb_core::io::AUDIO_EXTENSIONS.contains(&extension)
         })
         .unwrap_or(false)
 }

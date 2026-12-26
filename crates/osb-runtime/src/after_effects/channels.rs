@@ -213,10 +213,7 @@ pub(super) fn static_layer(
 }
 
 pub(super) fn is_audio(name: &str) -> bool {
-    let lower = name.to_ascii_lowercase();
-    [".wav", ".mp3", ".ogg", ".aif", ".aiff", ".m4a", ".flac"]
-        .iter()
-        .any(|ext| lower.ends_with(ext))
+    osb_core::io::is_audio_path(name)
 }
 
 pub(super) fn is_video(name: &str) -> bool {

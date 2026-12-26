@@ -616,6 +616,13 @@ pub(super) fn scale_commands(sprite: &mut OsbSprite, x_keys: &[AeKeyframe], y_ke
 
 pub(super) fn resolve_path(layer: &AeLayer, options: &AeStoryboardOptions) -> String {
     let raw = layer.path.clone().unwrap_or_else(|| layer.name.clone());
+    // A WAV copy made for After Effects stands in for the mapset's original
+    // audio file, which is what the storyboard references.
+    if layer.layer_type == AeLayerType::Audio {
+        if let Some(original) = crate::after_effects::ae_audio_source_path(&raw) {
+            return original;
+        }
+    }
     let raw = crate::after_effects::project_relative_path(None, &raw);
     let stripped = if !options.asset_strip_prefix.is_empty() {
         raw.strip_prefix(&options.asset_strip_prefix)

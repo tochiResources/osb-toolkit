@@ -214,7 +214,7 @@ impl<'a> Assembler<'a> {
             .and_then(|name| name.rsplit_once('.'))
             .map(|(_, extension)| extension.to_ascii_lowercase())
             .unwrap_or_default();
-        if matches!(extension.as_str(), "mp3" | "wav" | "aif" | "aiff") {
+        if osb_runtime::after_effects::ae_imports_audio_extension(&extension) {
             return resolved.to_string();
         }
         let Some(root) = self
@@ -266,20 +266,10 @@ impl<'a> Assembler<'a> {
                     .unwrap_or(resolved.as_str())
                     .to_string()
             });
-        let mut parts: Vec<String> = relative
-            .split(separator)
-            .filter(|part| !part.is_empty() && *part != "." && *part != "..")
-            .map(str::to_string)
-            .collect();
-        if parts.is_empty() {
-            parts.push("audio.wav".to_string());
-        } else if let Some(last) = parts.last_mut() {
-            *last = match last.rsplit_once('.') {
-                Some((stem, _)) => format!("{stem}.wav"),
-                None => format!("{last}.wav"),
-            };
-        }
-        let cache_relative = parts.join(&separator.to_string());
+        // `sfx/hit.ogg` -> `sfx/hit.ogg.wav`: the name keeps the original file,
+        // so exports reference it instead of the WAV copy.
+        let cache_relative = osb_runtime::after_effects::ae_audio_cache_relative(&relative)
+            .replace('/', &separator.to_string());
         let prefix = if root.is_empty() {
             format!(".aetoosb{separator}ae-audio")
         } else {
@@ -316,8 +306,8 @@ impl<'a> Assembler<'a> {
             .unwrap_or_default();
         let file_type = match extension.as_str() {
             "mp3" => "MP3A",
-            "wav" => "WAVE",
-            "aif" | "aiff" => "AIFF",
+            "wav" | "wave" => "WAVE",
+            "aif" | "aiff" | "aifc" => "AIFF",
             _ => "WAVE",
         };
         let mut footage = FootageSpec::image(playable.clone(), 0, 0);

@@ -34,9 +34,7 @@ export function pickerPaths(value: unknown): string[] {
     throw new Error(String((value as { error: unknown }).error));
   }
   const paths =
-    typeof value === 'object' && value !== null
-      ? (value as { paths?: unknown }).paths
-      : undefined;
+    typeof value === 'object' && value !== null ? (value as { paths?: unknown }).paths : undefined;
   return Array.isArray(paths)
     ? paths.filter((path): path is string => typeof path === 'string')
     : [];
@@ -115,15 +113,43 @@ export function mimeTypeForPath(path: string): string {
     case 'tiff':
       return 'image/tiff';
     case 'mp3':
+    case 'mp2':
+    case 'mp1':
+    case 'mpa':
       return 'audio/mpeg';
     case 'wav':
+    case 'wave':
+    case 'bwf':
+    case 'rf64':
       return 'audio/wav';
     case 'ogg':
+    case 'oga':
       return 'audio/ogg';
+    case 'opus':
+      return 'audio/opus';
     case 'flac':
       return 'audio/flac';
     case 'm4a':
+    case 'm4b':
       return 'audio/mp4';
+    case 'aac':
+    case 'adts':
+      return 'audio/aac';
+    case 'aif':
+    case 'aiff':
+    case 'aifc':
+      return 'audio/aiff';
+    case 'ac3':
+      return 'audio/ac3';
+    case 'eac3':
+    case 'ec3':
+      return 'audio/eac3';
+    case 'caf':
+      return 'audio/x-caf';
+    case 'mka':
+      return 'audio/x-matroska';
+    case 'weba':
+      return 'audio/webm';
     case 'mp4':
       return 'video/mp4';
     case 'webm':

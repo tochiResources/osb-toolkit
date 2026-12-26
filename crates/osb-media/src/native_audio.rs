@@ -356,6 +356,36 @@ mod tests {
     }
 
     #[test]
+    fn decodes_every_audio_format_the_toolkit_writes() {
+        let tone = sine(440.0, 1.0);
+        let buffer = craft_audio::AudioBuffer {
+            sample_rate: 48_000,
+            channels: vec![tone.clone(), tone],
+        };
+        let mut failures = Vec::new();
+        for format in craft_audio::EncodeFormat::ALL {
+            if !format.is_built() {
+                continue;
+            }
+            let extension = format.extension();
+            let bytes =
+                match craft_audio::encode(&buffer, &craft_audio::EncodeOptions::new(*format)) {
+                    Ok(bytes) => bytes,
+                    Err(error) => {
+                        failures.push(format!("{extension}: encode {error}"));
+                        continue;
+                    }
+                };
+            match decode_bytes_to_stereo_48k(&bytes, Some(extension)) {
+                Ok(track) if rms(&track.channels[0]) > 0.2 => {}
+                Ok(_) => failures.push(format!("{extension}: decoded silence")),
+                Err(error) => failures.push(format!("{extension}: decode {error}")),
+            }
+        }
+        assert!(failures.is_empty(), "{failures:?}");
+    }
+
+    #[test]
     fn rate_mods_seek_the_track_in_track_time() {
         // A ramp makes the sample value its own track position.
         let ramp = track((0..(4.0 * RATE) as usize).map(|i| i as f32).collect());
