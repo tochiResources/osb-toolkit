@@ -8,9 +8,11 @@ pub fn node3d_create_typed(request: Node3dCreateRequest) -> String {
     if let Some(name) = request.name {
         object.insert("name".to_string(), json!(name));
     }
-    let layer = request
-        .layer
-        .or_else(|| request.layer_handle.map(|handle| node_layer_from_handle(handle as u64)));
+    let layer = request.layer.or_else(|| {
+        request
+            .layer_handle
+            .map(|handle| node_layer_from_handle(handle as u64))
+    });
     if let Some(layer) = layer {
         object.insert("layer".to_string(), json!(layer));
     }

@@ -7,7 +7,9 @@ use super::after_effects::bake_ae;
 use super::parse_request;
 use crate::{error_json, to_json};
 
-pub(crate) fn import_plan_create_typed(mut request: osb_api::import_plan::ImportPlanCreateRequest) -> String {
+pub(crate) fn import_plan_create_typed(
+    mut request: osb_api::import_plan::ImportPlanCreateRequest,
+) -> String {
     let storyboard = request.storyboard.to_runtime();
     let options = request.options.take().unwrap_or_default();
     // Drop the API model before planning so large storyboards only hold one

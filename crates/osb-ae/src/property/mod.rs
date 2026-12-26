@@ -377,10 +377,13 @@ pub(crate) fn parse_property(input: PropInput<'_>, match_name: &str) -> AeResult
                         }
                     }
                 }
-                let take_value = |name: &str, values: &mut Vec<Option<Property>>| -> Option<Property> {
-                    let idx = value_names.iter().position(|value_name| value_name == name)?;
-                    values.get_mut(idx).and_then(Option::take)
-                };
+                let take_value =
+                    |name: &str, values: &mut Vec<Option<Property>>| -> Option<Property> {
+                        let idx = value_names
+                            .iter()
+                            .position(|value_name| value_name == name)?;
+                        values.get_mut(idx).and_then(Option::take)
+                    };
                 for (idx, name) in sub_names.iter().enumerate() {
                     if idx == 0 {
                         continue;

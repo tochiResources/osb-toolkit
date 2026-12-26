@@ -993,9 +993,7 @@ fn effect_property_chunk(
     let scalar_animated = !keys.is_empty() && dims == 1 && matches!(kind, 1 | 2 | 3 | 10);
     if scalar_animated {
         return (
-            effect_scalar_animated_chunk(
-                kind, label, keys, values, min, max, timebase, expression,
-            ),
+            effect_scalar_animated_chunk(kind, label, keys, values, min, max, timebase, expression),
             None,
         );
     }

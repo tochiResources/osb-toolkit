@@ -47,12 +47,17 @@ typed_op!(io_read_typed, io_read_op, PathRequest, |request| {
     }
 });
 
-typed_op!(io_read_string_typed, io_read_string_op, PathRequest, |request| {
-    match osb_core::io_wasm::read_string(&request.path) {
-        Ok(value) => to_json(&StringResult { value }),
-        Err(error) => error_json(&error.to_string()),
+typed_op!(
+    io_read_string_typed,
+    io_read_string_op,
+    PathRequest,
+    |request| {
+        match osb_core::io_wasm::read_string(&request.path) {
+            Ok(value) => to_json(&StringResult { value }),
+            Err(error) => error_json(&error.to_string()),
+        }
     }
-});
+);
 
 typed_op!(io_write_typed, io_write_op, IoWriteRequest, |request| {
     match osb_core::io::write_result(&request.path, &request.content) {
@@ -65,16 +70,21 @@ typed_op!(io_write_typed, io_write_op, IoWriteRequest, |request| {
     }
 });
 
-typed_op!(io_write_string_typed, io_write_string_op, IoWriteTextRequest, |request| {
-    match osb_core::io::write_string_result(&request.path, &request.content) {
-        Ok(result) => to_json(&IoWriteTextResult {
-            written: result.written,
-            content: result.content,
-            filepath: osb_core::io_wasm::output_path(&request.path),
-        }),
-        Err(error) => error_json(&error.to_string()),
+typed_op!(
+    io_write_string_typed,
+    io_write_string_op,
+    IoWriteTextRequest,
+    |request| {
+        match osb_core::io::write_string_result(&request.path, &request.content) {
+            Ok(result) => to_json(&IoWriteTextResult {
+                written: result.written,
+                content: result.content,
+                filepath: osb_core::io_wasm::output_path(&request.path),
+            }),
+            Err(error) => error_json(&error.to_string()),
+        }
     }
-});
+);
 
 typed_op!(io_exists_typed, io_exists_op, PathRequest, |request| {
     to_json(&BoolResult {
@@ -94,14 +104,19 @@ typed_op!(io_is_dir_typed, io_is_dir_op, PathRequest, |request| {
     })
 });
 
-typed_op!(io_file_size_typed, io_file_size_op, PathRequest, |request| {
-    match osb_core::io_wasm::file_size(&request.path) {
-        Ok(value) => to_json(&ScalarResult {
-            value: value as f64,
-        }),
-        Err(error) => error_json(&error.to_string()),
+typed_op!(
+    io_file_size_typed,
+    io_file_size_op,
+    PathRequest,
+    |request| {
+        match osb_core::io_wasm::file_size(&request.path) {
+            Ok(value) => to_json(&ScalarResult {
+                value: value as f64,
+            }),
+            Err(error) => error_json(&error.to_string()),
+        }
     }
-});
+);
 
 typed_op!(io_list_typed, io_list_op, PathRequest, |request| {
     match osb_core::io_wasm::list(&request.path) {
@@ -110,25 +125,37 @@ typed_op!(io_list_typed, io_list_op, PathRequest, |request| {
     }
 });
 
-typed_op!(io_create_dir_all_typed, io_create_dir_all_op, PathRequest, |request| {
-    ok_wasm(osb_core::io_wasm::create_dir_all(&request.path))
-});
+typed_op!(
+    io_create_dir_all_typed,
+    io_create_dir_all_op,
+    PathRequest,
+    |request| { ok_wasm(osb_core::io_wasm::create_dir_all(&request.path)) }
+);
 
 typed_op!(io_copy_typed, io_copy_op, IoTransferRequest, |request| {
     ok_wasm(osb_core::io_wasm::copy(&request.from, &request.to))
 });
 
-typed_op!(io_rename_typed, io_rename_op, IoTransferRequest, |request| {
-    ok_wasm(osb_core::io_wasm::rename(&request.from, &request.to))
-});
+typed_op!(
+    io_rename_typed,
+    io_rename_op,
+    IoTransferRequest,
+    |request| { ok_wasm(osb_core::io_wasm::rename(&request.from, &request.to)) }
+);
 
-typed_op!(io_remove_file_typed, io_remove_file_op, PathRequest, |request| {
-    ok_wasm(osb_core::io_wasm::remove_file(&request.path))
-});
+typed_op!(
+    io_remove_file_typed,
+    io_remove_file_op,
+    PathRequest,
+    |request| { ok_wasm(osb_core::io_wasm::remove_file(&request.path)) }
+);
 
-typed_op!(io_remove_dir_all_typed, io_remove_dir_all_op, PathRequest, |request| {
-    ok_wasm(osb_core::io_wasm::remove_dir_all(&request.path))
-});
+typed_op!(
+    io_remove_dir_all_typed,
+    io_remove_dir_all_op,
+    PathRequest,
+    |request| { ok_wasm(osb_core::io_wasm::remove_dir_all(&request.path)) }
+);
 
 fn io_stat(stat: osb_core::io::Stat) -> IoStat {
     IoStat {
@@ -150,52 +177,75 @@ typed_op!(io_stat_typed, io_stat_op, PathRequest, |request| {
     }
 });
 
-typed_op!(io_modified_time_typed, io_modified_time_op, PathRequest, |request| {
-    match osb_core::io_wasm::modified_ms(&request.path) {
-        Ok(value) => to_json(&ScalarResult { value }),
-        Err(error) => error_json(&error.to_string()),
+typed_op!(
+    io_modified_time_typed,
+    io_modified_time_op,
+    PathRequest,
+    |request| {
+        match osb_core::io_wasm::modified_ms(&request.path) {
+            Ok(value) => to_json(&ScalarResult { value }),
+            Err(error) => error_json(&error.to_string()),
+        }
     }
-});
+);
 
-typed_op!(io_set_modified_time_typed, io_set_modified_time_op, IoSetModifiedRequest, |request| {
-    let ms = request.modified_ms.unwrap_or_else(osb_core::io::now_ms);
-    ok_wasm(osb_core::io_wasm::set_modified_ms(&request.path, ms))
-});
+typed_op!(
+    io_set_modified_time_typed,
+    io_set_modified_time_op,
+    IoSetModifiedRequest,
+    |request| {
+        let ms = request.modified_ms.unwrap_or_else(osb_core::io::now_ms);
+        ok_wasm(osb_core::io_wasm::set_modified_ms(&request.path, ms))
+    }
+);
 
 typed_op!(io_touch_typed, io_touch_op, PathRequest, |request| {
     ok_wasm(osb_core::io_wasm::touch(&request.path))
 });
 
-typed_op!(io_list_entries_typed, io_list_entries_op, IoListEntriesRequest, |request| {
-    match osb_core::io_wasm::list_entries(&request.path, request.recursive.unwrap_or(false)) {
-        Ok(entries) => to_json(&IoListEntriesResult {
-            entries: entries
-                .into_iter()
-                .map(|entry| IoEntry {
-                    path: entry.path,
-                    name: entry.name,
-                    stat: io_stat(entry.stat),
-                })
-                .collect(),
-        }),
-        Err(error) => error_json(&error.to_string()),
+typed_op!(
+    io_list_entries_typed,
+    io_list_entries_op,
+    IoListEntriesRequest,
+    |request| {
+        match osb_core::io_wasm::list_entries(&request.path, request.recursive.unwrap_or(false)) {
+            Ok(entries) => to_json(&IoListEntriesResult {
+                entries: entries
+                    .into_iter()
+                    .map(|entry| IoEntry {
+                        path: entry.path,
+                        name: entry.name,
+                        stat: io_stat(entry.stat),
+                    })
+                    .collect(),
+            }),
+            Err(error) => error_json(&error.to_string()),
+        }
     }
-});
+);
 
 typed_op!(io_append_typed, io_append_op, IoWriteRequest, |request| {
     ok_wasm(osb_core::io_wasm::append(&request.path, &request.content))
 });
 
-typed_op!(io_append_string_typed, io_append_string_op, IoWriteTextRequest, |request| {
-    ok_wasm(osb_core::io_wasm::append(
-        &request.path,
-        request.content.as_bytes(),
-    ))
-});
+typed_op!(
+    io_append_string_typed,
+    io_append_string_op,
+    IoWriteTextRequest,
+    |request| {
+        ok_wasm(osb_core::io_wasm::append(
+            &request.path,
+            request.content.as_bytes(),
+        ))
+    }
+);
 
-typed_op!(io_remove_dir_typed, io_remove_dir_op, PathRequest, |request| {
-    ok_wasm(osb_core::io_wasm::remove_dir(&request.path))
-});
+typed_op!(
+    io_remove_dir_typed,
+    io_remove_dir_op,
+    PathRequest,
+    |request| { ok_wasm(osb_core::io_wasm::remove_dir(&request.path)) }
+);
 
 typed_op!(io_absolute_typed, io_absolute_op, PathRequest, |request| {
     match osb_core::io_wasm::absolute(&request.path) {
@@ -212,28 +262,43 @@ fn write_result_json(result: osb_core::io::WriteResult, path: &str) -> String {
     })
 }
 
-typed_op!(io_read_buffer_typed, io_read_buffer_op, PathRequest, |request| {
-    match osb_core::io_wasm::read_buffer(&request.path) {
-        Ok(buffer) => to_json(&IoBuffer {
-            content: buffer.into_vec(),
-        }),
-        Err(error) => error_json(&error.to_string()),
+typed_op!(
+    io_read_buffer_typed,
+    io_read_buffer_op,
+    PathRequest,
+    |request| {
+        match osb_core::io_wasm::read_buffer(&request.path) {
+            Ok(buffer) => to_json(&IoBuffer {
+                content: buffer.into_vec(),
+            }),
+            Err(error) => error_json(&error.to_string()),
+        }
     }
-});
+);
 
-typed_op!(io_write_buffer_typed, io_write_buffer_op, IoWriteBufferRequest, |request| {
-    match osb_core::io_wasm::write_buffer(&request.path, request.buffer.content) {
-        Ok(result) => write_result_json(result, &request.path),
-        Err(error) => error_json(&error.to_string()),
+typed_op!(
+    io_write_buffer_typed,
+    io_write_buffer_op,
+    IoWriteBufferRequest,
+    |request| {
+        match osb_core::io_wasm::write_buffer(&request.path, request.buffer.content) {
+            Ok(result) => write_result_json(result, &request.path),
+            Err(error) => error_json(&error.to_string()),
+        }
     }
-});
+);
 
-typed_op!(io_append_buffer_typed, io_append_buffer_op, IoWriteBufferRequest, |request| {
-    ok_wasm(osb_core::io_wasm::append_buffer(
-        &request.path,
-        request.buffer.content,
-    ))
-});
+typed_op!(
+    io_append_buffer_typed,
+    io_append_buffer_op,
+    IoWriteBufferRequest,
+    |request| {
+        ok_wasm(osb_core::io_wasm::append_buffer(
+            &request.path,
+            request.buffer.content,
+        ))
+    }
+);
 
 fn core_blob(blob: IoBlob) -> osb_core::io::Blob {
     osb_core::io::Blob {
@@ -242,82 +307,128 @@ fn core_blob(blob: IoBlob) -> osb_core::io::Blob {
     }
 }
 
-typed_op!(io_read_blob_typed, io_read_blob_op, PathRequest, |request| {
-    match osb_core::io_wasm::read_blob(&request.path) {
-        Ok(blob) => to_json(&IoBlob {
-            content: blob.content,
-            mime_type: blob.mime_type,
-        }),
-        Err(error) => error_json(&error.to_string()),
-    }
-});
-
-typed_op!(io_write_blob_typed, io_write_blob_op, IoWriteBlobRequest, |request| {
-    match osb_core::io_wasm::write_blob(&request.path, core_blob(request.blob)) {
-        Ok(result) => write_result_json(result, &request.path),
-        Err(error) => error_json(&error.to_string()),
-    }
-});
-
-typed_op!(io_append_blob_typed, io_append_blob_op, IoWriteBlobRequest, |request| {
-    ok_wasm(osb_core::io_wasm::append_blob(
-        &request.path,
-        core_blob(request.blob),
-    ))
-});
-
-typed_op!(io_open_read_stream_typed, io_open_read_stream_op, PathRequest, |request| {
-    match osb_core::io_wasm::open_read_stream(&request.path) {
-        Ok(handle) => to_json(&IoStreamHandle { id: handle.id }),
-        Err(error) => error_json(&error.to_string()),
-    }
-});
-
-typed_op!(io_read_stream_chunk_typed, io_read_stream_chunk_op, IoReadStreamChunkRequest, |request| {
-    let max_bytes = request
-        .max_bytes
-        .filter(|value| value.is_finite() && *value > 0.0)
-        .map(|value| value.floor() as usize);
-    match osb_core::io_wasm::read_stream_chunk(&request.id, max_bytes) {
-        Ok(chunk) => to_json(&IoStreamChunk {
-            content: chunk.content,
-            done: chunk.done,
-        }),
-        Err(error) => error_json(&error.to_string()),
-    }
-});
-
-typed_op!(io_close_read_stream_typed, io_close_read_stream_op, IoStreamIdRequest, |request| {
-    ok_wasm(osb_core::io_wasm::close_read_stream(&request.id))
-});
-
-typed_op!(io_open_write_stream_typed, io_open_write_stream_op, PathRequest, |request| {
-    match osb_core::io_wasm::open_write_stream(&request.path) {
-        Ok(handle) => to_json(&IoStreamHandle { id: handle.id }),
-        Err(error) => error_json(&error.to_string()),
-    }
-});
-
-typed_op!(io_write_stream_chunk_typed, io_write_stream_chunk_op, IoWriteStreamChunkRequest, |request| {
-    ok_wasm(osb_core::io_wasm::write_stream_chunk(
-        &request.id,
-        &request.content,
-    ))
-});
-
-typed_op!(io_close_write_stream_typed, io_close_write_stream_op, IoStreamIdRequest, |request| {
-    match osb_core::io_wasm::close_write_stream(&request.id) {
-        Ok(result) => {
-            let path = result.filepath.clone();
-            write_result_json(result, &path)
+typed_op!(
+    io_read_blob_typed,
+    io_read_blob_op,
+    PathRequest,
+    |request| {
+        match osb_core::io_wasm::read_blob(&request.path) {
+            Ok(blob) => to_json(&IoBlob {
+                content: blob.content,
+                mime_type: blob.mime_type,
+            }),
+            Err(error) => error_json(&error.to_string()),
         }
-        Err(error) => error_json(&error.to_string()),
     }
-});
+);
 
-typed_op!(io_cancel_stream_typed, io_cancel_stream_op, IoStreamIdRequest, |request| {
-    ok_wasm(osb_core::io_wasm::cancel_stream(&request.id))
-});
+typed_op!(
+    io_write_blob_typed,
+    io_write_blob_op,
+    IoWriteBlobRequest,
+    |request| {
+        match osb_core::io_wasm::write_blob(&request.path, core_blob(request.blob)) {
+            Ok(result) => write_result_json(result, &request.path),
+            Err(error) => error_json(&error.to_string()),
+        }
+    }
+);
+
+typed_op!(
+    io_append_blob_typed,
+    io_append_blob_op,
+    IoWriteBlobRequest,
+    |request| {
+        ok_wasm(osb_core::io_wasm::append_blob(
+            &request.path,
+            core_blob(request.blob),
+        ))
+    }
+);
+
+typed_op!(
+    io_open_read_stream_typed,
+    io_open_read_stream_op,
+    PathRequest,
+    |request| {
+        match osb_core::io_wasm::open_read_stream(&request.path) {
+            Ok(handle) => to_json(&IoStreamHandle { id: handle.id }),
+            Err(error) => error_json(&error.to_string()),
+        }
+    }
+);
+
+typed_op!(
+    io_read_stream_chunk_typed,
+    io_read_stream_chunk_op,
+    IoReadStreamChunkRequest,
+    |request| {
+        let max_bytes = request
+            .max_bytes
+            .filter(|value| value.is_finite() && *value > 0.0)
+            .map(|value| value.floor() as usize);
+        match osb_core::io_wasm::read_stream_chunk(&request.id, max_bytes) {
+            Ok(chunk) => to_json(&IoStreamChunk {
+                content: chunk.content,
+                done: chunk.done,
+            }),
+            Err(error) => error_json(&error.to_string()),
+        }
+    }
+);
+
+typed_op!(
+    io_close_read_stream_typed,
+    io_close_read_stream_op,
+    IoStreamIdRequest,
+    |request| { ok_wasm(osb_core::io_wasm::close_read_stream(&request.id)) }
+);
+
+typed_op!(
+    io_open_write_stream_typed,
+    io_open_write_stream_op,
+    PathRequest,
+    |request| {
+        match osb_core::io_wasm::open_write_stream(&request.path) {
+            Ok(handle) => to_json(&IoStreamHandle { id: handle.id }),
+            Err(error) => error_json(&error.to_string()),
+        }
+    }
+);
+
+typed_op!(
+    io_write_stream_chunk_typed,
+    io_write_stream_chunk_op,
+    IoWriteStreamChunkRequest,
+    |request| {
+        ok_wasm(osb_core::io_wasm::write_stream_chunk(
+            &request.id,
+            &request.content,
+        ))
+    }
+);
+
+typed_op!(
+    io_close_write_stream_typed,
+    io_close_write_stream_op,
+    IoStreamIdRequest,
+    |request| {
+        match osb_core::io_wasm::close_write_stream(&request.id) {
+            Ok(result) => {
+                let path = result.filepath.clone();
+                write_result_json(result, &path)
+            }
+            Err(error) => error_json(&error.to_string()),
+        }
+    }
+);
+
+typed_op!(
+    io_cancel_stream_typed,
+    io_cancel_stream_op,
+    IoStreamIdRequest,
+    |request| { ok_wasm(osb_core::io_wasm::cancel_stream(&request.id)) }
+);
 
 pub(super) fn io_temp_dir_op() -> String {
     to_json(&StringResult {
@@ -325,24 +436,34 @@ pub(super) fn io_temp_dir_op() -> String {
     })
 }
 
-typed_op!(io_temp_path_typed, io_temp_path_op, IoTempPathRequest, |request| {
-    let prefix = request.prefix.as_deref().unwrap_or("osbtk");
-    to_json(&StringResult {
-        value: osb_core::io_wasm::temp_path(prefix)
-            .map(|path| path.to_string_lossy().into_owned())
-            .unwrap_or_default(),
-    })
-});
-
-typed_op!(io_create_temp_dir_typed, io_create_temp_dir_op, IoCreateTempDirRequest, |request| {
-    let prefix = request.prefix.as_deref().unwrap_or("osbtk");
-    match osb_core::io_wasm::temp_dir_create(prefix) {
-        Ok(path) => to_json(&StringResult {
-            value: path.to_string_lossy().into_owned(),
-        }),
-        Err(error) => error_json(&error.to_string()),
+typed_op!(
+    io_temp_path_typed,
+    io_temp_path_op,
+    IoTempPathRequest,
+    |request| {
+        let prefix = request.prefix.as_deref().unwrap_or("osbtk");
+        to_json(&StringResult {
+            value: osb_core::io_wasm::temp_path(prefix)
+                .map(|path| path.to_string_lossy().into_owned())
+                .unwrap_or_default(),
+        })
     }
-});
+);
+
+typed_op!(
+    io_create_temp_dir_typed,
+    io_create_temp_dir_op,
+    IoCreateTempDirRequest,
+    |request| {
+        let prefix = request.prefix.as_deref().unwrap_or("osbtk");
+        match osb_core::io_wasm::temp_dir_create(prefix) {
+            Ok(path) => to_json(&StringResult {
+                value: path.to_string_lossy().into_owned(),
+            }),
+            Err(error) => error_json(&error.to_string()),
+        }
+    }
+);
 
 fn picker_options(request: IoPickerRequest) -> osb_core::io::PickerOptions {
     osb_core::io::PickerOptions {

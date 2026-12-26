@@ -296,9 +296,7 @@ impl<'f, 'a: 'f> Item<'f, 'a> {
                 }),
             native_frame_rate: be_u32(sspc, 56).unwrap_or(0),
             native_frame_fraction: super::bytes::be_u16(sspc, 60).unwrap_or(0),
-            bits_per_pixel: super::bytes::be_u16(sspc, 62)
-                .map(u32::from)
-                .unwrap_or(0),
+            bits_per_pixel: super::bytes::be_u16(sspc, 62).map(u32::from).unwrap_or(0),
             file_size: be_u32(sspc, 208).unwrap_or(0),
             audio_sample_rate: be_f64(sspc, 160).filter(|rate| rate.is_finite() && *rate > 0.0),
             is_sequence,

@@ -324,8 +324,8 @@ impl FootageSpec {
             sspc[100..102].copy_from_slice(&2u16.to_be_bytes());
             sspc[160..168].copy_from_slice(&rate.to_be_bytes());
         }
-        let native_rate = f64::from(self.native_frame_rate)
-            + f64::from(self.native_frame_fraction) / 65536.0;
+        let native_rate =
+            f64::from(self.native_frame_rate) + f64::from(self.native_frame_fraction) / 65536.0;
         let effective_rate = self
             .conform_frame_rate
             .map(f64::from)
@@ -914,10 +914,7 @@ impl DocumentBuilder {
         chunks.push(text(b"Utf8", "Default"));
         chunks.push(data(b"fcid", 0u32.to_be_bytes().to_vec()));
         chunks.push(data(b"oacc", 0u16.to_be_bytes().to_vec()));
-        chunks.push(list(
-            b"LSIf",
-            vec![data(b"AFsi", vec![0u8; 1872])],
-        ));
+        chunks.push(list(b"LSIf", vec![data(b"AFsi", vec![0u8; 1872])]));
         let rhed = [
             1u16.to_be_bytes().as_slice(),
             2u16.to_be_bytes().as_slice(),

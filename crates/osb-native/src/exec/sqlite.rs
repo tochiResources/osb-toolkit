@@ -93,8 +93,8 @@ pub(super) fn sqlite_query_op(value: &Value) -> String {
 }
 
 pub(super) fn sqlite_save_typed(request: SqliteHandleRequest) -> String {
-    respond(osb_sqlite::save(request.handle.into()), |saved| BoolResult {
-        value: saved,
+    respond(osb_sqlite::save(request.handle.into()), |saved| {
+        BoolResult { value: saved }
     })
 }
 

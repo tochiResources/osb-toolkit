@@ -44,10 +44,7 @@ pub fn exec_binary(request: &[u8]) -> Vec<u8> {
 }
 
 /// Runs a binary wire request and forwards raw progress/result frames.
-pub fn exec_binary_with_progress(
-    request: &[u8],
-    on_frame: impl FnMut(&[u8]) + 'static,
-) -> Vec<u8> {
+pub fn exec_binary_with_progress(request: &[u8], on_frame: impl FnMut(&[u8]) + 'static) -> Vec<u8> {
     osb_native::exec_binary_with_progress(request, on_frame)
 }
 
@@ -239,10 +236,7 @@ impl RawClient {
 
     /// Runs an operation through a raw pull session and decodes its result
     /// frame directly into `T`.
-    pub fn call_typed<T: serde::de::DeserializeOwned>(
-        &self,
-        request: &Value,
-    ) -> Result<T, String> {
+    pub fn call_typed<T: serde::de::DeserializeOwned>(&self, request: &Value) -> Result<T, String> {
         let merged = self.merged(request)?;
         RawGenerator::open(&merged)?.finish_typed()
     }

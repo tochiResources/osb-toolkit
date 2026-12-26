@@ -246,10 +246,7 @@ pub(super) fn merge_layer(
             }
         }
         if let (Some(suffix), Some(path)) = (&meta.sequence_suffix, live.path.as_mut()) {
-            if !meta.sequence_folder_alias
-                && !suffix.is_empty()
-                && !path.ends_with(suffix)
-            {
+            if !meta.sequence_folder_alias && !suffix.is_empty() && !path.ends_with(suffix) {
                 path.push_str(suffix);
                 outcome.changed = true;
             }

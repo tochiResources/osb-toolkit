@@ -274,7 +274,12 @@ mod tests {
     #[test]
     fn decodes_frames() {
         let mut frames = Vec::new();
-        push_frame(&mut frames, FRAME_PROGRESS, &serde_json::json!({"phase": "x"})).unwrap();
+        push_frame(
+            &mut frames,
+            FRAME_PROGRESS,
+            &serde_json::json!({"phase": "x"}),
+        )
+        .unwrap();
         push_frame(&mut frames, FRAME_RESULT, &serde_json::json!({"ok": true})).unwrap();
         let first_end = 5 + u32::from_le_bytes(frames[1..5].try_into().unwrap()) as usize;
         assert_eq!(frames[0], FRAME_PROGRESS);

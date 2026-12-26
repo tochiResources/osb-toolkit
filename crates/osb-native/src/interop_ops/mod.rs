@@ -57,8 +57,9 @@ pub(crate) fn dispatch_binary(operation_id: u32, request: &[u8]) -> Option<Strin
     ) -> String {
         match decode::<T>(request) {
             Ok(decoded) => match serde_json::to_value(&decoded) {
-                Ok(value) => dispatch(op, &value)
-                    .unwrap_or_else(|| error_json(&format!("unknown op: {op}"))),
+                Ok(value) => {
+                    dispatch(op, &value).unwrap_or_else(|| error_json(&format!("unknown op: {op}")))
+                }
                 Err(error) => invalid(error.to_string()),
             },
             Err(error) => invalid(error),
@@ -128,92 +129,71 @@ pub(crate) fn dispatch_binary(operation_id: u32, request: &[u8]) -> Option<Strin
         OP_ADAPTER_LIST => to_json(&osb_api::project::AdapterList {
             adapters: osb_project::adapter::list(),
         }),
-        OP_ADAPTER_GET => typed_dispatch::<osb_api::project::AdapterIdRequest>(
-            request,
-            "Adapter.get",
-        ),
-        OP_ADAPTER_REGISTER => typed_dispatch::<osb_api::project::AdapterRegisterRequest>(
-            request,
-            "Adapter.register",
-        ),
-        OP_ADAPTER_UNREGISTER => typed_dispatch::<osb_api::project::AdapterIdRequest>(
-            request,
-            "Adapter.unregister",
-        ),
-        OP_ASSETS_MANIFEST => typed_dispatch::<osb_api::assets::AssetManifestRequest>(
-            request,
-            "Assets.manifest",
-        ),
-        OP_ASSETS_COPY_PLAN => typed_dispatch::<osb_api::assets::AssetCopyPlanRequest>(
-            request,
-            "Assets.copyPlan",
-        ),
-        OP_ASSETS_COPY => typed_dispatch::<osb_api::assets::AssetCopyRequest>(
-            request,
-            "Assets.copy",
-        ),
-        OP_IMPORT_PLAN_BASE_NAME => typed_dispatch::<osb_api::import_plan::ImportPlanBaseNameRequest>(
-            request,
-            "ImportPlan.baseName",
-        ),
-        OP_IMPORT_PLAN_FROM_AE_PROJECT => {
-            typed_dispatch::<osb_api::import_plan::ImportPlanFromAeProjectRequest>(
+        OP_ADAPTER_GET => {
+            typed_dispatch::<osb_api::project::AdapterIdRequest>(request, "Adapter.get")
+        }
+        OP_ADAPTER_REGISTER => {
+            typed_dispatch::<osb_api::project::AdapterRegisterRequest>(request, "Adapter.register")
+        }
+        OP_ADAPTER_UNREGISTER => {
+            typed_dispatch::<osb_api::project::AdapterIdRequest>(request, "Adapter.unregister")
+        }
+        OP_ASSETS_MANIFEST => {
+            typed_dispatch::<osb_api::assets::AssetManifestRequest>(request, "Assets.manifest")
+        }
+        OP_ASSETS_COPY_PLAN => {
+            typed_dispatch::<osb_api::assets::AssetCopyPlanRequest>(request, "Assets.copyPlan")
+        }
+        OP_ASSETS_COPY => {
+            typed_dispatch::<osb_api::assets::AssetCopyRequest>(request, "Assets.copy")
+        }
+        OP_IMPORT_PLAN_BASE_NAME => {
+            typed_dispatch::<osb_api::import_plan::ImportPlanBaseNameRequest>(
                 request,
-                "ImportPlan.fromAeProject",
+                "ImportPlan.baseName",
             )
         }
-        OP_IMPORT_PLAN_BAKE_AE_PROJECT => {
-            typed_dispatch::<osb_api::import_plan::ImportPlanFromAeProjectRequest>(
-                request,
-                "ImportPlan.bakeAeProject",
-            )
+        OP_IMPORT_PLAN_FROM_AE_PROJECT => typed_dispatch::<
+            osb_api::import_plan::ImportPlanFromAeProjectRequest,
+        >(request, "ImportPlan.fromAeProject"),
+        OP_IMPORT_PLAN_BAKE_AE_PROJECT => typed_dispatch::<
+            osb_api::import_plan::ImportPlanFromAeProjectRequest,
+        >(request, "ImportPlan.bakeAeProject"),
+        OP_PROJECT_OPEN => {
+            typed_dispatch::<osb_api::project::ProjectFolderRequest>(request, "Project.open")
         }
-        OP_PROJECT_OPEN => typed_dispatch::<osb_api::project::ProjectFolderRequest>(
-            request,
-            "Project.open",
-        ),
         OP_PROJECT_PARSE_MANIFEST => {
             typed_dispatch::<osb_api::TextRequest>(request, "Project.parseManifest")
         }
-        OP_PROJECT_WRITE_MANIFEST => {
-            typed_dispatch::<osb_api::project::ProjectManifestRequest>(
-                request,
-                "Project.writeManifest",
-            )
-        }
-        OP_PROJECT_SET_EXTENSION => {
-            typed_dispatch::<osb_api::project::ProjectSetExtensionRequest>(
-                request,
-                "Project.setExtension",
-            )
-        }
+        OP_PROJECT_WRITE_MANIFEST => typed_dispatch::<osb_api::project::ProjectManifestRequest>(
+            request,
+            "Project.writeManifest",
+        ),
+        OP_PROJECT_SET_EXTENSION => typed_dispatch::<osb_api::project::ProjectSetExtensionRequest>(
+            request,
+            "Project.setExtension",
+        ),
         OP_PROJECT_SNAPSHOT_AE => {
             typed_dispatch::<osb_api::project::ProjectFolderRequest>(request, "Project.snapshotAe")
         }
-        OP_SCRIPTGEN_STORYBREW => {
-            typed_dispatch::<osb_api::scriptgen::ScriptgenStorybrewRequest>(
-                request,
-                "Scriptgen.storybrew",
-            )
-        }
+        OP_SCRIPTGEN_STORYBREW => typed_dispatch::<osb_api::scriptgen::ScriptgenStorybrewRequest>(
+            request,
+            "Scriptgen.storybrew",
+        ),
         OP_SCRIPTGEN_AEBREW => typed_dispatch::<osb_api::scriptgen::ScriptgenAeBrewRequest>(
             request,
             "Scriptgen.aebrew",
         ),
-        OP_SCRIPTGEN_SDK => typed_dispatch::<osb_api::scriptgen::ScriptgenSdkRequest>(
-            request,
-            "Scriptgen.sdk",
-        ),
+        OP_SCRIPTGEN_SDK => {
+            typed_dispatch::<osb_api::scriptgen::ScriptgenSdkRequest>(request, "Scriptgen.sdk")
+        }
         OP_MASK_SPRITE => {
             typed_dispatch::<osb_api::mask::MaskSpriteRequest>(request, "Mask.sprite")
         }
-        OP_MASK_LAYER => {
-            typed_dispatch::<osb_api::mask::MaskLayerRequest>(request, "Mask.layer")
+        OP_MASK_LAYER => typed_dispatch::<osb_api::mask::MaskLayerRequest>(request, "Mask.layer"),
+        OP_RENDER_PLAN_BAKES => {
+            typed_dispatch::<osb_api::mask::RenderPlanBakesRequest>(request, "Render.planBakes")
         }
-        OP_RENDER_PLAN_BAKES => typed_dispatch::<osb_api::mask::RenderPlanBakesRequest>(
-            request,
-            "Render.planBakes",
-        ),
         _ => return None,
     })
 }

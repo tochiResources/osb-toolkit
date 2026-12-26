@@ -67,7 +67,10 @@ struct TrackSource {
 fn open_source(bytes: &[u8]) -> Result<SourceKind, String> {
     if bytes.len() >= 12
         && (&bytes[4..8] == b"ftyp"
-            || matches!(&bytes[4..8], b"moov" | b"mdat" | b"wide" | b"free" | b"skip"))
+            || matches!(
+                &bytes[4..8],
+                b"moov" | b"mdat" | b"wide" | b"free" | b"skip"
+            ))
     {
         let file = isobmff::open(bytes).map_err(|error| format!("mp4: {error}"))?;
         let track = file
@@ -130,7 +133,11 @@ fn open_source(bytes: &[u8]) -> Result<SourceKind, String> {
         } else {
             info.rate as f64
         };
-        let scale = if info.scale == 0 { 1.0 } else { info.scale as f64 };
+        let scale = if info.scale == 0 {
+            1.0
+        } else {
+            info.scale as f64
+        };
         // `rate / scale` frames per second; `scale / rate` seconds per frame.
         return Ok(SourceKind::Avi {
             scale,
@@ -163,8 +170,7 @@ impl TrackSource {
             } => {
                 let info = &file.tracks[*track];
                 for (index, sample) in info.samples.iter().enumerate() {
-                    let time =
-                        (sample.pts.saturating_add(*edit_offset)) as f64 / *timescale;
+                    let time = (sample.pts.saturating_add(*edit_offset)) as f64 / *timescale;
                     let key = sample.is_sync;
                     packets.push(PacketInfo {
                         index,
@@ -207,7 +213,11 @@ impl TrackSource {
             } => {
                 let info = &file.streams[*stream];
                 for (index, chunk) in info.chunks.iter().enumerate() {
-                    let key = if info.keyframes_known { chunk.key } else { true };
+                    let key = if info.keyframes_known {
+                        chunk.key
+                    } else {
+                        true
+                    };
                     packets.push(PacketInfo {
                         index,
                         pts: index as i64,
@@ -290,22 +300,18 @@ impl TrackSource {
 
     fn read(&self, bytes: &[u8], packet: &PacketInfo) -> Result<Vec<u8>, String> {
         match &self.kind {
-            SourceKind::Mp4 { file, track, .. } => {
-                file.read_sample(bytes, *track, packet.index)
-                    .map_err(|error| format!("mp4 sample {}: {error}", packet.index))
-            }
-            SourceKind::Mkv { file, track, .. } => {
-                file.read_sample(bytes, *track, packet.index)
-                    .map_err(|error| format!("matroska sample {}: {error}", packet.index))
-            }
-            SourceKind::Avi { file, stream, .. } => {
-                file.read_chunk(bytes, *stream, packet.index)
-                    .map_err(|error| format!("avi chunk {}: {error}", packet.index))
-            }
-            SourceKind::Ts { file, stream } => {
-                file.read_unit(bytes, *stream, packet.index)
-                    .map_err(|error| format!("mpeg unit {}: {error}", packet.index))
-            }
+            SourceKind::Mp4 { file, track, .. } => file
+                .read_sample(bytes, *track, packet.index)
+                .map_err(|error| format!("mp4 sample {}: {error}", packet.index)),
+            SourceKind::Mkv { file, track, .. } => file
+                .read_sample(bytes, *track, packet.index)
+                .map_err(|error| format!("matroska sample {}: {error}", packet.index)),
+            SourceKind::Avi { file, stream, .. } => file
+                .read_chunk(bytes, *stream, packet.index)
+                .map_err(|error| format!("avi chunk {}: {error}", packet.index)),
+            SourceKind::Ts { file, stream } => file
+                .read_unit(bytes, *stream, packet.index)
+                .map_err(|error| format!("mpeg unit {}: {error}", packet.index)),
         }
     }
 
@@ -330,7 +336,11 @@ pub(crate) fn extract(request: &ExtractFramesRequest) -> Result<FrameResult, Str
         return Err("Media.extractFrames: input path is empty".to_string());
     }
     let output_dir = request.output_dir.trim();
-    let output_dir = if output_dir.is_empty() { "." } else { output_dir };
+    let output_dir = if output_dir.is_empty() {
+        "."
+    } else {
+        output_dir
+    };
     osb_core::io::create_dir_all(output_dir).map_err(|error| error.to_string())?;
     let bytes = osb_core::io::read(input).map_err(|error| format!("{input}: {error}"))?;
     if bytes.is_empty() {
@@ -338,10 +348,12 @@ pub(crate) fn extract(request: &ExtractFramesRequest) -> Result<FrameResult, Str
     }
     let source = TrackSource::open(&bytes)?;
     let start = request.start.unwrap_or(0.0);
-    let start = if start.is_finite() { start.max(0.0) } else { 0.0 };
-    let end = request
-        .end
-        .filter(|end| end.is_finite() && *end > start);
+    let start = if start.is_finite() {
+        start.max(0.0)
+    } else {
+        0.0
+    };
+    let end = request.end.filter(|end| end.is_finite() && *end > start);
     let count = request.count;
     if count == Some(0) {
         return Ok(FrameResult {
@@ -365,9 +377,7 @@ pub(crate) fn extract(request: &ExtractFramesRequest) -> Result<FrameResult, Str
         output_dir,
         width: request.width.filter(|width| *width > 0),
         height: request.height.filter(|height| *height > 0),
-        target_fps: request
-            .fps
-            .filter(|fps| fps.is_finite() && *fps > 0.0),
+        target_fps: request.fps.filter(|fps| fps.is_finite() && *fps > 0.0),
         start,
         end,
         limit: count,
@@ -624,12 +634,12 @@ fn to_byte(value: f32) -> u8 {
 
 fn matrix_coefficients(matrix: u8) -> (f32, f32) {
     match matrix {
-        1 => (0.2126, 0.0722), // BT.709
-        4 => (0.30, 0.11),     // FCC
-        5 | 6 => (0.299, 0.114), // BT.470BG / SMPTE 170M
-        7 => (0.212, 0.087),   // SMPTE 240M
+        1 => (0.2126, 0.0722),      // BT.709
+        4 => (0.30, 0.11),          // FCC
+        5 | 6 => (0.299, 0.114),    // BT.470BG / SMPTE 170M
+        7 => (0.212, 0.087),        // SMPTE 240M
         9 | 10 => (0.2627, 0.0593), // BT.2020
-        _ => (0.299, 0.114),   // unspecified: BT.601
+        _ => (0.299, 0.114),        // unspecified: BT.601
     }
 }
 
@@ -747,7 +757,13 @@ mod tests {
     use super::*;
     use craft_video::frame::{ColorTags, Subsampling, VideoFrame};
 
-    fn frame(width: u32, height: u32, family: ColorFamily, sub: Subsampling, planes: Vec<Plane>) -> VideoFrame {
+    fn frame(
+        width: u32,
+        height: u32,
+        family: ColorFamily,
+        sub: Subsampling,
+        planes: Vec<Plane>,
+    ) -> VideoFrame {
         VideoFrame::new(width, height, family, sub, planes, None).unwrap()
     }
 
@@ -811,7 +827,11 @@ mod tests {
                 Plane::packed(1, 1, 8, Samples::U8(vec![128])).unwrap(),
             ],
         );
-        black.color = ColorTags { matrix: 1, full_range: false, ..ColorTags::UNSPECIFIED };
+        black.color = ColorTags {
+            matrix: 1,
+            full_range: false,
+            ..ColorTags::UNSPECIFIED
+        };
         assert_eq!(frame_to_rgba(&black), vec![0, 0, 0, 255].repeat(4));
 
         let mut white = VideoFrame::new(
@@ -827,7 +847,11 @@ mod tests {
             None,
         )
         .unwrap();
-        white.color = ColorTags { matrix: 1, full_range: false, ..ColorTags::UNSPECIFIED };
+        white.color = ColorTags {
+            matrix: 1,
+            full_range: false,
+            ..ColorTags::UNSPECIFIED
+        };
         assert_eq!(frame_to_rgba(&white), vec![255, 255, 255, 255].repeat(4));
 
         let mut red = frame(
@@ -841,7 +865,11 @@ mod tests {
                 Plane::packed(1, 1, 8, Samples::U8(vec![240])).unwrap(),
             ],
         );
-        red.color = ColorTags { matrix: 1, full_range: false, ..ColorTags::UNSPECIFIED };
+        red.color = ColorTags {
+            matrix: 1,
+            full_range: false,
+            ..ColorTags::UNSPECIFIED
+        };
         let rgba = frame_to_rgba(&red);
         assert!(rgba[0] > 245 && rgba[1] < 10 && rgba[2] < 10, "{rgba:?}");
     }

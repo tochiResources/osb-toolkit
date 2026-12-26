@@ -685,10 +685,13 @@ fn builder_produces_the_repaired_ae_skeleton_and_view_layers() {
     };
     let labels: Vec<String> = chunks.iter().map(label).collect();
     for required in [
-        "svap", "head", "nhed", "nnhd", "adfr", "qtlg", "mrid", "acer", "cpid", "dwga",
-        "pcms", "PwCs", "pdvc", "ExEn", "wsns", "wsnm", "fcid", "oacc", "LSIf", "LRdr",
+        "svap", "head", "nhed", "nnhd", "adfr", "qtlg", "mrid", "acer", "cpid", "dwga", "pcms",
+        "PwCs", "pdvc", "ExEn", "wsns", "wsnm", "fcid", "oacc", "LSIf", "LRdr",
     ] {
-        assert!(labels.iter().any(|id| id == required), "missing {required}: {labels:?}");
+        assert!(
+            labels.iter().any(|id| id == required),
+            "missing {required}: {labels:?}"
+        );
     }
     assert_eq!(labels.first().map(String::as_str), Some("svap"));
     let fold = labels.iter().position(|id| id == "Fold").unwrap();
@@ -721,7 +724,10 @@ fn builder_produces_the_repaired_ae_skeleton_and_view_layers() {
     assert_eq!(chunk(b"nnhd").bytes().unwrap().len(), 40);
     assert_eq!(chunk(b"adfr").bytes().unwrap().len(), 8);
 
-    let fold_chunk = chunks.iter().find(|chunk| chunk.list_type() == Some(*b"Fold")).unwrap();
+    let fold_chunk = chunks
+        .iter()
+        .find(|chunk| chunk.list_type() == Some(*b"Fold"))
+        .unwrap();
     assert_eq!(fold_chunk.children()[0].id, *b"fdta");
     assert_eq!(fold_chunk.children()[0].bytes().unwrap().len(), 14);
 
@@ -742,9 +748,10 @@ fn builder_produces_the_repaired_ae_skeleton_and_view_layers() {
         })
         .expect("composition item");
     let comp_children: Vec<String> = comp.children().iter().map(label).collect();
-    assert_eq!(&comp_children[..8], [
-        "iide", "idpc", "idta", "Utf8", "dats", "cdta", "cdrp", "comr"
-    ]);
+    assert_eq!(
+        &comp_children[..8],
+        ["iide", "idpc", "idta", "Utf8", "dats", "cdta", "cdrp", "comr"]
+    );
     let comp_lists: Vec<String> = comp
         .children()
         .iter()
