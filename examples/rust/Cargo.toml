@@ -145,3 +145,7 @@ path = "operations/all_operations.rs"
 [[example]]
 name = "benchmark"
 path = "benchmark/benchmark.rs"
+
+[[example]]
+name = "media_benchmark"
+path = "benchmark/media.rs"

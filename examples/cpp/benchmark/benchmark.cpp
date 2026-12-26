@@ -189,6 +189,8 @@ int main() {
 
         osbtk::osb_client::TextRequestOptions text_options;
         text_options.text = osb;
+        osbtk::osb_client::ParseStoryboardOptions storyboard_options;
+        storyboard_options.text = osb;
         osbtk::osb_client::OptimizeRequestOptions optimize_options;
         optimize_options.text = osb;
         optimize_options.deduplicate = true;
@@ -226,7 +228,7 @@ int main() {
             model = osbtk::osb_client::detail::encode_json(pipeline_model);
         } else {
             const osbtk::sdk::Json parsed =
-                osbtk::osb_client::Parsing::parse_storyboard(text_options);
+                osbtk::osb_client::Parsing::parse_storyboard(storyboard_options);
             model = osbtk::osb_client::detail::encode_json(parsed);
         }
         osbtk::osb_client::IoWriteTextOptions write_options;
@@ -250,6 +252,21 @@ int main() {
         const int video_height = static_cast<int>(std::max(1.0, std::round(positive_setting("OSBTK_BENCH_VIDEO_HEIGHT", 180.0))));
         const double video_fps = positive_setting("OSBTK_BENCH_VIDEO_FPS", 24.0);
         const double video_seconds = positive_setting("OSBTK_BENCH_VIDEO_SECONDS", 0.0);
+        osbtk::osb_client::BeatmapModel beatmap;
+        bool has_beatmap = false;
+        double preview_seconds = 0.0;
+        if (const char* path = std::getenv("OSBTK_BENCH_BEATMAP"); path != nullptr && *path != '\0') {
+            std::ifstream file(path, std::ios::binary);
+            std::ostringstream beatmap_text;
+            beatmap_text << file.rdbuf();
+            const osbtk::sdk::Beatmap parsed =
+                osbtk::osb_client::Parsing::parse_osu(beatmap_text.str());
+            beatmap = osbtk::osb_client::BeatmapModel(parsed);
+            has_beatmap = true;
+            if (beatmap.preview_time && *beatmap.preview_time >= 0) {
+                preview_seconds = *beatmap.preview_time / 1000.0;
+            }
+        }
         osbtk::osb_client::StoryboardVideoOptions video_options;
         video_options.text = osb;
         video_options.resource_dir = resource_dir;
@@ -257,7 +274,8 @@ int main() {
         video_options.width = video_width;
         video_options.height = video_height;
         video_options.fps = video_fps;
-        if (video_seconds > 0) video_options.end = video_seconds;
+        if (has_beatmap) video_options.beatmap = beatmap;
+        if (video_seconds > 0) video_options.end = preview_seconds + video_seconds;
         video_options.crf = 40;
         video_options.preset = osbtk::sdk::VideoPreset::Ultrafast;
         double video_duration = 0.0;

@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.util.Arrays;
 
 import moe.tochi.osbtk.client.StoryboardVideoOptions;
+import moe.tochi.osbtk.model.Beatmap;
 import moe.tochi.osbtk.model.OptimizeOptions;
 import moe.tochi.osbtk.model.VideoPreset;
 
@@ -106,12 +107,15 @@ public final class Benchmark {
         return runs[RUNS / 2];
     }
 
-    /** Exports the storyboard (full length unless OSBTK_BENCH_VIDEO_SECONDS is set). */
-    private static double[] videoExport(String osb, String resourceDir) throws Exception {
+    /** Exports from the beatmap preview time (full length unless OSBTK_BENCH_VIDEO_SECONDS is set). */
+    private static double[] videoExport(String osb, String resourceDir, Beatmap beatmap)
+            throws Exception {
         Path output =
                 Path.of(
                         System.getProperty("java.io.tmpdir"),
                         "osbtk-bench-video-" + ProcessHandle.current().pid() + ".mp4");
+        Double previewMs = beatmap != null ? beatmap.getPreviewTime() : null;
+        double previewSeconds = previewMs != null && previewMs >= 0 ? previewMs / 1000.0 : 0.0;
         StoryboardVideoOptions.Builder builder =
                 StoryboardVideoOptions.builder()
                         .text(osb)
@@ -120,10 +124,11 @@ public final class Benchmark {
                         .width(VIDEO_WIDTH)
                         .height(VIDEO_HEIGHT)
                         .fps(VIDEO_FPS)
+                        .beatmap(beatmap)
                         .crf(40)
                         .preset(VideoPreset.ULTRAFAST);
         if (VIDEO_SECONDS > 0) {
-            builder.end(VIDEO_SECONDS);
+            builder.end(previewSeconds + VIDEO_SECONDS);
         }
         StoryboardVideoOptions options = builder.build();
         double[] duration = {0.0};
@@ -247,7 +252,15 @@ public final class Benchmark {
                 source != null && !source.isEmpty()
                         ? Path.of(source).toAbsolutePath().getParent().toString()
                         : Path.of("").toAbsolutePath().toString();
-        double[] video = videoExport(osb, resourceDir);
+        String beatmapPath = System.getenv("OSBTK_BENCH_BEATMAP");
+        Beatmap beatmap =
+                beatmapPath != null
+                                && !beatmapPath.isEmpty()
+                                && Files.exists(Path.of(beatmapPath))
+                        ? moe.tochi.osbtk.client.core.Parsing.parseOsu(
+                                Files.readString(Path.of(beatmapPath), StandardCharsets.UTF_8))
+                        : null;
+        double[] video = videoExport(osb, resourceDir, beatmap);
         int videoFrames = Math.max(1, (int) Math.round(video[1] * VIDEO_FPS));
         String videoJson =
                 String.format(

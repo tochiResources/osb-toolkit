@@ -1,21 +1,24 @@
 #!/usr/bin/env -S tsx
 // Runs every SDK's benchmark example (`examples/<language>/benchmark/`) over a set
 // of scenarios, one SDK after another, and tabulates them: the per-call cost of
-// the smallest call (`Engine.version`), and `Parsing.parseOsb`,
-// `Diagnostics.diagnoseOsb`, `Optimize.optimizeOsb` and the export (the parsed
+// the smallest call (`Engine.version`), `Parsing.parseOsb`,
+// `Diagnostics.diagnoseOsb`, `Optimize.optimizeOsb` and export (the parsed
 // model back to `.osb` text with `IO.exportStoryboard`, written to a file) on
-// each scenario's storyboard, plus its full-length video export
-// (`Media.exportStoryboardVideo`), reported per frame and per second of video.
+// each scenario's storyboard, IO context read/write timings, per-option
+// optimization feature timings on the showcase storyboard, and video export
+// (`Media.exportStoryboardVideo`) reported per frame and per second of video.
 // Each benchmark reads its settings from `OSBTK_BENCH_*` variables
 // and prints one `BENCH {json}` line.
 //
 // Scenarios are generated storyboards (`small`, `medium`, `large`, or `custom`
 // from --sprites/--commands) and real ones: `.osb` files given with --osb, and
 // the beatmap-set storyboards in fixtures/storyboards (listed in its index.json,
-// tracked in git so every machine and CI run measures the same files).
+// tracked in git so every local run measures the same files). Benchmarks are
+// local-only and are never run by CI.
 //
 // The native SDKs load the release `osb-native` library, which is built first;
-// the TypeScript SDK runs on the WASM package (`yarn build:wasm` builds it).
+// the TypeScript SDK runs on the WASM package (`yarn workspace
+// @tochii/osb-sdk-wasm build:wasm:release` builds it).
 //
 // Usage: tsx scripts/bench.ts [options]
 //   --only <sdks>          run only these SDKs (rust,cpp,csharp,java,go,python,typescript)
@@ -31,13 +34,11 @@
 //   --write                replace the results in docs/benchmarks.md and save them for
 //                          the docs charts (docs/.vitepress/data/benchmarks.json)
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { cpus, release } from 'node:os';
 import { join } from 'node:path';
 
 import { root } from './sdk-targets';
-
-/** Beatmap sets with large storyboards, benchmarked when a Songs folder is given. */
 
 /** The generated scenarios: sprites, and commands per sprite. */
 const GENERATED: Record<string, { sprites: number; commands: number }> = {
@@ -257,19 +258,39 @@ function generated(id: string, sprites: number, commands: number): Scenario {
   };
 }
 
+/** The `.osu` file used for the scenario's beatmap preview/audio timing. */
+function beatmapPathFor(directory: string): string | undefined {
+  try {
+    let best: { path: string; size: number } | undefined;
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      if (!entry.isFile() || !entry.name.toLowerCase().endsWith('.osu')) continue;
+      const path = `${directory}/${entry.name}`;
+      const size = statSync(path).size;
+      if (!best || size > best.size) best = { path, size };
+    }
+    return best?.path;
+  } catch {
+    return undefined;
+  }
+}
+
 function fileScenario(
   id: string,
   title: string,
   path: string,
   name: string,
-  link?: string
+  link?: string,
+  beatmapPath: string | undefined = beatmapPathFor(path.replace(/[\\/][^\\/]*$/, ''))
 ): Scenario {
   return {
     id,
     title,
     name,
     ...(link ? { link } : {}),
-    env: { OSBTK_BENCH_OSB: path },
+    env: {
+      OSBTK_BENCH_OSB: path,
+      ...(beatmapPath ? { OSBTK_BENCH_BEATMAP: beatmapPath } : {}),
+    },
     commands: countCommands(readFileSync(path, 'utf8')),
     bytes: statSync(path).size,
     real: true,
@@ -315,7 +336,8 @@ function beatmapScenario(fixture: Fixture): Scenario {
     `[${name}](${fixture.link})`,
     join(FIXTURES, fixture.file),
     name,
-    fixture.link
+    fixture.link,
+    beatmapPathFor(join(FIXTURES, String(fixture.id)))
   );
 }
 
@@ -853,7 +875,7 @@ function persistProgress(outputs: BenchmarkOutputs, announce = false): void {
       `${runs ?? 'default'} timed ${runs === 1 ? 'run' : 'runs'}`,
       `${warmups} warm-${warmups === 1 ? 'up' : 'ups'}`,
       `${number(versionCalls)} version calls`,
-      videoSeconds ? `video clipped to ${videoSeconds}s` : 'full-length video',
+      videoSeconds ? `video ${videoSeconds}s clip from the export start time` : 'full-length video',
     ].join(', ');
     const body = `${start}\n\nMeasured on ${outputs.machine}. The ratio beside each figure is against the Rust SDK.\n\nSnapshot options: ${snapshotOptions}.\n\n${outputs.docReport}\n\n${end}`;
     writeFileSync(path, doc.slice(0, from) + body + doc.slice(to + end.length));

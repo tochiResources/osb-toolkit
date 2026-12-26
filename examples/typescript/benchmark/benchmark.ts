@@ -17,7 +17,7 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/benchmark/benchmark.ts
 
-import { readFileSync, rmSync } from "node:fs";
+import { existsSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { performance } from "node:perf_hooks";
@@ -47,12 +47,17 @@ const VIDEO_HEIGHT = Math.max(1, Math.round(positiveSetting("OSBTK_BENCH_VIDEO_H
 const VIDEO_FPS = positiveSetting("OSBTK_BENCH_VIDEO_FPS", 24);
 const VIDEO_SECONDS = positiveSetting("OSBTK_BENCH_VIDEO_SECONDS", 0);
 
-/** Exports the storyboard (full length unless `OSBTK_BENCH_VIDEO_SECONDS` is set). */
+/** Exports the storyboard from the beatmap preview time (full length unless `OSBTK_BENCH_VIDEO_SECONDS` is set). */
 async function videoExport(
     osb: string,
     resourceDir: string,
+    beatmap: Awaited<ReturnType<typeof client.parsing.parseOsu>> | undefined,
 ): Promise<{ ms: number; duration: number }> {
     const output = join(tmpdir(), `osbtk-bench-video-${process.pid}.mp4`);
+    const previewSeconds =
+        beatmap?.previewTime !== undefined && beatmap.previewTime !== null && beatmap.previewTime >= 0
+            ? beatmap.previewTime / 1000
+            : 0;
     let duration = 0;
     try {
         const milliseconds = await median(async () => {
@@ -64,7 +69,8 @@ async function videoExport(
                 VIDEO_HEIGHT,
                 {
                     fps: VIDEO_FPS,
-                    ...(VIDEO_SECONDS > 0 ? { start: 0, end: VIDEO_SECONDS } : {}),
+                    ...(beatmap ? { beatmap } : {}),
+                    ...(VIDEO_SECONDS > 0 ? { end: previewSeconds + VIDEO_SECONDS } : {}),
                     crf: 40,
                     preset: "ultrafast",
                 },
@@ -232,7 +238,12 @@ async function main(): Promise<void> {
 
     const sourcePath = process.env.OSBTK_BENCH_OSB;
     const resourceDir = sourcePath ? dirname(sourcePath) : ".";
-    const video = await videoExport(osb, resourceDir);
+    const beatmapPath = process.env.OSBTK_BENCH_BEATMAP;
+    const beatmap =
+        beatmapPath && existsSync(beatmapPath)
+            ? client.parsing.parseOsu({ text: readFileSync(beatmapPath, "utf8") })
+            : undefined;
+    const video = await videoExport(osb, resourceDir, beatmap);
     const optimization =
         process.env.OSBTK_BENCH_OPTIMIZE === "1" ? await optimizationProfiles(osb) : undefined;
     const io = await ioContextBenchmarks(osb);

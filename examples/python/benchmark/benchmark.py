@@ -64,9 +64,11 @@ VIDEO_FPS = positive_setting("OSBTK_BENCH_VIDEO_FPS", 24.0)
 VIDEO_SECONDS = positive_setting("OSBTK_BENCH_VIDEO_SECONDS", 0.0)
 
 
-def video_export(osb: str, resource_dir: str) -> tuple[float, float]:
-    """Exports the storyboard (full length unless OSBTK_BENCH_VIDEO_SECONDS is set)."""
+def video_export(osb: str, resource_dir: str, beatmap: object | None) -> tuple[float, float]:
+    """Exports from the beatmap preview time (full length unless OSBTK_BENCH_VIDEO_SECONDS is set)."""
     output = os.path.join(tempfile.gettempdir(), f"osbtk-bench-video-{os.getpid()}.mp4")
+    preview_ms = getattr(beatmap, "preview_time", None) if beatmap is not None else None
+    preview_seconds = preview_ms / 1000 if preview_ms is not None and preview_ms >= 0 else 0.0
     options = StoryboardVideoOptions(
         text=osb,
         resourceDir=resource_dir,
@@ -74,7 +76,8 @@ def video_export(osb: str, resource_dir: str) -> tuple[float, float]:
         width=VIDEO_WIDTH,
         height=VIDEO_HEIGHT,
         fps=VIDEO_FPS,
-        end=VIDEO_SECONDS if VIDEO_SECONDS > 0 else None,
+        beatmap=beatmap,
+        end=preview_seconds + VIDEO_SECONDS if VIDEO_SECONDS > 0 else None,
         crf=40,
         preset=VideoPreset.ULTRAFAST,
     )
@@ -243,7 +246,13 @@ def main() -> None:
 
     source = os.environ.get("OSBTK_BENCH_OSB")
     resource_dir = os.path.dirname(os.path.abspath(source)) if source else os.getcwd()
-    video_ms, video_duration = video_export(osb, resource_dir)
+    beatmap_path = os.environ.get("OSBTK_BENCH_BEATMAP")
+    beatmap = (
+        client.parsing.parse_osu(TextRequestOptions(text=Path(beatmap_path).read_text(encoding="utf-8")))
+        if beatmap_path and os.path.exists(beatmap_path)
+        else None
+    )
+    video_ms, video_duration = video_export(osb, resource_dir, beatmap)
     io = io_context_benchmarks(osb)
     result = {
         "sdk": "python",
