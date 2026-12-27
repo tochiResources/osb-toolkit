@@ -693,6 +693,15 @@
       "AeBuildOptions": {
         "description": "Options for `AfterEffects.buildAep`: converting a storyboard or import plan\ninto an editable `.aep` document tree.",
         "properties": {
+          "beatmapPath": {
+            "default": null,
+            "description": "The beatmap (`.osu`) whose hit objects give the `AeToOsb.start` (first\nhit object) and `AeToOsb.end` (last hit object end) composition markers.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "BeatmapPath"
+          },
           "fps": {
             "default": null,
             "description": "Composition frame rate in frames per second (default `60`).",
@@ -721,6 +730,18 @@
               "null"
             ],
             "x-osbtk-sdk-name": "MapsetPath"
+          },
+          "markerParams": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "default": {},
+            "description": "Extra cue-point parameters for the `AeToOsb.imported` marker on the\nstoryboard's main composition (for example `artist`, `title`). The marker\nalways carries `mapset` (the mapset folder) when `mapsetPath` is set.",
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object",
+            "x-osbtk-sdk-name": "MarkerParams"
           },
           "maxLayersPerComp": {
             "default": null,

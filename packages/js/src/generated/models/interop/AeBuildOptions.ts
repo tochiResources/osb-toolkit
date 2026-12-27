@@ -29,6 +29,11 @@ import {
  */
 export interface AeBuildOptions {
     /**
+     * The beatmap (`.osu`) whose hit objects give the `AeToOsb.start` (first
+     * hit object) and `AeToOsb.end` (last hit object end) composition markers.
+     */
+    beatmapPath?: string | null;
+    /**
      * Composition frame rate in frames per second (default `60`).
      */
     fps?: number | null;
@@ -42,6 +47,12 @@ export interface AeBuildOptions {
      * and read their dimensions. Paths stay as written when unset.
      */
     mapsetPath?: string | null;
+    /**
+     * Extra cue-point parameters for the `AeToOsb.imported` marker on the
+     * storyboard's main composition (for example `artist`, `title`). The marker
+     * always carries `mapset` (the mapset folder) when `mapsetPath` is set.
+     */
+    markerParams?: { [key: string]: string; };
     /**
      * Cap layers per composition; overflow layers are placed in nested
      * sub-compositions (`0`/unset = no cap).
@@ -84,9 +95,11 @@ export function AeBuildOptionsFromWireTyped(json: any, ignoreDiscriminator: bool
     }
     return {
         
+        'beatmapPath': json['beatmapPath'] === undefined ? undefined : json['beatmapPath'] === null ? null : json['beatmapPath'],
         'fps': json['fps'] === undefined ? undefined : json['fps'] === null ? null : json['fps'],
         'keyframeOffsetMs': json['keyframeOffsetMs'] === undefined ? undefined : json['keyframeOffsetMs'] === null ? null : json['keyframeOffsetMs'],
         'mapsetPath': json['mapsetPath'] === undefined ? undefined : json['mapsetPath'] === null ? null : json['mapsetPath'],
+        'markerParams': json['markerParams'] == null ? undefined : json['markerParams'],
         'maxLayersPerComp': json['maxLayersPerComp'] === undefined ? undefined : json['maxLayersPerComp'] === null ? null : json['maxLayersPerComp'],
         'planOptions': json['planOptions'] === undefined ? undefined : json['planOptions'] === null ? null : ImportPlanOptionsFromWire(json['planOptions']),
         'projectPath': json['projectPath'] === undefined ? undefined : json['projectPath'] === null ? null : json['projectPath'],
@@ -110,9 +123,11 @@ export function AeBuildOptionsToWireTyped(value?: AeBuildOptions | null, ignoreD
 
     return {
         
+        'beatmapPath': value['beatmapPath'],
         'fps': value['fps'],
         'keyframeOffsetMs': value['keyframeOffsetMs'],
         'mapsetPath': value['mapsetPath'],
+        'markerParams': value['markerParams'],
         'maxLayersPerComp': value['maxLayersPerComp'],
         'planOptions': ImportPlanOptionsToWire(value['planOptions']),
         'projectPath': value['projectPath'],

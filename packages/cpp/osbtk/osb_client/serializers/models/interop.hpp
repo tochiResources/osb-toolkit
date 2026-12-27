@@ -69,9 +69,11 @@ inline std::string json(const AeBuildOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.beatmap_path) add("beatmapPath", sdk::detail::quote(*value.beatmap_path));
     if (value.fps) add("fps", sdk::detail::number(*value.fps));
     if (value.keyframe_offset_ms) add("keyframeOffsetMs", sdk::detail::number(*value.keyframe_offset_ms));
     if (value.mapset_path) add("mapsetPath", sdk::detail::quote(*value.mapset_path));
+    if (value.marker_params) add("markerParams", *value.marker_params);
     if (value.max_layers_per_comp) add("maxLayersPerComp", std::to_string(*value.max_layers_per_comp));
     if (value.plan_options) add("planOptions", json(*value.plan_options));
     if (value.project_path) add("projectPath", sdk::detail::quote(*value.project_path));

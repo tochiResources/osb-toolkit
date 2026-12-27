@@ -14,6 +14,14 @@ use serde::{Deserialize, Serialize};
 /// AeBuildOptions : Options for `AfterEffects.buildAep`: converting a storyboard or import plan into an editable `.aep` document tree.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AeBuildOptions {
+    /// The beatmap (`.osu`) whose hit objects give the `AeToOsb.start` (first hit object) and `AeToOsb.end` (last hit object end) composition markers.
+    #[serde(
+        rename = "beatmapPath",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub beatmap_path: Option<Option<String>>,
     /// Composition frame rate in frames per second (default `60`).
     #[serde(
         rename = "fps",
@@ -38,6 +46,9 @@ pub struct AeBuildOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub mapset_path: Option<Option<String>>,
+    /// Extra cue-point parameters for the `AeToOsb.imported` marker on the storyboard's main composition (for example `artist`, `title`). The marker always carries `mapset` (the mapset folder) when `mapsetPath` is set.
+    #[serde(rename = "markerParams", skip_serializing_if = "Option::is_none")]
+    pub marker_params: Option<std::collections::HashMap<String, String>>,
     /// Cap layers per composition; overflow layers are placed in nested sub-compositions (`0`/unset = no cap).
     #[serde(
         rename = "maxLayersPerComp",
@@ -68,9 +79,11 @@ impl AeBuildOptions {
     /// Options for `AfterEffects.buildAep`: converting a storyboard or import plan into an editable `.aep` document tree.
     pub fn new() -> AeBuildOptions {
         AeBuildOptions {
+            beatmap_path: None,
             fps: None,
             keyframe_offset_ms: None,
             mapset_path: None,
+            marker_params: None,
             max_layers_per_comp: None,
             plan_options: None,
             project_path: None,

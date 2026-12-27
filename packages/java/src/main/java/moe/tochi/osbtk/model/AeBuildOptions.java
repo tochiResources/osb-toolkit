@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 import moe.tochi.osbtk.model.ImportPlanOptions;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -53,6 +55,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class AeBuildOptions {
+  public static final String SERIALIZED_NAME_BEATMAP_PATH = "beatmapPath";
+  @SerializedName(SERIALIZED_NAME_BEATMAP_PATH)
+  @javax.annotation.Nullable
+  private String beatmapPath;
+
   public static final String SERIALIZED_NAME_FPS = "fps";
   @SerializedName(SERIALIZED_NAME_FPS)
   @javax.annotation.Nullable
@@ -67,6 +74,11 @@ public class AeBuildOptions {
   @SerializedName(SERIALIZED_NAME_MAPSET_PATH)
   @javax.annotation.Nullable
   private String mapsetPath;
+
+  public static final String SERIALIZED_NAME_MARKER_PARAMS = "markerParams";
+  @SerializedName(SERIALIZED_NAME_MARKER_PARAMS)
+  @javax.annotation.Nullable
+  private Map<String, String> markerParams = new HashMap<>();
 
   public static final String SERIALIZED_NAME_MAX_LAYERS_PER_COMP = "maxLayersPerComp";
   @SerializedName(SERIALIZED_NAME_MAX_LAYERS_PER_COMP)
@@ -85,6 +97,25 @@ public class AeBuildOptions {
 
   public AeBuildOptions() {
   }
+
+  public AeBuildOptions beatmapPath(@javax.annotation.Nullable String beatmapPath) {
+    this.beatmapPath = beatmapPath;
+    return this;
+  }
+
+  /**
+   * The beatmap (&#x60;.osu&#x60;) whose hit objects give the &#x60;AeToOsb.start&#x60; (first hit object) and &#x60;AeToOsb.end&#x60; (last hit object end) composition markers.
+   * @return beatmapPath
+   */
+  @javax.annotation.Nullable
+  public String getBeatmapPath() {
+    return beatmapPath;
+  }
+
+  public void setBeatmapPath(@javax.annotation.Nullable String beatmapPath) {
+    this.beatmapPath = beatmapPath;
+  }
+
 
   public AeBuildOptions fps(@javax.annotation.Nullable Double fps) {
     this.fps = fps;
@@ -140,6 +171,33 @@ public class AeBuildOptions {
 
   public void setMapsetPath(@javax.annotation.Nullable String mapsetPath) {
     this.mapsetPath = mapsetPath;
+  }
+
+
+  public AeBuildOptions markerParams(@javax.annotation.Nullable Map<String, String> markerParams) {
+    this.markerParams = markerParams;
+    return this;
+  }
+
+  public AeBuildOptions putMarkerParamsItem(String key, String markerParamsItem) {
+    if (this.markerParams == null) {
+      this.markerParams = new HashMap<>();
+    }
+    this.markerParams.put(key, markerParamsItem);
+    return this;
+  }
+
+  /**
+   * Extra cue-point parameters for the &#x60;AeToOsb.imported&#x60; marker on the storyboard&#39;s main composition (for example &#x60;artist&#x60;, &#x60;title&#x60;). The marker always carries &#x60;mapset&#x60; (the mapset folder) when &#x60;mapsetPath&#x60; is set.
+   * @return markerParams
+   */
+  @javax.annotation.Nullable
+  public Map<String, String> getMarkerParams() {
+    return markerParams;
+  }
+
+  public void setMarkerParams(@javax.annotation.Nullable Map<String, String> markerParams) {
+    this.markerParams = markerParams;
   }
 
 
@@ -211,9 +269,11 @@ public class AeBuildOptions {
       return false;
     }
     AeBuildOptions aeBuildOptions = (AeBuildOptions) o;
-    return Objects.equals(this.fps, aeBuildOptions.fps) &&
+    return Objects.equals(this.beatmapPath, aeBuildOptions.beatmapPath) &&
+        Objects.equals(this.fps, aeBuildOptions.fps) &&
         Objects.equals(this.keyframeOffsetMs, aeBuildOptions.keyframeOffsetMs) &&
         Objects.equals(this.mapsetPath, aeBuildOptions.mapsetPath) &&
+        Objects.equals(this.markerParams, aeBuildOptions.markerParams) &&
         Objects.equals(this.maxLayersPerComp, aeBuildOptions.maxLayersPerComp) &&
         Objects.equals(this.planOptions, aeBuildOptions.planOptions) &&
         Objects.equals(this.projectPath, aeBuildOptions.projectPath);
@@ -225,7 +285,7 @@ public class AeBuildOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(fps, keyframeOffsetMs, mapsetPath, maxLayersPerComp, planOptions, projectPath);
+    return Objects.hash(beatmapPath, fps, keyframeOffsetMs, mapsetPath, markerParams, maxLayersPerComp, planOptions, projectPath);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -239,9 +299,11 @@ public class AeBuildOptions {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AeBuildOptions {\n");
+    sb.append("    beatmapPath: ").append(toIndentedString(beatmapPath)).append("\n");
     sb.append("    fps: ").append(toIndentedString(fps)).append("\n");
     sb.append("    keyframeOffsetMs: ").append(toIndentedString(keyframeOffsetMs)).append("\n");
     sb.append("    mapsetPath: ").append(toIndentedString(mapsetPath)).append("\n");
+    sb.append("    markerParams: ").append(toIndentedString(markerParams)).append("\n");
     sb.append("    maxLayersPerComp: ").append(toIndentedString(maxLayersPerComp)).append("\n");
     sb.append("    planOptions: ").append(toIndentedString(planOptions)).append("\n");
     sb.append("    projectPath: ").append(toIndentedString(projectPath)).append("\n");
@@ -263,7 +325,7 @@ public class AeBuildOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("fps", "keyframeOffsetMs", "mapsetPath", "maxLayersPerComp", "planOptions", "projectPath"));
+    openapiFields = new HashSet<String>(Arrays.asList("beatmapPath", "fps", "keyframeOffsetMs", "mapsetPath", "markerParams", "maxLayersPerComp", "planOptions", "projectPath"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -290,6 +352,9 @@ public class AeBuildOptions {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("beatmapPath") != null && !jsonObj.get("beatmapPath").isJsonNull()) && !jsonObj.get("beatmapPath").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `beatmapPath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("beatmapPath").toString()));
+      }
       if ((jsonObj.get("mapsetPath") != null && !jsonObj.get("mapsetPath").isJsonNull()) && !jsonObj.get("mapsetPath").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mapsetPath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mapsetPath").toString()));
       }

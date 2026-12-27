@@ -37,21 +37,32 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AeBuildOptions" /> class.
         /// </summary>
+        /// <param name="beatmapPath">The beatmap (&#x60;.osu&#x60;) whose hit objects give the &#x60;AeToOsb.start&#x60; (first hit object) and &#x60;AeToOsb.end&#x60; (last hit object end) composition markers..</param>
         /// <param name="fps">Composition frame rate in frames per second (default &#x60;60&#x60;)..</param>
         /// <param name="keyframeOffsetMs">Milliseconds to pull a key back before a value discontinuity at a shared command boundary so both keys survive frame snapping (default &#x60;0.5&#x60;)..</param>
         /// <param name="mapsetPath">Mapset folder used to resolve relative footage, audio and sample paths and read their dimensions. Paths stay as written when unset..</param>
+        /// <param name="markerParams">Extra cue-point parameters for the &#x60;AeToOsb.imported&#x60; marker on the storyboard&#39;s main composition (for example &#x60;artist&#x60;, &#x60;title&#x60;). The marker always carries &#x60;mapset&#x60; (the mapset folder) when &#x60;mapsetPath&#x60; is set..</param>
         /// <param name="maxLayersPerComp">Cap layers per composition; overflow layers are placed in nested sub-compositions (&#x60;0&#x60;/unset &#x3D; no cap)..</param>
         /// <param name="planOptions">Plan options used when &#x60;storyboard&#x60; is converted to an import plan (ignored when &#x60;plan&#x60; is given directly)..</param>
         /// <param name="projectPath">Project folder used for generated &#x60;.aetoosb&#x60; cache sidecars (for example WAV audio converted for After Effects). Falls back to the mapset folder only when unset..</param>
-        public AeBuildOptions(double? fps = default, double? keyframeOffsetMs = default, string mapsetPath = default, int? maxLayersPerComp = default, ImportPlanOptions planOptions = default, string projectPath = default)
+        public AeBuildOptions(string beatmapPath = default, double? fps = default, double? keyframeOffsetMs = default, string mapsetPath = default, Dictionary<string, string> markerParams = default, int? maxLayersPerComp = default, ImportPlanOptions planOptions = default, string projectPath = default)
         {
+            this.BeatmapPath = beatmapPath;
             this.Fps = fps;
             this.KeyframeOffsetMs = keyframeOffsetMs;
             this.MapsetPath = mapsetPath;
+            this.MarkerParams = markerParams;
             this.MaxLayersPerComp = maxLayersPerComp;
             this.PlanOptions = planOptions;
             this.ProjectPath = projectPath;
         }
+
+        /// <summary>
+        /// The beatmap (&#x60;.osu&#x60;) whose hit objects give the &#x60;AeToOsb.start&#x60; (first hit object) and &#x60;AeToOsb.end&#x60; (last hit object end) composition markers.
+        /// </summary>
+        /// <value>The beatmap (&#x60;.osu&#x60;) whose hit objects give the &#x60;AeToOsb.start&#x60; (first hit object) and &#x60;AeToOsb.end&#x60; (last hit object end) composition markers.</value>
+        [DataMember(Name = "beatmapPath", EmitDefaultValue = true)]
+        public string BeatmapPath { get; set; }
 
         /// <summary>
         /// Composition frame rate in frames per second (default &#x60;60&#x60;).
@@ -73,6 +84,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Mapset folder used to resolve relative footage, audio and sample paths and read their dimensions. Paths stay as written when unset.</value>
         [DataMember(Name = "mapsetPath", EmitDefaultValue = true)]
         public string MapsetPath { get; set; }
+
+        /// <summary>
+        /// Extra cue-point parameters for the &#x60;AeToOsb.imported&#x60; marker on the storyboard&#39;s main composition (for example &#x60;artist&#x60;, &#x60;title&#x60;). The marker always carries &#x60;mapset&#x60; (the mapset folder) when &#x60;mapsetPath&#x60; is set.
+        /// </summary>
+        /// <value>Extra cue-point parameters for the &#x60;AeToOsb.imported&#x60; marker on the storyboard&#39;s main composition (for example &#x60;artist&#x60;, &#x60;title&#x60;). The marker always carries &#x60;mapset&#x60; (the mapset folder) when &#x60;mapsetPath&#x60; is set.</value>
+        [DataMember(Name = "markerParams", EmitDefaultValue = false)]
+        public Dictionary<string, string> MarkerParams { get; set; }
 
         /// <summary>
         /// Cap layers per composition; overflow layers are placed in nested sub-compositions (&#x60;0&#x60;/unset &#x3D; no cap).
@@ -103,9 +121,11 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AeBuildOptions {\n");
+            sb.Append("  BeatmapPath: ").Append(BeatmapPath).Append("\n");
             sb.Append("  Fps: ").Append(Fps).Append("\n");
             sb.Append("  KeyframeOffsetMs: ").Append(KeyframeOffsetMs).Append("\n");
             sb.Append("  MapsetPath: ").Append(MapsetPath).Append("\n");
+            sb.Append("  MarkerParams: ").Append(MarkerParams).Append("\n");
             sb.Append("  MaxLayersPerComp: ").Append(MaxLayersPerComp).Append("\n");
             sb.Append("  PlanOptions: ").Append(PlanOptions).Append("\n");
             sb.Append("  ProjectPath: ").Append(ProjectPath).Append("\n");

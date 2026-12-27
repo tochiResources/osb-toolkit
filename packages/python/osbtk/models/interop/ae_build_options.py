@@ -29,13 +29,15 @@ class AeBuildOptions(BaseModel):
     """
     Options for `AfterEffects.buildAep`: converting a storyboard or import plan into an editable `.aep` document tree.
     """ # noqa: E501
+    beatmap_path: Optional[StrictStr] = Field(default=None, description="The beatmap (`.osu`) whose hit objects give the `AeToOsb.start` (first hit object) and `AeToOsb.end` (last hit object end) composition markers.", alias="beatmapPath")
     fps: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Composition frame rate in frames per second (default `60`).")
     keyframe_offset_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Milliseconds to pull a key back before a value discontinuity at a shared command boundary so both keys survive frame snapping (default `0.5`).", alias="keyframeOffsetMs")
     mapset_path: Optional[StrictStr] = Field(default=None, description="Mapset folder used to resolve relative footage, audio and sample paths and read their dimensions. Paths stay as written when unset.", alias="mapsetPath")
+    marker_params: Optional[Dict[str, StrictStr]] = Field(default=None, description="Extra cue-point parameters for the `AeToOsb.imported` marker on the storyboard's main composition (for example `artist`, `title`). The marker always carries `mapset` (the mapset folder) when `mapsetPath` is set.", alias="markerParams")
     max_layers_per_comp: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Cap layers per composition; overflow layers are placed in nested sub-compositions (`0`/unset = no cap).", alias="maxLayersPerComp")
     plan_options: Optional[ImportPlanOptions] = Field(default=None, description="Plan options used when `storyboard` is converted to an import plan (ignored when `plan` is given directly).", alias="planOptions")
     project_path: Optional[StrictStr] = Field(default=None, description="Project folder used for generated `.aetoosb` cache sidecars (for example WAV audio converted for After Effects). Falls back to the mapset folder only when unset.", alias="projectPath")
-    __properties: ClassVar[List[str]] = ["fps", "keyframeOffsetMs", "mapsetPath", "maxLayersPerComp", "planOptions", "projectPath"]
+    __properties: ClassVar[List[str]] = ["beatmapPath", "fps", "keyframeOffsetMs", "mapsetPath", "markerParams", "maxLayersPerComp", "planOptions", "projectPath"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -92,6 +94,11 @@ class AeBuildOptions(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of plan_options
         if self.plan_options:
             _dict['planOptions'] = self.plan_options.to_dict()
+        # set to None if beatmap_path (nullable) is None
+        # and model_fields_set contains the field
+        if self.beatmap_path is None and "beatmap_path" in self.model_fields_set:
+            _dict['beatmapPath'] = None
+
         # set to None if fps (nullable) is None
         # and model_fields_set contains the field
         if self.fps is None and "fps" in self.model_fields_set:
@@ -134,9 +141,11 @@ class AeBuildOptions(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "beatmapPath": obj.get("beatmapPath"),
             "fps": obj.get("fps"),
             "keyframeOffsetMs": obj.get("keyframeOffsetMs"),
             "mapsetPath": obj.get("mapsetPath"),
+            "markerParams": obj.get("markerParams"),
             "maxLayersPerComp": obj.get("maxLayersPerComp"),
             "planOptions": ImportPlanOptions.from_dict(obj["planOptions"]) if obj.get("planOptions") is not None else None,
             "projectPath": obj.get("projectPath")

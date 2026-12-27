@@ -64,12 +64,16 @@ struct ImportPlanOptions {
 
 /// Options for `AfterEffects.buildAep`: converting a storyboard or import plan into an editable `.aep` document tree.
 struct AeBuildOptions {
+    /// The beatmap (`.osu`) whose hit objects give the `AeToOsb.start` (first hit object) and `AeToOsb.end` (last hit object end) composition markers.
+    std::optional<std::string> beatmap_path;
     /// Composition frame rate in frames per second (default `60`).
     std::optional<double> fps;
     /// Milliseconds to pull a key back before a value discontinuity at a shared command boundary so both keys survive frame snapping (default `0.5`).
     std::optional<double> keyframe_offset_ms;
     /// Mapset folder used to resolve relative footage, audio and sample paths and read their dimensions. Paths stay as written when unset.
     std::optional<std::string> mapset_path;
+    /// Extra cue-point parameters for the `AeToOsb.imported` marker on the storyboard's main composition (for example `artist`, `title`). The marker always carries `mapset` (the mapset folder) when `mapsetPath` is set.
+    std::optional<std::string> marker_params;
     /// Cap layers per composition; overflow layers are placed in nested sub-compositions (`0`/unset = no cap).
     std::optional<int> max_layers_per_comp;
     /// Plan options used when `storyboard` is converted to an import plan (ignored when `plan` is given directly).

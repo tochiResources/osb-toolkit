@@ -19,12 +19,16 @@ var _ MappedNullable = &AeBuildOptions{}
 
 // AeBuildOptions Options for `AfterEffects.buildAep`: converting a storyboard or import plan into an editable `.aep` document tree.
 type AeBuildOptions struct {
+	// The beatmap (`.osu`) whose hit objects give the `AeToOsb.start` (first hit object) and `AeToOsb.end` (last hit object end) composition markers.
+	BeatmapPath NullableString `json:"beatmapPath,omitempty"`
 	// Composition frame rate in frames per second (default `60`).
 	Fps NullableFloat64 `json:"fps,omitempty"`
 	// Milliseconds to pull a key back before a value discontinuity at a shared command boundary so both keys survive frame snapping (default `0.5`).
 	KeyframeOffsetMs NullableFloat64 `json:"keyframeOffsetMs,omitempty"`
 	// Mapset folder used to resolve relative footage, audio and sample paths and read their dimensions. Paths stay as written when unset.
 	MapsetPath NullableString `json:"mapsetPath,omitempty"`
+	// Extra cue-point parameters for the `AeToOsb.imported` marker on the storyboard's main composition (for example `artist`, `title`). The marker always carries `mapset` (the mapset folder) when `mapsetPath` is set.
+	MarkerParams map[string]string `json:"markerParams,omitempty"`
 	// Cap layers per composition; overflow layers are placed in nested sub-compositions (`0`/unset = no cap).
 	MaxLayersPerComp NullableInt32 `json:"maxLayersPerComp,omitempty"`
 	// Plan options used when `storyboard` is converted to an import plan (ignored when `plan` is given directly).
@@ -48,6 +52,49 @@ func NewAeBuildOptions() *AeBuildOptions {
 func NewAeBuildOptionsWithDefaults() *AeBuildOptions {
 	this := AeBuildOptions{}
 	return &this
+}
+
+// GetBeatmapPath returns the BeatmapPath field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeBuildOptions) GetBeatmapPath() string {
+	if o == nil || IsNil(o.BeatmapPath.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.BeatmapPath.Get()
+}
+
+// GetBeatmapPathOk returns a tuple with the BeatmapPath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeBuildOptions) GetBeatmapPathOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.BeatmapPath.Get(), o.BeatmapPath.IsSet()
+}
+
+// HasBeatmapPath returns a boolean if a field has been set.
+func (o *AeBuildOptions) HasBeatmapPath() bool {
+	if o != nil && o.BeatmapPath.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBeatmapPath gets a reference to the given NullableString and assigns it to the BeatmapPath field.
+func (o *AeBuildOptions) SetBeatmapPath(v string) {
+	o.BeatmapPath.Set(&v)
+}
+
+// SetBeatmapPathNil sets the value for BeatmapPath to be an explicit nil
+func (o *AeBuildOptions) SetBeatmapPathNil() {
+	o.BeatmapPath.Set(nil)
+}
+
+// UnsetBeatmapPath ensures that no value is present for BeatmapPath, not even an explicit nil
+func (o *AeBuildOptions) UnsetBeatmapPath() {
+	o.BeatmapPath.Unset()
 }
 
 // GetFps returns the Fps field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -177,6 +224,38 @@ func (o *AeBuildOptions) SetMapsetPathNil() {
 // UnsetMapsetPath ensures that no value is present for MapsetPath, not even an explicit nil
 func (o *AeBuildOptions) UnsetMapsetPath() {
 	o.MapsetPath.Unset()
+}
+
+// GetMarkerParams returns the MarkerParams field value if set, zero value otherwise.
+func (o *AeBuildOptions) GetMarkerParams() map[string]string {
+	if o == nil || IsNil(o.MarkerParams) {
+		var ret map[string]string
+		return ret
+	}
+	return o.MarkerParams
+}
+
+// GetMarkerParamsOk returns a tuple with the MarkerParams field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeBuildOptions) GetMarkerParamsOk() (map[string]string, bool) {
+	if o == nil || IsNil(o.MarkerParams) {
+		return map[string]string{}, false
+	}
+	return o.MarkerParams, true
+}
+
+// HasMarkerParams returns a boolean if a field has been set.
+func (o *AeBuildOptions) HasMarkerParams() bool {
+	if o != nil && !IsNil(o.MarkerParams) {
+		return true
+	}
+
+	return false
+}
+
+// SetMarkerParams gets a reference to the given map[string]string and assigns it to the MarkerParams field.
+func (o *AeBuildOptions) SetMarkerParams(v map[string]string) {
+	o.MarkerParams = v
 }
 
 // GetMaxLayersPerComp returns the MaxLayersPerComp field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -318,6 +397,9 @@ func (o AeBuildOptions) MarshalJSON() ([]byte, error) {
 
 func (o AeBuildOptions) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.BeatmapPath.IsSet() {
+		toSerialize["beatmapPath"] = o.BeatmapPath.Get()
+	}
 	if o.Fps.IsSet() {
 		toSerialize["fps"] = o.Fps.Get()
 	}
@@ -326,6 +408,9 @@ func (o AeBuildOptions) ToMap() (map[string]interface{}, error) {
 	}
 	if o.MapsetPath.IsSet() {
 		toSerialize["mapsetPath"] = o.MapsetPath.Get()
+	}
+	if !IsNil(o.MarkerParams) {
+		toSerialize["markerParams"] = o.MarkerParams
 	}
 	if o.MaxLayersPerComp.IsSet() {
 		toSerialize["maxLayersPerComp"] = o.MaxLayersPerComp.Get()
