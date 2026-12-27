@@ -980,6 +980,232 @@ fn find_layer(plan: &ImportPlan, index: usize) -> Option<&ImportPlanLayer> {
     plan.layers.get(index)
 }
 
+/// Marks an imported storyboard's main composition (osb-toolkit's importer
+/// treats a comp with this marker as a structured `(Main)` composition).
+pub(crate) const IMPORTED_MARKER: &str = "AeToOsb.imported";
+/// Marks where the mapset audio starts, on every comp holding the audio layer.
+pub(crate) const AUDIO_MARKER: &str = "AeToOsb.audio";
+/// Marks the start of the beatmap's hit objects.
+pub(crate) const START_MARKER: &str = "AeToOsb.start";
+/// Marks the end of the beatmap's hit objects.
+pub(crate) const END_MARKER: &str = "AeToOsb.end";
+
+/// The `AeToOsb.imported` marker at the start of the main composition. Its
+/// cue-point parameters carry the mapset folder plus the caller's
+/// `markerParams`, so a host can list imported storyboards from the project.
+fn imported_marker(options: &AeBuildOptions) -> MarkerSpec {
+    let mut marker = MarkerSpec::new(0.0, IMPORTED_MARKER);
+    if let Some(mapset) = options
+        .mapset_path
+        .as_deref()
+        .filter(|path| !path.is_empty())
+    {
+        marker
+            .cue_params
+            .push(("mapset".into(), mapset.replace('\\', "/")));
+    }
+    for (key, value) in &options.marker_params {
+        if key != "mapset" || marker.cue_params.is_empty() {
+            marker.cue_params.push((key.clone(), value.clone()));
+        }
+    }
+    marker
+}
+
+/// Beatmap section markers (`kiai`, `break`).
+pub(crate) const KIAI_MARKER: &str = "kiai";
+pub(crate) const BREAK_MARKER: &str = "break";
+/// Sections shorter than this get a marker without a comment.
+const SECTION_LABEL_MIN_MS: f64 = 3000.0;
+/// After Effects label indices (default label order).
+const LABEL_LAVENDER: u8 = 5;
+const LABEL_FUCHSIA: u8 = 13;
+
+/// What the import markers need from the beatmap (all in beatmap ms).
+#[derive(Debug, Default, Clone, PartialEq)]
+pub(crate) struct BeatmapTimeline {
+    /// The first hit object's start and the last hit object's end.
+    pub range: Option<(f64, f64)>,
+    /// Kiai sections (`start`, `end`).
+    pub kiai: Vec<(f64, f64)>,
+    /// Breaks (`start`, `end`).
+    pub breaks: Vec<(f64, f64)>,
+}
+
+impl BeatmapTimeline {
+    fn read(path: &str) -> Option<Self> {
+        let beatmap = osb_runtime::mapset::parse_osu_file(path).ok()?;
+        Some(Self::of(&beatmap))
+    }
+
+    pub(crate) fn of(beatmap: &osb_runtime::mapset::Beatmap) -> Self {
+        let start = beatmap
+            .hit_objects
+            .iter()
+            .map(|object| object.start_time)
+            .filter(|time| time.is_finite())
+            .fold(f64::INFINITY, f64::min);
+        let end = beatmap
+            .hit_objects
+            .iter()
+            .map(|object| object.end_time.max(object.start_time))
+            .filter(|time| time.is_finite())
+            .fold(f64::NEG_INFINITY, f64::max);
+        let range = (start.is_finite() && end.is_finite()).then_some((start, end));
+
+        // Kiai toggles on the timing points; one still open closes at the last
+        // hit object's end.
+        let mut points: Vec<_> = beatmap
+            .timing_points
+            .iter()
+            .filter(|point| point.time.is_finite())
+            .collect();
+        points.sort_by(|a, b| a.time.total_cmp(&b.time));
+        let mut kiai = Vec::new();
+        let mut open: Option<f64> = None;
+        for point in points {
+            match (open, point.is_kiai) {
+                (None, true) => open = Some(point.time),
+                (Some(from), false) => {
+                    if point.time > from {
+                        kiai.push((from, point.time));
+                    }
+                    open = None;
+                }
+                _ => {}
+            }
+        }
+        if let (Some(from), Some((_, last))) = (open, range) {
+            if last > from {
+                kiai.push((from, last));
+            }
+        }
+
+        let breaks = beatmap
+            .breaks
+            .iter()
+            .filter(|item| item.end_time > item.start_time)
+            .map(|item| (item.start_time, item.end_time))
+            .collect();
+        BeatmapTimeline {
+            range,
+            kiai,
+            breaks,
+        }
+    }
+}
+
+/// A section marker spanning `from..to`, labelled, with `comment` only when the
+/// section lasts at least three seconds.
+fn section_marker(from: f64, to: f64, comment: &str, label: u8) -> MarkerSpec {
+    let duration = (to - from).max(0.0);
+    let text = if duration >= SECTION_LABEL_MIN_MS {
+        comment
+    } else {
+        ""
+    };
+    let mut marker = MarkerSpec::new(from.max(0.0), text);
+    marker.duration_ms = duration;
+    marker.label = label;
+    marker
+}
+
+/// Sort markers by time and merge those at the same time: After Effects keeps
+/// one marker per time. Comments join with `;` (`AeToOsb.imported;AeToOsb.audio`),
+/// the longest duration and its label win, and cue-point parameters combine.
+pub(crate) fn merge_markers(mut markers: Vec<MarkerSpec>) -> Vec<MarkerSpec> {
+    markers.sort_by(|a, b| a.time_ms.total_cmp(&b.time_ms));
+    let mut merged: Vec<MarkerSpec> = Vec::with_capacity(markers.len());
+    for marker in markers {
+        match merged.last_mut() {
+            Some(last) if (last.time_ms - marker.time_ms).abs() < 0.5 => {
+                if !marker.comment.is_empty() {
+                    // Keep `AeToOsb.imported` first: importers match it as a prefix.
+                    last.comment = if last.comment.is_empty() {
+                        marker.comment
+                    } else if marker.comment.starts_with(IMPORTED_MARKER) {
+                        format!("{};{}", marker.comment, last.comment)
+                    } else {
+                        format!("{};{}", last.comment, marker.comment)
+                    };
+                }
+                if marker.duration_ms > last.duration_ms {
+                    last.duration_ms = marker.duration_ms;
+                    last.label = marker.label;
+                }
+                for param in marker.cue_params {
+                    if !last.cue_params.iter().any(|(key, _)| *key == param.0) {
+                        last.cue_params.push(param);
+                    }
+                }
+            }
+            _ => merged.push(marker),
+        }
+    }
+    merged
+}
+
+/// The import markers of a comp, in composition time (beatmap time + the audio
+/// start): `AeToOsb.audio`, `AeToOsb.start`/`AeToOsb.end` and the `kiai` /
+/// `break` sections.
+struct TimingMarkers {
+    audio_start: Option<f64>,
+    offset: f64,
+    timeline: BeatmapTimeline,
+}
+
+impl TimingMarkers {
+    fn new(plan: &ImportPlan, options: &AeBuildOptions) -> Self {
+        let audio_start = plan.audio.as_ref().map(|audio| audio.time);
+        let timeline = options
+            .beatmap_path
+            .as_deref()
+            .filter(|path| !path.is_empty())
+            .and_then(BeatmapTimeline::read)
+            .unwrap_or_default();
+        TimingMarkers {
+            audio_start,
+            offset: audio_start.unwrap_or(plan.time_offset),
+            timeline,
+        }
+    }
+
+    fn at(&self, beatmap_ms: f64) -> f64 {
+        (beatmap_ms + self.offset).max(0.0)
+    }
+
+    /// Markers for a comp. `audio` when it holds the mapset audio layer, `bounds`
+    /// for the `AeToOsb.start`/`AeToOsb.end` markers, plus any `extra` (the main
+    /// comp's `AeToOsb.imported`). Every comp gets the kiai and break sections.
+    fn for_comp(&self, audio: bool, bounds: bool, extra: Vec<MarkerSpec>) -> Vec<MarkerSpec> {
+        let mut markers = extra;
+        if let Some(time) = self.audio_start.filter(|_| audio) {
+            markers.push(MarkerSpec::new(time.max(0.0), AUDIO_MARKER));
+        }
+        if let Some((start, end)) = self.timeline.range.filter(|_| bounds) {
+            markers.push(MarkerSpec::new(self.at(start), START_MARKER));
+            markers.push(MarkerSpec::new(self.at(end), END_MARKER));
+        }
+        for &(from, to) in &self.timeline.kiai {
+            markers.push(section_marker(
+                self.at(from),
+                self.at(to),
+                KIAI_MARKER,
+                LABEL_FUCHSIA,
+            ));
+        }
+        for &(from, to) in &self.timeline.breaks {
+            markers.push(section_marker(
+                self.at(from),
+                self.at(to),
+                BREAK_MARKER,
+                LABEL_LAVENDER,
+            ));
+        }
+        merge_markers(markers)
+    }
+}
+
 fn build_plan(plan: &ImportPlan, options: &AeBuildOptions) -> Result<AeDocument, String> {
     if plan.width <= 0.0
         || plan.height <= 0.0
@@ -989,13 +1215,16 @@ fn build_plan(plan: &ImportPlan, options: &AeBuildOptions) -> Result<AeDocument,
         return Err("AfterEffects.buildAep: the plan has invalid composition dimensions".into());
     }
     let mut assembler = Assembler::new(plan, options);
+    let timing = TimingMarkers::new(plan, options);
     let width = finite_u16(plan.width, 854);
     let height = finite_u16(plan.height, 480);
     let duration_ms = assembler.duration_ms;
 
     let layer_folder_id = assembler.id();
     let mut layer_folder_items: Vec<ProjectItem> = Vec::new();
-    let mut group_comps: Vec<(String, u32)> = Vec::new();
+    // Each comp's markers are copied onto the layers that reference it, like
+    // After Effects' "Update Markers From Source", so they show in the parent.
+    let mut group_comps: Vec<(String, u32, Vec<MarkerSpec>)> = Vec::new();
 
     let max_layers = options.max_layers_per_comp.unwrap_or(0);
     let tracking = osb_core::progress::active();
@@ -1028,7 +1257,7 @@ fn build_plan(plan: &ImportPlan, options: &AeBuildOptions) -> Result<AeDocument,
                 vec![group_layers]
             };
         let mut group_layers_spec: Vec<LayerSpec> = build_visual_layers(&mut assembler, &chunks[0]);
-        let mut sub_comps: Vec<(String, u32)> = Vec::new();
+        let mut sub_comps: Vec<(String, u32, Vec<MarkerSpec>)> = Vec::new();
         for (chunk_index, chunk) in chunks.iter().enumerate().skip(1) {
             let sub_id = assembler.id();
             let sub_name = format!("{} {}", group.name, chunk_index + 1);
@@ -1037,12 +1266,15 @@ fn build_plan(plan: &ImportPlan, options: &AeBuildOptions) -> Result<AeDocument,
                 format!("composition {} · chunk {}", sub_name, chunk.len()),
             );
             let sub_layers = build_visual_layers(&mut assembler, chunk);
-            let sub_comp = assembler.composition(width, height, duration_ms, sub_layers);
+            let mut sub_comp = assembler.composition(width, height, duration_ms, sub_layers);
+            sub_comp.markers = timing.for_comp(false, false, Vec::new());
+            let sub_markers = sub_comp.markers.clone();
             layer_folder_items.push(ProjectItem::composition(sub_id, sub_name.clone(), sub_comp));
-            sub_comps.push((sub_name, sub_id));
+            sub_comps.push((sub_name, sub_id, sub_markers));
         }
-        for (name, sub_id) in &sub_comps {
-            let reference = assembler.layer_reference(name, *sub_id);
+        for (name, sub_id, markers) in sub_comps {
+            let mut reference = assembler.layer_reference(&name, sub_id);
+            reference.markers = markers;
             group_layers_spec.push(reference);
         }
         if let Some(audio) = &plan.audio {
@@ -1050,16 +1282,18 @@ fn build_plan(plan: &ImportPlan, options: &AeBuildOptions) -> Result<AeDocument,
             let audio_name = assembler.display_name(&audio.path);
             group_layers_spec.push(assembler.audio_layer(&audio_name, audio_id, audio.time));
         }
-        let group_comp = assembler.composition(width, height, duration_ms, group_layers_spec);
+        let mut group_comp = assembler.composition(width, height, duration_ms, group_layers_spec);
+        group_comp.markers = timing.for_comp(plan.audio.is_some(), true, Vec::new());
+        let group_markers = group_comp.markers.clone();
         layer_folder_items.push(ProjectItem::composition(
             group_id,
             group.name.clone(),
             group_comp,
         ));
-        group_comps.push((group.name.clone(), group_id));
+        group_comps.push((group.name.clone(), group_id, group_markers));
     }
 
-    let mut samples_comp_id: Option<u32> = None;
+    let mut samples_comp_id: Option<(u32, Vec<MarkerSpec>)> = None;
     if !plan.structure.samples.is_empty() {
         if tracking {
             osb_core::progress::report_with_message(
@@ -1101,13 +1335,14 @@ fn build_plan(plan: &ImportPlan, options: &AeBuildOptions) -> Result<AeDocument,
             let audio_name = assembler.display_name(&audio.path);
             layers.push(assembler.audio_layer(&audio_name, audio_id, audio.time));
         }
-        let comp = assembler.composition(width, height, duration_ms, layers);
+        let mut comp = assembler.composition(width, height, duration_ms, layers);
+        comp.markers = timing.for_comp(plan.audio.is_some(), true, Vec::new());
+        samples_comp_id = Some((comp_id, comp.markers.clone()));
         layer_folder_items.push(ProjectItem::composition(
             comp_id,
             plan.structure.samples_name.clone(),
             comp,
         ));
-        samples_comp_id = Some(comp_id);
     }
 
     let layers_folder_name = if plan.structure.layers_bin.is_empty() {
@@ -1121,13 +1356,15 @@ fn build_plan(plan: &ImportPlan, options: &AeBuildOptions) -> Result<AeDocument,
     let main_id = assembler.id();
     let mut main_layers = Vec::new();
     // Top to bottom: samples, osu! layers front to back, then the audio bed.
-    if let Some(samples_id) = samples_comp_id {
+    if let Some((samples_id, markers)) = samples_comp_id {
         let name = plan.structure.samples_name.clone();
-        let reference = assembler.layer_reference(&name, samples_id);
+        let mut reference = assembler.layer_reference(&name, samples_id);
+        reference.markers = markers;
         main_layers.push(reference);
     }
-    for (name, comp_id) in group_comps.iter().rev() {
+    for (name, comp_id, markers) in group_comps.iter().rev() {
         let mut reference = assembler.layer_reference(name, *comp_id);
+        reference.markers = markers.clone();
         reference.audio_enabled = false;
         main_layers.push(reference);
     }
@@ -1137,7 +1374,8 @@ fn build_plan(plan: &ImportPlan, options: &AeBuildOptions) -> Result<AeDocument,
         let layer = assembler.audio_layer(&audio_name, audio_id, audio.time);
         main_layers.push(layer);
     }
-    let main_comp = assembler.composition(width, height, duration_ms, main_layers);
+    let mut main_comp = assembler.composition(width, height, duration_ms, main_layers);
+    main_comp.markers = timing.for_comp(plan.audio.is_some(), true, vec![imported_marker(options)]);
     if tracking {
         osb_core::progress::report_with_message(
             "build",
@@ -1251,4 +1489,43 @@ pub(crate) fn build_aep_typed(request: AeBuildAepRequest) -> Result<AeDocument, 
         }
     };
     build_plan(&plan, &options)
+}
+
+#[cfg(test)]
+mod marker_tests {
+    use super::*;
+
+    #[test]
+    fn labels_sections_and_drops_short_section_text() {
+        let kiai = section_marker(1000.0, 4000.0, KIAI_MARKER, LABEL_FUCHSIA);
+        assert_eq!(
+            (kiai.comment.as_str(), kiai.duration_ms, kiai.label),
+            ("kiai", 3000.0, 13)
+        );
+        let short = section_marker(1000.0, 3999.0, BREAK_MARKER, LABEL_LAVENDER);
+        assert_eq!(
+            (short.comment.as_str(), short.duration_ms, short.label),
+            ("", 2999.0, 5)
+        );
+    }
+
+    #[test]
+    fn merges_markers_at_the_same_time_keeping_imported_first() {
+        let mut imported = MarkerSpec::new(0.0, IMPORTED_MARKER);
+        imported.cue_params = vec![("mapset".into(), "C:/Songs/1".into())];
+        let merged = merge_markers(vec![
+            MarkerSpec::new(5000.0, END_MARKER),
+            section_marker(0.0, 8000.0, KIAI_MARKER, LABEL_FUCHSIA),
+            MarkerSpec::new(0.0, AUDIO_MARKER),
+            imported,
+        ]);
+        assert_eq!(merged.len(), 2);
+        assert_eq!(merged[0].comment, "AeToOsb.imported;kiai;AeToOsb.audio");
+        assert_eq!((merged[0].duration_ms, merged[0].label), (8000.0, 13));
+        assert_eq!(
+            merged[0].cue_params,
+            vec![("mapset".into(), "C:/Songs/1".into())]
+        );
+        assert_eq!(merged[1].comment, END_MARKER);
+    }
 }

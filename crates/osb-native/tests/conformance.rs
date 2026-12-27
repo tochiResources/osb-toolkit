@@ -174,6 +174,97 @@ fn parses_and_writes_after_effects_documents() {
 }
 
 #[test]
+fn marks_the_built_storyboard_main_composition_as_imported() {
+    let osb = "[Events]\nSprite,Foreground,Centre,\"dot.png\",100,100\n F,0,0,1000,1,0\n";
+    let beatmap = std::env::temp_dir().join(format!("osb-marker-{}.osu", std::process::id()));
+    std::fs::write(
+        &beatmap,
+        "osu file format v14\n\n[General]\nMode: 0\n\n[Difficulty]\nSliderMultiplier:1.4\n\n[Events]\n2,1500,4500\n\n[TimingPoints]\n0,500,4,2,0,100,1,0\n1000,-100,4,2,0,100,0,1\n2000,-100,4,2,0,100,0,0\n\n[HitObjects]\n256,192,1000,1,0,0:0:0:0:\n256,192,5000,1,0,0:0:0:0:\n",
+    )
+    .unwrap();
+    let document = call(json!({
+        "op": "AfterEffects.buildAep",
+        "storyboard": parse(osb),
+        "options": {
+            "fps": 30,
+            "beatmapPath": beatmap.to_string_lossy(),
+            "mapsetPath": "C:\\Songs\\1 A - B",
+            "markerParams": { "artist": "A", "title": "B" },
+            "planOptions": { "composition": "Test", "width": 640, "height": 480 }
+        }
+    }));
+    assert!(document.get("error").is_none(), "{document}");
+    let binary = call(json!({ "op": "AfterEffects.writeAep", "document": document }));
+    assert!(binary["report"]["lossless"].as_bool().unwrap(), "{binary}");
+    let project = call(json!({ "op": "AfterEffects.parseAep", "bytes": binary["bytes"] }));
+    let items = project["items"].as_array().unwrap();
+    let marked: Vec<_> = items
+        .iter()
+        .filter(|item| {
+            item["markers"]
+                .as_array()
+                .is_some_and(|markers| markers.iter().any(|m| m["comment"] == "AeToOsb.imported"))
+        })
+        .collect();
+    assert_eq!(marked.len(), 1, "{items:?}");
+    let _ = std::fs::remove_file(&beatmap);
+    assert_eq!(marked[0]["name"], "(Main) Test");
+    let markers: Vec<(String, f64)> = marked[0]["markers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|m| {
+            (
+                m["comment"].as_str().unwrap().to_string(),
+                m["time"].as_f64().unwrap(),
+            )
+        })
+        .collect();
+    assert_eq!(
+        markers,
+        vec![
+            ("AeToOsb.imported".to_string(), 0.0),
+            // The 1 s kiai shares its start with `AeToOsb.start` and has no text.
+            ("AeToOsb.start".to_string(), 1000.0),
+            ("break".to_string(), 1500.0),
+            ("AeToOsb.end".to_string(), 5000.0),
+        ]
+    );
+    let foreground = items
+        .iter()
+        .find(|item| item["name"] == "(Foreground) Test")
+        .expect("foreground composition");
+    let comments: Vec<&str> = foreground["markers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|m| m["comment"].as_str().unwrap())
+        .collect();
+    assert_eq!(comments, ["AeToOsb.start", "break", "AeToOsb.end"]);
+    // "Update Markers From Source": the main comp's layer referencing the
+    // foreground comp carries the same markers, at the same times.
+    let reference = marked[0]["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|layer| layer["name"] == "(Foreground) Test")
+        .expect("foreground layer in the main composition");
+    let layer_markers: Vec<(&str, f64)> = reference["markers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|m| (m["comment"].as_str().unwrap(), m["time"].as_f64().unwrap()))
+        .collect();
+    let comp_markers: Vec<(&str, f64)> = foreground["markers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|m| (m["comment"].as_str().unwrap(), m["time"].as_f64().unwrap()))
+        .collect();
+    assert_eq!(layer_markers, comp_markers);
+}
+
+#[test]
 fn builds_an_executable_aep_from_storyboard_and_plan() {
     let osb = "[Events]\nSprite,Foreground,Centre,\"dot.png\",100,100\n M,0,0,1000,100,200,300,400\n V,0,0,1000,1,1,2,0.5\n R,0,0,1000,0,180\n F,0,0,1000,1,0\n";
     let storyboard = parse(osb);

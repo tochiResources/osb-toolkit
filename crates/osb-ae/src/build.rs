@@ -14,7 +14,7 @@ use crate::AeDocument;
 use crate::build_chunks::*;
 use crate::build_config::{head_bytes, nhed_bytes, nnhd_bytes, svap_bytes};
 pub use crate::build_config::{IccProfile, ProjectConfig, Timebase};
-use crate::build_content::{effect_definitions_chunk, layer_chunk};
+use crate::build_content::{effect_definitions_chunk, layer_chunk, markers_chunk};
 
 /// A project panel item.
 #[derive(Debug, Clone)]
@@ -78,6 +78,8 @@ pub struct CompositionSpec {
     pub display_start_ms: Option<f64>,
     pub renderer: Option<(String, String)>,
     pub layers: Vec<LayerSpec>,
+    /// Composition markers (stored on the comp's `SecL` marker pseudo-layer).
+    pub markers: Vec<MarkerSpec>,
 }
 
 impl Default for CompositionSpec {
@@ -97,6 +99,7 @@ impl Default for CompositionSpec {
             display_start_ms: Some(0.0),
             renderer: None,
             layers: Vec::new(),
+            markers: Vec::new(),
         }
     }
 }
@@ -709,6 +712,9 @@ impl DocumentBuilder {
             layer_blocks.extend(Self::layer_view_block());
         }
         children.splice(pins..pins, layer_blocks);
+        if let Some(markers) = markers_chunk(&composition.markers, &composition.timebase) {
+            Self::insert_comp_markers(children, markers)?;
+        }
         // Viewer pseudo-layer ids must not collide with item or user layer ids.
         for c in children.iter_mut() {
             let lt = c.list_type();
@@ -731,6 +737,30 @@ impl DocumentBuilder {
             }
         }
         Ok(comp)
+    }
+
+    /// Put the comp's `mrst` into its `SecL` ("Markers") pseudo-layer, at the end
+    /// of the root property group like a layer's markers.
+    fn insert_comp_markers(children: &mut [Chunk], markers: Chunk) -> AeResult<()> {
+        let malformed = || crate::error::AeError::Malformed("template SecL has no tdgp".into());
+        let secl = children
+            .iter_mut()
+            .find(|c| c.list_type() == Some(*b"SecL"))
+            .ok_or_else(malformed)?;
+        let crate::tree::Body::List { children: secl, .. } = &mut secl.body else {
+            return Err(malformed());
+        };
+        let root = secl
+            .iter_mut()
+            .find(|c| c.list_type() == Some(*b"tdgp"))
+            .ok_or_else(malformed)?;
+        let crate::tree::Body::List { children: root, .. } = &mut root.body else {
+            return Err(malformed());
+        };
+        // Before the trailing `tdmn "ADBE Group End"`.
+        let end = root.len().saturating_sub(1);
+        root.insert(end, markers);
+        Ok(())
     }
 
     fn build_item(&self, item: &ProjectItem, next_id: &mut u32) -> AeResult<(Chunk, Vec<Chunk>)> {

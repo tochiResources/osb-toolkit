@@ -135,6 +135,7 @@ fn rich_document_bytes() -> Vec<u8> {
         display_start_ms: None,
         renderer: None,
         layers: vec![image, shape, text, camera, light],
+        markers: Vec::new(),
     };
     builder.add_composition(20, "Main", comp);
     builder.build().unwrap().write_aep().unwrap()

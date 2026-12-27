@@ -187,6 +187,15 @@ pub struct AeBuildOptions {
     /// shared command boundary so both keys survive frame snapping (default `0.5`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub keyframe_offset_ms: Option<f64>,
+    /// The beatmap (`.osu`) whose hit objects give the `AeToOsb.start` (first
+    /// hit object) and `AeToOsb.end` (last hit object end) composition markers.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub beatmap_path: Option<String>,
+    /// Extra cue-point parameters for the `AeToOsb.imported` marker on the
+    /// storyboard's main composition (for example `artist`, `title`). The marker
+    /// always carries `mapset` (the mapset folder) when `mapsetPath` is set.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub marker_params: BTreeMap<String, String>,
 }
 
 /// `AfterEffects.buildAep`: build an executable `.aep` document from a

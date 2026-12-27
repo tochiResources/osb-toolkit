@@ -302,6 +302,11 @@ fn sample_builder() -> DocumentBuilder {
         display_start_ms: Some(0.0),
         renderer: Some(("ADBE Classic 3D".to_string(), "Classic 3D".to_string())),
         layers: vec![image, shape, text, camera, light],
+        markers: vec![{
+            let mut marker = MarkerSpec::new(0.0, "AeToOsb.imported");
+            marker.cue_params = vec![("mapset".into(), "C:/Songs/1 A - B".into())];
+            marker
+        }],
     };
     comp.layers[0].parent_id = None;
     builder.add_composition(20, "Main", comp);
@@ -480,6 +485,14 @@ fn builds_project_tree_footage_layers_content_and_roundtrips() {
     assert_eq!((header.width, header.height), (640, 480));
     assert!((header.time_base.frame_rate().unwrap() - 29.97).abs() < 1e-6);
     assert_eq!(header.background, [10, 20, 30]);
+    let comp_markers = comp.markers();
+    assert_eq!(comp_markers.len(), 1);
+    assert_eq!(comp_markers[0].comment, "AeToOsb.imported");
+    assert_eq!(comp_markers[0].time_seconds, 0.0);
+    assert_eq!(
+        comp_markers[0].cue_params,
+        vec![("mapset".into(), "C:/Songs/1 A - B".into())]
+    );
     assert!(header.motion_blur);
     assert_eq!(header.work_area_end_units, Some(35_964));
     let renderer = comp.renderer().unwrap();

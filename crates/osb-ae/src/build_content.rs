@@ -676,7 +676,7 @@ pub(crate) fn layer_chunk(
     Ok(list(b"Layr", children))
 }
 
-fn markers_chunk(markers: &[MarkerSpec], timebase: &Timebase) -> Option<Chunk> {
+pub(crate) fn markers_chunk(markers: &[MarkerSpec], timebase: &Timebase) -> Option<Chunk> {
     if markers.is_empty() {
         return None;
     }
