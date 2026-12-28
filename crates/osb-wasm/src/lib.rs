@@ -3,6 +3,9 @@
 //! `callOpen`, `callNext`, `callClose`); the live `Runtime` class retains the
 //! runtime-handle JSON ABI.
 
+#[cfg(all(target_arch = "wasm32", not(target_feature = "atomics")))]
+mod alloc;
+
 use js_sys::{Function, Uint8Array};
 use osb_native::{runtime_exec, OsbTKRuntime};
 use wasm_bindgen::prelude::*;
