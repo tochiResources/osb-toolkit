@@ -10,4 +10,5 @@ pub mod curve;
 pub mod io;
 pub mod io_wasm;
 pub mod math;
+pub mod memory;
 pub mod progress;

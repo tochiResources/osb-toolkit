@@ -89,3 +89,8 @@ mod tests {
         assert!(next(id).is_err());
     }
 }
+
+/// The number of open sessions.
+pub fn open_count() -> usize {
+    lock().sessions.len()
+}

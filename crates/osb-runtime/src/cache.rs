@@ -1,13 +1,81 @@
 //! Disk-backed artifact cache with a shared in-memory fallback.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::sync::{LazyLock, Mutex};
+
+/// The most bytes the shared memory cache keeps (`osb_core::memory` limits,
+/// configurable per process). The least recently used artifacts are dropped
+/// first, so a long-lived process (a WASM instance, an editor extension) stays
+/// bounded; disk-backed artifacts stay readable from disk.
+fn memory_budget() -> usize {
+    usize::try_from(osb_core::memory::limits().cache_bytes).unwrap_or(usize::MAX)
+}
 
 #[derive(Default)]
 struct SharedState {
     memory: HashMap<String, Vec<u8>>,
+    /// Memory keys from least to most recently used.
+    order: VecDeque<String>,
+    memory_bytes: usize,
     directories: HashSet<String>,
     files: HashSet<String>,
+}
+
+impl SharedState {
+    fn get(&mut self, key: &str) -> Option<Vec<u8>> {
+        let bytes = self.memory.get(key)?.clone();
+        self.touch(key);
+        Some(bytes)
+    }
+
+    fn touch(&mut self, key: &str) {
+        if let Some(position) = self.order.iter().position(|entry| entry == key) {
+            if let Some(entry) = self.order.remove(position) {
+                self.order.push_back(entry);
+            }
+        }
+    }
+
+    fn insert(&mut self, key: String, bytes: Vec<u8>) {
+        self.insert_within(key, bytes, memory_budget());
+    }
+
+    fn insert_within(&mut self, key: String, bytes: Vec<u8>, budget: usize) {
+        self.remove(&key);
+        if bytes.len() > budget {
+            return;
+        }
+        self.memory_bytes += bytes.len();
+        self.order.push_back(key.clone());
+        self.memory.insert(key, bytes);
+        self.evict_to(budget);
+    }
+
+    fn evict_to(&mut self, budget: usize) {
+        while self.memory_bytes > budget {
+            let Some(oldest) = self.order.pop_front() else {
+                break;
+            };
+            if let Some(evicted) = self.memory.remove(&oldest) {
+                self.memory_bytes -= evicted.len();
+            }
+        }
+    }
+
+    fn remove(&mut self, key: &str) {
+        if let Some(bytes) = self.memory.remove(key) {
+            self.memory_bytes -= bytes.len();
+            if let Some(position) = self.order.iter().position(|entry| entry == key) {
+                self.order.remove(position);
+            }
+        }
+    }
+
+    fn clear_memory(&mut self) {
+        self.memory.clear();
+        self.order.clear();
+        self.memory_bytes = 0;
+    }
 }
 
 static SHARED: LazyLock<Mutex<SharedState>> = LazyLock::new(|| Mutex::new(SharedState::default()));
@@ -60,16 +128,16 @@ fn write_disk(directories: &[String], key: &str, bytes: &[u8]) -> Result<Option<
 
 fn shared_load(key: &str, directories: &[String]) -> Option<Vec<u8>> {
     let memory = memory_key(directories, key);
-    if let Ok(shared) = SHARED.lock() {
-        if let Some(bytes) = shared.memory.get(&memory) {
-            return Some(bytes.clone());
+    if let Ok(mut shared) = SHARED.lock() {
+        if let Some(bytes) = shared.get(&memory) {
+            return Some(bytes);
         }
     }
     for directory in directories {
         let path = format!("{directory}/{key}");
         if let Ok(bytes) = osb_core::io::read(&path) {
             if let Ok(mut shared) = SHARED.lock() {
-                shared.memory.insert(memory.clone(), bytes.clone());
+                shared.insert(memory.clone(), bytes.clone());
                 shared.files.insert(path);
             }
             return Some(bytes);
@@ -82,7 +150,7 @@ fn shared_store(key: &str, bytes: &[u8], directories: &[String]) -> Result<(), S
     let memory = memory_key(directories, key);
     let path = write_disk(directories, key, bytes)?;
     if let Ok(mut shared) = SHARED.lock() {
-        shared.memory.insert(memory, bytes.to_vec());
+        shared.insert(memory, bytes.to_vec());
         if let Some(path) = path {
             shared.files.insert(path);
         }
@@ -93,7 +161,7 @@ fn shared_store(key: &str, bytes: &[u8], directories: &[String]) -> Result<(), S
 fn shared_remove(key: &str, directories: &[String]) -> Result<(), String> {
     let memory = memory_key(directories, key);
     if let Ok(mut shared) = SHARED.lock() {
-        shared.memory.remove(&memory);
+        shared.remove(&memory);
         for directory in directories {
             shared.files.remove(&format!("{directory}/{key}"));
         }
@@ -108,6 +176,32 @@ fn shared_remove(key: &str, directories: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+/// The bytes and entries the shared memory cache holds.
+pub fn memory_usage() -> (u64, u64) {
+    let shared = SHARED.lock().unwrap_or_else(|error| error.into_inner());
+    (shared.memory_bytes as u64, shared.memory.len() as u64)
+}
+
+/// Shrink the shared memory cache to the current budget (after the limits
+/// changed). Returns the bytes released.
+pub fn enforce_memory_budget() -> u64 {
+    let mut shared = SHARED.lock().unwrap_or_else(|error| error.into_inner());
+    let before = shared.memory_bytes;
+    shared.evict_to(memory_budget());
+    (before - shared.memory_bytes) as u64
+}
+
+/// Drop the shared memory cache, keeping disk artifacts. Returns the bytes
+/// released.
+pub fn release_memory() -> u64 {
+    let mut shared = SHARED.lock().unwrap_or_else(|error| error.into_inner());
+    let released = shared.memory_bytes as u64;
+    shared.clear_memory();
+    shared.memory.shrink_to_fit();
+    shared.order.shrink_to_fit();
+    released
+}
+
 /// Clear the process-wide shared memory cache and every disk cache artifact
 /// written or read through it. Returns the number of removed artifacts.
 pub fn clear_shared() -> Result<u32, String> {
@@ -115,7 +209,7 @@ pub fn clear_shared() -> Result<u32, String> {
         let mut shared = SHARED
             .lock()
             .map_err(|_| "cache lock poisoned".to_string())?;
-        shared.memory.clear();
+        shared.clear_memory();
         let files: Vec<String> = shared.files.drain().collect();
         let directories = shared.directories.clone();
         (files, directories)
@@ -423,5 +517,36 @@ mod tests {
         clear_shared().unwrap();
         assert!(!directory.join("apply-generate-test.json").exists());
         assert!(shared_load("apply-generate-test.json", &dirs).is_none());
+    }
+
+    #[test]
+    fn shared_memory_evicts_least_recently_used_past_the_budget() {
+        const MEMORY_BUDGET: usize = 4 * 1024;
+        let mut state = SharedState::default();
+        let chunk = MEMORY_BUDGET / 4;
+        for key in ["a", "b", "c", "d"] {
+            state.insert_within(key.to_string(), vec![0; chunk], MEMORY_BUDGET);
+        }
+        assert_eq!(state.memory_bytes, MEMORY_BUDGET);
+        // Reading `a` makes `b` the least recently used entry.
+        assert!(state.get("a").is_some());
+        state.insert_within("e".to_string(), vec![0; chunk], MEMORY_BUDGET);
+        assert!(state.memory.contains_key("a"));
+        assert!(!state.memory.contains_key("b"));
+        assert_eq!(state.memory_bytes, MEMORY_BUDGET);
+        // Artifacts larger than the whole budget are not kept in memory.
+        state.insert_within(
+            "huge".to_string(),
+            vec![0; MEMORY_BUDGET + 1],
+            MEMORY_BUDGET,
+        );
+        assert!(!state.memory.contains_key("huge"));
+        state.remove("a");
+        assert_eq!(state.memory_bytes, MEMORY_BUDGET - chunk);
+        state.clear_memory();
+        assert_eq!(
+            (state.memory.len(), state.order.len(), state.memory_bytes),
+            (0, 0, 0)
+        );
     }
 }

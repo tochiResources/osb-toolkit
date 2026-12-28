@@ -98,6 +98,11 @@ struct Databases {
 
 static DATABASES: LazyLock<Mutex<Databases>> = LazyLock::new(Mutex::default);
 
+/// The number of open database handles.
+pub fn open_count() -> usize {
+    databases().open.len()
+}
+
 fn databases() -> MutexGuard<'static, Databases> {
     DATABASES.lock().unwrap_or_else(|error| error.into_inner())
 }

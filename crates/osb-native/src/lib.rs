@@ -19,6 +19,7 @@ mod helpers;
 mod interop_ops;
 mod json;
 mod math_ops;
+mod memory;
 mod napi;
 mod object3d_ops;
 pub mod op_ids;

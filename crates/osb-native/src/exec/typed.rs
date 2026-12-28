@@ -39,6 +39,13 @@ pub(super) fn dispatch(op_id: u32, request: &[u8]) -> Option<String> {
             version: env!("CARGO_PKG_VERSION").to_string(),
         }),
         OP_ENGINE_WIRE_PROTOCOL => to_json(&crate::wire::WireProtocolInfo::current()),
+        OP_ENGINE_MEMORY_USAGE => to_json(&crate::memory::usage()),
+        OP_ENGINE_CONFIGURE_MEMORY => {
+            decode_call::<osb_api::EngineConfigureMemoryRequest>(request, |update| {
+                to_json(&crate::memory::configure(update))
+            })
+        }
+        OP_ENGINE_RELEASE_MEMORY => to_json(&crate::memory::release()),
         OP_PARSING_PARSE_STORYBOARD => {
             decode_call::<osb_api::ParseStoryboardRequest>(request, |r| {
                 super::parse_storyboard_typed_with_options(&r.text, r.detect_loops.unwrap_or(true))

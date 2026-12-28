@@ -45,6 +45,11 @@ fn stream_lock() -> std::sync::MutexGuard<'static, HashMap<String, Session>> {
     STREAMS.lock().unwrap_or_else(|error| error.into_inner())
 }
 
+/// The number of open read/write stream sessions.
+pub fn open_stream_count() -> usize {
+    stream_lock().len()
+}
+
 fn stream_error(id: &str, message: &str) -> Error {
     Error::new(
         PathBuf::from(id),

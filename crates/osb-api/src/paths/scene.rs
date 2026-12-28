@@ -14,6 +14,40 @@ pub(crate) fn version() {}
 
 #[utoipa::path(
     post,
+    path = "/bridge/Engine.memoryUsage",
+    tag = "Engine",
+    operation_id = "Engine.memoryUsage",
+    description = "Report what the toolkit holds in memory: cached bytes and entries, the reserved WASM linear memory (WASM only), open stateful handles and the current memory limits.",
+    responses((status = 200, description = "The memory usage", body = crate::MemoryUsage))
+)]
+#[allow(dead_code)]
+pub(crate) fn engine_memory_usage() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Engine.configureMemory",
+    tag = "Engine",
+    operation_id = "Engine.configureMemory",
+    description = "Change the process-wide memory limits: the cache cap (applied at once) and when an idle runtime releases retained memory. Native SDKs drop their caches; the WASM SDK starts a fresh instance when no handle is open. Absent fields keep their value.",
+    request_body = crate::EngineConfigureMemoryRequest,
+    responses((status = 200, description = "The effective limits", body = crate::MemoryLimits))
+)]
+#[allow(dead_code)]
+pub(crate) fn engine_configure_memory() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Engine.releaseMemory",
+    tag = "Engine",
+    operation_id = "Engine.releaseMemory",
+    description = "Drop the toolkit's in-memory caches now (disk caches are kept).",
+    responses((status = 200, description = "The released bytes", body = crate::MemoryRelease))
+)]
+#[allow(dead_code)]
+pub(crate) fn engine_release_memory() {}
+
+#[utoipa::path(
+    post,
     path = "/bridge/Object3d.stateAt",
     tag = "Object3d",
     operation_id = "Object3d.stateAt",

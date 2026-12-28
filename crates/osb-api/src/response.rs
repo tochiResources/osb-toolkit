@@ -172,3 +172,64 @@ pub struct ErrorResult {
     /// A human-readable error message.
     pub error: String,
 }
+
+/// The toolkit's memory limits (`Engine.configureMemory`, `Engine.memoryUsage`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct MemoryLimits {
+    /// The most bytes the in-memory caches keep (default 256 MiB; `0`
+    /// disables them).
+    pub cache_bytes: u64,
+    /// Release memory once an idle runtime retains at least this many bytes
+    /// (default 1 GiB; `0` = never). Native SDKs compare it with the cached
+    /// bytes and drop the caches; the WASM SDK compares it with the reserved
+    /// linear memory and starts a fresh instance.
+    pub recycle_bytes: u64,
+    /// How long the runtime must be idle before that release, in milliseconds
+    /// (default 60000; `0` = never).
+    pub recycle_idle_ms: u64,
+}
+
+/// `Engine.configureMemory`: the limits to change; absent fields keep their value.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct EngineConfigureMemoryRequest {
+    /// The most bytes the in-memory caches keep (`0` disables them).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cache_bytes: Option<u64>,
+    /// Release memory once an idle runtime retains at least this many bytes
+    /// (`0` = never).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub recycle_bytes: Option<u64>,
+    /// How long the runtime must be idle before that release, in milliseconds
+    /// (`0` = never).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub recycle_idle_ms: Option<u64>,
+}
+
+/// `Engine.memoryUsage`: what the toolkit holds.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct MemoryUsage {
+    /// Bytes held by the in-memory caches.
+    pub cache_bytes: u64,
+    /// Entries in the in-memory caches.
+    pub cache_entries: u64,
+    /// The reserved memory where the platform reports it (the WASM linear
+    /// memory size); absent on native targets.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reserved_bytes: Option<u64>,
+    /// Open stateful handles (SQLite databases, streams, call sessions) that a
+    /// runtime restart would lose.
+    pub open_handles: u64,
+    /// The current limits.
+    pub limits: MemoryLimits,
+}
+
+/// `Engine.releaseMemory`: what was released.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct MemoryRelease {
+    /// Bytes dropped from the in-memory caches.
+    pub released_bytes: u64,
+}
