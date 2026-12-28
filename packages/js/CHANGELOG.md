@@ -1,8 +1,21 @@
 # Changelog
 
-## 0.19.0 (December 2026)
+## 0.19.1 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Refactors</summary>
+
+#### Codegen
+- Drop unused imports and emit 4-space indented stateless TypeScript ([#aa5ae90](https://github.com/tochiResources/osb-toolkit/commit/aa5ae90) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.19.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -11,9 +24,6 @@
 - Drop the hand-written SDK runtimes, speed up media exports and comment the examples ([#ae8b620](https://github.com/tochiResources/osb-toolkit/commit/ae8b620) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.18.1 (December 2026)
 

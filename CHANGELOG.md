@@ -1,8 +1,49 @@
 # Changelog
 
-## 0.19.1 (December 2026)
+## 0.19.2 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Bug fixes</summary>
+
+#### Sdk
+- Pin the release `osb-native` library in the SDK benchmarks ([#a3dba12](https://github.com/tochiResources/osb-toolkit/commit/a3dba12) by [T0chi](https://github.com/T0chi))
+
+#### Cpp
+- Build the C++ examples against the generated `StoryboardOptions` and transactions ([#6b4b411](https://github.com/tochiResources/osb-toolkit/commit/6b4b411) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Refactors</summary>
+
+- Clear every `clippy` warning and `rustfmt` the generated `op_ids.rs` ([#baa551c](https://github.com/tochiResources/osb-toolkit/commit/baa551c) by [T0chi](https://github.com/T0chi))
+
+#### Codegen
+- Drop unused imports and emit 4-space indented stateless TypeScript ([#aa5ae90](https://github.com/tochiResources/osb-toolkit/commit/aa5ae90) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Documentation</summary>
+
+- Refresh the media export benchmark results ([#36f901a](https://github.com/tochiResources/osb-toolkit/commit/36f901a) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Chores</summary>
+
+#### Openapi
+- Bump the SDK specs, reference and Rust examples lockfile to `0.19.0` ([#a80c5e5](https://github.com/tochiResources/osb-toolkit/commit/a80c5e5) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.19.1 (December 2026)
 
 <details>
 <summary>CI</summary>
@@ -10,9 +51,6 @@
 - Build only `packages/*` in `build:packages` and quote the OpenAPI generator properties ([#51c4aba](https://github.com/tochiResources/osb-toolkit/commit/51c4aba) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.19.0 (December 2026)
 

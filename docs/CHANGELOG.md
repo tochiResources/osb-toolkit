@@ -1,8 +1,44 @@
 # Changelog
 
-## 0.18.0 (December 2026)
+## 0.18.1 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Bug fixes</summary>
+
+#### Cpp
+- Build the C++ examples against the generated `StoryboardOptions` and transactions ([#6b4b411](https://github.com/tochiResources/osb-toolkit/commit/6b4b411) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Refactors</summary>
+
+#### Codegen
+- Drop unused imports and emit 4-space indented stateless TypeScript ([#aa5ae90](https://github.com/tochiResources/osb-toolkit/commit/aa5ae90) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Documentation</summary>
+
+- Refresh the media export benchmark results ([#36f901a](https://github.com/tochiResources/osb-toolkit/commit/36f901a) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Chores</summary>
+
+#### Openapi
+- Bump the SDK specs, reference and Rust examples lockfile to `0.19.0` ([#a80c5e5](https://github.com/tochiResources/osb-toolkit/commit/a80c5e5) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.18.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -11,9 +47,6 @@
 - Drop the hand-written SDK runtimes, speed up media exports and comment the examples ([#ae8b620](https://github.com/tochiResources/osb-toolkit/commit/ae8b620) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.17.3 (December 2026)
 
