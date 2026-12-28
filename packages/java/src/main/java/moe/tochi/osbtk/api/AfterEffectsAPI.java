@@ -27,6 +27,8 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import moe.tochi.osbtk.model.AeBuildAepFileRequest;
+import moe.tochi.osbtk.model.AeBuildAepFileResult;
 import moe.tochi.osbtk.model.AeBuildAepRequest;
 import moe.tochi.osbtk.model.AeDocument;
 import moe.tochi.osbtk.model.AeDocumentParseRequest;
@@ -205,6 +207,133 @@ public class AfterEffectsAPI {
 
         okhttp3.Call localVarCall = buildAepValidateBeforeCall(aeBuildAepRequest, _callback);
         Type localVarReturnType = new TypeToken<AeDocument>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for buildAepFile
+     * @param aeBuildAepFileRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written path, size and loss report </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call buildAepFileCall(@javax.annotation.Nonnull AeBuildAepFileRequest aeBuildAepFileRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = aeBuildAepFileRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/AfterEffects.buildAepFile";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call buildAepFileValidateBeforeCall(@javax.annotation.Nonnull AeBuildAepFileRequest aeBuildAepFileRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'aeBuildAepFileRequest' is set
+        if (aeBuildAepFileRequest == null) {
+            throw new ApiException("Missing the required parameter 'aeBuildAepFileRequest' when calling buildAepFile(Async)");
+        }
+
+        return buildAepFileCall(aeBuildAepFileRequest, _callback);
+
+    }
+
+    /**
+     * Build an After Effects project from a storyboard model or an import plan and write it to &#x60;path&#x60; as a binary &#x60;.aep&#x60; in one call. Unlike &#x60;AfterEffects.buildAep&#x60; followed by &#x60;AfterEffects.writeAep&#x60;, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+     * Build an After Effects project from a storyboard model or an import plan and write it to &#x60;path&#x60; as a binary &#x60;.aep&#x60; in one call. Unlike &#x60;AfterEffects.buildAep&#x60; followed by &#x60;AfterEffects.writeAep&#x60;, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+     * @param aeBuildAepFileRequest  (required)
+     * @return AeBuildAepFileResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written path, size and loss report </td><td>  -  </td></tr>
+     </table>
+     */
+    public AeBuildAepFileResult buildAepFile(@javax.annotation.Nonnull AeBuildAepFileRequest aeBuildAepFileRequest) throws ApiException {
+        ApiResponse<AeBuildAepFileResult> localVarResp = _buildAepFileWithHttpInfo(aeBuildAepFileRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Build an After Effects project from a storyboard model or an import plan and write it to &#x60;path&#x60; as a binary &#x60;.aep&#x60; in one call. Unlike &#x60;AfterEffects.buildAep&#x60; followed by &#x60;AfterEffects.writeAep&#x60;, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+     * Build an After Effects project from a storyboard model or an import plan and write it to &#x60;path&#x60; as a binary &#x60;.aep&#x60; in one call. Unlike &#x60;AfterEffects.buildAep&#x60; followed by &#x60;AfterEffects.writeAep&#x60;, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+     * @param aeBuildAepFileRequest  (required)
+     * @return ApiResponse&lt;AeBuildAepFileResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written path, size and loss report </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<AeBuildAepFileResult> _buildAepFileWithHttpInfo(@javax.annotation.Nonnull AeBuildAepFileRequest aeBuildAepFileRequest) throws ApiException {
+        okhttp3.Call localVarCall = buildAepFileValidateBeforeCall(aeBuildAepFileRequest, null);
+        Type localVarReturnType = new TypeToken<AeBuildAepFileResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Build an After Effects project from a storyboard model or an import plan and write it to &#x60;path&#x60; as a binary &#x60;.aep&#x60; in one call. Unlike &#x60;AfterEffects.buildAep&#x60; followed by &#x60;AfterEffects.writeAep&#x60;, the document tree never leaves the toolkit, which keeps memory use down for large storyboards. (asynchronously)
+     * Build an After Effects project from a storyboard model or an import plan and write it to &#x60;path&#x60; as a binary &#x60;.aep&#x60; in one call. Unlike &#x60;AfterEffects.buildAep&#x60; followed by &#x60;AfterEffects.writeAep&#x60;, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+     * @param aeBuildAepFileRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written path, size and loss report </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call buildAepFileAsync(@javax.annotation.Nonnull AeBuildAepFileRequest aeBuildAepFileRequest, final ApiCallback<AeBuildAepFileResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = buildAepFileValidateBeforeCall(aeBuildAepFileRequest, _callback);
+        Type localVarReturnType = new TypeToken<AeBuildAepFileResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

@@ -35,13 +35,17 @@ import {
  */
 export interface AeBakeResult {
     /**
+     * The baked storyboard as `.osb` text, when `exportSettings` was given.
+     */
+    osb?: string | null;
+    /**
      * Generated textures, unsupported features, loops and mapped markers.
      */
     report: AeBakeReport;
     /**
-     * The baked storyboard.
+     * The baked storyboard (absent when `exportSettings` asked for `osb`).
      */
-    storyboard: Storyboard;
+    storyboard?: Storyboard | null;
 }
 
 
@@ -50,7 +54,6 @@ export interface AeBakeResult {
  */
 export function instanceOfAeBakeResult(value: object): value is AeBakeResult {
     if (!('report' in value) || value['report'] === undefined) return false;
-    if (!('storyboard' in value) || value['storyboard'] === undefined) return false;
     return true;
 }
 
@@ -70,8 +73,9 @@ export function AeBakeResultFromWireTyped(json: any, ignoreDiscriminator: boolea
     }
     return {
         
+        'osb': json['osb'] === undefined ? undefined : json['osb'] === null ? null : json['osb'],
         'report': AeBakeReportFromWire(json['report']),
-        'storyboard': StoryboardFromWire(json['storyboard']),
+        'storyboard': json['storyboard'] === undefined ? undefined : json['storyboard'] === null ? null : StoryboardFromWire(json['storyboard']),
     };
 }
 
@@ -92,6 +96,7 @@ export function AeBakeResultToWireTyped(value?: AeBakeResult | null, ignoreDiscr
 
     return {
         
+        'osb': value['osb'],
         'report': AeBakeReportToWire(value['report']),
         'storyboard': StoryboardToWire(value['storyboard']),
     };

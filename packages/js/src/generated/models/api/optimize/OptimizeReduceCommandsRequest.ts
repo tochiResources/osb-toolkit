@@ -27,6 +27,13 @@ import {
     EasingBakeToWire,
     EasingBakeToWireTyped,
 } from '../../easing/EasingBake';
+import type { ExportSettings } from '../../io/ExportSettings';
+import {
+    ExportSettingsFromWire,
+    ExportSettingsFromWireTyped,
+    ExportSettingsToWire,
+    ExportSettingsToWireTyped,
+} from '../../io/ExportSettings';
 import type { Storyboard } from '../../storyboard/Storyboard';
 import {
     StoryboardFromWire,
@@ -43,17 +50,31 @@ import {
  */
 export interface OptimizeReduceCommandsRequest {
     /**
+     * Detect repeating commands as loops when parsing `text` (default `true`).
+     */
+    detectLoops?: boolean | null;
+    /**
      * Converts selected easings into sampled linear commands (disabled by default).
      */
     easingBake?: EasingBake | null;
+    /**
+     * Export the reduced storyboard as `.osb` text with these settings and
+     * return `osb` instead of `storyboard`.
+     */
+    exportSettings?: ExportSettings | null;
     /**
      * The per-kind sampling (the generate defaults when absent).
      */
     sampling?: CommandSampling | null;
     /**
-     * The storyboard model.
+     * The storyboard model. Give `text` instead to parse, reduce and (with
+     * `exportSettings`) export in one call.
      */
-    storyboard: Storyboard;
+    storyboard?: Storyboard | null;
+    /**
+     * `.osb` or `.osu` text to parse (alternative to `storyboard`).
+     */
+    text?: string | null;
     /**
      * The sample step in milliseconds when the sampling sets none (default `16`).
      */
@@ -65,7 +86,6 @@ export interface OptimizeReduceCommandsRequest {
  * Type guard that checks whether `value` matches `OptimizeReduceCommandsRequest`.
  */
 export function instanceOfOptimizeReduceCommandsRequest(value: object): value is OptimizeReduceCommandsRequest {
-    if (!('storyboard' in value) || value['storyboard'] === undefined) return false;
     return true;
 }
 
@@ -85,9 +105,12 @@ export function OptimizeReduceCommandsRequestFromWireTyped(json: any, ignoreDisc
     }
     return {
         
+        'detectLoops': json['detectLoops'] === undefined ? undefined : json['detectLoops'] === null ? null : json['detectLoops'],
         'easingBake': json['easingBake'] === undefined ? undefined : json['easingBake'] === null ? null : EasingBakeFromWire(json['easingBake']),
+        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsFromWire(json['exportSettings']),
         'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : CommandSamplingFromWire(json['sampling']),
-        'storyboard': StoryboardFromWire(json['storyboard']),
+        'storyboard': json['storyboard'] === undefined ? undefined : json['storyboard'] === null ? null : StoryboardFromWire(json['storyboard']),
+        'text': json['text'] === undefined ? undefined : json['text'] === null ? null : json['text'],
         'timeStep': json['timeStep'] === undefined ? undefined : json['timeStep'] === null ? null : json['timeStep'],
     };
 }
@@ -109,9 +132,12 @@ export function OptimizeReduceCommandsRequestToWireTyped(value?: OptimizeReduceC
 
     return {
         
+        'detectLoops': value['detectLoops'],
         'easingBake': EasingBakeToWire(value['easingBake']),
+        'exportSettings': ExportSettingsToWire(value['exportSettings']),
         'sampling': CommandSamplingToWire(value['sampling']),
         'storyboard': StoryboardToWire(value['storyboard']),
+        'text': value['text'],
         'timeStep': value['timeStep'],
     };
 }

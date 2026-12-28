@@ -22,17 +22,31 @@ pub struct ImportPlanCreateRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub options: Option<Option<Box<models::ImportPlanOptions>>>,
-    /// The storyboard to import (e.g. from `Parsing.parseStoryboard`).
-    #[serde(rename = "storyboard")]
-    pub storyboard: Box<models::Storyboard>,
+    /// The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give `text` instead to parse and plan in one call.
+    #[serde(
+        rename = "storyboard",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub storyboard: Option<Option<Box<models::Storyboard>>>,
+    /// The `.osb` or `.osu` text to parse and plan (alternative to `storyboard`), honouring `options.detectLoops`.
+    #[serde(
+        rename = "text",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub text: Option<Option<String>>,
 }
 
 impl ImportPlanCreateRequest {
     /// `ImportPlan.create`.
-    pub fn new(storyboard: models::Storyboard) -> ImportPlanCreateRequest {
+    pub fn new() -> ImportPlanCreateRequest {
         ImportPlanCreateRequest {
             options: None,
-            storyboard: Box::new(storyboard),
+            storyboard: None,
+            text: None,
         }
     }
 }

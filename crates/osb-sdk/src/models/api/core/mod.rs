@@ -10,6 +10,8 @@ mod box2_result;
 pub use self::box2_result::Box2Result;
 mod box2_size_request;
 pub use self::box2_size_request::Box2SizeRequest;
+mod engine_configure_memory_request;
+pub use self::engine_configure_memory_request::EngineConfigureMemoryRequest;
 mod error_result;
 pub use self::error_result::ErrorResult;
 mod get_origin_vector_request;

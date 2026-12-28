@@ -107,6 +107,12 @@ class BeatmapCreateRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "breaks",
+            "combo_colors",
+            "hit_objects",
+            "timing_points",
         ])
 
         _dict = self.model_dump(
@@ -116,25 +122,25 @@ class BeatmapCreateRequest(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in breaks (list)
         _items = []
-        if self.breaks:
+        if self.breaks is not None:
             for _item_breaks in self.breaks:
                 _items.append(_item_breaks.to_dict() if _item_breaks is not None else None)
             _dict['breaks'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in combo_colors (list)
         _items = []
-        if self.combo_colors:
+        if self.combo_colors is not None:
             for _item_combo_colors in self.combo_colors:
                 _items.append(_item_combo_colors.to_dict() if _item_combo_colors is not None else None)
             _dict['comboColors'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in hit_objects (list)
         _items = []
-        if self.hit_objects:
+        if self.hit_objects is not None:
             for _item_hit_objects in self.hit_objects:
                 _items.append(_item_hit_objects.to_dict() if _item_hit_objects is not None else None)
             _dict['hitObjects'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in timing_points (list)
         _items = []
-        if self.timing_points:
+        if self.timing_points is not None:
             for _item_timing_points in self.timing_points:
                 _items.append(_item_timing_points.to_dict() if _item_timing_points is not None else None)
             _dict['timingPoints'] = _items

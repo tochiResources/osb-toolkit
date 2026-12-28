@@ -93,6 +93,10 @@ class Vector2ReflectRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "normal",
+            "vector",
         ])
 
         _dict = self.model_dump(
@@ -101,10 +105,10 @@ class Vector2ReflectRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of normal
-        if self.normal:
+        if self.normal is not None:
             _dict['normal'] = self.normal.to_dict()
         # override the default output from pydantic by calling `to_dict()` of vector
-        if self.vector:
+        if self.vector is not None:
             _dict['vector'] = self.vector.to_dict()
         return _dict
 

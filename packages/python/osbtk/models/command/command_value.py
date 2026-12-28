@@ -26,7 +26,7 @@ from osbtk.models.command.command_value_vector2 import CommandValueVector2
 from osbtk.models.command.parameter_value import ParameterValue
 from osbtk.models.core.vector2 import Vector2
 from pydantic import StrictStr, Field
-from typing import Union, List, Set, Optional, Dict
+from typing import ClassVar, Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
 COMMANDVALUE_ONE_OF_SCHEMAS = ["CommandValueColor", "CommandValueNone", "CommandValueParameter", "CommandValueScalar", "CommandValueVector2"]
@@ -46,7 +46,7 @@ class CommandValue(BaseModel):
     # data type: CommandValueNone
     oneof_schema_5_validator: Optional[CommandValueNone] = None
     actual_instance: Optional[Union[CommandValueColor, CommandValueNone, CommandValueParameter, CommandValueScalar, CommandValueVector2]] = None
-    one_of_schemas: Set[str] = { "CommandValueColor", "CommandValueNone", "CommandValueParameter", "CommandValueScalar", "CommandValueVector2" }
+    one_of_schemas: ClassVar[Set[str]] = { "CommandValueColor", "CommandValueNone", "CommandValueParameter", "CommandValueScalar", "CommandValueVector2" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -105,6 +105,18 @@ class CommandValue(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Union[str, Dict[str, Any]]) -> Self:
+        # Tagged branches decode directly; anything else tries every branch.
+        if isinstance(obj, dict):
+            if obj.get("kind") == "scalar":
+                return cls.model_construct(actual_instance=CommandValueScalar.from_dict(obj))
+            if obj.get("kind") == "vector2":
+                return cls.model_construct(actual_instance=CommandValueVector2.from_dict(obj))
+            if obj.get("kind") == "color":
+                return cls.model_construct(actual_instance=CommandValueColor.from_dict(obj))
+            if obj.get("kind") == "parameter":
+                return cls.model_construct(actual_instance=CommandValueParameter.from_dict(obj))
+            if obj.get("kind") == "none":
+                return cls.model_construct(actual_instance=CommandValueNone.from_dict(obj))
         return cls.from_json(json.dumps(obj))
 
     @classmethod

@@ -141,6 +141,14 @@ class CreateColorGradingRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "color_wheels_highlights_wheel",
+            "color_wheels_midtones_wheel",
+            "color_wheels_shadows_wheel",
+            "creative_adjustments_highlight_tint",
+            "creative_adjustments_shadow_tint",
+            "hsl_secondary_correction_correction_wheel",
         ])
 
         _dict = self.model_dump(
@@ -149,22 +157,22 @@ class CreateColorGradingRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of color_wheels_highlights_wheel
-        if self.color_wheels_highlights_wheel:
+        if self.color_wheels_highlights_wheel is not None:
             _dict['colorWheelsHighlightsWheel'] = self.color_wheels_highlights_wheel.to_dict()
         # override the default output from pydantic by calling `to_dict()` of color_wheels_midtones_wheel
-        if self.color_wheels_midtones_wheel:
+        if self.color_wheels_midtones_wheel is not None:
             _dict['colorWheelsMidtonesWheel'] = self.color_wheels_midtones_wheel.to_dict()
         # override the default output from pydantic by calling `to_dict()` of color_wheels_shadows_wheel
-        if self.color_wheels_shadows_wheel:
+        if self.color_wheels_shadows_wheel is not None:
             _dict['colorWheelsShadowsWheel'] = self.color_wheels_shadows_wheel.to_dict()
         # override the default output from pydantic by calling `to_dict()` of creative_adjustments_highlight_tint
-        if self.creative_adjustments_highlight_tint:
+        if self.creative_adjustments_highlight_tint is not None:
             _dict['creativeAdjustmentsHighlightTint'] = self.creative_adjustments_highlight_tint.to_dict()
         # override the default output from pydantic by calling `to_dict()` of creative_adjustments_shadow_tint
-        if self.creative_adjustments_shadow_tint:
+        if self.creative_adjustments_shadow_tint is not None:
             _dict['creativeAdjustmentsShadowTint'] = self.creative_adjustments_shadow_tint.to_dict()
         # override the default output from pydantic by calling `to_dict()` of hsl_secondary_correction_correction_wheel
-        if self.hsl_secondary_correction_correction_wheel:
+        if self.hsl_secondary_correction_correction_wheel is not None:
             _dict['hslSecondaryCorrectionCorrectionWheel'] = self.hsl_secondary_correction_correction_wheel.to_dict()
         # set to None if basic_correction_input_lut (nullable) is None
         # and model_fields_set contains the field

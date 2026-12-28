@@ -80,6 +80,10 @@ class CreateDirectionalSmearRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "var_from",
+            "to",
         ])
 
         _dict = self.model_dump(
@@ -88,10 +92,10 @@ class CreateDirectionalSmearRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of var_from
-        if self.var_from:
+        if self.var_from is not None:
             _dict['from'] = self.var_from.to_dict()
         # override the default output from pydantic by calling `to_dict()` of to
-        if self.to:
+        if self.to is not None:
             _dict['to'] = self.to.to_dict()
         # set to None if var_from (nullable) is None
         # and model_fields_set contains the field

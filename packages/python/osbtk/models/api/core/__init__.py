@@ -10,6 +10,7 @@ _EXPORTS = {
     "Box2FromCenterSizeRequest": "box2_from_center_size_request",
     "Box2Result": "box2_result",
     "Box2SizeRequest": "box2_size_request",
+    "EngineConfigureMemoryRequest": "engine_configure_memory_request",
     "ErrorResult": "error_result",
     "GetOriginVectorRequest": "get_origin_vector_request",
     "HelperRequest": "helper_request",

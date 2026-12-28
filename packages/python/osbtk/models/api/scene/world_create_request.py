@@ -95,6 +95,22 @@ class WorldCreateRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "children",
+            "color",
+            "opacity",
+            "orientation",
+            "pivot",
+            "position",
+            "rotation",
+            "rotation_x",
+            "rotation_y",
+            "rotation_z",
+            "scale",
+            "space",
+            "timeline",
+            "z_depth",
         ])
 
         _dict = self.model_dump(
@@ -104,79 +120,79 @@ class WorldCreateRequest(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in children (list)
         _items = []
-        if self.children:
+        if self.children is not None:
             for _item_children in self.children:
                 _items.append(_item_children.to_dict() if _item_children is not None else None)
             _dict['children'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in color (list)
         _items = []
-        if self.color:
+        if self.color is not None:
             for _item_color in self.color:
                 _items.append(_item_color.to_dict() if _item_color is not None else None)
             _dict['color'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in opacity (list)
         _items = []
-        if self.opacity:
+        if self.opacity is not None:
             for _item_opacity in self.opacity:
                 _items.append(_item_opacity.to_dict() if _item_opacity is not None else None)
             _dict['opacity'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in orientation (list)
         _items = []
-        if self.orientation:
+        if self.orientation is not None:
             for _item_orientation in self.orientation:
                 _items.append(_item_orientation.to_dict() if _item_orientation is not None else None)
             _dict['orientation'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in pivot (list)
         _items = []
-        if self.pivot:
+        if self.pivot is not None:
             for _item_pivot in self.pivot:
                 _items.append(_item_pivot.to_dict() if _item_pivot is not None else None)
             _dict['pivot'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in position (list)
         _items = []
-        if self.position:
+        if self.position is not None:
             for _item_position in self.position:
                 _items.append(_item_position.to_dict() if _item_position is not None else None)
             _dict['position'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in rotation (list)
         _items = []
-        if self.rotation:
+        if self.rotation is not None:
             for _item_rotation in self.rotation:
                 _items.append(_item_rotation.to_dict() if _item_rotation is not None else None)
             _dict['rotation'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in rotation_x (list)
         _items = []
-        if self.rotation_x:
+        if self.rotation_x is not None:
             for _item_rotation_x in self.rotation_x:
                 _items.append(_item_rotation_x.to_dict() if _item_rotation_x is not None else None)
             _dict['rotationX'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in rotation_y (list)
         _items = []
-        if self.rotation_y:
+        if self.rotation_y is not None:
             for _item_rotation_y in self.rotation_y:
                 _items.append(_item_rotation_y.to_dict() if _item_rotation_y is not None else None)
             _dict['rotationY'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in rotation_z (list)
         _items = []
-        if self.rotation_z:
+        if self.rotation_z is not None:
             for _item_rotation_z in self.rotation_z:
                 _items.append(_item_rotation_z.to_dict() if _item_rotation_z is not None else None)
             _dict['rotationZ'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in scale (list)
         _items = []
-        if self.scale:
+        if self.scale is not None:
             for _item_scale in self.scale:
                 _items.append(_item_scale.to_dict() if _item_scale is not None else None)
             _dict['scale'] = _items
         # override the default output from pydantic by calling `to_dict()` of space
-        if self.space:
+        if self.space is not None:
             _dict['space'] = self.space.to_dict()
         # override the default output from pydantic by calling `to_dict()` of timeline
-        if self.timeline:
+        if self.timeline is not None:
             _dict['timeline'] = self.timeline.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in z_depth (list)
         _items = []
-        if self.z_depth:
+        if self.z_depth is not None:
             for _item_z_depth in self.z_depth:
                 _items.append(_item_z_depth.to_dict() if _item_z_depth is not None else None)
             _dict['zDepth'] = _items

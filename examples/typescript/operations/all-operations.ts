@@ -54,6 +54,13 @@ export const OPERATIONS: OperationCoverage[] = [
         call: 'client.method(options)',
     },
     {
+        operation: 'AfterEffects.buildAepFile',
+        tag: 'AfterEffects',
+        client: 'client',
+        method: 'buildAepFile',
+        call: 'client.method(options)',
+    },
+    {
         operation: 'AfterEffects.clearCache',
         tag: 'AfterEffects',
         client: 'client',
@@ -2389,6 +2396,27 @@ export const OPERATIONS: OperationCoverage[] = [
         tag: 'EffectLayer3d',
         client: 'client',
         method: 'removeEffects',
+        call: 'client.method(options)',
+    },
+    {
+        operation: 'Engine.configureMemory',
+        tag: 'Engine',
+        client: 'client',
+        method: 'configureMemory',
+        call: 'client.method(options)',
+    },
+    {
+        operation: 'Engine.memoryUsage',
+        tag: 'Engine',
+        client: 'client',
+        method: 'memoryUsage',
+        call: 'client.method(options)',
+    },
+    {
+        operation: 'Engine.releaseMemory',
+        tag: 'Engine',
+        client: 'client',
+        method: 'releaseMemory',
         call: 'client.method(options)',
     },
     {

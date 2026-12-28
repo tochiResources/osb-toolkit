@@ -86,6 +86,10 @@ class CreateWriteOnRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "brush_position",
+            "color",
         ])
 
         _dict = self.model_dump(
@@ -94,10 +98,10 @@ class CreateWriteOnRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of brush_position
-        if self.brush_position:
+        if self.brush_position is not None:
             _dict['brushPosition'] = self.brush_position.to_dict()
         # override the default output from pydantic by calling `to_dict()` of color
-        if self.color:
+        if self.color is not None:
             _dict['color'] = self.color.to_dict()
         # set to None if brush_hardness (nullable) is None
         # and model_fields_set contains the field

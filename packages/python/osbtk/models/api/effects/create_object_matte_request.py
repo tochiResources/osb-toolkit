@@ -88,6 +88,11 @@ class CreateObjectMatteRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "box_bottom_right",
+            "box_top_left",
+            "object_point",
         ])
 
         _dict = self.model_dump(
@@ -96,13 +101,13 @@ class CreateObjectMatteRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of box_bottom_right
-        if self.box_bottom_right:
+        if self.box_bottom_right is not None:
             _dict['boxBottomRight'] = self.box_bottom_right.to_dict()
         # override the default output from pydantic by calling `to_dict()` of box_top_left
-        if self.box_top_left:
+        if self.box_top_left is not None:
             _dict['boxTopLeft'] = self.box_top_left.to_dict()
         # override the default output from pydantic by calling `to_dict()` of object_point
-        if self.object_point:
+        if self.object_point is not None:
             _dict['objectPoint'] = self.object_point.to_dict()
         # set to None if box_bottom_right (nullable) is None
         # and model_fields_set contains the field

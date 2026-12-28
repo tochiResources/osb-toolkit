@@ -22,6 +22,14 @@ pub struct AeBuildOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub beatmap_path: Option<Option<String>>,
+    /// Add the `beatmapPath` beatmap's editor bookmarks as comment-less markers on every composition, for segmenting the timeline (default `false`).
+    #[serde(
+        rename = "bookmarkMarkers",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub bookmark_markers: Option<Option<bool>>,
     /// Composition frame rate in frames per second (default `60`).
     #[serde(
         rename = "fps",
@@ -38,6 +46,14 @@ pub struct AeBuildOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub keyframe_offset_ms: Option<Option<f64>>,
+    /// Keep storyboard loops (`L` groups) as loops (default `true`): the first iteration is keyed and a property expression tagged `// AeToOsb.loop` repeats it, so baking the project back restores the `L` group. Loops that share a channel with other commands in their time range, or that hold `P`/colour commands, are always expanded into keyframes. `false` expands every loop.
+    #[serde(
+        rename = "loopExpressions",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub loop_expressions: Option<Option<bool>>,
     /// Mapset folder used to resolve relative footage, audio and sample paths and read their dimensions. Paths stay as written when unset.
     #[serde(
         rename = "mapsetPath",
@@ -80,8 +96,10 @@ impl AeBuildOptions {
     pub fn new() -> AeBuildOptions {
         AeBuildOptions {
             beatmap_path: None,
+            bookmark_markers: None,
             fps: None,
             keyframe_offset_ms: None,
+            loop_expressions: None,
             mapset_path: None,
             marker_params: None,
             max_layers_per_comp: None,

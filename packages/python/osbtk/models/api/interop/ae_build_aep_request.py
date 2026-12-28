@@ -80,6 +80,11 @@ class AeBuildAepRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "options",
+            "plan",
+            "storyboard",
         ])
 
         _dict = self.model_dump(
@@ -88,13 +93,13 @@ class AeBuildAepRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of options
-        if self.options:
+        if self.options is not None:
             _dict['options'] = self.options.to_dict()
         # override the default output from pydantic by calling `to_dict()` of plan
-        if self.plan:
+        if self.plan is not None:
             _dict['plan'] = self.plan.to_dict()
         # override the default output from pydantic by calling `to_dict()` of storyboard
-        if self.storyboard:
+        if self.storyboard is not None:
             _dict['storyboard'] = self.storyboard.to_dict()
         # set to None if options (nullable) is None
         # and model_fields_set contains the field

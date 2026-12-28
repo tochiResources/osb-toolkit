@@ -114,6 +114,14 @@ class FrameStatsReport(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "peak_batches",
+            "peak_commands",
+            "peak_hidden_commands",
+            "peak_screen_fill",
+            "peak_sprites",
+            "peak_texture_memory",
         ])
 
         _dict = self.model_dump(
@@ -122,22 +130,22 @@ class FrameStatsReport(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of peak_batches
-        if self.peak_batches:
+        if self.peak_batches is not None:
             _dict['peakBatches'] = self.peak_batches.to_dict()
         # override the default output from pydantic by calling `to_dict()` of peak_commands
-        if self.peak_commands:
+        if self.peak_commands is not None:
             _dict['peakCommands'] = self.peak_commands.to_dict()
         # override the default output from pydantic by calling `to_dict()` of peak_hidden_commands
-        if self.peak_hidden_commands:
+        if self.peak_hidden_commands is not None:
             _dict['peakHiddenCommands'] = self.peak_hidden_commands.to_dict()
         # override the default output from pydantic by calling `to_dict()` of peak_screen_fill
-        if self.peak_screen_fill:
+        if self.peak_screen_fill is not None:
             _dict['peakScreenFill'] = self.peak_screen_fill.to_dict()
         # override the default output from pydantic by calling `to_dict()` of peak_sprites
-        if self.peak_sprites:
+        if self.peak_sprites is not None:
             _dict['peakSprites'] = self.peak_sprites.to_dict()
         # override the default output from pydantic by calling `to_dict()` of peak_texture_memory
-        if self.peak_texture_memory:
+        if self.peak_texture_memory is not None:
             _dict['peakTextureMemory'] = self.peak_texture_memory.to_dict()
         return _dict
 

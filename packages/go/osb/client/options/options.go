@@ -26,6 +26,24 @@ func NewAdapterRegisterOptions(adapter osb.AdapterDescriptor) AdapterRegisterOpt
 	return AdapterRegisterOptions{Adapter: adapter}
 }
 
+// `AfterEffects.buildAepFile`: build an `.aep` from a storyboard or an import
+// plan and write it to `path` in one call, without returning the document.
+type AeBuildAepFileOptions struct {
+	// Build options.
+	Options *osb.AeBuildOptions
+	// The `.aep` file to write. Missing parent folders are created.
+	Path string
+	// An already planned import (alternative to `storyboard`).
+	Plan *osb.ImportPlan
+	// The storyboard model to plan and convert (alternative to `plan`).
+	Storyboard *osb.Storyboard
+}
+
+// NewAeBuildAepFileOptions creates AeBuildAepFileOptions with its required fields populated.
+func NewAeBuildAepFileOptions(path string) AeBuildAepFileOptions {
+	return AeBuildAepFileOptions{Path: path}
+}
+
 // `AfterEffects.buildAep`: build an executable `.aep` document from a
 // storyboard or an import plan.
 type AeBuildAepOptions struct {
@@ -10066,6 +10084,18 @@ func NewEncodeVideoOptions(inputPattern string, output string, fps float64) Enco
 	return EncodeVideoOptions{InputPattern: inputPattern, Output: output, Fps: fps}
 }
 
+// `Engine.configureMemory`: the limits to change; absent fields keep their value.
+type EngineConfigureMemoryOptions struct {
+	// The most bytes the in-memory caches keep (`0` disables them).
+	CacheBytes *int64
+	// Release memory once an idle runtime retains at least this many bytes
+	// (`0` = never).
+	RecycleBytes *int64
+	// How long the runtime must be idle before that release, in milliseconds
+	// (`0` = never).
+	RecycleIdleMs *int64
+}
+
 // A direct `.osb` export request from raw text.
 type ExportOsbOptions struct {
 	// Optional writer/export settings.
@@ -10942,13 +10972,12 @@ func NewImportPlanBaseNameOptions(mapset string) ImportPlanBaseNameOptions {
 type ImportPlanCreateOptions struct {
 	// The plan options.
 	Options *osb.ImportPlanOptions
-	// The storyboard to import (e.g. from `Parsing.parseStoryboard`).
-	Storyboard osb.Storyboard
-}
-
-// NewImportPlanCreateOptions creates ImportPlanCreateOptions with its required fields populated.
-func NewImportPlanCreateOptions(storyboard osb.Storyboard) ImportPlanCreateOptions {
-	return ImportPlanCreateOptions{Storyboard: storyboard}
+	// The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give
+	// `text` instead to parse and plan in one call.
+	Storyboard *osb.Storyboard
+	// The `.osb` or `.osu` text to parse and plan (alternative to
+	// `storyboard`), honouring `options.detectLoops`.
+	Text *string
 }
 
 // `ImportPlan.estimate`.
@@ -10966,18 +10995,20 @@ func NewImportPlanEstimateOptions(plan osb.ImportPlan) ImportPlanEstimateOptions
 
 // `ImportPlan.fromAeProject`.
 type ImportPlanFromAeProjectOptions struct {
+	// `ImportPlan.bakeAeProject` only: also export the baked storyboard as
+	// `.osb` text with these settings and return `osb` instead of `storyboard`.
+	ExportSettings *osb.ExportSettings
 	// Generate options applied to the layers' keyframes before baking: per-kind
 	// sampling, kind filters, easing intensities, offsets and loops.
 	Generate *osb.GenerateOptions
 	// The baking options.
 	Options *osb.AeStoryboardOptions
 	// The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
-	Project osb.AeProject
-}
-
-// NewImportPlanFromAeProjectOptions creates ImportPlanFromAeProjectOptions with its required fields populated.
-func NewImportPlanFromAeProjectOptions(project osb.AeProject) ImportPlanFromAeProjectOptions {
-	return ImportPlanFromAeProjectOptions{Project: project}
+	// Give `snapshot` instead to parse a live snapshot and bake in one call.
+	Project *osb.AeProject
+	// Live After Effects rows to parse with the default parse options
+	// (alternative to `project`, as `AfterEffects.parseLive` would).
+	Snapshot *osb.AeLiveSnapshot
 }
 
 // Whether a rotated sprite's bounding box intersects the widescreen
@@ -13765,19 +13796,22 @@ func NewOptimizeOsuOptions(text string) OptimizeOsuOptions {
 // `Optimize.reduceCommands`: resample and simplify an existing storyboard's
 // commands with the generate sampling (per kind; loops and triggers kept).
 type OptimizeReduceCommandsOptions struct {
+	// Detect repeating commands as loops when parsing `text` (default `true`).
+	DetectLoops *bool
 	// Converts selected easings into sampled linear commands (disabled by default).
 	EasingBake *osb.EasingBake
+	// Export the reduced storyboard as `.osb` text with these settings and
+	// return `osb` instead of `storyboard`.
+	ExportSettings *osb.ExportSettings
 	// The per-kind sampling (the generate defaults when absent).
 	Sampling *osb.CommandSampling
-	// The storyboard model.
-	Storyboard osb.Storyboard
+	// The storyboard model. Give `text` instead to parse, reduce and (with
+	// `exportSettings`) export in one call.
+	Storyboard *osb.Storyboard
+	// `.osb` or `.osu` text to parse (alternative to `storyboard`).
+	Text *string
 	// The sample step in milliseconds when the sampling sets none (default `16`).
 	TimeStep *float64
-}
-
-// NewOptimizeReduceCommandsOptions creates OptimizeReduceCommandsOptions with its required fields populated.
-func NewOptimizeReduceCommandsOptions(storyboard osb.Storyboard) OptimizeReduceCommandsOptions {
-	return OptimizeReduceCommandsOptions{Storyboard: storyboard}
 }
 
 // `Optimize.reduceKeyframes`: simplify a keyframe list on its own.
@@ -14045,6 +14079,10 @@ type ProjectPackFolderOptions struct {
 	// Extra files (e.g. the After Effects project), replacing collected files
 	// with the same path.
 	ExtraEntries []osb.ArchiveEntry
+	// Extra files read from disk (e.g. a large After Effects project), so
+	// their bytes are not sent with the request. They replace collected
+	// files and `extra_entries` with the same path.
+	ExtraFiles []osb.ArchiveFile
 	// The gzip level (0-9, default 6).
 	Level *int32
 	// The manifest file name (`osbp.yaml` by default).

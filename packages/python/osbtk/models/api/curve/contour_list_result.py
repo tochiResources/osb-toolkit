@@ -89,6 +89,9 @@ class ContourListResult(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "contours",
         ])
 
         _dict = self.model_dump(
@@ -98,7 +101,7 @@ class ContourListResult(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in contours (list of list)
         _items = []
-        if self.contours:
+        if self.contours is not None:
             for _item_contours in self.contours:
                 _items.append(
                      [_inner_item.to_dict() if _inner_item is not None else None for _inner_item in _item_contours] if _item_contours is not None else None

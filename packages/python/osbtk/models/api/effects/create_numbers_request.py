@@ -90,6 +90,11 @@ class CreateNumbersRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "fill_and_stroke_fill_color",
+            "fill_and_stroke_position",
+            "fill_and_stroke_stroke_color",
         ])
 
         _dict = self.model_dump(
@@ -98,13 +103,13 @@ class CreateNumbersRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of fill_and_stroke_fill_color
-        if self.fill_and_stroke_fill_color:
+        if self.fill_and_stroke_fill_color is not None:
             _dict['fillAndStrokeFillColor'] = self.fill_and_stroke_fill_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of fill_and_stroke_position
-        if self.fill_and_stroke_position:
+        if self.fill_and_stroke_position is not None:
             _dict['fillAndStrokePosition'] = self.fill_and_stroke_position.to_dict()
         # override the default output from pydantic by calling `to_dict()` of fill_and_stroke_stroke_color
-        if self.fill_and_stroke_stroke_color:
+        if self.fill_and_stroke_stroke_color is not None:
             _dict['fillAndStrokeStrokeColor'] = self.fill_and_stroke_stroke_color.to_dict()
         # set to None if composite_on_original (nullable) is None
         # and model_fields_set contains the field

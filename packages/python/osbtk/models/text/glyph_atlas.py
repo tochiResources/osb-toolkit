@@ -77,6 +77,9 @@ class GlyphAtlas(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "glyphs",
         ])
 
         _dict = self.model_dump(
@@ -86,7 +89,7 @@ class GlyphAtlas(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each value in glyphs (dict)
         _field_dict = {}
-        if self.glyphs:
+        if self.glyphs is not None:
             for _key_glyphs in self.glyphs:
                 _field_dict[_key_glyphs] = self.glyphs[_key_glyphs].to_dict() if self.glyphs[_key_glyphs] is not None else None
             _dict['glyphs'] = _field_dict

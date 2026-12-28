@@ -96,6 +96,11 @@ class AeProject(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "adobe_cache",
+            "diagnostics",
+            "items",
         ])
 
         _dict = self.model_dump(
@@ -104,17 +109,17 @@ class AeProject(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of adobe_cache
-        if self.adobe_cache:
+        if self.adobe_cache is not None:
             _dict['adobeCache'] = self.adobe_cache.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in diagnostics (list)
         _items = []
-        if self.diagnostics:
+        if self.diagnostics is not None:
             for _item_diagnostics in self.diagnostics:
                 _items.append(_item_diagnostics.to_dict() if _item_diagnostics is not None else None)
             _dict['diagnostics'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in items (list)
         _items = []
-        if self.items:
+        if self.items is not None:
             for _item_items in self.items:
                 _items.append(_item_items.to_dict() if _item_items is not None else None)
             _dict['items'] = _items

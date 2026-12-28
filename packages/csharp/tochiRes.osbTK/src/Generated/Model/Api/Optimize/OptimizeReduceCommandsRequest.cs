@@ -37,36 +37,30 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="OptimizeReduceCommandsRequest" /> class.
         /// </summary>
-        [JsonConstructorAttribute]
-        protected OptimizeReduceCommandsRequest() { }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="OptimizeReduceCommandsRequest" /> class.
-        /// </summary>
+        /// <param name="detectLoops">Detect repeating commands as loops when parsing &#x60;text&#x60; (default &#x60;true&#x60;)..</param>
         /// <param name="easingBake">Converts selected easings into sampled linear commands (disabled by default)..</param>
+        /// <param name="exportSettings">Export the reduced storyboard as &#x60;.osb&#x60; text with these settings and return &#x60;osb&#x60; instead of &#x60;storyboard&#x60;..</param>
         /// <param name="sampling">The per-kind sampling (the generate defaults when absent)..</param>
-        /// <param name="storyboard">The storyboard model. (required).</param>
+        /// <param name="storyboard">The storyboard model. Give &#x60;text&#x60; instead to parse, reduce and (with &#x60;exportSettings&#x60;) export in one call..</param>
+        /// <param name="text">&#x60;.osb&#x60; or &#x60;.osu&#x60; text to parse (alternative to &#x60;storyboard&#x60;)..</param>
         /// <param name="timeStep">The sample step in milliseconds when the sampling sets none (default &#x60;16&#x60;)..</param>
-        public OptimizeReduceCommandsRequest(EasingBake easingBake = default, CommandSampling sampling = default, Storyboard storyboard = default, double? timeStep = default)
+        public OptimizeReduceCommandsRequest(bool? detectLoops = default, EasingBake easingBake = default, ExportSettings exportSettings = default, CommandSampling sampling = default, Storyboard storyboard = default, string text = default, double? timeStep = default)
         {
-            // to ensure "storyboard" is required (not null)
-            if (storyboard == null)
-            {
-                throw new ArgumentNullException("storyboard is a required property for OptimizeReduceCommandsRequest and cannot be null");
-            }
-            this.Storyboard = storyboard;
+            this.DetectLoops = detectLoops;
             this.EasingBake = easingBake;
+            this.ExportSettings = exportSettings;
             this.Sampling = sampling;
+            this.Storyboard = storyboard;
+            this.Text = text;
             this.TimeStep = timeStep;
         }
 
         /// <summary>
-        /// Initializes a new instance of OptimizeReduceCommandsRequest with its required fields.
+        /// Detect repeating commands as loops when parsing &#x60;text&#x60; (default &#x60;true&#x60;).
         /// </summary>
-        /// <param name="Storyboard">The Storyboard value.</param>
-        public OptimizeReduceCommandsRequest(Storyboard Storyboard)
-        {
-            this.Storyboard = Storyboard;
-        }
+        /// <value>Detect repeating commands as loops when parsing &#x60;text&#x60; (default &#x60;true&#x60;).</value>
+        [DataMember(Name = "detectLoops", EmitDefaultValue = true)]
+        public bool? DetectLoops { get; set; }
 
         /// <summary>
         /// Converts selected easings into sampled linear commands (disabled by default).
@@ -76,6 +70,13 @@ namespace tochiRes.osbTK.Model
         public EasingBake EasingBake { get; set; }
 
         /// <summary>
+        /// Export the reduced storyboard as &#x60;.osb&#x60; text with these settings and return &#x60;osb&#x60; instead of &#x60;storyboard&#x60;.
+        /// </summary>
+        /// <value>Export the reduced storyboard as &#x60;.osb&#x60; text with these settings and return &#x60;osb&#x60; instead of &#x60;storyboard&#x60;.</value>
+        [DataMember(Name = "exportSettings", EmitDefaultValue = true)]
+        public ExportSettings ExportSettings { get; set; }
+
+        /// <summary>
         /// The per-kind sampling (the generate defaults when absent).
         /// </summary>
         /// <value>The per-kind sampling (the generate defaults when absent).</value>
@@ -83,11 +84,18 @@ namespace tochiRes.osbTK.Model
         public CommandSampling Sampling { get; set; }
 
         /// <summary>
-        /// The storyboard model.
+        /// The storyboard model. Give &#x60;text&#x60; instead to parse, reduce and (with &#x60;exportSettings&#x60;) export in one call.
         /// </summary>
-        /// <value>The storyboard model.</value>
-        [DataMember(Name = "storyboard", IsRequired = true, EmitDefaultValue = true)]
+        /// <value>The storyboard model. Give &#x60;text&#x60; instead to parse, reduce and (with &#x60;exportSettings&#x60;) export in one call.</value>
+        [DataMember(Name = "storyboard", EmitDefaultValue = true)]
         public Storyboard Storyboard { get; set; }
+
+        /// <summary>
+        /// &#x60;.osb&#x60; or &#x60;.osu&#x60; text to parse (alternative to &#x60;storyboard&#x60;).
+        /// </summary>
+        /// <value>&#x60;.osb&#x60; or &#x60;.osu&#x60; text to parse (alternative to &#x60;storyboard&#x60;).</value>
+        [DataMember(Name = "text", EmitDefaultValue = true)]
+        public string Text { get; set; }
 
         /// <summary>
         /// The sample step in milliseconds when the sampling sets none (default &#x60;16&#x60;).
@@ -104,9 +112,12 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class OptimizeReduceCommandsRequest {\n");
+            sb.Append("  DetectLoops: ").Append(DetectLoops).Append("\n");
             sb.Append("  EasingBake: ").Append(EasingBake).Append("\n");
+            sb.Append("  ExportSettings: ").Append(ExportSettings).Append("\n");
             sb.Append("  Sampling: ").Append(Sampling).Append("\n");
             sb.Append("  Storyboard: ").Append(Storyboard).Append("\n");
+            sb.Append("  Text: ").Append(Text).Append("\n");
             sb.Append("  TimeStep: ").Append(TimeStep).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

@@ -84,6 +84,11 @@ class CreateEllipseRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "center",
+            "inside_color",
+            "outside_color",
         ])
 
         _dict = self.model_dump(
@@ -92,13 +97,13 @@ class CreateEllipseRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of center
-        if self.center:
+        if self.center is not None:
             _dict['center'] = self.center.to_dict()
         # override the default output from pydantic by calling `to_dict()` of inside_color
-        if self.inside_color:
+        if self.inside_color is not None:
             _dict['insideColor'] = self.inside_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of outside_color
-        if self.outside_color:
+        if self.outside_color is not None:
             _dict['outsideColor'] = self.outside_color.to_dict()
         # set to None if center (nullable) is None
         # and model_fields_set contains the field

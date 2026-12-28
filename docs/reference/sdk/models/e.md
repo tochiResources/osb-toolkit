@@ -483,6 +483,16 @@ An image-sequence encoding request (frames -&gt; video).
 | `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go)                                | `string`                                                     | yes      | The output video path.                                                                                  |
 | `pixelFormat` (TypeScript, WebAssembly, Java, Python) · `PixelFormat` (C#, Go) · `pixel_format` (Rust, C++)    | [PixelFormat](/reference/sdk/models/p#PixelFormat) \| `null` |          | The output pixel format (default `yuv420p`).                                                            |
 
+## EngineConfigureMemoryRequest {#EngineConfigureMemoryRequest}
+
+`Engine.configureMemory`: the limits to change; absent fields keep their value.
+
+| Name                                                                                                               | Type                | Required | Description                                                                           |
+| ------------------------------------------------------------------------------------------------------------------ | ------------------- | -------- | ------------------------------------------------------------------------------------- |
+| `cacheBytes` (TypeScript, WebAssembly, Java, Python) · `CacheBytes` (C#, Go) · `cache_bytes` (Rust, C++)           | `integer` \| `null` |          | The most bytes the in-memory caches keep (`0` disables them).                         |
+| `recycleBytes` (TypeScript, WebAssembly, Java, Python) · `RecycleBytes` (C#, Go) · `recycle_bytes` (Rust, C++)     | `integer` \| `null` |          | Release memory once an idle runtime retains at least this many bytes (`0` = never).   |
+| `recycleIdleMs` (TypeScript, WebAssembly, Java, Python) · `RecycleIdleMs` (C#, Go) · `recycle_idle_ms` (Rust, C++) | `integer` \| `null` |          | How long the runtime must be idle before that release, in milliseconds (`0` = never). |
+
 ## ErrorResult {#ErrorResult}
 
 The error envelope returned when an operation fails.

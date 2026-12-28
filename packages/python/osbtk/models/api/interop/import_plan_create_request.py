@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from osbtk.models.interop.import_plan_options import ImportPlanOptions
 from osbtk.models.storyboard.storyboard import Storyboard
@@ -25,16 +25,14 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-_MODEL_FIELD_UNSET: Any = object()
-
-
 class ImportPlanCreateRequest(BaseModel):
     """
     `ImportPlan.create`.
     """ # noqa: E501
     options: Optional[ImportPlanOptions] = Field(default=None, description="The plan options.")
-    storyboard: Storyboard = Field(description="The storyboard to import (e.g. from `Parsing.parseStoryboard`).")
-    __properties: ClassVar[List[str]] = ["options", "storyboard"]
+    storyboard: Optional[Storyboard] = Field(default=None, description="The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give `text` instead to parse and plan in one call.")
+    text: Optional[StrictStr] = Field(default=None, description="The `.osb` or `.osu` text to parse and plan (alternative to `storyboard`), honouring `options.detectLoops`.")
+    __properties: ClassVar[List[str]] = ["options", "storyboard", "text"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -43,16 +41,6 @@ class ImportPlanCreateRequest(BaseModel):
         protected_namespaces=(),
     )
 
-
-    def __init__(
-        self,
-        storyboard: Storyboard = _MODEL_FIELD_UNSET,
-        **data: Any,
-    ) -> None:
-        """Initializes the model with its required fields populated."""
-        if storyboard is not _MODEL_FIELD_UNSET:
-            data["storyboard"] = storyboard
-        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -91,6 +79,10 @@ class ImportPlanCreateRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "options",
+            "storyboard",
         ])
 
         _dict = self.model_dump(
@@ -99,15 +91,25 @@ class ImportPlanCreateRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of options
-        if self.options:
+        if self.options is not None:
             _dict['options'] = self.options.to_dict()
         # override the default output from pydantic by calling `to_dict()` of storyboard
-        if self.storyboard:
+        if self.storyboard is not None:
             _dict['storyboard'] = self.storyboard.to_dict()
         # set to None if options (nullable) is None
         # and model_fields_set contains the field
         if self.options is None and "options" in self.model_fields_set:
             _dict['options'] = None
+
+        # set to None if storyboard (nullable) is None
+        # and model_fields_set contains the field
+        if self.storyboard is None and "storyboard" in self.model_fields_set:
+            _dict['storyboard'] = None
+
+        # set to None if text (nullable) is None
+        # and model_fields_set contains the field
+        if self.text is None and "text" in self.model_fields_set:
+            _dict['text'] = None
 
         return _dict
 
@@ -122,7 +124,8 @@ class ImportPlanCreateRequest(BaseModel):
 
         _obj = cls.model_validate({
             "options": ImportPlanOptions.from_dict(obj["options"]) if obj.get("options") is not None else None,
-            "storyboard": Storyboard.from_dict(obj["storyboard"]) if obj.get("storyboard") is not None else None
+            "storyboard": Storyboard.from_dict(obj["storyboard"]) if obj.get("storyboard") is not None else None,
+            "text": obj.get("text")
         })
         return _obj
 

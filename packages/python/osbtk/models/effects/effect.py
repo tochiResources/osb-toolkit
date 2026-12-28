@@ -83,6 +83,9 @@ class Effect(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "active_spans",
         ])
 
         _dict = self.model_dump(
@@ -92,7 +95,7 @@ class Effect(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in active_spans (list)
         _items = []
-        if self.active_spans:
+        if self.active_spans is not None:
             for _item_active_spans in self.active_spans:
                 _items.append(_item_active_spans.to_dict() if _item_active_spans is not None else None)
             _dict['activeSpans'] = _items

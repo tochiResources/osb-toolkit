@@ -97,6 +97,10 @@ class Vector3LerpRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "a",
+            "b",
         ])
 
         _dict = self.model_dump(
@@ -105,10 +109,10 @@ class Vector3LerpRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of a
-        if self.a:
+        if self.a is not None:
             _dict['a'] = self.a.to_dict()
         # override the default output from pydantic by calling `to_dict()` of b
-        if self.b:
+        if self.b is not None:
             _dict['b'] = self.b.to_dict()
         return _dict
 

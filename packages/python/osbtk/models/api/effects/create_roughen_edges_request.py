@@ -89,6 +89,10 @@ class CreateRoughenEdgesRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "edge_color",
+            "offset",
         ])
 
         _dict = self.model_dump(
@@ -97,10 +101,10 @@ class CreateRoughenEdgesRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of edge_color
-        if self.edge_color:
+        if self.edge_color is not None:
             _dict['edgeColor'] = self.edge_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of offset
-        if self.offset:
+        if self.offset is not None:
             _dict['offset'] = self.offset.to_dict()
         # set to None if border (nullable) is None
         # and model_fields_set contains the field

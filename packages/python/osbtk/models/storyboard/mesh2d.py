@@ -96,6 +96,10 @@ class Mesh2d(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "faces",
+            "vertices",
         ])
 
         _dict = self.model_dump(
@@ -105,13 +109,13 @@ class Mesh2d(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in faces (list)
         _items = []
-        if self.faces:
+        if self.faces is not None:
             for _item_faces in self.faces:
                 _items.append(_item_faces.to_dict() if _item_faces is not None else None)
             _dict['faces'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in vertices (list)
         _items = []
-        if self.vertices:
+        if self.vertices is not None:
             for _item_vertices in self.vertices:
                 _items.append(_item_vertices.to_dict() if _item_vertices is not None else None)
             _dict['vertices'] = _items

@@ -81,6 +81,10 @@ class Scene2d(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "root",
+            "timelines",
         ])
 
         _dict = self.model_dump(
@@ -89,11 +93,11 @@ class Scene2d(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of root
-        if self.root:
+        if self.root is not None:
             _dict['root'] = self.root.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in timelines (list)
         _items = []
-        if self.timelines:
+        if self.timelines is not None:
             for _item_timelines in self.timelines:
                 _items.append(_item_timelines.to_dict() if _item_timelines is not None else None)
             _dict['timelines'] = _items

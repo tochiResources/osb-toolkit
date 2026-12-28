@@ -96,6 +96,9 @@ class GameplayOptions(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "elements",
         ])
 
         _dict = self.model_dump(
@@ -104,7 +107,7 @@ class GameplayOptions(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of elements
-        if self.elements:
+        if self.elements is not None:
             _dict['elements'] = self.elements.to_dict()
         # set to None if layer (nullable) is None
         # and model_fields_set contains the field

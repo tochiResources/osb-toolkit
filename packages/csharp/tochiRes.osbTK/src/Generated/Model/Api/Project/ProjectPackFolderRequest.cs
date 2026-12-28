@@ -43,11 +43,12 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="ProjectPackFolderRequest" /> class.
         /// </summary>
         /// <param name="extraEntries">Extra files (e.g. the After Effects project), replacing collected files with the same path..</param>
+        /// <param name="extraFiles">Extra files read from disk (e.g. a large After Effects project), so their bytes are not sent with the request. They replace collected files and &#x60;extra_entries&#x60; with the same path..</param>
         /// <param name="level">The gzip level (0-9, default 6)..</param>
         /// <param name="manifestFile">The manifest file name (&#x60;osbp.yaml&#x60; by default)..</param>
         /// <param name="output">Write the archive to this file instead of returning its bytes..</param>
         /// <param name="root">The project root. (required).</param>
-        public ProjectPackFolderRequest(List<ArchiveEntry> extraEntries = default, int? level = default, string manifestFile = default, string output = default, string root = default)
+        public ProjectPackFolderRequest(List<ArchiveEntry> extraEntries = default, List<ArchiveFile> extraFiles = default, int? level = default, string manifestFile = default, string output = default, string root = default)
         {
             // to ensure "root" is required (not null)
             if (root == null)
@@ -56,6 +57,7 @@ namespace tochiRes.osbTK.Model
             }
             this.Root = root;
             this.ExtraEntries = extraEntries;
+            this.ExtraFiles = extraFiles;
             this.Level = level;
             this.ManifestFile = manifestFile;
             this.Output = output;
@@ -76,6 +78,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Extra files (e.g. the After Effects project), replacing collected files with the same path.</value>
         [DataMember(Name = "extraEntries", EmitDefaultValue = false)]
         public List<ArchiveEntry> ExtraEntries { get; set; }
+
+        /// <summary>
+        /// Extra files read from disk (e.g. a large After Effects project), so their bytes are not sent with the request. They replace collected files and &#x60;extra_entries&#x60; with the same path.
+        /// </summary>
+        /// <value>Extra files read from disk (e.g. a large After Effects project), so their bytes are not sent with the request. They replace collected files and &#x60;extra_entries&#x60; with the same path.</value>
+        [DataMember(Name = "extraFiles", EmitDefaultValue = false)]
+        public List<ArchiveFile> ExtraFiles { get; set; }
 
         /// <summary>
         /// The gzip level (0-9, default 6).
@@ -114,6 +123,7 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class ProjectPackFolderRequest {\n");
             sb.Append("  ExtraEntries: ").Append(ExtraEntries).Append("\n");
+            sb.Append("  ExtraFiles: ").Append(ExtraFiles).Append("\n");
             sb.Append("  Level: ").Append(Level).Append("\n");
             sb.Append("  ManifestFile: ").Append(ManifestFile).Append("\n");
             sb.Append("  Output: ").Append(Output).Append("\n");

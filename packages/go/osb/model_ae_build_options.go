@@ -21,10 +21,14 @@ var _ MappedNullable = &AeBuildOptions{}
 type AeBuildOptions struct {
 	// The beatmap (`.osu`) whose hit objects give the `AeToOsb.start` (first hit object) and `AeToOsb.end` (last hit object end) composition markers.
 	BeatmapPath NullableString `json:"beatmapPath,omitempty"`
+	// Add the `beatmapPath` beatmap's editor bookmarks as comment-less markers on every composition, for segmenting the timeline (default `false`).
+	BookmarkMarkers NullableBool `json:"bookmarkMarkers,omitempty"`
 	// Composition frame rate in frames per second (default `60`).
 	Fps NullableFloat64 `json:"fps,omitempty"`
 	// Milliseconds to pull a key back before a value discontinuity at a shared command boundary so both keys survive frame snapping (default `0.5`).
 	KeyframeOffsetMs NullableFloat64 `json:"keyframeOffsetMs,omitempty"`
+	// Keep storyboard loops (`L` groups) as loops (default `true`): the first iteration is keyed and a property expression tagged `// AeToOsb.loop` repeats it, so baking the project back restores the `L` group. Loops that share a channel with other commands in their time range, or that hold `P`/colour commands, are always expanded into keyframes. `false` expands every loop.
+	LoopExpressions NullableBool `json:"loopExpressions,omitempty"`
 	// Mapset folder used to resolve relative footage, audio and sample paths and read their dimensions. Paths stay as written when unset.
 	MapsetPath NullableString `json:"mapsetPath,omitempty"`
 	// Extra cue-point parameters for the `AeToOsb.imported` marker on the storyboard's main composition (for example `artist`, `title`). The marker always carries `mapset` (the mapset folder) when `mapsetPath` is set.
@@ -95,6 +99,49 @@ func (o *AeBuildOptions) SetBeatmapPathNil() {
 // UnsetBeatmapPath ensures that no value is present for BeatmapPath, not even an explicit nil
 func (o *AeBuildOptions) UnsetBeatmapPath() {
 	o.BeatmapPath.Unset()
+}
+
+// GetBookmarkMarkers returns the BookmarkMarkers field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeBuildOptions) GetBookmarkMarkers() bool {
+	if o == nil || IsNil(o.BookmarkMarkers.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.BookmarkMarkers.Get()
+}
+
+// GetBookmarkMarkersOk returns a tuple with the BookmarkMarkers field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeBuildOptions) GetBookmarkMarkersOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.BookmarkMarkers.Get(), o.BookmarkMarkers.IsSet()
+}
+
+// HasBookmarkMarkers returns a boolean if a field has been set.
+func (o *AeBuildOptions) HasBookmarkMarkers() bool {
+	if o != nil && o.BookmarkMarkers.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBookmarkMarkers gets a reference to the given NullableBool and assigns it to the BookmarkMarkers field.
+func (o *AeBuildOptions) SetBookmarkMarkers(v bool) {
+	o.BookmarkMarkers.Set(&v)
+}
+
+// SetBookmarkMarkersNil sets the value for BookmarkMarkers to be an explicit nil
+func (o *AeBuildOptions) SetBookmarkMarkersNil() {
+	o.BookmarkMarkers.Set(nil)
+}
+
+// UnsetBookmarkMarkers ensures that no value is present for BookmarkMarkers, not even an explicit nil
+func (o *AeBuildOptions) UnsetBookmarkMarkers() {
+	o.BookmarkMarkers.Unset()
 }
 
 // GetFps returns the Fps field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -181,6 +228,49 @@ func (o *AeBuildOptions) SetKeyframeOffsetMsNil() {
 // UnsetKeyframeOffsetMs ensures that no value is present for KeyframeOffsetMs, not even an explicit nil
 func (o *AeBuildOptions) UnsetKeyframeOffsetMs() {
 	o.KeyframeOffsetMs.Unset()
+}
+
+// GetLoopExpressions returns the LoopExpressions field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeBuildOptions) GetLoopExpressions() bool {
+	if o == nil || IsNil(o.LoopExpressions.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.LoopExpressions.Get()
+}
+
+// GetLoopExpressionsOk returns a tuple with the LoopExpressions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeBuildOptions) GetLoopExpressionsOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LoopExpressions.Get(), o.LoopExpressions.IsSet()
+}
+
+// HasLoopExpressions returns a boolean if a field has been set.
+func (o *AeBuildOptions) HasLoopExpressions() bool {
+	if o != nil && o.LoopExpressions.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLoopExpressions gets a reference to the given NullableBool and assigns it to the LoopExpressions field.
+func (o *AeBuildOptions) SetLoopExpressions(v bool) {
+	o.LoopExpressions.Set(&v)
+}
+
+// SetLoopExpressionsNil sets the value for LoopExpressions to be an explicit nil
+func (o *AeBuildOptions) SetLoopExpressionsNil() {
+	o.LoopExpressions.Set(nil)
+}
+
+// UnsetLoopExpressions ensures that no value is present for LoopExpressions, not even an explicit nil
+func (o *AeBuildOptions) UnsetLoopExpressions() {
+	o.LoopExpressions.Unset()
 }
 
 // GetMapsetPath returns the MapsetPath field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -400,11 +490,17 @@ func (o AeBuildOptions) ToMap() (map[string]interface{}, error) {
 	if o.BeatmapPath.IsSet() {
 		toSerialize["beatmapPath"] = o.BeatmapPath.Get()
 	}
+	if o.BookmarkMarkers.IsSet() {
+		toSerialize["bookmarkMarkers"] = o.BookmarkMarkers.Get()
+	}
 	if o.Fps.IsSet() {
 		toSerialize["fps"] = o.Fps.Get()
 	}
 	if o.KeyframeOffsetMs.IsSet() {
 		toSerialize["keyframeOffsetMs"] = o.KeyframeOffsetMs.Get()
+	}
+	if o.LoopExpressions.IsSet() {
+		toSerialize["loopExpressions"] = o.LoopExpressions.Get()
 	}
 	if o.MapsetPath.IsSet() {
 		toSerialize["mapsetPath"] = o.MapsetPath.Get()

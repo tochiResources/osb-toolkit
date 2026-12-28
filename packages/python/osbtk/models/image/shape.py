@@ -126,6 +126,18 @@ class Shape(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "center",
+            "clip",
+            "fill",
+            "fill_gradient",
+            "fill_multi_gradient",
+            "fill_pattern",
+            "points",
+            "size",
+            "stroke",
+            "stroke_taper",
         ])
 
         _dict = self.model_dump(
@@ -134,40 +146,40 @@ class Shape(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of center
-        if self.center:
+        if self.center is not None:
             _dict['center'] = self.center.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in clip (list)
         _items = []
-        if self.clip:
+        if self.clip is not None:
             for _item_clip in self.clip:
                 _items.append(_item_clip.to_dict() if _item_clip is not None else None)
             _dict['clip'] = _items
         # override the default output from pydantic by calling `to_dict()` of fill
-        if self.fill:
+        if self.fill is not None:
             _dict['fill'] = self.fill.to_dict()
         # override the default output from pydantic by calling `to_dict()` of fill_gradient
-        if self.fill_gradient:
+        if self.fill_gradient is not None:
             _dict['fillGradient'] = self.fill_gradient.to_dict()
         # override the default output from pydantic by calling `to_dict()` of fill_multi_gradient
-        if self.fill_multi_gradient:
+        if self.fill_multi_gradient is not None:
             _dict['fillMultiGradient'] = self.fill_multi_gradient.to_dict()
         # override the default output from pydantic by calling `to_dict()` of fill_pattern
-        if self.fill_pattern:
+        if self.fill_pattern is not None:
             _dict['fillPattern'] = self.fill_pattern.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in points (list)
         _items = []
-        if self.points:
+        if self.points is not None:
             for _item_points in self.points:
                 _items.append(_item_points.to_dict() if _item_points is not None else None)
             _dict['points'] = _items
         # override the default output from pydantic by calling `to_dict()` of size
-        if self.size:
+        if self.size is not None:
             _dict['size'] = self.size.to_dict()
         # override the default output from pydantic by calling `to_dict()` of stroke
-        if self.stroke:
+        if self.stroke is not None:
             _dict['stroke'] = self.stroke.to_dict()
         # override the default output from pydantic by calling `to_dict()` of stroke_taper
-        if self.stroke_taper:
+        if self.stroke_taper is not None:
             _dict['strokeTaper'] = self.stroke_taper.to_dict()
         # set to None if boolean_operation (nullable) is None
         # and model_fields_set contains the field

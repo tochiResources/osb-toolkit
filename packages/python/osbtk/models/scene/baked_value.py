@@ -23,7 +23,7 @@ from osbtk.models.scene.baked_value_vector2 import BakedValueVector2
 from osbtk.models.color.color4 import Color4
 from osbtk.models.core.vector2 import Vector2
 from pydantic import StrictStr, Field
-from typing import Union, List, Set, Optional, Dict
+from typing import ClassVar, Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
 BAKEDVALUE_ONE_OF_SCHEMAS = ["BakedValueColor", "BakedValueScalar", "BakedValueVector2"]
@@ -39,7 +39,7 @@ class BakedValue(BaseModel):
     # data type: BakedValueColor
     oneof_schema_3_validator: Optional[BakedValueColor] = None
     actual_instance: Optional[Union[BakedValueColor, BakedValueScalar, BakedValueVector2]] = None
-    one_of_schemas: Set[str] = { "BakedValueColor", "BakedValueScalar", "BakedValueVector2" }
+    one_of_schemas: ClassVar[Set[str]] = { "BakedValueColor", "BakedValueScalar", "BakedValueVector2" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -88,6 +88,14 @@ class BakedValue(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Union[str, Dict[str, Any]]) -> Self:
+        # Tagged branches decode directly; anything else tries every branch.
+        if isinstance(obj, dict):
+            if obj.get("kind") == "scalar":
+                return cls.model_construct(actual_instance=BakedValueScalar.from_dict(obj))
+            if obj.get("kind") == "vector2":
+                return cls.model_construct(actual_instance=BakedValueVector2.from_dict(obj))
+            if obj.get("kind") == "color":
+                return cls.model_construct(actual_instance=BakedValueColor.from_dict(obj))
         return cls.from_json(json.dumps(obj))
 
     @classmethod

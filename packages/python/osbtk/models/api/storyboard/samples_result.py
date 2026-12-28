@@ -89,6 +89,9 @@ class SamplesResult(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "samples",
         ])
 
         _dict = self.model_dump(
@@ -98,7 +101,7 @@ class SamplesResult(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in samples (list)
         _items = []
-        if self.samples:
+        if self.samples is not None:
             for _item_samples in self.samples:
                 _items.append(_item_samples.to_dict() if _item_samples is not None else None)
             _dict['samples'] = _items

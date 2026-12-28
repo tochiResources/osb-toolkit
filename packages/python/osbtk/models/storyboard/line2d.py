@@ -98,6 +98,11 @@ class Line2d(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "end",
+            "start",
+            "thickness",
         ])
 
         _dict = self.model_dump(
@@ -106,13 +111,13 @@ class Line2d(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of end
-        if self.end:
+        if self.end is not None:
             _dict['end'] = self.end.to_dict()
         # override the default output from pydantic by calling `to_dict()` of start
-        if self.start:
+        if self.start is not None:
             _dict['start'] = self.start.to_dict()
         # override the default output from pydantic by calling `to_dict()` of thickness
-        if self.thickness:
+        if self.thickness is not None:
             _dict['thickness'] = self.thickness.to_dict()
         # set to None if bitmap_size (nullable) is None
         # and model_fields_set contains the field

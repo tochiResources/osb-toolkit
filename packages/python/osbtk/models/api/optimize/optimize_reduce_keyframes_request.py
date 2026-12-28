@@ -93,6 +93,11 @@ class OptimizeReduceKeyframesRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "easing_bake",
+            "keyframes",
+            "sampling",
         ])
 
         _dict = self.model_dump(
@@ -101,16 +106,16 @@ class OptimizeReduceKeyframesRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of easing_bake
-        if self.easing_bake:
+        if self.easing_bake is not None:
             _dict['easingBake'] = self.easing_bake.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in keyframes (list)
         _items = []
-        if self.keyframes:
+        if self.keyframes is not None:
             for _item_keyframes in self.keyframes:
                 _items.append(_item_keyframes.to_dict() if _item_keyframes is not None else None)
             _dict['keyframes'] = _items
         # override the default output from pydantic by calling `to_dict()` of sampling
-        if self.sampling:
+        if self.sampling is not None:
             _dict['sampling'] = self.sampling.to_dict()
         # set to None if easing_bake (nullable) is None
         # and model_fields_set contains the field

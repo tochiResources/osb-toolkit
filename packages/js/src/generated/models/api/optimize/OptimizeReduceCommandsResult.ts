@@ -40,9 +40,14 @@ export interface OptimizeReduceCommandsResult {
      */
     commandsBefore: number;
     /**
-     * The storyboard with reduced commands.
+     * The reduced storyboard as `.osb` text, when `exportSettings` was given.
      */
-    storyboard: Storyboard;
+    osb?: string | null;
+    /**
+     * The storyboard with reduced commands (absent when `exportSettings` asked
+     * for `osb`).
+     */
+    storyboard?: Storyboard | null;
 }
 
 
@@ -53,7 +58,6 @@ export function instanceOfOptimizeReduceCommandsResult(value: object): value is 
     if (!('channelsReduced' in value) || value['channelsReduced'] === undefined) return false;
     if (!('commandsAfter' in value) || value['commandsAfter'] === undefined) return false;
     if (!('commandsBefore' in value) || value['commandsBefore'] === undefined) return false;
-    if (!('storyboard' in value) || value['storyboard'] === undefined) return false;
     return true;
 }
 
@@ -76,7 +80,8 @@ export function OptimizeReduceCommandsResultFromWireTyped(json: any, ignoreDiscr
         'channelsReduced': json['channelsReduced'],
         'commandsAfter': json['commandsAfter'],
         'commandsBefore': json['commandsBefore'],
-        'storyboard': StoryboardFromWire(json['storyboard']),
+        'osb': json['osb'] === undefined ? undefined : json['osb'] === null ? null : json['osb'],
+        'storyboard': json['storyboard'] === undefined ? undefined : json['storyboard'] === null ? null : StoryboardFromWire(json['storyboard']),
     };
 }
 
@@ -100,6 +105,7 @@ export function OptimizeReduceCommandsResultToWireTyped(value?: OptimizeReduceCo
         'channelsReduced': value['channelsReduced'],
         'commandsAfter': value['commandsAfter'],
         'commandsBefore': value['commandsBefore'],
+        'osb': value['osb'],
         'storyboard': StoryboardToWire(value['storyboard']),
     };
 }

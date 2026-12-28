@@ -76,6 +76,9 @@ class OptionalWorldResult(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "world",
         ])
 
         _dict = self.model_dump(
@@ -84,7 +87,7 @@ class OptionalWorldResult(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of world
-        if self.world:
+        if self.world is not None:
             _dict['world'] = self.world.to_dict()
         # set to None if world (nullable) is None
         # and model_fields_set contains the field

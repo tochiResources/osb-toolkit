@@ -80,6 +80,9 @@ class AeMeshWarp(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "vertices",
         ])
 
         _dict = self.model_dump(
@@ -89,7 +92,7 @@ class AeMeshWarp(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in vertices (list)
         _items = []
-        if self.vertices:
+        if self.vertices is not None:
             for _item_vertices in self.vertices:
                 _items.append(_item_vertices.to_dict() if _item_vertices is not None else None)
             _dict['vertices'] = _items

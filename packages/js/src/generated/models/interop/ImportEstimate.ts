@@ -20,6 +20,13 @@ import {
     ImportEstimateCompositionToWire,
     ImportEstimateCompositionToWireTyped,
 } from './ImportEstimateComposition';
+import type { ImportEstimateOsbLayer } from './ImportEstimateOsbLayer';
+import {
+    ImportEstimateOsbLayerFromWire,
+    ImportEstimateOsbLayerFromWireTyped,
+    ImportEstimateOsbLayerToWire,
+    ImportEstimateOsbLayerToWireTyped,
+} from './ImportEstimateOsbLayer';
 
 /**
  * The approximate cost of materializing a plan in After Effects.
@@ -48,7 +55,7 @@ export interface ImportEstimate {
      */
     estimatedText: string;
     /**
-     * The largest composition: the main driver of the quadratic insertion cost.
+     * The largest composition (large compositions are slower to open).
      */
     largestComposition: number;
     /**
@@ -59,6 +66,11 @@ export interface ImportEstimate {
      * Each composition's layer count.
      */
     perComposition: Array<ImportEstimateComposition>;
+    /**
+     * The estimate of importing each osu! layer on its own, in plan order,
+     * with `Samples` last.
+     */
+    perOsbLayer?: Array<ImportEstimateOsbLayer>;
     /**
      * Sound samples.
      */
@@ -106,6 +118,7 @@ export function ImportEstimateFromWireTyped(json: any, ignoreDiscriminator: bool
         'largestComposition': json['largestComposition'],
         'layers': json['layers'],
         'perComposition': ((json['perComposition'] as Array<any>).map(ImportEstimateCompositionFromWire)),
+        'perOsbLayer': json['perOsbLayer'] == null ? undefined : ((json['perOsbLayer'] as Array<any>).map(ImportEstimateOsbLayerFromWire)),
         'samples': json['samples'],
     };
 }
@@ -135,6 +148,7 @@ export function ImportEstimateToWireTyped(value?: ImportEstimate | null, ignoreD
         'largestComposition': value['largestComposition'],
         'layers': value['layers'],
         'perComposition': ((value['perComposition'] as Array<any>).map(ImportEstimateCompositionToWire)),
+        'perOsbLayer': value['perOsbLayer'] == null ? undefined : ((value['perOsbLayer'] as Array<any>).map(ImportEstimateOsbLayerToWire)),
         'samples': value['samples'],
     };
 }

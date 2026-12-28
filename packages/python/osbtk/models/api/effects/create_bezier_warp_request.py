@@ -88,6 +88,20 @@ class CreateBezierWarpRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "bottom_left_tangent",
+            "bottom_right_tangent",
+            "bottom_right_vertex",
+            "left_bottom_tangent",
+            "left_bottom_vertex",
+            "left_top_tangent",
+            "right_bottom_tangent",
+            "right_top_tangent",
+            "right_top_vertex",
+            "top_left_tangent",
+            "top_left_vertex",
+            "top_right_tangent",
         ])
 
         _dict = self.model_dump(
@@ -96,40 +110,40 @@ class CreateBezierWarpRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of bottom_left_tangent
-        if self.bottom_left_tangent:
+        if self.bottom_left_tangent is not None:
             _dict['bottomLeftTangent'] = self.bottom_left_tangent.to_dict()
         # override the default output from pydantic by calling `to_dict()` of bottom_right_tangent
-        if self.bottom_right_tangent:
+        if self.bottom_right_tangent is not None:
             _dict['bottomRightTangent'] = self.bottom_right_tangent.to_dict()
         # override the default output from pydantic by calling `to_dict()` of bottom_right_vertex
-        if self.bottom_right_vertex:
+        if self.bottom_right_vertex is not None:
             _dict['bottomRightVertex'] = self.bottom_right_vertex.to_dict()
         # override the default output from pydantic by calling `to_dict()` of left_bottom_tangent
-        if self.left_bottom_tangent:
+        if self.left_bottom_tangent is not None:
             _dict['leftBottomTangent'] = self.left_bottom_tangent.to_dict()
         # override the default output from pydantic by calling `to_dict()` of left_bottom_vertex
-        if self.left_bottom_vertex:
+        if self.left_bottom_vertex is not None:
             _dict['leftBottomVertex'] = self.left_bottom_vertex.to_dict()
         # override the default output from pydantic by calling `to_dict()` of left_top_tangent
-        if self.left_top_tangent:
+        if self.left_top_tangent is not None:
             _dict['leftTopTangent'] = self.left_top_tangent.to_dict()
         # override the default output from pydantic by calling `to_dict()` of right_bottom_tangent
-        if self.right_bottom_tangent:
+        if self.right_bottom_tangent is not None:
             _dict['rightBottomTangent'] = self.right_bottom_tangent.to_dict()
         # override the default output from pydantic by calling `to_dict()` of right_top_tangent
-        if self.right_top_tangent:
+        if self.right_top_tangent is not None:
             _dict['rightTopTangent'] = self.right_top_tangent.to_dict()
         # override the default output from pydantic by calling `to_dict()` of right_top_vertex
-        if self.right_top_vertex:
+        if self.right_top_vertex is not None:
             _dict['rightTopVertex'] = self.right_top_vertex.to_dict()
         # override the default output from pydantic by calling `to_dict()` of top_left_tangent
-        if self.top_left_tangent:
+        if self.top_left_tangent is not None:
             _dict['topLeftTangent'] = self.top_left_tangent.to_dict()
         # override the default output from pydantic by calling `to_dict()` of top_left_vertex
-        if self.top_left_vertex:
+        if self.top_left_vertex is not None:
             _dict['topLeftVertex'] = self.top_left_vertex.to_dict()
         # override the default output from pydantic by calling `to_dict()` of top_right_tangent
-        if self.top_right_tangent:
+        if self.top_right_tangent is not None:
             _dict['topRightTangent'] = self.top_right_tangent.to_dict()
         # set to None if bottom_left_tangent (nullable) is None
         # and model_fields_set contains the field

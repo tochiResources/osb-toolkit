@@ -37,31 +37,14 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ImportPlanCreateRequest" /> class.
         /// </summary>
-        [JsonConstructorAttribute]
-        protected ImportPlanCreateRequest() { }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="ImportPlanCreateRequest" /> class.
-        /// </summary>
         /// <param name="options">The plan options..</param>
-        /// <param name="storyboard">The storyboard to import (e.g. from &#x60;Parsing.parseStoryboard&#x60;). (required).</param>
-        public ImportPlanCreateRequest(ImportPlanOptions options = default, Storyboard storyboard = default)
+        /// <param name="storyboard">The storyboard to import (e.g. from &#x60;Parsing.parseStoryboard&#x60;). Give &#x60;text&#x60; instead to parse and plan in one call..</param>
+        /// <param name="text">The &#x60;.osb&#x60; or &#x60;.osu&#x60; text to parse and plan (alternative to &#x60;storyboard&#x60;), honouring &#x60;options.detectLoops&#x60;..</param>
+        public ImportPlanCreateRequest(ImportPlanOptions options = default, Storyboard storyboard = default, string text = default)
         {
-            // to ensure "storyboard" is required (not null)
-            if (storyboard == null)
-            {
-                throw new ArgumentNullException("storyboard is a required property for ImportPlanCreateRequest and cannot be null");
-            }
-            this.Storyboard = storyboard;
             this.Options = options;
-        }
-
-        /// <summary>
-        /// Initializes a new instance of ImportPlanCreateRequest with its required fields.
-        /// </summary>
-        /// <param name="Storyboard">The Storyboard value.</param>
-        public ImportPlanCreateRequest(Storyboard Storyboard)
-        {
-            this.Storyboard = Storyboard;
+            this.Storyboard = storyboard;
+            this.Text = text;
         }
 
         /// <summary>
@@ -72,11 +55,18 @@ namespace tochiRes.osbTK.Model
         public ImportPlanOptions Options { get; set; }
 
         /// <summary>
-        /// The storyboard to import (e.g. from &#x60;Parsing.parseStoryboard&#x60;).
+        /// The storyboard to import (e.g. from &#x60;Parsing.parseStoryboard&#x60;). Give &#x60;text&#x60; instead to parse and plan in one call.
         /// </summary>
-        /// <value>The storyboard to import (e.g. from &#x60;Parsing.parseStoryboard&#x60;).</value>
-        [DataMember(Name = "storyboard", IsRequired = true, EmitDefaultValue = true)]
+        /// <value>The storyboard to import (e.g. from &#x60;Parsing.parseStoryboard&#x60;). Give &#x60;text&#x60; instead to parse and plan in one call.</value>
+        [DataMember(Name = "storyboard", EmitDefaultValue = true)]
         public Storyboard Storyboard { get; set; }
+
+        /// <summary>
+        /// The &#x60;.osb&#x60; or &#x60;.osu&#x60; text to parse and plan (alternative to &#x60;storyboard&#x60;), honouring &#x60;options.detectLoops&#x60;.
+        /// </summary>
+        /// <value>The &#x60;.osb&#x60; or &#x60;.osu&#x60; text to parse and plan (alternative to &#x60;storyboard&#x60;), honouring &#x60;options.detectLoops&#x60;.</value>
+        [DataMember(Name = "text", EmitDefaultValue = true)]
+        public string Text { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -88,6 +78,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("class ImportPlanCreateRequest {\n");
             sb.Append("  Options: ").Append(Options).Append("\n");
             sb.Append("  Storyboard: ").Append(Storyboard).Append("\n");
+            sb.Append("  Text: ").Append(Text).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

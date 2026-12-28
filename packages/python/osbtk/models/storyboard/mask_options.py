@@ -80,6 +80,9 @@ class MaskOptions(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "texture_size",
         ])
 
         _dict = self.model_dump(
@@ -88,7 +91,7 @@ class MaskOptions(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of texture_size
-        if self.texture_size:
+        if self.texture_size is not None:
             _dict['textureSize'] = self.texture_size.to_dict()
         # set to None if step (nullable) is None
         # and model_fields_set contains the field

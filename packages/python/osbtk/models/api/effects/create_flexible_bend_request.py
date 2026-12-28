@@ -80,6 +80,10 @@ class CreateFlexibleBendRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "base",
+            "top",
         ])
 
         _dict = self.model_dump(
@@ -88,10 +92,10 @@ class CreateFlexibleBendRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of base
-        if self.base:
+        if self.base is not None:
             _dict['base'] = self.base.to_dict()
         # override the default output from pydantic by calling `to_dict()` of top
-        if self.top:
+        if self.top is not None:
             _dict['top'] = self.top.to_dict()
         # set to None if adjust_to_distance (nullable) is None
         # and model_fields_set contains the field

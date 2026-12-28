@@ -10,21 +10,28 @@ inline Json ImportPlanBase::bake_ae_project(const ImportPlanFromAeProjectOptions
     return detail::call(configuration(), "ImportPlan.bakeAeProject", request_json(options));
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<AeProject, T>, int>> inline Json ImportPlanBase::bake_ae_project(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<AeProject>, T>, int>> inline Json ImportPlanBase::bake_ae_project(T&& value) {
     ImportPlanFromAeProjectOptions positional_options;
     positional_options.project = std::forward<T>(value);
     return ImportPlanBase::bake_ae_project(positional_options);
 }
 
-inline Json ImportPlanBase::bake_ae_project(AeProject project, std::optional<AeStoryboardOptions> options) {
+inline Json ImportPlanBase::bake_ae_project(std::optional<AeProject> project, std::optional<AeStoryboardOptions> options) {
     ImportPlanFromAeProjectOptions positional_options;
     positional_options.project = project;
     positional_options.options = options;
     return ImportPlanBase::bake_ae_project(positional_options);
 }
 
-inline Json ImportPlanBase::bake_ae_project(AeProject project, std::optional<AeStoryboardOptions> options, std::optional<GenerateOptions> generate) {
+inline Json ImportPlanBase::bake_ae_project(std::optional<AeProject> project, std::optional<AeStoryboardOptions> options, std::optional<GenerateOptions> generate) {
     ImportPlanFromAeProjectOptions positional_options;
+    positional_options.project = project;
+    positional_options.options = options;
+    positional_options.generate = generate;
+    return ImportPlanBase::bake_ae_project(positional_options);
+}
+
+inline Json ImportPlanBase::bake_ae_project(std::optional<AeProject> project, std::optional<AeStoryboardOptions> options, std::optional<GenerateOptions> generate, ImportPlanFromAeProjectOptions positional_options) {
     positional_options.project = project;
     positional_options.options = options;
     positional_options.generate = generate;
@@ -50,14 +57,22 @@ inline Json ImportPlanBase::create(const ImportPlanCreateOptions& options) {
     return detail::call(configuration(), "ImportPlan.create", request_json(options));
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<Storyboard, T>, int>> inline Json ImportPlanBase::create(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Storyboard>, T>, int>> inline Json ImportPlanBase::create(T&& value) {
     ImportPlanCreateOptions positional_options;
     positional_options.storyboard = std::forward<T>(value);
     return ImportPlanBase::create(positional_options);
 }
 
-inline Json ImportPlanBase::create(Storyboard storyboard, ImportPlanCreateOptions positional_options) {
+inline Json ImportPlanBase::create(std::optional<Storyboard> storyboard, std::optional<ImportPlanOptions> options) {
+    ImportPlanCreateOptions positional_options;
     positional_options.storyboard = storyboard;
+    positional_options.options = options;
+    return ImportPlanBase::create(positional_options);
+}
+
+inline Json ImportPlanBase::create(std::optional<Storyboard> storyboard, std::optional<ImportPlanOptions> options, ImportPlanCreateOptions positional_options) {
+    positional_options.storyboard = storyboard;
+    positional_options.options = options;
     return ImportPlanBase::create(positional_options);
 }
 
@@ -80,21 +95,28 @@ inline Json ImportPlanBase::from_ae_project(const ImportPlanFromAeProjectOptions
     return detail::call(configuration(), "ImportPlan.fromAeProject", request_json(options));
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<AeProject, T>, int>> inline Json ImportPlanBase::from_ae_project(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<AeProject>, T>, int>> inline Json ImportPlanBase::from_ae_project(T&& value) {
     ImportPlanFromAeProjectOptions positional_options;
     positional_options.project = std::forward<T>(value);
     return ImportPlanBase::from_ae_project(positional_options);
 }
 
-inline Json ImportPlanBase::from_ae_project(AeProject project, std::optional<AeStoryboardOptions> options) {
+inline Json ImportPlanBase::from_ae_project(std::optional<AeProject> project, std::optional<AeStoryboardOptions> options) {
     ImportPlanFromAeProjectOptions positional_options;
     positional_options.project = project;
     positional_options.options = options;
     return ImportPlanBase::from_ae_project(positional_options);
 }
 
-inline Json ImportPlanBase::from_ae_project(AeProject project, std::optional<AeStoryboardOptions> options, std::optional<GenerateOptions> generate) {
+inline Json ImportPlanBase::from_ae_project(std::optional<AeProject> project, std::optional<AeStoryboardOptions> options, std::optional<GenerateOptions> generate) {
     ImportPlanFromAeProjectOptions positional_options;
+    positional_options.project = project;
+    positional_options.options = options;
+    positional_options.generate = generate;
+    return ImportPlanBase::from_ae_project(positional_options);
+}
+
+inline Json ImportPlanBase::from_ae_project(std::optional<AeProject> project, std::optional<AeStoryboardOptions> options, std::optional<GenerateOptions> generate, ImportPlanFromAeProjectOptions positional_options) {
     positional_options.project = project;
     positional_options.options = options;
     positional_options.generate = generate;

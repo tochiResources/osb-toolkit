@@ -91,6 +91,9 @@ class AeWriteResult(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "report",
         ])
 
         _dict = self.model_dump(
@@ -99,7 +102,7 @@ class AeWriteResult(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of report
-        if self.report:
+        if self.report is not None:
             _dict['report'] = self.report.to_dict()
         return _dict
 

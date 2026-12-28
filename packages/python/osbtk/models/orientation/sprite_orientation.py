@@ -28,7 +28,7 @@ from osbtk.models.orientation.sprite_orientation_hybrid import SpriteOrientation
 from osbtk.models.orientation.sprite_orientation_legacy import SpriteOrientationLegacy
 from osbtk.models.orientation.sprite_orientation_mesh import SpriteOrientationMesh
 from pydantic import StrictStr, Field
-from typing import Union, List, Set, Optional, Dict
+from typing import ClassVar, Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
 SPRITEORIENTATION_ONE_OF_SCHEMAS = ["SpriteOrientationAutoFlip", "SpriteOrientationBillboard", "SpriteOrientationFree", "SpriteOrientationHybrid", "SpriteOrientationLegacy", "SpriteOrientationMesh"]
@@ -50,7 +50,7 @@ class SpriteOrientation(BaseModel):
     # data type: SpriteOrientationHybrid
     oneof_schema_6_validator: Optional[SpriteOrientationHybrid] = None
     actual_instance: Optional[Union[SpriteOrientationAutoFlip, SpriteOrientationBillboard, SpriteOrientationFree, SpriteOrientationHybrid, SpriteOrientationLegacy, SpriteOrientationMesh]] = None
-    one_of_schemas: Set[str] = { "SpriteOrientationAutoFlip", "SpriteOrientationBillboard", "SpriteOrientationFree", "SpriteOrientationHybrid", "SpriteOrientationLegacy", "SpriteOrientationMesh" }
+    one_of_schemas: ClassVar[Set[str]] = { "SpriteOrientationAutoFlip", "SpriteOrientationBillboard", "SpriteOrientationFree", "SpriteOrientationHybrid", "SpriteOrientationLegacy", "SpriteOrientationMesh" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -114,6 +114,20 @@ class SpriteOrientation(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Union[str, Dict[str, Any]]) -> Self:
+        # Tagged branches decode directly; anything else tries every branch.
+        if isinstance(obj, dict):
+            if obj.get("mode") == "legacy":
+                return cls.model_construct(actual_instance=SpriteOrientationLegacy.from_dict(obj))
+            if obj.get("mode") == "autoFlip":
+                return cls.model_construct(actual_instance=SpriteOrientationAutoFlip.from_dict(obj))
+            if obj.get("mode") == "free":
+                return cls.model_construct(actual_instance=SpriteOrientationFree.from_dict(obj))
+            if obj.get("mode") == "mesh":
+                return cls.model_construct(actual_instance=SpriteOrientationMesh.from_dict(obj))
+            if obj.get("mode") == "billboard":
+                return cls.model_construct(actual_instance=SpriteOrientationBillboard.from_dict(obj))
+            if obj.get("mode") == "hybrid":
+                return cls.model_construct(actual_instance=SpriteOrientationHybrid.from_dict(obj))
         return cls.from_json(json.dumps(obj))
 
     @classmethod

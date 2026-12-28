@@ -20,6 +20,13 @@ import {
     ArchiveEntryToWire,
     ArchiveEntryToWireTyped,
 } from '../../project/ArchiveEntry';
+import type { ArchiveFile } from '../../project/ArchiveFile';
+import {
+    ArchiveFileFromWire,
+    ArchiveFileFromWireTyped,
+    ArchiveFileToWire,
+    ArchiveFileToWireTyped,
+} from '../../project/ArchiveFile';
 
 /**
  * `Project.packFolder`.
@@ -32,6 +39,12 @@ export interface ProjectPackFolderRequest {
      * with the same path.
      */
     extraEntries?: Array<ArchiveEntry>;
+    /**
+     * Extra files read from disk (e.g. a large After Effects project), so
+     * their bytes are not sent with the request. They replace collected
+     * files and `extra_entries` with the same path.
+     */
+    extraFiles?: Array<ArchiveFile>;
     /**
      * The gzip level (0-9, default 6).
      */
@@ -76,6 +89,7 @@ export function ProjectPackFolderRequestFromWireTyped(json: any, ignoreDiscrimin
     return {
         
         'extraEntries': json['extraEntries'] == null ? undefined : ((json['extraEntries'] as Array<any>).map(ArchiveEntryFromWire)),
+        'extraFiles': json['extraFiles'] == null ? undefined : ((json['extraFiles'] as Array<any>).map(ArchiveFileFromWire)),
         'level': json['level'] === undefined ? undefined : json['level'] === null ? null : json['level'],
         'manifestFile': json['manifestFile'] === undefined ? undefined : json['manifestFile'] === null ? null : json['manifestFile'],
         'output': json['output'] === undefined ? undefined : json['output'] === null ? null : json['output'],
@@ -101,6 +115,7 @@ export function ProjectPackFolderRequestToWireTyped(value?: ProjectPackFolderReq
     return {
         
         'extraEntries': value['extraEntries'] == null ? undefined : ((value['extraEntries'] as Array<any>).map(ArchiveEntryToWire)),
+        'extraFiles': value['extraFiles'] == null ? undefined : ((value['extraFiles'] as Array<any>).map(ArchiveFileToWire)),
         'level': value['level'],
         'manifestFile': value['manifestFile'],
         'output': value['output'],

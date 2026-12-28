@@ -107,6 +107,11 @@ class ImportPlanLayer(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "sample",
+            "sprite",
+            "visibility",
         ])
 
         _dict = self.model_dump(
@@ -115,13 +120,13 @@ class ImportPlanLayer(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of sample
-        if self.sample:
+        if self.sample is not None:
             _dict['sample'] = self.sample.to_dict()
         # override the default output from pydantic by calling `to_dict()` of sprite
-        if self.sprite:
+        if self.sprite is not None:
             _dict['sprite'] = self.sprite.to_dict()
         # override the default output from pydantic by calling `to_dict()` of visibility
-        if self.visibility:
+        if self.visibility is not None:
             _dict['visibility'] = self.visibility.to_dict()
         # set to None if sample (nullable) is None
         # and model_fields_set contains the field

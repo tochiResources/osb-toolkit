@@ -96,6 +96,11 @@ class ColorRandomizeRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "color",
+            "max",
+            "min",
         ])
 
         _dict = self.model_dump(
@@ -104,13 +109,13 @@ class ColorRandomizeRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of color
-        if self.color:
+        if self.color is not None:
             _dict['color'] = self.color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of max
-        if self.max:
+        if self.max is not None:
             _dict['max'] = self.max.to_dict()
         # override the default output from pydantic by calling `to_dict()` of min
-        if self.min:
+        if self.min is not None:
             _dict['min'] = self.min.to_dict()
         # set to None if max (nullable) is None
         # and model_fields_set contains the field

@@ -25,6 +25,7 @@ import java.util.Arrays;
 import java.util.List;
 import moe.tochi.osbtk.model.AeBakeFilter;
 import moe.tochi.osbtk.model.AeExpressionErrorMode;
+import moe.tochi.osbtk.model.AeGeneratorEffectMode;
 import moe.tochi.osbtk.model.AeProjectionMode;
 import moe.tochi.osbtk.model.OcclusionOptions;
 import moe.tochi.osbtk.model.OsbLayer;
@@ -180,6 +181,11 @@ public class AeStoryboardOptions {
   @javax.annotation.Nullable
   private Double expressionSampleStepMs;
 
+  public static final String SERIALIZED_NAME_GENERATOR_EFFECTS = "generatorEffects";
+  @SerializedName(SERIALIZED_NAME_GENERATOR_EFFECTS)
+  @javax.annotation.Nullable
+  private AeGeneratorEffectMode generatorEffects = AeGeneratorEffectMode.COMPUTED;
+
   public static final String SERIALIZED_NAME_GPU_ADAPTER = "gpuAdapter";
   @SerializedName(SERIALIZED_NAME_GPU_ADAPTER)
   @javax.annotation.Nullable
@@ -209,6 +215,11 @@ public class AeStoryboardOptions {
   @SerializedName(SERIALIZED_NAME_MAX_CPU_CORES)
   @javax.annotation.Nullable
   private Integer maxCpuCores;
+
+  public static final String SERIALIZED_NAME_MAX_GENERATED_SPRITES = "maxGeneratedSprites";
+  @SerializedName(SERIALIZED_NAME_MAX_GENERATED_SPRITES)
+  @javax.annotation.Nullable
+  private Integer maxGeneratedSprites;
 
   public static final String SERIALIZED_NAME_MAX_GPU_FRAMES = "maxGpuFrames";
   @SerializedName(SERIALIZED_NAME_MAX_GPU_FRAMES)
@@ -764,6 +775,25 @@ public class AeStoryboardOptions {
   }
 
 
+  public AeStoryboardOptions generatorEffects(@javax.annotation.Nullable AeGeneratorEffectMode generatorEffects) {
+    this.generatorEffects = generatorEffects;
+    return this;
+  }
+
+  /**
+   * How sprite-producing effects (Audio Spectrum/Waveform, CC Particle World/Systems II/Mr. Mercury, CC Rainfall/Snowfall/Bubbles/Drizzle/Star Burst, Radio Waves, Foam, Shatter, Card Dance, CC Pixel Polly, Lightning, Advanced Lightning, Numbers, Timecode, Stroke, Write-on, Vegas, Scribble) are baked: &#x60;computed&#x60; (default) turns their parameters into sprites and commands, &#x60;rasterized&#x60; renders them into textures or animation frames.
+   * @return generatorEffects
+   */
+  @javax.annotation.Nullable
+  public AeGeneratorEffectMode getGeneratorEffects() {
+    return generatorEffects;
+  }
+
+  public void setGeneratorEffects(@javax.annotation.Nullable AeGeneratorEffectMode generatorEffects) {
+    this.generatorEffects = generatorEffects;
+  }
+
+
   public AeStoryboardOptions gpuAdapter(@javax.annotation.Nullable String gpuAdapter) {
     this.gpuAdapter = gpuAdapter;
     return this;
@@ -878,6 +908,26 @@ public class AeStoryboardOptions {
 
   public void setMaxCpuCores(@javax.annotation.Nullable Integer maxCpuCores) {
     this.maxCpuCores = maxCpuCores;
+  }
+
+
+  public AeStoryboardOptions maxGeneratedSprites(@javax.annotation.Nullable Integer maxGeneratedSprites) {
+    this.maxGeneratedSprites = maxGeneratedSprites;
+    return this;
+  }
+
+  /**
+   * Most sprites one computed effect may produce (default 256): bars, waveform samples, pooled particle, bubble, ripple or wave-edge sprites, weather items, star discs, layer pieces or cards, bolt segments, glyphs, stroke and scribble bars or dabs.
+   * minimum: 0
+   * @return maxGeneratedSprites
+   */
+  @javax.annotation.Nullable
+  public Integer getMaxGeneratedSprites() {
+    return maxGeneratedSprites;
+  }
+
+  public void setMaxGeneratedSprites(@javax.annotation.Nullable Integer maxGeneratedSprites) {
+    this.maxGeneratedSprites = maxGeneratedSprites;
   }
 
 
@@ -1185,12 +1235,14 @@ public class AeStoryboardOptions {
         Objects.equals(this.expressionErrors, aeStoryboardOptions.expressionErrors) &&
         Objects.equals(this.expressionMaxSteps, aeStoryboardOptions.expressionMaxSteps) &&
         Objects.equals(this.expressionSampleStepMs, aeStoryboardOptions.expressionSampleStepMs) &&
+        Objects.equals(this.generatorEffects, aeStoryboardOptions.generatorEffects) &&
         Objects.equals(this.gpuAdapter, aeStoryboardOptions.gpuAdapter) &&
         Objects.equals(this.gpuIndex, aeStoryboardOptions.gpuIndex) &&
         Objects.equals(this.hardwareAcceleration, aeStoryboardOptions.hardwareAcceleration) &&
         Objects.equals(this.includeInvisible, aeStoryboardOptions.includeInvisible) &&
         Objects.equals(this.maxBakedFrames, aeStoryboardOptions.maxBakedFrames) &&
         Objects.equals(this.maxCpuCores, aeStoryboardOptions.maxCpuCores) &&
+        Objects.equals(this.maxGeneratedSprites, aeStoryboardOptions.maxGeneratedSprites) &&
         Objects.equals(this.maxGpuFrames, aeStoryboardOptions.maxGpuFrames) &&
         Objects.equals(this.maxGpuVramMb, aeStoryboardOptions.maxGpuVramMb) &&
         Objects.equals(this.maxMemoryMb, aeStoryboardOptions.maxMemoryMb) &&
@@ -1213,7 +1265,7 @@ public class AeStoryboardOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(adobeDiskCache, adobeDiskCacheDirectories, adobeDiskCacheDirectory, animationFrameRate, animationScale, assetPrefix, assetStripPrefix, autoBakeFrames, backend, bakeFilter, bakeTextures, cache, cacheDirectories, clipToLayer, composition, cpuCores, defaultLayer, detectLoops, diskCache, expandPrecompositions, expressionEnabled, expressionErrors, expressionMaxSteps, expressionSampleStepMs, gpuAdapter, gpuIndex, hardwareAcceleration, includeInvisible, maxBakedFrames, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, occlusion, perGlyphText, projection, projectionDepthFade, projectionWarp, segmentBleedMs, segmentOverlapMs, spriteScale, textureDirectory, texturePrefix, textureSupersample);
+    return Objects.hash(adobeDiskCache, adobeDiskCacheDirectories, adobeDiskCacheDirectory, animationFrameRate, animationScale, assetPrefix, assetStripPrefix, autoBakeFrames, backend, bakeFilter, bakeTextures, cache, cacheDirectories, clipToLayer, composition, cpuCores, defaultLayer, detectLoops, diskCache, expandPrecompositions, expressionEnabled, expressionErrors, expressionMaxSteps, expressionSampleStepMs, generatorEffects, gpuAdapter, gpuIndex, hardwareAcceleration, includeInvisible, maxBakedFrames, maxCpuCores, maxGeneratedSprites, maxGpuFrames, maxGpuVramMb, maxMemoryMb, occlusion, perGlyphText, projection, projectionDepthFade, projectionWarp, segmentBleedMs, segmentOverlapMs, spriteScale, textureDirectory, texturePrefix, textureSupersample);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1251,12 +1303,14 @@ public class AeStoryboardOptions {
     sb.append("    expressionErrors: ").append(toIndentedString(expressionErrors)).append("\n");
     sb.append("    expressionMaxSteps: ").append(toIndentedString(expressionMaxSteps)).append("\n");
     sb.append("    expressionSampleStepMs: ").append(toIndentedString(expressionSampleStepMs)).append("\n");
+    sb.append("    generatorEffects: ").append(toIndentedString(generatorEffects)).append("\n");
     sb.append("    gpuAdapter: ").append(toIndentedString(gpuAdapter)).append("\n");
     sb.append("    gpuIndex: ").append(toIndentedString(gpuIndex)).append("\n");
     sb.append("    hardwareAcceleration: ").append(toIndentedString(hardwareAcceleration)).append("\n");
     sb.append("    includeInvisible: ").append(toIndentedString(includeInvisible)).append("\n");
     sb.append("    maxBakedFrames: ").append(toIndentedString(maxBakedFrames)).append("\n");
     sb.append("    maxCpuCores: ").append(toIndentedString(maxCpuCores)).append("\n");
+    sb.append("    maxGeneratedSprites: ").append(toIndentedString(maxGeneratedSprites)).append("\n");
     sb.append("    maxGpuFrames: ").append(toIndentedString(maxGpuFrames)).append("\n");
     sb.append("    maxGpuVramMb: ").append(toIndentedString(maxGpuVramMb)).append("\n");
     sb.append("    maxMemoryMb: ").append(toIndentedString(maxMemoryMb)).append("\n");
@@ -1289,7 +1343,7 @@ public class AeStoryboardOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("adobeDiskCache", "adobeDiskCacheDirectories", "adobeDiskCacheDirectory", "animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cache", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "detectLoops", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "occlusion", "perGlyphText", "projection", "projectionDepthFade", "projectionWarp", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"));
+    openapiFields = new HashSet<String>(Arrays.asList("adobeDiskCache", "adobeDiskCacheDirectories", "adobeDiskCacheDirectory", "animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cache", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "detectLoops", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "generatorEffects", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGeneratedSprites", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "occlusion", "perGlyphText", "projection", "projectionDepthFade", "projectionWarp", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -1355,6 +1409,10 @@ public class AeStoryboardOptions {
       // validate the optional field `expressionErrors`
       if (jsonObj.get("expressionErrors") != null && !jsonObj.get("expressionErrors").isJsonNull()) {
         AeExpressionErrorMode.validateJsonElement(jsonObj.get("expressionErrors"));
+      }
+      // validate the optional field `generatorEffects`
+      if (jsonObj.get("generatorEffects") != null && !jsonObj.get("generatorEffects").isJsonNull()) {
+        AeGeneratorEffectMode.validateJsonElement(jsonObj.get("generatorEffects"));
       }
       if ((jsonObj.get("gpuAdapter") != null && !jsonObj.get("gpuAdapter").isJsonNull()) && !jsonObj.get("gpuAdapter").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `gpuAdapter` to be a primitive type in the JSON string but got `%s`", jsonObj.get("gpuAdapter").toString()));

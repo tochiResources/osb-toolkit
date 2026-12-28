@@ -90,6 +90,9 @@ class ParseObjRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "parse_options",
         ])
 
         _dict = self.model_dump(
@@ -98,7 +101,7 @@ class ParseObjRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of parse_options
-        if self.parse_options:
+        if self.parse_options is not None:
             _dict['parseOptions'] = self.parse_options.to_dict()
         return _dict
 

@@ -50,6 +50,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="aeBuildAepRequest"></param>
         /// <returns>ApiResponse of AeDocument</returns>
         /// <summary>
+        /// Build an After Effects project from a storyboard model or an import plan and write it to &#x60;path&#x60; as a binary &#x60;.aep&#x60; in one call. Unlike &#x60;AfterEffects.buildAep&#x60; followed by &#x60;AfterEffects.writeAep&#x60;, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+        /// </summary>
+        /// <remarks>
+        /// Build an After Effects project from a storyboard model or an import plan and write it to &#x60;path&#x60; as a binary &#x60;.aep&#x60; in one call. Unlike &#x60;AfterEffects.buildAep&#x60; followed by &#x60;AfterEffects.writeAep&#x60;, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="aeBuildAepFileRequest"></param>
+        /// <returns>AeBuildAepFileResult</returns>
+        AeBuildAepFileResult BuildAepFile(AeBuildAepFileRequest aeBuildAepFileRequest);
+
+        /// <summary>
+        /// Build an After Effects project from a storyboard model or an import plan and write it to &#x60;path&#x60; as a binary &#x60;.aep&#x60; in one call. Unlike &#x60;AfterEffects.buildAep&#x60; followed by &#x60;AfterEffects.writeAep&#x60;, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+        /// </summary>
+        /// <remarks>
+        /// Build an After Effects project from a storyboard model or an import plan and write it to &#x60;path&#x60; as a binary &#x60;.aep&#x60; in one call. Unlike &#x60;AfterEffects.buildAep&#x60; followed by &#x60;AfterEffects.writeAep&#x60;, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="aeBuildAepFileRequest"></param>
+        /// <returns>ApiResponse of AeBuildAepFileResult</returns>
+        /// <summary>
         /// Clear the shared memory and disk cache used by After Effects baking and generator caching.
         /// </summary>
         /// <remarks>
@@ -218,6 +238,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="aeBuildAepRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AeDocument)</returns>
+        /// <summary>
+        /// Build an After Effects project from a storyboard model or an import plan and write it to &#x60;path&#x60; as a binary &#x60;.aep&#x60; in one call. Unlike &#x60;AfterEffects.buildAep&#x60; followed by &#x60;AfterEffects.writeAep&#x60;, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+        /// </summary>
+        /// <remarks>
+        /// Build an After Effects project from a storyboard model or an import plan and write it to &#x60;path&#x60; as a binary &#x60;.aep&#x60; in one call. Unlike &#x60;AfterEffects.buildAep&#x60; followed by &#x60;AfterEffects.writeAep&#x60;, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="aeBuildAepFileRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AeBuildAepFileResult</returns>
+        System.Threading.Tasks.Task<AeBuildAepFileResult> BuildAepFileAsync(AeBuildAepFileRequest aeBuildAepFileRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Build an After Effects project from a storyboard model or an import plan and write it to &#x60;path&#x60; as a binary &#x60;.aep&#x60; in one call. Unlike &#x60;AfterEffects.buildAep&#x60; followed by &#x60;AfterEffects.writeAep&#x60;, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+        /// </summary>
+        /// <remarks>
+        /// Build an After Effects project from a storyboard model or an import plan and write it to &#x60;path&#x60; as a binary &#x60;.aep&#x60; in one call. Unlike &#x60;AfterEffects.buildAep&#x60; followed by &#x60;AfterEffects.writeAep&#x60;, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="aeBuildAepFileRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AeBuildAepFileResult)</returns>
         /// <summary>
         /// Clear the shared memory and disk cache used by After Effects baking and generator caching.
         /// </summary>
@@ -694,6 +736,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("BuildAep", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Build an After Effects project from a storyboard model or an import plan and write it to &#x60;path&#x60; as a binary &#x60;.aep&#x60; in one call. Unlike &#x60;AfterEffects.buildAep&#x60; followed by &#x60;AfterEffects.writeAep&#x60;, the document tree never leaves the toolkit, which keeps memory use down for large storyboards. Build an After Effects project from a storyboard model or an import plan and write it to &#x60;path&#x60; as a binary &#x60;.aep&#x60; in one call. Unlike &#x60;AfterEffects.buildAep&#x60; followed by &#x60;AfterEffects.writeAep&#x60;, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="aeBuildAepFileRequest"></param>
+        /// <returns>AeBuildAepFileResult</returns>
+        public AeBuildAepFileResult BuildAepFile(AeBuildAepFileRequest aeBuildAepFileRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<AeBuildAepFileResult> localVarResponse = _BuildAepFileWithHttpInfo(aeBuildAepFileRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Build an After Effects project from a storyboard model or an import plan and write it to &#x60;path&#x60; as a binary &#x60;.aep&#x60; in one call. Unlike &#x60;AfterEffects.buildAep&#x60; followed by &#x60;AfterEffects.writeAep&#x60;, the document tree never leaves the toolkit, which keeps memory use down for large storyboards. Build an After Effects project from a storyboard model or an import plan and write it to &#x60;path&#x60; as a binary &#x60;.aep&#x60; in one call. Unlike &#x60;AfterEffects.buildAep&#x60; followed by &#x60;AfterEffects.writeAep&#x60;, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="aeBuildAepFileRequest"></param>
+        /// <returns>ApiResponse of AeBuildAepFileResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<AeBuildAepFileResult> _BuildAepFileWithHttpInfo(AeBuildAepFileRequest aeBuildAepFileRequest)
+        {
+            // verify the required parameter 'aeBuildAepFileRequest' is set
+            if (aeBuildAepFileRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'aeBuildAepFileRequest' when calling AfterEffectsAPI->BuildAepFile");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = aeBuildAepFileRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<AeBuildAepFileResult>("/bridge/AfterEffects.buildAepFile", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BuildAepFile", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Build an After Effects project from a storyboard model or an import plan and write it to &#x60;path&#x60; as a binary &#x60;.aep&#x60; in one call. Unlike &#x60;AfterEffects.buildAep&#x60; followed by &#x60;AfterEffects.writeAep&#x60;, the document tree never leaves the toolkit, which keeps memory use down for large storyboards. Build an After Effects project from a storyboard model or an import plan and write it to &#x60;path&#x60; as a binary &#x60;.aep&#x60; in one call. Unlike &#x60;AfterEffects.buildAep&#x60; followed by &#x60;AfterEffects.writeAep&#x60;, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="aeBuildAepFileRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AeBuildAepFileResult</returns>
+        public async System.Threading.Tasks.Task<AeBuildAepFileResult> BuildAepFileAsync(AeBuildAepFileRequest aeBuildAepFileRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<AeBuildAepFileResult> localVarResponse = await _BuildAepFileWithHttpInfoAsync(aeBuildAepFileRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Build an After Effects project from a storyboard model or an import plan and write it to &#x60;path&#x60; as a binary &#x60;.aep&#x60; in one call. Unlike &#x60;AfterEffects.buildAep&#x60; followed by &#x60;AfterEffects.writeAep&#x60;, the document tree never leaves the toolkit, which keeps memory use down for large storyboards. Build an After Effects project from a storyboard model or an import plan and write it to &#x60;path&#x60; as a binary &#x60;.aep&#x60; in one call. Unlike &#x60;AfterEffects.buildAep&#x60; followed by &#x60;AfterEffects.writeAep&#x60;, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="aeBuildAepFileRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AeBuildAepFileResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<AeBuildAepFileResult>> _BuildAepFileWithHttpInfoAsync(AeBuildAepFileRequest aeBuildAepFileRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'aeBuildAepFileRequest' is set
+            if (aeBuildAepFileRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'aeBuildAepFileRequest' when calling AfterEffectsAPI->BuildAepFile");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = aeBuildAepFileRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<AeBuildAepFileResult>("/bridge/AfterEffects.buildAepFile", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BuildAepFile", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

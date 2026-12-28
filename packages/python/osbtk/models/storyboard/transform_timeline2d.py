@@ -81,6 +81,14 @@ class TransformTimeline2d(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "anchor",
+            "color",
+            "opacity",
+            "position",
+            "rotation",
+            "scale",
         ])
 
         _dict = self.model_dump(
@@ -89,22 +97,22 @@ class TransformTimeline2d(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of anchor
-        if self.anchor:
+        if self.anchor is not None:
             _dict['anchor'] = self.anchor.to_dict()
         # override the default output from pydantic by calling `to_dict()` of color
-        if self.color:
+        if self.color is not None:
             _dict['color'] = self.color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of opacity
-        if self.opacity:
+        if self.opacity is not None:
             _dict['opacity'] = self.opacity.to_dict()
         # override the default output from pydantic by calling `to_dict()` of position
-        if self.position:
+        if self.position is not None:
             _dict['position'] = self.position.to_dict()
         # override the default output from pydantic by calling `to_dict()` of rotation
-        if self.rotation:
+        if self.rotation is not None:
             _dict['rotation'] = self.rotation.to_dict()
         # override the default output from pydantic by calling `to_dict()` of scale
-        if self.scale:
+        if self.scale is not None:
             _dict['scale'] = self.scale.to_dict()
         return _dict
 

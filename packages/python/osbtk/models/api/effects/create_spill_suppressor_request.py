@@ -78,6 +78,9 @@ class CreateSpillSuppressorRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "color_to_suppress",
         ])
 
         _dict = self.model_dump(
@@ -86,7 +89,7 @@ class CreateSpillSuppressorRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of color_to_suppress
-        if self.color_to_suppress:
+        if self.color_to_suppress is not None:
             _dict['colorToSuppress'] = self.color_to_suppress.to_dict()
         # set to None if color_accuracy (nullable) is None
         # and model_fields_set contains the field

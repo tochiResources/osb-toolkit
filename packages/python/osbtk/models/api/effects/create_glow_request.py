@@ -89,6 +89,10 @@ class CreateGlowRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "color_a",
+            "color_b",
         ])
 
         _dict = self.model_dump(
@@ -97,10 +101,10 @@ class CreateGlowRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of color_a
-        if self.color_a:
+        if self.color_a is not None:
             _dict['colorA'] = self.color_a.to_dict()
         # override the default output from pydantic by calling `to_dict()` of color_b
-        if self.color_b:
+        if self.color_b is not None:
             _dict['colorB'] = self.color_b.to_dict()
         # set to None if ab_midpoint (nullable) is None
         # and model_fields_set contains the field

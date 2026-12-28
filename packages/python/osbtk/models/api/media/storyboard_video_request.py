@@ -162,6 +162,11 @@ class StoryboardVideoRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "beatmap",
+            "gameplay",
+            "segments",
         ])
 
         _dict = self.model_dump(
@@ -170,14 +175,14 @@ class StoryboardVideoRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of beatmap
-        if self.beatmap:
+        if self.beatmap is not None:
             _dict['beatmap'] = self.beatmap.to_dict()
         # override the default output from pydantic by calling `to_dict()` of gameplay
-        if self.gameplay:
+        if self.gameplay is not None:
             _dict['gameplay'] = self.gameplay.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in segments (list)
         _items = []
-        if self.segments:
+        if self.segments is not None:
             for _item_segments in self.segments:
                 _items.append(_item_segments.to_dict() if _item_segments is not None else None)
             _dict['segments'] = _items

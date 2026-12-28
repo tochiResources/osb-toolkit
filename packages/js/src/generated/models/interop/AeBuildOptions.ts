@@ -34,6 +34,12 @@ export interface AeBuildOptions {
      */
     beatmapPath?: string | null;
     /**
+     * Add the `beatmapPath` beatmap's editor bookmarks as comment-less
+     * markers on every composition, for segmenting the timeline (default
+     * `false`).
+     */
+    bookmarkMarkers?: boolean | null;
+    /**
      * Composition frame rate in frames per second (default `60`).
      */
     fps?: number | null;
@@ -42,6 +48,15 @@ export interface AeBuildOptions {
      * shared command boundary so both keys survive frame snapping (default `0.5`).
      */
     keyframeOffsetMs?: number | null;
+    /**
+     * Keep storyboard loops (`L` groups) as loops (default `true`): the first
+     * iteration is keyed and a property expression tagged
+     * `// AeToOsb.loop` repeats it, so baking the project back restores the
+     * `L` group. Loops that share a channel with other commands in their time
+     * range, or that hold `P`/colour commands, are always expanded into
+     * keyframes. `false` expands every loop.
+     */
+    loopExpressions?: boolean | null;
     /**
      * Mapset folder used to resolve relative footage, audio and sample paths
      * and read their dimensions. Paths stay as written when unset.
@@ -96,8 +111,10 @@ export function AeBuildOptionsFromWireTyped(json: any, ignoreDiscriminator: bool
     return {
         
         'beatmapPath': json['beatmapPath'] === undefined ? undefined : json['beatmapPath'] === null ? null : json['beatmapPath'],
+        'bookmarkMarkers': json['bookmarkMarkers'] === undefined ? undefined : json['bookmarkMarkers'] === null ? null : json['bookmarkMarkers'],
         'fps': json['fps'] === undefined ? undefined : json['fps'] === null ? null : json['fps'],
         'keyframeOffsetMs': json['keyframeOffsetMs'] === undefined ? undefined : json['keyframeOffsetMs'] === null ? null : json['keyframeOffsetMs'],
+        'loopExpressions': json['loopExpressions'] === undefined ? undefined : json['loopExpressions'] === null ? null : json['loopExpressions'],
         'mapsetPath': json['mapsetPath'] === undefined ? undefined : json['mapsetPath'] === null ? null : json['mapsetPath'],
         'markerParams': json['markerParams'] == null ? undefined : json['markerParams'],
         'maxLayersPerComp': json['maxLayersPerComp'] === undefined ? undefined : json['maxLayersPerComp'] === null ? null : json['maxLayersPerComp'],
@@ -124,8 +141,10 @@ export function AeBuildOptionsToWireTyped(value?: AeBuildOptions | null, ignoreD
     return {
         
         'beatmapPath': value['beatmapPath'],
+        'bookmarkMarkers': value['bookmarkMarkers'],
         'fps': value['fps'],
         'keyframeOffsetMs': value['keyframeOffsetMs'],
+        'loopExpressions': value['loopExpressions'],
         'mapsetPath': value['mapsetPath'],
         'markerParams': value['markerParams'],
         'maxLayersPerComp': value['maxLayersPerComp'],

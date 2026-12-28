@@ -85,6 +85,12 @@ class CreatePerspectivePinRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "bottom_left",
+            "bottom_right",
+            "top_left",
+            "top_right",
         ])
 
         _dict = self.model_dump(
@@ -93,16 +99,16 @@ class CreatePerspectivePinRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of bottom_left
-        if self.bottom_left:
+        if self.bottom_left is not None:
             _dict['bottomLeft'] = self.bottom_left.to_dict()
         # override the default output from pydantic by calling `to_dict()` of bottom_right
-        if self.bottom_right:
+        if self.bottom_right is not None:
             _dict['bottomRight'] = self.bottom_right.to_dict()
         # override the default output from pydantic by calling `to_dict()` of top_left
-        if self.top_left:
+        if self.top_left is not None:
             _dict['topLeft'] = self.top_left.to_dict()
         # override the default output from pydantic by calling `to_dict()` of top_right
-        if self.top_right:
+        if self.top_right is not None:
             _dict['topRight'] = self.top_right.to_dict()
         # set to None if bottom_left (nullable) is None
         # and model_fields_set contains the field

@@ -15,6 +15,7 @@ import type { AeProject } from '../models/interop/AeProject';
 import type { AeProjectionMode } from '../models/interop/AeProjectionMode';
 import type { AeStoryboardOptions } from '../models/interop/AeStoryboardOptions';
 import type { ArchiveEntry } from '../models/project/ArchiveEntry';
+import type { ArchiveFile } from '../models/project/ArchiveFile';
 import type { AssetCopyEntry } from '../models/project/AssetCopyEntry';
 import type { AssetManifestEntry } from '../models/project/AssetManifestEntry';
 import type { AssetSource } from '../models/project/AssetSource';
@@ -178,6 +179,36 @@ export interface AdapterRegisterOptions {
 /** Type guard for {@link AdapterRegisterOptions}. */
 export function isAdapterRegisterOptions(value: unknown): value is AdapterRegisterOptions {
     return typeof value === 'object' && value !== null && ('adapter' in value);
+}
+
+/**
+ * `AfterEffects.buildAepFile`: build an `.aep` from a storyboard or an import
+ * plan and write it to `path` in one call, without returning the document.
+ */
+export interface AeBuildAepFileOptions {
+    /**
+     * Build options.
+     */
+    options?: AeBuildOptions | null;
+    /**
+     * The `.aep` file to write. Missing parent folders are created.
+     */
+    path: string;
+    /**
+     * An already planned import (alternative to `storyboard`).
+     */
+    plan?: ImportPlan | null;
+    /**
+     * The storyboard model to plan and convert (alternative to `plan`).
+     */
+    storyboard?: Storyboard | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link AeBuildAepFileOptions}. */
+export function isAeBuildAepFileOptions(value: unknown): value is AeBuildAepFileOptions {
+    return typeof value === 'object' && value !== null && ('path' in value);
 }
 
 /**
@@ -21197,6 +21228,33 @@ export function isEncodeVideoOptions(value: unknown): value is EncodeVideoOption
 }
 
 /**
+ * `Engine.configureMemory`: the limits to change; absent fields keep their value.
+ */
+export interface EngineConfigureMemoryOptions {
+    /**
+     * The most bytes the in-memory caches keep (`0` disables them).
+     */
+    cacheBytes?: number | null;
+    /**
+     * Release memory once an idle runtime retains at least this many bytes
+     * (`0` = never).
+     */
+    recycleBytes?: number | null;
+    /**
+     * How long the runtime must be idle before that release, in milliseconds
+     * (`0` = never).
+     */
+    recycleIdleMs?: number | null;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link EngineConfigureMemoryOptions}. */
+export function isEngineConfigureMemoryOptions(value: unknown): value is EngineConfigureMemoryOptions {
+    return typeof value === 'object' && value !== null && ('cacheBytes' in value || 'recycleBytes' in value || 'recycleIdleMs' in value);
+}
+
+/**
  * A direct `.osb` export request from raw text.
  */
 export interface ExportOsbOptions {
@@ -22791,16 +22849,22 @@ export interface ImportPlanCreateOptions {
      */
     options?: ImportPlanOptions | null;
     /**
-     * The storyboard to import (e.g. from `Parsing.parseStoryboard`).
+     * The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give
+     * `text` instead to parse and plan in one call.
      */
-    storyboard: Storyboard;
+    storyboard?: Storyboard | null;
+    /**
+     * The `.osb` or `.osu` text to parse and plan (alternative to
+     * `storyboard`), honouring `options.detectLoops`.
+     */
+    text?: string | null;
     /** Receives progress events for long-running export/import operations. */
     onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ImportPlanCreateOptions}. */
 export function isImportPlanCreateOptions(value: unknown): value is ImportPlanCreateOptions {
-    return typeof value === 'object' && value !== null && ('storyboard' in value);
+    return typeof value === 'object' && value !== null && ('options' in value || 'storyboard' in value || 'text' in value);
 }
 
 /**
@@ -22829,6 +22893,11 @@ export function isImportPlanEstimateOptions(value: unknown): value is ImportPlan
  */
 export interface ImportPlanFromAeProjectOptions {
     /**
+     * `ImportPlan.bakeAeProject` only: also export the baked storyboard as
+     * `.osb` text with these settings and return `osb` instead of `storyboard`.
+     */
+    exportSettings?: ExportSettings | null;
+    /**
      * Generate options applied to the layers' keyframes before baking: per-kind
      * sampling, kind filters, easing intensities, offsets and loops.
      */
@@ -22839,15 +22908,21 @@ export interface ImportPlanFromAeProjectOptions {
     options?: AeStoryboardOptions | null;
     /**
      * The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+     * Give `snapshot` instead to parse a live snapshot and bake in one call.
      */
-    project: AeProject;
+    project?: AeProject | null;
+    /**
+     * Live After Effects rows to parse with the default parse options
+     * (alternative to `project`, as `AfterEffects.parseLive` would).
+     */
+    snapshot?: AeLiveSnapshot | null;
     /** Receives progress events for long-running export/import operations. */
     onProgress?: ProgressCallback;
 }
 
 /** Type guard for {@link ImportPlanFromAeProjectOptions}. */
 export function isImportPlanFromAeProjectOptions(value: unknown): value is ImportPlanFromAeProjectOptions {
-    return typeof value === 'object' && value !== null && ('project' in value);
+    return typeof value === 'object' && value !== null && ('exportSettings' in value || 'generate' in value || 'options' in value || 'project' in value || 'snapshot' in value);
 }
 
 /**
@@ -28058,17 +28133,31 @@ export function isOptimizeOsuOptions(value: unknown): value is OptimizeOsuOption
  */
 export interface OptimizeReduceCommandsOptions {
     /**
+     * Detect repeating commands as loops when parsing `text` (default `true`).
+     */
+    detectLoops?: boolean | null;
+    /**
      * Converts selected easings into sampled linear commands (disabled by default).
      */
     easingBake?: EasingBake | null;
+    /**
+     * Export the reduced storyboard as `.osb` text with these settings and
+     * return `osb` instead of `storyboard`.
+     */
+    exportSettings?: ExportSettings | null;
     /**
      * The per-kind sampling (the generate defaults when absent).
      */
     sampling?: CommandSampling | null;
     /**
-     * The storyboard model.
+     * The storyboard model. Give `text` instead to parse, reduce and (with
+     * `exportSettings`) export in one call.
      */
-    storyboard: Storyboard;
+    storyboard?: Storyboard | null;
+    /**
+     * `.osb` or `.osu` text to parse (alternative to `storyboard`).
+     */
+    text?: string | null;
     /**
      * The sample step in milliseconds when the sampling sets none (default `16`).
      */
@@ -28079,7 +28168,7 @@ export interface OptimizeReduceCommandsOptions {
 
 /** Type guard for {@link OptimizeReduceCommandsOptions}. */
 export function isOptimizeReduceCommandsOptions(value: unknown): value is OptimizeReduceCommandsOptions {
-    return typeof value === 'object' && value !== null && ('storyboard' in value);
+    return typeof value === 'object' && value !== null && ('detectLoops' in value || 'easingBake' in value || 'exportSettings' in value || 'sampling' in value || 'storyboard' in value || 'text' in value || 'timeStep' in value);
 }
 
 /**
@@ -28524,6 +28613,12 @@ export interface ProjectPackFolderOptions {
      * with the same path.
      */
     extraEntries?: ArchiveEntry[];
+    /**
+     * Extra files read from disk (e.g. a large After Effects project), so
+     * their bytes are not sent with the request. They replace collected
+     * files and `extra_entries` with the same path.
+     */
+    extraFiles?: ArchiveFile[];
     /**
      * The gzip level (0-9, default 6).
      */

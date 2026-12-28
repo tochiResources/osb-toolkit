@@ -86,6 +86,19 @@ class TransformTimeline3d(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "color",
+            "opacity",
+            "orientation",
+            "pivot",
+            "position",
+            "rotation",
+            "rotation_x",
+            "rotation_y",
+            "rotation_z",
+            "scale",
+            "z_depth",
         ])
 
         _dict = self.model_dump(
@@ -94,37 +107,37 @@ class TransformTimeline3d(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of color
-        if self.color:
+        if self.color is not None:
             _dict['color'] = self.color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of opacity
-        if self.opacity:
+        if self.opacity is not None:
             _dict['opacity'] = self.opacity.to_dict()
         # override the default output from pydantic by calling `to_dict()` of orientation
-        if self.orientation:
+        if self.orientation is not None:
             _dict['orientation'] = self.orientation.to_dict()
         # override the default output from pydantic by calling `to_dict()` of pivot
-        if self.pivot:
+        if self.pivot is not None:
             _dict['pivot'] = self.pivot.to_dict()
         # override the default output from pydantic by calling `to_dict()` of position
-        if self.position:
+        if self.position is not None:
             _dict['position'] = self.position.to_dict()
         # override the default output from pydantic by calling `to_dict()` of rotation
-        if self.rotation:
+        if self.rotation is not None:
             _dict['rotation'] = self.rotation.to_dict()
         # override the default output from pydantic by calling `to_dict()` of rotation_x
-        if self.rotation_x:
+        if self.rotation_x is not None:
             _dict['rotationX'] = self.rotation_x.to_dict()
         # override the default output from pydantic by calling `to_dict()` of rotation_y
-        if self.rotation_y:
+        if self.rotation_y is not None:
             _dict['rotationY'] = self.rotation_y.to_dict()
         # override the default output from pydantic by calling `to_dict()` of rotation_z
-        if self.rotation_z:
+        if self.rotation_z is not None:
             _dict['rotationZ'] = self.rotation_z.to_dict()
         # override the default output from pydantic by calling `to_dict()` of scale
-        if self.scale:
+        if self.scale is not None:
             _dict['scale'] = self.scale.to_dict()
         # override the default output from pydantic by calling `to_dict()` of z_depth
-        if self.z_depth:
+        if self.z_depth is not None:
             _dict['zDepth'] = self.z_depth.to_dict()
         return _dict
 

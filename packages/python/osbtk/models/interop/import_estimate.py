@@ -18,9 +18,10 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Union
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from osbtk.models.interop.import_estimate_composition import ImportEstimateComposition
+from osbtk.models.interop.import_estimate_osb_layer import ImportEstimateOsbLayer
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -37,11 +38,12 @@ class ImportEstimate(BaseModel):
     compositions: Annotated[int, Field(strict=True, ge=0)] = Field(description="Every composition (layer compositions, sub-compositions, samples, main).")
     estimated_seconds: Union[StrictFloat, StrictInt] = Field(description="The estimated wall-clock seconds.", alias="estimatedSeconds")
     estimated_text: StrictStr = Field(description="The estimate as a short human duration (`45s`, `1m 20s`, `1h 5m`).", alias="estimatedText")
-    largest_composition: Annotated[int, Field(strict=True, ge=0)] = Field(description="The largest composition: the main driver of the quadratic insertion cost.", alias="largestComposition")
+    largest_composition: Annotated[int, Field(strict=True, ge=0)] = Field(description="The largest composition (large compositions are slower to open).", alias="largestComposition")
     layers: Annotated[int, Field(strict=True, ge=0)] = Field(description="Sprite and animation layers (samples excluded).")
     per_composition: List[ImportEstimateComposition] = Field(description="Each composition's layer count.", alias="perComposition")
+    per_osb_layer: Optional[List[ImportEstimateOsbLayer]] = Field(default=None, description="The estimate of importing each osu! layer on its own, in plan order, with `Samples` last.", alias="perOsbLayer")
     samples: Annotated[int, Field(strict=True, ge=0)] = Field(description="Sound samples.")
-    __properties: ClassVar[List[str]] = ["assets", "commands", "compositions", "estimatedSeconds", "estimatedText", "largestComposition", "layers", "perComposition", "samples"]
+    __properties: ClassVar[List[str]] = ["assets", "commands", "compositions", "estimatedSeconds", "estimatedText", "largestComposition", "layers", "perComposition", "perOsbLayer", "samples"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -122,6 +124,10 @@ class ImportEstimate(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "per_composition",
+            "per_osb_layer",
         ])
 
         _dict = self.model_dump(
@@ -131,10 +137,16 @@ class ImportEstimate(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in per_composition (list)
         _items = []
-        if self.per_composition:
+        if self.per_composition is not None:
             for _item_per_composition in self.per_composition:
                 _items.append(_item_per_composition.to_dict() if _item_per_composition is not None else None)
             _dict['perComposition'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in per_osb_layer (list)
+        _items = []
+        if self.per_osb_layer is not None:
+            for _item_per_osb_layer in self.per_osb_layer:
+                _items.append(_item_per_osb_layer.to_dict() if _item_per_osb_layer is not None else None)
+            _dict['perOsbLayer'] = _items
         return _dict
 
     @classmethod
@@ -155,6 +167,7 @@ class ImportEstimate(BaseModel):
             "largestComposition": obj.get("largestComposition"),
             "layers": obj.get("layers"),
             "perComposition": [ImportEstimateComposition.from_dict(_item) for _item in obj["perComposition"]] if obj.get("perComposition") is not None else None,
+            "perOsbLayer": [ImportEstimateOsbLayer.from_dict(_item) for _item in obj["perOsbLayer"]] if obj.get("perOsbLayer") is not None else None,
             "samples": obj.get("samples")
         })
         return _obj

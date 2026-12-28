@@ -90,6 +90,9 @@ class WorldTimeRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "world",
         ])
 
         _dict = self.model_dump(
@@ -98,7 +101,7 @@ class WorldTimeRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of world
-        if self.world:
+        if self.world is not None:
             _dict['world'] = self.world.to_dict()
         # set to None if time (nullable) is None
         # and model_fields_set contains the field

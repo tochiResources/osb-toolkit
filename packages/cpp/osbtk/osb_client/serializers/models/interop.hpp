@@ -70,8 +70,10 @@ inline std::string json(const AeBuildOptions& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     if (value.beatmap_path) add("beatmapPath", sdk::detail::quote(*value.beatmap_path));
+    if (value.bookmark_markers) add("bookmarkMarkers", (*value.bookmark_markers ? "true" : "false"));
     if (value.fps) add("fps", sdk::detail::number(*value.fps));
     if (value.keyframe_offset_ms) add("keyframeOffsetMs", sdk::detail::number(*value.keyframe_offset_ms));
+    if (value.loop_expressions) add("loopExpressions", (*value.loop_expressions ? "true" : "false"));
     if (value.mapset_path) add("mapsetPath", sdk::detail::quote(*value.mapset_path));
     if (value.marker_params) add("markerParams", *value.marker_params);
     if (value.max_layers_per_comp) add("maxLayersPerComp", std::to_string(*value.max_layers_per_comp));
@@ -742,12 +744,14 @@ inline std::string json(const AeStoryboardOptions& value) {
     if (value.expression_errors) add("expressionErrors", sdk::detail::quote(*value.expression_errors));
     if (value.expression_max_steps) add("expressionMaxSteps", std::to_string(*value.expression_max_steps));
     if (value.expression_sample_step_ms) add("expressionSampleStepMs", sdk::detail::number(*value.expression_sample_step_ms));
+    if (value.generator_effects) add("generatorEffects", sdk::detail::quote(*value.generator_effects));
     if (value.gpu_adapter) add("gpuAdapter", sdk::detail::quote(*value.gpu_adapter));
     if (value.gpu_index) add("gpuIndex", std::to_string(*value.gpu_index));
     if (value.hardware_acceleration) add("hardwareAcceleration", (*value.hardware_acceleration ? "true" : "false"));
     if (value.include_invisible) add("includeInvisible", (*value.include_invisible ? "true" : "false"));
     if (value.max_baked_frames) add("maxBakedFrames", std::to_string(*value.max_baked_frames));
     if (value.max_cpu_cores) add("maxCpuCores", std::to_string(*value.max_cpu_cores));
+    if (value.max_generated_sprites) add("maxGeneratedSprites", std::to_string(*value.max_generated_sprites));
     if (value.max_gpu_frames) add("maxGpuFrames", std::to_string(*value.max_gpu_frames));
     if (value.max_gpu_vram_mb) add("maxGpuVramMb", std::to_string(*value.max_gpu_vram_mb));
     if (value.max_memory_mb) add("maxMemoryMb", std::to_string(*value.max_memory_mb));

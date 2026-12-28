@@ -93,6 +93,11 @@ class Scene3d(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "nodes",
+            "options",
+            "timelines",
         ])
 
         _dict = self.model_dump(
@@ -102,16 +107,16 @@ class Scene3d(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in nodes (list)
         _items = []
-        if self.nodes:
+        if self.nodes is not None:
             for _item_nodes in self.nodes:
                 _items.append(_item_nodes.to_dict() if _item_nodes is not None else None)
             _dict['nodes'] = _items
         # override the default output from pydantic by calling `to_dict()` of options
-        if self.options:
+        if self.options is not None:
             _dict['options'] = self.options.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in timelines (list)
         _items = []
-        if self.timelines:
+        if self.timelines is not None:
             for _item_timelines in self.timelines:
                 _items.append(_item_timelines.to_dict() if _item_timelines is not None else None)
             _dict['timelines'] = _items

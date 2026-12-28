@@ -93,6 +93,9 @@ class OptimizeResult(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "stats",
         ])
 
         _dict = self.model_dump(
@@ -101,7 +104,7 @@ class OptimizeResult(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of stats
-        if self.stats:
+        if self.stats is not None:
             _dict['stats'] = self.stats.to_dict()
         return _dict
 

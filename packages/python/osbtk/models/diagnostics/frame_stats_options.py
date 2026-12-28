@@ -79,6 +79,9 @@ class FrameStatsOptions(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "texture_sizes",
         ])
 
         _dict = self.model_dump(
@@ -88,7 +91,7 @@ class FrameStatsOptions(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each value in texture_sizes (dict)
         _field_dict = {}
-        if self.texture_sizes:
+        if self.texture_sizes is not None:
             for _key_texture_sizes in self.texture_sizes:
                 _field_dict[_key_texture_sizes] = self.texture_sizes[_key_texture_sizes].to_dict() if self.texture_sizes[_key_texture_sizes] is not None else None
             _dict['textureSizes'] = _field_dict

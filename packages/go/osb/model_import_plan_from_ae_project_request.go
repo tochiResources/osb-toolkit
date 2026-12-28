@@ -11,9 +11,7 @@ API version: 0.17.0
 package osb
 
 import (
-	"bytes"
 	"encoding/json"
-	"fmt"
 )
 
 // checks if the ImportPlanFromAeProjectRequest type satisfies the MappedNullable interface at compile time
@@ -21,23 +19,24 @@ var _ MappedNullable = &ImportPlanFromAeProjectRequest{}
 
 // ImportPlanFromAeProjectRequest `ImportPlan.fromAeProject`.
 type ImportPlanFromAeProjectRequest struct {
+	// `ImportPlan.bakeAeProject` only: also export the baked storyboard as `.osb` text with these settings and return `osb` instead of `storyboard`.
+	ExportSettings NullableExportSettings `json:"exportSettings,omitempty"`
 	// Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops.
 	Generate NullableGenerateOptions `json:"generate,omitempty"`
 	// The baking options.
 	Options NullableAeStoryboardOptions `json:"options,omitempty"`
-	// The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
-	Project AeProject `json:"project"`
+	// The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
+	Project NullableAeProject `json:"project,omitempty"`
+	// Live After Effects rows to parse with the default parse options (alternative to `project`, as `AfterEffects.parseLive` would).
+	Snapshot NullableAeLiveSnapshot `json:"snapshot,omitempty"`
 }
-
-type _ImportPlanFromAeProjectRequest ImportPlanFromAeProjectRequest
 
 // NewImportPlanFromAeProjectRequest instantiates a new ImportPlanFromAeProjectRequest object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewImportPlanFromAeProjectRequest(project AeProject) *ImportPlanFromAeProjectRequest {
+func NewImportPlanFromAeProjectRequest() *ImportPlanFromAeProjectRequest {
 	this := ImportPlanFromAeProjectRequest{}
-	this.Project = project
 	return &this
 }
 
@@ -47,6 +46,49 @@ func NewImportPlanFromAeProjectRequest(project AeProject) *ImportPlanFromAeProje
 func NewImportPlanFromAeProjectRequestWithDefaults() *ImportPlanFromAeProjectRequest {
 	this := ImportPlanFromAeProjectRequest{}
 	return &this
+}
+
+// GetExportSettings returns the ExportSettings field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ImportPlanFromAeProjectRequest) GetExportSettings() ExportSettings {
+	if o == nil || IsNil(o.ExportSettings.Get()) {
+		var ret ExportSettings
+		return ret
+	}
+	return *o.ExportSettings.Get()
+}
+
+// GetExportSettingsOk returns a tuple with the ExportSettings field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ImportPlanFromAeProjectRequest) GetExportSettingsOk() (*ExportSettings, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ExportSettings.Get(), o.ExportSettings.IsSet()
+}
+
+// HasExportSettings returns a boolean if a field has been set.
+func (o *ImportPlanFromAeProjectRequest) HasExportSettings() bool {
+	if o != nil && o.ExportSettings.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExportSettings gets a reference to the given NullableExportSettings and assigns it to the ExportSettings field.
+func (o *ImportPlanFromAeProjectRequest) SetExportSettings(v ExportSettings) {
+	o.ExportSettings.Set(&v)
+}
+
+// SetExportSettingsNil sets the value for ExportSettings to be an explicit nil
+func (o *ImportPlanFromAeProjectRequest) SetExportSettingsNil() {
+	o.ExportSettings.Set(nil)
+}
+
+// UnsetExportSettings ensures that no value is present for ExportSettings, not even an explicit nil
+func (o *ImportPlanFromAeProjectRequest) UnsetExportSettings() {
+	o.ExportSettings.Unset()
 }
 
 // GetGenerate returns the Generate field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -135,28 +177,90 @@ func (o *ImportPlanFromAeProjectRequest) UnsetOptions() {
 	o.Options.Unset()
 }
 
-// GetProject returns the Project field value
+// GetProject returns the Project field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ImportPlanFromAeProjectRequest) GetProject() AeProject {
-	if o == nil {
+	if o == nil || IsNil(o.Project.Get()) {
 		var ret AeProject
 		return ret
 	}
-
-	return o.Project
+	return *o.Project.Get()
 }
 
-// GetProjectOk returns a tuple with the Project field value
+// GetProjectOk returns a tuple with the Project field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ImportPlanFromAeProjectRequest) GetProjectOk() (*AeProject, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Project, true
+	return o.Project.Get(), o.Project.IsSet()
 }
 
-// SetProject sets field value
+// HasProject returns a boolean if a field has been set.
+func (o *ImportPlanFromAeProjectRequest) HasProject() bool {
+	if o != nil && o.Project.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetProject gets a reference to the given NullableAeProject and assigns it to the Project field.
 func (o *ImportPlanFromAeProjectRequest) SetProject(v AeProject) {
-	o.Project = v
+	o.Project.Set(&v)
+}
+
+// SetProjectNil sets the value for Project to be an explicit nil
+func (o *ImportPlanFromAeProjectRequest) SetProjectNil() {
+	o.Project.Set(nil)
+}
+
+// UnsetProject ensures that no value is present for Project, not even an explicit nil
+func (o *ImportPlanFromAeProjectRequest) UnsetProject() {
+	o.Project.Unset()
+}
+
+// GetSnapshot returns the Snapshot field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ImportPlanFromAeProjectRequest) GetSnapshot() AeLiveSnapshot {
+	if o == nil || IsNil(o.Snapshot.Get()) {
+		var ret AeLiveSnapshot
+		return ret
+	}
+	return *o.Snapshot.Get()
+}
+
+// GetSnapshotOk returns a tuple with the Snapshot field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ImportPlanFromAeProjectRequest) GetSnapshotOk() (*AeLiveSnapshot, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Snapshot.Get(), o.Snapshot.IsSet()
+}
+
+// HasSnapshot returns a boolean if a field has been set.
+func (o *ImportPlanFromAeProjectRequest) HasSnapshot() bool {
+	if o != nil && o.Snapshot.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSnapshot gets a reference to the given NullableAeLiveSnapshot and assigns it to the Snapshot field.
+func (o *ImportPlanFromAeProjectRequest) SetSnapshot(v AeLiveSnapshot) {
+	o.Snapshot.Set(&v)
+}
+
+// SetSnapshotNil sets the value for Snapshot to be an explicit nil
+func (o *ImportPlanFromAeProjectRequest) SetSnapshotNil() {
+	o.Snapshot.Set(nil)
+}
+
+// UnsetSnapshot ensures that no value is present for Snapshot, not even an explicit nil
+func (o *ImportPlanFromAeProjectRequest) UnsetSnapshot() {
+	o.Snapshot.Unset()
 }
 
 func (o ImportPlanFromAeProjectRequest) MarshalJSON() ([]byte, error) {
@@ -169,51 +273,22 @@ func (o ImportPlanFromAeProjectRequest) MarshalJSON() ([]byte, error) {
 
 func (o ImportPlanFromAeProjectRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.ExportSettings.IsSet() {
+		toSerialize["exportSettings"] = o.ExportSettings.Get()
+	}
 	if o.Generate.IsSet() {
 		toSerialize["generate"] = o.Generate.Get()
 	}
 	if o.Options.IsSet() {
 		toSerialize["options"] = o.Options.Get()
 	}
-	toSerialize["project"] = o.Project
+	if o.Project.IsSet() {
+		toSerialize["project"] = o.Project.Get()
+	}
+	if o.Snapshot.IsSet() {
+		toSerialize["snapshot"] = o.Snapshot.Get()
+	}
 	return toSerialize, nil
-}
-
-func (o *ImportPlanFromAeProjectRequest) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"project",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err
-	}
-
-	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
-	varImportPlanFromAeProjectRequest := _ImportPlanFromAeProjectRequest{}
-
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varImportPlanFromAeProjectRequest)
-
-	if err != nil {
-		return err
-	}
-
-	*o = ImportPlanFromAeProjectRequest(varImportPlanFromAeProjectRequest)
-
-	return err
 }
 
 type NullableImportPlanFromAeProjectRequest struct {

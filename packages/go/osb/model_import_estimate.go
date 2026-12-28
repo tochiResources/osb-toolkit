@@ -31,12 +31,14 @@ type ImportEstimate struct {
 	EstimatedSeconds float64 `json:"estimatedSeconds"`
 	// The estimate as a short human duration (`45s`, `1m 20s`, `1h 5m`).
 	EstimatedText string `json:"estimatedText"`
-	// The largest composition: the main driver of the quadratic insertion cost.
+	// The largest composition (large compositions are slower to open).
 	LargestComposition int32 `json:"largestComposition"`
 	// Sprite and animation layers (samples excluded).
 	Layers int32 `json:"layers"`
 	// Each composition's layer count.
 	PerComposition []ImportEstimateComposition `json:"perComposition"`
+	// The estimate of importing each osu! layer on its own, in plan order, with `Samples` last.
+	PerOsbLayer []ImportEstimateOsbLayer `json:"perOsbLayer,omitempty"`
 	// Sound samples.
 	Samples int32 `json:"samples"`
 }
@@ -261,6 +263,38 @@ func (o *ImportEstimate) SetPerComposition(v []ImportEstimateComposition) {
 	o.PerComposition = v
 }
 
+// GetPerOsbLayer returns the PerOsbLayer field value if set, zero value otherwise.
+func (o *ImportEstimate) GetPerOsbLayer() []ImportEstimateOsbLayer {
+	if o == nil || IsNil(o.PerOsbLayer) {
+		var ret []ImportEstimateOsbLayer
+		return ret
+	}
+	return o.PerOsbLayer
+}
+
+// GetPerOsbLayerOk returns a tuple with the PerOsbLayer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ImportEstimate) GetPerOsbLayerOk() ([]ImportEstimateOsbLayer, bool) {
+	if o == nil || IsNil(o.PerOsbLayer) {
+		return nil, false
+	}
+	return o.PerOsbLayer, true
+}
+
+// HasPerOsbLayer returns a boolean if a field has been set.
+func (o *ImportEstimate) HasPerOsbLayer() bool {
+	if o != nil && !IsNil(o.PerOsbLayer) {
+		return true
+	}
+
+	return false
+}
+
+// SetPerOsbLayer gets a reference to the given []ImportEstimateOsbLayer and assigns it to the PerOsbLayer field.
+func (o *ImportEstimate) SetPerOsbLayer(v []ImportEstimateOsbLayer) {
+	o.PerOsbLayer = v
+}
+
 // GetSamples returns the Samples field value
 func (o *ImportEstimate) GetSamples() int32 {
 	if o == nil {
@@ -303,6 +337,9 @@ func (o ImportEstimate) ToMap() (map[string]interface{}, error) {
 	toSerialize["largestComposition"] = o.LargestComposition
 	toSerialize["layers"] = o.Layers
 	toSerialize["perComposition"] = o.PerComposition
+	if !IsNil(o.PerOsbLayer) {
+		toSerialize["perOsbLayer"] = o.PerOsbLayer
+	}
 	toSerialize["samples"] = o.Samples
 	return toSerialize, nil
 }

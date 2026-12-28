@@ -100,6 +100,12 @@ class CreateAdvancedLightningRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "core_settings_core_color",
+            "direction",
+            "glow_settings_glow_color",
+            "origin",
         ])
 
         _dict = self.model_dump(
@@ -108,16 +114,16 @@ class CreateAdvancedLightningRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of core_settings_core_color
-        if self.core_settings_core_color:
+        if self.core_settings_core_color is not None:
             _dict['coreSettingsCoreColor'] = self.core_settings_core_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of direction
-        if self.direction:
+        if self.direction is not None:
             _dict['direction'] = self.direction.to_dict()
         # override the default output from pydantic by calling `to_dict()` of glow_settings_glow_color
-        if self.glow_settings_glow_color:
+        if self.glow_settings_glow_color is not None:
             _dict['glowSettingsGlowColor'] = self.glow_settings_glow_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of origin
-        if self.origin:
+        if self.origin is not None:
             _dict['origin'] = self.origin.to_dict()
         # set to None if alpha_obstacle (nullable) is None
         # and model_fields_set contains the field

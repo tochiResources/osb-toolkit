@@ -89,6 +89,9 @@ class FitResult(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "curves",
         ])
 
         _dict = self.model_dump(
@@ -98,7 +101,7 @@ class FitResult(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in curves (list)
         _items = []
-        if self.curves:
+        if self.curves is not None:
             for _item_curves in self.curves:
                 _items.append(_item_curves.to_dict() if _item_curves is not None else None)
             _dict['curves'] = _items

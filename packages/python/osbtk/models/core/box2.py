@@ -144,6 +144,10 @@ class Box2(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "max",
+            "min",
         ])
 
         _dict = self.model_dump(
@@ -152,10 +156,10 @@ class Box2(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of max
-        if self.max:
+        if self.max is not None:
             _dict['max'] = self.max.to_dict()
         # override the default output from pydantic by calling `to_dict()` of min
-        if self.min:
+        if self.min is not None:
             _dict['min'] = self.min.to_dict()
         return _dict
 

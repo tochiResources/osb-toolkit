@@ -4,8 +4,10 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.interop.import_plan_api import ImportPlanAPI
 from osbtk.models.api.interop.ae_bake_result import AeBakeResult
+from osbtk.models.interop.ae_live_snapshot import AeLiveSnapshot
 from osbtk.models.interop.ae_project import AeProject
 from osbtk.models.interop.ae_storyboard_options import AeStoryboardOptions
+from osbtk.models.io.export_settings import ExportSettings
 from osbtk.models.storyboard.generate_options import GenerateOptions
 from osbtk.models.interop.import_estimate import ImportEstimate
 from osbtk.models.interop.import_plan import ImportPlan
@@ -36,11 +38,8 @@ class ImportPlan(ABC):
 
     @overload
     @classmethod
-    def bake_ae_project(cls, project: AeProject) -> AeBakeResult:
+    def bake_ae_project(cls) -> AeBakeResult:
         """Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
-
-        Args:
-            project: The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
 
         Returns:
             The storyboard and bake report
@@ -49,11 +48,24 @@ class ImportPlan(ABC):
 
     @overload
     @classmethod
-    def bake_ae_project(cls, project: AeProject, options: Optional[AeStoryboardOptions]) -> AeBakeResult:
+    def bake_ae_project(cls, project: Optional[AeProject]) -> AeBakeResult:
         """Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
 
         Args:
-            project: The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+            project: The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
+
+        Returns:
+            The storyboard and bake report
+        """
+        ...
+
+    @overload
+    @classmethod
+    def bake_ae_project(cls, project: Optional[AeProject], options: Optional[AeStoryboardOptions]) -> AeBakeResult:
+        """Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+
+        Args:
+            project: The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
             options: The baking options.
 
         Returns:
@@ -63,11 +75,26 @@ class ImportPlan(ABC):
 
     @overload
     @classmethod
-    def bake_ae_project(cls, project: AeProject, options: Optional[AeStoryboardOptions], generate: Optional[GenerateOptions]) -> AeBakeResult:
+    def bake_ae_project(cls, project: Optional[AeProject], options: Optional[AeStoryboardOptions], generate: Optional[GenerateOptions]) -> AeBakeResult:
         """Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
 
         Args:
-            project: The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+            project: The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
+            options: The baking options.
+            generate: Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops.
+
+        Returns:
+            The storyboard and bake report
+        """
+        ...
+
+    @overload
+    @classmethod
+    def bake_ae_project(cls, project: Optional[AeProject], options: Optional[AeStoryboardOptions], generate: Optional[GenerateOptions], *, exportSettings: Optional[ExportSettings] = None, snapshot: Optional[AeLiveSnapshot] = None) -> AeBakeResult:
+        """Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+
+        Args:
+            project: The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
             options: The baking options.
             generate: Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops.
 
@@ -150,11 +177,8 @@ class ImportPlan(ABC):
 
     @overload
     @classmethod
-    def create(cls, storyboard: Storyboard) -> ImportPlan:
+    def create(cls) -> ImportPlan:
         """Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
-
-        Args:
-            storyboard: The storyboard to import (e.g. from `Parsing.parseStoryboard`).
 
         Returns:
             The import plan
@@ -163,11 +187,39 @@ class ImportPlan(ABC):
 
     @overload
     @classmethod
-    def create(cls, storyboard: Storyboard, *, options: Optional[ImportPlanOptions] = None) -> ImportPlan:
+    def create(cls, storyboard: Optional[Storyboard]) -> ImportPlan:
         """Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
 
         Args:
-            storyboard: The storyboard to import (e.g. from `Parsing.parseStoryboard`).
+            storyboard: The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give `text` instead to parse and plan in one call.
+
+        Returns:
+            The import plan
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create(cls, storyboard: Optional[Storyboard], options: Optional[ImportPlanOptions]) -> ImportPlan:
+        """Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
+
+        Args:
+            storyboard: The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give `text` instead to parse and plan in one call.
+            options: The plan options.
+
+        Returns:
+            The import plan
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create(cls, storyboard: Optional[Storyboard], options: Optional[ImportPlanOptions], *, text: Optional[str] = None) -> ImportPlan:
+        """Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
+
+        Args:
+            storyboard: The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give `text` instead to parse and plan in one call.
+            options: The plan options.
 
         Returns:
             The import plan
@@ -248,11 +300,8 @@ class ImportPlan(ABC):
 
     @overload
     @classmethod
-    def from_ae_project(cls, project: AeProject) -> Storyboard:
+    def from_ae_project(cls) -> Storyboard:
         """Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
-
-        Args:
-            project: The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
 
         Returns:
             The storyboard
@@ -261,11 +310,24 @@ class ImportPlan(ABC):
 
     @overload
     @classmethod
-    def from_ae_project(cls, project: AeProject, options: Optional[AeStoryboardOptions]) -> Storyboard:
+    def from_ae_project(cls, project: Optional[AeProject]) -> Storyboard:
         """Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
 
         Args:
-            project: The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+            project: The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
+
+        Returns:
+            The storyboard
+        """
+        ...
+
+    @overload
+    @classmethod
+    def from_ae_project(cls, project: Optional[AeProject], options: Optional[AeStoryboardOptions]) -> Storyboard:
+        """Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
+
+        Args:
+            project: The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
             options: The baking options.
 
         Returns:
@@ -275,11 +337,26 @@ class ImportPlan(ABC):
 
     @overload
     @classmethod
-    def from_ae_project(cls, project: AeProject, options: Optional[AeStoryboardOptions], generate: Optional[GenerateOptions]) -> Storyboard:
+    def from_ae_project(cls, project: Optional[AeProject], options: Optional[AeStoryboardOptions], generate: Optional[GenerateOptions]) -> Storyboard:
         """Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
 
         Args:
-            project: The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+            project: The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
+            options: The baking options.
+            generate: Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops.
+
+        Returns:
+            The storyboard
+        """
+        ...
+
+    @overload
+    @classmethod
+    def from_ae_project(cls, project: Optional[AeProject], options: Optional[AeStoryboardOptions], generate: Optional[GenerateOptions], *, exportSettings: Optional[ExportSettings] = None, snapshot: Optional[AeLiveSnapshot] = None) -> Storyboard:
+        """Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
+
+        Args:
+            project: The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
             options: The baking options.
             generate: Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops.
 

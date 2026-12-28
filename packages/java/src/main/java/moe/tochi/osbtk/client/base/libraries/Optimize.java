@@ -149,7 +149,16 @@ public abstract class Optimize {
     /**
      * Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
      *
-     * @param storyboard The storyboard model.
+     * @return The reduced storyboard and counts
+     */
+    public static moe.tochi.osbtk.model.OptimizeReduceCommandsResult reduceCommands() throws ApiException {
+        return reduceCommands(OptimizeReduceCommandsOptions.builder().build());
+    }
+
+    /**
+     * Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     *
+     * @param storyboard The storyboard model. Give `text` instead to parse, reduce and (with `exportSettings`) export in one call.
      *
      * @return The reduced storyboard and counts
      */
@@ -160,13 +169,40 @@ public abstract class Optimize {
     /**
      * Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
      *
-     * @param storyboard The storyboard model.
+     * @param storyboard The storyboard model. Give `text` instead to parse, reduce and (with `exportSettings`) export in one call.
+     * @param sampling The per-kind sampling (the generate defaults when absent).
+     *
+     * @return The reduced storyboard and counts
+     */
+    public static moe.tochi.osbtk.model.OptimizeReduceCommandsResult reduceCommands(Storyboard storyboard, CommandSampling sampling) throws ApiException {
+        return reduceCommands(OptimizeReduceCommandsOptions.builder().storyboard(storyboard).sampling(sampling).build());
+    }
+
+    /**
+     * Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     *
+     * @param storyboard The storyboard model. Give `text` instead to parse, reduce and (with `exportSettings`) export in one call.
+     * @param sampling The per-kind sampling (the generate defaults when absent).
+     * @param timeStep The sample step in milliseconds when the sampling sets none (default `16`).
+     *
+     * @return The reduced storyboard and counts
+     */
+    public static moe.tochi.osbtk.model.OptimizeReduceCommandsResult reduceCommands(Storyboard storyboard, CommandSampling sampling, Double timeStep) throws ApiException {
+        return reduceCommands(OptimizeReduceCommandsOptions.builder().storyboard(storyboard).sampling(sampling).timeStep(timeStep).build());
+    }
+
+    /**
+     * Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     *
+     * @param storyboard The storyboard model. Give `text` instead to parse, reduce and (with `exportSettings`) export in one call.
+     * @param sampling The per-kind sampling (the generate defaults when absent).
+     * @param timeStep The sample step in milliseconds when the sampling sets none (default `16`).
      * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The reduced storyboard and counts
      */
-    public static moe.tochi.osbtk.model.OptimizeReduceCommandsResult reduceCommands(Storyboard storyboard, OptimizeReduceCommandsOptions.Builder options) throws ApiException {
-        return reduceCommands(options.storyboard(storyboard).build());
+    public static moe.tochi.osbtk.model.OptimizeReduceCommandsResult reduceCommands(Storyboard storyboard, CommandSampling sampling, Double timeStep, OptimizeReduceCommandsOptions.Builder options) throws ApiException {
+        return reduceCommands(options.storyboard(storyboard).sampling(sampling).timeStep(timeStep).build());
     }
 
     /**
@@ -178,9 +214,12 @@ public abstract class Optimize {
      */
     public static moe.tochi.osbtk.model.OptimizeReduceCommandsResult reduceCommands(OptimizeReduceCommandsOptions options) throws ApiException {
         return new OptimizeAPI(configuration()).reduceCommands(new OptimizeReduceCommandsRequest()
+            .detectLoops(options.detectLoops)
             .easingBake(options.easingBake)
+            .exportSettings(options.exportSettings)
             .sampling(options.sampling)
             .storyboard(options.storyboard)
+            .text(options.text)
             .timeStep(options.timeStep));
     }
 

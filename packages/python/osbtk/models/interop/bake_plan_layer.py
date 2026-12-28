@@ -120,6 +120,9 @@ class BakePlanLayer(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "output",
         ])
 
         _dict = self.model_dump(
@@ -128,7 +131,7 @@ class BakePlanLayer(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of output
-        if self.output:
+        if self.output is not None:
             _dict['output'] = self.output.to_dict()
         # set to None if end_frame (nullable) is None
         # and model_fields_set contains the field

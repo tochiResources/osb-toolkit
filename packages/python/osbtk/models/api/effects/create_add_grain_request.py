@@ -129,6 +129,12 @@ class CreateAddGrainRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "blend_with_original_color_matching_matching_color",
+            "color_tint_color",
+            "preview_region_box_color",
+            "preview_region_center",
         ])
 
         _dict = self.model_dump(
@@ -137,16 +143,16 @@ class CreateAddGrainRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of blend_with_original_color_matching_matching_color
-        if self.blend_with_original_color_matching_matching_color:
+        if self.blend_with_original_color_matching_matching_color is not None:
             _dict['blendWithOriginalColorMatchingMatchingColor'] = self.blend_with_original_color_matching_matching_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of color_tint_color
-        if self.color_tint_color:
+        if self.color_tint_color is not None:
             _dict['colorTintColor'] = self.color_tint_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of preview_region_box_color
-        if self.preview_region_box_color:
+        if self.preview_region_box_color is not None:
             _dict['previewRegionBoxColor'] = self.preview_region_box_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of preview_region_center
-        if self.preview_region_center:
+        if self.preview_region_center is not None:
             _dict['previewRegionCenter'] = self.preview_region_center.to_dict()
         # set to None if animation_animate_smoothly (nullable) is None
         # and model_fields_set contains the field

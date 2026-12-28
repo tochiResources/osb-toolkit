@@ -83,6 +83,10 @@ class CreatePaletteMapRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "sample_a",
+            "sample_b",
         ])
 
         _dict = self.model_dump(
@@ -91,10 +95,10 @@ class CreatePaletteMapRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of sample_a
-        if self.sample_a:
+        if self.sample_a is not None:
             _dict['sampleA'] = self.sample_a.to_dict()
         # override the default output from pydantic by calling `to_dict()` of sample_b
-        if self.sample_b:
+        if self.sample_b is not None:
             _dict['sampleB'] = self.sample_b.to_dict()
         # set to None if color_loop (nullable) is None
         # and model_fields_set contains the field

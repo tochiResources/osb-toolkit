@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from osbtk.models.project.archive_entry import ArchiveEntry
+from osbtk.models.project.archive_file import ArchiveFile
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -33,11 +34,12 @@ class ProjectPackFolderRequest(BaseModel):
     `Project.packFolder`.
     """ # noqa: E501
     extra_entries: Optional[List[ArchiveEntry]] = Field(default=None, description="Extra files (e.g. the After Effects project), replacing collected files with the same path.", alias="extraEntries")
+    extra_files: Optional[List[ArchiveFile]] = Field(default=None, description="Extra files read from disk (e.g. a large After Effects project), so their bytes are not sent with the request. They replace collected files and `extra_entries` with the same path.", alias="extraFiles")
     level: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The gzip level (0-9, default 6).")
     manifest_file: Optional[StrictStr] = Field(default=None, description="The manifest file name (`osbp.yaml` by default).", alias="manifestFile")
     output: Optional[StrictStr] = Field(default=None, description="Write the archive to this file instead of returning its bytes.")
     root: StrictStr = Field(description="The project root.")
-    __properties: ClassVar[List[str]] = ["extraEntries", "level", "manifestFile", "output", "root"]
+    __properties: ClassVar[List[str]] = ["extraEntries", "extraFiles", "level", "manifestFile", "output", "root"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -94,6 +96,10 @@ class ProjectPackFolderRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "extra_entries",
+            "extra_files",
         ])
 
         _dict = self.model_dump(
@@ -103,10 +109,16 @@ class ProjectPackFolderRequest(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in extra_entries (list)
         _items = []
-        if self.extra_entries:
+        if self.extra_entries is not None:
             for _item_extra_entries in self.extra_entries:
                 _items.append(_item_extra_entries.to_dict() if _item_extra_entries is not None else None)
             _dict['extraEntries'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in extra_files (list)
+        _items = []
+        if self.extra_files is not None:
+            for _item_extra_files in self.extra_files:
+                _items.append(_item_extra_files.to_dict() if _item_extra_files is not None else None)
+            _dict['extraFiles'] = _items
         # set to None if level (nullable) is None
         # and model_fields_set contains the field
         if self.level is None and "level" in self.model_fields_set:
@@ -135,6 +147,7 @@ class ProjectPackFolderRequest(BaseModel):
 
         _obj = cls.model_validate({
             "extraEntries": [ArchiveEntry.from_dict(_item) for _item in obj["extraEntries"]] if obj.get("extraEntries") is not None else None,
+            "extraFiles": [ArchiveFile.from_dict(_item) for _item in obj["extraFiles"]] if obj.get("extraFiles") is not None else None,
             "level": obj.get("level"),
             "manifestFile": obj.get("manifestFile"),
             "output": obj.get("output"),

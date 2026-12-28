@@ -99,6 +99,9 @@ class SpriteOrientationAutoFlip(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "auto_flip",
         ])
 
         _dict = self.model_dump(
@@ -107,7 +110,7 @@ class SpriteOrientationAutoFlip(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of auto_flip
-        if self.auto_flip:
+        if self.auto_flip is not None:
             _dict['auto_flip'] = self.auto_flip.to_dict()
         return _dict
 

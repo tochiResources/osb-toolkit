@@ -92,6 +92,9 @@ class TimelineRepeatRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "timeline",
         ])
 
         _dict = self.model_dump(
@@ -100,7 +103,7 @@ class TimelineRepeatRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of timeline
-        if self.timeline:
+        if self.timeline is not None:
             _dict['timeline'] = self.timeline.to_dict()
         # set to None if count (nullable) is None
         # and model_fields_set contains the field

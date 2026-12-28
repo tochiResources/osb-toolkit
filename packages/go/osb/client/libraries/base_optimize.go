@@ -61,12 +61,24 @@ func (c optimizeBase) OptimizeStoryboard(ctx context.Context, options osbClient.
 //
 // returns: The reduced storyboard and counts
 func (c optimizeBase) ReduceCommands(ctx context.Context, options osbClient.OptimizeReduceCommandsOptions) (*osb.OptimizeReduceCommandsResult, *http.Response, error) {
-	body := osb.NewOptimizeReduceCommandsRequest(options.Storyboard)
+	body := osb.NewOptimizeReduceCommandsRequest()
+	if options.DetectLoops != nil {
+		body.SetDetectLoops(*options.DetectLoops)
+	}
 	if options.EasingBake != nil {
 		body.SetEasingBake(*options.EasingBake)
 	}
+	if options.ExportSettings != nil {
+		body.SetExportSettings(*options.ExportSettings)
+	}
 	if options.Sampling != nil {
 		body.SetSampling(*options.Sampling)
+	}
+	if options.Storyboard != nil {
+		body.SetStoryboard(*options.Storyboard)
+	}
+	if options.Text != nil {
+		body.SetText(*options.Text)
 	}
 	if options.TimeStep != nil {
 		body.SetTimeStep(*options.TimeStep)

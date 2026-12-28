@@ -14,20 +14,34 @@ use serde::{Deserialize, Serialize};
 /// AeBakeResult : The result of `ImportPlan.bakeAeProject`: the storyboard plus the bake report.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AeBakeResult {
+    /// The baked storyboard as `.osb` text, when `exportSettings` was given.
+    #[serde(
+        rename = "osb",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub osb: Option<Option<String>>,
     /// Generated textures, unsupported features, loops and mapped markers.
     #[serde(rename = "report")]
     pub report: Box<models::AeBakeReport>,
-    /// The baked storyboard.
-    #[serde(rename = "storyboard")]
-    pub storyboard: Box<models::Storyboard>,
+    /// The baked storyboard (absent when `exportSettings` asked for `osb`).
+    #[serde(
+        rename = "storyboard",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub storyboard: Option<Option<Box<models::Storyboard>>>,
 }
 
 impl AeBakeResult {
     /// The result of `ImportPlan.bakeAeProject`: the storyboard plus the bake report.
-    pub fn new(report: models::AeBakeReport, storyboard: models::Storyboard) -> AeBakeResult {
+    pub fn new(report: models::AeBakeReport) -> AeBakeResult {
         AeBakeResult {
+            osb: None,
             report: Box::new(report),
-            storyboard: Box::new(storyboard),
+            storyboard: None,
         }
     }
 }

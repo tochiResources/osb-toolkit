@@ -27,8 +27,10 @@ type OptimizeReduceCommandsResult struct {
 	CommandsAfter int32 `json:"commandsAfter"`
 	// Commands before.
 	CommandsBefore int32 `json:"commandsBefore"`
-	// The storyboard with reduced commands.
-	Storyboard Storyboard `json:"storyboard"`
+	// The reduced storyboard as `.osb` text, when `exportSettings` was given.
+	Osb NullableString `json:"osb,omitempty"`
+	// The storyboard with reduced commands (absent when `exportSettings` asked for `osb`).
+	Storyboard NullableStoryboard `json:"storyboard,omitempty"`
 }
 
 type _OptimizeReduceCommandsResult OptimizeReduceCommandsResult
@@ -37,12 +39,11 @@ type _OptimizeReduceCommandsResult OptimizeReduceCommandsResult
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOptimizeReduceCommandsResult(channelsReduced int32, commandsAfter int32, commandsBefore int32, storyboard Storyboard) *OptimizeReduceCommandsResult {
+func NewOptimizeReduceCommandsResult(channelsReduced int32, commandsAfter int32, commandsBefore int32) *OptimizeReduceCommandsResult {
 	this := OptimizeReduceCommandsResult{}
 	this.ChannelsReduced = channelsReduced
 	this.CommandsAfter = commandsAfter
 	this.CommandsBefore = commandsBefore
-	this.Storyboard = storyboard
 	return &this
 }
 
@@ -126,28 +127,90 @@ func (o *OptimizeReduceCommandsResult) SetCommandsBefore(v int32) {
 	o.CommandsBefore = v
 }
 
-// GetStoryboard returns the Storyboard field value
-func (o *OptimizeReduceCommandsResult) GetStoryboard() Storyboard {
+// GetOsb returns the Osb field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OptimizeReduceCommandsResult) GetOsb() string {
+	if o == nil || IsNil(o.Osb.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Osb.Get()
+}
+
+// GetOsbOk returns a tuple with the Osb field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OptimizeReduceCommandsResult) GetOsbOk() (*string, bool) {
 	if o == nil {
+		return nil, false
+	}
+	return o.Osb.Get(), o.Osb.IsSet()
+}
+
+// HasOsb returns a boolean if a field has been set.
+func (o *OptimizeReduceCommandsResult) HasOsb() bool {
+	if o != nil && o.Osb.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOsb gets a reference to the given NullableString and assigns it to the Osb field.
+func (o *OptimizeReduceCommandsResult) SetOsb(v string) {
+	o.Osb.Set(&v)
+}
+
+// SetOsbNil sets the value for Osb to be an explicit nil
+func (o *OptimizeReduceCommandsResult) SetOsbNil() {
+	o.Osb.Set(nil)
+}
+
+// UnsetOsb ensures that no value is present for Osb, not even an explicit nil
+func (o *OptimizeReduceCommandsResult) UnsetOsb() {
+	o.Osb.Unset()
+}
+
+// GetStoryboard returns the Storyboard field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OptimizeReduceCommandsResult) GetStoryboard() Storyboard {
+	if o == nil || IsNil(o.Storyboard.Get()) {
 		var ret Storyboard
 		return ret
 	}
-
-	return o.Storyboard
+	return *o.Storyboard.Get()
 }
 
-// GetStoryboardOk returns a tuple with the Storyboard field value
+// GetStoryboardOk returns a tuple with the Storyboard field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *OptimizeReduceCommandsResult) GetStoryboardOk() (*Storyboard, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Storyboard, true
+	return o.Storyboard.Get(), o.Storyboard.IsSet()
 }
 
-// SetStoryboard sets field value
+// HasStoryboard returns a boolean if a field has been set.
+func (o *OptimizeReduceCommandsResult) HasStoryboard() bool {
+	if o != nil && o.Storyboard.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStoryboard gets a reference to the given NullableStoryboard and assigns it to the Storyboard field.
 func (o *OptimizeReduceCommandsResult) SetStoryboard(v Storyboard) {
-	o.Storyboard = v
+	o.Storyboard.Set(&v)
+}
+
+// SetStoryboardNil sets the value for Storyboard to be an explicit nil
+func (o *OptimizeReduceCommandsResult) SetStoryboardNil() {
+	o.Storyboard.Set(nil)
+}
+
+// UnsetStoryboard ensures that no value is present for Storyboard, not even an explicit nil
+func (o *OptimizeReduceCommandsResult) UnsetStoryboard() {
+	o.Storyboard.Unset()
 }
 
 func (o OptimizeReduceCommandsResult) MarshalJSON() ([]byte, error) {
@@ -163,7 +226,12 @@ func (o OptimizeReduceCommandsResult) ToMap() (map[string]interface{}, error) {
 	toSerialize["channelsReduced"] = o.ChannelsReduced
 	toSerialize["commandsAfter"] = o.CommandsAfter
 	toSerialize["commandsBefore"] = o.CommandsBefore
-	toSerialize["storyboard"] = o.Storyboard
+	if o.Osb.IsSet() {
+		toSerialize["osb"] = o.Osb.Get()
+	}
+	if o.Storyboard.IsSet() {
+		toSerialize["storyboard"] = o.Storyboard.Get()
+	}
 	return toSerialize, nil
 }
 
@@ -175,7 +243,6 @@ func (o *OptimizeReduceCommandsResult) UnmarshalJSON(data []byte) (err error) {
 		"channelsReduced",
 		"commandsAfter",
 		"commandsBefore",
-		"storyboard",
 	}
 
 	allProperties := make(map[string]interface{})

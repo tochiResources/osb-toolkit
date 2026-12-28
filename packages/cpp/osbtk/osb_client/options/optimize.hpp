@@ -18,12 +18,18 @@ struct OptimizeOsuOptions {
 
 /// `Optimize.reduceCommands`: resample and simplify an existing storyboard's commands with the generate sampling (per kind; loops and triggers kept).
 struct OptimizeReduceCommandsOptions {
+    /// Detect repeating commands as loops when parsing `text` (default `true`).
+    std::optional<bool> detect_loops;
     /// Converts selected easings into sampled linear commands (disabled by default).
     std::optional<EasingBake> easing_bake;
+    /// Export the reduced storyboard as `.osb` text with these settings and return `osb` instead of `storyboard`.
+    std::optional<ExportSettings> export_settings;
     /// The per-kind sampling (the generate defaults when absent).
     std::optional<CommandSampling> sampling;
-    /// The storyboard model.
-    Storyboard storyboard = {};
+    /// The storyboard model. Give `text` instead to parse, reduce and (with `exportSettings`) export in one call.
+    std::optional<Storyboard> storyboard;
+    /// `.osb` or `.osu` text to parse (alternative to `storyboard`).
+    std::optional<std::string> text;
     /// The sample step in milliseconds when the sampling sets none (default `16`).
     std::optional<double> time_step;
 };

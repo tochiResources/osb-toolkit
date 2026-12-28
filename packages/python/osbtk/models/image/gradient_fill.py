@@ -103,6 +103,11 @@ class GradientFill(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "var_from",
+            "stops",
+            "to",
         ])
 
         _dict = self.model_dump(
@@ -111,16 +116,16 @@ class GradientFill(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of var_from
-        if self.var_from:
+        if self.var_from is not None:
             _dict['from'] = self.var_from.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in stops (list)
         _items = []
-        if self.stops:
+        if self.stops is not None:
             for _item_stops in self.stops:
                 _items.append(_item_stops.to_dict() if _item_stops is not None else None)
             _dict['stops'] = _items
         # override the default output from pydantic by calling `to_dict()` of to
-        if self.to:
+        if self.to is not None:
             _dict['to'] = self.to.to_dict()
         return _dict
 

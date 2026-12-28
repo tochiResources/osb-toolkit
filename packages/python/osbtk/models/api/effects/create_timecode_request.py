@@ -88,6 +88,11 @@ class CreateTimecodeRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "box_color",
+            "text_color",
+            "text_position",
         ])
 
         _dict = self.model_dump(
@@ -96,13 +101,13 @@ class CreateTimecodeRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of box_color
-        if self.box_color:
+        if self.box_color is not None:
             _dict['boxColor'] = self.box_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of text_color
-        if self.text_color:
+        if self.text_color is not None:
             _dict['textColor'] = self.text_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of text_position
-        if self.text_position:
+        if self.text_position is not None:
             _dict['textPosition'] = self.text_position.to_dict()
         # set to None if box_color (nullable) is None
         # and model_fields_set contains the field

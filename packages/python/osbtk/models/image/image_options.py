@@ -109,6 +109,15 @@ class ImageOptions(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "bevel",
+            "crop",
+            "drop_shadow",
+            "glow",
+            "gradient_map",
+            "outline",
+            "pattern",
         ])
 
         _dict = self.model_dump(
@@ -117,25 +126,25 @@ class ImageOptions(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of bevel
-        if self.bevel:
+        if self.bevel is not None:
             _dict['bevel'] = self.bevel.to_dict()
         # override the default output from pydantic by calling `to_dict()` of crop
-        if self.crop:
+        if self.crop is not None:
             _dict['crop'] = self.crop.to_dict()
         # override the default output from pydantic by calling `to_dict()` of drop_shadow
-        if self.drop_shadow:
+        if self.drop_shadow is not None:
             _dict['dropShadow'] = self.drop_shadow.to_dict()
         # override the default output from pydantic by calling `to_dict()` of glow
-        if self.glow:
+        if self.glow is not None:
             _dict['glow'] = self.glow.to_dict()
         # override the default output from pydantic by calling `to_dict()` of gradient_map
-        if self.gradient_map:
+        if self.gradient_map is not None:
             _dict['gradientMap'] = self.gradient_map.to_dict()
         # override the default output from pydantic by calling `to_dict()` of outline
-        if self.outline:
+        if self.outline is not None:
             _dict['outline'] = self.outline.to_dict()
         # override the default output from pydantic by calling `to_dict()` of pattern
-        if self.pattern:
+        if self.pattern is not None:
             _dict['pattern'] = self.pattern.to_dict()
         # set to None if bevel (nullable) is None
         # and model_fields_set contains the field

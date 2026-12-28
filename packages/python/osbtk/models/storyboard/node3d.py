@@ -158,6 +158,36 @@ class Node3d(BaseModel):
         """
         excluded_fields: Set[str] = set([
             "index",
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "active_spans",
+            "children",
+            "color",
+            "dof_sprites",
+            "effects",
+            "end",
+            "end_thickness",
+            "faces",
+            "lod_sprites",
+            "opacity",
+            "orientation",
+            "pivot",
+            "points",
+            "position",
+            "rotation",
+            "rotation_x",
+            "rotation_y",
+            "rotation_z",
+            "scale",
+            "scene2d",
+            "sprite_rotation",
+            "sprite_scale",
+            "start",
+            "start_thickness",
+            "thickness",
+            "timeline",
+            "vertices",
+            "z_depth",
         ])
 
         _dict = self.model_dump(
@@ -167,79 +197,79 @@ class Node3d(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in active_spans (list)
         _items = []
-        if self.active_spans:
+        if self.active_spans is not None:
             for _item_active_spans in self.active_spans:
                 _items.append(_item_active_spans.to_dict() if _item_active_spans is not None else None)
             _dict['activeSpans'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in children (list)
         _items = []
-        if self.children:
+        if self.children is not None:
             for _item_children in self.children:
                 _items.append(_item_children.to_dict() if _item_children is not None else None)
             _dict['children'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in color (list)
         _items = []
-        if self.color:
+        if self.color is not None:
             for _item_color in self.color:
                 _items.append(_item_color.to_dict() if _item_color is not None else None)
             _dict['color'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in dof_sprites (list)
         _items = []
-        if self.dof_sprites:
+        if self.dof_sprites is not None:
             for _item_dof_sprites in self.dof_sprites:
                 _items.append(_item_dof_sprites.to_dict() if _item_dof_sprites is not None else None)
             _dict['dofSprites'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in effects (list)
         _items = []
-        if self.effects:
+        if self.effects is not None:
             for _item_effects in self.effects:
                 _items.append(_item_effects.to_dict() if _item_effects is not None else None)
             _dict['effects'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in end (list)
         _items = []
-        if self.end:
+        if self.end is not None:
             for _item_end in self.end:
                 _items.append(_item_end.to_dict() if _item_end is not None else None)
             _dict['end'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in end_thickness (list)
         _items = []
-        if self.end_thickness:
+        if self.end_thickness is not None:
             for _item_end_thickness in self.end_thickness:
                 _items.append(_item_end_thickness.to_dict() if _item_end_thickness is not None else None)
             _dict['endThickness'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in faces (list)
         _items = []
-        if self.faces:
+        if self.faces is not None:
             for _item_faces in self.faces:
                 _items.append(_item_faces.to_dict() if _item_faces is not None else None)
             _dict['faces'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in lod_sprites (list)
         _items = []
-        if self.lod_sprites:
+        if self.lod_sprites is not None:
             for _item_lod_sprites in self.lod_sprites:
                 _items.append(_item_lod_sprites.to_dict() if _item_lod_sprites is not None else None)
             _dict['lodSprites'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in opacity (list)
         _items = []
-        if self.opacity:
+        if self.opacity is not None:
             for _item_opacity in self.opacity:
                 _items.append(_item_opacity.to_dict() if _item_opacity is not None else None)
             _dict['opacity'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in orientation (list)
         _items = []
-        if self.orientation:
+        if self.orientation is not None:
             for _item_orientation in self.orientation:
                 _items.append(_item_orientation.to_dict() if _item_orientation is not None else None)
             _dict['orientation'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in pivot (list)
         _items = []
-        if self.pivot:
+        if self.pivot is not None:
             for _item_pivot in self.pivot:
                 _items.append(_item_pivot.to_dict() if _item_pivot is not None else None)
             _dict['pivot'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in points (list of list)
         _items = []
-        if self.points:
+        if self.points is not None:
             for _item_points in self.points:
                 _items.append(
                      [_inner_item.to_dict() if _inner_item is not None else None for _inner_item in _item_points] if _item_points is not None else None
@@ -247,85 +277,85 @@ class Node3d(BaseModel):
             _dict['points'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in position (list)
         _items = []
-        if self.position:
+        if self.position is not None:
             for _item_position in self.position:
                 _items.append(_item_position.to_dict() if _item_position is not None else None)
             _dict['position'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in rotation (list)
         _items = []
-        if self.rotation:
+        if self.rotation is not None:
             for _item_rotation in self.rotation:
                 _items.append(_item_rotation.to_dict() if _item_rotation is not None else None)
             _dict['rotation'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in rotation_x (list)
         _items = []
-        if self.rotation_x:
+        if self.rotation_x is not None:
             for _item_rotation_x in self.rotation_x:
                 _items.append(_item_rotation_x.to_dict() if _item_rotation_x is not None else None)
             _dict['rotationX'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in rotation_y (list)
         _items = []
-        if self.rotation_y:
+        if self.rotation_y is not None:
             for _item_rotation_y in self.rotation_y:
                 _items.append(_item_rotation_y.to_dict() if _item_rotation_y is not None else None)
             _dict['rotationY'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in rotation_z (list)
         _items = []
-        if self.rotation_z:
+        if self.rotation_z is not None:
             for _item_rotation_z in self.rotation_z:
                 _items.append(_item_rotation_z.to_dict() if _item_rotation_z is not None else None)
             _dict['rotationZ'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in scale (list)
         _items = []
-        if self.scale:
+        if self.scale is not None:
             for _item_scale in self.scale:
                 _items.append(_item_scale.to_dict() if _item_scale is not None else None)
             _dict['scale'] = _items
         # override the default output from pydantic by calling `to_dict()` of scene2d
-        if self.scene2d:
+        if self.scene2d is not None:
             _dict['scene2d'] = self.scene2d.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in sprite_rotation (list)
         _items = []
-        if self.sprite_rotation:
+        if self.sprite_rotation is not None:
             for _item_sprite_rotation in self.sprite_rotation:
                 _items.append(_item_sprite_rotation.to_dict() if _item_sprite_rotation is not None else None)
             _dict['spriteRotation'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in sprite_scale (list)
         _items = []
-        if self.sprite_scale:
+        if self.sprite_scale is not None:
             for _item_sprite_scale in self.sprite_scale:
                 _items.append(_item_sprite_scale.to_dict() if _item_sprite_scale is not None else None)
             _dict['spriteScale'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in start (list)
         _items = []
-        if self.start:
+        if self.start is not None:
             for _item_start in self.start:
                 _items.append(_item_start.to_dict() if _item_start is not None else None)
             _dict['start'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in start_thickness (list)
         _items = []
-        if self.start_thickness:
+        if self.start_thickness is not None:
             for _item_start_thickness in self.start_thickness:
                 _items.append(_item_start_thickness.to_dict() if _item_start_thickness is not None else None)
             _dict['startThickness'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in thickness (list)
         _items = []
-        if self.thickness:
+        if self.thickness is not None:
             for _item_thickness in self.thickness:
                 _items.append(_item_thickness.to_dict() if _item_thickness is not None else None)
             _dict['thickness'] = _items
         # override the default output from pydantic by calling `to_dict()` of timeline
-        if self.timeline:
+        if self.timeline is not None:
             _dict['timeline'] = self.timeline.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in vertices (list)
         _items = []
-        if self.vertices:
+        if self.vertices is not None:
             for _item_vertices in self.vertices:
                 _items.append(_item_vertices.to_dict() if _item_vertices is not None else None)
             _dict['vertices'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in z_depth (list)
         _items = []
-        if self.z_depth:
+        if self.z_depth is not None:
             for _item_z_depth in self.z_depth:
                 _items.append(_item_z_depth.to_dict() if _item_z_depth is not None else None)
             _dict['zDepth'] = _items

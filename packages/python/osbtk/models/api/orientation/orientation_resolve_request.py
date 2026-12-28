@@ -94,6 +94,10 @@ class OrientationResolveRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "context",
+            "orientation",
         ])
 
         _dict = self.model_dump(
@@ -102,10 +106,10 @@ class OrientationResolveRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of context
-        if self.context:
+        if self.context is not None:
             _dict['context'] = self.context.to_dict()
         # override the default output from pydantic by calling `to_dict()` of orientation
-        if self.orientation:
+        if self.orientation is not None:
             _dict['orientation'] = self.orientation.to_dict()
         return _dict
 

@@ -39,9 +39,15 @@ export interface ImportPlanCreateRequest {
      */
     options?: ImportPlanOptions | null;
     /**
-     * The storyboard to import (e.g. from `Parsing.parseStoryboard`).
+     * The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give
+     * `text` instead to parse and plan in one call.
      */
-    storyboard: Storyboard;
+    storyboard?: Storyboard | null;
+    /**
+     * The `.osb` or `.osu` text to parse and plan (alternative to
+     * `storyboard`), honouring `options.detectLoops`.
+     */
+    text?: string | null;
 }
 
 
@@ -49,7 +55,6 @@ export interface ImportPlanCreateRequest {
  * Type guard that checks whether `value` matches `ImportPlanCreateRequest`.
  */
 export function instanceOfImportPlanCreateRequest(value: object): value is ImportPlanCreateRequest {
-    if (!('storyboard' in value) || value['storyboard'] === undefined) return false;
     return true;
 }
 
@@ -70,7 +75,8 @@ export function ImportPlanCreateRequestFromWireTyped(json: any, ignoreDiscrimina
     return {
         
         'options': json['options'] === undefined ? undefined : json['options'] === null ? null : ImportPlanOptionsFromWire(json['options']),
-        'storyboard': StoryboardFromWire(json['storyboard']),
+        'storyboard': json['storyboard'] === undefined ? undefined : json['storyboard'] === null ? null : StoryboardFromWire(json['storyboard']),
+        'text': json['text'] === undefined ? undefined : json['text'] === null ? null : json['text'],
     };
 }
 
@@ -93,6 +99,7 @@ export function ImportPlanCreateRequestToWireTyped(value?: ImportPlanCreateReque
         
         'options': ImportPlanOptionsToWire(value['options']),
         'storyboard': StoryboardToWire(value['storyboard']),
+        'text': value['text'],
     };
 }
 

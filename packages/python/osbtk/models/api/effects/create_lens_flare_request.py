@@ -84,6 +84,11 @@ class CreateLensFlareRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "flare_center",
+            "flare_color",
+            "spike_color",
         ])
 
         _dict = self.model_dump(
@@ -92,13 +97,13 @@ class CreateLensFlareRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of flare_center
-        if self.flare_center:
+        if self.flare_center is not None:
             _dict['flareCenter'] = self.flare_center.to_dict()
         # override the default output from pydantic by calling `to_dict()` of flare_color
-        if self.flare_color:
+        if self.flare_color is not None:
             _dict['flareColor'] = self.flare_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of spike_color
-        if self.spike_color:
+        if self.spike_color is not None:
             _dict['spikeColor'] = self.spike_color.to_dict()
         # set to None if blend_with_original (nullable) is None
         # and model_fields_set contains the field

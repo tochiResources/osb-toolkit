@@ -37,34 +37,26 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ImportPlanFromAeProjectRequest" /> class.
         /// </summary>
-        [JsonConstructorAttribute]
-        protected ImportPlanFromAeProjectRequest() { }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="ImportPlanFromAeProjectRequest" /> class.
-        /// </summary>
+        /// <param name="exportSettings">&#x60;ImportPlan.bakeAeProject&#x60; only: also export the baked storyboard as &#x60;.osb&#x60; text with these settings and return &#x60;osb&#x60; instead of &#x60;storyboard&#x60;..</param>
         /// <param name="generate">Generate options applied to the layers&#39; keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops..</param>
         /// <param name="options">The baking options..</param>
-        /// <param name="project">The After Effects project (from &#x60;AfterEffects.parseAep&#x60;/&#x60;parseAepx&#x60;/&#x60;parseLive&#x60;). (required).</param>
-        public ImportPlanFromAeProjectRequest(GenerateOptions generate = default, AeStoryboardOptions options = default, AeProject project = default)
+        /// <param name="project">The After Effects project (from &#x60;AfterEffects.parseAep&#x60;/&#x60;parseAepx&#x60;/&#x60;parseLive&#x60;). Give &#x60;snapshot&#x60; instead to parse a live snapshot and bake in one call..</param>
+        /// <param name="snapshot">Live After Effects rows to parse with the default parse options (alternative to &#x60;project&#x60;, as &#x60;AfterEffects.parseLive&#x60; would)..</param>
+        public ImportPlanFromAeProjectRequest(ExportSettings exportSettings = default, GenerateOptions generate = default, AeStoryboardOptions options = default, AeProject project = default, AeLiveSnapshot snapshot = default)
         {
-            // to ensure "project" is required (not null)
-            if (project == null)
-            {
-                throw new ArgumentNullException("project is a required property for ImportPlanFromAeProjectRequest and cannot be null");
-            }
-            this.Project = project;
+            this.ExportSettings = exportSettings;
             this.Generate = generate;
             this.Options = options;
+            this.Project = project;
+            this.Snapshot = snapshot;
         }
 
         /// <summary>
-        /// Initializes a new instance of ImportPlanFromAeProjectRequest with its required fields.
+        /// &#x60;ImportPlan.bakeAeProject&#x60; only: also export the baked storyboard as &#x60;.osb&#x60; text with these settings and return &#x60;osb&#x60; instead of &#x60;storyboard&#x60;.
         /// </summary>
-        /// <param name="Project">The Project value.</param>
-        public ImportPlanFromAeProjectRequest(AeProject Project)
-        {
-            this.Project = Project;
-        }
+        /// <value>&#x60;ImportPlan.bakeAeProject&#x60; only: also export the baked storyboard as &#x60;.osb&#x60; text with these settings and return &#x60;osb&#x60; instead of &#x60;storyboard&#x60;.</value>
+        [DataMember(Name = "exportSettings", EmitDefaultValue = true)]
+        public ExportSettings ExportSettings { get; set; }
 
         /// <summary>
         /// Generate options applied to the layers&#39; keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops.
@@ -81,11 +73,18 @@ namespace tochiRes.osbTK.Model
         public AeStoryboardOptions Options { get; set; }
 
         /// <summary>
-        /// The After Effects project (from &#x60;AfterEffects.parseAep&#x60;/&#x60;parseAepx&#x60;/&#x60;parseLive&#x60;).
+        /// The After Effects project (from &#x60;AfterEffects.parseAep&#x60;/&#x60;parseAepx&#x60;/&#x60;parseLive&#x60;). Give &#x60;snapshot&#x60; instead to parse a live snapshot and bake in one call.
         /// </summary>
-        /// <value>The After Effects project (from &#x60;AfterEffects.parseAep&#x60;/&#x60;parseAepx&#x60;/&#x60;parseLive&#x60;).</value>
-        [DataMember(Name = "project", IsRequired = true, EmitDefaultValue = true)]
+        /// <value>The After Effects project (from &#x60;AfterEffects.parseAep&#x60;/&#x60;parseAepx&#x60;/&#x60;parseLive&#x60;). Give &#x60;snapshot&#x60; instead to parse a live snapshot and bake in one call.</value>
+        [DataMember(Name = "project", EmitDefaultValue = true)]
         public AeProject Project { get; set; }
+
+        /// <summary>
+        /// Live After Effects rows to parse with the default parse options (alternative to &#x60;project&#x60;, as &#x60;AfterEffects.parseLive&#x60; would).
+        /// </summary>
+        /// <value>Live After Effects rows to parse with the default parse options (alternative to &#x60;project&#x60;, as &#x60;AfterEffects.parseLive&#x60; would).</value>
+        [DataMember(Name = "snapshot", EmitDefaultValue = true)]
+        public AeLiveSnapshot Snapshot { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -95,9 +94,11 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class ImportPlanFromAeProjectRequest {\n");
+            sb.Append("  ExportSettings: ").Append(ExportSettings).Append("\n");
             sb.Append("  Generate: ").Append(Generate).Append("\n");
             sb.Append("  Options: ").Append(Options).Append("\n");
             sb.Append("  Project: ").Append(Project).Append("\n");
+            sb.Append("  Snapshot: ").Append(Snapshot).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

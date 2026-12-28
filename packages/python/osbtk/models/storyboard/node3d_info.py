@@ -101,6 +101,15 @@ class Node3dInfo(Object3dInfo):
         """
         excluded_fields: Set[str] = set([
             "index",
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "children",
+            "dimensions",
+            "orientation",
+            "pivot",
+            "position",
+            "rotation",
+            "scale",
         ])
 
         _dict = self.model_dump(
@@ -110,27 +119,27 @@ class Node3dInfo(Object3dInfo):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in children (list)
         _items = []
-        if self.children:
+        if self.children is not None:
             for _item_children in self.children:
                 _items.append(_item_children.to_dict() if _item_children is not None else None)
             _dict['children'] = _items
         # override the default output from pydantic by calling `to_dict()` of dimensions
-        if self.dimensions:
+        if self.dimensions is not None:
             _dict['dimensions'] = self.dimensions.to_dict()
         # override the default output from pydantic by calling `to_dict()` of orientation
-        if self.orientation:
+        if self.orientation is not None:
             _dict['orientation'] = self.orientation.to_dict()
         # override the default output from pydantic by calling `to_dict()` of pivot
-        if self.pivot:
+        if self.pivot is not None:
             _dict['pivot'] = self.pivot.to_dict()
         # override the default output from pydantic by calling `to_dict()` of position
-        if self.position:
+        if self.position is not None:
             _dict['position'] = self.position.to_dict()
         # override the default output from pydantic by calling `to_dict()` of rotation
-        if self.rotation:
+        if self.rotation is not None:
             _dict['rotation'] = self.rotation.to_dict()
         # override the default output from pydantic by calling `to_dict()` of scale
-        if self.scale:
+        if self.scale is not None:
             _dict['scale'] = self.scale.to_dict()
         # set to None if layer (nullable) is None
         # and model_fields_set contains the field

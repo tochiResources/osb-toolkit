@@ -14,6 +14,26 @@
 
 import * as runtime from '../../runtime';
 import {
+    type EngineConfigureMemoryRequest,
+    EngineConfigureMemoryRequestFromWire,
+    EngineConfigureMemoryRequestToWire,
+} from '../../models/index';
+import {
+    type MemoryLimits,
+    MemoryLimitsFromWire,
+    MemoryLimitsToWire,
+} from '../../models/index';
+import {
+    type MemoryRelease,
+    MemoryReleaseFromWire,
+    MemoryReleaseToWire,
+} from '../../models/index';
+import {
+    type MemoryUsage,
+    MemoryUsageFromWire,
+    MemoryUsageToWire,
+} from '../../models/index';
+import {
     type VersionResult,
     VersionResultFromWire,
     VersionResultToWire,
@@ -24,6 +44,68 @@ import {
  */
 export class EngineAPI {
     constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
+
+    /**
+     * Change the process-wide memory limits: the cache cap (applied at once) and when an idle runtime releases retained memory. Native SDKs drop their caches; the WASM SDK starts a fresh instance when no handle is open. Absent fields keep their value.
+     * @summary Change the process-wide memory limits: the cache cap (applied at once) and when an idle runtime releases retained memory. Native SDKs drop their caches; the WASM SDK starts a fresh instance when no handle is open. Absent fields keep their value.
+     * @param engineConfigureMemoryRequest 
+     */
+    configureMemory(
+        engineConfigureMemoryRequest: EngineConfigureMemoryRequest
+    ): MemoryLimits {
+        if (engineConfigureMemoryRequest == null) {
+            throw new runtime.RequiredError(
+                'engineConfigureMemoryRequest',
+                'Required parameter "engineConfigureMemoryRequest" was null or undefined when calling configureMemory().'
+            );
+        }
+
+        const requestParameters = { engineConfigureMemoryRequest: engineConfigureMemoryRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Engine.configureMemory`,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: EngineConfigureMemoryRequestToWire(engineConfigureMemoryRequest),
+            onProgress: (engineConfigureMemoryRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
+        });
+        return MemoryLimitsFromWire(response.json());
+    }
+
+    /**
+     * Report what the toolkit holds in memory: cached bytes and entries, the reserved WASM linear memory (WASM only), open stateful handles and the current memory limits.
+     * @summary Report what the toolkit holds in memory: cached bytes and entries, the reserved WASM linear memory (WASM only), open stateful handles and the current memory limits.
+     */
+    memoryUsage(
+        
+    ): MemoryUsage {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Engine.memoryUsage`,
+            method: 'POST',
+            headers: {
+                
+            },
+        });
+        return MemoryUsageFromWire(response.json());
+    }
+
+    /**
+     * Drop the toolkit\'s in-memory caches now (disk caches are kept).
+     * @summary Drop the toolkit\'s in-memory caches now (disk caches are kept).
+     */
+    releaseMemory(
+        
+    ): MemoryRelease {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Engine.releaseMemory`,
+            method: 'POST',
+            headers: {
+                
+            },
+        });
+        return MemoryReleaseFromWire(response.json());
+    }
 
     /**
      * Return the native osbTK engine version string.

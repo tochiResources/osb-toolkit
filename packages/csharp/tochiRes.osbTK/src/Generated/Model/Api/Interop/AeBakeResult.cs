@@ -42,9 +42,10 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AeBakeResult" /> class.
         /// </summary>
+        /// <param name="osb">The baked storyboard as &#x60;.osb&#x60; text, when &#x60;exportSettings&#x60; was given..</param>
         /// <param name="report">Generated textures, unsupported features, loops and mapped markers. (required).</param>
-        /// <param name="storyboard">The baked storyboard. (required).</param>
-        public AeBakeResult(AeBakeReport report = default, Storyboard storyboard = default)
+        /// <param name="storyboard">The baked storyboard (absent when &#x60;exportSettings&#x60; asked for &#x60;osb&#x60;)..</param>
+        public AeBakeResult(string osb = default, AeBakeReport report = default, Storyboard storyboard = default)
         {
             // to ensure "report" is required (not null)
             if (report == null)
@@ -52,13 +53,25 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("report is a required property for AeBakeResult and cannot be null");
             }
             this.Report = report;
-            // to ensure "storyboard" is required (not null)
-            if (storyboard == null)
-            {
-                throw new ArgumentNullException("storyboard is a required property for AeBakeResult and cannot be null");
-            }
+            this.Osb = osb;
             this.Storyboard = storyboard;
         }
+
+        /// <summary>
+        /// Initializes a new instance of AeBakeResult with its required fields.
+        /// </summary>
+        /// <param name="Report">The Report value.</param>
+        public AeBakeResult(AeBakeReport Report)
+        {
+            this.Report = Report;
+        }
+
+        /// <summary>
+        /// The baked storyboard as &#x60;.osb&#x60; text, when &#x60;exportSettings&#x60; was given.
+        /// </summary>
+        /// <value>The baked storyboard as &#x60;.osb&#x60; text, when &#x60;exportSettings&#x60; was given.</value>
+        [DataMember(Name = "osb", EmitDefaultValue = true)]
+        public string Osb { get; set; }
 
         /// <summary>
         /// Generated textures, unsupported features, loops and mapped markers.
@@ -68,10 +81,10 @@ namespace tochiRes.osbTK.Model
         public AeBakeReport Report { get; set; }
 
         /// <summary>
-        /// The baked storyboard.
+        /// The baked storyboard (absent when &#x60;exportSettings&#x60; asked for &#x60;osb&#x60;).
         /// </summary>
-        /// <value>The baked storyboard.</value>
-        [DataMember(Name = "storyboard", IsRequired = true, EmitDefaultValue = true)]
+        /// <value>The baked storyboard (absent when &#x60;exportSettings&#x60; asked for &#x60;osb&#x60;).</value>
+        [DataMember(Name = "storyboard", EmitDefaultValue = true)]
         public Storyboard Storyboard { get; set; }
 
         /// <summary>
@@ -82,6 +95,7 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AeBakeResult {\n");
+            sb.Append("  Osb: ").Append(Osb).Append("\n");
             sb.Append("  Report: ").Append(Report).Append("\n");
             sb.Append("  Storyboard: ").Append(Storyboard).Append("\n");
             sb.Append("}\n");

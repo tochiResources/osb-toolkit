@@ -23,6 +23,8 @@ var _ MappedNullable = &ProjectPackFolderRequest{}
 type ProjectPackFolderRequest struct {
 	// Extra files (e.g. the After Effects project), replacing collected files with the same path.
 	ExtraEntries []ArchiveEntry `json:"extraEntries,omitempty"`
+	// Extra files read from disk (e.g. a large After Effects project), so their bytes are not sent with the request. They replace collected files and `extra_entries` with the same path.
+	ExtraFiles []ArchiveFile `json:"extraFiles,omitempty"`
 	// The gzip level (0-9, default 6).
 	Level NullableInt32 `json:"level,omitempty"`
 	// The manifest file name (`osbp.yaml` by default).
@@ -83,6 +85,38 @@ func (o *ProjectPackFolderRequest) HasExtraEntries() bool {
 // SetExtraEntries gets a reference to the given []ArchiveEntry and assigns it to the ExtraEntries field.
 func (o *ProjectPackFolderRequest) SetExtraEntries(v []ArchiveEntry) {
 	o.ExtraEntries = v
+}
+
+// GetExtraFiles returns the ExtraFiles field value if set, zero value otherwise.
+func (o *ProjectPackFolderRequest) GetExtraFiles() []ArchiveFile {
+	if o == nil || IsNil(o.ExtraFiles) {
+		var ret []ArchiveFile
+		return ret
+	}
+	return o.ExtraFiles
+}
+
+// GetExtraFilesOk returns a tuple with the ExtraFiles field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProjectPackFolderRequest) GetExtraFilesOk() ([]ArchiveFile, bool) {
+	if o == nil || IsNil(o.ExtraFiles) {
+		return nil, false
+	}
+	return o.ExtraFiles, true
+}
+
+// HasExtraFiles returns a boolean if a field has been set.
+func (o *ProjectPackFolderRequest) HasExtraFiles() bool {
+	if o != nil && !IsNil(o.ExtraFiles) {
+		return true
+	}
+
+	return false
+}
+
+// SetExtraFiles gets a reference to the given []ArchiveFile and assigns it to the ExtraFiles field.
+func (o *ProjectPackFolderRequest) SetExtraFiles(v []ArchiveFile) {
+	o.ExtraFiles = v
 }
 
 // GetLevel returns the Level field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -250,6 +284,9 @@ func (o ProjectPackFolderRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.ExtraEntries) {
 		toSerialize["extraEntries"] = o.ExtraEntries
+	}
+	if !IsNil(o.ExtraFiles) {
+		toSerialize["extraFiles"] = o.ExtraFiles
 	}
 	if o.Level.IsSet() {
 		toSerialize["level"] = o.Level.Get()

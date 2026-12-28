@@ -6,6 +6,7 @@ from importlib import import_module
 _EXPORTS = {
     "ArchiveEntry": "archive_entry",
     "ArchiveEntryInfo": "archive_entry_info",
+    "ArchiveFile": "archive_file",
     "AssetCopyEntry": "asset_copy_entry",
     "AssetCopyPlan": "asset_copy_plan",
     "AssetKind": "asset_kind",

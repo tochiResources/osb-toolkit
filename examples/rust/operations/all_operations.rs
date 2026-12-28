@@ -45,6 +45,13 @@ const OPERATIONS: &[OperationCoverage] = &[
         call: "client.build_aep(options)",
     },
     OperationCoverage {
+        operation: "AfterEffects.buildAepFile",
+        tag: "AfterEffects",
+        client: "client",
+        method: "build_aep_file",
+        call: "client.build_aep_file(options)",
+    },
+    OperationCoverage {
         operation: "AfterEffects.clearCache",
         tag: "AfterEffects",
         client: "client",
@@ -2381,6 +2388,27 @@ const OPERATIONS: &[OperationCoverage] = &[
         client: "client",
         method: "remove_effects",
         call: "client.remove_effects(options)",
+    },
+    OperationCoverage {
+        operation: "Engine.configureMemory",
+        tag: "Engine",
+        client: "client",
+        method: "configure_memory",
+        call: "client.configure_memory(options)",
+    },
+    OperationCoverage {
+        operation: "Engine.memoryUsage",
+        tag: "Engine",
+        client: "client",
+        method: "memory_usage",
+        call: "client.memory_usage(options)",
+    },
+    OperationCoverage {
+        operation: "Engine.releaseMemory",
+        tag: "Engine",
+        client: "client",
+        method: "release_memory",
+        call: "client.release_memory(options)",
     },
     OperationCoverage {
         operation: "Engine.version",

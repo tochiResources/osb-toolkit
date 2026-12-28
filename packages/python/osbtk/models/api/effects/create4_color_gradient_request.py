@@ -88,6 +88,16 @@ class Create4ColorGradientRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "positions_colors_color1",
+            "positions_colors_color2",
+            "positions_colors_color3",
+            "positions_colors_color4",
+            "positions_colors_point1",
+            "positions_colors_point2",
+            "positions_colors_point3",
+            "positions_colors_point4",
         ])
 
         _dict = self.model_dump(
@@ -96,28 +106,28 @@ class Create4ColorGradientRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of positions_colors_color1
-        if self.positions_colors_color1:
+        if self.positions_colors_color1 is not None:
             _dict['positionsColorsColor1'] = self.positions_colors_color1.to_dict()
         # override the default output from pydantic by calling `to_dict()` of positions_colors_color2
-        if self.positions_colors_color2:
+        if self.positions_colors_color2 is not None:
             _dict['positionsColorsColor2'] = self.positions_colors_color2.to_dict()
         # override the default output from pydantic by calling `to_dict()` of positions_colors_color3
-        if self.positions_colors_color3:
+        if self.positions_colors_color3 is not None:
             _dict['positionsColorsColor3'] = self.positions_colors_color3.to_dict()
         # override the default output from pydantic by calling `to_dict()` of positions_colors_color4
-        if self.positions_colors_color4:
+        if self.positions_colors_color4 is not None:
             _dict['positionsColorsColor4'] = self.positions_colors_color4.to_dict()
         # override the default output from pydantic by calling `to_dict()` of positions_colors_point1
-        if self.positions_colors_point1:
+        if self.positions_colors_point1 is not None:
             _dict['positionsColorsPoint1'] = self.positions_colors_point1.to_dict()
         # override the default output from pydantic by calling `to_dict()` of positions_colors_point2
-        if self.positions_colors_point2:
+        if self.positions_colors_point2 is not None:
             _dict['positionsColorsPoint2'] = self.positions_colors_point2.to_dict()
         # override the default output from pydantic by calling `to_dict()` of positions_colors_point3
-        if self.positions_colors_point3:
+        if self.positions_colors_point3 is not None:
             _dict['positionsColorsPoint3'] = self.positions_colors_point3.to_dict()
         # override the default output from pydantic by calling `to_dict()` of positions_colors_point4
-        if self.positions_colors_point4:
+        if self.positions_colors_point4 is not None:
             _dict['positionsColorsPoint4'] = self.positions_colors_point4.to_dict()
         # set to None if blend (nullable) is None
         # and model_fields_set contains the field

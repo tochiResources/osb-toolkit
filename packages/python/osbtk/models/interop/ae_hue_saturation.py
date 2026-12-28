@@ -77,6 +77,9 @@ class AeHueSaturation(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "ranges",
         ])
 
         _dict = self.model_dump(
@@ -86,7 +89,7 @@ class AeHueSaturation(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in ranges (list)
         _items = []
-        if self.ranges:
+        if self.ranges is not None:
             for _item_ranges in self.ranges:
                 _items.append(_item_ranges.to_dict() if _item_ranges is not None else None)
             _dict['ranges'] = _items

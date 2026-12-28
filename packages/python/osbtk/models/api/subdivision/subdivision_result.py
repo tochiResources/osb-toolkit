@@ -97,6 +97,9 @@ class SubdivisionResult(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "cells",
         ])
 
         _dict = self.model_dump(
@@ -106,7 +109,7 @@ class SubdivisionResult(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in cells (list)
         _items = []
-        if self.cells:
+        if self.cells is not None:
             for _item_cells in self.cells:
                 _items.append(_item_cells.to_dict() if _item_cells is not None else None)
             _dict['cells'] = _items

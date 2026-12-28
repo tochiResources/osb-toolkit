@@ -122,6 +122,10 @@ class AeItem(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "layers",
+            "markers",
         ])
 
         _dict = self.model_dump(
@@ -131,13 +135,13 @@ class AeItem(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in layers (list)
         _items = []
-        if self.layers:
+        if self.layers is not None:
             for _item_layers in self.layers:
                 _items.append(_item_layers.to_dict() if _item_layers is not None else None)
             _dict['layers'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in markers (list)
         _items = []
-        if self.markers:
+        if self.markers is not None:
             for _item_markers in self.markers:
                 _items.append(_item_markers.to_dict() if _item_markers is not None else None)
             _dict['markers'] = _items

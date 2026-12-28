@@ -108,6 +108,10 @@ class Object3dFadeRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "easing",
+            "object",
         ])
 
         _dict = self.model_dump(
@@ -116,10 +120,10 @@ class Object3dFadeRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of easing
-        if self.easing:
+        if self.easing is not None:
             _dict['easing'] = self.easing.to_dict()
         # override the default output from pydantic by calling `to_dict()` of object
-        if self.object:
+        if self.object is not None:
             _dict['object'] = self.object.to_dict()
         # set to None if end (nullable) is None
         # and model_fields_set contains the field

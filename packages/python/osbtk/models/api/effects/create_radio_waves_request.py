@@ -110,6 +110,11 @@ class CreateRadioWavesRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "image_contour_source_center",
+            "producer_point",
+            "wave_stroke_color",
         ])
 
         _dict = self.model_dump(
@@ -118,13 +123,13 @@ class CreateRadioWavesRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of image_contour_source_center
-        if self.image_contour_source_center:
+        if self.image_contour_source_center is not None:
             _dict['imageContourSourceCenter'] = self.image_contour_source_center.to_dict()
         # override the default output from pydantic by calling `to_dict()` of producer_point
-        if self.producer_point:
+        if self.producer_point is not None:
             _dict['producerPoint'] = self.producer_point.to_dict()
         # override the default output from pydantic by calling `to_dict()` of wave_stroke_color
-        if self.wave_stroke_color:
+        if self.wave_stroke_color is not None:
             _dict['waveStrokeColor'] = self.wave_stroke_color.to_dict()
         # set to None if image_contour_contour (nullable) is None
         # and model_fields_set contains the field

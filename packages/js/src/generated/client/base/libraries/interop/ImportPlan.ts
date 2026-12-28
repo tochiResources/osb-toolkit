@@ -6,6 +6,7 @@ import type { AeStoryboardOptions } from '../../../../models/interop/AeStoryboar
 import type { GenerateOptions } from '../../../../models/storyboard/GenerateOptions';
 import type { ImportEstimate } from '../../../../models/interop/ImportEstimate';
 import type { ImportPlan as ImportPlanModel } from '../../../../models/interop/ImportPlan';
+import type { ImportPlanOptions } from '../../../../models/interop/ImportPlanOptions';
 import type { Storyboard } from '../../../../models/storyboard/Storyboard';
 import type { ImportPlanBaseNameOptions, ImportPlanCreateOptions, ImportPlanEstimateOptions, ImportPlanFromAeProjectOptions } from '../../../options';
 import { isImportPlanBaseNameOptions, isImportPlanCreateOptions, isImportPlanEstimateOptions, isImportPlanFromAeProjectOptions } from '../../../options';
@@ -27,30 +28,47 @@ export abstract class ImportPlan {
     /**
      * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
      *
-     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
-     *
      * @returns The storyboard and bake report
      */
-    static bakeAeProject(project: AeProject): AeBakeResult;
+    static bakeAeProject(): AeBakeResult;
     /**
      * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
      *
-     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
+     *
+     * @returns The storyboard and bake report
+     */
+    static bakeAeProject(project: AeProject | null): AeBakeResult;
+    /**
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     *
+     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
      * @param options The baking options.
      *
      * @returns The storyboard and bake report
      */
-    static bakeAeProject(project: AeProject, options: AeStoryboardOptions | null): AeBakeResult;
+    static bakeAeProject(project: AeProject | null, options: AeStoryboardOptions | null): AeBakeResult;
     /**
      * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
      *
-     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
      * @param options The baking options.
      * @param generate Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops.
      *
      * @returns The storyboard and bake report
      */
-    static bakeAeProject(project: AeProject, options: AeStoryboardOptions | null, generate: GenerateOptions | null): AeBakeResult;
+    static bakeAeProject(project: AeProject | null, options: AeStoryboardOptions | null, generate: GenerateOptions | null): AeBakeResult;
+    /**
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     *
+     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
+     * @param options The baking options.
+     * @param generate Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops.
+     * @param moreOptions The remaining options (`exportSettings`, `snapshot`).
+     *
+     * @returns The storyboard and bake report
+     */
+    static bakeAeProject(project: AeProject | null, options: AeStoryboardOptions | null, generate: GenerateOptions | null, moreOptions?: Omit<ImportPlanFromAeProjectOptions, 'project' | 'options' | 'generate'>): AeBakeResult;
     /**
      * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
      *
@@ -70,12 +88,16 @@ export abstract class ImportPlan {
         const options: ImportPlanFromAeProjectOptions =
             args.length === 1 && isImportPlanFromAeProjectOptions(args[0])
             ? args[0]
+            : args.length === 0
+            ? ({  } as ImportPlanFromAeProjectOptions)
             : args.length === 1
             ? ({ project: args[0] } as ImportPlanFromAeProjectOptions)
             : args.length === 2
             ? ({ project: args[0], options: args[1] } as ImportPlanFromAeProjectOptions)
             : args.length === 3
             ? ({ project: args[0], options: args[1], generate: args[2] } as ImportPlanFromAeProjectOptions)
+            : args.length === 4
+            ? ({ ...(args[3] as object | undefined), project: args[0], options: args[1], generate: args[2] } as ImportPlanFromAeProjectOptions)
             : (() => {
                   throw new TypeError(`bakeAeProject: unsupported arguments`);
               })();
@@ -131,20 +153,36 @@ export abstract class ImportPlan {
     /**
      * Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
      *
-     * @param storyboard The storyboard to import (e.g. from `Parsing.parseStoryboard`).
-     *
      * @returns The import plan
      */
-    static create(storyboard: Storyboard): ImportPlanModel;
+    static create(): ImportPlanModel;
     /**
      * Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
      *
-     * @param storyboard The storyboard to import (e.g. from `Parsing.parseStoryboard`).
-     * @param options The remaining options (`options`).
+     * @param storyboard The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give `text` instead to parse and plan in one call.
      *
      * @returns The import plan
      */
-    static create(storyboard: Storyboard, options?: Omit<ImportPlanCreateOptions, 'storyboard'>): ImportPlanModel;
+    static create(storyboard: Storyboard | null): ImportPlanModel;
+    /**
+     * Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
+     *
+     * @param storyboard The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give `text` instead to parse and plan in one call.
+     * @param options The plan options.
+     *
+     * @returns The import plan
+     */
+    static create(storyboard: Storyboard | null, options: ImportPlanOptions | null): ImportPlanModel;
+    /**
+     * Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
+     *
+     * @param storyboard The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give `text` instead to parse and plan in one call.
+     * @param options The plan options.
+     * @param moreOptions The remaining options (`text`).
+     *
+     * @returns The import plan
+     */
+    static create(storyboard: Storyboard | null, options: ImportPlanOptions | null, moreOptions?: Omit<ImportPlanCreateOptions, 'storyboard' | 'options'>): ImportPlanModel;
     /**
      * Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
      *
@@ -164,10 +202,14 @@ export abstract class ImportPlan {
         const options: ImportPlanCreateOptions =
             args.length === 1 && isImportPlanCreateOptions(args[0])
             ? args[0]
+            : args.length === 0
+            ? ({  } as ImportPlanCreateOptions)
             : args.length === 1
             ? ({ storyboard: args[0] } as ImportPlanCreateOptions)
             : args.length === 2
-            ? ({ ...(args[1] as object | undefined), storyboard: args[0] } as ImportPlanCreateOptions)
+            ? ({ storyboard: args[0], options: args[1] } as ImportPlanCreateOptions)
+            : args.length === 3
+            ? ({ ...(args[2] as object | undefined), storyboard: args[0], options: args[1] } as ImportPlanCreateOptions)
             : (() => {
                   throw new TypeError(`create: unsupported arguments`);
               })();
@@ -223,30 +265,47 @@ export abstract class ImportPlan {
     /**
      * Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
      *
-     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
-     *
      * @returns The storyboard
      */
-    static fromAeProject(project: AeProject): Storyboard;
+    static fromAeProject(): Storyboard;
     /**
      * Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
      *
-     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
+     *
+     * @returns The storyboard
+     */
+    static fromAeProject(project: AeProject | null): Storyboard;
+    /**
+     * Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
+     *
+     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
      * @param options The baking options.
      *
      * @returns The storyboard
      */
-    static fromAeProject(project: AeProject, options: AeStoryboardOptions | null): Storyboard;
+    static fromAeProject(project: AeProject | null, options: AeStoryboardOptions | null): Storyboard;
     /**
      * Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
      *
-     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
      * @param options The baking options.
      * @param generate Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops.
      *
      * @returns The storyboard
      */
-    static fromAeProject(project: AeProject, options: AeStoryboardOptions | null, generate: GenerateOptions | null): Storyboard;
+    static fromAeProject(project: AeProject | null, options: AeStoryboardOptions | null, generate: GenerateOptions | null): Storyboard;
+    /**
+     * Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
+     *
+     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
+     * @param options The baking options.
+     * @param generate Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops.
+     * @param moreOptions The remaining options (`exportSettings`, `snapshot`).
+     *
+     * @returns The storyboard
+     */
+    static fromAeProject(project: AeProject | null, options: AeStoryboardOptions | null, generate: GenerateOptions | null, moreOptions?: Omit<ImportPlanFromAeProjectOptions, 'project' | 'options' | 'generate'>): Storyboard;
     /**
      * Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
      *
@@ -266,12 +325,16 @@ export abstract class ImportPlan {
         const options: ImportPlanFromAeProjectOptions =
             args.length === 1 && isImportPlanFromAeProjectOptions(args[0])
             ? args[0]
+            : args.length === 0
+            ? ({  } as ImportPlanFromAeProjectOptions)
             : args.length === 1
             ? ({ project: args[0] } as ImportPlanFromAeProjectOptions)
             : args.length === 2
             ? ({ project: args[0], options: args[1] } as ImportPlanFromAeProjectOptions)
             : args.length === 3
             ? ({ project: args[0], options: args[1], generate: args[2] } as ImportPlanFromAeProjectOptions)
+            : args.length === 4
+            ? ({ ...(args[3] as object | undefined), project: args[0], options: args[1], generate: args[2] } as ImportPlanFromAeProjectOptions)
             : (() => {
                   throw new TypeError(`fromAeProject: unsupported arguments`);
               })();

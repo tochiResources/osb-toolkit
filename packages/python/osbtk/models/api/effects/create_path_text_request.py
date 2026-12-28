@@ -108,6 +108,14 @@ class CreatePathTextRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "fill_and_stroke_fill_color",
+            "fill_and_stroke_stroke_color",
+            "path_options_control_points_tangent1",
+            "path_options_control_points_tangent2",
+            "path_options_control_points_vertex1",
+            "path_options_control_points_vertex2",
         ])
 
         _dict = self.model_dump(
@@ -116,22 +124,22 @@ class CreatePathTextRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of fill_and_stroke_fill_color
-        if self.fill_and_stroke_fill_color:
+        if self.fill_and_stroke_fill_color is not None:
             _dict['fillAndStrokeFillColor'] = self.fill_and_stroke_fill_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of fill_and_stroke_stroke_color
-        if self.fill_and_stroke_stroke_color:
+        if self.fill_and_stroke_stroke_color is not None:
             _dict['fillAndStrokeStrokeColor'] = self.fill_and_stroke_stroke_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of path_options_control_points_tangent1
-        if self.path_options_control_points_tangent1:
+        if self.path_options_control_points_tangent1 is not None:
             _dict['pathOptionsControlPointsTangent1'] = self.path_options_control_points_tangent1.to_dict()
         # override the default output from pydantic by calling `to_dict()` of path_options_control_points_tangent2
-        if self.path_options_control_points_tangent2:
+        if self.path_options_control_points_tangent2 is not None:
             _dict['pathOptionsControlPointsTangent2'] = self.path_options_control_points_tangent2.to_dict()
         # override the default output from pydantic by calling `to_dict()` of path_options_control_points_vertex1
-        if self.path_options_control_points_vertex1:
+        if self.path_options_control_points_vertex1 is not None:
             _dict['pathOptionsControlPointsVertex1'] = self.path_options_control_points_vertex1.to_dict()
         # override the default output from pydantic by calling `to_dict()` of path_options_control_points_vertex2
-        if self.path_options_control_points_vertex2:
+        if self.path_options_control_points_vertex2 is not None:
             _dict['pathOptionsControlPointsVertex2'] = self.path_options_control_points_vertex2.to_dict()
         # set to None if advanced_fade_time (nullable) is None
         # and model_fields_set contains the field

@@ -80,6 +80,9 @@ class CreateEyedropperFillRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "sample_point",
         ])
 
         _dict = self.model_dump(
@@ -88,7 +91,7 @@ class CreateEyedropperFillRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of sample_point
-        if self.sample_point:
+        if self.sample_point is not None:
             _dict['samplePoint'] = self.sample_point.to_dict()
         # set to None if average_pixel_colors (nullable) is None
         # and model_fields_set contains the field

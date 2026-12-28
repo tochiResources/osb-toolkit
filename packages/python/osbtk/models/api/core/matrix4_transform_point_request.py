@@ -94,6 +94,10 @@ class Matrix4TransformPointRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "matrix",
+            "point",
         ])
 
         _dict = self.model_dump(
@@ -102,10 +106,10 @@ class Matrix4TransformPointRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of matrix
-        if self.matrix:
+        if self.matrix is not None:
             _dict['matrix'] = self.matrix.to_dict()
         # override the default output from pydantic by calling `to_dict()` of point
-        if self.point:
+        if self.point is not None:
             _dict['point'] = self.point.to_dict()
         return _dict
 

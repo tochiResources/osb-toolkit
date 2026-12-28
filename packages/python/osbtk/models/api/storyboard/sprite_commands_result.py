@@ -99,6 +99,11 @@ class SpriteCommandsResult(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "commands",
+            "loops",
+            "triggers",
         ])
 
         _dict = self.model_dump(
@@ -108,19 +113,19 @@ class SpriteCommandsResult(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in commands (list)
         _items = []
-        if self.commands:
+        if self.commands is not None:
             for _item_commands in self.commands:
                 _items.append(_item_commands.to_dict() if _item_commands is not None else None)
             _dict['commands'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in loops (list)
         _items = []
-        if self.loops:
+        if self.loops is not None:
             for _item_loops in self.loops:
                 _items.append(_item_loops.to_dict() if _item_loops is not None else None)
             _dict['loops'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in triggers (list)
         _items = []
-        if self.triggers:
+        if self.triggers is not None:
             for _item_triggers in self.triggers:
                 _items.append(_item_triggers.to_dict() if _item_triggers is not None else None)
             _dict['triggers'] = _items

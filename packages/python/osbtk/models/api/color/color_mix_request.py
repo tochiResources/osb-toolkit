@@ -96,6 +96,10 @@ class ColorMixRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "color",
+            "other",
         ])
 
         _dict = self.model_dump(
@@ -104,10 +108,10 @@ class ColorMixRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of color
-        if self.color:
+        if self.color is not None:
             _dict['color'] = self.color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of other
-        if self.other:
+        if self.other is not None:
             _dict['other'] = self.other.to_dict()
         # set to None if space (nullable) is None
         # and model_fields_set contains the field

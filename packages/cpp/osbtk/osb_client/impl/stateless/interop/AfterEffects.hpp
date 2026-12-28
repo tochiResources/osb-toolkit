@@ -21,6 +21,21 @@ inline Json AfterEffectsBase::build_aep(std::optional<AeBuildOptions> options, A
     return AfterEffectsBase::build_aep(positional_options);
 }
 
+inline Json AfterEffectsBase::build_aep_file(const AeBuildAepFileOptions& options) {
+    return detail::call(configuration(), "AfterEffects.buildAepFile", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json AfterEffectsBase::build_aep_file(T&& value) {
+    AeBuildAepFileOptions positional_options;
+    positional_options.path = std::forward<T>(value);
+    return AfterEffectsBase::build_aep_file(positional_options);
+}
+
+inline Json AfterEffectsBase::build_aep_file(std::string path, AeBuildAepFileOptions positional_options) {
+    positional_options.path = path;
+    return AfterEffectsBase::build_aep_file(positional_options);
+}
+
 inline void AfterEffectsBase::clear_cache() {
     detail::call(configuration(), "AfterEffects.clearCache", "{}");
 }

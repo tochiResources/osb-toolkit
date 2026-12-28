@@ -10,6 +10,7 @@ A library class: its methods are called on the class itself.
 | Method                          | Summary                                                                                                                                                                                                                                                                                                                                                                                |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [buildAep](#buildAep)           | Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it. |
+| [buildAepFile](#buildAepFile)   | Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.                                                                                     |
 | [clearCache](#clearCache)       | Clear the shared memory and disk cache used by After Effects baking and generator caching.                                                                                                                                                                                                                                                                                             |
 | [parseAep](#parseAep)           | Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.                                                                                                                                                                                                        |
 | [parseAepx](#parseAepx)         | Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.                                                                                                                                                                                                                                                                                                  |
@@ -77,6 +78,62 @@ auto result = AfterEffects::build_aep(options, more_options);
 | `storyboard` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Storyboard` (C#, Go) | [Storyboard](/reference/sdk/models/s#Storyboard) \| `null`         |          | The storyboard model to plan and convert (alternative to `plan`). |
 
 **Returns** [AeDocument](/reference/sdk/models/a#AeDocument): The built lossless document
+
+## buildAepFile {#buildAepFile}
+
+Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+
+::: code-group
+
+```ts [TypeScript]
+const result = AfterEffects.buildAepFile(path);
+const result = AfterEffects.buildAepFile(path, options);
+```
+
+```ts [WebAssembly]
+const result = AfterEffects.buildAepFile(options);
+```
+
+```csharp [C#]
+var result = AfterEffects.BuildAepFile(path);
+var result = AfterEffects.BuildAepFile(path, options);
+```
+
+```java [Java]
+var result = AfterEffects.buildAepFile(path);
+var result = AfterEffects.buildAepFile(path, options);
+```
+
+```python [Python]
+result = AfterEffects.build_aep_file(path)
+result = AfterEffects.build_aep_file(path, options)
+```
+
+```go [Go]
+result, _, err := client.AfterEffects.BuildAepFile(ctx, options.AeBuildAepFileOptions{Path: path})
+```
+
+```rust [Rust]
+let result = AfterEffects::build_aep_file(AeBuildAepFileOptions::new(path))?;
+```
+
+```cpp [C++]
+auto result = AfterEffects::build_aep_file(path);
+auto result = AfterEffects::build_aep_file(path, options);
+```
+
+:::
+
+**Parameters** (the fields of `AeBuildAepFileOptions`)
+
+| Name                                                                                    | Type                                                               | Required | Description                                                       |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | ----------------------------------------------------------------- |
+| `options` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Options` (C#, Go)       | [AeBuildOptions](/reference/sdk/models/a#AeBuildOptions) \| `null` |          | Build options.                                                    |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)             | `string`                                                           | yes      | The `.aep` file to write. Missing parent folders are created.     |
+| `plan` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Plan` (C#, Go)             | [ImportPlan](/reference/sdk/models/i#ImportPlan) \| `null`         |          | An already planned import (alternative to `storyboard`).          |
+| `storyboard` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Storyboard` (C#, Go) | [Storyboard](/reference/sdk/models/s#Storyboard) \| `null`         |          | The storyboard model to plan and convert (alternative to `plan`). |
+
+**Returns** [AeBuildAepFileResult](/reference/sdk/models/a#AeBuildAepFileResult): The written path, size and loss report
 
 ## clearCache {#clearCache}
 

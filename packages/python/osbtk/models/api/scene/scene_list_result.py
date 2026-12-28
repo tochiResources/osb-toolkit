@@ -94,6 +94,9 @@ class SceneListResult(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "scenes",
         ])
 
         _dict = self.model_dump(
@@ -103,7 +106,7 @@ class SceneListResult(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in scenes (list)
         _items = []
-        if self.scenes:
+        if self.scenes is not None:
             for _item_scenes in self.scenes:
                 _items.append(_item_scenes.to_dict() if _item_scenes is not None else None)
             _dict['scenes'] = _items

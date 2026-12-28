@@ -105,6 +105,10 @@ class Sprite2dCreateRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "dof_sprites",
+            "lod_sprites",
         ])
 
         _dict = self.model_dump(
@@ -114,13 +118,13 @@ class Sprite2dCreateRequest(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in dof_sprites (list)
         _items = []
-        if self.dof_sprites:
+        if self.dof_sprites is not None:
             for _item_dof_sprites in self.dof_sprites:
                 _items.append(_item_dof_sprites.to_dict() if _item_dof_sprites is not None else None)
             _dict['dofSprites'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in lod_sprites (list)
         _items = []
-        if self.lod_sprites:
+        if self.lod_sprites is not None:
             for _item_lod_sprites in self.lod_sprites:
                 _items.append(_item_lod_sprites.to_dict() if _item_lod_sprites is not None else None)
             _dict['lodSprites'] = _items

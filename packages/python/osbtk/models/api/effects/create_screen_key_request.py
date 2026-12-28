@@ -86,6 +86,9 @@ class CreateScreenKeyRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "screen_color",
         ])
 
         _dict = self.model_dump(
@@ -94,7 +97,7 @@ class CreateScreenKeyRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of screen_color
-        if self.screen_color:
+        if self.screen_color is not None:
             _dict['screenColor'] = self.screen_color.to_dict()
         # set to None if clip_black (nullable) is None
         # and model_fields_set contains the field

@@ -91,6 +91,10 @@ class WorldGenerateRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "options",
+            "world",
         ])
 
         _dict = self.model_dump(
@@ -99,10 +103,10 @@ class WorldGenerateRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of options
-        if self.options:
+        if self.options is not None:
             _dict['options'] = self.options.to_dict()
         # override the default output from pydantic by calling `to_dict()` of world
-        if self.world:
+        if self.world is not None:
             _dict['world'] = self.world.to_dict()
         return _dict
 

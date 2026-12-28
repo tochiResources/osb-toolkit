@@ -110,6 +110,19 @@ class Node2d(BaseModel):
         """
         excluded_fields: Set[str] = set([
             "index",
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "active_spans",
+            "children",
+            "dof_sprites",
+            "effects",
+            "line",
+            "lod_sprites",
+            "mesh",
+            "sprite",
+            "timeline",
+            "transform",
+            "triangle",
         ])
 
         _dict = self.model_dump(
@@ -119,51 +132,51 @@ class Node2d(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in active_spans (list)
         _items = []
-        if self.active_spans:
+        if self.active_spans is not None:
             for _item_active_spans in self.active_spans:
                 _items.append(_item_active_spans.to_dict() if _item_active_spans is not None else None)
             _dict['activeSpans'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in children (list)
         _items = []
-        if self.children:
+        if self.children is not None:
             for _item_children in self.children:
                 _items.append(_item_children.to_dict() if _item_children is not None else None)
             _dict['children'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in dof_sprites (list)
         _items = []
-        if self.dof_sprites:
+        if self.dof_sprites is not None:
             for _item_dof_sprites in self.dof_sprites:
                 _items.append(_item_dof_sprites.to_dict() if _item_dof_sprites is not None else None)
             _dict['dofSprites'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in effects (list)
         _items = []
-        if self.effects:
+        if self.effects is not None:
             for _item_effects in self.effects:
                 _items.append(_item_effects.to_dict() if _item_effects is not None else None)
             _dict['effects'] = _items
         # override the default output from pydantic by calling `to_dict()` of line
-        if self.line:
+        if self.line is not None:
             _dict['line'] = self.line.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in lod_sprites (list)
         _items = []
-        if self.lod_sprites:
+        if self.lod_sprites is not None:
             for _item_lod_sprites in self.lod_sprites:
                 _items.append(_item_lod_sprites.to_dict() if _item_lod_sprites is not None else None)
             _dict['lodSprites'] = _items
         # override the default output from pydantic by calling `to_dict()` of mesh
-        if self.mesh:
+        if self.mesh is not None:
             _dict['mesh'] = self.mesh.to_dict()
         # override the default output from pydantic by calling `to_dict()` of sprite
-        if self.sprite:
+        if self.sprite is not None:
             _dict['sprite'] = self.sprite.to_dict()
         # override the default output from pydantic by calling `to_dict()` of timeline
-        if self.timeline:
+        if self.timeline is not None:
             _dict['timeline'] = self.timeline.to_dict()
         # override the default output from pydantic by calling `to_dict()` of transform
-        if self.transform:
+        if self.transform is not None:
             _dict['transform'] = self.transform.to_dict()
         # override the default output from pydantic by calling `to_dict()` of triangle
-        if self.triangle:
+        if self.triangle is not None:
             _dict['triangle'] = self.triangle.to_dict()
         # set to None if id (nullable) is None
         # and model_fields_set contains the field

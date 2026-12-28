@@ -67,6 +67,8 @@ type AeStoryboardOptions struct {
 	ExpressionMaxSteps NullableInt32 `json:"expressionMaxSteps,omitempty"`
 	// Expression sampling step in milliseconds (default 1000 / 60).
 	ExpressionSampleStepMs NullableFloat64 `json:"expressionSampleStepMs,omitempty"`
+	// How sprite-producing effects (Audio Spectrum/Waveform, CC Particle World/Systems II/Mr. Mercury, CC Rainfall/Snowfall/Bubbles/Drizzle/Star Burst, Radio Waves, Foam, Shatter, Card Dance, CC Pixel Polly, Lightning, Advanced Lightning, Numbers, Timecode, Stroke, Write-on, Vegas, Scribble) are baked: `computed` (default) turns their parameters into sprites and commands, `rasterized` renders them into textures or animation frames.
+	GeneratorEffects *AeGeneratorEffectMode `json:"generatorEffects,omitempty"`
 	// Preferred GPU adapter name substring.
 	GpuAdapter NullableString `json:"gpuAdapter,omitempty"`
 	// Explicit GPU adapter index.
@@ -79,6 +81,8 @@ type AeStoryboardOptions struct {
 	MaxBakedFrames NullableInt32 `json:"maxBakedFrames,omitempty"`
 	// Maximum CPU worker threads.
 	MaxCpuCores NullableInt32 `json:"maxCpuCores,omitempty"`
+	// Most sprites one computed effect may produce (default 256): bars, waveform samples, pooled particle, bubble, ripple or wave-edge sprites, weather items, star discs, layer pieces or cards, bolt segments, glyphs, stroke and scribble bars or dabs.
+	MaxGeneratedSprites NullableInt32 `json:"maxGeneratedSprites,omitempty"`
 	// Maximum GPU frames allowed in flight.
 	MaxGpuFrames NullableInt32 `json:"maxGpuFrames,omitempty"`
 	// Maximum GPU VRAM budget in MiB.
@@ -139,6 +143,8 @@ func NewAeStoryboardOptions() *AeStoryboardOptions {
 	this.ExpandPrecompositions = &expandPrecompositions
 	var expressionEnabled bool = true
 	this.ExpressionEnabled = &expressionEnabled
+	var generatorEffects AeGeneratorEffectMode = AEGENERATOREFFECTMODE_COMPUTED
+	this.GeneratorEffects = &generatorEffects
 	var hardwareAcceleration bool = true
 	this.HardwareAcceleration = &hardwareAcceleration
 	var includeInvisible bool = false
@@ -189,6 +195,8 @@ func NewAeStoryboardOptionsWithDefaults() *AeStoryboardOptions {
 	this.ExpandPrecompositions = &expandPrecompositions
 	var expressionEnabled bool = true
 	this.ExpressionEnabled = &expressionEnabled
+	var generatorEffects AeGeneratorEffectMode = AEGENERATOREFFECTMODE_COMPUTED
+	this.GeneratorEffects = &generatorEffects
 	var hardwareAcceleration bool = true
 	this.HardwareAcceleration = &hardwareAcceleration
 	var includeInvisible bool = false
@@ -1077,6 +1085,38 @@ func (o *AeStoryboardOptions) UnsetExpressionSampleStepMs() {
 	o.ExpressionSampleStepMs.Unset()
 }
 
+// GetGeneratorEffects returns the GeneratorEffects field value if set, zero value otherwise.
+func (o *AeStoryboardOptions) GetGeneratorEffects() AeGeneratorEffectMode {
+	if o == nil || IsNil(o.GeneratorEffects) {
+		var ret AeGeneratorEffectMode
+		return ret
+	}
+	return *o.GeneratorEffects
+}
+
+// GetGeneratorEffectsOk returns a tuple with the GeneratorEffects field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeStoryboardOptions) GetGeneratorEffectsOk() (*AeGeneratorEffectMode, bool) {
+	if o == nil || IsNil(o.GeneratorEffects) {
+		return nil, false
+	}
+	return o.GeneratorEffects, true
+}
+
+// HasGeneratorEffects returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasGeneratorEffects() bool {
+	if o != nil && !IsNil(o.GeneratorEffects) {
+		return true
+	}
+
+	return false
+}
+
+// SetGeneratorEffects gets a reference to the given AeGeneratorEffectMode and assigns it to the GeneratorEffects field.
+func (o *AeStoryboardOptions) SetGeneratorEffects(v AeGeneratorEffectMode) {
+	o.GeneratorEffects = &v
+}
+
 // GetGpuAdapter returns the GpuAdapter field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AeStoryboardOptions) GetGpuAdapter() string {
 	if o == nil || IsNil(o.GpuAdapter.Get()) {
@@ -1311,6 +1351,49 @@ func (o *AeStoryboardOptions) SetMaxCpuCoresNil() {
 // UnsetMaxCpuCores ensures that no value is present for MaxCpuCores, not even an explicit nil
 func (o *AeStoryboardOptions) UnsetMaxCpuCores() {
 	o.MaxCpuCores.Unset()
+}
+
+// GetMaxGeneratedSprites returns the MaxGeneratedSprites field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeStoryboardOptions) GetMaxGeneratedSprites() int32 {
+	if o == nil || IsNil(o.MaxGeneratedSprites.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxGeneratedSprites.Get()
+}
+
+// GetMaxGeneratedSpritesOk returns a tuple with the MaxGeneratedSprites field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeStoryboardOptions) GetMaxGeneratedSpritesOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MaxGeneratedSprites.Get(), o.MaxGeneratedSprites.IsSet()
+}
+
+// HasMaxGeneratedSprites returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasMaxGeneratedSprites() bool {
+	if o != nil && o.MaxGeneratedSprites.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxGeneratedSprites gets a reference to the given NullableInt32 and assigns it to the MaxGeneratedSprites field.
+func (o *AeStoryboardOptions) SetMaxGeneratedSprites(v int32) {
+	o.MaxGeneratedSprites.Set(&v)
+}
+
+// SetMaxGeneratedSpritesNil sets the value for MaxGeneratedSprites to be an explicit nil
+func (o *AeStoryboardOptions) SetMaxGeneratedSpritesNil() {
+	o.MaxGeneratedSprites.Set(nil)
+}
+
+// UnsetMaxGeneratedSprites ensures that no value is present for MaxGeneratedSprites, not even an explicit nil
+func (o *AeStoryboardOptions) UnsetMaxGeneratedSprites() {
+	o.MaxGeneratedSprites.Unset()
 }
 
 // GetMaxGpuFrames returns the MaxGpuFrames field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1920,6 +2003,9 @@ func (o AeStoryboardOptions) ToMap() (map[string]interface{}, error) {
 	if o.ExpressionSampleStepMs.IsSet() {
 		toSerialize["expressionSampleStepMs"] = o.ExpressionSampleStepMs.Get()
 	}
+	if !IsNil(o.GeneratorEffects) {
+		toSerialize["generatorEffects"] = o.GeneratorEffects
+	}
 	if o.GpuAdapter.IsSet() {
 		toSerialize["gpuAdapter"] = o.GpuAdapter.Get()
 	}
@@ -1937,6 +2023,9 @@ func (o AeStoryboardOptions) ToMap() (map[string]interface{}, error) {
 	}
 	if o.MaxCpuCores.IsSet() {
 		toSerialize["maxCpuCores"] = o.MaxCpuCores.Get()
+	}
+	if o.MaxGeneratedSprites.IsSet() {
+		toSerialize["maxGeneratedSprites"] = o.MaxGeneratedSprites.Get()
 	}
 	if o.MaxGpuFrames.IsSet() {
 		toSerialize["maxGpuFrames"] = o.MaxGpuFrames.Get()

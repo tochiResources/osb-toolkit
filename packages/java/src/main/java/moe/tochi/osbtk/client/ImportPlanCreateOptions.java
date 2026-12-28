@@ -14,31 +14,56 @@ public final class ImportPlanCreateOptions {
      */
     public final ImportPlanOptions options;
     /**
-     * The storyboard to import (e.g. from `Parsing.parseStoryboard`).
+     * The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give
+     * `text` instead to parse and plan in one call.
      */
     public final Storyboard storyboard;
+    /**
+     * The `.osb` or `.osu` text to parse and plan (alternative to
+     * `storyboard`), honouring `options.detectLoops`.
+     */
+    public final String text;
 
     private ImportPlanCreateOptions(Builder builder) {
         this.options = builder.options;
         this.storyboard = builder.storyboard;
+        this.text = builder.text;
+    }
+
+    /**
+     * Creates options for `ImportPlanCreateOptions` with positional values.
+     */
+    public ImportPlanCreateOptions() {
+        this.options = null;
+        this.storyboard = null;
+        this.text = null;
     }
 
     /**
      * Creates options for `ImportPlanCreateOptions` with positional values.
      */
     public ImportPlanCreateOptions(Storyboard storyboard) {
-        java.util.Objects.requireNonNull(storyboard, "storyboard");
         this.options = null;
         this.storyboard = storyboard;
+        this.text = null;
     }
 
     /**
      * Creates options for `ImportPlanCreateOptions` with positional values.
      */
     public ImportPlanCreateOptions(Storyboard storyboard, ImportPlanOptions options) {
-        java.util.Objects.requireNonNull(storyboard, "storyboard");
         this.options = options;
         this.storyboard = storyboard;
+        this.text = null;
+    }
+
+    /**
+     * Creates options for `ImportPlanCreateOptions` with positional values.
+     */
+    public ImportPlanCreateOptions(Storyboard storyboard, ImportPlanOptions options, String text) {
+        this.options = options;
+        this.storyboard = storyboard;
+        this.text = text;
     }
 
     /**
@@ -56,6 +81,7 @@ public final class ImportPlanCreateOptions {
     public static final class Builder {
         private ImportPlanOptions options;
         private Storyboard storyboard;
+        private String text;
 
         /**
          * The plan options.
@@ -66,10 +92,20 @@ public final class ImportPlanCreateOptions {
         }
 
         /**
-         * The storyboard to import (e.g. from `Parsing.parseStoryboard`).
+         * The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give
+         * `text` instead to parse and plan in one call.
          */
         public Builder storyboard(Storyboard value) {
             this.storyboard = value;
+            return this;
+        }
+
+        /**
+         * The `.osb` or `.osu` text to parse and plan (alternative to
+         * `storyboard`), honouring `options.detectLoops`.
+         */
+        public Builder text(String value) {
+            this.text = value;
             return this;
         }
 
@@ -79,7 +115,6 @@ public final class ImportPlanCreateOptions {
          * @return the built options
          */
         public ImportPlanCreateOptions build() {
-            java.util.Objects.requireNonNull(storyboard, "storyboard");
             return new ImportPlanCreateOptions(this);
         }
     }

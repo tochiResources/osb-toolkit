@@ -89,6 +89,10 @@ class ProjectManifest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "compositions",
+            "targets",
         ])
 
         _dict = self.model_dump(
@@ -98,12 +102,12 @@ class ProjectManifest(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in compositions (list)
         _items = []
-        if self.compositions:
+        if self.compositions is not None:
             for _item_compositions in self.compositions:
                 _items.append(_item_compositions.to_dict() if _item_compositions is not None else None)
             _dict['compositions'] = _items
         # override the default output from pydantic by calling `to_dict()` of targets
-        if self.targets:
+        if self.targets is not None:
             _dict['targets'] = self.targets.to_dict()
         # set to None if exported_at (nullable) is None
         # and model_fields_set contains the field

@@ -91,6 +91,9 @@ class AeWriteDocumentRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "document",
         ])
 
         _dict = self.model_dump(
@@ -99,7 +102,7 @@ class AeWriteDocumentRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of document
-        if self.document:
+        if self.document is not None:
             _dict['document'] = self.document.to_dict()
         # set to None if path (nullable) is None
         # and model_fields_set contains the field

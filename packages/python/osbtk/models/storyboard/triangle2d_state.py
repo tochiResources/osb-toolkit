@@ -83,6 +83,19 @@ class Triangle2dState(Sprite2dState):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "anchor",
+            "color",
+            "position",
+            "scale",
+            "world_anchor",
+            "world_color",
+            "world_position",
+            "world_scale",
+            "dof",
+            "lod",
+            "points",
         ])
 
         _dict = self.model_dump(
@@ -91,38 +104,38 @@ class Triangle2dState(Sprite2dState):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of anchor
-        if self.anchor:
+        if self.anchor is not None:
             _dict['anchor'] = self.anchor.to_dict()
         # override the default output from pydantic by calling `to_dict()` of color
-        if self.color:
+        if self.color is not None:
             _dict['color'] = self.color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of position
-        if self.position:
+        if self.position is not None:
             _dict['position'] = self.position.to_dict()
         # override the default output from pydantic by calling `to_dict()` of scale
-        if self.scale:
+        if self.scale is not None:
             _dict['scale'] = self.scale.to_dict()
         # override the default output from pydantic by calling `to_dict()` of world_anchor
-        if self.world_anchor:
+        if self.world_anchor is not None:
             _dict['worldAnchor'] = self.world_anchor.to_dict()
         # override the default output from pydantic by calling `to_dict()` of world_color
-        if self.world_color:
+        if self.world_color is not None:
             _dict['worldColor'] = self.world_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of world_position
-        if self.world_position:
+        if self.world_position is not None:
             _dict['worldPosition'] = self.world_position.to_dict()
         # override the default output from pydantic by calling `to_dict()` of world_scale
-        if self.world_scale:
+        if self.world_scale is not None:
             _dict['worldScale'] = self.world_scale.to_dict()
         # override the default output from pydantic by calling `to_dict()` of dof
-        if self.dof:
+        if self.dof is not None:
             _dict['dof'] = self.dof.to_dict()
         # override the default output from pydantic by calling `to_dict()` of lod
-        if self.lod:
+        if self.lod is not None:
             _dict['lod'] = self.lod.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in points (list)
         _items = []
-        if self.points:
+        if self.points is not None:
             for _item_points in self.points:
                 _items.append(_item_points.to_dict() if _item_points is not None else None)
             _dict['points'] = _items

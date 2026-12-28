@@ -95,6 +95,9 @@ class CurveSampleRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "curve",
         ])
 
         _dict = self.model_dump(
@@ -103,7 +106,7 @@ class CurveSampleRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of curve
-        if self.curve:
+        if self.curve is not None:
             _dict['curve'] = self.curve.to_dict()
         # set to None if by_arc_length (nullable) is None
         # and model_fields_set contains the field

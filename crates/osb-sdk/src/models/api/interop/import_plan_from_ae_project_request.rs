@@ -14,6 +14,14 @@ use serde::{Deserialize, Serialize};
 /// ImportPlanFromAeProjectRequest : `ImportPlan.fromAeProject`.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ImportPlanFromAeProjectRequest {
+    /// `ImportPlan.bakeAeProject` only: also export the baked storyboard as `.osb` text with these settings and return `osb` instead of `storyboard`.
+    #[serde(
+        rename = "exportSettings",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub export_settings: Option<Option<Box<models::ExportSettings>>>,
     /// Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops.
     #[serde(
         rename = "generate",
@@ -30,18 +38,33 @@ pub struct ImportPlanFromAeProjectRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub options: Option<Option<Box<models::AeStoryboardOptions>>>,
-    /// The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
-    #[serde(rename = "project")]
-    pub project: Box<models::AeProject>,
+    /// The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
+    #[serde(
+        rename = "project",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub project: Option<Option<Box<models::AeProject>>>,
+    /// Live After Effects rows to parse with the default parse options (alternative to `project`, as `AfterEffects.parseLive` would).
+    #[serde(
+        rename = "snapshot",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub snapshot: Option<Option<Box<models::AeLiveSnapshot>>>,
 }
 
 impl ImportPlanFromAeProjectRequest {
     /// `ImportPlan.fromAeProject`.
-    pub fn new(project: models::AeProject) -> ImportPlanFromAeProjectRequest {
+    pub fn new() -> ImportPlanFromAeProjectRequest {
         ImportPlanFromAeProjectRequest {
+            export_settings: None,
             generate: None,
             options: None,
-            project: Box::new(project),
+            project: None,
+            snapshot: None,
         }
     }
 }

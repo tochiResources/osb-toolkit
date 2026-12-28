@@ -114,7 +114,7 @@ public abstract class Project
     /// </summary>
     /// <param name="options">`Project.packFolder`.</param>
     /// <returns>The archive</returns>
-    public static Model.ProjectArchive PackFolder(ProjectPackFolderOptions options) => Api.PackFolder(new Model.ProjectPackFolderRequest(extraEntries: options.ExtraEntries, level: options.Level, manifestFile: options.ManifestFile, output: options.Output, root: options.Root));
+    public static Model.ProjectArchive PackFolder(ProjectPackFolderOptions options) => Api.PackFolder(new Model.ProjectPackFolderRequest(extraEntries: options.ExtraEntries, extraFiles: options.ExtraFiles, level: options.Level, manifestFile: options.ManifestFile, output: options.Output, root: options.Root));
 
     /// <summary>
     /// Parse project manifest YAML; unknown fields are kept verbatim.

@@ -83,6 +83,12 @@ class CreateGradientRampRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "end",
+            "end_color",
+            "start",
+            "start_color",
         ])
 
         _dict = self.model_dump(
@@ -91,16 +97,16 @@ class CreateGradientRampRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of end
-        if self.end:
+        if self.end is not None:
             _dict['end'] = self.end.to_dict()
         # override the default output from pydantic by calling `to_dict()` of end_color
-        if self.end_color:
+        if self.end_color is not None:
             _dict['endColor'] = self.end_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of start
-        if self.start:
+        if self.start is not None:
             _dict['start'] = self.start.to_dict()
         # override the default output from pydantic by calling `to_dict()` of start_color
-        if self.start_color:
+        if self.start_color is not None:
             _dict['startColor'] = self.start_color.to_dict()
         # set to None if blend (nullable) is None
         # and model_fields_set contains the field

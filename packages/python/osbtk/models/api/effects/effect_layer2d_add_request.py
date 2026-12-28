@@ -96,6 +96,10 @@ class EffectLayer2dAddRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "effect",
+            "layer",
         ])
 
         _dict = self.model_dump(
@@ -104,10 +108,10 @@ class EffectLayer2dAddRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of effect
-        if self.effect:
+        if self.effect is not None:
             _dict['effect'] = self.effect.to_dict()
         # override the default output from pydantic by calling `to_dict()` of layer
-        if self.layer:
+        if self.layer is not None:
             _dict['layer'] = self.layer.to_dict()
         # set to None if index (nullable) is None
         # and model_fields_set contains the field

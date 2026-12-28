@@ -22,6 +22,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
 import moe.tochi.osbtk.model.Storyboard;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -67,9 +68,14 @@ public class OptimizeReduceCommandsResult {
   @javax.annotation.Nonnull
   private Integer commandsBefore;
 
+  public static final String SERIALIZED_NAME_OSB = "osb";
+  @SerializedName(SERIALIZED_NAME_OSB)
+  @javax.annotation.Nullable
+  private String osb;
+
   public static final String SERIALIZED_NAME_STORYBOARD = "storyboard";
   @SerializedName(SERIALIZED_NAME_STORYBOARD)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Storyboard storyboard;
 
   public OptimizeReduceCommandsResult() {
@@ -80,13 +86,11 @@ public class OptimizeReduceCommandsResult {
    * @param channelsReduced the channelsReduced value
    * @param commandsAfter the commandsAfter value
    * @param commandsBefore the commandsBefore value
-   * @param storyboard the storyboard value
    */
-  public OptimizeReduceCommandsResult(Integer channelsReduced, Integer commandsAfter, Integer commandsBefore, Storyboard storyboard) {
+  public OptimizeReduceCommandsResult(Integer channelsReduced, Integer commandsAfter, Integer commandsBefore) {
     this.channelsReduced = java.util.Objects.requireNonNull(channelsReduced, "channelsReduced");
     this.commandsAfter = java.util.Objects.requireNonNull(commandsAfter, "commandsAfter");
     this.commandsBefore = java.util.Objects.requireNonNull(commandsBefore, "commandsBefore");
-    this.storyboard = java.util.Objects.requireNonNull(storyboard, "storyboard");
   }
 
   public OptimizeReduceCommandsResult channelsReduced(@javax.annotation.Nonnull Integer channelsReduced) {
@@ -149,21 +153,40 @@ public class OptimizeReduceCommandsResult {
   }
 
 
-  public OptimizeReduceCommandsResult storyboard(@javax.annotation.Nonnull Storyboard storyboard) {
+  public OptimizeReduceCommandsResult osb(@javax.annotation.Nullable String osb) {
+    this.osb = osb;
+    return this;
+  }
+
+  /**
+   * The reduced storyboard as &#x60;.osb&#x60; text, when &#x60;exportSettings&#x60; was given.
+   * @return osb
+   */
+  @javax.annotation.Nullable
+  public String getOsb() {
+    return osb;
+  }
+
+  public void setOsb(@javax.annotation.Nullable String osb) {
+    this.osb = osb;
+  }
+
+
+  public OptimizeReduceCommandsResult storyboard(@javax.annotation.Nullable Storyboard storyboard) {
     this.storyboard = storyboard;
     return this;
   }
 
   /**
-   * The storyboard with reduced commands.
+   * The storyboard with reduced commands (absent when &#x60;exportSettings&#x60; asked for &#x60;osb&#x60;).
    * @return storyboard
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Storyboard getStoryboard() {
     return storyboard;
   }
 
-  public void setStoryboard(@javax.annotation.Nonnull Storyboard storyboard) {
+  public void setStoryboard(@javax.annotation.Nullable Storyboard storyboard) {
     this.storyboard = storyboard;
   }
 
@@ -181,12 +204,24 @@ public class OptimizeReduceCommandsResult {
     return Objects.equals(this.channelsReduced, optimizeReduceCommandsResult.channelsReduced) &&
         Objects.equals(this.commandsAfter, optimizeReduceCommandsResult.commandsAfter) &&
         Objects.equals(this.commandsBefore, optimizeReduceCommandsResult.commandsBefore) &&
+        Objects.equals(this.osb, optimizeReduceCommandsResult.osb) &&
         Objects.equals(this.storyboard, optimizeReduceCommandsResult.storyboard);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(channelsReduced, commandsAfter, commandsBefore, storyboard);
+    return Objects.hash(channelsReduced, commandsAfter, commandsBefore, osb, storyboard);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -196,6 +231,7 @@ public class OptimizeReduceCommandsResult {
     sb.append("    channelsReduced: ").append(toIndentedString(channelsReduced)).append("\n");
     sb.append("    commandsAfter: ").append(toIndentedString(commandsAfter)).append("\n");
     sb.append("    commandsBefore: ").append(toIndentedString(commandsBefore)).append("\n");
+    sb.append("    osb: ").append(toIndentedString(osb)).append("\n");
     sb.append("    storyboard: ").append(toIndentedString(storyboard)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -215,10 +251,10 @@ public class OptimizeReduceCommandsResult {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("channelsReduced", "commandsAfter", "commandsBefore", "storyboard"));
+    openapiFields = new HashSet<String>(Arrays.asList("channelsReduced", "commandsAfter", "commandsBefore", "osb", "storyboard"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("channelsReduced", "commandsAfter", "commandsBefore", "storyboard"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("channelsReduced", "commandsAfter", "commandsBefore"));
   }
 
   /**
@@ -249,8 +285,13 @@ public class OptimizeReduceCommandsResult {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // validate the required field `storyboard`
-      Storyboard.validateJsonElement(jsonObj.get("storyboard"));
+      if ((jsonObj.get("osb") != null && !jsonObj.get("osb").isJsonNull()) && !jsonObj.get("osb").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `osb` to be a primitive type in the JSON string but got `%s`", jsonObj.get("osb").toString()));
+      }
+      // validate the optional field `storyboard`
+      if (jsonObj.get("storyboard") != null && !jsonObj.get("storyboard").isJsonNull()) {
+        Storyboard.validateJsonElement(jsonObj.get("storyboard"));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

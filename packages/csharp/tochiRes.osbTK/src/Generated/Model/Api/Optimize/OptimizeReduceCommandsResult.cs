@@ -45,18 +45,28 @@ namespace tochiRes.osbTK.Model
         /// <param name="channelsReduced">Sprite command kinds that were reduced. (required).</param>
         /// <param name="commandsAfter">Commands after. (required).</param>
         /// <param name="commandsBefore">Commands before. (required).</param>
-        /// <param name="storyboard">The storyboard with reduced commands. (required).</param>
-        public OptimizeReduceCommandsResult(int channelsReduced = default, int commandsAfter = default, int commandsBefore = default, Storyboard storyboard = default)
+        /// <param name="osb">The reduced storyboard as &#x60;.osb&#x60; text, when &#x60;exportSettings&#x60; was given..</param>
+        /// <param name="storyboard">The storyboard with reduced commands (absent when &#x60;exportSettings&#x60; asked for &#x60;osb&#x60;)..</param>
+        public OptimizeReduceCommandsResult(int channelsReduced = default, int commandsAfter = default, int commandsBefore = default, string osb = default, Storyboard storyboard = default)
         {
             this.ChannelsReduced = channelsReduced;
             this.CommandsAfter = commandsAfter;
             this.CommandsBefore = commandsBefore;
-            // to ensure "storyboard" is required (not null)
-            if (storyboard == null)
-            {
-                throw new ArgumentNullException("storyboard is a required property for OptimizeReduceCommandsResult and cannot be null");
-            }
+            this.Osb = osb;
             this.Storyboard = storyboard;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of OptimizeReduceCommandsResult with its required fields.
+        /// </summary>
+        /// <param name="ChannelsReduced">The ChannelsReduced value.</param>
+        /// <param name="CommandsAfter">The CommandsAfter value.</param>
+        /// <param name="CommandsBefore">The CommandsBefore value.</param>
+        public OptimizeReduceCommandsResult(int ChannelsReduced, int CommandsAfter, int CommandsBefore)
+        {
+            this.ChannelsReduced = ChannelsReduced;
+            this.CommandsAfter = CommandsAfter;
+            this.CommandsBefore = CommandsBefore;
         }
 
         /// <summary>
@@ -81,10 +91,17 @@ namespace tochiRes.osbTK.Model
         public int CommandsBefore { get; set; }
 
         /// <summary>
-        /// The storyboard with reduced commands.
+        /// The reduced storyboard as &#x60;.osb&#x60; text, when &#x60;exportSettings&#x60; was given.
         /// </summary>
-        /// <value>The storyboard with reduced commands.</value>
-        [DataMember(Name = "storyboard", IsRequired = true, EmitDefaultValue = true)]
+        /// <value>The reduced storyboard as &#x60;.osb&#x60; text, when &#x60;exportSettings&#x60; was given.</value>
+        [DataMember(Name = "osb", EmitDefaultValue = true)]
+        public string Osb { get; set; }
+
+        /// <summary>
+        /// The storyboard with reduced commands (absent when &#x60;exportSettings&#x60; asked for &#x60;osb&#x60;).
+        /// </summary>
+        /// <value>The storyboard with reduced commands (absent when &#x60;exportSettings&#x60; asked for &#x60;osb&#x60;).</value>
+        [DataMember(Name = "storyboard", EmitDefaultValue = true)]
         public Storyboard Storyboard { get; set; }
 
         /// <summary>
@@ -98,6 +115,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  ChannelsReduced: ").Append(ChannelsReduced).Append("\n");
             sb.Append("  CommandsAfter: ").Append(CommandsAfter).Append("\n");
             sb.Append("  CommandsBefore: ").Append(CommandsBefore).Append("\n");
+            sb.Append("  Osb: ").Append(Osb).Append("\n");
             sb.Append("  Storyboard: ").Append(Storyboard).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

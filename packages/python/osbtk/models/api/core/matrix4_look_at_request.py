@@ -97,6 +97,11 @@ class Matrix4LookAtRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "eye",
+            "target",
+            "up",
         ])
 
         _dict = self.model_dump(
@@ -105,13 +110,13 @@ class Matrix4LookAtRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of eye
-        if self.eye:
+        if self.eye is not None:
             _dict['eye'] = self.eye.to_dict()
         # override the default output from pydantic by calling `to_dict()` of target
-        if self.target:
+        if self.target is not None:
             _dict['target'] = self.target.to_dict()
         # override the default output from pydantic by calling `to_dict()` of up
-        if self.up:
+        if self.up is not None:
             _dict['up'] = self.up.to_dict()
         return _dict
 

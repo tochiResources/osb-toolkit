@@ -14,6 +14,16 @@
 
 import * as runtime from '../../runtime';
 import {
+    type AeBuildAepFileRequest,
+    AeBuildAepFileRequestFromWire,
+    AeBuildAepFileRequestToWire,
+} from '../../models/index';
+import {
+    type AeBuildAepFileResult,
+    AeBuildAepFileResultFromWire,
+    AeBuildAepFileResultToWire,
+} from '../../models/index';
+import {
     type AeBuildAepRequest,
     AeBuildAepRequestFromWire,
     AeBuildAepRequestToWire,
@@ -96,6 +106,34 @@ export class AfterEffectsAPI {
             onProgress: (aeBuildAepRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
         });
         return AeDocumentFromWire(response.json());
+    }
+
+    /**
+     * Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+     * @summary Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+     * @param aeBuildAepFileRequest 
+     */
+    buildAepFile(
+        aeBuildAepFileRequest: AeBuildAepFileRequest
+    ): AeBuildAepFileResult {
+        if (aeBuildAepFileRequest == null) {
+            throw new runtime.RequiredError(
+                'aeBuildAepFileRequest',
+                'Required parameter "aeBuildAepFileRequest" was null or undefined when calling buildAepFile().'
+            );
+        }
+
+        const requestParameters = { aeBuildAepFileRequest: aeBuildAepFileRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/AfterEffects.buildAepFile`,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: AeBuildAepFileRequestToWire(aeBuildAepFileRequest),
+            onProgress: (aeBuildAepFileRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
+        });
+        return AeBuildAepFileResultFromWire(response.json());
     }
 
     /**

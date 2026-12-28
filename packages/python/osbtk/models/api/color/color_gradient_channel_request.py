@@ -96,6 +96,9 @@ class ColorGradientChannelRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "stops",
         ])
 
         _dict = self.model_dump(
@@ -105,7 +108,7 @@ class ColorGradientChannelRequest(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in stops (list)
         _items = []
-        if self.stops:
+        if self.stops is not None:
             for _item_stops in self.stops:
                 _items.append(_item_stops.to_dict() if _item_stops is not None else None)
             _dict['stops'] = _items

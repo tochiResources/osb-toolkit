@@ -85,6 +85,9 @@ class CreatePixelShatterRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "force_center",
         ])
 
         _dict = self.model_dump(
@@ -93,7 +96,7 @@ class CreatePixelShatterRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of force_center
-        if self.force_center:
+        if self.force_center is not None:
             _dict['forceCenter'] = self.force_center.to_dict()
         # set to None if direction_randomness (nullable) is None
         # and model_fields_set contains the field

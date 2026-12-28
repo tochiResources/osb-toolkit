@@ -104,6 +104,11 @@ class CreateLiquidParticlesRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "light_light_color",
+            "light_light_position",
+            "producer",
         ])
 
         _dict = self.model_dump(
@@ -112,13 +117,13 @@ class CreateLiquidParticlesRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of light_light_color
-        if self.light_light_color:
+        if self.light_light_color is not None:
             _dict['lightLightColor'] = self.light_light_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of light_light_position
-        if self.light_light_position:
+        if self.light_light_position is not None:
             _dict['lightLightPosition'] = self.light_light_position.to_dict()
         # override the default output from pydantic by calling `to_dict()` of producer
-        if self.producer:
+        if self.producer is not None:
             _dict['producer'] = self.producer.to_dict()
         # set to None if animation (nullable) is None
         # and model_fields_set contains the field

@@ -93,6 +93,12 @@ class Node2dInfo(Object2dInfo):
         """
         excluded_fields: Set[str] = set([
             "index",
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "children",
+            "anchor",
+            "position",
+            "scale",
         ])
 
         _dict = self.model_dump(
@@ -102,18 +108,18 @@ class Node2dInfo(Object2dInfo):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in children (list)
         _items = []
-        if self.children:
+        if self.children is not None:
             for _item_children in self.children:
                 _items.append(_item_children.to_dict() if _item_children is not None else None)
             _dict['children'] = _items
         # override the default output from pydantic by calling `to_dict()` of anchor
-        if self.anchor:
+        if self.anchor is not None:
             _dict['anchor'] = self.anchor.to_dict()
         # override the default output from pydantic by calling `to_dict()` of position
-        if self.position:
+        if self.position is not None:
             _dict['position'] = self.position.to_dict()
         # override the default output from pydantic by calling `to_dict()` of scale
-        if self.scale:
+        if self.scale is not None:
             _dict['scale'] = self.scale.to_dict()
         # set to None if layer (nullable) is None
         # and model_fields_set contains the field

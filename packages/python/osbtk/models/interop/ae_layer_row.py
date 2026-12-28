@@ -126,6 +126,8 @@ class AeLayerRow(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
         ])
 
         _dict = self.model_dump(

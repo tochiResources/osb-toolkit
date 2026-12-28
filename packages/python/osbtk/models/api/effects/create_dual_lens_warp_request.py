@@ -83,6 +83,10 @@ class CreateDualLensWarpRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "knot1",
+            "knot2",
         ])
 
         _dict = self.model_dump(
@@ -91,10 +95,10 @@ class CreateDualLensWarpRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of knot1
-        if self.knot1:
+        if self.knot1 is not None:
             _dict['knot1'] = self.knot1.to_dict()
         # override the default output from pydantic by calling `to_dict()` of knot2
-        if self.knot2:
+        if self.knot2 is not None:
             _dict['knot2'] = self.knot2.to_dict()
         # set to None if amount1 (nullable) is None
         # and model_fields_set contains the field

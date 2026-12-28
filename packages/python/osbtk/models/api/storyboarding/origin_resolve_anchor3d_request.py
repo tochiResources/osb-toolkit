@@ -102,6 +102,9 @@ class OriginResolveAnchor3dRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "anchor",
         ])
 
         _dict = self.model_dump(
@@ -110,7 +113,7 @@ class OriginResolveAnchor3dRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of anchor
-        if self.anchor:
+        if self.anchor is not None:
             _dict['anchor'] = self.anchor.to_dict()
         return _dict
 

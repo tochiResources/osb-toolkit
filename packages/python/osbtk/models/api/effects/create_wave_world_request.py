@@ -111,6 +111,10 @@ class CreateWaveWorldRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "producer1_producer1_position",
+            "producer2_producer2_position",
         ])
 
         _dict = self.model_dump(
@@ -119,10 +123,10 @@ class CreateWaveWorldRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of producer1_producer1_position
-        if self.producer1_producer1_position:
+        if self.producer1_producer1_position is not None:
             _dict['producer1Producer1Position'] = self.producer1_producer1_position.to_dict()
         # override the default output from pydantic by calling `to_dict()` of producer2_producer2_position
-        if self.producer2_producer2_position:
+        if self.producer2_producer2_position is not None:
             _dict['producer2Producer2Position'] = self.producer2_producer2_position.to_dict()
         # set to None if ground_ground (nullable) is None
         # and model_fields_set contains the field

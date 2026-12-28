@@ -97,6 +97,9 @@ class CreateSurfaceFibersRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "hair_color_hair_color",
         ])
 
         _dict = self.model_dump(
@@ -105,7 +108,7 @@ class CreateSurfaceFibersRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of hair_color_hair_color
-        if self.hair_color_hair_color:
+        if self.hair_color_hair_color is not None:
             _dict['hairColorHairColor'] = self.hair_color_hair_color.to_dict()
         # set to None if constant_mass (nullable) is None
         # and model_fields_set contains the field

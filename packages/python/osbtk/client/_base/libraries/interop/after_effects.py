@@ -3,6 +3,8 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from osbtk.api.interop.after_effects_api import AfterEffectsAPI
+from osbtk.models.api.interop.ae_build_aep_file_request import AeBuildAepFileRequest
+from osbtk.models.api.interop.ae_build_aep_file_result import AeBuildAepFileResult
 from osbtk.models.api.interop.ae_build_aep_request import AeBuildAepRequest
 from osbtk.models.interop.ae_build_options import AeBuildOptions
 from osbtk.models.interop.ae_document import AeDocument
@@ -19,7 +21,7 @@ from osbtk.models.api.interop.ae_write_document_request import AeWriteDocumentRe
 from osbtk.models.api.interop.ae_write_result import AeWriteResult
 from osbtk.models.interop.import_plan import ImportPlan
 from osbtk.models.storyboard.storyboard import Storyboard
-from osbtk.client.options import AeBuildAepOptions, AeDocumentParseOptions, AeParseAepOptions, AeParseAepxOptions, AeParseLiveOptions, AeWriteDocumentOptions, to_kwargs
+from osbtk.client.options import AeBuildAepFileOptions, AeBuildAepOptions, AeDocumentParseOptions, AeParseAepOptions, AeParseAepxOptions, AeParseLiveOptions, AeWriteDocumentOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
@@ -96,6 +98,55 @@ class AfterEffects(ABC):
         """
         options = args[0] if args and isinstance(args[0], AeBuildAepOptions) else AeBuildAepOptions(*args, **kwargs)
         return AfterEffectsAPI(cls._configuration()).build_aep(AeBuildAepRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def build_aep_file(cls, path: str) -> AeBuildAepFileResult:
+        """Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+
+        Args:
+            path: The `.aep` file to write. Missing parent folders are created.
+
+        Returns:
+            The written path, size and loss report
+        """
+        ...
+
+    @overload
+    @classmethod
+    def build_aep_file(cls, path: str, *, options: Optional[AeBuildOptions] = None, plan: Optional[ImportPlan] = None, storyboard: Optional[Storyboard] = None) -> AeBuildAepFileResult:
+        """Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+
+        Args:
+            path: The `.aep` file to write. Missing parent folders are created.
+
+        Returns:
+            The written path, size and loss report
+        """
+        ...
+
+    @overload
+    @classmethod
+    def build_aep_file(cls, options: AeBuildAepFileOptions) -> AeBuildAepFileResult:
+        """Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+
+        Args:
+            options: `AfterEffects.buildAepFile`: build an `.aep` from a storyboard or an import plan and write it to `path` in one call, without returning the document.
+
+        Returns:
+            The written path, size and loss report
+        """
+        ...
+
+    @classmethod
+    def build_aep_file(cls, *args: object, **kwargs: object) -> AeBuildAepFileResult:
+        """Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+
+        Returns:
+            The written path, size and loss report
+        """
+        options = args[0] if args and isinstance(args[0], AeBuildAepFileOptions) else AeBuildAepFileOptions(*args, **kwargs)
+        return AfterEffectsAPI(cls._configuration()).build_aep_file(AeBuildAepFileRequest(**to_kwargs(options)))
 
     @classmethod
     def clear_cache(cls) -> None:

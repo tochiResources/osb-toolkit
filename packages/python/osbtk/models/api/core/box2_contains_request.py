@@ -94,6 +94,10 @@ class Box2ContainsRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "point",
+            "value",
         ])
 
         _dict = self.model_dump(
@@ -102,10 +106,10 @@ class Box2ContainsRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of point
-        if self.point:
+        if self.point is not None:
             _dict['point'] = self.point.to_dict()
         # override the default output from pydantic by calling `to_dict()` of value
-        if self.value:
+        if self.value is not None:
             _dict['value'] = self.value.to_dict()
         return _dict
 

@@ -92,6 +92,10 @@ class OcclusionOptions(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "var_2d",
+            "var_3d",
         ])
 
         _dict = self.model_dump(
@@ -100,10 +104,10 @@ class OcclusionOptions(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of var_2d
-        if self.var_2d:
+        if self.var_2d is not None:
             _dict['2d'] = self.var_2d.to_dict()
         # override the default output from pydantic by calling `to_dict()` of var_3d
-        if self.var_3d:
+        if self.var_3d is not None:
             _dict['3d'] = self.var_3d.to_dict()
         # set to None if var_2d (nullable) is None
         # and model_fields_set contains the field

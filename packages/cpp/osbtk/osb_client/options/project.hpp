@@ -58,6 +58,8 @@ struct ProjectManifestOptions {
 struct ProjectPackFolderOptions {
     /// Extra files (e.g. the After Effects project), replacing collected files with the same path.
     std::optional<std::vector<ArchiveEntry>> extra_entries;
+    /// Extra files read from disk (e.g. a large After Effects project), so their bytes are not sent with the request. They replace collected files and `extra_entries` with the same path.
+    std::optional<std::vector<ArchiveFile>> extra_files;
     /// The gzip level (0-9, default 6).
     std::optional<int> level;
     /// The manifest file name (`osbp.yaml` by default).

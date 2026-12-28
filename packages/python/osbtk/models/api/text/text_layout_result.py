@@ -89,6 +89,9 @@ class TextLayoutResult(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "glyphs",
         ])
 
         _dict = self.model_dump(
@@ -98,7 +101,7 @@ class TextLayoutResult(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in glyphs (list)
         _items = []
-        if self.glyphs:
+        if self.glyphs is not None:
             for _item_glyphs in self.glyphs:
                 _items.append(_item_glyphs.to_dict() if _item_glyphs is not None else None)
             _dict['glyphs'] = _items

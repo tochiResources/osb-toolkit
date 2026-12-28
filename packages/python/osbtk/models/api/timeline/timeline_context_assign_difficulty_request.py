@@ -96,6 +96,10 @@ class TimelineContextAssignDifficultyRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "beatmap",
+            "timeline",
         ])
 
         _dict = self.model_dump(
@@ -104,10 +108,10 @@ class TimelineContextAssignDifficultyRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of beatmap
-        if self.beatmap:
+        if self.beatmap is not None:
             _dict['beatmap'] = self.beatmap.to_dict()
         # override the default output from pydantic by calling `to_dict()` of timeline
-        if self.timeline:
+        if self.timeline is not None:
             _dict['timeline'] = self.timeline.to_dict()
         # set to None if mapset (nullable) is None
         # and model_fields_set contains the field

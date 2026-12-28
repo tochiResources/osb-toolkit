@@ -1,6 +1,7 @@
 import type { Configuration } from '../../../runtime';
 import { OptimizeAPI } from '../../../api/optimize/OptimizeAPI';
 import type { ChannelKeyframe } from '../../../models/keyframe/ChannelKeyframe';
+import type { CommandSampling } from '../../../models/storyboard/CommandSampling';
 import type { KeyframesResult } from '../../../models/api/optimize/KeyframesResult';
 import type { OptimizeOptions } from '../../../models/optimize/OptimizeOptions';
 import type { OptimizeOsuResult } from '../../../models/api/optimize/OptimizeOsuResult';
@@ -158,20 +159,47 @@ export abstract class Optimize {
     /**
      * Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
      *
-     * @param storyboard The storyboard model.
-     *
      * @returns The reduced storyboard and counts
      */
-    static reduceCommands(storyboard: Storyboard): OptimizeReduceCommandsResult;
+    static reduceCommands(): OptimizeReduceCommandsResult;
     /**
      * Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
      *
-     * @param storyboard The storyboard model.
-     * @param options The remaining options (`easingBake`, `sampling`, `timeStep`).
+     * @param storyboard The storyboard model. Give `text` instead to parse, reduce and (with `exportSettings`) export in one call.
      *
      * @returns The reduced storyboard and counts
      */
-    static reduceCommands(storyboard: Storyboard, options?: Omit<OptimizeReduceCommandsOptions, 'storyboard'>): OptimizeReduceCommandsResult;
+    static reduceCommands(storyboard: Storyboard | null): OptimizeReduceCommandsResult;
+    /**
+     * Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     *
+     * @param storyboard The storyboard model. Give `text` instead to parse, reduce and (with `exportSettings`) export in one call.
+     * @param sampling The per-kind sampling (the generate defaults when absent).
+     *
+     * @returns The reduced storyboard and counts
+     */
+    static reduceCommands(storyboard: Storyboard | null, sampling: CommandSampling | null): OptimizeReduceCommandsResult;
+    /**
+     * Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     *
+     * @param storyboard The storyboard model. Give `text` instead to parse, reduce and (with `exportSettings`) export in one call.
+     * @param sampling The per-kind sampling (the generate defaults when absent).
+     * @param timeStep The sample step in milliseconds when the sampling sets none (default `16`).
+     *
+     * @returns The reduced storyboard and counts
+     */
+    static reduceCommands(storyboard: Storyboard | null, sampling: CommandSampling | null, timeStep: number | null): OptimizeReduceCommandsResult;
+    /**
+     * Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     *
+     * @param storyboard The storyboard model. Give `text` instead to parse, reduce and (with `exportSettings`) export in one call.
+     * @param sampling The per-kind sampling (the generate defaults when absent).
+     * @param timeStep The sample step in milliseconds when the sampling sets none (default `16`).
+     * @param options The remaining options (`detectLoops`, `easingBake`, `exportSettings`, `text`).
+     *
+     * @returns The reduced storyboard and counts
+     */
+    static reduceCommands(storyboard: Storyboard | null, sampling: CommandSampling | null, timeStep: number | null, options?: Omit<OptimizeReduceCommandsOptions, 'storyboard' | 'sampling' | 'timeStep'>): OptimizeReduceCommandsResult;
     /**
      * Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
      *
@@ -191,10 +219,16 @@ export abstract class Optimize {
         const options: OptimizeReduceCommandsOptions =
             args.length === 1 && isOptimizeReduceCommandsOptions(args[0])
             ? args[0]
+            : args.length === 0
+            ? ({  } as OptimizeReduceCommandsOptions)
             : args.length === 1
             ? ({ storyboard: args[0] } as OptimizeReduceCommandsOptions)
             : args.length === 2
-            ? ({ ...(args[1] as object | undefined), storyboard: args[0] } as OptimizeReduceCommandsOptions)
+            ? ({ storyboard: args[0], sampling: args[1] } as OptimizeReduceCommandsOptions)
+            : args.length === 3
+            ? ({ storyboard: args[0], sampling: args[1], timeStep: args[2] } as OptimizeReduceCommandsOptions)
+            : args.length === 4
+            ? ({ ...(args[3] as object | undefined), storyboard: args[0], sampling: args[1], timeStep: args[2] } as OptimizeReduceCommandsOptions)
             : (() => {
                   throw new TypeError(`reduceCommands: unsupported arguments`);
               })();

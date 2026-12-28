@@ -89,6 +89,9 @@ class BakedStoryboard(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "sprites",
         ])
 
         _dict = self.model_dump(
@@ -98,7 +101,7 @@ class BakedStoryboard(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in sprites (list)
         _items = []
-        if self.sprites:
+        if self.sprites is not None:
             for _item_sprites in self.sprites:
                 _items.append(_item_sprites.to_dict() if _item_sprites is not None else None)
             _dict['sprites'] = _items

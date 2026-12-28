@@ -93,6 +93,9 @@ class Scene2dStateRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "scene",
         ])
 
         _dict = self.model_dump(
@@ -101,7 +104,7 @@ class Scene2dStateRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of scene
-        if self.scene:
+        if self.scene is not None:
             _dict['scene'] = self.scene.to_dict()
         return _dict
 

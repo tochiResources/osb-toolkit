@@ -20,6 +20,21 @@ class EngineBase {
 public:
     /// Pure virtual destructor so the stateless base client cannot be instantiated.
     virtual ~EngineBase() = 0;
+    /// Change the process-wide memory limits: the cache cap (applied at once) and when an idle runtime releases retained memory. Native SDKs drop their caches; the WASM SDK starts a fresh instance when no handle is open. Absent fields keep their value.
+    static Json configure_memory(const EngineConfigureMemoryOptions& options);
+
+    /// Change the process-wide memory limits: the cache cap (applied at once) and when an idle runtime releases retained memory. Native SDKs drop their caches; the WASM SDK starts a fresh instance when no handle is open. Absent fields keep their value.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> static Json configure_memory(T&& value);
+
+    /// Change the process-wide memory limits: the cache cap (applied at once) and when an idle runtime releases retained memory. Native SDKs drop their caches; the WASM SDK starts a fresh instance when no handle is open. Absent fields keep their value.
+    static Json configure_memory(std::optional<int> cache_bytes, EngineConfigureMemoryOptions positional_options);
+
+    /// Report what the toolkit holds in memory: cached bytes and entries, the reserved WASM linear memory (WASM only), open stateful handles and the current memory limits.
+    static Json memory_usage();
+
+    /// Drop the toolkit's in-memory caches now (disk caches are kept).
+    static Json release_memory();
+
     /// Return the native osbTK engine version string.
     static std::string version();
 

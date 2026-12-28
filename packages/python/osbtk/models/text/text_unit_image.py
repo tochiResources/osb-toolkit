@@ -114,6 +114,11 @@ class TextUnitImage(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "center",
+            "image_size",
+            "size",
         ])
 
         _dict = self.model_dump(
@@ -122,13 +127,13 @@ class TextUnitImage(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of center
-        if self.center:
+        if self.center is not None:
             _dict['center'] = self.center.to_dict()
         # override the default output from pydantic by calling `to_dict()` of image_size
-        if self.image_size:
+        if self.image_size is not None:
             _dict['imageSize'] = self.image_size.to_dict()
         # override the default output from pydantic by calling `to_dict()` of size
-        if self.size:
+        if self.size is not None:
             _dict['size'] = self.size.to_dict()
         return _dict
 

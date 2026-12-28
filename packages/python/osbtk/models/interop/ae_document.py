@@ -91,6 +91,9 @@ class AeDocument(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "chunks",
         ])
 
         _dict = self.model_dump(
@@ -100,7 +103,7 @@ class AeDocument(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in chunks (list)
         _items = []
-        if self.chunks:
+        if self.chunks is not None:
             for _item_chunks in self.chunks:
                 _items.append(_item_chunks.to_dict() if _item_chunks is not None else None)
             _dict['chunks'] = _items

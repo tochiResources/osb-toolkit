@@ -21,7 +21,7 @@ from osbtk.models.command.parameter_value_additive import ParameterValueAdditive
 from osbtk.models.command.parameter_value_flip_horizontal import ParameterValueFlipHorizontal
 from osbtk.models.command.parameter_value_flip_vertical import ParameterValueFlipVertical
 from pydantic import StrictStr, Field
-from typing import Union, List, Set, Optional, Dict
+from typing import ClassVar, Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
 PARAMETERVALUE_ONE_OF_SCHEMAS = ["ParameterValueAdditive", "ParameterValueFlipHorizontal", "ParameterValueFlipVertical"]
@@ -37,7 +37,7 @@ class ParameterValue(BaseModel):
     # data type: ParameterValueAdditive
     oneof_schema_3_validator: Optional[ParameterValueAdditive] = None
     actual_instance: Optional[Union[ParameterValueAdditive, ParameterValueFlipHorizontal, ParameterValueFlipVertical]] = None
-    one_of_schemas: Set[str] = { "ParameterValueAdditive", "ParameterValueFlipHorizontal", "ParameterValueFlipVertical" }
+    one_of_schemas: ClassVar[Set[str]] = { "ParameterValueAdditive", "ParameterValueFlipHorizontal", "ParameterValueFlipVertical" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -86,6 +86,14 @@ class ParameterValue(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Union[str, Dict[str, Any]]) -> Self:
+        # Tagged branches decode directly; anything else tries every branch.
+        if isinstance(obj, dict):
+            if "flipHorizontal" in obj:
+                return cls.model_construct(actual_instance=ParameterValueFlipHorizontal.from_dict(obj))
+            if "flipVertical" in obj:
+                return cls.model_construct(actual_instance=ParameterValueFlipVertical.from_dict(obj))
+            if "additive" in obj:
+                return cls.model_construct(actual_instance=ParameterValueAdditive.from_dict(obj))
         return cls.from_json(json.dumps(obj))
 
     @classmethod

@@ -2,6 +2,8 @@ mod archive_entry;
 pub use self::archive_entry::ArchiveEntry;
 mod archive_entry_info;
 pub use self::archive_entry_info::ArchiveEntryInfo;
+mod archive_file;
+pub use self::archive_file::ArchiveFile;
 mod asset_copy_entry;
 pub use self::asset_copy_entry::AssetCopyEntry;
 mod asset_copy_plan;

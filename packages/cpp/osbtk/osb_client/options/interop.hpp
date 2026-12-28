@@ -22,6 +22,18 @@ struct AdapterRegisterOptions {
     AdapterDescriptor adapter = {};
 };
 
+/// `AfterEffects.buildAepFile`: build an `.aep` from a storyboard or an import plan and write it to `path` in one call, without returning the document.
+struct AeBuildAepFileOptions {
+    /// Build options.
+    std::optional<AeBuildOptions> options;
+    /// The `.aep` file to write. Missing parent folders are created.
+    std::string path = "";
+    /// An already planned import (alternative to `storyboard`).
+    std::optional<ImportPlanModel> plan;
+    /// The storyboard model to plan and convert (alternative to `plan`).
+    std::optional<Storyboard> storyboard;
+};
+
 /// `AfterEffects.buildAep`: build an executable `.aep` document from a storyboard or an import plan.
 struct AeBuildAepOptions {
     /// Build options.
@@ -96,8 +108,10 @@ struct ImportPlanBaseNameOptions {
 struct ImportPlanCreateOptions {
     /// The plan options.
     std::optional<ImportPlanOptions> options;
-    /// The storyboard to import (e.g. from `Parsing.parseStoryboard`).
-    Storyboard storyboard = {};
+    /// The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give `text` instead to parse and plan in one call.
+    std::optional<Storyboard> storyboard;
+    /// The `.osb` or `.osu` text to parse and plan (alternative to `storyboard`), honouring `options.detectLoops`.
+    std::optional<std::string> text;
 };
 
 /// `ImportPlan.estimate`.
@@ -110,12 +124,16 @@ struct ImportPlanEstimateOptions {
 
 /// `ImportPlan.fromAeProject`.
 struct ImportPlanFromAeProjectOptions {
+    /// `ImportPlan.bakeAeProject` only: also export the baked storyboard as `.osb` text with these settings and return `osb` instead of `storyboard`.
+    std::optional<ExportSettings> export_settings;
     /// Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops.
     std::optional<GenerateOptions> generate;
     /// The baking options.
     std::optional<AeStoryboardOptions> options;
-    /// The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
-    AeProject project = {};
+    /// The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
+    std::optional<AeProject> project;
+    /// Live After Effects rows to parse with the default parse options (alternative to `project`, as `AfterEffects.parseLive` would).
+    std::optional<AeLiveSnapshot> snapshot;
 };
 
 /// `Render.planBakes`.

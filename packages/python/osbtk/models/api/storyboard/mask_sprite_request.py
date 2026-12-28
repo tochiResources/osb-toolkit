@@ -96,6 +96,11 @@ class MaskSpriteRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "mask",
+            "options",
+            "sprite",
         ])
 
         _dict = self.model_dump(
@@ -104,13 +109,13 @@ class MaskSpriteRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of mask
-        if self.mask:
+        if self.mask is not None:
             _dict['mask'] = self.mask.to_dict()
         # override the default output from pydantic by calling `to_dict()` of options
-        if self.options:
+        if self.options is not None:
             _dict['options'] = self.options.to_dict()
         # override the default output from pydantic by calling `to_dict()` of sprite
-        if self.sprite:
+        if self.sprite is not None:
             _dict['sprite'] = self.sprite.to_dict()
         # set to None if options (nullable) is None
         # and model_fields_set contains the field

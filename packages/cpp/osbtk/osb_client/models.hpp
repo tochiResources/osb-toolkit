@@ -66,10 +66,14 @@ struct ImportPlanOptions {
 struct AeBuildOptions {
     /// The beatmap (`.osu`) whose hit objects give the `AeToOsb.start` (first hit object) and `AeToOsb.end` (last hit object end) composition markers.
     std::optional<std::string> beatmap_path;
+    /// Add the `beatmapPath` beatmap's editor bookmarks as comment-less markers on every composition, for segmenting the timeline (default `false`).
+    std::optional<bool> bookmark_markers;
     /// Composition frame rate in frames per second (default `60`).
     std::optional<double> fps;
     /// Milliseconds to pull a key back before a value discontinuity at a shared command boundary so both keys survive frame snapping (default `0.5`).
     std::optional<double> keyframe_offset_ms;
+    /// Keep storyboard loops (`L` groups) as loops (default `true`): the first iteration is keyed and a property expression tagged `// AeToOsb.loop` repeats it, so baking the project back restores the `L` group. Loops that share a channel with other commands in their time range, or that hold `P`/colour commands, are always expanded into keyframes. `false` expands every loop.
+    std::optional<bool> loop_expressions;
     /// Mapset folder used to resolve relative footage, audio and sample paths and read their dimensions. Paths stay as written when unset.
     std::optional<std::string> mapset_path;
     /// Extra cue-point parameters for the `AeToOsb.imported` marker on the storyboard's main composition (for example `artist`, `title`). The marker always carries `mapset` (the mapset folder) when `mapsetPath` is set.
@@ -2280,6 +2284,8 @@ struct AeStoryboardOptions {
     std::optional<int> expression_max_steps;
     /// Expression sampling step in milliseconds (default 1000 / 60).
     std::optional<double> expression_sample_step_ms;
+    /// How sprite-producing effects (Audio Spectrum/Waveform, CC Particle World/Systems II/Mr. Mercury, CC Rainfall/Snowfall/Bubbles/Drizzle/Star Burst, Radio Waves, Foam, Shatter, Card Dance, CC Pixel Polly, Lightning, Advanced Lightning, Numbers, Timecode, Stroke, Write-on, Vegas, Scribble) are baked: `computed` (default) turns their parameters into sprites and commands, `rasterized` renders them into textures or animation frames.
+    std::optional<std::string> generator_effects;
     /// Preferred GPU adapter name substring.
     std::optional<std::string> gpu_adapter;
     /// Explicit GPU adapter index.
@@ -2292,6 +2298,8 @@ struct AeStoryboardOptions {
     std::optional<int> max_baked_frames;
     /// Maximum CPU worker threads.
     std::optional<int> max_cpu_cores;
+    /// Most sprites one computed effect may produce (default 256): bars, waveform samples, pooled particle, bubble, ripple or wave-edge sprites, weather items, star discs, layer pieces or cards, bolt segments, glyphs, stroke and scribble bars or dabs.
+    std::optional<int> max_generated_sprites;
     /// Maximum GPU frames allowed in flight.
     std::optional<int> max_gpu_frames;
     /// Maximum GPU VRAM budget in MiB.
@@ -4136,6 +4144,14 @@ struct ArchiveEntry {
     std::vector<int> bytes = {};
     /// The relative path inside the archive (forward slashes).
     std::string path = "";
+};
+
+/// A file added to an archive from disk.
+struct ArchiveFile {
+    /// The relative path inside the archive (forward slashes).
+    std::string path = "";
+    /// The file to read.
+    std::string source = "";
 };
 
 /// The resource fields common to AE baking and generator options.

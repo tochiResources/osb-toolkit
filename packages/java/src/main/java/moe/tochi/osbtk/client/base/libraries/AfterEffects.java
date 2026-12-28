@@ -5,6 +5,8 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.AfterEffectsAPI;
+import moe.tochi.osbtk.model.AeBuildAepFileRequest;
+import moe.tochi.osbtk.model.AeBuildAepFileResult;
 import moe.tochi.osbtk.model.AeBuildAepRequest;
 import moe.tochi.osbtk.model.AeBuildOptions;
 import moe.tochi.osbtk.model.AeDocument;
@@ -21,6 +23,7 @@ import moe.tochi.osbtk.model.AeWriteDocumentRequest;
 import moe.tochi.osbtk.model.AeWriteResult;
 import moe.tochi.osbtk.model.ImportPlan;
 import moe.tochi.osbtk.model.Storyboard;
+import moe.tochi.osbtk.client.AeBuildAepFileOptions;
 import moe.tochi.osbtk.client.AeBuildAepOptions;
 import moe.tochi.osbtk.client.AeDocumentParseOptions;
 import moe.tochi.osbtk.client.AeParseAepOptions;
@@ -85,6 +88,44 @@ public abstract class AfterEffects {
     public static moe.tochi.osbtk.model.AeDocument buildAep(AeBuildAepOptions options) throws ApiException {
         return new AfterEffectsAPI(configuration()).buildAep(new AeBuildAepRequest()
             .options(options.options)
+            .plan(options.plan)
+            .storyboard(options.storyboard));
+    }
+
+    /**
+     * Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+     *
+     * @param path The `.aep` file to write. Missing parent folders are created.
+     *
+     * @return The written path, size and loss report
+     */
+    public static moe.tochi.osbtk.model.AeBuildAepFileResult buildAepFile(String path) throws ApiException {
+        return buildAepFile(AeBuildAepFileOptions.builder().path(path).build());
+    }
+
+    /**
+     * Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+     *
+     * @param path The `.aep` file to write. Missing parent folders are created.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The written path, size and loss report
+     */
+    public static moe.tochi.osbtk.model.AeBuildAepFileResult buildAepFile(String path, AeBuildAepFileOptions.Builder options) throws ApiException {
+        return buildAepFile(options.path(path).build());
+    }
+
+    /**
+     * Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+     *
+     * @param options `AfterEffects.buildAepFile`: build an `.aep` from a storyboard or an import plan and write it to `path` in one call, without returning the document.
+     *
+     * @return The written path, size and loss report
+     */
+    public static moe.tochi.osbtk.model.AeBuildAepFileResult buildAepFile(AeBuildAepFileOptions options) throws ApiException {
+        return new AfterEffectsAPI(configuration()).buildAepFile(new AeBuildAepFileRequest()
+            .options(options.options)
+            .path(options.path)
             .plan(options.plan)
             .storyboard(options.storyboard));
     }

@@ -79,6 +79,10 @@ class CreateDualSplitWarpRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "point_a",
+            "point_b",
         ])
 
         _dict = self.model_dump(
@@ -87,10 +91,10 @@ class CreateDualSplitWarpRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of point_a
-        if self.point_a:
+        if self.point_a is not None:
             _dict['pointA'] = self.point_a.to_dict()
         # override the default output from pydantic by calling `to_dict()` of point_b
-        if self.point_b:
+        if self.point_b is not None:
             _dict['pointB'] = self.point_b.to_dict()
         # set to None if point_a (nullable) is None
         # and model_fields_set contains the field

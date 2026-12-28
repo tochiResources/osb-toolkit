@@ -91,6 +91,9 @@ class ImportPlanEstimateRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "plan",
         ])
 
         _dict = self.model_dump(
@@ -99,7 +102,7 @@ class ImportPlanEstimateRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of plan
-        if self.plan:
+        if self.plan is not None:
             _dict['plan'] = self.plan.to_dict()
         # set to None if max_layers_per_comp (nullable) is None
         # and model_fields_set contains the field

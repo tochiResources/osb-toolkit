@@ -55,6 +55,33 @@ public abstract class AfterEffects
     public static Model.AeDocument BuildAep(AeBuildAepOptions options) => Api.BuildAep(new Model.AeBuildAepRequest(options: options.Options, plan: options.Plan, storyboard: options.Storyboard));
 
     /// <summary>
+    /// Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+    /// </summary>
+    /// <param name="path">The `.aep` file to write. Missing parent folders are created.</param>
+    /// <returns>The written path, size and loss report</returns>
+    public static Model.AeBuildAepFileResult BuildAepFile(string path) =>
+        BuildAepFile(new AeBuildAepFileOptions { Path = path });
+
+    /// <summary>
+    /// Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+    /// </summary>
+    /// <param name="path">The `.aep` file to write. Missing parent folders are created.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The written path, size and loss report</returns>
+    public static Model.AeBuildAepFileResult BuildAepFile(string path, AeBuildAepFileOptions options)
+    {
+        options.Path = path;
+        return BuildAepFile(options);
+    }
+
+    /// <summary>
+    /// Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+    /// </summary>
+    /// <param name="options">`AfterEffects.buildAepFile`: build an `.aep` from a storyboard or an import plan and write it to `path` in one call, without returning the document.</param>
+    /// <returns>The written path, size and loss report</returns>
+    public static Model.AeBuildAepFileResult BuildAepFile(AeBuildAepFileOptions options) => Api.BuildAepFile(new Model.AeBuildAepFileRequest(options: options.Options, path: options.Path, plan: options.Plan, storyboard: options.Storyboard));
+
+    /// <summary>
     /// Clear the shared memory and disk cache used by After Effects baking and generator caching.
     /// </summary>
     public static void ClearCache()

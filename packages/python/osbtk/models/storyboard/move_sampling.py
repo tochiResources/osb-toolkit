@@ -87,6 +87,10 @@ class MoveSampling(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "easing_bake",
+            "smoothing",
         ])
 
         _dict = self.model_dump(
@@ -95,10 +99,10 @@ class MoveSampling(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of easing_bake
-        if self.easing_bake:
+        if self.easing_bake is not None:
             _dict['easingBake'] = self.easing_bake.to_dict()
         # override the default output from pydantic by calling `to_dict()` of smoothing
-        if self.smoothing:
+        if self.smoothing is not None:
             _dict['smoothing'] = self.smoothing.to_dict()
         # set to None if algorithm (nullable) is None
         # and model_fields_set contains the field

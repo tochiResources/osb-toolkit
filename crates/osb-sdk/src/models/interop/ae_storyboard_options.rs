@@ -137,6 +137,9 @@ pub struct AeStoryboardOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub expression_sample_step_ms: Option<Option<f64>>,
+    /// How sprite-producing effects (Audio Spectrum/Waveform, CC Particle World/Systems II/Mr. Mercury, CC Rainfall/Snowfall/Bubbles/Drizzle/Star Burst, Radio Waves, Foam, Shatter, Card Dance, CC Pixel Polly, Lightning, Advanced Lightning, Numbers, Timecode, Stroke, Write-on, Vegas, Scribble) are baked: `computed` (default) turns their parameters into sprites and commands, `rasterized` renders them into textures or animation frames.
+    #[serde(rename = "generatorEffects", skip_serializing_if = "Option::is_none")]
+    pub generator_effects: Option<models::AeGeneratorEffectMode>,
     /// Preferred GPU adapter name substring.
     #[serde(
         rename = "gpuAdapter",
@@ -178,6 +181,14 @@ pub struct AeStoryboardOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub max_cpu_cores: Option<Option<i32>>,
+    /// Most sprites one computed effect may produce (default 256): bars, waveform samples, pooled particle, bubble, ripple or wave-edge sprites, weather items, star discs, layer pieces or cards, bolt segments, glyphs, stroke and scribble bars or dabs.
+    #[serde(
+        rename = "maxGeneratedSprites",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_generated_sprites: Option<Option<i32>>,
     /// Maximum GPU frames allowed in flight.
     #[serde(
         rename = "maxGpuFrames",
@@ -288,12 +299,14 @@ impl AeStoryboardOptions {
             expression_errors: None,
             expression_max_steps: None,
             expression_sample_step_ms: None,
+            generator_effects: None,
             gpu_adapter: None,
             gpu_index: None,
             hardware_acceleration: None,
             include_invisible: None,
             max_baked_frames: None,
             max_cpu_cores: None,
+            max_generated_sprites: None,
             max_gpu_frames: None,
             max_gpu_vram_mb: None,
             max_memory_mb: None,

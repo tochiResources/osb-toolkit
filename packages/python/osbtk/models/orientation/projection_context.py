@@ -112,6 +112,13 @@ class ProjectionContext(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "camera",
+            "rotation_xyz",
+            "sprite_scale",
+            "world_scale",
+            "wvp",
         ])
 
         _dict = self.model_dump(
@@ -120,19 +127,19 @@ class ProjectionContext(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of camera
-        if self.camera:
+        if self.camera is not None:
             _dict['camera'] = self.camera.to_dict()
         # override the default output from pydantic by calling `to_dict()` of rotation_xyz
-        if self.rotation_xyz:
+        if self.rotation_xyz is not None:
             _dict['rotationXyz'] = self.rotation_xyz.to_dict()
         # override the default output from pydantic by calling `to_dict()` of sprite_scale
-        if self.sprite_scale:
+        if self.sprite_scale is not None:
             _dict['spriteScale'] = self.sprite_scale.to_dict()
         # override the default output from pydantic by calling `to_dict()` of world_scale
-        if self.world_scale:
+        if self.world_scale is not None:
             _dict['worldScale'] = self.world_scale.to_dict()
         # override the default output from pydantic by calling `to_dict()` of wvp
-        if self.wvp:
+        if self.wvp is not None:
             _dict['wvp'] = self.wvp.to_dict()
         return _dict
 

@@ -76,6 +76,9 @@ class Create3DPointControlRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "point",
         ])
 
         _dict = self.model_dump(
@@ -84,7 +87,7 @@ class Create3DPointControlRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of point
-        if self.point:
+        if self.point is not None:
             _dict['point'] = self.point.to_dict()
         # set to None if point (nullable) is None
         # and model_fields_set contains the field

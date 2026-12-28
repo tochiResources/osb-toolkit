@@ -101,6 +101,11 @@ class GroupBoundsRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "bounds",
+            "origin_offset",
+            "size",
         ])
 
         _dict = self.model_dump(
@@ -109,13 +114,13 @@ class GroupBoundsRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of bounds
-        if self.bounds:
+        if self.bounds is not None:
             _dict['bounds'] = self.bounds.to_dict()
         # override the default output from pydantic by calling `to_dict()` of origin_offset
-        if self.origin_offset:
+        if self.origin_offset is not None:
             _dict['originOffset'] = self.origin_offset.to_dict()
         # override the default output from pydantic by calling `to_dict()` of size
-        if self.size:
+        if self.size is not None:
             _dict['size'] = self.size.to_dict()
         # set to None if bounds (nullable) is None
         # and model_fields_set contains the field

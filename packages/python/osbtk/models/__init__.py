@@ -99,6 +99,7 @@ from osbtk.models.api.core.box2_contains_request import Box2ContainsRequest
 from osbtk.models.api.core.box2_from_center_size_request import Box2FromCenterSizeRequest
 from osbtk.models.api.core.box2_result import Box2Result
 from osbtk.models.api.core.box2_size_request import Box2SizeRequest
+from osbtk.models.api.core.engine_configure_memory_request import EngineConfigureMemoryRequest
 from osbtk.models.api.core.error_result import ErrorResult
 from osbtk.models.api.core.get_origin_vector_request import GetOriginVectorRequest
 from osbtk.models.api.core.helper_request import HelperRequest
@@ -597,6 +598,8 @@ from osbtk.models.api.image.render_shapes_request import RenderShapesRequest
 from osbtk.models.api.interop.adapter_id_request import AdapterIdRequest
 from osbtk.models.api.interop.adapter_register_request import AdapterRegisterRequest
 from osbtk.models.api.interop.ae_bake_result import AeBakeResult
+from osbtk.models.api.interop.ae_build_aep_file_request import AeBuildAepFileRequest
+from osbtk.models.api.interop.ae_build_aep_file_result import AeBuildAepFileResult
 from osbtk.models.api.interop.ae_build_aep_request import AeBuildAepRequest
 from osbtk.models.api.interop.ae_document_parse_request import AeDocumentParseRequest
 from osbtk.models.api.interop.ae_parse_aep_request import AeParseAepRequest
@@ -1028,6 +1031,9 @@ from osbtk.models.command.storyboard_command_kind import StoryboardCommandKind
 from osbtk.models.core.box2 import Box2
 from osbtk.models.core.filesystem_context import FilesystemContext
 from osbtk.models.core.matrix4 import Matrix4
+from osbtk.models.core.memory_limits import MemoryLimits
+from osbtk.models.core.memory_release import MemoryRelease
+from osbtk.models.core.memory_usage import MemoryUsage
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.core.osb_loop_type import OsbLoopType
 from osbtk.models.core.osb_origin import OsbOrigin
@@ -1108,6 +1114,7 @@ from osbtk.models.interop.ae_expression import AeExpression
 from osbtk.models.interop.ae_expression_error_mode import AeExpressionErrorMode
 from osbtk.models.interop.ae_expression_row import AeExpressionRow
 from osbtk.models.interop.ae_extractor import AeExtractor
+from osbtk.models.interop.ae_generator_effect_mode import AeGeneratorEffectMode
 from osbtk.models.interop.ae_hue_saturation import AeHueSaturation
 from osbtk.models.interop.ae_hue_saturation_range import AeHueSaturationRange
 from osbtk.models.interop.ae_item import AeItem
@@ -1164,6 +1171,7 @@ from osbtk.models.interop.generated_files import GeneratedFiles
 from osbtk.models.interop.import_audio import ImportAudio
 from osbtk.models.interop.import_estimate import ImportEstimate
 from osbtk.models.interop.import_estimate_composition import ImportEstimateComposition
+from osbtk.models.interop.import_estimate_osb_layer import ImportEstimateOsbLayer
 from osbtk.models.interop.import_layer_group import ImportLayerGroup
 from osbtk.models.interop.import_layer_kind import ImportLayerKind
 from osbtk.models.interop.import_plan import ImportPlan
@@ -1242,6 +1250,7 @@ from osbtk.models.procedural.resolved_sprite_output import ResolvedSpriteOutput
 from osbtk.models.procedural.sub_sprite_output import SubSpriteOutput
 from osbtk.models.project.archive_entry import ArchiveEntry
 from osbtk.models.project.archive_entry_info import ArchiveEntryInfo
+from osbtk.models.project.archive_file import ArchiveFile
 from osbtk.models.project.asset_copy_entry import AssetCopyEntry
 from osbtk.models.project.asset_copy_plan import AssetCopyPlan
 from osbtk.models.project.asset_kind import AssetKind

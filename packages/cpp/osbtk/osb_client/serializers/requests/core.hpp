@@ -61,6 +61,21 @@ inline std::string request_json(const Box2SizeOptions& value) {
     return body;
 }
 
+inline std::string request_json(const EngineConfigureMemoryOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.cache_bytes) add("cacheBytes", std::to_string(*value.cache_bytes));
+    if (value.recycle_bytes) add("recycleBytes", std::to_string(*value.recycle_bytes));
+    if (value.recycle_idle_ms) add("recycleIdleMs", std::to_string(*value.recycle_idle_ms));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const MathAbsOptions& value) {
     std::string body = "{";
     bool first = true;

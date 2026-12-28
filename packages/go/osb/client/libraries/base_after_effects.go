@@ -35,6 +35,26 @@ func (c afterEffectsBase) BuildAep(ctx context.Context, options osbClient.AeBuil
 	return c.api().BuildAep(ctx).AeBuildAepRequest(*body).Execute()
 }
 
+// BuildAepFile: Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+//
+// ctx: The request context.
+// options: `AfterEffects.buildAepFile`: build an `.aep` from a storyboard or an import plan and write it to `path` in one call, without returning the document.
+//
+// returns: The written path, size and loss report
+func (c afterEffectsBase) BuildAepFile(ctx context.Context, options osbClient.AeBuildAepFileOptions) (*osb.AeBuildAepFileResult, *http.Response, error) {
+	body := osb.NewAeBuildAepFileRequest(options.Path)
+	if options.Options != nil {
+		body.SetOptions(*options.Options)
+	}
+	if options.Plan != nil {
+		body.SetPlan(*options.Plan)
+	}
+	if options.Storyboard != nil {
+		body.SetStoryboard(*options.Storyboard)
+	}
+	return c.api().BuildAepFile(ctx).AeBuildAepFileRequest(*body).Execute()
+}
+
 // ClearCache: Clear the shared memory and disk cache used by After Effects baking and generator caching.
 //
 // ctx: The request context.

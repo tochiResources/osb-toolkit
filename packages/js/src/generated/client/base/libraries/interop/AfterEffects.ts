@@ -1,13 +1,14 @@
 import type { Configuration } from '../../../../runtime';
 import { AfterEffectsAPI } from '../../../../api/interop/AfterEffectsAPI';
+import type { AeBuildAepFileResult } from '../../../../models/api/interop/AeBuildAepFileResult';
 import type { AeBuildOptions } from '../../../../models/interop/AeBuildOptions';
 import type { AeDocument } from '../../../../models/interop/AeDocument';
 import type { AeLiveSnapshot } from '../../../../models/interop/AeLiveSnapshot';
 import type { AeParseOptions } from '../../../../models/interop/AeParseOptions';
 import type { AeProject } from '../../../../models/interop/AeProject';
 import type { AeWriteResult } from '../../../../models/api/interop/AeWriteResult';
-import type { AeBuildAepOptions, AeDocumentParseOptions, AeParseAepOptions, AeParseAepxOptions, AeParseLiveOptions, AeWriteDocumentOptions } from '../../../options';
-import { isAeBuildAepOptions, isAeDocumentParseOptions, isAeParseAepOptions, isAeParseAepxOptions, isAeParseLiveOptions, isAeWriteDocumentOptions } from '../../../options';
+import type { AeBuildAepFileOptions, AeBuildAepOptions, AeDocumentParseOptions, AeParseAepOptions, AeParseAepxOptions, AeParseLiveOptions, AeWriteDocumentOptions } from '../../../options';
+import { isAeBuildAepFileOptions, isAeBuildAepOptions, isAeDocumentParseOptions, isAeParseAepOptions, isAeParseAepxOptions, isAeParseLiveOptions, isAeWriteDocumentOptions } from '../../../options';
 
 /**
  * The stateless osbClient `AfterEffects` base client.
@@ -75,6 +76,52 @@ export abstract class AfterEffects {
                   throw new TypeError(`buildAep: unsupported arguments`);
               })();
         return new AfterEffectsAPI(this.configuration).buildAep(options);
+    }
+
+    /**
+     * Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+     *
+     * @param path The `.aep` file to write. Missing parent folders are created.
+     *
+     * @returns The written path, size and loss report
+     */
+    static buildAepFile(path: string): AeBuildAepFileResult;
+    /**
+     * Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+     *
+     * @param path The `.aep` file to write. Missing parent folders are created.
+     * @param options The remaining options (`options`, `plan`, `storyboard`).
+     *
+     * @returns The written path, size and loss report
+     */
+    static buildAepFile(path: string, options?: Omit<AeBuildAepFileOptions, 'path'>): AeBuildAepFileResult;
+    /**
+     * Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+     *
+     * @param options `AfterEffects.buildAepFile`: build an `.aep` from a storyboard or an import plan and write it to `path` in one call, without returning the document.
+     *
+     * @returns The written path, size and loss report
+     */
+    static buildAepFile(options: AeBuildAepFileOptions): AeBuildAepFileResult;
+    /**
+     * Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+     *
+     * @param options `AfterEffects.buildAepFile`: build an `.aep` from a storyboard or an import plan and write it to `path` in one call, without returning the document.
+     *
+     * @returns The written path, size and loss report
+     */
+    static buildAepFile(...args: unknown[]): AeBuildAepFileResult {
+        const options: AeBuildAepFileOptions =
+            args.length === 1 && isAeBuildAepFileOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ path: args[0] } as AeBuildAepFileOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), path: args[0] } as AeBuildAepFileOptions)
+            : (() => {
+                  throw new TypeError(`buildAepFile: unsupported arguments`);
+              })();
+        return new AfterEffectsAPI(this.configuration).buildAepFile(options);
     }
 
     /**

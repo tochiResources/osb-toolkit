@@ -22,6 +22,7 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from osbtk.models.interop.ae_bake_filter import AeBakeFilter
 from osbtk.models.interop.ae_expression_error_mode import AeExpressionErrorMode
+from osbtk.models.interop.ae_generator_effect_mode import AeGeneratorEffectMode
 from osbtk.models.interop.ae_projection_mode import AeProjectionMode
 from osbtk.models.scene.occlusion_options import OcclusionOptions
 from osbtk.models.core.osb_layer import OsbLayer
@@ -58,12 +59,14 @@ class AeStoryboardOptions(BaseModel):
     expression_errors: Optional[AeExpressionErrorMode] = Field(default=None, description="Expression error policy (`fallback` by default).", alias="expressionErrors")
     expression_max_steps: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum expression samples per channel (default 10000).", alias="expressionMaxSteps")
     expression_sample_step_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Expression sampling step in milliseconds (default 1000 / 60).", alias="expressionSampleStepMs")
+    generator_effects: Optional[AeGeneratorEffectMode] = Field(default=None, description="How sprite-producing effects (Audio Spectrum/Waveform, CC Particle World/Systems II/Mr. Mercury, CC Rainfall/Snowfall/Bubbles/Drizzle/Star Burst, Radio Waves, Foam, Shatter, Card Dance, CC Pixel Polly, Lightning, Advanced Lightning, Numbers, Timecode, Stroke, Write-on, Vegas, Scribble) are baked: `computed` (default) turns their parameters into sprites and commands, `rasterized` renders them into textures or animation frames.", alias="generatorEffects")
     gpu_adapter: Optional[StrictStr] = Field(default=None, description="Preferred GPU adapter name substring.", alias="gpuAdapter")
     gpu_index: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Explicit GPU adapter index.", alias="gpuIndex")
     hardware_acceleration: Optional[StrictBool] = Field(default=True, description="Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped).", alias="hardwareAcceleration")
     include_invisible: Optional[StrictBool] = Field(default=False, description="Include layers that are not visible.", alias="includeInvisible")
     max_baked_frames: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum number of frames generated for one layer (default 600).", alias="maxBakedFrames")
     max_cpu_cores: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum CPU worker threads.", alias="maxCpuCores")
+    max_generated_sprites: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Most sprites one computed effect may produce (default 256): bars, waveform samples, pooled particle, bubble, ripple or wave-edge sprites, weather items, star discs, layer pieces or cards, bolt segments, glyphs, stroke and scribble bars or dabs.", alias="maxGeneratedSprites")
     max_gpu_frames: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum GPU frames allowed in flight.", alias="maxGpuFrames")
     max_gpu_vram_mb: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum GPU VRAM budget in MiB.", alias="maxGpuVramMb")
     max_memory_mb: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum CPU memory budget in MiB.", alias="maxMemoryMb")
@@ -78,7 +81,7 @@ class AeStoryboardOptions(BaseModel):
     texture_directory: Optional[StrictStr] = Field(default=None, description="Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files.", alias="textureDirectory")
     texture_prefix: Optional[StrictStr] = Field(default=None, description="Storyboard path prefix for generated textures (default `assetPrefix` + `ae/`).", alias="texturePrefix")
     texture_supersample: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=1, description="Supersampling factor used for generated shape/solid textures.", alias="textureSupersample")
-    __properties: ClassVar[List[str]] = ["adobeDiskCache", "adobeDiskCacheDirectories", "adobeDiskCacheDirectory", "animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cache", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "detectLoops", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "occlusion", "perGlyphText", "projection", "projectionDepthFade", "projectionWarp", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"]
+    __properties: ClassVar[List[str]] = ["adobeDiskCache", "adobeDiskCacheDirectories", "adobeDiskCacheDirectory", "animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cache", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "detectLoops", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "generatorEffects", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGeneratedSprites", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "occlusion", "perGlyphText", "projection", "projectionDepthFade", "projectionWarp", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -125,6 +128,10 @@ class AeStoryboardOptions(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "bake_filter",
+            "occlusion",
         ])
 
         _dict = self.model_dump(
@@ -133,10 +140,10 @@ class AeStoryboardOptions(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of bake_filter
-        if self.bake_filter:
+        if self.bake_filter is not None:
             _dict['bakeFilter'] = self.bake_filter.to_dict()
         # override the default output from pydantic by calling `to_dict()` of occlusion
-        if self.occlusion:
+        if self.occlusion is not None:
             _dict['occlusion'] = self.occlusion.to_dict()
         # set to None if adobe_disk_cache_directory (nullable) is None
         # and model_fields_set contains the field
@@ -202,6 +209,11 @@ class AeStoryboardOptions(BaseModel):
         # and model_fields_set contains the field
         if self.max_cpu_cores is None and "max_cpu_cores" in self.model_fields_set:
             _dict['maxCpuCores'] = None
+
+        # set to None if max_generated_sprites (nullable) is None
+        # and model_fields_set contains the field
+        if self.max_generated_sprites is None and "max_generated_sprites" in self.model_fields_set:
+            _dict['maxGeneratedSprites'] = None
 
         # set to None if max_gpu_frames (nullable) is None
         # and model_fields_set contains the field
@@ -274,12 +286,14 @@ class AeStoryboardOptions(BaseModel):
             "expressionErrors": obj.get("expressionErrors"),
             "expressionMaxSteps": obj.get("expressionMaxSteps"),
             "expressionSampleStepMs": obj.get("expressionSampleStepMs"),
+            "generatorEffects": obj.get("generatorEffects"),
             "gpuAdapter": obj.get("gpuAdapter"),
             "gpuIndex": obj.get("gpuIndex"),
             "hardwareAcceleration": obj.get("hardwareAcceleration") if obj.get("hardwareAcceleration") is not None else True,
             "includeInvisible": obj.get("includeInvisible") if obj.get("includeInvisible") is not None else False,
             "maxBakedFrames": obj.get("maxBakedFrames"),
             "maxCpuCores": obj.get("maxCpuCores"),
+            "maxGeneratedSprites": obj.get("maxGeneratedSprites"),
             "maxGpuFrames": obj.get("maxGpuFrames"),
             "maxGpuVramMb": obj.get("maxGpuVramMb"),
             "maxMemoryMb": obj.get("maxMemoryMb"),

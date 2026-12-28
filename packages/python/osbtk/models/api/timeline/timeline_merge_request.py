@@ -93,6 +93,10 @@ class TimelineMergeRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "other",
+            "timeline",
         ])
 
         _dict = self.model_dump(
@@ -101,10 +105,10 @@ class TimelineMergeRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of other
-        if self.other:
+        if self.other is not None:
             _dict['other'] = self.other.to_dict()
         # override the default output from pydantic by calling `to_dict()` of timeline
-        if self.timeline:
+        if self.timeline is not None:
             _dict['timeline'] = self.timeline.to_dict()
         return _dict
 

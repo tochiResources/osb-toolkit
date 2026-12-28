@@ -60,6 +60,11 @@ public class AeBuildOptions {
   @javax.annotation.Nullable
   private String beatmapPath;
 
+  public static final String SERIALIZED_NAME_BOOKMARK_MARKERS = "bookmarkMarkers";
+  @SerializedName(SERIALIZED_NAME_BOOKMARK_MARKERS)
+  @javax.annotation.Nullable
+  private Boolean bookmarkMarkers;
+
   public static final String SERIALIZED_NAME_FPS = "fps";
   @SerializedName(SERIALIZED_NAME_FPS)
   @javax.annotation.Nullable
@@ -69,6 +74,11 @@ public class AeBuildOptions {
   @SerializedName(SERIALIZED_NAME_KEYFRAME_OFFSET_MS)
   @javax.annotation.Nullable
   private Double keyframeOffsetMs;
+
+  public static final String SERIALIZED_NAME_LOOP_EXPRESSIONS = "loopExpressions";
+  @SerializedName(SERIALIZED_NAME_LOOP_EXPRESSIONS)
+  @javax.annotation.Nullable
+  private Boolean loopExpressions;
 
   public static final String SERIALIZED_NAME_MAPSET_PATH = "mapsetPath";
   @SerializedName(SERIALIZED_NAME_MAPSET_PATH)
@@ -117,6 +127,25 @@ public class AeBuildOptions {
   }
 
 
+  public AeBuildOptions bookmarkMarkers(@javax.annotation.Nullable Boolean bookmarkMarkers) {
+    this.bookmarkMarkers = bookmarkMarkers;
+    return this;
+  }
+
+  /**
+   * Add the &#x60;beatmapPath&#x60; beatmap&#39;s editor bookmarks as comment-less markers on every composition, for segmenting the timeline (default &#x60;false&#x60;).
+   * @return bookmarkMarkers
+   */
+  @javax.annotation.Nullable
+  public Boolean getBookmarkMarkers() {
+    return bookmarkMarkers;
+  }
+
+  public void setBookmarkMarkers(@javax.annotation.Nullable Boolean bookmarkMarkers) {
+    this.bookmarkMarkers = bookmarkMarkers;
+  }
+
+
   public AeBuildOptions fps(@javax.annotation.Nullable Double fps) {
     this.fps = fps;
     return this;
@@ -152,6 +181,25 @@ public class AeBuildOptions {
 
   public void setKeyframeOffsetMs(@javax.annotation.Nullable Double keyframeOffsetMs) {
     this.keyframeOffsetMs = keyframeOffsetMs;
+  }
+
+
+  public AeBuildOptions loopExpressions(@javax.annotation.Nullable Boolean loopExpressions) {
+    this.loopExpressions = loopExpressions;
+    return this;
+  }
+
+  /**
+   * Keep storyboard loops (&#x60;L&#x60; groups) as loops (default &#x60;true&#x60;): the first iteration is keyed and a property expression tagged &#x60;// AeToOsb.loop&#x60; repeats it, so baking the project back restores the &#x60;L&#x60; group. Loops that share a channel with other commands in their time range, or that hold &#x60;P&#x60;/colour commands, are always expanded into keyframes. &#x60;false&#x60; expands every loop.
+   * @return loopExpressions
+   */
+  @javax.annotation.Nullable
+  public Boolean getLoopExpressions() {
+    return loopExpressions;
+  }
+
+  public void setLoopExpressions(@javax.annotation.Nullable Boolean loopExpressions) {
+    this.loopExpressions = loopExpressions;
   }
 
 
@@ -270,8 +318,10 @@ public class AeBuildOptions {
     }
     AeBuildOptions aeBuildOptions = (AeBuildOptions) o;
     return Objects.equals(this.beatmapPath, aeBuildOptions.beatmapPath) &&
+        Objects.equals(this.bookmarkMarkers, aeBuildOptions.bookmarkMarkers) &&
         Objects.equals(this.fps, aeBuildOptions.fps) &&
         Objects.equals(this.keyframeOffsetMs, aeBuildOptions.keyframeOffsetMs) &&
+        Objects.equals(this.loopExpressions, aeBuildOptions.loopExpressions) &&
         Objects.equals(this.mapsetPath, aeBuildOptions.mapsetPath) &&
         Objects.equals(this.markerParams, aeBuildOptions.markerParams) &&
         Objects.equals(this.maxLayersPerComp, aeBuildOptions.maxLayersPerComp) &&
@@ -285,7 +335,7 @@ public class AeBuildOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(beatmapPath, fps, keyframeOffsetMs, mapsetPath, markerParams, maxLayersPerComp, planOptions, projectPath);
+    return Objects.hash(beatmapPath, bookmarkMarkers, fps, keyframeOffsetMs, loopExpressions, mapsetPath, markerParams, maxLayersPerComp, planOptions, projectPath);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -300,8 +350,10 @@ public class AeBuildOptions {
     StringBuilder sb = new StringBuilder();
     sb.append("class AeBuildOptions {\n");
     sb.append("    beatmapPath: ").append(toIndentedString(beatmapPath)).append("\n");
+    sb.append("    bookmarkMarkers: ").append(toIndentedString(bookmarkMarkers)).append("\n");
     sb.append("    fps: ").append(toIndentedString(fps)).append("\n");
     sb.append("    keyframeOffsetMs: ").append(toIndentedString(keyframeOffsetMs)).append("\n");
+    sb.append("    loopExpressions: ").append(toIndentedString(loopExpressions)).append("\n");
     sb.append("    mapsetPath: ").append(toIndentedString(mapsetPath)).append("\n");
     sb.append("    markerParams: ").append(toIndentedString(markerParams)).append("\n");
     sb.append("    maxLayersPerComp: ").append(toIndentedString(maxLayersPerComp)).append("\n");
@@ -325,7 +377,7 @@ public class AeBuildOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("beatmapPath", "fps", "keyframeOffsetMs", "mapsetPath", "markerParams", "maxLayersPerComp", "planOptions", "projectPath"));
+    openapiFields = new HashSet<String>(Arrays.asList("beatmapPath", "bookmarkMarkers", "fps", "keyframeOffsetMs", "loopExpressions", "mapsetPath", "markerParams", "maxLayersPerComp", "planOptions", "projectPath"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

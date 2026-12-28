@@ -89,6 +89,9 @@ class Channel2d(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "keys",
         ])
 
         _dict = self.model_dump(
@@ -98,7 +101,7 @@ class Channel2d(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in keys (list)
         _items = []
-        if self.keys:
+        if self.keys is not None:
             for _item_keys in self.keys:
                 _items.append(_item_keys.to_dict() if _item_keys is not None else None)
             _dict['keys'] = _items

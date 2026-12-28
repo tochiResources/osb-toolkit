@@ -99,6 +99,13 @@ class TextStyle(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "color",
+            "effects",
+            "font",
+            "kerning",
+            "runs",
         ])
 
         _dict = self.model_dump(
@@ -107,23 +114,23 @@ class TextStyle(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of color
-        if self.color:
+        if self.color is not None:
             _dict['color'] = self.color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of effects
-        if self.effects:
+        if self.effects is not None:
             _dict['effects'] = self.effects.to_dict()
         # override the default output from pydantic by calling `to_dict()` of font
-        if self.font:
+        if self.font is not None:
             _dict['font'] = self.font.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in kerning (list)
         _items = []
-        if self.kerning:
+        if self.kerning is not None:
             for _item_kerning in self.kerning:
                 _items.append(_item_kerning.to_dict() if _item_kerning is not None else None)
             _dict['kerning'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in runs (list)
         _items = []
-        if self.runs:
+        if self.runs is not None:
             for _item_runs in self.runs:
                 _items.append(_item_runs.to_dict() if _item_runs is not None else None)
             _dict['runs'] = _items

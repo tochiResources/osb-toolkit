@@ -127,6 +127,10 @@ class TextGlyph(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "position",
+            "size",
         ])
 
         _dict = self.model_dump(
@@ -135,10 +139,10 @@ class TextGlyph(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of position
-        if self.position:
+        if self.position is not None:
             _dict['position'] = self.position.to_dict()
         # override the default output from pydantic by calling `to_dict()` of size
-        if self.size:
+        if self.size is not None:
             _dict['size'] = self.size.to_dict()
         # set to None if word (nullable) is None
         # and model_fields_set contains the field

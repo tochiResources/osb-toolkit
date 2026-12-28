@@ -174,6 +174,13 @@ class SpriteInfo(BaseModel):
         """
         excluded_fields: Set[str] = set([
             "index",
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "active_spans",
+            "animation",
+            "color",
+            "position",
+            "scale",
         ])
 
         _dict = self.model_dump(
@@ -183,21 +190,21 @@ class SpriteInfo(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in active_spans (list)
         _items = []
-        if self.active_spans:
+        if self.active_spans is not None:
             for _item_active_spans in self.active_spans:
                 _items.append(_item_active_spans.to_dict() if _item_active_spans is not None else None)
             _dict['activeSpans'] = _items
         # override the default output from pydantic by calling `to_dict()` of animation
-        if self.animation:
+        if self.animation is not None:
             _dict['animation'] = self.animation.to_dict()
         # override the default output from pydantic by calling `to_dict()` of color
-        if self.color:
+        if self.color is not None:
             _dict['color'] = self.color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of position
-        if self.position:
+        if self.position is not None:
             _dict['position'] = self.position.to_dict()
         # override the default output from pydantic by calling `to_dict()` of scale
-        if self.scale:
+        if self.scale is not None:
             _dict['scale'] = self.scale.to_dict()
         # set to None if animation (nullable) is None
         # and model_fields_set contains the field

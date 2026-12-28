@@ -173,6 +173,13 @@ class HitObject(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "color",
+            "end_position",
+            "node_samples",
+            "slider",
+            "stack_offset",
         ])
 
         _dict = self.model_dump(
@@ -181,22 +188,22 @@ class HitObject(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of color
-        if self.color:
+        if self.color is not None:
             _dict['color'] = self.color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of end_position
-        if self.end_position:
+        if self.end_position is not None:
             _dict['endPosition'] = self.end_position.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in node_samples (list)
         _items = []
-        if self.node_samples:
+        if self.node_samples is not None:
             for _item_node_samples in self.node_samples:
                 _items.append(_item_node_samples.to_dict() if _item_node_samples is not None else None)
             _dict['nodeSamples'] = _items
         # override the default output from pydantic by calling `to_dict()` of slider
-        if self.slider:
+        if self.slider is not None:
             _dict['slider'] = self.slider.to_dict()
         # override the default output from pydantic by calling `to_dict()` of stack_offset
-        if self.stack_offset:
+        if self.stack_offset is not None:
             _dict['stackOffset'] = self.stack_offset.to_dict()
         # set to None if slider (nullable) is None
         # and model_fields_set contains the field

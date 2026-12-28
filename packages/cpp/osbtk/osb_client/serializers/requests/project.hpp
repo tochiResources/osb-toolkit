@@ -98,6 +98,7 @@ inline std::string request_json(const ProjectPackFolderOptions& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     if (value.extra_entries) add("extraEntries", json(*value.extra_entries));
+    if (value.extra_files) add("extraFiles", json(*value.extra_files));
     if (value.level) add("level", std::to_string(*value.level));
     if (value.manifest_file) add("manifestFile", sdk::detail::quote(*value.manifest_file));
     if (value.output) add("output", sdk::detail::quote(*value.output));

@@ -92,6 +92,24 @@ class Mesh3dState(Sprite3dState):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "color",
+            "position",
+            "rotation",
+            "rotation_before",
+            "rotation_xyz",
+            "scale",
+            "world_transform",
+            "dimensions",
+            "world_position",
+            "world_rotation",
+            "world_scale",
+            "dof",
+            "lod",
+            "faces",
+            "points",
+            "vertices",
         ])
 
         _dict = self.model_dump(
@@ -100,59 +118,59 @@ class Mesh3dState(Sprite3dState):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of color
-        if self.color:
+        if self.color is not None:
             _dict['color'] = self.color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of position
-        if self.position:
+        if self.position is not None:
             _dict['position'] = self.position.to_dict()
         # override the default output from pydantic by calling `to_dict()` of rotation
-        if self.rotation:
+        if self.rotation is not None:
             _dict['rotation'] = self.rotation.to_dict()
         # override the default output from pydantic by calling `to_dict()` of rotation_before
-        if self.rotation_before:
+        if self.rotation_before is not None:
             _dict['rotationBefore'] = self.rotation_before.to_dict()
         # override the default output from pydantic by calling `to_dict()` of rotation_xyz
-        if self.rotation_xyz:
+        if self.rotation_xyz is not None:
             _dict['rotationXyz'] = self.rotation_xyz.to_dict()
         # override the default output from pydantic by calling `to_dict()` of scale
-        if self.scale:
+        if self.scale is not None:
             _dict['scale'] = self.scale.to_dict()
         # override the default output from pydantic by calling `to_dict()` of world_transform
-        if self.world_transform:
+        if self.world_transform is not None:
             _dict['worldTransform'] = self.world_transform.to_dict()
         # override the default output from pydantic by calling `to_dict()` of dimensions
-        if self.dimensions:
+        if self.dimensions is not None:
             _dict['dimensions'] = self.dimensions.to_dict()
         # override the default output from pydantic by calling `to_dict()` of world_position
-        if self.world_position:
+        if self.world_position is not None:
             _dict['worldPosition'] = self.world_position.to_dict()
         # override the default output from pydantic by calling `to_dict()` of world_rotation
-        if self.world_rotation:
+        if self.world_rotation is not None:
             _dict['worldRotation'] = self.world_rotation.to_dict()
         # override the default output from pydantic by calling `to_dict()` of world_scale
-        if self.world_scale:
+        if self.world_scale is not None:
             _dict['worldScale'] = self.world_scale.to_dict()
         # override the default output from pydantic by calling `to_dict()` of dof
-        if self.dof:
+        if self.dof is not None:
             _dict['dof'] = self.dof.to_dict()
         # override the default output from pydantic by calling `to_dict()` of lod
-        if self.lod:
+        if self.lod is not None:
             _dict['lod'] = self.lod.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in faces (list)
         _items = []
-        if self.faces:
+        if self.faces is not None:
             for _item_faces in self.faces:
                 _items.append(_item_faces.to_dict() if _item_faces is not None else None)
             _dict['faces'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in points (list)
         _items = []
-        if self.points:
+        if self.points is not None:
             for _item_points in self.points:
                 _items.append(_item_points.to_dict() if _item_points is not None else None)
             _dict['points'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in vertices (list)
         _items = []
-        if self.vertices:
+        if self.vertices is not None:
             for _item_vertices in self.vertices:
                 _items.append(_item_vertices.to_dict() if _item_vertices is not None else None)
             _dict['vertices'] = _items

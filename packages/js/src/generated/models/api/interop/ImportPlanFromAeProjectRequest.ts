@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
+import type { AeLiveSnapshot } from '../../interop/AeLiveSnapshot';
+import {
+    AeLiveSnapshotFromWire,
+    AeLiveSnapshotFromWireTyped,
+    AeLiveSnapshotToWire,
+    AeLiveSnapshotToWireTyped,
+} from '../../interop/AeLiveSnapshot';
 import type { AeProject } from '../../interop/AeProject';
 import {
     AeProjectFromWire,
@@ -27,6 +34,13 @@ import {
     AeStoryboardOptionsToWire,
     AeStoryboardOptionsToWireTyped,
 } from '../../interop/AeStoryboardOptions';
+import type { ExportSettings } from '../../io/ExportSettings';
+import {
+    ExportSettingsFromWire,
+    ExportSettingsFromWireTyped,
+    ExportSettingsToWire,
+    ExportSettingsToWireTyped,
+} from '../../io/ExportSettings';
 import type { GenerateOptions } from '../../storyboard/GenerateOptions';
 import {
     GenerateOptionsFromWire,
@@ -42,6 +56,11 @@ import {
  */
 export interface ImportPlanFromAeProjectRequest {
     /**
+     * `ImportPlan.bakeAeProject` only: also export the baked storyboard as
+     * `.osb` text with these settings and return `osb` instead of `storyboard`.
+     */
+    exportSettings?: ExportSettings | null;
+    /**
      * Generate options applied to the layers' keyframes before baking: per-kind
      * sampling, kind filters, easing intensities, offsets and loops.
      */
@@ -52,8 +71,14 @@ export interface ImportPlanFromAeProjectRequest {
     options?: AeStoryboardOptions | null;
     /**
      * The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+     * Give `snapshot` instead to parse a live snapshot and bake in one call.
      */
-    project: AeProject;
+    project?: AeProject | null;
+    /**
+     * Live After Effects rows to parse with the default parse options
+     * (alternative to `project`, as `AfterEffects.parseLive` would).
+     */
+    snapshot?: AeLiveSnapshot | null;
 }
 
 
@@ -61,7 +86,6 @@ export interface ImportPlanFromAeProjectRequest {
  * Type guard that checks whether `value` matches `ImportPlanFromAeProjectRequest`.
  */
 export function instanceOfImportPlanFromAeProjectRequest(value: object): value is ImportPlanFromAeProjectRequest {
-    if (!('project' in value) || value['project'] === undefined) return false;
     return true;
 }
 
@@ -81,9 +105,11 @@ export function ImportPlanFromAeProjectRequestFromWireTyped(json: any, ignoreDis
     }
     return {
         
+        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsFromWire(json['exportSettings']),
         'generate': json['generate'] === undefined ? undefined : json['generate'] === null ? null : GenerateOptionsFromWire(json['generate']),
         'options': json['options'] === undefined ? undefined : json['options'] === null ? null : AeStoryboardOptionsFromWire(json['options']),
-        'project': AeProjectFromWire(json['project']),
+        'project': json['project'] === undefined ? undefined : json['project'] === null ? null : AeProjectFromWire(json['project']),
+        'snapshot': json['snapshot'] === undefined ? undefined : json['snapshot'] === null ? null : AeLiveSnapshotFromWire(json['snapshot']),
     };
 }
 
@@ -104,9 +130,11 @@ export function ImportPlanFromAeProjectRequestToWireTyped(value?: ImportPlanFrom
 
     return {
         
+        'exportSettings': ExportSettingsToWire(value['exportSettings']),
         'generate': GenerateOptionsToWire(value['generate']),
         'options': AeStoryboardOptionsToWire(value['options']),
         'project': AeProjectToWire(value['project']),
+        'snapshot': AeLiveSnapshotToWire(value['snapshot']),
     };
 }
 

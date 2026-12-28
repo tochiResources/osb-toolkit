@@ -21,10 +21,12 @@ var _ MappedNullable = &AeBakeResult{}
 
 // AeBakeResult The result of `ImportPlan.bakeAeProject`: the storyboard plus the bake report.
 type AeBakeResult struct {
+	// The baked storyboard as `.osb` text, when `exportSettings` was given.
+	Osb NullableString `json:"osb,omitempty"`
 	// Generated textures, unsupported features, loops and mapped markers.
 	Report AeBakeReport `json:"report"`
-	// The baked storyboard.
-	Storyboard Storyboard `json:"storyboard"`
+	// The baked storyboard (absent when `exportSettings` asked for `osb`).
+	Storyboard NullableStoryboard `json:"storyboard,omitempty"`
 }
 
 type _AeBakeResult AeBakeResult
@@ -33,10 +35,9 @@ type _AeBakeResult AeBakeResult
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAeBakeResult(report AeBakeReport, storyboard Storyboard) *AeBakeResult {
+func NewAeBakeResult(report AeBakeReport) *AeBakeResult {
 	this := AeBakeResult{}
 	this.Report = report
-	this.Storyboard = storyboard
 	return &this
 }
 
@@ -46,6 +47,49 @@ func NewAeBakeResult(report AeBakeReport, storyboard Storyboard) *AeBakeResult {
 func NewAeBakeResultWithDefaults() *AeBakeResult {
 	this := AeBakeResult{}
 	return &this
+}
+
+// GetOsb returns the Osb field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeBakeResult) GetOsb() string {
+	if o == nil || IsNil(o.Osb.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Osb.Get()
+}
+
+// GetOsbOk returns a tuple with the Osb field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeBakeResult) GetOsbOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Osb.Get(), o.Osb.IsSet()
+}
+
+// HasOsb returns a boolean if a field has been set.
+func (o *AeBakeResult) HasOsb() bool {
+	if o != nil && o.Osb.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOsb gets a reference to the given NullableString and assigns it to the Osb field.
+func (o *AeBakeResult) SetOsb(v string) {
+	o.Osb.Set(&v)
+}
+
+// SetOsbNil sets the value for Osb to be an explicit nil
+func (o *AeBakeResult) SetOsbNil() {
+	o.Osb.Set(nil)
+}
+
+// UnsetOsb ensures that no value is present for Osb, not even an explicit nil
+func (o *AeBakeResult) UnsetOsb() {
+	o.Osb.Unset()
 }
 
 // GetReport returns the Report field value
@@ -72,28 +116,47 @@ func (o *AeBakeResult) SetReport(v AeBakeReport) {
 	o.Report = v
 }
 
-// GetStoryboard returns the Storyboard field value
+// GetStoryboard returns the Storyboard field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AeBakeResult) GetStoryboard() Storyboard {
-	if o == nil {
+	if o == nil || IsNil(o.Storyboard.Get()) {
 		var ret Storyboard
 		return ret
 	}
-
-	return o.Storyboard
+	return *o.Storyboard.Get()
 }
 
-// GetStoryboardOk returns a tuple with the Storyboard field value
+// GetStoryboardOk returns a tuple with the Storyboard field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AeBakeResult) GetStoryboardOk() (*Storyboard, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Storyboard, true
+	return o.Storyboard.Get(), o.Storyboard.IsSet()
 }
 
-// SetStoryboard sets field value
+// HasStoryboard returns a boolean if a field has been set.
+func (o *AeBakeResult) HasStoryboard() bool {
+	if o != nil && o.Storyboard.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStoryboard gets a reference to the given NullableStoryboard and assigns it to the Storyboard field.
 func (o *AeBakeResult) SetStoryboard(v Storyboard) {
-	o.Storyboard = v
+	o.Storyboard.Set(&v)
+}
+
+// SetStoryboardNil sets the value for Storyboard to be an explicit nil
+func (o *AeBakeResult) SetStoryboardNil() {
+	o.Storyboard.Set(nil)
+}
+
+// UnsetStoryboard ensures that no value is present for Storyboard, not even an explicit nil
+func (o *AeBakeResult) UnsetStoryboard() {
+	o.Storyboard.Unset()
 }
 
 func (o AeBakeResult) MarshalJSON() ([]byte, error) {
@@ -106,8 +169,13 @@ func (o AeBakeResult) MarshalJSON() ([]byte, error) {
 
 func (o AeBakeResult) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.Osb.IsSet() {
+		toSerialize["osb"] = o.Osb.Get()
+	}
 	toSerialize["report"] = o.Report
-	toSerialize["storyboard"] = o.Storyboard
+	if o.Storyboard.IsSet() {
+		toSerialize["storyboard"] = o.Storyboard.Get()
+	}
 	return toSerialize, nil
 }
 
@@ -117,7 +185,6 @@ func (o *AeBakeResult) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"report",
-		"storyboard",
 	}
 
 	allProperties := make(map[string]interface{})

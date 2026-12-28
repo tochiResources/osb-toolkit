@@ -95,6 +95,9 @@ class SqliteMigrateRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "migrations",
         ])
 
         _dict = self.model_dump(
@@ -104,7 +107,7 @@ class SqliteMigrateRequest(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in migrations (list)
         _items = []
-        if self.migrations:
+        if self.migrations is not None:
             for _item_migrations in self.migrations:
                 _items.append(_item_migrations.to_dict() if _item_migrations is not None else None)
             _dict['migrations'] = _items

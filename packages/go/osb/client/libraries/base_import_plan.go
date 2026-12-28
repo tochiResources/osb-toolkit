@@ -22,12 +22,21 @@ func (c importPlanBase) api() *osb.ImportPlanService {
 //
 // returns: The storyboard and bake report
 func (c importPlanBase) BakeAeProject(ctx context.Context, options osbClient.ImportPlanFromAeProjectOptions) (*osb.AeBakeResult, *http.Response, error) {
-	body := osb.NewImportPlanFromAeProjectRequest(options.Project)
+	body := osb.NewImportPlanFromAeProjectRequest()
+	if options.ExportSettings != nil {
+		body.SetExportSettings(*options.ExportSettings)
+	}
 	if options.Generate != nil {
 		body.SetGenerate(*options.Generate)
 	}
 	if options.Options != nil {
 		body.SetOptions(*options.Options)
+	}
+	if options.Project != nil {
+		body.SetProject(*options.Project)
+	}
+	if options.Snapshot != nil {
+		body.SetSnapshot(*options.Snapshot)
 	}
 	return c.api().BakeAeProject(ctx).ImportPlanFromAeProjectRequest(*body).Execute()
 }
@@ -60,9 +69,15 @@ func (c importPlanBase) BaseName(ctx context.Context, options osbClient.ImportPl
 //
 // returns: The import plan
 func (c importPlanBase) Create(ctx context.Context, options osbClient.ImportPlanCreateOptions) (*osb.ImportPlan, *http.Response, error) {
-	body := osb.NewImportPlanCreateRequest(options.Storyboard)
+	body := osb.NewImportPlanCreateRequest()
 	if options.Options != nil {
 		body.SetOptions(*options.Options)
+	}
+	if options.Storyboard != nil {
+		body.SetStoryboard(*options.Storyboard)
+	}
+	if options.Text != nil {
+		body.SetText(*options.Text)
 	}
 	return c.api().Create(ctx).ImportPlanCreateRequest(*body).Execute()
 }
@@ -88,12 +103,21 @@ func (c importPlanBase) Estimate(ctx context.Context, options osbClient.ImportPl
 //
 // returns: The storyboard
 func (c importPlanBase) FromAeProject(ctx context.Context, options osbClient.ImportPlanFromAeProjectOptions) (*osb.Storyboard, *http.Response, error) {
-	body := osb.NewImportPlanFromAeProjectRequest(options.Project)
+	body := osb.NewImportPlanFromAeProjectRequest()
+	if options.ExportSettings != nil {
+		body.SetExportSettings(*options.ExportSettings)
+	}
 	if options.Generate != nil {
 		body.SetGenerate(*options.Generate)
 	}
 	if options.Options != nil {
 		body.SetOptions(*options.Options)
+	}
+	if options.Project != nil {
+		body.SetProject(*options.Project)
+	}
+	if options.Snapshot != nil {
+		body.SetSnapshot(*options.Snapshot)
 	}
 	return c.api().FromAeProject(ctx).ImportPlanFromAeProjectRequest(*body).Execute()
 }

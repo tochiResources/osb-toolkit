@@ -89,6 +89,9 @@ class Node2dTimeRangeRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "node",
         ])
 
         _dict = self.model_dump(
@@ -97,7 +100,7 @@ class Node2dTimeRangeRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of node
-        if self.node:
+        if self.node is not None:
             _dict['node'] = self.node.to_dict()
         return _dict
 

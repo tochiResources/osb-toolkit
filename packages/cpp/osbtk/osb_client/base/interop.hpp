@@ -29,6 +29,15 @@ public:
     /// Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
     static Json build_aep(std::optional<AeBuildOptions> options, AeBuildAepOptions positional_options);
 
+    /// Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+    static Json build_aep_file(const AeBuildAepFileOptions& options);
+
+    /// Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json build_aep_file(T&& value);
+
+    /// Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+    static Json build_aep_file(std::string path, AeBuildAepFileOptions positional_options);
+
     /// Clear the shared memory and disk cache used by After Effects baking and generator caching.
     static void clear_cache();
 
@@ -101,13 +110,16 @@ public:
     static Json bake_ae_project(const ImportPlanFromAeProjectOptions& options);
 
     /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
-    template <typename T, std::enable_if_t<std::is_constructible_v<AeProject, T>, int> = 0> static Json bake_ae_project(T&& value);
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<AeProject>, T>, int> = 0> static Json bake_ae_project(T&& value);
 
     /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
-    static Json bake_ae_project(AeProject project, std::optional<AeStoryboardOptions> options);
+    static Json bake_ae_project(std::optional<AeProject> project, std::optional<AeStoryboardOptions> options);
 
     /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
-    static Json bake_ae_project(AeProject project, std::optional<AeStoryboardOptions> options, std::optional<GenerateOptions> generate);
+    static Json bake_ae_project(std::optional<AeProject> project, std::optional<AeStoryboardOptions> options, std::optional<GenerateOptions> generate);
+
+    /// Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+    static Json bake_ae_project(std::optional<AeProject> project, std::optional<AeStoryboardOptions> options, std::optional<GenerateOptions> generate, ImportPlanFromAeProjectOptions positional_options);
 
     /// The storyboard base name for a mapset folder and optional beatmap metadata: `<mapsetId> <artist> - <title>`.
     static std::string base_name(const ImportPlanBaseNameOptions& options);
@@ -122,10 +134,13 @@ public:
     static Json create(const ImportPlanCreateOptions& options);
 
     /// Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
-    template <typename T, std::enable_if_t<std::is_constructible_v<Storyboard, T>, int> = 0> static Json create(T&& value);
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Storyboard>, T>, int> = 0> static Json create(T&& value);
 
     /// Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
-    static Json create(Storyboard storyboard, ImportPlanCreateOptions positional_options);
+    static Json create(std::optional<Storyboard> storyboard, std::optional<ImportPlanOptions> options);
+
+    /// Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
+    static Json create(std::optional<Storyboard> storyboard, std::optional<ImportPlanOptions> options, ImportPlanCreateOptions positional_options);
 
     /// Estimate how long a host takes to materialize an import plan at a layers-per-composition cap.
     static Json estimate(const ImportPlanEstimateOptions& options);
@@ -140,13 +155,16 @@ public:
     static Json from_ae_project(const ImportPlanFromAeProjectOptions& options);
 
     /// Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
-    template <typename T, std::enable_if_t<std::is_constructible_v<AeProject, T>, int> = 0> static Json from_ae_project(T&& value);
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<AeProject>, T>, int> = 0> static Json from_ae_project(T&& value);
 
     /// Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
-    static Json from_ae_project(AeProject project, std::optional<AeStoryboardOptions> options);
+    static Json from_ae_project(std::optional<AeProject> project, std::optional<AeStoryboardOptions> options);
 
     /// Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
-    static Json from_ae_project(AeProject project, std::optional<AeStoryboardOptions> options, std::optional<GenerateOptions> generate);
+    static Json from_ae_project(std::optional<AeProject> project, std::optional<AeStoryboardOptions> options, std::optional<GenerateOptions> generate);
+
+    /// Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
+    static Json from_ae_project(std::optional<AeProject> project, std::optional<AeStoryboardOptions> options, std::optional<GenerateOptions> generate, ImportPlanFromAeProjectOptions positional_options);
 
 protected:
     /// The shared stateless native bridge configuration.

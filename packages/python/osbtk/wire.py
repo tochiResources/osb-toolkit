@@ -172,60 +172,81 @@ def encode_wire_value(value: Any) -> bytes:
     return bytes(out)
 
 
-class _Reader:
-    def __init__(self, data: bytes) -> None:
-        self.data = data
-        self.offset = 0
+_UNPACK_U32 = struct.Struct("<I").unpack_from
+_UNPACK_I64 = struct.Struct("<q").unpack_from
+_UNPACK_U64 = struct.Struct("<Q").unpack_from
+_UNPACK_F64 = struct.Struct("<d").unpack_from
+# Decoded map keys, which repeat across every record.
+_DECODED_KEYS: dict[bytes, str] = {}
 
-    def take(self, count: int) -> bytes:
-        end = self.offset + count
-        if count < 0 or end > len(self.data):
+
+def _read(data: bytes, offset: int) -> tuple[Any, int]:
+    """Decodes one value at ``offset``; returns it and the offset after it."""
+    tag = data[offset]
+    offset += 1
+    if tag == TAG_F64:
+        return _UNPACK_F64(data, offset)[0], offset + 8
+    if tag == TAG_MAP:
+        count = _UNPACK_U32(data, offset)[0]
+        offset += 4
+        result: dict[str, Any] = {}
+        keys = _DECODED_KEYS
+        for _ in range(count):
+            length = _UNPACK_U32(data, offset)[0]
+            offset += 4
+            end = offset + length
+            raw = data[offset:end]
+            if len(raw) != length:
+                raise ValueError("truncated wire value")
+            key = keys.get(raw)
+            if key is None:
+                key = raw.decode("utf-8")
+                if len(keys) < 4096:
+                    keys[raw] = key
+            result[key], offset = _read(data, end)
+        return result, offset
+    if tag == TAG_I64:
+        return _UNPACK_I64(data, offset)[0], offset + 8
+    if tag == TAG_STR:
+        length = _UNPACK_U32(data, offset)[0]
+        offset += 4
+        end = offset + length
+        if end > len(data):
             raise ValueError("truncated wire value")
-        chunk = self.data[self.offset : end]
-        self.offset = end
-        return chunk
-
-    def u8(self) -> int:
-        return self.take(1)[0]
-
-    def u32(self) -> int:
-        return struct.unpack("<I", self.take(4))[0]
-
-    def read_value(self) -> Any:
-        tag = self.u8()
-        if tag == TAG_NULL:
-            return None
-        if tag == TAG_FALSE:
-            return False
-        if tag == TAG_TRUE:
-            return True
-        if tag == TAG_I64:
-            return struct.unpack("<q", self.take(8))[0]
-        if tag == TAG_U64:
-            return struct.unpack("<Q", self.take(8))[0]
-        if tag == TAG_F64:
-            return struct.unpack("<d", self.take(8))[0]
-        if tag == TAG_STR:
-            return self.take(self.u32()).decode("utf-8")
-        if tag == TAG_BYTES:
-            return self.take(self.u32())
-        if tag == TAG_ARRAY:
-            count = self.u32()
-            return [self.read_value() for _ in range(count)]
-        if tag == TAG_MAP:
-            count = self.u32()
-            result: dict[str, Any] = {}
-            for _ in range(count):
-                key = self.take(self.u32()).decode("utf-8")
-                result[key] = self.read_value()
-            return result
-        raise ValueError(f"unknown wire value tag: {tag}")
+        return data[offset:end].decode("utf-8"), end
+    if tag == TAG_ARRAY:
+        count = _UNPACK_U32(data, offset)[0]
+        offset += 4
+        items = []
+        append = items.append
+        for _ in range(count):
+            item, offset = _read(data, offset)
+            append(item)
+        return items, offset
+    if tag == TAG_NULL:
+        return None, offset
+    if tag == TAG_FALSE:
+        return False, offset
+    if tag == TAG_TRUE:
+        return True, offset
+    if tag == TAG_U64:
+        return _UNPACK_U64(data, offset)[0], offset + 8
+    if tag == TAG_BYTES:
+        length = _UNPACK_U32(data, offset)[0]
+        offset += 4
+        end = offset + length
+        if end > len(data):
+            raise ValueError("truncated wire value")
+        return bytes(data[offset:end]), end
+    raise ValueError(f"unknown wire value tag: {tag}")
 
 
 def decode_wire_value(data: bytes) -> Any:
-    reader = _Reader(data)
-    value = reader.read_value()
-    if reader.offset != len(data):
+    try:
+        value, offset = _read(data, 0)
+    except (IndexError, struct.error) as error:
+        raise ValueError("truncated wire value") from error
+    if offset != len(data):
         raise ValueError("wire value has trailing bytes")
     return value
 

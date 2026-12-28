@@ -113,6 +113,11 @@ class StoryboardLayer(BaseModel):
         """
         excluded_fields: Set[str] = set([
             "index",
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "effects",
+            "samples",
+            "sprites",
         ])
 
         _dict = self.model_dump(
@@ -122,19 +127,19 @@ class StoryboardLayer(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in effects (list)
         _items = []
-        if self.effects:
+        if self.effects is not None:
             for _item_effects in self.effects:
                 _items.append(_item_effects.to_dict() if _item_effects is not None else None)
             _dict['effects'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in samples (list)
         _items = []
-        if self.samples:
+        if self.samples is not None:
             for _item_samples in self.samples:
                 _items.append(_item_samples.to_dict() if _item_samples is not None else None)
             _dict['samples'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in sprites (list)
         _items = []
-        if self.sprites:
+        if self.sprites is not None:
             for _item_sprites in self.sprites:
                 _items.append(_item_sprites.to_dict() if _item_sprites is not None else None)
             _dict['sprites'] = _items

@@ -97,6 +97,9 @@ class IoEntry(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "stat",
         ])
 
         _dict = self.model_dump(
@@ -105,7 +108,7 @@ class IoEntry(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of stat
-        if self.stat:
+        if self.stat is not None:
             _dict['stat'] = self.stat.to_dict()
         return _dict
 

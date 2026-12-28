@@ -85,6 +85,11 @@ class Scene3dInfo(Object3dInfo):
         """
         excluded_fields: Set[str] = set([
             "index",
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "children",
+            "nodes",
+            "options",
         ])
 
         _dict = self.model_dump(
@@ -94,18 +99,18 @@ class Scene3dInfo(Object3dInfo):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in children (list)
         _items = []
-        if self.children:
+        if self.children is not None:
             for _item_children in self.children:
                 _items.append(_item_children.to_dict() if _item_children is not None else None)
             _dict['children'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in nodes (list)
         _items = []
-        if self.nodes:
+        if self.nodes is not None:
             for _item_nodes in self.nodes:
                 _items.append(_item_nodes.to_dict() if _item_nodes is not None else None)
             _dict['nodes'] = _items
         # override the default output from pydantic by calling `to_dict()` of options
-        if self.options:
+        if self.options is not None:
             _dict['options'] = self.options.to_dict()
         # set to None if layer (nullable) is None
         # and model_fields_set contains the field

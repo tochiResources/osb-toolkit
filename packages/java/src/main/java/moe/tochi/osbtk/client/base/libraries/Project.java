@@ -7,6 +7,7 @@ import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.ProjectAPI;
 import moe.tochi.osbtk.model.AeLiveSnapshot;
 import moe.tochi.osbtk.model.ArchiveEntry;
+import moe.tochi.osbtk.model.ArchiveFile;
 import moe.tochi.osbtk.model.ProjectArchive;
 import moe.tochi.osbtk.model.ProjectArchiveEntries;
 import moe.tochi.osbtk.model.ProjectArchiveListing;
@@ -172,6 +173,7 @@ public abstract class Project {
     public static moe.tochi.osbtk.model.ProjectArchive packFolder(ProjectPackFolderOptions options) throws ApiException {
         return new ProjectAPI(configuration()).packFolder(new ProjectPackFolderRequest()
             .extraEntries(options.extraEntries)
+            .extraFiles(options.extraFiles)
             .level(options.level)
             .manifestFile(options.manifestFile)
             .output(options.output)

@@ -89,6 +89,9 @@ class QuaternionLengthRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "quaternion",
         ])
 
         _dict = self.model_dump(
@@ -97,7 +100,7 @@ class QuaternionLengthRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of quaternion
-        if self.quaternion:
+        if self.quaternion is not None:
             _dict['quaternion'] = self.quaternion.to_dict()
         return _dict
 

@@ -94,6 +94,10 @@ class MaskLayerResult(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "reports",
+            "storyboard",
         ])
 
         _dict = self.model_dump(
@@ -103,12 +107,12 @@ class MaskLayerResult(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in reports (list)
         _items = []
-        if self.reports:
+        if self.reports is not None:
             for _item_reports in self.reports:
                 _items.append(_item_reports.to_dict() if _item_reports is not None else None)
             _dict['reports'] = _items
         # override the default output from pydantic by calling `to_dict()` of storyboard
-        if self.storyboard:
+        if self.storyboard is not None:
             _dict['storyboard'] = self.storyboard.to_dict()
         return _dict
 

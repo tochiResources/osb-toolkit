@@ -102,6 +102,15 @@ class AeEffect(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "cryptomatte",
+            "curves",
+            "expressions",
+            "extractor",
+            "hue_saturation",
+            "levels",
+            "mesh_warp",
         ])
 
         _dict = self.model_dump(
@@ -110,28 +119,28 @@ class AeEffect(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of cryptomatte
-        if self.cryptomatte:
+        if self.cryptomatte is not None:
             _dict['cryptomatte'] = self.cryptomatte.to_dict()
         # override the default output from pydantic by calling `to_dict()` of curves
-        if self.curves:
+        if self.curves is not None:
             _dict['curves'] = self.curves.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in expressions (list)
         _items = []
-        if self.expressions:
+        if self.expressions is not None:
             for _item_expressions in self.expressions:
                 _items.append(_item_expressions.to_dict() if _item_expressions is not None else None)
             _dict['expressions'] = _items
         # override the default output from pydantic by calling `to_dict()` of extractor
-        if self.extractor:
+        if self.extractor is not None:
             _dict['extractor'] = self.extractor.to_dict()
         # override the default output from pydantic by calling `to_dict()` of hue_saturation
-        if self.hue_saturation:
+        if self.hue_saturation is not None:
             _dict['hueSaturation'] = self.hue_saturation.to_dict()
         # override the default output from pydantic by calling `to_dict()` of levels
-        if self.levels:
+        if self.levels is not None:
             _dict['levels'] = self.levels.to_dict()
         # override the default output from pydantic by calling `to_dict()` of mesh_warp
-        if self.mesh_warp:
+        if self.mesh_warp is not None:
             _dict['meshWarp'] = self.mesh_warp.to_dict()
         # set to None if arbitrary (nullable) is None
         # and model_fields_set contains the field

@@ -27,6 +27,13 @@ import {
     AeExpressionErrorModeToWire,
     AeExpressionErrorModeToWireTyped,
 } from './AeExpressionErrorMode';
+import type { AeGeneratorEffectMode } from './AeGeneratorEffectMode';
+import {
+    AeGeneratorEffectModeFromWire,
+    AeGeneratorEffectModeFromWireTyped,
+    AeGeneratorEffectModeToWire,
+    AeGeneratorEffectModeToWireTyped,
+} from './AeGeneratorEffectMode';
 import type { AeProjectionMode } from './AeProjectionMode';
 import {
     AeProjectionModeFromWire,
@@ -171,6 +178,16 @@ export interface AeStoryboardOptions {
      */
     expressionSampleStepMs?: number | null;
     /**
+     * How sprite-producing effects (Audio Spectrum/Waveform, CC Particle
+     * World/Systems II/Mr. Mercury, CC Rainfall/Snowfall/Bubbles/Drizzle/Star
+     * Burst, Radio Waves, Foam, Shatter, Card Dance, CC Pixel Polly,
+     * Lightning, Advanced Lightning, Numbers, Timecode, Stroke, Write-on,
+     * Vegas, Scribble) are baked: `computed` (default)
+     * turns their parameters into sprites and commands, `rasterized` renders
+     * them into textures or animation frames.
+     */
+    generatorEffects?: AeGeneratorEffectMode;
+    /**
      * Preferred GPU adapter name substring.
      */
     gpuAdapter?: string | null;
@@ -195,6 +212,13 @@ export interface AeStoryboardOptions {
      * Maximum CPU worker threads.
      */
     maxCpuCores?: number | null;
+    /**
+     * Most sprites one computed effect may produce (default 256): bars,
+     * waveform samples, pooled particle, bubble, ripple or wave-edge sprites,
+     * weather items, star discs, layer pieces or cards, bolt segments, glyphs,
+     * stroke and scribble bars or dabs.
+     */
+    maxGeneratedSprites?: number | null;
     /**
      * Maximum GPU frames allowed in flight.
      */
@@ -311,12 +335,14 @@ export function AeStoryboardOptionsFromWireTyped(json: any, ignoreDiscriminator:
         'expressionErrors': json['expressionErrors'] === undefined ? undefined : json['expressionErrors'] === null ? null : AeExpressionErrorModeFromWire(json['expressionErrors']),
         'expressionMaxSteps': json['expressionMaxSteps'] === undefined ? undefined : json['expressionMaxSteps'] === null ? null : json['expressionMaxSteps'],
         'expressionSampleStepMs': json['expressionSampleStepMs'] === undefined ? undefined : json['expressionSampleStepMs'] === null ? null : json['expressionSampleStepMs'],
+        'generatorEffects': json['generatorEffects'] == null ? undefined : AeGeneratorEffectModeFromWire(json['generatorEffects']),
         'gpuAdapter': json['gpuAdapter'] === undefined ? undefined : json['gpuAdapter'] === null ? null : json['gpuAdapter'],
         'gpuIndex': json['gpuIndex'] === undefined ? undefined : json['gpuIndex'] === null ? null : json['gpuIndex'],
         'hardwareAcceleration': json['hardwareAcceleration'] == null ? undefined : json['hardwareAcceleration'],
         'includeInvisible': json['includeInvisible'] == null ? undefined : json['includeInvisible'],
         'maxBakedFrames': json['maxBakedFrames'] === undefined ? undefined : json['maxBakedFrames'] === null ? null : json['maxBakedFrames'],
         'maxCpuCores': json['maxCpuCores'] === undefined ? undefined : json['maxCpuCores'] === null ? null : json['maxCpuCores'],
+        'maxGeneratedSprites': json['maxGeneratedSprites'] === undefined ? undefined : json['maxGeneratedSprites'] === null ? null : json['maxGeneratedSprites'],
         'maxGpuFrames': json['maxGpuFrames'] === undefined ? undefined : json['maxGpuFrames'] === null ? null : json['maxGpuFrames'],
         'maxGpuVramMb': json['maxGpuVramMb'] === undefined ? undefined : json['maxGpuVramMb'] === null ? null : json['maxGpuVramMb'],
         'maxMemoryMb': json['maxMemoryMb'] === undefined ? undefined : json['maxMemoryMb'] === null ? null : json['maxMemoryMb'],
@@ -375,12 +401,14 @@ export function AeStoryboardOptionsToWireTyped(value?: AeStoryboardOptions | nul
         'expressionErrors': AeExpressionErrorModeToWire(value['expressionErrors']),
         'expressionMaxSteps': value['expressionMaxSteps'],
         'expressionSampleStepMs': value['expressionSampleStepMs'],
+        'generatorEffects': AeGeneratorEffectModeToWire(value['generatorEffects']),
         'gpuAdapter': value['gpuAdapter'],
         'gpuIndex': value['gpuIndex'],
         'hardwareAcceleration': value['hardwareAcceleration'],
         'includeInvisible': value['includeInvisible'],
         'maxBakedFrames': value['maxBakedFrames'],
         'maxCpuCores': value['maxCpuCores'],
+        'maxGeneratedSprites': value['maxGeneratedSprites'],
         'maxGpuFrames': value['maxGpuFrames'],
         'maxGpuVramMb': value['maxGpuVramMb'],
         'maxMemoryMb': value['maxMemoryMb'],

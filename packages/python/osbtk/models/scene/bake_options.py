@@ -88,6 +88,9 @@ class BakeOptions(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "occlusion",
         ])
 
         _dict = self.model_dump(
@@ -96,7 +99,7 @@ class BakeOptions(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of occlusion
-        if self.occlusion:
+        if self.occlusion is not None:
             _dict['occlusion'] = self.occlusion.to_dict()
         # set to None if adaptive_sampling (nullable) is None
         # and model_fields_set contains the field

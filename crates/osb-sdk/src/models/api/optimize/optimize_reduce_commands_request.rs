@@ -14,6 +14,14 @@ use serde::{Deserialize, Serialize};
 /// OptimizeReduceCommandsRequest : `Optimize.reduceCommands`: resample and simplify an existing storyboard's commands with the generate sampling (per kind; loops and triggers kept).
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct OptimizeReduceCommandsRequest {
+    /// Detect repeating commands as loops when parsing `text` (default `true`).
+    #[serde(
+        rename = "detectLoops",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub detect_loops: Option<Option<bool>>,
     /// Converts selected easings into sampled linear commands (disabled by default).
     #[serde(
         rename = "easingBake",
@@ -22,6 +30,14 @@ pub struct OptimizeReduceCommandsRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub easing_bake: Option<Option<Box<models::EasingBake>>>,
+    /// Export the reduced storyboard as `.osb` text with these settings and return `osb` instead of `storyboard`.
+    #[serde(
+        rename = "exportSettings",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub export_settings: Option<Option<Box<models::ExportSettings>>>,
     /// The per-kind sampling (the generate defaults when absent).
     #[serde(
         rename = "sampling",
@@ -30,9 +46,22 @@ pub struct OptimizeReduceCommandsRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub sampling: Option<Option<Box<models::CommandSampling>>>,
-    /// The storyboard model.
-    #[serde(rename = "storyboard")]
-    pub storyboard: Box<models::Storyboard>,
+    /// The storyboard model. Give `text` instead to parse, reduce and (with `exportSettings`) export in one call.
+    #[serde(
+        rename = "storyboard",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub storyboard: Option<Option<Box<models::Storyboard>>>,
+    /// `.osb` or `.osu` text to parse (alternative to `storyboard`).
+    #[serde(
+        rename = "text",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub text: Option<Option<String>>,
     /// The sample step in milliseconds when the sampling sets none (default `16`).
     #[serde(
         rename = "timeStep",
@@ -45,11 +74,14 @@ pub struct OptimizeReduceCommandsRequest {
 
 impl OptimizeReduceCommandsRequest {
     /// `Optimize.reduceCommands`: resample and simplify an existing storyboard's commands with the generate sampling (per kind; loops and triggers kept).
-    pub fn new(storyboard: models::Storyboard) -> OptimizeReduceCommandsRequest {
+    pub fn new() -> OptimizeReduceCommandsRequest {
         OptimizeReduceCommandsRequest {
+            detect_loops: None,
             easing_bake: None,
+            export_settings: None,
             sampling: None,
-            storyboard: Box::new(storyboard),
+            storyboard: None,
+            text: None,
             time_step: None,
         }
     }

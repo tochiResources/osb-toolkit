@@ -100,6 +100,11 @@ class CreateParticleEmitter2DRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "particle_birth_color",
+            "particle_death_color",
+            "producer_position",
         ])
 
         _dict = self.model_dump(
@@ -108,13 +113,13 @@ class CreateParticleEmitter2DRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of particle_birth_color
-        if self.particle_birth_color:
+        if self.particle_birth_color is not None:
             _dict['particleBirthColor'] = self.particle_birth_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of particle_death_color
-        if self.particle_death_color:
+        if self.particle_death_color is not None:
             _dict['particleDeathColor'] = self.particle_death_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of producer_position
-        if self.producer_position:
+        if self.producer_position is not None:
             _dict['producerPosition'] = self.producer_position.to_dict()
         # set to None if birth_rate (nullable) is None
         # and model_fields_set contains the field

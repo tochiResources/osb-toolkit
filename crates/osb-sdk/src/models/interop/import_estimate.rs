@@ -29,7 +29,7 @@ pub struct ImportEstimate {
     /// The estimate as a short human duration (`45s`, `1m 20s`, `1h 5m`).
     #[serde(rename = "estimatedText")]
     pub estimated_text: String,
-    /// The largest composition: the main driver of the quadratic insertion cost.
+    /// The largest composition (large compositions are slower to open).
     #[serde(rename = "largestComposition")]
     pub largest_composition: i32,
     /// Sprite and animation layers (samples excluded).
@@ -38,6 +38,9 @@ pub struct ImportEstimate {
     /// Each composition's layer count.
     #[serde(rename = "perComposition")]
     pub per_composition: Vec<models::ImportEstimateComposition>,
+    /// The estimate of importing each osu! layer on its own, in plan order, with `Samples` last.
+    #[serde(rename = "perOsbLayer", skip_serializing_if = "Option::is_none")]
+    pub per_osb_layer: Option<Vec<models::ImportEstimateOsbLayer>>,
     /// Sound samples.
     #[serde(rename = "samples")]
     pub samples: i32,
@@ -65,6 +68,7 @@ impl ImportEstimate {
             largest_composition,
             layers,
             per_composition,
+            per_osb_layer: None,
             samples,
         }
     }

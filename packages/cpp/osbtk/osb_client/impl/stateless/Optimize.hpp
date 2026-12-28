@@ -61,14 +61,31 @@ inline Json OptimizeBase::reduce_commands(const OptimizeReduceCommandsOptions& o
     return detail::call(configuration(), "Optimize.reduceCommands", request_json(options));
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<Storyboard, T>, int>> inline Json OptimizeBase::reduce_commands(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Storyboard>, T>, int>> inline Json OptimizeBase::reduce_commands(T&& value) {
     OptimizeReduceCommandsOptions positional_options;
     positional_options.storyboard = std::forward<T>(value);
     return OptimizeBase::reduce_commands(positional_options);
 }
 
-inline Json OptimizeBase::reduce_commands(Storyboard storyboard, OptimizeReduceCommandsOptions positional_options) {
+inline Json OptimizeBase::reduce_commands(std::optional<Storyboard> storyboard, std::optional<CommandSampling> sampling) {
+    OptimizeReduceCommandsOptions positional_options;
     positional_options.storyboard = storyboard;
+    positional_options.sampling = sampling;
+    return OptimizeBase::reduce_commands(positional_options);
+}
+
+inline Json OptimizeBase::reduce_commands(std::optional<Storyboard> storyboard, std::optional<CommandSampling> sampling, std::optional<double> time_step) {
+    OptimizeReduceCommandsOptions positional_options;
+    positional_options.storyboard = storyboard;
+    positional_options.sampling = sampling;
+    positional_options.time_step = time_step;
+    return OptimizeBase::reduce_commands(positional_options);
+}
+
+inline Json OptimizeBase::reduce_commands(std::optional<Storyboard> storyboard, std::optional<CommandSampling> sampling, std::optional<double> time_step, OptimizeReduceCommandsOptions positional_options) {
+    positional_options.storyboard = storyboard;
+    positional_options.sampling = sampling;
+    positional_options.time_step = time_step;
     return OptimizeBase::reduce_commands(positional_options);
 }
 

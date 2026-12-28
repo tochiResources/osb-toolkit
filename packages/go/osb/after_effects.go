@@ -132,6 +132,117 @@ func (a *AfterEffectsService) buildAepExecute(r AfterEffectsAPIBuildAepRequest) 
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type AfterEffectsAPIBuildAepFileRequest struct {
+	ctx                   context.Context
+	ApiService            *AfterEffectsService
+	aeBuildAepFileRequest *AeBuildAepFileRequest
+}
+
+func (r AfterEffectsAPIBuildAepFileRequest) AeBuildAepFileRequest(aeBuildAepFileRequest AeBuildAepFileRequest) AfterEffectsAPIBuildAepFileRequest {
+	r.aeBuildAepFileRequest = &aeBuildAepFileRequest
+	return r
+}
+
+func (r AfterEffectsAPIBuildAepFileRequest) Execute() (*AeBuildAepFileResult, *http.Response, error) {
+	return r.ApiService.buildAepFileExecute(r)
+}
+
+/*
+BuildAepFile Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+
+Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return AfterEffectsAPIBuildAepFileRequest
+*/
+func (a *AfterEffectsService) BuildAepFile(ctx context.Context) AfterEffectsAPIBuildAepFileRequest {
+	return AfterEffectsAPIBuildAepFileRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return AeBuildAepFileResult
+func (a *AfterEffectsService) buildAepFileExecute(r AfterEffectsAPIBuildAepFileRequest) (*AeBuildAepFileResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *AeBuildAepFileResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AfterEffectsService.BuildAepFile")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/bridge/AfterEffects.buildAepFile"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.aeBuildAepFileRequest == nil {
+		return localVarReturnValue, nil, reportError("aeBuildAepFileRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.aeBuildAepFileRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type AfterEffectsAPIClearCacheRequest struct {
 	ctx        context.Context
 	ApiService *AfterEffectsService

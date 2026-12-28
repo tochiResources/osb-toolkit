@@ -93,6 +93,9 @@ class HitObjectPositionRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "hit_object",
         ])
 
         _dict = self.model_dump(
@@ -101,7 +104,7 @@ class HitObjectPositionRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of hit_object
-        if self.hit_object:
+        if self.hit_object is not None:
             _dict['hitObject'] = self.hit_object.to_dict()
         return _dict
 

@@ -125,6 +125,15 @@ class CreateCardWipeRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "camera_position_xy_position",
+            "corner_pins_lower_left_corner",
+            "corner_pins_lower_right_corner",
+            "corner_pins_upper_left_corner",
+            "corner_pins_upper_right_corner",
+            "lighting_light_color",
+            "lighting_light_position",
         ])
 
         _dict = self.model_dump(
@@ -133,25 +142,25 @@ class CreateCardWipeRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of camera_position_xy_position
-        if self.camera_position_xy_position:
+        if self.camera_position_xy_position is not None:
             _dict['cameraPositionXyPosition'] = self.camera_position_xy_position.to_dict()
         # override the default output from pydantic by calling `to_dict()` of corner_pins_lower_left_corner
-        if self.corner_pins_lower_left_corner:
+        if self.corner_pins_lower_left_corner is not None:
             _dict['cornerPinsLowerLeftCorner'] = self.corner_pins_lower_left_corner.to_dict()
         # override the default output from pydantic by calling `to_dict()` of corner_pins_lower_right_corner
-        if self.corner_pins_lower_right_corner:
+        if self.corner_pins_lower_right_corner is not None:
             _dict['cornerPinsLowerRightCorner'] = self.corner_pins_lower_right_corner.to_dict()
         # override the default output from pydantic by calling `to_dict()` of corner_pins_upper_left_corner
-        if self.corner_pins_upper_left_corner:
+        if self.corner_pins_upper_left_corner is not None:
             _dict['cornerPinsUpperLeftCorner'] = self.corner_pins_upper_left_corner.to_dict()
         # override the default output from pydantic by calling `to_dict()` of corner_pins_upper_right_corner
-        if self.corner_pins_upper_right_corner:
+        if self.corner_pins_upper_right_corner is not None:
             _dict['cornerPinsUpperRightCorner'] = self.corner_pins_upper_right_corner.to_dict()
         # override the default output from pydantic by calling `to_dict()` of lighting_light_color
-        if self.lighting_light_color:
+        if self.lighting_light_color is not None:
             _dict['lightingLightColor'] = self.lighting_light_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of lighting_light_position
-        if self.lighting_light_position:
+        if self.lighting_light_position is not None:
             _dict['lightingLightPosition'] = self.lighting_light_position.to_dict()
         # set to None if back_layer (nullable) is None
         # and model_fields_set contains the field

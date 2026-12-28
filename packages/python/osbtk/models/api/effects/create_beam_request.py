@@ -87,6 +87,12 @@ class CreateBeamRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "end_point",
+            "inside_color",
+            "outside_color",
+            "start_point",
         ])
 
         _dict = self.model_dump(
@@ -95,16 +101,16 @@ class CreateBeamRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of end_point
-        if self.end_point:
+        if self.end_point is not None:
             _dict['endPoint'] = self.end_point.to_dict()
         # override the default output from pydantic by calling `to_dict()` of inside_color
-        if self.inside_color:
+        if self.inside_color is not None:
             _dict['insideColor'] = self.inside_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of outside_color
-        if self.outside_color:
+        if self.outside_color is not None:
             _dict['outsideColor'] = self.outside_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of start_point
-        if self.start_point:
+        if self.start_point is not None:
             _dict['startPoint'] = self.start_point.to_dict()
         # set to None if composite_on_original (nullable) is None
         # and model_fields_set contains the field

@@ -110,6 +110,9 @@ class ImportStructure(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "groups",
         ])
 
         _dict = self.model_dump(
@@ -119,7 +122,7 @@ class ImportStructure(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in groups (list)
         _items = []
-        if self.groups:
+        if self.groups is not None:
             for _item_groups in self.groups:
                 _items.append(_item_groups.to_dict() if _item_groups is not None else None)
             _dict['groups'] = _items

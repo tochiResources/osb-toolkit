@@ -78,6 +78,10 @@ class SceneCameraValue(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "camera2d",
+            "camera3d",
         ])
 
         _dict = self.model_dump(
@@ -86,10 +90,10 @@ class SceneCameraValue(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of camera2d
-        if self.camera2d:
+        if self.camera2d is not None:
             _dict['camera2d'] = self.camera2d.to_dict()
         # override the default output from pydantic by calling `to_dict()` of camera3d
-        if self.camera3d:
+        if self.camera3d is not None:
             _dict['camera3d'] = self.camera3d.to_dict()
         # set to None if camera2d (nullable) is None
         # and model_fields_set contains the field

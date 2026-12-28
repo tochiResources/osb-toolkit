@@ -82,6 +82,9 @@ class AeBrewScriptOptions(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "compositions",
         ])
 
         _dict = self.model_dump(
@@ -91,7 +94,7 @@ class AeBrewScriptOptions(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in compositions (list)
         _items = []
-        if self.compositions:
+        if self.compositions is not None:
             for _item_compositions in self.compositions:
                 _items.append(_item_compositions.to_dict() if _item_compositions is not None else None)
             _dict['compositions'] = _items

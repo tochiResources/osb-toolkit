@@ -89,6 +89,9 @@ class KeyframesResult(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "keyframes",
         ])
 
         _dict = self.model_dump(
@@ -98,7 +101,7 @@ class KeyframesResult(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in keyframes (list)
         _items = []
-        if self.keyframes:
+        if self.keyframes is not None:
             for _item_keyframes in self.keyframes:
                 _items.append(_item_keyframes.to_dict() if _item_keyframes is not None else None)
             _dict['keyframes'] = _items

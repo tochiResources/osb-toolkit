@@ -588,6 +588,36 @@ The `ffmpeg`/`ffprobe` executables media operations use.
 | `ffmpeg` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Ffmpeg` (C#, Go)   | `string` \| `null` |          | The `ffmpeg` executable; unset, `ffmpeg` on `PATH`.                                  |
 | `ffprobe` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Ffprobe` (C#, Go) | `string` \| `null` |          | The `ffprobe` executable; unset, the one next to `ffmpeg`, then `ffprobe` on `PATH`. |
 
+## MemoryLimits {#MemoryLimits}
+
+The toolkit's memory limits (`Engine.configureMemory`, `Engine.memoryUsage`).
+
+| Name                                                                                                               | Type      | Required | Description                                                                                                                                                                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------ | --------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `cacheBytes` (TypeScript, WebAssembly, Java, Python) · `CacheBytes` (C#, Go) · `cache_bytes` (Rust, C++)           | `integer` | yes      | The most bytes the in-memory caches keep (default 256 MiB; `0` disables them).                                                                                                                                                                             |
+| `recycleBytes` (TypeScript, WebAssembly, Java, Python) · `RecycleBytes` (C#, Go) · `recycle_bytes` (Rust, C++)     | `integer` | yes      | Release memory once an idle runtime retains at least this many bytes (default 1 GiB; `0` = never). Native SDKs compare it with the cached bytes and drop the caches; the WASM SDK compares it with the reserved linear memory and starts a fresh instance. |
+| `recycleIdleMs` (TypeScript, WebAssembly, Java, Python) · `RecycleIdleMs` (C#, Go) · `recycle_idle_ms` (Rust, C++) | `integer` | yes      | How long the runtime must be idle before that release, in milliseconds (default 60000; `0` = never).                                                                                                                                                       |
+
+## MemoryRelease {#MemoryRelease}
+
+`Engine.releaseMemory`: what was released.
+
+| Name                                                                                                              | Type      | Required | Description                              |
+| ----------------------------------------------------------------------------------------------------------------- | --------- | -------- | ---------------------------------------- |
+| `releasedBytes` (TypeScript, WebAssembly, Java, Python) · `ReleasedBytes` (C#, Go) · `released_bytes` (Rust, C++) | `integer` | yes      | Bytes dropped from the in-memory caches. |
+
+## MemoryUsage {#MemoryUsage}
+
+`Engine.memoryUsage`: what the toolkit holds.
+
+| Name                                                                                                              | Type                                                 | Required | Description                                                                                                |
+| ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
+| `cacheBytes` (TypeScript, WebAssembly, Java, Python) · `CacheBytes` (C#, Go) · `cache_bytes` (Rust, C++)          | `integer`                                            | yes      | Bytes held by the in-memory caches.                                                                        |
+| `cacheEntries` (TypeScript, WebAssembly, Java, Python) · `CacheEntries` (C#, Go) · `cache_entries` (Rust, C++)    | `integer`                                            | yes      | Entries in the in-memory caches.                                                                           |
+| `limits` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Limits` (C#, Go)                                   | [MemoryLimits](/reference/sdk/models/m#MemoryLimits) | yes      | The current limits.                                                                                        |
+| `openHandles` (TypeScript, WebAssembly, Java, Python) · `OpenHandles` (C#, Go) · `open_handles` (Rust, C++)       | `integer`                                            | yes      | Open stateful handles (SQLite databases, streams, call sessions) that a runtime restart would lose.        |
+| `reservedBytes` (TypeScript, WebAssembly, Java, Python) · `ReservedBytes` (C#, Go) · `reserved_bytes` (Rust, C++) | `integer` \| `null`                                  |          | The reserved memory where the platform reports it (the WASM linear memory size); absent on native targets. |
+
 ## Mesh2d {#Mesh2d}
 
 An indexed mesh leaf inside a 2D scene.

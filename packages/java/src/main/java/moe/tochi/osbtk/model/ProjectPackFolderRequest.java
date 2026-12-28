@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import moe.tochi.osbtk.model.ArchiveEntry;
+import moe.tochi.osbtk.model.ArchiveFile;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -59,6 +60,11 @@ public class ProjectPackFolderRequest {
   @SerializedName(SERIALIZED_NAME_EXTRA_ENTRIES)
   @javax.annotation.Nullable
   private List<ArchiveEntry> extraEntries = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_EXTRA_FILES = "extraFiles";
+  @SerializedName(SERIALIZED_NAME_EXTRA_FILES)
+  @javax.annotation.Nullable
+  private List<ArchiveFile> extraFiles = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_LEVEL = "level";
   @SerializedName(SERIALIZED_NAME_LEVEL)
@@ -115,6 +121,33 @@ public class ProjectPackFolderRequest {
 
   public void setExtraEntries(@javax.annotation.Nullable List<ArchiveEntry> extraEntries) {
     this.extraEntries = extraEntries;
+  }
+
+
+  public ProjectPackFolderRequest extraFiles(@javax.annotation.Nullable List<ArchiveFile> extraFiles) {
+    this.extraFiles = extraFiles;
+    return this;
+  }
+
+  public ProjectPackFolderRequest addExtraFilesItem(ArchiveFile extraFilesItem) {
+    if (this.extraFiles == null) {
+      this.extraFiles = new ArrayList<>();
+    }
+    this.extraFiles.add(extraFilesItem);
+    return this;
+  }
+
+  /**
+   * Extra files read from disk (e.g. a large After Effects project), so their bytes are not sent with the request. They replace collected files and &#x60;extra_entries&#x60; with the same path.
+   * @return extraFiles
+   */
+  @javax.annotation.Nullable
+  public List<ArchiveFile> getExtraFiles() {
+    return extraFiles;
+  }
+
+  public void setExtraFiles(@javax.annotation.Nullable List<ArchiveFile> extraFiles) {
+    this.extraFiles = extraFiles;
   }
 
 
@@ -206,6 +239,7 @@ public class ProjectPackFolderRequest {
     }
     ProjectPackFolderRequest projectPackFolderRequest = (ProjectPackFolderRequest) o;
     return Objects.equals(this.extraEntries, projectPackFolderRequest.extraEntries) &&
+        Objects.equals(this.extraFiles, projectPackFolderRequest.extraFiles) &&
         Objects.equals(this.level, projectPackFolderRequest.level) &&
         Objects.equals(this.manifestFile, projectPackFolderRequest.manifestFile) &&
         Objects.equals(this.output, projectPackFolderRequest.output) &&
@@ -218,7 +252,7 @@ public class ProjectPackFolderRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(extraEntries, level, manifestFile, output, root);
+    return Objects.hash(extraEntries, extraFiles, level, manifestFile, output, root);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -233,6 +267,7 @@ public class ProjectPackFolderRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class ProjectPackFolderRequest {\n");
     sb.append("    extraEntries: ").append(toIndentedString(extraEntries)).append("\n");
+    sb.append("    extraFiles: ").append(toIndentedString(extraFiles)).append("\n");
     sb.append("    level: ").append(toIndentedString(level)).append("\n");
     sb.append("    manifestFile: ").append(toIndentedString(manifestFile)).append("\n");
     sb.append("    output: ").append(toIndentedString(output)).append("\n");
@@ -255,7 +290,7 @@ public class ProjectPackFolderRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("extraEntries", "level", "manifestFile", "output", "root"));
+    openapiFields = new HashSet<String>(Arrays.asList("extraEntries", "extraFiles", "level", "manifestFile", "output", "root"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("root"));
@@ -300,6 +335,20 @@ public class ProjectPackFolderRequest {
           // validate the optional field `extraEntries` (array)
           for (int i = 0; i < jsonArrayextraEntries.size(); i++) {
             ArchiveEntry.validateJsonElement(jsonArrayextraEntries.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("extraFiles") != null && !jsonObj.get("extraFiles").isJsonNull()) {
+        JsonArray jsonArrayextraFiles = jsonObj.getAsJsonArray("extraFiles");
+        if (jsonArrayextraFiles != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("extraFiles").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `extraFiles` to be an array in the JSON string but got `%s`", jsonObj.get("extraFiles").toString()));
+          }
+
+          // validate the optional field `extraFiles` (array)
+          for (int i = 0; i < jsonArrayextraFiles.size(); i++) {
+            ArchiveFile.validateJsonElement(jsonArrayextraFiles.get(i));
           };
         }
       }

@@ -162,6 +162,9 @@ class SpriteCommandStats(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "by_kind",
         ])
 
         _dict = self.model_dump(
@@ -171,7 +174,7 @@ class SpriteCommandStats(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in by_kind (list)
         _items = []
-        if self.by_kind:
+        if self.by_kind is not None:
             for _item_by_kind in self.by_kind:
                 _items.append(_item_by_kind.to_dict() if _item_by_kind is not None else None)
             _dict['byKind'] = _items

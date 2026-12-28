@@ -272,17 +272,18 @@ The mapset audio placed in every composition.
 
 The approximate cost of materializing a plan in After Effects.
 
-| Name                                                                                                                             | Type                                                                             | Required | Description                                                               |
-| -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------- |
-| `assets` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Assets` (C#, Go)                                                  | `integer`                                                                        | yes      | Distinct asset files referenced.                                          |
-| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go)                                              | `integer`                                                                        | yes      | Commands applied, with loop bodies expanded.                              |
-| `compositions` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Compositions` (C#, Go)                                      | `integer`                                                                        | yes      | Every composition (layer compositions, sub-compositions, samples, main).  |
-| `estimatedSeconds` (TypeScript, WebAssembly, Java, Python) · `EstimatedSeconds` (C#, Go) · `estimated_seconds` (Rust, C++)       | `number`                                                                         | yes      | The estimated wall-clock seconds.                                         |
-| `estimatedText` (TypeScript, WebAssembly, Java, Python) · `EstimatedText` (C#, Go) · `estimated_text` (Rust, C++)                | `string`                                                                         | yes      | The estimate as a short human duration (`45s`, `1m 20s`, `1h 5m`).        |
-| `largestComposition` (TypeScript, WebAssembly, Java, Python) · `LargestComposition` (C#, Go) · `largest_composition` (Rust, C++) | `integer`                                                                        | yes      | The largest composition: the main driver of the quadratic insertion cost. |
-| `layers` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layers` (C#, Go)                                                  | `integer`                                                                        | yes      | Sprite and animation layers (samples excluded).                           |
-| `perComposition` (TypeScript, WebAssembly, Java, Python) · `PerComposition` (C#, Go) · `per_composition` (Rust, C++)             | [ImportEstimateComposition](/reference/sdk/models/i#ImportEstimateComposition)[] | yes      | Each composition's layer count.                                           |
-| `samples` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Samples` (C#, Go)                                                | `integer`                                                                        | yes      | Sound samples.                                                            |
+| Name                                                                                                                             | Type                                                                             | Required | Description                                                                               |
+| -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------- |
+| `assets` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Assets` (C#, Go)                                                  | `integer`                                                                        | yes      | Distinct asset files referenced.                                                          |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go)                                              | `integer`                                                                        | yes      | Commands applied, with loop bodies expanded.                                              |
+| `compositions` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Compositions` (C#, Go)                                      | `integer`                                                                        | yes      | Every composition (layer compositions, sub-compositions, samples, main).                  |
+| `estimatedSeconds` (TypeScript, WebAssembly, Java, Python) · `EstimatedSeconds` (C#, Go) · `estimated_seconds` (Rust, C++)       | `number`                                                                         | yes      | The estimated wall-clock seconds.                                                         |
+| `estimatedText` (TypeScript, WebAssembly, Java, Python) · `EstimatedText` (C#, Go) · `estimated_text` (Rust, C++)                | `string`                                                                         | yes      | The estimate as a short human duration (`45s`, `1m 20s`, `1h 5m`).                        |
+| `largestComposition` (TypeScript, WebAssembly, Java, Python) · `LargestComposition` (C#, Go) · `largest_composition` (Rust, C++) | `integer`                                                                        | yes      | The largest composition (large compositions are slower to open).                          |
+| `layers` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layers` (C#, Go)                                                  | `integer`                                                                        | yes      | Sprite and animation layers (samples excluded).                                           |
+| `perComposition` (TypeScript, WebAssembly, Java, Python) · `PerComposition` (C#, Go) · `per_composition` (Rust, C++)             | [ImportEstimateComposition](/reference/sdk/models/i#ImportEstimateComposition)[] | yes      | Each composition's layer count.                                                           |
+| `perOsbLayer` (TypeScript, WebAssembly, Java, Python) · `PerOsbLayer` (C#, Go) · `per_osb_layer` (Rust, C++)                     | [ImportEstimateOsbLayer](/reference/sdk/models/i#ImportEstimateOsbLayer)[]       |          | The estimate of importing each osu! layer on its own, in plan order, with `Samples` last. |
+| `samples` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Samples` (C#, Go)                                                | `integer`                                                                        | yes      | Sound samples.                                                                            |
 
 ## ImportEstimateComposition {#ImportEstimateComposition}
 
@@ -292,6 +293,16 @@ The layer count of one estimated composition.
 | ------------------------------------------------------------------------------- | --------- | -------- | ----------------------------------------------------------- |
 | `layers` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layers` (C#, Go) | `integer` | yes      | Its direct layers (a nested sub-composition counts as one). |
 | `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)     | `string`  | yes      | The composition name.                                       |
+
+## ImportEstimateOsbLayer {#ImportEstimateOsbLayer}
+
+The estimate of importing only one osu! layer (or `Samples`).
+
+| Name                                                                                                                       | Type      | Required | Description                                                         |
+| -------------------------------------------------------------------------------------------------------------------------- | --------- | -------- | ------------------------------------------------------------------- |
+| `estimatedSeconds` (TypeScript, WebAssembly, Java, Python) · `EstimatedSeconds` (C#, Go) · `estimated_seconds` (Rust, C++) | `number`  | yes      | The estimated wall-clock seconds to import only this layer.         |
+| `id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Id` (C#, Go)                                                    | `string`  | yes      | `Background`, `Fail`, `Pass`, `Foreground`, `Overlay` or `Samples`. |
+| `layers` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layers` (C#, Go)                                            | `integer` | yes      | The plan layers in it.                                              |
 
 ## ImportLayerGroup {#ImportLayerGroup}
 
@@ -356,10 +367,11 @@ with the composition structure (one composition per osu! layer).
 
 `ImportPlan.create`.
 
-| Name                                                                                    | Type                                                                     | Required | Description                                                     |
-| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | --------------------------------------------------------------- |
-| `options` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Options` (C#, Go)       | [ImportPlanOptions](/reference/sdk/models/i#ImportPlanOptions) \| `null` |          | The plan options.                                               |
-| `storyboard` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Storyboard` (C#, Go) | [Storyboard](/reference/sdk/models/s#Storyboard)                         | yes      | The storyboard to import (e.g. from `Parsing.parseStoryboard`). |
+| Name                                                                                    | Type                                                                     | Required | Description                                                                                                        |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------ |
+| `options` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Options` (C#, Go)       | [ImportPlanOptions](/reference/sdk/models/i#ImportPlanOptions) \| `null` |          | The plan options.                                                                                                  |
+| `storyboard` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Storyboard` (C#, Go) | [Storyboard](/reference/sdk/models/s#Storyboard) \| `null`               |          | The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give `text` instead to parse and plan in one call. |
+| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go)             | `string` \| `null`                                                       |          | The `.osb` or `.osu` text to parse and plan (alternative to `storyboard`), honouring `options.detectLoops`.        |
 
 ## ImportPlanEstimateRequest {#ImportPlanEstimateRequest}
 
@@ -374,11 +386,13 @@ with the composition structure (one composition per osu! layer).
 
 `ImportPlan.fromAeProject`.
 
-| Name                                                                                | Type                                                                         | Required | Description                                                                                                                              |
-| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `generate` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Generate` (C#, Go) | [GenerateOptions](/reference/sdk/models/g#GenerateOptions) \| `null`         |          | Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops. |
-| `options` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Options` (C#, Go)   | [AeStoryboardOptions](/reference/sdk/models/a#AeStoryboardOptions) \| `null` |          | The baking options.                                                                                                                      |
-| `project` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Project` (C#, Go)   | [AeProject](/reference/sdk/models/a#AeProject)                               | yes      | The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).                                                        |
+| Name                                                                                                                 | Type                                                                         | Required | Description                                                                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `exportSettings` (TypeScript, WebAssembly, Java, Python) · `ExportSettings` (C#, Go) · `export_settings` (Rust, C++) | [ExportSettings](/reference/sdk/models/e#ExportSettings) \| `null`           |          | `ImportPlan.bakeAeProject` only: also export the baked storyboard as `.osb` text with these settings and return `osb` instead of `storyboard`.           |
+| `generate` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Generate` (C#, Go)                                  | [GenerateOptions](/reference/sdk/models/g#GenerateOptions) \| `null`         |          | Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops.                 |
+| `options` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Options` (C#, Go)                                    | [AeStoryboardOptions](/reference/sdk/models/a#AeStoryboardOptions) \| `null` |          | The baking options.                                                                                                                                      |
+| `project` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Project` (C#, Go)                                    | [AeProject](/reference/sdk/models/a#AeProject) \| `null`                     |          | The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call. |
+| `snapshot` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Snapshot` (C#, Go)                                  | [AeLiveSnapshot](/reference/sdk/models/a#AeLiveSnapshot) \| `null`           |          | Live After Effects rows to parse with the default parse options (alternative to `project`, as `AfterEffects.parseLive` would).                           |
 
 ## ImportPlanLayer {#ImportPlanLayer}
 

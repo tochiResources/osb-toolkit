@@ -101,6 +101,11 @@ class OriginInScreenBoundsRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "origin",
+            "position",
+            "size",
         ])
 
         _dict = self.model_dump(
@@ -109,13 +114,13 @@ class OriginInScreenBoundsRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of origin
-        if self.origin:
+        if self.origin is not None:
             _dict['origin'] = self.origin.to_dict()
         # override the default output from pydantic by calling `to_dict()` of position
-        if self.position:
+        if self.position is not None:
             _dict['position'] = self.position.to_dict()
         # override the default output from pydantic by calling `to_dict()` of size
-        if self.size:
+        if self.size is not None:
             _dict['size'] = self.size.to_dict()
         return _dict
 

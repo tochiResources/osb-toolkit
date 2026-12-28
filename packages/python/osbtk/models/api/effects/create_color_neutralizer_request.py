@@ -87,6 +87,14 @@ class CreateColorNeutralizerRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "highlights_balance",
+            "highlights_unbalance",
+            "midtones_balance",
+            "midtones_unbalance",
+            "shadows_balance",
+            "shadows_unbalance",
         ])
 
         _dict = self.model_dump(
@@ -95,22 +103,22 @@ class CreateColorNeutralizerRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of highlights_balance
-        if self.highlights_balance:
+        if self.highlights_balance is not None:
             _dict['highlightsBalance'] = self.highlights_balance.to_dict()
         # override the default output from pydantic by calling `to_dict()` of highlights_unbalance
-        if self.highlights_unbalance:
+        if self.highlights_unbalance is not None:
             _dict['highlightsUnbalance'] = self.highlights_unbalance.to_dict()
         # override the default output from pydantic by calling `to_dict()` of midtones_balance
-        if self.midtones_balance:
+        if self.midtones_balance is not None:
             _dict['midtonesBalance'] = self.midtones_balance.to_dict()
         # override the default output from pydantic by calling `to_dict()` of midtones_unbalance
-        if self.midtones_unbalance:
+        if self.midtones_unbalance is not None:
             _dict['midtonesUnbalance'] = self.midtones_unbalance.to_dict()
         # override the default output from pydantic by calling `to_dict()` of shadows_balance
-        if self.shadows_balance:
+        if self.shadows_balance is not None:
             _dict['shadowsBalance'] = self.shadows_balance.to_dict()
         # override the default output from pydantic by calling `to_dict()` of shadows_unbalance
-        if self.shadows_unbalance:
+        if self.shadows_unbalance is not None:
             _dict['shadowsUnbalance'] = self.shadows_unbalance.to_dict()
         # set to None if blend_w_original (nullable) is None
         # and model_fields_set contains the field

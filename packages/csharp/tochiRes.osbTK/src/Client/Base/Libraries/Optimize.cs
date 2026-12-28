@@ -98,7 +98,14 @@ public abstract class Optimize
     /// <summary>
     /// Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
     /// </summary>
-    /// <param name="storyboard">The storyboard model.</param>
+    /// <returns>The reduced storyboard and counts</returns>
+    public static Model.OptimizeReduceCommandsResult ReduceCommands() =>
+        ReduceCommands(new OptimizeReduceCommandsOptions {  });
+
+    /// <summary>
+    /// Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+    /// </summary>
+    /// <param name="storyboard">The storyboard model. Give `text` instead to parse, reduce and (with `exportSettings`) export in one call.</param>
     /// <returns>The reduced storyboard and counts</returns>
     public static Model.OptimizeReduceCommandsResult ReduceCommands(Model.Storyboard storyboard) =>
         ReduceCommands(new OptimizeReduceCommandsOptions { Storyboard = storyboard });
@@ -106,12 +113,35 @@ public abstract class Optimize
     /// <summary>
     /// Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
     /// </summary>
-    /// <param name="storyboard">The storyboard model.</param>
+    /// <param name="storyboard">The storyboard model. Give `text` instead to parse, reduce and (with `exportSettings`) export in one call.</param>
+    /// <param name="sampling">The per-kind sampling (the generate defaults when absent).</param>
+    /// <returns>The reduced storyboard and counts</returns>
+    public static Model.OptimizeReduceCommandsResult ReduceCommands(Model.Storyboard storyboard, Model.CommandSampling sampling) =>
+        ReduceCommands(new OptimizeReduceCommandsOptions { Storyboard = storyboard, Sampling = sampling });
+
+    /// <summary>
+    /// Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+    /// </summary>
+    /// <param name="storyboard">The storyboard model. Give `text` instead to parse, reduce and (with `exportSettings`) export in one call.</param>
+    /// <param name="sampling">The per-kind sampling (the generate defaults when absent).</param>
+    /// <param name="timeStep">The sample step in milliseconds when the sampling sets none (default `16`).</param>
+    /// <returns>The reduced storyboard and counts</returns>
+    public static Model.OptimizeReduceCommandsResult ReduceCommands(Model.Storyboard storyboard, Model.CommandSampling sampling, double? timeStep) =>
+        ReduceCommands(new OptimizeReduceCommandsOptions { Storyboard = storyboard, Sampling = sampling, TimeStep = timeStep });
+
+    /// <summary>
+    /// Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+    /// </summary>
+    /// <param name="storyboard">The storyboard model. Give `text` instead to parse, reduce and (with `exportSettings`) export in one call.</param>
+    /// <param name="sampling">The per-kind sampling (the generate defaults when absent).</param>
+    /// <param name="timeStep">The sample step in milliseconds when the sampling sets none (default `16`).</param>
     /// <param name="options">The remaining options; the positional values above take precedence.</param>
     /// <returns>The reduced storyboard and counts</returns>
-    public static Model.OptimizeReduceCommandsResult ReduceCommands(Model.Storyboard storyboard, OptimizeReduceCommandsOptions options)
+    public static Model.OptimizeReduceCommandsResult ReduceCommands(Model.Storyboard storyboard, Model.CommandSampling sampling, double? timeStep, OptimizeReduceCommandsOptions options)
     {
         options.Storyboard = storyboard;
+        options.Sampling = sampling;
+        options.TimeStep = timeStep;
         return ReduceCommands(options);
     }
 
@@ -120,7 +150,7 @@ public abstract class Optimize
     /// </summary>
     /// <param name="options">`Optimize.reduceCommands`: resample and simplify an existing storyboard's commands with the generate sampling (per kind; loops and triggers kept).</param>
     /// <returns>The reduced storyboard and counts</returns>
-    public static Model.OptimizeReduceCommandsResult ReduceCommands(OptimizeReduceCommandsOptions options) => Api.ReduceCommands(new Model.OptimizeReduceCommandsRequest(easingBake: options.EasingBake, sampling: options.Sampling, storyboard: options.Storyboard, timeStep: options.TimeStep));
+    public static Model.OptimizeReduceCommandsResult ReduceCommands(OptimizeReduceCommandsOptions options) => Api.ReduceCommands(new Model.OptimizeReduceCommandsRequest(detectLoops: options.DetectLoops, easingBake: options.EasingBake, exportSettings: options.ExportSettings, sampling: options.Sampling, storyboard: options.Storyboard, text: options.Text, timeStep: options.TimeStep));
 
     /// <summary>
     /// Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.

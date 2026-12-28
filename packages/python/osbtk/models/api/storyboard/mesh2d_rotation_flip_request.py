@@ -90,6 +90,9 @@ class Mesh2dRotationFlipRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "state",
         ])
 
         _dict = self.model_dump(
@@ -98,7 +101,7 @@ class Mesh2dRotationFlipRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of state
-        if self.state:
+        if self.state is not None:
             _dict['state'] = self.state.to_dict()
         # set to None if flip (nullable) is None
         # and model_fields_set contains the field

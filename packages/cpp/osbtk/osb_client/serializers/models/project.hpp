@@ -117,4 +117,18 @@ inline std::string json(const ArchiveEntry& value) {
     return body;
 }
 
+inline std::string json(const ArchiveFile& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("path", sdk::detail::quote(value.path));
+    add("source", sdk::detail::quote(value.source));
+    body += "}";
+    return body;
+}
+
 } // namespace osbtk::osb_client

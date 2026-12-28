@@ -6,6 +6,29 @@
 
 namespace osbtk::osb_client::detail {
 
+inline Json EngineBase::configure_memory(const EngineConfigureMemoryOptions& options) {
+    return detail::call(configuration(), "Engine.configureMemory", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Json EngineBase::configure_memory(T&& value) {
+    EngineConfigureMemoryOptions positional_options;
+    positional_options.cache_bytes = std::forward<T>(value);
+    return EngineBase::configure_memory(positional_options);
+}
+
+inline Json EngineBase::configure_memory(std::optional<int> cache_bytes, EngineConfigureMemoryOptions positional_options) {
+    positional_options.cache_bytes = cache_bytes;
+    return EngineBase::configure_memory(positional_options);
+}
+
+inline Json EngineBase::memory_usage() {
+    return detail::call(configuration(), "Engine.memoryUsage", "{}");
+}
+
+inline Json EngineBase::release_memory() {
+    return detail::call(configuration(), "Engine.releaseMemory", "{}");
+}
+
 inline std::string EngineBase::version() {
     return impl().version();
 }

@@ -105,6 +105,10 @@ class Node3dAddChildRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "child",
+            "node",
         ])
 
         _dict = self.model_dump(
@@ -113,10 +117,10 @@ class Node3dAddChildRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of child
-        if self.child:
+        if self.child is not None:
             _dict['child'] = self.child.to_dict()
         # override the default output from pydantic by calling `to_dict()` of node
-        if self.node:
+        if self.node is not None:
             _dict['node'] = self.node.to_dict()
         return _dict
 

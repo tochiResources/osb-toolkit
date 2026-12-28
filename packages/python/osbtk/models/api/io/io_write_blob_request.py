@@ -93,6 +93,9 @@ class IoWriteBlobRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "blob",
         ])
 
         _dict = self.model_dump(
@@ -101,7 +104,7 @@ class IoWriteBlobRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of blob
-        if self.blob:
+        if self.blob is not None:
             _dict['blob'] = self.blob.to_dict()
         return _dict
 

@@ -111,6 +111,11 @@ class SpriteGenerateRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "bitmap_size",
+            "context",
+            "projection",
         ])
 
         _dict = self.model_dump(
@@ -119,13 +124,13 @@ class SpriteGenerateRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of bitmap_size
-        if self.bitmap_size:
+        if self.bitmap_size is not None:
             _dict['bitmapSize'] = self.bitmap_size.to_dict()
         # override the default output from pydantic by calling `to_dict()` of context
-        if self.context:
+        if self.context is not None:
             _dict['context'] = self.context.to_dict()
         # override the default output from pydantic by calling `to_dict()` of projection
-        if self.projection:
+        if self.projection is not None:
             _dict['projection'] = self.projection.to_dict()
         return _dict
 

@@ -81,6 +81,10 @@ class SceneTargetRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "scene",
+            "scene3d",
         ])
 
         _dict = self.model_dump(
@@ -89,10 +93,10 @@ class SceneTargetRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of scene
-        if self.scene:
+        if self.scene is not None:
             _dict['scene'] = self.scene.to_dict()
         # override the default output from pydantic by calling `to_dict()` of scene3d
-        if self.scene3d:
+        if self.scene3d is not None:
             _dict['scene3d'] = self.scene3d.to_dict()
         # set to None if layer (nullable) is None
         # and model_fields_set contains the field

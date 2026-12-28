@@ -90,6 +90,9 @@ class AssetManifestRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "assets",
         ])
 
         _dict = self.model_dump(
@@ -99,7 +102,7 @@ class AssetManifestRequest(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in assets (list)
         _items = []
-        if self.assets:
+        if self.assets is not None:
             for _item_assets in self.assets:
                 _items.append(_item_assets.to_dict() if _item_assets is not None else None)
             _dict['assets'] = _items

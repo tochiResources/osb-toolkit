@@ -76,6 +76,9 @@ class AeCurves(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "curves",
         ])
 
         _dict = self.model_dump(
@@ -85,7 +88,7 @@ class AeCurves(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in curves (list of list)
         _items = []
-        if self.curves:
+        if self.curves is not None:
             for _item_curves in self.curves:
                 _items.append(
                      [_inner_item.to_dict() if _inner_item is not None else None for _inner_item in _item_curves] if _item_curves is not None else None

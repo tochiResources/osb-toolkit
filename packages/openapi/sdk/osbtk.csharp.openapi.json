@@ -541,19 +541,34 @@
       "AeBakeResult": {
         "description": "The result of `ImportPlan.bakeAeProject`: the storyboard plus the bake report.",
         "properties": {
+          "osb": {
+            "description": "The baked storyboard as `.osb` text, when `exportSettings` was given.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Osb"
+          },
           "report": {
             "$ref": "#/components/schemas/AeBakeReport",
             "description": "Generated textures, unsupported features, loops and mapped markers.",
             "x-osbtk-sdk-name": "Report"
           },
           "storyboard": {
-            "$ref": "#/components/schemas/Storyboard",
-            "description": "The baked storyboard.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Storyboard",
+                "description": "The baked storyboard (absent when `exportSettings` asked for `osb`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The baked storyboard (absent when `exportSettings` asked for `osb`).",
             "x-osbtk-sdk-name": "Storyboard"
           }
         },
         "required": [
-          "storyboard",
           "report"
         ],
         "type": "object"
@@ -645,6 +660,87 @@
         },
         "type": "object"
       },
+      "AeBuildAepFileRequest": {
+        "description": "`AfterEffects.buildAepFile`: build an `.aep` from a storyboard or an import\nplan and write it to `path` in one call, without returning the document.",
+        "properties": {
+          "options": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeBuildOptions",
+                "description": "Build options."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Build options.",
+            "x-osbtk-sdk-name": "Options"
+          },
+          "path": {
+            "description": "The `.aep` file to write. Missing parent folders are created.",
+            "type": "string",
+            "x-osbtk-sdk-name": "Path"
+          },
+          "plan": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ImportPlan",
+                "description": "An already planned import (alternative to `storyboard`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "An already planned import (alternative to `storyboard`).",
+            "x-osbtk-sdk-name": "Plan"
+          },
+          "storyboard": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Storyboard",
+                "description": "The storyboard model to plan and convert (alternative to `plan`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The storyboard model to plan and convert (alternative to `plan`).",
+            "x-osbtk-sdk-name": "Storyboard"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "AeBuildAepFileResult": {
+        "description": "The result of `AfterEffects.buildAepFile`.",
+        "properties": {
+          "byteLength": {
+            "description": "The size of the written file in bytes.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "ByteLength"
+          },
+          "path": {
+            "description": "The written file.",
+            "type": "string",
+            "x-osbtk-sdk-name": "Path"
+          },
+          "report": {
+            "$ref": "#/components/schemas/AeReport",
+            "description": "What the write changed, dropped or could not represent.",
+            "x-osbtk-sdk-name": "Report"
+          }
+        },
+        "required": [
+          "path",
+          "byteLength",
+          "report"
+        ],
+        "type": "object"
+      },
       "AeBuildAepRequest": {
         "description": "`AfterEffects.buildAep`: build an executable `.aep` document from a\nstoryboard or an import plan.",
         "properties": {
@@ -702,6 +798,15 @@
             ],
             "x-osbtk-sdk-name": "BeatmapPath"
           },
+          "bookmarkMarkers": {
+            "default": null,
+            "description": "Add the `beatmapPath` beatmap's editor bookmarks as comment-less\nmarkers on every composition, for segmenting the timeline (default\n`false`).",
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "BookmarkMarkers"
+          },
           "fps": {
             "default": null,
             "description": "Composition frame rate in frames per second (default `60`).",
@@ -721,6 +826,15 @@
               "null"
             ],
             "x-osbtk-sdk-name": "KeyframeOffsetMs"
+          },
+          "loopExpressions": {
+            "default": null,
+            "description": "Keep storyboard loops (`L` groups) as loops (default `true`): the first\niteration is keyed and a property expression tagged\n`// AeToOsb.loop` repeats it, so baking the project back restores the\n`L` group. Loops that share a channel with other commands in their time\nrange, or that hold `P`/colour commands, are always expanded into\nkeyframes. `false` expands every loop.",
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "LoopExpressions"
           },
           "mapsetPath": {
             "default": null,
@@ -1928,6 +2042,14 @@
           }
         },
         "type": "object"
+      },
+      "AeGeneratorEffectMode": {
+        "description": "How sprite-producing effects (Audio Spectrum/Waveform, CC particle\nsystems, CC Rainfall/Snowfall/Bubbles/Drizzle/Star Burst, Radio Waves,\nFoam, Shatter, Card Dance, CC Pixel Polly, Lightning, Advanced Lightning,\nNumbers, Timecode, Stroke, Write-on, Vegas, Scribble) are baked.",
+        "enum": [
+          "computed",
+          "rasterized"
+        ],
+        "type": "string"
       },
       "AeHueSaturation": {
         "description": "A Hue/Saturation effect's arbitrary data.",
@@ -6026,6 +6148,12 @@
             ],
             "x-osbtk-sdk-name": "ExpressionSampleStepMs"
           },
+          "generatorEffects": {
+            "$ref": "#/components/schemas/AeGeneratorEffectMode",
+            "default": "computed",
+            "description": "How sprite-producing effects (Audio Spectrum/Waveform, CC Particle\nWorld/Systems II/Mr. Mercury, CC Rainfall/Snowfall/Bubbles/Drizzle/Star\nBurst, Radio Waves, Foam, Shatter, Card Dance, CC Pixel Polly,\nLightning, Advanced Lightning, Numbers, Timecode, Stroke, Write-on,\nVegas, Scribble) are baked: `computed` (default)\nturns their parameters into sprites and commands, `rasterized` renders\nthem into textures or animation frames.",
+            "x-osbtk-sdk-name": "GeneratorEffects"
+          },
           "gpuAdapter": {
             "default": null,
             "description": "Preferred GPU adapter name substring.",
@@ -6079,6 +6207,17 @@
               "null"
             ],
             "x-osbtk-sdk-name": "MaxCpuCores"
+          },
+          "maxGeneratedSprites": {
+            "default": null,
+            "description": "Most sprites one computed effect may produce (default 256): bars,\nwaveform samples, pooled particle, bubble, ripple or wave-edge sprites,\nweather items, star discs, layer pieces or cards, bolt segments, glyphs,\nstroke and scribble bars or dabs.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "MaxGeneratedSprites"
           },
           "maxGpuFrames": {
             "default": null,
@@ -7719,6 +7858,26 @@
         "required": [
           "path",
           "size"
+        ],
+        "type": "object"
+      },
+      "ArchiveFile": {
+        "description": "A file added to an archive from disk.",
+        "properties": {
+          "path": {
+            "description": "The relative path inside the archive (forward slashes).",
+            "type": "string",
+            "x-osbtk-sdk-name": "Path"
+          },
+          "source": {
+            "description": "The file to read.",
+            "type": "string",
+            "x-osbtk-sdk-name": "Source"
+          }
+        },
+        "required": [
+          "path",
+          "source"
         ],
         "type": "object"
       },
@@ -51400,6 +51559,42 @@
         ],
         "type": "object"
       },
+      "EngineConfigureMemoryRequest": {
+        "description": "`Engine.configureMemory`: the limits to change; absent fields keep their value.",
+        "properties": {
+          "cacheBytes": {
+            "description": "The most bytes the in-memory caches keep (`0` disables them).",
+            "format": "int64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "CacheBytes"
+          },
+          "recycleBytes": {
+            "description": "Release memory once an idle runtime retains at least this many bytes\n(`0` = never).",
+            "format": "int64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "RecycleBytes"
+          },
+          "recycleIdleMs": {
+            "description": "How long the runtime must be idle before that release, in milliseconds\n(`0` = never).",
+            "format": "int64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "RecycleIdleMs"
+          }
+        },
+        "type": "object"
+      },
       "ErrorResult": {
         "description": "The error envelope returned when an operation fails.",
         "properties": {
@@ -56093,7 +56288,7 @@
             "x-osbtk-sdk-name": "EstimatedText"
           },
           "largestComposition": {
-            "description": "The largest composition: the main driver of the quadratic insertion cost.",
+            "description": "The largest composition (large compositions are slower to open).",
             "minimum": 0,
             "type": "integer",
             "x-osbtk-sdk-name": "LargestComposition"
@@ -56111,6 +56306,14 @@
             },
             "type": "array",
             "x-osbtk-sdk-name": "PerComposition"
+          },
+          "perOsbLayer": {
+            "description": "The estimate of importing each osu! layer on its own, in plan order,\nwith `Samples` last.",
+            "items": {
+              "$ref": "#/components/schemas/ImportEstimateOsbLayer"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "PerOsbLayer"
           },
           "samples": {
             "description": "Sound samples.",
@@ -56150,6 +56353,34 @@
         "required": [
           "name",
           "layers"
+        ],
+        "type": "object"
+      },
+      "ImportEstimateOsbLayer": {
+        "description": "The estimate of importing only one osu! layer (or `Samples`).",
+        "properties": {
+          "estimatedSeconds": {
+            "description": "The estimated wall-clock seconds to import only this layer.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "EstimatedSeconds"
+          },
+          "id": {
+            "description": "`Background`, `Fail`, `Pass`, `Foreground`, `Overlay` or `Samples`.",
+            "type": "string",
+            "x-osbtk-sdk-name": "Id"
+          },
+          "layers": {
+            "description": "The plan layers in it.",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Layers"
+          }
+        },
+        "required": [
+          "id",
+          "layers",
+          "estimatedSeconds"
         ],
         "type": "object"
       },
@@ -56346,14 +56577,27 @@
             "x-osbtk-sdk-name": "Options"
           },
           "storyboard": {
-            "$ref": "#/components/schemas/Storyboard",
-            "description": "The storyboard to import (e.g. from `Parsing.parseStoryboard`).",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Storyboard",
+                "description": "The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give\n`text` instead to parse and plan in one call."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give\n`text` instead to parse and plan in one call.",
             "x-osbtk-sdk-name": "Storyboard"
+          },
+          "text": {
+            "description": "The `.osb` or `.osu` text to parse and plan (alternative to\n`storyboard`), honouring `options.detectLoops`.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Text"
           }
         },
-        "required": [
-          "storyboard"
-        ],
         "type": "object"
       },
       "ImportPlanEstimateRequest": {
@@ -56382,6 +56626,19 @@
       "ImportPlanFromAeProjectRequest": {
         "description": "`ImportPlan.fromAeProject`.",
         "properties": {
+          "exportSettings": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ExportSettings",
+                "description": "`ImportPlan.bakeAeProject` only: also export the baked storyboard as\n`.osb` text with these settings and return `osb` instead of `storyboard`."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`ImportPlan.bakeAeProject` only: also export the baked storyboard as\n`.osb` text with these settings and return `osb` instead of `storyboard`.",
+            "x-osbtk-sdk-name": "ExportSettings"
+          },
           "generate": {
             "oneOf": [
               {
@@ -56409,14 +56666,32 @@
             "x-osbtk-sdk-name": "Options"
           },
           "project": {
-            "$ref": "#/components/schemas/AeProject",
-            "description": "The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeProject",
+                "description": "The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).\nGive `snapshot` instead to parse a live snapshot and bake in one call."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).\nGive `snapshot` instead to parse a live snapshot and bake in one call.",
             "x-osbtk-sdk-name": "Project"
+          },
+          "snapshot": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeLiveSnapshot",
+                "description": "Live After Effects rows to parse with the default parse options\n(alternative to `project`, as `AfterEffects.parseLive` would)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Live After Effects rows to parse with the default parse options\n(alternative to `project`, as `AfterEffects.parseLive` would).",
+            "x-osbtk-sdk-name": "Snapshot"
           }
         },
-        "required": [
-          "project"
-        ],
         "type": "object"
       },
       "ImportPlanLayer": {
@@ -61806,6 +62081,102 @@
         },
         "type": "object"
       },
+      "MemoryLimits": {
+        "description": "The toolkit's memory limits (`Engine.configureMemory`, `Engine.memoryUsage`).",
+        "properties": {
+          "cacheBytes": {
+            "description": "The most bytes the in-memory caches keep (default 256 MiB; `0`\ndisables them).",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "CacheBytes"
+          },
+          "recycleBytes": {
+            "description": "Release memory once an idle runtime retains at least this many bytes\n(default 1 GiB; `0` = never). Native SDKs compare it with the cached\nbytes and drop the caches; the WASM SDK compares it with the reserved\nlinear memory and starts a fresh instance.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "RecycleBytes"
+          },
+          "recycleIdleMs": {
+            "description": "How long the runtime must be idle before that release, in milliseconds\n(default 60000; `0` = never).",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "RecycleIdleMs"
+          }
+        },
+        "required": [
+          "cacheBytes",
+          "recycleBytes",
+          "recycleIdleMs"
+        ],
+        "type": "object"
+      },
+      "MemoryRelease": {
+        "description": "`Engine.releaseMemory`: what was released.",
+        "properties": {
+          "releasedBytes": {
+            "description": "Bytes dropped from the in-memory caches.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "ReleasedBytes"
+          }
+        },
+        "required": [
+          "releasedBytes"
+        ],
+        "type": "object"
+      },
+      "MemoryUsage": {
+        "description": "`Engine.memoryUsage`: what the toolkit holds.",
+        "properties": {
+          "cacheBytes": {
+            "description": "Bytes held by the in-memory caches.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "CacheBytes"
+          },
+          "cacheEntries": {
+            "description": "Entries in the in-memory caches.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "CacheEntries"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/MemoryLimits",
+            "description": "The current limits.",
+            "x-osbtk-sdk-name": "Limits"
+          },
+          "openHandles": {
+            "description": "Open stateful handles (SQLite databases, streams, call sessions) that a\nruntime restart would lose.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "OpenHandles"
+          },
+          "reservedBytes": {
+            "description": "The reserved memory where the platform reports it (the WASM linear\nmemory size); absent on native targets.",
+            "format": "int64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "ReservedBytes"
+          }
+        },
+        "required": [
+          "cacheBytes",
+          "cacheEntries",
+          "openHandles",
+          "limits"
+        ],
+        "type": "object"
+      },
       "Mesh2d": {
         "description": "An indexed mesh leaf inside a 2D scene.",
         "properties": {
@@ -67158,6 +67529,14 @@
       "OptimizeReduceCommandsRequest": {
         "description": "`Optimize.reduceCommands`: resample and simplify an existing storyboard's\ncommands with the generate sampling (per kind; loops and triggers kept).",
         "properties": {
+          "detectLoops": {
+            "description": "Detect repeating commands as loops when parsing `text` (default `true`).",
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "DetectLoops"
+          },
           "easingBake": {
             "oneOf": [
               {
@@ -67170,6 +67549,19 @@
             ],
             "description": "Converts selected easings into sampled linear commands (disabled by default).",
             "x-osbtk-sdk-name": "EasingBake"
+          },
+          "exportSettings": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ExportSettings",
+                "description": "Export the reduced storyboard as `.osb` text with these settings and\nreturn `osb` instead of `storyboard`."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Export the reduced storyboard as `.osb` text with these settings and\nreturn `osb` instead of `storyboard`.",
+            "x-osbtk-sdk-name": "ExportSettings"
           },
           "sampling": {
             "oneOf": [
@@ -67185,9 +67577,25 @@
             "x-osbtk-sdk-name": "Sampling"
           },
           "storyboard": {
-            "$ref": "#/components/schemas/Storyboard",
-            "description": "The storyboard model.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Storyboard",
+                "description": "The storyboard model. Give `text` instead to parse, reduce and (with\n`exportSettings`) export in one call."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The storyboard model. Give `text` instead to parse, reduce and (with\n`exportSettings`) export in one call.",
             "x-osbtk-sdk-name": "Storyboard"
+          },
+          "text": {
+            "description": "`.osb` or `.osu` text to parse (alternative to `storyboard`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Text"
           },
           "timeStep": {
             "description": "The sample step in milliseconds when the sampling sets none (default `16`).",
@@ -67199,9 +67607,6 @@
             "x-osbtk-sdk-name": "TimeStep"
           }
         },
-        "required": [
-          "storyboard"
-        ],
         "type": "object"
       },
       "OptimizeReduceCommandsResult": {
@@ -67225,14 +67630,29 @@
             "type": "integer",
             "x-osbtk-sdk-name": "CommandsBefore"
           },
+          "osb": {
+            "description": "The reduced storyboard as `.osb` text, when `exportSettings` was given.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Osb"
+          },
           "storyboard": {
-            "$ref": "#/components/schemas/Storyboard",
-            "description": "The storyboard with reduced commands.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Storyboard",
+                "description": "The storyboard with reduced commands (absent when `exportSettings` asked\nfor `osb`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The storyboard with reduced commands (absent when `exportSettings` asked\nfor `osb`).",
             "x-osbtk-sdk-name": "Storyboard"
           }
         },
         "required": [
-          "storyboard",
           "commandsBefore",
           "commandsAfter",
           "channelsReduced"
@@ -68652,6 +69072,14 @@
             },
             "type": "array",
             "x-osbtk-sdk-name": "ExtraEntries"
+          },
+          "extraFiles": {
+            "description": "Extra files read from disk (e.g. a large After Effects project), so\ntheir bytes are not sent with the request. They replace collected\nfiles and `extra_entries` with the same path.",
+            "items": {
+              "$ref": "#/components/schemas/ArchiveFile"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "ExtraFiles"
           },
           "level": {
             "description": "The gzip level (0-9, default 6).",
@@ -79936,6 +80364,76 @@
                 "name": "moreOptions",
                 "type": "Options (positional values take precedence)",
                 "fields": [
+                  "plan",
+                  "storyboard"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/AfterEffects.buildAepFile": {
+      "post": {
+        "description": "Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.",
+        "operationId": "AfterEffects.buildAepFile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AeBuildAepFileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AeBuildAepFileResult"
+                }
+              }
+            },
+            "description": "The written path, size and loss report"
+          }
+        },
+        "tags": [
+          "AfterEffects"
+        ],
+        "summary": "Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.",
+        "x-osbtk-sdk-method": {
+          "class": "AfterEffects",
+          "method": "BuildAepFile",
+          "static": true,
+          "runtime": false,
+          "options": "AeBuildAepFileOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "path",
+                  "fields": [
+                    "path"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "path",
+                  "fields": [
+                    "path"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "Options (positional values take precedence)",
+                "fields": [
+                  "options",
                   "plan",
                   "storyboard"
                 ]
@@ -100974,6 +101472,134 @@
         }
       }
     },
+    "/bridge/Engine.configureMemory": {
+      "post": {
+        "description": "Change the process-wide memory limits: the cache cap (applied at once) and when an idle runtime releases retained memory. Native SDKs drop their caches; the WASM SDK starts a fresh instance when no handle is open. Absent fields keep their value.",
+        "operationId": "Engine.configureMemory",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EngineConfigureMemoryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryLimits"
+                }
+              }
+            },
+            "description": "The effective limits"
+          }
+        },
+        "tags": [
+          "Engine"
+        ],
+        "summary": "Change the process-wide memory limits: the cache cap (applied at once) and when an idle runtime releases retained memory. Native SDKs drop their caches; the WASM SDK starts a fresh instance when no handle is open. Absent fields keep their value.",
+        "x-osbtk-sdk-method": {
+          "class": "Engine",
+          "method": "ConfigureMemory",
+          "static": true,
+          "runtime": false,
+          "options": "EngineConfigureMemoryOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "cacheBytes",
+                  "fields": [
+                    "cacheBytes"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "cacheBytes",
+                  "fields": [
+                    "cacheBytes"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "Options (positional values take precedence)",
+                "fields": [
+                  "recycleBytes",
+                  "recycleIdleMs"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/Engine.memoryUsage": {
+      "post": {
+        "description": "Report what the toolkit holds in memory: cached bytes and entries, the reserved WASM linear memory (WASM only), open stateful handles and the current memory limits.",
+        "operationId": "Engine.memoryUsage",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryUsage"
+                }
+              }
+            },
+            "description": "The memory usage"
+          }
+        },
+        "tags": [
+          "Engine"
+        ],
+        "summary": "Report what the toolkit holds in memory: cached bytes and entries, the reserved WASM linear memory (WASM only), open stateful handles and the current memory limits.",
+        "x-osbtk-sdk-method": {
+          "class": "Engine",
+          "method": "MemoryUsage",
+          "static": true,
+          "runtime": false
+        }
+      }
+    },
+    "/bridge/Engine.releaseMemory": {
+      "post": {
+        "description": "Drop the toolkit's in-memory caches now (disk caches are kept).",
+        "operationId": "Engine.releaseMemory",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryRelease"
+                }
+              }
+            },
+            "description": "The released bytes"
+          }
+        },
+        "tags": [
+          "Engine"
+        ],
+        "summary": "Drop the toolkit's in-memory caches now (disk caches are kept).",
+        "x-osbtk-sdk-method": {
+          "class": "Engine",
+          "method": "ReleaseMemory",
+          "static": true,
+          "runtime": false
+        }
+      }
+    },
     "/bridge/Engine.version": {
       "post": {
         "description": "Return the native osbTK engine version string.",
@@ -113933,6 +114559,9 @@
           "options": "ImportPlanFromAeProjectOptions",
           "overloads": [
             {
+              "parameters": []
+            },
+            {
               "parameters": [
                 {
                   "name": "project",
@@ -113979,6 +114608,36 @@
                   ]
                 }
               ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "project",
+                  "fields": [
+                    "project"
+                  ]
+                },
+                {
+                  "name": "options",
+                  "fields": [
+                    "options"
+                  ]
+                },
+                {
+                  "name": "generate",
+                  "fields": [
+                    "generate"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "moreOptions",
+                "type": "Options (positional values take precedence)",
+                "fields": [
+                  "exportSettings",
+                  "snapshot"
+                ]
+              }
             }
           ]
         }
@@ -114091,6 +114750,9 @@
           "options": "ImportPlanCreateOptions",
           "overloads": [
             {
+              "parameters": []
+            },
+            {
               "parameters": [
                 {
                   "name": "storyboard",
@@ -114107,13 +114769,35 @@
                   "fields": [
                     "storyboard"
                   ]
+                },
+                {
+                  "name": "options",
+                  "fields": [
+                    "options"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "storyboard",
+                  "fields": [
+                    "storyboard"
+                  ]
+                },
+                {
+                  "name": "options",
+                  "fields": [
+                    "options"
+                  ]
                 }
               ],
               "options": {
-                "name": "options",
+                "name": "moreOptions",
                 "type": "Options (positional values take precedence)",
                 "fields": [
-                  "options"
+                  "text"
                 ]
               }
             }
@@ -114227,6 +114911,9 @@
           "options": "ImportPlanFromAeProjectOptions",
           "overloads": [
             {
+              "parameters": []
+            },
+            {
               "parameters": [
                 {
                   "name": "project",
@@ -114273,6 +114960,36 @@
                   ]
                 }
               ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "project",
+                  "fields": [
+                    "project"
+                  ]
+                },
+                {
+                  "name": "options",
+                  "fields": [
+                    "options"
+                  ]
+                },
+                {
+                  "name": "generate",
+                  "fields": [
+                    "generate"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "moreOptions",
+                "type": "Options (positional values take precedence)",
+                "fields": [
+                  "exportSettings",
+                  "snapshot"
+                ]
+              }
             }
           ]
         }
@@ -125599,6 +126316,9 @@
           "options": "OptimizeReduceCommandsOptions",
           "overloads": [
             {
+              "parameters": []
+            },
+            {
               "parameters": [
                 {
                   "name": "storyboard",
@@ -125615,15 +126335,66 @@
                   "fields": [
                     "storyboard"
                   ]
+                },
+                {
+                  "name": "sampling",
+                  "fields": [
+                    "sampling"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "storyboard",
+                  "fields": [
+                    "storyboard"
+                  ]
+                },
+                {
+                  "name": "sampling",
+                  "fields": [
+                    "sampling"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "storyboard",
+                  "fields": [
+                    "storyboard"
+                  ]
+                },
+                {
+                  "name": "sampling",
+                  "fields": [
+                    "sampling"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
                 }
               ],
               "options": {
                 "name": "options",
                 "type": "Options (positional values take precedence)",
                 "fields": [
+                  "detectLoops",
                   "easingBake",
-                  "sampling",
-                  "timeStep"
+                  "exportSettings",
+                  "text"
                 ]
               }
             }
@@ -128274,6 +129045,7 @@
                 "type": "Options (positional values take precedence)",
                 "fields": [
                   "extraEntries",
+                  "extraFiles",
                   "level",
                   "manifestFile",
                   "output"

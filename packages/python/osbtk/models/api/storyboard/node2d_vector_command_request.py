@@ -111,6 +111,12 @@ class Node2dVectorCommandRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "easing",
+            "end",
+            "object",
+            "start",
         ])
 
         _dict = self.model_dump(
@@ -119,16 +125,16 @@ class Node2dVectorCommandRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of easing
-        if self.easing:
+        if self.easing is not None:
             _dict['easing'] = self.easing.to_dict()
         # override the default output from pydantic by calling `to_dict()` of end
-        if self.end:
+        if self.end is not None:
             _dict['end'] = self.end.to_dict()
         # override the default output from pydantic by calling `to_dict()` of object
-        if self.object:
+        if self.object is not None:
             _dict['object'] = self.object.to_dict()
         # override the default output from pydantic by calling `to_dict()` of start
-        if self.start:
+        if self.start is not None:
             _dict['start'] = self.start.to_dict()
         # set to None if object (nullable) is None
         # and model_fields_set contains the field

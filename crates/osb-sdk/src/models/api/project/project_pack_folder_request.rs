@@ -17,6 +17,9 @@ pub struct ProjectPackFolderRequest {
     /// Extra files (e.g. the After Effects project), replacing collected files with the same path.
     #[serde(rename = "extraEntries", skip_serializing_if = "Option::is_none")]
     pub extra_entries: Option<Vec<models::ArchiveEntry>>,
+    /// Extra files read from disk (e.g. a large After Effects project), so their bytes are not sent with the request. They replace collected files and `extra_entries` with the same path.
+    #[serde(rename = "extraFiles", skip_serializing_if = "Option::is_none")]
+    pub extra_files: Option<Vec<models::ArchiveFile>>,
     /// The gzip level (0-9, default 6).
     #[serde(
         rename = "level",
@@ -51,6 +54,7 @@ impl ProjectPackFolderRequest {
     pub fn new(root: String) -> ProjectPackFolderRequest {
         ProjectPackFolderRequest {
             extra_entries: None,
+            extra_files: None,
             level: None,
             manifest_file: None,
             output: None,

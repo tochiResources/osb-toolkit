@@ -21,7 +21,7 @@ from osbtk.models.storyboard.node2d import Node2d
 from osbtk.models.storyboard.storyboard_layer import StoryboardLayer
 from osbtk.models.storyboard.storyboard_sprite import StoryboardSprite
 from pydantic import StrictStr, Field
-from typing import Union, List, Set, Optional, Dict
+from typing import ClassVar, Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
 NODE2DCHILD_ONE_OF_SCHEMAS = ["Node2d", "StoryboardLayer", "StoryboardSprite"]
@@ -37,7 +37,7 @@ class Node2dChild(BaseModel):
     # data type: Node2d
     oneof_schema_3_validator: Optional[Node2d] = Field(default=None, description="An existing 2D scene node.")
     actual_instance: Optional[Union[Node2d, StoryboardLayer, StoryboardSprite]] = None
-    one_of_schemas: Set[str] = { "Node2d", "StoryboardLayer", "StoryboardSprite" }
+    one_of_schemas: ClassVar[Set[str]] = { "Node2d", "StoryboardLayer", "StoryboardSprite" }
 
     model_config = ConfigDict(
         validate_assignment=True,

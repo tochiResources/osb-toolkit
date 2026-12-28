@@ -105,6 +105,9 @@ class StoryboardTrigger(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "commands",
         ])
 
         _dict = self.model_dump(
@@ -114,7 +117,7 @@ class StoryboardTrigger(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in commands (list)
         _items = []
-        if self.commands:
+        if self.commands is not None:
             for _item_commands in self.commands:
                 _items.append(_item_commands.to_dict() if _item_commands is not None else None)
             _dict['commands'] = _items

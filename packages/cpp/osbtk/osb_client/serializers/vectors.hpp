@@ -626,6 +626,12 @@ inline std::string json(const std::vector<ArchiveEntry>& value) {
     });
 }
 
+inline std::string json(const std::vector<ArchiveFile>& value) {
+    return detail::array_json(value, [](const ArchiveFile& item) {
+        return json(item);
+    });
+}
+
 inline std::string json(const std::vector<Shape>& value) {
     return detail::array_json(value, [](const Shape& item) {
         return json(item);

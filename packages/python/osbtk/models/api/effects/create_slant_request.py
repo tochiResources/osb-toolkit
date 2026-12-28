@@ -82,6 +82,10 @@ class CreateSlantRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "color",
+            "floor",
         ])
 
         _dict = self.model_dump(
@@ -90,10 +94,10 @@ class CreateSlantRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of color
-        if self.color:
+        if self.color is not None:
             _dict['color'] = self.color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of floor
-        if self.floor:
+        if self.floor is not None:
             _dict['floor'] = self.floor.to_dict()
         # set to None if color (nullable) is None
         # and model_fields_set contains the field

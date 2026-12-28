@@ -106,6 +106,29 @@ class Camera3d(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "children",
+            "color",
+            "dof_focus",
+            "dof_max_blur",
+            "dof_range",
+            "far_clip",
+            "far_fade",
+            "horizontal_fov",
+            "near_clip",
+            "near_fade",
+            "occlusion",
+            "opacity",
+            "position",
+            "roll",
+            "scale",
+            "target",
+            "timeline",
+            "up",
+            "vertical_fov",
+            "view_height",
+            "z_depth",
         ])
 
         _dict = self.model_dump(
@@ -115,121 +138,121 @@ class Camera3d(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in children (list)
         _items = []
-        if self.children:
+        if self.children is not None:
             for _item_children in self.children:
                 _items.append(_item_children.to_dict() if _item_children is not None else None)
             _dict['children'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in color (list)
         _items = []
-        if self.color:
+        if self.color is not None:
             for _item_color in self.color:
                 _items.append(_item_color.to_dict() if _item_color is not None else None)
             _dict['color'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in dof_focus (list)
         _items = []
-        if self.dof_focus:
+        if self.dof_focus is not None:
             for _item_dof_focus in self.dof_focus:
                 _items.append(_item_dof_focus.to_dict() if _item_dof_focus is not None else None)
             _dict['dofFocus'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in dof_max_blur (list)
         _items = []
-        if self.dof_max_blur:
+        if self.dof_max_blur is not None:
             for _item_dof_max_blur in self.dof_max_blur:
                 _items.append(_item_dof_max_blur.to_dict() if _item_dof_max_blur is not None else None)
             _dict['dofMaxBlur'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in dof_range (list)
         _items = []
-        if self.dof_range:
+        if self.dof_range is not None:
             for _item_dof_range in self.dof_range:
                 _items.append(_item_dof_range.to_dict() if _item_dof_range is not None else None)
             _dict['dofRange'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in far_clip (list)
         _items = []
-        if self.far_clip:
+        if self.far_clip is not None:
             for _item_far_clip in self.far_clip:
                 _items.append(_item_far_clip.to_dict() if _item_far_clip is not None else None)
             _dict['farClip'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in far_fade (list)
         _items = []
-        if self.far_fade:
+        if self.far_fade is not None:
             for _item_far_fade in self.far_fade:
                 _items.append(_item_far_fade.to_dict() if _item_far_fade is not None else None)
             _dict['farFade'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in horizontal_fov (list)
         _items = []
-        if self.horizontal_fov:
+        if self.horizontal_fov is not None:
             for _item_horizontal_fov in self.horizontal_fov:
                 _items.append(_item_horizontal_fov.to_dict() if _item_horizontal_fov is not None else None)
             _dict['horizontalFov'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in near_clip (list)
         _items = []
-        if self.near_clip:
+        if self.near_clip is not None:
             for _item_near_clip in self.near_clip:
                 _items.append(_item_near_clip.to_dict() if _item_near_clip is not None else None)
             _dict['nearClip'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in near_fade (list)
         _items = []
-        if self.near_fade:
+        if self.near_fade is not None:
             for _item_near_fade in self.near_fade:
                 _items.append(_item_near_fade.to_dict() if _item_near_fade is not None else None)
             _dict['nearFade'] = _items
         # override the default output from pydantic by calling `to_dict()` of occlusion
-        if self.occlusion:
+        if self.occlusion is not None:
             _dict['occlusion'] = self.occlusion.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in opacity (list)
         _items = []
-        if self.opacity:
+        if self.opacity is not None:
             for _item_opacity in self.opacity:
                 _items.append(_item_opacity.to_dict() if _item_opacity is not None else None)
             _dict['opacity'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in position (list)
         _items = []
-        if self.position:
+        if self.position is not None:
             for _item_position in self.position:
                 _items.append(_item_position.to_dict() if _item_position is not None else None)
             _dict['position'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in roll (list)
         _items = []
-        if self.roll:
+        if self.roll is not None:
             for _item_roll in self.roll:
                 _items.append(_item_roll.to_dict() if _item_roll is not None else None)
             _dict['roll'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in scale (list)
         _items = []
-        if self.scale:
+        if self.scale is not None:
             for _item_scale in self.scale:
                 _items.append(_item_scale.to_dict() if _item_scale is not None else None)
             _dict['scale'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in target (list)
         _items = []
-        if self.target:
+        if self.target is not None:
             for _item_target in self.target:
                 _items.append(_item_target.to_dict() if _item_target is not None else None)
             _dict['target'] = _items
         # override the default output from pydantic by calling `to_dict()` of timeline
-        if self.timeline:
+        if self.timeline is not None:
             _dict['timeline'] = self.timeline.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in up (list)
         _items = []
-        if self.up:
+        if self.up is not None:
             for _item_up in self.up:
                 _items.append(_item_up.to_dict() if _item_up is not None else None)
             _dict['up'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in vertical_fov (list)
         _items = []
-        if self.vertical_fov:
+        if self.vertical_fov is not None:
             for _item_vertical_fov in self.vertical_fov:
                 _items.append(_item_vertical_fov.to_dict() if _item_vertical_fov is not None else None)
             _dict['verticalFov'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in view_height (list)
         _items = []
-        if self.view_height:
+        if self.view_height is not None:
             for _item_view_height in self.view_height:
                 _items.append(_item_view_height.to_dict() if _item_view_height is not None else None)
             _dict['viewHeight'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in z_depth (list)
         _items = []
-        if self.z_depth:
+        if self.z_depth is not None:
             for _item_z_depth in self.z_depth:
                 _items.append(_item_z_depth.to_dict() if _item_z_depth is not None else None)
             _dict['zDepth'] = _items

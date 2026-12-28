@@ -79,6 +79,11 @@ class CreateTritoneRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "highlights",
+            "midtones",
+            "shadows",
         ])
 
         _dict = self.model_dump(
@@ -87,13 +92,13 @@ class CreateTritoneRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of highlights
-        if self.highlights:
+        if self.highlights is not None:
             _dict['highlights'] = self.highlights.to_dict()
         # override the default output from pydantic by calling `to_dict()` of midtones
-        if self.midtones:
+        if self.midtones is not None:
             _dict['midtones'] = self.midtones.to_dict()
         # override the default output from pydantic by calling `to_dict()` of shadows
-        if self.shadows:
+        if self.shadows is not None:
             _dict['shadows'] = self.shadows.to_dict()
         # set to None if blend (nullable) is None
         # and model_fields_set contains the field

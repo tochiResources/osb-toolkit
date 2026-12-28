@@ -103,6 +103,10 @@ class TextUnitsResult(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "metrics",
+            "units",
         ])
 
         _dict = self.model_dump(
@@ -111,11 +115,11 @@ class TextUnitsResult(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of metrics
-        if self.metrics:
+        if self.metrics is not None:
             _dict['metrics'] = self.metrics.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in units (list)
         _items = []
-        if self.units:
+        if self.units is not None:
             for _item_units in self.units:
                 _items.append(_item_units.to_dict() if _item_units is not None else None)
             _dict['units'] = _items

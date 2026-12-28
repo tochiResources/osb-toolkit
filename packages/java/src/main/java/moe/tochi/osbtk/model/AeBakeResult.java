@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import moe.tochi.osbtk.model.AeBakeReport;
 import moe.tochi.osbtk.model.Storyboard;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -53,6 +54,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class AeBakeResult {
+  public static final String SERIALIZED_NAME_OSB = "osb";
+  @SerializedName(SERIALIZED_NAME_OSB)
+  @javax.annotation.Nullable
+  private String osb;
+
   public static final String SERIALIZED_NAME_REPORT = "report";
   @SerializedName(SERIALIZED_NAME_REPORT)
   @javax.annotation.Nonnull
@@ -60,7 +66,7 @@ public class AeBakeResult {
 
   public static final String SERIALIZED_NAME_STORYBOARD = "storyboard";
   @SerializedName(SERIALIZED_NAME_STORYBOARD)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Storyboard storyboard;
 
   public AeBakeResult() {
@@ -69,12 +75,29 @@ public class AeBakeResult {
    * Creates a new {@code AeBakeResult} with its required fields populated.
    *
    * @param report the report value
-   * @param storyboard the storyboard value
    */
-  public AeBakeResult(AeBakeReport report, Storyboard storyboard) {
+  public AeBakeResult(AeBakeReport report) {
     this.report = java.util.Objects.requireNonNull(report, "report");
-    this.storyboard = java.util.Objects.requireNonNull(storyboard, "storyboard");
   }
+
+  public AeBakeResult osb(@javax.annotation.Nullable String osb) {
+    this.osb = osb;
+    return this;
+  }
+
+  /**
+   * The baked storyboard as &#x60;.osb&#x60; text, when &#x60;exportSettings&#x60; was given.
+   * @return osb
+   */
+  @javax.annotation.Nullable
+  public String getOsb() {
+    return osb;
+  }
+
+  public void setOsb(@javax.annotation.Nullable String osb) {
+    this.osb = osb;
+  }
+
 
   public AeBakeResult report(@javax.annotation.Nonnull AeBakeReport report) {
     this.report = report;
@@ -95,21 +118,21 @@ public class AeBakeResult {
   }
 
 
-  public AeBakeResult storyboard(@javax.annotation.Nonnull Storyboard storyboard) {
+  public AeBakeResult storyboard(@javax.annotation.Nullable Storyboard storyboard) {
     this.storyboard = storyboard;
     return this;
   }
 
   /**
-   * The baked storyboard.
+   * The baked storyboard (absent when &#x60;exportSettings&#x60; asked for &#x60;osb&#x60;).
    * @return storyboard
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Storyboard getStoryboard() {
     return storyboard;
   }
 
-  public void setStoryboard(@javax.annotation.Nonnull Storyboard storyboard) {
+  public void setStoryboard(@javax.annotation.Nullable Storyboard storyboard) {
     this.storyboard = storyboard;
   }
 
@@ -124,19 +147,32 @@ public class AeBakeResult {
       return false;
     }
     AeBakeResult aeBakeResult = (AeBakeResult) o;
-    return Objects.equals(this.report, aeBakeResult.report) &&
+    return Objects.equals(this.osb, aeBakeResult.osb) &&
+        Objects.equals(this.report, aeBakeResult.report) &&
         Objects.equals(this.storyboard, aeBakeResult.storyboard);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(report, storyboard);
+    return Objects.hash(osb, report, storyboard);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AeBakeResult {\n");
+    sb.append("    osb: ").append(toIndentedString(osb)).append("\n");
     sb.append("    report: ").append(toIndentedString(report)).append("\n");
     sb.append("    storyboard: ").append(toIndentedString(storyboard)).append("\n");
     sb.append("}");
@@ -157,10 +193,10 @@ public class AeBakeResult {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("report", "storyboard"));
+    openapiFields = new HashSet<String>(Arrays.asList("osb", "report", "storyboard"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("report", "storyboard"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("report"));
   }
 
   /**
@@ -191,10 +227,15 @@ public class AeBakeResult {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("osb") != null && !jsonObj.get("osb").isJsonNull()) && !jsonObj.get("osb").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `osb` to be a primitive type in the JSON string but got `%s`", jsonObj.get("osb").toString()));
+      }
       // validate the required field `report`
       AeBakeReport.validateJsonElement(jsonObj.get("report"));
-      // validate the required field `storyboard`
-      Storyboard.validateJsonElement(jsonObj.get("storyboard"));
+      // validate the optional field `storyboard`
+      if (jsonObj.get("storyboard") != null && !jsonObj.get("storyboard").isJsonNull()) {
+        Storyboard.validateJsonElement(jsonObj.get("storyboard"));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

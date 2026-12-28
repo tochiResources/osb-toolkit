@@ -38,6 +38,16 @@ struct Box2SizeOptions {
     Box2 value = {};
 };
 
+/// `Engine.configureMemory`: the limits to change; absent fields keep their value.
+struct EngineConfigureMemoryOptions {
+    /// The most bytes the in-memory caches keep (`0` disables them).
+    std::optional<int> cache_bytes;
+    /// Release memory once an idle runtime retains at least this many bytes (`0` = never).
+    std::optional<int> recycle_bytes;
+    /// How long the runtime must be idle before that release, in milliseconds (`0` = never).
+    std::optional<int> recycle_idle_ms;
+};
+
 /// Return the absolute value.
 struct MathAbsOptions {
     /// The scalar operand.

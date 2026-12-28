@@ -107,6 +107,24 @@ class CreateVRColorGradientsRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "color1",
+            "color2",
+            "color3",
+            "color4",
+            "color5",
+            "color6",
+            "color7",
+            "color8",
+            "point1",
+            "point2",
+            "point3",
+            "point4",
+            "point5",
+            "point6",
+            "point7",
+            "point8",
         ])
 
         _dict = self.model_dump(
@@ -115,52 +133,52 @@ class CreateVRColorGradientsRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of color1
-        if self.color1:
+        if self.color1 is not None:
             _dict['color1'] = self.color1.to_dict()
         # override the default output from pydantic by calling `to_dict()` of color2
-        if self.color2:
+        if self.color2 is not None:
             _dict['color2'] = self.color2.to_dict()
         # override the default output from pydantic by calling `to_dict()` of color3
-        if self.color3:
+        if self.color3 is not None:
             _dict['color3'] = self.color3.to_dict()
         # override the default output from pydantic by calling `to_dict()` of color4
-        if self.color4:
+        if self.color4 is not None:
             _dict['color4'] = self.color4.to_dict()
         # override the default output from pydantic by calling `to_dict()` of color5
-        if self.color5:
+        if self.color5 is not None:
             _dict['color5'] = self.color5.to_dict()
         # override the default output from pydantic by calling `to_dict()` of color6
-        if self.color6:
+        if self.color6 is not None:
             _dict['color6'] = self.color6.to_dict()
         # override the default output from pydantic by calling `to_dict()` of color7
-        if self.color7:
+        if self.color7 is not None:
             _dict['color7'] = self.color7.to_dict()
         # override the default output from pydantic by calling `to_dict()` of color8
-        if self.color8:
+        if self.color8 is not None:
             _dict['color8'] = self.color8.to_dict()
         # override the default output from pydantic by calling `to_dict()` of point1
-        if self.point1:
+        if self.point1 is not None:
             _dict['point1'] = self.point1.to_dict()
         # override the default output from pydantic by calling `to_dict()` of point2
-        if self.point2:
+        if self.point2 is not None:
             _dict['point2'] = self.point2.to_dict()
         # override the default output from pydantic by calling `to_dict()` of point3
-        if self.point3:
+        if self.point3 is not None:
             _dict['point3'] = self.point3.to_dict()
         # override the default output from pydantic by calling `to_dict()` of point4
-        if self.point4:
+        if self.point4 is not None:
             _dict['point4'] = self.point4.to_dict()
         # override the default output from pydantic by calling `to_dict()` of point5
-        if self.point5:
+        if self.point5 is not None:
             _dict['point5'] = self.point5.to_dict()
         # override the default output from pydantic by calling `to_dict()` of point6
-        if self.point6:
+        if self.point6 is not None:
             _dict['point6'] = self.point6.to_dict()
         # override the default output from pydantic by calling `to_dict()` of point7
-        if self.point7:
+        if self.point7 is not None:
             _dict['point7'] = self.point7.to_dict()
         # override the default output from pydantic by calling `to_dict()` of point8
-        if self.point8:
+        if self.point8 is not None:
             _dict['point8'] = self.point8.to_dict()
         # set to None if blend (nullable) is None
         # and model_fields_set contains the field

@@ -6,8 +6,10 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.ImportPlanAPI;
 import moe.tochi.osbtk.model.AeBakeResult;
+import moe.tochi.osbtk.model.AeLiveSnapshot;
 import moe.tochi.osbtk.model.AeProject;
 import moe.tochi.osbtk.model.AeStoryboardOptions;
+import moe.tochi.osbtk.model.ExportSettings;
 import moe.tochi.osbtk.model.GenerateOptions;
 import moe.tochi.osbtk.model.ImportEstimate;
 import moe.tochi.osbtk.model.ImportPlanBaseNameRequest;
@@ -39,7 +41,16 @@ public abstract class ImportPlan {
     /**
      * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
      *
-     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+     * @return The storyboard and bake report
+     */
+    public static moe.tochi.osbtk.model.AeBakeResult bakeAeProject() throws ApiException {
+        return bakeAeProject(ImportPlanFromAeProjectOptions.builder().build());
+    }
+
+    /**
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     *
+     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
      *
      * @return The storyboard and bake report
      */
@@ -50,7 +61,7 @@ public abstract class ImportPlan {
     /**
      * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
      *
-     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
      * @param options The baking options.
      *
      * @return The storyboard and bake report
@@ -62,7 +73,7 @@ public abstract class ImportPlan {
     /**
      * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
      *
-     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
      * @param options The baking options.
      * @param generate Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops.
      *
@@ -75,15 +86,31 @@ public abstract class ImportPlan {
     /**
      * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
      *
+     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
+     * @param options The baking options.
+     * @param generate Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops.
+     * @param moreOptions A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The storyboard and bake report
+     */
+    public static moe.tochi.osbtk.model.AeBakeResult bakeAeProject(AeProject project, AeStoryboardOptions options, GenerateOptions generate, ImportPlanFromAeProjectOptions.Builder moreOptions) throws ApiException {
+        return bakeAeProject(moreOptions.project(project).options(options).generate(generate).build());
+    }
+
+    /**
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     *
      * @param options `ImportPlan.fromAeProject`.
      *
      * @return The storyboard and bake report
      */
     public static moe.tochi.osbtk.model.AeBakeResult bakeAeProject(ImportPlanFromAeProjectOptions options) throws ApiException {
         return new ImportPlanAPI(configuration()).bakeAeProject(new ImportPlanFromAeProjectRequest()
+            .exportSettings(options.exportSettings)
             .generate(options.generate)
             .options(options.options)
-            .project(options.project));
+            .project(options.project)
+            .snapshot(options.snapshot));
     }
 
     /**
@@ -126,7 +153,16 @@ public abstract class ImportPlan {
     /**
      * Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
      *
-     * @param storyboard The storyboard to import (e.g. from `Parsing.parseStoryboard`).
+     * @return The import plan
+     */
+    public static moe.tochi.osbtk.model.ImportPlan create() throws ApiException {
+        return create(ImportPlanCreateOptions.builder().build());
+    }
+
+    /**
+     * Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
+     *
+     * @param storyboard The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give `text` instead to parse and plan in one call.
      *
      * @return The import plan
      */
@@ -137,13 +173,26 @@ public abstract class ImportPlan {
     /**
      * Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
      *
-     * @param storyboard The storyboard to import (e.g. from `Parsing.parseStoryboard`).
-     * @param options A builder holding the remaining options; the positional values above take precedence.
+     * @param storyboard The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give `text` instead to parse and plan in one call.
+     * @param options The plan options.
      *
      * @return The import plan
      */
-    public static moe.tochi.osbtk.model.ImportPlan create(Storyboard storyboard, ImportPlanCreateOptions.Builder options) throws ApiException {
-        return create(options.storyboard(storyboard).build());
+    public static moe.tochi.osbtk.model.ImportPlan create(Storyboard storyboard, ImportPlanOptions options) throws ApiException {
+        return create(ImportPlanCreateOptions.builder().storyboard(storyboard).options(options).build());
+    }
+
+    /**
+     * Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
+     *
+     * @param storyboard The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give `text` instead to parse and plan in one call.
+     * @param options The plan options.
+     * @param moreOptions A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The import plan
+     */
+    public static moe.tochi.osbtk.model.ImportPlan create(Storyboard storyboard, ImportPlanOptions options, ImportPlanCreateOptions.Builder moreOptions) throws ApiException {
+        return create(moreOptions.storyboard(storyboard).options(options).build());
     }
 
     /**
@@ -156,7 +205,8 @@ public abstract class ImportPlan {
     public static moe.tochi.osbtk.model.ImportPlan create(ImportPlanCreateOptions options) throws ApiException {
         return new ImportPlanAPI(configuration()).create(new ImportPlanCreateRequest()
             .options(options.options)
-            .storyboard(options.storyboard));
+            .storyboard(options.storyboard)
+            .text(options.text));
     }
 
     /**
@@ -198,7 +248,16 @@ public abstract class ImportPlan {
     /**
      * Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
      *
-     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+     * @return The storyboard
+     */
+    public static moe.tochi.osbtk.model.Storyboard fromAeProject() throws ApiException {
+        return fromAeProject(ImportPlanFromAeProjectOptions.builder().build());
+    }
+
+    /**
+     * Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
+     *
+     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
      *
      * @return The storyboard
      */
@@ -209,7 +268,7 @@ public abstract class ImportPlan {
     /**
      * Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
      *
-     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
      * @param options The baking options.
      *
      * @return The storyboard
@@ -221,7 +280,7 @@ public abstract class ImportPlan {
     /**
      * Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
      *
-     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
      * @param options The baking options.
      * @param generate Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops.
      *
@@ -234,14 +293,30 @@ public abstract class ImportPlan {
     /**
      * Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
      *
+     * @param project The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
+     * @param options The baking options.
+     * @param generate Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops.
+     * @param moreOptions A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The storyboard
+     */
+    public static moe.tochi.osbtk.model.Storyboard fromAeProject(AeProject project, AeStoryboardOptions options, GenerateOptions generate, ImportPlanFromAeProjectOptions.Builder moreOptions) throws ApiException {
+        return fromAeProject(moreOptions.project(project).options(options).generate(generate).build());
+    }
+
+    /**
+     * Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
+     *
      * @param options `ImportPlan.fromAeProject`.
      *
      * @return The storyboard
      */
     public static moe.tochi.osbtk.model.Storyboard fromAeProject(ImportPlanFromAeProjectOptions options) throws ApiException {
         return new ImportPlanAPI(configuration()).fromAeProject(new ImportPlanFromAeProjectRequest()
+            .exportSettings(options.exportSettings)
             .generate(options.generate)
             .options(options.options)
-            .project(options.project));
+            .project(options.project)
+            .snapshot(options.snapshot));
     }
 }

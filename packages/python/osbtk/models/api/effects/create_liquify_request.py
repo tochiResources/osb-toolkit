@@ -89,6 +89,10 @@ class CreateLiquifyRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "distortion_mesh_offset",
+            "mesh_color",
         ])
 
         _dict = self.model_dump(
@@ -97,10 +101,10 @@ class CreateLiquifyRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of distortion_mesh_offset
-        if self.distortion_mesh_offset:
+        if self.distortion_mesh_offset is not None:
             _dict['distortionMeshOffset'] = self.distortion_mesh_offset.to_dict()
         # override the default output from pydantic by calling `to_dict()` of mesh_color
-        if self.mesh_color:
+        if self.mesh_color is not None:
             _dict['meshColor'] = self.mesh_color.to_dict()
         # set to None if brush_pressure (nullable) is None
         # and model_fields_set contains the field

@@ -106,6 +106,21 @@ class AeLiveSnapshot(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "cameras",
+            "compositions",
+            "effects",
+            "expressions",
+            "keyframes",
+            "layers",
+            "lights",
+            "markers",
+            "masks",
+            "mattes",
+            "shape",
+            "solid",
+            "text",
         ])
 
         _dict = self.model_dump(
@@ -115,79 +130,79 @@ class AeLiveSnapshot(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in cameras (list)
         _items = []
-        if self.cameras:
+        if self.cameras is not None:
             for _item_cameras in self.cameras:
                 _items.append(_item_cameras.to_dict() if _item_cameras is not None else None)
             _dict['cameras'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in compositions (list)
         _items = []
-        if self.compositions:
+        if self.compositions is not None:
             for _item_compositions in self.compositions:
                 _items.append(_item_compositions.to_dict() if _item_compositions is not None else None)
             _dict['compositions'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in effects (list)
         _items = []
-        if self.effects:
+        if self.effects is not None:
             for _item_effects in self.effects:
                 _items.append(_item_effects.to_dict() if _item_effects is not None else None)
             _dict['effects'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in expressions (list)
         _items = []
-        if self.expressions:
+        if self.expressions is not None:
             for _item_expressions in self.expressions:
                 _items.append(_item_expressions.to_dict() if _item_expressions is not None else None)
             _dict['expressions'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in keyframes (list)
         _items = []
-        if self.keyframes:
+        if self.keyframes is not None:
             for _item_keyframes in self.keyframes:
                 _items.append(_item_keyframes.to_dict() if _item_keyframes is not None else None)
             _dict['keyframes'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in layers (list)
         _items = []
-        if self.layers:
+        if self.layers is not None:
             for _item_layers in self.layers:
                 _items.append(_item_layers.to_dict() if _item_layers is not None else None)
             _dict['layers'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in lights (list)
         _items = []
-        if self.lights:
+        if self.lights is not None:
             for _item_lights in self.lights:
                 _items.append(_item_lights.to_dict() if _item_lights is not None else None)
             _dict['lights'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in markers (list)
         _items = []
-        if self.markers:
+        if self.markers is not None:
             for _item_markers in self.markers:
                 _items.append(_item_markers.to_dict() if _item_markers is not None else None)
             _dict['markers'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in masks (list)
         _items = []
-        if self.masks:
+        if self.masks is not None:
             for _item_masks in self.masks:
                 _items.append(_item_masks.to_dict() if _item_masks is not None else None)
             _dict['masks'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in mattes (list)
         _items = []
-        if self.mattes:
+        if self.mattes is not None:
             for _item_mattes in self.mattes:
                 _items.append(_item_mattes.to_dict() if _item_mattes is not None else None)
             _dict['mattes'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in shape (list)
         _items = []
-        if self.shape:
+        if self.shape is not None:
             for _item_shape in self.shape:
                 _items.append(_item_shape.to_dict() if _item_shape is not None else None)
             _dict['shape'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in solid (list)
         _items = []
-        if self.solid:
+        if self.solid is not None:
             for _item_solid in self.solid:
                 _items.append(_item_solid.to_dict() if _item_solid is not None else None)
             _dict['solid'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in text (list)
         _items = []
-        if self.text:
+        if self.text is not None:
             for _item_text in self.text:
                 _items.append(_item_text.to_dict() if _item_text is not None else None)
             _dict['text'] = _items

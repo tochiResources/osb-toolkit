@@ -15,9 +15,12 @@ inline std::string request_json(const OptimizeReduceCommandsOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.detect_loops) add("detectLoops", (*value.detect_loops ? "true" : "false"));
     if (value.easing_bake) add("easingBake", json(*value.easing_bake));
+    if (value.export_settings) add("exportSettings", json(*value.export_settings));
     if (value.sampling) add("sampling", json(*value.sampling));
-    add("storyboard", json(value.storyboard));
+    if (value.storyboard) add("storyboard", json(*value.storyboard));
+    if (value.text) add("text", sdk::detail::quote(*value.text));
     if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
     body += "}";
     return body;

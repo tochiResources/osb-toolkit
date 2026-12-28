@@ -104,6 +104,19 @@ class SamplingRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "color",
+            "easing_bake",
+            "fade",
+            "move",
+            "move_x",
+            "move_y",
+            "rotate",
+            "sampling",
+            "scale",
+            "scale_vec",
+            "smoothing",
         ])
 
         _dict = self.model_dump(
@@ -112,37 +125,37 @@ class SamplingRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of color
-        if self.color:
+        if self.color is not None:
             _dict['color'] = self.color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of easing_bake
-        if self.easing_bake:
+        if self.easing_bake is not None:
             _dict['easingBake'] = self.easing_bake.to_dict()
         # override the default output from pydantic by calling `to_dict()` of fade
-        if self.fade:
+        if self.fade is not None:
             _dict['fade'] = self.fade.to_dict()
         # override the default output from pydantic by calling `to_dict()` of move
-        if self.move:
+        if self.move is not None:
             _dict['move'] = self.move.to_dict()
         # override the default output from pydantic by calling `to_dict()` of move_x
-        if self.move_x:
+        if self.move_x is not None:
             _dict['moveX'] = self.move_x.to_dict()
         # override the default output from pydantic by calling `to_dict()` of move_y
-        if self.move_y:
+        if self.move_y is not None:
             _dict['moveY'] = self.move_y.to_dict()
         # override the default output from pydantic by calling `to_dict()` of rotate
-        if self.rotate:
+        if self.rotate is not None:
             _dict['rotate'] = self.rotate.to_dict()
         # override the default output from pydantic by calling `to_dict()` of sampling
-        if self.sampling:
+        if self.sampling is not None:
             _dict['sampling'] = self.sampling.to_dict()
         # override the default output from pydantic by calling `to_dict()` of scale
-        if self.scale:
+        if self.scale is not None:
             _dict['scale'] = self.scale.to_dict()
         # override the default output from pydantic by calling `to_dict()` of scale_vec
-        if self.scale_vec:
+        if self.scale_vec is not None:
             _dict['scaleVec'] = self.scale_vec.to_dict()
         # override the default output from pydantic by calling `to_dict()` of smoothing
-        if self.smoothing:
+        if self.smoothing is not None:
             _dict['smoothing'] = self.smoothing.to_dict()
         # set to None if algorithm (nullable) is None
         # and model_fields_set contains the field

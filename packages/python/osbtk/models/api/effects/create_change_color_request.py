@@ -84,6 +84,9 @@ class CreateChangeColorRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "color_to_change",
         ])
 
         _dict = self.model_dump(
@@ -92,7 +95,7 @@ class CreateChangeColorRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of color_to_change
-        if self.color_to_change:
+        if self.color_to_change is not None:
             _dict['colorToChange'] = self.color_to_change.to_dict()
         # set to None if color_to_change (nullable) is None
         # and model_fields_set contains the field

@@ -83,6 +83,9 @@ class CreateMotionTileRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "tile_center",
         ])
 
         _dict = self.model_dump(
@@ -91,7 +94,7 @@ class CreateMotionTileRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of tile_center
-        if self.tile_center:
+        if self.tile_center is not None:
             _dict['tileCenter'] = self.tile_center.to_dict()
         # set to None if horizontal_phase_shift (nullable) is None
         # and model_fields_set contains the field

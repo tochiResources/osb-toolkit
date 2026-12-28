@@ -79,6 +79,12 @@ class CreateCornerPinRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "ll",
+            "lr",
+            "ul",
+            "ur",
         ])
 
         _dict = self.model_dump(
@@ -87,16 +93,16 @@ class CreateCornerPinRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of ll
-        if self.ll:
+        if self.ll is not None:
             _dict['ll'] = self.ll.to_dict()
         # override the default output from pydantic by calling `to_dict()` of lr
-        if self.lr:
+        if self.lr is not None:
             _dict['lr'] = self.lr.to_dict()
         # override the default output from pydantic by calling `to_dict()` of ul
-        if self.ul:
+        if self.ul is not None:
             _dict['ul'] = self.ul.to_dict()
         # override the default output from pydantic by calling `to_dict()` of ur
-        if self.ur:
+        if self.ur is not None:
             _dict['ur'] = self.ur.to_dict()
         # set to None if ll (nullable) is None
         # and model_fields_set contains the field

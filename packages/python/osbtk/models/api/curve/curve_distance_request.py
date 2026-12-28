@@ -94,6 +94,10 @@ class CurveDistanceRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "curve",
+            "point",
         ])
 
         _dict = self.model_dump(
@@ -102,10 +106,10 @@ class CurveDistanceRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of curve
-        if self.curve:
+        if self.curve is not None:
             _dict['curve'] = self.curve.to_dict()
         # override the default output from pydantic by calling `to_dict()` of point
-        if self.point:
+        if self.point is not None:
             _dict['point'] = self.point.to_dict()
         return _dict
 

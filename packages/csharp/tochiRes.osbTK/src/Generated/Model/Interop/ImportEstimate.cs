@@ -47,11 +47,12 @@ namespace tochiRes.osbTK.Model
         /// <param name="compositions">Every composition (layer compositions, sub-compositions, samples, main). (required).</param>
         /// <param name="estimatedSeconds">The estimated wall-clock seconds. (required).</param>
         /// <param name="estimatedText">The estimate as a short human duration (&#x60;45s&#x60;, &#x60;1m 20s&#x60;, &#x60;1h 5m&#x60;). (required).</param>
-        /// <param name="largestComposition">The largest composition: the main driver of the quadratic insertion cost. (required).</param>
+        /// <param name="largestComposition">The largest composition (large compositions are slower to open). (required).</param>
         /// <param name="layers">Sprite and animation layers (samples excluded). (required).</param>
         /// <param name="perComposition">Each composition&#39;s layer count. (required).</param>
+        /// <param name="perOsbLayer">The estimate of importing each osu! layer on its own, in plan order, with &#x60;Samples&#x60; last..</param>
         /// <param name="samples">Sound samples. (required).</param>
-        public ImportEstimate(int assets = default, int commands = default, int compositions = default, double estimatedSeconds = default, string estimatedText = default, int largestComposition = default, int layers = default, List<ImportEstimateComposition> perComposition = default, int samples = default)
+        public ImportEstimate(int assets = default, int commands = default, int compositions = default, double estimatedSeconds = default, string estimatedText = default, int largestComposition = default, int layers = default, List<ImportEstimateComposition> perComposition = default, List<ImportEstimateOsbLayer> perOsbLayer = default, int samples = default)
         {
             this.Assets = assets;
             this.Commands = commands;
@@ -72,6 +73,32 @@ namespace tochiRes.osbTK.Model
             }
             this.PerComposition = perComposition;
             this.Samples = samples;
+            this.PerOsbLayer = perOsbLayer;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of ImportEstimate with its required fields.
+        /// </summary>
+        /// <param name="Assets">The Assets value.</param>
+        /// <param name="Commands">The Commands value.</param>
+        /// <param name="Compositions">The Compositions value.</param>
+        /// <param name="EstimatedSeconds">The EstimatedSeconds value.</param>
+        /// <param name="EstimatedText">The EstimatedText value.</param>
+        /// <param name="LargestComposition">The LargestComposition value.</param>
+        /// <param name="Layers">The Layers value.</param>
+        /// <param name="PerComposition">The PerComposition value.</param>
+        /// <param name="Samples">The Samples value.</param>
+        public ImportEstimate(int Assets, int Commands, int Compositions, double EstimatedSeconds, string EstimatedText, int LargestComposition, int Layers, List<ImportEstimateComposition> PerComposition, int Samples)
+        {
+            this.Assets = Assets;
+            this.Commands = Commands;
+            this.Compositions = Compositions;
+            this.EstimatedSeconds = EstimatedSeconds;
+            this.EstimatedText = EstimatedText;
+            this.LargestComposition = LargestComposition;
+            this.Layers = Layers;
+            this.PerComposition = PerComposition;
+            this.Samples = Samples;
         }
 
         /// <summary>
@@ -110,9 +137,9 @@ namespace tochiRes.osbTK.Model
         public string EstimatedText { get; set; }
 
         /// <summary>
-        /// The largest composition: the main driver of the quadratic insertion cost.
+        /// The largest composition (large compositions are slower to open).
         /// </summary>
-        /// <value>The largest composition: the main driver of the quadratic insertion cost.</value>
+        /// <value>The largest composition (large compositions are slower to open).</value>
         [DataMember(Name = "largestComposition", IsRequired = true, EmitDefaultValue = true)]
         public int LargestComposition { get; set; }
 
@@ -129,6 +156,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Each composition&#39;s layer count.</value>
         [DataMember(Name = "perComposition", IsRequired = true, EmitDefaultValue = true)]
         public List<ImportEstimateComposition> PerComposition { get; set; }
+
+        /// <summary>
+        /// The estimate of importing each osu! layer on its own, in plan order, with &#x60;Samples&#x60; last.
+        /// </summary>
+        /// <value>The estimate of importing each osu! layer on its own, in plan order, with &#x60;Samples&#x60; last.</value>
+        [DataMember(Name = "perOsbLayer", EmitDefaultValue = false)]
+        public List<ImportEstimateOsbLayer> PerOsbLayer { get; set; }
 
         /// <summary>
         /// Sound samples.
@@ -153,6 +187,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  LargestComposition: ").Append(LargestComposition).Append("\n");
             sb.Append("  Layers: ").Append(Layers).Append("\n");
             sb.Append("  PerComposition: ").Append(PerComposition).Append("\n");
+            sb.Append("  PerOsbLayer: ").Append(PerOsbLayer).Append("\n");
             sb.Append("  Samples: ").Append(Samples).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

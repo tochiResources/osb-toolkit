@@ -19,24 +19,25 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
+from osbtk.models.interop.ae_live_snapshot import AeLiveSnapshot
 from osbtk.models.interop.ae_project import AeProject
 from osbtk.models.interop.ae_storyboard_options import AeStoryboardOptions
+from osbtk.models.io.export_settings import ExportSettings
 from osbtk.models.storyboard.generate_options import GenerateOptions
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-_MODEL_FIELD_UNSET: Any = object()
-
-
 class ImportPlanFromAeProjectRequest(BaseModel):
     """
     `ImportPlan.fromAeProject`.
     """ # noqa: E501
+    export_settings: Optional[ExportSettings] = Field(default=None, description="`ImportPlan.bakeAeProject` only: also export the baked storyboard as `.osb` text with these settings and return `osb` instead of `storyboard`.", alias="exportSettings")
     generate: Optional[GenerateOptions] = Field(default=None, description="Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops.")
     options: Optional[AeStoryboardOptions] = Field(default=None, description="The baking options.")
-    project: AeProject = Field(description="The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).")
-    __properties: ClassVar[List[str]] = ["generate", "options", "project"]
+    project: Optional[AeProject] = Field(default=None, description="The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.")
+    snapshot: Optional[AeLiveSnapshot] = Field(default=None, description="Live After Effects rows to parse with the default parse options (alternative to `project`, as `AfterEffects.parseLive` would).")
+    __properties: ClassVar[List[str]] = ["exportSettings", "generate", "options", "project", "snapshot"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -45,16 +46,6 @@ class ImportPlanFromAeProjectRequest(BaseModel):
         protected_namespaces=(),
     )
 
-
-    def __init__(
-        self,
-        project: AeProject = _MODEL_FIELD_UNSET,
-        **data: Any,
-    ) -> None:
-        """Initializes the model with its required fields populated."""
-        if project is not _MODEL_FIELD_UNSET:
-            data["project"] = project
-        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -93,6 +84,13 @@ class ImportPlanFromAeProjectRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "export_settings",
+            "generate",
+            "options",
+            "project",
+            "snapshot",
         ])
 
         _dict = self.model_dump(
@@ -100,15 +98,26 @@ class ImportPlanFromAeProjectRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of export_settings
+        if self.export_settings is not None:
+            _dict['exportSettings'] = self.export_settings.to_dict()
         # override the default output from pydantic by calling `to_dict()` of generate
-        if self.generate:
+        if self.generate is not None:
             _dict['generate'] = self.generate.to_dict()
         # override the default output from pydantic by calling `to_dict()` of options
-        if self.options:
+        if self.options is not None:
             _dict['options'] = self.options.to_dict()
         # override the default output from pydantic by calling `to_dict()` of project
-        if self.project:
+        if self.project is not None:
             _dict['project'] = self.project.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of snapshot
+        if self.snapshot is not None:
+            _dict['snapshot'] = self.snapshot.to_dict()
+        # set to None if export_settings (nullable) is None
+        # and model_fields_set contains the field
+        if self.export_settings is None and "export_settings" in self.model_fields_set:
+            _dict['exportSettings'] = None
+
         # set to None if generate (nullable) is None
         # and model_fields_set contains the field
         if self.generate is None and "generate" in self.model_fields_set:
@@ -118,6 +127,16 @@ class ImportPlanFromAeProjectRequest(BaseModel):
         # and model_fields_set contains the field
         if self.options is None and "options" in self.model_fields_set:
             _dict['options'] = None
+
+        # set to None if project (nullable) is None
+        # and model_fields_set contains the field
+        if self.project is None and "project" in self.model_fields_set:
+            _dict['project'] = None
+
+        # set to None if snapshot (nullable) is None
+        # and model_fields_set contains the field
+        if self.snapshot is None and "snapshot" in self.model_fields_set:
+            _dict['snapshot'] = None
 
         return _dict
 
@@ -131,9 +150,11 @@ class ImportPlanFromAeProjectRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "exportSettings": ExportSettings.from_dict(obj["exportSettings"]) if obj.get("exportSettings") is not None else None,
             "generate": GenerateOptions.from_dict(obj["generate"]) if obj.get("generate") is not None else None,
             "options": AeStoryboardOptions.from_dict(obj["options"]) if obj.get("options") is not None else None,
-            "project": AeProject.from_dict(obj["project"]) if obj.get("project") is not None else None
+            "project": AeProject.from_dict(obj["project"]) if obj.get("project") is not None else None,
+            "snapshot": AeLiveSnapshot.from_dict(obj["snapshot"]) if obj.get("snapshot") is not None else None
         })
         return _obj
 

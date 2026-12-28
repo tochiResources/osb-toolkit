@@ -95,6 +95,10 @@ class TextLayoutRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "atlas",
+            "layout_options",
         ])
 
         _dict = self.model_dump(
@@ -103,10 +107,10 @@ class TextLayoutRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of atlas
-        if self.atlas:
+        if self.atlas is not None:
             _dict['atlas'] = self.atlas.to_dict()
         # override the default output from pydantic by calling `to_dict()` of layout_options
-        if self.layout_options:
+        if self.layout_options is not None:
             _dict['layoutOptions'] = self.layout_options.to_dict()
         return _dict
 

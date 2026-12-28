@@ -61,18 +61,15 @@ public class ImportPlanCreateRequest {
 
   public static final String SERIALIZED_NAME_STORYBOARD = "storyboard";
   @SerializedName(SERIALIZED_NAME_STORYBOARD)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Storyboard storyboard;
 
+  public static final String SERIALIZED_NAME_TEXT = "text";
+  @SerializedName(SERIALIZED_NAME_TEXT)
+  @javax.annotation.Nullable
+  private String text;
+
   public ImportPlanCreateRequest() {
-  }
-  /**
-   * Creates a new {@code ImportPlanCreateRequest} with its required fields populated.
-   *
-   * @param storyboard the storyboard value
-   */
-  public ImportPlanCreateRequest(Storyboard storyboard) {
-    this.storyboard = java.util.Objects.requireNonNull(storyboard, "storyboard");
   }
 
   public ImportPlanCreateRequest options(@javax.annotation.Nullable ImportPlanOptions options) {
@@ -94,22 +91,41 @@ public class ImportPlanCreateRequest {
   }
 
 
-  public ImportPlanCreateRequest storyboard(@javax.annotation.Nonnull Storyboard storyboard) {
+  public ImportPlanCreateRequest storyboard(@javax.annotation.Nullable Storyboard storyboard) {
     this.storyboard = storyboard;
     return this;
   }
 
   /**
-   * The storyboard to import (e.g. from &#x60;Parsing.parseStoryboard&#x60;).
+   * The storyboard to import (e.g. from &#x60;Parsing.parseStoryboard&#x60;). Give &#x60;text&#x60; instead to parse and plan in one call.
    * @return storyboard
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Storyboard getStoryboard() {
     return storyboard;
   }
 
-  public void setStoryboard(@javax.annotation.Nonnull Storyboard storyboard) {
+  public void setStoryboard(@javax.annotation.Nullable Storyboard storyboard) {
     this.storyboard = storyboard;
+  }
+
+
+  public ImportPlanCreateRequest text(@javax.annotation.Nullable String text) {
+    this.text = text;
+    return this;
+  }
+
+  /**
+   * The &#x60;.osb&#x60; or &#x60;.osu&#x60; text to parse and plan (alternative to &#x60;storyboard&#x60;), honouring &#x60;options.detectLoops&#x60;.
+   * @return text
+   */
+  @javax.annotation.Nullable
+  public String getText() {
+    return text;
+  }
+
+  public void setText(@javax.annotation.Nullable String text) {
+    this.text = text;
   }
 
 
@@ -124,7 +140,8 @@ public class ImportPlanCreateRequest {
     }
     ImportPlanCreateRequest importPlanCreateRequest = (ImportPlanCreateRequest) o;
     return Objects.equals(this.options, importPlanCreateRequest.options) &&
-        Objects.equals(this.storyboard, importPlanCreateRequest.storyboard);
+        Objects.equals(this.storyboard, importPlanCreateRequest.storyboard) &&
+        Objects.equals(this.text, importPlanCreateRequest.text);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -133,7 +150,7 @@ public class ImportPlanCreateRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(options, storyboard);
+    return Objects.hash(options, storyboard, text);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -149,6 +166,7 @@ public class ImportPlanCreateRequest {
     sb.append("class ImportPlanCreateRequest {\n");
     sb.append("    options: ").append(toIndentedString(options)).append("\n");
     sb.append("    storyboard: ").append(toIndentedString(storyboard)).append("\n");
+    sb.append("    text: ").append(toIndentedString(text)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -167,10 +185,10 @@ public class ImportPlanCreateRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("options", "storyboard"));
+    openapiFields = new HashSet<String>(Arrays.asList("options", "storyboard", "text"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("storyboard"));
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -193,20 +211,18 @@ public class ImportPlanCreateRequest {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `ImportPlanCreateRequest` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
-
-      // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : ImportPlanCreateRequest.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
-        }
-      }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the optional field `options`
       if (jsonObj.get("options") != null && !jsonObj.get("options").isJsonNull()) {
         ImportPlanOptions.validateJsonElement(jsonObj.get("options"));
       }
-      // validate the required field `storyboard`
-      Storyboard.validateJsonElement(jsonObj.get("storyboard"));
+      // validate the optional field `storyboard`
+      if (jsonObj.get("storyboard") != null && !jsonObj.get("storyboard").isJsonNull()) {
+        Storyboard.validateJsonElement(jsonObj.get("storyboard"));
+      }
+      if ((jsonObj.get("text") != null && !jsonObj.get("text").isJsonNull()) && !jsonObj.get("text").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `text` to be a primitive type in the JSON string but got `%s`", jsonObj.get("text").toString()));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

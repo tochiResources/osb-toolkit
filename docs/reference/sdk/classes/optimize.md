@@ -181,8 +181,11 @@ Resample and simplify an existing storyboard's sprite commands per kind with the
 ::: code-group
 
 ```ts [TypeScript]
+const result = Optimize.reduceCommands();
 const result = Optimize.reduceCommands(storyboard);
-const result = Optimize.reduceCommands(storyboard, options);
+const result = Optimize.reduceCommands(storyboard, sampling);
+const result = Optimize.reduceCommands(storyboard, sampling, timeStep);
+const result = Optimize.reduceCommands(storyboard, sampling, timeStep, options);
 ```
 
 ```ts [WebAssembly]
@@ -190,43 +193,58 @@ const result = Optimize.reduceCommands(options);
 ```
 
 ```csharp [C#]
+var result = Optimize.ReduceCommands();
 var result = Optimize.ReduceCommands(storyboard);
-var result = Optimize.ReduceCommands(storyboard, options);
+var result = Optimize.ReduceCommands(storyboard, sampling);
+var result = Optimize.ReduceCommands(storyboard, sampling, timeStep);
+var result = Optimize.ReduceCommands(storyboard, sampling, timeStep, options);
 ```
 
 ```java [Java]
+var result = Optimize.reduceCommands();
 var result = Optimize.reduceCommands(storyboard);
-var result = Optimize.reduceCommands(storyboard, options);
+var result = Optimize.reduceCommands(storyboard, sampling);
+var result = Optimize.reduceCommands(storyboard, sampling, timeStep);
+var result = Optimize.reduceCommands(storyboard, sampling, timeStep, options);
 ```
 
 ```python [Python]
+result = Optimize.reduce_commands()
 result = Optimize.reduce_commands(storyboard)
-result = Optimize.reduce_commands(storyboard, options)
+result = Optimize.reduce_commands(storyboard, sampling)
+result = Optimize.reduce_commands(storyboard, sampling, timeStep)
+result = Optimize.reduce_commands(storyboard, sampling, timeStep, options)
 ```
 
 ```go [Go]
-result, _, err := client.Optimize.ReduceCommands(ctx, options.OptimizeReduceCommandsOptions{Storyboard: storyboard})
+result, _, err := client.Optimize.ReduceCommands(ctx, options.OptimizeReduceCommandsOptions{})
 ```
 
 ```rust [Rust]
-let result = Optimize::reduce_commands(OptimizeReduceCommandsOptions::new(storyboard))?;
+let result = Optimize::reduce_commands(OptimizeReduceCommandsOptions::default())?;
 ```
 
 ```cpp [C++]
+auto result = Optimize::reduce_commands();
 auto result = Optimize::reduce_commands(storyboard);
-auto result = Optimize::reduce_commands(storyboard, options);
+auto result = Optimize::reduce_commands(storyboard, sampling);
+auto result = Optimize::reduce_commands(storyboard, sampling, time_step);
+auto result = Optimize::reduce_commands(storyboard, sampling, time_step, options);
 ```
 
 :::
 
 **Parameters** (the fields of `OptimizeReduceCommandsOptions`)
 
-| Name                                                                                                     | Type                                                                 | Required | Description                                                                   |
-| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------- |
-| `easingBake` (TypeScript, WebAssembly, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++) | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`           |          | Converts selected easings into sampled linear commands (disabled by default). |
-| `sampling` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sampling` (C#, Go)                      | [CommandSampling](/reference/sdk/models/c#CommandSampling) \| `null` |          | The per-kind sampling (the generate defaults when absent).                    |
-| `storyboard` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Storyboard` (C#, Go)                  | [Storyboard](/reference/sdk/models/s#Storyboard)                     | yes      | The storyboard model.                                                         |
-| `timeStep` (TypeScript, WebAssembly, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)       | `number` \| `null`                                                   |          | The sample step in milliseconds when the sampling sets none (default `16`).   |
+| Name                                                                                                                 | Type                                                                 | Required | Description                                                                                                |
+| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------- |
+| `detectLoops` (TypeScript, WebAssembly, Java, Python) · `DetectLoops` (C#, Go) · `detect_loops` (Rust, C++)          | `boolean` \| `null`                                                  |          | Detect repeating commands as loops when parsing `text` (default `true`).                                   |
+| `easingBake` (TypeScript, WebAssembly, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`           |          | Converts selected easings into sampled linear commands (disabled by default).                              |
+| `exportSettings` (TypeScript, WebAssembly, Java, Python) · `ExportSettings` (C#, Go) · `export_settings` (Rust, C++) | [ExportSettings](/reference/sdk/models/e#ExportSettings) \| `null`   |          | Export the reduced storyboard as `.osb` text with these settings and return `osb` instead of `storyboard`. |
+| `sampling` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [CommandSampling](/reference/sdk/models/c#CommandSampling) \| `null` |          | The per-kind sampling (the generate defaults when absent).                                                 |
+| `storyboard` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Storyboard` (C#, Go)                              | [Storyboard](/reference/sdk/models/s#Storyboard) \| `null`           |          | The storyboard model. Give `text` instead to parse, reduce and (with `exportSettings`) export in one call. |
+| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go)                                          | `string` \| `null`                                                   |          | `.osb` or `.osu` text to parse (alternative to `storyboard`).                                              |
+| `timeStep` (TypeScript, WebAssembly, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                   |          | The sample step in milliseconds when the sampling sets none (default `16`).                                |
 
 **Returns** [OptimizeReduceCommandsResult](/reference/sdk/models/o#OptimizeReduceCommandsResult): The reduced storyboard and counts
 

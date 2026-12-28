@@ -11,9 +11,7 @@ API version: 0.17.0
 package osb
 
 import (
-	"bytes"
 	"encoding/json"
-	"fmt"
 )
 
 // checks if the ImportPlanCreateRequest type satisfies the MappedNullable interface at compile time
@@ -23,19 +21,18 @@ var _ MappedNullable = &ImportPlanCreateRequest{}
 type ImportPlanCreateRequest struct {
 	// The plan options.
 	Options NullableImportPlanOptions `json:"options,omitempty"`
-	// The storyboard to import (e.g. from `Parsing.parseStoryboard`).
-	Storyboard Storyboard `json:"storyboard"`
+	// The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give `text` instead to parse and plan in one call.
+	Storyboard NullableStoryboard `json:"storyboard,omitempty"`
+	// The `.osb` or `.osu` text to parse and plan (alternative to `storyboard`), honouring `options.detectLoops`.
+	Text NullableString `json:"text,omitempty"`
 }
-
-type _ImportPlanCreateRequest ImportPlanCreateRequest
 
 // NewImportPlanCreateRequest instantiates a new ImportPlanCreateRequest object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewImportPlanCreateRequest(storyboard Storyboard) *ImportPlanCreateRequest {
+func NewImportPlanCreateRequest() *ImportPlanCreateRequest {
 	this := ImportPlanCreateRequest{}
-	this.Storyboard = storyboard
 	return &this
 }
 
@@ -90,28 +87,90 @@ func (o *ImportPlanCreateRequest) UnsetOptions() {
 	o.Options.Unset()
 }
 
-// GetStoryboard returns the Storyboard field value
+// GetStoryboard returns the Storyboard field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ImportPlanCreateRequest) GetStoryboard() Storyboard {
-	if o == nil {
+	if o == nil || IsNil(o.Storyboard.Get()) {
 		var ret Storyboard
 		return ret
 	}
-
-	return o.Storyboard
+	return *o.Storyboard.Get()
 }
 
-// GetStoryboardOk returns a tuple with the Storyboard field value
+// GetStoryboardOk returns a tuple with the Storyboard field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ImportPlanCreateRequest) GetStoryboardOk() (*Storyboard, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Storyboard, true
+	return o.Storyboard.Get(), o.Storyboard.IsSet()
 }
 
-// SetStoryboard sets field value
+// HasStoryboard returns a boolean if a field has been set.
+func (o *ImportPlanCreateRequest) HasStoryboard() bool {
+	if o != nil && o.Storyboard.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStoryboard gets a reference to the given NullableStoryboard and assigns it to the Storyboard field.
 func (o *ImportPlanCreateRequest) SetStoryboard(v Storyboard) {
-	o.Storyboard = v
+	o.Storyboard.Set(&v)
+}
+
+// SetStoryboardNil sets the value for Storyboard to be an explicit nil
+func (o *ImportPlanCreateRequest) SetStoryboardNil() {
+	o.Storyboard.Set(nil)
+}
+
+// UnsetStoryboard ensures that no value is present for Storyboard, not even an explicit nil
+func (o *ImportPlanCreateRequest) UnsetStoryboard() {
+	o.Storyboard.Unset()
+}
+
+// GetText returns the Text field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ImportPlanCreateRequest) GetText() string {
+	if o == nil || IsNil(o.Text.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Text.Get()
+}
+
+// GetTextOk returns a tuple with the Text field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ImportPlanCreateRequest) GetTextOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Text.Get(), o.Text.IsSet()
+}
+
+// HasText returns a boolean if a field has been set.
+func (o *ImportPlanCreateRequest) HasText() bool {
+	if o != nil && o.Text.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetText gets a reference to the given NullableString and assigns it to the Text field.
+func (o *ImportPlanCreateRequest) SetText(v string) {
+	o.Text.Set(&v)
+}
+
+// SetTextNil sets the value for Text to be an explicit nil
+func (o *ImportPlanCreateRequest) SetTextNil() {
+	o.Text.Set(nil)
+}
+
+// UnsetText ensures that no value is present for Text, not even an explicit nil
+func (o *ImportPlanCreateRequest) UnsetText() {
+	o.Text.Unset()
 }
 
 func (o ImportPlanCreateRequest) MarshalJSON() ([]byte, error) {
@@ -127,45 +186,13 @@ func (o ImportPlanCreateRequest) ToMap() (map[string]interface{}, error) {
 	if o.Options.IsSet() {
 		toSerialize["options"] = o.Options.Get()
 	}
-	toSerialize["storyboard"] = o.Storyboard
+	if o.Storyboard.IsSet() {
+		toSerialize["storyboard"] = o.Storyboard.Get()
+	}
+	if o.Text.IsSet() {
+		toSerialize["text"] = o.Text.Get()
+	}
 	return toSerialize, nil
-}
-
-func (o *ImportPlanCreateRequest) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"storyboard",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err
-	}
-
-	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
-	varImportPlanCreateRequest := _ImportPlanCreateRequest{}
-
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varImportPlanCreateRequest)
-
-	if err != nil {
-		return err
-	}
-
-	*o = ImportPlanCreateRequest(varImportPlanCreateRequest)
-
-	return err
 }
 
 type NullableImportPlanCreateRequest struct {

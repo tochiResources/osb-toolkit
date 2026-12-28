@@ -65,6 +65,51 @@ impl From<(models::AdapterDescriptor,)> for AdapterRegisterOptions {
     }
 }
 
+/// `AfterEffects.buildAepFile`: build an `.aep` from a storyboard or an import plan and write it to `path` in one call, without returning the document.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AeBuildAepFileOptions {
+    /// The `.aep` file to write. Missing parent folders are created.
+    pub path: String,
+    /// Build options.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub options: Option<models::AeBuildOptions>,
+    /// An already planned import (alternative to `storyboard`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub plan: Option<models::ImportPlan>,
+    /// The storyboard model to plan and convert (alternative to `plan`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub storyboard: Option<models::Storyboard>,
+}
+
+impl AeBuildAepFileOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(path: String) -> Self {
+        Self {
+            path,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<String> for AeBuildAepFileOptions {
+    fn from(value: String) -> Self {
+        Self {
+            path: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(String,)> for AeBuildAepFileOptions {
+    fn from(value: (String,)) -> Self {
+        Self {
+            path: value.0,
+            ..Self::default()
+        }
+    }
+}
+
 /// `AfterEffects.buildAep`: build an executable `.aep` document from a storyboard or an import plan.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -19117,6 +19162,28 @@ impl From<(String, String, f64)> for EncodeVideoOptions {
     }
 }
 
+/// `Engine.configureMemory`: the limits to change; absent fields keep their value.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EngineConfigureMemoryOptions {
+    /// The most bytes the in-memory caches keep (`0` disables them).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cache_bytes: Option<i32>,
+    /// Release memory once an idle runtime retains at least this many bytes (`0` = never).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub recycle_bytes: Option<i32>,
+    /// How long the runtime must be idle before that release, in milliseconds (`0` = never).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub recycle_idle_ms: Option<i32>,
+}
+
+impl EngineConfigureMemoryOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// A direct `.osb` export request from raw text.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -21132,38 +21199,21 @@ impl From<(String,)> for ImportPlanBaseNameOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ImportPlanCreateOptions {
-    /// The storyboard to import (e.g. from `Parsing.parseStoryboard`).
-    pub storyboard: models::Storyboard,
+    /// The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give `text` instead to parse and plan in one call.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub storyboard: Option<models::Storyboard>,
     /// The plan options.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub options: Option<models::ImportPlanOptions>,
+    /// The `.osb` or `.osu` text to parse and plan (alternative to `storyboard`), honouring `options.detectLoops`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub text: Option<String>,
 }
 
 impl ImportPlanCreateOptions {
     /// Creates options with its required fields populated.
-    pub fn new(storyboard: models::Storyboard) -> Self {
-        Self {
-            storyboard,
-            ..Self::default()
-        }
-    }
-}
-
-impl From<models::Storyboard> for ImportPlanCreateOptions {
-    fn from(value: models::Storyboard) -> Self {
-        Self {
-            storyboard: value,
-            ..Self::default()
-        }
-    }
-}
-
-impl From<(models::Storyboard,)> for ImportPlanCreateOptions {
-    fn from(value: (models::Storyboard,)) -> Self {
-        Self {
-            storyboard: value.0,
-            ..Self::default()
-        }
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
@@ -21210,41 +21260,27 @@ impl From<(models::ImportPlan,)> for ImportPlanEstimateOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ImportPlanFromAeProjectOptions {
-    /// The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
-    pub project: models::AeProject,
+    /// The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`). Give `snapshot` instead to parse a live snapshot and bake in one call.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub project: Option<models::AeProject>,
     /// The baking options.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub options: Option<models::AeStoryboardOptions>,
     /// Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub generate: Option<models::GenerateOptions>,
+    /// `ImportPlan.bakeAeProject` only: also export the baked storyboard as `.osb` text with these settings and return `osb` instead of `storyboard`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub export_settings: Option<models::ExportSettings>,
+    /// Live After Effects rows to parse with the default parse options (alternative to `project`, as `AfterEffects.parseLive` would).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub snapshot: Option<models::AeLiveSnapshot>,
 }
 
 impl ImportPlanFromAeProjectOptions {
     /// Creates options with its required fields populated.
-    pub fn new(project: models::AeProject) -> Self {
-        Self {
-            project,
-            ..Self::default()
-        }
-    }
-}
-
-impl From<models::AeProject> for ImportPlanFromAeProjectOptions {
-    fn from(value: models::AeProject) -> Self {
-        Self {
-            project: value,
-            ..Self::default()
-        }
-    }
-}
-
-impl From<(models::AeProject,)> for ImportPlanFromAeProjectOptions {
-    fn from(value: (models::AeProject,)) -> Self {
-        Self {
-            project: value.0,
-            ..Self::default()
-        }
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
@@ -26893,44 +26929,33 @@ impl From<(String,)> for OptimizeOsuOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct OptimizeReduceCommandsOptions {
-    /// The storyboard model.
-    pub storyboard: models::Storyboard,
-    /// Converts selected easings into sampled linear commands (disabled by default).
+    /// The storyboard model. Give `text` instead to parse, reduce and (with `exportSettings`) export in one call.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub easing_bake: Option<models::EasingBake>,
+    pub storyboard: Option<models::Storyboard>,
     /// The per-kind sampling (the generate defaults when absent).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sampling: Option<models::CommandSampling>,
     /// The sample step in milliseconds when the sampling sets none (default `16`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub time_step: Option<f64>,
+    /// Detect repeating commands as loops when parsing `text` (default `true`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub detect_loops: Option<bool>,
+    /// Converts selected easings into sampled linear commands (disabled by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing_bake: Option<models::EasingBake>,
+    /// Export the reduced storyboard as `.osb` text with these settings and return `osb` instead of `storyboard`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub export_settings: Option<models::ExportSettings>,
+    /// `.osb` or `.osu` text to parse (alternative to `storyboard`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub text: Option<String>,
 }
 
 impl OptimizeReduceCommandsOptions {
     /// Creates options with its required fields populated.
-    pub fn new(storyboard: models::Storyboard) -> Self {
-        Self {
-            storyboard,
-            ..Self::default()
-        }
-    }
-}
-
-impl From<models::Storyboard> for OptimizeReduceCommandsOptions {
-    fn from(value: models::Storyboard) -> Self {
-        Self {
-            storyboard: value,
-            ..Self::default()
-        }
-    }
-}
-
-impl From<(models::Storyboard,)> for OptimizeReduceCommandsOptions {
-    fn from(value: (models::Storyboard,)) -> Self {
-        Self {
-            storyboard: value.0,
-            ..Self::default()
-        }
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
@@ -27618,6 +27643,9 @@ pub struct ProjectPackFolderOptions {
     /// Extra files (e.g. the After Effects project), replacing collected files with the same path.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub extra_entries: Option<Vec<models::ArchiveEntry>>,
+    /// Extra files read from disk (e.g. a large After Effects project), so their bytes are not sent with the request. They replace collected files and `extra_entries` with the same path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extra_files: Option<Vec<models::ArchiveFile>>,
     /// The gzip level (0-9, default 6).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub level: Option<i32>,
@@ -51810,6 +51838,18 @@ impl AfterEffects {
         crate::client::call::<models::AeDocument>(request)
     }
 
+    /// Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+    pub fn build_aep_file(
+        options: impl Into<AeBuildAepFileOptions>,
+    ) -> Result<models::AeBuildAepFileResult, Error> {
+        let options: AeBuildAepFileOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("AfterEffects.buildAepFile"));
+        }
+        crate::client::call::<models::AeBuildAepFileResult>(request)
+    }
+
     /// Clear the shared memory and disk cache used by After Effects baking and generator caching.
     pub fn clear_cache() -> Result<(), Error> {
         let request = json!({ "op": "AfterEffects.clearCache" });
@@ -55173,6 +55213,30 @@ impl Easing {
 pub struct Engine;
 
 impl Engine {
+    /// Change the process-wide memory limits: the cache cap (applied at once) and when an idle runtime releases retained memory. Native SDKs drop their caches; the WASM SDK starts a fresh instance when no handle is open. Absent fields keep their value.
+    pub fn configure_memory(
+        options: impl Into<EngineConfigureMemoryOptions>,
+    ) -> Result<models::MemoryLimits, Error> {
+        let options: EngineConfigureMemoryOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Engine.configureMemory"));
+        }
+        crate::client::call::<models::MemoryLimits>(request)
+    }
+
+    /// Report what the toolkit holds in memory: cached bytes and entries, the reserved WASM linear memory (WASM only), open stateful handles and the current memory limits.
+    pub fn memory_usage() -> Result<models::MemoryUsage, Error> {
+        let request = json!({ "op": "Engine.memoryUsage" });
+        crate::client::call::<models::MemoryUsage>(request)
+    }
+
+    /// Drop the toolkit's in-memory caches now (disk caches are kept).
+    pub fn release_memory() -> Result<models::MemoryRelease, Error> {
+        let request = json!({ "op": "Engine.releaseMemory" });
+        crate::client::call::<models::MemoryRelease>(request)
+    }
+
     /// Return the native osbTK engine version string.
     pub fn version() -> Result<String, Error> {
         crate::Client::version()
@@ -58831,12 +58895,15 @@ impl Media {
             resolution_x: options.resolution_x.map(Some),
             resolution_y: options.resolution_y.map(Some),
             resource_dir: options.resource_dir,
+            segments: options.segments.map(Some),
             skin_hitsounds: options.skin_hitsounds.map(Some),
             skin_path: options.skin_path.map(Some),
             start: options.start.map(Some),
             storyboard_dim: options.storyboard_dim.map(Some),
             storyboard_opacity: options.storyboard_opacity.map(Some),
             text: options.text,
+            time: options.time.map(Some),
+            times: options.times.map(Some),
             thumbnail_path: options.thumbnail_path.map(Some),
             thumbnail_time: options.thumbnail_time.map(Some),
             video_bitrate: options.video_bitrate.map(Some),
@@ -58889,12 +58956,15 @@ impl Media {
             resolution_x: options.resolution_x.map(Some),
             resolution_y: options.resolution_y.map(Some),
             resource_dir: options.resource_dir,
+            segments: options.segments.map(Some),
             skin_hitsounds: options.skin_hitsounds.map(Some),
             skin_path: options.skin_path.map(Some),
             start: options.start.map(Some),
             storyboard_dim: options.storyboard_dim.map(Some),
             storyboard_opacity: options.storyboard_opacity.map(Some),
             text: options.text,
+            time: options.time.map(Some),
+            times: options.times.map(Some),
             thumbnail_path: options.thumbnail_path.map(Some),
             thumbnail_time: options.thumbnail_time.map(Some),
             video_bitrate: options.video_bitrate.map(Some),
@@ -58947,12 +59017,15 @@ impl Media {
             resolution_x: options.resolution_x.map(Some),
             resolution_y: options.resolution_y.map(Some),
             resource_dir: options.resource_dir,
+            segments: options.segments.map(Some),
             skin_hitsounds: options.skin_hitsounds.map(Some),
             skin_path: options.skin_path.map(Some),
             start: options.start.map(Some),
             storyboard_dim: options.storyboard_dim.map(Some),
             storyboard_opacity: options.storyboard_opacity.map(Some),
             text: options.text,
+            time: options.time.map(Some),
+            times: options.times.map(Some),
             thumbnail_path: options.thumbnail_path.map(Some),
             thumbnail_time: options.thumbnail_time.map(Some),
             video_bitrate: options.video_bitrate.map(Some),

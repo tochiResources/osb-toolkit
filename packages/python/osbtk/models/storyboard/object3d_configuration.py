@@ -92,6 +92,12 @@ class Object3dConfiguration(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "active_spans",
+            "dof_sprites",
+            "effects",
+            "lod_sprites",
         ])
 
         _dict = self.model_dump(
@@ -101,25 +107,25 @@ class Object3dConfiguration(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in active_spans (list)
         _items = []
-        if self.active_spans:
+        if self.active_spans is not None:
             for _item_active_spans in self.active_spans:
                 _items.append(_item_active_spans.to_dict() if _item_active_spans is not None else None)
             _dict['activeSpans'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in dof_sprites (list)
         _items = []
-        if self.dof_sprites:
+        if self.dof_sprites is not None:
             for _item_dof_sprites in self.dof_sprites:
                 _items.append(_item_dof_sprites.to_dict() if _item_dof_sprites is not None else None)
             _dict['dofSprites'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in effects (list)
         _items = []
-        if self.effects:
+        if self.effects is not None:
             for _item_effects in self.effects:
                 _items.append(_item_effects.to_dict() if _item_effects is not None else None)
             _dict['effects'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in lod_sprites (list)
         _items = []
-        if self.lod_sprites:
+        if self.lod_sprites is not None:
             for _item_lod_sprites in self.lod_sprites:
                 _items.append(_item_lod_sprites.to_dict() if _item_lod_sprites is not None else None)
             _dict['lodSprites'] = _items

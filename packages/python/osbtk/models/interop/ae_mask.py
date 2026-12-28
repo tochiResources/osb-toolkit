@@ -86,6 +86,9 @@ class AeMask(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "path_keys",
         ])
 
         _dict = self.model_dump(
@@ -95,7 +98,7 @@ class AeMask(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in path_keys (list)
         _items = []
-        if self.path_keys:
+        if self.path_keys is not None:
             for _item_path_keys in self.path_keys:
                 _items.append(_item_path_keys.to_dict() if _item_path_keys is not None else None)
             _dict['pathKeys'] = _items

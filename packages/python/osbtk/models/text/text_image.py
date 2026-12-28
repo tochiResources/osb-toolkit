@@ -102,6 +102,9 @@ class TextImage(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "metrics",
         ])
 
         _dict = self.model_dump(
@@ -110,7 +113,7 @@ class TextImage(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of metrics
-        if self.metrics:
+        if self.metrics is not None:
             _dict['metrics'] = self.metrics.to_dict()
         return _dict
 

@@ -115,6 +115,13 @@ class AeText(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "animators",
+            "box_frame",
+            "kerning",
+            "paragraph_runs",
+            "style_runs",
         ])
 
         _dict = self.model_dump(
@@ -124,28 +131,28 @@ class AeText(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in animators (list)
         _items = []
-        if self.animators:
+        if self.animators is not None:
             for _item_animators in self.animators:
                 _items.append(_item_animators.to_dict() if _item_animators is not None else None)
             _dict['animators'] = _items
         # override the default output from pydantic by calling `to_dict()` of box_frame
-        if self.box_frame:
+        if self.box_frame is not None:
             _dict['boxFrame'] = self.box_frame.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in kerning (list)
         _items = []
-        if self.kerning:
+        if self.kerning is not None:
             for _item_kerning in self.kerning:
                 _items.append(_item_kerning.to_dict() if _item_kerning is not None else None)
             _dict['kerning'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in paragraph_runs (list)
         _items = []
-        if self.paragraph_runs:
+        if self.paragraph_runs is not None:
             for _item_paragraph_runs in self.paragraph_runs:
                 _items.append(_item_paragraph_runs.to_dict() if _item_paragraph_runs is not None else None)
             _dict['paragraphRuns'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in style_runs (list)
         _items = []
-        if self.style_runs:
+        if self.style_runs is not None:
             for _item_style_runs in self.style_runs:
                 _items.append(_item_style_runs.to_dict() if _item_style_runs is not None else None)
             _dict['styleRuns'] = _items

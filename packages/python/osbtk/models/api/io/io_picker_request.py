@@ -79,6 +79,9 @@ class IoPickerRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "filters",
         ])
 
         _dict = self.model_dump(
@@ -88,7 +91,7 @@ class IoPickerRequest(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in filters (list)
         _items = []
-        if self.filters:
+        if self.filters is not None:
             for _item_filters in self.filters:
                 _items.append(_item_filters.to_dict() if _item_filters is not None else None)
             _dict['filters'] = _items

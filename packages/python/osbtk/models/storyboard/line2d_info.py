@@ -90,6 +90,18 @@ class Line2dInfo(Sprite2dInfo):
         """
         excluded_fields: Set[str] = set([
             "index",
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "children",
+            "anchor",
+            "position",
+            "scale",
+            "color",
+            "dof_sprites",
+            "lod_sprites",
+            "end",
+            "start",
+            "thickness",
         ])
 
         _dict = self.model_dump(
@@ -99,42 +111,42 @@ class Line2dInfo(Sprite2dInfo):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in children (list)
         _items = []
-        if self.children:
+        if self.children is not None:
             for _item_children in self.children:
                 _items.append(_item_children.to_dict() if _item_children is not None else None)
             _dict['children'] = _items
         # override the default output from pydantic by calling `to_dict()` of anchor
-        if self.anchor:
+        if self.anchor is not None:
             _dict['anchor'] = self.anchor.to_dict()
         # override the default output from pydantic by calling `to_dict()` of position
-        if self.position:
+        if self.position is not None:
             _dict['position'] = self.position.to_dict()
         # override the default output from pydantic by calling `to_dict()` of scale
-        if self.scale:
+        if self.scale is not None:
             _dict['scale'] = self.scale.to_dict()
         # override the default output from pydantic by calling `to_dict()` of color
-        if self.color:
+        if self.color is not None:
             _dict['color'] = self.color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in dof_sprites (list)
         _items = []
-        if self.dof_sprites:
+        if self.dof_sprites is not None:
             for _item_dof_sprites in self.dof_sprites:
                 _items.append(_item_dof_sprites.to_dict() if _item_dof_sprites is not None else None)
             _dict['dofSprites'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in lod_sprites (list)
         _items = []
-        if self.lod_sprites:
+        if self.lod_sprites is not None:
             for _item_lod_sprites in self.lod_sprites:
                 _items.append(_item_lod_sprites.to_dict() if _item_lod_sprites is not None else None)
             _dict['lodSprites'] = _items
         # override the default output from pydantic by calling `to_dict()` of end
-        if self.end:
+        if self.end is not None:
             _dict['end'] = self.end.to_dict()
         # override the default output from pydantic by calling `to_dict()` of start
-        if self.start:
+        if self.start is not None:
             _dict['start'] = self.start.to_dict()
         # override the default output from pydantic by calling `to_dict()` of thickness
-        if self.thickness:
+        if self.thickness is not None:
             _dict['thickness'] = self.thickness.to_dict()
         # set to None if layer (nullable) is None
         # and model_fields_set contains the field

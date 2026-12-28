@@ -22,7 +22,7 @@ from osbtk.models.orientation.sprite_projection_affine import SpriteProjectionAf
 from osbtk.models.orientation.sprite_projection_grid import SpriteProjectionGrid
 from osbtk.models.orientation.sprite_projection_strips import SpriteProjectionStrips
 from pydantic import StrictStr, Field
-from typing import Union, List, Set, Optional, Dict
+from typing import ClassVar, Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
 SPRITEPROJECTION_ONE_OF_SCHEMAS = ["SpriteProjectionAdaptive", "SpriteProjectionAffine", "SpriteProjectionGrid", "SpriteProjectionStrips"]
@@ -40,7 +40,7 @@ class SpriteProjection(BaseModel):
     # data type: SpriteProjectionAdaptive
     oneof_schema_4_validator: Optional[SpriteProjectionAdaptive] = None
     actual_instance: Optional[Union[SpriteProjectionAdaptive, SpriteProjectionAffine, SpriteProjectionGrid, SpriteProjectionStrips]] = None
-    one_of_schemas: Set[str] = { "SpriteProjectionAdaptive", "SpriteProjectionAffine", "SpriteProjectionGrid", "SpriteProjectionStrips" }
+    one_of_schemas: ClassVar[Set[str]] = { "SpriteProjectionAdaptive", "SpriteProjectionAffine", "SpriteProjectionGrid", "SpriteProjectionStrips" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -94,6 +94,16 @@ class SpriteProjection(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Union[str, Dict[str, Any]]) -> Self:
+        # Tagged branches decode directly; anything else tries every branch.
+        if isinstance(obj, dict):
+            if obj.get("mode") == "affine":
+                return cls.model_construct(actual_instance=SpriteProjectionAffine.from_dict(obj))
+            if obj.get("mode") == "strips":
+                return cls.model_construct(actual_instance=SpriteProjectionStrips.from_dict(obj))
+            if obj.get("mode") == "grid":
+                return cls.model_construct(actual_instance=SpriteProjectionGrid.from_dict(obj))
+            if obj.get("mode") == "adaptive":
+                return cls.model_construct(actual_instance=SpriteProjectionAdaptive.from_dict(obj))
         return cls.from_json(json.dumps(obj))
 
     @classmethod

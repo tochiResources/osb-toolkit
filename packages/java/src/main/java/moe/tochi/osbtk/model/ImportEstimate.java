@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import moe.tochi.osbtk.model.ImportEstimateComposition;
+import moe.tochi.osbtk.model.ImportEstimateOsbLayer;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -93,6 +94,11 @@ public class ImportEstimate {
   @SerializedName(SERIALIZED_NAME_PER_COMPOSITION)
   @javax.annotation.Nonnull
   private List<ImportEstimateComposition> perComposition = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_PER_OSB_LAYER = "perOsbLayer";
+  @SerializedName(SERIALIZED_NAME_PER_OSB_LAYER)
+  @javax.annotation.Nullable
+  private List<ImportEstimateOsbLayer> perOsbLayer = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_SAMPLES = "samples";
   @SerializedName(SERIALIZED_NAME_SAMPLES)
@@ -230,7 +236,7 @@ public class ImportEstimate {
   }
 
   /**
-   * The largest composition: the main driver of the quadratic insertion cost.
+   * The largest composition (large compositions are slower to open).
    * minimum: 0
    * @return largestComposition
    */
@@ -291,6 +297,33 @@ public class ImportEstimate {
   }
 
 
+  public ImportEstimate perOsbLayer(@javax.annotation.Nullable List<ImportEstimateOsbLayer> perOsbLayer) {
+    this.perOsbLayer = perOsbLayer;
+    return this;
+  }
+
+  public ImportEstimate addPerOsbLayerItem(ImportEstimateOsbLayer perOsbLayerItem) {
+    if (this.perOsbLayer == null) {
+      this.perOsbLayer = new ArrayList<>();
+    }
+    this.perOsbLayer.add(perOsbLayerItem);
+    return this;
+  }
+
+  /**
+   * The estimate of importing each osu! layer on its own, in plan order, with &#x60;Samples&#x60; last.
+   * @return perOsbLayer
+   */
+  @javax.annotation.Nullable
+  public List<ImportEstimateOsbLayer> getPerOsbLayer() {
+    return perOsbLayer;
+  }
+
+  public void setPerOsbLayer(@javax.annotation.Nullable List<ImportEstimateOsbLayer> perOsbLayer) {
+    this.perOsbLayer = perOsbLayer;
+  }
+
+
   public ImportEstimate samples(@javax.annotation.Nonnull Integer samples) {
     this.samples = samples;
     return this;
@@ -329,12 +362,13 @@ public class ImportEstimate {
         Objects.equals(this.largestComposition, importEstimate.largestComposition) &&
         Objects.equals(this.layers, importEstimate.layers) &&
         Objects.equals(this.perComposition, importEstimate.perComposition) &&
+        Objects.equals(this.perOsbLayer, importEstimate.perOsbLayer) &&
         Objects.equals(this.samples, importEstimate.samples);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(assets, commands, compositions, estimatedSeconds, estimatedText, largestComposition, layers, perComposition, samples);
+    return Objects.hash(assets, commands, compositions, estimatedSeconds, estimatedText, largestComposition, layers, perComposition, perOsbLayer, samples);
   }
 
   @Override
@@ -349,6 +383,7 @@ public class ImportEstimate {
     sb.append("    largestComposition: ").append(toIndentedString(largestComposition)).append("\n");
     sb.append("    layers: ").append(toIndentedString(layers)).append("\n");
     sb.append("    perComposition: ").append(toIndentedString(perComposition)).append("\n");
+    sb.append("    perOsbLayer: ").append(toIndentedString(perOsbLayer)).append("\n");
     sb.append("    samples: ").append(toIndentedString(samples)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -368,7 +403,7 @@ public class ImportEstimate {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("assets", "commands", "compositions", "estimatedSeconds", "estimatedText", "largestComposition", "layers", "perComposition", "samples"));
+    openapiFields = new HashSet<String>(Arrays.asList("assets", "commands", "compositions", "estimatedSeconds", "estimatedText", "largestComposition", "layers", "perComposition", "perOsbLayer", "samples"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("assets", "commands", "compositions", "estimatedSeconds", "estimatedText", "largestComposition", "layers", "perComposition", "samples"));
@@ -413,6 +448,20 @@ public class ImportEstimate {
         // validate the required field `perComposition` (array)
         for (int i = 0; i < jsonArrayperComposition.size(); i++) {
           ImportEstimateComposition.validateJsonElement(jsonArrayperComposition.get(i));
+        }
+      }
+      if (jsonObj.get("perOsbLayer") != null && !jsonObj.get("perOsbLayer").isJsonNull()) {
+        JsonArray jsonArrayperOsbLayer = jsonObj.getAsJsonArray("perOsbLayer");
+        if (jsonArrayperOsbLayer != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("perOsbLayer").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `perOsbLayer` to be an array in the JSON string but got `%s`", jsonObj.get("perOsbLayer").toString()));
+          }
+
+          // validate the optional field `perOsbLayer` (array)
+          for (int i = 0; i < jsonArrayperOsbLayer.size(); i++) {
+            ImportEstimateOsbLayer.validateJsonElement(jsonArrayperOsbLayer.get(i));
+          };
         }
       }
   }

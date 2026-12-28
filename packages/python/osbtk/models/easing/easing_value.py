@@ -21,7 +21,7 @@ from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
 from osbtk.models.easing.easing import Easing
 from osbtk.models.easing.osb_easing import OsbEasing
 from pydantic import StrictStr, Field
-from typing import Union, List, Set, Optional, Dict
+from typing import ClassVar, Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
 EASINGVALUE_ONE_OF_SCHEMAS = ["CubicBezierEasing", "Easing", "OsbEasing"]
@@ -37,7 +37,7 @@ class EasingValue(BaseModel):
     # data type: Easing
     oneof_schema_3_validator: Optional[Easing] = Field(default=None, description="A named easing with an intensity multiplier.")
     actual_instance: Optional[Union[CubicBezierEasing, Easing, OsbEasing]] = None
-    one_of_schemas: Set[str] = { "CubicBezierEasing", "Easing", "OsbEasing" }
+    one_of_schemas: ClassVar[Set[str]] = { "CubicBezierEasing", "Easing", "OsbEasing" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -86,6 +86,14 @@ class EasingValue(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Union[str, Dict[str, Any]]) -> Self:
+        # Tagged branches decode directly; anything else tries every branch.
+        if isinstance(obj, str):
+            return cls.model_construct(actual_instance=OsbEasing(obj))
+        if isinstance(obj, dict):
+            if "x1" in obj:
+                return cls.model_construct(actual_instance=CubicBezierEasing.from_dict(obj))
+            if "value" in obj:
+                return cls.model_construct(actual_instance=Easing.from_dict(obj))
         return cls.from_json(json.dumps(obj))
 
     @classmethod

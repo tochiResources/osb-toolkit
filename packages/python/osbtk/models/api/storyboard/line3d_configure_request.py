@@ -118,6 +118,19 @@ class Line3dConfigureRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "active_spans",
+            "dof_sprites",
+            "effects",
+            "lod_sprites",
+            "object",
+            "pivot",
+            "end",
+            "end_thickness",
+            "start",
+            "start_thickness",
+            "thickness",
         ])
 
         _dict = self.model_dump(
@@ -127,61 +140,61 @@ class Line3dConfigureRequest(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in active_spans (list)
         _items = []
-        if self.active_spans:
+        if self.active_spans is not None:
             for _item_active_spans in self.active_spans:
                 _items.append(_item_active_spans.to_dict() if _item_active_spans is not None else None)
             _dict['activeSpans'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in dof_sprites (list)
         _items = []
-        if self.dof_sprites:
+        if self.dof_sprites is not None:
             for _item_dof_sprites in self.dof_sprites:
                 _items.append(_item_dof_sprites.to_dict() if _item_dof_sprites is not None else None)
             _dict['dofSprites'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in effects (list)
         _items = []
-        if self.effects:
+        if self.effects is not None:
             for _item_effects in self.effects:
                 _items.append(_item_effects.to_dict() if _item_effects is not None else None)
             _dict['effects'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in lod_sprites (list)
         _items = []
-        if self.lod_sprites:
+        if self.lod_sprites is not None:
             for _item_lod_sprites in self.lod_sprites:
                 _items.append(_item_lod_sprites.to_dict() if _item_lod_sprites is not None else None)
             _dict['lodSprites'] = _items
         # override the default output from pydantic by calling `to_dict()` of object
-        if self.object:
+        if self.object is not None:
             _dict['object'] = self.object.to_dict()
         # override the default output from pydantic by calling `to_dict()` of pivot
-        if self.pivot:
+        if self.pivot is not None:
             _dict['pivot'] = self.pivot.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in end (list)
         _items = []
-        if self.end:
+        if self.end is not None:
             for _item_end in self.end:
                 _items.append(_item_end.to_dict() if _item_end is not None else None)
             _dict['end'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in end_thickness (list)
         _items = []
-        if self.end_thickness:
+        if self.end_thickness is not None:
             for _item_end_thickness in self.end_thickness:
                 _items.append(_item_end_thickness.to_dict() if _item_end_thickness is not None else None)
             _dict['endThickness'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in start (list)
         _items = []
-        if self.start:
+        if self.start is not None:
             for _item_start in self.start:
                 _items.append(_item_start.to_dict() if _item_start is not None else None)
             _dict['start'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in start_thickness (list)
         _items = []
-        if self.start_thickness:
+        if self.start_thickness is not None:
             for _item_start_thickness in self.start_thickness:
                 _items.append(_item_start_thickness.to_dict() if _item_start_thickness is not None else None)
             _dict['startThickness'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in thickness (list)
         _items = []
-        if self.thickness:
+        if self.thickness is not None:
             for _item_thickness in self.thickness:
                 _items.append(_item_thickness.to_dict() if _item_thickness is not None else None)
             _dict['thickness'] = _items

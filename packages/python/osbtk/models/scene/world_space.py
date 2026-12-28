@@ -80,6 +80,11 @@ class WorldSpace(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "identity",
+            "matrix",
+            "size",
         ])
 
         _dict = self.model_dump(
@@ -88,13 +93,13 @@ class WorldSpace(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of identity
-        if self.identity:
+        if self.identity is not None:
             _dict['identity'] = self.identity.to_dict()
         # override the default output from pydantic by calling `to_dict()` of matrix
-        if self.matrix:
+        if self.matrix is not None:
             _dict['matrix'] = self.matrix.to_dict()
         # override the default output from pydantic by calling `to_dict()` of size
-        if self.size:
+        if self.size is not None:
             _dict['size'] = self.size.to_dict()
         # set to None if identity (nullable) is None
         # and model_fields_set contains the field

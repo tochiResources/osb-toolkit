@@ -89,6 +89,9 @@ class AdapterRegisterRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "adapter",
         ])
 
         _dict = self.model_dump(
@@ -97,7 +100,7 @@ class AdapterRegisterRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of adapter
-        if self.adapter:
+        if self.adapter is not None:
             _dict['adapter'] = self.adapter.to_dict()
         return _dict
 

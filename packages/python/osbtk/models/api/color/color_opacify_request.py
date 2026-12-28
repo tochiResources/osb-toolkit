@@ -93,6 +93,9 @@ class ColorOpacifyRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "color",
         ])
 
         _dict = self.model_dump(
@@ -101,7 +104,7 @@ class ColorOpacifyRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of color
-        if self.color:
+        if self.color is not None:
             _dict['color'] = self.color.to_dict()
         return _dict
 

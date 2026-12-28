@@ -27,6 +27,10 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import moe.tochi.osbtk.model.EngineConfigureMemoryRequest;
+import moe.tochi.osbtk.model.MemoryLimits;
+import moe.tochi.osbtk.model.MemoryRelease;
+import moe.tochi.osbtk.model.MemoryUsage;
 import moe.tochi.osbtk.model.VersionResult;
 
 import java.lang.reflect.Type;
@@ -72,6 +76,367 @@ public class EngineAPI {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for configureMemory
+     * @param engineConfigureMemoryRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The effective limits </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call configureMemoryCall(@javax.annotation.Nonnull EngineConfigureMemoryRequest engineConfigureMemoryRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = engineConfigureMemoryRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Engine.configureMemory";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call configureMemoryValidateBeforeCall(@javax.annotation.Nonnull EngineConfigureMemoryRequest engineConfigureMemoryRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'engineConfigureMemoryRequest' is set
+        if (engineConfigureMemoryRequest == null) {
+            throw new ApiException("Missing the required parameter 'engineConfigureMemoryRequest' when calling configureMemory(Async)");
+        }
+
+        return configureMemoryCall(engineConfigureMemoryRequest, _callback);
+
+    }
+
+    /**
+     * Change the process-wide memory limits: the cache cap (applied at once) and when an idle runtime releases retained memory. Native SDKs drop their caches; the WASM SDK starts a fresh instance when no handle is open. Absent fields keep their value.
+     * Change the process-wide memory limits: the cache cap (applied at once) and when an idle runtime releases retained memory. Native SDKs drop their caches; the WASM SDK starts a fresh instance when no handle is open. Absent fields keep their value.
+     * @param engineConfigureMemoryRequest  (required)
+     * @return MemoryLimits
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The effective limits </td><td>  -  </td></tr>
+     </table>
+     */
+    public MemoryLimits configureMemory(@javax.annotation.Nonnull EngineConfigureMemoryRequest engineConfigureMemoryRequest) throws ApiException {
+        ApiResponse<MemoryLimits> localVarResp = _configureMemoryWithHttpInfo(engineConfigureMemoryRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Change the process-wide memory limits: the cache cap (applied at once) and when an idle runtime releases retained memory. Native SDKs drop their caches; the WASM SDK starts a fresh instance when no handle is open. Absent fields keep their value.
+     * Change the process-wide memory limits: the cache cap (applied at once) and when an idle runtime releases retained memory. Native SDKs drop their caches; the WASM SDK starts a fresh instance when no handle is open. Absent fields keep their value.
+     * @param engineConfigureMemoryRequest  (required)
+     * @return ApiResponse&lt;MemoryLimits&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The effective limits </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<MemoryLimits> _configureMemoryWithHttpInfo(@javax.annotation.Nonnull EngineConfigureMemoryRequest engineConfigureMemoryRequest) throws ApiException {
+        okhttp3.Call localVarCall = configureMemoryValidateBeforeCall(engineConfigureMemoryRequest, null);
+        Type localVarReturnType = new TypeToken<MemoryLimits>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Change the process-wide memory limits: the cache cap (applied at once) and when an idle runtime releases retained memory. Native SDKs drop their caches; the WASM SDK starts a fresh instance when no handle is open. Absent fields keep their value. (asynchronously)
+     * Change the process-wide memory limits: the cache cap (applied at once) and when an idle runtime releases retained memory. Native SDKs drop their caches; the WASM SDK starts a fresh instance when no handle is open. Absent fields keep their value.
+     * @param engineConfigureMemoryRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The effective limits </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call configureMemoryAsync(@javax.annotation.Nonnull EngineConfigureMemoryRequest engineConfigureMemoryRequest, final ApiCallback<MemoryLimits> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = configureMemoryValidateBeforeCall(engineConfigureMemoryRequest, _callback);
+        Type localVarReturnType = new TypeToken<MemoryLimits>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for memoryUsage
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The memory usage </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call memoryUsageCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Engine.memoryUsage";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call memoryUsageValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return memoryUsageCall(_callback);
+
+    }
+
+    /**
+     * Report what the toolkit holds in memory: cached bytes and entries, the reserved WASM linear memory (WASM only), open stateful handles and the current memory limits.
+     * Report what the toolkit holds in memory: cached bytes and entries, the reserved WASM linear memory (WASM only), open stateful handles and the current memory limits.
+     * @return MemoryUsage
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The memory usage </td><td>  -  </td></tr>
+     </table>
+     */
+    public MemoryUsage memoryUsage() throws ApiException {
+        ApiResponse<MemoryUsage> localVarResp = _memoryUsageWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * Report what the toolkit holds in memory: cached bytes and entries, the reserved WASM linear memory (WASM only), open stateful handles and the current memory limits.
+     * Report what the toolkit holds in memory: cached bytes and entries, the reserved WASM linear memory (WASM only), open stateful handles and the current memory limits.
+     * @return ApiResponse&lt;MemoryUsage&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The memory usage </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<MemoryUsage> _memoryUsageWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = memoryUsageValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<MemoryUsage>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Report what the toolkit holds in memory: cached bytes and entries, the reserved WASM linear memory (WASM only), open stateful handles and the current memory limits. (asynchronously)
+     * Report what the toolkit holds in memory: cached bytes and entries, the reserved WASM linear memory (WASM only), open stateful handles and the current memory limits.
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The memory usage </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call memoryUsageAsync(final ApiCallback<MemoryUsage> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = memoryUsageValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<MemoryUsage>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for releaseMemory
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The released bytes </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call releaseMemoryCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Engine.releaseMemory";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call releaseMemoryValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return releaseMemoryCall(_callback);
+
+    }
+
+    /**
+     * Drop the toolkit&#39;s in-memory caches now (disk caches are kept).
+     * Drop the toolkit&#39;s in-memory caches now (disk caches are kept).
+     * @return MemoryRelease
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The released bytes </td><td>  -  </td></tr>
+     </table>
+     */
+    public MemoryRelease releaseMemory() throws ApiException {
+        ApiResponse<MemoryRelease> localVarResp = _releaseMemoryWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * Drop the toolkit&#39;s in-memory caches now (disk caches are kept).
+     * Drop the toolkit&#39;s in-memory caches now (disk caches are kept).
+     * @return ApiResponse&lt;MemoryRelease&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The released bytes </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<MemoryRelease> _releaseMemoryWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = releaseMemoryValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<MemoryRelease>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Drop the toolkit&#39;s in-memory caches now (disk caches are kept). (asynchronously)
+     * Drop the toolkit&#39;s in-memory caches now (disk caches are kept).
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The released bytes </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call releaseMemoryAsync(final ApiCallback<MemoryRelease> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = releaseMemoryValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<MemoryRelease>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for version
      * @param _callback Callback for upload/download progress

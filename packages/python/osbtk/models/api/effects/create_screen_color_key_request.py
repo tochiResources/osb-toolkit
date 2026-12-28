@@ -131,6 +131,14 @@ class CreateScreenColorKeyRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "alpha_bias",
+            "despill_bias",
+            "inside_mask_inside_replace_colour",
+            "screen_colour",
+            "screen_matte_replace_colour",
+            "source_crops_edge_colour",
         ])
 
         _dict = self.model_dump(
@@ -139,22 +147,22 @@ class CreateScreenColorKeyRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of alpha_bias
-        if self.alpha_bias:
+        if self.alpha_bias is not None:
             _dict['alphaBias'] = self.alpha_bias.to_dict()
         # override the default output from pydantic by calling `to_dict()` of despill_bias
-        if self.despill_bias:
+        if self.despill_bias is not None:
             _dict['despillBias'] = self.despill_bias.to_dict()
         # override the default output from pydantic by calling `to_dict()` of inside_mask_inside_replace_colour
-        if self.inside_mask_inside_replace_colour:
+        if self.inside_mask_inside_replace_colour is not None:
             _dict['insideMaskInsideReplaceColour'] = self.inside_mask_inside_replace_colour.to_dict()
         # override the default output from pydantic by calling `to_dict()` of screen_colour
-        if self.screen_colour:
+        if self.screen_colour is not None:
             _dict['screenColour'] = self.screen_colour.to_dict()
         # override the default output from pydantic by calling `to_dict()` of screen_matte_replace_colour
-        if self.screen_matte_replace_colour:
+        if self.screen_matte_replace_colour is not None:
             _dict['screenMatteReplaceColour'] = self.screen_matte_replace_colour.to_dict()
         # override the default output from pydantic by calling `to_dict()` of source_crops_edge_colour
-        if self.source_crops_edge_colour:
+        if self.source_crops_edge_colour is not None:
             _dict['sourceCropsEdgeColour'] = self.source_crops_edge_colour.to_dict()
         # set to None if alpha_bias (nullable) is None
         # and model_fields_set contains the field

@@ -97,6 +97,9 @@ class ProjectSetExtensionRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "manifest",
         ])
 
         _dict = self.model_dump(
@@ -105,7 +108,7 @@ class ProjectSetExtensionRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of manifest
-        if self.manifest:
+        if self.manifest is not None:
             _dict['manifest'] = self.manifest.to_dict()
         # set to None if value (nullable) is None
         # and model_fields_set contains the field

@@ -65,6 +65,9 @@ func (c projectBase) PackFolder(ctx context.Context, options osbClient.ProjectPa
 	if options.ExtraEntries != nil {
 		body.SetExtraEntries(options.ExtraEntries)
 	}
+	if options.ExtraFiles != nil {
+		body.SetExtraFiles(options.ExtraFiles)
+	}
 	if options.Level != nil {
 		body.SetLevel(*options.Level)
 	}

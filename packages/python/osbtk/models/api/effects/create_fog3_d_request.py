@@ -84,6 +84,9 @@ class CreateFog3DRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "fog_color",
         ])
 
         _dict = self.model_dump(
@@ -92,7 +95,7 @@ class CreateFog3DRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of fog_color
-        if self.fog_color:
+        if self.fog_color is not None:
             _dict['fogColor'] = self.fog_color.to_dict()
         # set to None if fog_color (nullable) is None
         # and model_fields_set contains the field

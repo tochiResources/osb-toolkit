@@ -17,27 +17,28 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from osbtk.models.storyboard.command_sampling import CommandSampling
 from osbtk.models.easing.easing_bake import EasingBake
+from osbtk.models.io.export_settings import ExportSettings
 from osbtk.models.storyboard.storyboard import Storyboard
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-_MODEL_FIELD_UNSET: Any = object()
-
-
 class OptimizeReduceCommandsRequest(BaseModel):
     """
     `Optimize.reduceCommands`: resample and simplify an existing storyboard's commands with the generate sampling (per kind; loops and triggers kept).
     """ # noqa: E501
+    detect_loops: Optional[StrictBool] = Field(default=None, description="Detect repeating commands as loops when parsing `text` (default `true`).", alias="detectLoops")
     easing_bake: Optional[EasingBake] = Field(default=None, description="Converts selected easings into sampled linear commands (disabled by default).", alias="easingBake")
+    export_settings: Optional[ExportSettings] = Field(default=None, description="Export the reduced storyboard as `.osb` text with these settings and return `osb` instead of `storyboard`.", alias="exportSettings")
     sampling: Optional[CommandSampling] = Field(default=None, description="The per-kind sampling (the generate defaults when absent).")
-    storyboard: Storyboard = Field(description="The storyboard model.")
+    storyboard: Optional[Storyboard] = Field(default=None, description="The storyboard model. Give `text` instead to parse, reduce and (with `exportSettings`) export in one call.")
+    text: Optional[StrictStr] = Field(default=None, description="`.osb` or `.osu` text to parse (alternative to `storyboard`).")
     time_step: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The sample step in milliseconds when the sampling sets none (default `16`).", alias="timeStep")
-    __properties: ClassVar[List[str]] = ["easingBake", "sampling", "storyboard", "timeStep"]
+    __properties: ClassVar[List[str]] = ["detectLoops", "easingBake", "exportSettings", "sampling", "storyboard", "text", "timeStep"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -46,16 +47,6 @@ class OptimizeReduceCommandsRequest(BaseModel):
         protected_namespaces=(),
     )
 
-
-    def __init__(
-        self,
-        storyboard: Storyboard = _MODEL_FIELD_UNSET,
-        **data: Any,
-    ) -> None:
-        """Initializes the model with its required fields populated."""
-        if storyboard is not _MODEL_FIELD_UNSET:
-            data["storyboard"] = storyboard
-        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -94,6 +85,12 @@ class OptimizeReduceCommandsRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "easing_bake",
+            "export_settings",
+            "sampling",
+            "storyboard",
         ])
 
         _dict = self.model_dump(
@@ -102,23 +99,46 @@ class OptimizeReduceCommandsRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of easing_bake
-        if self.easing_bake:
+        if self.easing_bake is not None:
             _dict['easingBake'] = self.easing_bake.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of export_settings
+        if self.export_settings is not None:
+            _dict['exportSettings'] = self.export_settings.to_dict()
         # override the default output from pydantic by calling `to_dict()` of sampling
-        if self.sampling:
+        if self.sampling is not None:
             _dict['sampling'] = self.sampling.to_dict()
         # override the default output from pydantic by calling `to_dict()` of storyboard
-        if self.storyboard:
+        if self.storyboard is not None:
             _dict['storyboard'] = self.storyboard.to_dict()
+        # set to None if detect_loops (nullable) is None
+        # and model_fields_set contains the field
+        if self.detect_loops is None and "detect_loops" in self.model_fields_set:
+            _dict['detectLoops'] = None
+
         # set to None if easing_bake (nullable) is None
         # and model_fields_set contains the field
         if self.easing_bake is None and "easing_bake" in self.model_fields_set:
             _dict['easingBake'] = None
 
+        # set to None if export_settings (nullable) is None
+        # and model_fields_set contains the field
+        if self.export_settings is None and "export_settings" in self.model_fields_set:
+            _dict['exportSettings'] = None
+
         # set to None if sampling (nullable) is None
         # and model_fields_set contains the field
         if self.sampling is None and "sampling" in self.model_fields_set:
             _dict['sampling'] = None
+
+        # set to None if storyboard (nullable) is None
+        # and model_fields_set contains the field
+        if self.storyboard is None and "storyboard" in self.model_fields_set:
+            _dict['storyboard'] = None
+
+        # set to None if text (nullable) is None
+        # and model_fields_set contains the field
+        if self.text is None and "text" in self.model_fields_set:
+            _dict['text'] = None
 
         # set to None if time_step (nullable) is None
         # and model_fields_set contains the field
@@ -137,9 +157,12 @@ class OptimizeReduceCommandsRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "detectLoops": obj.get("detectLoops"),
             "easingBake": EasingBake.from_dict(obj["easingBake"]) if obj.get("easingBake") is not None else None,
+            "exportSettings": ExportSettings.from_dict(obj["exportSettings"]) if obj.get("exportSettings") is not None else None,
             "sampling": CommandSampling.from_dict(obj["sampling"]) if obj.get("sampling") is not None else None,
             "storyboard": Storyboard.from_dict(obj["storyboard"]) if obj.get("storyboard") is not None else None,
+            "text": obj.get("text"),
             "timeStep": obj.get("timeStep")
         })
         return _obj

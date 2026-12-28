@@ -89,6 +89,9 @@ class TimingPointsResult(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "timing_points",
         ])
 
         _dict = self.model_dump(
@@ -98,7 +101,7 @@ class TimingPointsResult(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in timing_points (list)
         _items = []
-        if self.timing_points:
+        if self.timing_points is not None:
             for _item_timing_points in self.timing_points:
                 _items.append(_item_timing_points.to_dict() if _item_timing_points is not None else None)
             _dict['timingPoints'] = _items

@@ -103,6 +103,9 @@ class AdapterDescriptor(BaseModel):
         """
         excluded_fields: Set[str] = set([
             "official",
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "capabilities",
         ])
 
         _dict = self.model_dump(
@@ -112,7 +115,7 @@ class AdapterDescriptor(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in capabilities (list)
         _items = []
-        if self.capabilities:
+        if self.capabilities is not None:
             for _item_capabilities in self.capabilities:
                 _items.append(_item_capabilities.to_dict() if _item_capabilities is not None else None)
             _dict['capabilities'] = _items

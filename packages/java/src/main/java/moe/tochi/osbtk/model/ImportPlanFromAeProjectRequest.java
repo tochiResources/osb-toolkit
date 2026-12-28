@@ -21,8 +21,10 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import moe.tochi.osbtk.model.AeLiveSnapshot;
 import moe.tochi.osbtk.model.AeProject;
 import moe.tochi.osbtk.model.AeStoryboardOptions;
+import moe.tochi.osbtk.model.ExportSettings;
 import moe.tochi.osbtk.model.GenerateOptions;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -55,6 +57,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class ImportPlanFromAeProjectRequest {
+  public static final String SERIALIZED_NAME_EXPORT_SETTINGS = "exportSettings";
+  @SerializedName(SERIALIZED_NAME_EXPORT_SETTINGS)
+  @javax.annotation.Nullable
+  private ExportSettings exportSettings;
+
   public static final String SERIALIZED_NAME_GENERATE = "generate";
   @SerializedName(SERIALIZED_NAME_GENERATE)
   @javax.annotation.Nullable
@@ -67,19 +74,35 @@ public class ImportPlanFromAeProjectRequest {
 
   public static final String SERIALIZED_NAME_PROJECT = "project";
   @SerializedName(SERIALIZED_NAME_PROJECT)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private AeProject project;
+
+  public static final String SERIALIZED_NAME_SNAPSHOT = "snapshot";
+  @SerializedName(SERIALIZED_NAME_SNAPSHOT)
+  @javax.annotation.Nullable
+  private AeLiveSnapshot snapshot;
 
   public ImportPlanFromAeProjectRequest() {
   }
-  /**
-   * Creates a new {@code ImportPlanFromAeProjectRequest} with its required fields populated.
-   *
-   * @param project the project value
-   */
-  public ImportPlanFromAeProjectRequest(AeProject project) {
-    this.project = java.util.Objects.requireNonNull(project, "project");
+
+  public ImportPlanFromAeProjectRequest exportSettings(@javax.annotation.Nullable ExportSettings exportSettings) {
+    this.exportSettings = exportSettings;
+    return this;
   }
+
+  /**
+   * &#x60;ImportPlan.bakeAeProject&#x60; only: also export the baked storyboard as &#x60;.osb&#x60; text with these settings and return &#x60;osb&#x60; instead of &#x60;storyboard&#x60;.
+   * @return exportSettings
+   */
+  @javax.annotation.Nullable
+  public ExportSettings getExportSettings() {
+    return exportSettings;
+  }
+
+  public void setExportSettings(@javax.annotation.Nullable ExportSettings exportSettings) {
+    this.exportSettings = exportSettings;
+  }
+
 
   public ImportPlanFromAeProjectRequest generate(@javax.annotation.Nullable GenerateOptions generate) {
     this.generate = generate;
@@ -119,22 +142,41 @@ public class ImportPlanFromAeProjectRequest {
   }
 
 
-  public ImportPlanFromAeProjectRequest project(@javax.annotation.Nonnull AeProject project) {
+  public ImportPlanFromAeProjectRequest project(@javax.annotation.Nullable AeProject project) {
     this.project = project;
     return this;
   }
 
   /**
-   * The After Effects project (from &#x60;AfterEffects.parseAep&#x60;/&#x60;parseAepx&#x60;/&#x60;parseLive&#x60;).
+   * The After Effects project (from &#x60;AfterEffects.parseAep&#x60;/&#x60;parseAepx&#x60;/&#x60;parseLive&#x60;). Give &#x60;snapshot&#x60; instead to parse a live snapshot and bake in one call.
    * @return project
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public AeProject getProject() {
     return project;
   }
 
-  public void setProject(@javax.annotation.Nonnull AeProject project) {
+  public void setProject(@javax.annotation.Nullable AeProject project) {
     this.project = project;
+  }
+
+
+  public ImportPlanFromAeProjectRequest snapshot(@javax.annotation.Nullable AeLiveSnapshot snapshot) {
+    this.snapshot = snapshot;
+    return this;
+  }
+
+  /**
+   * Live After Effects rows to parse with the default parse options (alternative to &#x60;project&#x60;, as &#x60;AfterEffects.parseLive&#x60; would).
+   * @return snapshot
+   */
+  @javax.annotation.Nullable
+  public AeLiveSnapshot getSnapshot() {
+    return snapshot;
+  }
+
+  public void setSnapshot(@javax.annotation.Nullable AeLiveSnapshot snapshot) {
+    this.snapshot = snapshot;
   }
 
 
@@ -148,9 +190,11 @@ public class ImportPlanFromAeProjectRequest {
       return false;
     }
     ImportPlanFromAeProjectRequest importPlanFromAeProjectRequest = (ImportPlanFromAeProjectRequest) o;
-    return Objects.equals(this.generate, importPlanFromAeProjectRequest.generate) &&
+    return Objects.equals(this.exportSettings, importPlanFromAeProjectRequest.exportSettings) &&
+        Objects.equals(this.generate, importPlanFromAeProjectRequest.generate) &&
         Objects.equals(this.options, importPlanFromAeProjectRequest.options) &&
-        Objects.equals(this.project, importPlanFromAeProjectRequest.project);
+        Objects.equals(this.project, importPlanFromAeProjectRequest.project) &&
+        Objects.equals(this.snapshot, importPlanFromAeProjectRequest.snapshot);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -159,7 +203,7 @@ public class ImportPlanFromAeProjectRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(generate, options, project);
+    return Objects.hash(exportSettings, generate, options, project, snapshot);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -173,9 +217,11 @@ public class ImportPlanFromAeProjectRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ImportPlanFromAeProjectRequest {\n");
+    sb.append("    exportSettings: ").append(toIndentedString(exportSettings)).append("\n");
     sb.append("    generate: ").append(toIndentedString(generate)).append("\n");
     sb.append("    options: ").append(toIndentedString(options)).append("\n");
     sb.append("    project: ").append(toIndentedString(project)).append("\n");
+    sb.append("    snapshot: ").append(toIndentedString(snapshot)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -194,10 +240,10 @@ public class ImportPlanFromAeProjectRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("generate", "options", "project"));
+    openapiFields = new HashSet<String>(Arrays.asList("exportSettings", "generate", "options", "project", "snapshot"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("project"));
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -220,14 +266,11 @@ public class ImportPlanFromAeProjectRequest {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `ImportPlanFromAeProjectRequest` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
-
-      // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : ImportPlanFromAeProjectRequest.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
-        }
-      }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // validate the optional field `exportSettings`
+      if (jsonObj.get("exportSettings") != null && !jsonObj.get("exportSettings").isJsonNull()) {
+        ExportSettings.validateJsonElement(jsonObj.get("exportSettings"));
+      }
       // validate the optional field `generate`
       if (jsonObj.get("generate") != null && !jsonObj.get("generate").isJsonNull()) {
         GenerateOptions.validateJsonElement(jsonObj.get("generate"));
@@ -236,8 +279,14 @@ public class ImportPlanFromAeProjectRequest {
       if (jsonObj.get("options") != null && !jsonObj.get("options").isJsonNull()) {
         AeStoryboardOptions.validateJsonElement(jsonObj.get("options"));
       }
-      // validate the required field `project`
-      AeProject.validateJsonElement(jsonObj.get("project"));
+      // validate the optional field `project`
+      if (jsonObj.get("project") != null && !jsonObj.get("project").isJsonNull()) {
+        AeProject.validateJsonElement(jsonObj.get("project"));
+      }
+      // validate the optional field `snapshot`
+      if (jsonObj.get("snapshot") != null && !jsonObj.get("snapshot").isJsonNull()) {
+        AeLiveSnapshot.validateJsonElement(jsonObj.get("snapshot"));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

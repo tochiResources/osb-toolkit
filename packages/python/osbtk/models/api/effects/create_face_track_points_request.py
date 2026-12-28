@@ -101,6 +101,34 @@ class CreateFaceTrackPointsRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "chin",
+            "left_eye_bottom",
+            "left_eye_inner",
+            "left_eye_outer",
+            "left_eye_top",
+            "left_eyebrow_inner",
+            "left_eyebrow_middle",
+            "left_eyebrow_outer",
+            "left_jaw",
+            "left_nostril",
+            "left_pupil",
+            "mouth_bottom",
+            "mouth_left",
+            "mouth_right",
+            "mouth_top",
+            "nose_tip",
+            "right_eye_bottom",
+            "right_eye_inner",
+            "right_eye_outer",
+            "right_eye_top",
+            "right_eyebrow_inner",
+            "right_eyebrow_middle",
+            "right_eyebrow_outer",
+            "right_jaw",
+            "right_nostril",
+            "right_pupil",
         ])
 
         _dict = self.model_dump(
@@ -109,82 +137,82 @@ class CreateFaceTrackPointsRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of chin
-        if self.chin:
+        if self.chin is not None:
             _dict['chin'] = self.chin.to_dict()
         # override the default output from pydantic by calling `to_dict()` of left_eye_bottom
-        if self.left_eye_bottom:
+        if self.left_eye_bottom is not None:
             _dict['leftEyeBottom'] = self.left_eye_bottom.to_dict()
         # override the default output from pydantic by calling `to_dict()` of left_eye_inner
-        if self.left_eye_inner:
+        if self.left_eye_inner is not None:
             _dict['leftEyeInner'] = self.left_eye_inner.to_dict()
         # override the default output from pydantic by calling `to_dict()` of left_eye_outer
-        if self.left_eye_outer:
+        if self.left_eye_outer is not None:
             _dict['leftEyeOuter'] = self.left_eye_outer.to_dict()
         # override the default output from pydantic by calling `to_dict()` of left_eye_top
-        if self.left_eye_top:
+        if self.left_eye_top is not None:
             _dict['leftEyeTop'] = self.left_eye_top.to_dict()
         # override the default output from pydantic by calling `to_dict()` of left_eyebrow_inner
-        if self.left_eyebrow_inner:
+        if self.left_eyebrow_inner is not None:
             _dict['leftEyebrowInner'] = self.left_eyebrow_inner.to_dict()
         # override the default output from pydantic by calling `to_dict()` of left_eyebrow_middle
-        if self.left_eyebrow_middle:
+        if self.left_eyebrow_middle is not None:
             _dict['leftEyebrowMiddle'] = self.left_eyebrow_middle.to_dict()
         # override the default output from pydantic by calling `to_dict()` of left_eyebrow_outer
-        if self.left_eyebrow_outer:
+        if self.left_eyebrow_outer is not None:
             _dict['leftEyebrowOuter'] = self.left_eyebrow_outer.to_dict()
         # override the default output from pydantic by calling `to_dict()` of left_jaw
-        if self.left_jaw:
+        if self.left_jaw is not None:
             _dict['leftJaw'] = self.left_jaw.to_dict()
         # override the default output from pydantic by calling `to_dict()` of left_nostril
-        if self.left_nostril:
+        if self.left_nostril is not None:
             _dict['leftNostril'] = self.left_nostril.to_dict()
         # override the default output from pydantic by calling `to_dict()` of left_pupil
-        if self.left_pupil:
+        if self.left_pupil is not None:
             _dict['leftPupil'] = self.left_pupil.to_dict()
         # override the default output from pydantic by calling `to_dict()` of mouth_bottom
-        if self.mouth_bottom:
+        if self.mouth_bottom is not None:
             _dict['mouthBottom'] = self.mouth_bottom.to_dict()
         # override the default output from pydantic by calling `to_dict()` of mouth_left
-        if self.mouth_left:
+        if self.mouth_left is not None:
             _dict['mouthLeft'] = self.mouth_left.to_dict()
         # override the default output from pydantic by calling `to_dict()` of mouth_right
-        if self.mouth_right:
+        if self.mouth_right is not None:
             _dict['mouthRight'] = self.mouth_right.to_dict()
         # override the default output from pydantic by calling `to_dict()` of mouth_top
-        if self.mouth_top:
+        if self.mouth_top is not None:
             _dict['mouthTop'] = self.mouth_top.to_dict()
         # override the default output from pydantic by calling `to_dict()` of nose_tip
-        if self.nose_tip:
+        if self.nose_tip is not None:
             _dict['noseTip'] = self.nose_tip.to_dict()
         # override the default output from pydantic by calling `to_dict()` of right_eye_bottom
-        if self.right_eye_bottom:
+        if self.right_eye_bottom is not None:
             _dict['rightEyeBottom'] = self.right_eye_bottom.to_dict()
         # override the default output from pydantic by calling `to_dict()` of right_eye_inner
-        if self.right_eye_inner:
+        if self.right_eye_inner is not None:
             _dict['rightEyeInner'] = self.right_eye_inner.to_dict()
         # override the default output from pydantic by calling `to_dict()` of right_eye_outer
-        if self.right_eye_outer:
+        if self.right_eye_outer is not None:
             _dict['rightEyeOuter'] = self.right_eye_outer.to_dict()
         # override the default output from pydantic by calling `to_dict()` of right_eye_top
-        if self.right_eye_top:
+        if self.right_eye_top is not None:
             _dict['rightEyeTop'] = self.right_eye_top.to_dict()
         # override the default output from pydantic by calling `to_dict()` of right_eyebrow_inner
-        if self.right_eyebrow_inner:
+        if self.right_eyebrow_inner is not None:
             _dict['rightEyebrowInner'] = self.right_eyebrow_inner.to_dict()
         # override the default output from pydantic by calling `to_dict()` of right_eyebrow_middle
-        if self.right_eyebrow_middle:
+        if self.right_eyebrow_middle is not None:
             _dict['rightEyebrowMiddle'] = self.right_eyebrow_middle.to_dict()
         # override the default output from pydantic by calling `to_dict()` of right_eyebrow_outer
-        if self.right_eyebrow_outer:
+        if self.right_eyebrow_outer is not None:
             _dict['rightEyebrowOuter'] = self.right_eyebrow_outer.to_dict()
         # override the default output from pydantic by calling `to_dict()` of right_jaw
-        if self.right_jaw:
+        if self.right_jaw is not None:
             _dict['rightJaw'] = self.right_jaw.to_dict()
         # override the default output from pydantic by calling `to_dict()` of right_nostril
-        if self.right_nostril:
+        if self.right_nostril is not None:
             _dict['rightNostril'] = self.right_nostril.to_dict()
         # override the default output from pydantic by calling `to_dict()` of right_pupil
-        if self.right_pupil:
+        if self.right_pupil is not None:
             _dict['rightPupil'] = self.right_pupil.to_dict()
         # set to None if chin (nullable) is None
         # and model_fields_set contains the field

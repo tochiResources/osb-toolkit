@@ -101,6 +101,12 @@ class LineIntersectRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "a1",
+            "a2",
+            "b1",
+            "b2",
         ])
 
         _dict = self.model_dump(
@@ -109,16 +115,16 @@ class LineIntersectRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of a1
-        if self.a1:
+        if self.a1 is not None:
             _dict['a1'] = self.a1.to_dict()
         # override the default output from pydantic by calling `to_dict()` of a2
-        if self.a2:
+        if self.a2 is not None:
             _dict['a2'] = self.a2.to_dict()
         # override the default output from pydantic by calling `to_dict()` of b1
-        if self.b1:
+        if self.b1 is not None:
             _dict['b1'] = self.b1.to_dict()
         # override the default output from pydantic by calling `to_dict()` of b2
-        if self.b2:
+        if self.b2 is not None:
             _dict['b2'] = self.b2.to_dict()
         return _dict
 

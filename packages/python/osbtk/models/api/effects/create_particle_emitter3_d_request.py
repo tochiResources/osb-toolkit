@@ -143,6 +143,16 @@ class CreateParticleEmitter3DRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "extras_depth_cue_fog_color",
+            "particle_birth_color",
+            "particle_custom_color_map_color_at25",
+            "particle_custom_color_map_color_at50",
+            "particle_custom_color_map_color_at75",
+            "particle_custom_color_map_color_at_birth",
+            "particle_custom_color_map_color_at_death",
+            "particle_death_color",
         ])
 
         _dict = self.model_dump(
@@ -151,28 +161,28 @@ class CreateParticleEmitter3DRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of extras_depth_cue_fog_color
-        if self.extras_depth_cue_fog_color:
+        if self.extras_depth_cue_fog_color is not None:
             _dict['extrasDepthCueFogColor'] = self.extras_depth_cue_fog_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of particle_birth_color
-        if self.particle_birth_color:
+        if self.particle_birth_color is not None:
             _dict['particleBirthColor'] = self.particle_birth_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of particle_custom_color_map_color_at25
-        if self.particle_custom_color_map_color_at25:
+        if self.particle_custom_color_map_color_at25 is not None:
             _dict['particleCustomColorMapColorAt25'] = self.particle_custom_color_map_color_at25.to_dict()
         # override the default output from pydantic by calling `to_dict()` of particle_custom_color_map_color_at50
-        if self.particle_custom_color_map_color_at50:
+        if self.particle_custom_color_map_color_at50 is not None:
             _dict['particleCustomColorMapColorAt50'] = self.particle_custom_color_map_color_at50.to_dict()
         # override the default output from pydantic by calling `to_dict()` of particle_custom_color_map_color_at75
-        if self.particle_custom_color_map_color_at75:
+        if self.particle_custom_color_map_color_at75 is not None:
             _dict['particleCustomColorMapColorAt75'] = self.particle_custom_color_map_color_at75.to_dict()
         # override the default output from pydantic by calling `to_dict()` of particle_custom_color_map_color_at_birth
-        if self.particle_custom_color_map_color_at_birth:
+        if self.particle_custom_color_map_color_at_birth is not None:
             _dict['particleCustomColorMapColorAtBirth'] = self.particle_custom_color_map_color_at_birth.to_dict()
         # override the default output from pydantic by calling `to_dict()` of particle_custom_color_map_color_at_death
-        if self.particle_custom_color_map_color_at_death:
+        if self.particle_custom_color_map_color_at_death is not None:
             _dict['particleCustomColorMapColorAtDeath'] = self.particle_custom_color_map_color_at_death.to_dict()
         # override the default output from pydantic by calling `to_dict()` of particle_death_color
-        if self.particle_death_color:
+        if self.particle_death_color is not None:
             _dict['particleDeathColor'] = self.particle_death_color.to_dict()
         # set to None if birth_rate (nullable) is None
         # and model_fields_set contains the field

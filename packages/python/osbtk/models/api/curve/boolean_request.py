@@ -98,6 +98,10 @@ class BooleanRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "clip",
+            "subject",
         ])
 
         _dict = self.model_dump(
@@ -107,13 +111,13 @@ class BooleanRequest(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in clip (list)
         _items = []
-        if self.clip:
+        if self.clip is not None:
             for _item_clip in self.clip:
                 _items.append(_item_clip.to_dict() if _item_clip is not None else None)
             _dict['clip'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in subject (list)
         _items = []
-        if self.subject:
+        if self.subject is not None:
             for _item_subject in self.subject:
                 _items.append(_item_subject.to_dict() if _item_subject is not None else None)
             _dict['subject'] = _items

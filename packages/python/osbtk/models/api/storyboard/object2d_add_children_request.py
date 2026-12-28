@@ -109,6 +109,10 @@ class Object2dAddChildrenRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "children",
+            "object",
         ])
 
         _dict = self.model_dump(
@@ -118,12 +122,12 @@ class Object2dAddChildrenRequest(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in children (list)
         _items = []
-        if self.children:
+        if self.children is not None:
             for _item_children in self.children:
                 _items.append(_item_children.to_dict() if _item_children is not None else None)
             _dict['children'] = _items
         # override the default output from pydantic by calling `to_dict()` of object
-        if self.object:
+        if self.object is not None:
             _dict['object'] = self.object.to_dict()
         return _dict
 

@@ -94,6 +94,10 @@ class HitsoundsResult(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "events",
+            "samples",
         ])
 
         _dict = self.model_dump(
@@ -103,13 +107,13 @@ class HitsoundsResult(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in events (list)
         _items = []
-        if self.events:
+        if self.events is not None:
             for _item_events in self.events:
                 _items.append(_item_events.to_dict() if _item_events is not None else None)
             _dict['events'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in samples (list)
         _items = []
-        if self.samples:
+        if self.samples is not None:
             for _item_samples in self.samples:
                 _items.append(_item_samples.to_dict() if _item_samples is not None else None)
             _dict['samples'] = _items

@@ -33,6 +33,22 @@ inline std::string request_json(const AdapterRegisterOptions& value) {
     return body;
 }
 
+inline std::string request_json(const AeBuildAepFileOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.options) add("options", json(*value.options));
+    add("path", sdk::detail::quote(value.path));
+    if (value.plan) add("plan", json(*value.plan));
+    if (value.storyboard) add("storyboard", json(*value.storyboard));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const AeBuildAepOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -147,7 +163,8 @@ inline std::string request_json(const ImportPlanCreateOptions& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     if (value.options) add("options", json(*value.options));
-    add("storyboard", json(value.storyboard));
+    if (value.storyboard) add("storyboard", json(*value.storyboard));
+    if (value.text) add("text", sdk::detail::quote(*value.text));
     body += "}";
     return body;
 }
@@ -174,9 +191,11 @@ inline std::string request_json(const ImportPlanFromAeProjectOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.export_settings) add("exportSettings", json(*value.export_settings));
     if (value.generate) add("generate", json(*value.generate));
     if (value.options) add("options", json(*value.options));
-    add("project", json(value.project));
+    if (value.project) add("project", json(*value.project));
+    if (value.snapshot) add("snapshot", json(*value.snapshot));
     body += "}";
     return body;
 }

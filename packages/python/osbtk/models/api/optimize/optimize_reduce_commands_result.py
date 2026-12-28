@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from osbtk.models.storyboard.storyboard import Storyboard
 from typing import Optional, Set
@@ -35,8 +35,9 @@ class OptimizeReduceCommandsResult(BaseModel):
     channels_reduced: Annotated[int, Field(strict=True, ge=0)] = Field(description="Sprite command kinds that were reduced.", alias="channelsReduced")
     commands_after: Annotated[int, Field(strict=True, ge=0)] = Field(description="Commands after.", alias="commandsAfter")
     commands_before: Annotated[int, Field(strict=True, ge=0)] = Field(description="Commands before.", alias="commandsBefore")
-    storyboard: Storyboard = Field(description="The storyboard with reduced commands.")
-    __properties: ClassVar[List[str]] = ["channelsReduced", "commandsAfter", "commandsBefore", "storyboard"]
+    osb: Optional[StrictStr] = Field(default=None, description="The reduced storyboard as `.osb` text, when `exportSettings` was given.")
+    storyboard: Optional[Storyboard] = Field(default=None, description="The storyboard with reduced commands (absent when `exportSettings` asked for `osb`).")
+    __properties: ClassVar[List[str]] = ["channelsReduced", "commandsAfter", "commandsBefore", "osb", "storyboard"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -51,7 +52,6 @@ class OptimizeReduceCommandsResult(BaseModel):
         channels_reduced: int = _MODEL_FIELD_UNSET,
         commands_after: int = _MODEL_FIELD_UNSET,
         commands_before: int = _MODEL_FIELD_UNSET,
-        storyboard: Storyboard = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -61,8 +61,6 @@ class OptimizeReduceCommandsResult(BaseModel):
             data["commands_after"] = commands_after
         if commands_before is not _MODEL_FIELD_UNSET:
             data["commands_before"] = commands_before
-        if storyboard is not _MODEL_FIELD_UNSET:
-            data["storyboard"] = storyboard
         super().__init__(**data)
 
     def to_str(self) -> str:
@@ -102,6 +100,9 @@ class OptimizeReduceCommandsResult(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "storyboard",
         ])
 
         _dict = self.model_dump(
@@ -110,8 +111,18 @@ class OptimizeReduceCommandsResult(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of storyboard
-        if self.storyboard:
+        if self.storyboard is not None:
             _dict['storyboard'] = self.storyboard.to_dict()
+        # set to None if osb (nullable) is None
+        # and model_fields_set contains the field
+        if self.osb is None and "osb" in self.model_fields_set:
+            _dict['osb'] = None
+
+        # set to None if storyboard (nullable) is None
+        # and model_fields_set contains the field
+        if self.storyboard is None and "storyboard" in self.model_fields_set:
+            _dict['storyboard'] = None
+
         return _dict
 
     @classmethod
@@ -127,6 +138,7 @@ class OptimizeReduceCommandsResult(BaseModel):
             "channelsReduced": obj.get("channelsReduced"),
             "commandsAfter": obj.get("commandsAfter"),
             "commandsBefore": obj.get("commandsBefore"),
+            "osb": obj.get("osb"),
             "storyboard": Storyboard.from_dict(obj["storyboard"]) if obj.get("storyboard") is not None else None
         })
         return _obj

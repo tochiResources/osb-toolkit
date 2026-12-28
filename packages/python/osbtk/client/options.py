@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass, fields, is_dataclass
 from typing import Any, Dict, List, Optional, Union
 from osbtk.api_client import ApiClient
 
@@ -17,6 +17,7 @@ from osbtk.models.interop.ae_project import AeProject
 from osbtk.models.interop.ae_projection_mode import AeProjectionMode
 from osbtk.models.interop.ae_storyboard_options import AeStoryboardOptions
 from osbtk.models.project.archive_entry import ArchiveEntry
+from osbtk.models.project.archive_file import ArchiveFile
 from osbtk.models.project.asset_copy_entry import AssetCopyEntry
 from osbtk.models.project.asset_manifest_entry import AssetManifestEntry
 from osbtk.models.project.asset_source import AssetSource
@@ -167,6 +168,19 @@ class AdapterRegisterOptions:
     """`Adapter.register`."""
     # The adapter to register.
     adapter: AdapterDescriptor
+
+@dataclass
+class AeBuildAepFileOptions:
+    """`AfterEffects.buildAepFile`: build an `.aep` from a storyboard or an import
+plan and write it to `path` in one call, without returning the document."""
+    # The `.aep` file to write. Missing parent folders are created.
+    path: str
+    # Build options.
+    options: Optional[AeBuildOptions] = None
+    # An already planned import (alternative to `storyboard`).
+    plan: Optional[ImportPlan] = None
+    # The storyboard model to plan and convert (alternative to `plan`).
+    storyboard: Optional[Storyboard] = None
 
 @dataclass
 class AeBuildAepOptions:
@@ -9554,6 +9568,18 @@ class EncodeVideoOptions:
     pixelFormat: Optional[PixelFormat] = None
 
 @dataclass
+class EngineConfigureMemoryOptions:
+    """`Engine.configureMemory`: the limits to change; absent fields keep their value."""
+    # The most bytes the in-memory caches keep (`0` disables them).
+    cacheBytes: Optional[int] = None
+    # Release memory once an idle runtime retains at least this many bytes
+    # (`0` = never).
+    recycleBytes: Optional[int] = None
+    # How long the runtime must be idle before that release, in milliseconds
+    # (`0` = never).
+    recycleIdleMs: Optional[int] = None
+
+@dataclass
 class ExportOsbOptions:
     """A direct `.osb` export request from raw text."""
     # The `.osb` storyboard text to re-export.
@@ -10218,10 +10244,14 @@ class ImportPlanBaseNameOptions:
 @dataclass
 class ImportPlanCreateOptions:
     """`ImportPlan.create`."""
-    # The storyboard to import (e.g. from `Parsing.parseStoryboard`).
-    storyboard: Storyboard
+    # The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give
+    # `text` instead to parse and plan in one call.
+    storyboard: Optional[Storyboard] = None
     # The plan options.
     options: Optional[ImportPlanOptions] = None
+    # The `.osb` or `.osu` text to parse and plan (alternative to
+    # `storyboard`), honouring `options.detectLoops`.
+    text: Optional[str] = None
 
 @dataclass
 class ImportPlanEstimateOptions:
@@ -10235,12 +10265,19 @@ class ImportPlanEstimateOptions:
 class ImportPlanFromAeProjectOptions:
     """`ImportPlan.fromAeProject`."""
     # The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
-    project: AeProject
+    # Give `snapshot` instead to parse a live snapshot and bake in one call.
+    project: Optional[AeProject] = None
     # The baking options.
     options: Optional[AeStoryboardOptions] = None
     # Generate options applied to the layers' keyframes before baking: per-kind
     # sampling, kind filters, easing intensities, offsets and loops.
     generate: Optional[GenerateOptions] = None
+    # `ImportPlan.bakeAeProject` only: also export the baked storyboard as
+    # `.osb` text with these settings and return `osb` instead of `storyboard`.
+    exportSettings: Optional[ExportSettings] = None
+    # Live After Effects rows to parse with the default parse options
+    # (alternative to `project`, as `AfterEffects.parseLive` would).
+    snapshot: Optional[AeLiveSnapshot] = None
 
 @dataclass
 class InScreenBoundsOptions:
@@ -12428,14 +12465,22 @@ class OptimizeOsuOptions:
 class OptimizeReduceCommandsOptions:
     """`Optimize.reduceCommands`: resample and simplify an existing storyboard's
 commands with the generate sampling (per kind; loops and triggers kept)."""
-    # The storyboard model.
-    storyboard: Storyboard
-    # Converts selected easings into sampled linear commands (disabled by default).
-    easingBake: Optional[EasingBake] = None
+    # The storyboard model. Give `text` instead to parse, reduce and (with
+    # `exportSettings`) export in one call.
+    storyboard: Optional[Storyboard] = None
     # The per-kind sampling (the generate defaults when absent).
     sampling: Optional[CommandSampling] = None
     # The sample step in milliseconds when the sampling sets none (default `16`).
     timeStep: Optional[float] = None
+    # Detect repeating commands as loops when parsing `text` (default `true`).
+    detectLoops: Optional[bool] = None
+    # Converts selected easings into sampled linear commands (disabled by default).
+    easingBake: Optional[EasingBake] = None
+    # Export the reduced storyboard as `.osb` text with these settings and
+    # return `osb` instead of `storyboard`.
+    exportSettings: Optional[ExportSettings] = None
+    # `.osb` or `.osu` text to parse (alternative to `storyboard`).
+    text: Optional[str] = None
 
 @dataclass
 class OptimizeReduceKeyframesOptions:
@@ -12615,6 +12660,10 @@ class ProjectPackFolderOptions:
     # Extra files (e.g. the After Effects project), replacing collected files
     # with the same path.
     extraEntries: Optional[List[ArchiveEntry]] = None
+    # Extra files read from disk (e.g. a large After Effects project), so
+    # their bytes are not sent with the request. They replace collected
+    # files and `extra_entries` with the same path.
+    extraFiles: Optional[List[ArchiveFile]] = None
     # The gzip level (0-9, default 6).
     level: Optional[int] = None
     # The manifest file name (`osbp.yaml` by default).
@@ -14579,9 +14628,20 @@ _FIELD_NAMES: Dict[str, str] = {
     "from_": "from",
 }
 
+def _option_value(value: Any) -> Any:
+    """Nested option dataclasses become dicts; models and other values pass through uncopied."""
+    if is_dataclass(value) and not isinstance(value, type):
+        return {field.name: _option_value(getattr(value, field.name)) for field in fields(value)}
+    if isinstance(value, list):
+        return [_option_value(item) for item in value] if any(is_dataclass(item) for item in value[:1]) else value
+    return value
+
+
 def to_kwargs(options: object) -> Dict[str, Any]:
     """Convert an osb_client options dataclass to request model keyword arguments."""
-    data = {_FIELD_NAMES.get(key, key): value for key, value in asdict(options).items() if value is not None}
+    # Shallow on purpose: `dataclasses.asdict` deep-copies every value, which
+    # copies a whole storyboard model before it is sent.
+    data = {_FIELD_NAMES.get(key, key): _option_value(value) for key, value in ((field.name, getattr(options, field.name)) for field in fields(options)) if value is not None}
     if "easing" in data:
         data["easing"] = normalize_command_easing(data["easing"])
     return data

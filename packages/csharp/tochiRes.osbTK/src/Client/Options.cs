@@ -54,6 +54,76 @@ public sealed class AdapterRegisterOptions
 }
 
 /// <summary>
+/// `AfterEffects.buildAepFile`: build an `.aep` from a storyboard or an import
+/// plan and write it to `path` in one call, without returning the document.
+/// </summary>
+public sealed class AeBuildAepFileOptions
+{
+    /// <summary>
+    /// Build options.
+    /// </summary>
+    public AeBuildOptions Options { get; set; }
+
+    /// <summary>
+    /// The `.aep` file to write. Missing parent folders are created.
+    /// </summary>
+    public string Path { get; set; }
+
+    /// <summary>
+    /// An already planned import (alternative to `storyboard`).
+    /// </summary>
+    public ImportPlan Plan { get; set; }
+
+    /// <summary>
+    /// The storyboard model to plan and convert (alternative to `plan`).
+    /// </summary>
+    public Storyboard Storyboard { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of AeBuildAepFileOptions.
+    /// </summary>
+    public AeBuildAepFileOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of AeBuildAepFileOptions with positional values.
+    /// </summary>
+    public AeBuildAepFileOptions(string Path)
+    {
+        this.Path = Path;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of AeBuildAepFileOptions with positional values.
+    /// </summary>
+    public AeBuildAepFileOptions(string Path, AeBuildOptions Options)
+    {
+        this.Path = Path;
+        this.Options = Options;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of AeBuildAepFileOptions with positional values.
+    /// </summary>
+    public AeBuildAepFileOptions(string Path, AeBuildOptions Options, ImportPlan Plan)
+    {
+        this.Path = Path;
+        this.Options = Options;
+        this.Plan = Plan;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of AeBuildAepFileOptions with positional values.
+    /// </summary>
+    public AeBuildAepFileOptions(string Path, AeBuildOptions Options, ImportPlan Plan, Storyboard Storyboard)
+    {
+        this.Path = Path;
+        this.Options = Options;
+        this.Plan = Plan;
+        this.Storyboard = Storyboard;
+    }
+}
+
+/// <summary>
 /// `AfterEffects.buildAep`: build an executable `.aep` document from a
 /// storyboard or an import plan.
 /// </summary>
@@ -98066,6 +98136,61 @@ public sealed class EncodeVideoOptions
 }
 
 /// <summary>
+/// `Engine.configureMemory`: the limits to change; absent fields keep their value.
+/// </summary>
+public sealed class EngineConfigureMemoryOptions
+{
+    /// <summary>
+    /// The most bytes the in-memory caches keep (`0` disables them).
+    /// </summary>
+    public int? CacheBytes { get; set; }
+
+    /// <summary>
+    /// Release memory once an idle runtime retains at least this many bytes
+    /// (`0` = never).
+    /// </summary>
+    public int? RecycleBytes { get; set; }
+
+    /// <summary>
+    /// How long the runtime must be idle before that release, in milliseconds
+    /// (`0` = never).
+    /// </summary>
+    public int? RecycleIdleMs { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of EngineConfigureMemoryOptions.
+    /// </summary>
+    public EngineConfigureMemoryOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of EngineConfigureMemoryOptions with positional values.
+    /// </summary>
+    public EngineConfigureMemoryOptions(int? CacheBytes)
+    {
+        this.CacheBytes = CacheBytes;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of EngineConfigureMemoryOptions with positional values.
+    /// </summary>
+    public EngineConfigureMemoryOptions(int? CacheBytes, int? RecycleBytes)
+    {
+        this.CacheBytes = CacheBytes;
+        this.RecycleBytes = RecycleBytes;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of EngineConfigureMemoryOptions with positional values.
+    /// </summary>
+    public EngineConfigureMemoryOptions(int? CacheBytes, int? RecycleBytes, int? RecycleIdleMs)
+    {
+        this.CacheBytes = CacheBytes;
+        this.RecycleBytes = RecycleBytes;
+        this.RecycleIdleMs = RecycleIdleMs;
+    }
+}
+
+/// <summary>
 /// A direct `.osb` export request from raw text.
 /// </summary>
 public sealed class ExportOsbOptions
@@ -101884,9 +102009,16 @@ public sealed class ImportPlanCreateOptions
     public ImportPlanOptions Options { get; set; }
 
     /// <summary>
-    /// The storyboard to import (e.g. from `Parsing.parseStoryboard`).
+    /// The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give
+    /// `text` instead to parse and plan in one call.
     /// </summary>
     public Storyboard Storyboard { get; set; }
+
+    /// <summary>
+    /// The `.osb` or `.osu` text to parse and plan (alternative to
+    /// `storyboard`), honouring `options.detectLoops`.
+    /// </summary>
+    public string Text { get; set; }
 
     /// <summary>
     /// Initializes a new instance of ImportPlanCreateOptions.
@@ -101908,6 +102040,16 @@ public sealed class ImportPlanCreateOptions
     {
         this.Storyboard = Storyboard;
         this.Options = Options;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ImportPlanCreateOptions with positional values.
+    /// </summary>
+    public ImportPlanCreateOptions(Storyboard Storyboard, ImportPlanOptions Options, string Text)
+    {
+        this.Storyboard = Storyboard;
+        this.Options = Options;
+        this.Text = Text;
     }
 }
 
@@ -101955,6 +102097,12 @@ public sealed class ImportPlanEstimateOptions
 public sealed class ImportPlanFromAeProjectOptions
 {
     /// <summary>
+    /// `ImportPlan.bakeAeProject` only: also export the baked storyboard as
+    /// `.osb` text with these settings and return `osb` instead of `storyboard`.
+    /// </summary>
+    public ExportSettings ExportSettings { get; set; }
+
+    /// <summary>
     /// Generate options applied to the layers' keyframes before baking: per-kind
     /// sampling, kind filters, easing intensities, offsets and loops.
     /// </summary>
@@ -101967,8 +102115,15 @@ public sealed class ImportPlanFromAeProjectOptions
 
     /// <summary>
     /// The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+    /// Give `snapshot` instead to parse a live snapshot and bake in one call.
     /// </summary>
     public AeProject Project { get; set; }
+
+    /// <summary>
+    /// Live After Effects rows to parse with the default parse options
+    /// (alternative to `project`, as `AfterEffects.parseLive` would).
+    /// </summary>
+    public AeLiveSnapshot Snapshot { get; set; }
 
     /// <summary>
     /// Initializes a new instance of ImportPlanFromAeProjectOptions.
@@ -102000,6 +102155,29 @@ public sealed class ImportPlanFromAeProjectOptions
         this.Project = Project;
         this.Options = Options;
         this.Generate = Generate;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ImportPlanFromAeProjectOptions with positional values.
+    /// </summary>
+    public ImportPlanFromAeProjectOptions(AeProject Project, AeStoryboardOptions Options, GenerateOptions Generate, ExportSettings ExportSettings)
+    {
+        this.Project = Project;
+        this.Options = Options;
+        this.Generate = Generate;
+        this.ExportSettings = ExportSettings;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ImportPlanFromAeProjectOptions with positional values.
+    /// </summary>
+    public ImportPlanFromAeProjectOptions(AeProject Project, AeStoryboardOptions Options, GenerateOptions Generate, ExportSettings ExportSettings, AeLiveSnapshot Snapshot)
+    {
+        this.Project = Project;
+        this.Options = Options;
+        this.Generate = Generate;
+        this.ExportSettings = ExportSettings;
+        this.Snapshot = Snapshot;
     }
 }
 
@@ -115167,9 +115345,20 @@ public sealed class OptimizeOsuOptions
 public sealed class OptimizeReduceCommandsOptions
 {
     /// <summary>
+    /// Detect repeating commands as loops when parsing `text` (default `true`).
+    /// </summary>
+    public bool? DetectLoops { get; set; }
+
+    /// <summary>
     /// Converts selected easings into sampled linear commands (disabled by default).
     /// </summary>
     public EasingBake EasingBake { get; set; }
+
+    /// <summary>
+    /// Export the reduced storyboard as `.osb` text with these settings and
+    /// return `osb` instead of `storyboard`.
+    /// </summary>
+    public ExportSettings ExportSettings { get; set; }
 
     /// <summary>
     /// The per-kind sampling (the generate defaults when absent).
@@ -115177,9 +115366,15 @@ public sealed class OptimizeReduceCommandsOptions
     public CommandSampling Sampling { get; set; }
 
     /// <summary>
-    /// The storyboard model.
+    /// The storyboard model. Give `text` instead to parse, reduce and (with
+    /// `exportSettings`) export in one call.
     /// </summary>
     public Storyboard Storyboard { get; set; }
+
+    /// <summary>
+    /// `.osb` or `.osu` text to parse (alternative to `storyboard`).
+    /// </summary>
+    public string Text { get; set; }
 
     /// <summary>
     /// The sample step in milliseconds when the sampling sets none (default `16`).
@@ -115202,31 +115397,70 @@ public sealed class OptimizeReduceCommandsOptions
     /// <summary>
     /// Initializes a new instance of OptimizeReduceCommandsOptions with positional values.
     /// </summary>
-    public OptimizeReduceCommandsOptions(Storyboard Storyboard, EasingBake EasingBake)
+    public OptimizeReduceCommandsOptions(Storyboard Storyboard, CommandSampling Sampling)
     {
         this.Storyboard = Storyboard;
-        this.EasingBake = EasingBake;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of OptimizeReduceCommandsOptions with positional values.
-    /// </summary>
-    public OptimizeReduceCommandsOptions(Storyboard Storyboard, EasingBake EasingBake, CommandSampling Sampling)
-    {
-        this.Storyboard = Storyboard;
-        this.EasingBake = EasingBake;
         this.Sampling = Sampling;
     }
 
     /// <summary>
     /// Initializes a new instance of OptimizeReduceCommandsOptions with positional values.
     /// </summary>
-    public OptimizeReduceCommandsOptions(Storyboard Storyboard, EasingBake EasingBake, CommandSampling Sampling, double? TimeStep)
+    public OptimizeReduceCommandsOptions(Storyboard Storyboard, CommandSampling Sampling, double? TimeStep)
     {
         this.Storyboard = Storyboard;
-        this.EasingBake = EasingBake;
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of OptimizeReduceCommandsOptions with positional values.
+    /// </summary>
+    public OptimizeReduceCommandsOptions(Storyboard Storyboard, CommandSampling Sampling, double? TimeStep, bool? DetectLoops)
+    {
+        this.Storyboard = Storyboard;
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.DetectLoops = DetectLoops;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of OptimizeReduceCommandsOptions with positional values.
+    /// </summary>
+    public OptimizeReduceCommandsOptions(Storyboard Storyboard, CommandSampling Sampling, double? TimeStep, bool? DetectLoops, EasingBake EasingBake)
+    {
+        this.Storyboard = Storyboard;
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.DetectLoops = DetectLoops;
+        this.EasingBake = EasingBake;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of OptimizeReduceCommandsOptions with positional values.
+    /// </summary>
+    public OptimizeReduceCommandsOptions(Storyboard Storyboard, CommandSampling Sampling, double? TimeStep, bool? DetectLoops, EasingBake EasingBake, ExportSettings ExportSettings)
+    {
+        this.Storyboard = Storyboard;
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.DetectLoops = DetectLoops;
+        this.EasingBake = EasingBake;
+        this.ExportSettings = ExportSettings;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of OptimizeReduceCommandsOptions with positional values.
+    /// </summary>
+    public OptimizeReduceCommandsOptions(Storyboard Storyboard, CommandSampling Sampling, double? TimeStep, bool? DetectLoops, EasingBake EasingBake, ExportSettings ExportSettings, string Text)
+    {
+        this.Storyboard = Storyboard;
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.DetectLoops = DetectLoops;
+        this.EasingBake = EasingBake;
+        this.ExportSettings = ExportSettings;
+        this.Text = Text;
     }
 }
 
@@ -115954,6 +116188,13 @@ public sealed class ProjectPackFolderOptions
     public List<ArchiveEntry> ExtraEntries { get; set; }
 
     /// <summary>
+    /// Extra files read from disk (e.g. a large After Effects project), so
+    /// their bytes are not sent with the request. They replace collected
+    /// files and `extra_entries` with the same path.
+    /// </summary>
+    public List<ArchiveFile> ExtraFiles { get; set; }
+
+    /// <summary>
     /// The gzip level (0-9, default 6).
     /// </summary>
     public int? Level { get; set; }
@@ -115998,20 +116239,32 @@ public sealed class ProjectPackFolderOptions
     /// <summary>
     /// Initializes a new instance of ProjectPackFolderOptions with positional values.
     /// </summary>
-    public ProjectPackFolderOptions(string Root, List<ArchiveEntry> ExtraEntries, int? Level)
+    public ProjectPackFolderOptions(string Root, List<ArchiveEntry> ExtraEntries, List<ArchiveFile> ExtraFiles)
     {
         this.Root = Root;
         this.ExtraEntries = ExtraEntries;
+        this.ExtraFiles = ExtraFiles;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectPackFolderOptions with positional values.
+    /// </summary>
+    public ProjectPackFolderOptions(string Root, List<ArchiveEntry> ExtraEntries, List<ArchiveFile> ExtraFiles, int? Level)
+    {
+        this.Root = Root;
+        this.ExtraEntries = ExtraEntries;
+        this.ExtraFiles = ExtraFiles;
         this.Level = Level;
     }
 
     /// <summary>
     /// Initializes a new instance of ProjectPackFolderOptions with positional values.
     /// </summary>
-    public ProjectPackFolderOptions(string Root, List<ArchiveEntry> ExtraEntries, int? Level, string ManifestFile)
+    public ProjectPackFolderOptions(string Root, List<ArchiveEntry> ExtraEntries, List<ArchiveFile> ExtraFiles, int? Level, string ManifestFile)
     {
         this.Root = Root;
         this.ExtraEntries = ExtraEntries;
+        this.ExtraFiles = ExtraFiles;
         this.Level = Level;
         this.ManifestFile = ManifestFile;
     }
@@ -116019,10 +116272,11 @@ public sealed class ProjectPackFolderOptions
     /// <summary>
     /// Initializes a new instance of ProjectPackFolderOptions with positional values.
     /// </summary>
-    public ProjectPackFolderOptions(string Root, List<ArchiveEntry> ExtraEntries, int? Level, string ManifestFile, string Output)
+    public ProjectPackFolderOptions(string Root, List<ArchiveEntry> ExtraEntries, List<ArchiveFile> ExtraFiles, int? Level, string ManifestFile, string Output)
     {
         this.Root = Root;
         this.ExtraEntries = ExtraEntries;
+        this.ExtraFiles = ExtraFiles;
         this.Level = Level;
         this.ManifestFile = ManifestFile;
         this.Output = Output;

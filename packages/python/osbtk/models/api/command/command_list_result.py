@@ -89,6 +89,9 @@ class CommandListResult(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "value",
         ])
 
         _dict = self.model_dump(
@@ -98,7 +101,7 @@ class CommandListResult(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in value (list)
         _items = []
-        if self.value:
+        if self.value is not None:
             for _item_value in self.value:
                 _items.append(_item_value.to_dict() if _item_value is not None else None)
             _dict['value'] = _items

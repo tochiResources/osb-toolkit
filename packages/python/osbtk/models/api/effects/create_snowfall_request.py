@@ -102,6 +102,10 @@ class CreateSnowfallRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "color",
+            "extras_offset",
         ])
 
         _dict = self.model_dump(
@@ -110,10 +114,10 @@ class CreateSnowfallRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of color
-        if self.color:
+        if self.color is not None:
             _dict['color'] = self.color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of extras_offset
-        if self.extras_offset:
+        if self.extras_offset is not None:
             _dict['extrasOffset'] = self.extras_offset.to_dict()
         # set to None if background_illumination_influence (nullable) is None
         # and model_fields_set contains the field

@@ -11,9 +11,7 @@ API version: 0.17.0
 package osb
 
 import (
-	"bytes"
 	"encoding/json"
-	"fmt"
 )
 
 // checks if the OptimizeReduceCommandsRequest type satisfies the MappedNullable interface at compile time
@@ -21,25 +19,28 @@ var _ MappedNullable = &OptimizeReduceCommandsRequest{}
 
 // OptimizeReduceCommandsRequest `Optimize.reduceCommands`: resample and simplify an existing storyboard's commands with the generate sampling (per kind; loops and triggers kept).
 type OptimizeReduceCommandsRequest struct {
+	// Detect repeating commands as loops when parsing `text` (default `true`).
+	DetectLoops NullableBool `json:"detectLoops,omitempty"`
 	// Converts selected easings into sampled linear commands (disabled by default).
 	EasingBake NullableEasingBake `json:"easingBake,omitempty"`
+	// Export the reduced storyboard as `.osb` text with these settings and return `osb` instead of `storyboard`.
+	ExportSettings NullableExportSettings `json:"exportSettings,omitempty"`
 	// The per-kind sampling (the generate defaults when absent).
 	Sampling NullableCommandSampling `json:"sampling,omitempty"`
-	// The storyboard model.
-	Storyboard Storyboard `json:"storyboard"`
+	// The storyboard model. Give `text` instead to parse, reduce and (with `exportSettings`) export in one call.
+	Storyboard NullableStoryboard `json:"storyboard,omitempty"`
+	// `.osb` or `.osu` text to parse (alternative to `storyboard`).
+	Text NullableString `json:"text,omitempty"`
 	// The sample step in milliseconds when the sampling sets none (default `16`).
 	TimeStep NullableFloat64 `json:"timeStep,omitempty"`
 }
-
-type _OptimizeReduceCommandsRequest OptimizeReduceCommandsRequest
 
 // NewOptimizeReduceCommandsRequest instantiates a new OptimizeReduceCommandsRequest object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOptimizeReduceCommandsRequest(storyboard Storyboard) *OptimizeReduceCommandsRequest {
+func NewOptimizeReduceCommandsRequest() *OptimizeReduceCommandsRequest {
 	this := OptimizeReduceCommandsRequest{}
-	this.Storyboard = storyboard
 	return &this
 }
 
@@ -49,6 +50,49 @@ func NewOptimizeReduceCommandsRequest(storyboard Storyboard) *OptimizeReduceComm
 func NewOptimizeReduceCommandsRequestWithDefaults() *OptimizeReduceCommandsRequest {
 	this := OptimizeReduceCommandsRequest{}
 	return &this
+}
+
+// GetDetectLoops returns the DetectLoops field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OptimizeReduceCommandsRequest) GetDetectLoops() bool {
+	if o == nil || IsNil(o.DetectLoops.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.DetectLoops.Get()
+}
+
+// GetDetectLoopsOk returns a tuple with the DetectLoops field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OptimizeReduceCommandsRequest) GetDetectLoopsOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DetectLoops.Get(), o.DetectLoops.IsSet()
+}
+
+// HasDetectLoops returns a boolean if a field has been set.
+func (o *OptimizeReduceCommandsRequest) HasDetectLoops() bool {
+	if o != nil && o.DetectLoops.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDetectLoops gets a reference to the given NullableBool and assigns it to the DetectLoops field.
+func (o *OptimizeReduceCommandsRequest) SetDetectLoops(v bool) {
+	o.DetectLoops.Set(&v)
+}
+
+// SetDetectLoopsNil sets the value for DetectLoops to be an explicit nil
+func (o *OptimizeReduceCommandsRequest) SetDetectLoopsNil() {
+	o.DetectLoops.Set(nil)
+}
+
+// UnsetDetectLoops ensures that no value is present for DetectLoops, not even an explicit nil
+func (o *OptimizeReduceCommandsRequest) UnsetDetectLoops() {
+	o.DetectLoops.Unset()
 }
 
 // GetEasingBake returns the EasingBake field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -94,6 +138,49 @@ func (o *OptimizeReduceCommandsRequest) UnsetEasingBake() {
 	o.EasingBake.Unset()
 }
 
+// GetExportSettings returns the ExportSettings field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OptimizeReduceCommandsRequest) GetExportSettings() ExportSettings {
+	if o == nil || IsNil(o.ExportSettings.Get()) {
+		var ret ExportSettings
+		return ret
+	}
+	return *o.ExportSettings.Get()
+}
+
+// GetExportSettingsOk returns a tuple with the ExportSettings field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OptimizeReduceCommandsRequest) GetExportSettingsOk() (*ExportSettings, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ExportSettings.Get(), o.ExportSettings.IsSet()
+}
+
+// HasExportSettings returns a boolean if a field has been set.
+func (o *OptimizeReduceCommandsRequest) HasExportSettings() bool {
+	if o != nil && o.ExportSettings.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExportSettings gets a reference to the given NullableExportSettings and assigns it to the ExportSettings field.
+func (o *OptimizeReduceCommandsRequest) SetExportSettings(v ExportSettings) {
+	o.ExportSettings.Set(&v)
+}
+
+// SetExportSettingsNil sets the value for ExportSettings to be an explicit nil
+func (o *OptimizeReduceCommandsRequest) SetExportSettingsNil() {
+	o.ExportSettings.Set(nil)
+}
+
+// UnsetExportSettings ensures that no value is present for ExportSettings, not even an explicit nil
+func (o *OptimizeReduceCommandsRequest) UnsetExportSettings() {
+	o.ExportSettings.Unset()
+}
+
 // GetSampling returns the Sampling field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *OptimizeReduceCommandsRequest) GetSampling() CommandSampling {
 	if o == nil || IsNil(o.Sampling.Get()) {
@@ -137,28 +224,90 @@ func (o *OptimizeReduceCommandsRequest) UnsetSampling() {
 	o.Sampling.Unset()
 }
 
-// GetStoryboard returns the Storyboard field value
+// GetStoryboard returns the Storyboard field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *OptimizeReduceCommandsRequest) GetStoryboard() Storyboard {
-	if o == nil {
+	if o == nil || IsNil(o.Storyboard.Get()) {
 		var ret Storyboard
 		return ret
 	}
-
-	return o.Storyboard
+	return *o.Storyboard.Get()
 }
 
-// GetStoryboardOk returns a tuple with the Storyboard field value
+// GetStoryboardOk returns a tuple with the Storyboard field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *OptimizeReduceCommandsRequest) GetStoryboardOk() (*Storyboard, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Storyboard, true
+	return o.Storyboard.Get(), o.Storyboard.IsSet()
 }
 
-// SetStoryboard sets field value
+// HasStoryboard returns a boolean if a field has been set.
+func (o *OptimizeReduceCommandsRequest) HasStoryboard() bool {
+	if o != nil && o.Storyboard.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStoryboard gets a reference to the given NullableStoryboard and assigns it to the Storyboard field.
 func (o *OptimizeReduceCommandsRequest) SetStoryboard(v Storyboard) {
-	o.Storyboard = v
+	o.Storyboard.Set(&v)
+}
+
+// SetStoryboardNil sets the value for Storyboard to be an explicit nil
+func (o *OptimizeReduceCommandsRequest) SetStoryboardNil() {
+	o.Storyboard.Set(nil)
+}
+
+// UnsetStoryboard ensures that no value is present for Storyboard, not even an explicit nil
+func (o *OptimizeReduceCommandsRequest) UnsetStoryboard() {
+	o.Storyboard.Unset()
+}
+
+// GetText returns the Text field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OptimizeReduceCommandsRequest) GetText() string {
+	if o == nil || IsNil(o.Text.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Text.Get()
+}
+
+// GetTextOk returns a tuple with the Text field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OptimizeReduceCommandsRequest) GetTextOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Text.Get(), o.Text.IsSet()
+}
+
+// HasText returns a boolean if a field has been set.
+func (o *OptimizeReduceCommandsRequest) HasText() bool {
+	if o != nil && o.Text.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetText gets a reference to the given NullableString and assigns it to the Text field.
+func (o *OptimizeReduceCommandsRequest) SetText(v string) {
+	o.Text.Set(&v)
+}
+
+// SetTextNil sets the value for Text to be an explicit nil
+func (o *OptimizeReduceCommandsRequest) SetTextNil() {
+	o.Text.Set(nil)
+}
+
+// UnsetText ensures that no value is present for Text, not even an explicit nil
+func (o *OptimizeReduceCommandsRequest) UnsetText() {
+	o.Text.Unset()
 }
 
 // GetTimeStep returns the TimeStep field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -214,54 +363,28 @@ func (o OptimizeReduceCommandsRequest) MarshalJSON() ([]byte, error) {
 
 func (o OptimizeReduceCommandsRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.DetectLoops.IsSet() {
+		toSerialize["detectLoops"] = o.DetectLoops.Get()
+	}
 	if o.EasingBake.IsSet() {
 		toSerialize["easingBake"] = o.EasingBake.Get()
+	}
+	if o.ExportSettings.IsSet() {
+		toSerialize["exportSettings"] = o.ExportSettings.Get()
 	}
 	if o.Sampling.IsSet() {
 		toSerialize["sampling"] = o.Sampling.Get()
 	}
-	toSerialize["storyboard"] = o.Storyboard
+	if o.Storyboard.IsSet() {
+		toSerialize["storyboard"] = o.Storyboard.Get()
+	}
+	if o.Text.IsSet() {
+		toSerialize["text"] = o.Text.Get()
+	}
 	if o.TimeStep.IsSet() {
 		toSerialize["timeStep"] = o.TimeStep.Get()
 	}
 	return toSerialize, nil
-}
-
-func (o *OptimizeReduceCommandsRequest) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"storyboard",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err
-	}
-
-	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
-	varOptimizeReduceCommandsRequest := _OptimizeReduceCommandsRequest{}
-
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOptimizeReduceCommandsRequest)
-
-	if err != nil {
-		return err
-	}
-
-	*o = OptimizeReduceCommandsRequest(varOptimizeReduceCommandsRequest)
-
-	return err
 }
 
 type NullableOptimizeReduceCommandsRequest struct {

@@ -98,6 +98,10 @@ class ImageBevel(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "highlight",
+            "shadow",
         ])
 
         _dict = self.model_dump(
@@ -106,10 +110,10 @@ class ImageBevel(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of highlight
-        if self.highlight:
+        if self.highlight is not None:
             _dict['highlight'] = self.highlight.to_dict()
         # override the default output from pydantic by calling `to_dict()` of shadow
-        if self.shadow:
+        if self.shadow is not None:
             _dict['shadow'] = self.shadow.to_dict()
         return _dict
 

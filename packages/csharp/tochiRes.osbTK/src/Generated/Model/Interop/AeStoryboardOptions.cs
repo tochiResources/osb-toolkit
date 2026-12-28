@@ -57,6 +57,13 @@ namespace tochiRes.osbTK.Model
         public AeExpressionErrorMode? ExpressionErrors { get; set; }
 
         /// <summary>
+        /// How sprite-producing effects (Audio Spectrum/Waveform, CC Particle World/Systems II/Mr. Mercury, CC Rainfall/Snowfall/Bubbles/Drizzle/Star Burst, Radio Waves, Foam, Shatter, Card Dance, CC Pixel Polly, Lightning, Advanced Lightning, Numbers, Timecode, Stroke, Write-on, Vegas, Scribble) are baked: &#x60;computed&#x60; (default) turns their parameters into sprites and commands, &#x60;rasterized&#x60; renders them into textures or animation frames.
+        /// </summary>
+        /// <value>How sprite-producing effects (Audio Spectrum/Waveform, CC Particle World/Systems II/Mr. Mercury, CC Rainfall/Snowfall/Bubbles/Drizzle/Star Burst, Radio Waves, Foam, Shatter, Card Dance, CC Pixel Polly, Lightning, Advanced Lightning, Numbers, Timecode, Stroke, Write-on, Vegas, Scribble) are baked: &#x60;computed&#x60; (default) turns their parameters into sprites and commands, &#x60;rasterized&#x60; renders them into textures or animation frames.</value>
+        [DataMember(Name = "generatorEffects", EmitDefaultValue = false)]
+        public AeGeneratorEffectMode? GeneratorEffects { get; set; }
+
+        /// <summary>
         /// How 3D layers and cameras are projected (&#x60;auto&#x60; uses perspective 3D for 3D layers/cameras and the flat 2D transform otherwise).
         /// </summary>
         /// <value>How 3D layers and cameras are projected (&#x60;auto&#x60; uses perspective 3D for 3D layers/cameras and the flat 2D transform otherwise).</value>
@@ -89,12 +96,14 @@ namespace tochiRes.osbTK.Model
         /// <param name="expressionErrors">Expression error policy (&#x60;fallback&#x60; by default)..</param>
         /// <param name="expressionMaxSteps">Maximum expression samples per channel (default 10000)..</param>
         /// <param name="expressionSampleStepMs">Expression sampling step in milliseconds (default 1000 / 60)..</param>
+        /// <param name="generatorEffects">How sprite-producing effects (Audio Spectrum/Waveform, CC Particle World/Systems II/Mr. Mercury, CC Rainfall/Snowfall/Bubbles/Drizzle/Star Burst, Radio Waves, Foam, Shatter, Card Dance, CC Pixel Polly, Lightning, Advanced Lightning, Numbers, Timecode, Stroke, Write-on, Vegas, Scribble) are baked: &#x60;computed&#x60; (default) turns their parameters into sprites and commands, &#x60;rasterized&#x60; renders them into textures or animation frames..</param>
         /// <param name="gpuAdapter">Preferred GPU adapter name substring..</param>
         /// <param name="gpuIndex">Explicit GPU adapter index..</param>
         /// <param name="hardwareAcceleration">Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped). (default to true).</param>
         /// <param name="includeInvisible">Include layers that are not visible. (default to false).</param>
         /// <param name="maxBakedFrames">Maximum number of frames generated for one layer (default 600)..</param>
         /// <param name="maxCpuCores">Maximum CPU worker threads..</param>
+        /// <param name="maxGeneratedSprites">Most sprites one computed effect may produce (default 256): bars, waveform samples, pooled particle, bubble, ripple or wave-edge sprites, weather items, star discs, layer pieces or cards, bolt segments, glyphs, stroke and scribble bars or dabs..</param>
         /// <param name="maxGpuFrames">Maximum GPU frames allowed in flight..</param>
         /// <param name="maxGpuVramMb">Maximum GPU VRAM budget in MiB..</param>
         /// <param name="maxMemoryMb">Maximum CPU memory budget in MiB..</param>
@@ -109,7 +118,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="textureDirectory">Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files..</param>
         /// <param name="texturePrefix">Storyboard path prefix for generated textures (default &#x60;assetPrefix&#x60; + &#x60;ae/&#x60;)..</param>
         /// <param name="textureSupersample">Supersampling factor used for generated shape/solid textures. (default to 1).</param>
-        public AeStoryboardOptions(bool adobeDiskCache = true, List<string> adobeDiskCacheDirectories = default, string adobeDiskCacheDirectory = default, double? animationFrameRate = default, double? animationScale = default, string assetPrefix = @"", string assetStripPrefix = @"", bool autoBakeFrames = true, ProcessingBackend? backend = default, AeBakeFilter bakeFilter = default, bool bakeTextures = true, bool cache = true, List<string> cacheDirectories = default, bool clipToLayer = false, string composition = default, List<int> cpuCores = default, OsbLayer? defaultLayer = default, bool detectLoops = true, bool diskCache = false, bool expandPrecompositions = true, bool expressionEnabled = true, AeExpressionErrorMode? expressionErrors = default, int? expressionMaxSteps = default, double? expressionSampleStepMs = default, string gpuAdapter = default, int? gpuIndex = default, bool hardwareAcceleration = true, bool includeInvisible = false, int? maxBakedFrames = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, OcclusionOptions occlusion = default, bool perGlyphText = false, AeProjectionMode? projection = default, bool projectionDepthFade = true, bool projectionWarp = true, double segmentBleedMs = 0D, double segmentOverlapMs = 0D, double? spriteScale = default, string textureDirectory = default, string texturePrefix = default, int textureSupersample = 1)
+        public AeStoryboardOptions(bool adobeDiskCache = true, List<string> adobeDiskCacheDirectories = default, string adobeDiskCacheDirectory = default, double? animationFrameRate = default, double? animationScale = default, string assetPrefix = @"", string assetStripPrefix = @"", bool autoBakeFrames = true, ProcessingBackend? backend = default, AeBakeFilter bakeFilter = default, bool bakeTextures = true, bool cache = true, List<string> cacheDirectories = default, bool clipToLayer = false, string composition = default, List<int> cpuCores = default, OsbLayer? defaultLayer = default, bool detectLoops = true, bool diskCache = false, bool expandPrecompositions = true, bool expressionEnabled = true, AeExpressionErrorMode? expressionErrors = default, int? expressionMaxSteps = default, double? expressionSampleStepMs = default, AeGeneratorEffectMode? generatorEffects = default, string gpuAdapter = default, int? gpuIndex = default, bool hardwareAcceleration = true, bool includeInvisible = false, int? maxBakedFrames = default, int? maxCpuCores = default, int? maxGeneratedSprites = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, OcclusionOptions occlusion = default, bool perGlyphText = false, AeProjectionMode? projection = default, bool projectionDepthFade = true, bool projectionWarp = true, double segmentBleedMs = 0D, double segmentOverlapMs = 0D, double? spriteScale = default, string textureDirectory = default, string texturePrefix = default, int textureSupersample = 1)
         {
             this.AdobeDiskCache = adobeDiskCache;
             this.AdobeDiskCacheDirectories = adobeDiskCacheDirectories;
@@ -137,12 +146,14 @@ namespace tochiRes.osbTK.Model
             this.ExpressionErrors = expressionErrors;
             this.ExpressionMaxSteps = expressionMaxSteps;
             this.ExpressionSampleStepMs = expressionSampleStepMs;
+            this.GeneratorEffects = generatorEffects;
             this.GpuAdapter = gpuAdapter;
             this.GpuIndex = gpuIndex;
             this.HardwareAcceleration = hardwareAcceleration;
             this.IncludeInvisible = includeInvisible;
             this.MaxBakedFrames = maxBakedFrames;
             this.MaxCpuCores = maxCpuCores;
+            this.MaxGeneratedSprites = maxGeneratedSprites;
             this.MaxGpuFrames = maxGpuFrames;
             this.MaxGpuVramMb = maxGpuVramMb;
             this.MaxMemoryMb = maxMemoryMb;
@@ -349,6 +360,13 @@ namespace tochiRes.osbTK.Model
         public int? MaxCpuCores { get; set; }
 
         /// <summary>
+        /// Most sprites one computed effect may produce (default 256): bars, waveform samples, pooled particle, bubble, ripple or wave-edge sprites, weather items, star discs, layer pieces or cards, bolt segments, glyphs, stroke and scribble bars or dabs.
+        /// </summary>
+        /// <value>Most sprites one computed effect may produce (default 256): bars, waveform samples, pooled particle, bubble, ripple or wave-edge sprites, weather items, star discs, layer pieces or cards, bolt segments, glyphs, stroke and scribble bars or dabs.</value>
+        [DataMember(Name = "maxGeneratedSprites", EmitDefaultValue = true)]
+        public int? MaxGeneratedSprites { get; set; }
+
+        /// <summary>
         /// Maximum GPU frames allowed in flight.
         /// </summary>
         /// <value>Maximum GPU frames allowed in flight.</value>
@@ -471,12 +489,14 @@ namespace tochiRes.osbTK.Model
             sb.Append("  ExpressionErrors: ").Append(ExpressionErrors).Append("\n");
             sb.Append("  ExpressionMaxSteps: ").Append(ExpressionMaxSteps).Append("\n");
             sb.Append("  ExpressionSampleStepMs: ").Append(ExpressionSampleStepMs).Append("\n");
+            sb.Append("  GeneratorEffects: ").Append(GeneratorEffects).Append("\n");
             sb.Append("  GpuAdapter: ").Append(GpuAdapter).Append("\n");
             sb.Append("  GpuIndex: ").Append(GpuIndex).Append("\n");
             sb.Append("  HardwareAcceleration: ").Append(HardwareAcceleration).Append("\n");
             sb.Append("  IncludeInvisible: ").Append(IncludeInvisible).Append("\n");
             sb.Append("  MaxBakedFrames: ").Append(MaxBakedFrames).Append("\n");
             sb.Append("  MaxCpuCores: ").Append(MaxCpuCores).Append("\n");
+            sb.Append("  MaxGeneratedSprites: ").Append(MaxGeneratedSprites).Append("\n");
             sb.Append("  MaxGpuFrames: ").Append(MaxGpuFrames).Append("\n");
             sb.Append("  MaxGpuVramMb: ").Append(MaxGpuVramMb).Append("\n");
             sb.Append("  MaxMemoryMb: ").Append(MaxMemoryMb).Append("\n");
@@ -554,6 +574,12 @@ namespace tochiRes.osbTK.Model
             if (this.MaxCpuCores < (int?)0)
             {
                 yield return new ValidationResult("Invalid value for MaxCpuCores, must be a value greater than or equal to 0.", new [] { "MaxCpuCores" });
+            }
+
+            // MaxGeneratedSprites (int?) minimum
+            if (this.MaxGeneratedSprites < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for MaxGeneratedSprites, must be a value greater than or equal to 0.", new [] { "MaxGeneratedSprites" });
             }
 
             // MaxGpuFrames (int?) minimum

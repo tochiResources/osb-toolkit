@@ -78,6 +78,9 @@ class AePuppet(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "pins",
         ])
 
         _dict = self.model_dump(
@@ -87,7 +90,7 @@ class AePuppet(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in pins (list)
         _items = []
-        if self.pins:
+        if self.pins is not None:
             for _item_pins in self.pins:
                 _items.append(_item_pins.to_dict() if _item_pins is not None else None)
             _dict['pins'] = _items

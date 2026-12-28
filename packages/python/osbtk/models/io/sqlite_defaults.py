@@ -79,6 +79,9 @@ class SqliteDefaults(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "columns",
         ])
 
         _dict = self.model_dump(
@@ -87,7 +90,7 @@ class SqliteDefaults(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of columns
-        if self.columns:
+        if self.columns is not None:
             _dict['columns'] = self.columns.to_dict()
         # set to None if columns (nullable) is None
         # and model_fields_set contains the field

@@ -48,10 +48,16 @@ public:
     static Json reduce_commands(const OptimizeReduceCommandsOptions& options);
 
     /// Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
-    template <typename T, std::enable_if_t<std::is_constructible_v<Storyboard, T>, int> = 0> static Json reduce_commands(T&& value);
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Storyboard>, T>, int> = 0> static Json reduce_commands(T&& value);
 
     /// Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
-    static Json reduce_commands(Storyboard storyboard, OptimizeReduceCommandsOptions positional_options);
+    static Json reduce_commands(std::optional<Storyboard> storyboard, std::optional<CommandSampling> sampling);
+
+    /// Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+    static Json reduce_commands(std::optional<Storyboard> storyboard, std::optional<CommandSampling> sampling, std::optional<double> time_step);
+
+    /// Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+    static Json reduce_commands(std::optional<Storyboard> storyboard, std::optional<CommandSampling> sampling, std::optional<double> time_step, OptimizeReduceCommandsOptions positional_options);
 
     /// Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
     static Json reduce_keyframes(const OptimizeReduceKeyframesOptions& options);

@@ -102,6 +102,10 @@ class LayerTextCreateRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "position",
+            "style",
         ])
 
         _dict = self.model_dump(
@@ -110,10 +114,10 @@ class LayerTextCreateRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of position
-        if self.position:
+        if self.position is not None:
             _dict['position'] = self.position.to_dict()
         # override the default output from pydantic by calling `to_dict()` of style
-        if self.style:
+        if self.style is not None:
             _dict['style'] = self.style.to_dict()
         return _dict
 

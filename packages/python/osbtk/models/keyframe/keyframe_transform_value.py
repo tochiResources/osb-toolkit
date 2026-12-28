@@ -20,7 +20,7 @@ from typing import Any, List, Optional
 from osbtk.models.keyframe.channel2d import Channel2d
 from osbtk.models.command.storyboard_command import StoryboardCommand
 from pydantic import StrictStr, Field
-from typing import Union, List, Set, Optional, Dict
+from typing import ClassVar, Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
 KEYFRAMETRANSFORMVALUE_ONE_OF_SCHEMAS = ["Channel2d", "List[StoryboardCommand]"]
@@ -34,7 +34,7 @@ class KeyframeTransformValue(BaseModel):
     # data type: List[StoryboardCommand]
     oneof_schema_2_validator: Optional[List[StoryboardCommand]] = Field(default=None, description="A transformed command list.")
     actual_instance: Optional[Union[Channel2d, List[StoryboardCommand]]] = None
-    one_of_schemas: Set[str] = { "Channel2d", "List[StoryboardCommand]" }
+    one_of_schemas: ClassVar[Set[str]] = { "Channel2d", "List[StoryboardCommand]" }
 
     model_config = ConfigDict(
         validate_assignment=True,

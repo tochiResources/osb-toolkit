@@ -180,11 +180,8 @@ class Optimize(ABC):
 
     @overload
     @classmethod
-    def reduce_commands(cls, storyboard: Storyboard) -> OptimizeReduceCommandsResult:
+    def reduce_commands(cls) -> OptimizeReduceCommandsResult:
         """Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
-
-        Args:
-            storyboard: The storyboard model.
 
         Returns:
             The reduced storyboard and counts
@@ -193,11 +190,55 @@ class Optimize(ABC):
 
     @overload
     @classmethod
-    def reduce_commands(cls, storyboard: Storyboard, *, easingBake: Optional[EasingBake] = None, sampling: Optional[CommandSampling] = None, timeStep: Optional[float] = None) -> OptimizeReduceCommandsResult:
+    def reduce_commands(cls, storyboard: Optional[Storyboard]) -> OptimizeReduceCommandsResult:
         """Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
 
         Args:
-            storyboard: The storyboard model.
+            storyboard: The storyboard model. Give `text` instead to parse, reduce and (with `exportSettings`) export in one call.
+
+        Returns:
+            The reduced storyboard and counts
+        """
+        ...
+
+    @overload
+    @classmethod
+    def reduce_commands(cls, storyboard: Optional[Storyboard], sampling: Optional[CommandSampling]) -> OptimizeReduceCommandsResult:
+        """Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+
+        Args:
+            storyboard: The storyboard model. Give `text` instead to parse, reduce and (with `exportSettings`) export in one call.
+            sampling: The per-kind sampling (the generate defaults when absent).
+
+        Returns:
+            The reduced storyboard and counts
+        """
+        ...
+
+    @overload
+    @classmethod
+    def reduce_commands(cls, storyboard: Optional[Storyboard], sampling: Optional[CommandSampling], timeStep: Optional[float]) -> OptimizeReduceCommandsResult:
+        """Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+
+        Args:
+            storyboard: The storyboard model. Give `text` instead to parse, reduce and (with `exportSettings`) export in one call.
+            sampling: The per-kind sampling (the generate defaults when absent).
+            timeStep: The sample step in milliseconds when the sampling sets none (default `16`).
+
+        Returns:
+            The reduced storyboard and counts
+        """
+        ...
+
+    @overload
+    @classmethod
+    def reduce_commands(cls, storyboard: Optional[Storyboard], sampling: Optional[CommandSampling], timeStep: Optional[float], *, detectLoops: Optional[bool] = None, easingBake: Optional[EasingBake] = None, exportSettings: Optional[ExportSettings] = None, text: Optional[str] = None) -> OptimizeReduceCommandsResult:
+        """Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+
+        Args:
+            storyboard: The storyboard model. Give `text` instead to parse, reduce and (with `exportSettings`) export in one call.
+            sampling: The per-kind sampling (the generate defaults when absent).
+            timeStep: The sample step in milliseconds when the sampling sets none (default `16`).
 
         Returns:
             The reduced storyboard and counts

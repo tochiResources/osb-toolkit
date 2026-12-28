@@ -94,6 +94,10 @@ class QuaternionRotateVectorRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "quaternion",
+            "vector",
         ])
 
         _dict = self.model_dump(
@@ -102,10 +106,10 @@ class QuaternionRotateVectorRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of quaternion
-        if self.quaternion:
+        if self.quaternion is not None:
             _dict['quaternion'] = self.quaternion.to_dict()
         # override the default output from pydantic by calling `to_dict()` of vector
-        if self.vector:
+        if self.vector is not None:
             _dict['vector'] = self.vector.to_dict()
         return _dict
 

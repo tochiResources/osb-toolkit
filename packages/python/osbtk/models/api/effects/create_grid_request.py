@@ -88,6 +88,11 @@ class CreateGridRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "anchor",
+            "color",
+            "corner",
         ])
 
         _dict = self.model_dump(
@@ -96,13 +101,13 @@ class CreateGridRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of anchor
-        if self.anchor:
+        if self.anchor is not None:
             _dict['anchor'] = self.anchor.to_dict()
         # override the default output from pydantic by calling `to_dict()` of color
-        if self.color:
+        if self.color is not None:
             _dict['color'] = self.color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of corner
-        if self.corner:
+        if self.corner is not None:
             _dict['corner'] = self.corner.to_dict()
         # set to None if anchor (nullable) is None
         # and model_fields_set contains the field

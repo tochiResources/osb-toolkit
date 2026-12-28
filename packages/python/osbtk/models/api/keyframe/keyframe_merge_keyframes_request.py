@@ -95,6 +95,11 @@ class KeyframeMergeKeyframesRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "channel",
+            "commands",
+            "other",
         ])
 
         _dict = self.model_dump(
@@ -103,16 +108,16 @@ class KeyframeMergeKeyframesRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of channel
-        if self.channel:
+        if self.channel is not None:
             _dict['channel'] = self.channel.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in commands (list)
         _items = []
-        if self.commands:
+        if self.commands is not None:
             for _item_commands in self.commands:
                 _items.append(_item_commands.to_dict() if _item_commands is not None else None)
             _dict['commands'] = _items
         # override the default output from pydantic by calling `to_dict()` of other
-        if self.other:
+        if self.other is not None:
             _dict['other'] = self.other.to_dict()
         # set to None if amount (nullable) is None
         # and model_fields_set contains the field

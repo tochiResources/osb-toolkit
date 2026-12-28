@@ -125,6 +125,22 @@ class CreateRemoveGrainRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "blend_with_original_color_matching_matching_color",
+            "preview_region_box_color",
+            "preview_region_center",
+            "sampling_noise_sample_points_point1",
+            "sampling_noise_sample_points_point10",
+            "sampling_noise_sample_points_point2",
+            "sampling_noise_sample_points_point3",
+            "sampling_noise_sample_points_point4",
+            "sampling_noise_sample_points_point5",
+            "sampling_noise_sample_points_point6",
+            "sampling_noise_sample_points_point7",
+            "sampling_noise_sample_points_point8",
+            "sampling_noise_sample_points_point9",
+            "sampling_sample_box_color",
         ])
 
         _dict = self.model_dump(
@@ -133,46 +149,46 @@ class CreateRemoveGrainRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of blend_with_original_color_matching_matching_color
-        if self.blend_with_original_color_matching_matching_color:
+        if self.blend_with_original_color_matching_matching_color is not None:
             _dict['blendWithOriginalColorMatchingMatchingColor'] = self.blend_with_original_color_matching_matching_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of preview_region_box_color
-        if self.preview_region_box_color:
+        if self.preview_region_box_color is not None:
             _dict['previewRegionBoxColor'] = self.preview_region_box_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of preview_region_center
-        if self.preview_region_center:
+        if self.preview_region_center is not None:
             _dict['previewRegionCenter'] = self.preview_region_center.to_dict()
         # override the default output from pydantic by calling `to_dict()` of sampling_noise_sample_points_point1
-        if self.sampling_noise_sample_points_point1:
+        if self.sampling_noise_sample_points_point1 is not None:
             _dict['samplingNoiseSamplePointsPoint1'] = self.sampling_noise_sample_points_point1.to_dict()
         # override the default output from pydantic by calling `to_dict()` of sampling_noise_sample_points_point10
-        if self.sampling_noise_sample_points_point10:
+        if self.sampling_noise_sample_points_point10 is not None:
             _dict['samplingNoiseSamplePointsPoint10'] = self.sampling_noise_sample_points_point10.to_dict()
         # override the default output from pydantic by calling `to_dict()` of sampling_noise_sample_points_point2
-        if self.sampling_noise_sample_points_point2:
+        if self.sampling_noise_sample_points_point2 is not None:
             _dict['samplingNoiseSamplePointsPoint2'] = self.sampling_noise_sample_points_point2.to_dict()
         # override the default output from pydantic by calling `to_dict()` of sampling_noise_sample_points_point3
-        if self.sampling_noise_sample_points_point3:
+        if self.sampling_noise_sample_points_point3 is not None:
             _dict['samplingNoiseSamplePointsPoint3'] = self.sampling_noise_sample_points_point3.to_dict()
         # override the default output from pydantic by calling `to_dict()` of sampling_noise_sample_points_point4
-        if self.sampling_noise_sample_points_point4:
+        if self.sampling_noise_sample_points_point4 is not None:
             _dict['samplingNoiseSamplePointsPoint4'] = self.sampling_noise_sample_points_point4.to_dict()
         # override the default output from pydantic by calling `to_dict()` of sampling_noise_sample_points_point5
-        if self.sampling_noise_sample_points_point5:
+        if self.sampling_noise_sample_points_point5 is not None:
             _dict['samplingNoiseSamplePointsPoint5'] = self.sampling_noise_sample_points_point5.to_dict()
         # override the default output from pydantic by calling `to_dict()` of sampling_noise_sample_points_point6
-        if self.sampling_noise_sample_points_point6:
+        if self.sampling_noise_sample_points_point6 is not None:
             _dict['samplingNoiseSamplePointsPoint6'] = self.sampling_noise_sample_points_point6.to_dict()
         # override the default output from pydantic by calling `to_dict()` of sampling_noise_sample_points_point7
-        if self.sampling_noise_sample_points_point7:
+        if self.sampling_noise_sample_points_point7 is not None:
             _dict['samplingNoiseSamplePointsPoint7'] = self.sampling_noise_sample_points_point7.to_dict()
         # override the default output from pydantic by calling `to_dict()` of sampling_noise_sample_points_point8
-        if self.sampling_noise_sample_points_point8:
+        if self.sampling_noise_sample_points_point8 is not None:
             _dict['samplingNoiseSamplePointsPoint8'] = self.sampling_noise_sample_points_point8.to_dict()
         # override the default output from pydantic by calling `to_dict()` of sampling_noise_sample_points_point9
-        if self.sampling_noise_sample_points_point9:
+        if self.sampling_noise_sample_points_point9 is not None:
             _dict['samplingNoiseSamplePointsPoint9'] = self.sampling_noise_sample_points_point9.to_dict()
         # override the default output from pydantic by calling `to_dict()` of sampling_sample_box_color
-        if self.sampling_sample_box_color:
+        if self.sampling_sample_box_color is not None:
             _dict['samplingSampleBoxColor'] = self.sampling_sample_box_color.to_dict()
         # set to None if blend_with_original_amount (nullable) is None
         # and model_fields_set contains the field

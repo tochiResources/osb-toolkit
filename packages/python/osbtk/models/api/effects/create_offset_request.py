@@ -77,6 +77,9 @@ class CreateOffsetRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "shift",
         ])
 
         _dict = self.model_dump(
@@ -85,7 +88,7 @@ class CreateOffsetRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of shift
-        if self.shift:
+        if self.shift is not None:
             _dict['shift'] = self.shift.to_dict()
         # set to None if blend (nullable) is None
         # and model_fields_set contains the field

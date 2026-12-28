@@ -89,6 +89,9 @@ class Camera3dRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "camera",
         ])
 
         _dict = self.model_dump(
@@ -97,7 +100,7 @@ class Camera3dRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of camera
-        if self.camera:
+        if self.camera is not None:
             _dict['camera'] = self.camera.to_dict()
         return _dict
 

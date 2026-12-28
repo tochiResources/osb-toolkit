@@ -81,6 +81,9 @@ class CreateOpticsCompensationRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "view_center",
         ])
 
         _dict = self.model_dump(
@@ -89,7 +92,7 @@ class CreateOpticsCompensationRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of view_center
-        if self.view_center:
+        if self.view_center is not None:
             _dict['viewCenter'] = self.view_center.to_dict()
         # set to None if field_of_view (nullable) is None
         # and model_fields_set contains the field

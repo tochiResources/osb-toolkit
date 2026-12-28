@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import moe.tochi.osbtk.model.CommandSampling;
 import moe.tochi.osbtk.model.EasingBake;
+import moe.tochi.osbtk.model.ExportSettings;
 import moe.tochi.osbtk.model.Storyboard;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -55,10 +56,20 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class OptimizeReduceCommandsRequest {
+  public static final String SERIALIZED_NAME_DETECT_LOOPS = "detectLoops";
+  @SerializedName(SERIALIZED_NAME_DETECT_LOOPS)
+  @javax.annotation.Nullable
+  private Boolean detectLoops;
+
   public static final String SERIALIZED_NAME_EASING_BAKE = "easingBake";
   @SerializedName(SERIALIZED_NAME_EASING_BAKE)
   @javax.annotation.Nullable
   private EasingBake easingBake;
+
+  public static final String SERIALIZED_NAME_EXPORT_SETTINGS = "exportSettings";
+  @SerializedName(SERIALIZED_NAME_EXPORT_SETTINGS)
+  @javax.annotation.Nullable
+  private ExportSettings exportSettings;
 
   public static final String SERIALIZED_NAME_SAMPLING = "sampling";
   @SerializedName(SERIALIZED_NAME_SAMPLING)
@@ -67,8 +78,13 @@ public class OptimizeReduceCommandsRequest {
 
   public static final String SERIALIZED_NAME_STORYBOARD = "storyboard";
   @SerializedName(SERIALIZED_NAME_STORYBOARD)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Storyboard storyboard;
+
+  public static final String SERIALIZED_NAME_TEXT = "text";
+  @SerializedName(SERIALIZED_NAME_TEXT)
+  @javax.annotation.Nullable
+  private String text;
 
   public static final String SERIALIZED_NAME_TIME_STEP = "timeStep";
   @SerializedName(SERIALIZED_NAME_TIME_STEP)
@@ -77,14 +93,25 @@ public class OptimizeReduceCommandsRequest {
 
   public OptimizeReduceCommandsRequest() {
   }
-  /**
-   * Creates a new {@code OptimizeReduceCommandsRequest} with its required fields populated.
-   *
-   * @param storyboard the storyboard value
-   */
-  public OptimizeReduceCommandsRequest(Storyboard storyboard) {
-    this.storyboard = java.util.Objects.requireNonNull(storyboard, "storyboard");
+
+  public OptimizeReduceCommandsRequest detectLoops(@javax.annotation.Nullable Boolean detectLoops) {
+    this.detectLoops = detectLoops;
+    return this;
   }
+
+  /**
+   * Detect repeating commands as loops when parsing &#x60;text&#x60; (default &#x60;true&#x60;).
+   * @return detectLoops
+   */
+  @javax.annotation.Nullable
+  public Boolean getDetectLoops() {
+    return detectLoops;
+  }
+
+  public void setDetectLoops(@javax.annotation.Nullable Boolean detectLoops) {
+    this.detectLoops = detectLoops;
+  }
+
 
   public OptimizeReduceCommandsRequest easingBake(@javax.annotation.Nullable EasingBake easingBake) {
     this.easingBake = easingBake;
@@ -102,6 +129,25 @@ public class OptimizeReduceCommandsRequest {
 
   public void setEasingBake(@javax.annotation.Nullable EasingBake easingBake) {
     this.easingBake = easingBake;
+  }
+
+
+  public OptimizeReduceCommandsRequest exportSettings(@javax.annotation.Nullable ExportSettings exportSettings) {
+    this.exportSettings = exportSettings;
+    return this;
+  }
+
+  /**
+   * Export the reduced storyboard as &#x60;.osb&#x60; text with these settings and return &#x60;osb&#x60; instead of &#x60;storyboard&#x60;.
+   * @return exportSettings
+   */
+  @javax.annotation.Nullable
+  public ExportSettings getExportSettings() {
+    return exportSettings;
+  }
+
+  public void setExportSettings(@javax.annotation.Nullable ExportSettings exportSettings) {
+    this.exportSettings = exportSettings;
   }
 
 
@@ -124,22 +170,41 @@ public class OptimizeReduceCommandsRequest {
   }
 
 
-  public OptimizeReduceCommandsRequest storyboard(@javax.annotation.Nonnull Storyboard storyboard) {
+  public OptimizeReduceCommandsRequest storyboard(@javax.annotation.Nullable Storyboard storyboard) {
     this.storyboard = storyboard;
     return this;
   }
 
   /**
-   * The storyboard model.
+   * The storyboard model. Give &#x60;text&#x60; instead to parse, reduce and (with &#x60;exportSettings&#x60;) export in one call.
    * @return storyboard
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Storyboard getStoryboard() {
     return storyboard;
   }
 
-  public void setStoryboard(@javax.annotation.Nonnull Storyboard storyboard) {
+  public void setStoryboard(@javax.annotation.Nullable Storyboard storyboard) {
     this.storyboard = storyboard;
+  }
+
+
+  public OptimizeReduceCommandsRequest text(@javax.annotation.Nullable String text) {
+    this.text = text;
+    return this;
+  }
+
+  /**
+   * &#x60;.osb&#x60; or &#x60;.osu&#x60; text to parse (alternative to &#x60;storyboard&#x60;).
+   * @return text
+   */
+  @javax.annotation.Nullable
+  public String getText() {
+    return text;
+  }
+
+  public void setText(@javax.annotation.Nullable String text) {
+    this.text = text;
   }
 
 
@@ -172,9 +237,12 @@ public class OptimizeReduceCommandsRequest {
       return false;
     }
     OptimizeReduceCommandsRequest optimizeReduceCommandsRequest = (OptimizeReduceCommandsRequest) o;
-    return Objects.equals(this.easingBake, optimizeReduceCommandsRequest.easingBake) &&
+    return Objects.equals(this.detectLoops, optimizeReduceCommandsRequest.detectLoops) &&
+        Objects.equals(this.easingBake, optimizeReduceCommandsRequest.easingBake) &&
+        Objects.equals(this.exportSettings, optimizeReduceCommandsRequest.exportSettings) &&
         Objects.equals(this.sampling, optimizeReduceCommandsRequest.sampling) &&
         Objects.equals(this.storyboard, optimizeReduceCommandsRequest.storyboard) &&
+        Objects.equals(this.text, optimizeReduceCommandsRequest.text) &&
         Objects.equals(this.timeStep, optimizeReduceCommandsRequest.timeStep);
   }
 
@@ -184,7 +252,7 @@ public class OptimizeReduceCommandsRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(easingBake, sampling, storyboard, timeStep);
+    return Objects.hash(detectLoops, easingBake, exportSettings, sampling, storyboard, text, timeStep);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -198,9 +266,12 @@ public class OptimizeReduceCommandsRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class OptimizeReduceCommandsRequest {\n");
+    sb.append("    detectLoops: ").append(toIndentedString(detectLoops)).append("\n");
     sb.append("    easingBake: ").append(toIndentedString(easingBake)).append("\n");
+    sb.append("    exportSettings: ").append(toIndentedString(exportSettings)).append("\n");
     sb.append("    sampling: ").append(toIndentedString(sampling)).append("\n");
     sb.append("    storyboard: ").append(toIndentedString(storyboard)).append("\n");
+    sb.append("    text: ").append(toIndentedString(text)).append("\n");
     sb.append("    timeStep: ").append(toIndentedString(timeStep)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -220,10 +291,10 @@ public class OptimizeReduceCommandsRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("easingBake", "sampling", "storyboard", "timeStep"));
+    openapiFields = new HashSet<String>(Arrays.asList("detectLoops", "easingBake", "exportSettings", "sampling", "storyboard", "text", "timeStep"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("storyboard"));
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -246,24 +317,26 @@ public class OptimizeReduceCommandsRequest {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `OptimizeReduceCommandsRequest` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
-
-      // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : OptimizeReduceCommandsRequest.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
-        }
-      }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the optional field `easingBake`
       if (jsonObj.get("easingBake") != null && !jsonObj.get("easingBake").isJsonNull()) {
         EasingBake.validateJsonElement(jsonObj.get("easingBake"));
       }
+      // validate the optional field `exportSettings`
+      if (jsonObj.get("exportSettings") != null && !jsonObj.get("exportSettings").isJsonNull()) {
+        ExportSettings.validateJsonElement(jsonObj.get("exportSettings"));
+      }
       // validate the optional field `sampling`
       if (jsonObj.get("sampling") != null && !jsonObj.get("sampling").isJsonNull()) {
         CommandSampling.validateJsonElement(jsonObj.get("sampling"));
       }
-      // validate the required field `storyboard`
-      Storyboard.validateJsonElement(jsonObj.get("storyboard"));
+      // validate the optional field `storyboard`
+      if (jsonObj.get("storyboard") != null && !jsonObj.get("storyboard").isJsonNull()) {
+        Storyboard.validateJsonElement(jsonObj.get("storyboard"));
+      }
+      if ((jsonObj.get("text") != null && !jsonObj.get("text").isJsonNull()) && !jsonObj.get("text").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `text` to be a primitive type in the JSON string but got `%s`", jsonObj.get("text").toString()));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

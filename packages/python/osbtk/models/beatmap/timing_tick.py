@@ -101,6 +101,9 @@ class TimingTick(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "timing_point",
         ])
 
         _dict = self.model_dump(
@@ -109,7 +112,7 @@ class TimingTick(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of timing_point
-        if self.timing_point:
+        if self.timing_point is not None:
             _dict['timingPoint'] = self.timing_point.to_dict()
         return _dict
 

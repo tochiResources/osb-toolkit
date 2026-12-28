@@ -92,6 +92,9 @@ class ScriptgenSdkRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "project",
         ])
 
         _dict = self.model_dump(
@@ -100,7 +103,7 @@ class ScriptgenSdkRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of project
-        if self.project:
+        if self.project is not None:
             _dict['project'] = self.project.to_dict()
         # set to None if module (nullable) is None
         # and model_fields_set contains the field

@@ -81,6 +81,11 @@ class CreateColorStabilizerRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "black_point",
+            "mid_point",
+            "white_point",
         ])
 
         _dict = self.model_dump(
@@ -89,13 +94,13 @@ class CreateColorStabilizerRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of black_point
-        if self.black_point:
+        if self.black_point is not None:
             _dict['blackPoint'] = self.black_point.to_dict()
         # override the default output from pydantic by calling `to_dict()` of mid_point
-        if self.mid_point:
+        if self.mid_point is not None:
             _dict['midPoint'] = self.mid_point.to_dict()
         # override the default output from pydantic by calling `to_dict()` of white_point
-        if self.white_point:
+        if self.white_point is not None:
             _dict['whitePoint'] = self.white_point.to_dict()
         # set to None if black_point (nullable) is None
         # and model_fields_set contains the field

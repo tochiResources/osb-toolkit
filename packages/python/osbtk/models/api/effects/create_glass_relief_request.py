@@ -94,6 +94,10 @@ class CreateGlassReliefRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "light_color",
+            "light_position",
         ])
 
         _dict = self.model_dump(
@@ -102,10 +106,10 @@ class CreateGlassReliefRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of light_color
-        if self.light_color:
+        if self.light_color is not None:
             _dict['lightColor'] = self.light_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of light_position
-        if self.light_position:
+        if self.light_position is not None:
             _dict['lightPosition'] = self.light_position.to_dict()
         # set to None if ambient (nullable) is None
         # and model_fields_set contains the field

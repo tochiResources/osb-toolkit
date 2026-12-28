@@ -79,6 +79,9 @@ class ControlPointConfigureRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "control_point",
         ])
 
         _dict = self.model_dump(
@@ -87,7 +90,7 @@ class ControlPointConfigureRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of control_point
-        if self.control_point:
+        if self.control_point is not None:
             _dict['controlPoint'] = self.control_point.to_dict()
         # set to None if control_point (nullable) is None
         # and model_fields_set contains the field

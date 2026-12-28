@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from osbtk.models.interop.ae_bake_report import AeBakeReport
 from osbtk.models.storyboard.storyboard import Storyboard
 from typing import Optional, Set
@@ -32,9 +32,10 @@ class AeBakeResult(BaseModel):
     """
     The result of `ImportPlan.bakeAeProject`: the storyboard plus the bake report.
     """ # noqa: E501
+    osb: Optional[StrictStr] = Field(default=None, description="The baked storyboard as `.osb` text, when `exportSettings` was given.")
     report: AeBakeReport = Field(description="Generated textures, unsupported features, loops and mapped markers.")
-    storyboard: Storyboard = Field(description="The baked storyboard.")
-    __properties: ClassVar[List[str]] = ["report", "storyboard"]
+    storyboard: Optional[Storyboard] = Field(default=None, description="The baked storyboard (absent when `exportSettings` asked for `osb`).")
+    __properties: ClassVar[List[str]] = ["osb", "report", "storyboard"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -47,14 +48,11 @@ class AeBakeResult(BaseModel):
     def __init__(
         self,
         report: AeBakeReport = _MODEL_FIELD_UNSET,
-        storyboard: Storyboard = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
         if report is not _MODEL_FIELD_UNSET:
             data["report"] = report
-        if storyboard is not _MODEL_FIELD_UNSET:
-            data["storyboard"] = storyboard
         super().__init__(**data)
 
     def to_str(self) -> str:
@@ -94,6 +92,10 @@ class AeBakeResult(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "report",
+            "storyboard",
         ])
 
         _dict = self.model_dump(
@@ -102,11 +104,21 @@ class AeBakeResult(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of report
-        if self.report:
+        if self.report is not None:
             _dict['report'] = self.report.to_dict()
         # override the default output from pydantic by calling `to_dict()` of storyboard
-        if self.storyboard:
+        if self.storyboard is not None:
             _dict['storyboard'] = self.storyboard.to_dict()
+        # set to None if osb (nullable) is None
+        # and model_fields_set contains the field
+        if self.osb is None and "osb" in self.model_fields_set:
+            _dict['osb'] = None
+
+        # set to None if storyboard (nullable) is None
+        # and model_fields_set contains the field
+        if self.storyboard is None and "storyboard" in self.model_fields_set:
+            _dict['storyboard'] = None
+
         return _dict
 
     @classmethod
@@ -119,6 +131,7 @@ class AeBakeResult(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "osb": obj.get("osb"),
             "report": AeBakeReport.from_dict(obj["report"]) if obj.get("report") is not None else None,
             "storyboard": Storyboard.from_dict(obj["storyboard"]) if obj.get("storyboard") is not None else None
         })

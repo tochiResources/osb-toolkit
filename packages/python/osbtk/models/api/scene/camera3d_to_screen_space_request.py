@@ -99,6 +99,11 @@ class Camera3dToScreenSpaceRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "camera",
+            "point",
+            "transform",
         ])
 
         _dict = self.model_dump(
@@ -107,13 +112,13 @@ class Camera3dToScreenSpaceRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of camera
-        if self.camera:
+        if self.camera is not None:
             _dict['camera'] = self.camera.to_dict()
         # override the default output from pydantic by calling `to_dict()` of point
-        if self.point:
+        if self.point is not None:
             _dict['point'] = self.point.to_dict()
         # override the default output from pydantic by calling `to_dict()` of transform
-        if self.transform:
+        if self.transform is not None:
             _dict['transform'] = self.transform.to_dict()
         return _dict
 

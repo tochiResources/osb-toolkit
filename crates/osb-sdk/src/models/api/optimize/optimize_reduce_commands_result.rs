@@ -23,9 +23,22 @@ pub struct OptimizeReduceCommandsResult {
     /// Commands before.
     #[serde(rename = "commandsBefore")]
     pub commands_before: i32,
-    /// The storyboard with reduced commands.
-    #[serde(rename = "storyboard")]
-    pub storyboard: Box<models::Storyboard>,
+    /// The reduced storyboard as `.osb` text, when `exportSettings` was given.
+    #[serde(
+        rename = "osb",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub osb: Option<Option<String>>,
+    /// The storyboard with reduced commands (absent when `exportSettings` asked for `osb`).
+    #[serde(
+        rename = "storyboard",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub storyboard: Option<Option<Box<models::Storyboard>>>,
 }
 
 impl OptimizeReduceCommandsResult {
@@ -34,13 +47,13 @@ impl OptimizeReduceCommandsResult {
         channels_reduced: i32,
         commands_after: i32,
         commands_before: i32,
-        storyboard: models::Storyboard,
     ) -> OptimizeReduceCommandsResult {
         OptimizeReduceCommandsResult {
             channels_reduced,
             commands_after,
             commands_before,
-            storyboard: Box::new(storyboard),
+            osb: None,
+            storyboard: None,
         }
     }
 }

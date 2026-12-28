@@ -88,6 +88,19 @@ class Animation3dInfo(Sprite3dInfo):
         """
         excluded_fields: Set[str] = set([
             "index",
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "children",
+            "dimensions",
+            "orientation",
+            "pivot",
+            "position",
+            "rotation",
+            "scale",
+            "color",
+            "dof_sprites",
+            "lod_sprites",
+            "animation",
         ])
 
         _dict = self.model_dump(
@@ -97,45 +110,45 @@ class Animation3dInfo(Sprite3dInfo):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in children (list)
         _items = []
-        if self.children:
+        if self.children is not None:
             for _item_children in self.children:
                 _items.append(_item_children.to_dict() if _item_children is not None else None)
             _dict['children'] = _items
         # override the default output from pydantic by calling `to_dict()` of dimensions
-        if self.dimensions:
+        if self.dimensions is not None:
             _dict['dimensions'] = self.dimensions.to_dict()
         # override the default output from pydantic by calling `to_dict()` of orientation
-        if self.orientation:
+        if self.orientation is not None:
             _dict['orientation'] = self.orientation.to_dict()
         # override the default output from pydantic by calling `to_dict()` of pivot
-        if self.pivot:
+        if self.pivot is not None:
             _dict['pivot'] = self.pivot.to_dict()
         # override the default output from pydantic by calling `to_dict()` of position
-        if self.position:
+        if self.position is not None:
             _dict['position'] = self.position.to_dict()
         # override the default output from pydantic by calling `to_dict()` of rotation
-        if self.rotation:
+        if self.rotation is not None:
             _dict['rotation'] = self.rotation.to_dict()
         # override the default output from pydantic by calling `to_dict()` of scale
-        if self.scale:
+        if self.scale is not None:
             _dict['scale'] = self.scale.to_dict()
         # override the default output from pydantic by calling `to_dict()` of color
-        if self.color:
+        if self.color is not None:
             _dict['color'] = self.color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in dof_sprites (list)
         _items = []
-        if self.dof_sprites:
+        if self.dof_sprites is not None:
             for _item_dof_sprites in self.dof_sprites:
                 _items.append(_item_dof_sprites.to_dict() if _item_dof_sprites is not None else None)
             _dict['dofSprites'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in lod_sprites (list)
         _items = []
-        if self.lod_sprites:
+        if self.lod_sprites is not None:
             for _item_lod_sprites in self.lod_sprites:
                 _items.append(_item_lod_sprites.to_dict() if _item_lod_sprites is not None else None)
             _dict['lodSprites'] = _items
         # override the default output from pydantic by calling `to_dict()` of animation
-        if self.animation:
+        if self.animation is not None:
             _dict['animation'] = self.animation.to_dict()
         # set to None if layer (nullable) is None
         # and model_fields_set contains the field

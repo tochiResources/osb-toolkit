@@ -78,6 +78,10 @@ class CreateTintRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "black",
+            "white",
         ])
 
         _dict = self.model_dump(
@@ -86,10 +90,10 @@ class CreateTintRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of black
-        if self.black:
+        if self.black is not None:
             _dict['black'] = self.black.to_dict()
         # override the default output from pydantic by calling `to_dict()` of white
-        if self.white:
+        if self.white is not None:
             _dict['white'] = self.white.to_dict()
         # set to None if amount (nullable) is None
         # and model_fields_set contains the field

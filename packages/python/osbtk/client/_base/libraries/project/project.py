@@ -5,6 +5,7 @@ from abc import ABC, abstractmethod
 from osbtk.api.project.project_api import ProjectAPI
 from osbtk.models.interop.ae_live_snapshot import AeLiveSnapshot
 from osbtk.models.project.archive_entry import ArchiveEntry
+from osbtk.models.project.archive_file import ArchiveFile
 from osbtk.models.project.project_archive import ProjectArchive
 from osbtk.models.project.project_archive_entries import ProjectArchiveEntries
 from osbtk.models.project.project_archive_listing import ProjectArchiveListing
@@ -186,7 +187,7 @@ class Project(ABC):
 
     @overload
     @classmethod
-    def pack_folder(cls, root: str, *, extraEntries: Optional[List[ArchiveEntry]] = None, level: Optional[int] = None, manifestFile: Optional[str] = None, output: Optional[str] = None) -> ProjectArchive:
+    def pack_folder(cls, root: str, *, extraEntries: Optional[List[ArchiveEntry]] = None, extraFiles: Optional[List[ArchiveFile]] = None, level: Optional[int] = None, manifestFile: Optional[str] = None, output: Optional[str] = None) -> ProjectArchive:
         """Pack a project folder (manifest, database and assets, plus extra files) into an archive, returning its bytes or writing it to `output`.
 
         Args:

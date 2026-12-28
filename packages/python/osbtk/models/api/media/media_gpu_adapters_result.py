@@ -89,6 +89,9 @@ class MediaGpuAdaptersResult(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "adapters",
         ])
 
         _dict = self.model_dump(
@@ -98,7 +101,7 @@ class MediaGpuAdaptersResult(BaseModel):
         )
         # override the default output from pydantic by calling `to_dict()` of each item in adapters (list)
         _items = []
-        if self.adapters:
+        if self.adapters is not None:
             for _item_adapters in self.adapters:
                 _items.append(_item_adapters.to_dict() if _item_adapters is not None else None)
             _dict['adapters'] = _items

@@ -89,6 +89,9 @@ class Scene3dGenerateRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "input",
         ])
 
         _dict = self.model_dump(
@@ -97,7 +100,7 @@ class Scene3dGenerateRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of input
-        if self.input:
+        if self.input is not None:
             _dict['input'] = self.input.to_dict()
         return _dict
 

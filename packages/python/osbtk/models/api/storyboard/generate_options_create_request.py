@@ -114,6 +114,16 @@ class GenerateOptionsCreateRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "easing_bake",
+            "easing_intensities",
+            "exclude",
+            "include",
+            "loops",
+            "occlusion",
+            "offsets",
+            "sampling",
         ])
 
         _dict = self.model_dump(
@@ -122,37 +132,37 @@ class GenerateOptionsCreateRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of easing_bake
-        if self.easing_bake:
+        if self.easing_bake is not None:
             _dict['easingBake'] = self.easing_bake.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in easing_intensities (list)
         _items = []
-        if self.easing_intensities:
+        if self.easing_intensities is not None:
             for _item_easing_intensities in self.easing_intensities:
                 _items.append(_item_easing_intensities.to_dict() if _item_easing_intensities is not None else None)
             _dict['easingIntensities'] = _items
         # override the default output from pydantic by calling `to_dict()` of exclude
-        if self.exclude:
+        if self.exclude is not None:
             _dict['exclude'] = self.exclude.to_dict()
         # override the default output from pydantic by calling `to_dict()` of include
-        if self.include:
+        if self.include is not None:
             _dict['include'] = self.include.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in loops (list)
         _items = []
-        if self.loops:
+        if self.loops is not None:
             for _item_loops in self.loops:
                 _items.append(_item_loops.to_dict() if _item_loops is not None else None)
             _dict['loops'] = _items
         # override the default output from pydantic by calling `to_dict()` of occlusion
-        if self.occlusion:
+        if self.occlusion is not None:
             _dict['occlusion'] = self.occlusion.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in offsets (list)
         _items = []
-        if self.offsets:
+        if self.offsets is not None:
             for _item_offsets in self.offsets:
                 _items.append(_item_offsets.to_dict() if _item_offsets is not None else None)
             _dict['offsets'] = _items
         # override the default output from pydantic by calling `to_dict()` of sampling
-        if self.sampling:
+        if self.sampling is not None:
             _dict['sampling'] = self.sampling.to_dict()
         # set to None if adobe_disk_cache_directory (nullable) is None
         # and model_fields_set contains the field

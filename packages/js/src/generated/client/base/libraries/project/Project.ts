@@ -163,7 +163,7 @@ export abstract class Project {
      * Pack a project folder (manifest, database and assets, plus extra files) into an archive, returning its bytes or writing it to `output`.
      *
      * @param root The project root.
-     * @param options The remaining options (`extraEntries`, `level`, `manifestFile`, `output`).
+     * @param options The remaining options (`extraEntries`, `extraFiles`, `level`, `manifestFile`, `output`).
      *
      * @returns The archive
      */

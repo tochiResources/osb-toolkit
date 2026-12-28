@@ -87,6 +87,11 @@ class CreateBasicTextRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "fill_and_stroke_fill_color",
+            "fill_and_stroke_stroke_color",
+            "position",
         ])
 
         _dict = self.model_dump(
@@ -95,13 +100,13 @@ class CreateBasicTextRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of fill_and_stroke_fill_color
-        if self.fill_and_stroke_fill_color:
+        if self.fill_and_stroke_fill_color is not None:
             _dict['fillAndStrokeFillColor'] = self.fill_and_stroke_fill_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of fill_and_stroke_stroke_color
-        if self.fill_and_stroke_stroke_color:
+        if self.fill_and_stroke_stroke_color is not None:
             _dict['fillAndStrokeStrokeColor'] = self.fill_and_stroke_stroke_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of position
-        if self.position:
+        if self.position is not None:
             _dict['position'] = self.position.to_dict()
         # set to None if alignment (nullable) is None
         # and model_fields_set contains the field

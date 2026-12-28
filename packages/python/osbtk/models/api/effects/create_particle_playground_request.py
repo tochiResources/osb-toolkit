@@ -174,6 +174,12 @@ class CreateParticlePlaygroundRequest(BaseModel):
           are ignored.
         """
         excluded_fields: Set[str] = set([
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+            "cannon_cannon_color",
+            "cannon_cannon_position",
+            "grid_grid_color",
+            "grid_grid_position",
         ])
 
         _dict = self.model_dump(
@@ -182,16 +188,16 @@ class CreateParticlePlaygroundRequest(BaseModel):
             exclude_none=True,
         )
         # override the default output from pydantic by calling `to_dict()` of cannon_cannon_color
-        if self.cannon_cannon_color:
+        if self.cannon_cannon_color is not None:
             _dict['cannonCannonColor'] = self.cannon_cannon_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of cannon_cannon_position
-        if self.cannon_cannon_position:
+        if self.cannon_cannon_position is not None:
             _dict['cannonCannonPosition'] = self.cannon_cannon_position.to_dict()
         # override the default output from pydantic by calling `to_dict()` of grid_grid_color
-        if self.grid_grid_color:
+        if self.grid_grid_color is not None:
             _dict['gridGridColor'] = self.grid_grid_color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of grid_grid_position
-        if self.grid_grid_position:
+        if self.grid_grid_position is not None:
             _dict['gridGridPosition'] = self.grid_grid_position.to_dict()
         # set to None if cannon_barrel_angle (nullable) is None
         # and model_fields_set contains the field
