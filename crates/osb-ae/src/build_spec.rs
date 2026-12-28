@@ -272,6 +272,9 @@ pub struct TransformSpec {
     pub anchor_expression: Option<String>,
     pub scale_expression: Option<String>,
     pub rotation_expression: Option<String>,
+    /// Scale with unconstrained proportions (After Effects' unlinked Scale),
+    /// for sprites scaled per axis.
+    pub scale_unconstrained: bool,
 }
 
 impl Default for TransformSpec {
@@ -292,6 +295,7 @@ impl Default for TransformSpec {
             anchor_expression: None,
             scale_expression: None,
             rotation_expression: None,
+            scale_unconstrained: false,
         }
     }
 }

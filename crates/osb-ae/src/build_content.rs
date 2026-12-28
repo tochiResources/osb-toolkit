@@ -135,6 +135,13 @@ impl LayerSpec {
                 property_animated_kind(Some(name), keys, values, timebase, expr, kind)
             }
         };
+        // An unlinked Scale (`tdsb` 0x2001, as After Effects saves it).
+        let scale_prop = |mut chunk: Chunk| {
+            if self.transform.scale_unconstrained {
+                set_tdsb(&mut chunk, 0x2001);
+            }
+            chunk
+        };
         let position = match self.kind {
             LayerKind::Camera => self
                 .camera
@@ -248,13 +255,13 @@ impl LayerSpec {
                 ),
                 (
                     "ADBE Scale",
-                    prop(
+                    scale_prop(prop(
                         "ADBE Scale",
                         &scale_values,
                         &scale_keys,
                         self.transform.scale_expression.as_deref(),
                         PropKind::Scalar,
-                    ),
+                    )),
                 ),
                 (
                     "ADBE Rotate Z",
@@ -312,13 +319,13 @@ impl LayerSpec {
             ),
             (
                 "ADBE Scale",
-                prop(
+                scale_prop(prop(
                     "ADBE Scale",
                     &scale_values,
                     &scale_keys,
                     self.transform.scale_expression.as_deref(),
                     PropKind::Scalar,
-                ),
+                )),
             ),
             (
                 "ADBE Rotate Z",
@@ -769,3 +776,15 @@ fn tdb4_marker_header(internal_timebase: u32) -> Vec<u8> {
 }
 
 pub(crate) use crate::build_text_effects::effect_definitions_chunk;
+
+/// Replace the `tdsb` flags of a property stream chunk (`LIST:tdbs`).
+fn set_tdsb(chunk: &mut Chunk, flags: u32) {
+    if let crate::tree::Body::List { children, .. } = &mut chunk.body {
+        for child in children.iter_mut() {
+            if &child.id == b"tdsb" {
+                *child = Chunk::data(*b"tdsb", flags.to_be_bytes().to_vec());
+                return;
+            }
+        }
+    }
+}

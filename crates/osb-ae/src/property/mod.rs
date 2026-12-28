@@ -252,6 +252,23 @@ pub struct Property {
     pub markers: Vec<Marker>,
     /// Text document details, for an `ADBE Text Document` property.
     pub text_document: Option<TextDocument>,
+    /// The stream's `tdsb` flags: bit `0x0001` enabled, `0x0800` position
+    /// dimensions separated (on `ADBE Position`), `0x2000` Scale proportions
+    /// unconstrained.
+    pub flags: u32,
+}
+
+impl Property {
+    /// `tdsb` bit set on `ADBE Position` when its dimensions are separated
+    /// into `ADBE Position_0`/`_1`/`_2`.
+    pub const FLAG_DIMENSIONS_SEPARATED: u32 = 0x0800;
+    /// `tdsb` bit set on `ADBE Scale` when its proportions are not constrained.
+    pub const FLAG_UNCONSTRAINED: u32 = 0x2000;
+
+    /// Whether this `ADBE Position` has separated dimensions.
+    pub fn dimensions_separated(&self) -> bool {
+        self.flags & Self::FLAG_DIMENSIONS_SEPARATED != 0
+    }
 }
 
 /// Either a list of blocks (`tdgp`) or a loose block sequence (`parT`).
@@ -623,6 +640,9 @@ fn parse_stream(list: &List, match_name: &str) -> Property {
         ..Property::default()
     };
 
+    if let Some(tdsb) = list.find_type("tdsb").and_then(Block::bytes) {
+        prop.flags = be_u32_at(tdsb, 0).unwrap_or(0);
+    }
     if let Some(tdsn) = list.find_type("tdsn") {
         let label = tdsn.text();
         if !label.is_empty() && label != "-_0_/-" {

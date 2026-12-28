@@ -273,7 +273,12 @@ pub(super) fn transform_channels(
         }
     };
 
-    if find_property(properties, "ADBE Position_0").is_some() {
+    // After Effects keeps `ADBE Position_0`/`_1`/`_2` on every layer; they
+    // only hold the position when the dimensions are separated.
+    let position = find_property(properties, "ADBE Position");
+    let separated = position
+        .is_none_or(|position| position.dimensions_separated() || position.stream.is_none());
+    if separated && find_property(properties, "ADBE Position_0").is_some() {
         push(
             "ADBE Position_0",
             &[AxisMap {
