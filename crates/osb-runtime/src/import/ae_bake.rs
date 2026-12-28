@@ -221,7 +221,18 @@ pub fn bake_ae_layers_with<'a>(
                 );
             }
         } else {
+            // Precomps nested in another exported comp are baked through it.
+            let nested: HashSet<_> = compositions
+                .iter()
+                .flat_map(|composition| composition.layers.iter())
+                .filter(|layer| layer.layer_type == AeLayerType::Composition)
+                .filter_map(|layer| find_composition(project, layer))
+                .map(|target| target.id)
+                .collect();
             for composition in compositions {
+                if nested.contains(&composition.id) {
+                    continue;
+                }
                 report_composition(&composition.name);
                 if context.try_bake_adobe_cache_comp(composition, &composition.name, None, &mut out)
                 {
