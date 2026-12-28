@@ -1,8 +1,21 @@
 # Changelog
 
-## 0.17.0 (December 2026)
+## 0.17.1 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Documentation</summary>
+
+- Space out and comment the SDK examples and regenerate `docs/examples` ([#2e6150a](https://github.com/tochiResources/osb-toolkit/commit/2e6150a) by [T0chi](https://github.com/T0chi))
+- Correct the authoring, getting started and home pages after the docs audit ([#0c1147d](https://github.com/tochiResources/osb-toolkit/commit/0c1147d) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.17.0 (December 2026)
 
 <details>
 <summary><strong>BREAKING CHANGES</strong></summary>
@@ -214,9 +227,6 @@
 </ul>
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.16.1 (December 2026)
 

@@ -1,8 +1,25 @@
 # Changelog
 
-## 0.18.1 (December 2026)
+## 0.18.2 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Bug fixes</summary>
+
+#### Runtime
+- Bake precomps nested in another exported comp only through that comp ([#c800a94](https://github.com/tochiResources/osb-toolkit/commit/c800a94) by [T0chi](https://github.com/T0chi))
+- Keep a sprite's first start value and draw order when planning `.osb` imports ([#258eb79](https://github.com/tochiResources/osb-toolkit/commit/258eb79) by [T0chi](https://github.com/T0chi))
+
+#### Native
+- Key the value a layer holds before its first command in `.aep` builds ([#1b58791](https://github.com/tochiResources/osb-toolkit/commit/1b58791) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.18.1 (December 2026)
 
 <details>
 <summary>Bug fixes</summary>
@@ -28,8 +45,6 @@
 - Stream `AfterEffects.buildAepFile` through a temp file and encode compositions as built ([#4dcf42b](https://github.com/tochiResources/osb-toolkit/commit/4dcf42b) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
 
 
 ## 0.18.0 (December 2026)
