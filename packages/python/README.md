@@ -4,8 +4,8 @@
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](../../LICENSE)
 [![docs](https://img.shields.io/badge/docs-osbtk.tochi.moe-blue)](https://osbtk.tochi.moe)
 
-Typed Python SDK for osu! storyboarding, powered by the shared Rust engine
-through the native `osb_native` library.
+Typed Python SDK for osu! storyboarding, generated from the shared osbTK OpenAPI
+contract and running on the native `osb_native` library.
 
 Full documentation, guides, examples and the API reference live at
 [osbtk.tochi.moe](https://osbtk.tochi.moe).

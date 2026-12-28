@@ -27,7 +27,7 @@ features:
   - title: Image processing
     details: Manipulate and generate bitmaps with various effects such as masks, filters, patterns and transforms.
   - title: Super Fast
-    details: Every SDK calls the same Rust engine, natively or through WebAssembly, over a binary bridge.
+    details: Every SDK is generated from the same OpenAPI contract and calls the same engine, natively or through WebAssembly, over a binary bridge.
   - title: Diagnostics & optimization
     details: Insightful diagnostics such as overlapped commands, out-of-bounds sprites, and various optimization utilities.
 ---

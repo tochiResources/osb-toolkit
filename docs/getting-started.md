@@ -1,7 +1,7 @@
 # Getting started
 
-osbTK is the shared Rust engine and SDK family behind the osu! storyboard
-toolkit.
+osbTK is the family of typed osu! storyboarding SDKs, generated from one shared
+OpenAPI contract.
 
 **Contents**
 

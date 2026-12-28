@@ -1,6 +1,6 @@
 # osbTK
 
-**Typed SDKs for building osu! storyboards, powered by a shared Rust engine.**
+**Typed SDKs for building osu! storyboards, generated from a shared OpenAPI contract.**
 
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![CI](https://github.com/tochiResources/osb-toolkit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tochiResources/osb-toolkit/actions/workflows/ci.yml)
@@ -17,8 +17,8 @@ osu! Storyboarding Toolkit provides useful tools for storyboarding in C#, Java, 
 <summary><strong>Table of contents</strong></summary>
 
 - [osbTK](#osbtk)
-  - [SDKs](#sdks)
   - [Features](#features)
+  - [SDKs](#sdks)
   - [Documentation](#documentation)
   - [Development](#development)
   - [License](#license)
@@ -26,6 +26,8 @@ osu! Storyboarding Toolkit provides useful tools for storyboarding in C#, Java, 
 ---
 
 </details>
+
+<a name="features"></a>
 
 <details>
 <summary><strong>Features</strong></summary>
