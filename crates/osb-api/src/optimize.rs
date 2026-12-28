@@ -297,8 +297,20 @@ pub struct KeyframesResult {
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct OptimizeReduceCommandsRequest {
-    /// The storyboard model.
-    pub storyboard: Storyboard,
+    /// The storyboard model. Give `text` instead to parse, reduce and (with
+    /// `exportSettings`) export in one call.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub storyboard: Option<Storyboard>,
+    /// `.osb` or `.osu` text to parse (alternative to `storyboard`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub text: Option<String>,
+    /// Detect repeating commands as loops when parsing `text` (default `true`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub detect_loops: Option<bool>,
+    /// Export the reduced storyboard as `.osb` text with these settings and
+    /// return `osb` instead of `storyboard`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub export_settings: Option<ExportSettings>,
     /// The per-kind sampling (the generate defaults when absent).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sampling: Option<crate::sampling::CommandSampling>,
@@ -320,8 +332,13 @@ pub struct OptimizeReduceCommandsRequest {
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct OptimizeReduceCommandsResult {
-    /// The storyboard with reduced commands.
-    pub storyboard: Storyboard,
+    /// The storyboard with reduced commands (absent when `exportSettings` asked
+    /// for `osb`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub storyboard: Option<Storyboard>,
+    /// The reduced storyboard as `.osb` text, when `exportSettings` was given.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub osb: Option<String>,
     /// Commands before.
     pub commands_before: usize,
     /// Commands after.

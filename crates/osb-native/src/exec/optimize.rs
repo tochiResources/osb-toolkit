@@ -152,7 +152,23 @@ pub(super) fn reduce_commands_typed(request: osb_api::OptimizeReduceCommandsRequ
     if let Some(bake) = request.easing_bake.clone() {
         sampling.easing_bake = Some(bake);
     }
-    let mut storyboard = request.storyboard.to_runtime();
+    let mut storyboard = match (request.storyboard, request.text) {
+        (Some(storyboard), _) => storyboard.to_runtime(),
+        (None, Some(text)) => {
+            let mut storyboard = Storyboard::new();
+            osb_runtime::storyboarding::import_osb_with_options(
+                &mut storyboard,
+                &text,
+                &osb_runtime::storyboarding::ImportOsbOptions {
+                    detect_loops: request.detect_loops.unwrap_or(true),
+                },
+            );
+            storyboard
+        }
+        (None, None) => {
+            return error_json("Optimize.reduceCommands requires `storyboard` or `text`")
+        }
+    };
     let mut stats = osb_runtime::command_reduce::reduce_storyboard_commands(
         &mut storyboard,
         &sampling.to_runtime(request.time_step),
@@ -171,8 +187,19 @@ pub(super) fn reduce_commands_typed(request: osb_api::OptimizeReduceCommandsRequ
         }
     }
     stats.commands_after = commands_after;
+    let (storyboard, osb) = match &request.export_settings {
+        Some(settings) => (
+            None,
+            Some(osb_runtime::optimize::export_osb_with_settings(
+                &storyboard,
+                &settings.to_runtime(),
+            )),
+        ),
+        None => (Some(osb_api::Storyboard::from(&storyboard)), None),
+    };
     to_json(&osb_api::OptimizeReduceCommandsResult {
-        storyboard: osb_api::Storyboard::from(&storyboard),
+        storyboard,
+        osb,
         commands_before: stats.commands_before,
         commands_after: stats.commands_after,
         channels_reduced: stats.channels_reduced,
