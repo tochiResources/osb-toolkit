@@ -1,8 +1,20 @@
 # Changelog
 
-## 0.18.3 (December 2026)
+## 0.18.4 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Documentation</summary>
+
+- Drop the README tagline and join the intro into one paragraph ([#57aea48](https://github.com/tochiResources/osb-toolkit/commit/57aea48) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.18.3 (December 2026)
 
 <details>
 <summary>Documentation</summary>
@@ -10,9 +22,6 @@
 - Describe the SDKs as generated from a shared OpenAPI contract and fix the README contents ([#76f5945](https://github.com/tochiResources/osb-toolkit/commit/76f5945) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.18.2 (December 2026)
 
