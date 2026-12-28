@@ -86,9 +86,9 @@ fn typed_keys_as_ae(keys: &typed::KeyList<'_>, scale: u32) -> Vec<osb_ae::Keyfra
                 label: key.label().unwrap_or(0),
                 spatial_continuous: false,
                 spatial_auto_bezier: false,
-                value: key.value().unwrap_or_default(),
-                in_tangent: Vec::new(),
-                out_tangent: Vec::new(),
+                value: key.value().unwrap_or_default().into(),
+                in_tangent: Default::default(),
+                out_tangent: Default::default(),
                 in_speed: eases.iter().map(|ease| ease.in_speed).collect(),
                 in_influence: eases.iter().map(|ease| ease.in_influence).collect(),
                 out_speed: eases.iter().map(|ease| ease.out_speed).collect(),
@@ -685,9 +685,8 @@ fn effect_type_of(match_name: &str) -> String {
     match match_name {
         "ADBE Fill" | "ADBE Gamma/Pedestal/Gain2" => "fill".to_string(),
         "ADBE Tint" => "tint".to_string(),
-        "ADBE AudSpect" => "audioSpectrum".to_string(),
-        "ADBE AudWave" => "audioWaveform".to_string(),
-        other => other.to_ascii_lowercase(),
+        other => super::extract_generators::generator_effect_type(other)
+            .map_or_else(|| other.to_ascii_lowercase(), str::to_string),
     }
 }
 

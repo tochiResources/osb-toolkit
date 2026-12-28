@@ -413,50 +413,49 @@ pub(super) fn stream_channel(
             keys
         });
         let keys = retimed.as_deref().unwrap_or(&stream.keyframes);
-        if stream.spatial && crate::after_effects::keyframes::has_curved_spatial_segment(keys, true)
-        {
+        let mut out = Vec::with_capacity(keys.len());
+        for (index, key) in keys.iter().enumerate() {
+            let hold = key.out_interpolation == osb_ae::Interpolation::Hold;
+            let next = keys.get(index + 1);
             // A curved motion path cannot be represented by one cubic-bezier
-            // per axis: sample the path into linear keys so the vector bake
-            // keeps the arc-length motion and both axes share the same times.
-            let times = curved_sample_times(keys);
-            times
-                .into_iter()
-                .filter_map(|seconds| {
+            // per axis: its segments are sampled into linear keys so the
+            // vector bake keeps the arc-length motion (both axes share the
+            // same times). Straight and held segments keep their one key.
+            let curved = !hold
+                && stream.spatial
+                && next.is_some_and(|next| key.value.len() >= 2 && next.value.len() >= 2)
+                && crate::after_effects::keyframes::segment_is_curved(keys, index);
+            let bezier = if curved {
+                None
+            } else {
+                crate::after_effects::keyframes::segment_bezier(
+                    keys,
+                    index,
+                    axis.dimension,
+                    stream.spatial,
+                )
+            };
+            out.push(AeKeyframe {
+                time: to_ms(key.time_seconds),
+                value: (axis.map)(key.value.get(axis.dimension).copied().unwrap_or(0.0)),
+                text: None,
+                easing: OsbEasing::None,
+                bezier,
+                hold,
+            });
+            if let (true, Some(next)) = (curved, next) {
+                for seconds in curved_sample_times(key.time_seconds, next.time_seconds) {
                     let value =
-                        crate::after_effects::keyframes::evaluate_keys(keys, seconds, true)?;
-                    Some(AeKeyframe {
+                        crate::after_effects::keyframes::segment_value(keys, index, seconds, true);
+                    out.push(AeKeyframe {
                         time: to_ms(seconds),
                         value: (axis.map)(value.get(axis.dimension).copied().unwrap_or(0.0)),
-                        text: None,
-                        easing: OsbEasing::None,
-                        bezier: None,
-                        hold: false,
-                    })
-                })
-                .collect()
-        } else {
-            keys.iter()
-                .enumerate()
-                .map(|(index, key)| {
-                    let value = (axis.map)(key.value.get(axis.dimension).copied().unwrap_or(0.0));
-                    let hold = key.out_interpolation == osb_ae::Interpolation::Hold;
-                    let bezier = crate::after_effects::keyframes::segment_bezier(
-                        keys,
-                        index,
-                        axis.dimension,
-                        stream.spatial,
-                    );
-                    AeKeyframe {
-                        time: to_ms(key.time_seconds),
-                        value,
-                        text: None,
-                        easing: OsbEasing::None,
-                        bezier,
-                        hold,
-                    }
-                })
-                .collect()
+                        ..AeKeyframe::default()
+                    });
+                }
+            }
         }
+        out
     } else {
         let value = (axis.map)(stream.static_value.get(axis.dimension).copied()?);
         if axis
@@ -478,36 +477,17 @@ pub(super) fn stream_channel(
     })
 }
 
-/// Sample times for a curved spatial path: every source key time plus a
-/// uniform 60 Hz grid between the first and last keys.
-pub(super) fn curved_sample_times(keys: &[osb_ae::Keyframe]) -> Vec<f64> {
-    let Some(first) = keys.first() else {
-        return Vec::new();
-    };
-    let Some(last) = keys.last() else {
-        return Vec::new();
-    };
-    let start = first.time_seconds;
-    let end = last.time_seconds;
+/// The 60 Hz sample times strictly inside a curved spatial segment.
+pub(super) fn curved_sample_times(start: f64, end: f64) -> Vec<f64> {
     if !(start.is_finite() && end.is_finite()) || end <= start {
-        return keys.iter().map(|key| key.time_seconds).collect();
+        return Vec::new();
     }
     let step = 1.0 / 60.0;
-    let mut times = Vec::new();
-    let mut t = start;
-    let mut guard = 0usize;
-    while t < end && guard < 200_000 {
-        times.push(t);
-        t += step;
-        guard += 1;
-    }
-    for key in keys {
-        times.push(key.time_seconds);
-    }
-    times.push(end);
-    times.sort_by(f64::total_cmp);
-    times.dedup_by(|a, b| (*a - *b).abs() <= 1e-9);
-    times
+    let count = (((end - start) / step).ceil() as usize).min(200_000);
+    (1..count)
+        .map(|i| start + step * i as f64)
+        .filter(|t| end - t > 1e-9)
+        .collect()
 }
 
 fn collect_static_expressions(properties: &[osb_ae::Property]) -> Vec<AeExpression> {
@@ -549,4 +529,51 @@ fn collect_static_expressions(properties: &[osb_ae::Property]) -> Vec<AeExpressi
     let mut out = Vec::new();
     walk(properties, &mut out, false);
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn spatial_key(time: f64, value: [f64; 2]) -> osb_ae::Keyframe {
+        osb_ae::Keyframe {
+            time_seconds: time,
+            value: osb_ae::smallvec::smallvec![value[0], value[1], 0.0],
+            in_interpolation: osb_ae::Interpolation::Linear,
+            out_interpolation: osb_ae::Interpolation::Linear,
+            ..osb_ae::Keyframe::default()
+        }
+    }
+
+    #[test]
+    fn only_curved_segments_are_sampled() {
+        // One curved second, then a minute of straight motion: the straight
+        // minute keeps its two keys instead of 3600 samples.
+        let mut keys = vec![
+            spatial_key(0.0, [0.0, 0.0]),
+            spatial_key(1.0, [100.0, 0.0]),
+            spatial_key(61.0, [100.0, 100.0]),
+        ];
+        keys[0].out_tangent = osb_ae::smallvec::smallvec![0.0, 50.0, 0.0];
+        let stream = osb_ae::Stream {
+            dimensions: 3,
+            animated: true,
+            spatial: true,
+            keyframes: keys,
+            ..osb_ae::Stream::default()
+        };
+        let identity = |value: f64| value;
+        let axis = AxisMap {
+            property: "position",
+            axis: "x",
+            dimension: 0,
+            map: &identity,
+            default: None,
+        };
+        let channel = stream_channel(&stream, &axis, &|seconds| seconds * 1000.0).unwrap();
+        let times: Vec<f64> = channel.keyframes.iter().map(|key| key.time).collect();
+        assert_eq!(times.len(), 62, "{times:?}");
+        assert_eq!(times[..2], [0.0, 1000.0 / 60.0]);
+        assert_eq!(times[60..], [1000.0, 61000.0]);
+    }
 }

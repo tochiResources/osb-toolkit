@@ -18,7 +18,9 @@ pub(crate) fn on_chord(a: [f64; 3], c: [f64; 3], b: [f64; 3]) -> bool {
     let v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
     let dd = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
     if dd <= 1e-24 {
-        return false;
+        // A still segment: only a control point on the key itself keeps it
+        // still (a zero tangent), anything else loops away and back.
+        return v[0] * v[0] + v[1] * v[1] + v[2] * v[2] <= 1e-24;
     }
     let t = (v[0] * d[0] + v[1] * d[1] + v[2] * d[2]) / dd;
     let off = [v[0] - d[0] * t, v[1] - d[1] * t, v[2] - d[2] * t];
@@ -170,29 +172,21 @@ pub(crate) fn spatial_seg_for(keys: &[Keyframe], i: usize) -> Option<SpatialSegm
 }
 
 /// Arc length of spatial segment `i -> i + 1`.
+///
+/// A straight segment (both control points on the chord, between the keys)
+/// runs monotonically along it, so its length is the chord's: only curved
+/// segments need the numeric arc-length table.
 pub fn spatial_segment_length(keys: &[Keyframe], i: usize) -> f64 {
     spatial_seg_for(keys, i)
-        .map(|(_, _, ctrl)| SpatialSeg::new(ctrl).length())
+        .map(|(p0, p3, ctrl)| {
+            if on_chord(p0, ctrl[1], p3) && on_chord(p0, ctrl[2], p3) {
+                let d = [p3[0] - p0[0], p3[1] - p0[1], p3[2] - p0[2]];
+                (d[0] * d[0] + d[1] * d[1] + d[2] * d[2]).sqrt()
+            } else {
+                SpatialSeg::new(ctrl).length()
+            }
+        })
         .unwrap_or(0.0)
-}
-
-/// Whether any spatial segment in `keys` curves away from its chord.
-pub fn has_curved_spatial_segment(keys: &[Keyframe], spatial: bool) -> bool {
-    if !spatial || keys.len() < 2 {
-        return false;
-    }
-    for i in 0..keys.len() - 1 {
-        if keys[i].value.len() < 2 || keys[i + 1].value.len() < 2 {
-            continue;
-        }
-        let Some((p0, p3, ctrl)) = spatial_seg_for(keys, i) else {
-            continue;
-        };
-        if !on_chord(p0, ctrl[1], p3) || !on_chord(p0, ctrl[2], p3) {
-            return true;
-        }
-    }
-    false
 }
 
 pub(crate) fn segment_is_curved(keys: &[Keyframe], i: usize) -> bool {

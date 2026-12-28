@@ -18,8 +18,8 @@ pub use helpers::{
 pub use orientation::{evaluate_orientation, orientation_arc_deg, orientation_slerp};
 pub use spatial::spatial_tangents;
 pub(crate) use spatial::{
-    chord_at, has_curved_spatial_segment, on_chord, segment_bezier, spatial_seg_for,
-    spatial_segment_length, spatial_value, value3, SpatialSeg,
+    chord_at, on_chord, segment_bezier, segment_is_curved, spatial_seg_for, spatial_segment_length,
+    spatial_value, value3, SpatialSeg,
 };
 
 /// Influence of a linear key side in a segment whose other side is eased: the
@@ -180,11 +180,11 @@ pub fn evaluate_stream(stream: &osb_ae::Stream, time_seconds: f64) -> Option<Vec
 pub fn evaluate_keys(keys: &[Keyframe], time_seconds: f64, spatial: bool) -> Option<Vec<f64>> {
     let first = keys.first()?;
     if keys.len() == 1 || time_seconds <= seconds(first) {
-        return Some(first.value.clone());
+        return Some(first.value.to_vec());
     }
     let last = keys.last()?;
     if time_seconds >= seconds(last) {
-        return Some(last.value.clone());
+        return Some(last.value.to_vec());
     }
     let index = keys
         .partition_point(|key| seconds(key) <= time_seconds)
@@ -199,10 +199,10 @@ pub fn segment_value(keys: &[Keyframe], i: usize, time_seconds: f64, spatial: bo
         return Vec::new();
     };
     let Some(b) = keys.get(i + 1) else {
-        return a.value.clone();
+        return a.value.to_vec();
     };
     if a.out_interpolation == Interpolation::Hold {
-        return a.value.clone();
+        return a.value.to_vec();
     }
     let t0 = seconds(a);
     let t1 = seconds(b);
@@ -213,7 +213,7 @@ pub fn segment_value(keys: &[Keyframe], i: usize, time_seconds: f64, spatial: bo
     let is_spatial = spatial && a.value.len() >= 2 && b.value.len() >= 2;
     if is_spatial {
         let Some((p0, p3, ctrl)) = spatial_seg_for(keys, i) else {
-            return a.value.clone();
+            return a.value.to_vec();
         };
         let straight = on_chord(p0, ctrl[1], p3) && on_chord(p0, ctrl[2], p3);
         if straight && lin_out && lin_in {

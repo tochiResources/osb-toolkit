@@ -277,7 +277,7 @@ fn curved_spatial_paths_are_sampled_into_shared_axis_keys() {
         AeKey {
             time_seconds: 0.0,
             time_units: 0,
-            value: vec![0.0, 0.0, 0.0],
+            value: osb_ae::smallvec::smallvec![0.0, 0.0, 0.0],
             in_interpolation: osb_ae::Interpolation::Linear,
             out_interpolation: osb_ae::Interpolation::Linear,
             spatial_auto_bezier: true,
@@ -286,7 +286,7 @@ fn curved_spatial_paths_are_sampled_into_shared_axis_keys() {
         AeKey {
             time_seconds: 1.0,
             time_units: 1,
-            value: vec![10.0, 10.0, 0.0],
+            value: osb_ae::smallvec::smallvec![10.0, 10.0, 0.0],
             in_interpolation: osb_ae::Interpolation::Linear,
             out_interpolation: osb_ae::Interpolation::Linear,
             spatial_auto_bezier: true,
@@ -295,7 +295,7 @@ fn curved_spatial_paths_are_sampled_into_shared_axis_keys() {
         AeKey {
             time_seconds: 2.0,
             time_units: 2,
-            value: vec![20.0, 0.0, 0.0],
+            value: osb_ae::smallvec::smallvec![20.0, 0.0, 0.0],
             in_interpolation: osb_ae::Interpolation::Linear,
             out_interpolation: osb_ae::Interpolation::Linear,
             spatial_auto_bezier: true,

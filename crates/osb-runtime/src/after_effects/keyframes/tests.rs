@@ -3,7 +3,7 @@ use super::*;
 fn key(time: f64, value: &[f64]) -> Keyframe {
     Keyframe {
         time_seconds: time,
-        value: value.to_vec(),
+        value: value.into(),
         in_interpolation: Interpolation::Linear,
         out_interpolation: Interpolation::Linear,
         ..Keyframe::default()
@@ -13,10 +13,10 @@ fn key(time: f64, value: &[f64]) -> Keyframe {
 fn bezier_key(mut key: Keyframe, interp: Interpolation, ease: Ease) -> Keyframe {
     key.in_interpolation = interp;
     key.out_interpolation = interp;
-    key.in_speed = vec![ease.speed];
-    key.in_influence = vec![ease.influence];
-    key.out_speed = vec![ease.speed];
-    key.out_influence = vec![ease.influence];
+    key.in_speed = osb_ae::smallvec::smallvec![ease.speed];
+    key.in_influence = osb_ae::smallvec::smallvec![ease.influence];
+    key.out_speed = osb_ae::smallvec::smallvec![ease.speed];
+    key.out_influence = osb_ae::smallvec::smallvec![ease.influence];
     key
 }
 
@@ -90,12 +90,12 @@ fn temporal_ease_matches_live_ae_with_overlapping_influences() {
     ] {
         let mut a = key(0.0, &[from]);
         a.out_interpolation = Interpolation::Bezier;
-        a.out_speed = vec![out_speed];
-        a.out_influence = vec![out_inf];
+        a.out_speed = osb_ae::smallvec::smallvec![out_speed];
+        a.out_influence = osb_ae::smallvec::smallvec![out_inf];
         let mut b = key(1.0, &[to]);
         b.in_interpolation = Interpolation::Bezier;
-        b.in_speed = vec![in_speed];
-        b.in_influence = vec![in_inf];
+        b.in_speed = osb_ae::smallvec::smallvec![in_speed];
+        b.in_influence = osb_ae::smallvec::smallvec![in_inf];
         let keys = [a, b];
         for (time, expected) in samples {
             let value = evaluate_keys(&keys, time, false).unwrap()[0];
@@ -132,12 +132,12 @@ fn maximum_influence_resolves_flat_midpoint_time_curve() {
 fn per_dimension_speed_and_influence_are_independent() {
     let mut a = key(0.0, &[0.0, 0.0]);
     a.out_interpolation = Interpolation::Bezier;
-    a.out_speed = vec![0.0, 2.0];
-    a.out_influence = vec![0.4, 0.2];
+    a.out_speed = osb_ae::smallvec::smallvec![0.0, 2.0];
+    a.out_influence = osb_ae::smallvec::smallvec![0.4, 0.2];
     let mut b = key(2.0, &[10.0, 4.0]);
     b.in_interpolation = Interpolation::Bezier;
-    b.in_speed = vec![0.0, 2.0];
-    b.in_influence = vec![0.4, 0.2];
+    b.in_speed = osb_ae::smallvec::smallvec![0.0, 2.0];
+    b.in_influence = osb_ae::smallvec::smallvec![0.4, 0.2];
     let value = segment_value(&[a, b], 0, 0.5, false);
     // Dimension 0 eases from rest; dimension 1 moves at constant speed.
     assert!(value[0] > 0.0 && value[0] < 2.5, "{value:?}");
@@ -148,19 +148,19 @@ fn per_dimension_speed_and_influence_are_independent() {
 fn overlapping_influences_and_linear_side_use_ae_handles() {
     let mut a = key(0.0, &[0.0]);
     a.out_interpolation = Interpolation::Bezier;
-    a.out_speed = vec![0.0];
-    a.out_influence = vec![0.8];
+    a.out_speed = osb_ae::smallvec::smallvec![0.0];
+    a.out_influence = osb_ae::smallvec::smallvec![0.8];
     let mut b = key(2.0, &[1.0]);
     b.in_interpolation = Interpolation::Bezier;
-    b.in_speed = vec![0.0];
-    b.in_influence = vec![0.8];
+    b.in_speed = osb_ae::smallvec::smallvec![0.0];
+    b.in_influence = osb_ae::smallvec::smallvec![0.8];
     let mid = segment_value(&[a, b], 0, 1.0, false)[0];
     assert!((mid - 0.5).abs() < 1e-9, "{mid}");
 
     let mut a = key(0.0, &[0.0]);
     a.out_interpolation = Interpolation::Bezier;
-    a.out_speed = vec![0.0];
-    a.out_influence = vec![0.5];
+    a.out_speed = osb_ae::smallvec::smallvec![0.0];
+    a.out_influence = osb_ae::smallvec::smallvec![0.5];
     let b = key(2.0, &[1.0]);
     let curve = segment_bezier(&[a.clone(), b.clone()], 0, 0, false).unwrap();
     assert!((curve.x1 - 0.5).abs() < 1e-9);
@@ -186,8 +186,8 @@ fn hold_out_and_hold_in_sides_use_documented_semantics() {
     // A hold on the incoming side of the next key behaves like linear.
     let mut a = key(0.0, &[0.0]);
     a.out_interpolation = Interpolation::Bezier;
-    a.out_influence = vec![0.5];
-    a.out_speed = vec![0.0];
+    a.out_influence = osb_ae::smallvec::smallvec![0.5];
+    a.out_speed = osb_ae::smallvec::smallvec![0.0];
     let mut b = key(1.0, &[10.0]);
     b.in_interpolation = Interpolation::Hold;
     let keys = [a, b];
@@ -207,7 +207,7 @@ fn spatial_path_constant_speed_and_auto_tangents() {
     for k in &mut keys {
         k.spatial_auto_bezier = true;
     }
-    assert!(has_curved_spatial_segment(&keys, true));
+    assert!((0..keys.len() - 1).any(|i| segment_is_curved(&keys, i)));
     let (tin, tout) = spatial_tangents(&keys, 1);
     assert!((tout[0] - 20.0 / 6.0).abs() < 1e-9);
     assert!((tin[0] + 20.0 / 6.0).abs() < 1e-9);
@@ -239,7 +239,7 @@ fn straight_spatial_path_interpolates_the_chord_exactly() {
     for k in &mut keys {
         k.spatial_auto_bezier = true;
     }
-    assert!(!has_curved_spatial_segment(&keys, true));
+    assert!(!(0..keys.len() - 1).any(|i| segment_is_curved(&keys, i)));
     let value = segment_value(&keys, 0, 0.25, true);
     assert!((value[0] - 2.5).abs() < 1e-12 && (value[1] - 5.0).abs() < 1e-12);
     assert!(segment_bezier(&keys, 0, 0, true).is_none());
@@ -346,8 +346,8 @@ fn orientation_slerp_and_keyed_orientation_match_after_effects() {
             let mut eased = k.clone();
             eased.in_interpolation = Interpolation::Bezier;
             eased.out_interpolation = Interpolation::Bezier;
-            eased.in_influence = vec![0.33];
-            eased.out_influence = vec![0.33];
+            eased.in_influence = osb_ae::smallvec::smallvec![0.33];
+            eased.out_influence = osb_ae::smallvec::smallvec![0.33];
             eased
         })
         .collect();
@@ -374,15 +374,15 @@ fn orientation_slerp_and_keyed_orientation_match_after_effects() {
 #[test]
 fn key_helpers_reverse_mirror_replace_and_measure_speed() {
     let mut keys = vec![key(0.0, &[0.0]), key(1.0, &[10.0]), key(2.0, &[30.0])];
-    keys[1].in_speed = vec![4.0];
-    keys[1].out_speed = vec![6.0];
+    keys[1].in_speed = osb_ae::smallvec::smallvec![4.0];
+    keys[1].out_speed = osb_ae::smallvec::smallvec![6.0];
     time_reverse(&mut keys, false);
     assert!((keys[0].time_seconds - 0.0).abs() < 1e-12);
-    assert_eq!(keys[0].value, vec![30.0]);
+    assert_eq!(keys[0].value.as_slice(), &[30.0]);
     assert!((keys[1].time_seconds - 1.0).abs() < 1e-12);
-    assert_eq!(keys[2].value, vec![0.0]);
-    assert_eq!(keys[1].in_speed, vec![-6.0]);
-    assert_eq!(keys[1].out_speed, vec![-4.0]);
+    assert_eq!(keys[2].value.as_slice(), &[0.0]);
+    assert_eq!(keys[1].in_speed.as_slice(), &[-6.0]);
+    assert_eq!(keys[1].out_speed.as_slice(), &[-4.0]);
     close(&evaluate_keys(&keys, 0.5, false).unwrap(), &[20.0], 1e-9);
     assert_eq!(key_at(&keys, 1.0), Some(1));
 
@@ -390,12 +390,39 @@ fn key_helpers_reverse_mirror_replace_and_measure_speed() {
     replacement.label = 3;
     let index = set_key(&mut keys, replacement);
     assert_eq!(index, 1);
-    assert_eq!(keys[1].value, vec![50.0]);
+    assert_eq!(keys[1].value.as_slice(), &[50.0]);
     assert_eq!(keys[1].label, 0);
-    assert_eq!(keys[1].in_speed, vec![-6.0]);
+    assert_eq!(keys[1].in_speed.as_slice(), &[-6.0]);
     assert_eq!(keys.len(), 3);
 
     let linear = vec![key(0.0, &[0.0]), key(2.0, &[4.0])];
     close(&velocity(&linear, 1.0, false), &[2.0], 1e-9);
     assert!((speed(&linear, 1.0, false) - 2.0).abs() < 1e-9);
+}
+
+#[test]
+fn still_segments_with_zero_tangents_are_straight_and_have_no_length() {
+    // A layer holding still between two eased keys is not a curved path, so
+    // normalization must not sample it frame by frame.
+    let still = vec![key(0.0, &[320.0, 240.0]), key(60.0, &[320.0, 240.0])];
+    assert!(!segment_is_curved(&still, 0));
+    assert_eq!(spatial_segment_length(&still, 0), 0.0);
+
+    // A tangent away from the key loops out and back: that is a curve.
+    let mut looping = still.clone();
+    looping[0].out_tangent = osb_ae::smallvec::smallvec![10.0, 0.0, 0.0];
+    assert!(segment_is_curved(&looping, 0));
+}
+
+#[test]
+fn straight_segment_length_is_the_chord_even_with_eased_handles() {
+    let mut keys = vec![key(0.0, &[0.0, 0.0]), key(1.0, &[30.0, 40.0])];
+    // Handles on the chord, between the keys: still a straight segment.
+    keys[0].out_tangent = osb_ae::smallvec::smallvec![24.0, 32.0, 0.0];
+    keys[1].in_tangent = osb_ae::smallvec::smallvec![-3.0, -4.0, 0.0];
+    assert!(!segment_is_curved(&keys, 0));
+    assert!((spatial_segment_length(&keys, 0) - 50.0).abs() < 1e-12);
+    // The numeric table agrees with the closed form.
+    let (_, _, ctrl) = spatial_seg_for(&keys, 0).unwrap();
+    assert!((SpatialSeg::new(ctrl).length() - 50.0).abs() < 1e-6);
 }

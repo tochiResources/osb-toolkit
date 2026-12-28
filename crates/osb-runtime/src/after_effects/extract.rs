@@ -22,7 +22,7 @@ pub(super) struct StaticExtract {
 pub(super) fn first_stream_values(prop: &osb_ae::Property) -> Option<Vec<f64>> {
     let stream = prop.stream.as_ref()?;
     if let Some(key) = stream.keyframes.first() {
-        Some(key.value.clone())
+        Some(key.value.to_vec())
     } else if !stream.static_value.is_empty() {
         Some(stream.static_value.clone())
     } else {
@@ -419,9 +419,7 @@ fn supported_effect_type(match_name: &str) -> Option<&'static str> {
     match match_name {
         "ADBE Fill" | "ADBE Gamma/Pedestal/Gain2" => Some("fill"),
         "ADBE Tint" => Some("tint"),
-        "ADBE AudSpect" => Some("audioSpectrum"),
-        "ADBE AudWave" => Some("audioWaveform"),
-        _ => None,
+        other => super::extract_generators::generator_effect_type(other),
     }
 }
 
@@ -476,30 +474,7 @@ fn effect_param_json(
                 }
             }
         }
-        _ => {
-            for (suffix, key) in [
-                ("-0001", "startFrequency"),
-                ("-0002", "endFrequency"),
-                ("-0003", "frequencyBands"),
-                ("-0004", "maximumHeight"),
-                ("-0005", "audioDuration"),
-                ("-0007", "thickness"),
-                ("-0008", "softness"),
-            ] {
-                let match_name = format!("{}{}", effect.match_name, suffix);
-                if let Some(prop) = find_property(&effect.properties, &match_name) {
-                    if let Some(value) = effect_number_json(prop, to_ms) {
-                        map.insert(key.into(), value);
-                    }
-                }
-            }
-            let color_name = format!("{}-0009", effect.match_name);
-            if let Some(color) = find_property(&effect.properties, &color_name) {
-                if let Some(values) = effect_color_json(color, to_ms) {
-                    map.insert("color".into(), values);
-                }
-            }
-        }
+        _ => map.extend(super::extract_generators::generator_params(effect, to_ms)),
     }
     Some(serde_json::Value::Object(map))
 }

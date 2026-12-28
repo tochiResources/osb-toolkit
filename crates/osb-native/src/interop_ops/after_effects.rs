@@ -35,32 +35,46 @@ pub(super) fn parse_aep(value: &Value) -> String {
     parse_aep_typed(request)
 }
 
+/// `AfterEffects.parseAep` reports these steps: the file read, the chunk
+/// tree, the normalized project and its serialization.
+const PARSE_AEP_STEPS: f64 = 4.0;
+
+fn parse_aep_step(step: f64) {
+    osb_core::progress::report("parse", step, Some(PARSE_AEP_STEPS));
+}
+
 pub(crate) fn parse_aep_typed(request: osb_api::after_effects::AeParseAepRequest) -> String {
-    osb_core::progress::report("parse", 0.0, Some(1.0));
-    let options = request.options.unwrap_or_default();
-    if !request.bytes.is_empty() {
-        let result = ae_document_json(osb_ae::AeDocument::parse_aep(&request.bytes), &options);
-        osb_core::progress::report("parse", 1.0, Some(1.0));
-        return result;
-    }
-    match request.path {
-        Some(path) => {
-            let mut options = options;
-            if options.project_root.is_none() {
-                options.project_root = std::path::Path::new(&path)
-                    .parent()
-                    .map(|parent| parent.to_string_lossy().into_owned());
-            }
-            let bytes = match osb_core::io::read(&path) {
-                Ok(bytes) => bytes,
-                Err(error) => return error_json(&error.to_string()),
-            };
-            let result = ae_document_json(osb_ae::AeDocument::parse_aep(&bytes), &options);
-            osb_core::progress::report("parse", 1.0, Some(1.0));
-            result
+    parse_aep_step(0.0);
+    let mut options = request.options.unwrap_or_default();
+    let owned;
+    let bytes: &[u8] = if !request.bytes.is_empty() {
+        &request.bytes
+    } else if let Some(path) = request.path {
+        if options.project_root.is_none() {
+            options.project_root = std::path::Path::new(&path)
+                .parent()
+                .map(|parent| parent.to_string_lossy().into_owned());
         }
-        None => error_json("AfterEffects.parseAep requires `path` or `bytes`"),
-    }
+        owned = match osb_core::io::read(&path) {
+            Ok(bytes) => bytes,
+            Err(error) => return error_json(&error.to_string()),
+        };
+        &owned
+    } else {
+        return error_json("AfterEffects.parseAep requires `path` or `bytes`");
+    };
+    parse_aep_step(1.0);
+    let document = match osb_ae::AeDocument::parse_aep(bytes) {
+        Ok(document) => document,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    parse_aep_step(2.0);
+    let project = osb_api::after_effects::AeProject::from_document(&document, &options);
+    drop(document);
+    parse_aep_step(3.0);
+    let result = to_json(&project);
+    parse_aep_step(PARSE_AEP_STEPS);
+    result
 }
 
 pub(super) fn parse_aepx(value: &Value) -> String {
@@ -295,13 +309,15 @@ fn wire_to_file(document: &WireDocument) -> Result<AepFile, String> {
     })
 }
 
-fn chunk_to_wire(chunk: &Chunk) -> AeDocumentChunk {
-    let (data, list_type, children, opaque, nested) = match &chunk.body {
-        Body::Data(data) => (data.clone(), None, Vec::new(), false, false),
+/// Moves a chunk into its wire form, so the document's bytes are not copied
+/// (a built project can hold millions of chunks).
+fn chunk_into_wire(chunk: Chunk) -> AeDocumentChunk {
+    let (data, list_type, children, opaque, nested) = match chunk.body {
+        Body::Data(data) => (data, None, Vec::new(), false, false),
         Body::Chunks(children) => (
             Vec::new(),
             None,
-            children.iter().map(chunk_to_wire).collect(),
+            children.into_iter().map(chunk_into_wire).collect(),
             false,
             true,
         ),
@@ -310,18 +326,14 @@ fn chunk_to_wire(chunk: &Chunk) -> AeDocumentChunk {
             children,
         } => (
             Vec::new(),
-            Some(id_text(list_type)),
-            children.iter().map(chunk_to_wire).collect(),
+            Some(id_text(&list_type)),
+            children.into_iter().map(chunk_into_wire).collect(),
             false,
             false,
         ),
-        Body::OpaqueList { list_type, data } => (
-            data.clone(),
-            Some(id_text(list_type)),
-            Vec::new(),
-            true,
-            false,
-        ),
+        Body::OpaqueList { list_type, data } => {
+            (data, Some(id_text(&list_type)), Vec::new(), true, false)
+        }
     };
     AeDocumentChunk {
         id: id_text(&chunk.id),
@@ -334,10 +346,10 @@ fn chunk_to_wire(chunk: &Chunk) -> AeDocumentChunk {
     }
 }
 
-pub(crate) fn file_to_wire(file: &AepFile) -> WireDocument {
+pub(crate) fn file_into_wire(file: AepFile) -> WireDocument {
     WireDocument {
-        chunks: file.chunks.iter().map(chunk_to_wire).collect(),
-        trailer: file.trailer.clone(),
+        chunks: file.chunks.into_iter().map(chunk_into_wire).collect(),
+        trailer: file.trailer,
     }
 }
 
@@ -396,7 +408,7 @@ pub(crate) fn parse_document_typed(request: AeDocumentParseRequest) -> String {
         AeDocumentFormat::Aepx => osb_ae::AeDocument::parse_aepx(&bytes),
     };
     match document {
-        Ok(document) => to_json(&file_to_wire(document.file())),
+        Ok(document) => to_json(&file_into_wire(document.into_file())),
         Err(error) => error_json(&error.to_string()),
     }
 }
@@ -412,6 +424,37 @@ pub(crate) fn parse_document_request(request: &str) -> String {
         Err(error) => return error_json(&error.to_string()),
     };
     parse_document_typed(request)
+}
+
+/// Write a built document straight to `path` as `.aep`, returning only the
+/// path, size and loss report (`AfterEffects.buildAepFile`).
+pub(super) fn write_document_file(document: osb_ae::AeDocument, path: String) -> String {
+    osb_core::progress::report("encode", 0.0, Some(1.0));
+    let written = document.write_aep_with_report();
+    drop(document);
+    let (bytes, report) = match written {
+        Ok(written) => written,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    osb_core::progress::report("encode", 1.0, Some(1.0));
+    osb_core::progress::report("write", 0.0, Some(1.0));
+    if let Some(parent) = std::path::Path::new(&path).parent() {
+        let parent = parent.to_string_lossy();
+        if !parent.is_empty() {
+            if let Err(error) = osb_core::io::create_dir_all(parent.as_ref() as &str) {
+                return error_json(&error.to_string());
+            }
+        }
+    }
+    if let Err(error) = osb_core::io::write(&path, &bytes) {
+        return error_json(&error.to_string());
+    }
+    osb_core::progress::report("write", 1.0, Some(1.0));
+    to_json(&osb_api::after_effects::AeBuildAepFileResult {
+        path,
+        byte_length: bytes.len() as u64,
+        report: report_to_wire(&report),
+    })
 }
 
 fn write_document_result(bytes: Vec<u8>, report: osb_ae::AeReport, path: Option<String>) -> String {
@@ -431,14 +474,14 @@ fn write_document_result(bytes: Vec<u8>, report: osb_ae::AeReport, path: Option<
 
 pub(super) fn build_aep(value: &Value) -> String {
     match super::aep_build::build_aep_request(value) {
-        Ok(document) => to_json(&file_to_wire(document.file())),
+        Ok(document) => to_json(&file_into_wire(document.into_file())),
         Err(error) => error_json(&error),
     }
 }
 
 pub(crate) fn build_aep_request_str(request: &str) -> String {
     match super::aep_build::build_aep_request_str(request) {
-        Ok(document) => to_json(&file_to_wire(document.file())),
+        Ok(document) => to_json(&file_into_wire(document.into_file())),
         Err(error) => error_json(&error),
     }
 }

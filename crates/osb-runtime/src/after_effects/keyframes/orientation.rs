@@ -118,11 +118,11 @@ pub fn orientation_slerp(a: [f64; 3], b: [f64; 3], t: f64) -> [f64; 3] {
 pub fn evaluate_orientation(keys: &[Keyframe], time_seconds: f64) -> Option<Vec<f64>> {
     let first = keys.first()?;
     if keys.len() == 1 || time_seconds <= seconds(first) {
-        return Some(first.value.clone());
+        return Some(first.value.to_vec());
     }
     let last = keys.last()?;
     if time_seconds >= seconds(last) {
-        return Some(last.value.clone());
+        return Some(last.value.to_vec());
     }
     let i = keys
         .partition_point(|key| seconds(key) <= time_seconds)
@@ -133,14 +133,14 @@ pub fn evaluate_orientation(keys: &[Keyframe], time_seconds: f64) -> Option<Vec<
         return Some(segment_value(keys, i, time_seconds, false));
     }
     if a.out_interpolation == Interpolation::Hold {
-        return Some(a.value.clone());
+        return Some(a.value.to_vec());
     }
     let t0 = seconds(a);
     let t1 = seconds(b);
     let duration = (t1 - t0).max(1e-12);
     let x = ((time_seconds - t0) / duration).clamp(0.0, 1.0);
     if x <= 0.0 {
-        return Some(a.value.clone());
+        return Some(a.value.to_vec());
     }
     let va = [a.value[0], a.value[1], a.value[2]];
     let vb = [b.value[0], b.value[1], b.value[2]];
