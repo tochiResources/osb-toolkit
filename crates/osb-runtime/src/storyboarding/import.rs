@@ -9,6 +9,7 @@
 use crate::animations::OsbEasing;
 use crate::math::{Color4, Vec2};
 
+use super::import_text::{split_depth, split_fields, strip_comment, Variables};
 use super::runtime::Storyboard;
 use super::sprite::OsbSprite;
 use super::types::{OsbLoopType, OsbOrigin, ParameterType};
@@ -64,16 +65,33 @@ pub fn import_osb(storyboard: &mut Storyboard, text: &str) {
     import_osb_with_options(storyboard, text, &ImportOsbOptions::default());
 }
 
+/// The sprite that indented command lines apply to: its layer and index.
+type Current = Option<(super::LayerHandle, usize)>;
+
 /// Raw `.osb` parser without post-import optimization.
+///
+/// Lines are handled like osu!'s `LegacyStoryboardDecoder`: `//` comments are
+/// stripped, `[Variables]` are substituted before the indentation is measured
+/// (spaces and underscores), and a new object line (or any other depth-0 event
+/// line) ends the previous sprite. Unlike osu!, unindented command lines still
+/// apply to the current sprite.
 pub fn import_osb_raw(storyboard: &mut Storyboard, text: &str) {
-    let mut variables: Vec<(String, String)> = Vec::new();
+    let mut variables = Variables::default();
     let mut section = String::new();
-    let mut current: Option<(String, usize)> = None;
+    let mut current: Current = None;
     let mut in_command_group = false;
     let tracking = osb_core::progress::active();
     let total_lines = tracking.then(|| text.lines().count().max(1) as f64);
     let mut line_index = 0usize;
     let mut current_object = String::from("storyboard");
+    let report = |line_index: usize, object: &str| {
+        osb_core::progress::report_with_message(
+            "parse",
+            line_index as f64,
+            total_lines,
+            Some(object.to_string()),
+        );
+    };
 
     for raw in text.lines() {
         if tracking {
@@ -82,17 +100,12 @@ pub fn import_osb_raw(storyboard: &mut Storyboard, text: &str) {
                 || line_index.is_multiple_of(100)
                 || Some(line_index as f64) == total_lines
             {
-                osb_core::progress::report_with_message(
-                    "parse",
-                    line_index as f64,
-                    total_lines,
-                    Some(current_object.clone()),
-                );
+                report(line_index, &current_object);
             }
         }
-        let line = raw.trim_end_matches('\r');
-        let trimmed = line.trim();
-        if trimmed.is_empty() {
+        let line = raw.trim_end();
+        let trimmed = line.trim_start();
+        if trimmed.is_empty() || trimmed.starts_with("//") {
             continue;
         }
         if trimmed.starts_with('[') && trimmed.ends_with(']') {
@@ -100,23 +113,18 @@ pub fn import_osb_raw(storyboard: &mut Storyboard, text: &str) {
                 close_group(storyboard, &current);
                 in_command_group = false;
             }
-            section = trimmed[1..trimmed.len() - 1].to_string();
+            section.clear();
+            section.push_str(&trimmed[1..trimmed.len() - 1]);
             continue;
         }
 
         match section.as_str() {
-            "Variables" => {
-                if let Some((key, value)) = trimmed.split_once('=') {
-                    variables.push((key.trim().to_string(), value.trim().to_string()));
-                }
-            }
+            "Variables" => variables.define(line),
             "Events" => {
-                if trimmed.starts_with("//") {
-                    continue;
-                }
-                let depth = line.len() - line.trim_start_matches(' ').len();
-                let resolved = apply_variables(trimmed, &variables);
-                let values = split_fields(&resolved);
+                let line = strip_comment(line).trim_end();
+                let resolved = variables.decode(line);
+                let (depth, body) = split_depth(&resolved);
+                let values = split_fields(body);
                 if values.is_empty() || values[0].is_empty() {
                     continue;
                 }
@@ -124,8 +132,15 @@ pub fn import_osb_raw(storyboard: &mut Storyboard, text: &str) {
                     close_group(storyboard, &current);
                     in_command_group = false;
                 }
-                match values[0] {
-                    "Sprite" => {
+                // Commands are matched at any depth: osu! ignores unindented
+                // commands, but files written that way are still imported.
+                let command = is_command(values[0]);
+                if depth == 0 && !command {
+                    // osu! ends the previous sprite at every other event line.
+                    current = None;
+                }
+                match (if command { 1 } else { depth }, values[0]) {
+                    (0, "Sprite" | "4") => {
                         let layer = layer_name(values.get(1).copied());
                         let origin = parse_origin(values.get(2).copied());
                         let path = remove_quotes(values.get(3).copied().unwrap_or(""));
@@ -136,20 +151,16 @@ pub fn import_osb_raw(storyboard: &mut Storyboard, text: &str) {
                         if tracking {
                             current_object = format!("layer {layer} · sprite \"{path}\"");
                         }
-                        let entry = storyboard.layer(layer.clone());
+                        let handle = storyboard.layer_handle(layer);
+                        let entry = storyboard.group_mut(handle);
                         let index = entry.len();
                         entry.create_sprite_at(path, origin, position);
-                        current = Some((layer, index));
+                        current = Some((handle, index));
                         if tracking {
-                            osb_core::progress::report_with_message(
-                                "parse",
-                                line_index as f64,
-                                total_lines,
-                                Some(current_object.clone()),
-                            );
+                            report(line_index, &current_object);
                         }
                     }
-                    "Animation" => {
+                    (0, "Animation" | "6") => {
                         let layer = layer_name(values.get(1).copied());
                         let origin = parse_origin(values.get(2).copied());
                         let path = remove_quotes(values.get(3).copied().unwrap_or(""));
@@ -167,7 +178,8 @@ pub fn import_osb_raw(storyboard: &mut Storyboard, text: &str) {
                         if tracking {
                             current_object = format!("layer {layer} · animation \"{path}\"");
                         }
-                        let entry = storyboard.layer(layer.clone());
+                        let handle = storyboard.layer_handle(layer);
+                        let entry = storyboard.group_mut(handle);
                         let index = entry.len();
                         entry.create_animation(
                             path,
@@ -177,17 +189,12 @@ pub fn import_osb_raw(storyboard: &mut Storyboard, text: &str) {
                             origin,
                             position,
                         );
-                        current = Some((layer, index));
+                        current = Some((handle, index));
                         if tracking {
-                            osb_core::progress::report_with_message(
-                                "parse",
-                                line_index as f64,
-                                total_lines,
-                                Some(current_object.clone()),
-                            );
+                            report(line_index, &current_object);
                         }
                     }
-                    "Sample" => {
+                    (0, "Sample" | "5") => {
                         let time = parse_f64(values.get(1).copied());
                         let layer = layer_name(values.get(2).copied());
                         let path = remove_quotes(values.get(3).copied().unwrap_or(""));
@@ -197,15 +204,12 @@ pub fn import_osb_raw(storyboard: &mut Storyboard, text: &str) {
                         }
                         storyboard.layer(layer).create_sample(path, time, volume);
                         if tracking {
-                            osb_core::progress::report_with_message(
-                                "parse",
-                                line_index as f64,
-                                total_lines,
-                                Some(current_object.clone()),
-                            );
+                            report(line_index, &current_object);
                         }
                     }
-                    "T" => {
+                    // Other depth-0 events (backgrounds, videos, breaks).
+                    (0, _) => {}
+                    (_, "T") => {
                         if let Some(sprite) = current_sprite(storyboard, &current) {
                             sprite.start_trigger_group(
                                 values.get(1).copied().unwrap_or("").to_string(),
@@ -216,7 +220,7 @@ pub fn import_osb_raw(storyboard: &mut Storyboard, text: &str) {
                             in_command_group = true;
                         }
                     }
-                    "L" => {
+                    (_, "L") => {
                         if let Some(sprite) = current_sprite(storyboard, &current) {
                             sprite.start_loop_group(
                                 parse_f64(values.get(1).copied()),
@@ -237,6 +241,14 @@ pub fn import_osb_raw(storyboard: &mut Storyboard, text: &str) {
     }
 }
 
+/// Whether `name` is a command (or `L`/`T` group) line's first field.
+fn is_command(name: &str) -> bool {
+    matches!(
+        name,
+        "F" | "S" | "V" | "R" | "M" | "MX" | "MY" | "C" | "P" | "L" | "T"
+    )
+}
+
 /// The layer name of an object line's layer field: osu! also accepts the layer
 /// index (`0` Background, `1` Fail, `2` Pass, `3` Foreground, `4` Overlay).
 fn layer_name(value: Option<&str>) -> String {
@@ -253,72 +265,70 @@ fn layer_name(value: Option<&str>) -> String {
 }
 
 /// Applies a command line (`F/S/V/R/M/MX/MY/C/P`) to the current sprite.
-fn apply_command(storyboard: &mut Storyboard, current: &Option<(String, usize)>, values: &[&str]) {
+fn apply_command(storyboard: &mut Storyboard, current: &Current, values: &[&str]) {
     let Some(sprite) = current_sprite(storyboard, current) else {
         return;
     };
-    let mut values: Vec<&str> = values.to_vec();
     // A missing end time means the command is instantaneous at its start time.
-    if values.get(3).map(|v| v.is_empty()).unwrap_or(false) {
-        if let Some(start) = values.get(2).copied() {
-            values[3] = start;
-        }
-    }
+    let end_field = match values.get(3).copied() {
+        Some("") => values.get(2).copied(),
+        other => other,
+    };
     let easing = values
         .get(1)
         .and_then(|v| v.parse::<u8>().ok())
         .and_then(OsbEasing::from_id)
         .unwrap_or(OsbEasing::None);
     let start = parse_f64(values.get(2).copied());
-    let end = parse_f64(values.get(3).copied());
+    let end = parse_f64(end_field);
 
     match values[0] {
         "F" => {
             let from = parse_f64(values.get(4).copied());
-            let to = value_at(&values, 5, from);
+            let to = value_at(values, 5, from);
             sprite.fade(start, end, from, to, easing);
         }
         "S" => {
             let from = parse_f64(values.get(4).copied());
-            let to = value_at(&values, 5, from);
+            let to = value_at(values, 5, from);
             sprite.scale(start, end, from, to, easing);
         }
         "V" => {
             let sx = parse_f64(values.get(4).copied());
             let sy = parse_f64(values.get(5).copied());
-            let ex = value_at(&values, 6, sx);
-            let ey = value_at(&values, 7, sy);
+            let ex = value_at(values, 6, sx);
+            let ey = value_at(values, 7, sy);
             sprite.scale_vec(start, end, Vec2::new(sx, sy), Vec2::new(ex, ey), easing);
         }
         "R" => {
             let from = parse_f64(values.get(4).copied());
-            let to = value_at(&values, 5, from);
+            let to = value_at(values, 5, from);
             sprite.rotate(start, end, from, to, easing);
         }
         "M" => {
             let sx = parse_f64(values.get(4).copied());
             let sy = parse_f64(values.get(5).copied());
-            let ex = value_at(&values, 6, sx);
-            let ey = value_at(&values, 7, sy);
+            let ex = value_at(values, 6, sx);
+            let ey = value_at(values, 7, sy);
             sprite.move_(start, end, Vec2::new(sx, sy), Vec2::new(ex, ey), easing);
         }
         "MX" => {
             let from = parse_f64(values.get(4).copied());
-            let to = value_at(&values, 5, from);
+            let to = value_at(values, 5, from);
             sprite.move_x(start, end, from, to, easing);
         }
         "MY" => {
             let from = parse_f64(values.get(4).copied());
-            let to = value_at(&values, 5, from);
+            let to = value_at(values, 5, from);
             sprite.move_y(start, end, from, to, easing);
         }
         "C" => {
             let sx = parse_f64(values.get(4).copied());
             let sy = parse_f64(values.get(5).copied());
             let sz = parse_f64(values.get(6).copied());
-            let ex = value_at(&values, 7, sx);
-            let ey = value_at(&values, 8, sy);
-            let ez = value_at(&values, 9, sz);
+            let ex = value_at(values, 7, sx);
+            let ey = value_at(values, 8, sy);
+            let ez = value_at(values, 9, sz);
             // `.osb` colour components are 0..255; the runtime uses 0..1.
             let from = Color4::from_rgb(sx / 255.0, sy / 255.0, sz / 255.0);
             let to = Color4::from_rgb(ex / 255.0, ey / 255.0, ez / 255.0);
@@ -345,7 +355,7 @@ fn apply_command(storyboard: &mut Storyboard, current: &Option<(String, usize)>,
     }
 }
 
-fn close_group(storyboard: &mut Storyboard, current: &Option<(String, usize)>) {
+fn close_group(storyboard: &mut Storyboard, current: &Current) {
     if let Some(sprite) = current_sprite(storyboard, current) {
         sprite.end_group();
     }
@@ -355,52 +365,10 @@ fn close_group(storyboard: &mut Storyboard, current: &Option<(String, usize)>) {
 /// holding one across lines) keeps the storyboard borrow checker-friendly.
 fn current_sprite<'a>(
     storyboard: &'a mut Storyboard,
-    current: &Option<(String, usize)>,
+    current: &Current,
 ) -> Option<&'a mut OsbSprite> {
-    let (layer, index) = current.as_ref()?;
-    storyboard.layer(layer.clone()).sprite_mut(*index)
-}
-
-fn apply_variables(line: &str, variables: &[(String, String)]) -> String {
-    if !line.contains('$') {
-        return line.to_string();
-    }
-    let mut result = line.to_string();
-    for (key, value) in variables {
-        if !key.is_empty() {
-            result = result.replace(key, value);
-        }
-    }
-    result
-}
-
-/// Splits an `.osb` event line on commas outside double-quoted fields, so
-/// asset paths containing commas survive parsing.
-fn split_fields(line: &str) -> Vec<&str> {
-    let bytes = line.as_bytes();
-    let mut fields = Vec::new();
-    let mut start = 0usize;
-    let mut index = 0usize;
-    let mut quoted = false;
-    while index < bytes.len() {
-        match bytes[index] {
-            b'"' => {
-                if quoted && bytes.get(index + 1) == Some(&b'"') {
-                    index += 2;
-                    continue;
-                }
-                quoted = !quoted;
-            }
-            b',' if !quoted => {
-                fields.push(line[start..index].trim());
-                start = index + 1;
-            }
-            _ => {}
-        }
-        index += 1;
-    }
-    fields.push(line[start..].trim());
-    fields
+    let (layer, index) = (*current)?;
+    storyboard.group_mut(layer).sprite_mut(index)
 }
 
 fn remove_quotes(path: &str) -> String {

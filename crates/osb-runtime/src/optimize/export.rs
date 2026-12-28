@@ -21,7 +21,8 @@ pub fn export_osb_with_settings(storyboard: &Storyboard, settings: &ExportSettin
     let applied = export_prepared(storyboard, settings);
     let storyboard = applied.as_ref().unwrap_or(storyboard);
     let formatter = Formatter::new(settings);
-    let mut out = String::from("osu file format v14\n\n[Events]\n");
+    let mut out = String::with_capacity(1 << 16);
+    out.push_str("osu file format v14\n\n[Events]\n");
     let items = storyboard.resolved_export_items_cow();
     let total = items.len();
     let tracking = osb_core::progress::active();
@@ -46,11 +47,7 @@ pub fn export_osb_with_settings(storyboard: &Storyboard, settings: &ExportSettin
                         )),
                     );
                 }
-                out.push_str(&export_sprite_text(
-                    layer.name(),
-                    sprite.as_ref(),
-                    &formatter,
-                ));
+                export_sprite_into(&mut out, layer.name(), sprite.as_ref(), &formatter);
             }
             crate::storyboarding::ResolvedExportItem::Sample { layer, sample } => {
                 if tracking {
@@ -90,11 +87,7 @@ pub fn export_osu_events(
             crate::storyboarding::ResolvedExportItem::Sprite { layer, sprite }
                 if selected(&layer) =>
             {
-                out.push_str(&export_sprite_text(
-                    layer.name(),
-                    sprite.as_ref(),
-                    &formatter,
-                ));
+                export_sprite_into(&mut out, layer.name(), sprite.as_ref(), &formatter);
             }
             crate::storyboarding::ResolvedExportItem::Sample { layer, sample }
                 if selected(&layer) =>
@@ -189,40 +182,47 @@ pub(super) fn export_sprite_text(
     sprite: &OsbSprite,
     formatter: &Formatter<'_>,
 ) -> String {
+    let mut out = String::new();
+    export_sprite_into(&mut out, layer, sprite, formatter);
+    out
+}
+
+/// Appends one sprite (and any splits its command-count threshold requires).
+pub(super) fn export_sprite_into(
+    out: &mut String,
+    layer: &str,
+    sprite: &OsbSprite,
+    formatter: &Formatter<'_>,
+) {
     // osu! drives `S`/`V` from one scale and `M`/`MX`/`MY` from one position:
     // fall back to per-axis commands (diagnosed as `osb.command.scale_conflict`
     // and `osb.command.move_conflict`).
     if sprite.has_axis_conflict() {
         let mut resolved = sprite.clone();
         resolved.resolve_axis_conflicts();
-        return export_sprite_text(layer, &resolved, formatter);
+        return export_sprite_into(out, layer, &resolved, formatter);
     }
     let threshold = sprite.command_split_threshold;
-    let top_level_count: usize = sprite.commands().values().map(Vec::len).sum();
-    if formatter.settings.optimise_sprites
-        && threshold > 0.0
-        && top_level_count as f64 > threshold
-        && is_sprite_fragmentable(sprite)
-    {
-        let segments = split_sprite_commands(sprite, threshold);
-        if segments.len() > 1 {
-            let mut out = String::new();
-            for segment in segments {
-                out.push_str(&export_sprite_segment(layer, sprite, &segment, formatter));
+    if formatter.settings.optimise_sprites && threshold > 0.0 {
+        let top_level_count: usize = sprite.commands().values().map(Vec::len).sum();
+        if top_level_count as f64 > threshold && is_sprite_fragmentable(sprite) {
+            let segments = split_sprite_commands(sprite, threshold);
+            if segments.len() > 1 {
+                for segment in segments {
+                    export_sprite_segment_into(out, layer, sprite, &segment, formatter);
+                }
+                return;
             }
-            return out;
         }
     }
-    let mut out = String::new();
-    export_sprite_header(&mut out, layer, sprite, None, formatter);
-    export_commands(&mut out, sprite.commands(), 1, formatter);
+    export_sprite_header(out, layer, sprite, None, formatter);
+    export_commands(out, sprite.commands(), 1, formatter);
     for loop_group in sprite.loops() {
-        export_loop(&mut out, loop_group, formatter);
+        export_loop(out, loop_group, formatter);
     }
     for trigger in sprite.triggers() {
-        export_trigger(&mut out, trigger, formatter);
+        export_trigger(out, trigger, formatter);
     }
-    out
 }
 
 pub(super) fn animation_frame_path(texture_path: &str, frame: i32) -> String {
@@ -281,40 +281,43 @@ pub(super) fn export_sprite_header(
     }
 }
 
-pub(super) fn export_sprite_segment(
+fn export_sprite_segment_into(
+    out: &mut String,
     layer: &str,
     sprite: &OsbSprite,
     segment: &[(CommandType, Command)],
     formatter: &Formatter<'_>,
-) -> String {
-    let mut out = String::new();
+) {
     let start = segment
         .iter()
         .map(|(_, command)| command.start_time)
         .fold(f64::INFINITY, f64::min);
     let start = if start.is_finite() { Some(start) } else { None };
-    export_sprite_header(&mut out, layer, sprite, start, formatter);
-    export_command_pairs(&mut out, segment, 1, formatter);
-    out
+    export_sprite_header(out, layer, sprite, start, formatter);
+    export_command_pairs(out, segment, 1, formatter);
 }
 
 pub(super) fn export_loop(out: &mut String, loop_group: &Loop, formatter: &Formatter<'_>) {
-    out.push_str(&format!(
-        " L,{},{}\n",
-        formatter.time(loop_group.start_time),
-        loop_group.count
-    ));
+    out.push_str(" L,");
+    formatter.push_time(out, loop_group.start_time);
+    {
+        use std::fmt::Write;
+        let _ = writeln!(out, ",{}", loop_group.count);
+    }
     export_commands(out, loop_group.commands(), 2, formatter);
 }
 
 pub(super) fn export_trigger(out: &mut String, trigger: &Trigger, formatter: &Formatter<'_>) {
-    out.push_str(&format!(
-        " T,{},{},{},{}\n",
-        trigger.trigger_name,
-        formatter.time(trigger.start_time),
-        formatter.time(trigger.end_time),
-        trigger.group
-    ));
+    out.push_str(" T,");
+    out.push_str(&trigger.trigger_name);
+    out.push(',');
+    formatter.push_time(out, trigger.start_time);
+    out.push(',');
+    formatter.push_time(out, trigger.end_time);
+    {
+        use std::fmt::Write;
+        let _ = writeln!(out, ",{}", trigger.group);
+    }
     export_commands(out, trigger.commands(), 2, formatter);
 }
 
@@ -324,22 +327,12 @@ pub(super) fn export_commands(
     indent: usize,
     formatter: &Formatter<'_>,
 ) {
-    let pad = " ".repeat(indent);
     for kind in EXPORT_ORDER {
         let Some(list) = commands.get(&kind) else {
             continue;
         };
         for command in list {
-            for expanded in crate::storyboarding::expand_command_for_export(
-                command,
-                crate::storyboarding::DEFAULT_EASING_STEP,
-            ) {
-                if let Some(line) = command_line(kind, &expanded, formatter) {
-                    out.push_str(&pad);
-                    out.push_str(&line);
-                    out.push('\n');
-                }
-            }
+            write_expanded(out, kind, command, indent, formatter);
         }
     }
 }
@@ -350,7 +343,6 @@ pub(super) fn export_command_pairs(
     indent: usize,
     formatter: &Formatter<'_>,
 ) {
-    let pad = " ".repeat(indent);
     let mut ordered: Vec<&(CommandType, Command)> = commands.iter().collect();
     ordered.sort_by(|a, b| {
         kind_order(a.0)
@@ -359,84 +351,119 @@ pub(super) fn export_command_pairs(
             .then(a.1.end_time.total_cmp(&b.1.end_time))
     });
     for (kind, command) in ordered {
+        write_expanded(out, *kind, command, indent, formatter);
+    }
+}
+
+/// Writes a command's lines, baking eases `.osb` cannot express first.
+fn write_expanded(
+    out: &mut String,
+    kind: CommandType,
+    command: &Command,
+    indent: usize,
+    formatter: &Formatter<'_>,
+) {
+    if crate::storyboarding::export_needs_expansion(command) {
         for expanded in crate::storyboarding::expand_command_for_export(
             command,
             crate::storyboarding::DEFAULT_EASING_STEP,
         ) {
-            if let Some(line) = command_line(*kind, &expanded, formatter) {
-                out.push_str(&pad);
-                out.push_str(&line);
-                out.push('\n');
-            }
+            write_command_line(out, kind, &expanded, indent, formatter);
         }
+    } else {
+        write_command_line(out, kind, command, indent, formatter);
     }
 }
 
-pub(super) fn command_line(
+/// Appends one command line (indented by `indent` spaces, ending in `\n`) and
+/// returns whether the command has an `.osb` form.
+fn write_command_line(
+    out: &mut String,
     kind: CommandType,
     command: &Command,
+    indent: usize,
     formatter: &Formatter<'_>,
-) -> Option<String> {
+) -> bool {
+    let letter = match kind {
+        CommandType::Move => "M",
+        CommandType::MoveX => "MX",
+        CommandType::MoveY => "MY",
+        CommandType::Scale => "S",
+        CommandType::ScaleVec => "V",
+        CommandType::Rotate => "R",
+        CommandType::Fade => "F",
+        CommandType::Color | CommandType::ColorHsb => "C",
+        CommandType::Parameter => "P",
+        // The anchor channel is a runtime-only extension; it has no `.osb` form.
+        CommandType::Anchor | CommandType::Loop | CommandType::Trigger => return false,
+    };
+    let parameter = if kind == CommandType::Parameter {
+        match parameter_letter(&command.start_value) {
+            Some(letter) => Some(letter),
+            None => return false,
+        }
+    } else {
+        None
+    };
     let easing = if command.cubic_bezier.is_some() {
         0
     } else {
         command.easing.id()
     };
-    let start = formatter.time(command.start_time);
-    let end = formatter.time(command.end_time);
-    let start_scalar = formatter.number(command.start_value.as_scalar());
-    let end_scalar = formatter.number(command.end_value.as_scalar());
-    let start_vec = command.start_value.as_vec2();
-    let end_vec = command.end_value.as_vec2();
-    let start_color = command.start_value.as_color();
-    let end_color = command.end_value.as_color();
-    let line = match kind {
-        CommandType::Move => format!(
-            "M,{easing},{start},{end},{},{},{},{}",
-            formatter.move_coordinate(start_vec.x),
-            formatter.move_coordinate(start_vec.y),
-            formatter.move_coordinate(end_vec.x),
-            formatter.move_coordinate(end_vec.y)
-        ),
-        CommandType::MoveX => format!("MX,{easing},{start},{end},{start_scalar},{end_scalar}"),
-        CommandType::MoveY => format!("MY,{easing},{start},{end},{start_scalar},{end_scalar}"),
-        CommandType::Scale => format!("S,{easing},{start},{end},{start_scalar},{end_scalar}"),
-        CommandType::ScaleVec => format!(
-            "V,{easing},{start},{end},{},{},{},{}",
-            formatter.number(start_vec.x),
-            formatter.number(start_vec.y),
-            formatter.number(end_vec.x),
-            formatter.number(end_vec.y)
-        ),
-        CommandType::Rotate => format!("R,{easing},{start},{end},{start_scalar},{end_scalar}"),
-        CommandType::Fade => format!("F,{easing},{start},{end},{start_scalar},{end_scalar}"),
+    for _ in 0..indent {
+        out.push(' ');
+    }
+    {
+        use std::fmt::Write;
+        let _ = write!(out, "{letter},{easing},");
+    }
+    formatter.push_time(out, command.start_time);
+    out.push(',');
+    formatter.push_time(out, command.end_time);
+    let number = |out: &mut String, value: f64| {
+        out.push(',');
+        formatter.push_number(out, value);
+    };
+    match kind {
+        CommandType::Move => {
+            let (start, end) = (command.start_value.as_vec2(), command.end_value.as_vec2());
+            for value in [start.x, start.y, end.x, end.y] {
+                out.push(',');
+                formatter.push_move(out, value);
+            }
+        }
+        CommandType::ScaleVec => {
+            let (start, end) = (command.start_value.as_vec2(), command.end_value.as_vec2());
+            for value in [start.x, start.y, end.x, end.y] {
+                number(out, value);
+            }
+        }
         CommandType::Color | CommandType::ColorHsb => {
-            let (start_color, end_color) = if kind == CommandType::ColorHsb {
+            let (start, end) = (command.start_value.as_color(), command.end_value.as_color());
+            let (start, end) = if kind == CommandType::ColorHsb {
                 (
-                    Color4::from_hsb(start_color.r, start_color.g, start_color.b, start_color.a),
-                    Color4::from_hsb(end_color.r, end_color.g, end_color.b, end_color.a),
+                    Color4::from_hsb(start.r, start.g, start.b, start.a),
+                    Color4::from_hsb(end.r, end.g, end.b, end.a),
                 )
             } else {
-                (start_color, end_color)
+                (start, end)
             };
-            format!(
-                "C,{easing},{start},{end},{},{},{},{},{},{}",
-                channel(start_color.r),
-                channel(start_color.g),
-                channel(start_color.b),
-                channel(end_color.r),
-                channel(end_color.g),
-                channel(end_color.b)
-            )
+            use std::fmt::Write;
+            for value in [start.r, start.g, start.b, end.r, end.g, end.b] {
+                let _ = write!(out, ",{}", channel_value(value));
+            }
         }
         CommandType::Parameter => {
-            let letter = parameter_letter(&command.start_value)?;
-            format!("P,{easing},{start},{end},{letter}")
+            out.push(',');
+            out.push_str(parameter.unwrap_or_default());
         }
-        // The anchor channel is a runtime-only extension; it has no `.osb` form.
-        CommandType::Anchor | CommandType::Loop | CommandType::Trigger => return None,
-    };
-    Some(line)
+        _ => {
+            number(out, command.start_value.as_scalar());
+            number(out, command.end_value.as_scalar());
+        }
+    }
+    out.push('\n');
+    true
 }
 
 pub(super) fn parameter_letter(value: &CommandValue) -> Option<&'static str> {
@@ -448,6 +475,7 @@ pub(super) fn parameter_letter(value: &CommandValue) -> Option<&'static str> {
     }
 }
 
-pub(super) fn channel(value: f64) -> String {
-    format!("{}", (value.clamp(0.0, 1.0) * 255.0).round() as i64)
+/// A 0..1 colour channel as its `.osb` 0..255 value.
+fn channel_value(value: f64) -> i64 {
+    (value.clamp(0.0, 1.0) * 255.0).round() as i64
 }

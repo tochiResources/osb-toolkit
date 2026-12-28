@@ -109,33 +109,43 @@ pub(super) fn number_style(settings: &ExportSettings) -> NumberStyle {
 }
 
 pub(super) fn format_number(value: f64, style: NumberStyle) -> String {
+    let mut out = String::new();
+    write_number(&mut out, value, style);
+    out
+}
+
+/// Appends `value` formatted in `style` to `out`.
+pub(super) fn write_number(out: &mut String, value: f64, style: NumberStyle) {
+    use std::fmt::Write;
+    let start = out.len();
     match style {
         NumberStyle::General => {
             if value == value.trunc() && value.abs() < 1e15 {
-                format!("{}", value as i64)
+                let _ = write!(out, "{}", value as i64);
             } else {
-                format!("{value}")
+                let _ = write!(out, "{value}");
             }
         }
         NumberStyle::Fixed(decimals) => {
-            let text = format!("{value:.*}", decimals as usize);
-            if text == "-0" || text.starts_with("-0.") && text[3..].chars().all(|c| c == '0') {
-                text.trim_start_matches('-').to_string()
-            } else {
-                text
+            let _ = write!(out, "{value:.*}", decimals as usize);
+            let text = &out[start..];
+            if text == "-0" || text.starts_with("-0.") && text[3..].bytes().all(|c| c == b'0') {
+                out.remove(start);
             }
         }
         NumberStyle::Trimmed(decimals) => {
-            let text = format!("{value:.*}", decimals as usize);
-            let trimmed = if text.contains('.') {
-                text.trim_end_matches('0').trim_end_matches('.')
-            } else {
-                text.as_str()
-            };
-            if trimmed == "-0" || trimmed.is_empty() {
-                "0".to_string()
-            } else {
-                trimmed.to_string()
+            let _ = write!(out, "{value:.*}", decimals as usize);
+            if out[start..].contains('.') {
+                let kept = out[start..]
+                    .trim_end_matches('0')
+                    .trim_end_matches('.')
+                    .len();
+                out.truncate(start + kept);
+            }
+            let text = &out[start..];
+            if text == "-0" || text.is_empty() {
+                out.truncate(start);
+                out.push('0');
             }
         }
     }
@@ -158,19 +168,36 @@ impl<'a> Formatter<'a> {
         format_number(value, self.style)
     }
 
+    /// Appends a number in the configured style.
+    pub(super) fn push_number(&self, out: &mut String, value: f64) {
+        write_number(out, value, self.style);
+    }
+
+    /// Appends a time (integer milliseconds unless float times are on).
+    pub(super) fn push_time(&self, out: &mut String, value: f64) {
+        if self.settings.use_float_for_time {
+            self.push_number(out, value);
+        } else {
+            use std::fmt::Write;
+            let _ = write!(out, "{}", value as i64);
+        }
+    }
+
+    /// Appends a move coordinate (rounded unless float moves are on).
+    pub(super) fn push_move(&self, out: &mut String, value: f64) {
+        if self.settings.use_float_for_move {
+            self.push_number(out, value);
+        } else {
+            use std::fmt::Write;
+            let _ = write!(out, "{}", value.round() as i64);
+        }
+    }
+
     pub(super) fn time(&self, value: f64) -> String {
         if self.settings.use_float_for_time {
             self.number(value)
         } else {
             format!("{}", value as i64)
-        }
-    }
-
-    pub(super) fn move_coordinate(&self, value: f64) -> String {
-        if self.settings.use_float_for_move {
-            self.number(value)
-        } else {
-            format!("{}", value.round() as i64)
         }
     }
 }

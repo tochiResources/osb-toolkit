@@ -6,6 +6,7 @@ mod effect;
 mod group;
 pub mod helpers;
 mod import;
+mod import_text;
 mod layer;
 pub mod mask;
 pub mod origin;
@@ -19,7 +20,8 @@ pub use command::{Command, CommandType, CommandValue, ParameterTypeValue};
 pub use easing_bake::{
     bake_command_easing, bake_command_map_easings, bake_keyframe_easings, bake_sprite_easings,
     bake_storyboard_easings, bake_storyboard_easings_parallel, expand_command_for_export,
-    slice_command, split_command_at, EasingBakeOptions, DEFAULT_EASING_STEP,
+    export_needs_expansion, slice_command, split_command_at, EasingBakeOptions,
+    DEFAULT_EASING_STEP,
 };
 pub use effect::StoryboardEffect;
 pub use group::{is_identity_transform, multiply_color, ResolvedSpriteState, VectorTransform2d};

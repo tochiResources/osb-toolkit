@@ -256,11 +256,17 @@ pub fn bake_command_easing(command: &Command, step: f64, decimals: Option<u32>) 
     out
 }
 
+/// Whether [`expand_command_for_export`] bakes `command` into several (its
+/// ease has no `.osb` form); otherwise it is written as it is.
+pub fn export_needs_expansion(command: &Command) -> bool {
+    command.cubic_bezier.is_some() || (command.easing_intensity - 1.0).abs() > 1e-12
+}
+
 /// The commands `.osb` can express losslessly. Cubic-bezier curves and
 /// non-unit easing intensities cannot be written to `.osb`, so they are baked
 /// into linear commands on export; plain named easings are kept as-is.
 pub fn expand_command_for_export(command: &Command, step: f64) -> Vec<Command> {
-    if command.cubic_bezier.is_some() || (command.easing_intensity - 1.0).abs() > 1e-12 {
+    if export_needs_expansion(command) {
         bake_command_easing(command, step, None)
     } else {
         vec![*command]
