@@ -375,12 +375,12 @@ Median of each SDK's per-dataset time for every operation over the 7 completed s
 
 Rendered on win32 10.0.19045, AMD Ryzen 7 1800X Eight-Core Processor with the shared `osb_native` library (loaded through the JS SDK's `/native` entry): video 640x360/24 fps (CRF 40, ultrafast), GIF 480x270/12 fps and PNG frames 640x360/2 fps. Gameplay hit objects (including follow points) and a generated autopilot cursor are enabled. Each clip starts at the beatmap's preview time (the request leaves `start` unset; `end = preview + 15s`) and lasts 15 s.
 
-| Storyboard                                                                    | Preview   | Video                  | GIF                   | Frames                 | Retained video                              |
-| ----------------------------------------------------------------------------- | --------- | ---------------------- | --------------------- | ---------------------- | ------------------------------------------- |
-| SHIKI - Angelic layer (Kurubukko Remix)                                       | 202.300 s | 31784.6 ms (15.000 s)  | 34754.8 ms (15.000 s) | 3309.0 ms (30 frames)  | `artifacts/media-bench/2301567/2301567.mp4` |
-| compllege / Diverse System / wavforme - Taishi.App.Team//songs_compilation::1 | 553.443 s | 112967.0 ms (15.000 s) | 80872.7 ms (15.000 s) | 16228.9 ms (30 frames) | `artifacts/media-bench/1777727/1777727.mp4` |
-| Endorfin. & Feryquitous - Sincuvate                                           | 111.736 s | 42945.2 ms (15.000 s)  | 40045.0 ms (15.000 s) | 5188.4 ms (30 frames)  | `artifacts/media-bench/1382661/1382661.mp4` |
-| Camellia vs Akira Complex - Reality Distortion                                | 258.653 s | 60896.4 ms (15.000 s)  | 54835.8 ms (15.000 s) | 8694.6 ms (30 frames)  | `artifacts/media-bench/582089/582089.mp4`   |
+| Storyboard                                                                    | Preview   | Video                 | GIF                   | Frames                | Retained video                              |
+| ----------------------------------------------------------------------------- | --------- | --------------------- | --------------------- | --------------------- | ------------------------------------------- |
+| SHIKI - Angelic layer (Kurubukko Remix)                                       | 202.300 s | 10203.5 ms (15.000 s) | 24347.1 ms (15.000 s) | 1273.9 ms (30 frames) | `artifacts/media-bench/2301567/2301567.mp4` |
+| compllege / Diverse System / wavforme - Taishi.App.Team//songs_compilation::1 | 553.443 s | 17666.0 ms (15.000 s) | 30136.9 ms (15.000 s) | 8361.9 ms (30 frames) | `artifacts/media-bench/1777727/1777727.mp4` |
+| Endorfin. & Feryquitous - Sincuvate                                           | 111.736 s | 8330.4 ms (15.000 s)  | 21696.5 ms (15.000 s) | 1954.1 ms (30 frames) | `artifacts/media-bench/1382661/1382661.mp4` |
+| Camellia vs Akira Complex - Reality Distortion                                | 258.653 s | 13158.5 ms (15.000 s) | 22805.7 ms (15.000 s) | 3328.0 ms (30 frames) | `artifacts/media-bench/582089/582089.mp4`   |
 
 Raw timings and retained artifact paths: `artifacts/media-bench/results.json`.
 
