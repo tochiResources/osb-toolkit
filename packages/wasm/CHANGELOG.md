@@ -1,8 +1,21 @@
 # Changelog
 
-## 0.18.0 (December 2026)
+## 0.18.1 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Build system</summary>
+
+#### Deps-dev
+- Bump `@deltabox/toolchain` to 3.4.14 and resync every project manifest ([#6cb4271](https://github.com/tochiResources/osb-toolkit/commit/6cb4271) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.18.0 (December 2026)
 
 <details>
 <summary><strong>BREAKING CHANGES</strong></summary>
@@ -172,9 +185,6 @@
 </ul>
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.15.0 (December 2026)
 
