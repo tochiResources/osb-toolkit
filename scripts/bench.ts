@@ -366,11 +366,29 @@ for (const fixture of fixtures) {
 
 // ---- run -----------------------------------------------------------------------
 
+// The SDKs look in `target/debug` before `target/release`, so a leftover debug
+// build would be measured instead: pin the release library built above.
+const RELEASE_NATIVE_LIB = join(
+    process.env.CARGO_TARGET_DIR || join(root, 'target'),
+    'release',
+    IS_WINDOWS
+        ? 'osb_native.dll'
+        : process.platform === 'darwin'
+          ? 'libosb_native.dylib'
+          : 'libosb_native.so'
+);
+
 function spawn(bench: Bench, env: Record<string, string>) {
     return spawnSync(bench.command, bench.args, {
         cwd: bench.cwd ?? root,
         // No MSBuild worker nodes outlive a C# run.
-        env: { ...process.env, MSBUILDDISABLENODEREUSE: '1', ...bench.env, ...env },
+        env: {
+            ...process.env,
+            MSBUILDDISABLENODEREUSE: '1',
+            OSBTK_NATIVE_LIB: RELEASE_NATIVE_LIB,
+            ...bench.env,
+            ...env,
+        },
         encoding: 'utf8',
         shell: IS_WINDOWS,
         maxBuffer: 64 * 1024 * 1024,
