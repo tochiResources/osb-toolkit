@@ -1,13 +1,10 @@
 # osbTK
 
-**Typed SDKs for building osu! storyboards, generated from a shared OpenAPI contract.**
-
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![CI](https://github.com/tochiResources/osb-toolkit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tochiResources/osb-toolkit/actions/workflows/ci.yml)
 [![docs](https://img.shields.io/badge/docs-osbtk.tochi.moe-blue)](https://osbtk.tochi.moe)
 
 osu! Storyboarding Toolkit provides useful tools for storyboarding in C#, Java, Python, JS/TS, Go, WASM, Rust, and C++.
-
 **Read the full documentation, guides, examples and API reference at
 [osbtk.tochi.moe](https://osbtk.tochi.moe).**
 
