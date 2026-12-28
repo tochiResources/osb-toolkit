@@ -761,12 +761,21 @@ impl<'a> Assembler<'a> {
             } else {
                 (after, last + 0.001)
             };
-            if let Some((previous_time, previous_last)) = previous {
-                let before_time = (first - 0.001).max(previous_last);
-                let before = value_at(before_time);
-                if !values_close(&before, &right) {
-                    let held_time = (time - offset_ms).max(previous_time);
-                    let held_unit = self.timebase.units(held_time);
+            // Before its first command a sprite holds that command's start
+            // value (osu!), so a first command that jumps (`F,0,t,,0,0.75`)
+            // needs the start value held up to it, or After Effects would
+            // show the jumped-to value from the layer's start.
+            let (floor_time, before_time) = match previous {
+                Some((previous_time, previous_last)) => {
+                    (previous_time, (first - 0.001).max(previous_last))
+                }
+                None => (0.0, first - 0.001),
+            };
+            let before = value_at(before_time);
+            if !values_close(&before, &right) {
+                let held_time = (time - offset_ms).max(floor_time);
+                let held_unit = self.timebase.units(held_time);
+                if held_unit < unit {
                     keys.insert(held_unit, before);
                     exact.insert(held_unit, before_time);
                 }
@@ -1864,6 +1873,19 @@ mod keyframe_tests {
         let held = keys.iter().rev().nth(1).unwrap();
         assert!((held.value[0] - 90.0).abs() < 1e-6, "{held:?}");
         assert_eq!(keys.last().unwrap().value[0], 0.0);
+    }
+
+    #[test]
+    fn a_first_command_that_jumps_holds_its_start_value_before_it() {
+        // Visible from 0 (the `V`), but osu! keeps the first fade's start
+        // value (0) until 84852: without a hold, After Effects shows 0.75.
+        let keys = keys_for(
+            "[Events]\nSprite,Background,Centre,\"p.png\",320,240\n V,0,0,,854,480\n F,0,84852,,0,0.75\n F,0,84852,86181,0.75,0\n",
+            Channel::Opacity,
+        );
+        assert_eq!(keys[0].value[0], 0.0, "{keys:?}");
+        assert!(keys[0].time_ms < 84852.0, "{keys:?}");
+        assert!(keys.iter().any(|key| (key.value[0] - 75.0).abs() < 1e-6), "{keys:?}");
     }
 
     #[test]
