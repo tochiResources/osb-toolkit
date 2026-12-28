@@ -53,6 +53,8 @@ pub use layer::{Layer, LayerFrameBlendMode, LayerQuality, LayerSamplingMode};
 pub use property::{Interpolation, Keyframe, Marker, Property, PropertyType, Stream, TextDocument};
 pub use report::{AeLoss, AeReport};
 pub use rifx::{Block, Data, List};
+/// The inline vector [`Values`] is built on.
+pub use smallvec;
 pub use tree::{AepFile, Body, Chunk, Draft, EntryKind, IndexEntry, Limits, TreeIndex};
 
 /// Bits per channel.

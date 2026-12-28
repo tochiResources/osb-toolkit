@@ -1285,6 +1285,7 @@ name = "osb-ae"
 version = "0.17.0"
 dependencies = [
  "osb-core",
+ "smallvec",
  "thiserror",
 ]
 

@@ -9,31 +9,33 @@
 //! list, and recovers from an oversized final block by absorbing the remainder
 //! as an anonymous block.
 
+use std::borrow::Cow;
 use std::io::Read;
 
 use crate::error::{AeError, AeResult};
 
-/// A chunk's payload: either raw bytes or a nested list.
+/// A chunk's payload: either raw bytes or a nested list. Views of a parsed
+/// chunk tree borrow its bytes instead of copying them.
 #[derive(Debug, Clone)]
-pub enum Data {
+pub enum Data<'a> {
     /// Opaque chunk bytes.
-    Bytes(Vec<u8>),
+    Bytes(Cow<'a, [u8]>),
     /// A nested `LIST` chunk.
-    List(List),
+    List(List<'a>),
 }
 
 /// A single RIFX chunk.
 #[derive(Debug, Clone)]
-pub struct Block {
+pub struct Block<'a> {
     /// The four-character chunk type (`nhed`, `Utf8`, `LIST`, …).
-    pub id: String,
+    pub id: Cow<'a, str>,
     /// The declared payload size in bytes.
     pub size: u32,
     /// The chunk payload.
-    pub data: Data,
+    pub data: Data<'a>,
 }
 
-impl Block {
+impl<'a> Block<'a> {
     /// The raw bytes of a non-list block.
     pub fn bytes(&self) -> Option<&[u8]> {
         match &self.data {
@@ -43,7 +45,7 @@ impl Block {
     }
 
     /// The nested list of a `LIST` block.
-    pub fn list(&self) -> Option<&List> {
+    pub fn list(&self) -> Option<&List<'a>> {
         match &self.data {
             Data::List(list) => Some(list),
             Data::Bytes(_) => None,
@@ -83,26 +85,26 @@ impl Block {
 
 /// A RIFX list: an identifier plus ordered blocks.
 #[derive(Debug, Clone, Default)]
-pub struct List {
+pub struct List<'a> {
     /// The list identifier (`Egg!`, `Fold`, `Item`, `tdgp`, …).
-    pub identifier: String,
+    pub identifier: Cow<'a, str>,
     /// The list's child blocks.
-    pub blocks: Vec<Block>,
+    pub blocks: Vec<Block<'a>>,
 }
 
-impl List {
+impl<'a> List<'a> {
     /// The first block matching `predicate`.
-    pub fn find(&self, predicate: impl Fn(&Block) -> bool) -> Option<&Block> {
+    pub fn find(&self, predicate: impl Fn(&Block<'a>) -> bool) -> Option<&Block<'a>> {
         self.blocks.iter().find(|block| predicate(block))
     }
 
     /// The first block with the given chunk type.
-    pub fn find_type(&self, id: &str) -> Option<&Block> {
+    pub fn find_type(&self, id: &str) -> Option<&Block<'a>> {
         self.find(|block| block.id == id)
     }
 
     /// The first nested list with the given identifier.
-    pub fn sublist_find(&self, identifier: &str) -> Option<&List> {
+    pub fn sublist_find(&self, identifier: &str) -> Option<&List<'a>> {
         self.blocks.iter().find_map(|block| match &block.data {
             Data::List(list) if list.identifier == identifier => Some(list),
             _ => None,
@@ -110,7 +112,7 @@ impl List {
     }
 
     /// Every nested list with the given identifier, in order.
-    pub fn sublists(&self, identifier: &str) -> Vec<&List> {
+    pub fn sublists(&self, identifier: &str) -> Vec<&List<'a>> {
         self.blocks
             .iter()
             .filter_map(|block| match &block.data {
@@ -120,10 +122,29 @@ impl List {
             .collect()
     }
 
+    /// A copy that owns its bytes, detached from the chunk tree it viewed.
+    pub fn into_owned(self) -> List<'static> {
+        List {
+            identifier: Cow::Owned(self.identifier.into_owned()),
+            blocks: self
+                .blocks
+                .into_iter()
+                .map(|block| Block {
+                    id: Cow::Owned(block.id.into_owned()),
+                    size: block.size,
+                    data: match block.data {
+                        Data::Bytes(bytes) => Data::Bytes(Cow::Owned(bytes.into_owned())),
+                        Data::List(list) => Data::List(list.into_owned()),
+                    },
+                })
+                .collect(),
+        }
+    }
+
     /// Concatenate the blocks of every nested list with the given identifier.
-    pub fn sublist_merge(&self, identifier: &str) -> List {
+    pub fn sublist_merge(&self, identifier: &str) -> List<'a> {
         let mut merged = List {
-            identifier: identifier.to_string(),
+            identifier: Cow::Owned(identifier.to_string()),
             blocks: Vec::new(),
         };
         for list in self.sublists(identifier) {
@@ -168,7 +189,7 @@ fn read_array<R: Read, const N: usize>(reader: &mut R) -> AeResult<[u8; N]> {
 }
 
 /// Read a RIFX root list from a reader.
-pub fn read_root<R: Read>(reader: &mut R) -> AeResult<List> {
+pub fn read_root<R: Read>(reader: &mut R) -> AeResult<List<'static>> {
     let magic = read_array::<R, 4>(reader)?;
     if &magic != b"RIFX" {
         return Err(AeError::NotRifx);
@@ -178,7 +199,7 @@ pub fn read_root<R: Read>(reader: &mut R) -> AeResult<List> {
     Ok(list)
 }
 
-fn read_list<R: Read>(reader: &mut R, limit: u32) -> AeResult<(List, u32)> {
+fn read_list<R: Read>(reader: &mut R, limit: u32) -> AeResult<(List<'static>, u32)> {
     let identifier = ascii(&read_array::<R, 4>(reader)?);
     let mut read_bytes: u32 = 4;
     let mut blocks = Vec::new();
@@ -193,10 +214,16 @@ fn read_list<R: Read>(reader: &mut R, limit: u32) -> AeResult<(List, u32)> {
         blocks.push(block);
     }
 
-    Ok((List { identifier, blocks }, read_bytes))
+    Ok((
+        List {
+            identifier: Cow::Owned(identifier),
+            blocks,
+        },
+        read_bytes,
+    ))
 }
 
-fn read_block<R: Read>(reader: &mut R, limit: u32) -> AeResult<(Block, u32)> {
+fn read_block<R: Read>(reader: &mut R, limit: u32) -> AeResult<(Block<'static>, u32)> {
     let mut read_bytes: u32 = 0;
 
     let type_bytes = read_array::<R, 4>(reader)?;
@@ -218,7 +245,7 @@ fn read_block<R: Read>(reader: &mut R, limit: u32) -> AeResult<(Block, u32)> {
         combined.extend_from_slice(&size_bytes);
         combined.extend_from_slice(&rest);
         anonymous = true;
-        Data::Bytes(combined)
+        Data::Bytes(Cow::Owned(combined))
     } else if id == "LIST" {
         let (list, consumed) = read_list(reader, size)?;
         read_bytes = read_bytes.saturating_add(consumed);
@@ -227,7 +254,7 @@ fn read_block<R: Read>(reader: &mut R, limit: u32) -> AeResult<(Block, u32)> {
         let mut payload = vec![0u8; size as usize];
         reader.read_exact(&mut payload)?;
         read_bytes += size;
-        Data::Bytes(payload)
+        Data::Bytes(Cow::Owned(payload))
     };
 
     // Blocks are padded to an even byte boundary.
@@ -240,5 +267,12 @@ fn read_block<R: Read>(reader: &mut R, limit: u32) -> AeResult<(Block, u32)> {
         id = "ANON".to_string();
     }
 
-    Ok((Block { id, size, data }, read_bytes))
+    Ok((
+        Block {
+            id: Cow::Owned(id),
+            size,
+            data,
+        },
+        read_bytes,
+    ))
 }

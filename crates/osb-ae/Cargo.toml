@@ -9,6 +9,7 @@ authors = ["T0chi"]
 
 [dependencies]
 osb-core = { version = "0.17.0", path = "../osb-core" }
+smallvec = "1"
 thiserror = "2"
 
 [lints]

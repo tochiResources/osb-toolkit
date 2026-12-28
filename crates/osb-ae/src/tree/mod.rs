@@ -11,6 +11,7 @@
 
 use crate::error::{AeError, AeResult};
 use crate::rifx::{self, Block, Data, List};
+use std::borrow::Cow;
 
 mod index;
 mod parse;
@@ -147,13 +148,18 @@ impl Chunk {
     }
 
     /// Convert to the legacy tree type used by the normalized project parser.
-    pub(crate) fn to_legacy_block(&self) -> Block {
-        let id = self.id_str();
+    /// A legacy view of this chunk that borrows its bytes (only bodies that
+    /// must be re-encoded are copied).
+    pub(crate) fn to_legacy_block(&self) -> Block<'_> {
+        let id = match std::str::from_utf8(&self.id) {
+            Ok(id) => Cow::Borrowed(id),
+            Err(_) => Cow::Owned(self.id_str()),
+        };
         match &self.body {
             Body::Data(data) => Block {
                 id,
                 size: data.len() as u32,
-                data: Data::Bytes(data.clone()),
+                data: Data::Bytes(Cow::Borrowed(data)),
             },
             Body::Chunks(children) => {
                 let mut bytes = Vec::new();
@@ -163,29 +169,29 @@ impl Chunk {
                 Block {
                     id,
                     size: bytes.len() as u32,
-                    data: Data::Bytes(bytes),
+                    data: Data::Bytes(Cow::Owned(bytes)),
                 }
             }
             Body::List {
                 list_type,
                 children,
             } => Block {
-                id: "LIST".to_string(),
+                id: Cow::Borrowed("LIST"),
                 size: 0,
                 data: Data::List(List {
-                    identifier: String::from_utf8_lossy(list_type).into_owned(),
+                    identifier: String::from_utf8_lossy(list_type),
                     blocks: children.iter().map(Chunk::to_legacy_block).collect(),
                 }),
             },
             Body::OpaqueList { list_type, data } => Block {
-                id: "LIST".to_string(),
+                id: Cow::Borrowed("LIST"),
                 size: 0,
                 data: Data::List(List {
-                    identifier: String::from_utf8_lossy(list_type).into_owned(),
+                    identifier: String::from_utf8_lossy(list_type),
                     blocks: vec![Block {
-                        id: "ANON".to_string(),
+                        id: Cow::Borrowed("ANON"),
                         size: data.len() as u32,
-                        data: Data::Bytes(data.clone()),
+                        data: Data::Bytes(Cow::Borrowed(data)),
                     }],
                 }),
             },
@@ -272,9 +278,9 @@ impl AepFile {
     }
 
     /// Convert to the legacy list tree consumed by the project parser.
-    pub(crate) fn to_legacy_list(&self) -> List {
+    pub(crate) fn to_legacy_list(&self) -> List<'_> {
         List {
-            identifier: "Egg!".to_string(),
+            identifier: Cow::Borrowed("Egg!"),
             blocks: self.chunks.iter().map(Chunk::to_legacy_block).collect(),
         }
     }

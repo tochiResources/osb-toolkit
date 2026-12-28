@@ -91,8 +91,8 @@ pub fn index_aepx(data: &[u8], limits: Limits) -> AeResult<AepxDrafts> {
 
 /// Parse `.aepx` text into the legacy list tree (tests and adapters).
 #[cfg(test)]
-pub(crate) fn read_root(text: &str) -> AeResult<crate::rifx::List> {
-    parse(text.as_bytes()).map(|file| file.to_legacy_list())
+pub(crate) fn read_root(text: &str) -> AeResult<crate::rifx::List<'static>> {
+    parse(text.as_bytes()).map(|file| file.to_legacy_list().into_owned())
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

@@ -1,20 +1,21 @@
 use super::*;
 use crate::rifx::Data;
+use std::borrow::Cow;
 
-fn block(id: &str, data: Vec<u8>) -> Block {
+fn block(id: &str, data: Vec<u8>) -> Block<'static> {
     Block {
-        id: id.to_string(),
+        id: Cow::Owned(id.to_string()),
         size: data.len() as u32,
-        data: Data::Bytes(data),
+        data: Data::Bytes(Cow::Owned(data)),
     }
 }
 
-fn list(id: &str, blocks: Vec<Block>) -> Block {
+fn list(id: &str, blocks: Vec<Block<'static>>) -> Block<'static> {
     Block {
-        id: "LIST".to_string(),
+        id: Cow::Borrowed("LIST"),
         size: 0,
         data: Data::List(List {
-            identifier: id.to_string(),
+            identifier: Cow::Owned(id.to_string()),
             blocks,
         }),
     }
@@ -59,7 +60,7 @@ fn parses_a_spatial_keyframe_with_expression() {
     lhd3[0x10..0x14].copy_from_slice(&128u32.to_be_bytes());
 
     let tdbs = List {
-        identifier: "tdbs".to_string(),
+        identifier: "tdbs".into(),
         blocks: vec![
             block("tdb4", tdb4(3, 0x000E, true)),
             list("list", vec![block("lhd3", lhd3), block("ldat", item)]),
@@ -83,11 +84,11 @@ fn parses_a_spatial_keyframe_with_expression() {
     assert_eq!(keyframe.out_interpolation, Interpolation::Bezier);
     assert!(keyframe.temporal_continuous);
     assert!(keyframe.spatial_continuous);
-    assert_eq!(keyframe.value, vec![100.0, 200.0, 0.0]);
-    assert_eq!(keyframe.in_tangent, vec![-5.0, 0.0, 0.0]);
-    assert_eq!(keyframe.out_tangent, vec![5.0, 0.0, 0.0]);
-    assert_eq!(keyframe.in_speed, vec![0.5]);
-    assert_eq!(keyframe.in_influence, vec![0.33]);
+    assert_eq!(keyframe.value.as_slice(), &[100.0, 200.0, 0.0]);
+    assert_eq!(keyframe.in_tangent.as_slice(), &[-5.0, 0.0, 0.0]);
+    assert_eq!(keyframe.out_tangent.as_slice(), &[5.0, 0.0, 0.0]);
+    assert_eq!(keyframe.in_speed.as_slice(), &[0.5]);
+    assert_eq!(keyframe.in_influence.as_slice(), &[0.33]);
 }
 
 #[test]
@@ -96,7 +97,7 @@ fn parses_a_static_numeric_value() {
     put_f64(&mut cdat, 0, 42.0);
 
     let tdbs = List {
-        identifier: "tdbs".to_string(),
+        identifier: "tdbs".into(),
         blocks: vec![block("tdb4", tdb4(1, 0x0001, false)), block("cdat", cdat)],
     };
 
@@ -125,7 +126,7 @@ fn parses_a_numeric_keyframe_with_per_dimension_ease() {
     lhd3[0x10..0x14].copy_from_slice(&48u32.to_be_bytes());
 
     let tdbs = List {
-        identifier: "tdbs".to_string(),
+        identifier: "tdbs".into(),
         blocks: vec![
             block("tdb4", tdb4(1, 0x0000, false)),
             list("list", vec![block("lhd3", lhd3), block("ldat", item)]),
@@ -140,9 +141,9 @@ fn parses_a_numeric_keyframe_with_per_dimension_ease() {
     assert_eq!(keyframe.time_units, 24576);
     assert_eq!(keyframe.time_seconds, 1.0);
     assert_eq!(keyframe.in_interpolation, Interpolation::Linear);
-    assert_eq!(keyframe.value, vec![60.0]);
-    assert_eq!(keyframe.in_speed, vec![1.0]);
-    assert_eq!(keyframe.out_influence, vec![0.75]);
+    assert_eq!(keyframe.value.as_slice(), &[60.0]);
+    assert_eq!(keyframe.in_speed.as_slice(), &[1.0]);
+    assert_eq!(keyframe.out_influence.as_slice(), &[0.75]);
 }
 
 #[test]
@@ -171,7 +172,7 @@ fn parses_markers_and_text_documents() {
         )
     };
     let mrst = List {
-        identifier: "mrst".to_string(),
+        identifier: "mrst".into(),
         blocks: vec![
             list(
                 "tdbs",
@@ -203,7 +204,7 @@ fn parses_markers_and_text_documents() {
     }
     doc.extend_from_slice(b") /5 << >> >> ] >>");
     let btds = List {
-        identifier: "btds".to_string(),
+        identifier: "btds".into(),
         blocks: vec![list("btdk", vec![block("ANON", doc)])],
     };
     let property = parse_property(PropInput::List(&btds), "ADBE Text Document").unwrap();

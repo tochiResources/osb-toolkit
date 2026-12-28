@@ -62,6 +62,11 @@ pub struct TextDocument {
     pub font_name: Option<String>,
 }
 
+/// Per-dimension keyframe values. Streams have at most four dimensions (a
+/// colour), so they stay inline: a project's million keyframes would otherwise
+/// cost one heap allocation per field.
+pub type Values = smallvec::SmallVec<[f64; 4]>;
+
 /// One keyframe of an animated property stream.
 ///
 /// The value and easing layout follows the py-aep `.aep` specification: numeric
@@ -90,19 +95,19 @@ pub struct Keyframe {
     /// The spatial auto-Bezier flag.
     pub spatial_auto_bezier: bool,
     /// The value, one element per dimension.
-    pub value: Vec<f64>,
+    pub value: Values,
     /// In spatial tangent, as an offset from the value (spatial streams only).
-    pub in_tangent: Vec<f64>,
+    pub in_tangent: Values,
     /// Out spatial tangent, as an offset from the value (spatial streams only).
-    pub out_tangent: Vec<f64>,
+    pub out_tangent: Values,
     /// In temporal speed, per dimension (spatial streams: one value).
-    pub in_speed: Vec<f64>,
+    pub in_speed: Values,
     /// In temporal influence, per dimension (a fraction).
-    pub in_influence: Vec<f64>,
+    pub in_influence: Values,
     /// Out temporal speed, per dimension.
-    pub out_speed: Vec<f64>,
+    pub out_speed: Values,
     /// Out temporal influence, per dimension.
-    pub out_influence: Vec<f64>,
+    pub out_influence: Values,
     /// The arc length of the segment to the next keyframe.
     pub segment_length: f64,
 }
@@ -159,7 +164,7 @@ fn le_f64_at(data: &[u8], offset: usize) -> Option<f64> {
     Some(f64::from_le_bytes(bytes))
 }
 
-fn read_doubles(data: &[u8], offset: usize, count: usize) -> Vec<f64> {
+fn read_doubles<C: FromIterator<f64>>(data: &[u8], offset: usize, count: usize) -> C {
     (0..count)
         .filter_map(|i| be_f64_at(data, offset + i * 8))
         .collect()
@@ -251,14 +256,14 @@ pub struct Property {
 
 /// Either a list of blocks (`tdgp`) or a loose block sequence (`parT`).
 pub(crate) enum PropInput<'a> {
-    List(&'a List),
+    List(&'a List<'a>),
     Nodes(&'a [Node<'a>]),
 }
 
 /// A member of a grouped block sequence: a nested list or a plain block.
 pub(crate) enum Node<'a> {
-    List(&'a List),
-    Block(&'a Block),
+    List(&'a List<'a>),
+    Block(&'a Block<'a>),
 }
 
 /// Group a `tdmn`-headed block sequence into match-name buckets.
@@ -298,7 +303,9 @@ fn pair_match_names<'a>(head: &'a List) -> (Vec<String>, Vec<Vec<Node<'a>>>) {
 }
 
 /// Map every match name to the first nested list in its group.
-pub(crate) fn indexed_group_to_map(head: &List) -> (Vec<String>, HashMap<String, &List>) {
+pub(crate) fn indexed_group_to_map<'a>(
+    head: &'a List<'a>,
+) -> (Vec<String>, HashMap<String, &'a List<'a>>) {
     let (names, contents) = pair_match_names(head);
     let mut map = HashMap::new();
     for (idx, name) in names.iter().enumerate() {
@@ -414,7 +421,7 @@ pub(crate) fn parse_property(input: PropInput<'_>, match_name: &str) -> AeResult
                 let Node::Block(block) = node else {
                     continue;
                 };
-                match block.id.as_str() {
+                match block.id.as_ref() {
                     "pdnm" => {
                         let text = block.text();
                         if prop.property_type == PropertyType::Select {
@@ -740,10 +747,10 @@ fn parse_keyframe(
         keyframe.spatial_continuous = spatial_flags & 1 != 0;
         keyframe.spatial_auto_bezier = spatial_flags & 2 != 0;
         keyframe.segment_length = be_f64_at(item, 0x10).unwrap_or(0.0);
-        keyframe.in_speed = vec![be_f64_at(item, 0x18).unwrap_or(0.0)];
-        keyframe.in_influence = vec![be_f64_at(item, 0x20).unwrap_or(0.0)];
-        keyframe.out_speed = vec![be_f64_at(item, 0x28).unwrap_or(0.0)];
-        keyframe.out_influence = vec![be_f64_at(item, 0x30).unwrap_or(0.0)];
+        keyframe.in_speed = smallvec::smallvec![be_f64_at(item, 0x18).unwrap_or(0.0)];
+        keyframe.in_influence = smallvec::smallvec![be_f64_at(item, 0x20).unwrap_or(0.0)];
+        keyframe.out_speed = smallvec::smallvec![be_f64_at(item, 0x28).unwrap_or(0.0)];
+        keyframe.out_influence = smallvec::smallvec![be_f64_at(item, 0x30).unwrap_or(0.0)];
 
         // Value block at 0x38: orientation is 3 little-endian angles, colours are
         // 4 doubles, spatial streams are value + in/out tangents.

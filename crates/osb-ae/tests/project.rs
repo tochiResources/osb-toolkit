@@ -86,7 +86,10 @@ fn parses_keyframes_from_the_test_project() {
     assert!(position_stream.spatial);
     assert_eq!(position_stream.dimensions, 3);
     assert!(!position_stream.keyframes.is_empty());
-    assert_eq!(position_stream.keyframes[0].value, vec![427.0, 240.0, 0.0]);
+    assert_eq!(
+        position_stream.keyframes[0].value.as_slice(),
+        &[427.0, 240.0, 0.0]
+    );
 
     // Opacity is stored as a fraction (0.6 == 60%) and has several keyframes.
     let opacity = find_property(&layer.properties, "ADBE Opacity").expect("opacity");
