@@ -1,8 +1,38 @@
 # Changelog
 
-## 0.18.0 (December 2026)
+## 0.18.1 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Bug fixes</summary>
+
+#### Core
+- Unlink Scale on per-axis scaled layers and honour separated Position dimensions ([#ee5587f](https://github.com/tochiResources/osb-toolkit/commit/ee5587f) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Performance</summary>
+
+#### Core
+- Use thin LTO for release builds ([#f71feb1](https://github.com/tochiResources/osb-toolkit/commit/f71feb1) by [T0chi](https://github.com/T0chi))
+
+#### Runtime
+- Decode `.osb` variables like osu! and write `.osb` text without per-line allocations ([#e22712c](https://github.com/tochiResources/osb-toolkit/commit/e22712c) by [T0chi](https://github.com/T0chi))
+
+#### Wasm
+- Grow WASM memory in large steps instead of 64 KiB at a time ([#863b035](https://github.com/tochiResources/osb-toolkit/commit/863b035) by [T0chi](https://github.com/T0chi))
+
+#### Api
+- Stream `AfterEffects.buildAepFile` through a temp file and encode compositions as built ([#4dcf42b](https://github.com/tochiResources/osb-toolkit/commit/4dcf42b) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.18.0 (December 2026)
 
 <details>
 <summary><strong>BREAKING CHANGES</strong></summary>
@@ -460,8 +490,6 @@
 </ul>
 
 </details>
-
-<!-- release:end -->
 
 
 ## 0.17.0 (December 2026)
