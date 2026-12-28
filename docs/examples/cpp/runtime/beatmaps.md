@@ -29,7 +29,7 @@ int main() {
 
         osbtk::osb_client::create_storyboard(
             lib,
-            osbtk::sdk::StoryboardOptions{640.0, 480.0},
+            640.0, 480.0,
             [&](osbtk::osb_client::Generator& sb) {
                 auto& generator = sb;
                 osbtk::osb_client::Client client(lib);
@@ -201,7 +201,7 @@ int main() {
 
         osbtk::osb_client::create_storyboard(
             lib,
-            osbtk::sdk::StoryboardOptions{640.0, 480.0},
+            640.0, 480.0,
             [&](osbtk::osb_client::Generator& sb) {
                 auto& generator = sb;
                 osbtk::osb_client::Client client(lib);

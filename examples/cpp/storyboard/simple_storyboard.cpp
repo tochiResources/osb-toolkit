@@ -122,7 +122,7 @@ int main() {
         osbtk::osb_client::Client client(lib);
 
         osbtk::osb_client::create_storyboard(
-            lib, osbtk::sdk::StoryboardOptions{640.0, 480.0},
+            lib, 640.0, 480.0,
             [&](osbtk::osb_client::Generator& generator) {
                 build_storyboard(generator);
 

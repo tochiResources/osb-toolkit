@@ -32,7 +32,7 @@ int main() {
         examples::Library lib(examples::find_library());
 
         osbtk::osb_client::create_storyboard(
-            lib, osbtk::sdk::StoryboardOptions{640.0, 480.0},
+            lib, 640.0, 480.0,
             [&](osbtk::osb_client::Generator& sb) {
                 auto foreground = sb.get_layer("Foreground");
                 osbtk::osb_client::CreateSpriteOptions sprite_options;
@@ -204,7 +204,7 @@ int main() {
         examples::Library lib(examples::find_library());
 
         osbtk::osb_client::create_storyboard(
-            lib, osbtk::sdk::StoryboardOptions{640.0, 480.0},
+            lib, 640.0, 480.0,
             [&](osbtk::osb_client::Generator& sb) {
                 auto foreground = sb.get_layer("Foreground");
                 osbtk::osb_client::CreateSpriteOptions sprite_options;

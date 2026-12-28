@@ -64,7 +64,7 @@ int main() {
         // create_text returns a new group holding one sprite per letter, in reading order.
         osbtk::osb_client::create_storyboard(
             lib,
-            osbtk::sdk::StoryboardOptions{640.0, 480.0},
+            640.0, 480.0,
             [&](osbtk::osb_client::Generator& sb) {
                 osbtk::osb_client::GeneratorContextOptions context;
                 context.mapset_path = temp.path.string();
@@ -173,7 +173,7 @@ create_text returns a new group holding one sprite per letter, in reading order.
 ```cpp
 osbtk::osb_client::create_storyboard(
     lib,
-    osbtk::sdk::StoryboardOptions{640.0, 480.0},
+    640.0, 480.0,
     [&](osbtk::osb_client::Generator& sb) {
         osbtk::osb_client::GeneratorContextOptions context;
         context.mapset_path = temp.path.string();

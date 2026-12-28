@@ -103,7 +103,7 @@ int main() {
 
         osbtk::osb_client::create_storyboard(
             lib,
-            osbtk::sdk::StoryboardOptions{640.0, 480.0},
+            640.0, 480.0,
             [&](osbtk::osb_client::Generator& sb) {
                 auto& generator = sb;
                 osbtk::osb_client::SceneGenerateOptions generate;
@@ -235,7 +235,7 @@ const osbtk::sdk::Json range = scene_client.time_range();
 
 osbtk::osb_client::create_storyboard(
     lib,
-    osbtk::sdk::StoryboardOptions{640.0, 480.0},
+    640.0, 480.0,
     [&](osbtk::osb_client::Generator& sb) {
         auto& generator = sb;
         osbtk::osb_client::SceneGenerateOptions generate;

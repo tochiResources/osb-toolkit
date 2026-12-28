@@ -25,7 +25,7 @@ int main() {
 
         osbtk::osb_client::create_storyboard(
             lib,
-            osbtk::sdk::StoryboardOptions{640.0, 480.0},
+            640.0, 480.0,
             [&](osbtk::osb_client::Generator& sb) {
                 auto foreground = sb.get_layer("Foreground");
 
@@ -117,7 +117,7 @@ int main() {
 
         osbtk::osb_client::create_storyboard(
             lib,
-            osbtk::sdk::StoryboardOptions{640.0, 480.0},
+            640.0, 480.0,
             [&](osbtk::osb_client::Generator& sb) {
                 auto foreground = sb.get_layer("Foreground");
 

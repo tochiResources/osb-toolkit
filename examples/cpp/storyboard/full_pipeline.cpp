@@ -18,8 +18,7 @@ int main() {
 
         osbtk::osb_client::create_storyboard(
             lib,
-            osbtk::sdk::StoryboardOptions{osbtk::osb_client::StoryboardField::WidthWidescreen,
-                                          osbtk::osb_client::StoryboardField::Height},
+            osbtk::osb_client::StoryboardField::WidthWidescreen, osbtk::osb_client::StoryboardField::Height,
 
             [&](osbtk::osb_client::Generator& generator) {
                 storyboard = examples::angelic::build_angelic_layer(generator, asset_root);
