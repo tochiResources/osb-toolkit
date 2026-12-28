@@ -354,12 +354,15 @@ function rustStoryboardVideoRequest(): string {
     '            resolution_x: options.resolution_x.map(Some),\n' +
     '            resolution_y: options.resolution_y.map(Some),\n' +
     '            resource_dir: options.resource_dir,\n' +
+    '            segments: options.segments.map(Some),\n' +
     '            skin_hitsounds: options.skin_hitsounds.map(Some),\n' +
     '            skin_path: options.skin_path.map(Some),\n' +
     '            start: options.start.map(Some),\n' +
     '            storyboard_dim: options.storyboard_dim.map(Some),\n' +
     '            storyboard_opacity: options.storyboard_opacity.map(Some),\n' +
     '            text: options.text,\n' +
+    '            time: options.time.map(Some),\n' +
+    '            times: options.times.map(Some),\n' +
     '            thumbnail_path: options.thumbnail_path.map(Some),\n' +
     '            thumbnail_time: options.thumbnail_time.map(Some),\n' +
     '            video_bitrate: options.video_bitrate.map(Some),\n' +

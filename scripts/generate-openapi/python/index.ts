@@ -133,6 +133,68 @@ function annotatePythonSpec(document: any): void {
     }
   };
 
+  // A `oneOf` whose object branches are told apart by a tag (`kind:
+  // "scalar"`) or by a key only one branch has (`{"additive": 1}`) gets a
+  // direct dispatch, so decoding a value runs one branch's validator instead
+  // of trying every branch through a JSON round trip.
+  const branchObject = (part: any): { model: string; schema: any } | undefined => {
+    const ref = part?.$ref?.split('/').pop();
+    const schema = ref ? schemas[ref] : part;
+    const model = ref ?? part?.title;
+    if (!model || !schema || schema.oneOf || schema.enum) return undefined;
+    const types = Array.isArray(schema.type) ? schema.type : [schema.type];
+    if (!types.includes('object') && !schema.properties && !schema.allOf) return undefined;
+    return { model, schema };
+  };
+  const annotateOneOfDispatch = (schema: any): void => {
+    const all: any[] = schema?.oneOf ?? [];
+    if (all.length < 2) return;
+    // At most one branch may be a string enum (a named easing next to curve
+    // objects): a string value goes straight to it.
+    const stringBranches = all.filter(part => {
+      const ref = part?.$ref?.split('/').pop();
+      const target = ref ? schemas[ref] : part;
+      return ref && target?.type === 'string' && Array.isArray(target?.enum);
+    });
+    if (stringBranches.length > 1) return;
+    const parts = all.filter(part => !stringBranches.includes(part));
+    if (parts.length === 0) return;
+    const branches = parts.map(branchObject);
+    if (branches.some(branch => !branch)) return;
+    const stringModel = stringBranches[0]?.$ref?.split('/').pop();
+    const flat = branches.map(branch => ({ model: branch!.model, ...flatten(branch!.schema) }));
+    const shared = Object.keys(flat[0].properties).filter(key =>
+      flat.every(branch => branch.properties[key])
+    );
+    for (const key of shared.sort()) {
+      const values = flat.map(branch => branch.properties[key]?.enum);
+      if (!values.every(value => Array.isArray(value) && value.length === 1)) continue;
+      if (!flat.every(branch => branch.required.has(key))) continue;
+      if (new Set(values.map(value => String(value[0]))).size !== flat.length) continue;
+      schema['x-osbtk-py-dispatch'] = true;
+      if (stringModel) schema['x-osbtk-py-string-tag'] = stringModel;
+      schema['x-osbtk-py-tags'] = flat.map((branch, index) => ({
+        property: key,
+        value: String(values[index][0]),
+        model: branch.model,
+      }));
+      return;
+    }
+    const keys = flat.map(branch =>
+      [...branch.required].find(key =>
+        flat.every(other => other === branch || !other.properties[key])
+      )
+    );
+    if (keys.every(key => key !== undefined)) {
+      schema['x-osbtk-py-dispatch'] = true;
+      if (stringModel) schema['x-osbtk-py-string-tag'] = stringModel;
+      schema['x-osbtk-py-key-tags'] = flat.map((branch, index) => ({
+        key: keys[index],
+        model: branch.model,
+      }));
+    }
+  };
+
   const refsByModel = new Map<string, Set<string>>();
   const schemaByName = new Map<string, any>();
   const annotate = (name: string, schema: any): void => {
@@ -203,6 +265,8 @@ function annotatePythonSpec(document: any): void {
       }
       if (unions.length > 0) schema['x-osbtk-py-child-unions'] = unions;
     }
+
+    annotateOneOfDispatch(schema);
 
     refsByModel.set(name, new Set([...refs].filter(ref => ref !== name)));
 

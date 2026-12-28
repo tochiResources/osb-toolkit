@@ -1059,6 +1059,8 @@ const preferredOrder: Record<string, string[]> = {
   SamplingRequest: ['algorithm', 'timeStep'],
   GeneratorGenerateRequest: ['options'],
   ImportPlanFromAeProjectRequest: ['project', 'options', 'generate'],
+  ImportPlanCreateRequest: ['storyboard', 'options'],
+  OptimizeReduceCommandsRequest: ['storyboard', 'sampling', 'timeStep'],
   ScriptgenStorybrewRequest: ['storyboard', 'options'],
   ScriptgenAeBrewRequest: ['storyboard', 'options'],
   ScriptgenSdkRequest: ['project', 'language', 'module'],

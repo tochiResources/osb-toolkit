@@ -67,7 +67,7 @@ export function writeOpIds(root: string): void {
     '',
     ...constants,
     '',
-    'static OPERATIONS: &[(u32, &str)] = &[',
+    'pub(crate) static OPERATIONS: &[(u32, &str)] = &[',
     ...entries.map(entry => `    (${entry.id}u32, ${JSON.stringify(entry.name)}),`),
     '];',
     '',

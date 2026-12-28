@@ -338,7 +338,7 @@ def normalize_command_easing(easing: Any) -> Any:
         return CubicBezierEasing(x1=easing[0], y1=easing[1], x2=easing[2], y2=easing[3])
     return easing
 `;
-  const text = `from __future__ import annotations\n\nfrom dataclasses import asdict, dataclass\nfrom typing import Any, Dict, List, Optional, Union\nfrom osbtk.api_client import ApiClient\n${[
+  const text = `from __future__ import annotations\n\nfrom dataclasses import dataclass, fields, is_dataclass\nfrom typing import Any, Dict, List, Optional, Union\nfrom osbtk.api_client import ApiClient\n${[
     ...refs,
   ]
     .sort()
@@ -348,7 +348,7 @@ def normalize_command_easing(easing: Any) -> Any:
     )
     .join(
       ''
-    )}\n\n${classes}\n\n${customClasses}\n\n\n${mapping}def to_kwargs(options: object) -> Dict[str, Any]:\n    """Convert an osb_client options dataclass to request model keyword arguments."""\n    data = {${keyExpression}: value for key, value in asdict(options).items() if value is not None}\n    if "easing" in data:\n        data["easing"] = normalize_command_easing(data["easing"])\n    return data\n${normalizeHelpers}`;
+    )}\n\n${classes}\n\n${customClasses}\n\n\n${mapping}def _option_value(value: Any) -> Any:\n    """Nested option dataclasses become dicts; models and other values pass through uncopied."""\n    if is_dataclass(value) and not isinstance(value, type):\n        return {field.name: _option_value(getattr(value, field.name)) for field in fields(value)}\n    if isinstance(value, list):\n        return [_option_value(item) for item in value] if any(is_dataclass(item) for item in value[:1]) else value\n    return value\n\n\ndef to_kwargs(options: object) -> Dict[str, Any]:\n    """Convert an osb_client options dataclass to request model keyword arguments."""\n    # Shallow on purpose: \`dataclasses.asdict\` deep-copies every value, which\n    # copies a whole storyboard model before it is sent.\n    data = {${keyExpression}: _option_value(value) for key, value in ((field.name, getattr(options, field.name)) for field in fields(options)) if value is not None}\n    if "easing" in data:\n        data["easing"] = normalize_command_easing(data["easing"])\n    return data\n${normalizeHelpers}`;
   writeFileSync(join(dir, 'options.py'), text, 'utf8');
 }
 

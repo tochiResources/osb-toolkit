@@ -366,6 +366,79 @@ https://github.com/OpenAPITools/openapi-generator/blob/c84b949df1a9ec04ba75989cb
             {{#isAdditionalPropertiesTrue}}
             "additional_properties",
             {{/isAdditionalPropertiesTrue}}
+            # Fields converted by their own `to_dict()` below: dumping them here
+            # too would serialise every nested model once per level.
+{{#allVars}}
+{{#isContainer}}
+{{#isArray}}
+{{#items.isArray}}
+{{^items.items.isPrimitiveType}}
+            "{{{name}}}",
+{{/items.items.isPrimitiveType}}
+{{/items.isArray}}
+{{/isArray}}
+{{/isContainer}}
+{{#isContainer}}
+{{#isArray}}
+{{#items.isMap}}
+{{^items.items.isPrimitiveType}}
+            "{{{name}}}",
+{{/items.items.isPrimitiveType}}
+{{/items.isMap}}
+{{/isArray}}
+{{/isContainer}}
+{{#isContainer}}
+{{#isArray}}
+{{^items.isArray}}
+{{^items.isMap}}
+{{^items.isPrimitiveType}}
+{{^items.isEnumOrRef}}
+            "{{{name}}}",
+{{/items.isEnumOrRef}}
+{{/items.isPrimitiveType}}
+{{/items.isMap}}
+{{/items.isArray}}
+{{/isArray}}
+{{/isContainer}}
+{{#isContainer}}
+{{#isMap}}
+{{#items.isArray}}
+{{^items.items.isPrimitiveType}}
+            "{{{name}}}",
+{{/items.items.isPrimitiveType}}
+{{/items.isArray}}
+{{/isMap}}
+{{/isContainer}}
+{{#isContainer}}
+{{#isMap}}
+{{#items.isMap}}
+{{^items.items.isPrimitiveType}}
+            "{{{name}}}",
+{{/items.items.isPrimitiveType}}
+{{/items.isMap}}
+{{/isMap}}
+{{/isContainer}}
+{{#isContainer}}
+{{#isMap}}
+{{^items.isMap}}
+{{^items.isArray}}
+{{^items.isPrimitiveType}}
+{{^items.isEnumOrRef}}
+            "{{{name}}}",
+{{/items.isEnumOrRef}}
+{{/items.isPrimitiveType}}
+{{/items.isArray}}
+{{/items.isMap}}
+{{/isMap}}
+{{/isContainer}}
+{{^isContainer}}
+{{^isPrimitiveType}}
+{{^isEnumOrRef}}
+            "{{{name}}}",
+{{/isEnumOrRef}}
+{{/isPrimitiveType}}
+{{/isContainer}}
+{{/allVars}}
         ])
 
         _dict = self.model_dump(
@@ -380,7 +453,7 @@ https://github.com/OpenAPITools/openapi-generator/blob/c84b949df1a9ec04ba75989cb
         {{^items.items.isPrimitiveType}}
         # override the default output from pydantic by calling `to_dict()` of each item in {{{name}}} (list of list)
         _items = []
-        if self.{{{name}}}:
+        if self.{{{name}}} is not None:
             for _item_{{{name}}} in self.{{{name}}}:
                 _items.append(
                      [{{#compatibleWithPythonLegacy}}_to_openapi_value(_inner_item){{/compatibleWithPythonLegacy}}{{^compatibleWithPythonLegacy}}_inner_item.to_dict(){{/compatibleWithPythonLegacy}} if _inner_item is not None else None for _inner_item in _item_{{{name}}}] if _item_{{{name}}} is not None else None
@@ -392,7 +465,7 @@ https://github.com/OpenAPITools/openapi-generator/blob/c84b949df1a9ec04ba75989cb
         {{^items.items.isPrimitiveType}}
         # override the default output from pydantic by calling `to_dict()` of each item in {{{name}}} (list of dict)
         _items = []
-        if self.{{{name}}}:
+        if self.{{{name}}} is not None:
             for _item_{{{name}}} in self.{{{name}}}:
                 _items.append(
                      {_inner_key: {{#compatibleWithPythonLegacy}}_to_openapi_value(_inner_value){{/compatibleWithPythonLegacy}}{{^compatibleWithPythonLegacy}}_inner_value.to_dict(){{/compatibleWithPythonLegacy}} if _inner_value is not None else None for _inner_key, _inner_value in _item_{{{name}}}.items()} if _item_{{{name}}} is not None else None
@@ -406,7 +479,7 @@ https://github.com/OpenAPITools/openapi-generator/blob/c84b949df1a9ec04ba75989cb
         {{^items.isEnumOrRef}}
         # override the default output from pydantic by calling `to_dict()` of each item in {{{name}}} (list)
         _items = []
-        if self.{{{name}}}:
+        if self.{{{name}}} is not None:
             for _item_{{{name}}} in self.{{{name}}}:
                 _items.append({{#compatibleWithPythonLegacy}}_to_openapi_value(_item_{{{name}}}){{/compatibleWithPythonLegacy}}{{^compatibleWithPythonLegacy}}_item_{{{name}}}.to_dict(){{/compatibleWithPythonLegacy}} if _item_{{{name}}} is not None else None)
             _dict[{{#lambda.pythonSingleQuotedStringLiteral}}{{{baseName}}}{{/lambda.pythonSingleQuotedStringLiteral}}] = _items
@@ -420,7 +493,7 @@ https://github.com/OpenAPITools/openapi-generator/blob/c84b949df1a9ec04ba75989cb
         {{^items.items.isPrimitiveType}}
         # override the default output from pydantic by calling `to_dict()` of each value in {{{name}}} (dict of array)
         _field_dict_of_array = {}
-        if self.{{{name}}}:
+        if self.{{{name}}} is not None:
             for _key_{{{name}}} in self.{{{name}}}:
                 _field_dict_of_array[_key_{{{name}}}] = [
                     {{#compatibleWithPythonLegacy}}_to_openapi_value(_item){{/compatibleWithPythonLegacy}}{{^compatibleWithPythonLegacy}}_item.to_dict(){{/compatibleWithPythonLegacy}} if _item is not None else None for _item in self.{{{name}}}[_key_{{{name}}}]
@@ -432,7 +505,7 @@ https://github.com/OpenAPITools/openapi-generator/blob/c84b949df1a9ec04ba75989cb
         {{^items.items.isPrimitiveType}}
         # override the default output from pydantic by calling `to_dict()` of each value in {{{name}}} (dict of dict)
         _field_dict_of_dict = {}
-        if self.{{{name}}}:
+        if self.{{{name}}} is not None:
             for _key_{{{name}}}, _value_{{{name}}} in self.{{{name}}}.items():
                 _field_dict_of_dict[_key_{{{name}}}] = {
                     _key: {{#compatibleWithPythonLegacy}}_to_openapi_value(_value){{/compatibleWithPythonLegacy}}{{^compatibleWithPythonLegacy}}_value.to_dict(){{/compatibleWithPythonLegacy}} if _value is not None else None for _key, _value in _value_{{{name}}}.items()
@@ -446,7 +519,7 @@ https://github.com/OpenAPITools/openapi-generator/blob/c84b949df1a9ec04ba75989cb
         {{^items.isEnumOrRef}}
         # override the default output from pydantic by calling `to_dict()` of each value in {{{name}}} (dict)
         _field_dict = {}
-        if self.{{{name}}}:
+        if self.{{{name}}} is not None:
             for _key_{{{name}}} in self.{{{name}}}:
                 _field_dict[_key_{{{name}}}] = {{#compatibleWithPythonLegacy}}_to_openapi_value(self.{{{name}}}[_key_{{{name}}}]){{/compatibleWithPythonLegacy}}{{^compatibleWithPythonLegacy}}self.{{{name}}}[_key_{{{name}}}].to_dict(){{/compatibleWithPythonLegacy}} if self.{{{name}}}[_key_{{{name}}}] is not None else None
             _dict[{{#lambda.pythonSingleQuotedStringLiteral}}{{{baseName}}}{{/lambda.pythonSingleQuotedStringLiteral}}] = _field_dict
@@ -460,7 +533,7 @@ https://github.com/OpenAPITools/openapi-generator/blob/c84b949df1a9ec04ba75989cb
         {{^isPrimitiveType}}
         {{^isEnumOrRef}}
         # override the default output from pydantic by calling `to_dict()` of {{{name}}}
-        if self.{{{name}}}:
+        if self.{{{name}}} is not None:
             _dict[{{#lambda.pythonSingleQuotedStringLiteral}}{{{baseName}}}{{/lambda.pythonSingleQuotedStringLiteral}}] = {{#compatibleWithPythonLegacy}}_to_openapi_value(self.{{{name}}}){{/compatibleWithPythonLegacy}}{{^compatibleWithPythonLegacy}}self.{{{name}}}.to_dict(){{/compatibleWithPythonLegacy}}
         {{/isEnumOrRef}}
         {{/isPrimitiveType}}

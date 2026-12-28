@@ -189,7 +189,7 @@ const modelRules: [RegExp, Category][] = [
   [/^(?:Origin|OsuPlayfield|StoryboardField)/, 'storyboarding'],
   // Shared contract primitives/enums and generic wrappers.
   [
-    /^(?:Core|Engine|Helpers|VersionResult|OkResult|BoolResult|IntResult|StringResult|ScalarResult|ErrorResult|NumberListResult|SeedResult|RandomResult|RandomRequest|RandomIntRequest|RandomSeedRequest|Math|HelperRequest|HelperResult|OsbLayer|OsbLoopType|OsbOrigin|Vector2|Vector2Result|Vector3|Vector3Result|Vector3ListResult|Vector4|Vector4Result|Matrix4|Matrix4Result|Quaternion|QuaternionResult|QuaternionState|Box2|Box2Result|FilesystemContext|GetOriginVectorRequest|InScreenBoundsRequest|OriginGetOriginVectorRequest|OriginInScreenBoundsRequest|OriginResolveAnchorRequest|OriginResolveAnchor3dRequest|OriginInScreenBoundsRequest|OptionalStringResult)/,
+    /^(?:Core|Engine|Helpers|VersionResult|MemoryLimits|MemoryUsage|MemoryRelease|OkResult|BoolResult|IntResult|StringResult|ScalarResult|ErrorResult|NumberListResult|SeedResult|RandomResult|RandomRequest|RandomIntRequest|RandomSeedRequest|Math|HelperRequest|HelperResult|OsbLayer|OsbLoopType|OsbOrigin|Vector2|Vector2Result|Vector3|Vector3Result|Vector3ListResult|Vector4|Vector4Result|Matrix4|Matrix4Result|Quaternion|QuaternionResult|QuaternionState|Box2|Box2Result|FilesystemContext|GetOriginVectorRequest|InScreenBoundsRequest|OriginGetOriginVectorRequest|OriginInScreenBoundsRequest|OriginResolveAnchorRequest|OriginResolveAnchor3dRequest|OriginInScreenBoundsRequest|OptionalStringResult)/,
     'core',
   ],
   [
