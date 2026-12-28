@@ -193,8 +193,9 @@ export function runGenerator(options: {
             `-g ${options.generator}`,
             `-o "${options.out}"`,
             ...(options.templateDir ? [`-t "${options.templateDir}"`] : []),
-            `--global-property=${options.globalProperty}`,
-            `--additional-properties=${options.additionalProperties}`,
+            // Quoted: the C# target frameworks are `;`-separated, a command separator in `sh`.
+            `--global-property="${options.globalProperty}"`,
+            `--additional-properties="${options.additionalProperties}"`,
         ].join(' '),
         { cwd: root, stdio: 'inherit', shell: true }
     );

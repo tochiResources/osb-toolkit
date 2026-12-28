@@ -18,8 +18,8 @@
     "scripts": {
         "build": "yarn openapi && yarn docs:generate && yarn build:packages",
         "build:release": "yarn openapi && yarn docs:generate && yarn build:packages:release",
-        "build:packages": "yarn clean:partial && dbx run -r build",
-        "build:packages:release": "yarn clean:partial && dbx run -r build:release",
+        "build:packages": "yarn clean:partial && dbx run --filter './packages/*' build",
+        "build:packages:release": "yarn clean:partial && dbx run --filter './packages/*' build:release",
         "build:all": "yarn build && yarn sdk:build",
         "build:all:release": "yarn build:release && yarn sdk:build:release",
         "build:native": "yarn clean:partial && tsx scripts/cargo.ts build -p osb-native",
@@ -61,6 +61,7 @@
         "docs": "yarn workspace @tochii/osb-toolkit-docs",
         "docs:examples": "tsx scripts/generate-example-docs.ts",
         "docs:reference": "tsx scripts/generate-sdk-reference.ts",
+        "docs:build": "dbx run --filter ./docs build",
         "docs:generate": "yarn docs:examples && yarn docs:reference && yarn diagrams",
         "dbx": "dbx",
         "dbx:sync": "dbx sync --recursive",
