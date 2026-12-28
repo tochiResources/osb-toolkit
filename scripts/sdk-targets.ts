@@ -476,10 +476,12 @@ export function cargoBuildWasm(build: WasmBuild, profile: Profile): string {
     ],
     {
       env: {
-        // Chromium/NW.js (CEPs) rejects synchronous WebAssembly.Module compiles
-        // of buffers over 8 MiB on the main thread; optimize and strip the MVP
-        // build to stay under that limit.
-        RUSTFLAGS: '-C target-cpu=mvp -C opt-level=z -C panic=abort -C strip=symbols',
+        // MVP features only (CEP 10 ships Chromium 74, without bulk memory).
+        // Optimize for speed: the loaders compile asynchronously, so the
+        // synchronous-compile size limit does not apply, and `opt-level=z`
+        // made allocation-heavy work such as `.aep` parsing ~20x slower than
+        // native.
+        RUSTFLAGS: '-C target-cpu=mvp -C opt-level=3 -C panic=abort -C strip=symbols',
         ...wasmCEnv(build),
       },
     }
@@ -520,6 +522,7 @@ async function __osbtk_async_init() {
 exports.__osbtk_async_init = __osbtk_async_init;
 exports.init = __osbtk_async_init;
 exports.initialize = __osbtk_async_init;
+exports.__osbtk_memory_bytes = () => (wasm && wasm.memory ? wasm.memory.buffer.byteLength : 0);
 `;
   const asyncSource = `${source.slice(0, start)}${asyncLoader}`;
   if (asyncSource.includes('new WebAssembly.Module')) {
