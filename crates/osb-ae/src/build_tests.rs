@@ -34,6 +34,7 @@ fn authored_icc_profiles_are_v4_with_descriptions() {
     for (profile, description) in [
         (IccProfile::Srgb, "sRGB IEC61966-2.1"),
         (IccProfile::Rec709, "Rec.709"),
+        (IccProfile::Rec709Gamma24, "Rec.709 Gamma 2.4"),
     ] {
         let bytes = profile.bytes().expect("authored profile");
         let size = u32::from_be_bytes(bytes[0..4].try_into().unwrap()) as usize;
@@ -49,7 +50,12 @@ fn authored_icc_profiles_are_v4_with_descriptions() {
     assert!(IccProfile::None.bytes().is_none());
 
     let mut builder = DocumentBuilder::new();
-    for profile in [IccProfile::None, IccProfile::Srgb, IccProfile::Rec709] {
+    for profile in [
+        IccProfile::None,
+        IccProfile::Srgb,
+        IccProfile::Rec709,
+        IccProfile::Rec709Gamma24,
+    ] {
         builder.config = ProjectConfig {
             working_space: profile,
             ..ProjectConfig::default()
@@ -68,6 +74,12 @@ fn authored_icc_profiles_are_v4_with_descriptions() {
             IccProfile::Rec709 => assert_eq!(
                 settings.working_space,
                 Some(typed::WorkingSpace::Profile("Rec.709".to_string()))
+            ),
+            IccProfile::Rec709Gamma24 => assert_eq!(
+                settings.working_space,
+                Some(typed::WorkingSpace::Profile(
+                    "Rec.709 Gamma 2.4".to_string()
+                ))
             ),
         }
     }
@@ -927,8 +939,10 @@ fn builder_validation_and_defaults() {
     let parsed = AeDocument::parse_aep(&bytes).unwrap();
     assert_eq!(
         parsed.settings().working_space,
-        Some(typed::WorkingSpace::Profile("sRGB IEC61966-2.1".into()))
+        Some(typed::WorkingSpace::Profile("Rec.709 Gamma 2.4".into()))
     );
+    assert_eq!(parsed.settings().scene_compensation, Some(true));
+    assert!(parsed.settings().linearize);
     builder.config = ProjectConfig {
         bit_depth: 12,
         ..ProjectConfig::default()
@@ -937,4 +951,41 @@ fn builder_validation_and_defaults() {
     assert!(EffectInstance::new("a", "b").enabled);
     assert_eq!(TextDocumentSpec::default().text, "Text");
     assert_eq!(default_layer_styles().len(), 9);
+}
+
+/// Every `mrst` in `chunks` (recursively) with the chunk ids around it.
+fn marker_streams(chunks: &[crate::tree::Chunk], found: &mut Vec<(Vec<[u8; 4]>, usize)>) {
+    for (index, chunk) in chunks.iter().enumerate() {
+        if chunk.list_type() == Some(*b"mrst") {
+            found.push((chunks.iter().map(|c| c.id).collect(), index));
+        }
+        if let crate::tree::Body::List { children, .. } = &chunk.body {
+            marker_streams(children, found);
+        }
+    }
+}
+
+#[test]
+fn markers_are_the_first_property_announced_by_adbe_marker() {
+    // After Effects drops markers written anywhere else (found by importing
+    // a built project and saving it): layer and composition markers must be
+    // the property group's first entry, right after `tdsb`/`tdsn`.
+    let builder = sample_builder();
+    let document = builder.build().unwrap();
+    let bytes = document.write_aep().unwrap();
+    let parsed = AeDocument::parse_aep(&bytes).unwrap();
+    let mut found = Vec::new();
+    marker_streams(&parsed.file().chunks, &mut found);
+    assert!(!found.is_empty(), "no marker streams written");
+    for (ids, index) in &found {
+        assert_eq!(
+            *index,
+            3,
+            "{:?}",
+            ids.iter()
+                .map(|id| String::from_utf8_lossy(id).into_owned())
+                .collect::<Vec<_>>()
+        );
+        assert_eq!(&ids[..3], &[*b"tdsb", *b"tdsn", *b"tdmn"]);
+    }
 }

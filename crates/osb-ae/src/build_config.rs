@@ -140,10 +140,13 @@ pub enum IccProfile {
     /// No explicit working profile (`{}`).
     None,
     /// Authored sRGB IEC61966-2.1 profile.
-    #[default]
     Srgb,
     /// Authored Rec.709 profile.
     Rec709,
+    /// Authored Rec.709 Gamma 2.4 profile, the Adobe color managed engine's
+    /// working space (written as its `baseColorProfile`).
+    #[default]
+    Rec709Gamma24,
 }
 
 impl IccProfile {
@@ -153,17 +156,34 @@ impl IccProfile {
             Self::None => None,
             Self::Srgb => Some("sRGB IEC61966-2.1"),
             Self::Rec709 => Some("Rec.709"),
+            Self::Rec709Gamma24 => Some("Rec.709 Gamma 2.4"),
+        }
+    }
+
+    /// The transfer curve gamma of the authored profile.
+    fn gamma(self) -> f64 {
+        match self {
+            Self::Rec709Gamma24 => 2.4,
+            _ => 2.2,
         }
     }
 
     /// Authored ICC v4 profile bytes, for [`Self::Srgb`] and [`Self::Rec709`].
     pub fn bytes(self) -> Option<Vec<u8>> {
-        self.description().map(icc_profile_v4)
+        let gamma = self.gamma();
+        self.description()
+            .map(|description| icc_profile_v4(description, gamma))
     }
 
     /// The two chunks (`PwCs` + `Utf8`) describing this working space.
     pub fn chunks(self) -> Vec<Chunk> {
         let json = match (self.description(), self.bytes()) {
+            // The Adobe color managed engine names its working space by the
+            // profile itself, as After Effects writes it.
+            (Some(_), Some(bytes)) if self == Self::Rec709Gamma24 => format!(
+                "{{\"baseColorProfile\":{{\"colorProfileData\":\"{}\"}},\"baseProfileType\":2}}",
+                base64_encode(&bytes)
+            ),
             (Some(name), Some(bytes)) => format!(
                 "{{\"colorProfileName\":\"{name}\",\"colorProfileData\":\"{}\"}}",
                 base64_encode(&bytes)
@@ -204,12 +224,14 @@ impl Default for ProjectConfig {
             },
             bit_depth: 8,
             expression_engine: "javascript-1.0".to_string(),
-            working_space: IccProfile::Srgb,
+            working_space: IccProfile::Rec709Gamma24,
             time_display: crate::typed::TimeDisplay::Timecode,
             frame_start: 0,
-            linearize: false,
+            // Linearized working space, as After Effects saves it: `lnrp`
+            // only (1.0-gamma blending follows from it, no `lnrb`).
+            linearize: true,
             blend_linear: false,
-            scene_compensation: false,
+            scene_compensation: true,
             working_gamma_24: true,
             effect_definitions: Vec::new(),
             xmp: None,
@@ -350,7 +372,7 @@ pub(crate) fn nnhd_bytes(config: &ProjectConfig) -> AeResult<Vec<u8>> {
     Ok(nnhd)
 }
 
-fn icc_profile_v4(description: &str) -> Vec<u8> {
+fn icc_profile_v4(description: &str, gamma: f64) -> Vec<u8> {
     fn tag(signature: &[u8; 4], offset: u32, length: u32) -> Vec<u8> {
         let mut out = signature.to_vec();
         out.extend_from_slice(&offset.to_be_bytes());
@@ -365,13 +387,23 @@ fn icc_profile_v4(description: &str) -> Vec<u8> {
         }
         out
     }
-    fn curve() -> Vec<u8> {
-        let mut out = b"curv".to_vec();
+    // Gamma 2.2 keeps the authored `curv`; other gammas use a pure-power
+    // `para` curve (function type 0, s15Fixed16 gamma) as Adobe's
+    // Rec.709 Gamma 2.4 profile does.
+    let curve = || {
+        if (gamma - 2.2).abs() < f64::EPSILON {
+            let mut out = b"curv".to_vec();
+            out.extend_from_slice(&[0u8; 4]);
+            out.extend_from_slice(&1u32.to_be_bytes());
+            out.extend_from_slice(&0x0002_3333u32.to_be_bytes());
+            return out;
+        }
+        let mut out = b"para".to_vec();
         out.extend_from_slice(&[0u8; 4]);
-        out.extend_from_slice(&1u32.to_be_bytes());
-        out.extend_from_slice(&0x0002_3333u32.to_be_bytes());
+        out.extend_from_slice(&[0u8; 4]);
+        out.extend_from_slice(&((gamma * 65536.0).round() as i32).to_be_bytes());
         out
-    }
+    };
     let mut tags: Vec<(&[u8; 4], Vec<u8>)> = Vec::new();
     let mut desc = b"desc".to_vec();
     desc.extend_from_slice(&[0u8; 4]);

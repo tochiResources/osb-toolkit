@@ -431,6 +431,21 @@ impl FootageSpec {
             opti.extend_from_slice(&[0u8; 11]);
             return opti;
         }
+        if self.is_sequence() && self.file_type == "ZPEG" {
+            // After Effects' JPEG option block (58 bytes): the `ZPEG` code, the
+            // reversed `JPEG` importer and its `jpeg` format tag.
+            let mut opti = Vec::with_capacity(58);
+            opti.extend_from_slice(b"ZPEG");
+            opti.extend_from_slice(&[0x00, 0x05]);
+            opti.extend_from_slice(&[0x00, 0x00, 0x00, 0x3a]);
+            opti.extend_from_slice(&[0u8; 20]);
+            opti.extend_from_slice(b"GEPJ");
+            opti.extend_from_slice(&[0xff, 0xff, 0xff, 0xff]);
+            opti.extend_from_slice(b"jpeg");
+            opti.extend_from_slice(&[1, 0, 0, 0, 1, 0, 0, 0]);
+            opti.extend_from_slice(&[0u8; 8]);
+            return opti;
+        }
         if self.is_sequence() {
             // Native image-sequence option block (`png!`-style, 322 bytes).
             let mut opti = vec![0u8; 322];
@@ -757,9 +772,17 @@ impl DocumentBuilder {
         let crate::tree::Body::List { children: root, .. } = &mut root.body else {
             return Err(malformed());
         };
-        // Before the trailing `tdmn "ADBE Group End"`.
-        let end = root.len().saturating_sub(1);
-        root.insert(end, markers);
+        // First property, after the group's `tdsb`/`tdsn`, announced by its
+        // match name: the only place After Effects reads composition markers.
+        let at = root
+            .iter()
+            .position(|c| c.id == *b"tdmn")
+            .unwrap_or(root.len().saturating_sub(1));
+        root.insert(at, markers);
+        root.insert(
+            at,
+            crate::build_chunks::tdmn(crate::build_content::MARKER_MATCH_NAME),
+        );
         Ok(())
     }
 
@@ -925,7 +948,11 @@ impl DocumentBuilder {
                 vec![u8::from(self.config.working_gamma_24), 0, 0, 0],
             ),
             data(b"pcms", vec![1]),
-            text(b"Utf8", "{\"lutInterpolationMethod\":1}"),
+            // 300-nit graphics white and Tetrahedral 3D LUT interpolation.
+            text(
+                b"Utf8",
+                "{\"graphicsWhiteLuminance\":300,\"lutInterpolationMethod\":1}",
+            ),
         ]);
         chunks.extend(self.config.working_space.chunks());
         chunks.push(data(b"pdvc", vec![1]));
@@ -994,3 +1021,7 @@ pub use crate::build_text_effects::{
     EffectDefinition, EffectInstance, EffectParamDefault, EffectParamDefinition, EffectParamKind,
     EffectParamValue, TextAnimatorSpec, TextDocumentSpec,
 };
+
+#[cfg(test)]
+#[path = "build_footage_tests.rs"]
+mod footage_tests;

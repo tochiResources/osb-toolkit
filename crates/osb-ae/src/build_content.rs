@@ -639,14 +639,15 @@ impl LayerSpec {
             }
             entries.push(("ADBE Layer Sets", tdgp(vec![], vec![])));
         }
-        let mut extra = Vec::new();
         for prop in &self.extra_properties {
             entries.push((prop.name.as_str(), prop.chunk(timebase)));
         }
+        // After Effects reads layer markers only as the root group's first
+        // property, announced by `tdmn "ADBE Marker"` like every other one.
         if let Some(markers) = markers_chunk(&self.markers, timebase) {
-            extra.push(markers);
+            entries.insert(0, (MARKER_MATCH_NAME, markers));
         }
-        tdgp_root(entries, extra)
+        tdgp_root(entries, Vec::new())
     }
 }
 
@@ -676,6 +677,9 @@ pub(crate) fn layer_chunk(
     Ok(list(b"Layr", children))
 }
 
+/// The match name After Effects puts before a marker stream (`mrst`).
+pub(crate) const MARKER_MATCH_NAME: &str = "ADBE Marker";
+
 pub(crate) fn markers_chunk(markers: &[MarkerSpec], timebase: &Timebase) -> Option<Chunk> {
     if markers.is_empty() {
         return None;
@@ -691,7 +695,13 @@ pub(crate) fn markers_chunk(markers: &[MarkerSpec], timebase: &Timebase) -> Opti
         times.push(record);
         let duration_units = timebase.tick_units(marker.duration_ms).max(0) as u32;
         let mut header = vec![0u8; 20];
-        header[0..4].copy_from_slice(&marker.cue_type.to_be_bytes());
+        // 4 = Event, After Effects' own default for a plain marker.
+        let cue_type = if marker.cue_type == 0 {
+            4
+        } else {
+            marker.cue_type
+        };
+        header[0..4].copy_from_slice(&cue_type.to_be_bytes());
         header[4..8].copy_from_slice(&(marker.cue_params.len() as u32).to_be_bytes());
         header[8..12].copy_from_slice(&duration_units.to_be_bytes());
         header[12..16].copy_from_slice(&timebase.internal_timebase().to_be_bytes());
@@ -740,17 +750,20 @@ fn property_key_list(timebase: &Timebase, records: Vec<Vec<u8>>) -> Chunk {
     )
 }
 
+/// The marker stream's `tdb4`, as After Effects writes it: one dimension,
+/// the `0.0001` / `1.0` block, and the `00 01 00 08` stream flags.
 fn tdb4_marker_header(internal_timebase: u32) -> Vec<u8> {
     let mut header = vec![0u8; 124];
     header[0..2].copy_from_slice(&0xdb99u16.to_be_bytes());
-    header[2..4].copy_from_slice(&2u16.to_be_bytes());
-    header[5] = 0;
-    header[8..10].copy_from_slice(&2u16.to_be_bytes());
-    header[10] = 0xff;
-    header[11] = 0xff;
+    header[2..4].copy_from_slice(&1u16.to_be_bytes());
+    header[8..10].copy_from_slice(&1u16.to_be_bytes());
+    header[10..12].copy_from_slice(&4u16.to_be_bytes());
     header[12..16].copy_from_slice(&internal_timebase.to_be_bytes());
-    header[59] = 0x04;
-    header[60] = 0x02;
+    header[16..24].copy_from_slice(&0.0001f64.to_be_bytes());
+    for offset in [24, 32, 40, 48] {
+        header[offset..offset + 8].copy_from_slice(&1.0f64.to_be_bytes());
+    }
+    header[56..60].copy_from_slice(&[0x00, 0x01, 0x00, 0x08]);
     header[68] = 1;
     header
 }
