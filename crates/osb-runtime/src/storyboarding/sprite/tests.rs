@@ -275,3 +275,38 @@ fn split_texture_swaps_cuts_multiple_spans_and_multiplies_opacity() {
         .collect();
     assert!(times.iter().any(|&(_, end)| end <= 300.0));
 }
+
+/// Loops sample like osu!'s expansion (`CommandLoop`): iterations repeat every
+/// `CommandsEndTime - CommandsStartTime`, the first start value applies before
+/// the loop and the last end value holds after it.
+#[test]
+fn loops_sample_like_the_osu_expansion() {
+    let mut storyboard = crate::storyboarding::Storyboard::new();
+    crate::storyboarding::import::import_osb(
+        &mut storyboard,
+        "[Events]\nSprite,Background,Centre,\"a.png\",0,0\n L,1000,3\n  F,0,0,100,0.2,0.8\n L,5000,3\n  M,0,500,1500,0,0,100,0\n",
+    );
+    let sprite = storyboard
+        .layers()
+        .flat_map(|layer| layer.sprites())
+        .next()
+        .unwrap()
+        .clone();
+    let close = |a: f64, b: f64| (a - b).abs() < 1e-6;
+    // Fade: iterations at 1000, 1100 and 1200.
+    assert!(close(sprite.opacity_at(0.0), 0.2));
+    assert!(close(sprite.opacity_at(1050.0), 0.5));
+    assert!(close(sprite.opacity_at(1150.0), 0.5));
+    assert!(close(sprite.opacity_at(1250.0), 0.5));
+    assert!(close(sprite.opacity_at(1301.0), 0.8));
+    assert!(close(sprite.opacity_at(5000.0), 0.8));
+    // Move: commands span 500..1500, so iterations play at 5500, 6500, 7500.
+    assert!(close(sprite.position_at(6000.0).x, 50.0));
+    assert!(close(sprite.position_at(7000.0).x, 50.0));
+    assert!(close(sprite.position_at(8000.0).x, 50.0));
+    assert!(close(sprite.position_at(9000.0).x, 100.0));
+    assert!(close(sprite.position_at(10000.0).x, 100.0));
+    let group = &sprite.loops()[1];
+    assert_eq!(group.iteration_span(), 1000.0);
+    assert_eq!(group.end_time, 8500.0);
+}

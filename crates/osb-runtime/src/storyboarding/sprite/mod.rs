@@ -272,9 +272,12 @@ impl OsbSprite {
     /// active window from its commands and repeat count.
     pub fn end_group(&mut self) -> &mut Self {
         if let Some(ActiveGroup::Loop(index)) = self.active_group.take() {
-            let span = self.loops[index].iteration_span();
-            let count = self.loops[index].count.max(1) as f64;
-            self.loops[index].end_time = self.loops[index].start_time + span * count;
+            let group = &self.loops[index];
+            // The last iteration's last command end (osu! expansion).
+            let end = group.start_time
+                + group.commands_start()
+                + group.iteration_span() * f64::from(group.count.max(1));
+            self.loops[index].end_time = end;
         }
         self
     }

@@ -43,29 +43,24 @@ impl OsbSprite {
             }
         }
         for loop_group in &self.loops {
-            if time < loop_group.start_time || time > loop_group.end_time {
-                continue;
-            }
-            let span = loop_group.iteration_span();
-            if span <= 0.0 {
-                continue;
-            }
-            // Loop command times are relative to each iteration's start, so
-            // sample at the offset within the current iteration.
-            let local = (time - loop_group.start_time) % span;
-            let iteration_start = time - local;
-            for (kind_index, &kind) in kinds.iter().enumerate() {
-                let priority = kinds.len() - kind_index;
-                if let Some(commands) = loop_group.commands.get(&kind) {
-                    for command in commands {
-                        out.push(candidate_at(
-                            kind,
-                            command,
-                            local,
-                            local,
-                            iteration_start,
-                            priority,
-                        ));
+            // Loop command times are relative to each iteration's start; the
+            // current and previous iterations compete like expanded commands.
+            let (offsets, used) = loop_group.sampling_offsets(time);
+            for &iteration_start in &offsets[..used] {
+                let local = time - iteration_start;
+                for (kind_index, &kind) in kinds.iter().enumerate() {
+                    let priority = kinds.len() - kind_index;
+                    if let Some(commands) = loop_group.commands.get(&kind) {
+                        for command in commands {
+                            out.push(candidate_at(
+                                kind,
+                                command,
+                                local,
+                                local,
+                                iteration_start,
+                                priority,
+                            ));
+                        }
                     }
                 }
             }
@@ -114,17 +109,11 @@ impl OsbSprite {
             consider(commands, time, 0.0);
         }
         for loop_group in &self.loops {
-            if time < loop_group.start_time || time > loop_group.end_time {
-                continue;
-            }
-            let span = loop_group.iteration_span();
-            if span <= 0.0 {
-                continue;
-            }
-            let local = (time - loop_group.start_time) % span;
-            let offset = time - local;
+            let (offsets, used) = loop_group.sampling_offsets(time);
             if let Some(commands) = loop_group.commands.get(&CommandType::Parameter) {
-                consider(commands, local, offset);
+                for &offset in &offsets[..used] {
+                    consider(commands, time - offset, offset);
+                }
             }
         }
         result

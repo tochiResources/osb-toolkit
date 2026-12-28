@@ -309,13 +309,76 @@ impl OsbSprite {
 }
 
 impl Loop {
-    /// One iteration's length: the latest end time among the loop's commands.
+    /// The earliest start time among the loop's commands (relative to the
+    /// loop start; osu!'s `CommandsStartTime`), or 0 when it has none.
+    pub fn commands_start(&self) -> f64 {
+        let start = self
+            .commands
+            .values()
+            .flatten()
+            .map(|command| command.start_time)
+            .fold(f64::INFINITY, f64::min);
+        if start.is_finite() {
+            start
+        } else {
+            0.0
+        }
+    }
+
+    /// One iteration's length, osu!'s `CommandsDuration`: from the earliest
+    /// command start to the latest command end. Iteration `k` plays the
+    /// commands shifted by `start_time + k * iteration_span()`.
     pub fn iteration_span(&self) -> f64 {
-        self.commands
+        let end = self
+            .commands
             .values()
             .flatten()
             .map(|command| command.end_time)
-            .fold(0.0f64, f64::max)
+            .fold(f64::NEG_INFINITY, f64::max);
+        if end.is_finite() {
+            (end - self.commands_start()).max(0.0)
+        } else {
+            0.0
+        }
+    }
+
+    /// The number of iterations played: osu! plays `max(count, 1)`. A loop
+    /// built with `count <= 0` and a finite end time (`loop_`) repeats until
+    /// that end instead.
+    pub fn iterations(&self) -> i32 {
+        if self.count > 0 {
+            return self.count;
+        }
+        let span = self.iteration_span();
+        if self.end_time.is_finite() && span > 0.0 {
+            let window = self.end_time - self.start_time - self.commands_start();
+            return ((window / span).ceil().max(1.0)).min(f64::from(i32::MAX)) as i32;
+        }
+        1
+    }
+
+    /// The time offsets (added to the loop's relative command times) of the
+    /// iterations that decide a value at `time`: the iteration `time` falls
+    /// in, clamped to the played ones, and the one before it. This samples
+    /// the loop exactly as osu!'s expansion into the timeline would: before
+    /// the loop the first iteration's start values apply, after it the last
+    /// iteration's end values hold.
+    pub fn sampling_offsets(&self, time: f64) -> ([f64; 2], usize) {
+        let span = self.iteration_span();
+        let last = f64::from(self.iterations() - 1);
+        let iteration = if span > 0.0 {
+            ((time - self.start_time - self.commands_start()) / span)
+                .floor()
+                .clamp(0.0, last)
+        } else {
+            0.0
+        };
+        let current = self.start_time + iteration * span;
+        if iteration >= 1.0 {
+            ([current - span, current], 2)
+        } else {
+            ([current, current], 1)
+        }
     }
 
     /// The loop's nested command timelines, keyed by command type.

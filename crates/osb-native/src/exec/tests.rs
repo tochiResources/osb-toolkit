@@ -1929,3 +1929,39 @@ fn binary_transport_matches_json_for_operations_that_compose_other_operations() 
         assert_eq!(exec_binary_value(request.clone()), expected, "{request}");
     }
 }
+
+/// Every operation must be reachable by op id too: the WASM and JS SDKs send
+/// binary requests, so an op only the text path knows fails there with
+/// `unknown op`.
+#[test]
+fn every_operation_dispatches_by_op_id() {
+    let mut missing = Vec::new();
+    let mut runtime = crate::runtime::OsbTKRuntime::new(640.0, 480.0);
+    for &(id, op) in crate::op_ids::OPERATIONS {
+        // Same exclusions as the text-path sweep: shared-cache clears and
+        // interactive native dialogs.
+        if matches!(op, "Generator.clearCache" | "AfterEffects.clearCache")
+            || op.starts_with("IO.pick")
+            || op.starts_with("IO.save")
+        {
+            continue;
+        }
+        let request = crate::wire::encode_value_bytes(&serde_json::json!({
+            "opId": id,
+            "filesystem": "memory",
+        }))
+        .unwrap();
+        let (response, _) = super::binary_dispatch_once(&request, Some(id));
+        if !response.contains("unknown op") {
+            continue;
+        }
+        // Runtime-object ops (`Generator.*`, `Sprite.*`…) go through the
+        // runtime's own binary entry point.
+        let frames = crate::runtime::runtime_exec_binary(&mut runtime, &request);
+        let text = String::from_utf8_lossy(&frames);
+        if text.contains("unknown op") || text.contains("unknown runtime op") {
+            missing.push(op);
+        }
+    }
+    assert!(missing.is_empty(), "not dispatched by op id: {missing:?}");
+}

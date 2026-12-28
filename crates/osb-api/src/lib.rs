@@ -140,10 +140,11 @@ pub use request::{
     StartTriggerGroupRequest, TextRequest, TimeRequest,
 };
 pub use response::{
-    AudioDurationResult, BitmapInfo, BoolResult, EasingResult, ErrorResult, FftResult,
-    GroupDiscardResult, GroupFlushResult, GroupIndexesResult, ImportOsbResult, IntResult,
-    LoadBeatmapResult, OkResult, ParseOsbResult, PointListResult, RandomResult, ScalarResult,
-    SeedResult, SpriteCountResult, StringResult, VersionResult,
+    AudioDurationResult, BitmapInfo, BoolResult, EasingResult, EngineConfigureMemoryRequest,
+    ErrorResult, FftResult, GroupDiscardResult, GroupFlushResult, GroupIndexesResult,
+    ImportOsbResult, IntResult, LoadBeatmapResult, MemoryLimits, MemoryRelease, MemoryUsage,
+    OkResult, ParseOsbResult, PointListResult, RandomResult, ScalarResult, SeedResult,
+    SpriteCountResult, StringResult, VersionResult,
 };
 pub use runtime_classes::{
     BeatmapBpmResult, BeatmapCountResult, BeatmapHitObjectCountResult, BeatmapNameRequest,

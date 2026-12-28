@@ -19,6 +19,9 @@ use crate::{conventions, curve, enums, mapset, math, model, request, response, s
     ),
     paths(
         crate::paths::version,
+        crate::paths::engine_memory_usage,
+        crate::paths::engine_configure_memory,
+        crate::paths::engine_release_memory,
         crate::paths::storyboard_field_get_size_compact,
         crate::paths::storyboard_field_get_size_widescreen,
         crate::paths::storyboard_field_get_bounds_compact,
@@ -63,6 +66,7 @@ use crate::{conventions, curve, enums, mapset, math, model, request, response, s
         crate::paths::after_effects_parse_live,
         crate::paths::after_effects_parse_document,
         crate::paths::after_effects_build_aep,
+        crate::paths::after_effects_build_aep_file,
         crate::paths::after_effects_write_aep,
         crate::paths::after_effects_write_aepx,
         crate::paths::after_effects_clear_cache,

@@ -293,6 +293,8 @@ fn builds_an_executable_aep_from_storyboard_and_plan() {
         .iter()
         .find(|layer| layer["name"] == "dot")
         .expect("sprite layer");
+    // osu! samples sprites nearest-neighbour: After Effects' Draft quality.
+    assert_eq!(layer["quality"], "draft", "{layer}");
     let channels = layer["channels"].as_array().unwrap();
     let channel = |property: &str, axis: &str| {
         channels
@@ -738,6 +740,110 @@ fn looping_animation_commands_use_time_remapping_expressions() {
         .find(|sprite| sprite["texturePath"] == "sb/once.png")
         .unwrap();
     assert_eq!(baked_once["animation"]["loopType"], "LoopOnce");
+}
+
+/// Builds `osb` into an `.aep`, parses it back and bakes the composition.
+fn aep_round_trip(
+    osb: &str,
+    options: serde_json::Value,
+) -> (serde_json::Value, serde_json::Value, serde_json::Value) {
+    let mut options = options;
+    options["fps"] = json!(60);
+    options["planOptions"] = json!({ "composition": "Loop", "width": 640, "height": 480 });
+    let document = call(json!({
+        "op": "AfterEffects.buildAep",
+        "storyboard": parse(osb),
+        "options": options
+    }));
+    assert!(document.get("error").is_none(), "{document}");
+    let binary = call(json!({ "op": "AfterEffects.writeAep", "document": document }));
+    assert!(binary["error"].is_null(), "{binary}");
+    let project = call(json!({ "op": "AfterEffects.parseAep", "bytes": binary["bytes"] }));
+    assert!(project.get("error").is_none(), "{project}");
+    let baked = call(json!({
+        "op": "ImportPlan.bakeAeProject",
+        "project": project,
+        "options": { "composition": "(Foreground) Loop" }
+    }));
+    assert!(baked.get("error").is_none(), "{baked}");
+    let sprite = baked["storyboard"]["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .flat_map(|layer| layer["sprites"].as_array().unwrap())
+        .find(|sprite| sprite["texturePath"] == "sb/l.png")
+        .expect("baked loop sprite")
+        .clone();
+    (project, sprite, baked["storyboard"].clone())
+}
+
+const LOOPED_OSB: &str = "[Events]\nSprite,Foreground,Centre,\"sb/l.png\",320,240\n F,0,0,,1\n L,1000,4\n  M,0,0,500,100,100,200,100\n  M,0,500,1000,200,100,100,100\n  F,0,0,1000,1,0.5\n";
+
+#[test]
+fn round_trips_storyboard_loops_through_aep_loop_expressions() {
+    let (project, sprite, storyboard) = aep_round_trip(LOOPED_OSB, json!({}));
+    let expressions: Vec<String> = project["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .flat_map(|item| item["layers"].as_array().cloned().unwrap_or_default())
+        .flat_map(|layer| layer["expressions"].as_array().cloned().unwrap_or_default())
+        .filter_map(|expression| expression["source"].as_str().map(str::to_owned))
+        .filter(|source| source.starts_with("// AeToOsb.loop"))
+        .collect();
+    // Position and opacity each replay the one keyed iteration.
+    assert_eq!(expressions.len(), 2, "{expressions:?}");
+    assert!(
+        expressions[0].contains("[[1000,1000,5000]]"),
+        "{expressions:?}"
+    );
+
+    // The bake's own loop detection may add groups; the kept loop is the
+    // one with the source's four iterations.
+    let group = sprite["loops"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|group| group["count"] == 4)
+        .unwrap_or_else(|| panic!("no 4-iteration loop: {sprite}"));
+    assert!(
+        (group["startTime"].as_f64().unwrap() - 1000.0).abs() < 1.0,
+        "{sprite}"
+    );
+    let commands = group["commands"].as_array().unwrap();
+    let count = |kind: &str| {
+        commands
+            .iter()
+            .filter(|command| command["kind"] == kind)
+            .count()
+    };
+    assert_eq!(count("move"), 2, "{sprite}");
+    // AE keys the fade at the shared 500 ms key too: same values, two segments.
+    assert!(count("fade") >= 1, "{sprite}");
+
+    // The written storyboard keeps the `L` group and samples like the source.
+    let exported = call(json!({ "op": "IO.exportStoryboard", "storyboard": storyboard }));
+    let text = exported["value"].as_str().unwrap_or_default();
+    assert!(text.contains(" L,1000,4"), "{exported}");
+}
+
+#[test]
+fn loop_expressions_can_be_turned_off() {
+    let (project, sprite, _) = aep_round_trip(LOOPED_OSB, json!({ "loopExpressions": false }));
+    let text = project.to_string();
+    assert!(!text.contains("AeToOsb.loop"), "loop expression written");
+    // Expanded: the later iterations come back as top-level keyed moves.
+    let expanded = sprite["commands"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|command| {
+            command["kind"] == "move" && command["startTime"].as_f64().unwrap_or_default() >= 4000.0
+        });
+    let detected = sprite["loops"]
+        .as_array()
+        .is_some_and(|loops| !loops.is_empty());
+    assert!(expanded || detected, "{sprite}");
 }
 
 #[test]
@@ -1420,4 +1526,126 @@ fn generate_options_propagate_cache_resources_scales_and_skip_reports() {
     assert_eq!(sprite["animation"]["frames"], 4, "{sprite}");
     assert_eq!(sprite["scale"]["x"], 2.0, "{sprite}");
     assert_eq!(sprite["scale"]["y"], 2.0, "{sprite}");
+}
+
+#[test]
+fn builds_and_writes_an_aep_in_one_call() {
+    let osb = "[Events]\nSprite,Foreground,Centre,\"dot.png\",100,100\n F,0,0,1000,1,0\n";
+    let options =
+        json!({ "fps": 30, "planOptions": { "composition": "Test", "width": 640, "height": 480 } });
+    let path = std::env::temp_dir()
+        .join(format!("osb-build-file-{}", std::process::id()))
+        .join("nested")
+        .join("out.aep");
+    let written = call(json!({
+        "op": "AfterEffects.buildAepFile",
+        "storyboard": parse(osb),
+        "options": options,
+        "path": path.to_string_lossy(),
+    }));
+    assert!(written.get("error").is_none(), "{written}");
+    assert!(
+        written["report"]["lossless"].as_bool().unwrap(),
+        "{written}"
+    );
+    let bytes = std::fs::read(&path).unwrap();
+    assert_eq!(written["byteLength"].as_u64().unwrap(), bytes.len() as u64);
+    // Same bytes as building and writing in two calls.
+    let document = call(
+        json!({ "op": "AfterEffects.buildAep", "storyboard": parse(osb), "options": options }),
+    );
+    let two_step = call(json!({ "op": "AfterEffects.writeAep", "document": document }));
+    let expected: Vec<u8> = serde_json::from_value(two_step["bytes"].clone()).unwrap();
+    assert_eq!(bytes, expected);
+    let _ = std::fs::remove_dir_all(path.parent().unwrap().parent().unwrap());
+
+    let missing =
+        call(json!({ "op": "AfterEffects.buildAepFile", "storyboard": parse(osb), "path": "" }));
+    assert!(
+        missing["error"].as_str().unwrap().contains("path"),
+        "{missing}"
+    );
+}
+
+#[test]
+fn plans_estimates_and_reduces_straight_from_text() {
+    let osb = "[Events]\nSprite,Background,Centre,\"bg.png\",320,240\n F,0,0,1000,1,0\nSprite,Foreground,Centre,\"a.png\",100,100\n F,0,0,1000,1,0\nSprite,Foreground,Centre,\"b.png\",100,100\n M,0,0,1000,0,0,10,10\nSample,500,0,\"hit.wav\",100\n";
+    let options = json!({ "composition": "Test", "detectLoops": false });
+    let from_text = call(json!({ "op": "ImportPlan.create", "text": osb, "options": options }));
+    let from_model =
+        call(json!({ "op": "ImportPlan.create", "storyboard": parse(osb), "options": options }));
+    assert!(from_text.get("error").is_none(), "{from_text}");
+    assert_eq!(from_text, from_model);
+    let none = call(json!({ "op": "ImportPlan.create" }));
+    assert!(none["error"].as_str().unwrap().contains("`text`"), "{none}");
+
+    let estimate = call(json!({ "op": "ImportPlan.estimate", "plan": from_text }));
+    let per: Vec<(String, u64)> = estimate["perOsbLayer"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|entry| {
+            (
+                entry["id"].as_str().unwrap().to_string(),
+                entry["layers"].as_u64().unwrap(),
+            )
+        })
+        .collect();
+    assert_eq!(
+        per,
+        vec![
+            ("Background".into(), 1),
+            ("Foreground".into(), 2),
+            ("Samples".into(), 1)
+        ],
+        "{estimate}"
+    );
+
+    let settings = json!({ "useFloatForMove": true, "useFloatForTime": true });
+    let reduced = call(
+        json!({ "op": "Optimize.reduceCommands", "text": osb, "detectLoops": false, "exportSettings": settings }),
+    );
+    assert!(reduced.get("storyboard").is_none(), "{reduced}");
+    let model = call(json!({ "op": "Optimize.reduceCommands", "storyboard": parse(osb) }));
+    let exported = call(
+        json!({ "op": "IO.exportStoryboard", "storyboard": model["storyboard"], "exportSettings": settings }),
+    );
+    assert_eq!(reduced["osb"], exported["value"], "{reduced}");
+}
+
+#[test]
+fn bakes_a_live_snapshot_into_osb_text_in_one_call() {
+    let snapshot = golden_snapshot();
+    let project = call(json!({ "op": "AfterEffects.parseLive", "snapshot": snapshot }));
+    let two_step = call(json!({ "op": "ImportPlan.bakeAeProject", "project": project }));
+    assert!(two_step.get("error").is_none(), "{two_step}");
+    let settings = json!({ "useFloatForMove": true });
+    let one_step = call(
+        json!({ "op": "ImportPlan.bakeAeProject", "snapshot": snapshot, "exportSettings": settings }),
+    );
+    assert!(one_step.get("error").is_none(), "{one_step}");
+    assert!(one_step.get("storyboard").is_none());
+    let exported = call(
+        json!({ "op": "IO.exportStoryboard", "storyboard": two_step["storyboard"], "exportSettings": settings }),
+    );
+    assert_eq!(one_step["osb"], exported["value"]);
+    assert_eq!(one_step["report"], two_step["report"]);
+}
+
+#[test]
+fn configures_reports_and_releases_toolkit_memory() {
+    let usage = call(json!({ "op": "Engine.memoryUsage" }));
+    assert!(usage["cacheBytes"].is_u64(), "{usage}");
+    assert!(
+        usage.get("reservedBytes").is_none(),
+        "native targets report no reserved bytes"
+    );
+    let limits = call(json!({ "op": "Engine.configureMemory", "recycleIdleMs": 5000 }));
+    assert_eq!(limits["recycleIdleMs"], 5000);
+    assert_eq!(limits["cacheBytes"], 256u64 * 1024 * 1024);
+    let usage = call(json!({ "op": "Engine.memoryUsage" }));
+    assert_eq!(usage["limits"], limits);
+    let released = call(json!({ "op": "Engine.releaseMemory" }));
+    assert!(released["releasedBytes"].is_u64(), "{released}");
+    call(json!({ "op": "Engine.configureMemory", "recycleIdleMs": 60000 }));
 }

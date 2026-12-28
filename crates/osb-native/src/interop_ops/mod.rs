@@ -20,6 +20,7 @@ macro_rules! request {
 }
 
 mod ae_raster;
+mod aep_blend;
 mod aep_build;
 mod after_effects;
 mod import_plan;
@@ -33,6 +34,7 @@ pub(crate) fn dispatch_direct(op: &str, request: &str) -> Option<String> {
     Some(match op {
         "ImportPlan.create" => import_plan::import_plan_create_request(request),
         "AfterEffects.buildAep" => after_effects::build_aep_request_str(request),
+        "AfterEffects.buildAepFile" => aep_build::build_aep_file_request_str(request),
         "AfterEffects.writeAep" => after_effects::write_aep_request(request),
         "AfterEffects.writeAepx" => after_effects::write_aepx_request(request),
         "AfterEffects.parseDocument" => after_effects::parse_document_request(request),
@@ -84,9 +86,13 @@ pub(crate) fn dispatch_binary(operation_id: u32, request: &[u8]) -> Option<Strin
         },
         OP_AFTER_EFFECTS_BUILD_AEP => match decode(request) {
             Ok(request) => match aep_build::build_aep_typed(request) {
-                Ok(document) => to_json(&after_effects::file_to_wire(document.file())),
+                Ok(document) => to_json(&after_effects::file_into_wire(document.into_file())),
                 Err(error) => error_json(&error),
             },
+            Err(error) => invalid(error),
+        },
+        OP_AFTER_EFFECTS_BUILD_AEP_FILE => match decode(request) {
+            Ok(request) => aep_build::build_aep_file_typed(request),
             Err(error) => invalid(error),
         },
         OP_AFTER_EFFECTS_WRITE_AEP => match decode(request) {
@@ -206,6 +212,7 @@ pub(crate) fn dispatch(op: &str, value: &Value) -> Option<String> {
         "AfterEffects.parseLive" => after_effects::parse_live(value),
         "AfterEffects.parseDocument" => after_effects::parse_document(value),
         "AfterEffects.buildAep" => after_effects::build_aep(value),
+        "AfterEffects.buildAepFile" => aep_build::build_aep_file_request(value),
         "AfterEffects.writeAep" => after_effects::write_aep(value),
         "AfterEffects.writeAepx" => after_effects::write_aepx(value),
         "AfterEffects.clearCache" => after_effects::clear_cache(),

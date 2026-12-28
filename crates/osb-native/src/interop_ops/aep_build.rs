@@ -1,6 +1,6 @@
 //! Build an editable After Effects project from a storyboard/import plan.
 
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeMap, HashMap};
 
 use osb_ae::{
     AeDocument, CompositionSpec, DocumentBuilder, EffectInstance, EffectParamDefault,
@@ -8,7 +8,7 @@ use osb_ae::{
     LayerSpec, MarkerSpec, ProjectConfig, ProjectItem, PropertySpec, SequenceSpec, Timebase,
     TransformSpec,
 };
-use osb_api::after_effects::{AeBuildAepRequest, AeBuildOptions};
+use osb_api::after_effects::{AeBuildAepFileRequest, AeBuildAepRequest, AeBuildOptions};
 use osb_api::import_plan::{ImportPlan, ImportPlanLayer};
 use osb_runtime::storyboarding::{CommandType, OsbSprite};
 
@@ -363,8 +363,13 @@ impl<'a> Assembler<'a> {
         layer.source_id = Some(source_id);
         layer.kind = LayerKind::Av;
         layer.blend_mode = 2;
+        layer.quality = DRAFT_QUALITY;
         layer.video_enabled = true;
         layer.audio_enabled = false;
+        // Collapse transformations so the nested sprites' blend modes (osu!'s
+        // additive `P,A` → Add) composite with the layers beneath the
+        // composition, as in osu!, instead of only within the precomp.
+        layer.collapse_transformations = true;
         layer.transform.position = [
             f64::from(self.comp_width) / 2.0,
             f64::from(self.comp_height) / 2.0,
@@ -396,10 +401,15 @@ impl<'a> Assembler<'a> {
         texture_width: u32,
         texture_height: u32,
     ) -> LayerSpec {
+        // Loops kept as loops are keyed for one iteration (the reduced
+        // sprite) and replayed by a property expression.
+        let (reduced, loop_windows) = self.loop_expressions(sprite);
+        let sprite = reduced.as_ref().unwrap_or(sprite);
         let mut output = LayerSpec::new(self.id(), layer.name.clone());
         output.source_id = Some(source_id);
         output.kind = LayerKind::Av;
-        output.blend_mode = if sprite.additive { 4 } else { 2 };
+        output.blend_mode = super::aep_blend::BLEND_NORMAL;
+        output.quality = DRAFT_QUALITY;
         output.video_enabled = layer.visibility.visible;
         output.audio_enabled = false;
         output.in_ms = if layer.visibility.visible {
@@ -438,8 +448,8 @@ impl<'a> Assembler<'a> {
             ],
             rotation: sprite.initial_rotation.to_degrees(),
             opacity: sprite.initial_opacity * 100.0,
-            position_expression: None,
-            opacity_expression: None,
+            position_expression: loop_expression(&loop_windows[0]),
+            opacity_expression: loop_expression(&loop_windows[4]),
             position_keys: self.channel_keys(
                 sprite,
                 Channel::Position,
@@ -474,9 +484,9 @@ impl<'a> Assembler<'a> {
                 &[sprite.initial_opacity * 100.0],
                 (width, height),
             ),
-            anchor_expression: None,
-            scale_expression: None,
-            rotation_expression: None,
+            anchor_expression: loop_expression(&loop_windows[1]),
+            scale_expression: loop_expression(&loop_windows[2]),
+            rotation_expression: loop_expression(&loop_windows[3]),
         };
         if let Some(animation) = sprite.animation {
             let remap = self.time_remap_property(
@@ -615,6 +625,93 @@ impl<'a> Assembler<'a> {
         self.audio_layer(&layer.name, source_id, start)
     }
 
+    /// Picks the sprite's loops that stay loops in After Effects and returns
+    /// the sprite with those loops cut to one iteration, plus each transform
+    /// channel's loop windows (`[first iteration start, period, end]`, ms) in
+    /// [`LOOP_CHANNELS`] order. A loop qualifies when it plays at least twice,
+    /// holds no `P`/colour/anchor commands (flips, the colour effect and the
+    /// origin anchor cannot carry the expression) and no other command or loop drives its channels
+    /// within its time range, so folding the keyed iteration back into an
+    /// `L` group reproduces the storyboard.
+    fn loop_expressions(&self, sprite: &OsbSprite) -> (Option<OsbSprite>, [Vec<[f64; 3]>; 5]) {
+        let mut windows: [Vec<[f64; 3]>; 5] = Default::default();
+        if !self.options.loop_expressions.unwrap_or(true) || sprite.loops().is_empty() {
+            return (None, windows);
+        }
+        let loops = sprite.loops();
+        let window = |group: &osb_runtime::storyboarding::Loop| {
+            let start = group.start_time + group.commands_start();
+            let span = group.iteration_span();
+            (start, span, start + span * f64::from(group.iterations()))
+        };
+        let touches = |group: &osb_runtime::storyboarding::Loop, channel: Channel| {
+            group
+                .commands()
+                .iter()
+                .any(|(kind, commands)| !commands.is_empty() && command_matches(*kind, channel))
+        };
+        let mut chosen = Vec::new();
+        for (index, group) in loops.iter().enumerate() {
+            let (start, span, end) = window(group);
+            if group.iterations() < 2 || !(span > 0.0) || !end.is_finite() {
+                continue;
+            }
+            let unsupported = group.commands().iter().any(|(kind, commands)| {
+                !commands.is_empty()
+                    && matches!(
+                        kind,
+                        CommandType::Parameter
+                            | CommandType::Color
+                            | CommandType::ColorHsb
+                            | CommandType::Anchor
+                    )
+            });
+            if unsupported {
+                continue;
+            }
+            let channels: Vec<usize> = (0..LOOP_CHANNELS.len())
+                .filter(|&channel| touches(group, LOOP_CHANNELS[channel]))
+                .collect();
+            if channels.is_empty() {
+                continue;
+            }
+            let overlaps = |from: f64, to: f64| from <= end && to >= start;
+            let clash = channels.iter().any(|&channel| {
+                let channel = LOOP_CHANNELS[channel];
+                let commands = sprite.commands().iter().any(|(kind, commands)| {
+                    command_matches(*kind, channel)
+                        && commands
+                            .iter()
+                            .any(|command| overlaps(command.start_time, command.end_time))
+                });
+                let other_loops = loops.iter().enumerate().any(|(other, group)| {
+                    other != index && touches(group, channel) && {
+                        let (from, _, to) = window(group);
+                        overlaps(from, to)
+                    }
+                });
+                commands || other_loops
+            });
+            if clash {
+                continue;
+            }
+            for channel in channels {
+                windows[channel].push([start, span, end]);
+            }
+            chosen.push((index, start + span));
+        }
+        if chosen.is_empty() {
+            return (None, windows);
+        }
+        let mut reduced = sprite.clone();
+        for (index, first_end) in chosen {
+            let group = &mut reduced.loops_mut()[index];
+            group.count = 1;
+            group.end_time = first_end;
+        }
+        (Some(reduced), windows)
+    }
+
     fn channel_keys(
         &self,
         sprite: &OsbSprite,
@@ -622,8 +719,8 @@ impl<'a> Assembler<'a> {
         defaults: &[f64],
         texture_size: (f64, f64),
     ) -> Vec<KeyframeSpec> {
-        let units = self.channel_event_units(sprite, channel);
-        if units.is_empty() {
+        let events = self.channel_events(sprite, channel);
+        if events.is_empty() {
             return Vec::new();
         }
         let timescale = f64::from(self.timebase.timescale.max(1));
@@ -638,21 +735,40 @@ impl<'a> Assembler<'a> {
         let value_at =
             |time: f64| channel_value(sprite, channel, time, dims, defaults, texture_size);
 
+        // Values are read at the exact command times and only the keys are
+        // snapped to frame units: reading at the snapped time can land past a
+        // step (an instant command), which hid the step and made the hold
+        // before it look eased, so it was sampled at every frame. A key takes
+        // the value just after its event when it jumps there: at a loop
+        // restart the ending iteration's command is still active at its end
+        // time, so the value *at* the event is the old one.
+        // Each key keeps the exact time its value was read at, so the
+        // linearity test below is not thrown off by frame snapping.
         let mut keys: BTreeMap<i32, Vec<f64>> = BTreeMap::new();
-        let mut previous_time: Option<f64> = None;
-        for unit in units {
+        let mut exact: BTreeMap<i32, f64> = BTreeMap::new();
+        let mut previous: Option<(f64, f64)> = None;
+        for (unit, (first, last)) in events {
             let time = units_to_ms(unit);
-            let right = value_at(time);
-            if let Some(previous) = previous_time {
-                let before = value_at((time - 0.001).max(previous));
+            let at = value_at(last);
+            let after = value_at(last + 0.001);
+            let (right, right_time) = if values_close(&at, &after) {
+                (at, last)
+            } else {
+                (after, last + 0.001)
+            };
+            if let Some((previous_time, previous_last)) = previous {
+                let before_time = (first - 0.001).max(previous_last);
+                let before = value_at(before_time);
                 if !values_close(&before, &right) {
-                    let held_time = (time - offset_ms).max(previous);
+                    let held_time = (time - offset_ms).max(previous_time);
                     let held_unit = self.timebase.units(held_time);
                     keys.insert(held_unit, before);
+                    exact.insert(held_unit, before_time);
                 }
             }
             keys.insert(unit, right);
-            previous_time = Some(time);
+            exact.insert(unit, right_time);
+            previous = Some((time, last));
         }
 
         // Sample non-linear spans at frame steps so eased storyboard commands
@@ -669,14 +785,20 @@ impl<'a> Assembler<'a> {
             if end_ms - start_ms <= self.frame_ms * 1.25 {
                 continue;
             }
-            let midpoint = (start_ms + end_ms) / 2.0;
-            let sampled = value_at(midpoint);
-            let linear: Vec<f64> = start_value
-                .iter()
-                .zip(end_value.iter())
-                .map(|(a, b)| (a + b) / 2.0)
-                .collect();
-            if values_close(&sampled, &linear) {
+            let exact_start = exact.get(start_unit).copied().unwrap_or(start_ms);
+            let exact_end = exact.get(end_unit).copied().unwrap_or(end_ms);
+            // The quarter points too: `InOut*` easings are point-symmetric,
+            // so their midpoint alone matches a straight line.
+            let eased = [0.25, 0.5, 0.75].iter().any(|fraction| {
+                let sampled = value_at(exact_start + (exact_end - exact_start) * fraction);
+                let linear: Vec<f64> = start_value
+                    .iter()
+                    .zip(end_value.iter())
+                    .map(|(a, b)| a + (b - a) * fraction)
+                    .collect();
+                !values_close(&sampled, &linear)
+            });
+            if !eased {
                 continue;
             }
             let first_frame = (start_ms / self.frame_ms).floor() as i64 + 1;
@@ -698,14 +820,22 @@ impl<'a> Assembler<'a> {
             .collect()
     }
 
-    fn channel_event_units(&self, sprite: &OsbSprite, channel: Channel) -> BTreeSet<i32> {
-        let mut units = BTreeSet::new();
+    /// The channel's command start/end times by frame unit, with the first
+    /// and last exact time (ms) that snapped to each unit.
+    fn channel_events(&self, sprite: &OsbSprite, channel: Channel) -> BTreeMap<i32, (f64, f64)> {
+        let mut units: BTreeMap<i32, (f64, f64)> = BTreeMap::new();
         let mut add = |time_ms: f64| {
             if !time_ms.is_finite() {
                 return;
             }
             let time_ms = time_ms.clamp(0.0, self.duration_ms);
-            units.insert(self.timebase.units(time_ms));
+            units
+                .entry(self.timebase.units(time_ms))
+                .and_modify(|(first, last)| {
+                    *first = first.min(time_ms);
+                    *last = last.max(time_ms);
+                })
+                .or_insert((time_ms, time_ms));
         };
         for (kind, commands) in sprite.commands() {
             if !command_matches(*kind, channel) {
@@ -758,6 +888,45 @@ enum Channel {
     ColorRed,
     ColorGreen,
     ColorBlue,
+}
+
+/// A layer group composition's name for progress messages: `(Overlay) My
+/// Storyboard` reads `(Overlay)`, since every group repeats the storyboard name.
+fn short_group_name(name: &str) -> &str {
+    match name.strip_prefix('(').and_then(|rest| rest.find(')')) {
+        Some(end) => &name[..end + 2],
+        None => name,
+    }
+}
+
+/// The transform channels a loop expression can drive, in the order of
+/// [`Assembler::loop_expressions`]' windows.
+const LOOP_CHANNELS: [Channel; 5] = [
+    Channel::Position,
+    Channel::Anchor,
+    Channel::Scale,
+    Channel::Rotation,
+    Channel::Opacity,
+];
+
+use osb_runtime::import::LOOP_EXPRESSION_TAG;
+
+/// The expression replaying the keyed first iteration of each loop window
+/// (`[first iteration start, period, end]`, ms) the way the runtime samples
+/// loops: from the second iteration until the end, the value is the first
+/// iteration's at the same phase.
+fn loop_expression(windows: &[[f64; 3]]) -> Option<String> {
+    if windows.is_empty() {
+        return None;
+    }
+    let list = windows
+        .iter()
+        .map(|[start, span, end]| format!("[{start},{span},{end}]"))
+        .collect::<Vec<_>>()
+        .join(",");
+    Some(format!(
+        "{LOOP_EXPRESSION_TAG} [{list}]\nvar L=[{list}],t=time*1000,v=value;\nfor(var i=0;i<L.length;i++){{var l=L[i];if(t>=l[0]+l[1]&&t<l[2]){{v=valueAtTime((l[0]+(t-l[0])%l[1])/1000);break;}}}}\nv"
+    ))
 }
 
 fn command_matches(kind: CommandType, channel: Channel) -> bool {
@@ -946,6 +1115,11 @@ fn gain_effect_definitions() -> Vec<EffectParamDefinition> {
     ]
 }
 
+/// After Effects' Draft layer quality (`ldta` quality `1`): nearest-neighbour
+/// sampling, as osu! draws sprites, so scaled-up 1-pixel sprites keep hard
+/// edges instead of fading out under Best quality's bilinear/bicubic filter.
+const DRAFT_QUALITY: u8 = 1;
+
 fn media_file_type(path: &str, image: bool) -> String {
     let extension = path
         .rsplit(['/', '\\'])
@@ -955,7 +1129,8 @@ fn media_file_type(path: &str, image: bool) -> String {
         .to_ascii_lowercase();
     match extension.as_str() {
         "png" => "png!".to_string(),
-        "jpg" | "jpeg" => "jpg!".to_string(),
+        // After Effects' JPEG importer code (its `sspc`/`opti` fourcc).
+        "jpg" | "jpeg" => "ZPEG".to_string(),
         "bmp" => "bmp!".to_string(),
         "webp" => "webp".to_string(),
         "wav" => "wav!".to_string(),
@@ -1030,6 +1205,8 @@ pub(crate) struct BeatmapTimeline {
     pub kiai: Vec<(f64, f64)>,
     /// Breaks (`start`, `end`).
     pub breaks: Vec<(f64, f64)>,
+    /// Editor bookmarks (`[Editor] Bookmarks`).
+    pub bookmarks: Vec<f64>,
 }
 
 impl BeatmapTimeline {
@@ -1087,10 +1264,17 @@ impl BeatmapTimeline {
             .filter(|item| item.end_time > item.start_time)
             .map(|item| (item.start_time, item.end_time))
             .collect();
+        let bookmarks = beatmap
+            .bookmarks
+            .iter()
+            .copied()
+            .filter(|time| time.is_finite())
+            .collect();
         BeatmapTimeline {
             range,
             kiai,
             breaks,
+            bookmarks,
         }
     }
 }
@@ -1150,6 +1334,8 @@ pub(crate) fn merge_markers(mut markers: Vec<MarkerSpec>) -> Vec<MarkerSpec> {
 /// `break` sections.
 struct TimingMarkers {
     audio_start: Option<f64>,
+    /// Add the beatmap's bookmarks as comment-less markers.
+    bookmarks: bool,
     offset: f64,
     timeline: BeatmapTimeline,
 }
@@ -1165,6 +1351,7 @@ impl TimingMarkers {
             .unwrap_or_default();
         TimingMarkers {
             audio_start,
+            bookmarks: options.bookmark_markers.unwrap_or(false),
             offset: audio_start.unwrap_or(plan.time_offset),
             timeline,
         }
@@ -1202,11 +1389,18 @@ impl TimingMarkers {
                 LABEL_LAVENDER,
             ));
         }
+        if self.bookmarks {
+            for &time in &self.timeline.bookmarks {
+                markers.push(MarkerSpec::new(self.at(time), ""));
+            }
+        }
         merge_markers(markers)
     }
 }
 
-fn build_plan(plan: &ImportPlan, options: &AeBuildOptions) -> Result<AeDocument, String> {
+/// Assembles the project's items from the plan. The builder owns everything
+/// it needs, so the caller can drop the plan before building the chunk tree.
+fn assemble_plan(plan: &ImportPlan, options: &AeBuildOptions) -> Result<DocumentBuilder, String> {
     if plan.width <= 0.0
         || plan.height <= 0.0
         || !plan.width.is_finite()
@@ -1236,7 +1430,11 @@ fn build_plan(plan: &ImportPlan, options: &AeBuildOptions) -> Result<AeDocument,
     for group in &plan.structure.groups {
         report(
             "build",
-            format!("composition {} · {} layers", group.name, group.layers.len()),
+            format!(
+                "composition {} · {} layers",
+                short_group_name(&group.name),
+                group.layers.len()
+            ),
         );
         let mut group_layers: Vec<&ImportPlanLayer> = group
             .layers
@@ -1263,7 +1461,12 @@ fn build_plan(plan: &ImportPlan, options: &AeBuildOptions) -> Result<AeDocument,
             let sub_name = format!("{} {}", group.name, chunk_index + 1);
             report(
                 "build",
-                format!("composition {} · chunk {}", sub_name, chunk.len()),
+                format!(
+                    "composition {} {} · {} layers",
+                    short_group_name(&group.name),
+                    chunk_index + 1,
+                    chunk.len()
+                ),
             );
             let sub_layers = build_visual_layers(&mut assembler, chunk);
             let mut sub_comp = assembler.composition(width, height, duration_ms, sub_layers);
@@ -1360,6 +1563,8 @@ fn build_plan(plan: &ImportPlan, options: &AeBuildOptions) -> Result<AeDocument,
         let name = plan.structure.samples_name.clone();
         let mut reference = assembler.layer_reference(&name, samples_id);
         reference.markers = markers;
+        // The hit-sound samples are meant to be heard with the storyboard.
+        reference.audio_enabled = true;
         main_layers.push(reference);
     }
     for (name, comp_id, markers) in group_comps.iter().rev() {
@@ -1406,9 +1611,7 @@ fn build_plan(plan: &ImportPlan, options: &AeBuildOptions) -> Result<AeDocument,
     let mut builder = DocumentBuilder::new();
     builder.config = ProjectConfig::default();
     builder.add_item(root_folder);
-    builder
-        .build()
-        .map_err(|error| format!("AfterEffects.buildAep: {error}"))
+    Ok(builder)
 }
 
 fn build_visual_layers(
@@ -1435,13 +1638,24 @@ fn build_visual_layers(
             let runtime = sprite.to_runtime();
             let (source_id, texture_width, texture_height) =
                 assembler.image_footage(layer, &runtime);
-            output.push(assembler.visual_layer(
-                layer,
-                &runtime,
-                source_id,
-                texture_width,
-                texture_height,
-            ));
+            let visual =
+                assembler.visual_layer(layer, &runtime, source_id, texture_width, texture_height);
+            let out_ms = visual.out_ms.unwrap_or(assembler.duration_ms);
+            let runs = super::aep_blend::blend_runs(&runtime, visual.in_ms, out_ms);
+            // AE blend modes are not keyframable: one layer per additive run.
+            for (index, (start, end, mode)) in runs.iter().copied().enumerate() {
+                let mut piece = visual.clone();
+                if runs.len() > 1 {
+                    if index > 0 {
+                        piece.id = assembler.id();
+                        piece.markers.clear();
+                    }
+                    piece.in_ms = start;
+                    piece.out_ms = Some(end);
+                }
+                piece.blend_mode = mode;
+                output.push(piece);
+            }
         } else if let Some(sample) = &layer.sample {
             if tracking {
                 osb_core::progress::report_with_message(
@@ -1474,6 +1688,36 @@ pub(crate) fn build_aep_request_str(request: &str) -> Result<AeDocument, String>
     build_aep_typed(request)
 }
 
+pub(crate) fn build_aep_file_typed(request: AeBuildAepFileRequest) -> String {
+    let path = request.path;
+    if path.trim().is_empty() {
+        return crate::error_json("AfterEffects.buildAepFile requires `path`");
+    }
+    let document = match build_aep_typed(AeBuildAepRequest {
+        storyboard: request.storyboard,
+        plan: request.plan,
+        options: request.options,
+    }) {
+        Ok(document) => document,
+        Err(error) => return crate::error_json(&error),
+    };
+    super::after_effects::write_document_file(document, path)
+}
+
+pub(super) fn build_aep_file_request(value: &serde_json::Value) -> String {
+    match super::parse_request::<AeBuildAepFileRequest>(value) {
+        Ok(request) => build_aep_file_typed(request),
+        Err(error) => crate::error_json(&error),
+    }
+}
+
+pub(crate) fn build_aep_file_request_str(request: &str) -> String {
+    match serde_json::from_str::<AeBuildAepFileRequest>(request) {
+        Ok(request) => build_aep_file_typed(request),
+        Err(error) => crate::error_json(&error.to_string()),
+    }
+}
+
 pub(crate) fn build_aep_typed(request: AeBuildAepRequest) -> Result<AeDocument, String> {
     let options = request.options.unwrap_or_default();
     let plan = match (request.plan, request.storyboard) {
@@ -1488,7 +1732,12 @@ pub(crate) fn build_aep_typed(request: AeBuildAepRequest) -> Result<AeDocument, 
             return Err("AfterEffects.buildAep requires `storyboard` or `plan`".to_string())
         }
     };
-    build_plan(&plan, &options)
+    let builder = assemble_plan(&plan, &options)?;
+    // The plan can be as large as the project: free it before the chunk tree.
+    drop(plan);
+    builder
+        .build()
+        .map_err(|error| format!("AfterEffects.buildAep: {error}"))
 }
 
 #[cfg(test)]
@@ -1510,6 +1759,28 @@ mod marker_tests {
     }
 
     #[test]
+    fn bookmarks_become_comment_less_markers_only_when_opted_in() {
+        let timeline = BeatmapTimeline {
+            bookmarks: vec![1000.0, 2500.0],
+            ..Default::default()
+        };
+        let markers = |bookmarks: bool| {
+            TimingMarkers {
+                audio_start: None,
+                bookmarks,
+                offset: 0.0,
+                timeline: timeline.clone(),
+            }
+            .for_comp(false, false, Vec::new())
+        };
+        assert!(markers(false).is_empty());
+        let on = markers(true);
+        assert_eq!(on.len(), 2);
+        assert_eq!((on[0].time_ms, on[0].comment.as_str()), (1000.0, ""));
+        assert_eq!(on[1].time_ms, 2500.0);
+    }
+
+    #[test]
     fn merges_markers_at_the_same_time_keeping_imported_first() {
         let mut imported = MarkerSpec::new(0.0, IMPORTED_MARKER);
         imported.cue_params = vec![("mapset".into(), "C:/Songs/1".into())];
@@ -1527,5 +1798,99 @@ mod marker_tests {
             vec![("mapset".into(), "C:/Songs/1".into())]
         );
         assert_eq!(merged[1].comment, END_MARKER);
+    }
+}
+
+#[cfg(test)]
+mod keyframe_tests {
+    use super::*;
+
+    fn keys_for(osb: &str, channel: Channel) -> Vec<KeyframeSpec> {
+        let response = crate::exec(
+            &serde_json::json!({ "op": "ImportPlan.create", "text": osb, "options": { "detectLoops": false } })
+                .to_string(),
+        );
+        let plan: ImportPlan = serde_json::from_str(&response).unwrap();
+        let options = AeBuildOptions {
+            fps: Some(60.0),
+            keyframe_offset_ms: Some(17.0),
+            ..Default::default()
+        };
+        let assembler = Assembler::new(&plan, &options);
+        let sprite = plan.layers[0].sprite.as_ref().unwrap().to_runtime();
+        assembler.channel_keys(&sprite, channel, &[0.0, 0.0, 0.0], (100.0, 100.0))
+    }
+
+    #[test]
+    fn a_hold_ending_in_an_off_frame_step_is_two_keys_not_frame_samples() {
+        // 208612 ms is not on a 60 fps frame: the step to 0 snaps a few ms later.
+        let keys = keys_for(
+            "[Events]\nSprite,Background,Centre,\"p.png\",0,0\n F,0,1000,2000,0,0.9\n F,0,208612,,0,0\n",
+            Channel::Opacity,
+        );
+        assert!(keys.len() <= 5, "{} keys", keys.len());
+        let held = keys.iter().rev().nth(1).unwrap();
+        assert!((held.value[0] - 90.0).abs() < 1e-6, "{held:?}");
+        assert_eq!(keys.last().unwrap().value[0], 0.0);
+    }
+
+    #[test]
+    fn looped_linear_moves_stay_at_their_endpoint_keys() {
+        let keys = keys_for(
+            "[Events]\nSprite,Background,Centre,\"p.png\",0,0\n L,204112,5\n  M,0,0,11636,271.5992,158.1573,410.1003,300\n",
+            Channel::Position,
+        );
+        // Two keys per iteration plus a held key at each restart.
+        assert!(keys.len() <= 16, "{} keys", keys.len());
+        let restart = keys
+            .iter()
+            .find(|key| key.time_ms > 204112.0 + 11636.0 - 1.0)
+            .unwrap();
+        // Each iteration restarts at the first iteration's start position.
+        assert!(
+            (restart.value[0] - keys[0].value[0]).abs() < 1e-3,
+            "{restart:?}"
+        );
+    }
+
+    #[test]
+    fn composition_references_collapse_so_additive_blends_through() {
+        let response = crate::exec(
+            &serde_json::json!({ "op": "ImportPlan.create", "text": "[Events]\nSprite,Background,Centre,\"p.png\",0,0\n F,0,0,1000,1\n" })
+                .to_string(),
+        );
+        let plan: ImportPlan = serde_json::from_str(&response).unwrap();
+        let options = AeBuildOptions::default();
+        let mut assembler = Assembler::new(&plan, &options);
+        let reference = assembler.layer_reference("(Background) sb", 7);
+        assert!(reference.collapse_transformations);
+    }
+
+    #[test]
+    fn every_easing_is_keyed_with_its_shape() {
+        // osu! easing ids 1..=34; ids 0 (linear) stays at two keys.
+        for easing in 1..=34 {
+            let keys = keys_for(
+                &format!(
+                    "[Events]\nSprite,Background,Centre,\"p.png\",0,0\n F,{easing},1000,2000,0,1\n"
+                ),
+                Channel::Opacity,
+            );
+            assert!(keys.len() > 4, "easing {easing}: {} keys", keys.len());
+        }
+        let linear = keys_for(
+            "[Events]\nSprite,Background,Centre,\"p.png\",0,0\n F,0,1000,2000,0,1\n",
+            Channel::Opacity,
+        );
+        assert!(linear.len() <= 3, "{} keys", linear.len());
+    }
+
+    #[test]
+    fn fast_short_linear_moves_are_not_frame_sampled() {
+        let keys = keys_for(
+            "[Events]\nSprite,Background,Centre,\"p.png\",0,0\n M,0,156112,156226,541.1324,219.3396,528.1212,221.4666\n M,0,156226,156339,528.1212,221.4666,492.249,227.8938\n",
+            Channel::Position,
+        );
+        assert_eq!(keys.len(), 3, "{keys:?}");
     }
 }

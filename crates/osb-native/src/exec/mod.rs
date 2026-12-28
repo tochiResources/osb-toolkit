@@ -65,6 +65,7 @@ fn is_math_op(op: &str) -> bool {
 
 /// Runs a byte-carrying IO request with the blob kept out of JSON.
 pub fn exec_blob(request: &str, input: &[u8]) -> (String, Vec<u8>) {
+    let _op = crate::memory::OpGuard::begin();
     let value: Value = match serde_json::from_str(request) {
         Ok(value) => value,
         Err(error) => return (error_json(&error.to_string()), Vec::new()),
@@ -169,6 +170,7 @@ fn direct_interop_request(request: &str) -> Option<String> {
 }
 
 pub fn exec(request: &str) -> String {
+    let _op = crate::memory::OpGuard::begin();
     if let Some(result) = export_storyboard_direct(request) {
         return result;
     }
@@ -219,7 +221,8 @@ pub(crate) fn try_exec_binary_typed(
 
 /// Operations whose JSON text `exec` handles before building a value tree.
 pub(crate) fn has_direct_text_path(operation: &str) -> bool {
-    const DIRECT_TEXT_OPS: [&str; 7] = [
+    const DIRECT_TEXT_OPS: [&str; 8] = [
+        "AfterEffects.buildAepFile",
         "IO.exportStoryboard",
         "IO.exportStoryboardSync",
         "ImportPlan.create",
@@ -366,6 +369,7 @@ fn binary_payload_frame<T: serde::Serialize>(kind: u8, value: &T) -> Vec<u8> {
 /// Opens a raw pull session for a binary wire request: the operation runs once
 /// and its progress/result frames are buffered for `call_next` to pull.
 pub fn call_open(request: &[u8]) -> Vec<u8> {
+    let _op = crate::memory::OpGuard::begin();
     let head = match crate::wire_de::request_head(request) {
         Ok(head) => head,
         Err(error) => return binary_error_kind_frame(&error),
@@ -407,6 +411,7 @@ pub fn call_close(session: u32) -> Vec<u8> {
 }
 
 fn run_binary(request: &[u8], on_frame: Option<Box<dyn FnMut(&[u8]) + 'static>>) -> Vec<u8> {
+    let _op = crate::memory::OpGuard::begin();
     let head = match crate::wire_de::request_head(request) {
         Ok(head) => head,
         Err(error) => return binary_error_frame(&error),
@@ -464,6 +469,7 @@ pub fn exec_binary_with_progress(request: &[u8], on_frame: impl FnMut(&[u8]) + '
 }
 
 pub fn exec_value(value: Value) -> String {
+    let _op = crate::memory::OpGuard::begin();
     let _filesystem = match request_filesystem(&value) {
         Ok(context) => osb_core::io::with_filesystem(context),
         Err(error) => return error_json(&error),
@@ -492,6 +498,14 @@ pub fn exec_value(value: Value) -> String {
             version: env!("CARGO_PKG_VERSION").to_string(),
         }),
         "Engine.wireProtocol" => to_json(&crate::wire::WireProtocolInfo::current()),
+        "Engine.memoryUsage" => to_json(&crate::memory::usage()),
+        "Engine.configureMemory" => {
+            match parse_request::<osb_api::EngineConfigureMemoryRequest>(&value) {
+                Ok(update) => to_json(&crate::memory::configure(update)),
+                Err(error) => error_json(&error),
+            }
+        }
+        "Engine.releaseMemory" => to_json(&crate::memory::release()),
         "StoryboardField.getSizeCompact" => {
             to_json(&osb_runtime::common::StoryboardField::SIZE_COMPACT)
         }

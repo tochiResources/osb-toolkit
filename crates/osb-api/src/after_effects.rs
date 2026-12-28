@@ -187,10 +187,23 @@ pub struct AeBuildOptions {
     /// shared command boundary so both keys survive frame snapping (default `0.5`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub keyframe_offset_ms: Option<f64>,
+    /// Keep storyboard loops (`L` groups) as loops (default `true`): the first
+    /// iteration is keyed and a property expression tagged
+    /// `// AeToOsb.loop` repeats it, so baking the project back restores the
+    /// `L` group. Loops that share a channel with other commands in their time
+    /// range, or that hold `P`/colour commands, are always expanded into
+    /// keyframes. `false` expands every loop.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub loop_expressions: Option<bool>,
     /// The beatmap (`.osu`) whose hit objects give the `AeToOsb.start` (first
     /// hit object) and `AeToOsb.end` (last hit object end) composition markers.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub beatmap_path: Option<String>,
+    /// Add the `beatmapPath` beatmap's editor bookmarks as comment-less
+    /// markers on every composition, for segmenting the timeline (default
+    /// `false`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bookmark_markers: Option<bool>,
     /// Extra cue-point parameters for the `AeToOsb.imported` marker on the
     /// storyboard's main composition (for example `artist`, `title`). The marker
     /// always carries `mapset` (the mapset folder) when `mapsetPath` is set.
@@ -212,6 +225,36 @@ pub struct AeBuildAepRequest {
     /// Build options.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub options: Option<AeBuildOptions>,
+}
+
+/// `AfterEffects.buildAepFile`: build an `.aep` from a storyboard or an import
+/// plan and write it to `path` in one call, without returning the document.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AeBuildAepFileRequest {
+    /// The storyboard model to plan and convert (alternative to `plan`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub storyboard: Option<crate::storyboard::Storyboard>,
+    /// An already planned import (alternative to `storyboard`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub plan: Option<crate::import_plan::ImportPlan>,
+    /// Build options.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub options: Option<AeBuildOptions>,
+    /// The `.aep` file to write. Missing parent folders are created.
+    pub path: String,
+}
+
+/// The result of `AfterEffects.buildAepFile`.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AeBuildAepFileResult {
+    /// The written file.
+    pub path: String,
+    /// The size of the written file in bytes.
+    pub byte_length: u64,
+    /// What the write changed, dropped or could not represent.
+    pub report: AeReport,
 }
 
 /// `AfterEffects.writeAep` / `AfterEffects.writeAepx`: serialise a document.

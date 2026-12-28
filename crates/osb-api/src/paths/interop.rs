@@ -63,6 +63,18 @@ pub(crate) fn after_effects_build_aep() {}
 
 #[utoipa::path(
     post,
+    path = "/bridge/AfterEffects.buildAepFile",
+    tag = "AfterEffects",
+    operation_id = "AfterEffects.buildAepFile",
+    description = "Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.",
+    request_body = crate::after_effects::AeBuildAepFileRequest,
+    responses((status = 200, description = "The written path, size and loss report", body = crate::after_effects::AeBuildAepFileResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn after_effects_build_aep_file() {}
+
+#[utoipa::path(
+    post,
     path = "/bridge/AfterEffects.writeAep",
     tag = "AfterEffects",
     operation_id = "AfterEffects.writeAep",

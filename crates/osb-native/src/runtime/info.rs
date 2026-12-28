@@ -292,22 +292,12 @@ pub(super) fn sprite_easing_at(runtime: &OsbTKRuntime, value: &Value, op: &str) 
         }
     }
     for loop_group in sprite.loops() {
-        if time < loop_group.start_time || time > loop_group.end_time {
-            continue;
-        }
-        let span = loop_group.iteration_span();
-        if span <= 0.0 {
-            continue;
-        }
-        let local = if time >= loop_group.end_time {
-            span
-        } else {
-            (time - loop_group.start_time) % span
-        };
-        let offset = time - local;
-        for (command_type, commands) in loop_group.commands() {
-            for command in commands {
-                consider(*command_type, command, local, offset);
+        let (offsets, used) = loop_group.sampling_offsets(time);
+        for &offset in &offsets[..used] {
+            for (command_type, commands) in loop_group.commands() {
+                for command in commands {
+                    consider(*command_type, command, time - offset, offset);
+                }
             }
         }
     }
