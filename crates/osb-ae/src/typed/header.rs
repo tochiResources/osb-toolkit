@@ -16,7 +16,7 @@ impl Rational {
     }
 
     pub fn to_f64(&self) -> Option<f64> {
-        (self.den != 0).then(|| self.num as f64 / self.den as f64)
+        (self.den != 0).then_some(self.num as f64 / self.den as f64)
     }
 
     pub fn reduced(&self) -> Option<Self> {

@@ -361,7 +361,7 @@ impl<'f, 'a: 'f> EffectParam<'f, 'a> {
             | ParamKind::IntSlider => values.first().copied().map(ParamValue::Number),
             ParamKind::Checkbox => values.first().map(|value| ParamValue::Bool(*value != 0.0)),
             ParamKind::Point => {
-                let [x, y] = *values.as_slice().first_chunk::<2>()?;
+                let [x, y] = *values.first_chunk::<2>()?;
                 Some(ParamValue::Point([x, y]))
             }
             ParamKind::Popup => {
@@ -371,7 +371,7 @@ impl<'f, 'a: 'f> EffectParam<'f, 'a> {
                     .then(|| ParamValue::Index(index.round() as u32))
             }
             ParamKind::Color => {
-                let [a, r, g, b] = *values.as_slice().first_chunk::<4>()?;
+                let [a, r, g, b] = *values.first_chunk::<4>()?;
                 Some(ParamValue::Argb([
                     a / 255.0,
                     r / 255.0,

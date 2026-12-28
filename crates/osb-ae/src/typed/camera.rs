@@ -19,7 +19,7 @@ impl<'f, 'a: 'f> Layer<'f, 'a> {
             return None;
         };
         let values = position.static_value()?;
-        let stored = *values.as_slice().first_chunk::<3>()?;
+        let stored = *values.first_chunk::<3>()?;
         let header = position.header()?;
         let derived = header.get(76) == Some(&1)
             && header.get(77) == Some(&1)
