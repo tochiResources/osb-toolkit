@@ -7,9 +7,10 @@
  */
 import type { Disposable, Json } from '../types/runtime.js';
 import { createNativeRuntime } from './wasm.js';
+export type { WasmRecycleEvent } from './wasm.js';
 
 export { nodeRequire } from './require.js';
-export { initializeWasm, invoke, invokeBlob, RawClient, RawGenerator, RawSession, TypedSession } from './wasm.js';
+export { initializeWasm, invoke, onWasmRecycle, recycleWasm, resetWasm, wasmMemoryBytes, invokeBlob, RawClient, RawGenerator, RawSession, TypedSession } from './wasm.js';
 export {
   decodeWireFrames,
   decodeWireValue,

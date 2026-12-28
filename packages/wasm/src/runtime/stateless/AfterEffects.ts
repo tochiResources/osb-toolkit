@@ -15,6 +15,13 @@ export class AfterEffects {
   }
 
   /**
+   * Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+   */
+  static buildAepFile(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'AfterEffects.buildAepFile' });
+  }
+
+  /**
    * Clear the shared memory and disk cache used by After Effects baking and generator caching.
    */
   static clearCache(request: StatelessRequest = {}): Json {

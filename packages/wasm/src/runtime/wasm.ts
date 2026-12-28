@@ -81,6 +81,17 @@ function ensureWireProtocol(module: typeof Wasm & WasmBinaryModule): void {
 }
 
 function invokeBinary(prepared: Json, onProgress?: (event: ProgressEvent) => void): Json {
+  beginCall();
+  try {
+    const result = invokeBinaryOnce(prepared, onProgress);
+    noteMemoryResult(prepared, result);
+    return result;
+  } finally {
+    endCall();
+  }
+}
+
+function invokeBinaryOnce(prepared: Json, onProgress?: (event: ProgressEvent) => void): Json {
   const module = wasm() as typeof Wasm & WasmBinaryModule;
   if (typeof module.execBinary !== 'function') {
     throw new Error('The loaded WASM runtime does not expose the binary bridge transport.');
@@ -418,6 +429,202 @@ function runtimeFrameResult(resultBytes: Uint8Array): Json {
 
 let loaded: typeof Wasm | undefined;
 let loadingAsync: Promise<void> | undefined;
+/** Whether the runtime was loaded through the async loader (`initializeWasm`). */
+let loadedAsync = false;
+/** The old instance, still served while an async recycle loads its replacement. */
+let recyclingFrom: typeof Wasm | undefined;
+
+// --- Memory recycling ------------------------------------------------------
+//
+// WASM linear memory never shrinks. Mirroring the toolkit's memory limits
+// (`Engine.configureMemory`), the loader restarts an idle instance that has
+// reserved at least `recycleBytes` once no call ran for `recycleIdleMs`, unless
+// it holds open handles (SQLite databases, streams, sessions). The configured
+// limits are applied again to the fresh instance.
+
+interface MemoryLimitsMirror {
+  cacheBytes: number;
+  recycleBytes: number;
+  recycleIdleMs: number;
+}
+
+const memoryLimits: MemoryLimitsMirror = {
+  cacheBytes: 256 * 1024 * 1024,
+  recycleBytes: 1024 * 1024 * 1024,
+  recycleIdleMs: 60_000,
+};
+/** The last `Engine.configureMemory` request, replayed on a fresh instance. */
+let memoryUpdate: Record<string, unknown> | undefined;
+let callsInFlight = 0;
+let recycleTimer: ReturnType<typeof setTimeout> | undefined;
+let recycleListener: ((event: WasmRecycleEvent) => void) | undefined;
+
+/** What a memory recycle did, for {@link onWasmRecycle}. */
+export interface WasmRecycleEvent {
+  /** The reserved linear memory released, in bytes. */
+  releasedBytes: number;
+}
+
+/** Calls `listener` after each automatic recycle (pass `undefined` to stop). */
+export function onWasmRecycle(listener: ((event: WasmRecycleEvent) => void) | undefined): void {
+  recycleListener = listener;
+}
+
+function beginCall(): void {
+  callsInFlight += 1;
+  if (recycleTimer !== undefined) {
+    clearTimeout(recycleTimer);
+    recycleTimer = undefined;
+  }
+}
+
+function endCall(): void {
+  callsInFlight = Math.max(0, callsInFlight - 1);
+  if (callsInFlight > 0) return;
+  scheduleRecycle();
+}
+
+function scheduleRecycle(): void {
+  const { recycleBytes, recycleIdleMs } = memoryLimits;
+  if (recycleTimer !== undefined) clearTimeout(recycleTimer);
+  recycleTimer = undefined;
+  if (!(recycleBytes > 0) || !(recycleIdleMs > 0) || !loaded) return;
+  if (wasmMemoryBytes() < recycleBytes) return;
+  const timer = setTimeout(() => {
+    recycleTimer = undefined;
+    void recycleIfIdle();
+  }, recycleIdleMs);
+  (timer as { unref?: () => void }).unref?.();
+  recycleTimer = timer;
+}
+
+function operationOf(prepared: Json): string {
+  if (typeof prepared !== 'object' || prepared === null || Array.isArray(prepared)) return '';
+  const fields = prepared as Record<string, unknown>;
+  if (typeof fields.op === 'string') return fields.op;
+  if (fields.opId === wireOpId('Engine.configureMemory')) return 'Engine.configureMemory';
+  if (fields.opId === wireOpId('Engine.memoryUsage')) return 'Engine.memoryUsage';
+  return '';
+}
+
+function mirrorLimits(value: unknown): void {
+  if (typeof value !== 'object' || value === null) return;
+  const limits = value as Record<string, unknown>;
+  for (const key of ['cacheBytes', 'recycleBytes', 'recycleIdleMs'] as const) {
+    const next = Number(limits[key]);
+    if (Number.isFinite(next) && next >= 0) memoryLimits[key] = next;
+  }
+}
+
+function noteMemoryResult(prepared: Json, result: Json): void {
+  const op = operationOf(prepared);
+  if (op === 'Engine.configureMemory') {
+    const { op: _op, opId: _opId, ...update } = prepared as Record<string, unknown>;
+    memoryUpdate = { ...memoryUpdate, ...update };
+    mirrorLimits(result);
+  } else if (op === 'Engine.memoryUsage') {
+    mirrorLimits((result as { limits?: unknown } | null)?.limits);
+  }
+}
+
+/** Applies the configured memory limits to a freshly loaded instance. */
+function replayMemoryLimits(): void {
+  if (!memoryUpdate) return;
+  invokeBinaryOnce(prepareBridgeRequest(withWireOpId({ op: 'Engine.configureMemory', ...memoryUpdate })));
+}
+
+async function recycleIfIdle(): Promise<void> {
+  if (callsInFlight > 0 || !loaded || recyclingFrom) return;
+  const before = wasmMemoryBytes();
+  if (before < memoryLimits.recycleBytes) return;
+  let openHandles = 0;
+  try {
+    const usage = invokeBinaryOnce(
+      prepareBridgeRequest(withWireOpId({ op: 'Engine.memoryUsage' }))
+    ) as { openHandles?: number } | null;
+    openHandles = Number(usage?.openHandles ?? 0);
+  } catch {
+    // A trapped instance cannot report; recycling it is the right call.
+  }
+  if (openHandles > 0) return;
+  await recycleWasm();
+  recycleListener?.({ releasedBytes: Math.max(0, before - wasmMemoryBytes()) });
+}
+
+/**
+ * Replaces the WASM instance with a fresh one now (the automatic recycle does
+ * this when idle). Loaded through the async loader, the old instance keeps
+ * serving calls until its replacement is ready. Open handles (SQLite
+ * databases, streams, sessions) do not carry over.
+ */
+export async function recycleWasm(): Promise<void> {
+  if (recycleTimer !== undefined) clearTimeout(recycleTimer);
+  recycleTimer = undefined;
+  const wasAsync = loadedAsync;
+  const old = loaded;
+  resetWasm();
+  if (!wasAsync) return;
+  recyclingFrom = old;
+  try {
+    await initializeWasm();
+  } finally {
+    recyclingFrom = undefined;
+  }
+}
+/** The resolved module id `loaded` was required from, to drop it on reset. */
+let loadedId: string | undefined;
+
+type ResolvingRequire = {
+  resolve?: (id: string) => string;
+  cache?: Record<string, unknown>;
+};
+
+function rememberLoadedId(require: unknown, candidate: string): void {
+  try {
+    loadedId = (require as ResolvingRequire).resolve?.(candidate);
+  } catch {
+    loadedId = undefined;
+  }
+}
+
+/**
+ * Drops the loaded WASM runtime, so the next `initialize()` (or runtime call)
+ * starts a fresh instance with new linear memory. WASM memory only grows, so a
+ * long-lived host recycles the runtime to give a memory peak back, or to
+ * recover after a trap (`unreachable`, out of memory) leaves the instance
+ * unusable. Objects made by the old runtime keep using it until they are
+ * collected; runtime handles (open SQLite databases, sessions) do not carry
+ * over. Call it only while no runtime call is in flight.
+ */
+export function resetWasm(): void {
+  const scope = globalThis as WasmScope;
+  if (scope.__osbtk_wasm === loaded) delete scope.__osbtk_wasm;
+  loaded = undefined;
+  loadedAsync = false;
+  if (loadedId) {
+    const require = nodeRequire((import.meta as { url?: string }).url) as
+      | ResolvingRequire
+      | undefined;
+    if (require?.cache) delete require.cache[loadedId];
+    loadedId = undefined;
+  }
+}
+
+/** The loaded WASM runtime's linear memory size in bytes (0 when unknown). */
+export function wasmMemoryBytes(): number {
+  if (!loaded) return 0;
+  const read = (loaded as { __osbtk_memory_bytes?: () => number }).__osbtk_memory_bytes;
+  if (typeof read === 'function') return read();
+  // The synchronous loader exposes no memory handle: ask the runtime.
+  try {
+    const usage = invokeBinaryOnce(
+      prepareBridgeRequest(withWireOpId({ op: 'Engine.memoryUsage' }))
+    ) as { reservedBytes?: number } | null;
+    return Number(usage?.reservedBytes ?? 0);
+  } catch {
+    return 0;
+  }
+}
 
 function describeError(error: unknown): string {
   if (error instanceof Error) {
@@ -480,6 +687,7 @@ function loadWasm(): typeof Wasm {
     try {
       const module = require(candidate) as typeof Wasm;
       loaded = module;
+      rememberLoadedId(require, candidate);
       scope.__osbtk_wasm = module;
       return module;
     } catch (error) {
@@ -513,6 +721,8 @@ export async function initializeWasm(): Promise<void> {
       }
     }
     loaded = preloaded;
+    loadedAsync = true;
+    replayMemoryLimits();
     return;
   }
   if (loadingAsync) return loadingAsync;
@@ -542,7 +752,10 @@ export async function initializeWasm(): Promise<void> {
         }
         await init.call(module);
         loaded = module as typeof Wasm;
+        loadedAsync = true;
+        rememberLoadedId(require, candidate);
         scope.__osbtk_wasm = module as typeof Wasm;
+        replayMemoryLimits();
         return;
       } catch (error) {
         throw new Error(
@@ -561,7 +774,10 @@ export async function initializeWasm(): Promise<void> {
 }
 
 function wasm(): typeof Wasm {
-  loaded ??= loadWasm();
+  if (loaded) return loaded;
+  if (recyclingFrom) return recyclingFrom;
+  loaded = loadWasm();
+  replayMemoryLimits();
   return loaded;
 }
 
