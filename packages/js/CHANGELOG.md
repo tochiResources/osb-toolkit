@@ -1,8 +1,290 @@
 # Changelog
 
-## 0.15.0 (December 2026)
+## 0.18.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary><strong>BREAKING CHANGES</strong></summary>
+
+#### Js
+<ul>
+<li>
+<details>
+<summary>Remove the static default client singleton (<a href="https://github.com/tochiResources/osb-toolkit/commit/0d3bd23f121328242d32061b3a7639b21379a3ea">#0d3bd23</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Entry points no longer create and export a default client on import. Call createClient() from a synchronous entry point (or await createClient() from an /async entry point) to create a client instance; the stateless classes remain exported directly. Tests, examples and docs now create clients explicitly.
+
+</details>
+</li>
+</ul>
+
+#### Sdk
+<ul>
+<li>
+<details>
+<summary>Route byte-carrying IO payloads over a raw binary transport (<a href="https://github.com/tochiResources/osb-toolkit/commit/f9d42010b7b022a2f3c3f70b7acc49a203a23678">#f9d4201</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- IO read/write/append/blob and stream chunk operations now pass their payload bytes outside JSON through osbtk_exec_blob/exec_blob/execBlob instead of JSON number arrays. This is a breaking transport change across the native C ABI, Rust/Node/WASM bridges, C#/Java/TypeScript/C++ clients and the C++ nested vector serializers.
+
+</details>
+</li>
+</ul>
+
+</details>
+
+<details>
+<summary>New features</summary>
+
+#### Wasm
+- Recycle an idle WASM runtime past its memory limit and expose `resetRuntime` ([#15f8b1f](https://github.com/tochiResources/osb-toolkit/commit/15f8b1f) by [T0chi](https://github.com/T0chi))
+
+#### Api
+- Export storyboard `segments` and frames at `time`/`times` from the media exports ([#3ca152d](https://github.com/tochiResources/osb-toolkit/commit/3ca152d) by [T0chi](https://github.com/T0chi))
+- Move `Beatmap.hitObjectPositionAt` to `OsuPlayfield.hitObjectPositionAt` ([#a3508d1](https://github.com/tochiResources/osb-toolkit/commit/a3508d1) by [T0chi](https://github.com/T0chi))
+- Expose beatmap positions, GPU adapters and save pickers ([#506e639](https://github.com/tochiResources/osb-toolkit/commit/506e639) by [T0chi](https://github.com/T0chi))
+
+#### Runtime
+- Decode more audio formats and keep originals behind After Effects WAV copies ([#0628bde](https://github.com/tochiResources/osb-toolkit/commit/0628bde) by [T0chi](https://github.com/T0chi))
+
+#### Js
+- Route SDK and raw IO over binary frames ([#a712c08](https://github.com/tochiResources/osb-toolkit/commit/a712c08) by [T0chi](https://github.com/T0chi))
+- Make generated TypeScript SDK synchronous ([#d78ab47](https://github.com/tochiResources/osb-toolkit/commit/d78ab47) by [T0chi](https://github.com/T0chi))
+- Add `/native` Node-API entry and `osb-native-js` addon ([#d763c27](https://github.com/tochiResources/osb-toolkit/commit/d763c27) by [T0chi](https://github.com/T0chi))
+
+#### Release
+- Ship versioned native JS libraries and progress-aware clients ([#64a4ceb](https://github.com/tochiResources/osb-toolkit/commit/64a4ceb) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Bug fixes</summary>
+
+#### Native
+- Render storyboard colour, looping sequences and project audio caches ([#7549bdd](https://github.com/tochiResources/osb-toolkit/commit/7549bdd) by [T0chi](https://github.com/T0chi))
+
+#### Js
+<ul>
+<li>
+<details>
+<summary>Treat arrays of byte chunks as chunk iterables (<a href="https://github.com/tochiResources/osb-toolkit/commit/da8ce612f70519255da4440f8c4de54979eab018">#da8ce61</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Only interpret an array source as numeric bytes when every element is a number; arrays of Uint8Array chunks now stream their actual bytes through write, append and stream helpers. Remove the dead sync branch in ioWriteDataWith and add coverage for stream and write append variants.
+
+</details>
+</li>
+</ul>
+<ul>
+<li>
+<details>
+<summary>Keep /native on the real filesystem without the addon (<a href="https://github.com/tochiResources/osb-toolkit/commit/9c1286f5cbcff94b66e2c47374373c4e29858a87">#9c1286f</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Restore the Node filesystem host in the /native entry so an unavailable node-API addon falls back to NodeIO instead of silently using the in-memory BrowserIO host. Add a dist-level test that removes the addon from a copied bundle and verifies writes land on disk.
+
+</details>
+</li>
+</ul>
+
+#### Wasm
+<ul>
+<li>
+<details>
+<summary>Support Node 17 ESM without polluting browser bundles (<a href="https://github.com/tochiResources/osb-toolkit/commit/61095631182a2203b9ebc8ad10b72ac50a3f1417">#6109563</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Load module.createRequire at ESM startup only on older Node hosts instead of mistaking Rolldown's __require shim for a real require, and keep static node: imports out of every ESM chunk. Add ESM coverage that disables process.getBuiltinModule, scans dist chunks for static Node imports, and share the Node require helper with the JS native entry.
+
+</details>
+</li>
+</ul>
+
+</details>
+
+<details>
+<summary>Performance</summary>
+
+#### Native
+- Decode wire requests in one pass and dispatch pure runtime operations directly ([#c0ae16c](https://github.com/tochiResources/osb-toolkit/commit/c0ae16c) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Refactors</summary>
+
+#### Sdk
+- Move storyboard examples onto public SDK APIs ([#7fbc403](https://github.com/tochiResources/osb-toolkit/commit/7fbc403) by [T0chi](https://github.com/T0chi))
+
+#### Runtime
+- Limit `WorldSpace` to scale, size and matrices ([#3dd192f](https://github.com/tochiResources/osb-toolkit/commit/3dd192f) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Documentation</summary>
+
+- Refresh guides and regenerate example pages ([#e2c3f6a](https://github.com/tochiResources/osb-toolkit/commit/e2c3f6a) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Tests</summary>
+
+- Clean up test artifacts on exit and failures ([#a71a4a7](https://github.com/tochiResources/osb-toolkit/commit/a71a4a7) by [T0chi](https://github.com/T0chi))
+
+#### Js
+- Expect `@deltabox/toolchain` ^3.4.3 in the generated layout test ([#bcc0c39](https://github.com/tochiResources/osb-toolkit/commit/bcc0c39) by [T0chi](https://github.com/T0chi))
+- Align `CubicBezierEasing` progress expectation ([#98cf706](https://github.com/tochiResources/osb-toolkit/commit/98cf706) by [T0chi](https://github.com/T0chi))
+
+#### Core
+- Bundle storyboard fixture mapsets and update paths ([#bed3237](https://github.com/tochiResources/osb-toolkit/commit/bed3237) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Build system</summary>
+
+#### Deps-dev
+- Sync package toolchain manifests to `@deltabox/toolchain` 3.4.3 ([#d5b73f9](https://github.com/tochiResources/osb-toolkit/commit/d5b73f9) by [T0chi](https://github.com/T0chi))
+
+#### Js
+- Load the shared `osb_native` library instead of the `osb-native-js` copy ([#fc4dc60](https://github.com/tochiResources/osb-toolkit/commit/fc4dc60) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Chores</summary>
+
+<ul>
+<li>
+<details>
+<summary>Apply workspace formatter (<a href="https://github.com/tochiResources/osb-toolkit/commit/604a4c2bda846ec75ddadc8973c9be4b62ea4abf">#604a4c2</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Run yarn fmt over the workspace sources touched by recent changes.
+
+</details>
+</li>
+</ul>
+
+#### Sdk
+<ul>
+<li>
+<details>
+<summary>Align js and wasm package versions with 0.17.0 (<a href="https://github.com/tochiResources/osb-toolkit/commit/0f511b3a8a5971098d574685252ec9cb7c873fc7">#0f511b3</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Bump @tochii/osb-sdk-js and @tochii/osb-sdk-wasm from 0.15.0 to 0.17.0 to match the OpenAPI contract, native engine and other SDKs, and regenerate the OpenAPI SDK metadata and SDK reference versions.
+
+</details>
+</li>
+</ul>
+<ul>
+<li>
+<details>
+<summary>Default Rust and SDK builds to the debug profile (<a href="https://github.com/tochiResources/osb-toolkit/commit/85be67d337c5f688fdd4b04874dd7a7ae5c463df">#85be67d</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Development and test builds now use debug artifacts by default; release builds are opt-in through --release or the new *:release scripts and release CI workflow. SDK test harnesses prefer debug libraries, honor OSBTK_NATIVE_LIB and align cubic-bezier expectations.
+
+</details>
+</li>
+</ul>
+
+</details>
+
+<details>
+<summary>Other changes</summary>
+
+- Regenerate SDK clients, examples and reference docs for memory, `buildAepFile` and packing ([#2f45b9a](https://github.com/tochiResources/osb-toolkit/commit/2f45b9a) by [T0chi](https://github.com/T0chi))
+- Regenerate SDK clients and reference docs for `AeBuildOptions` marker options ([#3a36d80](https://github.com/tochiResources/osb-toolkit/commit/3a36d80) by [T0chi](https://github.com/T0chi))
+- Regenerate SDK clients and reference docs for storyboard export segments ([#79df347](https://github.com/tochiResources/osb-toolkit/commit/79df347) by [T0chi](https://github.com/T0chi))
+- Regenerate SDK clients and reference docs for the osu! `audioOffset` semantics ([#54e95a9](https://github.com/tochiResources/osb-toolkit/commit/54e95a9) by [T0chi](https://github.com/T0chi))
+- Regenerate the OpenAPI document, op ids and every SDK client ([#823ebcc](https://github.com/tochiResources/osb-toolkit/commit/823ebcc) by [T0chi](https://github.com/T0chi))
+
+#### Openapi
+- Regenerate SDKs and docs for effects, AEP and media APIs ([#112a001](https://github.com/tochiResources/osb-toolkit/commit/112a001) by [T0chi](https://github.com/T0chi))
+<ul>
+<li>
+<details>
+<summary>Finish moving generator post-processing into Mustache templates (<a href="https://github.com/tochiResources/osb-toolkit/commit/075470c7bf4bc57025532bd442e4ed56b69aeff6">#075470c</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Complete the template-driven generation across C#, Go, Java, Python and TypeScript: inline oneOf models, constructors, readOnly handling, imports, category paths, stateless WASM emitters and placement are now emitted by templates and temporary spec annotations. Remove the remaining post-process directories and regenerate every SDK and docs artifact.
+
+</details>
+</li>
+</ul>
+
+#### Sdk
+- Regenerate SDKs for sprite DOF/LOD fallback fields ([#ef8773c](https://github.com/tochiResources/osb-toolkit/commit/ef8773c) by [T0chi](https://github.com/T0chi))
+- Regenerate SDKs for simplified `WorldSpace` ([#07453ca](https://github.com/tochiResources/osb-toolkit/commit/07453ca) by [T0chi](https://github.com/T0chi))
+<ul>
+<li>
+<details>
+<summary>Regenerate SDKs for EXR aux, <code>Lumetri</code> and Adobe cache (<a href="https://github.com/tochiResources/osb-toolkit/commit/421108b1087ecdfbc30d86bf1d7cd535ee6267de">#421108b</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Regenerate OpenAPI, SDK models/clients, C++/C#/Go/Java/JS/Python/Rust SDKs and reference docs for the new Adobe cache fields, EXtractoR/Cryptomatte wire models and generator/AE options.
+
+</details>
+</li>
+</ul>
+
+- Regenerate SDKs for `hardwareAcceleration` option ([#46a8970](https://github.com/tochiResources/osb-toolkit/commit/46a8970) by [T0chi](https://github.com/T0chi))
+- Regenerate SDKs for 3D projections and cache operations ([#b6db278](https://github.com/tochiResources/osb-toolkit/commit/b6db278) by [T0chi](https://github.com/T0chi))
+- Regenerate SDKs for processing backends, cache and effects ([#88f60b7](https://github.com/tochiResources/osb-toolkit/commit/88f60b7) by [T0chi](https://github.com/T0chi))
+<ul>
+<li>
+<details>
+<summary>Regenerate SDKs for <code>AeBakeFilter</code> and frame baking (<a href="https://github.com/tochiResources/osb-toolkit/commit/35e941d2f316971109031b5d59a5bedde0e8bdca">#35e941d</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- regenerate OpenAPI (1022 models, 75 classes, 7 SDKs) and all SDK model classes for `AeBakeFilter`, `AePrimitive3d`, `AePuppet`, `AePuppetPin`, `AeLayerType::Environment`, bake report animations/bakedFrames and options
+- regenerate SDK reference docs and example docs
+
+</details>
+</li>
+</ul>
+<ul>
+<li>
+<details>
+<summary>Regenerate SDKs for phase 4 geometry and bake report (<a href="https://github.com/tochiResources/osb-toolkit/commit/d5348930cc7b0ba77355e11c8f3c16b58fa499b2">#d534893</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Regenerate the OpenAPI contract, per-language SDK models/clients, reference docs and operation manifests for the new Geometry, text, AE layer-style/animator and bake-result wire models plus `ImportPlan.bakeAeProject`; update SDK tests and conformance smoke coverage.
+
+</details>
+</li>
+</ul>
+<ul>
+<li>
+<details>
+<summary>Regenerate SDKs for expression baking options (<a href="https://github.com/tochiResources/osb-toolkit/commit/6ab837dee2b9554cb03909c3a8860b1086b11cda">#6ab837d</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Run `yarn openapi` and `yarn docs:examples` for the `AeExpressionErrorMode` and expression controls on `AeStoryboardOptions`.
+
+</details>
+</li>
+</ul>
+<ul>
+<li>
+<details>
+<summary>Regenerate SDKs for expanded live extraction schema (<a href="https://github.com/tochiResources/osb-toolkit/commit/e12a7d5b36deaa0c06580535735e18f760ca1023">#e12a7d5</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Run `yarn openapi` and `yarn docs:examples` for the extended `AeLiveSnapshot`, row and project models.
+
+</details>
+</li>
+</ul>
+<ul>
+<li>
+<details>
+<summary>Regenerate SDKs for document ops and <code>0.17.0</code> (<a href="https://github.com/tochiResources/osb-toolkit/commit/6148b0ba20e6bfd59d7764cb80f9df3d2a58b3f6">#6148b0b</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Run `yarn openapi` and `yarn docs:examples` after adding the After Effects document operations, and update the per-language operation manifests.
+
+</details>
+</li>
+</ul>
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.15.0 (December 2026)
 
 <details>
 <summary><strong>BREAKING CHANGES</strong></summary>
@@ -176,9 +458,6 @@
 - Regenerate the SDK sources for the 0.16.2 API version ([#adacbe0](https://github.com/tochiResources/osb-toolkit/commit/adacbe0) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.14.1 (December 2026)
 
