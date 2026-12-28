@@ -112,11 +112,21 @@ pub(crate) fn project_pack_folder_typed(
     request: osb_api::project::ProjectPackFolderRequest,
 ) -> String {
     use osb_api::project::ProjectArchive;
+    let mut extra = request.extra_entries;
+    for file in request.extra_files {
+        match osb_core::io::read(&file.source) {
+            Ok(bytes) => extra.push(osb_project::container::ArchiveEntry {
+                path: file.path,
+                bytes,
+            }),
+            Err(error) => return project_json::<ProjectArchive>(Err(error.into())),
+        }
+    }
     let packed = osb_project::package::pack(
         std::path::Path::new(&request.root),
         request.manifest_file.as_deref(),
         request.level,
-        request.extra_entries,
+        extra,
     );
     project_json(packed.and_then(|bytes| match request.output {
         Some(output) => {

@@ -63,6 +63,13 @@ pub fn is_safe_relative_path(value: &str) -> bool {
 
 /// The uncompressed container bytes of `entries`.
 pub fn build(entries: &[ArchiveEntry]) -> Vec<u8> {
+    let mut out = Vec::new();
+    write_container(&mut out, entries).expect("writing to memory cannot fail");
+    out
+}
+
+/// Write the container of `entries` (header, index, payload) to `out`.
+fn write_container<W: Write>(out: &mut W, entries: &[ArchiveEntry]) -> std::io::Result<()> {
     let mut index = Vec::with_capacity(entries.len());
     let mut offset = 0;
     let total = entries.len();
@@ -86,14 +93,13 @@ pub fn build(entries: &[ArchiveEntry]) -> Vec<u8> {
     }
     osb_core::progress::report("pack", total as f64, Some(total as f64));
     let index = serde_json::to_vec(&index).expect("the index serializes");
-    let mut out = Vec::with_capacity(HEADER_LENGTH + index.len() + offset);
-    out.extend_from_slice(&MAGIC);
-    out.extend_from_slice(&(index.len() as u32).to_le_bytes());
-    out.extend_from_slice(&index);
+    out.write_all(&MAGIC)?;
+    out.write_all(&(index.len() as u32).to_le_bytes())?;
+    out.write_all(&index)?;
     for entry in entries {
-        out.extend_from_slice(&entry.bytes);
+        out.write_all(&entry.bytes)?;
     }
-    out
+    Ok(())
 }
 
 fn read_index(container: &[u8]) -> ProjectResult<(Vec<IndexEntry>, usize)> {
@@ -119,7 +125,9 @@ pub fn pack(entries: &[ArchiveEntry], level: Option<u32>) -> ProjectResult<Vec<u
         Vec::new(),
         flate2::Compression::new(level.unwrap_or(6).min(9)),
     );
-    encoder.write_all(&build(entries))?;
+    // Stream the container into the encoder: no uncompressed copy of every
+    // entry is held next to the entries and the archive.
+    write_container(&mut encoder, entries)?;
     Ok(encoder.finish()?)
 }
 

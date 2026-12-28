@@ -72,9 +72,24 @@ pub struct ProjectPackFolderRequest {
     /// with the same path.
     #[serde(default)]
     pub extra_entries: Vec<ArchiveEntry>,
+    /// Extra files read from disk (e.g. a large After Effects project), so
+    /// their bytes are not sent with the request. They replace collected
+    /// files and `extra_entries` with the same path.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub extra_files: Vec<ArchiveFile>,
     /// Write the archive to this file instead of returning its bytes.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub output: Option<String>,
+}
+
+/// A file added to an archive from disk.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct ArchiveFile {
+    /// The relative path inside the archive (forward slashes).
+    pub path: String,
+    /// The file to read.
+    pub source: String,
 }
 
 /// `Project.unpackFolder`.
