@@ -1,9 +1,6 @@
 #[allow(unused_imports)]
 use super::*;
 
-use std::cmp::{Ordering, Reverse};
-use std::collections::BinaryHeap;
-
 /// The asset base name: the file name without directory or extension.
 pub fn asset_name(path: &str) -> String {
     let base = path.rsplit(['/', '\\']).next().unwrap_or(path);
@@ -76,7 +73,9 @@ pub fn visibility(sprite: &OsbSprite) -> VisibilityWindow {
 }
 
 /// Clean a command map: drop exact duplicates, keep the longest of several
-/// same-start commands, and order each channel by time.
+/// same-start commands, and order each channel by time. A channel's first
+/// command stays beside a longer same-start one when it starts from another
+/// value: osu! holds that start value before the sprite's first command.
 pub(super) fn normalize(commands: &mut HashMap<CommandType, Vec<Command>>) {
     for list in commands.values_mut() {
         // Sorting by start/end makes same-start commands adjacent and preserves
@@ -89,8 +88,13 @@ pub(super) fn normalize(commands: &mut HashMap<CommandType, Vec<Command>>) {
         });
         let mut out: Vec<Command> = Vec::with_capacity(list.len());
         for command in list.drain(..) {
+            let first = out.len() == 1;
             if let Some(last) = out.last_mut() {
                 if last.start_time == command.start_time {
+                    if first && last.start_value != command.start_value {
+                        out.push(command);
+                        continue;
+                    }
                     if command.end_time >= last.end_time {
                         *last = command;
                     }
@@ -163,170 +167,6 @@ pub(super) fn shift_sprite_time(sprite: &mut OsbSprite, shift: f64) {
         group.start_time += shift;
         group.end_time += shift;
     }
-}
-
-pub(super) fn reuse_key(layer: &ImportLayer) -> Option<String> {
-    let sprite = layer.sprite.as_ref()?;
-    // Sprites only merge within one osu! layer: merging across layers would
-    // drop the other layer's group. Everything that affects a sprite's static
-    // rendering state, metadata or timeline identity must also match, because
-    // a merged sprite keeps the first layer's state while combining commands.
-    let state = (
-        layer.kind,
-        layer.osb_layer,
-        sprite.texture_path.as_str(),
-        sprite.origin,
-        sprite.anchor_point,
-        sprite.initial_position,
-        sprite.initial_scale,
-        sprite.initial_rotation,
-        sprite.initial_opacity,
-        sprite.initial_color,
-        sprite.additive,
-        sprite.flip_h,
-    );
-    let timeline = (
-        sprite.flip_v,
-        sprite.animation,
-        &sprite.effects,
-        &sprite.texture_swaps,
-        &sprite.active_spans,
-        sprite.command_split_threshold,
-    );
-    Some(format!("{state:?}:{timeline:?}"))
-}
-
-pub(super) fn has_commands(sprite: &OsbSprite) -> bool {
-    sprite.commands().values().any(|list| !list.is_empty())
-        || !sprite.loops().is_empty()
-        || !sprite.triggers().is_empty()
-}
-
-pub(super) fn merge_bucket(mut bucket: Vec<ImportLayer>) -> ImportLayer {
-    let count = bucket.len();
-    let mut first = bucket.remove(0);
-    let mut previous_end = first.visibility.end;
-    {
-        let target = first.sprite.as_mut().unwrap();
-        for mut layer in bucket {
-            let source = layer.sprite.as_mut().unwrap();
-            // Hide exactly at the previous window's end and re-show on this one.
-            target.fade(previous_end, previous_end, 0.0, 0.0, OsbEasing::None);
-            target.fade(
-                layer.visibility.start,
-                layer.visibility.start,
-                1.0,
-                1.0,
-                OsbEasing::None,
-            );
-            for (kind, list) in source.take_commands() {
-                for command in list {
-                    target.push_command(kind, command);
-                }
-            }
-            for group in source.take_loops() {
-                target.push_loop(group);
-            }
-            for group in source.take_triggers() {
-                target.push_trigger(group);
-            }
-            previous_end = layer.visibility.end;
-        }
-        normalize_sprite(target);
-    }
-    first.name = format!("{} (+{})", first.name, count - 1);
-    first.visibility = visibility(first.sprite.as_ref().unwrap());
-    first
-}
-
-/// Bucket end key for the interval-partitioning heap in [`merge_reusable`].
-#[derive(Debug, Clone, Copy)]
-struct BucketEnd {
-    end: f64,
-    index: usize,
-}
-
-impl PartialEq for BucketEnd {
-    fn eq(&self, other: &Self) -> bool {
-        self.cmp(other) == Ordering::Equal
-    }
-}
-
-impl Eq for BucketEnd {}
-
-impl PartialOrd for BucketEnd {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
-}
-
-impl Ord for BucketEnd {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.end
-            .total_cmp(&other.end)
-            .then_with(|| self.index.cmp(&other.index))
-    }
-}
-
-/// Merge non-overlapping same-sprite layers into single layers.
-pub(super) fn merge_reusable(layers: Vec<ImportLayer>) -> Vec<ImportLayer> {
-    let mut order: Vec<String> = Vec::new();
-    let mut groups: HashMap<String, Vec<ImportLayer>> = HashMap::new();
-    let mut out = Vec::new();
-    for layer in layers {
-        match reuse_key(&layer) {
-            Some(key) => {
-                if !groups.contains_key(&key) {
-                    order.push(key.clone());
-                }
-                groups.entry(key).or_default().push(layer);
-            }
-            None => out.push(layer),
-        }
-    }
-    let mut merged = Vec::new();
-    for key in order {
-        let group = groups.remove(&key).unwrap();
-        let (mut timed, spanning): (Vec<_>, Vec<_>) = group
-            .into_iter()
-            .partition(|layer| layer.sprite.as_ref().is_some_and(has_commands));
-        timed.sort_by(|a, b| a.visibility.start.total_cmp(&b.visibility.start));
-        let mut buckets: Vec<Vec<ImportLayer>> = Vec::new();
-        let mut available: BinaryHeap<Reverse<BucketEnd>> = BinaryHeap::new();
-        for layer in timed {
-            let mut chosen = None;
-            while let Some(Reverse(candidate)) = available.peek().copied() {
-                if candidate.end <= layer.visibility.start {
-                    available.pop();
-                    chosen = Some(candidate.index);
-                    break;
-                }
-                // The heap root has the earliest end; no other bucket fits.
-                break;
-            }
-            let index = match chosen {
-                Some(index) => index,
-                None => {
-                    let index = buckets.len();
-                    buckets.push(Vec::new());
-                    index
-                }
-            };
-            let end = layer.visibility.end;
-            buckets[index].push(layer);
-            available.push(Reverse(BucketEnd { end, index }));
-        }
-        for bucket in buckets {
-            merged.push(if bucket.len() == 1 {
-                bucket.into_iter().next().unwrap()
-            } else {
-                merge_bucket(bucket)
-            });
-        }
-        merged.extend(spanning);
-    }
-    merged.extend(out);
-    merged
 }
 
 /// Group a plan's layers into one composition per osu! layer.

@@ -138,12 +138,57 @@ fn reuses_sprites_with_non_overlapping_windows() {
         },
     );
     assert_eq!(plan.layers.len(), 2);
-    assert_eq!(plan.layers[0].name, "dot (+1)");
-    let fades = &plan.layers[0].sprite.as_ref().unwrap().commands()[&CommandType::Fade];
+    // The sample keeps its place in the draw order; the merged sprite takes
+    // its first instance's.
+    assert_eq!(plan.layers[1].name, "dot (+1)");
+    let fades = &plan.layers[1].sprite.as_ref().unwrap().commands()[&CommandType::Fade];
     // The hide at the first window's end and the re-show at the second's start.
     assert!(fades
         .iter()
         .any(|f| f.start_value == CommandValue::Scalar(0.0) && f.start_time == f.end_time));
+}
+
+/// A bar drawn early, a background drawn over it, and the same bar again
+/// later, while the background is still on screen.
+fn layered_storyboard(background_end: f64) -> Storyboard {
+    let mut storyboard = Storyboard::new();
+    let layer = storyboard.layer(OsbLayer::Background);
+    let origin = crate::storyboarding::OsbOrigin::Centre;
+    layer
+        .create_sprite_at("sb/bar.png", origin, Vec2::new(0.0, 0.0))
+        .fade(0.0, 1000.0, 1.0, 1.0, OsbEasing::None);
+    layer
+        .create_sprite_at("sb/bg.jpg", origin, Vec2::new(0.0, 0.0))
+        .fade(500.0, background_end, 1.0, 1.0, OsbEasing::None);
+    layer
+        .create_sprite_at("sb/bar.png", origin, Vec2::new(0.0, 0.0))
+        .fade(2000.0, 3000.0, 1.0, 1.0, OsbEasing::None);
+    storyboard
+}
+
+#[test]
+fn reuse_never_moves_a_sprite_under_one_drawn_before_it() {
+    let options = ImportPlanOptions {
+        reuse_sprites: true,
+        ..Default::default()
+    };
+    // The background is on screen with the second bar: merging that bar into
+    // the first would draw it under the background.
+    let kept = plan(&layered_storyboard(4000.0), &options);
+    let names: Vec<_> = kept
+        .layers
+        .iter()
+        .map(|layer| layer.name.as_str())
+        .collect();
+    assert_eq!(names, ["bar", "bg", "bar"]);
+    // Once the background is gone the bars can share a layer.
+    let merged = plan(&layered_storyboard(1500.0), &options);
+    let names: Vec<_> = merged
+        .layers
+        .iter()
+        .map(|layer| layer.name.as_str())
+        .collect();
+    assert_eq!(names, ["bar (+1)", "bg"]);
 }
 
 #[test]

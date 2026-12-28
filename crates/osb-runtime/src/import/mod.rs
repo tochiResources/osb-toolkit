@@ -191,6 +191,8 @@ mod tests;
 
 mod plan;
 pub use plan::*;
+mod reuse;
+use reuse::*;
 mod estimate;
 pub use estimate::*;
 mod ae_bake;
