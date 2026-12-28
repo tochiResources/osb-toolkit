@@ -248,20 +248,16 @@ impl Beatmap {
             }
             let replace = match best {
                 None => true,
-                Some((best_index, best_point)) => {
-                    if point.time > best_point.time {
-                        true
-                    } else if point.time < best_point.time {
-                        false
-                    } else if !point.timing_change && best_point.timing_change {
-                        true
-                    } else if point.timing_change == best_point.timing_change && index > best_index
-                    {
-                        true
-                    } else {
-                        false
+                Some((best_index, best_point)) => match point.time.partial_cmp(&best_point.time) {
+                    Some(std::cmp::Ordering::Greater) => true,
+                    Some(std::cmp::Ordering::Less) => false,
+                    // Same time: an inherited point beats a timing point, then the later one wins.
+                    _ => {
+                        (!point.timing_change && best_point.timing_change)
+                            || (point.timing_change == best_point.timing_change
+                                && index > best_index)
                     }
-                }
+                },
             };
             if replace {
                 best = Some((index, point));

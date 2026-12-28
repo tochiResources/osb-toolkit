@@ -303,11 +303,14 @@ fn binary_dispatch_once(request: &[u8], op_id: Option<u32>) -> (String, Option<V
     (error_json("binary request has no operation id"), None)
 }
 
+/// Receives each streamed frame of an operation.
+type FrameSink = Option<Box<dyn FnMut(&[u8]) + 'static>>;
+
 fn run_binary_collect(
     request: &[u8],
     operation: &str,
     op_id: Option<u32>,
-    mut on_frame: Option<Box<dyn FnMut(&[u8]) + 'static>>,
+    mut on_frame: FrameSink,
 ) -> Vec<Vec<u8>> {
     let collected = std::rc::Rc::new(std::cell::RefCell::new(Vec::<Vec<u8>>::new()));
     let sink_collected = collected.clone();
@@ -410,7 +413,7 @@ pub fn call_close(session: u32) -> Vec<u8> {
     )
 }
 
-fn run_binary(request: &[u8], on_frame: Option<Box<dyn FnMut(&[u8]) + 'static>>) -> Vec<u8> {
+fn run_binary(request: &[u8], on_frame: FrameSink) -> Vec<u8> {
     let _op = crate::memory::OpGuard::begin();
     let head = match crate::wire_de::request_head(request) {
         Ok(head) => head,

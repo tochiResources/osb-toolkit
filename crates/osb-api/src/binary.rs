@@ -7,7 +7,7 @@
 use serde::de::{self, SeqAccess, Visitor};
 use serde::{Deserializer, Serializer};
 
-pub fn serialize<S>(value: &Vec<u8>, serializer: S) -> Result<S::Ok, S::Error>
+pub fn serialize<S>(value: &[u8], serializer: S) -> Result<S::Ok, S::Error>
 where
     S: Serializer,
 {

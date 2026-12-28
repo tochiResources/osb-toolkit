@@ -50,8 +50,7 @@ fn export_gif_segment(
                 let Some(image) = RgbaImage::from_raw(width, height, pixels) else {
                     return Err("gif: rendered frame has the wrong size".to_string());
                 };
-                let frame =
-                    Frame::from_parts(image, 0, 0, Delay::from_numer_denom_ms(delay_ms, 1));
+                let frame = Frame::from_parts(image, 0, 0, Delay::from_numer_denom_ms(delay_ms, 1));
                 encoder
                     .encode_frame(frame)
                     .map_err(|error| format!("gif: {error}"))

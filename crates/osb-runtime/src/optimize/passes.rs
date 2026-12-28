@@ -365,7 +365,7 @@ fn find_best_loop(entries: &[LoopEntry]) -> Option<LoopCandidate> {
                     // only grow and no later period for this base can win.
                     break;
                 }
-                if max_saved == *best_saved && *best_saved / body_len + 1 <= *best_count {
+                if max_saved == *best_saved && *best_saved / body_len < *best_count {
                     break;
                 }
             }

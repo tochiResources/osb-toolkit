@@ -5,6 +5,9 @@ use std::borrow::Cow;
 
 /// One resolved export unit, borrowing unchanged sprites/samples and owning
 /// only sprites whose ancestor group transforms had to be baked in.
+// Short-lived per-sprite items: boxing the sprite would add an allocation per
+// sprite on the export path.
+#[allow(clippy::large_enum_variant)]
 pub enum ResolvedExportItem<'a> {
     /// A sprite on an osu! layer.
     Sprite {

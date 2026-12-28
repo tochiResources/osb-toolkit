@@ -119,7 +119,10 @@ mod tests {
     #[test]
     fn maps_crf_to_each_hardware_encoder() {
         assert_eq!(quality_args(VideoCodec::H264Nvenc, 23), ["-cq", "23"]);
-        assert_eq!(quality_args(VideoCodec::H264Qsv, 23), ["-global_quality", "23"]);
+        assert_eq!(
+            quality_args(VideoCodec::H264Qsv, 23),
+            ["-global_quality", "23"]
+        );
         assert_eq!(
             quality_args(VideoCodec::H264Amf, 23),
             ["-rc", "cqp", "-qp_i", "23", "-qp_p", "23"]
@@ -134,7 +137,10 @@ mod tests {
             codec: Some(VideoCodec::Libx264),
             ..StoryboardVideoRequest::default()
         };
-        assert_eq!(auto_codec(&request, Path::new("ffmpeg-that-does-not-exist")), None);
+        assert_eq!(
+            auto_codec(&request, Path::new("ffmpeg-that-does-not-exist")),
+            None
+        );
     }
 
     #[test]
@@ -143,6 +149,9 @@ mod tests {
             output: "out.mp4".into(),
             ..StoryboardVideoRequest::default()
         };
-        assert_eq!(auto_codec(&request, Path::new("ffmpeg-that-does-not-exist")), None);
+        assert_eq!(
+            auto_codec(&request, Path::new("ffmpeg-that-does-not-exist")),
+            None
+        );
     }
 }

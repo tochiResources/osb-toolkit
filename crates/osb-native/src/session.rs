@@ -68,8 +68,8 @@ pub fn close(session: u32) -> bool {
     lock().sessions.remove(&session).is_some()
 }
 
-/// Number of live sessions (for tests and diagnostics).
-pub fn live_count() -> usize {
+/// The number of open sessions.
+pub fn open_count() -> usize {
     lock().sessions.len()
 }
 
@@ -88,9 +88,4 @@ mod tests {
         assert!(!close(id));
         assert!(next(id).is_err());
     }
-}
-
-/// The number of open sessions.
-pub fn open_count() -> usize {
-    lock().sessions.len()
 }

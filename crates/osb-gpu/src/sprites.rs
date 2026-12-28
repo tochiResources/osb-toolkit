@@ -93,7 +93,11 @@ impl Inner {
                 cache.texture_bytes = 0;
             }
             let size = (texture.width, texture.height);
-            if let Some(cached) = cache.textures.get(name).filter(|cached| cached.size == size) {
+            if let Some(cached) = cache
+                .textures
+                .get(name)
+                .filter(|cached| cached.size == size)
+            {
                 frame_bindings.push(Some(cached.bind.clone()));
                 continue;
             }
@@ -154,7 +158,11 @@ impl Inner {
             return Ok(Some(vec![0u8; (width as usize) * (height as usize) * 4]));
         }
 
-        if cache.globals.as_ref().is_none_or(|(cached, ..)| *cached != resolution) {
+        if cache
+            .globals
+            .as_ref()
+            .is_none_or(|(cached, ..)| *cached != resolution)
+        {
             let buffer = self.device.create_buffer(&wgpu::BufferDescriptor {
                 label: Some("osb-gpu sprite globals"),
                 size: std::mem::size_of::<RenderGlobals>() as u64,
@@ -178,7 +186,11 @@ impl Inner {
             cache.globals = Some((resolution, buffer, bind));
         }
 
-        if cache.output.as_ref().is_none_or(|(size, ..)| *size != (width, height)) {
+        if cache
+            .output
+            .as_ref()
+            .is_none_or(|(size, ..)| *size != (width, height))
+        {
             let texture = self.make_texture(width, height);
             let view = texture.create_view(&Default::default());
             cache.output = Some(((width, height), texture, view));
@@ -205,7 +217,11 @@ impl Inner {
         let align = wgpu::COPY_BYTES_PER_ROW_ALIGNMENT;
         let padded = unpadded.div_ceil(align) * align;
         let buffer_size = u64::from(padded) * u64::from(height);
-        if cache.readback.as_ref().is_none_or(|(size, _)| *size != buffer_size) {
+        if cache
+            .readback
+            .as_ref()
+            .is_none_or(|(size, _)| *size != buffer_size)
+        {
             let buffer = self.device.create_buffer(&wgpu::BufferDescriptor {
                 label: Some("osb-gpu sprite readback"),
                 size: buffer_size,

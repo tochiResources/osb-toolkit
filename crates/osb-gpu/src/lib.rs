@@ -946,7 +946,7 @@ mod tests {
             ..Default::default()
         };
         let frame = gpu
-            .render_sprites(2, 2, [2.0, 2.0], &textures, &[sprite.clone()])
+            .render_sprites(2, 2, [2.0, 2.0], &textures, std::slice::from_ref(&sprite))
             .unwrap()
             .unwrap();
         assert_eq!(&frame[..4], &[255, 0, 0, 255]);

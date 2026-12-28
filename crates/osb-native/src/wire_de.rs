@@ -730,7 +730,6 @@ pub fn decode_value_bytes<T: serde::de::DeserializeOwned>(bytes: &[u8]) -> Resul
 
 #[cfg(test)]
 mod tests {
-    use super::*;
     use crate::wire::encode_value_bytes;
     use serde::{Deserialize, Serialize};
 

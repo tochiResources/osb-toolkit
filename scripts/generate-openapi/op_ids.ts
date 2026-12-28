@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -94,6 +95,8 @@ export function writeOpIds(root: string): void {
     ];
     const target = join(root, 'crates', 'osb-native', 'src', 'op_ids.rs');
     writeFileSync(target, lines.join('\n'), 'utf8');
+    // rustfmt wraps the long entries, so `cargo fmt --check` passes on the output.
+    execFileSync('rustfmt', ['--edition', '2021', target], { stdio: 'inherit' });
     console.log(`op-ids: wrote ${target} (${entries.length} operations)`);
 }
 

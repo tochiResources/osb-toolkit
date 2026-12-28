@@ -226,7 +226,7 @@ impl StoryboardFrames {
                 };
                 let gameplay_start = object.start_time - (2000.0 * time_factor).max(preempt);
                 let lead_in =
-                    (map.audio_lead_in > 0.0).then(|| object.start_time - map.audio_lead_in);
+                    (map.audio_lead_in > 0.0).then_some(object.start_time - map.audio_lead_in);
                 (Some(gameplay_start), lead_in)
             })
             .unwrap_or((None, None));

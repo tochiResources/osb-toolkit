@@ -179,7 +179,7 @@ impl<'a> Assembler<'a> {
             footage.file_size =
                 (0..count)
                     .map(|frame| {
-                        osb_core::io::file_size(&self.resolved_path(&animation_frame_path(
+                        osb_core::io::file_size(self.resolved_path(&animation_frame_path(
                             &sprite.texture_path,
                             frame as usize,
                         )))
@@ -658,7 +658,7 @@ impl<'a> Assembler<'a> {
         let mut chosen = Vec::new();
         for (index, group) in loops.iter().enumerate() {
             let (start, span, end) = window(group);
-            if group.iterations() < 2 || !(span > 0.0) || !end.is_finite() {
+            if group.iterations() < 2 || span.is_nan() || span <= 0.0 || !end.is_finite() {
                 continue;
             }
             let unsupported = group.commands().iter().any(|(kind, commands)| {
@@ -1885,7 +1885,10 @@ mod keyframe_tests {
         );
         assert_eq!(keys[0].value[0], 0.0, "{keys:?}");
         assert!(keys[0].time_ms < 84852.0, "{keys:?}");
-        assert!(keys.iter().any(|key| (key.value[0] - 75.0).abs() < 1e-6), "{keys:?}");
+        assert!(
+            keys.iter().any(|key| (key.value[0] - 75.0).abs() < 1e-6),
+            "{keys:?}"
+        );
     }
 
     #[test]

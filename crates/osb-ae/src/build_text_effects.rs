@@ -883,6 +883,7 @@ fn effect_cdat(kind: u32, values: &[f64]) -> Vec<u8> {
     out
 }
 
+#[allow(clippy::too_many_arguments)]
 fn effect_scalar_animated_chunk(
     kind: u32,
     label: Option<&str>,
@@ -951,6 +952,7 @@ fn effect_scalar_animated_chunk(
     list(b"tdbs", children)
 }
 
+#[allow(clippy::too_many_arguments)]
 fn effect_property_chunk(
     kind: u32,
     label: Option<&str>,

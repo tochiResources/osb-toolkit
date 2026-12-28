@@ -34,6 +34,8 @@ struct PacketInfo {
     description: u32,
 }
 
+// One per opened file, so the larger container variants cost nothing.
+#[allow(clippy::large_enum_variant)]
 enum SourceKind {
     Mp4 {
         file: Mp4File,
@@ -402,7 +404,8 @@ pub(crate) fn extract(request: &ExtractFramesRequest) -> Result<FrameResult, Str
             break;
         }
         let packet = &source.packets[position];
-        if !decoders.contains_key(&packet.description) {
+        if let std::collections::hash_map::Entry::Vacant(slot) = decoders.entry(packet.description)
+        {
             let params = source.params(packet.description);
             let decoder = TrackDecoder::new(&params).map_err(|error| {
                 format!(
@@ -410,7 +413,7 @@ pub(crate) fn extract(request: &ExtractFramesRequest) -> Result<FrameResult, Str
                     params.codec.name()
                 )
             })?;
-            decoders.insert(packet.description, decoder);
+            slot.insert(decoder);
         }
         let data = source.read(&bytes, packet)?;
         let decoder = decoders
@@ -599,7 +602,7 @@ fn scale_dimensions(
 }
 
 fn even_dimension(value: u32) -> u32 {
-    let rounded = ((value + 1) / 2) * 2;
+    let rounded = value.div_ceil(2) * 2;
     rounded.max(2)
 }
 
@@ -836,7 +839,7 @@ mod tests {
             full_range: false,
             ..ColorTags::UNSPECIFIED
         };
-        assert_eq!(frame_to_rgba(&black), vec![0, 0, 0, 255].repeat(4));
+        assert_eq!(frame_to_rgba(&black), [0, 0, 0, 255].repeat(4));
 
         let mut white = VideoFrame::new(
             2,
@@ -856,7 +859,7 @@ mod tests {
             full_range: false,
             ..ColorTags::UNSPECIFIED
         };
-        assert_eq!(frame_to_rgba(&white), vec![255, 255, 255, 255].repeat(4));
+        assert_eq!(frame_to_rgba(&white), [255, 255, 255, 255].repeat(4));
 
         let mut red = frame(
             2,

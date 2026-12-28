@@ -455,5 +455,12 @@ mod tests {
         assert_eq!(decoded["mode"], "Plain");
         assert_eq!(decoded["items"], serde_json::json!([1, -2]));
         assert_eq!(decoded["bytes"], serde_json::json!([1, 2, 3]));
+
+        // Data-carrying variants decode to the same shape serde_json gives them.
+        for mode in [Mode::Newtype(7), Mode::Struct { value: 1.5 }] {
+            let expected = serde_json::to_value(&mode).unwrap();
+            let decoded = crate::wire::decode_value(&to_wire_bytes(&mode).unwrap()).unwrap();
+            assert_eq!(decoded, expected);
+        }
     }
 }

@@ -270,12 +270,8 @@ fn render_gpu(
                     texture_indices.insert(key.to_string(), index);
                     // Uploaded once per texture store, not on every frame.
                     gpu_textures.push(
-                        osb_gpu::SpriteTexture::new(
-                            texture.width,
-                            texture.height,
-                            &texture.pixels,
-                        )
-                        .cached(textures.id(), cache_name),
+                        osb_gpu::SpriteTexture::new(texture.width, texture.height, &texture.pixels)
+                            .cached(textures.id(), cache_name),
                     );
                     index
                 }

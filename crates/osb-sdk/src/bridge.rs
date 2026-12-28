@@ -140,7 +140,7 @@ impl RawGenerator {
     /// Pulls the remaining frames, skips progress frames, and decodes the final
     /// result frame directly into `T` (no JSON value tree).
     pub fn finish_typed<T: serde::de::DeserializeOwned>(&mut self) -> Result<T, String> {
-        while let Some(frame) = self.next() {
+        for frame in self.by_ref() {
             match frame.kind {
                 FRAME_RESULT => return frame.decode_typed::<T>(),
                 FRAME_ERROR => {
@@ -258,53 +258,6 @@ pub fn exec_blob(request_json: &str, input: &[u8]) -> BlobResult {
     BlobResult { meta, bytes }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn raw_client_pulls_binary_frames() {
-        let client = RawClient::new();
-        let frames = client
-            .call(&serde_json::json!({ "op": "Engine.version" }))
-            .unwrap();
-        let result = frames
-            .iter()
-            .find(|frame| frame.kind == FRAME_RESULT)
-            .expect("result frame");
-        let value = result.decode().unwrap();
-        assert_eq!(value["version"], env!("CARGO_PKG_VERSION"));
-    }
-
-    #[test]
-    fn raw_generator_stops_on_result_frame() {
-        let client = RawClient::new();
-        let mut generator = client
-            .open(&serde_json::json!({ "op": "Engine.wireProtocol" }))
-            .unwrap();
-        let mut kinds = Vec::new();
-        while let Some(frame) = generator.next() {
-            kinds.push(frame.kind);
-        }
-        assert!(kinds.contains(&FRAME_RESULT));
-    }
-
-    #[test]
-    fn typed_stream_decodes_result_without_json_tree() {
-        let client = RawClient::new();
-        let mut generator = client
-            .open(&serde_json::json!({ "op": "Engine.version" }))
-            .unwrap();
-        let version: crate::models::VersionResult = generator.finish_typed().unwrap();
-        assert_eq!(version.version, env!("CARGO_PKG_VERSION"));
-
-        let directly: crate::models::VersionResult = client
-            .call_typed(&serde_json::json!({ "op": "Engine.version" }))
-            .unwrap();
-        assert_eq!(directly.version, env!("CARGO_PKG_VERSION"));
-    }
-}
-
 /// A live storyboard runtime served by the native Rust SDK.
 pub struct Runtime {
     inner: osb_native::OsbTKRuntime,
@@ -330,5 +283,52 @@ impl Runtime {
         callback: impl FnMut(&str) + 'static,
     ) -> String {
         osb_native::runtime_exec_with_progress(&mut self.inner, request_json, callback)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn raw_client_pulls_binary_frames() {
+        let client = RawClient::new();
+        let frames = client
+            .call(&serde_json::json!({ "op": "Engine.version" }))
+            .unwrap();
+        let result = frames
+            .iter()
+            .find(|frame| frame.kind == FRAME_RESULT)
+            .expect("result frame");
+        let value = result.decode().unwrap();
+        assert_eq!(value["version"], env!("CARGO_PKG_VERSION"));
+    }
+
+    #[test]
+    fn raw_generator_stops_on_result_frame() {
+        let client = RawClient::new();
+        let generator = client
+            .open(&serde_json::json!({ "op": "Engine.wireProtocol" }))
+            .unwrap();
+        let mut kinds = Vec::new();
+        for frame in generator {
+            kinds.push(frame.kind);
+        }
+        assert!(kinds.contains(&FRAME_RESULT));
+    }
+
+    #[test]
+    fn typed_stream_decodes_result_without_json_tree() {
+        let client = RawClient::new();
+        let mut generator = client
+            .open(&serde_json::json!({ "op": "Engine.version" }))
+            .unwrap();
+        let version: crate::models::VersionResult = generator.finish_typed().unwrap();
+        assert_eq!(version.version, env!("CARGO_PKG_VERSION"));
+
+        let directly: crate::models::VersionResult = client
+            .call_typed(&serde_json::json!({ "op": "Engine.version" }))
+            .unwrap();
+        assert_eq!(directly.version, env!("CARGO_PKG_VERSION"));
     }
 }

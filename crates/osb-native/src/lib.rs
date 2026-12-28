@@ -87,20 +87,13 @@ pub(crate) fn error_json(message: &str) -> String {
 /// Serializes a typed `osb-api` response. While a binary wire sink is active
 /// this writes directly into the binary wire format; otherwise it emits JSON.
 pub(crate) fn to_json<T: serde::Serialize>(value: &T) -> String {
-    if let Some(encoded) = WIRE_SINK.with(|slot| {
+    let wrote_wire = WIRE_SINK.with(|slot| {
         let mut guard = slot.borrow_mut();
-        let Some(buffer) = guard.as_mut() else {
-            return None;
-        };
-        match crate::wire_serde::to_wire_bytes(value) {
-            Ok(bytes) => {
-                *buffer = bytes;
-                Some(())
-            }
-            Err(_) => None,
-        }
-    }) {
-        let _ = encoded;
+        let buffer = guard.as_mut()?;
+        *buffer = crate::wire_serde::to_wire_bytes(value).ok()?;
+        Some(())
+    });
+    if wrote_wire.is_some() {
         return WIRE_SENTINEL.to_string();
     }
     serde_json::to_string(value).unwrap_or_else(|error| {
