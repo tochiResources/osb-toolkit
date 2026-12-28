@@ -1,20 +1,12 @@
-<div align="center">
-
 # osbTK
 
 **Typed SDKs for building osu! storyboards, powered by a shared Rust engine.**
 
-</div>
-
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![CI](https://github.com/tochiResources/osb-toolkit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tochiResources/osb-toolkit/actions/workflows/ci.yml)
 [![docs](https://img.shields.io/badge/docs-osbtk.tochi.moe-blue)](https://osbtk.tochi.moe)
-[![latest release](https://img.shields.io/github/v/release/tochiResources/osb-toolkit)](https://github.com/tochiResources/osb-toolkit/releases/latest)
 
-osbTK is a storyboard authoring, processing and export toolkit for osu!. Every
-SDK is generated from one OpenAPI 3.1 contract and reaches the same Rust engine,
-so C#, Java, Python, Go, Rust, C++, JavaScript/TypeScript and WebAssembly share
-one behavior and one storyboard model.
+osu! Storyboarding Toolkit provides useful tools for storyboarding in C#, Java, Python, JS/TS, Go, WASM, Rust, and C++.
 
 **Read the full documentation, guides, examples and API reference at
 [osbtk.tochi.moe](https://osbtk.tochi.moe).**
@@ -38,23 +30,13 @@ one behavior and one storyboard model.
 <details>
 <summary><strong>Features</strong></summary>
 
-- **One contract, eight SDKs** — generated models and clients over a shared
-  OpenAPI 3.1 bridge.
-- **Storyboarding runtime** — layers, sprites, groups, animations, samples,
-  commands, loops/triggers and deterministic RNG.
-- **2D and 3D** — scene values, nodes, cameras, worlds, timelines, Sprite2d and
-  Sprite3d authoring plus scene baking.
-- **Beatmaps and timing** - `.osu` parsing/loading, mapset context, hit objects,
-  multi-segment slider geometry, `Beatmap.hitsounds` timelines and generator
-  timing queries.
-- **Media and export** - `.osb` parsing/optimization/diagnostics, image
-  processing, SQLite and After Effects interop, and storyboard video/GIF/frame
-  export with gameplay hit objects, follow points, autopilot cursors, skins and
-  hitsounds.
-- **Fast by default** — a native Rust engine with WebAssembly for browser and
-  Node hosts, native FFI for in-process calls, and transactional runtimes.
-- **Examples and benchmarks** — runnable examples for every SDK and a shared
-  benchmark suite under [`examples/`](./examples).
+- **One contract, eight SDKs**
+- **Storyboarding runtime**
+- **2D and 3D**
+- **Beatmaps and timing**
+- **Media and export**
+- **Fast by default**
+- **Examples and benchmarks**
 
 See the [documentation](https://osbtk.tochi.moe) for the complete feature set and
 guides.
@@ -65,19 +47,18 @@ guides.
 
 ## SDKs
 
-All SDK packages share version `0.17.0` and are built from the same contract. See
-the [SDK reference](https://osbtk.tochi.moe/reference/sdk/) for the complete API.
+See the [SDK reference](https://osbtk.tochi.moe/reference/sdk/) for the complete API.
 
-| SDK | Package | Version | Download |
-| --- | --- | --- | --- |
-| C# | `tochiRes.osbTK` | [![version](https://img.shields.io/badge/version-0.17.0-blue)](https://github.com/tochiResources/osb-toolkit/releases/latest) | [Latest release](https://github.com/tochiResources/osb-toolkit/releases/latest) |
-| Java | `moe.tochi:osbtk-sdk` | [![version](https://img.shields.io/badge/version-0.17.0-blue)](https://github.com/tochiResources/osb-toolkit/releases/latest) | [Latest release](https://github.com/tochiResources/osb-toolkit/releases/latest) |
-| Python | `osbtk-sdk` | [![version](https://img.shields.io/badge/version-0.17.0-blue)](https://github.com/tochiResources/osb-toolkit/releases/latest) | [Latest release](https://github.com/tochiResources/osb-toolkit/releases/latest) |
-| Go | `github.com/tochiResources/osb-toolkit/packages/go/osb` | [![version](https://img.shields.io/badge/version-0.17.0-blue)](https://github.com/tochiResources/osb-toolkit/releases/latest) | [Latest release](https://github.com/tochiResources/osb-toolkit/releases/latest) |
-| Rust | `osb-sdk` | [![version](https://img.shields.io/badge/version-0.17.0-blue)](https://github.com/tochiResources/osb-toolkit/releases/latest) | [Latest release](https://github.com/tochiResources/osb-toolkit/releases/latest) |
-| C++ | `osbtk` (header-only) | [![version](https://img.shields.io/badge/version-0.17.0-blue)](https://github.com/tochiResources/osb-toolkit/releases/latest) | [Latest release](https://github.com/tochiResources/osb-toolkit/releases/latest) |
-| JavaScript / TypeScript | `@tochii/osb-sdk-js` | [![version](https://img.shields.io/badge/version-0.17.0-blue)](https://github.com/tochiResources/osb-toolkit/releases/latest) | [Latest release](https://github.com/tochiResources/osb-toolkit/releases/latest) |
-| WebAssembly | `@tochii/osb-sdk-wasm` | [![version](https://img.shields.io/badge/version-0.17.0-blue)](https://github.com/tochiResources/osb-toolkit/releases/latest) | [Latest release](https://github.com/tochiResources/osb-toolkit/releases/latest) |
+| SDK                     | Package                                                 |
+| ----------------------- | ------------------------------------------------------- |
+| C#                      | `tochiRes.osbTK`                                        |
+| Java                    | `moe.tochi:osbtk-sdk`                                   |
+| Python                  | `osbtk-sdk`                                             |
+| Go                      | `github.com/tochiResources/osb-toolkit/packages/go/osb` |
+| Rust                    | `osb-sdk`                                               |
+| C++                     | `osbtk` (header-only)                                   |
+| JavaScript / TypeScript | `@tochii/osb-sdk-js`                                    |
+| WebAssembly             | `@tochii/osb-sdk-wasm`                                  |
 
 ## Documentation
 
