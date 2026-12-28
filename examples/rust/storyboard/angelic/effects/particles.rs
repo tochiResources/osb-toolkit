@@ -37,6 +37,7 @@ pub struct ParticleOptions {
     pub feather: bool,
 }
 
+// Presets: drifting feathers, and small dots rising from the bottom of the screen.
 pub fn feather_a() -> ParticleOptions {
     ParticleOptions {
         path: "sb/feather/feather1.png",
@@ -138,6 +139,9 @@ pub fn add_particle_effect(
 
     start = start.min(end);
     let duration = end - start;
+
+    // Each particle loops its flight for the whole window; the particles start evenly spread over
+    // one flight so the stream looks continuous.
     let loop_count = (duration / options.lifetime).floor().max(1.0);
 
     let layer_name = if options.layer_name.is_empty() {
@@ -154,6 +158,8 @@ pub fn add_particle_effect(
         })?;
     }
 
+    // Spawn at a random point around the emitter and fly at the emitter's angle, give or take half
+    // its spread.
     for index in 0..options.particle_count {
         let spawn_angle = generator.random((0.0, std::f64::consts::PI * 2.0))?;
         let spawn_distance = Math::sqrt((generator.random((0.0, 1.0))?,))? * options.spawn_spread;
@@ -232,6 +238,8 @@ pub fn add_particle_effect(
         ))?;
 
         let mut time = 0.0;
+
+        // Skip a particle whose whole flight stays off screen.
         let mut visible = false;
 
         while time < loop_duration {
@@ -265,6 +273,7 @@ pub fn add_particle_effect(
 
         let mut color: Color4 = options.color;
 
+        // Vary the saturation and lightness around the base color, keeping the hue.
         if options.color_variance > 0.0 {
             let variance = Math::clamp((options.color_variance, 0.0, 1.0))?;
             let hsba: Vector4 = Color::to_hsl(options.color)?;

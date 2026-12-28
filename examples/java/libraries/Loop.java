@@ -22,6 +22,8 @@ public final class Loop {
                         new LoopSample().time(30.0).value(0.5),
                         new LoopSample().time(40.0).value(0.0));
 
+        // Look for a repeating pattern in sampled values: the shortest period between min and max
+        // that repeats within the tolerance, so the commands can become a loop.
         LoopDetectResult result =
                 moe.tochi.osbtk.client.libraries.Loop.detect(
                         LoopDetectOptions.builder()

@@ -52,6 +52,7 @@ public final class Image {
                     Examples.attempt(
                             "Image/ImageGen",
                             () -> {
+                                // Draw a shape to a PNG to work on.
                                 ImageInfo rendered =
                                         ImageGen.renderShapes(
                                                 64,
@@ -117,6 +118,8 @@ public final class Image {
 
                                 ImageInfo info = Images.info(out.apply("processed"));
 
+                                // Pack several images into one atlas texture, with the position of
+                                // each.
                                 AtlasResult atlas =
                                         ImageGen.packAtlas(
                                                 List.of(
@@ -187,21 +190,26 @@ public final class Image {
                     Examples.attempt(
                             "Image/ImageGen",
                             () -> {
-                                ImageInfo rendered =
-                                        ImageGen.renderShapes(
-                                                64,
-                                                64,
-                                                List.of(
-                                                        new Shape()
-                                                                .kind(ShapeKind.RECT)
-                                                                .center(new Vector2().x(32.0).y(32.0))
-                                                                .size(new Vector2().x(32.0).y(32.0))
-                                                                .fill(
-                                                                        new RgbaColor().r(255).g(80).b(40).a(255))),
+```
 
-                                                shape,
-                                                new RgbaColor().r(0).g(0).b(0).a(0),
-                                                RenderShapesOptions.builder().supersample(2));
+Draw a shape to a PNG to work on.
+
+```java
+ImageInfo rendered =
+        ImageGen.renderShapes(
+                64,
+                64,
+                List.of(
+                        new Shape()
+                                .kind(ShapeKind.RECT)
+                                .center(new Vector2().x(32.0).y(32.0))
+                                .size(new Vector2().x(32.0).y(32.0))
+                                .fill(
+                                        new RgbaColor().r(255).g(80).b(40).a(255))),
+
+                shape,
+                new RgbaColor().r(0).g(0).b(0).a(0),
+                RenderShapesOptions.builder().supersample(2));
 ```
 
 Each effect has its own operation: source, output, then the effect's values.
@@ -247,17 +255,21 @@ ImageInfo resized = Images.resize(shape, out.apply("small"), 16);
 Effect values can also be built once and combined in a single process call.
 
 ```java
-                            ImageOptions options =
-                                    new ImageOptions()
-                                            .outline(Images.createOutline(1, black))
-                                            .dropShadow(Images.createDropShadow(2, 2, 3, black))
-                                            .grayscale(true);
+ImageOptions options =
+        new ImageOptions()
+                .outline(Images.createOutline(1, black))
+                .dropShadow(Images.createDropShadow(2, 2, 3, black))
+                .grayscale(true);
 
-                            ImageInfo processed = Images.process(
-                                    shape, out.apply("processed"), options);
+ImageInfo processed = Images.process(
+        shape, out.apply("processed"), options);
 
-                            ImageInfo info = Images.info(out.apply("processed"));
+ImageInfo info = Images.info(out.apply("processed"));
+```
 
+Pack several images into one atlas texture, with the position of each.
+
+```java
                             AtlasResult atlas =
                                     ImageGen.packAtlas(
                                             List.of(

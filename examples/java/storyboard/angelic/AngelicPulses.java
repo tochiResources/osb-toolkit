@@ -78,6 +78,7 @@ final class AngelicPulses {
                 scale);
     }
 
+    // A full-screen flash on each hit time that fades out.
     private static void pulseOut(
             Layer2d layer,
             int[] hits,
@@ -110,6 +111,7 @@ final class AngelicPulses {
         }
     }
 
+    // A full-screen glow that fades in and ends on each hit time.
     private static void pulseIn(
             Layer2d layer,
             int[] hits,

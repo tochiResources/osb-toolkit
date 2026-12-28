@@ -17,6 +17,8 @@ public static class Procedural
 
         try
         {
+            // Generate procedural sprite pieces from a source image: here a 2x2 grid projected
+            // through the camera, written to the output folder.
             object procedural = ExampleHelpers.Attempt(
                 "Procedural.generate",
                 () =>

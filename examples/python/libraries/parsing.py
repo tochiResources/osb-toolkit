@@ -35,6 +35,7 @@ def main() -> None:
     osz_dir.mkdir(parents=True, exist_ok=True)
 
     try:
+        # Parse `.osu` and `.osb` text into objects.
         beatmap = client.parsing.parse_osu(OSU)
         parsed_osb = client.parsing.parse_osb(OSB)
 
@@ -42,6 +43,7 @@ def main() -> None:
             [Vector2(x=0, y=0), Vector2(x=1, y=0.05), Vector2(x=2, y=0)], 0.1
         )
 
+        # Write the beatmap back as `.osu` text.
         exported_osu = client.io.export_osu(beatmap)
         # Archives pack and unpack mapset files.
         export_archive = attempt(

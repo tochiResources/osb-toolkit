@@ -26,11 +26,11 @@ Create a configured `Echo` Time effect model with EffectCraft's parameters and d
 
 ```ts [TypeScript]
 const result = TimeEffects.createEcho(
-  echoTime,
-  numberOfEchoes,
-  startingIntensity,
-  decay,
-  echoOperator
+    echoTime,
+    numberOfEchoes,
+    startingIntensity,
+    decay,
+    echoOperator
 );
 ```
 
@@ -84,10 +84,10 @@ Create a configured `Pixel Motion Blur` Time effect model with EffectCraft's par
 
 ```ts [TypeScript]
 const result = TimeEffects.createPixelMotionBlur(
-  shutterControl,
-  shutterAngle,
-  shutterSamples,
-  vectorDetail
+    shutterControl,
+    shutterAngle,
+    shutterSamples,
+    vectorDetail
 );
 ```
 
@@ -238,11 +238,11 @@ Create a configured `Temporal Motion Blur` Time effect model with EffectCraft's 
 
 ```ts [TypeScript]
 const result = TimeEffects.createTemporalMotionBlur(
-  motionBlurLevels,
-  overrideShutterAngle,
-  shutterAngle,
-  shutterPhase,
-  nativeMotionBlur
+    motionBlurLevels,
+    overrideShutterAngle,
+    shutterAngle,
+    shutterPhase,
+    nativeMotionBlur
 );
 ```
 
@@ -296,11 +296,11 @@ Create a configured `Time Difference` Time effect model with EffectCraft's param
 
 ```ts [TypeScript]
 const result = TimeEffects.createTimeDifference(
-  targetLayer,
-  timeOffset,
-  contrast,
-  absoluteDifference,
-  alphaChannel
+    targetLayer,
+    timeOffset,
+    contrast,
+    absoluteDifference,
+    alphaChannel
 );
 ```
 
@@ -354,10 +354,10 @@ Create a configured `Time Displacement` Time effect model with EffectCraft's par
 
 ```ts [TypeScript]
 const result = TimeEffects.createTimeDisplacement(
-  displacementMapLayer,
-  maxDisplacementTime,
-  timeResolution,
-  stretchMap
+    displacementMapLayer,
+    maxDisplacementTime,
+    timeResolution,
+    stretchMap
 );
 ```
 
@@ -410,34 +410,34 @@ Create a configured `Timewarp` Time effect model with EffectCraft's parameters a
 
 ```ts [TypeScript]
 const result = TimeEffects.createTimewarp(
-  method,
-  adjustTimeBy,
-  speed,
-  sourceFrame,
-  tuningVectorDetail,
-  tuningSmoothingGlobalSmoothness,
-  tuningSmoothingLocalSmoothness,
-  tuningSmoothingSmoothingIterations,
-  tuningBuildFromOneImage,
-  tuningCorrectLuminanceChanges,
-  tuningFiltering,
-  tuningErrorThreshold,
-  tuningBlockSize,
-  tuningWeightingRedWeighting,
-  tuningWeightingGreenWeighting,
-  tuningWeightingBlueWeighting,
-  motionBlurEnableMotionBlur,
-  motionBlurShutterControl,
-  motionBlurShutterAngle,
-  motionBlurShutterSamples,
-  matteLayer,
-  matteChannel,
-  warpLayer,
-  show,
-  sourceCropsLeftCrop,
-  sourceCropsRightCrop,
-  sourceCropsBottomCrop,
-  sourceCropsTopCrop
+    method,
+    adjustTimeBy,
+    speed,
+    sourceFrame,
+    tuningVectorDetail,
+    tuningSmoothingGlobalSmoothness,
+    tuningSmoothingLocalSmoothness,
+    tuningSmoothingSmoothingIterations,
+    tuningBuildFromOneImage,
+    tuningCorrectLuminanceChanges,
+    tuningFiltering,
+    tuningErrorThreshold,
+    tuningBlockSize,
+    tuningWeightingRedWeighting,
+    tuningWeightingGreenWeighting,
+    tuningWeightingBlueWeighting,
+    motionBlurEnableMotionBlur,
+    motionBlurShutterControl,
+    motionBlurShutterAngle,
+    motionBlurShutterSamples,
+    matteLayer,
+    matteChannel,
+    warpLayer,
+    show,
+    sourceCropsLeftCrop,
+    sourceCropsRightCrop,
+    sourceCropsBottomCrop,
+    sourceCropsTopCrop
 );
 ```
 

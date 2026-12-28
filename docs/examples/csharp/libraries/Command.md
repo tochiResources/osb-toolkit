@@ -47,6 +47,7 @@ public static class Command
             CommandLib.CreateRotate(0, 0.5),
         ];
 
+        // Select the fade commands; most helpers below edit only these.
         List<StoryboardCommand> fades = CommandLib.SelectCommands(
             commands,
             new CommandSelectCommandsOptions { Kind = StoryboardCommandKind.Fade }
@@ -58,11 +59,15 @@ public static class Command
         {
             created = commands.Count,
             fades = fades.Count,
+
+            // `alignCommands` snaps command times to a beat divided into subdivisions.
             align = CommandLib.AlignCommands(
                 commands,
                 new CommandAlignCommandsOptions { Beat = 500, Subdivision = 4 }
             ).Count,
 
+            // Bake an easing into a command: it is split into `samples` linear steps that follow
+            // the curve.
             applyBezier = CommandLib.ApplyBezier(
                 fades, fade, 0.42, 0, 0.58, 1,
                 new CommandApplyBezierOptions { Samples = 4 }
@@ -78,16 +83,21 @@ public static class Command
                 new JObject { ["commands"] = JArray.FromObject(fades), ["delta"] = 50 }
             ).Count,
 
+            // `duplicateCommands` repeats the commands `count` times, each copy `offset` ms later.
             duplicate = CommandLib.DuplicateCommands(
                 fades,
                 new CommandDuplicateCommandsOptions { Offset = 1000, Count = 2 }
             ).Count,
 
+            // `filterCommands` keeps and `removeCommands` drops the commands of a kind inside a
+            // time window.
             filter = CommandLib.FilterCommands(
                 commands,
                 new CommandFilterCommandsOptions { Kind = fade, Start = 0, End = 150 }
             ).Count,
 
+            // `flattenCommands` collapses the values to one (here their mean); `mapCommands` scales
+            // them; `mergeCommands` joins neighbours that continue each other.
             flatten = CommandLib.FlattenCommands(
                 fades,
                 new CommandFlattenCommandsOptions { Mode = FlattenMode.Mean }
@@ -99,6 +109,9 @@ public static class Command
             ).Count,
 
             merge = CommandLib.MergeCommands(fades).Count,
+
+            // `quantizeCommands` rounds times and values to steps; `randomizeCommands` replaces the
+            // values with seeded random ones between min and max.
             quantize = CommandLib.QuantizeCommands(
                 fades,
                 new CommandQuantizeCommandsOptions { TimeStep = 50, ValueStep = 0.1 }
@@ -114,6 +127,8 @@ public static class Command
                 new CommandRemoveCommandsOptions { Kind = fade, Start = 0, End = 100 }
             ).Count,
 
+            // Time edits: reverse inside a window, scale by a factor, change the easing, shift by a
+            // delta or split at a time.
             reverse = CommandLib.ReverseCommands(fades, 0, 300).Count,
             scale = CommandLib.ScaleCommands(fades, 2).Count,
             setEasing = CommandLib.SetEasing(fades, OsbEasing.OutQuad).Count,
@@ -160,7 +175,11 @@ List<StoryboardCommand> commands =
     CommandLib.CreateParameter(0, 300, ParameterType.Additive),
     CommandLib.CreateRotate(0, 0.5),
 ];
+```
 
+Select the fade commands; most helpers below edit only these.
+
+```csharp
 List<StoryboardCommand> fades = CommandLib.SelectCommands(
     commands,
     new CommandSelectCommandsOptions { Kind = StoryboardCommandKind.Fade }
@@ -175,62 +194,92 @@ var results = new
 {
     created = commands.Count,
     fades = fades.Count,
-    align = CommandLib.AlignCommands(
-        commands,
-        new CommandAlignCommandsOptions { Beat = 500, Subdivision = 4 }
-    ).Count,
+```
 
-    applyBezier = CommandLib.ApplyBezier(
-        fades, fade, 0.42, 0, 0.58, 1,
-        new CommandApplyBezierOptions { Samples = 4 }
-    ).Count,
+`alignCommands` snaps command times to a beat divided into subdivisions.
 
-    applyEasing = CommandLib.ApplyEasing(
-        fades, fade, OsbEasing.OutQuad,
-        new CommandApplyEasingOptions { Samples = 4 }
-    ).Count,
+```csharp
+align = CommandLib.AlignCommands(
+    commands,
+    new CommandAlignCommandsOptions { Beat = 500, Subdivision = 4 }
+).Count,
+```
 
-    call = CommandLib.Call(
-        "command.shiftCommands",
-        new JObject { ["commands"] = JArray.FromObject(fades), ["delta"] = 50 }
-    ).Count,
+Bake an easing into a command: it is split into `samples` linear steps that follow the curve.
 
-    duplicate = CommandLib.DuplicateCommands(
-        fades,
-        new CommandDuplicateCommandsOptions { Offset = 1000, Count = 2 }
-    ).Count,
+```csharp
+applyBezier = CommandLib.ApplyBezier(
+    fades, fade, 0.42, 0, 0.58, 1,
+    new CommandApplyBezierOptions { Samples = 4 }
+).Count,
 
-    filter = CommandLib.FilterCommands(
-        commands,
-        new CommandFilterCommandsOptions { Kind = fade, Start = 0, End = 150 }
-    ).Count,
+applyEasing = CommandLib.ApplyEasing(
+    fades, fade, OsbEasing.OutQuad,
+    new CommandApplyEasingOptions { Samples = 4 }
+).Count,
 
-    flatten = CommandLib.FlattenCommands(
-        fades,
-        new CommandFlattenCommandsOptions { Mode = FlattenMode.Mean }
-    ).Count,
+call = CommandLib.Call(
+    "command.shiftCommands",
+    new JObject { ["commands"] = JArray.FromObject(fades), ["delta"] = 50 }
+).Count,
+```
 
-    map = CommandLib.MapCommands(
-        fades,
-        new CommandMapCommandsOptions { ValueScale = 2 }
-    ).Count,
+`duplicateCommands` repeats the commands `count` times, each copy `offset` ms later.
 
-    merge = CommandLib.MergeCommands(fades).Count,
-    quantize = CommandLib.QuantizeCommands(
-        fades,
-        new CommandQuantizeCommandsOptions { TimeStep = 50, ValueStep = 0.1 }
-    ).Count,
+```csharp
+duplicate = CommandLib.DuplicateCommands(
+    fades,
+    new CommandDuplicateCommandsOptions { Offset = 1000, Count = 2 }
+).Count,
+```
 
-    randomize = CommandLib.RandomizeCommands(
-        fades,
-        new CommandRandomizeCommandsOptions { Seed = 1, Min = 0, Max = 1 }
-    ).Count,
+`filterCommands` keeps and `removeCommands` drops the commands of a kind inside a time window.
 
-    remove = CommandLib.RemoveCommands(
-        commands,
-        new CommandRemoveCommandsOptions { Kind = fade, Start = 0, End = 100 }
-    ).Count,
+```csharp
+filter = CommandLib.FilterCommands(
+    commands,
+    new CommandFilterCommandsOptions { Kind = fade, Start = 0, End = 150 }
+).Count,
+```
 
+`flattenCommands` collapses the values to one (here their mean); `mapCommands` scales them; `mergeCommands` joins neighbours that continue each other.
+
+```csharp
+flatten = CommandLib.FlattenCommands(
+    fades,
+    new CommandFlattenCommandsOptions { Mode = FlattenMode.Mean }
+).Count,
+
+map = CommandLib.MapCommands(
+    fades,
+    new CommandMapCommandsOptions { ValueScale = 2 }
+).Count,
+
+merge = CommandLib.MergeCommands(fades).Count,
+```
+
+`quantizeCommands` rounds times and values to steps; `randomizeCommands` replaces the values with seeded random ones between min and max.
+
+```csharp
+quantize = CommandLib.QuantizeCommands(
+    fades,
+    new CommandQuantizeCommandsOptions { TimeStep = 50, ValueStep = 0.1 }
+).Count,
+
+randomize = CommandLib.RandomizeCommands(
+    fades,
+    new CommandRandomizeCommandsOptions { Seed = 1, Min = 0, Max = 1 }
+).Count,
+
+remove = CommandLib.RemoveCommands(
+    commands,
+    new CommandRemoveCommandsOptions { Kind = fade, Start = 0, End = 100 }
+).Count,
+```
+
+Time edits: reverse inside a window, scale by a factor, change the easing, shift by a delta or split at a time.
+
+```csharp
     reverse = CommandLib.ReverseCommands(fades, 0, 300).Count,
     scale = CommandLib.ScaleCommands(fades, 2).Count,
     setEasing = CommandLib.SetEasing(fades, OsbEasing.OutQuad).Count,

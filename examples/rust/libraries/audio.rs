@@ -19,6 +19,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let summary = osb_sdk::osb_client::create_storyboard(
         |sb| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
+            // The audio spectrum (FFT) of a file, reduced to a few magnitudes.
             let audio_fft = attempt("Audio.fft", || {
                 sb.create_audio()
                     .map_err(|error| error.to_string())?
@@ -38,6 +39,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     .map_err(|error| error.to_string())
             });
 
+            // The frequency, in Hz, that the FFT bins are measured against.
             let audio_frequency = attempt("Audio.getFftFrequency", || {
                 sb.create_audio()
                     .map_err(|error| error.to_string())?

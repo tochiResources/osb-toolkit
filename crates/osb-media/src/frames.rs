@@ -41,17 +41,22 @@ fn export_gif_segment(
             .map_err(|error| format!("gif: {error}"))?;
         let delay_ms = (1000.0 / fps).max(1.0).round() as u32;
         osb_core::progress::report("encode", 0.0, Some(count as f64));
-        for index in 0..count {
-            let pixels = frames.render(index);
-            osb_core::progress::report("encode", (index + 1) as f64, Some(count as f64));
-            let Some(image) = RgbaImage::from_raw(width, height, pixels) else {
-                return Err("gif: rendered frame has the wrong size".to_string());
-            };
-            let frame = Frame::from_parts(image, 0, 0, Delay::from_numer_denom_ms(delay_ms, 1));
-            encoder
-                .encode_frame(frame)
-                .map_err(|error| format!("gif: {error}"))?;
-        }
+        crate::prefetch::for_each_frame(
+            count,
+            true,
+            &|index| frames.render(index),
+            |index, pixels| {
+                osb_core::progress::report("encode", (index + 1) as f64, Some(count as f64));
+                let Some(image) = RgbaImage::from_raw(width, height, pixels) else {
+                    return Err("gif: rendered frame has the wrong size".to_string());
+                };
+                let frame =
+                    Frame::from_parts(image, 0, 0, Delay::from_numer_denom_ms(delay_ms, 1));
+                encoder
+                    .encode_frame(frame)
+                    .map_err(|error| format!("gif: {error}"))
+            },
+        )?;
     }
     osb_core::io::write(&request.output, &bytes).map_err(|error| error.to_string())?;
     let info = MediaInfo {
@@ -137,13 +142,18 @@ fn export_frames_segment(
     let quality = request.jpeg_quality.unwrap_or(90).clamp(1, 100) as u8;
     let count = frames.frame_count();
     osb_core::progress::report("render", 0.0, Some(count as f64));
-    for index in 0..count {
-        let pixels = frames.render(index);
-        let bytes = encode_frame(&pixels, width, height, format, quality)?;
-        let path = Path::new(directory).join(format!("frame_{index:04}.{extension}"));
-        osb_core::io::write(&path, &bytes).map_err(|error| error.to_string())?;
-        osb_core::progress::report("render", (index + 1) as f64, Some(count as f64));
-    }
+    crate::prefetch::for_each_frame(
+        count,
+        true,
+        &|index| frames.render(index),
+        |index, pixels| {
+            let bytes = encode_frame(&pixels, width, height, format, quality)?;
+            let path = Path::new(directory).join(format!("frame_{index:04}.{extension}"));
+            osb_core::io::write(&path, &bytes).map_err(|error| error.to_string())?;
+            osb_core::progress::report("render", (index + 1) as f64, Some(count as f64));
+            Ok::<(), String>(())
+        },
+    )?;
     let result = FrameResult {
         count: count.min(u32::MAX as u64) as u32,
         output_dir: directory.to_string(),

@@ -57,6 +57,7 @@ func AddPulses(
 
 	centre := osb.OSBORIGIN_CENTRE
 
+	// A full-screen flash on each hit time that fades out.
 	pulseOut := func(
 		layer *osbClientRuntime.Layer2d,
 		hits []float64,
@@ -122,6 +123,7 @@ func AddPulses(
 		return nil
 	}
 
+	// A full-screen glow that fades in and ends on each hit time.
 	pulseIn := func(
 		layer *osbClientRuntime.Layer2d,
 		hits []float64,

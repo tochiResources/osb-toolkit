@@ -72791,7 +72791,7 @@
       "name": "MIT"
     },
     "title": "osbTK Native Bridge",
-    "version": "0.17.0"
+    "version": "0.18.2"
   },
   "openapi": "3.1.0",
   "paths": {

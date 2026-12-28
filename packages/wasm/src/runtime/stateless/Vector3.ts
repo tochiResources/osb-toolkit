@@ -7,80 +7,80 @@ import { invoke } from '../wasm.js';
  * Stateless `Vector3` bridge operations.
  */
 export class Vector3 {
-  /**
-   * Add two 3D vectors.
-   */
-  static add(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Vector3.add' });
-  }
+    /**
+     * Add two 3D vectors.
+     */
+    static add(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Vector3.add' });
+    }
 
-  /**
-   * Compute the cross product of two 3D vectors.
-   */
-  static cross(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Vector3.cross' });
-  }
+    /**
+     * Compute the cross product of two 3D vectors.
+     */
+    static cross(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Vector3.cross' });
+    }
 
-  /**
-   * Compute the dot product of two 3D vectors.
-   */
-  static dot(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Vector3.dot' });
-  }
+    /**
+     * Compute the dot product of two 3D vectors.
+     */
+    static dot(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Vector3.dot' });
+    }
 
-  /**
-   * Return the length of a 3D vector.
-   */
-  static length(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Vector3.length' });
-  }
+    /**
+     * Return the length of a 3D vector.
+     */
+    static length(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Vector3.length' });
+    }
 
-  /**
-   * Linearly interpolate between two 3D vectors.
-   */
-  static lerp(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Vector3.lerp' });
-  }
+    /**
+     * Linearly interpolate between two 3D vectors.
+     */
+    static lerp(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Vector3.lerp' });
+    }
 
-  /**
-   * Multiply two 3D vectors component-wise.
-   */
-  static multiply(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Vector3.multiply' });
-  }
+    /**
+     * Multiply two 3D vectors component-wise.
+     */
+    static multiply(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Vector3.multiply' });
+    }
 
-  /**
-   * Negate a 3D vector.
-   */
-  static negate(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Vector3.negate' });
-  }
+    /**
+     * Negate a 3D vector.
+     */
+    static negate(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Vector3.negate' });
+    }
 
-  /**
-   * Normalize a 3D vector to unit length.
-   */
-  static normalize(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Vector3.normalize' });
-  }
+    /**
+     * Normalize a 3D vector to unit length.
+     */
+    static normalize(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Vector3.normalize' });
+    }
 
-  /**
-   * Scale a 3D vector by a scalar.
-   */
-  static scale(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Vector3.scale' });
-  }
+    /**
+     * Scale a 3D vector by a scalar.
+     */
+    static scale(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Vector3.scale' });
+    }
 
-  /**
-   * Subtract two 3D vectors.
-   */
-  static subtract(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Vector3.subtract' });
-  }
+    /**
+     * Subtract two 3D vectors.
+     */
+    static subtract(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Vector3.subtract' });
+    }
 
-  /**
-   * Return the XY components of a 3D vector.
-   */
-  static xy(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Vector3.xy' });
-  }
+    /**
+     * Return the XY components of a 3D vector.
+     */
+    static xy(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Vector3.xy' });
+    }
 }

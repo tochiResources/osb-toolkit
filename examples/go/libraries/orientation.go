@@ -30,6 +30,7 @@ func main() {
 		Axis: &axis,
 	})
 
+	// Resolve the camera's orientation (where it looks and which way is up) from its context.
 	resolved, _, err := client.Orientation.Resolve(ctx, options.OrientationResolveOptions{
 		Orientation: orientation,
 		Context:     helpers.CameraContext(),

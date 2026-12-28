@@ -37,20 +37,27 @@ public final class Curve {
                                         new Vector2().x(75.0).y(50.0),
                                         new Vector2().x(100.0).y(0.0)));
 
+        // Measure the curve: bounding box and length, then the point, tangent, normal and curvature
+        // halfway along (t = 0.5).
         var bounds = moe.tochi.osbtk.client.core.Curve.boundingBox(line);
         double length = moe.tochi.osbtk.client.core.Curve.length(line);
         Vector2 point = moe.tochi.osbtk.client.core.Curve.point(line, 0.5);
         Vector2 tangent = moe.tochi.osbtk.client.core.Curve.tangent(line, 0.5);
         Vector2 normal = moe.tochi.osbtk.client.core.Curve.normal(line, 0.5);
         double curvature = moe.tochi.osbtk.client.core.Curve.curvature(line, 0.5);
+
+        // `sample` returns evenly spaced points; `flatten` turns the curve into a polyline.
         PointListResult sample = moe.tochi.osbtk.client.core.Curve.sample(line, 9);
         PointListResult flatten = moe.tochi.osbtk.client.core.Curve.flatten(line);
 
+        // Distance from a point to the curve, and the curve offset sideways by a distance.
         double distance = moe.tochi.osbtk.client.core.Curve.distanceTo(
                 line, new Vector2().x(50.0).y(20.0));
 
         PointListResult offset = moe.tochi.osbtk.client.core.Curve.offset(line, 4.0);
 
+        // Shape builders: an arc from a center, radius and angles, and an ellipse from its two
+        // radii.
         PointListResult arc =
                 moe.tochi.osbtk.client.core.Curve.arc(
                         new Vector2().x(0.0).y(0.0), 20.0, 0.0, 180.0, 9);
@@ -59,6 +66,7 @@ public final class Curve {
                 moe.tochi.osbtk.client.core.Curve.ellipse(
                         new Vector2().x(0.0).y(0.0), 20.0, 10.0, 12);
 
+        // Where two line segments cross.
         Vector2 intersection =
                 moe.tochi.osbtk.client.core.Curve.lineIntersect(
                         new Vector2().x(0.0).y(0.0),
@@ -66,8 +74,10 @@ public final class Curve {
                         new Vector2().x(0.0).y(10.0),
                         new Vector2().x(10.0).y(0.0));
 
+        // `fit` turns points back into a smooth bezier curve within a tolerance.
         FitResult fit = moe.tochi.osbtk.client.core.Curve.fit(sample.getPoints(), 0.5);
 
+        // `stroke` outlines a polyline at a width, giving the shape a sprite would cover.
         PointListResult stroke =
                 moe.tochi.osbtk.client.core.Curve.stroke(
                         List.of(
@@ -103,6 +113,9 @@ public final class Curve {
                         "intersection", intersection,
                         "fit", fit.getCurves().size(),
                         "stroke", stroke.getPoints().size(),
+
+                        // Polygon boolean operations (union, intersection, difference) between a
+                        // subject and a clip shape.
                         "boolean", booleanResult.getContours().size()));
     }
 }

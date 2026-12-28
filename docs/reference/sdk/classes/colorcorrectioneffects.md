@@ -58,12 +58,12 @@ Create a configured `Auto Color` Color Correction effect model with EffectCraft'
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createAutoColor(
-  temporalSmoothing,
-  sceneDetect,
-  blackClip,
-  whiteClip,
-  snapNeutralMidtones,
-  blend
+    temporalSmoothing,
+    sceneDetect,
+    blackClip,
+    whiteClip,
+    snapNeutralMidtones,
+    blend
 );
 ```
 
@@ -118,11 +118,11 @@ Create a configured `Auto Contrast` Color Correction effect model with EffectCra
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createAutoContrast(
-  temporalSmoothing,
-  sceneDetect,
-  blackClip,
-  whiteClip,
-  blend
+    temporalSmoothing,
+    sceneDetect,
+    blackClip,
+    whiteClip,
+    blend
 );
 ```
 
@@ -176,11 +176,11 @@ Create a configured `Auto Levels` Color Correction effect model with EffectCraft
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createAutoLevels(
-  temporalSmoothing,
-  sceneDetect,
-  blackClip,
-  whiteClip,
-  blend
+    temporalSmoothing,
+    sceneDetect,
+    blackClip,
+    whiteClip,
+    blend
 );
 ```
 
@@ -234,14 +234,14 @@ Create a configured `Black & White` Color Correction effect model with EffectCra
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createBlackWhite(
-  reds,
-  yellows,
-  greens,
-  cyans,
-  blues,
-  magentas,
-  tint,
-  tintColor
+    reds,
+    yellows,
+    greens,
+    cyans,
+    blues,
+    magentas,
+    tint,
+    tintColor
 );
 ```
 
@@ -398,15 +398,15 @@ Create a configured `Change Color` Color Correction effect model with EffectCraf
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createChangeColor(
-  view,
-  hueTransform,
-  lightnessTransform,
-  saturationTransform,
-  colorToChange,
-  matchingTolerance,
-  matchingSoftness,
-  matchColors,
-  invertColorCorrectionMask
+    view,
+    hueTransform,
+    lightnessTransform,
+    saturationTransform,
+    colorToChange,
+    matchingTolerance,
+    matchingSoftness,
+    matchColors,
+    invertColorCorrectionMask
 );
 ```
 
@@ -464,15 +464,15 @@ Create a configured `Change to Color` Color Correction effect model with EffectC
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createChangeToColor(
-  from,
-  to,
-  change,
-  changeBy,
-  toleranceGroupHue,
-  toleranceGroupLightness,
-  toleranceGroupSaturation,
-  softness,
-  viewCorrectionMatte
+    from,
+    to,
+    change,
+    changeBy,
+    toleranceGroupHue,
+    toleranceGroupLightness,
+    toleranceGroupSaturation,
+    softness,
+    viewCorrectionMatte
 );
 ```
 
@@ -530,19 +530,19 @@ Create a configured `Channel Mixer` Color Correction effect model with EffectCra
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createChannelMixer(
-  rr,
-  rg,
-  rb,
-  rc,
-  gr,
-  gg,
-  gb,
-  gc,
-  br,
-  bg,
-  bb,
-  bc,
-  monochrome
+    rr,
+    rg,
+    rb,
+    rc,
+    gr,
+    gg,
+    gb,
+    gc,
+    br,
+    bg,
+    bb,
+    bc,
+    monochrome
 );
 ```
 
@@ -604,10 +604,10 @@ Create a configured `Channel Offset` Color Correction effect model with EffectCr
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createChannelOffset(
-  redPhase,
-  greenPhase,
-  bluePhase,
-  overflow
+    redPhase,
+    greenPhase,
+    bluePhase,
+    overflow
 );
 ```
 
@@ -660,26 +660,26 @@ Create a configured `Colorama` Color Correction effect model with EffectCraft's 
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createColorama(
-  inputPhaseMode,
-  inputPhaseAddPhase,
-  inputPhaseAddPhaseFrom,
-  inputPhaseAddMode,
-  inputPhasePhaseShift,
-  outputCycleUsePresetPalette,
-  outputCyclePalette,
-  outputCycleCycles,
-  outputCycleInterpolatePalette,
-  modifyModify,
-  modifyModifyAlpha,
-  modifyChangeEmptyPixels,
-  pixelSelectionMatchingColor,
-  pixelSelectionMatchingTolerance,
-  pixelSelectionMatchingSoftness,
-  pixelSelectionMatchingMode,
-  maskingMaskLayer,
-  maskingMaskingMode,
-  maskingCompositeOverLayer,
-  blend
+    inputPhaseMode,
+    inputPhaseAddPhase,
+    inputPhaseAddPhaseFrom,
+    inputPhaseAddMode,
+    inputPhasePhaseShift,
+    outputCycleUsePresetPalette,
+    outputCyclePalette,
+    outputCycleCycles,
+    outputCycleInterpolatePalette,
+    modifyModify,
+    modifyModifyAlpha,
+    modifyChangeEmptyPixels,
+    pixelSelectionMatchingColor,
+    pixelSelectionMatchingTolerance,
+    pixelSelectionMatchingSoftness,
+    pixelSelectionMatchingMode,
+    maskingMaskLayer,
+    maskingMaskingMode,
+    maskingCompositeOverLayer,
+    blend
 );
 ```
 
@@ -748,16 +748,16 @@ Create a configured `Color Balance` Color Correction effect model with EffectCra
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createColorBalance(
-  shadowRed,
-  shadowGreen,
-  shadowBlue,
-  midRed,
-  midGreen,
-  midBlue,
-  hiRed,
-  hiGreen,
-  hiBlue,
-  preserveLuminosity
+    shadowRed,
+    shadowGreen,
+    shadowBlue,
+    midRed,
+    midGreen,
+    midBlue,
+    hiRed,
+    hiGreen,
+    hiBlue,
+    preserveLuminosity
 );
 ```
 
@@ -866,72 +866,72 @@ Create a configured `Color Grading` Color Correction effect model with EffectCra
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createColorGrading(
-  highDynamicRange,
-  basicCorrectionInputLut,
-  basicCorrectionInputLutFile,
-  basicCorrectionWhiteBalanceTemperature,
-  basicCorrectionWhiteBalanceTint,
-  basicCorrectionToneExposure,
-  basicCorrectionToneContrast,
-  basicCorrectionToneHighlights,
-  basicCorrectionToneShadows,
-  basicCorrectionToneWhites,
-  basicCorrectionToneBlacks,
-  basicCorrectionToneHdrWhite,
-  basicCorrectionToneHdrSpecular,
-  basicCorrectionSaturation,
-  creativeLook,
-  creativeLookFile,
-  creativeLookIntensity,
-  creativeAdjustmentsFadedFilm,
-  creativeAdjustmentsSharpen,
-  creativeAdjustmentsVibrance,
-  creativeAdjustmentsCreativeSaturation,
-  creativeAdjustmentsShadowTint,
-  creativeAdjustmentsHighlightTint,
-  creativeAdjustmentsTintBalance,
-  curvesCurveMasterShadows,
-  curvesCurveMasterMidtones,
-  curvesCurveMasterHighlights,
-  curvesCurveRedShadows,
-  curvesCurveRedMidtones,
-  curvesCurveRedHighlights,
-  curvesCurveGreenShadows,
-  curvesCurveGreenMidtones,
-  curvesCurveGreenHighlights,
-  curvesCurveBlueShadows,
-  curvesCurveBlueMidtones,
-  curvesCurveBlueHighlights,
-  colorWheelsShadowsWheel,
-  colorWheelsMidtonesWheel,
-  colorWheelsHighlightsWheel,
-  hslSecondaryKeyHueEnabled,
-  hslSecondaryKeyHueCenter,
-  hslSecondaryKeyHueRange,
-  hslSecondaryKeyHueSoftness,
-  hslSecondaryKeySaturationEnabled,
-  hslSecondaryKeySaturationLow,
-  hslSecondaryKeySaturationHigh,
-  hslSecondaryKeySaturationSoftness,
-  hslSecondaryKeyLightnessEnabled,
-  hslSecondaryKeyLightnessLow,
-  hslSecondaryKeyLightnessHigh,
-  hslSecondaryKeyLightnessSoftness,
-  hslSecondaryKeyShowMask,
-  hslSecondaryKeyMaskStyle,
-  hslSecondaryKeyInvertMask,
-  hslSecondaryRefineDenoise,
-  hslSecondaryRefineBlur,
-  hslSecondaryCorrectionCorrectionWheel,
-  hslSecondaryCorrectionTemperature,
-  hslSecondaryCorrectionTint,
-  hslSecondaryCorrectionContrast,
-  hslSecondaryCorrectionSharpen,
-  hslSecondaryCorrectionSaturation,
-  vignetteVignetteAmount,
-  vignetteVignetteMidpoint,
-  vignetteVignetteRoundness,
-  vignetteVignetteFeather
+    highDynamicRange,
+    basicCorrectionInputLut,
+    basicCorrectionInputLutFile,
+    basicCorrectionWhiteBalanceTemperature,
+    basicCorrectionWhiteBalanceTint,
+    basicCorrectionToneExposure,
+    basicCorrectionToneContrast,
+    basicCorrectionToneHighlights,
+    basicCorrectionToneShadows,
+    basicCorrectionToneWhites,
+    basicCorrectionToneBlacks,
+    basicCorrectionToneHdrWhite,
+    basicCorrectionToneHdrSpecular,
+    basicCorrectionSaturation,
+    creativeLook,
+    creativeLookFile,
+    creativeLookIntensity,
+    creativeAdjustmentsFadedFilm,
+    creativeAdjustmentsSharpen,
+    creativeAdjustmentsVibrance,
+    creativeAdjustmentsCreativeSaturation,
+    creativeAdjustmentsShadowTint,
+    creativeAdjustmentsHighlightTint,
+    creativeAdjustmentsTintBalance,
+    curvesCurveMasterShadows,
+    curvesCurveMasterMidtones,
+    curvesCurveMasterHighlights,
+    curvesCurveRedShadows,
+    curvesCurveRedMidtones,
+    curvesCurveRedHighlights,
+    curvesCurveGreenShadows,
+    curvesCurveGreenMidtones,
+    curvesCurveGreenHighlights,
+    curvesCurveBlueShadows,
+    curvesCurveBlueMidtones,
+    curvesCurveBlueHighlights,
+    colorWheelsShadowsWheel,
+    colorWheelsMidtonesWheel,
+    colorWheelsHighlightsWheel,
+    hslSecondaryKeyHueEnabled,
+    hslSecondaryKeyHueCenter,
+    hslSecondaryKeyHueRange,
+    hslSecondaryKeyHueSoftness,
+    hslSecondaryKeySaturationEnabled,
+    hslSecondaryKeySaturationLow,
+    hslSecondaryKeySaturationHigh,
+    hslSecondaryKeySaturationSoftness,
+    hslSecondaryKeyLightnessEnabled,
+    hslSecondaryKeyLightnessLow,
+    hslSecondaryKeyLightnessHigh,
+    hslSecondaryKeyLightnessSoftness,
+    hslSecondaryKeyShowMask,
+    hslSecondaryKeyMaskStyle,
+    hslSecondaryKeyInvertMask,
+    hslSecondaryRefineDenoise,
+    hslSecondaryRefineBlur,
+    hslSecondaryCorrectionCorrectionWheel,
+    hslSecondaryCorrectionTemperature,
+    hslSecondaryCorrectionTint,
+    hslSecondaryCorrectionContrast,
+    hslSecondaryCorrectionSharpen,
+    hslSecondaryCorrectionSaturation,
+    vignetteVignetteAmount,
+    vignetteVignetteMidpoint,
+    vignetteVignetteRoundness,
+    vignetteVignetteFeather
 );
 ```
 
@@ -1046,12 +1046,12 @@ Create a configured `Color Link` Color Correction effect model with EffectCraft'
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createColorLink(
-  sourceLayer,
-  sampleSource,
-  clip,
-  stencilOriginalAlpha,
-  opacity,
-  blendingMode
+    sourceLayer,
+    sampleSource,
+    clip,
+    stencilOriginalAlpha,
+    opacity,
+    blendingMode
 );
 ```
 
@@ -1106,18 +1106,18 @@ Create a configured `Color Neutralizer` Color Correction effect model with Effec
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createColorNeutralizer(
-  shadowsUnbalance,
-  shadowsBalance,
-  midtonesUnbalance,
-  midtonesBalance,
-  highlightsUnbalance,
-  highlightsBalance,
-  pinning,
-  blendWOriginal,
-  darks,
-  brights,
-  contrast,
-  view
+    shadowsUnbalance,
+    shadowsBalance,
+    midtonesUnbalance,
+    midtonesBalance,
+    highlightsUnbalance,
+    highlightsBalance,
+    pinning,
+    blendWOriginal,
+    darks,
+    brights,
+    contrast,
+    view
 );
 ```
 
@@ -1178,12 +1178,12 @@ Create a configured `Color Stabilizer` Color Correction effect model with Effect
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createColorStabilizer(
-  referenceFrame,
-  stabilize,
-  blackPoint,
-  midPoint,
-  whitePoint,
-  sampleSize
+    referenceFrame,
+    stabilize,
+    blackPoint,
+    midPoint,
+    whitePoint,
+    sampleSize
 );
 ```
 
@@ -1238,19 +1238,19 @@ Create a configured `Convolution Kernel` Color Correction effect model with Effe
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createConvolutionKernel(
-  k1,
-  k2,
-  k3,
-  k4,
-  k5,
-  k6,
-  k7,
-  k8,
-  k9,
-  scale,
-  offset,
-  absolute,
-  blendWithOriginal
+    k1,
+    k2,
+    k3,
+    k4,
+    k5,
+    k6,
+    k7,
+    k8,
+    k9,
+    scale,
+    offset,
+    absolute,
+    blendWithOriginal
 );
 ```
 
@@ -1403,20 +1403,20 @@ Create a configured `Exposure` Color Correction effect model with EffectCraft's 
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createExposure(
-  channels,
-  masterExposure,
-  masterOffset,
-  masterGamma,
-  redRedExposure,
-  redRedOffset,
-  redRedGamma,
-  greenGreenExposure,
-  greenGreenOffset,
-  greenGreenGamma,
-  blueBlueExposure,
-  blueBlueOffset,
-  blueBlueGamma,
-  bypassLinearLight
+    channels,
+    masterExposure,
+    masterOffset,
+    masterGamma,
+    redRedExposure,
+    redRedOffset,
+    redRedGamma,
+    greenGreenExposure,
+    greenGreenOffset,
+    greenGreenGamma,
+    blueBlueExposure,
+    blueBlueOffset,
+    blueBlueGamma,
+    bypassLinearLight
 );
 ```
 
@@ -1479,16 +1479,16 @@ Create a configured `Gamma/Pedestal/Gain` Color Correction effect model with Eff
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createGammaPedestalGain(
-  blackStretch,
-  redGamma,
-  redPedestal,
-  redGain,
-  greenGamma,
-  greenPedestal,
-  greenGain,
-  blueGamma,
-  bluePedestal,
-  blueGain
+    blackStretch,
+    redGamma,
+    redPedestal,
+    redGain,
+    greenGamma,
+    greenPedestal,
+    greenGain,
+    blueGamma,
+    bluePedestal,
+    blueGain
 );
 ```
 
@@ -1547,56 +1547,56 @@ Create a configured `Hue/Saturation` Color Correction effect model with EffectCr
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createHueSaturation(
-  channelControl,
-  hue,
-  saturation,
-  lightness,
-  redsHue,
-  redsSaturation,
-  redsLightness,
-  redsRangeStart,
-  redsRangeEnd,
-  redsStartFalloff,
-  redsEndFalloff,
-  yellowsHue,
-  yellowsSaturation,
-  yellowsLightness,
-  yellowsRangeStart,
-  yellowsRangeEnd,
-  yellowsStartFalloff,
-  yellowsEndFalloff,
-  greensHue,
-  greensSaturation,
-  greensLightness,
-  greensRangeStart,
-  greensRangeEnd,
-  greensStartFalloff,
-  greensEndFalloff,
-  cyansHue,
-  cyansSaturation,
-  cyansLightness,
-  cyansRangeStart,
-  cyansRangeEnd,
-  cyansStartFalloff,
-  cyansEndFalloff,
-  bluesHue,
-  bluesSaturation,
-  bluesLightness,
-  bluesRangeStart,
-  bluesRangeEnd,
-  bluesStartFalloff,
-  bluesEndFalloff,
-  magentasHue,
-  magentasSaturation,
-  magentasLightness,
-  magentasRangeStart,
-  magentasRangeEnd,
-  magentasStartFalloff,
-  magentasEndFalloff,
-  colorize,
-  colorizeHue,
-  colorizeSaturation,
-  colorizeLightness
+    channelControl,
+    hue,
+    saturation,
+    lightness,
+    redsHue,
+    redsSaturation,
+    redsLightness,
+    redsRangeStart,
+    redsRangeEnd,
+    redsStartFalloff,
+    redsEndFalloff,
+    yellowsHue,
+    yellowsSaturation,
+    yellowsLightness,
+    yellowsRangeStart,
+    yellowsRangeEnd,
+    yellowsStartFalloff,
+    yellowsEndFalloff,
+    greensHue,
+    greensSaturation,
+    greensLightness,
+    greensRangeStart,
+    greensRangeEnd,
+    greensStartFalloff,
+    greensEndFalloff,
+    cyansHue,
+    cyansSaturation,
+    cyansLightness,
+    cyansRangeStart,
+    cyansRangeEnd,
+    cyansStartFalloff,
+    cyansEndFalloff,
+    bluesHue,
+    bluesSaturation,
+    bluesLightness,
+    bluesRangeStart,
+    bluesRangeEnd,
+    bluesStartFalloff,
+    bluesEndFalloff,
+    magentasHue,
+    magentasSaturation,
+    magentasLightness,
+    magentasRangeStart,
+    magentasRangeEnd,
+    magentasStartFalloff,
+    magentasEndFalloff,
+    colorize,
+    colorizeHue,
+    colorizeSaturation,
+    colorizeLightness
 );
 ```
 
@@ -1695,11 +1695,11 @@ Create a configured `Leave Color` Color Correction effect model with EffectCraft
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createLeaveColor(
-  amount,
-  color,
-  tolerance,
-  edgeSoftness,
-  matchColors
+    amount,
+    color,
+    tolerance,
+    edgeSoftness,
+    matchColors
 );
 ```
 
@@ -1753,42 +1753,42 @@ Create a configured `Levels` Color Correction effect model with EffectCraft's pa
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createLevels(
-  channel,
-  inBlack,
-  inWhite,
-  gamma,
-  outBlack,
-  outWhite,
-  clipToOutputBlack,
-  clipToOutputWhite,
-  redInBlack,
-  redInWhite,
-  redGamma,
-  redOutBlack,
-  redOutWhite,
-  redClipToOutputBlack,
-  redClipToOutputWhite,
-  greenInBlack,
-  greenInWhite,
-  greenGamma,
-  greenOutBlack,
-  greenOutWhite,
-  greenClipToOutputBlack,
-  greenClipToOutputWhite,
-  blueInBlack,
-  blueInWhite,
-  blueGamma,
-  blueOutBlack,
-  blueOutWhite,
-  blueClipToOutputBlack,
-  blueClipToOutputWhite,
-  alphaInBlack,
-  alphaInWhite,
-  alphaGamma,
-  alphaOutBlack,
-  alphaOutWhite,
-  alphaClipToOutputBlack,
-  alphaClipToOutputWhite
+    channel,
+    inBlack,
+    inWhite,
+    gamma,
+    outBlack,
+    outWhite,
+    clipToOutputBlack,
+    clipToOutputWhite,
+    redInBlack,
+    redInWhite,
+    redGamma,
+    redOutBlack,
+    redOutWhite,
+    redClipToOutputBlack,
+    redClipToOutputWhite,
+    greenInBlack,
+    greenInWhite,
+    greenGamma,
+    greenOutBlack,
+    greenOutWhite,
+    greenClipToOutputBlack,
+    greenClipToOutputWhite,
+    blueInBlack,
+    blueInWhite,
+    blueGamma,
+    blueOutBlack,
+    blueOutWhite,
+    blueClipToOutputBlack,
+    blueClipToOutputWhite,
+    alphaInBlack,
+    alphaInWhite,
+    alphaGamma,
+    alphaOutBlack,
+    alphaOutWhite,
+    alphaClipToOutputBlack,
+    alphaClipToOutputWhite
 );
 ```
 
@@ -1873,33 +1873,33 @@ Create a configured `Levels (Individual Controls)` Color Correction effect model
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createLevelsIndividualControls(
-  rgbRgbInBlack,
-  rgbRgbInWhite,
-  rgbRgbGamma,
-  rgbRgbOutBlack,
-  rgbRgbOutWhite,
-  redRedInBlack,
-  redRedInWhite,
-  redRedGamma,
-  redRedOutBlack,
-  redRedOutWhite,
-  greenGreenInBlack,
-  greenGreenInWhite,
-  greenGreenGamma,
-  greenGreenOutBlack,
-  greenGreenOutWhite,
-  blueBlueInBlack,
-  blueBlueInWhite,
-  blueBlueGamma,
-  blueBlueOutBlack,
-  blueBlueOutWhite,
-  alphaAlphaInBlack,
-  alphaAlphaInWhite,
-  alphaAlphaGamma,
-  alphaAlphaOutBlack,
-  alphaAlphaOutWhite,
-  clipToOutputBlack,
-  clipToOutputWhite
+    rgbRgbInBlack,
+    rgbRgbInWhite,
+    rgbRgbGamma,
+    rgbRgbOutBlack,
+    rgbRgbOutWhite,
+    redRedInBlack,
+    redRedInWhite,
+    redRedGamma,
+    redRedOutBlack,
+    redRedOutWhite,
+    greenGreenInBlack,
+    greenGreenInWhite,
+    greenGreenGamma,
+    greenGreenOutBlack,
+    greenGreenOutWhite,
+    blueBlueInBlack,
+    blueBlueInWhite,
+    blueBlueGamma,
+    blueBlueOutBlack,
+    blueBlueOutWhite,
+    alphaAlphaInBlack,
+    alphaAlphaInWhite,
+    alphaAlphaGamma,
+    alphaAlphaOutBlack,
+    alphaAlphaOutWhite,
+    clipToOutputBlack,
+    clipToOutputWhite
 );
 ```
 
@@ -1975,13 +1975,13 @@ Create a configured `Multi-Tone Tint` Color Correction effect model with EffectC
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createMultiToneTint(
-  tones,
-  highlights,
-  brights,
-  midtones,
-  darktones,
-  shadows,
-  blend
+    tones,
+    highlights,
+    brights,
+    midtones,
+    darktones,
+    shadows,
+    blend
 );
 ```
 
@@ -2037,20 +2037,20 @@ Create a configured `OCIO CDL Transform` Color Correction effect model with Effe
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createOCIOCDLTransform(
-  file,
-  cccId,
-  slopeRed,
-  slopeGreen,
-  slopeBlue,
-  offsetRed,
-  offsetGreen,
-  offsetBlue,
-  powerRed,
-  powerGreen,
-  powerBlue,
-  saturation,
-  style,
-  direction
+    file,
+    cccId,
+    slopeRed,
+    slopeGreen,
+    slopeBlue,
+    offsetRed,
+    offsetGreen,
+    offsetBlue,
+    powerRed,
+    powerGreen,
+    powerBlue,
+    saturation,
+    style,
+    direction
 );
 ```
 
@@ -2113,13 +2113,13 @@ Create a configured `OCIO Color Space Transform` Color Correction effect model w
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createOCIOColorSpaceTransform(
-  config,
-  configFile,
-  source,
-  sourceName,
-  destination,
-  destinationName,
-  direction
+    config,
+    configFile,
+    source,
+    sourceName,
+    destination,
+    destinationName,
+    direction
 );
 ```
 
@@ -2175,15 +2175,15 @@ Create a configured `OCIO Display Transform` Color Correction effect model with 
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createOCIODisplayTransform(
-  config,
-  configFile,
-  source,
-  sourceName,
-  display,
-  displayName,
-  view,
-  viewName,
-  direction
+    config,
+    configFile,
+    source,
+    sourceName,
+    display,
+    displayName,
+    view,
+    viewName,
+    direction
 );
 ```
 
@@ -2241,10 +2241,10 @@ Create a configured `OCIO File Transform` Color Correction effect model with Eff
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createOCIOFileTransform(
-  file,
-  cccId,
-  interpolation,
-  direction
+    file,
+    cccId,
+    interpolation,
+    direction
 );
 ```
 
@@ -2297,12 +2297,12 @@ Create a configured `OCIO Look Transform` Color Correction effect model with Eff
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createOCIOLookTransform(
-  config,
-  source,
-  destination,
-  look,
-  looks,
-  direction
+    config,
+    source,
+    destination,
+    look,
+    looks,
+    direction
 );
 ```
 
@@ -2457,44 +2457,44 @@ Create a configured `Selective Color` Color Correction effect model with EffectC
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createSelectiveColor(
-  method,
-  colors,
-  detailsRedsRedsCyan,
-  detailsRedsRedsMagenta,
-  detailsRedsRedsYellow,
-  detailsRedsRedsBlack,
-  detailsYellowsYellowsCyan,
-  detailsYellowsYellowsMagenta,
-  detailsYellowsYellowsYellow,
-  detailsYellowsYellowsBlack,
-  detailsGreensGreensCyan,
-  detailsGreensGreensMagenta,
-  detailsGreensGreensYellow,
-  detailsGreensGreensBlack,
-  detailsCyansCyansCyan,
-  detailsCyansCyansMagenta,
-  detailsCyansCyansYellow,
-  detailsCyansCyansBlack,
-  detailsBluesBluesCyan,
-  detailsBluesBluesMagenta,
-  detailsBluesBluesYellow,
-  detailsBluesBluesBlack,
-  detailsMagentasMagentasCyan,
-  detailsMagentasMagentasMagenta,
-  detailsMagentasMagentasYellow,
-  detailsMagentasMagentasBlack,
-  detailsWhitesWhitesCyan,
-  detailsWhitesWhitesMagenta,
-  detailsWhitesWhitesYellow,
-  detailsWhitesWhitesBlack,
-  detailsNeutralsNeutralsCyan,
-  detailsNeutralsNeutralsMagenta,
-  detailsNeutralsNeutralsYellow,
-  detailsNeutralsNeutralsBlack,
-  detailsBlacksBlacksCyan,
-  detailsBlacksBlacksMagenta,
-  detailsBlacksBlacksYellow,
-  detailsBlacksBlacksBlack
+    method,
+    colors,
+    detailsRedsRedsCyan,
+    detailsRedsRedsMagenta,
+    detailsRedsRedsYellow,
+    detailsRedsRedsBlack,
+    detailsYellowsYellowsCyan,
+    detailsYellowsYellowsMagenta,
+    detailsYellowsYellowsYellow,
+    detailsYellowsYellowsBlack,
+    detailsGreensGreensCyan,
+    detailsGreensGreensMagenta,
+    detailsGreensGreensYellow,
+    detailsGreensGreensBlack,
+    detailsCyansCyansCyan,
+    detailsCyansCyansMagenta,
+    detailsCyansCyansYellow,
+    detailsCyansCyansBlack,
+    detailsBluesBluesCyan,
+    detailsBluesBluesMagenta,
+    detailsBluesBluesYellow,
+    detailsBluesBluesBlack,
+    detailsMagentasMagentasCyan,
+    detailsMagentasMagentasMagenta,
+    detailsMagentasMagentasYellow,
+    detailsMagentasMagentasBlack,
+    detailsWhitesWhitesCyan,
+    detailsWhitesWhitesMagenta,
+    detailsWhitesWhitesYellow,
+    detailsWhitesWhitesBlack,
+    detailsNeutralsNeutralsCyan,
+    detailsNeutralsNeutralsMagenta,
+    detailsNeutralsNeutralsYellow,
+    detailsNeutralsNeutralsBlack,
+    detailsBlacksBlacksCyan,
+    detailsBlacksBlacksMagenta,
+    detailsBlacksBlacksYellow,
+    detailsBlacksBlacksBlack
 );
 ```
 
@@ -2581,20 +2581,20 @@ Create a configured `Shadow/Highlight` Color Correction effect model with Effect
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createShadowHighlight(
-  autoAmounts,
-  shadowAmount,
-  highlightAmount,
-  temporalSmoothing,
-  sceneDetect,
-  moreOptionsShadowTonalWidth,
-  moreOptionsShadowRadius,
-  moreOptionsHighlightTonalWidth,
-  moreOptionsHighlightRadius,
-  moreOptionsColorCorrection,
-  moreOptionsMidtoneContrast,
-  moreOptionsBlackClip,
-  moreOptionsWhiteClip,
-  blend
+    autoAmounts,
+    shadowAmount,
+    highlightAmount,
+    temporalSmoothing,
+    sceneDetect,
+    moreOptionsShadowTonalWidth,
+    moreOptionsShadowRadius,
+    moreOptionsHighlightTonalWidth,
+    moreOptionsHighlightRadius,
+    moreOptionsColorCorrection,
+    moreOptionsMidtoneContrast,
+    moreOptionsBlackClip,
+    moreOptionsWhiteClip,
+    blend
 );
 ```
 
@@ -2807,11 +2807,11 @@ Create a configured `Video Limiter` Color Correction effect model with EffectCra
 
 ```ts [TypeScript]
 const result = ColorCorrectionEffects.createVideoLimiter(
-  clipLevel,
-  clipMethod,
-  compressionBeforeClipping,
-  gamutWarning,
-  gamutWarningColor
+    clipLevel,
+    clipMethod,
+    compressionBeforeClipping,
+    gamutWarning,
+    gamutWarningColor
 );
 ```
 

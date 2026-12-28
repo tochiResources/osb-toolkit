@@ -40,6 +40,7 @@ func main() {
 		panic(err)
 	}
 
+	// Parse `.osu` and `.osb` text into objects.
 	beatmap, _, err := client.Parsing.ParseOsu(ctx, options.TextRequestOptions{Text: helpers.OSU})
 	if err != nil {
 		panic(err)
@@ -60,6 +61,7 @@ func main() {
 		panic(err)
 	}
 
+	// Write the beatmap back as `.osu` text.
 	exportedOsu, _, err := client.IO.ExportOsu(ctx, options.ExportOsuOptions{Beatmap: *beatmap})
 	if err != nil {
 		panic(err)

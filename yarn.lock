@@ -559,9 +559,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@deltabox/toolchain@npm:^3.4.14":
-  version: 3.4.14
-  resolution: "@deltabox/toolchain@npm:3.4.14"
+"@deltabox/toolchain@npm:^3.5.0":
+  version: 3.5.0
+  resolution: "@deltabox/toolchain@npm:3.5.0"
   dependencies:
     "@clack/prompts": "npm:^1.8.1"
     glob: "npm:^15.0.3"
@@ -588,7 +588,7 @@ __metadata:
       optional: true
   bin:
     dbx: dist/cli/index.js
-  checksum: 10c0/b1d4bd03a8692f98506aa41200b87cb3230b1ec71dbb42b7a107b21384533a690b7bd064f015aee68e05eed6be0e9592631802a6b3f38f5570b17c92186e2768
+  checksum: 10c0/2de95fe345945eea0497d90fc089a65019711d0c47093864f64f0e4710fec8697c4ca25e80f708dcd3aab1a589fbd91c495da3d5962cebbaa8c962af9e8e809a
   languageName: node
   linkType: hard
 

@@ -7,10 +7,10 @@ import { invoke } from '../wasm.js';
  * Stateless `Render` bridge operations.
  */
 export class Render {
-  /**
-   * Classify an After Effects project's layers (native, bake, synthesize, skip) and plan each bake's frame range, output path, `aerender` arguments and resulting `Animation`. Planning only.
-   */
-  static planBakes(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Render.planBakes' });
-  }
+    /**
+     * Classify an After Effects project's layers (native, bake, synthesize, skip) and plan each bake's frame range, output path, `aerender` arguments and resulting `Animation`. Planning only.
+     */
+    static planBakes(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Render.planBakes' });
+    }
 }

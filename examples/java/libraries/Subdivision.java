@@ -20,6 +20,8 @@ public final class Subdivision {
                                 .slicesX(2)
                                 .slicesY(2));
 
+        // Split a sprite into a grid of smaller sprites, so each piece can be projected on its own
+        // (for 3D or warps).
         Object subdivided =
                 Examples.attempt(
                         "Subdivision.sprite",

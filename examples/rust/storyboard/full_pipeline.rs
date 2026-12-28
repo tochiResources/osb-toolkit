@@ -15,10 +15,11 @@ mod helpers;
 use angelic::build_angelic_layer;
 use helpers::create_temp_root;
 use osb_sdk::io;
-use osb_sdk::models::{ExportSettings, OptimizeOptions, OptimizeResult};
+use osb_sdk::models::{ExportSettings, OptimizeOptions};
 
 use osb_sdk::osb_client::{
-    DiagnoseStoryboardOptions, Diagnostics, OptimizeStoryboardOptions, Parsing, TextRequestOptions,
+    DiagnoseStoryboardOptions, Diagnostics, Optimize, OptimizeStoryboardOptions, Parsing,
+    TextRequestOptions,
 };
 
 use serde_json::json;
@@ -46,13 +47,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             ..Default::default()
         }),
     };
-    // `Optimize::optimize_storyboard` currently omits `export_settings`; send
-    // the generated options request through the SDK runtime so the writer
-    // settings are applied.
-    let mut runtime = osb_sdk::Runtime::new(640.0, 480.0);
-    let mut export_request = serde_json::to_value(optimize_options)?;
-    export_request["op"] = json!("Optimize.optimizeStoryboard");
-    let exported: OptimizeResult = runtime.exec(export_request)?;
+    let exported = Optimize::optimize_storyboard(optimize_options)?;
 
     let parsed = Parsing::parse_osb(TextRequestOptions {
         text: exported.osb.clone(),

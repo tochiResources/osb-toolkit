@@ -13,10 +13,47 @@ osb-core = { version = "0.18.2", path = "../osb-core" }
 osb-gameplay = { version = "0.18.2", path = "../osb-gameplay" }
 osb-gpu = { version = "0.18.2", path = "../osb-gpu" }
 osb-runtime = { version = "0.18.2", path = "../osb-runtime" }
-craft-audio = { git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264", default-features = false, features = ["decode-native", "symphonia", "pcm-encode", "flac-encode", "flac-decode", "aac-decode", "aac-encode", "opus-decode", "opus-encode", "vorbis-decode", "vorbis-encode", "mp3-decode", "mp3-encode", "alac-decode", "alac-encode", "peaks"] }
+craft-audio = { git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264", default-features = false, features = [
+    "decode-native",
+    "symphonia",
+    "pcm-encode",
+    "flac-encode",
+    "flac-decode",
+    "aac-decode",
+    "aac-encode",
+    "opus-decode",
+    "opus-encode",
+    "vorbis-decode",
+    "vorbis-encode",
+    "mp3-decode",
+    "mp3-encode",
+    "alac-decode",
+    "alac-encode",
+    "peaks",
+] }
 craft-audio-dsp = { git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264" }
-craft-media = { git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264", default-features = false, features = ["isobmff", "matroska", "ogg", "avi", "mpegts", "bitstream", "serde"] }
-craft-video = { git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264", default-features = false, features = ["h264-decode", "h264-encode", "hevc-decode", "hevc-encode", "vp8-decode", "vp8-encode", "vp9-decode", "vp9-encode", "av1-decode", "av1-encode", "prores"] }
+craft-media = { git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264", default-features = false, features = [
+    "isobmff",
+    "matroska",
+    "ogg",
+    "avi",
+    "mpegts",
+    "bitstream",
+    "serde",
+] }
+craft-video = { git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264", default-features = false, features = [
+    "h264-decode",
+    "h264-encode",
+    "hevc-decode",
+    "hevc-encode",
+    "vp8-decode",
+    "vp8-encode",
+    "vp9-decode",
+    "vp9-encode",
+    "av1-decode",
+    "av1-encode",
+    "prores",
+] }
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

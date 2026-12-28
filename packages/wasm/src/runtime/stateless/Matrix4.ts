@@ -7,115 +7,115 @@ import { invoke } from '../wasm.js';
  * Stateless `Matrix4` bridge operations.
  */
 export class Matrix4 {
-  /**
-   * Compute the determinant of a 4x4 matrix.
-   */
-  static determinant(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Matrix4.determinant' });
-  }
+    /**
+     * Compute the determinant of a 4x4 matrix.
+     */
+    static determinant(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Matrix4.determinant' });
+    }
 
-  /**
-   * Build a rotation matrix from intrinsic XYZ Euler angles (radians).
-   */
-  static fromEuler(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Matrix4.fromEuler' });
-  }
+    /**
+     * Build a rotation matrix from intrinsic XYZ Euler angles (radians).
+     */
+    static fromEuler(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Matrix4.fromEuler' });
+    }
 
-  /**
-   * Convert a quaternion to a rotation matrix.
-   */
-  static fromQuaternion(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Matrix4.fromQuaternion' });
-  }
+    /**
+     * Convert a quaternion to a rotation matrix.
+     */
+    static fromQuaternion(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Matrix4.fromQuaternion' });
+    }
 
-  /**
-   * Return the 4x4 identity matrix.
-   */
-  static identity(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Matrix4.identity' });
-  }
+    /**
+     * Return the 4x4 identity matrix.
+     */
+    static identity(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Matrix4.identity' });
+    }
 
-  /**
-   * Build a right-handed look-at view matrix.
-   */
-  static lookAt(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Matrix4.lookAt' });
-  }
+    /**
+     * Build a right-handed look-at view matrix.
+     */
+    static lookAt(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Matrix4.lookAt' });
+    }
 
-  /**
-   * Multiply two 4x4 matrices.
-   */
-  static multiply(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Matrix4.multiply' });
-  }
+    /**
+     * Multiply two 4x4 matrices.
+     */
+    static multiply(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Matrix4.multiply' });
+    }
 
-  /**
-   * Build a right-handed orthographic projection matrix.
-   */
-  static orthographic(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Matrix4.orthographic' });
-  }
+    /**
+     * Build a right-handed orthographic projection matrix.
+     */
+    static orthographic(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Matrix4.orthographic' });
+    }
 
-  /**
-   * Build a right-handed perspective projection matrix.
-   */
-  static perspective(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Matrix4.perspective' });
-  }
+    /**
+     * Build a right-handed perspective projection matrix.
+     */
+    static perspective(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Matrix4.perspective' });
+    }
 
-  /**
-   * Build a rotation matrix around the X axis (radians).
-   */
-  static rotationX(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Matrix4.rotationX' });
-  }
+    /**
+     * Build a rotation matrix around the X axis (radians).
+     */
+    static rotationX(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Matrix4.rotationX' });
+    }
 
-  /**
-   * Build a rotation matrix around the Y axis (radians).
-   */
-  static rotationY(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Matrix4.rotationY' });
-  }
+    /**
+     * Build a rotation matrix around the Y axis (radians).
+     */
+    static rotationY(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Matrix4.rotationY' });
+    }
 
-  /**
-   * Build a rotation matrix around the Z axis (radians).
-   */
-  static rotationZ(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Matrix4.rotationZ' });
-  }
+    /**
+     * Build a rotation matrix around the Z axis (radians).
+     */
+    static rotationZ(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Matrix4.rotationZ' });
+    }
 
-  /**
-   * Build a scale matrix.
-   */
-  static scale(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Matrix4.scale' });
-  }
+    /**
+     * Build a scale matrix.
+     */
+    static scale(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Matrix4.scale' });
+    }
 
-  /**
-   * Project a 3D point through a 4x4 matrix.
-   */
-  static transformPoint(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Matrix4.transformPoint' });
-  }
+    /**
+     * Project a 3D point through a 4x4 matrix.
+     */
+    static transformPoint(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Matrix4.transformPoint' });
+    }
 
-  /**
-   * Transform a 4D vector by a 4x4 matrix.
-   */
-  static transformVector(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Matrix4.transformVector' });
-  }
+    /**
+     * Transform a 4D vector by a 4x4 matrix.
+     */
+    static transformVector(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Matrix4.transformVector' });
+    }
 
-  /**
-   * Build a translation matrix.
-   */
-  static translation(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Matrix4.translation' });
-  }
+    /**
+     * Build a translation matrix.
+     */
+    static translation(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Matrix4.translation' });
+    }
 
-  /**
-   * Transpose a 4x4 matrix.
-   */
-  static transpose(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Matrix4.transpose' });
-  }
+    /**
+     * Transpose a 4x4 matrix.
+     */
+    static transpose(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Matrix4.transpose' });
+    }
 }

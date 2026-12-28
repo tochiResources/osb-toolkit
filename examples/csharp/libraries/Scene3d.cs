@@ -21,7 +21,12 @@ public static class Scene3d
     {
         using Generator generator = new();
         using Scene3dRuntime sceneClient = new();
+
+        // A 3D scene is a tree of nodes; each passes its transform on to its children.
         var node = sceneClient.CreateNode(OsbLayer.Foreground, "root3d");
+
+        // Leaves come from one of the scene's 3D layers and are projected through the camera when
+        // baked.
         var sprite = sceneClient.GetLayer3d("main").CreateSprite("sb/dot3d.png", 4);
         var line = sceneClient.GetLayer3d("main").CreateLine("sb/line3d.png");
         var triangle = sceneClient.GetLayer3d("main").CreateTriangle("sb/tri3d.png");
@@ -51,6 +56,8 @@ public static class Scene3d
 
         using var bound = new Scene3dRuntime(model);
         TimeRangeResult range = bound.TimeRange();
+
+        // Bake the scene into storyboard sprites.
         StoryboardModel baked = generator.GenerateScene(new Scene(scene3d: model));
 
         ExampleHelpers.Print(

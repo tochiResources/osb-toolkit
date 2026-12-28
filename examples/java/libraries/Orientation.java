@@ -18,6 +18,7 @@ public final class Orientation {
                                 .mode(SpriteOrientationLegacy.ModeEnum.LEGACY)
                                 .axis(LegacyAxis.UNIT_X));
 
+        // Resolve the camera's orientation (where it looks and which way is up) from its context.
         ResolvedSpriteOutput resolved =
                 moe.tochi.osbtk.client.libraries.Orientation.resolve(
                         orientation, Examples.cameraContext());

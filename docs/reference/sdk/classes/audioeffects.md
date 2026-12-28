@@ -128,14 +128,14 @@ Create a configured `Compressor` Audio effect model with EffectCraft's parameter
 
 ```ts [TypeScript]
 const result = AudioEffects.createCompressor(
-  threshold,
-  ratio,
-  knee,
-  attack,
-  release,
-  autoRelease,
-  makeupGain,
-  outputLimit
+    threshold,
+    ratio,
+    knee,
+    attack,
+    release,
+    autoRelease,
+    makeupGain,
+    outputLimit
 );
 ```
 
@@ -244,13 +244,13 @@ Create a configured `Distortion` Audio effect model with EffectCraft's parameter
 
 ```ts [TypeScript]
 const result = AudioEffects.createDistortion(
-  distortionType,
-  drive,
-  gain,
-  mix,
-  volume,
-  bitDepth,
-  downsample
+    distortionType,
+    drive,
+    gain,
+    mix,
+    volume,
+    bitDepth,
+    downsample
 );
 ```
 
@@ -306,15 +306,15 @@ Create a configured `Flange & Chorus` Audio effect model with EffectCraft's para
 
 ```ts [TypeScript]
 const result = AudioEffects.createFlangeChorus(
-  voiceSeparationTime,
-  voices,
-  modulationRate,
-  modulationDepth,
-  voicePhaseChange,
-  invertPhase,
-  stereoVoices,
-  dryOut,
-  wetOut
+    voiceSeparationTime,
+    voices,
+    modulationRate,
+    modulationDepth,
+    voicePhaseChange,
+    invertPhase,
+    stereoVoices,
+    dryOut,
+    wetOut
 );
 ```
 
@@ -474,10 +474,10 @@ Create a configured `Modulator` Audio effect model with EffectCraft's parameters
 
 ```ts [TypeScript]
 const result = AudioEffects.createModulator(
-  modulationType,
-  modulationRate,
-  modulationDepth,
-  amplitudeModulation
+    modulationType,
+    modulationRate,
+    modulationDepth,
+    amplitudeModulation
 );
 ```
 
@@ -530,18 +530,18 @@ Create a configured `Parametric EQ` Audio effect model with EffectCraft's parame
 
 ```ts [TypeScript]
 const result = AudioEffects.createParametricEQ(
-  band1Enable,
-  band1Frequency,
-  band1Bandwidth,
-  band1BoostCut,
-  band2Enable,
-  band2Frequency,
-  band2Bandwidth,
-  band2BoostCut,
-  band3Enable,
-  band3Frequency,
-  band3Bandwidth,
-  band3BoostCut
+    band1Enable,
+    band1Frequency,
+    band1Bandwidth,
+    band1BoostCut,
+    band2Enable,
+    band2Frequency,
+    band2Bandwidth,
+    band2BoostCut,
+    band3Enable,
+    band3Frequency,
+    band3Bandwidth,
+    band3BoostCut
 );
 ```
 
@@ -655,11 +655,11 @@ Create a configured `Stereo Mixer` Audio effect model with EffectCraft's paramet
 
 ```ts [TypeScript]
 const result = AudioEffects.createStereoMixer(
-  leftLevel,
-  rightLevel,
-  leftPan,
-  rightPan,
-  invertPhase
+    leftLevel,
+    rightLevel,
+    leftPan,
+    rightPan,
+    invertPhase
 );
 ```
 
@@ -713,13 +713,13 @@ Create a configured `Tone` Audio effect model with EffectCraft's parameters and 
 
 ```ts [TypeScript]
 const result = AudioEffects.createTone(
-  waveformOptions,
-  frequency1,
-  frequency2,
-  frequency3,
-  frequency4,
-  frequency5,
-  level
+    waveformOptions,
+    frequency1,
+    frequency2,
+    frequency3,
+    frequency4,
+    frequency5,
+    level
 );
 ```
 

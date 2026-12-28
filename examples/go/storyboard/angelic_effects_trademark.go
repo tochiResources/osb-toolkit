@@ -68,6 +68,7 @@ func AddTrademark(
 		return err
 	}
 
+	// The logo, a shadow copy behind it and two masks that wipe across it.
 	logo2, err := createSprite("sb/trademark/tochi2.png")
 	if err != nil {
 		return err
@@ -217,6 +218,8 @@ func AddTrademark(
 	stop := startTime - 7200
 	particleLayerName := "trademark particles"
 
+	// Particles fly in from outside the screen, gather around the logo, then burst outward when it
+	// appears.
 	particleLayer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
 		Name:     &particleLayerName,
 		OsbLayer: &layerOSBLayer,

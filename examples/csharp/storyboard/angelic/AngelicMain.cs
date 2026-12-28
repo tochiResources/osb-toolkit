@@ -26,6 +26,7 @@ internal static class AngelicMain
         centered.Move(0, new Vector2(320, 240));
         centered.Fade(0, 0);
 
+        // Section times in milliseconds: the intro, the kiai sections and the outro.
         const double introStart = 885;
         const double introStart2 = 26340;
         const double introEnd = 59067;
@@ -56,6 +57,8 @@ internal static class AngelicMain
             sprite.Scale(start, scale);
         }
 
+        // The character art, anchored at the bottom. The intro copy sits on a background layer so
+        // the flare draws over it.
         void Girl(
             double start,
             double end,
@@ -123,6 +126,8 @@ internal static class AngelicMain
             sprite.Move(start, new Vector2(320, 200));
         }
 
+        // A flare that pulses once per beat: a loop group repeats one fade for the length of the
+        // window.
         void LightFlareHighlight(double start, double end)
         {
             const double opacity = 0.8;
@@ -146,6 +151,8 @@ internal static class AngelicMain
             sprite.Move(start, new Vector2(320, 450));
         }
 
+        // Smoke clouds: each gets a random texture, size, opacity, height and drift across the
+        // screen, starting in the first half of the window.
         void Smoke(
             double start,
             double end,
@@ -216,6 +223,7 @@ internal static class AngelicMain
             }
         }
 
+        // Darkened screen edges, stretched to the widescreen playfield.
         void Vignette(double start, double end, double fadeInTime, double fadeOutTime)
         {
             Sprite2d sprite = Layer("vignette", OsbLayer.Overlay)
@@ -231,6 +239,7 @@ internal static class AngelicMain
             );
         }
 
+        // Light rays hanging from the top edge, swinging side to side in a loop.
         void GodRays(double start, double end, string layerName)
         {
             const int lightCount = 4;

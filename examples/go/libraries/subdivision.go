@@ -29,6 +29,8 @@ func main() {
 		SlicesY: helpers.Ptr(int32(2)),
 	})
 
+	// Split a sprite into a grid of smaller sprites, so each piece can be projected on its own (for
+	// 3D or warps).
 	subdivided := helpers.Attempt("Subdivision.sprite", func() (int, error) {
 		result, _, err := client.Subdivision.Sprite(ctx, options.SubdivisionOptions{
 			Anchor:     []float64{0.5, 0.5},

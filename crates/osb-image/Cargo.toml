@@ -10,13 +10,13 @@ authors = ["T0chi"]
 [dependencies]
 osb-core = { version = "0.18.2", path = "../osb-core" }
 image = { version = "0.25", default-features = false, features = [
-  "png",
-  "jpeg",
-  "bmp",
-  "gif",
-  "webp",
-  "tga",
-  "exr",
+    "png",
+    "jpeg",
+    "bmp",
+    "gif",
+    "webp",
+    "tga",
+    "exr",
 ] }
 serde = { version = "1", features = ["derive"] }
 utoipa = { version = "6" }

@@ -7,10 +7,10 @@ import { invoke } from '../wasm.js';
  * Stateless `Orientation` bridge operations.
  */
 export class Orientation {
-  /**
-   * Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
-   */
-  static resolve(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Orientation.resolve' });
-  }
+    /**
+     * Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
+     */
+    static resolve(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Orientation.resolve' });
+    }
 }

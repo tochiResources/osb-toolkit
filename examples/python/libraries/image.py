@@ -39,6 +39,7 @@ def main() -> None:
     try:
 
         def render_and_process() -> dict[str, object]:
+            # Draw a shape to a PNG to work on.
             rendered = client.image_gen.render_shapes(
                 64,
                 64,
@@ -80,6 +81,7 @@ def main() -> None:
             processed = client.image.process(shape, out("processed"), options)
             info = client.image.info(out("processed"))
 
+            # Pack several images into one atlas texture, with the position of each.
             atlas = client.image_gen.pack_atlas(
                 [shape, out("glow"), out("shadow")], out("atlas"), 256
             )

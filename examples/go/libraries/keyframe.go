@@ -28,6 +28,8 @@ func main() {
 
 	results := map[string]any{
 		"align": helpers.Call(func(o options.KeyframeAlignKeyframesOptions) (any, error) {
+			// A channel is a list of timed values. `alignKeyframes` snaps the times to a beat
+			// length; `easeKeyframes` sets the easing between them.
 			v, _, e := client.Keyframe.AlignKeyframes(ctx, o)
 			return v, e
 		}, options.KeyframeAlignKeyframesOptions{Channel: helpers.Ptr(channel),
@@ -41,6 +43,7 @@ func main() {
 
 			Easing: *osb.OsbEasingValue(outQuad)}),
 
+		// `flatten` collapses the values to one (here their mean).
 		"flatten": helpers.Call(func(o options.KeyframeFlattenOptions) (any, error) {
 			v, _, e := client.Keyframe.Flatten(ctx, o)
 			return v, e
@@ -49,6 +52,8 @@ func main() {
 			Mode: helpers.Ptr(osb.FLATTENMODE_MEAN)}),
 
 		"loop": helpers.Call(func(o options.KeyframeLoopKeyframesOptions) (any, error) {
+			// `loopKeyframes` and `repeatKeyframes` play the channel `count` times;
+			// `mergeKeyframes` joins two channels; `mirror` reflects the times around a pivot.
 			v, _, e := client.Keyframe.LoopKeyframes(ctx, o)
 			return v, e
 		}, options.KeyframeLoopKeyframesOptions{Channel: helpers.Ptr(channel),
@@ -72,11 +77,14 @@ func main() {
 
 			Delta: helpers.Ptr(10.0)}),
 
+		// Generators: `pulse` builds a wave from an amplitude and frequency; `scatter` and
+		// `stagger` build seeded or evenly delayed values.
 		"pulse": helpers.Call(func(o options.KeyframePulseOptions) (any, error) {
 			v, _, e := client.Keyframe.Pulse(ctx, o)
 			return v, e
 		}, options.KeyframePulseOptions{Amplitude: helpers.Ptr(10.0), Frequency: helpers.Ptr(2.0)}),
 
+		// `randomize` replaces the values with seeded random ones between min and max.
 		"randomize": helpers.Call(func(o options.KeyframeRandomizeOptions) (any, error) {
 			v, _, e := client.Keyframe.Randomize(ctx, o)
 			return v, e
@@ -94,6 +102,9 @@ func main() {
 			Count: helpers.Ptr(int32(2))}),
 
 		"resample": helpers.Call(func(o options.KeyframeResampleKeyframesOptions) (any, error) {
+			// `resampleKeyframes` evaluates the channel at `count` even times; `simplifyKeyframes`
+			// drops keys the curve does not need within a tolerance; `smoothKeyframes` averages
+			// over a window.
 			v, _, e := client.Keyframe.ResampleKeyframes(ctx, o)
 			return v, e
 		}, options.KeyframeResampleKeyframesOptions{Channel: helpers.Ptr(channel),

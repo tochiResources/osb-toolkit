@@ -38,6 +38,7 @@ func main() {
 		panic(err)
 	}
 
+	// The audio spectrum (FFT) of a file, reduced to a few magnitudes.
 	audioFft := helpers.Attempt("Audio.fft", func() (*osb.FftResult, error) {
 		value, _, err := audio.Fft(ctx, options.FftOptions{
 			Path:       wavPath,
@@ -47,6 +48,7 @@ func main() {
 		return value, err
 	})
 
+	// The frequency, in Hz, that the FFT bins are measured against.
 	audioFrequency := helpers.Attempt("Audio.getFftFrequency", func() (float64, error) {
 		value, _, err := audio.GetFftFrequency(ctx, options.FftFrequencyOptions{
 			CustomFrequency: helpers.Ptr(800.0),

@@ -10,6 +10,8 @@ int main() {
         osu_text.text = examples::OSU;
         const osbtk::sdk::Beatmap beatmap = osbtk::osb_client::Parsing::parse_osu(osu_text);
 
+        // Diagnostics check text or parsed objects and return warnings and errors, such as missing
+        // files or commands that never show.
         examples::print_field("osu", osbtk::osb_client::Diagnostics::diagnose_osu(osu_text));
 
         osbtk::osb_client::TextRequestOptions osb_text;

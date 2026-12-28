@@ -22,6 +22,7 @@ public static class Parsing
 
         try
         {
+            // Parse `.osu` and `.osb` text into objects.
             Beatmap beatmap = tochiRes.osbTK.Client.Core.Parsing.ParseOsu(ExampleHelpers.Osu);
 
             ParseOsbResult parsedOsb = tochiRes.osbTK.Client.Core.Parsing.ParseOsb(
@@ -38,6 +39,7 @@ public static class Parsing
                 0.1
             );
 
+            // Write the beatmap back as `.osu` text.
             ExportOsuResult exportedOsu = tochiRes.osbTK.Client.Libraries.IO.ExportOsu(beatmap);
 
             object exportArchive = ExampleHelpers.Attempt(

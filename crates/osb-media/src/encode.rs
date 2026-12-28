@@ -162,8 +162,7 @@ impl StoryboardFrames {
             args.push("attached_pic".to_string());
         }
         if let Some(crf) = request.crf {
-            args.push("-crf".to_string());
-            args.push(crf.to_string());
+            args.extend(crate::hwenc::quality_args(codec, crf));
         }
         match request.video_bitrate {
             Some(kbps) => {
@@ -186,7 +185,8 @@ impl StoryboardFrames {
             }
             None => {}
         }
-        if let Some(preset) = request.preset {
+        // The x264-style preset names do not exist on the hardware encoders.
+        if let Some(preset) = request.preset.filter(|_| !crate::hwenc::is_hardware(codec)) {
             args.push("-preset".to_string());
             args.push(preset.as_str().to_string());
         }

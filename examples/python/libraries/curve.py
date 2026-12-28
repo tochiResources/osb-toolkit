@@ -43,17 +43,24 @@ def main() -> None:
         ],
     )
 
+    # Measure the curve: bounding box and length, then the point, tangent, normal and curvature
+    # halfway along (t = 0.5).
     bounds = client.curve.bounding_box(CurveOptions(curve=line))
     length = client.curve.length(CurveOptions(curve=line))
     point = client.curve.point(CurvePointOptions(curve=line, t=0.5))
     tangent = client.curve.tangent(CurvePointOptions(curve=line, t=0.5))
     normal = client.curve.normal(CurvePointOptions(curve=line, t=0.5))
     curvature = client.curve.curvature(CurvePointOptions(curve=line, t=0.5))
+
+    # `sample` returns evenly spaced points; `flatten` turns the curve into a polyline.
     sample = client.curve.sample(CurveSampleOptions(curve=line, count=9))
     flatten = client.curve.flatten(CurveOptions(curve=line))
+
+    # Distance from a point to the curve, and the curve offset sideways by a distance.
     distance = client.curve.distance_to(CurveDistanceOptions(curve=line, point=Vector2(x=50, y=20)))
     offset = client.curve.offset(CurveOffsetOptions(curve=line, distance=4))
 
+    # Shape builders: an arc from a center, radius and angles, and an ellipse from its two radii.
     arc = client.curve.arc(
         ArcOptions(
             center=Vector2(x=0, y=0),
@@ -73,6 +80,7 @@ def main() -> None:
         )
     )
 
+    # Where two line segments cross.
     intersection = client.curve.line_intersect(
         LineIntersectOptions(
             a1=Vector2(x=0, y=0),
@@ -82,8 +90,10 @@ def main() -> None:
         )
     )
 
+    # `fit` turns points back into a smooth bezier curve within a tolerance.
     fit = client.curve.fit(FitOptions(points=sample.points, tolerance=0.5))
 
+    # `stroke` outlines a polyline at a width, giving the shape a sprite would cover.
     stroke = client.curve.stroke(
         StrokeOptions(
             points=[
@@ -104,6 +114,8 @@ def main() -> None:
             Vector2(x=x, y=10),
         ]
 
+    # Polygon boolean operations (union, intersection, difference) between a subject and a clip
+    # shape.
     boolean = client.curve.boolean(
         BooleanOptions(
             subject=square(0),

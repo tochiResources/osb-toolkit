@@ -7,122 +7,122 @@ import { invoke } from '../wasm.js';
  * Stateless `Curve` bridge operations.
  */
 export class Curve {
-  /**
-   * Sample points along a circular arc defined by center, radius and sweep angle.
-   */
-  static arc(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Curve.arc' });
-  }
+    /**
+     * Sample points along a circular arc defined by center, radius and sweep angle.
+     */
+    static arc(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Curve.arc' });
+    }
 
-  /**
-   * Combine two closed contours with a boolean polygon operation.
-   */
-  static boolean(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Curve.boolean' });
-  }
+    /**
+     * Combine two closed contours with a boolean polygon operation.
+     */
+    static boolean(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Curve.boolean' });
+    }
 
-  /**
-   * Return the axis-aligned bounding box of a curve or polyline.
-   */
-  static boundingBox(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Curve.boundingBox' });
-  }
+    /**
+     * Return the axis-aligned bounding box of a curve or polyline.
+     */
+    static boundingBox(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Curve.boundingBox' });
+    }
 
-  /**
-   * Return the signed curvature of the curve at parameter t.
-   */
-  static curvature(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Curve.curvature' });
-  }
+    /**
+     * Return the signed curvature of the curve at parameter t.
+     */
+    static curvature(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Curve.curvature' });
+    }
 
-  /**
-   * Return the shortest distance from a point to the curve.
-   */
-  static distanceTo(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Curve.distanceTo' });
-  }
+    /**
+     * Return the shortest distance from a point to the curve.
+     */
+    static distanceTo(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Curve.distanceTo' });
+    }
 
-  /**
-   * Sample points around an ellipse defined by center and radii.
-   */
-  static ellipse(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Curve.ellipse' });
-  }
+    /**
+     * Sample points around an ellipse defined by center and radii.
+     */
+    static ellipse(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Curve.ellipse' });
+    }
 
-  /**
-   * Fit cubic Bezier segments to a polyline within a tolerance.
-   */
-  static fit(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Curve.fit' });
-  }
+    /**
+     * Fit cubic Bezier segments to a polyline within a tolerance.
+     */
+    static fit(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Curve.fit' });
+    }
 
-  /**
-   * Flatten a curve into a polyline of points.
-   */
-  static flatten(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Curve.flatten' });
-  }
+    /**
+     * Flatten a curve into a polyline of points.
+     */
+    static flatten(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Curve.flatten' });
+    }
 
-  /**
-   * Return the arc length of the curve.
-   */
-  static length(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Curve.length' });
-  }
+    /**
+     * Return the arc length of the curve.
+     */
+    static length(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Curve.length' });
+    }
 
-  /**
-   * Return the intersection of two line segments, or null when they do not cross.
-   */
-  static lineIntersect(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Curve.lineIntersect' });
-  }
+    /**
+     * Return the intersection of two line segments, or null when they do not cross.
+     */
+    static lineIntersect(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Curve.lineIntersect' });
+    }
 
-  /**
-   * Return the unit normal vector at parameter t.
-   */
-  static normal(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Curve.normal' });
-  }
+    /**
+     * Return the unit normal vector at parameter t.
+     */
+    static normal(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Curve.normal' });
+    }
 
-  /**
-   * Offset a curve along its normal by a distance.
-   */
-  static offset(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Curve.offset' });
-  }
+    /**
+     * Offset a curve along its normal by a distance.
+     */
+    static offset(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Curve.offset' });
+    }
 
-  /**
-   * Evaluate the curve at t parametrically or by arc length.
-   */
-  static point(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Curve.point' });
-  }
+    /**
+     * Evaluate the curve at t parametrically or by arc length.
+     */
+    static point(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Curve.point' });
+    }
 
-  /**
-   * Sample evenly spaced points along the curve.
-   */
-  static sample(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Curve.sample' });
-  }
+    /**
+     * Sample evenly spaced points along the curve.
+     */
+    static sample(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Curve.sample' });
+    }
 
-  /**
-   * Simplify a polyline with Douglas-Peucker tolerance.
-   */
-  static simplify(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Curve.simplify' });
-  }
+    /**
+     * Simplify a polyline with Douglas-Peucker tolerance.
+     */
+    static simplify(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Curve.simplify' });
+    }
 
-  /**
-   * Build the closed outline of a stroked polyline with the given width.
-   */
-  static stroke(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Curve.stroke' });
-  }
+    /**
+     * Build the closed outline of a stroked polyline with the given width.
+     */
+    static stroke(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Curve.stroke' });
+    }
 
-  /**
-   * Return the unit tangent vector at parameter t.
-   */
-  static tangent(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Curve.tangent' });
-  }
+    /**
+     * Return the unit tangent vector at parameter t.
+     */
+    static tangent(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Curve.tangent' });
+    }
 }

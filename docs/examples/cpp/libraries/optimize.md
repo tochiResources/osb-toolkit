@@ -34,6 +34,7 @@ int main() {
         optimize_options.deduplicate_sprites = false;
         optimize_options.sort_sprites = false;
 
+        // Each flag turns on one optimization pass; the rest stay off for this example.
         const osbtk::sdk::Json optimized_osb = osbtk::osb_client::Optimize::optimize_osb(
             optimize_options
         );
@@ -84,6 +85,7 @@ int main() {
             "\"flattenLoops\":false,\"flattenTriggers\":false,\"deduplicateSprites\":false,"
             "\"sortSprites\":false}";
 
+        // `optimizeStoryboard` optimizes a storyboard object and writes it as `.osb` text.
         const osbtk::sdk::Json optimized_storyboard =
             osbtk::osb_client::Optimize::optimize_storyboard(storyboard_options);
 
@@ -117,60 +119,68 @@ int main() {
         optimize_options.flatten_triggers = false;
         optimize_options.deduplicate_sprites = false;
         optimize_options.sort_sprites = false;
+```
 
-        const osbtk::sdk::Json optimized_osb = osbtk::osb_client::Optimize::optimize_osb(
-            optimize_options
-        );
+Each flag turns on one optimization pass; the rest stay off for this example.
 
-        examples::print_field("osb",
-                              static_cast<int>(optimized_osb.at("osb").string().size()));
+```cpp
+const osbtk::sdk::Json optimized_osb = osbtk::osb_client::Optimize::optimize_osb(
+    optimize_options
+);
 
-        osbtk::osb_client::OptimizeOsuOptions osu_options;
-        osu_options.text = examples::OSU;
+examples::print_field("osb",
+                      static_cast<int>(optimized_osb.at("osb").string().size()));
 
-        const osbtk::sdk::Json optimized_osu = osbtk::osb_client::Optimize::optimize_osu(
-            osu_options
-        );
+osbtk::osb_client::OptimizeOsuOptions osu_options;
+osu_options.text = examples::OSU;
 
-        examples::print_field("osu",
-                              static_cast<int>(optimized_osu.at("text").string().size()));
+const osbtk::sdk::Json optimized_osu = osbtk::osb_client::Optimize::optimize_osu(
+    osu_options
+);
+
+examples::print_field("osu",
+                      static_cast<int>(optimized_osu.at("text").string().size()));
 ```
 
 Plain export (no optimization) lives on IO.
 
 ```cpp
-    osbtk::osb_client::ExportOsbOptions export_osb;
-    osbtk::osb_client::ExportSettings export_settings;
-    export_settings.number_precision = 3;
-    export_osb.export_settings = export_settings;
+osbtk::osb_client::ExportOsbOptions export_osb;
+osbtk::osb_client::ExportSettings export_settings;
+export_settings.number_precision = 3;
+export_osb.export_settings = export_settings;
 
-    const std::string exported_osb = osbtk::osb_client::IO::export_osb(
-        examples::OSB,
-        export_osb
-    );
+const std::string exported_osb = osbtk::osb_client::IO::export_osb(
+    examples::OSB,
+    export_osb
+);
 
-    examples::print_field("exportedOsb", static_cast<int>(exported_osb.size()));
+examples::print_field("exportedOsb", static_cast<int>(exported_osb.size()));
 
-    osbtk::osb_client::ExportStoryboardOptions export_storyboard;
-    osbtk::osb_client::ExportSettings move_settings;
-    move_settings.use_float_for_move = true;
-    export_storyboard.export_settings = move_settings;
+osbtk::osb_client::ExportStoryboardOptions export_storyboard;
+osbtk::osb_client::ExportSettings move_settings;
+move_settings.use_float_for_move = true;
+export_storyboard.export_settings = move_settings;
 
-    const std::string exported_storyboard = osbtk::osb_client::IO::export_storyboard(
-        export_storyboard
-    );
+const std::string exported_storyboard = osbtk::osb_client::IO::export_storyboard(
+    export_storyboard
+);
 
-    examples::print_field("exportedStoryboard",
-                          static_cast<int>(exported_storyboard.size()));
+examples::print_field("exportedStoryboard",
+                      static_cast<int>(exported_storyboard.size()));
 
-    osbtk::osb_client::OptimizeStoryboardOptions storyboard_options;
-    storyboard_options.storyboard_json = "{\"layers\":[]}";
+osbtk::osb_client::OptimizeStoryboardOptions storyboard_options;
+storyboard_options.storyboard_json = "{\"layers\":[]}";
 
-    storyboard_options.options_json =
-        "{\"deduplicate\":true,\"removeRedundant\":false,\"mergeAdjacent\":false,"
-        "\"flattenLoops\":false,\"flattenTriggers\":false,\"deduplicateSprites\":false,"
-        "\"sortSprites\":false}";
+storyboard_options.options_json =
+    "{\"deduplicate\":true,\"removeRedundant\":false,\"mergeAdjacent\":false,"
+    "\"flattenLoops\":false,\"flattenTriggers\":false,\"deduplicateSprites\":false,"
+    "\"sortSprites\":false}";
+```
 
+`optimizeStoryboard` optimizes a storyboard object and writes it as `.osb` text.
+
+```cpp
     const osbtk::sdk::Json optimized_storyboard =
         osbtk::osb_client::Optimize::optimize_storyboard(storyboard_options);
 

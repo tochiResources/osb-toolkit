@@ -7,38 +7,38 @@ import { invoke } from '../wasm.js';
  * Stateless `ImportPlan` bridge operations.
  */
 export class ImportPlan {
-  /**
-   * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
-   */
-  static bakeAeProject(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ImportPlan.bakeAeProject' });
-  }
+    /**
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     */
+    static bakeAeProject(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ImportPlan.bakeAeProject' });
+    }
 
-  /**
-   * The storyboard base name for a mapset folder and optional beatmap metadata: `<mapsetId> <artist> - <title>`.
-   */
-  static baseName(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ImportPlan.baseName' });
-  }
+    /**
+     * The storyboard base name for a mapset folder and optional beatmap metadata: `<mapsetId> <artist> - <title>`.
+     */
+    static baseName(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ImportPlan.baseName' });
+    }
 
-  /**
-   * Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
-   */
-  static create(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ImportPlan.create' });
-  }
+    /**
+     * Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
+     */
+    static create(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ImportPlan.create' });
+    }
 
-  /**
-   * Estimate how long a host takes to materialize an import plan at a layers-per-composition cap.
-   */
-  static estimate(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ImportPlan.estimate' });
-  }
+    /**
+     * Estimate how long a host takes to materialize an import plan at a layers-per-composition cap.
+     */
+    static estimate(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ImportPlan.estimate' });
+    }
 
-  /**
-   * Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
-   */
-  static fromAeProject(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ImportPlan.fromAeProject' });
-  }
+    /**
+     * Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
+     */
+    static fromAeProject(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ImportPlan.fromAeProject' });
+    }
 }

@@ -27,12 +27,12 @@ Create a configured `3D Channel Extract` 3D Channel effect model with EffectCraf
 
 ```ts [TypeScript]
 const result = ThreeDChannelEffects.create3DChannelExtract(
-  channel,
-  blackPoint,
-  whitePoint,
-  clampOutput,
-  invertDepthMap,
-  antialias
+    channel,
+    blackPoint,
+    whitePoint,
+    clampOutput,
+    invertDepthMap,
+    antialias
 );
 ```
 
@@ -135,11 +135,11 @@ Create a configured `Cryptomatte` 3D Channel effect model with EffectCraft's par
 
 ```ts [TypeScript]
 const result = ThreeDChannelEffects.createCryptomatte(
-  layer,
-  selection,
-  display,
-  matteOnly,
-  layerName
+    layer,
+    selection,
+    display,
+    matteOnly,
+    layerName
 );
 ```
 
@@ -243,10 +243,10 @@ Create a configured `Depth of Field` 3D Channel effect model with EffectCraft's 
 
 ```ts [TypeScript]
 const result = ThreeDChannelEffects.createDepthOfField(
-  focalPlane,
-  maximumRadius,
-  focalPlaneThickness,
-  focalBias
+    focalPlane,
+    maximumRadius,
+    focalPlaneThickness,
+    focalBias
 );
 ```
 
@@ -299,14 +299,14 @@ Create a configured `EXtractoR` 3D Channel effect model with EffectCraft's param
 
 ```ts [TypeScript]
 const result = ThreeDChannelEffects.createEXtractoR(
-  red,
-  green,
-  blue,
-  alpha,
-  blackPoint,
-  whitePoint,
-  unMult,
-  clip
+    red,
+    green,
+    blue,
+    alpha,
+    blackPoint,
+    whitePoint,
+    unMult,
+    clip
 );
 ```
 
@@ -363,14 +363,14 @@ Create a configured `Fog 3D` 3D Channel effect model with EffectCraft's paramete
 
 ```ts [TypeScript]
 const result = ThreeDChannelEffects.createFog3D(
-  fogColor,
-  fogStartDepth,
-  fogEndDepth,
-  fogOpacity,
-  scatteringDensity,
-  foggyBackground,
-  gradientLayer,
-  layerContribution
+    fogColor,
+    fogStartDepth,
+    fogEndDepth,
+    fogOpacity,
+    scatteringDensity,
+    foggyBackground,
+    gradientLayer,
+    layerContribution
 );
 ```
 
@@ -477,11 +477,11 @@ Create a configured `ID Matte` 3D Channel effect model with EffectCraft's parame
 
 ```ts [TypeScript]
 const result = ThreeDChannelEffects.createIDMatte(
-  auxChannel,
-  idSelection,
-  feather,
-  invert,
-  useCoverage
+    auxChannel,
+    idSelection,
+    feather,
+    invert,
+    useCoverage
 );
 ```
 

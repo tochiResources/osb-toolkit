@@ -20,6 +20,7 @@ public final class Scene2d {
         try (Generator generator = new Generator();
                 moe.tochi.osbtk.client.runtime.Scene2d sceneClient =
                         new moe.tochi.osbtk.client.runtime.Scene2d()) {
+            // A 2D scene is a tree of nodes; each passes its transform on to its children.
             moe.tochi.osbtk.client.runtime.Node2d root =
                     sceneClient.createNode(OsbLayer.FOREGROUND, "root");
 
@@ -60,6 +61,7 @@ public final class Scene2d {
                         new moe.tochi.osbtk.client.runtime.Scene2d(scene)) {
                     TimeRangeResult range = bound.timeRange();
 
+                    // Bake the scene into storyboard sprites.
                     Storyboard baked =
                             generator.generateScene(new Scene().scene2d(scene));
 

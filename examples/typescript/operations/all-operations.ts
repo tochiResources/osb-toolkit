@@ -10673,4 +10673,3 @@ export const OPERATIONS: OperationCoverage[] = [
         call: 'client.method(options)',
     },
 ];
-

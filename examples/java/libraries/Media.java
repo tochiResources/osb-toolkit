@@ -62,6 +62,8 @@ public final class Media {
                                                             .build())
                                             .getWidth());
 
+            // Media helpers use ffmpeg: file info, frame extraction, encoding frames to video and
+            // extracting audio.
             Object info =
                     Examples.attempt(
                             "Media.info",
@@ -111,6 +113,7 @@ public final class Media {
                 audio = "unavailable (Media.extractAudio)";
             }
 
+            // Render storyboard text to a video, here only its first 0.1 s at 2 frames per second.
             Object storyboard =
                     Examples.attempt(
                             "Media.exportStoryboardVideo",

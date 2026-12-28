@@ -57,19 +57,19 @@ Create a configured `Bezier Warp` Distort effect model with EffectCraft's parame
 
 ```ts [TypeScript]
 const result = DistortEffects.createBezierWarp(
-  topLeftVertex,
-  topLeftTangent,
-  topRightTangent,
-  rightTopVertex,
-  rightTopTangent,
-  rightBottomTangent,
-  bottomRightVertex,
-  bottomRightTangent,
-  bottomLeftTangent,
-  leftBottomVertex,
-  leftBottomTangent,
-  leftTopTangent,
-  quality
+    topLeftVertex,
+    topLeftTangent,
+    topRightTangent,
+    rightTopVertex,
+    rightTopTangent,
+    rightBottomTangent,
+    bottomRightVertex,
+    bottomRightTangent,
+    bottomLeftTangent,
+    leftBottomVertex,
+    leftBottomTangent,
+    leftTopTangent,
+    quality
 );
 ```
 
@@ -131,13 +131,13 @@ Create a configured `Bulge` Distort effect model with EffectCraft's parameters a
 
 ```ts [TypeScript]
 const result = DistortEffects.createBulge(
-  hradius,
-  vradius,
-  center,
-  height,
-  taperRadius,
-  antialiasing,
-  pinAllEdges
+    hradius,
+    vradius,
+    center,
+    height,
+    taperRadius,
+    antialiasing,
+    pinAllEdges
 );
 ```
 
@@ -347,14 +347,14 @@ Create a configured `Displacement Map` Distort effect model with EffectCraft's p
 
 ```ts [TypeScript]
 const result = DistortEffects.createDisplacementMap(
-  displacementMapLayer,
-  useForHorizontal,
-  maxHorizontal,
-  useForVertical,
-  maxVertical,
-  displacementMapBehavior,
-  wrapPixelsAround,
-  expandOutput
+    displacementMapLayer,
+    useForHorizontal,
+    maxHorizontal,
+    useForVertical,
+    maxVertical,
+    displacementMapBehavior,
+    wrapPixelsAround,
+    expandOutput
 );
 ```
 
@@ -411,14 +411,14 @@ Create a configured `Dual Lens Warp` Distort effect model with EffectCraft's par
 
 ```ts [TypeScript]
 const result = DistortEffects.createDualLensWarp(
-  finerControls,
-  knot1,
-  amount1,
-  knot2,
-  amount2,
-  tileEdges,
-  antialiasing,
-  falloff
+    finerControls,
+    knot1,
+    amount1,
+    knot2,
+    amount2,
+    tileEdges,
+    antialiasing,
+    falloff
 );
 ```
 
@@ -628,19 +628,19 @@ Create a configured `Liquify` Distort effect model with EffectCraft's parameters
 
 ```ts [TypeScript]
 const result = DistortEffects.createLiquify(
-  tool,
-  brushSize,
-  brushPressure,
-  freezeAreaMask,
-  turbulentJitter,
-  reconstructionMode,
-  viewFreezeAreaMask,
-  viewMesh,
-  meshSize,
-  meshColor,
-  distortionMeshOffset,
-  distortionPercentage,
-  distortionDisplayQuality
+    tool,
+    brushSize,
+    brushPressure,
+    freezeAreaMask,
+    turbulentJitter,
+    reconstructionMode,
+    viewFreezeAreaMask,
+    viewMesh,
+    meshSize,
+    meshColor,
+    distortionMeshOffset,
+    distortionPercentage,
+    distortionDisplayQuality
 );
 ```
 
@@ -702,16 +702,16 @@ Create a configured `Magnify` Distort effect model with EffectCraft's parameters
 
 ```ts [TypeScript]
 const result = DistortEffects.createMagnify(
-  shape,
-  center,
-  magnification,
-  link,
-  size,
-  feather,
-  opacity,
-  scaling,
-  blendingMode,
-  resizeLayer
+    shape,
+    center,
+    magnification,
+    link,
+    size,
+    feather,
+    opacity,
+    scaling,
+    blendingMode,
+    resizeLayer
 );
 ```
 
@@ -918,12 +918,12 @@ Create a configured `Optics Compensation` Distort effect model with EffectCraft'
 
 ```ts [TypeScript]
 const result = DistortEffects.createOpticsCompensation(
-  fieldOfView,
-  reverseLensDistortion,
-  fovOrientation,
-  viewCenter,
-  optimalPixels,
-  resize
+    fieldOfView,
+    reverseLensDistortion,
+    fovOrientation,
+    viewCenter,
+    optimalPixels,
+    resize
 );
 ```
 
@@ -978,22 +978,22 @@ Create a configured `Organic Displacement` Distort effect model with EffectCraft
 
 ```ts [TypeScript]
 const result = DistortEffects.createOrganicDisplacement(
-  blobLayer,
-  property,
-  softness,
-  cutAway,
-  using,
-  lightIntensity,
-  lightColor,
-  lightType,
-  lightHeight,
-  lightPosition,
-  lightDirection,
-  ambient,
-  diffuse,
-  specular,
-  roughness,
-  metal
+    blobLayer,
+    property,
+    softness,
+    cutAway,
+    using,
+    lightIntensity,
+    lightColor,
+    lightType,
+    lightHeight,
+    lightPosition,
+    lightDirection,
+    ambient,
+    diffuse,
+    specular,
+    roughness,
+    metal
 );
 ```
 
@@ -1058,15 +1058,15 @@ Create a configured `Page Curl` Distort effect model with EffectCraft's paramete
 
 ```ts [TypeScript]
 const result = DistortEffects.createPageCurl(
-  controls,
-  foldPosition,
-  foldDirection,
-  foldRadius,
-  lightDirection,
-  render,
-  backPage,
-  backPageOpacity,
-  paperColor
+    controls,
+    foldPosition,
+    foldDirection,
+    foldRadius,
+    lightDirection,
+    render,
+    backPage,
+    backPageOpacity,
+    paperColor
 );
 ```
 
@@ -1124,16 +1124,16 @@ Create a configured `Perspective Pin` Distort effect model with EffectCraft's pa
 
 ```ts [TypeScript]
 const result = DistortEffects.createPerspectivePin(
-  topLeft,
-  topRight,
-  bottomLeft,
-  bottomRight,
-  perspective,
-  unstretch,
-  expandTop,
-  expandLeft,
-  expandRight,
-  expandBottom
+    topLeft,
+    topRight,
+    bottomLeft,
+    bottomRight,
+    perspective,
+    unstretch,
+    expandTop,
+    expandLeft,
+    expandRight,
+    expandBottom
 );
 ```
 
@@ -1241,11 +1241,11 @@ Create a configured `Pulsed Ripple` Distort effect model with EffectCraft's para
 
 ```ts [TypeScript]
 const result = DistortEffects.createPulsedRipple(
-  center,
-  pulseLevel,
-  timeSpan,
-  amplitude,
-  renderBump
+    center,
+    pulseLevel,
+    timeSpan,
+    amplitude,
+    renderBump
 );
 ```
 
@@ -1347,12 +1347,12 @@ Create a configured `Reshape` Distort effect model with EffectCraft's parameters
 
 ```ts [TypeScript]
 const result = DistortEffects.createReshape(
-  sourceMask,
-  destinationMask,
-  boundaryMask,
-  percent,
-  elasticity,
-  interpolation
+    sourceMask,
+    destinationMask,
+    boundaryMask,
+    percent,
+    elasticity,
+    interpolation
 );
 ```
 
@@ -1407,13 +1407,13 @@ Create a configured `Ripple` Distort effect model with EffectCraft's parameters 
 
 ```ts [TypeScript]
 const result = DistortEffects.createRipple(
-  radius,
-  center,
-  conversion,
-  speed,
-  waveWidth,
-  waveHeight,
-  phase
+    radius,
+    center,
+    conversion,
+    speed,
+    waveWidth,
+    waveHeight,
+    phase
 );
 ```
 
@@ -1469,11 +1469,11 @@ Create a configured `Rolling Shutter Repair` Distort effect model with EffectCra
 
 ```ts [TypeScript]
 const result = DistortEffects.createRollingShutterRepair(
-  rollingShutterRate,
-  scanDirection,
-  advancedMethod,
-  advancedDetailedAnalysis,
-  advancedPixelMotionDetail
+    rollingShutterRate,
+    scanDirection,
+    advancedMethod,
+    advancedDetailedAnalysis,
+    advancedPixelMotionDetail
 );
 ```
 
@@ -1630,14 +1630,14 @@ Create a configured `Smear` Distort effect model with EffectCraft's parameters a
 
 ```ts [TypeScript]
 const result = DistortEffects.createSmear(
-  sourceMask,
-  boundaryMask,
-  maskOffset,
-  maskRotation,
-  maskScale,
-  percent,
-  elasticity,
-  interpolation
+    sourceMask,
+    boundaryMask,
+    maskOffset,
+    maskRotation,
+    maskScale,
+    percent,
+    elasticity,
+    interpolation
 );
 ```
 
@@ -1793,11 +1793,11 @@ Create a configured `Tile Grid` Distort effect model with EffectCraft's paramete
 
 ```ts [TypeScript]
 const result = DistortEffects.createTileGrid(
-  horizontalScale,
-  verticalScale,
-  tileSize,
-  rotation,
-  cutTiles
+    horizontalScale,
+    verticalScale,
+    tileSize,
+    rotation,
+    cutTiles
 );
 ```
 
@@ -1851,18 +1851,18 @@ Create a configured `Transform` Distort effect model with EffectCraft's paramete
 
 ```ts [TypeScript]
 const result = DistortEffects.createTransform(
-  anchor,
-  position,
-  uniform,
-  scaleHeight,
-  scaleWidth,
-  skew,
-  skewAxis,
-  rotation,
-  opacity,
-  useCompositionShutterAngle,
-  shutterAngle,
-  sampling
+    anchor,
+    position,
+    uniform,
+    scaleHeight,
+    scaleWidth,
+    skew,
+    skewAxis,
+    rotation,
+    opacity,
+    useCompositionShutterAngle,
+    shutterAngle,
+    sampling
 );
 ```
 
@@ -1923,18 +1923,18 @@ Create a configured `Turbulent Displace` Distort effect model with EffectCraft's
 
 ```ts [TypeScript]
 const result = DistortEffects.createTurbulentDisplace(
-  displacement,
-  amount,
-  size,
-  offset,
-  complexity,
-  evolution,
-  evolutionOptionsCycleEvolution,
-  evolutionOptionsCycle,
-  evolutionOptionsRandomSeed,
-  pinning,
-  resizeLayer,
-  antialiasing
+    displacement,
+    amount,
+    size,
+    offset,
+    complexity,
+    evolution,
+    evolutionOptionsCycleEvolution,
+    evolutionOptionsCycle,
+    evolutionOptionsRandomSeed,
+    pinning,
+    resizeLayer,
+    antialiasing
 );
 ```
 
@@ -2147,11 +2147,11 @@ Create a configured `Warp` Distort effect model with EffectCraft's parameters an
 
 ```ts [TypeScript]
 const result = DistortEffects.createWarp(
-  warpStyle,
-  warpAxis,
-  bend,
-  horizontalDistortion,
-  verticalDistortion
+    warpStyle,
+    warpAxis,
+    bend,
+    horizontalDistortion,
+    verticalDistortion
 );
 ```
 
@@ -2205,30 +2205,30 @@ Create a configured `Warp Stabilizer` Distort effect model with EffectCraft's pa
 
 ```ts [TypeScript]
 const result = DistortEffects.createWarpStabilizer(
-  stabilizationResult,
-  stabilizationSmoothness,
-  stabilizationMethod,
-  stabilizationPreserveScale,
-  bordersFraming,
-  bordersAutoScaleMaximumScale,
-  bordersAutoScaleActionSafeMargin,
-  bordersAdditionalScale,
-  advancedDetailedAnalysis,
-  advancedFastAnalysis,
-  advancedRollingShutterRipple,
-  advancedCropLessSmoothMore,
-  advancedSynthesizeInputRange,
-  advancedSynthesizeEdgeFeather,
-  advancedEdgeCroppingLeft,
-  advancedEdgeCroppingTop,
-  advancedEdgeCroppingRight,
-  advancedEdgeCroppingBottom,
-  advancedObjective,
-  advancedTargetLayer,
-  advancedHideWarningBanner,
-  advancedShowTrackPoints,
-  advancedTrackPointSize,
-  advancedAutoDeletePoints
+    stabilizationResult,
+    stabilizationSmoothness,
+    stabilizationMethod,
+    stabilizationPreserveScale,
+    bordersFraming,
+    bordersAutoScaleMaximumScale,
+    bordersAutoScaleActionSafeMargin,
+    bordersAdditionalScale,
+    advancedDetailedAnalysis,
+    advancedFastAnalysis,
+    advancedRollingShutterRipple,
+    advancedCropLessSmoothMore,
+    advancedSynthesizeInputRange,
+    advancedSynthesizeEdgeFeather,
+    advancedEdgeCroppingLeft,
+    advancedEdgeCroppingTop,
+    advancedEdgeCroppingRight,
+    advancedEdgeCroppingBottom,
+    advancedObjective,
+    advancedTargetLayer,
+    advancedHideWarningBanner,
+    advancedShowTrackPoints,
+    advancedTrackPointSize,
+    advancedAutoDeletePoints
 );
 ```
 
@@ -2301,14 +2301,14 @@ Create a configured `Wave Warp` Distort effect model with EffectCraft's paramete
 
 ```ts [TypeScript]
 const result = DistortEffects.createWaveWarp(
-  waveType,
-  height,
-  width,
-  direction,
-  speed,
-  pinning,
-  phase,
-  antialiasing
+    waveType,
+    height,
+    width,
+    direction,
+    speed,
+    pinning,
+    phase,
+    antialiasing
 );
 ```
 

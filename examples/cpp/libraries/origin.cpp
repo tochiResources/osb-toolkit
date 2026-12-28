@@ -7,6 +7,8 @@ int main() {
         osbtk::osb_client::Client client(lib);
 
         osbtk::osb_client::HelperOptions call;
+
+        // Resolve an origin to an anchor point (0 to 1 on each axis), in 2D and 3D.
         call.name = "origin.resolveAnchor";
 
         call.input_json =
@@ -28,6 +30,8 @@ int main() {
         get_origin_vector.width = 100.0;
         get_origin_vector.height = 100.0;
 
+        // The offset from a sprite's top-left corner to its origin point, for a sprite of the given
+        // size.
         examples::print_field(
             "getOriginVector", osbtk::osb_client::Origin::get_origin_vector(get_origin_vector));
 
@@ -36,6 +40,7 @@ int main() {
         in_screen_bounds.size = osbtk::sdk::Vector2{100.0, 100.0};
         in_screen_bounds.origin = osbtk::sdk::Vector2{50.0, 50.0};
 
+        // Whether a sprite at a position, size and rotation shows on the widescreen playfield.
         examples::print_field(
             "inScreenBounds",
             osbtk::osb_client::Origin::in_screen_bounds(in_screen_bounds)

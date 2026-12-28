@@ -40,6 +40,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             a: 255,
         })));
 
+        // Draw a shape to a PNG to work on.
         let rendered = osb_sdk::osb_client::ImageGen::render_shapes(RenderShapesOptions {
             width: 32,
             height: 32,
@@ -71,6 +72,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         })
         .map_err(|error| error.to_string())?;
 
+        // Pack several images into one atlas texture, with the position of each.
         let atlas = osb_sdk::osb_client::ImageGen::pack_atlas(AtlasOptions {
             max_width: 64,
             output: atlas_text.clone(),

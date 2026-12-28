@@ -7,31 +7,31 @@ import { invoke } from '../wasm.js';
  * Stateless `StoryboardField` bridge operations.
  */
 export class StoryboardField {
-  /**
-   * Return the compact storyboard bounds (0, 0) to (640, 480).
-   */
-  static getBoundsCompact(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'StoryboardField.getBoundsCompact' });
-  }
+    /**
+     * Return the compact storyboard bounds (0, 0) to (640, 480).
+     */
+    static getBoundsCompact(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'StoryboardField.getBoundsCompact' });
+    }
 
-  /**
-   * Return the widescreen storyboard bounds (-107, 0) to (747, 480).
-   */
-  static getBoundsWidescreen(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'StoryboardField.getBoundsWidescreen' });
-  }
+    /**
+     * Return the widescreen storyboard bounds (-107, 0) to (747, 480).
+     */
+    static getBoundsWidescreen(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'StoryboardField.getBoundsWidescreen' });
+    }
 
-  /**
-   * Return the compact 4:3 storyboard canvas size (640x480).
-   */
-  static getSizeCompact(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'StoryboardField.getSizeCompact' });
-  }
+    /**
+     * Return the compact 4:3 storyboard canvas size (640x480).
+     */
+    static getSizeCompact(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'StoryboardField.getSizeCompact' });
+    }
 
-  /**
-   * Return the widescreen 16:9 storyboard canvas size (854x480).
-   */
-  static getSizeWidescreen(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'StoryboardField.getSizeWidescreen' });
-  }
+    /**
+     * Return the widescreen 16:9 storyboard canvas size (854x480).
+     */
+    static getSizeWidescreen(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'StoryboardField.getSizeWidescreen' });
+    }
 }

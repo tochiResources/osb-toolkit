@@ -15,31 +15,31 @@ import { createRequireFactory, hostRequire } from './require-host.js';
 export type NodeRequire = (id: string) => unknown;
 
 export interface NodeModuleApi {
-  createRequire?: (url: string) => NodeRequire;
+    createRequire?: (url: string) => NodeRequire;
 }
 
 export interface NodeScope {
-  process?: {
-    getBuiltinModule?: (id: string) => unknown;
-    versions?: { node?: string };
-  };
-  require?: NodeRequire;
-  cep_node?: { require?: NodeRequire };
+    process?: {
+        getBuiltinModule?: (id: string) => unknown;
+        versions?: { node?: string };
+    };
+    require?: NodeRequire;
+    cep_node?: { require?: NodeRequire };
 }
 
 /** A Node built-in module (`node:fs`, ...), or `undefined` outside Node. */
 export function nodeBuiltin<T>(id: string): T | undefined {
-  const scope = globalThis as NodeScope;
-  const builtin = scope.process?.getBuiltinModule?.(id);
-  if (builtin) return builtin as T;
-  const required = nodeRequire((import.meta as { url?: string }).url);
-  if (!required) return undefined;
-  try {
-    return required(id) as T;
-  } catch {
-    // Node < 14.18 does not know the `node:` prefix.
-    return required(id.replace(/^node:/, '')) as T;
-  }
+    const scope = globalThis as NodeScope;
+    const builtin = scope.process?.getBuiltinModule?.(id);
+    if (builtin) return builtin as T;
+    const required = nodeRequire((import.meta as { url?: string }).url);
+    if (!required) return undefined;
+    try {
+        return required(id) as T;
+    } catch {
+        // Node < 14.18 does not know the `node:` prefix.
+        return required(id.replace(/^node:/, '')) as T;
+    }
 }
 
 /**
@@ -48,14 +48,14 @@ export function nodeBuiltin<T>(id: string): T | undefined {
  * module's own `require`) or `module.createRequire` is unavailable.
  */
 export function nodeRequire(url: string | undefined): NodeRequire | undefined {
-  if (!url) return hostRequire();
-  const createRequire = createRequireFactory();
-  if (createRequire) {
-    try {
-      return createRequire(url);
-    } catch {
-      // Fall through to a host require when the URL is not file-like.
+    if (!url) return hostRequire();
+    const createRequire = createRequireFactory();
+    if (createRequire) {
+        try {
+            return createRequire(url);
+        } catch {
+            // Fall through to a host require when the URL is not file-like.
+        }
     }
-  }
-  return hostRequire();
+    return hostRequire();
 }

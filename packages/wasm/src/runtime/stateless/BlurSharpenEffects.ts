@@ -7,115 +7,115 @@ import { invoke } from '../wasm.js';
  * Stateless `BlurSharpenEffects` bridge operations.
  */
 export class BlurSharpenEffects {
-  /**
-   * Create a configured `Bilateral Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
-   */
-  static createBilateralBlur(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'BlurSharpenEffects.createBilateralBlur' });
-  }
+    /**
+     * Create a configured `Bilateral Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+     */
+    static createBilateralBlur(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'BlurSharpenEffects.createBilateralBlur' });
+    }
 
-  /**
-   * Create a configured `Camera Lens Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
-   */
-  static createCameraLensBlur(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'BlurSharpenEffects.createCameraLensBlur' });
-  }
+    /**
+     * Create a configured `Camera Lens Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+     */
+    static createCameraLensBlur(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'BlurSharpenEffects.createCameraLensBlur' });
+    }
 
-  /**
-   * Create a configured `Camera-Shake Deblur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
-   */
-  static createCameraShakeDeblur(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'BlurSharpenEffects.createCameraShakeDeblur' });
-  }
+    /**
+     * Create a configured `Camera-Shake Deblur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+     */
+    static createCameraShakeDeblur(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'BlurSharpenEffects.createCameraShakeDeblur' });
+    }
 
-  /**
-   * Create a configured `Channel Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
-   */
-  static createChannelBlur(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'BlurSharpenEffects.createChannelBlur' });
-  }
+    /**
+     * Create a configured `Channel Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+     */
+    static createChannelBlur(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'BlurSharpenEffects.createChannelBlur' });
+    }
 
-  /**
-   * Create a configured `Compound Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
-   */
-  static createCompoundBlur(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'BlurSharpenEffects.createCompoundBlur' });
-  }
+    /**
+     * Create a configured `Compound Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+     */
+    static createCompoundBlur(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'BlurSharpenEffects.createCompoundBlur' });
+    }
 
-  /**
-   * Create a configured `Cross Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
-   */
-  static createCrossBlur(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'BlurSharpenEffects.createCrossBlur' });
-  }
+    /**
+     * Create a configured `Cross Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+     */
+    static createCrossBlur(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'BlurSharpenEffects.createCrossBlur' });
+    }
 
-  /**
-   * Create a configured `Directional Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
-   */
-  static createDirectionalBlur(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'BlurSharpenEffects.createDirectionalBlur' });
-  }
+    /**
+     * Create a configured `Directional Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+     */
+    static createDirectionalBlur(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'BlurSharpenEffects.createDirectionalBlur' });
+    }
 
-  /**
-   * Create a configured `Fast Box Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
-   */
-  static createFastBoxBlur(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'BlurSharpenEffects.createFastBoxBlur' });
-  }
+    /**
+     * Create a configured `Fast Box Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+     */
+    static createFastBoxBlur(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'BlurSharpenEffects.createFastBoxBlur' });
+    }
 
-  /**
-   * Create a configured `Fast Radial Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
-   */
-  static createFastRadialBlur(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'BlurSharpenEffects.createFastRadialBlur' });
-  }
+    /**
+     * Create a configured `Fast Radial Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+     */
+    static createFastRadialBlur(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'BlurSharpenEffects.createFastRadialBlur' });
+    }
 
-  /**
-   * Create a configured `Gaussian Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
-   */
-  static createGaussianBlur(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'BlurSharpenEffects.createGaussianBlur' });
-  }
+    /**
+     * Create a configured `Gaussian Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+     */
+    static createGaussianBlur(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'BlurSharpenEffects.createGaussianBlur' });
+    }
 
-  /**
-   * Create a configured `Radial Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
-   */
-  static createRadialBlur(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'BlurSharpenEffects.createRadialBlur' });
-  }
+    /**
+     * Create a configured `Radial Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+     */
+    static createRadialBlur(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'BlurSharpenEffects.createRadialBlur' });
+    }
 
-  /**
-   * Create a configured `Sharpen` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
-   */
-  static createSharpen(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'BlurSharpenEffects.createSharpen' });
-  }
+    /**
+     * Create a configured `Sharpen` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+     */
+    static createSharpen(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'BlurSharpenEffects.createSharpen' });
+    }
 
-  /**
-   * Create a configured `Smart Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
-   */
-  static createSmartBlur(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'BlurSharpenEffects.createSmartBlur' });
-  }
+    /**
+     * Create a configured `Smart Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+     */
+    static createSmartBlur(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'BlurSharpenEffects.createSmartBlur' });
+    }
 
-  /**
-   * Create a configured `Unsharp Mask` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
-   */
-  static createUnsharpMask(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'BlurSharpenEffects.createUnsharpMask' });
-  }
+    /**
+     * Create a configured `Unsharp Mask` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+     */
+    static createUnsharpMask(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'BlurSharpenEffects.createUnsharpMask' });
+    }
 
-  /**
-   * Create a configured `Variable Radial Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
-   */
-  static createVariableRadialBlur(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'BlurSharpenEffects.createVariableRadialBlur' });
-  }
+    /**
+     * Create a configured `Variable Radial Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+     */
+    static createVariableRadialBlur(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'BlurSharpenEffects.createVariableRadialBlur' });
+    }
 
-  /**
-   * Create a configured `Vector Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
-   */
-  static createVectorBlur(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'BlurSharpenEffects.createVectorBlur' });
-  }
+    /**
+     * Create a configured `Vector Blur` Blur & Sharpen effect model with EffectCraft's parameters and defaults.
+     */
+    static createVectorBlur(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'BlurSharpenEffects.createVectorBlur' });
+    }
 }

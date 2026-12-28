@@ -32,6 +32,7 @@ func main() {
 	layer := osb.OSBLAYER_FOREGROUND
 	rootName := "root"
 
+	// A 2D scene is a tree of nodes; each passes its transform on to its children.
 	root, _, err := sceneClient.CreateNode(ctx, options.Node2dCreateOptions{
 		Layer: &layer,
 		Name:  &rootName,
@@ -147,6 +148,8 @@ func main() {
 
 	var scene osb.Scene
 	scene.SetScene2d(sceneValue)
+
+	// Bake the scene into storyboard sprites.
 	baked, _, err := sb.GenerateScene(ctx, options.SceneGenerateOptions{Scene: scene})
 	if err != nil {
 		panic(err)

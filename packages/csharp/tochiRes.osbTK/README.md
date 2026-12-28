@@ -14,10 +14,10 @@ Full documentation, guides, examples and the API reference live at
 <summary><strong>Table of contents</strong></summary>
 
 - [tochiRes.osbTK](#tochiresosbtk)
-  - [Features](#features)
-  - [Install](#install)
-  - [Documentation](#documentation)
-  - [License](#license)
+    - [Features](#features)
+    - [Install](#install)
+    - [Documentation](#documentation)
+    - [License](#license)
 
 </details>
 

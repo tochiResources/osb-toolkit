@@ -30,10 +30,10 @@ Create a configured `VR Blur` Immersive Video effect model with EffectCraft's pa
 
 ```ts [TypeScript]
 const result = ImmersiveVideoEffects.createVRBlur(
-  frameLayout,
-  horizontalFieldOfView,
-  verticalFieldOfView,
-  blurriness
+    frameLayout,
+    horizontalFieldOfView,
+    verticalFieldOfView,
+    blurriness
 );
 ```
 
@@ -86,16 +86,16 @@ Create a configured `VR Chromatic Aberrations` Immersive Video effect model with
 
 ```ts [TypeScript]
 const result = ImmersiveVideoEffects.createVRChromaticAberrations(
-  frameLayout,
-  horizontalFieldOfView,
-  verticalFieldOfView,
-  centerTilt,
-  centerPan,
-  aberrationRed,
-  aberrationGreen,
-  aberrationBlue,
-  falloff,
-  falloffInvert
+    frameLayout,
+    horizontalFieldOfView,
+    verticalFieldOfView,
+    centerTilt,
+    centerPan,
+    aberrationRed,
+    aberrationGreen,
+    aberrationBlue,
+    falloff,
+    falloffInvert
 );
 ```
 
@@ -154,37 +154,37 @@ Create a configured `VR Color Gradients` Immersive Video effect model with Effec
 
 ```ts [TypeScript]
 const result = ImmersiveVideoEffects.createVRColorGradients(
-  frameLayout,
-  horizontalFieldOfView,
-  verticalFieldOfView,
-  enablePoint1,
-  point1,
-  color1,
-  enablePoint2,
-  point2,
-  color2,
-  enablePoint3,
-  point3,
-  color3,
-  enablePoint4,
-  point4,
-  color4,
-  enablePoint5,
-  point5,
-  color5,
-  blend,
-  gradientBlend,
-  enablePoint6,
-  point6,
-  color6,
-  enablePoint7,
-  point7,
-  color7,
-  enablePoint8,
-  point8,
-  color8,
-  opacity,
-  blendingMode
+    frameLayout,
+    horizontalFieldOfView,
+    verticalFieldOfView,
+    enablePoint1,
+    point1,
+    color1,
+    enablePoint2,
+    point2,
+    color2,
+    enablePoint3,
+    point3,
+    color3,
+    enablePoint4,
+    point4,
+    color4,
+    enablePoint5,
+    point5,
+    color5,
+    blend,
+    gradientBlend,
+    enablePoint6,
+    point6,
+    color6,
+    enablePoint7,
+    point7,
+    color7,
+    enablePoint8,
+    point8,
+    color8,
+    opacity,
+    blendingMode
 );
 ```
 
@@ -264,18 +264,18 @@ Create a configured `VR Converter` Immersive Video effect model with EffectCraft
 
 ```ts [TypeScript]
 const result = ImmersiveVideoEffects.createVRConverter(
-  frameLayout,
-  sourceProjection,
-  sourceHorizontalFov,
-  targetProjection,
-  targetHorizontalFov,
-  outputFrameWidth,
-  tilt,
-  pan,
-  roll,
-  invertRotation,
-  sourceFullDomeFov,
-  targetFullDomeFov
+    frameLayout,
+    sourceProjection,
+    sourceHorizontalFov,
+    targetProjection,
+    targetHorizontalFov,
+    outputFrameWidth,
+    tilt,
+    pan,
+    roll,
+    invertRotation,
+    sourceFullDomeFov,
+    targetFullDomeFov
 );
 ```
 
@@ -336,12 +336,12 @@ Create a configured `VR De-Noise` Immersive Video effect model with EffectCraft'
 
 ```ts [TypeScript]
 const result = ImmersiveVideoEffects.createVRDeNoise(
-  frameLayout,
-  horizontalFieldOfView,
-  verticalFieldOfView,
-  noiseType,
-  noiseLevel,
-  detail
+    frameLayout,
+    horizontalFieldOfView,
+    verticalFieldOfView,
+    noiseType,
+    noiseLevel,
+    detail
 );
 ```
 
@@ -396,48 +396,48 @@ Create a configured `VR Digital Glitch` Immersive Video effect model with Effect
 
 ```ts [TypeScript]
 const result = ImmersiveVideoEffects.createVRDigitalGlitch(
-  frameLayout,
-  horizontalFieldOfView,
-  verticalFieldOfView,
-  poiScale,
-  poiAspect,
-  masterAmplitude,
-  distortionRate,
-  distortionComplexity,
-  distortionEvolution,
-  evolutionOptionsCycleEvolution,
-  evolutionOptionsCycle,
-  geometricDistortion,
-  geometryDistortionX,
-  geometryDistortionY,
-  geometryDistortionZ,
-  geometricHorizontalDisplacement,
-  geometricVerticalDisplacement,
-  colorDistortion,
-  colorEvolution,
-  colorRedOffset,
-  colorGreenOffset,
-  colorBlueOffset,
-  scanlines,
-  scanlineSpacing,
-  targetTilt,
-  targetPan,
-  targetRadius,
-  targetFeather,
-  transformScaleX,
-  transformScaleY,
-  transformScaleZ,
-  transformTranslateX,
-  transformTranslateY,
-  transformTranslateZ,
-  subSettingsSubInfluence,
-  subSettingsSubScaling,
-  noiseStrength,
-  noiseQuantity,
-  noiseScale,
-  noiseEvolution,
-  noiseColorNoise,
-  randomSeed
+    frameLayout,
+    horizontalFieldOfView,
+    verticalFieldOfView,
+    poiScale,
+    poiAspect,
+    masterAmplitude,
+    distortionRate,
+    distortionComplexity,
+    distortionEvolution,
+    evolutionOptionsCycleEvolution,
+    evolutionOptionsCycle,
+    geometricDistortion,
+    geometryDistortionX,
+    geometryDistortionY,
+    geometryDistortionZ,
+    geometricHorizontalDisplacement,
+    geometricVerticalDisplacement,
+    colorDistortion,
+    colorEvolution,
+    colorRedOffset,
+    colorGreenOffset,
+    colorBlueOffset,
+    scanlines,
+    scanlineSpacing,
+    targetTilt,
+    targetPan,
+    targetRadius,
+    targetFeather,
+    transformScaleX,
+    transformScaleY,
+    transformScaleZ,
+    transformTranslateX,
+    transformTranslateY,
+    transformTranslateZ,
+    subSettingsSubInfluence,
+    subSettingsSubScaling,
+    noiseStrength,
+    noiseQuantity,
+    noiseScale,
+    noiseEvolution,
+    noiseColorNoise,
+    randomSeed
 );
 ```
 
@@ -528,27 +528,27 @@ Create a configured `VR Fractal Noise` Immersive Video effect model with EffectC
 
 ```ts [TypeScript]
 const result = ImmersiveVideoEffects.createVRFractalNoise(
-  frameLayout,
-  horizontalFieldOfView,
-  verticalFieldOfView,
-  fractalType,
-  contrast,
-  brightness,
-  invert,
-  complexity,
-  evolution,
-  transformScale,
-  transformTilt,
-  transformPan,
-  transformRoll,
-  subSettingsSubInfluence,
-  subSettingsSubScaling,
-  subSettingsSubTilt,
-  subSettingsSubPan,
-  subSettingsSubRoll,
-  randomSeed,
-  opacity,
-  blendingMode
+    frameLayout,
+    horizontalFieldOfView,
+    verticalFieldOfView,
+    fractalType,
+    contrast,
+    brightness,
+    invert,
+    complexity,
+    evolution,
+    transformScale,
+    transformTilt,
+    transformPan,
+    transformRoll,
+    subSettingsSubInfluence,
+    subSettingsSubScaling,
+    subSettingsSubTilt,
+    subSettingsSubPan,
+    subSettingsSubRoll,
+    randomSeed,
+    opacity,
+    blendingMode
 );
 ```
 
@@ -618,15 +618,15 @@ Create a configured `VR Glow` Immersive Video effect model with EffectCraft's pa
 
 ```ts [TypeScript]
 const result = ImmersiveVideoEffects.createVRGlow(
-  frameLayout,
-  horizontalFieldOfView,
-  verticalFieldOfView,
-  luminanceThreshold,
-  glowRadius,
-  glowBrightness,
-  glowSaturation,
-  useTintColor,
-  tintColor
+    frameLayout,
+    horizontalFieldOfView,
+    verticalFieldOfView,
+    luminanceThreshold,
+    glowRadius,
+    glowBrightness,
+    glowSaturation,
+    useTintColor,
+    tintColor
 );
 ```
 
@@ -684,18 +684,18 @@ Create a configured `VR Plane to Sphere` Immersive Video effect model with Effec
 
 ```ts [TypeScript]
 const result = ImmersiveVideoEffects.createVRPlaneToSphere(
-  frameLayout,
-  horizontalFieldOfView,
-  verticalFieldOfView,
-  scale,
-  stereoDisparity,
-  feather,
-  tilt,
-  pan,
-  roll,
-  rotateProjectionTilt,
-  rotateProjectionPan,
-  rotateProjectionRoll
+    frameLayout,
+    horizontalFieldOfView,
+    verticalFieldOfView,
+    scale,
+    stereoDisparity,
+    feather,
+    tilt,
+    pan,
+    roll,
+    rotateProjectionTilt,
+    rotateProjectionPan,
+    rotateProjectionRoll
 );
 ```
 
@@ -756,13 +756,13 @@ Create a configured `VR Rotate Sphere` Immersive Video effect model with EffectC
 
 ```ts [TypeScript]
 const result = ImmersiveVideoEffects.createVRRotateSphere(
-  frameLayout,
-  horizontalFieldOfView,
-  verticalFieldOfView,
-  invertRotation,
-  tilt,
-  pan,
-  roll
+    frameLayout,
+    horizontalFieldOfView,
+    verticalFieldOfView,
+    invertRotation,
+    tilt,
+    pan,
+    roll
 );
 ```
 
@@ -818,10 +818,10 @@ Create a configured `VR Sharpen` Immersive Video effect model with EffectCraft's
 
 ```ts [TypeScript]
 const result = ImmersiveVideoEffects.createVRSharpen(
-  frameLayout,
-  horizontalFieldOfView,
-  verticalFieldOfView,
-  sharpenAmount
+    frameLayout,
+    horizontalFieldOfView,
+    verticalFieldOfView,
+    sharpenAmount
 );
 ```
 
@@ -874,15 +874,15 @@ Create a configured `VR Sphere to Plane` Immersive Video effect model with Effec
 
 ```ts [TypeScript]
 const result = ImmersiveVideoEffects.createVRSphereToPlane(
-  frameLayout,
-  inputFormat,
-  outputFrameWidth,
-  outputFrameRatio,
-  horizontalFov,
-  tilt,
-  pan,
-  roll,
-  invertRotation
+    frameLayout,
+    inputFormat,
+    outputFrameWidth,
+    outputFrameRatio,
+    horizontalFov,
+    tilt,
+    pan,
+    roll,
+    invertRotation
 );
 ```
 

@@ -2,7 +2,10 @@
 //! native bridge, with the shared golden corpus for parity.
 
 use osb_sdk::models::{HitObjectKind, OsbEasing, OsbLayer, OsbOrigin, Vector2};
-use osb_sdk::{Client, Runtime};
+use osb_sdk::osb_client::{
+    create_storyboard, create_storyboard_with, CreateSpriteOptions, Generator, LayerHandleOptions,
+};
+use osb_sdk::Client;
 
 #[test]
 fn exposes_storyboard_field_and_playfield_conventions() {
@@ -60,8 +63,12 @@ fn appends_scene_children_through_the_raw_client() {
         Scene2dAddChildRequest, Scene2dAddChildrenRequest, Scene3dAddChildRequest,
         Scene3dAddChildrenRequest,
     };
-    let storyboard = osb_sdk::create_storyboard(|sb| {
-        sb.create_sprite("Foreground", "sb/dot.png", OsbOrigin::Centre)?;
+    let storyboard = create_storyboard(|sb| {
+        sb.get_layer("Foreground")?
+            .create_sprite(CreateSpriteOptions::new(
+                "sb/dot.png".into(),
+                OsbOrigin::Centre,
+            ))?;
         sb.storyboard()
     })
     .unwrap();

@@ -67,6 +67,8 @@ def main() -> None:
             texture_path.parent.mkdir(parents=True, exist_ok=True)
             texture_path.write_bytes(shape_output.read_bytes())
 
+            # Media helpers use ffmpeg: file info, frame extraction, encoding frames to video and
+            # extracting audio.
             info = client.media.info(PathOptions(path=str(shape_output)))
             frames_dir = root / "frames"
             frames_dir.mkdir(parents=True, exist_ok=True)

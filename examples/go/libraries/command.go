@@ -49,6 +49,7 @@ func main() {
 
 	results := map[string]any{
 		"align": helpers.Call(func(o options.CommandAlignCommandsOptions) (any, error) {
+			// `alignCommands` snaps command times to a beat divided into subdivisions.
 			v, _, e := client.Command.AlignCommands(ctx, o)
 			return v, e
 		}, options.CommandAlignCommandsOptions{Commands: commands,
@@ -58,6 +59,8 @@ func main() {
 			Subdivision: helpers.Ptr(int32(4)),
 			ValueStep:   helpers.Ptr(0.0)}),
 
+		// Bake an easing into a command: it is split into `samples` linear steps that follow the
+		// curve.
 		"applyBezier": helpers.Call(func(o options.CommandApplyBezierOptions) (any, error) {
 			v, _, e := client.Command.ApplyBezier(ctx, o)
 			return v, e
@@ -89,6 +92,7 @@ func main() {
 		}, options.HelperOptions{}),
 
 		"duplicate": helpers.Call(func(o options.CommandDuplicateCommandsOptions) (any, error) {
+			// `duplicateCommands` repeats the commands `count` times, each copy `offset` ms later.
 			v, _, e := client.Command.DuplicateCommands(ctx, o)
 			return v, e
 		}, options.CommandDuplicateCommandsOptions{Commands: commands,
@@ -97,6 +101,8 @@ func main() {
 			Count:  helpers.Ptr(int32(2))}),
 
 		"filter": helpers.Call(func(o options.CommandFilterCommandsOptions) (any, error) {
+			// `filterCommands` keeps and `removeCommands` drops the commands of a kind inside a
+			// time window.
 			v, _, e := client.Command.FilterCommands(ctx, o)
 			return v, e
 		}, options.CommandFilterCommandsOptions{Commands: commands,
@@ -106,6 +112,8 @@ func main() {
 			End:   helpers.Ptr(150.0)}),
 
 		"flatten": helpers.Call(func(o options.CommandFlattenCommandsOptions) (any, error) {
+			// `flattenCommands` collapses the values to one (here their mean); `mapCommands` scales
+			// them; `mergeCommands` joins neighbours that continue each other.
 			v, _, e := client.Command.FlattenCommands(ctx, o)
 			return v, e
 		}, options.CommandFlattenCommandsOptions{Commands: commands,
@@ -126,6 +134,8 @@ func main() {
 		}, options.CommandMergeCommandsOptions{Commands: commands, Tolerance: helpers.Ptr(0.0)}),
 
 		"quantize": helpers.Call(func(o options.CommandQuantizeCommandsOptions) (any, error) {
+			// `quantizeCommands` rounds times and values to steps; `randomizeCommands` replaces the
+			// values with seeded random ones between min and max.
 			v, _, e := client.Command.QuantizeCommands(ctx, o)
 			return v, e
 		}, options.CommandQuantizeCommandsOptions{Commands: commands,
@@ -152,6 +162,8 @@ func main() {
 			End:   helpers.Ptr(100.0)}),
 
 		"reverse": helpers.Call(func(o options.CommandReverseCommandsOptions) (any, error) {
+			// Time edits: reverse inside a window, scale by a factor, change the easing, shift by a
+			// delta or split at a time.
 			v, _, e := client.Command.ReverseCommands(ctx, o)
 			return v, e
 		}, options.CommandReverseCommandsOptions{Commands: commands}),
@@ -165,6 +177,7 @@ func main() {
 			Anchor: helpers.Ptr(0.0)}),
 
 		"select": helpers.Call(func(o options.CommandSelectCommandsOptions) (any, error) {
+			// Select the fade commands; most helpers below edit only these.
 			v, _, e := client.Command.SelectCommands(ctx, o)
 			return v, e
 		}, options.CommandSelectCommandsOptions{Commands: commands, Start: helpers.Ptr(150.0)}),

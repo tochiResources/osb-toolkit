@@ -35,6 +35,7 @@ public final class Helpers {
         TimelineTree timeline = new TimelineTree();
         Color4 rgb = Examples.rgb();
 
+        // `call` runs any helper by its operation name; the typed helpers below call one directly.
         Map<String, Object> helperResults =
                 Examples.map(
                         "call",

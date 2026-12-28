@@ -16,6 +16,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let _client = Client::new();
     let version = osb_sdk::osb_client::Engine::version()?;
 
+    // Evaluate a named easing, or a custom cubic bezier one, at a progress from 0 to 1.
     let eased = osb_sdk::osb_client::Easing::apply_easing(ApplyEasingOptions {
         easing: OsbEasing::InQuad,
         t: 0.5,
@@ -28,6 +29,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         )),
     })?;
 
+    // Origins: the offset an origin puts on a sprite of a given size, and whether a sprite is on
+    // screen.
     let origin_vector =
         osb_sdk::osb_client::Origin::get_origin_vector(OriginGetOriginVectorOptions {
             origin: OsbOrigin::Centre,

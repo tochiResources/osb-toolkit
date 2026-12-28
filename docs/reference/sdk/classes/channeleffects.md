@@ -83,10 +83,10 @@ Create a configured `Blend` Channel effect model with EffectCraft's parameters a
 
 ```ts [TypeScript]
 const result = ChannelEffects.createBlend(
-  blendWithLayer,
-  mode,
-  blendWithOriginal,
-  ifLayerSizesDiffer
+    blendWithLayer,
+    mode,
+    blendWithOriginal,
+    ifLayerSizesDiffer
 );
 ```
 
@@ -139,15 +139,15 @@ Create a configured `Calculations` Channel effect model with EffectCraft's param
 
 ```ts [TypeScript]
 const result = ChannelEffects.createCalculations(
-  inputChannel,
-  invertInput,
-  secondLayer,
-  secondLayerChannel,
-  secondLayerOpacity,
-  invertSecondLayer,
-  stretchSecondLayerToFit,
-  blendingMode,
-  preserveTransparency
+    inputChannel,
+    invertInput,
+    secondLayer,
+    secondLayerChannel,
+    secondLayerOpacity,
+    invertSecondLayer,
+    stretchSecondLayerToFit,
+    blendingMode,
+    preserveTransparency
 );
 ```
 
@@ -205,12 +205,12 @@ Create a configured `Channel Combiner` Channel effect model with EffectCraft's p
 
 ```ts [TypeScript]
 const result = ChannelEffects.createChannelCombiner(
-  useSecondLayer,
-  sourceLayer,
-  from,
-  to,
-  invert,
-  solidAlpha
+    useSecondLayer,
+    sourceLayer,
+    from,
+    to,
+    invert,
+    solidAlpha
 );
 ```
 
@@ -265,12 +265,12 @@ Create a configured `Compound Arithmetic` Channel effect model with EffectCraft'
 
 ```ts [TypeScript]
 const result = ChannelEffects.createCompoundArithmetic(
-  secondSource,
-  operator,
-  operateOnChannels,
-  overflowBehavior,
-  stretchSecondSourceToFit,
-  blendWithOriginal
+    secondSource,
+    operator,
+    operateOnChannels,
+    overflowBehavior,
+    stretchSecondSourceToFit,
+    blendWithOriginal
 );
 ```
 
@@ -475,15 +475,15 @@ Create a configured `Set Channels` Channel effect model with EffectCraft's param
 
 ```ts [TypeScript]
 const result = ChannelEffects.createSetChannels(
-  sourceLayer1,
-  setRedTo,
-  sourceLayer2,
-  setGreenTo,
-  sourceLayer3,
-  setBlueTo,
-  sourceLayer4,
-  setAlphaTo,
-  stretchLayersToFit
+    sourceLayer1,
+    setRedTo,
+    sourceLayer2,
+    setGreenTo,
+    sourceLayer3,
+    setBlueTo,
+    sourceLayer4,
+    setAlphaTo,
+    stretchLayersToFit
 );
 ```
 
@@ -541,12 +541,12 @@ Create a configured `Set Matte` Channel effect model with EffectCraft's paramete
 
 ```ts [TypeScript]
 const result = ChannelEffects.createSetMatte(
-  takeMatteFromLayer,
-  takeMatteFrom,
-  invertMatte,
-  stretchMatteToFit,
-  compositeMatteWithOriginal,
-  premultiplyMatteLayer
+    takeMatteFromLayer,
+    takeMatteFrom,
+    invertMatte,
+    stretchMatteToFit,
+    compositeMatteWithOriginal,
+    premultiplyMatteLayer
 );
 ```
 
@@ -601,10 +601,10 @@ Create a configured `Shift Channels` Channel effect model with EffectCraft's par
 
 ```ts [TypeScript]
 const result = ChannelEffects.createShiftChannels(
-  takeAlphaFrom,
-  takeRedFrom,
-  takeGreenFrom,
-  takeBlueFrom
+    takeAlphaFrom,
+    takeRedFrom,
+    takeGreenFrom,
+    takeBlueFrom
 );
 ```
 

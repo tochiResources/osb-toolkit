@@ -184,6 +184,8 @@ func AddParticleEffect(
 	twoPi := client.Math.TWO_PI()
 
 	for index := 0; index < opts.ParticleCount; index++ {
+		// Spawn at a random point around the emitter and fly at the emitter's angle, give or take
+		// half its spread.
 		spawnAngle, _, err := generator.Random(ctx, options.NewRandomOptions(0, twoPi))
 		if err != nil {
 			return err
@@ -357,6 +359,7 @@ func AddParticleEffect(
 			return err
 		}
 
+		// Skip a particle whose whole flight stays off screen.
 		visible := false
 
 		for time := 0.0; time < loopDuration; time += 200 {
@@ -394,6 +397,7 @@ func AddParticleEffect(
 
 		color := opts.Color
 
+		// Vary the saturation and lightness around the base color, keeping the hue.
 		if opts.ColorVariance > 0 {
 			variance, _, err := client.Math.Clamp(
 				ctx,
@@ -750,398 +754,410 @@ func AddParticleEffect(
 	twoPi := client.Math.TWO_PI()
 
 	for index := 0; index < opts.ParticleCount; index++ {
-		spawnAngle, _, err := generator.Random(ctx, options.NewRandomOptions(0, twoPi))
-		if err != nil {
-			return err
-		}
+```
 
-		randomRadius, _, err := generator.Random(ctx, options.NewRandomOptions(0, 1))
-		if err != nil {
-			return err
-		}
+Spawn at a random point around the emitter and fly at the emitter's angle, give or take half its spread.
 
-		sqrtRadius, _, err := client.Math.Sqrt(ctx, options.NewMathSqrtOptions(randomRadius))
-		if err != nil {
-			return err
-		}
+```go
+spawnAngle, _, err := generator.Random(ctx, options.NewRandomOptions(0, twoPi))
+if err != nil {
+	return err
+}
 
-		spawnDistance := sqrtRadius * opts.SpawnSpread
-		speed := opts.Speed
+randomRadius, _, err := generator.Random(ctx, options.NewRandomOptions(0, 1))
+if err != nil {
+	return err
+}
 
-		if opts.VaryingSpeed {
-			varying, _, err := generator.Random(ctx, options.NewRandomOptions(0.5, 1.5))
-			if err != nil {
-				return err
-			}
+sqrtRadius, _, err := client.Math.Sqrt(ctx, options.NewMathSqrtOptions(randomRadius))
+if err != nil {
+	return err
+}
 
-			speed *= varying
-		}
+spawnDistance := sqrtRadius * opts.SpawnSpread
+speed := opts.Speed
 
-		angleSpread, _, err := generator.Random(
+if opts.VaryingSpeed {
+	varying, _, err := generator.Random(ctx, options.NewRandomOptions(0.5, 1.5))
+	if err != nil {
+		return err
+	}
+
+	speed *= varying
+}
+
+angleSpread, _, err := generator.Random(
+	ctx,
+	options.NewRandomOptions(-opts.AngleSpread, opts.AngleSpread),
+)
+
+if err != nil {
+	return err
+}
+
+moveAngleDegrees := opts.Angle + angleSpread*0.5
+
+moveAngle, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{
+	Degrees: moveAngleDegrees,
+})
+
+if err != nil {
+	return err
+}
+
+moveDistance := speed * opts.Lifetime * 0.001
+
+rotationRadians, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{
+	Degrees: opts.Rotation,
+})
+
+if err != nil {
+	return err
+}
+
+spriteRotation := moveAngle + rotationRadians
+spawnCos, _, err := client.Math.Cos(ctx, options.MathCosOptions{Value: spawnAngle})
+if err != nil {
+	return err
+}
+
+spawnSin, _, err := client.Math.Sin(ctx, options.MathSinOptions{Value: spawnAngle})
+if err != nil {
+	return err
+}
+
+startPosition := osb.Vector2{
+	X: opts.SpawnOrigin.X + spawnCos*spawnDistance,
+	Y: opts.SpawnOrigin.Y + spawnSin*spawnDistance,
+}
+
+moveCos, _, err := client.Math.Cos(ctx, options.MathCosOptions{Value: moveAngle})
+if err != nil {
+	return err
+}
+
+moveSin, _, err := client.Math.Sin(ctx, options.MathSinOptions{Value: moveAngle})
+if err != nil {
+	return err
+}
+
+endPositionReal := osb.Vector2{
+	X: startPosition.X + moveCos*moveDistance,
+	Y: startPosition.Y + moveSin*moveDistance,
+}
+
+endY, _, err := client.Math.Clamp(
+	ctx,
+	options.NewMathClampOptions(endPositionReal.Y, opts.CutoffAtY, 1000),
+)
+
+if err != nil {
+	return err
+}
+
+endPosition := osb.Vector2{X: endPositionReal.X, Y: endY}
+loopDuration := duration / loopCount
+startTime := start + (float64(index)*loopDuration)/float64(opts.ParticleCount)
+endTime := startTime + loopDuration*loopCount
+var scale osb.Vector2
+
+if opts.Feather {
+	scaleXRandom, _, err := generator.Random(ctx, options.NewRandomOptions(0.5, 1.5))
+	if err != nil {
+		return err
+	}
+
+	scaleYRandom, _, err := generator.Random(ctx, options.NewRandomOptions(0.5, 1.5))
+	if err != nil {
+		return err
+	}
+
+	scale = osb.Vector2{
+		X: opts.Scale.X * scaleXRandom,
+		Y: opts.Scale.Y * scaleYRandom,
+	}
+} else {
+	shift, _, err := generator.Random(ctx, options.NewRandomOptions(0.5, 1.2))
+	if err != nil {
+		return err
+	}
+
+	scale = osb.Vector2{X: opts.Scale.X * shift, Y: opts.Scale.Y * shift}
+}
+
+featherIndex := int64(0)
+
+if opts.Feather {
+	result, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(1, 4))
+	if err != nil {
+		return err
+	}
+
+	featherIndex = result.Value
+}
+
+flipH := int64(0)
+
+if opts.Feather {
+	result, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(0, 20))
+	if err != nil {
+		return err
+	}
+
+	flipH = result.Value
+}
+
+path := opts.Path
+
+if opts.Feather {
+	path = fmt.Sprintf("sb/feather/feather%d.png", featherIndex)
+}
+
+bitmap, _, err := generator.GetBitmap(ctx, options.PathOptions{
+	Path: filepath.Join(helpers.FixtureMapset(), path),
+})
+
+if err != nil {
+	return err
+}
+
+size := osb.Vector2{X: bitmap.Width * scale.X, Y: bitmap.Height * scale.Y}
+
+originVector, _, err := client.Origin.GetOriginVector(
+	ctx,
+	options.NewOriginGetOriginVectorOptions(opts.Origin, size.X, size.Y),
+)
+
+if err != nil {
+	return err
+}
+```
+
+Skip a particle whose whole flight stays off screen.
+
+```go
+visible := false
+
+for time := 0.0; time < loopDuration; time += 200 {
+	progress := 0.0
+
+	if loopDuration != 0 {
+		progress = time / loopDuration
+	}
+
+	position := startPosition.Lerp(endPosition, progress)
+
+	inBounds, _, err := client.Origin.InScreenBounds(
+		ctx,
+		options.NewOriginInScreenBoundsOptions(
+			position,
+			size,
+			spriteRotation,
+			*originVector,
+		),
+	)
+
+	if err != nil {
+		return err
+	}
+
+	if inBounds {
+		visible = true
+		break
+	}
+}
+
+if !visible {
+	continue
+}
+
+color := opts.Color
+```
+
+Vary the saturation and lightness around the base color, keeping the hue.
+
+```go
+	if opts.ColorVariance > 0 {
+		variance, _, err := client.Math.Clamp(
 			ctx,
-			options.NewRandomOptions(-opts.AngleSpread, opts.AngleSpread),
+			options.NewMathClampOptions(opts.ColorVariance, 0, 1),
 		)
 
 		if err != nil {
 			return err
 		}
 
-		moveAngleDegrees := opts.Angle + angleSpread*0.5
-
-		moveAngle, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{
-			Degrees: moveAngleDegrees,
-		})
-
+		hsba, _, err := client.Color.ToHsl(ctx, options.NewColorToHslOptions(color))
 		if err != nil {
 			return err
 		}
 
-		moveDistance := speed * opts.Lifetime * 0.001
-
-		rotationRadians, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{
-			Degrees: opts.Rotation,
-		})
-
+		sMin := math.Max(0, hsba.Y-variance*0.5)
+		sMax := math.Min(sMin+variance, 1)
+		vMin := math.Max(0, hsba.Z-variance*0.5)
+		vMax := math.Min(vMin+variance, 1)
+		sValue, _, err := generator.Random(ctx, options.NewRandomOptions(sMin, sMax))
 		if err != nil {
 			return err
 		}
 
-		spriteRotation := moveAngle + rotationRadians
-		spawnCos, _, err := client.Math.Cos(ctx, options.MathCosOptions{Value: spawnAngle})
+		vValue, _, err := generator.Random(ctx, options.NewRandomOptions(vMin, vMax))
 		if err != nil {
 			return err
 		}
 
-		spawnSin, _, err := client.Math.Sin(ctx, options.MathSinOptions{Value: spawnAngle})
-		if err != nil {
-			return err
-		}
-
-		startPosition := osb.Vector2{
-			X: opts.SpawnOrigin.X + spawnCos*spawnDistance,
-			Y: opts.SpawnOrigin.Y + spawnSin*spawnDistance,
-		}
-
-		moveCos, _, err := client.Math.Cos(ctx, options.MathCosOptions{Value: moveAngle})
-		if err != nil {
-			return err
-		}
-
-		moveSin, _, err := client.Math.Sin(ctx, options.MathSinOptions{Value: moveAngle})
-		if err != nil {
-			return err
-		}
-
-		endPositionReal := osb.Vector2{
-			X: startPosition.X + moveCos*moveDistance,
-			Y: startPosition.Y + moveSin*moveDistance,
-		}
-
-		endY, _, err := client.Math.Clamp(
+		colorValue, _, err := client.Color.FromHsl(
 			ctx,
-			options.NewMathClampOptions(endPositionReal.Y, opts.CutoffAtY, 1000),
+			options.NewColorFromHslOptions(osb.Vector4{
+				X: hsba.X,
+				Y: sValue,
+				Z: vValue,
+				W: color.A,
+			}),
 		)
 
 		if err != nil {
 			return err
 		}
 
-		endPosition := osb.Vector2{X: endPositionReal.X, Y: endY}
-		loopDuration := duration / loopCount
-		startTime := start + (float64(index)*loopDuration)/float64(opts.ParticleCount)
-		endTime := startTime + loopDuration*loopCount
-		var scale osb.Vector2
+		color = *colorValue
+	}
 
-		if opts.Feather {
-			scaleXRandom, _, err := generator.Random(ctx, options.NewRandomOptions(0.5, 1.5))
-			if err != nil {
-				return err
-			}
+	sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+		TexturePath: path,
+		Origin:      &opts.Origin,
+	})
 
-			scaleYRandom, _, err := generator.Random(ctx, options.NewRandomOptions(0.5, 1.5))
-			if err != nil {
-				return err
-			}
+	if err != nil {
+		return err
+	}
 
-			scale = osb.Vector2{
-				X: opts.Scale.X * scaleXRandom,
-				Y: opts.Scale.Y * scaleYRandom,
-			}
-		} else {
-			shift, _, err := generator.Random(ctx, options.NewRandomOptions(0.5, 1.2))
-			if err != nil {
-				return err
-			}
-
-			scale = osb.Vector2{X: opts.Scale.X * shift, Y: opts.Scale.Y * shift}
-		}
-
-		featherIndex := int64(0)
-
-		if opts.Feather {
-			result, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(1, 4))
-			if err != nil {
-				return err
-			}
-
-			featherIndex = result.Value
-		}
-
-		flipH := int64(0)
-
-		if opts.Feather {
-			result, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(0, 20))
-			if err != nil {
-				return err
-			}
-
-			flipH = result.Value
-		}
-
-		path := opts.Path
-
-		if opts.Feather {
-			path = fmt.Sprintf("sb/feather/feather%d.png", featherIndex)
-		}
-
-		bitmap, _, err := generator.GetBitmap(ctx, options.PathOptions{
-			Path: filepath.Join(helpers.FixtureMapset(), path),
-		})
-
-		if err != nil {
-			return err
-		}
-
-		size := osb.Vector2{X: bitmap.Width * scale.X, Y: bitmap.Height * scale.Y}
-
-		originVector, _, err := client.Origin.GetOriginVector(
-			ctx,
-			options.NewOriginGetOriginVectorOptions(opts.Origin, size.X, size.Y),
-		)
-
-		if err != nil {
-			return err
-		}
-
-		visible := false
-
-		for time := 0.0; time < loopDuration; time += 200 {
-			progress := 0.0
-
-			if loopDuration != 0 {
-				progress = time / loopDuration
-			}
-
-			position := startPosition.Lerp(endPosition, progress)
-
-			inBounds, _, err := client.Origin.InScreenBounds(
+	if opts.Feather {
+		if spriteRotation != 0 {
+			startRotation, _, err := generator.Random(
 				ctx,
-				options.NewOriginInScreenBoundsOptions(
-					position,
-					size,
-					spriteRotation,
-					*originVector,
-				),
+				options.NewRandomOptions(-spriteRotation, spriteRotation),
 			)
 
 			if err != nil {
 				return err
 			}
 
-			if inBounds {
-				visible = true
-				break
-			}
-		}
-
-		if !visible {
-			continue
-		}
-
-		color := opts.Color
-
-		if opts.ColorVariance > 0 {
-			variance, _, err := client.Math.Clamp(
+			endRotation, _, err := generator.Random(
 				ctx,
-				options.NewMathClampOptions(opts.ColorVariance, 0, 1),
+				options.NewRandomOptions(-spriteRotation, spriteRotation),
 			)
 
 			if err != nil {
 				return err
 			}
 
-			hsba, _, err := client.Color.ToHsl(ctx, options.NewColorToHslOptions(color))
-			if err != nil {
-				return err
-			}
-
-			sMin := math.Max(0, hsba.Y-variance*0.5)
-			sMax := math.Min(sMin+variance, 1)
-			vMin := math.Max(0, hsba.Z-variance*0.5)
-			vMax := math.Min(vMin+variance, 1)
-			sValue, _, err := generator.Random(ctx, options.NewRandomOptions(sMin, sMax))
-			if err != nil {
-				return err
-			}
-
-			vValue, _, err := generator.Random(ctx, options.NewRandomOptions(vMin, vMax))
-			if err != nil {
-				return err
-			}
-
-			colorValue, _, err := client.Color.FromHsl(
-				ctx,
-				options.NewColorFromHslOptions(osb.Vector4{
-					X: hsba.X,
-					Y: sValue,
-					Z: vValue,
-					W: color.A,
-				}),
-			)
-
-			if err != nil {
-				return err
-			}
-
-			color = *colorValue
-		}
-
-		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
-			TexturePath: path,
-			Origin:      &opts.Origin,
-		})
-
-		if err != nil {
-			return err
-		}
-
-		if opts.Feather {
-			if spriteRotation != 0 {
-				startRotation, _, err := generator.Random(
-					ctx,
-					options.NewRandomOptions(-spriteRotation, spriteRotation),
-				)
-
-				if err != nil {
-					return err
-				}
-
-				endRotation, _, err := generator.Random(
-					ctx,
-					options.NewRandomOptions(-spriteRotation, spriteRotation),
-				)
-
-				if err != nil {
-					return err
-				}
-
-				if _, err := sprite.Rotate(ctx, options.Node2dScalarCommandOptions{
-					StartTime: startTime,
-					Start:     startRotation,
-					EndTime:   helpers.Ptr(endTime),
-					End:       &endRotation,
-				}); err != nil {
-					return err
-				}
-			}
-		} else if spriteRotation != 0 {
-			if _, err := sprite.Rotate(
-				ctx,
-				options.NewNode2dScalarCommandOptions(startTime, spriteRotation),
-			); err != nil {
-				return err
-			}
-		}
-
-		if color.R != 1 || color.G != 1 || color.B != 1 {
-			if _, err := sprite.Color(ctx, options.Object2dColorOptions{
+			if _, err := sprite.Rotate(ctx, options.Node2dScalarCommandOptions{
 				StartTime: startTime,
-				EndTime:   helpers.Ptr(startTime),
-				Color:     &color,
-			}); err != nil {
-				return err
-			}
-		}
-
-		if scale.X != 1 || scale.Y != 1 {
-			if scale.X != scale.Y {
-				if _, err := sprite.ScaleVec(
-					ctx,
-					options.NewNode2dVectorCommandOptions(startTime, scale),
-				); err != nil {
-					return err
-				}
-			} else {
-				if _, err := sprite.Scale(
-					ctx,
-					options.NewNode2dScalarCommandOptions(startTime, scale.X),
-				); err != nil {
-					return err
-				}
-			}
-		}
-
-		if opts.Additive {
-			if _, err := sprite.Additive(ctx, options.Object2dAdditiveOptions{
-				Additive:  helpers.Ptr(true),
-				StartTime: helpers.Ptr(startTime),
+				Start:     startRotation,
 				EndTime:   helpers.Ptr(endTime),
+				End:       &endRotation,
 			}); err != nil {
 				return err
 			}
 		}
-
-		if opts.Feather && flipH > 10 {
-			if _, err := sprite.FlipH(ctx, options.Node2dToggleCommandOptions{
-				StartTime: startTime,
-				EndTime:   helpers.Ptr(endTime),
-			}); err != nil {
-				return err
-			}
-		}
-
-		if _, err := sprite.StartLoopGroup(ctx, options.Node2dLoopOptions{
-			Count:     &loopCount,
-			StartTime: &startTime,
-		}); err != nil {
-			return err
-		}
-
-		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
-			StartTime: 0,
-			EndTime:   helpers.Ptr(loopDuration * 0.2),
-			Start:     helpers.Ptr(0.0),
-			End:       helpers.Ptr(color.A),
-			Easing:    osb.OsbEasingValue(osb.OSBEASING_OUT),
-		}); err != nil {
-			return err
-		}
-
-		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
-			StartTime: loopDuration * 0.8,
-			EndTime:   helpers.Ptr(loopDuration),
-			Start:     helpers.Ptr(color.A),
-			End:       helpers.Ptr(0.0),
-			Easing:    osb.OsbEasingValue(osb.OSBEASING_IN),
-		}); err != nil {
-			return err
-		}
-
-		if _, err := sprite.Move(ctx, options.Node2dVectorCommandOptions{
-			StartTime: 0,
-			Start:     startPosition,
-			EndTime:   helpers.Ptr(loopDuration),
-			End:       &endPosition,
-			Easing:    osb.OsbEasingValue(opts.Easing),
-		}); err != nil {
-			return err
-		}
-
-		if _, err := sprite.EndGroup(ctx); err != nil {
+	} else if spriteRotation != 0 {
+		if _, err := sprite.Rotate(
+			ctx,
+			options.NewNode2dScalarCommandOptions(startTime, spriteRotation),
+		); err != nil {
 			return err
 		}
 	}
 
-	return nil
+	if color.R != 1 || color.G != 1 || color.B != 1 {
+		if _, err := sprite.Color(ctx, options.Object2dColorOptions{
+			StartTime: startTime,
+			EndTime:   helpers.Ptr(startTime),
+			Color:     &color,
+		}); err != nil {
+			return err
+		}
+	}
+
+	if scale.X != 1 || scale.Y != 1 {
+		if scale.X != scale.Y {
+			if _, err := sprite.ScaleVec(
+				ctx,
+				options.NewNode2dVectorCommandOptions(startTime, scale),
+			); err != nil {
+				return err
+			}
+		} else {
+			if _, err := sprite.Scale(
+				ctx,
+				options.NewNode2dScalarCommandOptions(startTime, scale.X),
+			); err != nil {
+				return err
+			}
+		}
+	}
+
+	if opts.Additive {
+		if _, err := sprite.Additive(ctx, options.Object2dAdditiveOptions{
+			Additive:  helpers.Ptr(true),
+			StartTime: helpers.Ptr(startTime),
+			EndTime:   helpers.Ptr(endTime),
+		}); err != nil {
+			return err
+		}
+	}
+
+	if opts.Feather && flipH > 10 {
+		if _, err := sprite.FlipH(ctx, options.Node2dToggleCommandOptions{
+			StartTime: startTime,
+			EndTime:   helpers.Ptr(endTime),
+		}); err != nil {
+			return err
+		}
+	}
+
+	if _, err := sprite.StartLoopGroup(ctx, options.Node2dLoopOptions{
+		Count:     &loopCount,
+		StartTime: &startTime,
+	}); err != nil {
+		return err
+	}
+
+	if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
+		StartTime: 0,
+		EndTime:   helpers.Ptr(loopDuration * 0.2),
+		Start:     helpers.Ptr(0.0),
+		End:       helpers.Ptr(color.A),
+		Easing:    osb.OsbEasingValue(osb.OSBEASING_OUT),
+	}); err != nil {
+		return err
+	}
+
+	if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
+		StartTime: loopDuration * 0.8,
+		EndTime:   helpers.Ptr(loopDuration),
+		Start:     helpers.Ptr(color.A),
+		End:       helpers.Ptr(0.0),
+		Easing:    osb.OsbEasingValue(osb.OSBEASING_IN),
+	}); err != nil {
+		return err
+	}
+
+	if _, err := sprite.Move(ctx, options.Node2dVectorCommandOptions{
+		StartTime: 0,
+		Start:     startPosition,
+		EndTime:   helpers.Ptr(loopDuration),
+		End:       &endPosition,
+		Easing:    osb.OsbEasingValue(opts.Easing),
+	}); err != nil {
+		return err
+	}
+
+	if _, err := sprite.EndGroup(ctx); err != nil {
+		return err
+	}
 }
+
+return nil
 ```

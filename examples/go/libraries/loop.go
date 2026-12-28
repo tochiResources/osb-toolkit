@@ -23,6 +23,8 @@ func main() {
 		panic(err)
 	}
 
+	// Look for a repeating pattern in sampled values: the shortest period between min and max that
+	// repeats within the tolerance, so the commands can become a loop.
 	loop, _, err := client.Loop.Detect(ctx, options.LoopDetectOptions{Samples: []osb.LoopSample{
 		{Time: 0, Value: 0},
 		{Time: 10, Value: 0.5},

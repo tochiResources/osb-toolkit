@@ -7,31 +7,31 @@ import { invoke } from '../wasm.js';
  * Stateless `Engine` bridge operations.
  */
 export class Engine {
-  /**
-   * Change the process-wide memory limits: the cache cap (applied at once) and when an idle runtime releases retained memory. Native SDKs drop their caches; the WASM SDK starts a fresh instance when no handle is open. Absent fields keep their value.
-   */
-  static configureMemory(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Engine.configureMemory' });
-  }
+    /**
+     * Change the process-wide memory limits: the cache cap (applied at once) and when an idle runtime releases retained memory. Native SDKs drop their caches; the WASM SDK starts a fresh instance when no handle is open. Absent fields keep their value.
+     */
+    static configureMemory(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Engine.configureMemory' });
+    }
 
-  /**
-   * Report what the toolkit holds in memory: cached bytes and entries, the reserved WASM linear memory (WASM only), open stateful handles and the current memory limits.
-   */
-  static memoryUsage(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Engine.memoryUsage' });
-  }
+    /**
+     * Report what the toolkit holds in memory: cached bytes and entries, the reserved WASM linear memory (WASM only), open stateful handles and the current memory limits.
+     */
+    static memoryUsage(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Engine.memoryUsage' });
+    }
 
-  /**
-   * Drop the toolkit's in-memory caches now (disk caches are kept).
-   */
-  static releaseMemory(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Engine.releaseMemory' });
-  }
+    /**
+     * Drop the toolkit's in-memory caches now (disk caches are kept).
+     */
+    static releaseMemory(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Engine.releaseMemory' });
+    }
 
-  /**
-   * Return the native osbTK engine version string.
-   */
-  static version(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Engine.version' });
-  }
+    /**
+     * Return the native osbTK engine version string.
+     */
+    static version(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Engine.version' });
+    }
 }

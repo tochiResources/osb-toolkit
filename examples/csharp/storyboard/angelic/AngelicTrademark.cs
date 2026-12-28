@@ -27,6 +27,8 @@ internal static class AngelicTrademark
         bg.Move(0, new Vector2(320, 240));
         Sprite2d logo = layer.CreateSprite("sb/trademark/tochi.png", OsbOrigin.Centre);
         logo.Move(0, new Vector2(0, 0));
+
+        // The logo, a shadow copy behind it and two masks that wipe across it.
         Sprite2d logo2 = layer.CreateSprite("sb/trademark/tochi2.png", OsbOrigin.Centre);
         logo2.Move(0, new Vector2(0, 0));
         Sprite2d mask = layer.CreateSprite("sb/trademark/p.png", OsbOrigin.Centre);
@@ -60,6 +62,9 @@ internal static class AngelicTrademark
 
         double sTime = startTime - 9000;
         double stop = startTime - 7200;
+
+        // Particles fly in from outside the screen, gather around the logo, then burst outward when
+        // it appears.
         Layer2d particleLayer = generator.GetLayer2d("trademark particles", OsbLayer.Background);
         for (int index = 0; index < 50; index++)
         {

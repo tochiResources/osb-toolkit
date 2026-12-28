@@ -70,6 +70,7 @@ def main() -> None:
         ColorStop(offset=1, color=Color4(r=1, g=1, b=1, a=1)),
     ]
 
+    # Hue: `adjustHue` and `rotateHue` turn the color around the color wheel by degrees.
     results = {
         "adjustHue": color_client.adjust_hue(ColorAdjustHueOptions(color=color, degrees=120)),
         # The typed Color.apply request `op` field collides with the flattened bridge
@@ -88,15 +89,29 @@ def main() -> None:
             ),
         ),
         "call": color_client.call(HelperOptions(name="color.grayscale", input={"color": RGB})),
+
+        # `complement`, `grayscale` and `invert` need only the color.
         "complement": color_client.complement(ColorComplementOptions(color=color)),
+
+        # `lighten`, `darken`, `saturate` and `desaturate` move one HSL component by an amount from
+        # 0 to 1.
         "darken": color_client.darken(ColorDarkenOptions(color=color, amount=0.2)),
         "desaturate": color_client.desaturate(ColorDesaturateOptions(color=color, amount=0.2)),
         "fade": color_client.fade(ColorFadeOptions(color=color, alpha=0.2)),
+
+        # Alpha: `fade` and `withAlpha` set it, `fadeIn`/`opacify` raise it and
+        # `fadeOut`/`transparentize` lower it.
         "fadeIn": color_client.fade_in(ColorFadeInOptions(color=color, amount=0.2)),
         "fadeOut": color_client.fade_out(ColorFadeOutOptions(color=color, amount=0.2)),
+
+        # Color spaces: `toSpace` converts to HSL or another space and `fromSpace` back, the
+        # components held in x, y, z and w.
         "fromSpace": color_client.from_space(
             ColorFromSpaceOptions(value=Vector4(w=1, x=1, y=0, z=0), space=ColorSpace.RGB)
         ),
+
+        # A gradient samples its color stops at a position from 0 to 1; `gradientChannel` bakes it
+        # into keyframes over a time range.
         "gradient": color_client.gradient(
             ColorGradientOptions(stops=stops, t=0.5, space=ColorSpace.RGB)
         ),
@@ -106,6 +121,9 @@ def main() -> None:
         "grayscale": color_client.grayscale(ColorGrayscaleOptions(color=color)),
         "invert": color_client.invert(ColorInvertOptions(color=color)),
         "lighten": color_client.lighten(ColorLightenOptions(color=color, amount=0.2)),
+
+        # `mix` blends toward another color by a weight; `shade` and `tint` blend toward black and
+        # white.
         "mix": color_client.mix(
             ColorMixOptions(
                 color=color,
@@ -113,6 +131,9 @@ def main() -> None:
                 weight=0.5,
             )
         ),
+
+        # `offset` adds to and `scale` multiplies the components in the given space; the
+        # `...Channel` forms change every keyframe of a color channel.
         "offset": color_client.offset(
             ColorOffsetOptions(
                 color=color, space=ColorSpace.RGB, delta=Vector4(w=0, x=0.1, y=0, z=0)
@@ -124,6 +145,9 @@ def main() -> None:
             )
         ),
         "opacify": color_client.opacify(ColorOpacifyOptions(color=color, amount=0.2)),
+
+        # `randomize` picks each component between min and max from a seed, so the same seed gives
+        # the same color.
         "randomize": color_client.randomize(
             ColorRandomizeOptions(
                 color=color,
@@ -152,6 +176,8 @@ def main() -> None:
                 channel=channel, space=ColorSpace.RGB, factor=Vector4(w=1, x=1.1, y=1, z=1)
             )
         ),
+
+        # `setComponent` replaces one component by index (0 = red).
         "setComponent": color_client.set_component(
             ColorSetComponentOptions(color=color, component=0, value=0.5)
         ),

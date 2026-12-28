@@ -77,6 +77,8 @@ func main() {
 
 	sort.Strings(names)
 
+	// Query the file system host and files: the environment, the global host, existence and type
+	// checks, size, text and bytes.
 	helpers.Print(map[string]any{
 		"environment": map[string]string{
 			"goos":   goruntime.GOOS,

@@ -31,11 +31,13 @@ def main() -> None:
         with Generator() as generator:
             audio = generator.create_audio()
 
+            # The audio spectrum (FFT) of a file, reduced to a few magnitudes.
             audio_fft = attempt(
                 "Audio.fft",
                 lambda: audio.fft(FftOptions(path=str(wav_path), magnitudes=4)),
             )
 
+            # The frequency, in Hz, that the FFT bins are measured against.
             audio_frequency = attempt(
                 "Audio.getFftFrequency",
                 lambda: audio.get_fft_frequency(FftFrequencyOptions(customFrequency=800)),

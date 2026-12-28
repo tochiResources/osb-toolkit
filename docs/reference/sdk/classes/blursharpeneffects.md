@@ -84,22 +84,22 @@ Create a configured `Camera Lens Blur` Blur & Sharpen effect model with EffectCr
 
 ```ts [TypeScript]
 const result = BlurSharpenEffects.createCameraLensBlur(
-  blurRadius,
-  irisPropertiesIrisShape,
-  irisPropertiesIrisRoundness,
-  irisPropertiesIrisAspectRatio,
-  irisPropertiesIrisRotation,
-  irisPropertiesDiffractionFringe,
-  blurMapBlurMapLayer,
-  blurMapChannel,
-  blurMapPlacement,
-  blurMapBlurFocalDistance,
-  blurMapInvertBlurMap,
-  highlightSpecularBrightness,
-  highlightSpecularThreshold,
-  highlightHighlightSaturation,
-  repeatEdge,
-  useLinear
+    blurRadius,
+    irisPropertiesIrisShape,
+    irisPropertiesIrisRoundness,
+    irisPropertiesIrisAspectRatio,
+    irisPropertiesIrisRotation,
+    irisPropertiesDiffractionFringe,
+    blurMapBlurMapLayer,
+    blurMapChannel,
+    blurMapPlacement,
+    blurMapBlurFocalDistance,
+    blurMapInvertBlurMap,
+    highlightSpecularBrightness,
+    highlightSpecularThreshold,
+    highlightHighlightSaturation,
+    repeatEdge,
+    useLinear
 );
 ```
 
@@ -164,14 +164,14 @@ Create a configured `Camera-Shake Deblur` Blur & Sharpen effect model with Effec
 
 ```ts [TypeScript]
 const result = BlurSharpenEffects.createCameraShakeDeblur(
-  blurDuration,
-  deblurMethod,
-  strength,
-  shakeSensitivity,
-  searchRange,
-  patchSize,
-  threshold,
-  showBlurryFrames
+    blurDuration,
+    deblurMethod,
+    strength,
+    shakeSensitivity,
+    searchRange,
+    patchSize,
+    threshold,
+    showBlurryFrames
 );
 ```
 
@@ -228,12 +228,12 @@ Create a configured `Channel Blur` Blur & Sharpen effect model with EffectCraft'
 
 ```ts [TypeScript]
 const result = BlurSharpenEffects.createChannelBlur(
-  redBlurriness,
-  greenBlurriness,
-  blueBlurriness,
-  alphaBlurriness,
-  repeatEdge,
-  dimensions
+    redBlurriness,
+    greenBlurriness,
+    blueBlurriness,
+    alphaBlurriness,
+    repeatEdge,
+    dimensions
 );
 ```
 
@@ -288,10 +288,10 @@ Create a configured `Compound Blur` Blur & Sharpen effect model with EffectCraft
 
 ```ts [TypeScript]
 const result = BlurSharpenEffects.createCompoundBlur(
-  blurLayer,
-  maximumBlur,
-  stretchMapToFit,
-  invertBlur
+    blurLayer,
+    maximumBlur,
+    stretchMapToFit,
+    invertBlur
 );
 ```
 
@@ -846,13 +846,13 @@ Create a configured `Vector Blur` Blur & Sharpen effect model with EffectCraft's
 
 ```ts [TypeScript]
 const result = BlurSharpenEffects.createVectorBlur(
-  type,
-  amount,
-  angleOffset,
-  ridgeSmoothness,
-  vectorMap,
-  property,
-  mapSoftness
+    type,
+    amount,
+    angleOffset,
+    ridgeSmoothness,
+    vectorMap,
+    property,
+    mapSoftness
 );
 ```
 

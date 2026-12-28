@@ -7,24 +7,24 @@ import { invoke } from '../wasm.js';
  * Stateless `Assets` bridge operations.
  */
 export class Assets {
-  /**
-   * Run a copy plan, creating target folders. Returns the number of files copied.
-   */
-  static copy(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Assets.copy' });
-  }
+    /**
+     * Run a copy plan, creating target folders. Returns the number of files copied.
+     */
+    static copy(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Assets.copy' });
+    }
 
-  /**
-   * Resolve a manifest into absolute copies from the project root to the mapset root.
-   */
-  static copyPlan(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Assets.copyPlan' });
-  }
+    /**
+     * Resolve a manifest into absolute copies from the project root to the mapset root.
+     */
+    static copyPlan(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Assets.copyPlan' });
+    }
 
-  /**
-   * Map project assets to their paths in the mapset's storyboard folder (a leading `assets/` is dropped), one entry per target, sorted by target.
-   */
-  static manifest(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Assets.manifest' });
-  }
+    /**
+     * Map project assets to their paths in the mapset's storyboard folder (a leading `assets/` is dropped), one entry per target, sorted by target.
+     */
+    static manifest(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Assets.manifest' });
+    }
 }

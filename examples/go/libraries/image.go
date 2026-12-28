@@ -36,6 +36,7 @@ func main() {
 		shape.SetSize(osb.Vector2{X: 16, Y: 16})
 		shape.SetFill(osb.RgbaColor{R: 255, G: 80, B: 40, A: 255})
 
+		// Draw a shape to a PNG to work on.
 		rendered, _, err := client.ImageGen.RenderShapes(ctx, options.RenderShapesOptions{
 			Width:       32,
 			Height:      32,
@@ -114,6 +115,7 @@ func main() {
 			return nil, err
 		}
 
+		// Pack several images into one atlas texture, with the position of each.
 		atlas, _, err := client.ImageGen.PackAtlas(ctx, options.AtlasOptions{
 			MaxWidth: 64,
 			Output:   filepath.Join(root, "atlas.png"),

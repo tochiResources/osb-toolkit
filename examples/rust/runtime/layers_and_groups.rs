@@ -6,114 +6,81 @@
 #[path = "../helpers.rs"]
 mod helpers;
 
-use osb_sdk::models::{
-    OsbEasing, OsbLayer, OsbLoopType, OsbOrigin, SampleHandle, SamplesResult, SpritesResult,
-    Vector2,
-};
+use osb_sdk::models::{OsbEasing, OsbLayer, OsbLoopType, OsbOrigin, Vector2};
+use osb_sdk::osb_client::{CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions};
 
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let summary = osb_sdk::create_storyboard(
+    let summary = osb_sdk::osb_client::create_storyboard(
         |sb| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
-            let foreground_id = sb.get_layer("Foreground")?.layer;
-            let sprite_info;
-            let animation_info;
+            let mut foreground = sb.get_layer("Foreground")?;
 
-            {
-                let foreground_handle = sb.get_layer("Foreground")?;
-                let mut foreground = sb.group(foreground_handle);
+            // Layers hold sprites, animations and samples.
+            let sprite_info = foreground
+                .create_sprite(CreateSpriteOptions {
+                    position: Some(Vector2::new(320.0, 240.0)),
+                    ..CreateSpriteOptions::new("sb/dot.png".into(), OsbOrigin::Centre)
+                })?
+                .info()?;
 
-                let sprite = foreground.create_sprite_at(
-                    "sb/dot.png",
-                    OsbOrigin::Centre,
-                    Vector2::new(320.0, 240.0),
-                )?;
-
-                sprite_info = foreground.sb().sprite_info(&sprite)?;
-
-                let animation = foreground.create_animation(
-                    "sb/frame.png",
+            let animation_info = {
+                let mut animation = foreground.create_animation(CreateAnimationOptions::new(
+                    "sb/frame.png".into(),
                     4,
                     50.0,
                     OsbLoopType::LoopForever,
                     OsbOrigin::Centre,
                     Vector2::new(100.0, 100.0),
-                )?;
+                ))?;
 
-                foreground
-                    .sb()
-                    .fade(&animation, OsbEasing::None, 0.0, 1000.0, 0.0, 1.0)?;
+                animation.fade(OsbEasing::None, 0.0, 1000.0, 0.0, 1.0)?;
+                animation.info()?
+            };
 
-                animation_info = foreground.sb().sprite_info(&animation)?;
-            }
-
-            let _: SampleHandle = sb.exec(json!({
-                "op": "Layer.createSample",
-                "layer": "Foreground",
-                "path": "audio/hit.wav",
-                "time": 500.0,
-                "volume": 80.0,
-            }))?;
+            foreground.create_sample(CreateSampleOptions {
+                volume: Some(80.0),
+                ..CreateSampleOptions::new("audio/hit.wav".into(), 500.0)
+            })?;
 
             // List what the layer holds, then change its draw order among the other layers.
-            let sprites: SpritesResult = sb.exec(json!({
-                "op": "Layer.sprites",
-                "layer": foreground_id,
-            }))?;
+            let sprites = foreground.sprites()?;
+            let samples = foreground.samples()?;
+            let indexes_before = foreground.indexes()?;
+            foreground.move_to_top()?;
+            foreground.move_to_bottom()?;
+            foreground.reverse_depth(true)?;
+            foreground.change_position(OsbLayer::Foreground)?;
 
-            let samples: SamplesResult = sb.exec(json!({
-                "op": "Layer.samples",
-                "layer": foreground_id,
-            }))?;
+            // A group collects sprites inside the layer and is moved, flushed or discarded as one.
+            let (group_indexes, group_child_info, discarded_layer_count) = {
+                let mut group = foreground.create_group()?;
+                group.add_index(2.0)?;
+                group.rotate(OsbEasing::None, 0.0, 1000.0, 0.0, 0.35)?;
+                let group_indexes = group.indexes()?;
 
-            let indexes_before;
-            let flushed;
-            let discarded_sprite;
-            let group_indexes;
-            let group_child_info;
-            let discarded_layer_count;
+                let group_child_info = group
+                    .create_sprite(CreateSpriteOptions::new(
+                        "sb/group.png".into(),
+                        OsbOrigin::Centre,
+                    ))?
+                    .info()?;
 
-            {
-                let foreground_handle = sb.get_layer("Foreground")?;
-                let mut foreground = sb.group(foreground_handle);
-                indexes_before = foreground.indexes()?;
-                foreground.move_to_top()?;
-                foreground.move_to_bottom()?;
-                foreground.set_reverse_depth(true)?;
-                foreground.change_position(OsbLayer::Foreground)?;
+                (group_indexes, group_child_info, group.discard()?)
+            };
 
-                // `flush` writes pending objects to the storyboard; `discardSprite` and `discard`
-                // remove them instead.
-                flushed = foreground.flush()?.removed;
+            // `flush` writes pending objects to the storyboard; `discard_sprite` and `discard`
+            // remove them instead.
+            let flushed = foreground.flush()?;
 
-                // Layers hold sprites, animations and samples.
-                let discard_target = foreground.create_sprite("sb/extra.png", OsbOrigin::Centre)?;
-                let discard_target_info = foreground.sb().sprite_info(&discard_target)?;
-                let _ = discard_target_info.texture_path;
-                discarded_sprite = foreground.discard_sprite(&discard_target)?.value;
+            let discard_target = foreground
+                .create_sprite(CreateSpriteOptions::new(
+                    "sb/extra.png".into(),
+                    OsbOrigin::Centre,
+                ))?
+                .sprite();
 
-                {
-                    // A group collects sprites inside the layer and is moved, flushed or discarded
-                    // as one.
-                    let mut group = foreground.create_group()?;
-                    group.add_index(2.0)?;
-
-                    group.command(
-                        "rotate",
-                        OsbEasing::None,
-                        0.0,
-                        1000.0,
-                        json!(0.0),
-                        json!(0.35),
-                    )?;
-
-                    group_indexes = group.indexes()?;
-                    let group_child = group.create_sprite("sb/group.png", OsbOrigin::Centre)?;
-                    group_child_info = group.sb().sprite_info(&group_child)?;
-                    discarded_layer_count = group.discard()?.layer_count;
-                }
-            }
+            let discarded_sprite = foreground.discard_sprite(discard_target)?;
 
             let summary = json!({
                 "spriteName": sprite_info.name,

@@ -30,16 +30,6 @@ jobs:
           dotnet-version: |-
             8.0.x
             10.0.x
-      - uses: actions/setup-go@v7
-        with:
-          go-version: 1.25.x
-          cache-dependency-path: packages/go/go.sum
-      - uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: "25"
-          cache: maven
-          cache-dependency-path: packages/java/pom.xml
       - uses: stCarolas/setup-maven@v5
         with:
           maven-version: 3.9.9
@@ -50,17 +40,38 @@ jobs:
       - name: Install clang for the WASM SQLite
         run: sudo apt-get update && sudo apt-get install -y clang llvm
       - uses: mozilla-actions/sccache-action@v0.0.9
-      - name: Cache NuGet packages
-        uses: actions/cache@v5
-        with:
-          path: ~/.nuget/packages
-          key: "nuget-${{ runner.os }}-${{ github.run_id }}"
-          restore-keys: "nuget-${{ runner.os }}-"
       - name: Checkout
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
           token: "${{ secrets.GITHUB_TOKEN }}"
+      - uses: actions/setup-go@v7
+        with:
+          go-version: 1.25.x
+          cache-dependency-path: |-
+            packages/go/go.sum
+            examples/go/go.sum
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+          cache-dependency-path: packages/java/pom.xml
+      - name: Cache NuGet packages
+        uses: actions/cache@v5
+        with:
+          path: ~/.nuget/packages
+          key: "nuget-${{ runner.os }}-${{ hashFiles('packages/csharp/**/*.csproj', 'examples/csharp/**/*.csproj') }}"
+          restore-keys: "nuget-${{ runner.os }}-"
+      - name: Cache Cargo registry
+        uses: actions/cache@v5
+        with:
+          path: |-
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+          key: "cargo-registry-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'examples/rust/Cargo.lock') }}"
+          restore-keys: "cargo-registry-${{ runner.os }}-"
       - name: Setup Vite+
         uses: voidzero-dev/setup-vp@v1.23.1
         with:

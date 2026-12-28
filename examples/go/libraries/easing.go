@@ -40,6 +40,8 @@ func main() {
 
 	results := map[string]any{
 		"amplify": helpers.Call(func(o options.EasingAmplifyEasingOptions) (any, error) {
+			// Every helper evaluates an easing at progress `t` (0 to 1) and returns the eased
+			// value. `amplify` exaggerates the curve by an amount.
 			v, _, e := client.Easing.AmplifyEasing(ctx, o)
 			return v, e
 		}, options.EasingAmplifyEasingOptions{Easing: inQuad, T: 0.5, Amount: 2.0}),
@@ -56,11 +58,15 @@ func main() {
 			Amount: helpers.Ptr(2.0)}),
 
 		"bezier": helpers.Call(func(o options.EasingBezierValueOptions) (any, error) {
+			// Cubic bezier easing from its two control points (x1, y1, x2, y2), like CSS
+			// `cubic-bezier`.
 			v, _, e := client.Easing.BezierValue(ctx, o)
 			return v, e
 		}, options.EasingBezierValueOptions{X1: 0.42, Y1: 0.0, X2: 0.58, Y2: 1.0, T: 0.5}),
 
 		"blend": helpers.Call(func(o options.EasingBlendEasingOptions) (any, error) {
+			// `blendEasing` mixes two easings by an amount; `composeEasing` feeds the inner
+			// easing's result into the outer one.
 			v, _, e := client.Easing.BlendEasing(ctx, o)
 			return v, e
 		}, options.EasingBlendEasingOptions{A: inQuad,
@@ -84,6 +90,8 @@ func main() {
 		}, options.EasingComposeEasingOptions{Outer: outQuad, Inner: inQuad, T: 0.5}),
 
 		"mirror": helpers.Call(func(o options.EasingMirrorEasingOptions) (any, error) {
+			// `mirrorEasing` plays the easing forward then back; `pingPongEasing` keeps bouncing
+			// past t = 1; `repeatEasing` restarts it `count` times.
 			v, _, e := client.Easing.MirrorEasing(ctx, o)
 			return v, e
 		}, options.EasingMirrorEasingOptions{Easing: inQuad, T: 0.25}),
@@ -94,6 +102,8 @@ func main() {
 		}, options.EasingPingPongEasingOptions{Easing: inQuad, T: 0.75}),
 
 		"remap": helpers.Call(func(o options.EasingRemapEasingOptions) (any, error) {
+			// `remapEasing` builds one curve from segments, each mapping a slice of progress to a
+			// value range with its own easing.
 			v, _, e := client.Easing.RemapEasing(ctx, o)
 			return v, e
 		}, options.EasingRemapEasingOptions{Segments: segments, T: 0.5}),
@@ -112,6 +122,7 @@ func main() {
 		}, options.EasingReverseEasingOptions{Easing: inQuad, T: 0.25}),
 
 		"sample": helpers.Call(func(o options.EasingSampleEasingOptions) (any, error) {
+			// `sampleEasing` and `sampleBezier` return `count` evenly spaced values of the curve.
 			v, _, e := client.Easing.SampleEasing(ctx, o)
 			return v, e
 		}, options.EasingSampleEasingOptions{Easing: inQuad, Count: helpers.Ptr(int32(5))}),
@@ -127,6 +138,8 @@ func main() {
 			Count: helpers.Ptr(int32(5))}),
 
 		"stagger": helpers.Call(func(o options.EasingStaggerEasingOptions) (any, error) {
+			// `staggerEasing` gives the delay of item `index` when items start `step` ms apart;
+			// `stretchEasing` evaluates the easing over a from..to range instead of 0..1.
 			v, _, e := client.Easing.StaggerEasing(ctx, o)
 			return v, e
 		}, options.EasingStaggerEasingOptions{Index: int32(3), Step: 100.0}),

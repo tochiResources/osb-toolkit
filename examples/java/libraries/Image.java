@@ -34,6 +34,7 @@ public final class Image {
                     Examples.attempt(
                             "Image/ImageGen",
                             () -> {
+                                // Draw a shape to a PNG to work on.
                                 ImageInfo rendered =
                                         ImageGen.renderShapes(
                                                 64,
@@ -99,6 +100,8 @@ public final class Image {
 
                                 ImageInfo info = Images.info(out.apply("processed"));
 
+                                // Pack several images into one atlas texture, with the position of
+                                // each.
                                 AtlasResult atlas =
                                         ImageGen.packAtlas(
                                                 List.of(

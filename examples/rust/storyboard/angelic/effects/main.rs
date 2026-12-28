@@ -10,6 +10,7 @@ use osb_sdk::osb_client::{
 
 use super::super::beatmap::{SMOKE, WHITE};
 
+// Section times in milliseconds: the intro, the kiai sections and the outro.
 const INTRO_START: f64 = 885.0;
 const INTRO_START2: f64 = 26340.0;
 const INTRO_END: f64 = 59067.0;
@@ -25,6 +26,7 @@ const GODRAYS_WIDTH: f64 = 640.0;
 const GODRAYS_ANGLE: f64 = 10.0;
 const VIGNETTE_OPACITY: f64 = 0.5;
 
+// The background image, scaled from its 1080p source to the playfield height.
 fn background(
     generator: &mut Generator,
     start: f64,
@@ -92,6 +94,9 @@ fn background(
 }
 
 #[allow(clippy::too_many_arguments)]
+
+// The character art, anchored at the bottom. The intro copy sits on a background layer so the flare
+// draws over it.
 fn girl(
     generator: &mut Generator,
     start: f64,
@@ -167,6 +172,9 @@ fn girl(
 }
 
 #[allow(clippy::too_many_arguments)]
+
+// A flare that turns once over its window. With `flicker`, it dims on every beat instead of fading
+// in.
 fn light_flare_center(
     generator: &mut Generator,
     start: f64,
@@ -296,6 +304,7 @@ fn light_flare_center(
     Ok(())
 }
 
+// A flare that pulses once per beat: a loop group repeats one fade for the length of the window.
 fn light_flare_highlight(
     generator: &mut Generator,
     start: f64,
@@ -367,6 +376,9 @@ fn light_flare_highlight(
 }
 
 #[allow(clippy::too_many_arguments)]
+
+// Smoke clouds: each gets a random texture, size, opacity, height and drift across the screen,
+// starting in the first half of the window.
 fn smoke(
     generator: &mut Generator,
     start: f64,
@@ -504,6 +516,7 @@ fn smoke(
     Ok(())
 }
 
+// Darkened screen edges, stretched to the widescreen playfield.
 fn vignette(
     generator: &mut Generator,
     start: f64,
@@ -575,6 +588,7 @@ fn vignette(
     Ok(())
 }
 
+// Light rays hanging from the top edge, swinging side to side in a loop.
 fn god_rays(
     generator: &mut Generator,
     start: f64,

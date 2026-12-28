@@ -96,31 +96,31 @@ const result = layer3d.createGameplayCursor3d(beatmap, replayPath, replayMode);
 const result = layer3d.createGameplayCursor3d(beatmap, replayPath, replayMode, gameplay);
 const result = layer3d.createGameplayCursor3d(beatmap, replayPath, replayMode, gameplay, mods);
 const result = layer3d.createGameplayCursor3d(
-  beatmap,
-  replayPath,
-  replayMode,
-  gameplay,
-  mods,
-  skinPath
+    beatmap,
+    replayPath,
+    replayMode,
+    gameplay,
+    mods,
+    skinPath
 );
 const result = layer3d.createGameplayCursor3d(
-  beatmap,
-  replayPath,
-  replayMode,
-  gameplay,
-  mods,
-  skinPath,
-  directory
+    beatmap,
+    replayPath,
+    replayMode,
+    gameplay,
+    mods,
+    skinPath,
+    directory
 );
 const result = layer3d.createGameplayCursor3d(
-  beatmap,
-  replayPath,
-  replayMode,
-  gameplay,
-  mods,
-  skinPath,
-  directory,
-  name
+    beatmap,
+    replayPath,
+    replayMode,
+    gameplay,
+    mods,
+    skinPath,
+    directory,
+    name
 );
 ```
 
@@ -202,12 +202,12 @@ const result = layer3d.createGameplayHitobjects3d(beatmap, gameplay, mods);
 const result = layer3d.createGameplayHitobjects3d(beatmap, gameplay, mods, skinPath);
 const result = layer3d.createGameplayHitobjects3d(beatmap, gameplay, mods, skinPath, directory);
 const result = layer3d.createGameplayHitobjects3d(
-  beatmap,
-  gameplay,
-  mods,
-  skinPath,
-  directory,
-  name
+    beatmap,
+    gameplay,
+    mods,
+    skinPath,
+    directory,
+    name
 );
 ```
 

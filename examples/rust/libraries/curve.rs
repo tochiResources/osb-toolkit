@@ -30,6 +30,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ],
     );
 
+    // Measure the curve: bounding box and length, then the point, tangent, normal and curvature
+    // halfway along (t = 0.5).
     let bounds = osb_sdk::osb_client::Curve::bounding_box(CurveOptions {
         curve: line.clone(),
     })?;
@@ -62,12 +64,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         by_arc_length: None,
     })?;
 
+    // `sample` returns evenly spaced points; `flatten` turns the curve into a polyline.
     let sample = osb_sdk::osb_client::Curve::sample(CurveSampleOptions {
         curve: line.clone(),
         count: 9,
         by_arc_length: None,
     })?;
 
+    // Distance from a point to the curve, and the curve offset sideways by a distance.
     let distance = osb_sdk::osb_client::Curve::distance_to(CurveDistanceOptions {
         curve: line.clone(),
         point: Vector2::new(50.0, 20.0),
@@ -78,6 +82,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         distance: 4.0,
     })?;
 
+    // Shape builders: an arc from a center, radius and angles, and an ellipse from its two radii.
     let arc = osb_sdk::osb_client::Curve::arc(osb_sdk::osb_client::ArcOptions {
         center: Vector2::new(0.0, 0.0),
         radius: 20.0,
@@ -93,6 +98,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         count: Some(12),
     })?;
 
+    // Where two line segments cross.
     let intersection = osb_sdk::osb_client::Curve::line_intersect(LineIntersectOptions {
         a1: Vector2::new(0.0, 0.0),
         a2: Vector2::new(10.0, 10.0),
@@ -100,11 +106,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         b2: Vector2::new(10.0, 0.0),
     })?;
 
+    // `fit` turns points back into a smooth bezier curve within a tolerance.
     let fit = osb_sdk::osb_client::Curve::fit(FitOptions {
         points: sample.points.clone(),
         tolerance: 0.5,
     })?;
 
+    // `stroke` outlines a polyline at a width, giving the shape a sprite would cover.
     let stroke = osb_sdk::osb_client::Curve::stroke(StrokeOptions {
         points: vec![
             Vector2::new(0.0, 0.0),
@@ -125,6 +133,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ]
     };
 
+    // Polygon boolean operations (union, intersection, difference) between a subject and a clip
+    // shape.
     let boolean = osb_sdk::osb_client::Curve::boolean(BooleanOptions {
         subject: square(0.0),
         clip: square(5.0),

@@ -60,6 +60,7 @@ func main() {
 		shape.SetSize(osb.Vector2{X: 16, Y: 16})
 		shape.SetFill(osb.RgbaColor{R: 255, G: 80, B: 40, A: 255})
 
+		// Draw a shape to a PNG to work on.
 		rendered, _, err := client.ImageGen.RenderShapes(ctx, options.RenderShapesOptions{
 			Width:       32,
 			Height:      32,
@@ -138,6 +139,7 @@ func main() {
 			return nil, err
 		}
 
+		// Pack several images into one atlas texture, with the position of each.
 		atlas, _, err := client.ImageGen.PackAtlas(ctx, options.AtlasOptions{
 			MaxWidth: 64,
 			Output:   filepath.Join(root, "atlas.png"),
@@ -195,19 +197,23 @@ func main() {
 		shape.SetCenter(osb.Vector2{X: 16, Y: 16})
 		shape.SetSize(osb.Vector2{X: 16, Y: 16})
 		shape.SetFill(osb.RgbaColor{R: 255, G: 80, B: 40, A: 255})
+```
 
-		rendered, _, err := client.ImageGen.RenderShapes(ctx, options.RenderShapesOptions{
-			Width:       32,
-			Height:      32,
-			Output:      shapeOutput,
-			Shapes:      []osb.Shape{shape},
-			Background:  &osb.RgbaColor{A: 0},
-			Supersample: helpers.Ptr(int32(2)),
-		})
+Draw a shape to a PNG to work on.
 
-		if err != nil {
-			return nil, err
-		}
+```go
+rendered, _, err := client.ImageGen.RenderShapes(ctx, options.RenderShapesOptions{
+	Width:       32,
+	Height:      32,
+	Output:      shapeOutput,
+	Shapes:      []osb.Shape{shape},
+	Background:  &osb.RgbaColor{A: 0},
+	Supersample: helpers.Ptr(int32(2)),
+})
+
+if err != nil {
+	return nil, err
+}
 ```
 
 Each effect has its own operation: source, output, then the effect's values.
@@ -253,34 +259,38 @@ if err != nil {
 Effect values can also be built once and combined in a single Process call.
 
 ```go
-	outline, _, err := client.Image.CreateOutline(
-		ctx,
-		options.NewImageOutlineCreateOptions(1, black),
-	)
+outline, _, err := client.Image.CreateOutline(
+	ctx,
+	options.NewImageOutlineCreateOptions(1, black),
+)
 
-	if err != nil {
-		return nil, err
-	}
+if err != nil {
+	return nil, err
+}
 
-	var imageOptions osb.ImageOptions
-	imageOptions.SetOutline(*outline)
-	imageOptions.SetGrayscale(true)
+var imageOptions osb.ImageOptions
+imageOptions.SetOutline(*outline)
+imageOptions.SetGrayscale(true)
 
-	processed, _, err := client.Image.Process(ctx, options.ImageProcessOptions{
-		Path:    shapeOutput,
-		Output:  processedPath,
-		Options: imageOptions,
-	})
+processed, _, err := client.Image.Process(ctx, options.ImageProcessOptions{
+	Path:    shapeOutput,
+	Output:  processedPath,
+	Options: imageOptions,
+})
 
-	if err != nil {
-		return nil, err
-	}
+if err != nil {
+	return nil, err
+}
 
-	info, _, err := client.Image.Info(ctx, options.PathOptions{Path: processedPath})
-	if err != nil {
-		return nil, err
-	}
+info, _, err := client.Image.Info(ctx, options.PathOptions{Path: processedPath})
+if err != nil {
+	return nil, err
+}
+```
 
+Pack several images into one atlas texture, with the position of each.
+
+```go
 	atlas, _, err := client.ImageGen.PackAtlas(ctx, options.AtlasOptions{
 		MaxWidth: 64,
 		Output:   filepath.Join(root, "atlas.png"),

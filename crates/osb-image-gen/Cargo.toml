@@ -11,11 +11,11 @@ authors = ["T0chi"]
 osb-core = { version = "0.18.2", path = "../osb-core" }
 osb-api = { version = "0.18.2", path = "../osb-api" }
 image = { version = "0.25", default-features = false, features = [
-  "png",
-  "jpeg",
-  "bmp",
-  "gif",
-  "exr",
+    "png",
+    "jpeg",
+    "bmp",
+    "gif",
+    "exr",
 ] }
 exr = "1.74"
 font8x8 = "0.3"

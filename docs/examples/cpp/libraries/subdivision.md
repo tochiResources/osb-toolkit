@@ -23,6 +23,8 @@ int main() {
     try {
         examples::Library lib(examples::find_library());
 
+        // Split a sprite into a grid of smaller sprites, so each piece can be projected on its own
+        // (for 3D or warps).
         const auto subdivided = examples::attempt("Subdivision.sprite", [&] {
             // The generated C++ option struct stores `projection` as a string;
             // send the tagged projection object directly through the public bridge.
@@ -63,8 +65,12 @@ int main() {
 int main() {
     try {
         examples::Library lib(examples::find_library());
+```
 
-        const auto subdivided = examples::attempt("Subdivision.sprite", [&] {
+Split a sprite into a grid of smaller sprites, so each piece can be projected on its own (for 3D or warps).
+
+```cpp
+const auto subdivided = examples::attempt("Subdivision.sprite", [&] {
 ```
 
 The generated C++ option struct stores `projection` as a string; send the tagged projection object directly through the public bridge.

@@ -27,17 +27,17 @@ import { ErrorCode, TochiResError } from '@tochii/errors';
 import { ResponseError, createStoryboard } from '@tochii/osb-sdk-js';
 
 try {
-  createStoryboard(generator => {
-    const audio = generator.createAudio();
-    audio.fft({ path: 'missing.wav' });
-  });
+    createStoryboard(generator => {
+        const audio = generator.createAudio();
+        audio.fft({ path: 'missing.wav' });
+    });
 } catch (error) {
-  if (error instanceof TochiResError) {
-    console.error(error.code, error.category, error.message);
-  }
-  if (error instanceof ResponseError) {
-    console.error(error.response.status);
-  }
+    if (error instanceof TochiResError) {
+        console.error(error.code, error.category, error.message);
+    }
+    if (error instanceof ResponseError) {
+        console.error(error.response.status);
+    }
 }
 ```
 

@@ -80110,13 +80110,13 @@
     "contact": {
       "name": "T0chi"
     },
-    "description": "The osbTK contract as exposed by the C# SDK (`tochiRes.osbTK` 0.17.0). Operations and schemas carry `x-osbtk-sdk*` extensions with the SDK's own class, method, overload and member names.",
+    "description": "The osbTK contract as exposed by the C# SDK (`tochiRes.osbTK` 0.18.3). Operations and schemas carry `x-osbtk-sdk*` extensions with the SDK's own class, method, overload and member names.",
     "license": {
       "identifier": "MIT",
       "name": "MIT"
     },
     "title": "osbTK C# SDK",
-    "version": "0.17.0"
+    "version": "0.18.3"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -191606,9 +191606,9 @@
     "id": "csharp",
     "language": "C#",
     "package": "tochiRes.osbTK",
-    "version": "0.17.0",
+    "version": "0.18.3",
     "manifest": "packages/csharp/tochiRes.osbTK/tochiRes.osbTK.csproj",
-    "contractVersion": "0.17.0",
+    "contractVersion": "0.18.2",
     "source": "packages/openapi/osbtk.openapi.json",
     "methodCasing": "pascal",
     "parameterCasing": "camel",

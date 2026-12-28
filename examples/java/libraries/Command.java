@@ -42,6 +42,7 @@ public final class Command {
 
         StoryboardCommandKind fade = StoryboardCommandKind.FADE;
 
+        // Select the fade commands; most helpers below edit only these.
         List<StoryboardCommand> fades =
                 Commands.selectCommands(
                         commands, CommandSelectCommandsOptions.builder().kind(fade));
@@ -51,6 +52,8 @@ public final class Command {
                 Examples.map(
                         "created", commands.size(),
                         "fades", fades.size(),
+
+                        // `alignCommands` snaps command times to a beat divided into subdivisions.
                         "align",
                                 Commands.alignCommands(
                                                 commands,
@@ -59,6 +62,8 @@ public final class Command {
                                                         .subdivision(4))
                                         .size(),
 
+                        // Bake an easing into a command: it is split into `samples` linear steps
+                        // that follow the curve.
                         "applyBezier",
                                 Commands.applyBezier(
                                                 fades, fade, 0.42, 0.0, 0.58, 1.0,
@@ -77,6 +82,8 @@ public final class Command {
                                                 Map.of("commands", fades, "delta", 50))
                                         .size(),
 
+                        // `duplicateCommands` repeats the commands `count` times, each copy
+                        // `offset` ms later.
                         "duplicate",
                                 Commands.duplicateCommands(
                                                 fades, CommandDuplicateCommandsOptions.builder()
@@ -84,6 +91,8 @@ public final class Command {
                                                         .count(2))
                                         .size(),
 
+                        // `filterCommands` keeps and `removeCommands` drops the commands of a kind
+                        // inside a time window.
                         "filter",
                                 Commands.filterCommands(
                                                 commands,
@@ -93,6 +102,9 @@ public final class Command {
                                                         .end(150.0))
                                         .size(),
 
+                        // `flattenCommands` collapses the values to one (here their mean);
+                        // `mapCommands` scales them; `mergeCommands` joins neighbours that continue
+                        // each other.
                         "flatten",
                                 Commands.flattenCommands(
                                                 fades, CommandFlattenCommandsOptions.builder().mode(FlattenMode.MEAN))
@@ -104,6 +116,9 @@ public final class Command {
                                         .size(),
 
                         "merge", Commands.mergeCommands(fades).size(),
+
+                        // `quantizeCommands` rounds times and values to steps; `randomizeCommands`
+                        // replaces the values with seeded random ones between min and max.
                         "quantize",
                                 Commands.quantizeCommands(
                                                 fades,
@@ -130,6 +145,8 @@ public final class Command {
                                                         .end(100.0))
                                         .size(),
 
+                        // Time edits: reverse inside a window, scale by a factor, change the
+                        // easing, shift by a delta or split at a time.
                         "reverse", Commands.reverseCommands(fades, 0.0, 300.0).size(),
                         "scale", Commands.scaleCommands(fades, 2.0).size(),
                         "setEasing", Commands.setEasing(fades, OsbEasing.OUT_QUAD).size(),

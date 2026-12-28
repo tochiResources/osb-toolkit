@@ -50,12 +50,19 @@ def main() -> None:
         ]
     }
 
+    # A channel is a list of timed values. `alignKeyframes` snaps the times to a beat length;
+    # `easeKeyframes` sets the easing between them.
     results = {
         "align": keyframe.align_keyframes(KeyframeAlignKeyframesOptions(channel=channel, beat=250)),
         "ease": keyframe.ease_keyframes(
             KeyframeEaseKeyframesOptions(channel=channel, easing=OsbEasing.OUTQUAD)
         ),
+
+        # `flatten` collapses the values to one (here their mean).
         "flatten": keyframe.flatten(KeyframeFlattenOptions(channel=channel, mode=FlattenMode.MEAN)),
+
+        # `loopKeyframes` and `repeatKeyframes` play the channel `count` times; `mergeKeyframes`
+        # joins two channels; `mirror` reflects the times around a pivot.
         "loop": keyframe.loop_keyframes(KeyframeLoopKeyframesOptions(channel=channel, count=2)),
         "merge": keyframe.merge_keyframes(
             KeyframeMergeKeyframesOptions(channel=channel, other=channel)
@@ -64,13 +71,21 @@ def main() -> None:
         "offset": keyframe.offset_keyframes(
             KeyframeOffsetKeyframesOptions(channel=channel, delta=10)
         ),
+
+        # Generators: `pulse` builds a wave from an amplitude and frequency; `scatter` and `stagger`
+        # build seeded or evenly delayed values.
         "pulse": keyframe.pulse(KeyframePulseOptions(amplitude=10, frequency=2)),
+
+        # `randomize` replaces the values with seeded random ones between min and max.
         "randomize": keyframe.randomize(
             KeyframeRandomizeOptions(channel=channel, seed=1, min=0, max=10)
         ),
         "repeat": keyframe.repeat_keyframes(
             KeyframeRepeatKeyframesOptions(channel=channel, count=2)
         ),
+
+        # `resampleKeyframes` evaluates the channel at `count` even times; `simplifyKeyframes` drops
+        # keys the curve does not need within a tolerance; `smoothKeyframes` averages over a window.
         "resample": keyframe.resample_keyframes(
             KeyframeResampleKeyframesOptions(channel=channel, count=5)
         ),

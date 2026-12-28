@@ -2885,6 +2885,92 @@ public:
     /// Write the sprite as .osb text using optional writer settings.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<ExportSettings>, T>, int> = 0> std::string write_osb(T&& value);
 
+    /// Adds a move command to the sprite.
+    void move(sdk::EasingValue easing, double start_time, double end_time, sdk::Vector2 start, sdk::Vector2 end) {
+        push_command(sdk::CommandRequestKind::Move, std::move(easing), start_time, end_time, sdk::CommandValue(start), sdk::CommandValue(end), std::nullopt);
+    }
+
+    /// Adds a horizontal move command to the sprite.
+    void move_x(sdk::EasingValue easing, double start_time, double end_time, double start, double end) {
+        push_command(sdk::CommandRequestKind::MoveX, std::move(easing), start_time, end_time, sdk::CommandValue(start), sdk::CommandValue(end), std::nullopt);
+    }
+
+    /// Adds a vertical move command to the sprite.
+    void move_y(sdk::EasingValue easing, double start_time, double end_time, double start, double end) {
+        push_command(sdk::CommandRequestKind::MoveY, std::move(easing), start_time, end_time, sdk::CommandValue(start), sdk::CommandValue(end), std::nullopt);
+    }
+
+    /// Adds a uniform scale command to the sprite.
+    void scale(sdk::EasingValue easing, double start_time, double end_time, double start, double end) {
+        push_command(sdk::CommandRequestKind::Scale, std::move(easing), start_time, end_time, sdk::CommandValue(start), sdk::CommandValue(end), std::nullopt);
+    }
+
+    /// Adds a per-axis scale command to the sprite.
+    void scale_vec(sdk::EasingValue easing, double start_time, double end_time, sdk::Vector2 start, sdk::Vector2 end) {
+        push_command(sdk::CommandRequestKind::ScaleVec, std::move(easing), start_time, end_time, sdk::CommandValue(start), sdk::CommandValue(end), std::nullopt);
+    }
+
+    /// Adds a rotation command (radians) to the sprite.
+    void rotate(sdk::EasingValue easing, double start_time, double end_time, double start, double end) {
+        push_command(sdk::CommandRequestKind::Rotate, std::move(easing), start_time, end_time, sdk::CommandValue(start), sdk::CommandValue(end), std::nullopt);
+    }
+
+    /// Adds a fade (opacity) command to the sprite.
+    void fade(sdk::EasingValue easing, double start_time, double end_time, double start, double end) {
+        push_command(sdk::CommandRequestKind::Fade, std::move(easing), start_time, end_time, sdk::CommandValue(start), sdk::CommandValue(end), std::nullopt);
+    }
+
+    /// Adds an RGB color command to the sprite.
+    void color(sdk::EasingValue easing, double start_time, double end_time, sdk::Color4 start, sdk::Color4 end) {
+        push_command(sdk::CommandRequestKind::Color, std::move(easing), start_time, end_time, sdk::CommandValue(start), sdk::CommandValue(end), std::nullopt);
+    }
+
+    /// Adds a hue/saturation/brightness color command to the sprite.
+    void color_hsb(sdk::EasingValue easing, double start_time, double end_time, sdk::Color4 start, sdk::Color4 end) {
+        push_command(sdk::CommandRequestKind::ColorHsb, std::move(easing), start_time, end_time, sdk::CommandValue(start), sdk::CommandValue(end), std::nullopt);
+    }
+
+    /// Adds an origin-offset (anchor) command to the sprite.
+    void anchor(sdk::EasingValue easing, double start_time, double end_time, sdk::Vector2 start, sdk::Vector2 end) {
+        push_command(sdk::CommandRequestKind::Anchor, std::move(easing), start_time, end_time, sdk::CommandValue(start), sdk::CommandValue(end), std::nullopt);
+    }
+
+    /// Adds a `parameter` command (additive blending or a flip) to the sprite.
+    void parameter(sdk::EasingValue easing, double start_time, double end_time, sdk::ParameterType parameter) {
+        const char* name = parameter == sdk::ParameterType::FlipHorizontal ? "FlipHorizontal"
+            : parameter == sdk::ParameterType::FlipVertical ? "FlipVertical" : "Additive";
+        push_command(sdk::CommandRequestKind::Parameter, std::move(easing), start_time, end_time, sdk::CommandValue(1.0), sdk::CommandValue(1.0), std::string(name));
+    }
+
+    /// Makes the sprite additive between `start_time` and `end_time`.
+    void additive(double start_time, double end_time) {
+        parameter(sdk::OsbEasing::None, start_time, end_time, sdk::ParameterType::Additive);
+    }
+
+    /// Flips the sprite horizontally between `start_time` and `end_time`.
+    void flip_h(double start_time, double end_time) {
+        parameter(sdk::OsbEasing::None, start_time, end_time, sdk::ParameterType::FlipHorizontal);
+    }
+
+    /// Flips the sprite vertically between `start_time` and `end_time`.
+    void flip_v(double start_time, double end_time) {
+        parameter(sdk::OsbEasing::None, start_time, end_time, sdk::ParameterType::FlipVertical);
+    }
+
+private:
+    void push_command(sdk::CommandRequestKind kind, sdk::EasingValue easing, double start_time, double end_time,
+                      sdk::CommandValue start, sdk::CommandValue end, std::optional<std::string> parameter) {
+        CommandOptions options;
+        options.kind = kind;
+        options.easing = std::move(easing);
+        options.start_time = start_time;
+        options.end_time = end_time;
+        options.start = std::move(start);
+        options.end = std::move(end);
+        options.parameter = std::move(parameter);
+        command(options);
+    }
+
 protected:
     SpriteBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge, int layer, int sprite)
         : library_(&library), bridge_(std::move(bridge)), sb_(&bridge_->runtime), layer_(layer), sprite_(sprite) {}
@@ -3217,6 +3303,92 @@ public:
 
     /// Return the group's transform command time span.
     Json time_range();
+
+    /// Adds a move command to the group.
+    void move(sdk::EasingValue easing, double start_time, double end_time, sdk::Vector2 start, sdk::Vector2 end) {
+        push_command(sdk::CommandRequestKind::Move, std::move(easing), start_time, end_time, sdk::CommandValue(start), sdk::CommandValue(end), std::nullopt);
+    }
+
+    /// Adds a horizontal move command to the group.
+    void move_x(sdk::EasingValue easing, double start_time, double end_time, double start, double end) {
+        push_command(sdk::CommandRequestKind::MoveX, std::move(easing), start_time, end_time, sdk::CommandValue(start), sdk::CommandValue(end), std::nullopt);
+    }
+
+    /// Adds a vertical move command to the group.
+    void move_y(sdk::EasingValue easing, double start_time, double end_time, double start, double end) {
+        push_command(sdk::CommandRequestKind::MoveY, std::move(easing), start_time, end_time, sdk::CommandValue(start), sdk::CommandValue(end), std::nullopt);
+    }
+
+    /// Adds a uniform scale command to the group.
+    void scale(sdk::EasingValue easing, double start_time, double end_time, double start, double end) {
+        push_command(sdk::CommandRequestKind::Scale, std::move(easing), start_time, end_time, sdk::CommandValue(start), sdk::CommandValue(end), std::nullopt);
+    }
+
+    /// Adds a per-axis scale command to the group.
+    void scale_vec(sdk::EasingValue easing, double start_time, double end_time, sdk::Vector2 start, sdk::Vector2 end) {
+        push_command(sdk::CommandRequestKind::ScaleVec, std::move(easing), start_time, end_time, sdk::CommandValue(start), sdk::CommandValue(end), std::nullopt);
+    }
+
+    /// Adds a rotation command (radians) to the group.
+    void rotate(sdk::EasingValue easing, double start_time, double end_time, double start, double end) {
+        push_command(sdk::CommandRequestKind::Rotate, std::move(easing), start_time, end_time, sdk::CommandValue(start), sdk::CommandValue(end), std::nullopt);
+    }
+
+    /// Adds a fade (opacity) command to the group.
+    void fade(sdk::EasingValue easing, double start_time, double end_time, double start, double end) {
+        push_command(sdk::CommandRequestKind::Fade, std::move(easing), start_time, end_time, sdk::CommandValue(start), sdk::CommandValue(end), std::nullopt);
+    }
+
+    /// Adds an RGB color command to the group.
+    void color(sdk::EasingValue easing, double start_time, double end_time, sdk::Color4 start, sdk::Color4 end) {
+        push_command(sdk::CommandRequestKind::Color, std::move(easing), start_time, end_time, sdk::CommandValue(start), sdk::CommandValue(end), std::nullopt);
+    }
+
+    /// Adds a hue/saturation/brightness color command to the group.
+    void color_hsb(sdk::EasingValue easing, double start_time, double end_time, sdk::Color4 start, sdk::Color4 end) {
+        push_command(sdk::CommandRequestKind::ColorHsb, std::move(easing), start_time, end_time, sdk::CommandValue(start), sdk::CommandValue(end), std::nullopt);
+    }
+
+    /// Adds an origin-offset (anchor) command to the group.
+    void anchor(sdk::EasingValue easing, double start_time, double end_time, sdk::Vector2 start, sdk::Vector2 end) {
+        push_command(sdk::CommandRequestKind::Anchor, std::move(easing), start_time, end_time, sdk::CommandValue(start), sdk::CommandValue(end), std::nullopt);
+    }
+
+    /// Adds a `parameter` command (additive blending or a flip) to the group.
+    void parameter(sdk::EasingValue easing, double start_time, double end_time, sdk::ParameterType parameter) {
+        const char* name = parameter == sdk::ParameterType::FlipHorizontal ? "FlipHorizontal"
+            : parameter == sdk::ParameterType::FlipVertical ? "FlipVertical" : "Additive";
+        push_command(sdk::CommandRequestKind::Parameter, std::move(easing), start_time, end_time, sdk::CommandValue(1.0), sdk::CommandValue(1.0), std::string(name));
+    }
+
+    /// Makes the group additive between `start_time` and `end_time`.
+    void additive(double start_time, double end_time) {
+        parameter(sdk::OsbEasing::None, start_time, end_time, sdk::ParameterType::Additive);
+    }
+
+    /// Flips the group horizontally between `start_time` and `end_time`.
+    void flip_h(double start_time, double end_time) {
+        parameter(sdk::OsbEasing::None, start_time, end_time, sdk::ParameterType::FlipHorizontal);
+    }
+
+    /// Flips the group vertically between `start_time` and `end_time`.
+    void flip_v(double start_time, double end_time) {
+        parameter(sdk::OsbEasing::None, start_time, end_time, sdk::ParameterType::FlipVertical);
+    }
+
+private:
+    void push_command(sdk::CommandRequestKind kind, sdk::EasingValue easing, double start_time, double end_time,
+                      sdk::CommandValue start, sdk::CommandValue end, std::optional<std::string> parameter) {
+        GroupCommandOptions options;
+        options.kind = kind;
+        options.easing = std::move(easing);
+        options.start_time = start_time;
+        options.end_time = end_time;
+        options.start = std::move(start);
+        options.end = std::move(end);
+        options.parameter = std::move(parameter);
+        command(options);
+    }
 
 protected:
     GroupBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge, int handle)

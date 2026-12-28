@@ -1597,12 +1597,12 @@ const result = node2d.orientation(time, orientation);
 const result = node2d.orientation(startTime, endTime, startOrientation, endOrientation);
 const result = node2d.orientation(easing, startTime, endTime, startOrientation, endOrientation);
 const result = node2d.orientation(
-  easing,
-  startTime,
-  endTime,
-  startOrientation,
-  endOrientation,
-  options
+    easing,
+    startTime,
+    endTime,
+    startOrientation,
+    endOrientation,
+    options
 );
 ```
 

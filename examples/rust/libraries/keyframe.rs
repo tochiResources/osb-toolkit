@@ -34,14 +34,23 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         },
     ]);
 
+    // A channel is a list of timed values. `alignKeyframes` snaps the times to a beat length;
+    // `easeKeyframes` sets the easing between them.
     let align = align_keyframes(channel.clone(), 250.0, 0.0, 4)?;
     let ease = ease_keyframes(channel.clone(), "OutQuad", 8)?;
+
+    // `flatten` collapses the values to one (here their mean).
     let flattened = flatten(channel.clone(), None, "mean")?;
     let repeated = repeat_keyframes(channel.clone(), 2, 0.0, 1000.0, false)?;
     let merged = merge_keyframes(channel.clone(), channel.clone(), 0.5)?;
     let mirrored = mirror(channel.clone(), None, 100.0)?;
     let offset = offset_keyframes(channel.clone(), 10.0)?;
+
+    // Generators: `pulse` builds a wave from an amplitude and frequency; `scatter` and `stagger`
+    // build seeded or evenly delayed values.
     let pulse_channel = pulse(1.0, 10.0, 2.0, 0.0, 100.0, 1000.0)?;
+
+    // `randomize` replaces the values with seeded random ones between min and max.
     let randomized = randomize(channel.clone(), None, 0.0, 10.0, 1, 0.0)?;
     let reversed = reverse_keyframes(channel.clone(), 0.0, 1000.0)?;
     let scaled = scale_keyframes(channel.clone(), 2.0)?;
@@ -49,6 +58,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let simplified = simplify_keyframes(channel.clone(), 0.5, 3)?;
     let smoothed = smooth_keyframes(channel.clone(), 3)?;
     let stagger_ms = stagger(3, 100.0)?;
+
+    // `resampleKeyframes` evaluates the channel at `count` even times; `simplifyKeyframes` drops
+    // keys the curve does not need within a tolerance; `smoothKeyframes` averages over a window.
     let resampled = resample_keyframes(channel.clone(), 0.0, 5)?;
 
     let raw_result = raw(

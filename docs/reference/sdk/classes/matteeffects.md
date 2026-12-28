@@ -25,13 +25,13 @@ Create a configured `Matte Choker` Matte effect model with EffectCraft's paramet
 
 ```ts [TypeScript]
 const result = MatteEffects.createMatteChoker(
-  geometricSoftness1,
-  choke1,
-  grayLevelSoftness1,
-  geometricSoftness2,
-  choke2,
-  grayLevelSoftness2,
-  iterations
+    geometricSoftness1,
+    choke1,
+    grayLevelSoftness1,
+    geometricSoftness2,
+    choke2,
+    grayLevelSoftness2,
+    iterations
 );
 ```
 
@@ -87,19 +87,19 @@ Create a configured `Object Matte` Matte effect model with EffectCraft's paramet
 
 ```ts [TypeScript]
 const result = MatteEffects.createObjectMatte(
-  objectPoint,
-  useBox,
-  boxTopLeft,
-  boxBottomRight,
-  objectTrackingTrackObject,
-  objectTrackingReferenceFrame,
-  objectTrackingFramesBefore,
-  objectTrackingFramesAfter,
-  objectMatteFeather,
-  objectMatteContrast,
-  objectMatteShiftEdge,
-  invert,
-  view
+    objectPoint,
+    useBox,
+    boxTopLeft,
+    boxBottomRight,
+    objectTrackingTrackObject,
+    objectTrackingReferenceFrame,
+    objectTrackingFramesBefore,
+    objectTrackingFramesAfter,
+    objectMatteFeather,
+    objectMatteContrast,
+    objectMatteShiftEdge,
+    invert,
+    view
 );
 ```
 
@@ -161,22 +161,22 @@ Create a configured `Refine Hard Matte` Matte effect model with EffectCraft's pa
 
 ```ts [TypeScript]
 const result = MatteEffects.createRefineHardMatte(
-  smooth,
-  feather,
-  choke,
-  reduceChatter,
-  useMotionBlur,
-  motionBlurMotionBlurSamples,
-  motionBlurShutterAngle,
-  motionBlurHigherQuality,
-  decontaminate,
-  decontaminationAmount,
-  extendWhereSmoothed,
-  increaseDecontaminationRadius,
-  viewDecontaminationMap,
-  radius,
-  alphaContrast,
-  invert
+    smooth,
+    feather,
+    choke,
+    reduceChatter,
+    useMotionBlur,
+    motionBlurMotionBlurSamples,
+    motionBlurShutterAngle,
+    motionBlurHigherQuality,
+    decontaminate,
+    decontaminationAmount,
+    extendWhereSmoothed,
+    increaseDecontaminationRadius,
+    viewDecontaminationMap,
+    radius,
+    alphaContrast,
+    invert
 );
 ```
 
@@ -241,25 +241,25 @@ Create a configured `Refine Soft Matte` Matte effect model with EffectCraft's pa
 
 ```ts [TypeScript]
 const result = MatteEffects.createRefineSoftMatte(
-  calculateEdgeDetails,
-  radius,
-  viewEdgeRegion,
-  smooth,
-  feather,
-  contrast,
-  shiftEdge,
-  chatterReduction,
-  reduceChatter,
-  useMotionBlur,
-  motionBlurMotionBlurSamples,
-  motionBlurShutterAngle,
-  motionBlurHigherQuality,
-  decontaminate,
-  decontaminationDecontaminationAmount,
-  decontaminationExtendWhereSmoothed,
-  decontaminationIncreaseDecontaminationRadius,
-  decontaminationViewDecontaminationMap,
-  invert
+    calculateEdgeDetails,
+    radius,
+    viewEdgeRegion,
+    smooth,
+    feather,
+    contrast,
+    shiftEdge,
+    chatterReduction,
+    reduceChatter,
+    useMotionBlur,
+    motionBlurMotionBlurSamples,
+    motionBlurShutterAngle,
+    motionBlurHigherQuality,
+    decontaminate,
+    decontaminationDecontaminationAmount,
+    decontaminationExtendWhereSmoothed,
+    decontaminationIncreaseDecontaminationRadius,
+    decontaminationViewDecontaminationMap,
+    invert
 );
 ```
 
@@ -327,31 +327,31 @@ Create a configured `Roto Brush & Refine Edge` Matte effect model with EffectCra
 
 ```ts [TypeScript]
 const result = MatteEffects.createRotoBrushRefineEdge(
-  version,
-  quality,
-  rotoBrushPropagationSearchRadius,
-  rotoBrushPropagationMotionThreshold,
-  rotoBrushPropagationMotionDamping,
-  rotoBrushPropagationViewSearchRegion,
-  rotoBrushMatteFeather,
-  rotoBrushMatteContrast,
-  rotoBrushMatteShiftEdge,
-  rotoBrushMatteReduceChatter,
-  rotoBrushMatteObject,
-  refineEdgeMatteSmooth,
-  refineEdgeMatteFeather,
-  refineEdgeMatteContrast,
-  refineEdgeMatteShiftEdge,
-  refineEdgeMatteReduceChatter,
-  refineEdgeMatteUseMotionBlur,
-  refineEdgeMatteMotionBlurMotionBlurSamples,
-  refineEdgeMatteMotionBlurShutterAngle,
-  refineEdgeMatteMotionBlurHigherQuality,
-  refineEdgeMatteDecontaminateEdgeColors,
-  refineEdgeMatteDecontaminationDecontaminationAmount,
-  refineEdgeMatteDecontaminationExtendWhereSmoothed,
-  refineEdgeMatteDecontaminationIncreaseDecontaminationRadius,
-  refineEdgeMatteDecontaminationViewDecontaminationMap
+    version,
+    quality,
+    rotoBrushPropagationSearchRadius,
+    rotoBrushPropagationMotionThreshold,
+    rotoBrushPropagationMotionDamping,
+    rotoBrushPropagationViewSearchRegion,
+    rotoBrushMatteFeather,
+    rotoBrushMatteContrast,
+    rotoBrushMatteShiftEdge,
+    rotoBrushMatteReduceChatter,
+    rotoBrushMatteObject,
+    refineEdgeMatteSmooth,
+    refineEdgeMatteFeather,
+    refineEdgeMatteContrast,
+    refineEdgeMatteShiftEdge,
+    refineEdgeMatteReduceChatter,
+    refineEdgeMatteUseMotionBlur,
+    refineEdgeMatteMotionBlurMotionBlurSamples,
+    refineEdgeMatteMotionBlurShutterAngle,
+    refineEdgeMatteMotionBlurHigherQuality,
+    refineEdgeMatteDecontaminateEdgeColors,
+    refineEdgeMatteDecontaminationDecontaminationAmount,
+    refineEdgeMatteDecontaminationExtendWhereSmoothed,
+    refineEdgeMatteDecontaminationIncreaseDecontaminationRadius,
+    refineEdgeMatteDecontaminationViewDecontaminationMap
 );
 ```
 
@@ -474,12 +474,12 @@ Create a configured `Tracked Shape Matte` Matte effect model with EffectCraft's 
 
 ```ts [TypeScript]
 const result = MatteEffects.createTrackedShapeMatte(
-  blendMode,
-  invert,
-  renderEdgeWidth,
-  renderType,
-  shapeColour,
-  opacity
+    blendMode,
+    invert,
+    renderEdgeWidth,
+    renderType,
+    shapeColour,
+    opacity
 );
 ```
 

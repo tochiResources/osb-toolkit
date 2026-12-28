@@ -33,6 +33,10 @@ def add_phyllotaxis(generator: Generator) -> None:
     # ## Feather spirals
 
     duration = end_time - start_time
+
+    # Feather spirals: each spiral places its feathers like seeds in a sunflower (radius grows with
+    # the square root of the index), turning slowly over time. The path is sampled every
+    # `smoothness` ms.
     smoothness = 5000
 
     for _ in range(15):
@@ -75,6 +79,8 @@ def add_phyllotaxis(generator: Generator) -> None:
             path = f"sb/feather/feather{generator.random_int(2, 4).value}.png"
             sprite = layer.create_sprite(path, OsbOrigin.CENTRE)
             sprite.move(0, Vector2(0, 0))
+
+            # Feathers appear one after another, 10 ms apart, and leave in reverse order.
             time_per_sprite = 10
 
             sprite.fade(

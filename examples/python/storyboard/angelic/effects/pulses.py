@@ -15,6 +15,7 @@ def add_pulses(generator: Generator) -> None:
     foreground = generator.get_layer2d("pulses foreground", OsbLayer.FOREGROUND)
     scale = Vector2(StoryboardField.WidthWidescreen, StoryboardField.Height)
 
+    # A full-screen flash on each hit time that fades out.
     def pulse_out(
         layer,
         hits: list[float],
@@ -34,6 +35,7 @@ def add_pulses(generator: Generator) -> None:
             sprite.fade(hit, hit + fade_time, fade, 0)
             sprite.scale_vec(hit, scale)
 
+    # A full-screen glow that fades in and ends on each hit time.
     def pulse_in(
         layer,
         hits: list[float],

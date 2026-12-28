@@ -12,6 +12,8 @@ public static class Loop
 {
     public static void Main()
     {
+        // Look for a repeating pattern in sampled values: the shortest period between min and max
+        // that repeats within the tolerance, so the commands can become a loop.
         LoopDetectResult loop = tochiRes.osbTK.Client.Libraries.Loop.Detect(
             new LoopDetectOptions
             {

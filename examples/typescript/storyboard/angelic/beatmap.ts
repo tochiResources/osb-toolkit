@@ -3,5 +3,5 @@
 import { fileURLToPath } from 'node:url';
 
 export const MAPSET_DIRECTORY = fileURLToPath(
-  new URL('../../../../fixtures/storyboards/2301567', import.meta.url)
+    new URL('../../../../fixtures/storyboards/2301567', import.meta.url)
 );

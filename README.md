@@ -14,11 +14,11 @@ osu! Storyboarding Toolkit provides useful tools for storyboarding in C#, Java, 
 <summary><strong>Table of contents</strong></summary>
 
 - [osbTK](#osbtk)
-  - [Features](#features)
-  - [SDKs](#sdks)
-  - [Documentation](#documentation)
-  - [Development](#development)
-  - [License](#license)
+    - [Features](#features)
+    - [SDKs](#sdks)
+    - [Documentation](#documentation)
+    - [Development](#development)
+    - [License](#license)
 
 ---
 

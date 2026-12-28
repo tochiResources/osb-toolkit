@@ -32,24 +32,21 @@ mod helpers;
 
 use helpers::RGB;
 use osb_sdk::models::{Color4, OsbEasing, OsbOrigin, ParameterType, Vector2};
+use osb_sdk::osb_client::{CreateSpriteOptions, StartTriggerGroupOptions};
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let summary = osb_sdk::create_storyboard(
+    let summary = osb_sdk::osb_client::create_storyboard(
         |sb| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
-            let foreground_handle = sb.get_layer("Foreground")?;
-            let mut foreground = sb.group(foreground_handle);
+            let mut foreground = sb.get_layer("Foreground")?;
 
-            let sprite = foreground.create_sprite_at(
-                "sb/dot.png",
-                OsbOrigin::Centre,
-                Vector2::new(320.0, 240.0),
-            )?;
+            let mut sprite = foreground.create_sprite(CreateSpriteOptions {
+                position: Some(Vector2::new(320.0, 240.0)),
+                ..CreateSpriteOptions::new("sb/dot.png".into(), OsbOrigin::Centre)
+            })?;
 
-            let sb = foreground.sb();
-
-            sb.move_(
-                &sprite,
+            // Each command takes an easing, a start and end time, and a start and end value.
+            sprite.move_(
                 OsbEasing::OutQuad,
                 0.0,
                 1000.0,
@@ -57,8 +54,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 Vector2::new(100.0, 0.0),
             )?;
 
-            sb.move_(
-                &sprite,
+            sprite.move_(
                 OsbEasing::OutQuad,
                 0.0,
                 1000.0,
@@ -66,12 +62,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 Vector2::new(200.0, 0.0),
             )?;
 
-            sb.move_x(&sprite, OsbEasing::None, 0.0, 1000.0, 0.0, 10.0)?;
-            sb.move_y(&sprite, OsbEasing::None, 0.0, 1000.0, 0.0, 20.0)?;
-            sb.scale(&sprite, OsbEasing::None, 0.0, 1000.0, 1.0, 1.2)?;
+            sprite.move_x(OsbEasing::None, 0.0, 1000.0, 0.0, 10.0)?;
+            sprite.move_y(OsbEasing::None, 0.0, 1000.0, 0.0, 20.0)?;
+            sprite.scale(OsbEasing::None, 0.0, 1000.0, 1.0, 1.2)?;
 
-            sb.scale_vec(
-                &sprite,
+            sprite.scale_vec(
                 OsbEasing::None,
                 0.0,
                 1000.0,
@@ -79,39 +74,27 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 Vector2::new(2.0, 2.0),
             )?;
 
-            sb.rotate(&sprite, OsbEasing::None, 0.0, 1000.0, 0.0, 0.5)?;
-            sb.fade(&sprite, OsbEasing::None, 0.0, 1000.0, 0.0, 1.0)?;
+            sprite.rotate(OsbEasing::None, 0.0, 1000.0, 0.0, 0.5)?;
+            sprite.fade(OsbEasing::None, 0.0, 1000.0, 0.0, 1.0)?;
 
-            sb.color(
-                &sprite,
-                OsbEasing::None,
-                0.0,
-                1000.0,
-                Color4 {
-                    r: 1.0,
-                    g: 1.0,
-                    b: 1.0,
-                    a: 1.0,
-                },
-                RGB,
-            )?;
+            let white = Color4 {
+                r: 1.0,
+                g: 1.0,
+                b: 1.0,
+                a: 1.0,
+            };
 
-            sb.color_hsb(
-                &sprite,
-                OsbEasing::None,
-                0.0,
-                1000.0,
-                RGB,
-                Color4 {
-                    r: 1.0,
-                    g: 0.0,
-                    b: 0.0,
-                    a: 1.0,
-                },
-            )?;
+            let red = Color4 {
+                r: 1.0,
+                g: 0.0,
+                b: 0.0,
+                a: 1.0,
+            };
 
-            sb.anchor(
-                &sprite,
+            sprite.color(OsbEasing::None, 0.0, 1000.0, white, RGB)?;
+            sprite.color_hsb(OsbEasing::None, 0.0, 1000.0, RGB, red)?;
+
+            sprite.anchor(
                 OsbEasing::None,
                 0.0,
                 1000.0,
@@ -119,38 +102,34 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 Vector2::new(10.0, 10.0),
             )?;
 
-            sb.additive(&sprite, OsbEasing::None, 0.0, 500.0, 0.0, 1.0)?;
-            sb.flip_h(&sprite, 0.0, 500.0)?;
-            sb.flip_v(&sprite, 0.0, 500.0)?;
+            // Parameter commands: additive blending and horizontal/vertical flips.
+            sprite.additive(0.0, 500.0)?;
+            sprite.flip_h(0.0, 500.0)?;
+            sprite.flip_v(0.0, 500.0)?;
+            sprite.parameter(OsbEasing::None, 0.0, 500.0, ParameterType::Additive)?;
 
-            sb.parameter(
-                &sprite,
-                0.0,
-                500.0,
-                ParameterType::Additive,
-                0.0,
-                1.0,
-                OsbEasing::None,
-            )?;
-
-            // Loop and trigger groups: the commands added until `endGroup` belong to the group,
+            // Loop and trigger groups: the commands added until `end_group` belong to the group,
             // timed relative to its start.
-            sb.start_loop_group(&sprite, 1000.0, 2.0)?;
-            sb.fade(&sprite, OsbEasing::None, 0.0, 500.0, 0.0, 1.0)?;
-            sb.end_group(&sprite)?;
+            sprite.start_loop_group((1000.0, 2.0))?;
+            sprite.fade(OsbEasing::None, 0.0, 500.0, 0.0, 1.0)?;
+            sprite.end_group()?;
 
-            sb.start_trigger_group(&sprite, "Passing", 1000.0, 2000.0)?;
-            sb.fade(&sprite, OsbEasing::None, 0.0, 500.0, 0.0, 1.0)?;
-            sb.end_group(&sprite)?;
+            sprite.start_trigger_group(StartTriggerGroupOptions::new(
+                "Passing".into(),
+                1000.0,
+                2000.0,
+                0,
+            ))?;
 
-            // Read the sprite back: its state at a time, metadata, commands, command statistics and
-            // the time range they cover.
-            let state = sb.sprite_state_at(&sprite, 500.0)?;
-            let info = sb.sprite_info(&sprite)?;
+            sprite.fade(OsbEasing::None, 0.0, 500.0, 0.0, 1.0)?;
+            sprite.end_group()?;
 
-            // Sample single channels at a time: anchor, position, scale, rotation, opacity, colour
-            // and the parameter flags.
-            let anchor_at = sb.anchor_at(&sprite, 0.0)?;
+            // Read the sprite back: its state at a time and its metadata.
+            let state = sprite.state_at(500.0)?;
+            let info = sprite.info()?;
+
+            // The state at a time also carries single channels such as the anchor.
+            let anchor_at = sprite.state_at(0.0)?.anchor;
 
             let summary = json!({
                 "state": {
@@ -192,131 +171,118 @@ mod helpers;
 
 use helpers::RGB;
 use osb_sdk::models::{Color4, OsbEasing, OsbOrigin, ParameterType, Vector2};
+use osb_sdk::osb_client::{CreateSpriteOptions, StartTriggerGroupOptions};
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let summary = osb_sdk::create_storyboard(
+    let summary = osb_sdk::osb_client::create_storyboard(
         |sb| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
-            let foreground_handle = sb.get_layer("Foreground")?;
-            let mut foreground = sb.group(foreground_handle);
+            let mut foreground = sb.get_layer("Foreground")?;
 
-            let sprite = foreground.create_sprite_at(
-                "sb/dot.png",
-                OsbOrigin::Centre,
-                Vector2::new(320.0, 240.0),
-            )?;
-
-            let sb = foreground.sb();
-
-            sb.move_(
-                &sprite,
-                OsbEasing::OutQuad,
-                0.0,
-                1000.0,
-                Vector2::new(0.0, 0.0),
-                Vector2::new(100.0, 0.0),
-            )?;
-
-            sb.move_(
-                &sprite,
-                OsbEasing::OutQuad,
-                0.0,
-                1000.0,
-                Vector2::new(0.0, 0.0),
-                Vector2::new(200.0, 0.0),
-            )?;
-
-            sb.move_x(&sprite, OsbEasing::None, 0.0, 1000.0, 0.0, 10.0)?;
-            sb.move_y(&sprite, OsbEasing::None, 0.0, 1000.0, 0.0, 20.0)?;
-            sb.scale(&sprite, OsbEasing::None, 0.0, 1000.0, 1.0, 1.2)?;
-
-            sb.scale_vec(
-                &sprite,
-                OsbEasing::None,
-                0.0,
-                1000.0,
-                Vector2::new(1.0, 1.0),
-                Vector2::new(2.0, 2.0),
-            )?;
-
-            sb.rotate(&sprite, OsbEasing::None, 0.0, 1000.0, 0.0, 0.5)?;
-            sb.fade(&sprite, OsbEasing::None, 0.0, 1000.0, 0.0, 1.0)?;
-
-            sb.color(
-                &sprite,
-                OsbEasing::None,
-                0.0,
-                1000.0,
-                Color4 {
-                    r: 1.0,
-                    g: 1.0,
-                    b: 1.0,
-                    a: 1.0,
-                },
-                RGB,
-            )?;
-
-            sb.color_hsb(
-                &sprite,
-                OsbEasing::None,
-                0.0,
-                1000.0,
-                RGB,
-                Color4 {
-                    r: 1.0,
-                    g: 0.0,
-                    b: 0.0,
-                    a: 1.0,
-                },
-            )?;
-
-            sb.anchor(
-                &sprite,
-                OsbEasing::None,
-                0.0,
-                1000.0,
-                Vector2::new(0.0, 0.0),
-                Vector2::new(10.0, 10.0),
-            )?;
-
-            sb.additive(&sprite, OsbEasing::None, 0.0, 500.0, 0.0, 1.0)?;
-            sb.flip_h(&sprite, 0.0, 500.0)?;
-            sb.flip_v(&sprite, 0.0, 500.0)?;
-
-            sb.parameter(
-                &sprite,
-                0.0,
-                500.0,
-                ParameterType::Additive,
-                0.0,
-                1.0,
-                OsbEasing::None,
-            )?;
+            let mut sprite = foreground.create_sprite(CreateSpriteOptions {
+                position: Some(Vector2::new(320.0, 240.0)),
+                ..CreateSpriteOptions::new("sb/dot.png".into(), OsbOrigin::Centre)
+            })?;
 ```
 
-Loop and trigger groups: the commands added until `endGroup` belong to the group, timed relative to its start.
+Each command takes an easing, a start and end time, and a start and end value.
 
 ```rust
-sb.start_loop_group(&sprite, 1000.0, 2.0)?;
-sb.fade(&sprite, OsbEasing::None, 0.0, 500.0, 0.0, 1.0)?;
-sb.end_group(&sprite)?;
+sprite.move_(
+    OsbEasing::OutQuad,
+    0.0,
+    1000.0,
+    Vector2::new(0.0, 0.0),
+    Vector2::new(100.0, 0.0),
+)?;
 
-sb.start_trigger_group(&sprite, "Passing", 1000.0, 2000.0)?;
-sb.fade(&sprite, OsbEasing::None, 0.0, 500.0, 0.0, 1.0)?;
-sb.end_group(&sprite)?;
+sprite.move_(
+    OsbEasing::OutQuad,
+    0.0,
+    1000.0,
+    Vector2::new(0.0, 0.0),
+    Vector2::new(200.0, 0.0),
+)?;
+
+sprite.move_x(OsbEasing::None, 0.0, 1000.0, 0.0, 10.0)?;
+sprite.move_y(OsbEasing::None, 0.0, 1000.0, 0.0, 20.0)?;
+sprite.scale(OsbEasing::None, 0.0, 1000.0, 1.0, 1.2)?;
+
+sprite.scale_vec(
+    OsbEasing::None,
+    0.0,
+    1000.0,
+    Vector2::new(1.0, 1.0),
+    Vector2::new(2.0, 2.0),
+)?;
+
+sprite.rotate(OsbEasing::None, 0.0, 1000.0, 0.0, 0.5)?;
+sprite.fade(OsbEasing::None, 0.0, 1000.0, 0.0, 1.0)?;
+
+let white = Color4 {
+    r: 1.0,
+    g: 1.0,
+    b: 1.0,
+    a: 1.0,
+};
+
+let red = Color4 {
+    r: 1.0,
+    g: 0.0,
+    b: 0.0,
+    a: 1.0,
+};
+
+sprite.color(OsbEasing::None, 0.0, 1000.0, white, RGB)?;
+sprite.color_hsb(OsbEasing::None, 0.0, 1000.0, RGB, red)?;
+
+sprite.anchor(
+    OsbEasing::None,
+    0.0,
+    1000.0,
+    Vector2::new(0.0, 0.0),
+    Vector2::new(10.0, 10.0),
+)?;
 ```
 
-Read the sprite back: its state at a time, metadata, commands, command statistics and the time range they cover.
+Parameter commands: additive blending and horizontal/vertical flips.
 
 ```rust
-let state = sb.sprite_state_at(&sprite, 500.0)?;
-let info = sb.sprite_info(&sprite)?;
+sprite.additive(0.0, 500.0)?;
+sprite.flip_h(0.0, 500.0)?;
+sprite.flip_v(0.0, 500.0)?;
+sprite.parameter(OsbEasing::None, 0.0, 500.0, ParameterType::Additive)?;
 ```
 
-Sample single channels at a time: anchor, position, scale, rotation, opacity, colour and the parameter flags.
+Loop and trigger groups: the commands added until `end_group` belong to the group, timed relative to its start.
 
 ```rust
-        let anchor_at = sb.anchor_at(&sprite, 0.0)?;
+sprite.start_loop_group((1000.0, 2.0))?;
+sprite.fade(OsbEasing::None, 0.0, 500.0, 0.0, 1.0)?;
+sprite.end_group()?;
+
+sprite.start_trigger_group(StartTriggerGroupOptions::new(
+    "Passing".into(),
+    1000.0,
+    2000.0,
+    0,
+))?;
+
+sprite.fade(OsbEasing::None, 0.0, 500.0, 0.0, 1.0)?;
+sprite.end_group()?;
+```
+
+Read the sprite back: its state at a time and its metadata.
+
+```rust
+let state = sprite.state_at(500.0)?;
+let info = sprite.info()?;
+```
+
+The state at a time also carries single channels such as the anchor.
+
+```rust
+        let anchor_at = sprite.state_at(0.0)?.anchor;
 
         let summary = json!({
             "state": {

@@ -63,134 +63,134 @@ import { Vector3 } from './Vector3.js';
 import { Vector4 } from './Vector4.js';
 
 export {
-  Adapter,
-  AfterEffects,
-  Assets,
-  Audio,
-  AudioEffects,
-  BlurSharpenEffects,
-  Box2,
-  ChannelEffects,
-  Color,
-  ColorCorrectionEffects,
-  Command,
-  Curve,
-  Diagnostics,
-  DistortEffects,
-  Easing,
-  Engine,
-  ExpressionControlsEffects,
-  GenerateEffects,
-  Helpers,
-  Image,
-  ImageGen,
-  ImmersiveVideoEffects,
-  ImportPlan,
-  IO,
-  Keyframe,
-  KeyingEffects,
-  Loop,
-  Mask,
-  Math,
-  Matrix4,
-  MatteEffects,
-  Media,
-  NoiseGrainEffects,
-  ObsoleteEffects,
-  Optimize,
-  Orientation,
-  Origin,
-  OsuPlayfield,
-  PaintEffects,
-  Parsing,
-  PerspectiveEffects,
-  Procedural,
-  Project,
-  Quaternion,
-  Render,
-  Scriptgen,
-  SimulationEffects,
-  Sqlite,
-  StoryboardField,
-  StylizeEffects,
-  Subdivision,
-  Text,
-  TextEffects,
-  ThreeDChannelEffects,
-  TimeEffects,
-  Timeline,
-  TimelineContext,
-  TransitionEffects,
-  UtilityEffects,
-  Vector2,
-  Vector3,
-  Vector4,
+    Adapter,
+    AfterEffects,
+    Assets,
+    Audio,
+    AudioEffects,
+    BlurSharpenEffects,
+    Box2,
+    ChannelEffects,
+    Color,
+    ColorCorrectionEffects,
+    Command,
+    Curve,
+    Diagnostics,
+    DistortEffects,
+    Easing,
+    Engine,
+    ExpressionControlsEffects,
+    GenerateEffects,
+    Helpers,
+    Image,
+    ImageGen,
+    ImmersiveVideoEffects,
+    ImportPlan,
+    IO,
+    Keyframe,
+    KeyingEffects,
+    Loop,
+    Mask,
+    Math,
+    Matrix4,
+    MatteEffects,
+    Media,
+    NoiseGrainEffects,
+    ObsoleteEffects,
+    Optimize,
+    Orientation,
+    Origin,
+    OsuPlayfield,
+    PaintEffects,
+    Parsing,
+    PerspectiveEffects,
+    Procedural,
+    Project,
+    Quaternion,
+    Render,
+    Scriptgen,
+    SimulationEffects,
+    Sqlite,
+    StoryboardField,
+    StylizeEffects,
+    Subdivision,
+    Text,
+    TextEffects,
+    ThreeDChannelEffects,
+    TimeEffects,
+    Timeline,
+    TimelineContext,
+    TransitionEffects,
+    UtilityEffects,
+    Vector2,
+    Vector3,
+    Vector4,
 };
 
 /**
  * The generated stateless WASM bridge surface, grouped by operation noun.
  */
 export class Stateless {
-  static readonly Adapter = Adapter;
-  static readonly AfterEffects = AfterEffects;
-  static readonly Assets = Assets;
-  static readonly Audio = Audio;
-  static readonly AudioEffects = AudioEffects;
-  static readonly BlurSharpenEffects = BlurSharpenEffects;
-  static readonly Box2 = Box2;
-  static readonly ChannelEffects = ChannelEffects;
-  static readonly Color = Color;
-  static readonly ColorCorrectionEffects = ColorCorrectionEffects;
-  static readonly Command = Command;
-  static readonly Curve = Curve;
-  static readonly Diagnostics = Diagnostics;
-  static readonly DistortEffects = DistortEffects;
-  static readonly Easing = Easing;
-  static readonly Engine = Engine;
-  static readonly ExpressionControlsEffects = ExpressionControlsEffects;
-  static readonly GenerateEffects = GenerateEffects;
-  static readonly Helpers = Helpers;
-  static readonly Image = Image;
-  static readonly ImageGen = ImageGen;
-  static readonly ImmersiveVideoEffects = ImmersiveVideoEffects;
-  static readonly ImportPlan = ImportPlan;
-  static readonly IO = IO;
-  static readonly Keyframe = Keyframe;
-  static readonly KeyingEffects = KeyingEffects;
-  static readonly Loop = Loop;
-  static readonly Mask = Mask;
-  static readonly Math = Math;
-  static readonly Matrix4 = Matrix4;
-  static readonly MatteEffects = MatteEffects;
-  static readonly Media = Media;
-  static readonly NoiseGrainEffects = NoiseGrainEffects;
-  static readonly ObsoleteEffects = ObsoleteEffects;
-  static readonly Optimize = Optimize;
-  static readonly Orientation = Orientation;
-  static readonly Origin = Origin;
-  static readonly OsuPlayfield = OsuPlayfield;
-  static readonly PaintEffects = PaintEffects;
-  static readonly Parsing = Parsing;
-  static readonly PerspectiveEffects = PerspectiveEffects;
-  static readonly Procedural = Procedural;
-  static readonly Project = Project;
-  static readonly Quaternion = Quaternion;
-  static readonly Render = Render;
-  static readonly Scriptgen = Scriptgen;
-  static readonly SimulationEffects = SimulationEffects;
-  static readonly Sqlite = Sqlite;
-  static readonly StoryboardField = StoryboardField;
-  static readonly StylizeEffects = StylizeEffects;
-  static readonly Subdivision = Subdivision;
-  static readonly Text = Text;
-  static readonly TextEffects = TextEffects;
-  static readonly ThreeDChannelEffects = ThreeDChannelEffects;
-  static readonly TimeEffects = TimeEffects;
-  static readonly Timeline = Timeline;
-  static readonly TimelineContext = TimelineContext;
-  static readonly TransitionEffects = TransitionEffects;
-  static readonly UtilityEffects = UtilityEffects;
-  static readonly Vector2 = Vector2;
-  static readonly Vector3 = Vector3;
-  static readonly Vector4 = Vector4;
+    static readonly Adapter = Adapter;
+    static readonly AfterEffects = AfterEffects;
+    static readonly Assets = Assets;
+    static readonly Audio = Audio;
+    static readonly AudioEffects = AudioEffects;
+    static readonly BlurSharpenEffects = BlurSharpenEffects;
+    static readonly Box2 = Box2;
+    static readonly ChannelEffects = ChannelEffects;
+    static readonly Color = Color;
+    static readonly ColorCorrectionEffects = ColorCorrectionEffects;
+    static readonly Command = Command;
+    static readonly Curve = Curve;
+    static readonly Diagnostics = Diagnostics;
+    static readonly DistortEffects = DistortEffects;
+    static readonly Easing = Easing;
+    static readonly Engine = Engine;
+    static readonly ExpressionControlsEffects = ExpressionControlsEffects;
+    static readonly GenerateEffects = GenerateEffects;
+    static readonly Helpers = Helpers;
+    static readonly Image = Image;
+    static readonly ImageGen = ImageGen;
+    static readonly ImmersiveVideoEffects = ImmersiveVideoEffects;
+    static readonly ImportPlan = ImportPlan;
+    static readonly IO = IO;
+    static readonly Keyframe = Keyframe;
+    static readonly KeyingEffects = KeyingEffects;
+    static readonly Loop = Loop;
+    static readonly Mask = Mask;
+    static readonly Math = Math;
+    static readonly Matrix4 = Matrix4;
+    static readonly MatteEffects = MatteEffects;
+    static readonly Media = Media;
+    static readonly NoiseGrainEffects = NoiseGrainEffects;
+    static readonly ObsoleteEffects = ObsoleteEffects;
+    static readonly Optimize = Optimize;
+    static readonly Orientation = Orientation;
+    static readonly Origin = Origin;
+    static readonly OsuPlayfield = OsuPlayfield;
+    static readonly PaintEffects = PaintEffects;
+    static readonly Parsing = Parsing;
+    static readonly PerspectiveEffects = PerspectiveEffects;
+    static readonly Procedural = Procedural;
+    static readonly Project = Project;
+    static readonly Quaternion = Quaternion;
+    static readonly Render = Render;
+    static readonly Scriptgen = Scriptgen;
+    static readonly SimulationEffects = SimulationEffects;
+    static readonly Sqlite = Sqlite;
+    static readonly StoryboardField = StoryboardField;
+    static readonly StylizeEffects = StylizeEffects;
+    static readonly Subdivision = Subdivision;
+    static readonly Text = Text;
+    static readonly TextEffects = TextEffects;
+    static readonly ThreeDChannelEffects = ThreeDChannelEffects;
+    static readonly TimeEffects = TimeEffects;
+    static readonly Timeline = Timeline;
+    static readonly TimelineContext = TimelineContext;
+    static readonly TransitionEffects = TransitionEffects;
+    static readonly UtilityEffects = UtilityEffects;
+    static readonly Vector2 = Vector2;
+    static readonly Vector3 = Vector3;
+    static readonly Vector4 = Vector4;
 }

@@ -63,6 +63,7 @@ def main() -> None:
     try:
 
         def render_and_process() -> dict[str, object]:
+            # Draw a shape to a PNG to work on.
             rendered = client.image_gen.render_shapes(
                 64,
                 64,
@@ -104,6 +105,7 @@ def main() -> None:
             processed = client.image.process(shape, out("processed"), options)
             info = client.image.info(out("processed"))
 
+            # Pack several images into one atlas texture, with the position of each.
             atlas = client.image_gen.pack_atlas(
                 [shape, out("glow"), out("shadow")], out("atlas"), 256
             )
@@ -165,21 +167,26 @@ def main() -> None:
     try:
 
         def render_and_process() -> dict[str, object]:
-            rendered = client.image_gen.render_shapes(
-                64,
-                64,
-                [
-                    Shape(
-                        kind=ShapeKind.RECT,
-                        center=Vector2(x=32, y=32),
-                        size=Vector2(x=32, y=32),
-                        fill=RgbaColor(r=255, g=80, b=40, a=255),
-                    )
-                ],
-                shape,
-                RgbaColor(r=0, g=0, b=0, a=0),
-                supersample=2,
-            )
+```
+
+Draw a shape to a PNG to work on.
+
+```python
+rendered = client.image_gen.render_shapes(
+    64,
+    64,
+    [
+        Shape(
+            kind=ShapeKind.RECT,
+            center=Vector2(x=32, y=32),
+            size=Vector2(x=32, y=32),
+            fill=RgbaColor(r=255, g=80, b=40, a=255),
+        )
+    ],
+    shape,
+    RgbaColor(r=0, g=0, b=0, a=0),
+    supersample=2,
+)
 ```
 
 Each effect has its own operation: source, output, then the effect's values.
@@ -203,15 +210,19 @@ resized = client.image.resize(shape, out("small"), 16, None)
 Effect values can also be built once and combined in a single process call.
 
 ```python
-            options = ImageOptions(
-                outline=client.image.create_outline(1, BLACK),
-                dropShadow=client.image.create_drop_shadow(2, 2, 3, BLACK),
-                grayscale=True,
-            )
+options = ImageOptions(
+    outline=client.image.create_outline(1, BLACK),
+    dropShadow=client.image.create_drop_shadow(2, 2, 3, BLACK),
+    grayscale=True,
+)
 
-            processed = client.image.process(shape, out("processed"), options)
-            info = client.image.info(out("processed"))
+processed = client.image.process(shape, out("processed"), options)
+info = client.image.info(out("processed"))
+```
 
+Pack several images into one atlas texture, with the position of each.
+
+```python
             atlas = client.image_gen.pack_atlas(
                 [shape, out("glow"), out("shadow")], out("atlas"), 256
             )

@@ -16,8 +16,11 @@ int main() {
         auto command_lib = sdk.commands();
         auto helpers = sdk.helpers();
 
+        // `alignCommands` snaps command times to a beat divided into subdivisions.
         examples::print_field("align", command_lib.align(commands, 500.0, 0.0, 4, 0.0));
 
+        // Bake an easing into a command: it is split into `samples` linear steps that follow the
+        // curve.
         examples::print_field("applyBezier",
                               helpers.apply_bezier(commands, "fade", 0.42, 0.0, 0.58, 1.0, 4));
 
@@ -28,15 +31,23 @@ int main() {
                               helpers.call("command.shiftCommands",
                                            "{\"commands\":" + commands + ",\"delta\":50}"));
 
+        // `duplicateCommands` repeats the commands `count` times, each copy `offset` ms later.
         examples::print_field("duplicate", command_lib.duplicate(commands, 1000.0, 2));
 
+        // `filterCommands` keeps and `removeCommands` drops the commands of a kind inside a time
+        // window.
         examples::print_field("filter",
                               command_lib.filter(commands,
                                                  ",\"kind\":\"fade\",\"start\":0,\"end\":150"));
 
+        // `flattenCommands` collapses the values to one (here their mean); `mapCommands` scales
+        // them; `mergeCommands` joins neighbours that continue each other.
         examples::print_field("flatten", command_lib.flatten(commands, "mean"));
         examples::print_field("map", command_lib.map(commands, 2.0, 0.0));
         examples::print_field("merge", command_lib.merge(commands, 0.0));
+
+        // `quantizeCommands` rounds times and values to steps; `randomizeCommands` replaces the
+        // values with seeded random ones between min and max.
         examples::print_field("quantize", command_lib.quantize(commands, 50.0, 0.1));
         examples::print_field("randomize", command_lib.randomize(commands, 0.0, 1.0, 1));
 
@@ -44,6 +55,8 @@ int main() {
                               command_lib.remove(commands,
                                                  ",\"kind\":\"fade\",\"start\":0,\"end\":100"));
 
+        // Time edits: reverse inside a window, scale by a factor, change the easing, shift by a
+        // delta or split at a time.
         examples::print_field("reverse", command_lib.reverse(commands, 0.0, 0.0));
         examples::print_field("scale", command_lib.scale(commands, 2.0, 0.0));
         examples::print_field("select", command_lib.select(commands, ",\"start\":150"));

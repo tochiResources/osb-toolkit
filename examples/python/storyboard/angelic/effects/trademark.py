@@ -19,6 +19,8 @@ def add_trademark(generator: Generator) -> None:
     bg.move(0, Vector2(320, 240))
     logo = layer.create_sprite("sb/trademark/tochi.png", OsbOrigin.CENTRE)
     logo.move(0, Vector2(0, 0))
+
+    # The logo, a shadow copy behind it and two masks that wipe across it.
     logo2 = layer.create_sprite("sb/trademark/tochi2.png", OsbOrigin.CENTRE)
     logo2.move(0, Vector2(0, 0))
     mask = layer.create_sprite("sb/trademark/p.png", OsbOrigin.CENTRE)
@@ -52,6 +54,9 @@ def add_trademark(generator: Generator) -> None:
 
     s_time = start_time - 9000
     stop = start_time - 7200
+
+    # Particles fly in from outside the screen, gather around the logo, then burst outward when it
+    # appears.
     particle_layer = generator.get_layer2d("trademark particles", OsbLayer.BACKGROUND)
 
     for _ in range(50):

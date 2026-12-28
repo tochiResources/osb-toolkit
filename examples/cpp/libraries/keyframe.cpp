@@ -13,6 +13,9 @@ int main() {
         osbtk::osb_client::KeyframeAlignKeyframesOptions align;
         align.channel = channel;
         align.beat = 250.0;
+
+        // A channel is a list of timed values. `alignKeyframes` snaps the times to a beat length;
+        // `easeKeyframes` sets the easing between them.
         examples::print_field("align", osbtk::osb_client::Keyframe::align_keyframes(align));
 
         osbtk::osb_client::KeyframeEaseKeyframesOptions ease;
@@ -23,11 +26,16 @@ int main() {
         osbtk::osb_client::KeyframeFlattenOptions flatten;
         flatten.channel = channel;
         flatten.mode = osbtk::sdk::FlattenMode::Mean;
+
+        // `flatten` collapses the values to one (here their mean).
         examples::print_field("flatten", osbtk::osb_client::Keyframe::flatten(flatten));
 
         osbtk::osb_client::KeyframeLoopKeyframesOptions loop;
         loop.channel = channel;
         loop.count = 2;
+
+        // `loopKeyframes` and `repeatKeyframes` play the channel `count` times; `mergeKeyframes`
+        // joins two channels; `mirror` reflects the times around a pivot.
         examples::print_field("loop", osbtk::osb_client::Keyframe::loop_keyframes(loop));
 
         osbtk::osb_client::KeyframeMergeKeyframesOptions merge;
@@ -48,6 +56,9 @@ int main() {
         osbtk::osb_client::KeyframePulseOptions pulse;
         pulse.amplitude = 10.0;
         pulse.frequency = 2.0;
+
+        // Generators: `pulse` builds a wave from an amplitude and frequency; `scatter` and
+        // `stagger` build seeded or evenly delayed values.
         examples::print_field("pulse", osbtk::osb_client::Keyframe::pulse(pulse));
 
         osbtk::osb_client::KeyframeRandomizeOptions randomize;
@@ -55,6 +66,8 @@ int main() {
         randomize.seed = 1;
         randomize.min = 0.0;
         randomize.max = 10.0;
+
+        // `randomize` replaces the values with seeded random ones between min and max.
         examples::print_field("randomize", osbtk::osb_client::Keyframe::randomize(randomize));
 
         osbtk::osb_client::KeyframeRepeatKeyframesOptions repeat;
@@ -67,6 +80,9 @@ int main() {
         resample.count = 5;
 
         examples::print_field(
+            // `resampleKeyframes` evaluates the channel at `count` even times; `simplifyKeyframes`
+            // drops keys the curve does not need within a tolerance; `smoothKeyframes` averages
+            // over a window.
             "resample",
             osbtk::osb_client::Keyframe::resample_keyframes(resample)
         );

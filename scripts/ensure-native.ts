@@ -16,8 +16,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = [join('scripts', 'cargo.ts'), 'build', '-p', 'osb-native'];
 if (process.argv.includes('--release')) args.push('--release');
 const result = spawnSync('tsx', args, {
-  cwd: root,
-  stdio: 'inherit',
-  shell: process.platform === 'win32',
+    cwd: root,
+    stdio: 'inherit',
+    shell: process.platform === 'win32',
 });
 process.exit(result.status ?? 1);

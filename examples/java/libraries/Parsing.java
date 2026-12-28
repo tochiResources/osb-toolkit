@@ -35,6 +35,7 @@ public final class Parsing {
             Path oszDir = root.resolve("osz");
             Files.createDirectories(oszDir);
 
+            // Parse `.osu` and `.osb` text into objects.
             Beatmap beatmap = moe.tochi.osbtk.client.core.Parsing.parseOsu(Examples.OSU);
             ParseOsbResult parsedOsb = moe.tochi.osbtk.client.core.Parsing.parseOsb(Examples.OSB);
 
@@ -47,6 +48,7 @@ public final class Parsing {
 
                             0.1);
 
+            // Write the beatmap back as `.osu` text.
             ExportOsuResult exportedOsu = moe.tochi.osbtk.client.libraries.IO.exportOsu(beatmap);
 
             Object exportArchive =

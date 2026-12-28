@@ -159,6 +159,8 @@ internal static class AngelicParticles
 
         for (int index = 0; index < options.ParticleCount; index++)
         {
+            // Spawn at a random point around the emitter and fly at the emitter's angle, give or
+            // take half its spread.
             double spawnAngle = generator.Random(0, CoreMath.TWO_PI);
 
             double spawnDistance =
@@ -223,6 +225,8 @@ internal static class AngelicParticles
             );
 
             Vector2 size = new(bitmap.Width * scale.X, bitmap.Height * scale.Y);
+
+            // Skip a particle whose whole flight stays off screen.
             bool visible = false;
             for (double time = 0; time < loopDuration; time += 200)
             {
@@ -248,6 +252,7 @@ internal static class AngelicParticles
             Color4 color = options.Color;
             if (options.ColorVariance > 0)
             {
+                // Vary the saturation and lightness around the base color, keeping the hue.
                 double variance = CoreMath.Clamp(options.ColorVariance, 0, 1);
                 Vector4 hsba = CoreColor.ToHsl(color);
                 double sMin = CoreMath.Max(0, hsba.Y - (variance * 0.5));

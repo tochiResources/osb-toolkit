@@ -13,12 +13,12 @@ license-files = ["LICENSE"]
 authors = [{ name = "T0chi" }]
 keywords = ["osu", "storyboard", "osbtk", "sdk"]
 classifiers = [
-  "Operating System :: OS Independent",
-  "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.10",
-  "Programming Language :: Python :: 3.11",
-  "Programming Language :: Python :: 3.12",
-  "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
 ]
 dependencies = ["pydantic>=2", "urllib3>=2", "python-dateutil>=2", "typing-extensions>=4"]
 

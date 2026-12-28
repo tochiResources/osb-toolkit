@@ -7,66 +7,66 @@ import { invoke } from '../wasm.js';
  * Stateless `ExpressionControlsEffects` bridge operations.
  */
 export class ExpressionControlsEffects {
-  /**
-   * Create a configured `3D Point Control` Expression Controls effect model with EffectCraft's parameters and defaults.
-   */
-  static create3DPointControl(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ExpressionControlsEffects.create3DPointControl' });
-  }
+    /**
+     * Create a configured `3D Point Control` Expression Controls effect model with EffectCraft's parameters and defaults.
+     */
+    static create3DPointControl(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ExpressionControlsEffects.create3DPointControl' });
+    }
 
-  /**
-   * Create a configured `Angle Control` Expression Controls effect model with EffectCraft's parameters and defaults.
-   */
-  static createAngleControl(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ExpressionControlsEffects.createAngleControl' });
-  }
+    /**
+     * Create a configured `Angle Control` Expression Controls effect model with EffectCraft's parameters and defaults.
+     */
+    static createAngleControl(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ExpressionControlsEffects.createAngleControl' });
+    }
 
-  /**
-   * Create a configured `Checkbox Control` Expression Controls effect model with EffectCraft's parameters and defaults.
-   */
-  static createCheckboxControl(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ExpressionControlsEffects.createCheckboxControl' });
-  }
+    /**
+     * Create a configured `Checkbox Control` Expression Controls effect model with EffectCraft's parameters and defaults.
+     */
+    static createCheckboxControl(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ExpressionControlsEffects.createCheckboxControl' });
+    }
 
-  /**
-   * Create a configured `Color Control` Expression Controls effect model with EffectCraft's parameters and defaults.
-   */
-  static createColorControl(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ExpressionControlsEffects.createColorControl' });
-  }
+    /**
+     * Create a configured `Color Control` Expression Controls effect model with EffectCraft's parameters and defaults.
+     */
+    static createColorControl(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ExpressionControlsEffects.createColorControl' });
+    }
 
-  /**
-   * Create a configured `Dropdown Menu Control` Expression Controls effect model with EffectCraft's parameters and defaults.
-   */
-  static createDropdownMenuControl(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ExpressionControlsEffects.createDropdownMenuControl' });
-  }
+    /**
+     * Create a configured `Dropdown Menu Control` Expression Controls effect model with EffectCraft's parameters and defaults.
+     */
+    static createDropdownMenuControl(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ExpressionControlsEffects.createDropdownMenuControl' });
+    }
 
-  /**
-   * Create a configured `Layer Control` Expression Controls effect model with EffectCraft's parameters and defaults.
-   */
-  static createLayerControl(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ExpressionControlsEffects.createLayerControl' });
-  }
+    /**
+     * Create a configured `Layer Control` Expression Controls effect model with EffectCraft's parameters and defaults.
+     */
+    static createLayerControl(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ExpressionControlsEffects.createLayerControl' });
+    }
 
-  /**
-   * Create a configured `Point Control` Expression Controls effect model with EffectCraft's parameters and defaults.
-   */
-  static createPointControl(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ExpressionControlsEffects.createPointControl' });
-  }
+    /**
+     * Create a configured `Point Control` Expression Controls effect model with EffectCraft's parameters and defaults.
+     */
+    static createPointControl(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ExpressionControlsEffects.createPointControl' });
+    }
 
-  /**
-   * Create a configured `Slider Control` Expression Controls effect model with EffectCraft's parameters and defaults.
-   */
-  static createSliderControl(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ExpressionControlsEffects.createSliderControl' });
-  }
+    /**
+     * Create a configured `Slider Control` Expression Controls effect model with EffectCraft's parameters and defaults.
+     */
+    static createSliderControl(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ExpressionControlsEffects.createSliderControl' });
+    }
 
-  /**
-   * Create a configured `Stereo 3D Controls` Expression Controls effect model with EffectCraft's parameters and defaults.
-   */
-  static createStereo3DControls(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ExpressionControlsEffects.createStereo3DControls' });
-  }
+    /**
+     * Create a configured `Stereo 3D Controls` Expression Controls effect model with EffectCraft's parameters and defaults.
+     */
+    static createStereo3DControls(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ExpressionControlsEffects.createStereo3DControls' });
+    }
 }

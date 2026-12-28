@@ -35,11 +35,11 @@ Create a configured `Block Dissolve` Transition effect model with EffectCraft's 
 
 ```ts [TypeScript]
 const result = TransitionEffects.createBlockDissolve(
-  completion,
-  blockWidth,
-  blockHeight,
-  feather,
-  softEdges
+    completion,
+    blockWidth,
+    blockHeight,
+    feather,
+    softEdges
 );
 ```
 
@@ -93,54 +93,54 @@ Create a configured `Card Wipe` Transition effect model with EffectCraft's param
 
 ```ts [TypeScript]
 const result = TransitionEffects.createCardWipe(
-  completion,
-  transitionWidth,
-  backLayer,
-  rowsAndColumns,
-  rows,
-  columns,
-  cardScale,
-  flipAxis,
-  flipDirection,
-  flipOrder,
-  gradientLayer,
-  timingRandomness,
-  randomSeed,
-  cameraSystem,
-  cameraPositionXRotation,
-  cameraPositionYRotation,
-  cameraPositionZRotation,
-  cameraPositionXyPosition,
-  cameraPositionCameraZ,
-  cameraPositionFocalLength,
-  cameraPositionTransformOrder,
-  cornerPinsUpperLeftCorner,
-  cornerPinsUpperRightCorner,
-  cornerPinsLowerLeftCorner,
-  cornerPinsLowerRightCorner,
-  cornerPinsAutoFocalLength,
-  cornerPinsFocalLength,
-  lightingLightType,
-  lightingLightIntensity,
-  lightingLightColor,
-  lightingLightPosition,
-  lightingLightDepth,
-  lightingAmbientLight,
-  materialDiffuse,
-  materialSpecular,
-  materialHighlightSharpness,
-  positionJitterXJitterAmount,
-  positionJitterJitterSpeed,
-  positionJitterYJitterAmount,
-  positionJitterYJitterSpeed,
-  positionJitterZJitterAmount,
-  positionJitterZJitterSpeed,
-  rotationJitterXRotJitterAmount,
-  rotationJitterRotJitterSpeed,
-  rotationJitterYRotJitterAmount,
-  rotationJitterYRotJitterSpeed,
-  rotationJitterZRotJitterAmount,
-  rotationJitterZRotJitterSpeed
+    completion,
+    transitionWidth,
+    backLayer,
+    rowsAndColumns,
+    rows,
+    columns,
+    cardScale,
+    flipAxis,
+    flipDirection,
+    flipOrder,
+    gradientLayer,
+    timingRandomness,
+    randomSeed,
+    cameraSystem,
+    cameraPositionXRotation,
+    cameraPositionYRotation,
+    cameraPositionZRotation,
+    cameraPositionXyPosition,
+    cameraPositionCameraZ,
+    cameraPositionFocalLength,
+    cameraPositionTransformOrder,
+    cornerPinsUpperLeftCorner,
+    cornerPinsUpperRightCorner,
+    cornerPinsLowerLeftCorner,
+    cornerPinsLowerRightCorner,
+    cornerPinsAutoFocalLength,
+    cornerPinsFocalLength,
+    lightingLightType,
+    lightingLightIntensity,
+    lightingLightColor,
+    lightingLightPosition,
+    lightingLightDepth,
+    lightingAmbientLight,
+    materialDiffuse,
+    materialSpecular,
+    materialHighlightSharpness,
+    positionJitterXJitterAmount,
+    positionJitterJitterSpeed,
+    positionJitterYJitterAmount,
+    positionJitterYJitterSpeed,
+    positionJitterZJitterAmount,
+    positionJitterZJitterSpeed,
+    rotationJitterXRotJitterAmount,
+    rotationJitterRotJitterSpeed,
+    rotationJitterYRotJitterAmount,
+    rotationJitterYRotJitterSpeed,
+    rotationJitterZRotJitterAmount,
+    rotationJitterZRotJitterSpeed
 );
 ```
 
@@ -237,11 +237,11 @@ Create a configured `Glass Wipe` Transition effect model with EffectCraft's para
 
 ```ts [TypeScript]
 const result = TransitionEffects.createGlassWipe(
-  completion,
-  layerToReveal,
-  gradientLayer,
-  softness,
-  displacementAmount
+    completion,
+    layerToReveal,
+    gradientLayer,
+    softness,
+    displacementAmount
 );
 ```
 
@@ -295,11 +295,11 @@ Create a configured `Gradient Wipe` Transition effect model with EffectCraft's p
 
 ```ts [TypeScript]
 const result = TransitionEffects.createGradientWipe(
-  completion,
-  softness,
-  gradientLayer,
-  gradientPlacement,
-  invert
+    completion,
+    softness,
+    gradientLayer,
+    gradientPlacement,
+    invert
 );
 ```
 
@@ -353,13 +353,13 @@ Create a configured `Grid Wipe` Transition effect model with EffectCraft's param
 
 ```ts [TypeScript]
 const result = TransitionEffects.createGridWipe(
-  completion,
-  center,
-  rotation,
-  border,
-  tiles,
-  shape,
-  reverse
+    completion,
+    center,
+    rotation,
+    border,
+    tiles,
+    shape,
+    reverse
 );
 ```
 
@@ -415,13 +415,13 @@ Create a configured `Iris Wipe` Transition effect model with EffectCraft's param
 
 ```ts [TypeScript]
 const result = TransitionEffects.createIrisWipe(
-  center,
-  points,
-  outerRadius,
-  useInnerRadius,
-  innerRadius,
-  rotation,
-  feather
+    center,
+    points,
+    outerRadius,
+    useInnerRadius,
+    innerRadius,
+    rotation,
+    feather
 );
 ```
 
@@ -477,14 +477,14 @@ Create a configured `Light Wipe` Transition effect model with EffectCraft's para
 
 ```ts [TypeScript]
 const result = TransitionEffects.createLightWipe(
-  completion,
-  center,
-  intensity,
-  shape,
-  direction,
-  colorFromSource,
-  color,
-  reverse
+    completion,
+    center,
+    intensity,
+    shape,
+    direction,
+    colorFromSource,
+    color,
+    reverse
 );
 ```
 
@@ -591,11 +591,11 @@ Create a configured `Line Sweep` Transition effect model with EffectCraft's para
 
 ```ts [TypeScript]
 const result = TransitionEffects.createLineSweep(
-  completion,
-  direction,
-  thickness,
-  slant,
-  flipDirection
+    completion,
+    direction,
+    thickness,
+    slant,
+    flipDirection
 );
 ```
 
@@ -649,13 +649,13 @@ Create a configured `Luminance Image Wipe` Transition effect model with EffectCr
 
 ```ts [TypeScript]
 const result = TransitionEffects.createLuminanceImageWipe(
-  completion,
-  borderSoftness,
-  autoSoftness,
-  layer,
-  property,
-  blur,
-  inverseGradient
+    completion,
+    borderSoftness,
+    autoSoftness,
+    layer,
+    property,
+    blur,
+    inverseGradient
 );
 ```
 
@@ -863,12 +863,12 @@ Create a configured `Serrated Wipe` Transition effect model with EffectCraft's p
 
 ```ts [TypeScript]
 const result = TransitionEffects.createSerratedWipe(
-  completion,
-  center,
-  direction,
-  height,
-  width,
-  shape
+    completion,
+    center,
+    direction,
+    height,
+    width,
+    shape
 );
 ```
 
@@ -1026,14 +1026,14 @@ Create a configured `Warp Dissolve` Transition effect model with EffectCraft's p
 
 ```ts [TypeScript]
 const result = TransitionEffects.createWarpDissolve(
-  completion,
-  layerToReveal,
-  reactorLayer,
-  reactor,
-  smoothness,
-  warpAmount,
-  warpDirection,
-  blendSpan
+    completion,
+    layerToReveal,
+    reactorLayer,
+    reactor,
+    smoothness,
+    warpAmount,
+    warpDirection,
+    blendSpan
 );
 ```
 

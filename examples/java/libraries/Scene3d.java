@@ -18,9 +18,12 @@ public final class Scene3d {
         try (Generator generator = new Generator();
                 moe.tochi.osbtk.client.runtime.Scene3d sceneClient =
                         new moe.tochi.osbtk.client.runtime.Scene3d()) {
+            // A 3D scene is a tree of nodes; each passes its transform on to its children.
             moe.tochi.osbtk.client.runtime.Node3d node =
                     sceneClient.createNode(OsbLayer.FOREGROUND, "root3d");
 
+            // Leaves come from one of the scene's 3D layers and are projected through the camera
+            // when baked.
             moe.tochi.osbtk.client.runtime.Sprite3d sprite =
                     sceneClient.getLayer3d("main").createSprite("sb/dot3d.png", 4);
 
@@ -62,6 +65,7 @@ public final class Scene3d {
                         new moe.tochi.osbtk.client.runtime.Scene3d(model)) {
                     TimeRangeResult range = bound.timeRange();
 
+                    // Bake the scene into storyboard sprites.
                     Storyboard baked =
                             generator.generateScene(new Scene().scene3d(model));
 

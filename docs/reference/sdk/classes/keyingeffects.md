@@ -30,14 +30,14 @@ Create a configured `Advanced Spill Suppressor` Keying effect model with EffectC
 
 ```ts [TypeScript]
 const result = KeyingEffects.createAdvancedSpillSuppressor(
-  method,
-  suppression,
-  ultraSettingsKeyColor,
-  ultraSettingsTolerance,
-  ultraSettingsDesaturate,
-  ultraSettingsSpillRange,
-  ultraSettingsSpillColorCorrection,
-  ultraSettingsLumaCorrection
+    method,
+    suppression,
+    ultraSettingsKeyColor,
+    ultraSettingsTolerance,
+    ultraSettingsDesaturate,
+    ultraSettingsSpillRange,
+    ultraSettingsSpillColorCorrection,
+    ultraSettingsLumaCorrection
 );
 ```
 
@@ -94,22 +94,22 @@ Create a configured `Color Difference Key` Keying effect model with EffectCraft'
 
 ```ts [TypeScript]
 const result = KeyingEffects.createColorDifferenceKey(
-  view,
-  keyColor,
-  colorMatchingAccuracy,
-  partialAInBlack,
-  partialAInWhite,
-  partialAGamma,
-  partialAOutBlack,
-  partialAOutWhite,
-  partialBInBlack,
-  partialBInWhite,
-  partialBGamma,
-  partialBOutBlack,
-  partialBOutWhite,
-  blackLevel,
-  whiteLevel,
-  gamma
+    view,
+    keyColor,
+    colorMatchingAccuracy,
+    partialAInBlack,
+    partialAInWhite,
+    partialAGamma,
+    partialAOutBlack,
+    partialAOutWhite,
+    partialBInBlack,
+    partialBInWhite,
+    partialBGamma,
+    partialBOutBlack,
+    partialBOutWhite,
+    blackLevel,
+    whiteLevel,
+    gamma
 );
 ```
 
@@ -174,14 +174,14 @@ Create a configured `Color Range` Keying effect model with EffectCraft's paramet
 
 ```ts [TypeScript]
 const result = KeyingEffects.createColorRange(
-  fuzziness,
-  colorSpace,
-  minL,
-  maxL,
-  minA,
-  maxA,
-  minB,
-  maxB
+    fuzziness,
+    colorSpace,
+    minL,
+    maxL,
+    minA,
+    maxA,
+    minB,
+    maxB
 );
 ```
 
@@ -238,12 +238,12 @@ Create a configured `Difference Matte` Keying effect model with EffectCraft's pa
 
 ```ts [TypeScript]
 const result = KeyingEffects.createDifferenceMatte(
-  view,
-  differenceLayer,
-  ifLayerSizesDiffer,
-  matchingTolerance,
-  matchingSoftness,
-  blurBeforeDifference
+    view,
+    differenceLayer,
+    ifLayerSizesDiffer,
+    matchingTolerance,
+    matchingSoftness,
+    blurBeforeDifference
 );
 ```
 
@@ -298,12 +298,12 @@ Create a configured `Extract` Keying effect model with EffectCraft's parameters 
 
 ```ts [TypeScript]
 const result = KeyingEffects.createExtract(
-  channel,
-  blackPoint,
-  whitePoint,
-  blackSoftness,
-  whiteSoftness,
-  invert
+    channel,
+    blackPoint,
+    whitePoint,
+    blackSoftness,
+    whiteSoftness,
+    invert
 );
 ```
 
@@ -358,94 +358,94 @@ Create a configured `Inner/Outer Key` Keying effect model with EffectCraft's par
 
 ```ts [TypeScript]
 const result = KeyingEffects.createInnerOuterKey(
-  foreground,
-  additionalForegroundForeground1,
-  additionalForegroundForeground2,
-  additionalForegroundForeground3,
-  additionalForegroundForeground4,
-  additionalForegroundForeground5,
-  additionalForegroundForeground6,
-  additionalForegroundForeground7,
-  additionalForegroundForeground8,
-  additionalForegroundForeground9,
-  additionalForegroundForeground10,
-  background,
-  additionalBackgroundBackground1,
-  additionalBackgroundBackground2,
-  additionalBackgroundBackground3,
-  additionalBackgroundBackground4,
-  additionalBackgroundBackground5,
-  additionalBackgroundBackground6,
-  additionalBackgroundBackground7,
-  additionalBackgroundBackground8,
-  additionalBackgroundBackground9,
-  additionalBackgroundBackground10,
-  cleanupForegroundCleanupForeground1Path,
-  cleanupForegroundCleanupForeground1BrushRadius,
-  cleanupForegroundCleanupForeground1BrushPressure,
-  cleanupForegroundCleanupForeground2Path,
-  cleanupForegroundCleanupForeground2BrushRadius,
-  cleanupForegroundCleanupForeground2BrushPressure,
-  cleanupForegroundCleanupForeground3Path,
-  cleanupForegroundCleanupForeground3BrushRadius,
-  cleanupForegroundCleanupForeground3BrushPressure,
-  cleanupForegroundCleanupForeground4Path,
-  cleanupForegroundCleanupForeground4BrushRadius,
-  cleanupForegroundCleanupForeground4BrushPressure,
-  cleanupForegroundCleanupForeground5Path,
-  cleanupForegroundCleanupForeground5BrushRadius,
-  cleanupForegroundCleanupForeground5BrushPressure,
-  cleanupForegroundCleanupForeground6Path,
-  cleanupForegroundCleanupForeground6BrushRadius,
-  cleanupForegroundCleanupForeground6BrushPressure,
-  cleanupForegroundCleanupForeground7Path,
-  cleanupForegroundCleanupForeground7BrushRadius,
-  cleanupForegroundCleanupForeground7BrushPressure,
-  cleanupForegroundCleanupForeground8Path,
-  cleanupForegroundCleanupForeground8BrushRadius,
-  cleanupForegroundCleanupForeground8BrushPressure,
-  cleanupForegroundCleanupForeground9Path,
-  cleanupForegroundCleanupForeground9BrushRadius,
-  cleanupForegroundCleanupForeground9BrushPressure,
-  cleanupForegroundCleanupForeground10Path,
-  cleanupForegroundCleanupForeground10BrushRadius,
-  cleanupForegroundCleanupForeground10BrushPressure,
-  cleanupBackgroundCleanupBackground1Path,
-  cleanupBackgroundCleanupBackground1BrushRadius,
-  cleanupBackgroundCleanupBackground1BrushPressure,
-  cleanupBackgroundCleanupBackground2Path,
-  cleanupBackgroundCleanupBackground2BrushRadius,
-  cleanupBackgroundCleanupBackground2BrushPressure,
-  cleanupBackgroundCleanupBackground3Path,
-  cleanupBackgroundCleanupBackground3BrushRadius,
-  cleanupBackgroundCleanupBackground3BrushPressure,
-  cleanupBackgroundCleanupBackground4Path,
-  cleanupBackgroundCleanupBackground4BrushRadius,
-  cleanupBackgroundCleanupBackground4BrushPressure,
-  cleanupBackgroundCleanupBackground5Path,
-  cleanupBackgroundCleanupBackground5BrushRadius,
-  cleanupBackgroundCleanupBackground5BrushPressure,
-  cleanupBackgroundCleanupBackground6Path,
-  cleanupBackgroundCleanupBackground6BrushRadius,
-  cleanupBackgroundCleanupBackground6BrushPressure,
-  cleanupBackgroundCleanupBackground7Path,
-  cleanupBackgroundCleanupBackground7BrushRadius,
-  cleanupBackgroundCleanupBackground7BrushPressure,
-  cleanupBackgroundCleanupBackground8Path,
-  cleanupBackgroundCleanupBackground8BrushRadius,
-  cleanupBackgroundCleanupBackground8BrushPressure,
-  cleanupBackgroundCleanupBackground9Path,
-  cleanupBackgroundCleanupBackground9BrushRadius,
-  cleanupBackgroundCleanupBackground9BrushPressure,
-  cleanupBackgroundCleanupBackground10Path,
-  cleanupBackgroundCleanupBackground10BrushRadius,
-  cleanupBackgroundCleanupBackground10BrushPressure,
-  singleMaskHighlightRadius,
-  edgeThin,
-  edgeFeather,
-  edgeThreshold,
-  invertExtraction,
-  blendWithOriginal
+    foreground,
+    additionalForegroundForeground1,
+    additionalForegroundForeground2,
+    additionalForegroundForeground3,
+    additionalForegroundForeground4,
+    additionalForegroundForeground5,
+    additionalForegroundForeground6,
+    additionalForegroundForeground7,
+    additionalForegroundForeground8,
+    additionalForegroundForeground9,
+    additionalForegroundForeground10,
+    background,
+    additionalBackgroundBackground1,
+    additionalBackgroundBackground2,
+    additionalBackgroundBackground3,
+    additionalBackgroundBackground4,
+    additionalBackgroundBackground5,
+    additionalBackgroundBackground6,
+    additionalBackgroundBackground7,
+    additionalBackgroundBackground8,
+    additionalBackgroundBackground9,
+    additionalBackgroundBackground10,
+    cleanupForegroundCleanupForeground1Path,
+    cleanupForegroundCleanupForeground1BrushRadius,
+    cleanupForegroundCleanupForeground1BrushPressure,
+    cleanupForegroundCleanupForeground2Path,
+    cleanupForegroundCleanupForeground2BrushRadius,
+    cleanupForegroundCleanupForeground2BrushPressure,
+    cleanupForegroundCleanupForeground3Path,
+    cleanupForegroundCleanupForeground3BrushRadius,
+    cleanupForegroundCleanupForeground3BrushPressure,
+    cleanupForegroundCleanupForeground4Path,
+    cleanupForegroundCleanupForeground4BrushRadius,
+    cleanupForegroundCleanupForeground4BrushPressure,
+    cleanupForegroundCleanupForeground5Path,
+    cleanupForegroundCleanupForeground5BrushRadius,
+    cleanupForegroundCleanupForeground5BrushPressure,
+    cleanupForegroundCleanupForeground6Path,
+    cleanupForegroundCleanupForeground6BrushRadius,
+    cleanupForegroundCleanupForeground6BrushPressure,
+    cleanupForegroundCleanupForeground7Path,
+    cleanupForegroundCleanupForeground7BrushRadius,
+    cleanupForegroundCleanupForeground7BrushPressure,
+    cleanupForegroundCleanupForeground8Path,
+    cleanupForegroundCleanupForeground8BrushRadius,
+    cleanupForegroundCleanupForeground8BrushPressure,
+    cleanupForegroundCleanupForeground9Path,
+    cleanupForegroundCleanupForeground9BrushRadius,
+    cleanupForegroundCleanupForeground9BrushPressure,
+    cleanupForegroundCleanupForeground10Path,
+    cleanupForegroundCleanupForeground10BrushRadius,
+    cleanupForegroundCleanupForeground10BrushPressure,
+    cleanupBackgroundCleanupBackground1Path,
+    cleanupBackgroundCleanupBackground1BrushRadius,
+    cleanupBackgroundCleanupBackground1BrushPressure,
+    cleanupBackgroundCleanupBackground2Path,
+    cleanupBackgroundCleanupBackground2BrushRadius,
+    cleanupBackgroundCleanupBackground2BrushPressure,
+    cleanupBackgroundCleanupBackground3Path,
+    cleanupBackgroundCleanupBackground3BrushRadius,
+    cleanupBackgroundCleanupBackground3BrushPressure,
+    cleanupBackgroundCleanupBackground4Path,
+    cleanupBackgroundCleanupBackground4BrushRadius,
+    cleanupBackgroundCleanupBackground4BrushPressure,
+    cleanupBackgroundCleanupBackground5Path,
+    cleanupBackgroundCleanupBackground5BrushRadius,
+    cleanupBackgroundCleanupBackground5BrushPressure,
+    cleanupBackgroundCleanupBackground6Path,
+    cleanupBackgroundCleanupBackground6BrushRadius,
+    cleanupBackgroundCleanupBackground6BrushPressure,
+    cleanupBackgroundCleanupBackground7Path,
+    cleanupBackgroundCleanupBackground7BrushRadius,
+    cleanupBackgroundCleanupBackground7BrushPressure,
+    cleanupBackgroundCleanupBackground8Path,
+    cleanupBackgroundCleanupBackground8BrushRadius,
+    cleanupBackgroundCleanupBackground8BrushPressure,
+    cleanupBackgroundCleanupBackground9Path,
+    cleanupBackgroundCleanupBackground9BrushRadius,
+    cleanupBackgroundCleanupBackground9BrushPressure,
+    cleanupBackgroundCleanupBackground10Path,
+    cleanupBackgroundCleanupBackground10BrushRadius,
+    cleanupBackgroundCleanupBackground10BrushPressure,
+    singleMaskHighlightRadius,
+    edgeThin,
+    edgeFeather,
+    edgeThreshold,
+    invertExtraction,
+    blendWithOriginal
 );
 ```
 
@@ -582,10 +582,10 @@ Create a configured `Key Cleaner` Keying effect model with EffectCraft's paramet
 
 ```ts [TypeScript]
 const result = KeyingEffects.createKeyCleaner(
-  additionalEdgeRadius,
-  reduceChatter,
-  alphaContrast,
-  strength
+    additionalEdgeRadius,
+    reduceChatter,
+    alphaContrast,
+    strength
 );
 ```
 
@@ -638,12 +638,12 @@ Create a configured `Linear Color Key` Keying effect model with EffectCraft's pa
 
 ```ts [TypeScript]
 const result = KeyingEffects.createLinearColorKey(
-  view,
-  keyColor,
-  matchColors,
-  tolerance,
-  softness,
-  keyOperation
+    view,
+    keyColor,
+    matchColors,
+    tolerance,
+    softness,
+    keyOperation
 );
 ```
 
@@ -698,13 +698,13 @@ Create a configured `Line Removal` Keying effect model with EffectCraft's parame
 
 ```ts [TypeScript]
 const result = KeyingEffects.createLineRemoval(
-  pointA,
-  pointB,
-  removalStyle,
-  thickness,
-  slope,
-  mirrorBlend,
-  frameOffset
+    pointA,
+    pointB,
+    removalStyle,
+    thickness,
+    slope,
+    mirrorBlend,
+    frameOffset
 );
 ```
 
@@ -760,62 +760,62 @@ Create a configured `Screen Color Key` Keying effect model with EffectCraft's pa
 
 ```ts [TypeScript]
 const result = KeyingEffects.createScreenColorKey(
-  view,
-  unpremultiplyResult,
-  screenColour,
-  screenGain,
-  screenBalance,
-  despillBias,
-  alphaBias,
-  lockBiasesTogether,
-  screenPreblur,
-  screenMatteClipBlack,
-  screenMatteClipWhite,
-  screenMatteClipRollback,
-  screenMatteScreenShrinkGrow,
-  screenMatteScreenSoftness,
-  screenMatteScreenDespotBlack,
-  screenMatteScreenDespotWhite,
-  screenMatteReplaceMethod,
-  screenMatteReplaceColour,
-  insideMaskInsideMask,
-  insideMaskInsideMaskSoftness,
-  insideMaskInvertInsideMask,
-  insideMaskInsideReplaceMethod,
-  insideMaskInsideReplaceColour,
-  insideMaskSourceAlpha,
-  outsideMaskOutsideMask,
-  outsideMaskOutsideMaskSoftness,
-  outsideMaskInvertOutsideMask,
-  foregroundColourCorrectionEnableColourCorrection,
-  foregroundColourCorrectionSaturation,
-  foregroundColourCorrectionContrast,
-  foregroundColourCorrectionBrightness,
-  foregroundColourCorrectionColourSuppression,
-  foregroundColourCorrectionSuppressionBalance,
-  foregroundColourCorrectionSuppressionAmount,
-  foregroundColourCorrectionColourBalanceHue,
-  foregroundColourCorrectionColourBalanceSaturation,
-  edgeColourCorrectionEnableEdgeColourCorrection,
-  edgeColourCorrectionEdgeHardness,
-  edgeColourCorrectionEdgeSoftness,
-  edgeColourCorrectionEdgeGrow,
-  edgeColourCorrectionEdgeSaturation,
-  edgeColourCorrectionEdgeContrast,
-  edgeColourCorrectionEdgeBrightness,
-  edgeColourCorrectionEdgeColourSuppression,
-  edgeColourCorrectionEdgeSuppressionBalance,
-  edgeColourCorrectionEdgeSuppressionAmount,
-  edgeColourCorrectionEdgeColourBalanceHue,
-  edgeColourCorrectionEdgeColourBalanceSaturation,
-  sourceCropsXMethod,
-  sourceCropsYMethod,
-  sourceCropsEdgeColour,
-  sourceCropsEdgeColourAlpha,
-  sourceCropsCropLeft,
-  sourceCropsCropRight,
-  sourceCropsCropTop,
-  sourceCropsCropBottom
+    view,
+    unpremultiplyResult,
+    screenColour,
+    screenGain,
+    screenBalance,
+    despillBias,
+    alphaBias,
+    lockBiasesTogether,
+    screenPreblur,
+    screenMatteClipBlack,
+    screenMatteClipWhite,
+    screenMatteClipRollback,
+    screenMatteScreenShrinkGrow,
+    screenMatteScreenSoftness,
+    screenMatteScreenDespotBlack,
+    screenMatteScreenDespotWhite,
+    screenMatteReplaceMethod,
+    screenMatteReplaceColour,
+    insideMaskInsideMask,
+    insideMaskInsideMaskSoftness,
+    insideMaskInvertInsideMask,
+    insideMaskInsideReplaceMethod,
+    insideMaskInsideReplaceColour,
+    insideMaskSourceAlpha,
+    outsideMaskOutsideMask,
+    outsideMaskOutsideMaskSoftness,
+    outsideMaskInvertOutsideMask,
+    foregroundColourCorrectionEnableColourCorrection,
+    foregroundColourCorrectionSaturation,
+    foregroundColourCorrectionContrast,
+    foregroundColourCorrectionBrightness,
+    foregroundColourCorrectionColourSuppression,
+    foregroundColourCorrectionSuppressionBalance,
+    foregroundColourCorrectionSuppressionAmount,
+    foregroundColourCorrectionColourBalanceHue,
+    foregroundColourCorrectionColourBalanceSaturation,
+    edgeColourCorrectionEnableEdgeColourCorrection,
+    edgeColourCorrectionEdgeHardness,
+    edgeColourCorrectionEdgeSoftness,
+    edgeColourCorrectionEdgeGrow,
+    edgeColourCorrectionEdgeSaturation,
+    edgeColourCorrectionEdgeContrast,
+    edgeColourCorrectionEdgeBrightness,
+    edgeColourCorrectionEdgeColourSuppression,
+    edgeColourCorrectionEdgeSuppressionBalance,
+    edgeColourCorrectionEdgeSuppressionAmount,
+    edgeColourCorrectionEdgeColourBalanceHue,
+    edgeColourCorrectionEdgeColourBalanceSaturation,
+    sourceCropsXMethod,
+    sourceCropsYMethod,
+    sourceCropsEdgeColour,
+    sourceCropsEdgeColourAlpha,
+    sourceCropsCropLeft,
+    sourceCropsCropRight,
+    sourceCropsCropTop,
+    sourceCropsCropBottom
 );
 ```
 
@@ -920,17 +920,17 @@ Create a configured `Screen Key` Keying effect model with EffectCraft's paramete
 
 ```ts [TypeScript]
 const result = KeyingEffects.createScreenKey(
-  view,
-  screenColor,
-  screenGain,
-  screenBalance,
-  despill,
-  clipBlack,
-  clipWhite,
-  screenPreblur,
-  screenShrinkGrow,
-  screenSoftness,
-  edgeColor
+    view,
+    screenColor,
+    screenGain,
+    screenBalance,
+    despill,
+    clipBlack,
+    clipWhite,
+    screenPreblur,
+    screenShrinkGrow,
+    screenSoftness,
+    edgeColor
 );
 ```
 
@@ -990,12 +990,12 @@ Create a configured `Unmult` Keying effect model with EffectCraft's parameters a
 
 ```ts [TypeScript]
 const result = KeyingEffects.createUnmult(
-  backgroundColor,
-  blackLevel,
-  whiteLevel,
-  softness,
-  removeColorMatting,
-  clipHdrResults
+    backgroundColor,
+    blackLevel,
+    whiteLevel,
+    softness,
+    removeColorMatting,
+    clipHdrResults
 );
 ```
 

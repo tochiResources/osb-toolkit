@@ -65,6 +65,7 @@ func AddMain(
 		return err
 	}
 
+	// Section times in milliseconds: the intro, the kiai sections and the outro.
 	introStart := 885.0
 	introStart2 := 26340.0
 	introEnd := 59067.0
@@ -144,6 +145,8 @@ func AddMain(
 		return nil
 	}
 
+	// The character art, anchored at the bottom. The intro copy sits on a background layer so the
+	// flare draws over it.
 	girl := func(start, end, opacity, fadeIn float64, layerName string, fadeOut bool) error {
 		layerOSBLayer := osb.OSBLAYER_BACKGROUND
 
@@ -340,6 +343,8 @@ func AddMain(
 		return nil
 	}
 
+	// A flare that pulses once per beat: a loop group repeats one fade for the length of the
+	// window.
 	lightFlareHighlight := func(start, end float64) error {
 		opacity := 0.8
 		length := end - start
@@ -415,6 +420,8 @@ func AddMain(
 		return nil
 	}
 
+	// Smoke clouds: each gets a random texture, size, opacity, height and drift across the screen,
+	// starting in the first half of the window.
 	smoke := func(
 		start,
 		end float64,
@@ -572,6 +579,7 @@ func AddMain(
 		return nil
 	}
 
+	// Darkened screen edges, stretched to the widescreen playfield.
 	vignette := func(start, end, fadeInTime, fadeOutTime float64) error {
 		layerName := "vignette"
 		overlay := osb.OSBLAYER_OVERLAY
@@ -634,6 +642,7 @@ func AddMain(
 		return nil
 	}
 
+	// Light rays hanging from the top edge, swinging side to side in a loop.
 	godRays := func(start, end float64, layerName string) error {
 		lightCount := 4
 		length := end - start

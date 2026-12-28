@@ -43,12 +43,12 @@ Create a configured `Block Reveal` Stylize effect model with EffectCraft's param
 
 ```ts [TypeScript]
 const result = StylizeEffects.createBlockReveal(
-  completion,
-  scans,
-  scanlines,
-  smoothing,
-  startCleared,
-  bilinear
+    completion,
+    scans,
+    scanlines,
+    smoothing,
+    startCleared,
+    bilinear
 );
 ```
 
@@ -103,13 +103,13 @@ Create a configured `Brush Strokes` Stylize effect model with EffectCraft's para
 
 ```ts [TypeScript]
 const result = StylizeEffects.createBrushStrokes(
-  strokeAngle,
-  brushSize,
-  strokeLength,
-  strokeDensity,
-  strokeRandomness,
-  paintSurface,
-  blendWithOriginal
+    strokeAngle,
+    brushSize,
+    strokeLength,
+    strokeDensity,
+    strokeRandomness,
+    paintSurface,
+    blendWithOriginal
 );
 ```
 
@@ -165,18 +165,18 @@ Create a configured `Cartoon` Stylize effect model with EffectCraft's parameters
 
 ```ts [TypeScript]
 const result = StylizeEffects.createCartoon(
-  render,
-  detailRadius,
-  detailThreshold,
-  fillShadingSteps,
-  fillShadingSmoothness,
-  edgeEdgeThreshold,
-  edgeEdgeWidth,
-  edgeEdgeSoftness,
-  edgeEdgeOpacity,
-  advancedEdgeEnhancement,
-  advancedEdgeBlackLevel,
-  advancedEdgeContrast
+    render,
+    detailRadius,
+    detailThreshold,
+    fillShadingSteps,
+    fillShadingSmoothness,
+    edgeEdgeThreshold,
+    edgeEdgeWidth,
+    edgeEdgeSoftness,
+    edgeEdgeOpacity,
+    advancedEdgeEnhancement,
+    advancedEdgeBlackLevel,
+    advancedEdgeContrast
 );
 ```
 
@@ -339,12 +339,12 @@ Create a configured `Edge Tile Repeat` Stylize effect model with EffectCraft's p
 
 ```ts [TypeScript]
 const result = StylizeEffects.createEdgeTileRepeat(
-  expandRight,
-  expandLeft,
-  expandDown,
-  expandUp,
-  tiling,
-  blendBorders
+    expandRight,
+    expandLeft,
+    expandDown,
+    expandUp,
+    tiling,
+    blendBorders
 );
 ```
 
@@ -549,23 +549,23 @@ Create a configured `Glass Relief` Stylize effect model with EffectCraft's param
 
 ```ts [TypeScript]
 const result = StylizeEffects.createGlassRelief(
-  bumpMap,
-  property,
-  softness,
-  height,
-  displacement,
-  using,
-  lightIntensity,
-  lightColor,
-  lightType,
-  lightHeight,
-  lightPosition,
-  lightDirection,
-  ambient,
-  diffuse,
-  specular,
-  roughness,
-  metal
+    bumpMap,
+    property,
+    softness,
+    height,
+    displacement,
+    using,
+    lightIntensity,
+    lightColor,
+    lightType,
+    lightHeight,
+    lightPosition,
+    lightDirection,
+    ambient,
+    diffuse,
+    specular,
+    roughness,
+    metal
 );
 ```
 
@@ -631,20 +631,20 @@ Create a configured `Glow` Stylize effect model with EffectCraft's parameters an
 
 ```ts [TypeScript]
 const result = StylizeEffects.createGlow(
-  based,
-  threshold,
-  radius,
-  intensity,
-  operation,
-  glowOperation,
-  colors,
-  colorLooping,
-  colorLoops,
-  colorPhase,
-  abMidpoint,
-  colorA,
-  colorB,
-  glowDimensions
+    based,
+    threshold,
+    radius,
+    intensity,
+    operation,
+    glowOperation,
+    colors,
+    colorLooping,
+    colorLoops,
+    colorPhase,
+    abMidpoint,
+    colorA,
+    colorB,
+    glowDimensions
 );
 ```
 
@@ -707,12 +707,12 @@ Create a configured `Hexagonal Tiles` Stylize effect model with EffectCraft's pa
 
 ```ts [TypeScript]
 const result = StylizeEffects.createHexagonalTiles(
-  render,
-  radius,
-  center,
-  lockCenterTile,
-  rotate,
-  smearing
+    render,
+    radius,
+    center,
+    lockCenterTile,
+    rotate,
+    smearing
 );
 ```
 
@@ -869,14 +869,14 @@ Create a configured `Motion Tile` Stylize effect model with EffectCraft's parame
 
 ```ts [TypeScript]
 const result = StylizeEffects.createMotionTile(
-  tileCenter,
-  tileWidth,
-  tileHeight,
-  outputWidth,
-  outputHeight,
-  mirrorEdges,
-  phase,
-  horizontalPhaseShift
+    tileCenter,
+    tileWidth,
+    tileHeight,
+    outputWidth,
+    outputHeight,
+    mirrorEdges,
+    phase,
+    horizontalPhaseShift
 );
 ```
 
@@ -933,13 +933,13 @@ Create a configured `Palette Map` Stylize effect model with EffectCraft's parame
 
 ```ts [TypeScript]
 const result = StylizeEffects.createPaletteMap(
-  flowLayer,
-  property,
-  smoothness,
-  sampleA,
-  sampleB,
-  phase,
-  colorLoop
+    flowLayer,
+    property,
+    smoothness,
+    sampleA,
+    sampleB,
+    phase,
+    colorLoop
 );
 ```
 
@@ -995,26 +995,26 @@ Create a configured `Plastic Shading` Stylize effect model with EffectCraft's pa
 
 ```ts [TypeScript]
 const result = StylizeEffects.createPlasticShading(
-  bumpLayer,
-  property,
-  softness,
-  height,
-  cutMin,
-  cutMax,
-  using,
-  lightIntensity,
-  lightColor,
-  lightType,
-  lightHeight,
-  lightPosition,
-  lightDirection,
-  ambientLightColor,
-  ambient,
-  diffuse,
-  dust,
-  specular,
-  roughness,
-  metal
+    bumpLayer,
+    property,
+    softness,
+    height,
+    cutMin,
+    cutMax,
+    using,
+    lightIntensity,
+    lightColor,
+    lightType,
+    lightHeight,
+    lightPosition,
+    lightDirection,
+    ambientLightColor,
+    ambient,
+    diffuse,
+    dust,
+    specular,
+    roughness,
+    metal
 );
 ```
 
@@ -1131,13 +1131,13 @@ Create a configured `RGB Threshold` Stylize effect model with EffectCraft's para
 
 ```ts [TypeScript]
 const result = StylizeEffects.createRGBThreshold(
-  redThreshold,
-  greenThreshold,
-  blueThreshold,
-  invertRed,
-  invertGreen,
-  invertBlue,
-  blend
+    redThreshold,
+    greenThreshold,
+    blueThreshold,
+    invertRed,
+    invertGreen,
+    invertBlue,
+    blend
 );
 ```
 
@@ -1193,19 +1193,19 @@ Create a configured `Roughen Edges` Stylize effect model with EffectCraft's para
 
 ```ts [TypeScript]
 const result = StylizeEffects.createRoughenEdges(
-  edgeType,
-  edgeColor,
-  border,
-  edgeSharpness,
-  fractalInfluence,
-  scale,
-  stretch,
-  offset,
-  complexity,
-  evolution,
-  evolutionOptionsCycleEvolution,
-  evolutionOptionsCycle,
-  evolutionOptionsRandomSeed
+    edgeType,
+    edgeColor,
+    border,
+    edgeSharpness,
+    fractalInfluence,
+    scale,
+    stretch,
+    offset,
+    complexity,
+    evolution,
+    evolutionOptionsCycleEvolution,
+    evolutionOptionsCycle,
+    evolutionOptionsRandomSeed
 );
 ```
 
@@ -1317,14 +1317,14 @@ Create a configured `Strobe Light` Stylize effect model with EffectCraft's param
 
 ```ts [TypeScript]
 const result = StylizeEffects.createStrobeLight(
-  strobeColor,
-  blendWithOriginal,
-  strobeDuration,
-  strobePeriod,
-  randomStrobeProbability,
-  strobe,
-  strobeOperator,
-  randomSeed
+    strobeColor,
+    blendWithOriginal,
+    strobeDuration,
+    strobePeriod,
+    randomStrobeProbability,
+    strobe,
+    strobeOperator,
+    randomSeed
 );
 ```
 
@@ -1381,10 +1381,10 @@ Create a configured `Texturize` Stylize effect model with EffectCraft's paramete
 
 ```ts [TypeScript]
 const result = StylizeEffects.createTexturize(
-  textureLayer,
-  lightDirection,
-  textureContrast,
-  texturePlacement
+    textureLayer,
+    lightDirection,
+    textureContrast,
+    texturePlacement
 );
 ```
 

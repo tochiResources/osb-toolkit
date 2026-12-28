@@ -25,6 +25,8 @@ func main() {
 	channel := helpers.Channel()
 	timeline := helpers.Timeline()
 
+	// A timeline holds clips (channels placed at a start time) and child timelines. `add` places a
+	// channel at 500 ms.
 	results := map[string]any{
 		"add": helpers.Call(func(o options.TimelineAddOptions) (any, error) {
 			v, _, e := client.Timeline.Add(ctx, o)
@@ -34,6 +36,8 @@ func main() {
 			Channel: channel,
 			Start:   helpers.Ptr(500.0)}),
 
+		// Queries: every clip (children included), the child and clip counts and the total
+		// duration.
 		"allClips": helpers.Call(func(o options.TimelineAllClipsOptions) (any, error) {
 			v, _, e := client.Timeline.AllClips(ctx, o)
 			return v, e
@@ -54,6 +58,8 @@ func main() {
 			return v, e
 		}, options.TimelineDurationOptions{Timeline: timeline}),
 
+		// `flush` bakes the clips into a single timeline; `group` nests one as a child and `merge`
+		// joins two.
 		"flush": helpers.Call(func(o options.TimelineFlushOptions) (any, error) {
 			v, _, e := client.Timeline.Flush(ctx, o)
 			return v, e
@@ -79,6 +85,8 @@ func main() {
 			return v
 		}(),
 
+		// Time edits on the whole tree: repeat, reverse, scale, shift, slice a window and stagger
+		// the clips `step` ms apart.
 		"repeat": helpers.Call(func(o options.TimelineRepeatOptions) (any, error) {
 			v, _, e := client.Timeline.Repeat(ctx, o)
 			return v, e

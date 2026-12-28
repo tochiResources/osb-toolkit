@@ -27,11 +27,11 @@ Create a configured `Basic 3D` Obsolete effect model with EffectCraft's paramete
 
 ```ts [TypeScript]
 const result = ObsoleteEffects.createBasic3D(
-  swivel,
-  tilt,
-  distanceToImage,
-  specularHighlight,
-  previewDrawPreviewWireframe
+    swivel,
+    tilt,
+    distanceToImage,
+    specularHighlight,
+    previewDrawPreviewWireframe
 );
 ```
 
@@ -85,17 +85,17 @@ Create a configured `Basic Text` Obsolete effect model with EffectCraft's parame
 
 ```ts [TypeScript]
 const result = ObsoleteEffects.createBasicText(
-  text,
-  alignment,
-  position,
-  fillAndStrokeDisplayOptions,
-  fillAndStrokeFillColor,
-  fillAndStrokeStrokeColor,
-  fillAndStrokeStrokeWidth,
-  size,
-  tracking,
-  lineSpacing,
-  compositeOnOriginal
+    text,
+    alignment,
+    position,
+    fillAndStrokeDisplayOptions,
+    fillAndStrokeFillColor,
+    fillAndStrokeStrokeColor,
+    fillAndStrokeStrokeWidth,
+    size,
+    tracking,
+    lineSpacing,
+    compositeOnOriginal
 );
 ```
 
@@ -255,31 +255,31 @@ Create a configured `Lightning` Obsolete effect model with EffectCraft's paramet
 
 ```ts [TypeScript]
 const result = ObsoleteEffects.createLightning(
-  startPoint,
-  endPoint,
-  segments,
-  amplitude,
-  detailLevel,
-  detailAmplitude,
-  branching,
-  rebranching,
-  branchAngle,
-  branchSegLength,
-  branchSegments,
-  branchWidth,
-  speed,
-  stability,
-  fixedEndpoint,
-  width,
-  widthVariation,
-  coreWidth,
-  outsideColor,
-  insideColor,
-  pullForce,
-  pullDirection,
-  randomSeed,
-  blendingMode,
-  rerunAtEachFrame
+    startPoint,
+    endPoint,
+    segments,
+    amplitude,
+    detailLevel,
+    detailAmplitude,
+    branching,
+    rebranching,
+    branchAngle,
+    branchSegLength,
+    branchSegments,
+    branchWidth,
+    speed,
+    stability,
+    fixedEndpoint,
+    width,
+    widthVariation,
+    coreWidth,
+    outsideColor,
+    insideColor,
+    pullForce,
+    pullDirection,
+    randomSeed,
+    blendingMode,
+    rerunAtEachFrame
 );
 ```
 
@@ -405,38 +405,38 @@ Create a configured `Path Text` Obsolete effect model with EffectCraft's paramet
 
 ```ts [TypeScript]
 const result = ObsoleteEffects.createPathText(
-  text,
-  pathOptionsShapeType,
-  pathOptionsControlPointsTangent1,
-  pathOptionsControlPointsVertex1,
-  pathOptionsControlPointsTangent2,
-  pathOptionsControlPointsVertex2,
-  pathOptionsCustomPath,
-  pathOptionsReversePath,
-  fillAndStrokeDisplayOptions,
-  fillAndStrokeFillColor,
-  fillAndStrokeStrokeColor,
-  fillAndStrokeStrokeWidth,
-  characterSize,
-  characterTracking,
-  characterKerning,
-  characterOrientationCharacterRotation,
-  characterOrientationCharacterShear,
-  characterHorizontalShear,
-  characterHorizontalScale,
-  characterVerticalScale,
-  paragraphAlignment,
-  paragraphLeftMargin,
-  paragraphRightMargin,
-  paragraphLineSpacing,
-  paragraphBaselineShift,
-  advancedVisibleCharacters,
-  advancedFadeTime,
-  advancedJitterSettingsBaselineJitterMax,
-  advancedJitterSettingsKerningJitterMax,
-  advancedJitterSettingsRotationJitterMax,
-  advancedJitterSettingsScaleJitterMax,
-  compositeOnOriginal
+    text,
+    pathOptionsShapeType,
+    pathOptionsControlPointsTangent1,
+    pathOptionsControlPointsVertex1,
+    pathOptionsControlPointsTangent2,
+    pathOptionsControlPointsVertex2,
+    pathOptionsCustomPath,
+    pathOptionsReversePath,
+    fillAndStrokeDisplayOptions,
+    fillAndStrokeFillColor,
+    fillAndStrokeStrokeColor,
+    fillAndStrokeStrokeWidth,
+    characterSize,
+    characterTracking,
+    characterKerning,
+    characterOrientationCharacterRotation,
+    characterOrientationCharacterShear,
+    characterHorizontalShear,
+    characterHorizontalScale,
+    characterVerticalScale,
+    paragraphAlignment,
+    paragraphLeftMargin,
+    paragraphRightMargin,
+    paragraphLineSpacing,
+    paragraphBaselineShift,
+    advancedVisibleCharacters,
+    advancedFadeTime,
+    advancedJitterSettingsBaselineJitterMax,
+    advancedJitterSettingsKerningJitterMax,
+    advancedJitterSettingsRotationJitterMax,
+    advancedJitterSettingsScaleJitterMax,
+    compositeOnOriginal
 );
 ```
 

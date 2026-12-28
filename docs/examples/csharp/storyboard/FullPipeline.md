@@ -1123,286 +1123,308 @@ internal static class AngelicMain
         Sprite2d centered = mainLayer.CreateSprite("centered.jpg", OsbOrigin.Centre);
         centered.Move(0, new Vector2(320, 240));
         centered.Fade(0, 0);
+```
 
-        const double introStart = 885;
-        const double introStart2 = 26340;
-        const double introEnd = 59067;
-        const double outroStart = 291795;
-        const double outroEnd = 320885;
-        const double kiaiStart = 204522;
-        const double kiaiEnd = 233613;
-        const double kiaiEnd2 = 262704;
-        const double fadeTime = 200;
-        const int smokeCount = 100;
-        const double smokeSize = 0.5;
-        const double godraysWidth = 640;
-        const int godraysAngle = 10;
-        const double vignetteOpacity = 0.5;
+Section times in milliseconds: the intro, the kiai sections and the outro.
 
-        // ## Builders
+```csharp
+const double introStart = 885;
+const double introStart2 = 26340;
+const double introEnd = 59067;
+const double outroStart = 291795;
+const double outroEnd = 320885;
+const double kiaiStart = 204522;
+const double kiaiEnd = 233613;
+const double kiaiEnd2 = 262704;
+const double fadeTime = 200;
+const int smokeCount = 100;
+const double smokeSize = 0.5;
+const double godraysWidth = 640;
+const int godraysAngle = 10;
+const double vignetteOpacity = 0.5;
 
-        void Background(double start, double end, double opacity = 1, bool fadeOut = true)
+// ## Builders
+
+void Background(double start, double end, double opacity = 1, bool fadeOut = true)
+{
+    Sprite2d sprite = Layer("bg", OsbLayer.Background)
+        .CreateSprite("sb/bg.jpg", OsbOrigin.Centre);
+
+    sprite.Move(0, new Vector2(320, 240));
+    double scale = StoryboardField.Height / 1080;
+    double realFadeTime = fadeOut ? fadeTime : 0;
+    sprite.Fade(start, opacity);
+    sprite.Fade(end, end + realFadeTime, opacity, 0);
+    sprite.Scale(start, scale);
+}
+```
+
+The character art, anchored at the bottom. The intro copy sits on a background layer so the flare draws over it.
+
+```csharp
+void Girl(
+    double start,
+    double end,
+    double opacity = 1,
+    double fadeIn = 0,
+    string layerName = "girl",
+    bool fadeOut = true
+)
+
+{
+    Sprite2d sprite = Layer(
+            layerName,
+            layerName == "girl" ? OsbLayer.Foreground : OsbLayer.Background
+        )
+        .CreateSprite("sb/girl_faded.png", OsbOrigin.BottomCentre);
+
+    sprite.Move(0, new Vector2(0, 0));
+    double scale = (StoryboardField.Height / 901) * 0.88;
+    double realFadeTime = fadeOut ? fadeTime : 0;
+    sprite.Fade(start, start + fadeIn, 0, opacity);
+    sprite.Fade(end, end + realFadeTime, opacity, 0);
+    sprite.Scale(start, scale);
+    sprite.Move(start, new Vector2(350, 480));
+}
+
+// ## Flares and smoke
+
+void LightFlareCenter(
+    double start,
+    double end,
+    double opacity = 0.3,
+    double fadeIn = 0,
+    double scale = 1,
+    bool flicker = false,
+    double flickerIntensity = 1.5,
+    bool fadeOut = true
+)
+
+{
+    Sprite2d sprite = Layer("flare center", OsbLayer.Foreground)
+        .CreateSprite("sb/flare1.jpg", OsbOrigin.Centre);
+
+    sprite.Move(0, new Vector2(0, 0));
+    double realFadeTime = fadeOut ? fadeTime : 0;
+    sprite.Additive(start, end + realFadeTime);
+    sprite.Rotate(start, end, 0, CoreMath.TWO_PI);
+    if (flicker)
+    {
+        int timeStep = (int)generator.BeatDurationAt(start);
+        double flickerEnd = end - fadeTime > 319295 ? 319295 : end - fadeTime;
+        for (double time = start; time < flickerEnd; time += timeStep)
         {
-            Sprite2d sprite = Layer("bg", OsbLayer.Background)
-                .CreateSprite("sb/bg.jpg", OsbOrigin.Centre);
-
-            sprite.Move(0, new Vector2(320, 240));
-            double scale = StoryboardField.Height / 1080;
-            double realFadeTime = fadeOut ? fadeTime : 0;
-            sprite.Fade(start, opacity);
-            sprite.Fade(end, end + realFadeTime, opacity, 0);
-            sprite.Scale(start, scale);
+            sprite.Fade(time, time + timeStep, opacity, opacity / flickerIntensity);
         }
 
-        void Girl(
-            double start,
-            double end,
-            double opacity = 1,
-            double fadeIn = 0,
-            string layerName = "girl",
-            bool fadeOut = true
-        )
+        sprite.Fade(end - fadeTime, end, opacity, 0);
+    }
+    else
+    {
+        sprite.Fade(start, start + fadeIn, 0, opacity);
+        sprite.Fade(end, end + realFadeTime, opacity, 0);
+    }
 
-        {
-            Sprite2d sprite = Layer(
-                    layerName,
-                    layerName == "girl" ? OsbLayer.Foreground : OsbLayer.Background
+    sprite.Scale(start, scale);
+    sprite.Move(start, new Vector2(320, 200));
+}
+```
+
+A flare that pulses once per beat: a loop group repeats one fade for the length of the window.
+
+```csharp
+void LightFlareHighlight(double start, double end)
+{
+    const double opacity = 0.8;
+    double length = end - start;
+    double beatDuration = generator.BeatDurationAt(start);
+    double loopCount = CoreMath.Max(1, CoreMath.Floor(length / beatDuration));
+
+    Sprite2d sprite = Layer("flare highlight", OsbLayer.Overlay)
+        .CreateSprite("sb/flare2.jpg", OsbOrigin.Centre);
+
+    sprite.Move(0, new Vector2(0, 0));
+    sprite.Additive(start, end);
+
+    sprite.StartLoopGroup(
+        new Node2dLoopOptions { Count = loopCount, StartTime = start }
+    );
+
+    sprite.Fade(0, beatDuration, opacity, opacity * 0.4);
+    sprite.EndGroup();
+    sprite.Scale(start, 1.5);
+    sprite.Move(start, new Vector2(320, 450));
+}
+```
+
+Smoke clouds: each gets a random texture, size, opacity, height and drift across the screen, starting in the first half of the window.
+
+```csharp
+void Smoke(
+    double start,
+    double end,
+    int cloudCount,
+    int divider,
+    double scale,
+    double opacity = 1,
+    string layerName = "smoke bottom"
+)
+
+{
+    double duration = end - start;
+
+    Layer2d target = Layer(
+        layerName,
+        layerName == "smoke top" ? OsbLayer.Overlay : OsbLayer.Background
+    );
+
+    for (int index = 0; index < cloudCount; index++)
+    {
+        double randomFade = generator.Random(0.05, 0.2) * opacity;
+        double randomizeScale = generator.Random(0.8, 1.5);
+
+        long randomStartTime = generator
+            .RandomInt((int)start, (int)(start + CoreMath.Floor(duration / 2)))
+            .Value;
+
+        long randomEndTime = generator
+            .RandomInt(
+                (int)(randomStartTime + 10000),
+                (int)(
+                    randomStartTime
+                    + 10000
+                    + CoreMath.Floor((double)duration / divider)
                 )
-                .CreateSprite("sb/girl_faded.png", OsbOrigin.BottomCentre);
+            )
+            .Value;
 
-            sprite.Move(0, new Vector2(0, 0));
-            double scale = (StoryboardField.Height / 901) * 0.88;
-            double realFadeTime = fadeOut ? fadeTime : 0;
-            sprite.Fade(start, start + fadeIn, 0, opacity);
-            sprite.Fade(end, end + realFadeTime, opacity, 0);
-            sprite.Scale(start, scale);
-            sprite.Move(start, new Vector2(350, 480));
-        }
+        Sprite2d sprite = target.CreateSprite(
+            $"sb/smoke/s{generator.RandomInt(0, 8).Value}.png",
+            OsbOrigin.Centre
+        );
 
-        // ## Flares and smoke
-
-        void LightFlareCenter(
-            double start,
-            double end,
-            double opacity = 0.3,
-            double fadeIn = 0,
-            double scale = 1,
-            bool flicker = false,
-            double flickerIntensity = 1.5,
-            bool fadeOut = true
-        )
-
+        sprite.Move(0, new Vector2(0, 0));
+        sprite.Additive(randomStartTime, randomEndTime);
+        sprite.Color(randomStartTime, new Color4(0.5266665, 0.8390663, 1, 1));
+        sprite.Scale(randomStartTime, scale * randomizeScale);
+        sprite.Fade(randomStartTime, randomStartTime + 2000, 0, randomFade);
+        if (randomEndTime < end)
         {
-            Sprite2d sprite = Layer("flare center", OsbLayer.Foreground)
-                .CreateSprite("sb/flare1.jpg", OsbOrigin.Centre);
-
-            sprite.Move(0, new Vector2(0, 0));
-            double realFadeTime = fadeOut ? fadeTime : 0;
-            sprite.Additive(start, end + realFadeTime);
-            sprite.Rotate(start, end, 0, CoreMath.TWO_PI);
-            if (flicker)
-            {
-                int timeStep = (int)generator.BeatDurationAt(start);
-                double flickerEnd = end - fadeTime > 319295 ? 319295 : end - fadeTime;
-                for (double time = start; time < flickerEnd; time += timeStep)
-                {
-                    sprite.Fade(time, time + timeStep, opacity, opacity / flickerIntensity);
-                }
-
-                sprite.Fade(end - fadeTime, end, opacity, 0);
-            }
-            else
-            {
-                sprite.Fade(start, start + fadeIn, 0, opacity);
-                sprite.Fade(end, end + realFadeTime, opacity, 0);
-            }
-
-            sprite.Scale(start, scale);
-            sprite.Move(start, new Vector2(320, 200));
+            sprite.Fade(randomEndTime - 2000, randomEndTime, randomFade, 0);
         }
-
-        void LightFlareHighlight(double start, double end)
+        else
         {
-            const double opacity = 0.8;
-            double length = end - start;
-            double beatDuration = generator.BeatDurationAt(start);
-            double loopCount = CoreMath.Max(1, CoreMath.Floor(length / beatDuration));
-
-            Sprite2d sprite = Layer("flare highlight", OsbLayer.Overlay)
-                .CreateSprite("sb/flare2.jpg", OsbOrigin.Centre);
-
-            sprite.Move(0, new Vector2(0, 0));
-            sprite.Additive(start, end);
-
-            sprite.StartLoopGroup(
-                new Node2dLoopOptions { Count = loopCount, StartTime = start }
-            );
-
-            sprite.Fade(0, beatDuration, opacity, opacity * 0.4);
-            sprite.EndGroup();
-            sprite.Scale(start, 1.5);
-            sprite.Move(start, new Vector2(320, 450));
+            sprite.Fade(end, end + 1000, randomFade, 0);
         }
 
-        void Smoke(
-            double start,
-            double end,
-            int cloudCount,
-            int divider,
-            double scale,
-            double opacity = 1,
-            string layerName = "smoke bottom"
-        )
+        double y = generator.RandomInt(300, 500).Value;
+        double startX = generator.RandomInt(-107, 747).Value;
+        double endX = generator.RandomInt(-107, 747).Value;
 
-        {
-            double duration = end - start;
-
-            Layer2d target = Layer(
-                layerName,
-                layerName == "smoke top" ? OsbLayer.Overlay : OsbLayer.Background
-            );
-
-            for (int index = 0; index < cloudCount; index++)
-            {
-                double randomFade = generator.Random(0.05, 0.2) * opacity;
-                double randomizeScale = generator.Random(0.8, 1.5);
-
-                long randomStartTime = generator
-                    .RandomInt((int)start, (int)(start + CoreMath.Floor(duration / 2)))
-                    .Value;
-
-                long randomEndTime = generator
-                    .RandomInt(
-                        (int)(randomStartTime + 10000),
-                        (int)(
-                            randomStartTime
-                            + 10000
-                            + CoreMath.Floor((double)duration / divider)
-                        )
-                    )
-                    .Value;
-
-                Sprite2d sprite = target.CreateSprite(
-                    $"sb/smoke/s{generator.RandomInt(0, 8).Value}.png",
-                    OsbOrigin.Centre
-                );
-
-                sprite.Move(0, new Vector2(0, 0));
-                sprite.Additive(randomStartTime, randomEndTime);
-                sprite.Color(randomStartTime, new Color4(0.5266665, 0.8390663, 1, 1));
-                sprite.Scale(randomStartTime, scale * randomizeScale);
-                sprite.Fade(randomStartTime, randomStartTime + 2000, 0, randomFade);
-                if (randomEndTime < end)
-                {
-                    sprite.Fade(randomEndTime - 2000, randomEndTime, randomFade, 0);
-                }
-                else
-                {
-                    sprite.Fade(end, end + 1000, randomFade, 0);
-                }
-
-                double y = generator.RandomInt(300, 500).Value;
-                double startX = generator.RandomInt(-107, 747).Value;
-                double endX = generator.RandomInt(-107, 747).Value;
-
-                sprite.Move(
-                    randomStartTime,
-                    randomEndTime,
-                    new Vector2(startX, y),
-                    new Vector2(endX, y)
-                );
-            }
-        }
-
-        void Vignette(double start, double end, double fadeInTime, double fadeOutTime)
-        {
-            Sprite2d sprite = Layer("vignette", OsbLayer.Overlay)
-                .CreateSprite("sb/vignette.png", OsbOrigin.Centre);
-
-            sprite.Move(0, new Vector2(320, 240));
-            sprite.Fade(start, start + fadeInTime, 0, vignetteOpacity);
-            sprite.Fade(end - fadeOutTime, end, vignetteOpacity, 0);
-
-            sprite.ScaleVec(
-                start,
-                new Vector2(StoryboardField.WidthWidescreen / 1920, StoryboardField.Height / 1080)
-            );
-        }
-
-        void GodRays(double start, double end, string layerName)
-        {
-            const int lightCount = 4;
-            double length = end - start;
-            double duration = generator.RandomInt(8000, 16000).Value;
-            for (int index = 0; index < lightCount; index++)
-            {
-                double posX = CoreMath.Floor(godraysWidth / lightCount);
-
-                double posXOffset = CoreMath.Abs(
-                    StoryboardField.WidthWidescreen - godraysWidth
-                ) / 2;
-
-                double rotationStart = CoreMath.Radians(
-                    90 + generator.RandomInt(-godraysAngle, godraysAngle).Value
-                );
-
-                double rotationEnd = CoreMath.Radians(
-                    90 + generator.RandomInt(-godraysAngle * 2, godraysAngle).Value
-                );
-
-                Sprite2d sprite = Layer(layerName, OsbLayer.Foreground)
-                    .CreateSprite("sb/godray.png", OsbOrigin.CentreLeft);
-
-                sprite.Move(0, new Vector2(posXOffset + (posX * index), -50));
-                sprite.ScaleVec(start, new Vector2(0.5 * 1.5, 1 * 1.5));
-                sprite.Additive(start, end);
-                sprite.Fade(start, start + fadeTime, 0, 0.35);
-                sprite.Fade(end - fadeTime, end, 0.35, 0);
-                sprite.Color(start, Color4.White);
-
-                sprite.StartLoopGroup(
-                    new Node2dLoopOptions
-                    {
-                        Count = CoreMath.Floor(length / duration),
-                        StartTime = start,
-                    }
-                );
-
-                sprite.Rotate(OsbEasing.InOutSine, 0, duration / 2, rotationStart, rotationEnd);
-
-                sprite.Rotate(
-                    OsbEasing.InOutSine,
-                    duration / 2,
-                    duration,
-                    rotationEnd,
-                    rotationStart
-                );
-
-                sprite.EndGroup();
-            }
-        }
-
-        // ## Render calls
-
-        Background(introStart, introEnd, 0.1, false);
-        Background(kiaiStart, kiaiEnd2, 1);
-        Background(outroStart, outroEnd, 0.1);
-        Girl(introStart, introEnd, 0.3, 3000, "girl intro", false);
-        Girl(kiaiStart, kiaiEnd2);
-        Girl(outroStart, outroEnd, 0.3);
-        LightFlareCenter(introStart, introEnd, 0.8, 3000, 0.5, false, 1.5, false);
-        LightFlareCenter(kiaiStart, kiaiEnd2);
-        LightFlareCenter(outroStart, outroEnd, 0.8, 0, 0.5, true);
-        LightFlareHighlight(kiaiStart, kiaiEnd);
-        Smoke(introStart2, introEnd, smokeCount, 4, smokeSize, 0.6, "smoke top");
-        Smoke(kiaiStart, kiaiEnd2, smokeCount, 4, smokeSize * 2);
-        Smoke(kiaiStart, kiaiEnd2, smokeCount, 4, smokeSize, 1, "smoke top");
-        GodRays(kiaiStart, kiaiEnd2, "godrays");
-        int beatDuration = (int)generator.BeatDurationAt(204522);
-        Vignette(kiaiStart, kiaiEnd2, beatDuration * 3, fadeTime);
-        Vignette(outroStart, outroEnd, beatDuration * 2, fadeTime);
+        sprite.Move(
+            randomStartTime,
+            randomEndTime,
+            new Vector2(startX, y),
+            new Vector2(endX, y)
+        );
     }
 }
+```
+
+Darkened screen edges, stretched to the widescreen playfield.
+
+```csharp
+void Vignette(double start, double end, double fadeInTime, double fadeOutTime)
+{
+    Sprite2d sprite = Layer("vignette", OsbLayer.Overlay)
+        .CreateSprite("sb/vignette.png", OsbOrigin.Centre);
+
+    sprite.Move(0, new Vector2(320, 240));
+    sprite.Fade(start, start + fadeInTime, 0, vignetteOpacity);
+    sprite.Fade(end - fadeOutTime, end, vignetteOpacity, 0);
+
+    sprite.ScaleVec(
+        start,
+        new Vector2(StoryboardField.WidthWidescreen / 1920, StoryboardField.Height / 1080)
+    );
+}
+```
+
+Light rays hanging from the top edge, swinging side to side in a loop.
+
+```csharp
+void GodRays(double start, double end, string layerName)
+{
+    const int lightCount = 4;
+    double length = end - start;
+    double duration = generator.RandomInt(8000, 16000).Value;
+    for (int index = 0; index < lightCount; index++)
+    {
+        double posX = CoreMath.Floor(godraysWidth / lightCount);
+
+        double posXOffset = CoreMath.Abs(
+            StoryboardField.WidthWidescreen - godraysWidth
+        ) / 2;
+
+        double rotationStart = CoreMath.Radians(
+            90 + generator.RandomInt(-godraysAngle, godraysAngle).Value
+        );
+
+        double rotationEnd = CoreMath.Radians(
+            90 + generator.RandomInt(-godraysAngle * 2, godraysAngle).Value
+        );
+
+        Sprite2d sprite = Layer(layerName, OsbLayer.Foreground)
+            .CreateSprite("sb/godray.png", OsbOrigin.CentreLeft);
+
+        sprite.Move(0, new Vector2(posXOffset + (posX * index), -50));
+        sprite.ScaleVec(start, new Vector2(0.5 * 1.5, 1 * 1.5));
+        sprite.Additive(start, end);
+        sprite.Fade(start, start + fadeTime, 0, 0.35);
+        sprite.Fade(end - fadeTime, end, 0.35, 0);
+        sprite.Color(start, Color4.White);
+
+        sprite.StartLoopGroup(
+            new Node2dLoopOptions
+            {
+                Count = CoreMath.Floor(length / duration),
+                StartTime = start,
+            }
+        );
+
+        sprite.Rotate(OsbEasing.InOutSine, 0, duration / 2, rotationStart, rotationEnd);
+
+        sprite.Rotate(
+            OsbEasing.InOutSine,
+            duration / 2,
+            duration,
+            rotationEnd,
+            rotationStart
+        );
+
+        sprite.EndGroup();
+    }
+}
+
+// ## Render calls
+
+Background(introStart, introEnd, 0.1, false);
+Background(kiaiStart, kiaiEnd2, 1);
+Background(outroStart, outroEnd, 0.1);
+Girl(introStart, introEnd, 0.3, 3000, "girl intro", false);
+Girl(kiaiStart, kiaiEnd2);
+Girl(outroStart, outroEnd, 0.3);
+LightFlareCenter(introStart, introEnd, 0.8, 3000, 0.5, false, 1.5, false);
+LightFlareCenter(kiaiStart, kiaiEnd2);
+LightFlareCenter(outroStart, outroEnd, 0.8, 0, 0.5, true);
+LightFlareHighlight(kiaiStart, kiaiEnd);
+Smoke(introStart2, introEnd, smokeCount, 4, smokeSize, 0.6, "smoke top");
+Smoke(kiaiStart, kiaiEnd2, smokeCount, 4, smokeSize * 2);
+Smoke(kiaiStart, kiaiEnd2, smokeCount, 4, smokeSize, 1, "smoke top");
+GodRays(kiaiStart, kiaiEnd2, "godrays");
+int beatDuration = (int)generator.BeatDurationAt(204522);
+Vignette(kiaiStart, kiaiEnd2, beatDuration * 3, fadeTime);
+Vignette(outroStart, outroEnd, beatDuration * 2, fadeTime);
 ```
 
 ### [`csharp/storyboard/angelic/AngelicParticles.cs`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/csharp/storyboard/angelic/AngelicParticles.cs)
@@ -1568,166 +1590,178 @@ internal static class AngelicParticles
 
         for (int index = 0; index < options.ParticleCount; index++)
         {
-            double spawnAngle = generator.Random(0, CoreMath.TWO_PI);
+```
 
-            double spawnDistance =
-                CoreMath.Sqrt(generator.Random(0, 1)) * options.SpawnSpread;
+Spawn at a random point around the emitter and fly at the emitter's angle, give or take half its spread.
 
-            double speed = options.VaryingSpeed
-                ? options.Speed * generator.Random(0.5, 1.5)
-                : options.Speed;
+```csharp
+double spawnAngle = generator.Random(0, CoreMath.TWO_PI);
 
-            double moveAngle = CoreMath.Radians(
-                options.Angle
-                    + (generator.Random(-options.AngleSpread, options.AngleSpread) * 0.5)
-            );
+double spawnDistance =
+    CoreMath.Sqrt(generator.Random(0, 1)) * options.SpawnSpread;
 
-            double moveDistance = speed * options.Lifetime * 0.001;
-            double spriteRotation = moveAngle + CoreMath.Radians(options.Rotation);
+double speed = options.VaryingSpeed
+    ? options.Speed * generator.Random(0.5, 1.5)
+    : options.Speed;
 
-            Vector2 startPosition = new(
-                options.SpawnOrigin.X + (CoreMath.Cos(spawnAngle) * spawnDistance),
-                options.SpawnOrigin.Y + (CoreMath.Sin(spawnAngle) * spawnDistance)
-            );
+double moveAngle = CoreMath.Radians(
+    options.Angle
+        + (generator.Random(-options.AngleSpread, options.AngleSpread) * 0.5)
+);
 
-            Vector2 endPositionReal = new(
-                startPosition.X + (CoreMath.Cos(moveAngle) * moveDistance),
-                startPosition.Y + (CoreMath.Sin(moveAngle) * moveDistance)
-            );
+double moveDistance = speed * options.Lifetime * 0.001;
+double spriteRotation = moveAngle + CoreMath.Radians(options.Rotation);
 
-            Vector2 endPosition = new(
-                endPositionReal.X,
-                CoreMath.Clamp(endPositionReal.Y, options.CutoffAtY, 1000)
-            );
+Vector2 startPosition = new(
+    options.SpawnOrigin.X + (CoreMath.Cos(spawnAngle) * spawnDistance),
+    options.SpawnOrigin.Y + (CoreMath.Sin(spawnAngle) * spawnDistance)
+);
 
-            double loopDuration = duration / loopCount;
-            double startTime = start + ((index * loopDuration) / options.ParticleCount);
-            double endTime = startTime + (loopDuration * loopCount);
-            Vector2 scale;
-            if (options.Feather)
-            {
-                double scaleX = options.Scale.X * generator.Random(0.5, 1.5);
-                double scaleY = options.Scale.Y * generator.Random(0.5, 1.5);
-                scale = new Vector2(scaleX, scaleY);
-            }
-            else
-            {
-                double shift = generator.Random(0.5, 1.2);
-                scale = new Vector2(options.Scale.X * shift, options.Scale.Y * shift);
-            }
+Vector2 endPositionReal = new(
+    startPosition.X + (CoreMath.Cos(moveAngle) * moveDistance),
+    startPosition.Y + (CoreMath.Sin(moveAngle) * moveDistance)
+);
 
-            int featherIndex = options.Feather ? (int)generator.RandomInt(1, 4).Value : 0;
-            int flipH = options.Feather ? (int)generator.RandomInt(0, 20).Value : 0;
+Vector2 endPosition = new(
+    endPositionReal.X,
+    CoreMath.Clamp(endPositionReal.Y, options.CutoffAtY, 1000)
+);
 
-            string path = options.Feather
-                ? $"sb/feather/feather{featherIndex}.png"
-                : options.Path;
+double loopDuration = duration / loopCount;
+double startTime = start + ((index * loopDuration) / options.ParticleCount);
+double endTime = startTime + (loopDuration * loopCount);
+Vector2 scale;
+if (options.Feather)
+{
+    double scaleX = options.Scale.X * generator.Random(0.5, 1.5);
+    double scaleY = options.Scale.Y * generator.Random(0.5, 1.5);
+    scale = new Vector2(scaleX, scaleY);
+}
+else
+{
+    double shift = generator.Random(0.5, 1.2);
+    scale = new Vector2(options.Scale.X * shift, options.Scale.Y * shift);
+}
 
-            ImageInfo bitmap = Bitmap(path);
+int featherIndex = options.Feather ? (int)generator.RandomInt(1, 4).Value : 0;
+int flipH = options.Feather ? (int)generator.RandomInt(0, 20).Value : 0;
 
-            Vector2 originVector = CoreOrigin.GetOriginVector(
-                options.Origin,
-                bitmap.Width,
-                bitmap.Height
-            );
+string path = options.Feather
+    ? $"sb/feather/feather{featherIndex}.png"
+    : options.Path;
 
-            Vector2 size = new(bitmap.Width * scale.X, bitmap.Height * scale.Y);
-            bool visible = false;
-            for (double time = 0; time < loopDuration; time += 200)
-            {
-                double progress = loopDuration == 0 ? 0 : time / loopDuration;
+ImageInfo bitmap = Bitmap(path);
 
-                Vector2 position = new(
-                    CoreMath.Lerp(startPosition.X, endPosition.X, progress),
-                    CoreMath.Lerp(startPosition.Y, endPosition.Y, progress)
-                );
+Vector2 originVector = CoreOrigin.GetOriginVector(
+    options.Origin,
+    bitmap.Width,
+    bitmap.Height
+);
 
-                if (CoreOrigin.InScreenBounds(position, size, spriteRotation, originVector))
-                {
-                    visible = true;
-                    break;
-                }
-            }
+Vector2 size = new(bitmap.Width * scale.X, bitmap.Height * scale.Y);
+```
 
-            if (!visible)
-            {
-                continue;
-            }
+Skip a particle whose whole flight stays off screen.
 
-            Color4 color = options.Color;
-            if (options.ColorVariance > 0)
-            {
-                double variance = CoreMath.Clamp(options.ColorVariance, 0, 1);
-                Vector4 hsba = CoreColor.ToHsl(color);
-                double sMin = CoreMath.Max(0, hsba.Y - (variance * 0.5));
-                double sMax = CoreMath.Min(sMin + variance, 1);
-                double vMin = CoreMath.Max(0, hsba.Z - (variance * 0.5));
-                double vMax = CoreMath.Min(vMin + variance, 1);
+```csharp
+bool visible = false;
+for (double time = 0; time < loopDuration; time += 200)
+{
+    double progress = loopDuration == 0 ? 0 : time / loopDuration;
 
-                color = CoreColor.FromHsl(
-                    new Vector4(
-                        hsba.X,
-                        generator.Random(sMin, sMax),
-                        generator.Random(vMin, vMax),
-                        color.A
-                    )
-                );
-            }
+    Vector2 position = new(
+        CoreMath.Lerp(startPosition.X, endPosition.X, progress),
+        CoreMath.Lerp(startPosition.Y, endPosition.Y, progress)
+    );
 
-            Sprite2d sprite = layer.CreateSprite(path, options.Origin);
-            sprite.Move(0, new Vector2(0, 0));
-            if (options.Feather)
-            {
-                if (spriteRotation != 0)
-                {
-                    double rotationStart = generator.Random(-spriteRotation, spriteRotation);
-                    double rotationEnd = generator.Random(-spriteRotation, spriteRotation);
-                    sprite.Rotate(startTime, endTime, rotationStart, rotationEnd);
-                }
-            }
-            else if (spriteRotation != 0)
-            {
-                sprite.Rotate(startTime, spriteRotation);
-            }
-
-            if (color.R != 1 || color.G != 1 || color.B != 1)
-            {
-                sprite.Color(startTime, color);
-            }
-
-            if (scale.X != 1 || scale.Y != 1)
-            {
-                if (scale.X != scale.Y)
-                {
-                    sprite.ScaleVec(startTime, scale);
-                }
-                else
-                {
-                    sprite.Scale(startTime, scale.X);
-                }
-            }
-
-            if (options.Additive)
-            {
-                sprite.Additive(startTime, endTime);
-            }
-
-            if (options.Feather && flipH > 10)
-            {
-                sprite.FlipH(startTime, endTime);
-            }
-
-            sprite.StartLoopGroup(
-                new Node2dLoopOptions { Count = loopCount, StartTime = startTime }
-            );
-
-            sprite.Fade(OsbEasing.Out, 0, loopDuration * 0.2, 0, color.A);
-            sprite.Fade(OsbEasing.In, loopDuration * 0.8, loopDuration, color.A, 0);
-            sprite.Move(options.Easing, 0, loopDuration, startPosition, endPosition);
-            sprite.EndGroup();
-        }
+    if (CoreOrigin.InScreenBounds(position, size, spriteRotation, originVector))
+    {
+        visible = true;
+        break;
     }
 }
+
+if (!visible)
+{
+    continue;
+}
+
+Color4 color = options.Color;
+if (options.ColorVariance > 0)
+{
+```
+
+Vary the saturation and lightness around the base color, keeping the hue.
+
+```csharp
+    double variance = CoreMath.Clamp(options.ColorVariance, 0, 1);
+    Vector4 hsba = CoreColor.ToHsl(color);
+    double sMin = CoreMath.Max(0, hsba.Y - (variance * 0.5));
+    double sMax = CoreMath.Min(sMin + variance, 1);
+    double vMin = CoreMath.Max(0, hsba.Z - (variance * 0.5));
+    double vMax = CoreMath.Min(vMin + variance, 1);
+
+    color = CoreColor.FromHsl(
+        new Vector4(
+            hsba.X,
+            generator.Random(sMin, sMax),
+            generator.Random(vMin, vMax),
+            color.A
+        )
+    );
+}
+
+Sprite2d sprite = layer.CreateSprite(path, options.Origin);
+sprite.Move(0, new Vector2(0, 0));
+if (options.Feather)
+{
+    if (spriteRotation != 0)
+    {
+        double rotationStart = generator.Random(-spriteRotation, spriteRotation);
+        double rotationEnd = generator.Random(-spriteRotation, spriteRotation);
+        sprite.Rotate(startTime, endTime, rotationStart, rotationEnd);
+    }
+}
+else if (spriteRotation != 0)
+{
+    sprite.Rotate(startTime, spriteRotation);
+}
+
+if (color.R != 1 || color.G != 1 || color.B != 1)
+{
+    sprite.Color(startTime, color);
+}
+
+if (scale.X != 1 || scale.Y != 1)
+{
+    if (scale.X != scale.Y)
+    {
+        sprite.ScaleVec(startTime, scale);
+    }
+    else
+    {
+        sprite.Scale(startTime, scale.X);
+    }
+}
+
+if (options.Additive)
+{
+    sprite.Additive(startTime, endTime);
+}
+
+if (options.Feather && flipH > 10)
+{
+    sprite.FlipH(startTime, endTime);
+}
+
+sprite.StartLoopGroup(
+    new Node2dLoopOptions { Count = loopCount, StartTime = startTime }
+);
+
+sprite.Fade(OsbEasing.Out, 0, loopDuration * 0.2, 0, color.A);
+sprite.Fade(OsbEasing.In, loopDuration * 0.8, loopDuration, color.A, 0);
+sprite.Move(options.Easing, 0, loopDuration, startPosition, endPosition);
+sprite.EndGroup();
 ```
 
 ### [`csharp/storyboard/angelic/AngelicParticles3d.cs`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/csharp/storyboard/angelic/AngelicParticles3d.cs)
@@ -2060,117 +2094,123 @@ internal static class AngelicPhyllotaxis
         // ## Feather spirals
 
         double duration = endTime - startTime;
-        const double smoothness = 5000;
-        for (int amount = 0; amount < 15; amount++)
+```
+
+Feather spirals: each spiral places its feathers like seeds in a sunflower (radius grows with the square root of the index), turning slowly over time. The path is sampled every `smoothness` ms.
+
+```csharp
+const double smoothness = 5000;
+for (int amount = 0; amount < 15; amount++)
+{
+    double start =
+        startTime
+        + generator
+            .RandomInt(0, (int)CoreMath.Floor(duration / 6))
+            .Value;
+
+    double end =
+        endTime
+        - generator
+            .RandomInt(0, (int)CoreMath.Floor(duration / 6))
+            .Value;
+
+    int count = (int)generator.RandomInt(40, 70).Value;
+    double angle = generator.Random(-5.0, 6.0);
+    double angleRadians = CoreMath.Radians(angle);
+    int spacing = (int)generator.RandomInt(5, 20).Value;
+    double centerX = generator.RandomInt(100, 600).Value;
+    double centerY = generator.RandomInt(50, 430).Value;
+
+    List<(double Time, double X, double Y)>[] points = new List<(
+        double Time,
+        double X,
+        double Y
+    )>[count];
+
+    for (int index = 0; index < count; index++)
+    {
+        points[index] = [];
+    }
+
+    bool oppositeAngle = angle <= 0;
+    const double angleStep = 0.000001;
+    for (int index = 0; index < count; index++)
+    {
+        double radius = spacing * CoreMath.Sqrt(index);
+        for (double t = start; t < end; t += smoothness)
         {
-            double start =
-                startTime
-                + generator
-                    .RandomInt(0, (int)CoreMath.Floor(duration / 6))
-                    .Value;
+            double theta = index * (angleRadians + (angleStep * (start - t)));
+            double actual = oppositeAngle ? -theta : theta;
 
-            double end =
-                endTime
-                - generator
-                    .RandomInt(0, (int)CoreMath.Floor(duration / 6))
-                    .Value;
-
-            int count = (int)generator.RandomInt(40, 70).Value;
-            double angle = generator.Random(-5.0, 6.0);
-            double angleRadians = CoreMath.Radians(angle);
-            int spacing = (int)generator.RandomInt(5, 20).Value;
-            double centerX = generator.RandomInt(100, 600).Value;
-            double centerY = generator.RandomInt(50, 430).Value;
-
-            List<(double Time, double X, double Y)>[] points = new List<(
-                double Time,
-                double X,
-                double Y
-            )>[count];
-
-            for (int index = 0; index < count; index++)
-            {
-                points[index] = [];
-            }
-
-            bool oppositeAngle = angle <= 0;
-            const double angleStep = 0.000001;
-            for (int index = 0; index < count; index++)
-            {
-                double radius = spacing * CoreMath.Sqrt(index);
-                for (double t = start; t < end; t += smoothness)
-                {
-                    double theta = index * (angleRadians + (angleStep * (start - t)));
-                    double actual = oppositeAngle ? -theta : theta;
-
-                    points[index]
-                        .Add(
-                            (
-                                t,
-                                (radius * CoreMath.Cos(actual)) + centerX,
-                                (radius * CoreMath.Sin(actual)) + centerY
-                            )
-                        );
-                }
-            }
-
-            for (int index = 0; index < count; index++)
-            {
-                Sprite2d sprite = layer.CreateSprite(
-                    $"sb/feather/feather{generator.RandomInt(2, 4).Value}.png",
-                    OsbOrigin.Centre
+            points[index]
+                .Add(
+                    (
+                        t,
+                        (radius * CoreMath.Cos(actual)) + centerX,
+                        (radius * CoreMath.Sin(actual)) + centerY
+                    )
                 );
-
-                sprite.Move(0, new Vector2(0, 0));
-                const int timePerSprite = 10;
-
-                sprite.Fade(
-                    start + (timePerSprite * index) - 200,
-                    start + (timePerSprite * index),
-                    0,
-                    1
-                );
-
-                sprite.Fade(
-                    end - (timePerSprite * index) - 200,
-                    end - (timePerSprite * index),
-                    1,
-                    0
-                );
-
-                List<(double Time, double X, double Y)> frames = points[index];
-                for (int frame = 0; frame < frames.Count - 1; frame++)
-                {
-                    (double aTime, double aX, double aY) = frames[frame];
-                    (double bTime, double bX, double bY) = frames[frame + 1];
-
-                    sprite.Move(
-                        aTime,
-                        bTime,
-                        new Vector2(aX, aY),
-                        new Vector2(bX, bY)
-                    );
-                }
-
-                double scaleMultiplier = generator.Random(0.1, 1);
-                double realScaling = generator.Random(0.03, 0.3);
-
-                sprite.Scale(
-                    start + (timePerSprite * index),
-                    start + (timePerSprite * index) + 200,
-                    0.03 * scaleMultiplier,
-                    realScaling * scaleMultiplier
-                );
-
-                double rotationAngle = generator.Random(0, 360);
-                double rotationRadians = CoreMath.Radians(rotationAngle);
-                sprite.Rotate(start, end, rotationRadians, rotationRadians);
-                double black = generator.Random(0, 0.25);
-                sprite.Color(index, new Color4(black, black, black, 1));
-            }
         }
     }
+
+    for (int index = 0; index < count; index++)
+    {
+        Sprite2d sprite = layer.CreateSprite(
+            $"sb/feather/feather{generator.RandomInt(2, 4).Value}.png",
+            OsbOrigin.Centre
+        );
+
+        sprite.Move(0, new Vector2(0, 0));
+```
+
+Feathers appear one after another, 10 ms apart, and leave in reverse order.
+
+```csharp
+const int timePerSprite = 10;
+
+sprite.Fade(
+    start + (timePerSprite * index) - 200,
+    start + (timePerSprite * index),
+    0,
+    1
+);
+
+sprite.Fade(
+    end - (timePerSprite * index) - 200,
+    end - (timePerSprite * index),
+    1,
+    0
+);
+
+List<(double Time, double X, double Y)> frames = points[index];
+for (int frame = 0; frame < frames.Count - 1; frame++)
+{
+    (double aTime, double aX, double aY) = frames[frame];
+    (double bTime, double bX, double bY) = frames[frame + 1];
+
+    sprite.Move(
+        aTime,
+        bTime,
+        new Vector2(aX, aY),
+        new Vector2(bX, bY)
+    );
 }
+
+double scaleMultiplier = generator.Random(0.1, 1);
+double realScaling = generator.Random(0.03, 0.3);
+
+sprite.Scale(
+    start + (timePerSprite * index),
+    start + (timePerSprite * index) + 200,
+    0.03 * scaleMultiplier,
+    realScaling * scaleMultiplier
+);
+
+double rotationAngle = generator.Random(0, 360);
+double rotationRadians = CoreMath.Radians(rotationAngle);
+sprite.Rotate(start, end, rotationRadians, rotationRadians);
+double black = generator.Random(0, 0.25);
+sprite.Color(index, new Color4(black, black, black, 1));
 ```
 
 ### [`csharp/storyboard/angelic/AngelicPulses.cs`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/csharp/storyboard/angelic/AngelicPulses.cs)
@@ -2200,88 +2240,94 @@ internal static class AngelicPulses
         Layer2d pulsesLayer = generator.GetLayer2d("pulses", OsbLayer.Overlay);
         Layer2d foreground = generator.GetLayer2d("pulses foreground", OsbLayer.Foreground);
         Vector2 scale = new(StoryboardField.WidthWidescreen, StoryboardField.Height);
+```
 
-        void PulseOut(
-            Layer2d layer,
-            double[] hits,
-            double fadeTime,
-            double fade,
-            Color4 color,
-            bool additive = true
-        )
+A full-screen flash on each hit time that fades out.
 
+```csharp
+void PulseOut(
+    Layer2d layer,
+    double[] hits,
+    double fadeTime,
+    double fade,
+    Color4 color,
+    bool additive = true
+)
+
+{
+    foreach (double hit in hits)
+    {
+        Sprite2d sprite = layer.CreateSprite("sb/pixel.png", OsbOrigin.Centre);
+        sprite.Move(0, new Vector2(320, 240));
+        if (color.R != 1 || color.G != 1 || color.B != 1)
         {
-            foreach (double hit in hits)
-            {
-                Sprite2d sprite = layer.CreateSprite("sb/pixel.png", OsbOrigin.Centre);
-                sprite.Move(0, new Vector2(320, 240));
-                if (color.R != 1 || color.G != 1 || color.B != 1)
-                {
-                    sprite.Color(hit, color);
-                }
-
-                if (additive)
-                {
-                    sprite.Additive(hit, hit + fadeTime);
-                }
-
-                sprite.Fade(hit, hit + fadeTime, fade, 0);
-                sprite.ScaleVec(hit, scale);
-            }
+            sprite.Color(hit, color);
         }
 
-        void PulseIn(
-            Layer2d layer,
-            double[] hits,
-            double fadeTime,
-            double fade,
-            Color4 color,
-            bool additive = true
-        )
-
+        if (additive)
         {
-            foreach (double hit in hits)
-            {
-                Sprite2d sprite = layer.CreateSprite("sb/pixel.png", OsbOrigin.Centre);
-                sprite.Move(0, new Vector2(320, 240));
-                if (color.R != 1 || color.G != 1 || color.B != 1)
-                {
-                    sprite.Color(hit, color);
-                }
-
-                if (additive)
-                {
-                    sprite.Additive(hit - fadeTime, hit);
-                }
-
-                sprite.Fade(hit - fadeTime, hit, 0, fade);
-                sprite.ScaleVec(hit, scale);
-            }
+            sprite.Additive(hit, hit + fadeTime);
         }
 
-        // ## Pulse schedule
-
-        int beatDuration = (int)CoreMath.Floor(generator.BeatDurationAt(204522));
-
-        PulseOut(
-            pulsesLayer,
-            [73613, 88158, 103158, 219067, 233613, 248158, 277249, 291795],
-            1000,
-            0.35,
-            antiqueWhite
-        );
-
-        PulseIn(pulsesLayer, [117249], 500, 0.35, antiqueWhite);
-        PulseOut(pulsesLayer, [117249], 3000, 0.35, antiqueWhite);
-        PulseOut(pulsesLayer, [175431], 5000, 0.15, antiqueWhite);
-        PulseOut(pulsesLayer, [189976], 5000, 0.05, antiqueWhite);
-        PulseIn(foreground, [59067], beatDuration * 4, 1, Color4.White, false);
-        PulseOut(foreground, [59067], beatDuration * 4, 0.35, antiqueWhite);
-        PulseIn(foreground, [204522], beatDuration * 4, 1, Color4.White, false);
-        PulseOut(foreground, [204522], beatDuration * 3, 1, Color4.White, false);
-        PulseOut(pulsesLayer, [204522], beatDuration * 3, 0.35, antiqueWhite);
+        sprite.Fade(hit, hit + fadeTime, fade, 0);
+        sprite.ScaleVec(hit, scale);
     }
 }
+```
+
+A full-screen glow that fades in and ends on each hit time.
+
+```csharp
+void PulseIn(
+    Layer2d layer,
+    double[] hits,
+    double fadeTime,
+    double fade,
+    Color4 color,
+    bool additive = true
+)
+
+{
+    foreach (double hit in hits)
+    {
+        Sprite2d sprite = layer.CreateSprite("sb/pixel.png", OsbOrigin.Centre);
+        sprite.Move(0, new Vector2(320, 240));
+        if (color.R != 1 || color.G != 1 || color.B != 1)
+        {
+            sprite.Color(hit, color);
+        }
+
+        if (additive)
+        {
+            sprite.Additive(hit - fadeTime, hit);
+        }
+
+        sprite.Fade(hit - fadeTime, hit, 0, fade);
+        sprite.ScaleVec(hit, scale);
+    }
+}
+
+// ## Pulse schedule
+
+int beatDuration = (int)CoreMath.Floor(generator.BeatDurationAt(204522));
+
+PulseOut(
+    pulsesLayer,
+    [73613, 88158, 103158, 219067, 233613, 248158, 277249, 291795],
+    1000,
+    0.35,
+    antiqueWhite
+);
+
+PulseIn(pulsesLayer, [117249], 500, 0.35, antiqueWhite);
+PulseOut(pulsesLayer, [117249], 3000, 0.35, antiqueWhite);
+PulseOut(pulsesLayer, [175431], 5000, 0.15, antiqueWhite);
+PulseOut(pulsesLayer, [189976], 5000, 0.05, antiqueWhite);
+PulseIn(foreground, [59067], beatDuration * 4, 1, Color4.White, false);
+PulseOut(foreground, [59067], beatDuration * 4, 0.35, antiqueWhite);
+PulseIn(foreground, [204522], beatDuration * 4, 1, Color4.White, false);
+PulseOut(foreground, [204522], beatDuration * 3, 1, Color4.White, false);
+PulseOut(pulsesLayer, [204522], beatDuration * 3, 0.35, antiqueWhite);
 ```
 
 ### [`csharp/storyboard/angelic/AngelicTrademark.cs`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/csharp/storyboard/angelic/AngelicTrademark.cs)
@@ -2315,103 +2361,111 @@ internal static class AngelicTrademark
         bg.Move(0, new Vector2(320, 240));
         Sprite2d logo = layer.CreateSprite("sb/trademark/tochi.png", OsbOrigin.Centre);
         logo.Move(0, new Vector2(0, 0));
-        Sprite2d logo2 = layer.CreateSprite("sb/trademark/tochi2.png", OsbOrigin.Centre);
-        logo2.Move(0, new Vector2(0, 0));
-        Sprite2d mask = layer.CreateSprite("sb/trademark/p.png", OsbOrigin.Centre);
-        mask.Move(0, new Vector2(0, 0));
-        Sprite2d mask2 = layer.CreateSprite("sb/trademark/p.png", OsbOrigin.Centre);
-        mask2.Move(0, new Vector2(0, 0));
+```
 
-        generator
-            .GetLayer("trademark", OsbLayer.Background)
-            .CreateSample("sb/trademark/voicetag2.ogg", startTime - 10000, 90);
+The logo, a shadow copy behind it and two masks that wipe across it.
 
-        bg.ScaleVec(
-            startTime - 10000,
-            new Vector2(StoryboardField.WidthWidescreen, StoryboardField.Height)
-        );
+```csharp
+Sprite2d logo2 = layer.CreateSprite("sb/trademark/tochi2.png", OsbOrigin.Centre);
+logo2.Move(0, new Vector2(0, 0));
+Sprite2d mask = layer.CreateSprite("sb/trademark/p.png", OsbOrigin.Centre);
+mask.Move(0, new Vector2(0, 0));
+Sprite2d mask2 = layer.CreateSprite("sb/trademark/p.png", OsbOrigin.Centre);
+mask2.Move(0, new Vector2(0, 0));
 
-        bg.Fade(startTime - 10000, startTime - 9000, 0, 1);
-        bg.Fade(startTime - 800, startTime, 1, 0);
-        Vector2 position = new(320, 240);
-        logo2.Move(startTime - 7200, position);
-        logo2.Color(startTime - 7200, Color4.Black);
-        logo2.Scale(OsbEasing.OutSine, startTime - 7200, startTime - 6300, 0.4, 0.5);
-        logo2.Fade(startTime - 7200, startTime - 6800, 0, 0.4);
-        logo2.Fade(startTime - 7200, startTime - 6300, 0.4, 0);
-        logo.Move(startTime - 7200, position);
-        logo.Scale(OsbEasing.OutBack, startTime - 7200, startTime - 6300, 0.6, 0.5);
-        logo.Fade(startTime - 7200, startTime - 6300, 0, 1);
-        logo.Fade(startTime - 1300, startTime - 800, 1, 0);
+generator
+    .GetLayer("trademark", OsbLayer.Background)
+    .CreateSample("sb/trademark/voicetag2.ogg", startTime - 10000, 90);
 
-        // ## Orbiting particles
+bg.ScaleVec(
+    startTime - 10000,
+    new Vector2(StoryboardField.WidthWidescreen, StoryboardField.Height)
+);
 
-        double sTime = startTime - 9000;
-        double stop = startTime - 7200;
-        Layer2d particleLayer = generator.GetLayer2d("trademark particles", OsbLayer.Background);
-        for (int index = 0; index < 50; index++)
-        {
-            Sprite2d sprite = particleLayer.CreateSprite("sb/trademark/c.png", OsbOrigin.Centre);
-            sprite.Move(0, new Vector2(0, 0));
-            double radiusStart = generator.RandomInt(600, 854).Value;
-            double radiusEnd = generator.RandomInt(200, 400).Value;
-            double angle = generator.Random(0, CoreMath.TWO_PI);
+bg.Fade(startTime - 10000, startTime - 9000, 0, 1);
+bg.Fade(startTime - 800, startTime, 1, 0);
+Vector2 position = new(320, 240);
+logo2.Move(startTime - 7200, position);
+logo2.Color(startTime - 7200, Color4.Black);
+logo2.Scale(OsbEasing.OutSine, startTime - 7200, startTime - 6300, 0.4, 0.5);
+logo2.Fade(startTime - 7200, startTime - 6800, 0, 0.4);
+logo2.Fade(startTime - 7200, startTime - 6300, 0.4, 0);
+logo.Move(startTime - 7200, position);
+logo.Scale(OsbEasing.OutBack, startTime - 7200, startTime - 6300, 0.6, 0.5);
+logo.Fade(startTime - 7200, startTime - 6300, 0, 1);
+logo.Fade(startTime - 1300, startTime - 800, 1, 0);
 
-            Vector2 startPos = new(
-                320 + (CoreMath.Cos(angle) * radiusStart),
-                240 + (CoreMath.Sin(angle) * radiusStart)
-            );
+// ## Orbiting particles
 
-            Vector2 center = new(
-                320 + CoreMath.Cos(angle),
-                240 + CoreMath.Sin(angle)
-            );
+double sTime = startTime - 9000;
+double stop = startTime - 7200;
+```
 
-            Vector2 endPos = new(
-                320 + (CoreMath.Cos(angle) * radiusEnd),
-                240 + (CoreMath.Sin(angle) * radiusEnd)
-            );
+Particles fly in from outside the screen, gather around the logo, then burst outward when it appears.
 
-            double fade = generator.Random(0.2, 1);
-            double scale = generator.Random(0.1, 0.5);
-            double delay = generator.RandomInt(0, 2000).Value;
-            sprite.Scale(sTime - 1000, scale);
+```csharp
+Layer2d particleLayer = generator.GetLayer2d("trademark particles", OsbLayer.Background);
+for (int index = 0; index < 50; index++)
+{
+    Sprite2d sprite = particleLayer.CreateSprite("sb/trademark/c.png", OsbOrigin.Centre);
+    sprite.Move(0, new Vector2(0, 0));
+    double radiusStart = generator.RandomInt(600, 854).Value;
+    double radiusEnd = generator.RandomInt(200, 400).Value;
+    double angle = generator.Random(0, CoreMath.TWO_PI);
 
-            sprite.Scale(
-                sTime + delay,
-                stop,
-                scale,
-                scale * generator.Random(1.5, 4)
-            );
+    Vector2 startPos = new(
+        320 + (CoreMath.Cos(angle) * radiusStart),
+        240 + (CoreMath.Sin(angle) * radiusStart)
+    );
 
-            sprite.Scale(stop, scale);
-            sprite.Color(sTime - 1000, Color4.Black);
-            sprite.Move(OsbEasing.OutSine, sTime - 1000, sTime + delay, startPos, center);
-            sprite.Move(OsbEasing.OutElastic, stop, stop + 2000, center, endPos);
-            sprite.Fade(sTime - generator.RandomInt(500, 1000).Value, sTime, 0, fade);
-            sprite.Fade(startTime - 1300, startTime - 800, fade, 0);
-            mask.Rotate(stop + 1400, CoreMath.Radians(20));
-            mask.ScaleVec(stop + 1400, new Vector2(30, (logoHeight * 0.5) + 30));
+    Vector2 center = new(
+        320 + CoreMath.Cos(angle),
+        240 + CoreMath.Sin(angle)
+    );
 
-            mask.Move(
-                OsbEasing.InOutExpo,
-                stop + 1400,
-                stop + 2900,
-                new Vector2(320 + (logoWidth / 2.7), 235),
-                new Vector2(320 - (logoWidth / 2.7), 235)
-            );
+    Vector2 endPos = new(
+        320 + (CoreMath.Cos(angle) * radiusEnd),
+        240 + (CoreMath.Sin(angle) * radiusEnd)
+    );
 
-            mask2.Rotate(stop + 2500, CoreMath.Radians(100));
-            mask2.ScaleVec(stop + 2500, new Vector2(30, (logoWidth * 0.5) + 30));
+    double fade = generator.Random(0.2, 1);
+    double scale = generator.Random(0.1, 0.5);
+    double delay = generator.RandomInt(0, 2000).Value;
+    sprite.Scale(sTime - 1000, scale);
 
-            mask2.Move(
-                OsbEasing.InOutExpo,
-                stop + 2500,
-                stop + 4000,
-                new Vector2(320, 235 - (logoHeight * 0.5)),
-                new Vector2(320, 235 + (logoHeight * 0.5))
-            );
-        }
-    }
+    sprite.Scale(
+        sTime + delay,
+        stop,
+        scale,
+        scale * generator.Random(1.5, 4)
+    );
+
+    sprite.Scale(stop, scale);
+    sprite.Color(sTime - 1000, Color4.Black);
+    sprite.Move(OsbEasing.OutSine, sTime - 1000, sTime + delay, startPos, center);
+    sprite.Move(OsbEasing.OutElastic, stop, stop + 2000, center, endPos);
+    sprite.Fade(sTime - generator.RandomInt(500, 1000).Value, sTime, 0, fade);
+    sprite.Fade(startTime - 1300, startTime - 800, fade, 0);
+    mask.Rotate(stop + 1400, CoreMath.Radians(20));
+    mask.ScaleVec(stop + 1400, new Vector2(30, (logoHeight * 0.5) + 30));
+
+    mask.Move(
+        OsbEasing.InOutExpo,
+        stop + 1400,
+        stop + 2900,
+        new Vector2(320 + (logoWidth / 2.7), 235),
+        new Vector2(320 - (logoWidth / 2.7), 235)
+    );
+
+    mask2.Rotate(stop + 2500, CoreMath.Radians(100));
+    mask2.ScaleVec(stop + 2500, new Vector2(30, (logoWidth * 0.5) + 30));
+
+    mask2.Move(
+        OsbEasing.InOutExpo,
+        stop + 2500,
+        stop + 4000,
+        new Vector2(320, 235 - (logoHeight * 0.5)),
+        new Vector2(320, 235 + (logoHeight * 0.5))
+    );
 }
 ```

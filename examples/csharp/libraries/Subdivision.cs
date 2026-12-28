@@ -20,6 +20,8 @@ public static class Subdivision
             )
         );
 
+        // Split a sprite into a grid of smaller sprites, so each piece can be projected on its own
+        // (for 3D or warps).
         object subdivided = ExampleHelpers.Attempt(
             "Subdivision.sprite",
             () =>

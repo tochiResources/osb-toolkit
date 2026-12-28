@@ -30,6 +30,7 @@ inline void addMain(Generator& generator) {
     centered.command(CommandRequestKind::Move, 0.0, Vector2{320.0, 240.0});
     centered.command(CommandRequestKind::Fade, 0.0, 0.0);
 
+    // Section times in milliseconds: the intro, the kiai sections and the outro.
     const double intro_start = 885.0;
     const double intro_start2 = 26340.0;
     const double intro_end = 59067.0;
@@ -58,6 +59,8 @@ inline void addMain(Generator& generator) {
         sprite.command(CommandRequestKind::Scale, start, scale_value);
     };
 
+    // The character art, anchored at the bottom. The intro copy sits on a background layer so the
+    // flare draws over it.
     const auto girl = [&](double start, double end, double opacity, double fade_in,
                           const std::string& layer_name, bool fade_out) {
         Layer girl_layer = generator.get_layer(
@@ -72,6 +75,8 @@ inline void addMain(Generator& generator) {
         sprite.command(CommandRequestKind::Move, start, Vector2{350.0, 480.0});
     };
 
+    // A flare that turns once over its window. With `flicker`, it dims on every beat instead of
+    // fading in.
     const auto light_flare_center = [&](double start, double end, double opacity,
                                         double fade_in, double scale_value, bool flicker,
                                         double flicker_intensity, bool fade_out) {
@@ -102,6 +107,8 @@ inline void addMain(Generator& generator) {
         sprite.command(CommandRequestKind::Move, start, Vector2{320.0, 200.0});
     };
 
+    // A flare that pulses once per beat: a loop group repeats one fade for the length of the
+    // window.
     const auto light_flare_highlight = [&](double start, double end) {
         const double opacity = 0.8;
         const double length = end - start;
@@ -117,6 +124,8 @@ inline void addMain(Generator& generator) {
         sprite.command(CommandRequestKind::Move, start, Vector2{320.0, 450.0});
     };
 
+    // Smoke clouds: each gets a random texture, size, opacity, height and drift across the screen,
+    // starting in the first half of the window.
     const auto smoke = [&](double start, double end, int cloud_count, double divider,
                            double scale_value, double opacity, const std::string& layer_name) {
         const double duration = end - start;
@@ -187,6 +196,7 @@ inline void addMain(Generator& generator) {
         }
     };
 
+    // Darkened screen edges, stretched to the widescreen playfield.
     const auto vignette = [&](double start, double end, double fade_in_time,
                               double fade_out_time) {
         Layer vignette_layer = generator.get_layer("vignette", OsbLayer::Overlay);
@@ -203,6 +213,7 @@ inline void addMain(Generator& generator) {
                                StoryboardField::Height / 1080.0});
     };
 
+    // Light rays hanging from the top edge, swinging side to side in a loop.
     const auto god_rays = [&](double start, double end, const std::string& layer_name) {
         const int light_count = 4;
         const double length = end - start;
@@ -282,6 +293,8 @@ inline void addTrademark(Generator& generator) {
     Sprite bg = layer.create_sprite("sb/trademark/p.png", OsbOrigin::Centre);
     bg.command(CommandRequestKind::Move, start_time - 10000.0, Vector2{320.0, 240.0});
     Sprite logo = layer.create_sprite("sb/trademark/tochi.png", OsbOrigin::Centre);
+
+    // The logo, a shadow copy behind it and two masks that wipe across it.
     Sprite logo2 = layer.create_sprite("sb/trademark/tochi2.png", OsbOrigin::Centre);
     Sprite mask = layer.create_sprite("sb/trademark/p.png", OsbOrigin::Centre);
     Sprite mask2 = layer.create_sprite("sb/trademark/p.png", OsbOrigin::Centre);
@@ -315,6 +328,9 @@ inline void addTrademark(Generator& generator) {
 
     const double s_time = start_time - 9000.0;
     const double stop = start_time - 7200.0;
+
+    // Particles fly in from outside the screen, gather around the logo, then burst outward when it
+    // appears.
     Layer particle_layer = generator.get_layer("trademark particles", OsbLayer::Background);
 
     for (int index = 0; index < 50; ++index) {
@@ -394,6 +410,7 @@ inline void addPulses(Generator& generator) {
     Layer foreground = generator.get_layer("pulses foreground", OsbLayer::Foreground);
     const Vector2 scale_value{StoryboardField::WidthWidescreen, StoryboardField::Height};
 
+    // A full-screen flash on each hit time that fades out.
     const auto pulse_out = [&](Layer& layer, const std::vector<double>& hits, double fade_time,
                                double fade_value, const osbtk::sdk::Color4& color_value,
                                bool additive_flag) {
@@ -414,6 +431,7 @@ inline void addPulses(Generator& generator) {
         }
     };
 
+    // A full-screen glow that fades in and ends on each hit time.
     const auto pulse_in = [&](Layer& layer, const std::vector<double>& hits, double fade_time,
                               double fade_value, const osbtk::sdk::Color4& color_value,
                               bool additive_flag) {

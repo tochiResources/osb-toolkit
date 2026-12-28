@@ -9,13 +9,14 @@ import { cameraContext } from '../helpers';
 
 const client = createClient();
 
+// Resolve the camera's orientation (where it looks and which way is up) from its context.
 function main(): void {
-  const orientation = client.orientation.resolve({
-    orientation: { mode: 'legacy', axis: 'unitX' },
-    context: cameraContext,
-  });
+    const orientation = client.orientation.resolve({
+        orientation: { mode: 'legacy', axis: 'unitX' },
+        context: cameraContext,
+    });
 
-  console.log(orientation);
+    console.log(orientation);
 }
 
 main();

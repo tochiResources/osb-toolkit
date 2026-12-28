@@ -19,6 +19,8 @@ int main() {
         osbtk::osb_client::CurveOptions curve_options;
         curve_options.curve = line;
 
+        // Measure the curve: bounding box and length, then the point, tangent, normal and curvature
+        // halfway along (t = 0.5).
         const osbtk::sdk::Box2 bounds = osbtk::osb_client::Curve::bounding_box(curve_options);
 
         examples::print_field("bounds", "{\"min\":{\"x\":" + std::to_string(bounds.min.x) +
@@ -39,6 +41,8 @@ int main() {
         osbtk::osb_client::CurveSampleOptions sample_options;
         sample_options.curve = line;
         sample_options.count = 9;
+
+        // `sample` returns evenly spaced points; `flatten` turns the curve into a polyline.
         const osbtk::sdk::PointList sample = osbtk::osb_client::Curve::sample(sample_options);
         examples::print_field("sample", static_cast<int>(sample.points.size()));
 
@@ -50,6 +54,8 @@ int main() {
         osbtk::osb_client::CurveDistanceOptions distance_options;
         distance_options.curve = line;
         distance_options.point = {50.0, 20.0};
+
+        // Distance from a point to the curve, and the curve offset sideways by a distance.
         examples::print_field("distance", osbtk::osb_client::Curve::distance_to(distance_options));
 
         osbtk::osb_client::CurveOffsetOptions offset_options;
@@ -68,6 +74,8 @@ int main() {
         arc_options.sweep_angle = 180.0;
         arc_options.count = 9;
 
+        // Shape builders: an arc from a center, radius and angles, and an ellipse from its two
+        // radii.
         examples::print_field(
             "arc",
             static_cast<int>(osbtk::osb_client::Curve::arc(arc_options).points.size())
@@ -91,6 +99,7 @@ int main() {
         intersect_options.b2 = {10.0, 0.0};
 
         examples::print_field(
+            // Where two line segments cross.
             "intersection",
             osbtk::osb_client::Curve::line_intersect(intersect_options)
         );
@@ -98,6 +107,8 @@ int main() {
         osbtk::osb_client::FitOptions fit_options;
         fit_options.points = sample.points;
         fit_options.tolerance = 0.5;
+
+        // `fit` turns points back into a smooth bezier curve within a tolerance.
         const osbtk::sdk::Json fit = osbtk::osb_client::Curve::fit(fit_options);
         examples::print_field("fit", static_cast<int>(fit.at("curves").array().size()));
 
@@ -106,6 +117,7 @@ int main() {
         stroke_options.width = 2.0;
         stroke_options.closed = false;
 
+        // `stroke` outlines a polyline at a width, giving the shape a sprite would cover.
         examples::print_field("stroke",
                               static_cast<int>(
                                   osbtk::osb_client::Curve::stroke(stroke_options).points.size()
@@ -121,6 +133,9 @@ int main() {
         boolean_options.subject = subject;
         boolean_options.clip = clip;
         boolean_options.operation = osbtk::sdk::BooleanOperation::Intersection;
+
+        // Polygon boolean operations (union, intersection, difference) between a subject and a clip
+        // shape.
         const osbtk::sdk::Json boolean_result = osbtk::osb_client::Curve::boolean(boolean_options);
 
         examples::print_field("boolean",

@@ -32,6 +32,7 @@ func main() {
 	layer := osb.OSBLAYER_FOREGROUND
 	rootName := "root3d"
 
+	// A 3D scene is a tree of nodes; each passes its transform on to its children.
 	node, _, err := sceneClient.CreateNode(ctx, options.Node3dCreateOptions{
 		Layer: &layer,
 		Name:  &rootName,
@@ -43,6 +44,8 @@ func main() {
 
 	origin := int32(4)
 
+	// Leaves come from one of the scene's 3D layers and are projected through the camera when
+	// baked.
 	layer3d, _, err := sceneClient.GetLayer3d(ctx, options.LayerHandleOptions{
 		Name: helpers.Ptr("main"),
 	})
@@ -140,6 +143,8 @@ func main() {
 
 	var scene osb.Scene
 	scene.SetScene3d(sceneValue)
+
+	// Bake the scene into storyboard sprites.
 	baked, _, err := sb.GenerateScene(ctx, options.SceneGenerateOptions{Scene: scene})
 	if err != nil {
 		panic(err)

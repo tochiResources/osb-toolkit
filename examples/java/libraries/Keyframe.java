@@ -35,6 +35,8 @@ public final class Keyframe {
 
         Map<String, Object> results =
                 Examples.map(
+                        // A channel is a list of timed values. `alignKeyframes` snaps the times to
+                        // a beat length; `easeKeyframes` sets the easing between them.
                         "align",
                                 moe.tochi.osbtk.client.core.Keyframe.alignKeyframes(
                                         KeyframeAlignKeyframesOptions.builder()
@@ -49,6 +51,7 @@ public final class Keyframe {
                                                 .easing(OsbEasing.OUT_QUAD)
                                                 .build()),
 
+                        // `flatten` collapses the values to one (here their mean).
                         "flatten",
                                 moe.tochi.osbtk.client.core.Keyframe.flatten(
                                         KeyframeFlattenOptions.builder()
@@ -56,6 +59,9 @@ public final class Keyframe {
                                                 .mode(FlattenMode.MEAN)
                                                 .build()),
 
+                        // `loopKeyframes` and `repeatKeyframes` play the channel `count` times;
+                        // `mergeKeyframes` joins two channels; `mirror` reflects the times around a
+                        // pivot.
                         "loop",
                                 moe.tochi.osbtk.client.core.Keyframe.loopKeyframes(
                                         KeyframeLoopKeyframesOptions.builder()
@@ -84,6 +90,8 @@ public final class Keyframe {
                                                 .delta(10.0)
                                                 .build()),
 
+                        // Generators: `pulse` builds a wave from an amplitude and frequency;
+                        // `scatter` and `stagger` build seeded or evenly delayed values.
                         "pulse",
                                 moe.tochi.osbtk.client.core.Keyframe.pulse(
                                         KeyframePulseOptions.builder()
@@ -91,6 +99,8 @@ public final class Keyframe {
                                                 .frequency(2.0)
                                                 .build()),
 
+                        // `randomize` replaces the values with seeded random ones between min and
+                        // max.
                         "randomize",
                                 moe.tochi.osbtk.client.core.Keyframe.randomize(
                                         KeyframeRandomizeOptions.builder()
@@ -107,6 +117,9 @@ public final class Keyframe {
                                                 .count(2)
                                                 .build()),
 
+                        // `resampleKeyframes` evaluates the channel at `count` even times;
+                        // `simplifyKeyframes` drops keys the curve does not need within a
+                        // tolerance; `smoothKeyframes` averages over a window.
                         "resample",
                                 moe.tochi.osbtk.client.core.Keyframe.resampleKeyframes(
                                         KeyframeResampleKeyframesOptions.builder()

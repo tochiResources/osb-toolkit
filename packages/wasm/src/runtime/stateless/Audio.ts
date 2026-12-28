@@ -7,10 +7,10 @@ import { invoke } from '../wasm.js';
  * Stateless `Audio` bridge operations.
  */
 export class Audio {
-  /**
-   * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
-   */
-  static fft(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Audio.fft' });
-  }
+    /**
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
+     */
+    static fft(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Audio.fft' });
+    }
 }

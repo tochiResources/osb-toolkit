@@ -28,6 +28,7 @@ func main() {
 		panic(err)
 	}
 
+	// Evaluate a named easing, or a custom cubic bezier one, at a progress from 0 to 1.
 	eased, _, err := client.Easing.ApplyEasing(ctx, options.ApplyEasingOptions{
 		Easing: osb.OSBEASING_IN_QUAD,
 		T:      0.5,
@@ -46,6 +47,8 @@ func main() {
 		panic(err)
 	}
 
+	// Origins: the offset an origin puts on a sprite of a given size, and whether a sprite is on
+	// screen.
 	originVector, _, err := client.Origin.GetOriginVector(ctx, options.OriginGetOriginVectorOptions{
 		Origin: osb.OSBORIGIN_CENTRE,
 		Width:  100,

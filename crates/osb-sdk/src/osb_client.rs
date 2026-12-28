@@ -59436,7 +59436,11 @@ impl Optimize {
         options: impl Into<OptimizeStoryboardOptions>,
     ) -> Result<models::OptimizeResult, Error> {
         let options: OptimizeStoryboardOptions = options.into();
-        crate::Client::optimize_storyboard(options.storyboard, options.options)
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Optimize.optimizeStoryboard"));
+        }
+        crate::client::call::<models::OptimizeResult>(request)
     }
 
     /// Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
@@ -65240,6 +65244,278 @@ impl<'a> Group<'a> {
         self.sb
             .exec(json!({ "op": "Group.timeRange", "layer": self.handle.layer }))
     }
+
+    /// Adds a move command to the group.
+    pub fn move_(
+        &mut self,
+        easing: impl Into<models::EasingValue>,
+        start_time: f64,
+        end_time: f64,
+        start: models::Vector2,
+        end: models::Vector2,
+    ) -> Result<(), Error> {
+        self.push_command(
+            "move",
+            easing.into(),
+            start_time,
+            end_time,
+            json!(start),
+            json!(end),
+            None,
+        )
+    }
+
+    /// Adds a horizontal move command to the group.
+    pub fn move_x(
+        &mut self,
+        easing: impl Into<models::EasingValue>,
+        start_time: f64,
+        end_time: f64,
+        start: f64,
+        end: f64,
+    ) -> Result<(), Error> {
+        self.push_command(
+            "moveX",
+            easing.into(),
+            start_time,
+            end_time,
+            json!(start),
+            json!(end),
+            None,
+        )
+    }
+
+    /// Adds a vertical move command to the group.
+    pub fn move_y(
+        &mut self,
+        easing: impl Into<models::EasingValue>,
+        start_time: f64,
+        end_time: f64,
+        start: f64,
+        end: f64,
+    ) -> Result<(), Error> {
+        self.push_command(
+            "moveY",
+            easing.into(),
+            start_time,
+            end_time,
+            json!(start),
+            json!(end),
+            None,
+        )
+    }
+
+    /// Adds a uniform scale command to the group.
+    pub fn scale(
+        &mut self,
+        easing: impl Into<models::EasingValue>,
+        start_time: f64,
+        end_time: f64,
+        start: f64,
+        end: f64,
+    ) -> Result<(), Error> {
+        self.push_command(
+            "scale",
+            easing.into(),
+            start_time,
+            end_time,
+            json!(start),
+            json!(end),
+            None,
+        )
+    }
+
+    /// Adds a per-axis scale command to the group.
+    pub fn scale_vec(
+        &mut self,
+        easing: impl Into<models::EasingValue>,
+        start_time: f64,
+        end_time: f64,
+        start: models::Vector2,
+        end: models::Vector2,
+    ) -> Result<(), Error> {
+        self.push_command(
+            "scaleVec",
+            easing.into(),
+            start_time,
+            end_time,
+            json!(start),
+            json!(end),
+            None,
+        )
+    }
+
+    /// Adds a rotation command (radians) to the group.
+    pub fn rotate(
+        &mut self,
+        easing: impl Into<models::EasingValue>,
+        start_time: f64,
+        end_time: f64,
+        start: f64,
+        end: f64,
+    ) -> Result<(), Error> {
+        self.push_command(
+            "rotate",
+            easing.into(),
+            start_time,
+            end_time,
+            json!(start),
+            json!(end),
+            None,
+        )
+    }
+
+    /// Adds a fade (opacity) command to the group.
+    pub fn fade(
+        &mut self,
+        easing: impl Into<models::EasingValue>,
+        start_time: f64,
+        end_time: f64,
+        start: f64,
+        end: f64,
+    ) -> Result<(), Error> {
+        self.push_command(
+            "fade",
+            easing.into(),
+            start_time,
+            end_time,
+            json!(start),
+            json!(end),
+            None,
+        )
+    }
+
+    /// Adds an RGB color command to the group.
+    pub fn color(
+        &mut self,
+        easing: impl Into<models::EasingValue>,
+        start_time: f64,
+        end_time: f64,
+        start: models::Color4,
+        end: models::Color4,
+    ) -> Result<(), Error> {
+        self.push_command(
+            "color",
+            easing.into(),
+            start_time,
+            end_time,
+            json!(start),
+            json!(end),
+            None,
+        )
+    }
+
+    /// Adds a hue/saturation/brightness color command to the group.
+    pub fn color_hsb(
+        &mut self,
+        easing: impl Into<models::EasingValue>,
+        start_time: f64,
+        end_time: f64,
+        start: models::Color4,
+        end: models::Color4,
+    ) -> Result<(), Error> {
+        self.push_command(
+            "colorHsb",
+            easing.into(),
+            start_time,
+            end_time,
+            json!(start),
+            json!(end),
+            None,
+        )
+    }
+
+    /// Adds an origin-offset (anchor) command to the group.
+    pub fn anchor(
+        &mut self,
+        easing: impl Into<models::EasingValue>,
+        start_time: f64,
+        end_time: f64,
+        start: models::Vector2,
+        end: models::Vector2,
+    ) -> Result<(), Error> {
+        self.push_command(
+            "anchor",
+            easing.into(),
+            start_time,
+            end_time,
+            json!(start),
+            json!(end),
+            None,
+        )
+    }
+
+    /// Adds a `parameter` command (additive blending or a flip) to the group.
+    pub fn parameter(
+        &mut self,
+        easing: impl Into<models::EasingValue>,
+        start_time: f64,
+        end_time: f64,
+        parameter: models::ParameterType,
+    ) -> Result<(), Error> {
+        self.push_command(
+            "parameter",
+            easing.into(),
+            start_time,
+            end_time,
+            json!(1.0),
+            json!(1.0),
+            Some(parameter),
+        )
+    }
+
+    /// Makes the group additive between `start_time` and `end_time`.
+    pub fn additive(&mut self, start_time: f64, end_time: f64) -> Result<(), Error> {
+        self.parameter(
+            models::OsbEasing::None,
+            start_time,
+            end_time,
+            models::ParameterType::Additive,
+        )
+    }
+
+    /// Flips the group horizontally between `start_time` and `end_time`.
+    pub fn flip_h(&mut self, start_time: f64, end_time: f64) -> Result<(), Error> {
+        self.parameter(
+            models::OsbEasing::None,
+            start_time,
+            end_time,
+            models::ParameterType::FlipHorizontal,
+        )
+    }
+
+    /// Flips the group vertically between `start_time` and `end_time`.
+    pub fn flip_v(&mut self, start_time: f64, end_time: f64) -> Result<(), Error> {
+        self.parameter(
+            models::OsbEasing::None,
+            start_time,
+            end_time,
+            models::ParameterType::FlipVertical,
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn push_command(
+        &mut self,
+        kind: &str,
+        easing: models::EasingValue,
+        start_time: f64,
+        end_time: f64,
+        start: Value,
+        end: Value,
+        parameter: Option<models::ParameterType>,
+    ) -> Result<(), Error> {
+        let mut request = json!({
+            "op": "Group.command", "layer": self.handle.layer,
+            "kind": kind, "easing": easing, "startTime": start_time, "endTime": end_time,
+            "start": start, "end": end,
+        });
+        if let Some(parameter) = parameter {
+            request["parameter"] = json!(parameter);
+        }
+        let _: models::OkResult = self.sb.exec(request)?;
+        Ok(())
+    }
 }
 
 impl crate::Disposable for Group<'_> {
@@ -65962,6 +66238,278 @@ impl<'a> Sprite<'a> {
             .cloned()
             .unwrap_or(serde_json::Value::Null);
         Ok(serde_json::from_value::<String>(value)?)
+    }
+
+    /// Adds a move command to the sprite.
+    pub fn move_(
+        &mut self,
+        easing: impl Into<models::EasingValue>,
+        start_time: f64,
+        end_time: f64,
+        start: models::Vector2,
+        end: models::Vector2,
+    ) -> Result<(), Error> {
+        self.push_command(
+            "move",
+            easing.into(),
+            start_time,
+            end_time,
+            json!(start),
+            json!(end),
+            None,
+        )
+    }
+
+    /// Adds a horizontal move command to the sprite.
+    pub fn move_x(
+        &mut self,
+        easing: impl Into<models::EasingValue>,
+        start_time: f64,
+        end_time: f64,
+        start: f64,
+        end: f64,
+    ) -> Result<(), Error> {
+        self.push_command(
+            "moveX",
+            easing.into(),
+            start_time,
+            end_time,
+            json!(start),
+            json!(end),
+            None,
+        )
+    }
+
+    /// Adds a vertical move command to the sprite.
+    pub fn move_y(
+        &mut self,
+        easing: impl Into<models::EasingValue>,
+        start_time: f64,
+        end_time: f64,
+        start: f64,
+        end: f64,
+    ) -> Result<(), Error> {
+        self.push_command(
+            "moveY",
+            easing.into(),
+            start_time,
+            end_time,
+            json!(start),
+            json!(end),
+            None,
+        )
+    }
+
+    /// Adds a uniform scale command to the sprite.
+    pub fn scale(
+        &mut self,
+        easing: impl Into<models::EasingValue>,
+        start_time: f64,
+        end_time: f64,
+        start: f64,
+        end: f64,
+    ) -> Result<(), Error> {
+        self.push_command(
+            "scale",
+            easing.into(),
+            start_time,
+            end_time,
+            json!(start),
+            json!(end),
+            None,
+        )
+    }
+
+    /// Adds a per-axis scale command to the sprite.
+    pub fn scale_vec(
+        &mut self,
+        easing: impl Into<models::EasingValue>,
+        start_time: f64,
+        end_time: f64,
+        start: models::Vector2,
+        end: models::Vector2,
+    ) -> Result<(), Error> {
+        self.push_command(
+            "scaleVec",
+            easing.into(),
+            start_time,
+            end_time,
+            json!(start),
+            json!(end),
+            None,
+        )
+    }
+
+    /// Adds a rotation command (radians) to the sprite.
+    pub fn rotate(
+        &mut self,
+        easing: impl Into<models::EasingValue>,
+        start_time: f64,
+        end_time: f64,
+        start: f64,
+        end: f64,
+    ) -> Result<(), Error> {
+        self.push_command(
+            "rotate",
+            easing.into(),
+            start_time,
+            end_time,
+            json!(start),
+            json!(end),
+            None,
+        )
+    }
+
+    /// Adds a fade (opacity) command to the sprite.
+    pub fn fade(
+        &mut self,
+        easing: impl Into<models::EasingValue>,
+        start_time: f64,
+        end_time: f64,
+        start: f64,
+        end: f64,
+    ) -> Result<(), Error> {
+        self.push_command(
+            "fade",
+            easing.into(),
+            start_time,
+            end_time,
+            json!(start),
+            json!(end),
+            None,
+        )
+    }
+
+    /// Adds an RGB color command to the sprite.
+    pub fn color(
+        &mut self,
+        easing: impl Into<models::EasingValue>,
+        start_time: f64,
+        end_time: f64,
+        start: models::Color4,
+        end: models::Color4,
+    ) -> Result<(), Error> {
+        self.push_command(
+            "color",
+            easing.into(),
+            start_time,
+            end_time,
+            json!(start),
+            json!(end),
+            None,
+        )
+    }
+
+    /// Adds a hue/saturation/brightness color command to the sprite.
+    pub fn color_hsb(
+        &mut self,
+        easing: impl Into<models::EasingValue>,
+        start_time: f64,
+        end_time: f64,
+        start: models::Color4,
+        end: models::Color4,
+    ) -> Result<(), Error> {
+        self.push_command(
+            "colorHsb",
+            easing.into(),
+            start_time,
+            end_time,
+            json!(start),
+            json!(end),
+            None,
+        )
+    }
+
+    /// Adds an origin-offset (anchor) command to the sprite.
+    pub fn anchor(
+        &mut self,
+        easing: impl Into<models::EasingValue>,
+        start_time: f64,
+        end_time: f64,
+        start: models::Vector2,
+        end: models::Vector2,
+    ) -> Result<(), Error> {
+        self.push_command(
+            "anchor",
+            easing.into(),
+            start_time,
+            end_time,
+            json!(start),
+            json!(end),
+            None,
+        )
+    }
+
+    /// Adds a `parameter` command (additive blending or a flip) to the sprite.
+    pub fn parameter(
+        &mut self,
+        easing: impl Into<models::EasingValue>,
+        start_time: f64,
+        end_time: f64,
+        parameter: models::ParameterType,
+    ) -> Result<(), Error> {
+        self.push_command(
+            "parameter",
+            easing.into(),
+            start_time,
+            end_time,
+            json!(1.0),
+            json!(1.0),
+            Some(parameter),
+        )
+    }
+
+    /// Makes the sprite additive between `start_time` and `end_time`.
+    pub fn additive(&mut self, start_time: f64, end_time: f64) -> Result<(), Error> {
+        self.parameter(
+            models::OsbEasing::None,
+            start_time,
+            end_time,
+            models::ParameterType::Additive,
+        )
+    }
+
+    /// Flips the sprite horizontally between `start_time` and `end_time`.
+    pub fn flip_h(&mut self, start_time: f64, end_time: f64) -> Result<(), Error> {
+        self.parameter(
+            models::OsbEasing::None,
+            start_time,
+            end_time,
+            models::ParameterType::FlipHorizontal,
+        )
+    }
+
+    /// Flips the sprite vertically between `start_time` and `end_time`.
+    pub fn flip_v(&mut self, start_time: f64, end_time: f64) -> Result<(), Error> {
+        self.parameter(
+            models::OsbEasing::None,
+            start_time,
+            end_time,
+            models::ParameterType::FlipVertical,
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn push_command(
+        &mut self,
+        kind: &str,
+        easing: models::EasingValue,
+        start_time: f64,
+        end_time: f64,
+        start: Value,
+        end: Value,
+        parameter: Option<models::ParameterType>,
+    ) -> Result<(), Error> {
+        let mut request = json!({
+            "op": "Sprite.command", "layer": self.handle.layer, "sprite": self.handle.sprite,
+            "kind": kind, "easing": easing, "startTime": start_time, "endTime": end_time,
+            "start": start, "end": end,
+        });
+        if let Some(parameter) = parameter {
+            request["parameter"] = json!(parameter);
+        }
+        let _: models::OkResult = self.sb.exec(request)?;
+        Ok(())
     }
 }
 

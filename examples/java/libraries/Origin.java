@@ -23,6 +23,9 @@ public final class Origin {
                                 Examples.attempt(
                                         "Origin.call",
                                         () ->
+
+                                                // Resolve an origin to an anchor point (0 to 1 on
+                                                // each axis), in 2D and 3D.
                                                 moe.tochi.osbtk.client.core.Origin.call(
                                                         "origin.resolveAnchor",
                                                         Map.of(
@@ -35,6 +38,8 @@ public final class Origin {
                                                                 "height",
                                                                 100.0))),
 
+                        // The offset from a sprite's top-left corner to its origin point, for a
+                        // sprite of the given size.
                         "getOriginVector",
                                 moe.tochi.osbtk.client.core.Origin.getOriginVector(
                                         OriginGetOriginVectorOptions.builder()
@@ -43,6 +48,8 @@ public final class Origin {
                                                 .height(100.0)
                                                 .build()),
 
+                        // Whether a sprite at a position, size and rotation shows on the widescreen
+                        // playfield.
                         "inScreenBounds",
                                 moe.tochi.osbtk.client.core.Origin.inScreenBounds(
                                         OriginInScreenBoundsOptions.builder()

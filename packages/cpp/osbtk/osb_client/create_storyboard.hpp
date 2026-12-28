@@ -43,22 +43,6 @@ auto create_storyboard(const Library& library, const StoryboardOptions& options,
     return callback(*guard.runtime);
 }
 
-/// Creates a runtime using the legacy SDK storyboard options.
-template <typename Callback>
-auto create_storyboard(const Library& library, const sdk::StoryboardOptions& options, Callback&& callback)
-    -> decltype(callback(std::declval<Generator&>())) {
-    StoryboardOptions converted;
-    converted.width = options.width;
-    converted.height = options.height;
-    converted.dispose = options.dispose;
-    converted.filesystem = options.filesystem.empty()
-        ? std::optional<sdk::FilesystemContext>(sdk::FilesystemContext::Native)
-        : options.filesystem == "memory"
-            ? std::optional<sdk::FilesystemContext>(sdk::FilesystemContext::Memory)
-            : std::optional<sdk::FilesystemContext>(sdk::FilesystemContext::Native);
-    return create_storyboard(library, converted, std::forward<Callback>(callback));
-}
-
 /// Creates a runtime of `width` by `height` pixels, runs `callback` with it and
 /// destroys the runtime afterwards, including when `callback` throws.
 template <typename Callback>

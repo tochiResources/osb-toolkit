@@ -137,22 +137,6 @@ export default defineConfig({
                                     with: { 'dotnet-version': '8.0.x\n10.0.x' },
                                 },
                                 {
-                                    uses: 'actions/setup-go@v7',
-                                    with: {
-                                        'go-version': '1.25.x',
-                                        'cache-dependency-path': 'packages/go/go.sum',
-                                    },
-                                },
-                                {
-                                    uses: 'actions/setup-java@v6',
-                                    with: {
-                                        distribution: 'temurin',
-                                        'java-version': '25',
-                                        cache: 'maven',
-                                        'cache-dependency-path': 'packages/java/pom.xml',
-                                    },
-                                },
-                                {
                                     uses: 'stCarolas/setup-maven@v5',
                                     with: { 'maven-version': '3.9.9' },
                                 },
@@ -164,7 +148,28 @@ export default defineConfig({
                                 // Caches each compiled crate in the Actions cache; unlike a
                                 // `target/` cache it needs no checkout, so it can run here.
                                 { uses: 'mozilla-actions/sccache-action@v0.0.9' },
+                            ],
+                            // Setups that cache against a lockfile run after the checkout, so the
+                            // file is there to hash.
+                            afterCheckout: [
+                                {
+                                    uses: 'actions/setup-go@v7',
+                                    with: {
+                                        'go-version': '1.25.x',
+                                        'cache-dependency-path': 'packages/go/go.sum\nexamples/go/go.sum',
+                                    },
+                                },
+                                {
+                                    uses: 'actions/setup-java@v6',
+                                    with: {
+                                        distribution: 'temurin',
+                                        'java-version': '25',
+                                        cache: 'maven',
+                                        'cache-dependency-path': 'packages/java/pom.xml',
+                                    },
+                                },
                                 nugetCache(),
+                                cargoRegistryCache(),
                             ],
                             after: [
                                 { run: 'dotnet tool restore' },
@@ -213,6 +218,7 @@ export default defineConfig({
     fmt: viteFmt({
         vscode,
         oxc: {
+            tabWidth: 4,
             ignorePatterns: [
                 ...DEFAULT_FMT_IGNORE_PATTERNS,
                 '**/vite.config.ts',
@@ -282,8 +288,21 @@ function nugetCache() {
         uses: 'actions/cache@v5',
         with: {
             path: '~/.nuget/packages',
-            key: 'nuget-${{ runner.os }}-${{ github.run_id }}',
+            key: "nuget-${{ runner.os }}-${{ hashFiles('packages/csharp/**/*.csproj', 'examples/csharp/**/*.csproj') }}",
             'restore-keys': 'nuget-${{ runner.os }}-',
+        },
+    };
+}
+
+/** The crates downloaded from crates.io; sccache already keeps the compiled ones. */
+function cargoRegistryCache() {
+    return {
+        name: 'Cache Cargo registry',
+        uses: 'actions/cache@v5',
+        with: {
+            path: '~/.cargo/registry/index\n~/.cargo/registry/cache\n~/.cargo/git/db',
+            key: "cargo-registry-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'examples/rust/Cargo.lock') }}",
+            'restore-keys': 'cargo-registry-${{ runner.os }}-',
         },
     };
 }

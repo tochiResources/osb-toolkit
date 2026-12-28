@@ -34,6 +34,7 @@ def main() -> None:
         sort_sprites=False,
     )
 
+    # Each flag turns on one optimization pass; the rest stay off for this example.
     optimized_osb = client.optimize.optimize_osb(OSB, optimize_options)
     optimized_osu = client.optimize.optimize_osu(OSU)
     # Plain export (no optimization) lives on IO.
@@ -43,6 +44,7 @@ def main() -> None:
         Storyboard(layers=[]), exportSettings=ExportSettings(useFloatForMove=True)
     )
 
+    # `optimizeStoryboard` optimizes a storyboard object and writes it as `.osb` text.
     optimized_storyboard = client.optimize.optimize_storyboard(
         Storyboard(layers=[]),
         optimize_options,

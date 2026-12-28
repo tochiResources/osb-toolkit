@@ -26,6 +26,8 @@ public final class Procedural {
         try {
             Path shapeOutput = root.resolve("shape.png");
 
+            // Generate procedural sprite pieces from a source image: here a 2x2 grid projected
+            // through the camera, written to the output folder.
             Object proceduralResult =
                     Examples.attempt(
                             "Procedural.generate",

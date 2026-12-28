@@ -33,8 +33,9 @@ mod helpers;
 use helpers::{attempt, create_temp_root, describe, OSU};
 use osb_sdk::io;
 
-use osb_sdk::models::{
-    AudioDurationResult, BitmapInfo, GeneratorContextInfo, ScalarResult, Storyboard, StringResult,
+use osb_sdk::models::{BitmapInfo, OsbLayer};
+use osb_sdk::osb_client::{
+    FftFrequencyOptions, GeneratorContextOptions, GeneratorGenerateOptions, LayerHandleOptions,
 };
 
 use serde_json::json;
@@ -49,90 +50,87 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     io::write_string(&osu_path, OSU)?;
     let project_file = project.join("project.txt");
     io::write_string(&project_file, "project metadata")?;
+    let osb_path = root.join("import.osb");
+    io::write_string(
+        &osb_path,
+        "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,1000,0,1\n",
+    )?;
 
     let project_text = project.to_string_lossy().to_string();
     let mapset_text = mapset.to_string_lossy().to_string();
 
-    let summary = osb_sdk::create_storyboard(
+    let summary = osb_sdk::osb_client::create_storyboard(
         |sb| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
-            let _: GeneratorContextInfo = sb.exec(json!({
-                "op": "Generator.configureContext",
-                "projectPath": project_text,
-                "mapsetPath": mapset_text,
-            }))?;
+            sb.configure_context(GeneratorContextOptions {
+                project_path: Some(project_text.clone()),
+                mapset_path: Some(mapset_text.clone()),
+                ..GeneratorContextOptions::default()
+            })?;
 
-            let generated: Storyboard = sb.exec(json!({ "op": "Generator.generate" }))?;
-            let parent = sb.get_layer("Foreground")?;
-            let group_handle = sb.create_group(&parent)?;
+            let generated = sb.generate(GeneratorGenerateOptions::default())?;
 
-            let created_layer =
-                sb.get_layer_with_osb_layer("Lyrics", Some(osb_sdk::models::OsbLayer::Overlay))?;
+            // Layer and group clients borrow the generator, so keep only their handles here.
+            let parent = sb.get_layer("Foreground")?.handle();
+            let group_handle = sb.create_group("Foreground")?.handle();
 
-            let got_layer = sb.get_layer("Lyrics")?;
+            let created_layer = sb
+                .get_layer(LayerHandleOptions {
+                    name: Some("Lyrics".into()),
+                    osb_layer: Some(OsbLayer::Overlay),
+                    ..LayerHandleOptions::default()
+                })?
+                .handle();
+
+            let got_layer = sb.get_layer("Lyrics")?.handle();
 
             // Import an existing `.osb` into the storyboard being built.
-            let imported = sb.import_osb(
-                "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,1000,0,1\n",
-            )?;
+            let imported = sb.import_osb(osb_path.to_string_lossy().to_string())?;
 
             let storyboard = sb.storyboard()?;
             let sprite_count = sb.sprite_count()?;
 
             // Audio helpers: the track length and its spectrum.
-            let audio_duration: AudioDurationResult =
-                sb.exec(json!({ "op": "Generator.audioDuration" }))?;
+            let audio_duration = sb.audio_duration()?;
 
-            let audio_duration = audio_duration.audio_duration;
-
-            let generator_fft_frequency: ScalarResult = sb.exec(json!({
-                "op": "Audio.getFftFrequency",
-                "customFrequency": 1000.0,
-            }))?;
+            let generator_fft_frequency =
+                sb.create_audio()?.get_fft_frequency(FftFrequencyOptions {
+                    custom_frequency: Some(1000.0),
+                    ..FftFrequencyOptions::default()
+                })?;
 
             // Mapset and project files: read text files and load bitmaps relative to each folder.
+            let describe_bitmap = |bitmap: BitmapInfo| {
+                format!("found={} {}x{}", bitmap.found, bitmap.width, bitmap.height)
+            };
+
             let mapset_result = attempt("Generator.loadMapset", || {
-                sb.exec::<osb_sdk::models::BeatmapsResult>(json!({
-                    "op": "Generator.loadMapset",
-                    "path": mapset_text,
-                }))
-                .map(|result| result.count.to_string())
-                .map_err(|error| error.to_string())
+                sb.load_mapset(mapset_text.clone())
+                    .map(|result| result.count.to_string())
+                    .map_err(|error| error.to_string())
             });
 
             let mapset_file = attempt("Generator.readMapsetFile", || {
-                sb.exec::<StringResult>(json!({
-                    "op": "Generator.readMapsetFile",
-                    "path": "map.osu",
-                }))
-                .map(|result| result.value.len().to_string())
-                .map_err(|error| error.to_string())
+                sb.read_mapset_file("map.osu".to_string())
+                    .map(|text| text.len().to_string())
+                    .map_err(|error| error.to_string())
             });
 
             let mapset_bitmap = attempt("Generator.getMapsetBitmap", || {
-                sb.exec::<BitmapInfo>(json!({
-                    "op": "Generator.getMapsetBitmap",
-                    "path": "bg.png",
-                }))
-                .map(|bitmap| format!("found={} {}x{}", bitmap.found, bitmap.width, bitmap.height))
-                .map_err(|error| error.to_string())
+                sb.get_mapset_bitmap("bg.png".to_string())
+                    .map(describe_bitmap)
+                    .map_err(|error| error.to_string())
             });
 
             let project_bitmap = attempt("Generator.getProjectBitmap", || {
-                sb.exec::<BitmapInfo>(json!({
-                    "op": "Generator.getProjectBitmap",
-                    "path": "project.txt",
-                }))
-                .map(|bitmap| format!("found={} {}x{}", bitmap.found, bitmap.width, bitmap.height))
-                .map_err(|error| error.to_string())
+                sb.get_project_bitmap("project.txt".to_string())
+                    .map(describe_bitmap)
+                    .map_err(|error| error.to_string())
             });
 
             let any_bitmap = attempt("Generator.getBitmap", || {
-                sb.exec::<BitmapInfo>(json!({
-                    "op": "Generator.getBitmap",
-                    "path": osu_path.to_string_lossy(),
-                }))
-                .map(|bitmap| format!("found={} {}x{}", bitmap.found, bitmap.width, bitmap.height))
-                .map_err(|error| error.to_string())
+                sb.get_bitmap(osu_path.to_string_lossy().to_string())
+                    .map(describe_bitmap)
+                    .map_err(|error| error.to_string())
             });
 
             let summary = json!({
@@ -141,11 +139,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 "layerHandle": parent.layer,
                 "createdLayer": created_layer.layer,
                 "gotLayer": got_layer.layer,
-                "imported": imported.sprite_count,
+                "imported": imported,
                 "storyboard": storyboard.layers.len(),
                 "spriteCount": sprite_count,
                 "audioDuration": audio_duration,
-                "generatorFftFrequency": generator_fft_frequency.value,
+                "generatorFftFrequency": generator_fft_frequency,
                 "mapset": describe(&mapset_result),
                 "mapsetFileBytes": describe(&mapset_file),
                 "mapsetBitmap": describe(&mapset_bitmap),
@@ -173,8 +171,9 @@ mod helpers;
 use helpers::{attempt, create_temp_root, describe, OSU};
 use osb_sdk::io;
 
-use osb_sdk::models::{
-    AudioDurationResult, BitmapInfo, GeneratorContextInfo, ScalarResult, Storyboard, StringResult,
+use osb_sdk::models::{BitmapInfo, OsbLayer};
+use osb_sdk::osb_client::{
+    FftFrequencyOptions, GeneratorContextOptions, GeneratorGenerateOptions, LayerHandleOptions,
 };
 
 use serde_json::json;
@@ -189,34 +188,47 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     io::write_string(&osu_path, OSU)?;
     let project_file = project.join("project.txt");
     io::write_string(&project_file, "project metadata")?;
+    let osb_path = root.join("import.osb");
+    io::write_string(
+        &osb_path,
+        "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,1000,0,1\n",
+    )?;
 
     let project_text = project.to_string_lossy().to_string();
     let mapset_text = mapset.to_string_lossy().to_string();
 
-    let summary = osb_sdk::create_storyboard(
+    let summary = osb_sdk::osb_client::create_storyboard(
         |sb| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
-            let _: GeneratorContextInfo = sb.exec(json!({
-                "op": "Generator.configureContext",
-                "projectPath": project_text,
-                "mapsetPath": mapset_text,
-            }))?;
+            sb.configure_context(GeneratorContextOptions {
+                project_path: Some(project_text.clone()),
+                mapset_path: Some(mapset_text.clone()),
+                ..GeneratorContextOptions::default()
+            })?;
 
-            let generated: Storyboard = sb.exec(json!({ "op": "Generator.generate" }))?;
-            let parent = sb.get_layer("Foreground")?;
-            let group_handle = sb.create_group(&parent)?;
+            let generated = sb.generate(GeneratorGenerateOptions::default())?;
+```
 
-            let created_layer =
-                sb.get_layer_with_osb_layer("Lyrics", Some(osb_sdk::models::OsbLayer::Overlay))?;
+Layer and group clients borrow the generator, so keep only their handles here.
 
-            let got_layer = sb.get_layer("Lyrics")?;
+```rust
+let parent = sb.get_layer("Foreground")?.handle();
+let group_handle = sb.create_group("Foreground")?.handle();
+
+let created_layer = sb
+    .get_layer(LayerHandleOptions {
+        name: Some("Lyrics".into()),
+        osb_layer: Some(OsbLayer::Overlay),
+        ..LayerHandleOptions::default()
+    })?
+    .handle();
+
+let got_layer = sb.get_layer("Lyrics")?.handle();
 ```
 
 Import an existing `.osb` into the storyboard being built.
 
 ```rust
-let imported = sb.import_osb(
-    "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,1000,0,1\n",
-)?;
+let imported = sb.import_osb(osb_path.to_string_lossy().to_string())?;
 
 let storyboard = sb.storyboard()?;
 let sprite_count = sb.sprite_count()?;
@@ -225,63 +237,50 @@ let sprite_count = sb.sprite_count()?;
 Audio helpers: the track length and its spectrum.
 
 ```rust
-let audio_duration: AudioDurationResult =
-    sb.exec(json!({ "op": "Generator.audioDuration" }))?;
+let audio_duration = sb.audio_duration()?;
 
-let audio_duration = audio_duration.audio_duration;
-
-let generator_fft_frequency: ScalarResult = sb.exec(json!({
-    "op": "Audio.getFftFrequency",
-    "customFrequency": 1000.0,
-}))?;
+let generator_fft_frequency =
+    sb.create_audio()?.get_fft_frequency(FftFrequencyOptions {
+        custom_frequency: Some(1000.0),
+        ..FftFrequencyOptions::default()
+    })?;
 ```
 
 Mapset and project files: read text files and load bitmaps relative to each folder.
 
 ```rust
+        let describe_bitmap = |bitmap: BitmapInfo| {
+            format!("found={} {}x{}", bitmap.found, bitmap.width, bitmap.height)
+        };
+
         let mapset_result = attempt("Generator.loadMapset", || {
-            sb.exec::<osb_sdk::models::BeatmapsResult>(json!({
-                "op": "Generator.loadMapset",
-                "path": mapset_text,
-            }))
-            .map(|result| result.count.to_string())
-            .map_err(|error| error.to_string())
+            sb.load_mapset(mapset_text.clone())
+                .map(|result| result.count.to_string())
+                .map_err(|error| error.to_string())
         });
 
         let mapset_file = attempt("Generator.readMapsetFile", || {
-            sb.exec::<StringResult>(json!({
-                "op": "Generator.readMapsetFile",
-                "path": "map.osu",
-            }))
-            .map(|result| result.value.len().to_string())
-            .map_err(|error| error.to_string())
+            sb.read_mapset_file("map.osu".to_string())
+                .map(|text| text.len().to_string())
+                .map_err(|error| error.to_string())
         });
 
         let mapset_bitmap = attempt("Generator.getMapsetBitmap", || {
-            sb.exec::<BitmapInfo>(json!({
-                "op": "Generator.getMapsetBitmap",
-                "path": "bg.png",
-            }))
-            .map(|bitmap| format!("found={} {}x{}", bitmap.found, bitmap.width, bitmap.height))
-            .map_err(|error| error.to_string())
+            sb.get_mapset_bitmap("bg.png".to_string())
+                .map(describe_bitmap)
+                .map_err(|error| error.to_string())
         });
 
         let project_bitmap = attempt("Generator.getProjectBitmap", || {
-            sb.exec::<BitmapInfo>(json!({
-                "op": "Generator.getProjectBitmap",
-                "path": "project.txt",
-            }))
-            .map(|bitmap| format!("found={} {}x{}", bitmap.found, bitmap.width, bitmap.height))
-            .map_err(|error| error.to_string())
+            sb.get_project_bitmap("project.txt".to_string())
+                .map(describe_bitmap)
+                .map_err(|error| error.to_string())
         });
 
         let any_bitmap = attempt("Generator.getBitmap", || {
-            sb.exec::<BitmapInfo>(json!({
-                "op": "Generator.getBitmap",
-                "path": osu_path.to_string_lossy(),
-            }))
-            .map(|bitmap| format!("found={} {}x{}", bitmap.found, bitmap.width, bitmap.height))
-            .map_err(|error| error.to_string())
+            sb.get_bitmap(osu_path.to_string_lossy().to_string())
+                .map(describe_bitmap)
+                .map_err(|error| error.to_string())
         });
 
         let summary = json!({
@@ -290,11 +289,11 @@ Mapset and project files: read text files and load bitmaps relative to each fold
             "layerHandle": parent.layer,
             "createdLayer": created_layer.layer,
             "gotLayer": got_layer.layer,
-            "imported": imported.sprite_count,
+            "imported": imported,
             "storyboard": storyboard.layers.len(),
             "spriteCount": sprite_count,
             "audioDuration": audio_duration,
-            "generatorFftFrequency": generator_fft_frequency.value,
+            "generatorFftFrequency": generator_fft_frequency,
             "mapset": describe(&mapset_result),
             "mapsetFileBytes": describe(&mapset_file),
             "mapsetBitmap": describe(&mapset_bitmap),

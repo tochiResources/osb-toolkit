@@ -260,16 +260,23 @@ fn render_gpu(
             if scale.x == 0.0 || scale.y == 0.0 {
                 continue;
             }
+            let Some((cache_name, _)) = textures.get_entry(key) else {
+                continue;
+            };
             let index = match texture_indices.get(key) {
                 Some(&index) => index,
                 None => {
                     let index = gpu_textures.len();
                     texture_indices.insert(key.to_string(), index);
-                    gpu_textures.push(osb_gpu::SpriteTexture::new(
-                        texture.width,
-                        texture.height,
-                        &texture.pixels,
-                    ));
+                    // Uploaded once per texture store, not on every frame.
+                    gpu_textures.push(
+                        osb_gpu::SpriteTexture::new(
+                            texture.width,
+                            texture.height,
+                            &texture.pixels,
+                        )
+                        .cached(textures.id(), cache_name),
+                    );
                     index
                 }
             };

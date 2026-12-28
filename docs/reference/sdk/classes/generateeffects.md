@@ -44,18 +44,18 @@ Create a configured `4-Color Gradient` Generate effect model with EffectCraft's 
 
 ```ts [TypeScript]
 const result = GenerateEffects.create4ColorGradient(
-  positionsColorsPoint1,
-  positionsColorsColor1,
-  positionsColorsPoint2,
-  positionsColorsColor2,
-  positionsColorsPoint3,
-  positionsColorsColor3,
-  positionsColorsPoint4,
-  positionsColorsColor4,
-  blend,
-  jitter,
-  opacity,
-  blendingMode
+    positionsColorsPoint1,
+    positionsColorsColor1,
+    positionsColorsPoint2,
+    positionsColorsColor2,
+    positionsColorsPoint3,
+    positionsColorsColor3,
+    positionsColorsPoint4,
+    positionsColorsColor4,
+    blend,
+    jitter,
+    opacity,
+    blendingMode
 );
 ```
 
@@ -116,30 +116,30 @@ Create a configured `Advanced Lightning` Generate effect model with EffectCraft'
 
 ```ts [TypeScript]
 const result = GenerateEffects.createAdvancedLightning(
-  lightningType,
-  origin,
-  direction,
-  conductivityState,
-  coreSettingsCoreRadius,
-  coreSettingsCoreOpacity,
-  coreSettingsCoreColor,
-  glowSettingsGlowRadius,
-  glowSettingsGlowOpacity,
-  glowSettingsGlowColor,
-  turbulence,
-  forking,
-  decay,
-  decayMainCore,
-  alphaObstacle,
-  compositeOnOriginal,
-  expertSettingsComplexity,
-  expertSettingsMinForkDistance,
-  expertSettingsTerminationThreshold,
-  expertSettingsMainCoreCollisionOnly,
-  expertSettingsFractalType,
-  expertSettingsCoreDrain,
-  expertSettingsForkStrength,
-  expertSettingsForkVariation
+    lightningType,
+    origin,
+    direction,
+    conductivityState,
+    coreSettingsCoreRadius,
+    coreSettingsCoreOpacity,
+    coreSettingsCoreColor,
+    glowSettingsGlowRadius,
+    glowSettingsGlowOpacity,
+    glowSettingsGlowColor,
+    turbulence,
+    forking,
+    decay,
+    decayMainCore,
+    alphaObstacle,
+    compositeOnOriginal,
+    expertSettingsComplexity,
+    expertSettingsMinForkDistance,
+    expertSettingsTerminationThreshold,
+    expertSettingsMainCoreCollisionOnly,
+    expertSettingsFractalType,
+    expertSettingsCoreDrain,
+    expertSettingsForkStrength,
+    expertSettingsForkVariation
 );
 ```
 
@@ -212,29 +212,29 @@ Create a configured `Audio Spectrum` Generate effect model with EffectCraft's pa
 
 ```ts [TypeScript]
 const result = GenerateEffects.createAudioSpectrum(
-  audioLayer,
-  startPoint,
-  endPoint,
-  path,
-  usePolarPath,
-  startFrequency,
-  endFrequency,
-  frequencyBands,
-  maximumHeight,
-  audioDuration,
-  audioOffset,
-  thickness,
-  softness,
-  insideColor,
-  outsideColor,
-  blendOverlappingColors,
-  hueInterpolation,
-  dynamicHuePhase,
-  colorSymmetry,
-  displayOptions,
-  sideOptions,
-  durationAveraging,
-  compositeOnOriginal
+    audioLayer,
+    startPoint,
+    endPoint,
+    path,
+    usePolarPath,
+    startFrequency,
+    endFrequency,
+    frequencyBands,
+    maximumHeight,
+    audioDuration,
+    audioOffset,
+    thickness,
+    softness,
+    insideColor,
+    outsideColor,
+    blendOverlappingColors,
+    hueInterpolation,
+    dynamicHuePhase,
+    colorSymmetry,
+    displayOptions,
+    sideOptions,
+    durationAveraging,
+    compositeOnOriginal
 );
 ```
 
@@ -306,23 +306,23 @@ Create a configured `Audio Waveform` Generate effect model with EffectCraft's pa
 
 ```ts [TypeScript]
 const result = GenerateEffects.createAudioWaveform(
-  audioLayer,
-  startPoint,
-  endPoint,
-  path,
-  usePolarPath,
-  displayedSamples,
-  maximumHeight,
-  audioDuration,
-  audioOffset,
-  thickness,
-  softness,
-  randomSeed,
-  insideColor,
-  outsideColor,
-  waveformOptions,
-  displayOptions,
-  compositeOnOriginal
+    audioLayer,
+    startPoint,
+    endPoint,
+    path,
+    usePolarPath,
+    displayedSamples,
+    maximumHeight,
+    audioDuration,
+    audioOffset,
+    thickness,
+    softness,
+    randomSeed,
+    insideColor,
+    outsideColor,
+    waveformOptions,
+    displayOptions,
+    compositeOnOriginal
 );
 ```
 
@@ -388,17 +388,17 @@ Create a configured `Beam` Generate effect model with EffectCraft's parameters a
 
 ```ts [TypeScript]
 const result = GenerateEffects.createBeam(
-  startPoint,
-  endPoint,
-  length,
-  time,
-  startThickness,
-  endThickness,
-  softness,
-  insideColor,
-  outsideColor,
-  perspective3d,
-  compositeOnOriginal
+    startPoint,
+    endPoint,
+    length,
+    time,
+    startThickness,
+    endThickness,
+    softness,
+    insideColor,
+    outsideColor,
+    perspective3d,
+    compositeOnOriginal
 );
 ```
 
@@ -458,20 +458,20 @@ Create a configured `Cell Pattern` Generate effect model with EffectCraft's para
 
 ```ts [TypeScript]
 const result = GenerateEffects.createCellPattern(
-  cellPattern,
-  invert,
-  contrast,
-  overflow,
-  disperse,
-  size,
-  offset,
-  tilingOptionsEnableTiling,
-  tilingOptionsCellsHorizontal,
-  tilingOptionsCellsVertical,
-  evolution,
-  evolutionOptionsCycleEvolution,
-  evolutionOptionsCycle,
-  evolutionOptionsRandomSeed
+    cellPattern,
+    invert,
+    contrast,
+    overflow,
+    disperse,
+    size,
+    offset,
+    tilingOptionsEnableTiling,
+    tilingOptionsCellsHorizontal,
+    tilingOptionsCellsVertical,
+    evolution,
+    evolutionOptionsCycleEvolution,
+    evolutionOptionsCycle,
+    evolutionOptionsRandomSeed
 );
 ```
 
@@ -534,16 +534,16 @@ Create a configured `Checkerboard` Generate effect model with EffectCraft's para
 
 ```ts [TypeScript]
 const result = GenerateEffects.createCheckerboard(
-  anchor,
-  sizeFrom,
-  corner,
-  width,
-  height,
-  featherFeatherWidth,
-  featherFeatherHeight,
-  color,
-  opacity,
-  blendingMode
+    anchor,
+    sizeFrom,
+    corner,
+    width,
+    height,
+    featherFeatherWidth,
+    featherFeatherHeight,
+    color,
+    opacity,
+    blendingMode
 );
 ```
 
@@ -602,17 +602,17 @@ Create a configured `Circle` Generate effect model with EffectCraft's parameters
 
 ```ts [TypeScript]
 const result = GenerateEffects.createCircle(
-  center,
-  radius,
-  edge,
-  edgeRadius,
-  thickness,
-  featherFeather,
-  featherFeatherInner,
-  invert,
-  color,
-  opacity,
-  blendingMode
+    center,
+    radius,
+    edge,
+    edgeRadius,
+    thickness,
+    featherFeather,
+    featherFeatherInner,
+    invert,
+    color,
+    opacity,
+    blendingMode
 );
 ```
 
@@ -672,14 +672,14 @@ Create a configured `Ellipse` Generate effect model with EffectCraft's parameter
 
 ```ts [TypeScript]
 const result = GenerateEffects.createEllipse(
-  center,
-  width,
-  height,
-  thickness,
-  softness,
-  insideColor,
-  outsideColor,
-  compositeOnOriginal
+    center,
+    width,
+    height,
+    thickness,
+    softness,
+    insideColor,
+    outsideColor,
+    compositeOnOriginal
 );
 ```
 
@@ -736,11 +736,11 @@ Create a configured `Eyedropper Fill` Generate effect model with EffectCraft's p
 
 ```ts [TypeScript]
 const result = GenerateEffects.createEyedropperFill(
-  samplePoint,
-  sampleRadius,
-  averagePixelColors,
-  maintainOriginalAlpha,
-  blendWithOriginal
+    samplePoint,
+    sampleRadius,
+    averagePixelColors,
+    maintainOriginalAlpha,
+    blendWithOriginal
 );
 ```
 
@@ -794,13 +794,13 @@ Create a configured `Fill` Generate effect model with EffectCraft's parameters a
 
 ```ts [TypeScript]
 const result = GenerateEffects.createFill(
-  fillMask,
-  allMasks,
-  color,
-  invert,
-  horizontalFeather,
-  verticalFeather,
-  opacity
+    fillMask,
+    allMasks,
+    color,
+    invert,
+    horizontalFeather,
+    verticalFeather,
+    opacity
 );
 ```
 
@@ -856,27 +856,27 @@ Create a configured `Fractal` Generate effect model with EffectCraft's parameter
 
 ```ts [TypeScript]
 const result = GenerateEffects.createFractal(
-  setChoice,
-  equation,
-  mandelbrotMandelbrotX,
-  mandelbrotMandelbrotY,
-  mandelbrotMandelbrotMagnification,
-  mandelbrotMandelbrotEscapeLimit,
-  juliaJuliaX,
-  juliaJuliaY,
-  juliaJuliaMagnification,
-  juliaJuliaEscapeLimit,
-  postInversionOffsetPostInversionX,
-  postInversionOffsetPostInversionY,
-  fractalColorOverlay,
-  fractalColorTransparency,
-  fractalColorPalette,
-  fractalColorHue,
-  fractalColorCycleSteps,
-  fractalColorCycleOffset,
-  fractalColorEdgeHighlight,
-  highQualitySettingsSamplingMethod,
-  highQualitySettingsSamplingFactor
+    setChoice,
+    equation,
+    mandelbrotMandelbrotX,
+    mandelbrotMandelbrotY,
+    mandelbrotMandelbrotMagnification,
+    mandelbrotMandelbrotEscapeLimit,
+    juliaJuliaX,
+    juliaJuliaY,
+    juliaJuliaMagnification,
+    juliaJuliaEscapeLimit,
+    postInversionOffsetPostInversionX,
+    postInversionOffsetPostInversionY,
+    fractalColorOverlay,
+    fractalColorTransparency,
+    fractalColorPalette,
+    fractalColorHue,
+    fractalColorCycleSteps,
+    fractalColorCycleOffset,
+    fractalColorEdgeHighlight,
+    highQualitySettingsSamplingMethod,
+    highQualitySettingsSamplingFactor
 );
 ```
 
@@ -946,13 +946,13 @@ Create a configured `Gradient Ramp` Generate effect model with EffectCraft's par
 
 ```ts [TypeScript]
 const result = GenerateEffects.createGradientRamp(
-  start,
-  startColor,
-  end,
-  endColor,
-  shape,
-  scatter,
-  blend
+    start,
+    startColor,
+    end,
+    endColor,
+    shape,
+    scatter,
+    blend
 );
 ```
 
@@ -1008,18 +1008,18 @@ Create a configured `Grid` Generate effect model with EffectCraft's parameters a
 
 ```ts [TypeScript]
 const result = GenerateEffects.createGrid(
-  anchor,
-  sizeFrom,
-  corner,
-  width,
-  height,
-  border,
-  featherFeatherWidth,
-  featherFeatherHeight,
-  invertGrid,
-  color,
-  opacity,
-  blendingMode
+    anchor,
+    sizeFrom,
+    corner,
+    width,
+    height,
+    border,
+    featherFeatherWidth,
+    featherFeatherHeight,
+    invertGrid,
+    color,
+    opacity,
+    blendingMode
 );
 ```
 
@@ -1080,14 +1080,14 @@ Create a configured `Lens Flare` Generate effect model with EffectCraft's parame
 
 ```ts [TypeScript]
 const result = GenerateEffects.createLensFlare(
-  flareCenter,
-  flareBrightness,
-  lensType,
-  blendWithOriginal,
-  spikeRotation,
-  spikeLength,
-  flareColor,
-  spikeColor
+    flareCenter,
+    flareBrightness,
+    lensType,
+    blendWithOriginal,
+    spikeRotation,
+    spikeLength,
+    flareColor,
+    spikeColor
 );
 ```
 
@@ -1144,16 +1144,16 @@ Create a configured `Light Rays` Generate effect model with EffectCraft's parame
 
 ```ts [TypeScript]
 const result = GenerateEffects.createLightRays(
-  intensity,
-  center,
-  radius,
-  warpSoftness,
-  shape,
-  direction,
-  colorFromSource,
-  allowBrightening,
-  color,
-  transferMode
+    intensity,
+    center,
+    radius,
+    warpSoftness,
+    shape,
+    direction,
+    colorFromSource,
+    allowBrightening,
+    color,
+    transferMode
 );
 ```
 
@@ -1212,15 +1212,15 @@ Create a configured `Light Sweep` Generate effect model with EffectCraft's param
 
 ```ts [TypeScript]
 const result = GenerateEffects.createLightSweep(
-  center,
-  direction,
-  shape,
-  width,
-  sweepIntensity,
-  edgeIntensity,
-  edgeThickness,
-  lightColor,
-  lightReceptionMode
+    center,
+    direction,
+    shape,
+    width,
+    sweepIntensity,
+    edgeIntensity,
+    edgeThickness,
+    lightColor,
+    lightReceptionMode
 );
 ```
 
@@ -1278,28 +1278,28 @@ Create a configured `Paint Beads` Generate effect model with EffectCraft's param
 
 ```ts [TypeScript]
 const result = GenerateEffects.createPaintBeads(
-  brushPosition,
-  strokeWidth,
-  density,
-  timeSpan,
-  reflection,
-  strength,
-  style,
-  wobbleWidth,
-  wobbleHeight,
-  wobbleSpeed,
-  lightUsing,
-  lightLightIntensity,
-  lightLightColor,
-  lightLightType,
-  lightLightHeight,
-  lightLightPosition,
-  lightLightDirection,
-  shadingAmbient,
-  shadingDiffuse,
-  shadingSpecular,
-  shadingRoughness,
-  shadingMetal
+    brushPosition,
+    strokeWidth,
+    density,
+    timeSpan,
+    reflection,
+    strength,
+    style,
+    wobbleWidth,
+    wobbleHeight,
+    wobbleSpeed,
+    lightUsing,
+    lightLightIntensity,
+    lightLightColor,
+    lightLightType,
+    lightLightHeight,
+    lightLightPosition,
+    lightLightDirection,
+    shadingAmbient,
+    shadingDiffuse,
+    shadingSpecular,
+    shadingRoughness,
+    shadingMetal
 );
 ```
 
@@ -1370,18 +1370,18 @@ Create a configured `Paint Bucket` Generate effect model with EffectCraft's para
 
 ```ts [TypeScript]
 const result = GenerateEffects.createPaintBucket(
-  fillPoint,
-  fillSelector,
-  tolerance,
-  viewThreshold,
-  stroke,
-  featherSoftness,
-  spreadRadius,
-  strokeWidth,
-  invertFill,
-  color,
-  opacity,
-  blendingMode
+    fillPoint,
+    fillSelector,
+    tolerance,
+    viewThreshold,
+    stroke,
+    featherSoftness,
+    spreadRadius,
+    strokeWidth,
+    invertFill,
+    color,
+    opacity,
+    blendingMode
 );
 ```
 
@@ -1442,13 +1442,13 @@ Create a configured `Radial Light Burst` Generate effect model with EffectCraft'
 
 ```ts [TypeScript]
 const result = GenerateEffects.createRadialLightBurst(
-  center,
-  intensity,
-  rayLength,
-  burst,
-  haloAlpha,
-  setColor,
-  color
+    center,
+    intensity,
+    rayLength,
+    burst,
+    haloAlpha,
+    setColor,
+    color
 );
 ```
 
@@ -1504,39 +1504,39 @@ Create a configured `Radio Waves` Generate effect model with EffectCraft's param
 
 ```ts [TypeScript]
 const result = GenerateEffects.createRadioWaves(
-  producerPoint,
-  parametersAreSetAt,
-  renderQuality,
-  waveType,
-  polygonSides,
-  polygonCurveSize,
-  polygonCurvyness,
-  polygonStar,
-  polygonStarDepth,
-  imageContourSourceLayer,
-  imageContourSourceCenter,
-  imageContourValueChannel,
-  imageContourInvertInput,
-  imageContourValueThreshold,
-  imageContourPreBlur,
-  imageContourTolerance,
-  imageContourContour,
-  waveMaskMask,
-  waveMotionFrequency,
-  waveMotionExpansion,
-  waveMotionOrientation,
-  waveMotionDirection,
-  waveMotionVelocity,
-  waveMotionSpin,
-  waveMotionLifespan,
-  waveMotionReflection,
-  waveStrokeProfile,
-  waveStrokeColor,
-  waveStrokeOpacity,
-  waveStrokeFadeInTime,
-  waveStrokeFadeOutTime,
-  waveStrokeStartWidth,
-  waveStrokeEndWidth
+    producerPoint,
+    parametersAreSetAt,
+    renderQuality,
+    waveType,
+    polygonSides,
+    polygonCurveSize,
+    polygonCurvyness,
+    polygonStar,
+    polygonStarDepth,
+    imageContourSourceLayer,
+    imageContourSourceCenter,
+    imageContourValueChannel,
+    imageContourInvertInput,
+    imageContourValueThreshold,
+    imageContourPreBlur,
+    imageContourTolerance,
+    imageContourContour,
+    waveMaskMask,
+    waveMotionFrequency,
+    waveMotionExpansion,
+    waveMotionOrientation,
+    waveMotionDirection,
+    waveMotionVelocity,
+    waveMotionSpin,
+    waveMotionLifespan,
+    waveMotionReflection,
+    waveStrokeProfile,
+    waveStrokeColor,
+    waveStrokeOpacity,
+    waveStrokeFadeInTime,
+    waveStrokeFadeOutTime,
+    waveStrokeStartWidth,
+    waveStrokeEndWidth
 );
 ```
 
@@ -1618,31 +1618,31 @@ Create a configured `Scribble` Generate effect model with EffectCraft's paramete
 
 ```ts [TypeScript]
 const result = GenerateEffects.createScribble(
-  scribble,
-  mask,
-  fillType,
-  edgeOptionsEdgeWidth,
-  edgeOptionsEndCap,
-  edgeOptionsJoin,
-  edgeOptionsMiterLimit,
-  color,
-  opacity,
-  angle,
-  strokeWidth,
-  strokeOptionsCurviness,
-  strokeOptionsCurvinessVariation,
-  strokeOptionsSpacing,
-  strokeOptionsSpacingVariation,
-  strokeOptionsPathOverlap,
-  strokeOptionsPathOverlapVariation,
-  start,
-  end,
-  startEndApplyTo,
-  fillPathsSequentially,
-  wiggleType,
-  wigglesPerSecond,
-  randomSeed,
-  composite
+    scribble,
+    mask,
+    fillType,
+    edgeOptionsEdgeWidth,
+    edgeOptionsEndCap,
+    edgeOptionsJoin,
+    edgeOptionsMiterLimit,
+    color,
+    opacity,
+    angle,
+    strokeWidth,
+    strokeOptionsCurviness,
+    strokeOptionsCurvinessVariation,
+    strokeOptionsSpacing,
+    strokeOptionsSpacingVariation,
+    strokeOptionsPathOverlap,
+    strokeOptionsPathOverlapVariation,
+    start,
+    end,
+    startEndApplyTo,
+    fillPathsSequentially,
+    wiggleType,
+    wigglesPerSecond,
+    randomSeed,
+    composite
 );
 ```
 
@@ -1716,17 +1716,17 @@ Create a configured `Stroke` Generate effect model with EffectCraft's parameters
 
 ```ts [TypeScript]
 const result = GenerateEffects.createStroke(
-  path,
-  allMasks,
-  strokeSequentially,
-  color,
-  brushSize,
-  brushHardness,
-  opacity,
-  start,
-  end,
-  spacing,
-  paintStyle
+    path,
+    allMasks,
+    strokeSequentially,
+    color,
+    brushSize,
+    brushHardness,
+    opacity,
+    start,
+    end,
+    spacing,
+    paintStyle
 );
 ```
 
@@ -1786,32 +1786,32 @@ Create a configured `Vegas` Generate effect model with EffectCraft's parameters 
 
 ```ts [TypeScript]
 const result = GenerateEffects.createVegas(
-  stroke,
-  inputLayer,
-  invertInput,
-  ifLayerSizesDiffer,
-  channel,
-  threshold,
-  preBlur,
-  tolerance,
-  renderMode,
-  selectedContour,
-  shorterContoursHave,
-  path,
-  segments,
-  length,
-  segmentDistribution,
-  rotation,
-  randomPhase,
-  randomSeed,
-  blendMode,
-  color,
-  width,
-  hardness,
-  startOpacity,
-  midpointOpacity,
-  midpointPosition,
-  endOpacity
+    stroke,
+    inputLayer,
+    invertInput,
+    ifLayerSizesDiffer,
+    channel,
+    threshold,
+    preBlur,
+    tolerance,
+    renderMode,
+    selectedContour,
+    shorterContoursHave,
+    path,
+    segments,
+    length,
+    segmentDistribution,
+    rotation,
+    randomPhase,
+    randomSeed,
+    blendMode,
+    color,
+    width,
+    hardness,
+    startOpacity,
+    midpointOpacity,
+    midpointPosition,
+    endOpacity
 );
 ```
 
@@ -1886,14 +1886,14 @@ Create a configured `Woven Threads` Generate effect model with EffectCraft's par
 
 ```ts [TypeScript]
 const result = GenerateEffects.createWovenThreads(
-  width,
-  height,
-  overlaps,
-  direction,
-  center,
-  coverage,
-  shadowing,
-  texture
+    width,
+    height,
+    overlaps,
+    direction,
+    center,
+    coverage,
+    shadowing,
+    texture
 );
 ```
 
@@ -1950,16 +1950,16 @@ Create a configured `Write-on` Generate effect model with EffectCraft's paramete
 
 ```ts [TypeScript]
 const result = GenerateEffects.createWriteOn(
-  brushPosition,
-  color,
-  brushSize,
-  brushHardness,
-  brushOpacity,
-  strokeLength,
-  brushSpacing,
-  paintTimeProperties,
-  brushTimeProperties,
-  paintStyle
+    brushPosition,
+    color,
+    brushSize,
+    brushHardness,
+    brushOpacity,
+    strokeLength,
+    brushSpacing,
+    paintTimeProperties,
+    brushTimeProperties,
+    paintStyle
 );
 ```
 

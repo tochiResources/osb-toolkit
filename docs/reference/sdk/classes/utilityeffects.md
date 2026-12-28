@@ -75,13 +75,13 @@ Create a configured `Cineon Converter` Utility effect model with EffectCraft's p
 
 ```ts [TypeScript]
 const result = UtilityEffects.createCineonConverter(
-  conversionType,
-  tenBitBlackPoint,
-  internalBlackPoint,
-  tenBitWhitePoint,
-  internalWhitePoint,
-  gamma,
-  highlightRolloff
+    conversionType,
+    tenBitBlackPoint,
+    internalBlackPoint,
+    tenBitWhitePoint,
+    internalWhitePoint,
+    gamma,
+    highlightRolloff
 );
 ```
 
@@ -137,13 +137,13 @@ Create a configured `Color Profile Converter` Utility effect model with EffectCr
 
 ```ts [TypeScript]
 const result = UtilityEffects.createColorProfileConverter(
-  inputProfile,
-  linearizeInputProfile,
-  outputProfile,
-  linearizeOutputProfile,
-  intent,
-  useBlackPointCompensation,
-  sceneRefCompensation
+    inputProfile,
+    linearizeInputProfile,
+    outputProfile,
+    linearizeOutputProfile,
+    intent,
+    useBlackPointCompensation,
+    sceneRefCompensation
 );
 ```
 
@@ -199,20 +199,20 @@ Create a configured `Face Measurements` Utility effect model with EffectCraft's 
 
 ```ts [TypeScript]
 const result = UtilityEffects.createFaceMeasurements(
-  headPositionX,
-  headPositionY,
-  headScale,
-  headOrientationX,
-  headOrientationY,
-  headOrientationZ,
-  leftEyeOpenness,
-  rightEyeOpenness,
-  leftEyebrowRaise,
-  rightEyebrowRaise,
-  mouthOpenness,
-  mouthWidth,
-  mouthOffsetX,
-  mouthOffsetY
+    headPositionX,
+    headPositionY,
+    headScale,
+    headOrientationX,
+    headOrientationY,
+    headOrientationZ,
+    leftEyeOpenness,
+    rightEyeOpenness,
+    leftEyebrowRaise,
+    rightEyebrowRaise,
+    mouthOpenness,
+    mouthWidth,
+    mouthOffsetX,
+    mouthOffsetY
 );
 ```
 
@@ -275,32 +275,32 @@ Create a configured `Face Track Points` Utility effect model with EffectCraft's 
 
 ```ts [TypeScript]
 const result = UtilityEffects.createFaceTrackPoints(
-  leftEyebrowInner,
-  leftEyebrowMiddle,
-  leftEyebrowOuter,
-  rightEyebrowInner,
-  rightEyebrowMiddle,
-  rightEyebrowOuter,
-  leftEyeInner,
-  leftEyeOuter,
-  leftEyeTop,
-  leftEyeBottom,
-  leftPupil,
-  rightEyeInner,
-  rightEyeOuter,
-  rightEyeTop,
-  rightEyeBottom,
-  rightPupil,
-  noseTip,
-  leftNostril,
-  rightNostril,
-  mouthLeft,
-  mouthRight,
-  mouthTop,
-  mouthBottom,
-  chin,
-  leftJaw,
-  rightJaw
+    leftEyebrowInner,
+    leftEyebrowMiddle,
+    leftEyebrowOuter,
+    rightEyebrowInner,
+    rightEyebrowMiddle,
+    rightEyebrowOuter,
+    leftEyeInner,
+    leftEyeOuter,
+    leftEyeTop,
+    leftEyeBottom,
+    leftPupil,
+    rightEyeInner,
+    rightEyeOuter,
+    rightEyeTop,
+    rightEyeBottom,
+    rightPupil,
+    noseTip,
+    leftNostril,
+    rightNostril,
+    mouthLeft,
+    mouthRight,
+    mouthTop,
+    mouthBottom,
+    chin,
+    leftJaw,
+    rightJaw
 );
 ```
 

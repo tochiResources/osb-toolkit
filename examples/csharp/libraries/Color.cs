@@ -32,6 +32,7 @@ public static class Color
         static Vector4 Vec(double x, double y, double z, double w) => new(w: w, x: x, y: y, z: z);
         var results = new
         {
+            // Hue: `adjustHue` and `rotateHue` turn the color around the color wheel by degrees.
             adjustHue = tochiRes.osbTK.Client.Core.Color.AdjustHue(
                 new ColorAdjustHueOptions { Color = rgb, Degrees = 120 }
             ),
@@ -61,10 +62,13 @@ public static class Color
                 new JObject { ["color"] = JToken.FromObject(rgb) }
             ),
 
+            // `complement`, `grayscale` and `invert` need only the color.
             complement = tochiRes.osbTK.Client.Core.Color.Complement(
                 new ColorComplementOptions { Color = rgb }
             ),
 
+            // `lighten`, `darken`, `saturate` and `desaturate` move one HSL component by an amount
+            // from 0 to 1.
             darken = tochiRes.osbTK.Client.Core.Color.Darken(
                 new ColorDarkenOptions { Color = rgb, Amount = 0.2 }
             ),
@@ -77,6 +81,8 @@ public static class Color
                 new ColorFadeOptions { Color = rgb, Alpha = 0.2 }
             ),
 
+            // Alpha: `fade` and `withAlpha` set it, `fadeIn`/`opacify` raise it and
+            // `fadeOut`/`transparentize` lower it.
             fadeIn = tochiRes.osbTK.Client.Core.Color.FadeIn(
                 new ColorFadeInOptions { Color = rgb, Amount = 0.2 }
             ),
@@ -85,10 +91,14 @@ public static class Color
                 new ColorFadeOutOptions { Color = rgb, Amount = 0.2 }
             ),
 
+            // Color spaces: `toSpace` converts to HSL or another space and `fromSpace` back, the
+            // components held in x, y, z and w.
             fromSpace = tochiRes.osbTK.Client.Core.Color.FromSpace(
                 new ColorFromSpaceOptions { Value = Vec(1, 0, 0, 1), Space = ColorSpace.Rgb }
             ),
 
+            // A gradient samples its color stops at a position from 0 to 1; `gradientChannel` bakes
+            // it into keyframes over a time range.
             gradient = tochiRes.osbTK.Client.Core.Color.Gradient(
                 new ColorGradientOptions { Stops = stops, T = 0.5, Space = ColorSpace.Rgb }
             ),
@@ -115,10 +125,14 @@ public static class Color
                 new ColorLightenOptions { Color = rgb, Amount = 0.2 }
             ),
 
+            // `mix` blends toward another color by a weight; `shade` and `tint` blend toward black
+            // and white.
             mix = tochiRes.osbTK.Client.Core.Color.Mix(
                 new ColorMixOptions { Color = rgb, Other = blue, Weight = 0.5 }
             ),
 
+            // `offset` adds to and `scale` multiplies the components in the given space; the
+            // `...Channel` forms change every keyframe of a color channel.
             offset = tochiRes.osbTK.Client.Core.Color.Offset(
                 new ColorOffsetOptions
                 {
@@ -141,6 +155,8 @@ public static class Color
                 new ColorOpacifyOptions { Color = rgb, Amount = 0.2 }
             ),
 
+            // `randomize` picks each component between min and max from a seed, so the same seed
+            // gives the same color.
             randomize = tochiRes.osbTK.Client.Core.Color.Randomize(
                 new ColorRandomizeOptions
                 {
@@ -187,6 +203,7 @@ public static class Color
                 }
             ),
 
+            // `setComponent` replaces one component by index (0 = red).
             setComponent = tochiRes.osbTK.Client.Core.Color.SetComponent(
                 new ColorSetComponentOptions { Color = rgb, Component = 0, Value = 0.5 }
             ),

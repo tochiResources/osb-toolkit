@@ -23,6 +23,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ..Default::default()
     };
 
+    // Each flag turns on one optimization pass; the rest stay off for this example.
     let optimized_osb = osb_sdk::osb_client::Optimize::optimize_osb(OptimizeRequestOptions {
         text: OSB.to_string(),
         options: optimize_options.clone(),
@@ -39,6 +40,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         export_settings: None,
     })?;
 
+    // `optimizeStoryboard` optimizes a storyboard object and writes it as `.osb` text.
     let optimized_storyboard =
         osb_sdk::osb_client::Optimize::optimize_storyboard(OptimizeStoryboardOptions {
             storyboard: Storyboard { layers: Vec::new() },

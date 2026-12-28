@@ -22,11 +22,13 @@ public static class Audio
             {
                 using var audio = sb.CreateAudio();
 
+                // The audio spectrum (FFT) of a file, reduced to a few magnitudes.
                 object audioFft = ExampleHelpers.Attempt(
                     "Audio.fft",
                     () => audio.Fft(new FftOptions { Path = wavPath, Magnitudes = 4 })
                 );
 
+                // The frequency, in Hz, that the FFT bins are measured against.
                 object audioFrequency = ExampleHelpers.Attempt(
                     "Audio.getFftFrequency",
                     () =>

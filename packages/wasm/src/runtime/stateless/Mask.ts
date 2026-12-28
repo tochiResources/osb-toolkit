@@ -7,17 +7,17 @@ import { invoke } from '../wasm.js';
  * Stateless `Mask` bridge operations.
  */
 export class Mask {
-  /**
-   * Mask every sprite of a storyboard layer.
-   */
-  static layer(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Mask.layer' });
-  }
+    /**
+     * Mask every sprite of a storyboard layer.
+     */
+    static layer(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Mask.layer' });
+    }
 
-  /**
-   * Mask a sprite with a rect, ellipse, polygon or alpha-ramp region by resampling its fades. The report says when only a bake can clip it.
-   */
-  static sprite(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Mask.sprite' });
-  }
+    /**
+     * Mask a sprite with a rect, ellipse, polygon or alpha-ramp region by resampling its fades. The report says when only a bake can clip it.
+     */
+    static sprite(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Mask.sprite' });
+    }
 }

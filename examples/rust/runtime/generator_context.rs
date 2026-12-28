@@ -8,11 +8,7 @@ mod helpers;
 
 use helpers::{attempt, create_temp_root, describe, write_wav};
 use osb_sdk::io;
-
-use osb_sdk::models::{
-    AudioDurationResult, BoolResult, GeneratorContextInfo, IntResult, OkResult, ScalarResult,
-    SeedResult, StringResult,
-};
+use osb_sdk::osb_client::{FftFrequencyOptions, GeneratorContextOptions};
 
 use serde_json::json;
 
@@ -26,97 +22,79 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let root_text = root.to_string_lossy().to_string();
     let wav_text = wav_path.to_string_lossy().to_string();
 
-    let summary = osb_sdk::create_storyboard(
+    let summary = osb_sdk::osb_client::create_storyboard(
         |sb| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
             // The context names the effect and sets its folders, threading and random seed.
-            let context: GeneratorContextInfo = sb.exec(json!({
-                "op": "Generator.configureContext",
-                "name": "ExampleEffect",
-                "baseName": "map",
-                "storyboardFolder": "sb",
-                "multithreaded": false,
-                "randomSeed": 42,
-                "projectPath": root_text,
-                "mapsetPath": root_text,
-            }))?;
+            let context = sb.configure_context(GeneratorContextOptions {
+                name: Some("ExampleEffect".into()),
+                base_name: Some("map".into()),
+                storyboard_folder: Some("sb".into()),
+                multithreaded: Some(false),
+                random_seed: Some(42),
+                project_path: Some(root_text.clone()),
+                mapset_path: Some(root_text.clone()),
+                ..GeneratorContextOptions::default()
+            })?;
 
-            let info: GeneratorContextInfo = sb.exec(json!({ "op": "Generator.contextInfo" }))?;
+            let info = sb.context_info()?;
 
             // Log lines are collected on the generator and can be read back or replaced.
-            let _: OkResult =
-                sb.exec(json!({ "op": "Generator.log", "text": "runtime example" }))?;
-
-            let _: OkResult = sb.exec(json!({ "op": "Generator.log", "text": "second line" }))?;
-            let log_text: StringResult = sb.exec(json!({ "op": "Generator.logText" }))?;
-            let _: OkResult = sb.exec(json!({ "op": "Generator.setLog", "text": "reset" }))?;
+            sb.log("runtime example".to_string())?;
+            sb.log("second line".to_string())?;
+            let log_text = sb.log_text()?;
+            sb.set_log("reset".to_string())?;
 
             // Declare files the effect depends on, so a watcher can rebuild it when they change.
-            let _: OkResult =
-                sb.exec(json!({ "op": "Generator.addDependency", "path": "dep.txt" }))?;
-
-            let watched: BoolResult =
-                sb.exec(json!({ "op": "Generator.isWatched", "path": "dep.txt" }))?;
+            sb.add_dependency("dep.txt".to_string())?;
+            let watched = sb.is_watched("dep.txt".to_string())?;
 
             // Seeded random numbers: the same seed always gives the same sequence.
-            let seeded: SeedResult = sb.exec(json!({ "op": "Generator.seed", "seed": 123 }))?;
-            let seed: SeedResult = sb.exec(json!({ "op": "Generator.randomSeed" }))?;
-            let random = sb.random(0.0, 10.0)?;
-
-            let random_int: IntResult =
-                sb.exec(json!({ "op": "Generator.randomInt", "min": 0, "max": 10 }))?;
+            let seeded = sb.seed(123)?;
+            let seed = sb.random_seed()?;
+            let random = sb.random((0.0, 10.0))?;
+            let random_int = sb.random_int((0, 10))?;
 
             // Load the audio track and sample its spectrum (FFT) at a time.
             let audio_duration = attempt("Generator.loadAudio", || {
-                sb.exec::<AudioDurationResult>(json!({
-                    "op": "Generator.loadAudio",
-                    "path": wav_text,
-                }))
-                .map(|result| result.audio_duration)
-                .map_err(|error| error.to_string())
+                sb.load_audio(wav_text.clone())
+                    .map_err(|error| error.to_string())
             });
 
             let audio_duration_summary = if audio_duration.is_ok() {
-                let result: AudioDurationResult =
-                    sb.exec(json!({ "op": "Generator.audioDuration" }))?;
-
-                json!(result.audio_duration)
+                json!(sb.audio_duration()?)
             } else {
                 json!(describe(&audio_duration))
             };
 
             let fft_bins = if audio_duration.is_ok() {
-                Some(sb.get_fft(0.0, 4)?.magnitudes.len())
+                Some(sb.get_fft((0.0, 4))?.magnitudes.len())
             } else {
                 None
             };
 
-            let fft_frequency: ScalarResult = sb.exec(json!({
-                "op": "Audio.getFftFrequency",
-                "customFrequency": 800.0,
-            }))?;
+            let fft_frequency = sb.create_audio()?.get_fft_frequency(FftFrequencyOptions {
+                custom_frequency: Some(800.0),
+                ..FftFrequencyOptions::default()
+            })?;
 
             // Read a file relative to the project folder.
             let project_text = attempt("Generator.readProjectFile", || {
-                sb.exec::<StringResult>(json!({
-                    "op": "Generator.readProjectFile",
-                    "path": "project.txt",
-                }))
-                .map(|result| result.value)
-                .map_err(|error| error.to_string())
+                sb.read_project_file("project.txt".to_string())
+                    .map_err(|error| error.to_string())
             });
 
             let summary = json!({
                 "context": context.name,
                 "info": info.name,
-                "logText": log_text.value,
-                "watched": watched.value,
+                "logText": log_text,
+                "watched": watched,
                 "seeded": seeded.seed,
                 "seed": seed.seed,
                 "random": random,
                 "randomInt": random_int.value,
                 "audioDuration": audio_duration_summary,
                 "fftBins": fft_bins,
-                "fftFrequency": fft_frequency.value,
+                "fftFrequency": fft_frequency,
                 "projectText": describe(&project_text),
             });
 

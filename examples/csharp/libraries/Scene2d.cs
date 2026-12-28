@@ -22,6 +22,8 @@ public static class Scene2d
     {
         using Generator generator = new();
         using Scene2dRuntime sceneClient = new();
+
+        // A 2D scene is a tree of nodes; each passes its transform on to its children.
         var root = sceneClient.CreateNode(OsbLayer.Foreground, "root");
 
         Sprite2dRuntime sprite = sceneClient.GetLayer2d(
@@ -61,6 +63,8 @@ public static class Scene2d
 
         using var bound = new Scene2dRuntime(scene);
         TimeRangeResult range = bound.TimeRange();
+
+        // Bake the scene into storyboard sprites.
         StoryboardModel baked = generator.GenerateScene(new Scene(scene2d: scene));
 
         ExampleHelpers.Print(

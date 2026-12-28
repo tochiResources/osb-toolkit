@@ -127,10 +127,15 @@ pub(crate) fn handles(request: &StoryboardVideoRequest) -> bool {
 }
 
 /// Frame source for native video encoding (storyboard or image sequence).
-pub(crate) trait FrameSource {
+pub(crate) trait FrameSource: Sync {
     fn fps(&self) -> f64;
     fn frame_count(&self) -> u64;
     fn render(&self, index: u64) -> Vec<u8>;
+    /// Whether `render` may run on a worker thread ahead of the encoder: true
+    /// when it reads no files (which may go through a thread's own IO host).
+    fn renders_ahead(&self) -> bool {
+        false
+    }
     fn metadata(&self) -> Option<&VideoMetadata> {
         None
     }
@@ -153,6 +158,10 @@ impl FrameSource for StoryboardFrames {
 
     fn render(&self, index: u64) -> Vec<u8> {
         StoryboardFrames::render(self, index)
+    }
+
+    fn renders_ahead(&self) -> bool {
+        true
     }
 
     fn metadata(&self) -> Option<&VideoMetadata> {
@@ -1174,14 +1183,19 @@ fn export_isobmff(
 
     let total_frames = frames.frame_count();
     osb_core::progress::report("encode", 0.0, Some(total_frames as f64));
-    for index in 0..total_frames {
-        let rgba = frames.render(index);
-        let packets = encoder.encode(index, &rgba)?;
-        write_video_packets(&mut mux, packets)?;
-        let until = (index + 1) as f64 / fps;
-        write_due_audio(&mut mux, audio_track, until)?;
-        osb_core::progress::report("encode", (index + 1) as f64, Some(total_frames as f64));
-    }
+    crate::prefetch::for_each_frame(
+        total_frames,
+        frames.renders_ahead(),
+        &|index| frames.render(index),
+        |index, rgba| {
+            let packets = encoder.encode(index, &rgba)?;
+            write_video_packets(&mut mux, packets)?;
+            let until = (index + 1) as f64 / fps;
+            write_due_audio(&mut mux, audio_track, until)?;
+            osb_core::progress::report("encode", (index + 1) as f64, Some(total_frames as f64));
+            Ok::<(), String>(())
+        },
+    )?;
     let remaining = encoder.flush();
     write_video_packets(&mut mux, remaining)?;
     if let Some(track_index) = audio_track {
@@ -1341,18 +1355,23 @@ fn export_matroska(
 
     let total_frames = frames.frame_count();
     osb_core::progress::report("encode", 0.0, Some(total_frames as f64));
-    for index in 0..total_frames {
-        let rgba = frames.render(index);
-        let packets = encoder.encode(index, &rgba)?;
-        let frame_ns =
-            (index as i128 * 1_000_000_000 * fps_den as i128 / fps_num.max(1) as i128) as i64;
-        write_audio_until(&mut mux, frame_ns, &mut audio_cursor)?;
-        for packet in packets {
-            mux.write_frame(0, frame_ns, packet.key, &packet.data, None)
-                .map_err(|error| format!("matroska video: {error}"))?;
-        }
-        osb_core::progress::report("encode", (index + 1) as f64, Some(total_frames as f64));
-    }
+    crate::prefetch::for_each_frame(
+        total_frames,
+        frames.renders_ahead(),
+        &|index| frames.render(index),
+        |index, rgba| {
+            let packets = encoder.encode(index, &rgba)?;
+            let frame_ns =
+                (index as i128 * 1_000_000_000 * fps_den as i128 / fps_num.max(1) as i128) as i64;
+            write_audio_until(&mut mux, frame_ns, &mut audio_cursor)?;
+            for packet in packets {
+                mux.write_frame(0, frame_ns, packet.key, &packet.data, None)
+                    .map_err(|error| format!("matroska video: {error}"))?;
+            }
+            osb_core::progress::report("encode", (index + 1) as f64, Some(total_frames as f64));
+            Ok::<(), String>(())
+        },
+    )?;
     for packet in encoder.flush() {
         let frame_ns = (frames.frame_count() as i128 * 1_000_000_000 * fps_den as i128
             / fps_num.max(1) as i128) as i64;

@@ -6,5 +6,5 @@ import { emitCppOsbClient } from '../osb_client';
  * and `yarn openapi` owns the checked-in copy.
  */
 export function generateCpp(): void {
-  emitCppOsbClient();
+    emitCppOsbClient();
 }

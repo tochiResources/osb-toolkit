@@ -10,6 +10,8 @@ int main() {
         osbtk::osb_client::Node2dCreateOptions node_options;
         node_options.layer = osbtk::sdk::OsbLayer::Foreground;
         node_options.name = "root";
+
+        // A 2D scene is a tree of nodes; each passes its transform on to its children.
         const osbtk::osb_client::Node2d root = scene.create_node(node_options);
 
         osbtk::osb_client::Layer2dSpriteCreateOptions sprite_options;
@@ -80,6 +82,8 @@ int main() {
                 auto& generator = sb;
                 osbtk::osb_client::SceneGenerateOptions generate;
                 generate.scene.scene2d = scene_model;
+
+                // Bake the scene into storyboard sprites.
                 const osbtk::sdk::Json baked = generator.generate_scene(generate);
 
                 examples::print_field("root", root.value().is_object());

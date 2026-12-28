@@ -255,31 +255,31 @@ const result = layer.createGameplayCursor(beatmap, replayPath, replayMode);
 const result = layer.createGameplayCursor(beatmap, replayPath, replayMode, gameplay);
 const result = layer.createGameplayCursor(beatmap, replayPath, replayMode, gameplay, mods);
 const result = layer.createGameplayCursor(
-  beatmap,
-  replayPath,
-  replayMode,
-  gameplay,
-  mods,
-  skinPath
+    beatmap,
+    replayPath,
+    replayMode,
+    gameplay,
+    mods,
+    skinPath
 );
 const result = layer.createGameplayCursor(
-  beatmap,
-  replayPath,
-  replayMode,
-  gameplay,
-  mods,
-  skinPath,
-  directory
+    beatmap,
+    replayPath,
+    replayMode,
+    gameplay,
+    mods,
+    skinPath,
+    directory
 );
 const result = layer.createGameplayCursor(
-  beatmap,
-  replayPath,
-  replayMode,
-  gameplay,
-  mods,
-  skinPath,
-  directory,
-  name
+    beatmap,
+    replayPath,
+    replayMode,
+    gameplay,
+    mods,
+    skinPath,
+    directory,
+    name
 );
 ```
 

@@ -23,17 +23,25 @@ public static class Curve
             ]
         );
 
+        // Measure the curve: bounding box and length, then the point, tangent, normal and curvature
+        // halfway along (t = 0.5).
         Box2 bounds = tochiRes.osbTK.Client.Core.Curve.BoundingBox(line);
         double length = tochiRes.osbTK.Client.Core.Curve.Length(line);
         Vector2 point = tochiRes.osbTK.Client.Core.Curve.Point(line, 0.5);
         Vector2 tangent = tochiRes.osbTK.Client.Core.Curve.Tangent(line, 0.5);
         Vector2 normal = tochiRes.osbTK.Client.Core.Curve.Normal(line, 0.5);
         double curvature = tochiRes.osbTK.Client.Core.Curve.Curvature(line, 0.5);
+
+        // `sample` returns evenly spaced points; `flatten` turns the curve into a polyline.
         PointListResult sample = tochiRes.osbTK.Client.Core.Curve.Sample(line, 9);
         PointListResult flatten = tochiRes.osbTK.Client.Core.Curve.Flatten(line);
+
+        // Distance from a point to the curve, and the curve offset sideways by a distance.
         double distance = tochiRes.osbTK.Client.Core.Curve.DistanceTo(line, new Vector2(50, 20));
         PointListResult offset = tochiRes.osbTK.Client.Core.Curve.Offset(line, 4);
 
+        // Shape builders: an arc from a center, radius and angles, and an ellipse from its two
+        // radii.
         PointListResult arc = tochiRes.osbTK.Client.Core.Curve.Arc(
             new ArcOptions
             {
@@ -55,6 +63,7 @@ public static class Curve
             }
         );
 
+        // Where two line segments cross.
         Vector2 intersection = tochiRes.osbTK.Client.Core.Curve.LineIntersect(
             new LineIntersectOptions
             {
@@ -65,10 +74,12 @@ public static class Curve
             }
         );
 
+        // `fit` turns points back into a smooth bezier curve within a tolerance.
         FitResult fit = tochiRes.osbTK.Client.Core.Curve.Fit(
             new FitOptions { Points = sample.Points, Tolerance = 0.5 }
         );
 
+        // `stroke` outlines a polyline at a width, giving the shape a sprite would cover.
         PointListResult stroke = tochiRes.osbTK.Client.Core.Curve.Stroke(
             new StrokeOptions
             {
@@ -84,6 +95,8 @@ public static class Curve
             }
         );
 
+        // Polygon boolean operations (union, intersection, difference) between a subject and a clip
+        // shape.
         ContourListResult boolean = tochiRes.osbTK.Client.Core.Curve.Boolean(
             new BooleanOptions
             {

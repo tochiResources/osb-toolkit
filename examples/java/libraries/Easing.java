@@ -31,6 +31,8 @@ public final class Easing {
 
         Map<String, Object> results =
                 Examples.map(
+                        // Every helper evaluates an easing at progress `t` (0 to 1) and returns the
+                        // eased value. `amplify` exaggerates the curve by an amount.
                         "amplify",
                                 moe.tochi.osbtk.client.core.Easing.amplifyEasing(
                                         EasingAmplifyEasingOptions.builder()
@@ -50,6 +52,8 @@ public final class Easing {
                                                 .amount(2.0)
                                                 .build()),
 
+                        // Cubic bezier easing from its two control points (x1, y1, x2, y2), like
+                        // CSS `cubic-bezier`.
                         "bezier",
                                 moe.tochi.osbtk.client.core.Easing.bezierValue(
                                         EasingBezierValueOptions.builder()
@@ -60,6 +64,8 @@ public final class Easing {
                                                 .t(0.5)
                                                 .build()),
 
+                        // `blendEasing` mixes two easings by an amount; `composeEasing` feeds the
+                        // inner easing's result into the outer one.
                         "blend",
                                 moe.tochi.osbtk.client.core.Easing.blendEasing(
                                         EasingBlendEasingOptions.builder()
@@ -82,6 +88,8 @@ public final class Easing {
                                                 .t(0.5)
                                                 .build()),
 
+                        // `mirrorEasing` plays the easing forward then back; `pingPongEasing` keeps
+                        // bouncing past t = 1; `repeatEasing` restarts it `count` times.
                         "mirror",
                                 moe.tochi.osbtk.client.core.Easing.mirrorEasing(
                                         EasingMirrorEasingOptions.builder()
@@ -96,6 +104,8 @@ public final class Easing {
                                                 .t(0.75)
                                                 .build()),
 
+                        // `remapEasing` builds one curve from segments, each mapping a slice of
+                        // progress to a value range with its own easing.
                         "remap",
                                 moe.tochi.osbtk.client.core.Easing.remapEasing(
                                         EasingRemapEasingOptions.builder()
@@ -132,6 +142,8 @@ public final class Easing {
                                                 .t(0.25)
                                                 .build()),
 
+                        // `sampleEasing` and `sampleBezier` return `count` evenly spaced values of
+                        // the curve.
                         "sample",
                                 moe.tochi.osbtk.client.core.Easing.sampleEasing(
                                         EasingSampleEasingOptions.builder()
@@ -149,6 +161,9 @@ public final class Easing {
                                                 .count(5)
                                                 .build()),
 
+                        // `staggerEasing` gives the delay of item `index` when items start `step`
+                        // ms apart; `stretchEasing` evaluates the easing over a from..to range
+                        // instead of 0..1.
                         "stagger",
                                 moe.tochi.osbtk.client.core.Easing.staggerEasing(
                                         EasingStaggerEasingOptions.builder()

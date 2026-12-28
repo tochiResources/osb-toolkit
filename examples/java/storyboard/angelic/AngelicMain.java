@@ -43,6 +43,7 @@ final class AngelicMain {
         centered.move(0.0, new Vector2(320.0, 240.0));
         centered.fade(0.0, 0.0);
 
+        // Section times in milliseconds: the intro, the kiai sections and the outro.
         double introStart = 885.0;
         double introStart2 = 26340.0;
         double introEnd = 59067.0;
@@ -86,6 +87,7 @@ final class AngelicMain {
         vignette(generator, outroStart, outroEnd, beatDuration * 2.0, fadeTime, vignetteOpacity);
     }
 
+    // The background image, scaled from its 1080p source to the playfield height.
     private static void background(
             Generator generator,
             double start,
@@ -111,6 +113,8 @@ final class AngelicMain {
         sprite.scale(start, scale);
     }
 
+    // The character art, anchored at the bottom. The intro copy sits on a background layer so the
+    // flare draws over it.
     private static void girl(
             Generator generator,
             double start,
@@ -142,6 +146,8 @@ final class AngelicMain {
         sprite.move(start, new Vector2(350.0, 480.0));
     }
 
+    // A flare that turns once over its window. With `flicker`, it dims on every beat instead of
+    // fading in.
     private static void lightFlareCenter(
             Generator generator,
             double start,
@@ -186,11 +192,16 @@ final class AngelicMain {
         sprite.move(start, new Vector2(320.0, 200.0));
     }
 
+    // A flare that pulses once per beat: a loop group repeats one fade for the length of the
+    // window.
     private static void lightFlareHighlight(Generator generator, double start, double end)
             throws ApiException {
         double opacity = 0.8;
         double length = end - start;
         double beatDuration = generator.beatDurationAt(start);
+
+        // Each particle loops its flight for the whole window; the particles start evenly spread
+        // over one flight so the stream looks continuous.
         double loopCount = max(1.0, floor(length / beatDuration));
         Layer2d layer = generator.getLayer2d("flare highlight", OsbLayer.OVERLAY);
 
@@ -213,6 +224,8 @@ final class AngelicMain {
         sprite.move(start, new Vector2(320.0, 450.0));
     }
 
+    // Smoke clouds: each gets a random texture, size, opacity, height and drift across the screen,
+    // starting in the first half of the window.
     private static void smoke(
             Generator generator,
             double start,
@@ -295,6 +308,7 @@ final class AngelicMain {
         }
     }
 
+    // Darkened screen edges, stretched to the widescreen playfield.
     private static void vignette(
             Generator generator,
             double start,
@@ -323,6 +337,7 @@ final class AngelicMain {
                         StoryboardField.Height / 1080.0));
     }
 
+    // Light rays hanging from the top edge, swinging side to side in a loop.
     private static void godRays(
             Generator generator,
             double start,

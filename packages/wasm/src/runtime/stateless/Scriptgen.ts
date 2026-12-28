@@ -7,24 +7,24 @@ import { invoke } from '../wasm.js';
  * Stateless `Scriptgen` bridge operations.
  */
 export class Scriptgen {
-  /**
-   * Emit an AeBrew effect: the entry `AeToOsbGenerator` plus the editable source class in `scriptslibrary/`.
-   */
-  static aebrew(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Scriptgen.aebrew' });
-  }
+    /**
+     * Emit an AeBrew effect: the entry `AeToOsbGenerator` plus the editable source class in `scriptslibrary/`.
+     */
+    static aebrew(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Scriptgen.aebrew' });
+    }
 
-  /**
-   * Emit typed accessors (composition and layer constants) for an After Effects project in an SDK language.
-   */
-  static sdk(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Scriptgen.sdk' });
-  }
+    /**
+     * Emit typed accessors (composition and layer constants) for an After Effects project in an SDK language.
+     */
+    static sdk(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Scriptgen.sdk' });
+    }
 
-  /**
-   * Emit a storybrew effect: the entry `StoryboardObjectGenerator` plus an editable source class with one file per composition and a `Create<Layer>` function per layer.
-   */
-  static storybrew(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Scriptgen.storybrew' });
-  }
+    /**
+     * Emit a storybrew effect: the entry `StoryboardObjectGenerator` plus an editable source class with one file per composition and a `Create<Layer>` function per layer.
+     */
+    static storybrew(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Scriptgen.storybrew' });
+    }
 }

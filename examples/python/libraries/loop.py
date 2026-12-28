@@ -22,6 +22,8 @@ from osbtk.models import LoopSample
 def main() -> None:
     loop = Loop
 
+    # Look for a repeating pattern in sampled values: the shortest period between min and max that
+    # repeats within the tolerance, so the commands can become a loop.
     result = loop.detect(
         LoopDetectOptions(
             samples=[

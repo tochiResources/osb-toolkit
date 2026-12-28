@@ -7,52 +7,52 @@ import { invoke } from '../wasm.js';
  * Stateless `MatteEffects` bridge operations.
  */
 export class MatteEffects {
-  /**
-   * Create a configured `Matte Choker` Matte effect model with EffectCraft's parameters and defaults.
-   */
-  static createMatteChoker(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'MatteEffects.createMatteChoker' });
-  }
+    /**
+     * Create a configured `Matte Choker` Matte effect model with EffectCraft's parameters and defaults.
+     */
+    static createMatteChoker(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'MatteEffects.createMatteChoker' });
+    }
 
-  /**
-   * Create a configured `Object Matte` Matte effect model with EffectCraft's parameters and defaults.
-   */
-  static createObjectMatte(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'MatteEffects.createObjectMatte' });
-  }
+    /**
+     * Create a configured `Object Matte` Matte effect model with EffectCraft's parameters and defaults.
+     */
+    static createObjectMatte(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'MatteEffects.createObjectMatte' });
+    }
 
-  /**
-   * Create a configured `Refine Hard Matte` Matte effect model with EffectCraft's parameters and defaults.
-   */
-  static createRefineHardMatte(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'MatteEffects.createRefineHardMatte' });
-  }
+    /**
+     * Create a configured `Refine Hard Matte` Matte effect model with EffectCraft's parameters and defaults.
+     */
+    static createRefineHardMatte(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'MatteEffects.createRefineHardMatte' });
+    }
 
-  /**
-   * Create a configured `Refine Soft Matte` Matte effect model with EffectCraft's parameters and defaults.
-   */
-  static createRefineSoftMatte(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'MatteEffects.createRefineSoftMatte' });
-  }
+    /**
+     * Create a configured `Refine Soft Matte` Matte effect model with EffectCraft's parameters and defaults.
+     */
+    static createRefineSoftMatte(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'MatteEffects.createRefineSoftMatte' });
+    }
 
-  /**
-   * Create a configured `Roto Brush & Refine Edge` Matte effect model with EffectCraft's parameters and defaults.
-   */
-  static createRotoBrushRefineEdge(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'MatteEffects.createRotoBrushRefineEdge' });
-  }
+    /**
+     * Create a configured `Roto Brush & Refine Edge` Matte effect model with EffectCraft's parameters and defaults.
+     */
+    static createRotoBrushRefineEdge(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'MatteEffects.createRotoBrushRefineEdge' });
+    }
 
-  /**
-   * Create a configured `Simple Choker` Matte effect model with EffectCraft's parameters and defaults.
-   */
-  static createSimpleChoker(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'MatteEffects.createSimpleChoker' });
-  }
+    /**
+     * Create a configured `Simple Choker` Matte effect model with EffectCraft's parameters and defaults.
+     */
+    static createSimpleChoker(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'MatteEffects.createSimpleChoker' });
+    }
 
-  /**
-   * Create a configured `Tracked Shape Matte` Matte effect model with EffectCraft's parameters and defaults.
-   */
-  static createTrackedShapeMatte(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'MatteEffects.createTrackedShapeMatte' });
-  }
+    /**
+     * Create a configured `Tracked Shape Matte` Matte effect model with EffectCraft's parameters and defaults.
+     */
+    static createTrackedShapeMatte(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'MatteEffects.createTrackedShapeMatte' });
+    }
 }

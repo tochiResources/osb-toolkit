@@ -12,10 +12,12 @@
 mod encode;
 mod frames;
 mod hitsounds;
+mod hwenc;
 mod mods;
 mod native_audio;
 mod native_frames;
 mod native_video;
+mod prefetch;
 mod probe;
 mod segments;
 mod thumbnail;

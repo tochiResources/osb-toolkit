@@ -23,6 +23,8 @@ public static class Keyframe
 
         var results = new
         {
+            // A channel is a list of timed values. `alignKeyframes` snaps the times to a beat
+            // length; `easeKeyframes` sets the easing between them.
             align = tochiRes.osbTK.Client.Core.Keyframe.AlignKeyframes(
                 new KeyframeAlignKeyframesOptions { Channel = channel, Beat = 250 }
             ),
@@ -31,10 +33,13 @@ public static class Keyframe
                 new KeyframeEaseKeyframesOptions { Channel = channel, Easing = OsbEasing.OutQuad }
             ),
 
+            // `flatten` collapses the values to one (here their mean).
             flatten = tochiRes.osbTK.Client.Core.Keyframe.Flatten(
                 new KeyframeFlattenOptions { Channel = channel, Mode = FlattenMode.Mean }
             ),
 
+            // `loopKeyframes` and `repeatKeyframes` play the channel `count` times;
+            // `mergeKeyframes` joins two channels; `mirror` reflects the times around a pivot.
             loop = tochiRes.osbTK.Client.Core.Keyframe.LoopKeyframes(
                 new KeyframeLoopKeyframesOptions { Channel = channel, Count = 2 }
             ),
@@ -51,10 +56,13 @@ public static class Keyframe
                 new KeyframeOffsetKeyframesOptions { Channel = channel, Delta = 10 }
             ),
 
+            // Generators: `pulse` builds a wave from an amplitude and frequency; `scatter` and
+            // `stagger` build seeded or evenly delayed values.
             pulse = tochiRes.osbTK.Client.Core.Keyframe.Pulse(
                 new KeyframePulseOptions { Amplitude = 10, Frequency = 2 }
             ),
 
+            // `randomize` replaces the values with seeded random ones between min and max.
             randomize = tochiRes.osbTK.Client.Core.Keyframe.Randomize(
                 new KeyframeRandomizeOptions
                 {
@@ -69,6 +77,9 @@ public static class Keyframe
                 new KeyframeRepeatKeyframesOptions { Channel = channel, Count = 2 }
             ),
 
+            // `resampleKeyframes` evaluates the channel at `count` even times; `simplifyKeyframes`
+            // drops keys the curve does not need within a tolerance; `smoothKeyframes` averages
+            // over a window.
             resample = tochiRes.osbTK.Client.Core.Keyframe.ResampleKeyframes(
                 new KeyframeResampleKeyframesOptions { Channel = channel, Count = 5 }
             ),

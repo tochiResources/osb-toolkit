@@ -26,8 +26,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let instant_move_x = Command::create_move_x((0.0, 320.0))?;
 
+    // `alignCommands` snaps command times to a beat divided into subdivisions.
     let align = commands::align_commands(commands_input.clone(), 500.0, 0.0, 4, 0.0)?;
 
+    // Bake an easing into a command: it is split into `samples` linear steps that follow the curve.
     let apply_bezier = commands::apply_bezier(
         commands_input.clone(),
         StoryboardCommandKind::Fade,
@@ -50,8 +52,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         json!({ "commands": commands_input.clone(), "delta": 50.0 }),
     )?;
 
+    // `duplicateCommands` repeats the commands `count` times, each copy `offset` ms later.
     let duplicate = commands::duplicate_commands(commands_input.clone(), 1000.0, 2)?;
 
+    // `filterCommands` keeps and `removeCommands` drops the commands of a kind inside a time
+    // window.
     let filter = commands::filter_commands(
         commands_input.clone(),
         Some(StoryboardCommandKind::Fade),
@@ -59,9 +64,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Some(150.0),
     )?;
 
+    // `flattenCommands` collapses the values to one (here their mean); `mapCommands` scales them;
+    // `mergeCommands` joins neighbours that continue each other.
     let flatten = commands::flatten_commands(commands_input.clone(), None, "mean")?;
     let map = commands::map_commands(commands_input.clone(), 2.0, 0.0)?;
     let merge = commands::merge_commands(commands_input.clone(), 0.0)?;
+
+    // `quantizeCommands` rounds times and values to steps; `randomizeCommands` replaces the values
+    // with seeded random ones between min and max.
     let quantize = commands::quantize_commands(commands_input.clone(), 50.0, 0.1)?;
     let randomize = commands::randomize_commands(commands_input.clone(), 0.0, 1.0, 1)?;
 
@@ -72,8 +82,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Some(100.0),
     )?;
 
+    // Time edits: reverse inside a window, scale by a factor, change the easing, shift by a delta
+    // or split at a time.
     let reverse = commands::reverse_commands(commands_input.clone(), 0.0, 300.0)?;
     let scale = commands::scale_commands(commands_input.clone(), 2.0, 0.0)?;
+
+    // Select the fade commands; most helpers below edit only these.
     let select = commands::select_commands(commands_input.clone(), None, Some(150.0), None)?;
     let set_easing = commands::set_easing(commands_input.clone(), OsbEasing::OutQuad)?;
     let shift = commands::shift_commands(commands_input.clone(), 100.0)?;

@@ -28,6 +28,8 @@ func main() {
 		panic(err)
 	}
 
+	// Generate procedural sprite pieces from a source image: here a 2x2 grid projected through the
+	// camera, written to the output folder.
 	procedural := helpers.Attempt("Procedural.generate", func() (map[string]any, error) {
 		var shape osb.Shape
 		shape.SetKind(osb.SHAPEKIND_RECT)

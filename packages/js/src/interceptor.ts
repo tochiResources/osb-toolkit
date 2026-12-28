@@ -6,10 +6,10 @@
  */
 
 export {
-  bridgeFetch,
-  nativeConfiguration,
-  nativeFetch,
-  runtimeConfiguration,
-  runtimeFetch,
-  type BridgeExec,
+    bridgeFetch,
+    nativeConfiguration,
+    nativeFetch,
+    runtimeConfiguration,
+    runtimeFetch,
+    type BridgeExec,
 } from './generated/bridge';

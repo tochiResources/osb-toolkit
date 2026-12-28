@@ -50,6 +50,7 @@ struct ParticleOptions {
     bool feather = false;
 };
 
+// Presets: drifting feathers, and small dots rising from the bottom of the screen.
 inline const ParticleOptions FEATHER_A{
     "sb/feather/feather1.png",
     osbtk::sdk::OsbOrigin::Centre,
@@ -144,6 +145,8 @@ inline void addParticleEffect(Generator& generator, std::optional<int> seed, dou
     Layer layer = generator.get_layer(name, options.osb_layer);
 
     for (int index = 0; index < options.particle_count; ++index) {
+        // Spawn at a random point around the emitter and fly at the emitter's angle, give or take
+        // half its spread.
         const double spawn_angle = generator.random(0.0, Math::TWO_PI);
 
         const double spawn_distance =
@@ -213,6 +216,7 @@ inline void addParticleEffect(Generator& generator, std::optional<int> seed, dou
         const Vector2 origin_vector =
             Origin::get_origin_vector(options.origin, size.x, size.y);
 
+        // Skip a particle whose whole flight stays off screen.
         bool visible = false;
 
         for (double time = 0.0; time < loop_duration; time += 200.0) {
@@ -233,6 +237,7 @@ inline void addParticleEffect(Generator& generator, std::optional<int> seed, dou
         Color4 color_value = options.color;
 
         if (options.color_variance > 0.0) {
+            // Vary the saturation and lightness around the base color, keeping the hue.
             const double variance = Math::clamp(options.color_variance, 0.0, 1.0);
             const osbtk::sdk::Json hsl_json = Color::to_hsl(color_value);
 
@@ -328,6 +333,10 @@ inline void addPhyllotaxis(Generator& generator) {
     // ## Feather spirals
 
     const double duration = end_time - start_time;
+
+    // Feather spirals: each spiral places its feathers like seeds in a sunflower (radius grows with
+    // the square root of the index), turning slowly over time. The path is sampled every
+    // `smoothness` ms.
     const double smoothness = 5000.0;
 
     for (int amount = 0; amount < 15; ++amount) {
@@ -391,6 +400,8 @@ inline void addPhyllotaxis(Generator& generator) {
                 OsbOrigin::Centre);
 
             sprite.command(CommandRequestKind::Move, 0.0, Vector2{0.0, 0.0});
+
+            // Feathers appear one after another, 10 ms apart, and leave in reverse order.
             const double time_per_sprite = 10.0;
 
             sprite.command(CommandRequestKind::Fade, start + time_per_sprite * index - 200.0,

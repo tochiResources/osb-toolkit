@@ -26,10 +26,16 @@ int main() {
         add.timeline = timeline;
         add.channel = channel;
         add.start = 500.0;
+
+        // A timeline holds clips (channels placed at a start time) and child timelines. `add`
+        // places a channel at 500 ms.
         examples::print_field("add", osbtk::osb_client::Timeline::add(add));
 
         osbtk::osb_client::TimelineAllClipsOptions all_clips;
         all_clips.timeline = timeline;
+
+        // Queries: every clip (children included), the child and clip counts and the total
+        // duration.
         examples::print_field("allClips", osbtk::osb_client::Timeline::all_clips(all_clips));
         osbtk::osb_client::TimelineChildCountOptions child_count;
         child_count.timeline = timeline;
@@ -42,6 +48,9 @@ int main() {
         examples::print_field("duration", osbtk::osb_client::Timeline::duration(duration));
         osbtk::osb_client::TimelineFlushOptions flush;
         flush.timeline = timeline;
+
+        // `flush` bakes the clips into a single timeline; `group` nests one as a child and `merge`
+        // joins two.
         examples::print_field("flush", osbtk::osb_client::Timeline::flush(flush));
 
         osbtk::osb_client::TimelineGroupOptions group;
@@ -59,6 +68,9 @@ int main() {
         osbtk::osb_client::TimelineRepeatOptions repeat;
         repeat.timeline = timeline;
         repeat.count = 2;
+
+        // Time edits on the whole tree: repeat, reverse, scale, shift, slice a window and stagger
+        // the clips `step` ms apart.
         examples::print_field("repeat", osbtk::osb_client::Timeline::repeat(repeat));
 
         osbtk::osb_client::TimelineReverseOptions reverse;

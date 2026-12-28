@@ -7,45 +7,45 @@ import { invoke } from '../wasm.js';
  * Stateless `Vector4` bridge operations.
  */
 export class Vector4 {
-  /**
-   * Add two 4D vectors.
-   */
-  static add(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Vector4.add' });
-  }
+    /**
+     * Add two 4D vectors.
+     */
+    static add(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Vector4.add' });
+    }
 
-  /**
-   * Compute the dot product of two 4D vectors.
-   */
-  static dot(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Vector4.dot' });
-  }
+    /**
+     * Compute the dot product of two 4D vectors.
+     */
+    static dot(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Vector4.dot' });
+    }
 
-  /**
-   * Return the length of a 4D vector.
-   */
-  static length(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Vector4.length' });
-  }
+    /**
+     * Return the length of a 4D vector.
+     */
+    static length(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Vector4.length' });
+    }
 
-  /**
-   * Normalize a 4D vector to unit length.
-   */
-  static normalize(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Vector4.normalize' });
-  }
+    /**
+     * Normalize a 4D vector to unit length.
+     */
+    static normalize(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Vector4.normalize' });
+    }
 
-  /**
-   * Scale a 4D vector by a scalar.
-   */
-  static scale(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Vector4.scale' });
-  }
+    /**
+     * Scale a 4D vector by a scalar.
+     */
+    static scale(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Vector4.scale' });
+    }
 
-  /**
-   * Subtract two 4D vectors.
-   */
-  static subtract(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Vector4.subtract' });
-  }
+    /**
+     * Subtract two 4D vectors.
+     */
+    static subtract(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Vector4.subtract' });
+    }
 }

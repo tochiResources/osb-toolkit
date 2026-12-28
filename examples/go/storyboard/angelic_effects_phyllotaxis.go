@@ -149,6 +149,10 @@ func AddPhyllotaxis(
 	// ## Feather spirals
 
 	duration := endTime - startTime
+
+	// Feather spirals: each spiral places its feathers like seeds in a sunflower (radius grows with
+	// the square root of the index), turning slowly over time. The path is sampled every
+	// `smoothness` ms.
 	smoothness := 5000.0
 	maxOffset := int64(math.Floor(duration / 6))
 
@@ -264,6 +268,7 @@ func AddPhyllotaxis(
 				return err
 			}
 
+			// Feathers appear one after another, 10 ms apart, and leave in reverse order.
 			timePerSprite := 10.0
 
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{

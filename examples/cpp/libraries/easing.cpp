@@ -10,6 +10,9 @@ int main() {
         amplify.easing = "InQuad";
         amplify.t = 0.5;
         amplify.amount = 2.0;
+
+        // Every helper evaluates an easing at progress `t` (0 to 1) and returns the eased value.
+        // `amplify` exaggerates the curve by an amount.
         examples::print_field("amplify", osbtk::osb_client::Easing::amplify_easing(amplify));
 
         osbtk::osb_client::EasingAmplifyBezierOptions amplify_bezier;
@@ -31,6 +34,9 @@ int main() {
         bezier.x2 = 0.58;
         bezier.y2 = 1.0;
         bezier.t = 0.5;
+
+        // Cubic bezier easing from its two control points (x1, y1, x2, y2), like CSS
+        // `cubic-bezier`.
         examples::print_field("bezier", osbtk::osb_client::Easing::bezier_value(bezier));
 
         osbtk::osb_client::EasingBlendEasingOptions blend;
@@ -38,6 +44,9 @@ int main() {
         blend.b = "OutQuad";
         blend.t = 0.5;
         blend.amount = 0.5;
+
+        // `blendEasing` mixes two easings by an amount; `composeEasing` feeds the inner easing's
+        // result into the outer one.
         examples::print_field("blend", osbtk::osb_client::Easing::blend_easing(blend));
 
         osbtk::osb_client::HelperOptions call;
@@ -54,6 +63,9 @@ int main() {
         osbtk::osb_client::EasingMirrorEasingOptions mirror;
         mirror.easing = "InQuad";
         mirror.t = 0.25;
+
+        // `mirrorEasing` plays the easing forward then back; `pingPongEasing` keeps bouncing past t
+        // = 1; `repeatEasing` restarts it `count` times.
         examples::print_field("mirror", osbtk::osb_client::Easing::mirror_easing(mirror));
 
         osbtk::osb_client::EasingPingPongEasingOptions ping_pong;
@@ -76,6 +88,9 @@ int main() {
         osbtk::osb_client::EasingRemapEasingOptions remap;
         remap.segments = {first, second};
         remap.t = 0.5;
+
+        // `remapEasing` builds one curve from segments, each mapping a slice of progress to a value
+        // range with its own easing.
         examples::print_field("remap", osbtk::osb_client::Easing::remap_easing(remap));
 
         osbtk::osb_client::EasingRepeatEasingOptions repeat;
@@ -92,6 +107,8 @@ int main() {
         osbtk::osb_client::EasingSampleEasingOptions sample;
         sample.easing = "InQuad";
         sample.count = 5;
+
+        // `sampleEasing` and `sampleBezier` return `count` evenly spaced values of the curve.
         examples::print_field("sample", osbtk::osb_client::Easing::sample_easing(sample));
 
         osbtk::osb_client::EasingSampleBezierOptions sample_bezier;
@@ -109,6 +126,9 @@ int main() {
         osbtk::osb_client::EasingStaggerEasingOptions stagger;
         stagger.index = 3;
         stagger.step = 100.0;
+
+        // `staggerEasing` gives the delay of item `index` when items start `step` ms apart;
+        // `stretchEasing` evaluates the easing over a from..to range instead of 0..1.
         examples::print_field("stagger", osbtk::osb_client::Easing::stagger_easing(stagger));
 
         osbtk::osb_client::EasingStretchEasingOptions stretch;

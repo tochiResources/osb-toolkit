@@ -7,213 +7,213 @@ import { invoke } from '../wasm.js';
  * Stateless `Math` bridge operations.
  */
 export class Math {
-  /**
-   * Return the absolute value.
-   */
-  static abs(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.abs' });
-  }
+    /**
+     * Return the absolute value.
+     */
+    static abs(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.abs' });
+    }
 
-  /**
-   * Return the arccosine in radians.
-   */
-  static acos(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.acos' });
-  }
+    /**
+     * Return the arccosine in radians.
+     */
+    static acos(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.acos' });
+    }
 
-  /**
-   * Return the arcsine in radians.
-   */
-  static asin(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.asin' });
-  }
+    /**
+     * Return the arcsine in radians.
+     */
+    static asin(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.asin' });
+    }
 
-  /**
-   * Return the arctangent in radians.
-   */
-  static atan(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.atan' });
-  }
+    /**
+     * Return the arctangent in radians.
+     */
+    static atan(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.atan' });
+    }
 
-  /**
-   * Return the four-quadrant arctangent of `y / x`.
-   */
-  static atan2(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.atan2' });
-  }
+    /**
+     * Return the four-quadrant arctangent of `y / x`.
+     */
+    static atan2(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.atan2' });
+    }
 
-  /**
-   * Round up to the nearest integer.
-   */
-  static ceil(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.ceil' });
-  }
+    /**
+     * Round up to the nearest integer.
+     */
+    static ceil(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.ceil' });
+    }
 
-  /**
-   * Clamp a value to the inclusive range `min..=max`.
-   */
-  static clamp(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.clamp' });
-  }
+    /**
+     * Clamp a value to the inclusive range `min..=max`.
+     */
+    static clamp(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.clamp' });
+    }
 
-  /**
-   * Clamp a value to the interval `0.0..=1.0`.
-   */
-  static clamp01(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.clamp01' });
-  }
+    /**
+     * Clamp a value to the interval `0.0..=1.0`.
+     */
+    static clamp01(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.clamp01' });
+    }
 
-  /**
-   * Return the cosine of an angle in radians.
-   */
-  static cos(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.cos' });
-  }
+    /**
+     * Return the cosine of an angle in radians.
+     */
+    static cos(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.cos' });
+    }
 
-  /**
-   * Convert radians to degrees.
-   */
-  static degrees(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.degrees' });
-  }
+    /**
+     * Convert radians to degrees.
+     */
+    static degrees(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.degrees' });
+    }
 
-  /**
-   * Return `e` raised to the value.
-   */
-  static exp(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.exp' });
-  }
+    /**
+     * Return `e` raised to the value.
+     */
+    static exp(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.exp' });
+    }
 
-  /**
-   * Round down to the nearest integer.
-   */
-  static floor(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.floor' });
-  }
+    /**
+     * Round down to the nearest integer.
+     */
+    static floor(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.floor' });
+    }
 
-  /**
-   * Return the Euclidean distance from the origin to the point `(a, b)`.
-   */
-  static hypot(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.hypot' });
-  }
+    /**
+     * Return the Euclidean distance from the origin to the point `(a, b)`.
+     */
+    static hypot(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.hypot' });
+    }
 
-  /**
-   * Linearly interpolate between two scalars by `t`.
-   */
-  static lerp(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.lerp' });
-  }
+    /**
+     * Linearly interpolate between two scalars by `t`.
+     */
+    static lerp(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.lerp' });
+    }
 
-  /**
-   * Return the natural logarithm.
-   */
-  static log(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.log' });
-  }
+    /**
+     * Return the natural logarithm.
+     */
+    static log(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.log' });
+    }
 
-  /**
-   * Return the base-10 logarithm.
-   */
-  static log10(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.log10' });
-  }
+    /**
+     * Return the base-10 logarithm.
+     */
+    static log10(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.log10' });
+    }
 
-  /**
-   * Return the base-2 logarithm.
-   */
-  static log2(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.log2' });
-  }
+    /**
+     * Return the base-2 logarithm.
+     */
+    static log2(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.log2' });
+    }
 
-  /**
-   * Remap a value from one range to another.
-   */
-  static mapRange(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.mapRange' });
-  }
+    /**
+     * Remap a value from one range to another.
+     */
+    static mapRange(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.mapRange' });
+    }
 
-  /**
-   * Return the larger of two scalars.
-   */
-  static max(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.max' });
-  }
+    /**
+     * Return the larger of two scalars.
+     */
+    static max(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.max' });
+    }
 
-  /**
-   * Return the smaller of two scalars.
-   */
-  static min(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.min' });
-  }
+    /**
+     * Return the smaller of two scalars.
+     */
+    static min(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.min' });
+    }
 
-  /**
-   * Raise `a` to the power `b`.
-   */
-  static pow(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.pow' });
-  }
+    /**
+     * Raise `a` to the power `b`.
+     */
+    static pow(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.pow' });
+    }
 
-  /**
-   * Convert degrees to radians.
-   */
-  static radians(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.radians' });
-  }
+    /**
+     * Convert degrees to radians.
+     */
+    static radians(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.radians' });
+    }
 
-  /**
-   * Round to the nearest integer.
-   */
-  static round(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.round' });
-  }
+    /**
+     * Round to the nearest integer.
+     */
+    static round(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.round' });
+    }
 
-  /**
-   * Round a value to the requested number of decimal digits.
-   */
-  static roundTo(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.roundTo' });
-  }
+    /**
+     * Round a value to the requested number of decimal digits.
+     */
+    static roundTo(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.roundTo' });
+    }
 
-  /**
-   * Return the sign of a value (`-1`, `0` or `1`).
-   */
-  static sign(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.sign' });
-  }
+    /**
+     * Return the sign of a value (`-1`, `0` or `1`).
+     */
+    static sign(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.sign' });
+    }
 
-  /**
-   * Return the sine of an angle in radians.
-   */
-  static sin(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.sin' });
-  }
+    /**
+     * Return the sine of an angle in radians.
+     */
+    static sin(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.sin' });
+    }
 
-  /**
-   * Evaluate a smooth Hermite interpolation between two edges.
-   */
-  static smoothstep(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.smoothstep' });
-  }
+    /**
+     * Evaluate a smooth Hermite interpolation between two edges.
+     */
+    static smoothstep(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.smoothstep' });
+    }
 
-  /**
-   * Return the square root.
-   */
-  static sqrt(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.sqrt' });
-  }
+    /**
+     * Return the square root.
+     */
+    static sqrt(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.sqrt' });
+    }
 
-  /**
-   * Return the tangent of an angle in radians.
-   */
-  static tan(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.tan' });
-  }
+    /**
+     * Return the tangent of an angle in radians.
+     */
+    static tan(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.tan' });
+    }
 
-  /**
-   * Truncate toward zero.
-   */
-  static trunc(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Math.trunc' });
-  }
+    /**
+     * Truncate toward zero.
+     */
+    static trunc(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Math.trunc' });
+    }
 }

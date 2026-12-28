@@ -54,6 +54,10 @@ public final class Color {
         List<ColorStop> stops =
                 List.of(
                         new ColorStop()
+
+                                // `offset` adds to and `scale` multiplies the components in the
+                                // given space; the `...Channel` forms change every keyframe of a
+                                // color channel.
                                 .offset(0.0)
                                 .color(new Color4().r(0.0).g(0.0).b(0.0).a(1.0)),
 
@@ -61,6 +65,7 @@ public final class Color {
                                 .offset(1.0)
                                 .color(new Color4().r(1.0).g(1.0).b(1.0).a(1.0)));
 
+        // Hue: `adjustHue` and `rotateHue` turn the color around the color wheel by degrees.
         Map<String, Object> results =
                 Examples.map(
                         "adjustHue",
@@ -97,10 +102,13 @@ public final class Color {
                                 moe.tochi.osbtk.client.core.Color.call(
                                         "color.grayscale", Map.of("color", rgb)),
 
+                        // `complement`, `grayscale` and `invert` need only the color.
                         "complement",
                         moe.tochi.osbtk.client.core.Color.complement(
                                 ColorComplementOptions.builder().color(rgb).build()),
 
+                        // `lighten`, `darken`, `saturate` and `desaturate` move one HSL component
+                        // by an amount from 0 to 1.
                         "darken",
                                 moe.tochi.osbtk.client.core.Color.darken(
                                         ColorDarkenOptions.builder()
@@ -119,6 +127,8 @@ public final class Color {
                         moe.tochi.osbtk.client.core.Color.fade(
                                 ColorFadeOptions.builder().color(rgb).alpha(0.2).build()),
 
+                        // Alpha: `fade` and `withAlpha` set it, `fadeIn`/`opacify` raise it and
+                        // `fadeOut`/`transparentize` lower it.
                         "fadeIn",
                         moe.tochi.osbtk.client.core.Color.fadeIn(
                                 ColorFadeInOptions.builder().color(rgb).amount(0.2).build()),
@@ -127,6 +137,8 @@ public final class Color {
                         moe.tochi.osbtk.client.core.Color.fadeOut(
                                 ColorFadeOutOptions.builder().color(rgb).amount(0.2).build()),
 
+                        // Color spaces: `toSpace` converts to HSL or another space and `fromSpace`
+                        // back, the components held in x, y, z and w.
                         "fromSpace",
                                 moe.tochi.osbtk.client.core.Color.fromSpace(
                                         ColorFromSpaceOptions.builder().value(
@@ -134,6 +146,8 @@ public final class Color {
                                                 .space(ColorSpace.RGB)
                                                 .build()),
 
+                        // A gradient samples its color stops at a position from 0 to 1;
+                        // `gradientChannel` bakes it into keyframes over a time range.
                         "gradient",
                                 moe.tochi.osbtk.client.core.Color.gradient(
                                         ColorGradientOptions.builder()
@@ -163,6 +177,8 @@ public final class Color {
                         moe.tochi.osbtk.client.core.Color.lighten(
                                 ColorLightenOptions.builder().color(rgb).amount(0.2).build()),
 
+                        // `mix` blends toward another color by a weight; `shade` and `tint` blend
+                        // toward black and white.
                         "mix",
                                 moe.tochi.osbtk.client.core.Color.mix(
                                         ColorMixOptions.builder().color(rgb)
@@ -189,6 +205,8 @@ public final class Color {
                         moe.tochi.osbtk.client.core.Color.opacify(
                                 ColorOpacifyOptions.builder().color(rgb).amount(0.2).build()),
 
+                        // `randomize` picks each component between min and max from a seed, so the
+                        // same seed gives the same color.
                         "randomize",
                                 moe.tochi.osbtk.client.core.Color.randomize(
                                         ColorRandomizeOptions.builder().color(rgb)
@@ -235,6 +253,7 @@ public final class Color {
                                                 .factor(new Vector4().w(1.0).x(1.1).y(1.0).z(1.0))
                                                 .build()),
 
+                        // `setComponent` replaces one component by index (0 = red).
                         "setComponent",
                                 moe.tochi.osbtk.client.core.Color.setComponent(
                                         ColorSetComponentOptions.builder()

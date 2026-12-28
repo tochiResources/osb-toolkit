@@ -28,6 +28,8 @@ func main() {
 		panic(err)
 	}
 
+	// Diagnostics check text or parsed objects and return warnings and errors, such as missing
+	// files or commands that never show.
 	osuReport, _, err := client.Diagnostics.DiagnoseOsu(ctx, options.TextRequestOptions{
 		Text: helpers.OSU,
 	})

@@ -7,73 +7,73 @@ import { invoke } from '../wasm.js';
  * Stateless `Project` bridge operations.
  */
 export class Project {
-  /**
-   * List a project archive's entries without extracting them.
-   */
-  static list(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Project.list' });
-  }
+    /**
+     * List a project archive's entries without extracting them.
+     */
+    static list(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Project.list' });
+    }
 
-  /**
-   * Open a project folder: its manifest, asset files and whether its database exists.
-   */
-  static open(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Project.open' });
-  }
+    /**
+     * Open a project folder: its manifest, asset files and whether its database exists.
+     */
+    static open(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Project.open' });
+    }
 
-  /**
-   * Pack files into a gzipped project archive.
-   */
-  static pack(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Project.pack' });
-  }
+    /**
+     * Pack files into a gzipped project archive.
+     */
+    static pack(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Project.pack' });
+    }
 
-  /**
-   * Pack a project folder (manifest, database and assets, plus extra files) into an archive, returning its bytes or writing it to `output`.
-   */
-  static packFolder(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Project.packFolder' });
-  }
+    /**
+     * Pack a project folder (manifest, database and assets, plus extra files) into an archive, returning its bytes or writing it to `output`.
+     */
+    static packFolder(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Project.packFolder' });
+    }
 
-  /**
-   * Parse project manifest YAML; unknown fields are kept verbatim.
-   */
-  static parseManifest(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Project.parseManifest' });
-  }
+    /**
+     * Parse project manifest YAML; unknown fields are kept verbatim.
+     */
+    static parseManifest(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Project.parseManifest' });
+    }
 
-  /**
-   * Set (or with `null` remove) an adapter's data in a manifest's `extensions`.
-   */
-  static setExtension(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Project.setExtension' });
-  }
+    /**
+     * Set (or with `null` remove) an adapter's data in a manifest's `extensions`.
+     */
+    static setExtension(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Project.setExtension' });
+    }
 
-  /**
-   * Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).
-   */
-  static snapshotAe(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Project.snapshotAe' });
-  }
+    /**
+     * Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).
+     */
+    static snapshotAe(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Project.snapshotAe' });
+    }
 
-  /**
-   * Unpack a project archive's files (unsafe paths are rejected).
-   */
-  static unpack(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Project.unpack' });
-  }
+    /**
+     * Unpack a project archive's files (unsafe paths are rejected).
+     */
+    static unpack(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Project.unpack' });
+    }
 
-  /**
-   * Extract a project archive (bytes or file) into a folder and return its manifest.
-   */
-  static unpackFolder(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Project.unpackFolder' });
-  }
+    /**
+     * Extract a project archive (bytes or file) into a folder and return its manifest.
+     */
+    static unpackFolder(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Project.unpackFolder' });
+    }
 
-  /**
-   * Write a project manifest as YAML.
-   */
-  static writeManifest(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Project.writeManifest' });
-  }
+    /**
+     * Write a project manifest as YAML.
+     */
+    static writeManifest(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Project.writeManifest' });
+    }
 }

@@ -1233,180 +1233,208 @@ inline void addMain(Generator& generator) {
     Sprite centered = main_layer.create_sprite("centered.jpg", OsbOrigin::Centre);
     centered.command(CommandRequestKind::Move, 0.0, Vector2{320.0, 240.0});
     centered.command(CommandRequestKind::Fade, 0.0, 0.0);
+```
 
-    const double intro_start = 885.0;
-    const double intro_start2 = 26340.0;
-    const double intro_end = 59067.0;
-    const double outro_start = 291795.0;
-    const double outro_end = 320885.0;
-    const double kiai_start = 204522.0;
-    const double kiai_end = 233613.0;
-    const double kiai_end2 = 262704.0;
-    const double fade_time = 200.0;
-    const int smoke_count = 100;
-    const double smoke_size = 0.5;
-    const int godrays_width = 640;
-    const int godrays_angle = 10;
-    const double vignette_opacity = 0.5;
+Section times in milliseconds: the intro, the kiai sections and the outro.
 
-    // ## Builders
+```cpp
+const double intro_start = 885.0;
+const double intro_start2 = 26340.0;
+const double intro_end = 59067.0;
+const double outro_start = 291795.0;
+const double outro_end = 320885.0;
+const double kiai_start = 204522.0;
+const double kiai_end = 233613.0;
+const double kiai_end2 = 262704.0;
+const double fade_time = 200.0;
+const int smoke_count = 100;
+const double smoke_size = 0.5;
+const int godrays_width = 640;
+const int godrays_angle = 10;
+const double vignette_opacity = 0.5;
 
-    const auto background = [&](double start, double end, double opacity, bool fade_out) {
-        Layer bg_layer = generator.get_layer("bg", OsbLayer::Background);
-        Sprite sprite = bg_layer.create_sprite("sb/bg.jpg", OsbOrigin::Centre);
-        sprite.command(CommandRequestKind::Move, start, Vector2{320.0, 240.0});
-        const double scale_value = StoryboardField::Height / 1080.0;
-        const double real_fade_time = fade_out ? fade_time : 0.0;
-        sprite.command(CommandRequestKind::Fade, start, opacity);
-        sprite.command(CommandRequestKind::Fade, end, end + real_fade_time, opacity, 0.0);
-        sprite.command(CommandRequestKind::Scale, start, scale_value);
-    };
+// ## Builders
 
-    const auto girl = [&](double start, double end, double opacity, double fade_in,
-                          const std::string& layer_name, bool fade_out) {
-        Layer girl_layer = generator.get_layer(
-            layer_name, layer_name == "girl" ? OsbLayer::Foreground : OsbLayer::Background);
+const auto background = [&](double start, double end, double opacity, bool fade_out) {
+    Layer bg_layer = generator.get_layer("bg", OsbLayer::Background);
+    Sprite sprite = bg_layer.create_sprite("sb/bg.jpg", OsbOrigin::Centre);
+    sprite.command(CommandRequestKind::Move, start, Vector2{320.0, 240.0});
+    const double scale_value = StoryboardField::Height / 1080.0;
+    const double real_fade_time = fade_out ? fade_time : 0.0;
+    sprite.command(CommandRequestKind::Fade, start, opacity);
+    sprite.command(CommandRequestKind::Fade, end, end + real_fade_time, opacity, 0.0);
+    sprite.command(CommandRequestKind::Scale, start, scale_value);
+};
+```
 
-        Sprite sprite = girl_layer.create_sprite("sb/girl_faded.png", OsbOrigin::BottomCentre);
-        const double scale_value = (StoryboardField::Height / 901.0) * 0.88;
-        const double real_fade_time = fade_out ? fade_time : 0.0;
+The character art, anchored at the bottom. The intro copy sits on a background layer so the flare draws over it.
+
+```cpp
+const auto girl = [&](double start, double end, double opacity, double fade_in,
+                      const std::string& layer_name, bool fade_out) {
+    Layer girl_layer = generator.get_layer(
+        layer_name, layer_name == "girl" ? OsbLayer::Foreground : OsbLayer::Background);
+
+    Sprite sprite = girl_layer.create_sprite("sb/girl_faded.png", OsbOrigin::BottomCentre);
+    const double scale_value = (StoryboardField::Height / 901.0) * 0.88;
+    const double real_fade_time = fade_out ? fade_time : 0.0;
+    sprite.command(CommandRequestKind::Fade, start, start + fade_in, 0.0, opacity);
+    sprite.command(CommandRequestKind::Fade, end, end + real_fade_time, opacity, 0.0);
+    sprite.command(CommandRequestKind::Scale, start, scale_value);
+    sprite.command(CommandRequestKind::Move, start, Vector2{350.0, 480.0});
+};
+```
+
+A flare that turns once over its window. With `flicker`, it dims on every beat instead of fading in.
+
+```cpp
+const auto light_flare_center = [&](double start, double end, double opacity,
+                                    double fade_in, double scale_value, bool flicker,
+                                    double flicker_intensity, bool fade_out) {
+    Layer flare_layer = generator.get_layer("flare center", OsbLayer::Foreground);
+    Sprite sprite = flare_layer.create_sprite("sb/flare1.jpg", OsbOrigin::Centre);
+    const double real_fade_time = fade_out ? fade_time : 0.0;
+    sprite.command(CommandRequestKind::Additive, start, end + real_fade_time, 1.0, 1.0);
+
+    sprite.command(CommandRequestKind::Rotate, start, end, 0.0,
+                   osbtk::osb_client::Math::TWO_PI);
+
+    if (flicker) {
+        const double time_step = std::trunc(generator.beat_duration_at(start));
+        const double flicker_end = end - fade_time > 319295.0 ? 319295.0 : end - fade_time;
+
+        for (double time = start; time < flicker_end; time += time_step) {
+            sprite.command(CommandRequestKind::Fade, time, time + time_step, opacity,
+                           opacity / flicker_intensity);
+        }
+
+        sprite.command(CommandRequestKind::Fade, end - fade_time, end, opacity, 0.0);
+    } else {
         sprite.command(CommandRequestKind::Fade, start, start + fade_in, 0.0, opacity);
         sprite.command(CommandRequestKind::Fade, end, end + real_fade_time, opacity, 0.0);
-        sprite.command(CommandRequestKind::Scale, start, scale_value);
-        sprite.command(CommandRequestKind::Move, start, Vector2{350.0, 480.0});
-    };
+    }
 
-    const auto light_flare_center = [&](double start, double end, double opacity,
-                                        double fade_in, double scale_value, bool flicker,
-                                        double flicker_intensity, bool fade_out) {
-        Layer flare_layer = generator.get_layer("flare center", OsbLayer::Foreground);
-        Sprite sprite = flare_layer.create_sprite("sb/flare1.jpg", OsbOrigin::Centre);
-        const double real_fade_time = fade_out ? fade_time : 0.0;
-        sprite.command(CommandRequestKind::Additive, start, end + real_fade_time, 1.0, 1.0);
+    sprite.command(CommandRequestKind::Scale, start, scale_value);
+    sprite.command(CommandRequestKind::Move, start, Vector2{320.0, 200.0});
+};
+```
 
-        sprite.command(CommandRequestKind::Rotate, start, end, 0.0,
-                       osbtk::osb_client::Math::TWO_PI);
+A flare that pulses once per beat: a loop group repeats one fade for the length of the window.
 
-        if (flicker) {
-            const double time_step = std::trunc(generator.beat_duration_at(start));
-            const double flicker_end = end - fade_time > 319295.0 ? 319295.0 : end - fade_time;
+```cpp
+const auto light_flare_highlight = [&](double start, double end) {
+    const double opacity = 0.8;
+    const double length = end - start;
+    const double beat_duration = generator.beat_duration_at(start);
+    const double loop_count = std::max(1.0, std::floor(length / beat_duration));
+    Layer highlight_layer = generator.get_layer("flare highlight", OsbLayer::Overlay);
+    Sprite sprite = highlight_layer.create_sprite("sb/flare2.jpg", OsbOrigin::Centre);
+    sprite.command(CommandRequestKind::Additive, start, end, 1.0, 1.0);
+    sprite.start_loop_group(start, loop_count);
+    sprite.command(CommandRequestKind::Fade, 0.0, beat_duration, opacity, opacity * 0.4);
+    sprite.end_group();
+    sprite.command(CommandRequestKind::Scale, start, 1.5);
+    sprite.command(CommandRequestKind::Move, start, Vector2{320.0, 450.0});
+};
+```
 
-            for (double time = start; time < flicker_end; time += time_step) {
-                sprite.command(CommandRequestKind::Fade, time, time + time_step, opacity,
-                               opacity / flicker_intensity);
-            }
+Smoke clouds: each gets a random texture, size, opacity, height and drift across the screen, starting in the first half of the window.
 
-            sprite.command(CommandRequestKind::Fade, end - fade_time, end, opacity, 0.0);
+```cpp
+const auto smoke = [&](double start, double end, int cloud_count, double divider,
+                       double scale_value, double opacity, const std::string& layer_name) {
+    const double duration = end - start;
+
+    Layer target = generator.get_layer(
+        layer_name, layer_name == "smoke top" ? OsbLayer::Overlay : OsbLayer::Background);
+
+    for (int index = 0; index < cloud_count; ++index) {
+        const double random_fade = generator.random(0.05, 0.2) * opacity;
+        const double randomize_scale = generator.random(0.8, 1.5);
+
+        const int random_start_time = static_cast<int>(
+            generator
+                .random_int(static_cast<int>(start),
+                            static_cast<int>(start + std::floor(duration / 2.0)))
+                .at("value")
+                .number());
+
+        const int random_end_time = static_cast<int>(
+            generator
+                .random_int(
+                    random_start_time + 10000,
+                    random_start_time + 10000 +
+                        static_cast<int>(std::floor(duration / divider)))
+                .at("value")
+                .number());
+
+        const int smoke_index = static_cast<int>(
+            generator.random_int(0, 8).at("value").number());
+
+        Sprite sprite = target.create_sprite(
+            "sb/smoke/s" + std::to_string(smoke_index) + ".png", OsbOrigin::Centre);
+
+        sprite.command(CommandRequestKind::Additive, random_start_time, random_end_time, 1.0,
+                       1.0);
+
+        sprite.command(
+            CommandRequestKind::Color,
+            static_cast<double>(random_start_time),
+            SMOKE
+        );
+
+        sprite.command(CommandRequestKind::Scale, static_cast<double>(random_start_time),
+                       scale_value * randomize_scale);
+
+        sprite.command(CommandRequestKind::Fade, static_cast<double>(random_start_time),
+                       random_start_time + 2000.0, 0.0, random_fade);
+
+        if (random_end_time < end) {
+            sprite.command(CommandRequestKind::Fade, random_end_time - 2000.0,
+                           random_end_time, random_fade, 0.0);
         } else {
-            sprite.command(CommandRequestKind::Fade, start, start + fade_in, 0.0, opacity);
-            sprite.command(CommandRequestKind::Fade, end, end + real_fade_time, opacity, 0.0);
+            sprite.command(CommandRequestKind::Fade, end, end + 1000.0, random_fade, 0.0);
         }
 
-        sprite.command(CommandRequestKind::Scale, start, scale_value);
-        sprite.command(CommandRequestKind::Move, start, Vector2{320.0, 200.0});
-    };
+        const int y = static_cast<int>(generator.random_int(300, 500).at("value").number());
 
-    const auto light_flare_highlight = [&](double start, double end) {
-        const double opacity = 0.8;
-        const double length = end - start;
-        const double beat_duration = generator.beat_duration_at(start);
-        const double loop_count = std::max(1.0, std::floor(length / beat_duration));
-        Layer highlight_layer = generator.get_layer("flare highlight", OsbLayer::Overlay);
-        Sprite sprite = highlight_layer.create_sprite("sb/flare2.jpg", OsbOrigin::Centre);
-        sprite.command(CommandRequestKind::Additive, start, end, 1.0, 1.0);
-        sprite.start_loop_group(start, loop_count);
-        sprite.command(CommandRequestKind::Fade, 0.0, beat_duration, opacity, opacity * 0.4);
-        sprite.end_group();
-        sprite.command(CommandRequestKind::Scale, start, 1.5);
-        sprite.command(CommandRequestKind::Move, start, Vector2{320.0, 450.0});
-    };
+        const int x1 =
+            static_cast<int>(generator.random_int(-107, 747).at("value").number());
 
-    const auto smoke = [&](double start, double end, int cloud_count, double divider,
-                           double scale_value, double opacity, const std::string& layer_name) {
-        const double duration = end - start;
+        const int x2 =
+            static_cast<int>(generator.random_int(-107, 747).at("value").number());
 
-        Layer target = generator.get_layer(
-            layer_name, layer_name == "smoke top" ? OsbLayer::Overlay : OsbLayer::Background);
+        sprite.command(CommandRequestKind::Move, static_cast<double>(random_start_time),
+                       static_cast<double>(random_end_time),
+                       Vector2{static_cast<double>(x1), static_cast<double>(y)},
+                       Vector2{static_cast<double>(x2), static_cast<double>(y)});
+    }
+};
+```
 
-        for (int index = 0; index < cloud_count; ++index) {
-            const double random_fade = generator.random(0.05, 0.2) * opacity;
-            const double randomize_scale = generator.random(0.8, 1.5);
+Darkened screen edges, stretched to the widescreen playfield.
 
-            const int random_start_time = static_cast<int>(
-                generator
-                    .random_int(static_cast<int>(start),
-                                static_cast<int>(start + std::floor(duration / 2.0)))
-                    .at("value")
-                    .number());
+```cpp
+const auto vignette = [&](double start, double end, double fade_in_time,
+                          double fade_out_time) {
+    Layer vignette_layer = generator.get_layer("vignette", OsbLayer::Overlay);
+    Sprite sprite = vignette_layer.create_sprite("sb/vignette.png", OsbOrigin::Centre);
+    sprite.command(CommandRequestKind::Move, start, Vector2{320.0, 240.0});
 
-            const int random_end_time = static_cast<int>(
-                generator
-                    .random_int(
-                        random_start_time + 10000,
-                        random_start_time + 10000 +
-                            static_cast<int>(std::floor(duration / divider)))
-                    .at("value")
-                    .number());
+    sprite.command(CommandRequestKind::Fade, start, start + fade_in_time, 0.0,
+                   vignette_opacity);
 
-            const int smoke_index = static_cast<int>(
-                generator.random_int(0, 8).at("value").number());
+    sprite.command(CommandRequestKind::Fade, end - fade_out_time, end, vignette_opacity, 0.0);
 
-            Sprite sprite = target.create_sprite(
-                "sb/smoke/s" + std::to_string(smoke_index) + ".png", OsbOrigin::Centre);
+    sprite.command(CommandRequestKind::ScaleVec, start,
+                   Vector2{StoryboardField::WidthWidescreen / 1920.0,
+                           StoryboardField::Height / 1080.0});
+};
+```
 
-            sprite.command(CommandRequestKind::Additive, random_start_time, random_end_time, 1.0,
-                           1.0);
+Light rays hanging from the top edge, swinging side to side in a loop.
 
-            sprite.command(
-                CommandRequestKind::Color,
-                static_cast<double>(random_start_time),
-                SMOKE
-            );
-
-            sprite.command(CommandRequestKind::Scale, static_cast<double>(random_start_time),
-                           scale_value * randomize_scale);
-
-            sprite.command(CommandRequestKind::Fade, static_cast<double>(random_start_time),
-                           random_start_time + 2000.0, 0.0, random_fade);
-
-            if (random_end_time < end) {
-                sprite.command(CommandRequestKind::Fade, random_end_time - 2000.0,
-                               random_end_time, random_fade, 0.0);
-            } else {
-                sprite.command(CommandRequestKind::Fade, end, end + 1000.0, random_fade, 0.0);
-            }
-
-            const int y = static_cast<int>(generator.random_int(300, 500).at("value").number());
-
-            const int x1 =
-                static_cast<int>(generator.random_int(-107, 747).at("value").number());
-
-            const int x2 =
-                static_cast<int>(generator.random_int(-107, 747).at("value").number());
-
-            sprite.command(CommandRequestKind::Move, static_cast<double>(random_start_time),
-                           static_cast<double>(random_end_time),
-                           Vector2{static_cast<double>(x1), static_cast<double>(y)},
-                           Vector2{static_cast<double>(x2), static_cast<double>(y)});
-        }
-    };
-
-    const auto vignette = [&](double start, double end, double fade_in_time,
-                              double fade_out_time) {
-        Layer vignette_layer = generator.get_layer("vignette", OsbLayer::Overlay);
-        Sprite sprite = vignette_layer.create_sprite("sb/vignette.png", OsbOrigin::Centre);
-        sprite.command(CommandRequestKind::Move, start, Vector2{320.0, 240.0});
-
-        sprite.command(CommandRequestKind::Fade, start, start + fade_in_time, 0.0,
-                       vignette_opacity);
-
-        sprite.command(CommandRequestKind::Fade, end - fade_out_time, end, vignette_opacity, 0.0);
-
-        sprite.command(CommandRequestKind::ScaleVec, start,
-                       Vector2{StoryboardField::WidthWidescreen / 1920.0,
-                               StoryboardField::Height / 1080.0});
-    };
-
+```cpp
     const auto god_rays = [&](double start, double end, const std::string& layer_name) {
         const int light_count = 4;
         const double length = end - start;
@@ -1486,39 +1514,49 @@ inline void addTrademark(Generator& generator) {
     Sprite bg = layer.create_sprite("sb/trademark/p.png", OsbOrigin::Centre);
     bg.command(CommandRequestKind::Move, start_time - 10000.0, Vector2{320.0, 240.0});
     Sprite logo = layer.create_sprite("sb/trademark/tochi.png", OsbOrigin::Centre);
-    Sprite logo2 = layer.create_sprite("sb/trademark/tochi2.png", OsbOrigin::Centre);
-    Sprite mask = layer.create_sprite("sb/trademark/p.png", OsbOrigin::Centre);
-    Sprite mask2 = layer.create_sprite("sb/trademark/p.png", OsbOrigin::Centre);
+```
 
-    generator.get_layer("trademark", OsbLayer::Background)
-        .create_sample("sb/trademark/voicetag2.ogg", start_time - 10000.0, 90.0);
+The logo, a shadow copy behind it and two masks that wipe across it.
 
-    bg.command(CommandRequestKind::ScaleVec, start_time - 10000.0,
-               Vector2{StoryboardField::WidthWidescreen, StoryboardField::Height});
+```cpp
+Sprite logo2 = layer.create_sprite("sb/trademark/tochi2.png", OsbOrigin::Centre);
+Sprite mask = layer.create_sprite("sb/trademark/p.png", OsbOrigin::Centre);
+Sprite mask2 = layer.create_sprite("sb/trademark/p.png", OsbOrigin::Centre);
 
-    bg.command(CommandRequestKind::Fade, start_time - 10000.0, start_time - 9000.0, 0.0, 1.0);
-    bg.command(CommandRequestKind::Fade, start_time - 800.0, start_time, 1.0, 0.0);
-    const Vector2 position{320.0, 240.0};
-    logo2.command(CommandRequestKind::Move, start_time - 7200.0, position);
-    logo2.command(CommandRequestKind::Color, start_time - 7200.0, BLACK);
+generator.get_layer("trademark", OsbLayer::Background)
+    .create_sample("sb/trademark/voicetag2.ogg", start_time - 10000.0, 90.0);
 
-    logo2.command(CommandRequestKind::Scale, OsbEasing::OutSine, start_time - 7200.0,
-                  start_time - 6300.0, 0.4, 0.5);
+bg.command(CommandRequestKind::ScaleVec, start_time - 10000.0,
+           Vector2{StoryboardField::WidthWidescreen, StoryboardField::Height});
 
-    logo2.command(CommandRequestKind::Fade, start_time - 7200.0, start_time - 6800.0, 0.0, 0.4);
-    logo2.command(CommandRequestKind::Fade, start_time - 7200.0, start_time - 6300.0, 0.4, 0.0);
-    logo.command(CommandRequestKind::Move, start_time - 7200.0, position);
+bg.command(CommandRequestKind::Fade, start_time - 10000.0, start_time - 9000.0, 0.0, 1.0);
+bg.command(CommandRequestKind::Fade, start_time - 800.0, start_time, 1.0, 0.0);
+const Vector2 position{320.0, 240.0};
+logo2.command(CommandRequestKind::Move, start_time - 7200.0, position);
+logo2.command(CommandRequestKind::Color, start_time - 7200.0, BLACK);
 
-    logo.command(CommandRequestKind::Scale, OsbEasing::OutBack, start_time - 7200.0,
-                 start_time - 6300.0, 0.6, 0.5);
+logo2.command(CommandRequestKind::Scale, OsbEasing::OutSine, start_time - 7200.0,
+              start_time - 6300.0, 0.4, 0.5);
 
-    logo.command(CommandRequestKind::Fade, start_time - 7200.0, start_time - 6300.0, 0.0, 1.0);
-    logo.command(CommandRequestKind::Fade, start_time - 1300.0, start_time - 800.0, 1.0, 0.0);
+logo2.command(CommandRequestKind::Fade, start_time - 7200.0, start_time - 6800.0, 0.0, 0.4);
+logo2.command(CommandRequestKind::Fade, start_time - 7200.0, start_time - 6300.0, 0.4, 0.0);
+logo.command(CommandRequestKind::Move, start_time - 7200.0, position);
 
-    // ## Orbiting particles
+logo.command(CommandRequestKind::Scale, OsbEasing::OutBack, start_time - 7200.0,
+             start_time - 6300.0, 0.6, 0.5);
 
-    const double s_time = start_time - 9000.0;
-    const double stop = start_time - 7200.0;
+logo.command(CommandRequestKind::Fade, start_time - 7200.0, start_time - 6300.0, 0.0, 1.0);
+logo.command(CommandRequestKind::Fade, start_time - 1300.0, start_time - 800.0, 1.0, 0.0);
+
+// ## Orbiting particles
+
+const double s_time = start_time - 9000.0;
+const double stop = start_time - 7200.0;
+```
+
+Particles fly in from outside the screen, gather around the logo, then burst outward when it appears.
+
+```cpp
     Layer particle_layer = generator.get_layer("trademark particles", OsbLayer::Background);
 
     for (int index = 0; index < 50; ++index) {
@@ -1597,27 +1635,35 @@ inline void addPulses(Generator& generator) {
     Layer pulses_layer = generator.get_layer("pulses", OsbLayer::Overlay);
     Layer foreground = generator.get_layer("pulses foreground", OsbLayer::Foreground);
     const Vector2 scale_value{StoryboardField::WidthWidescreen, StoryboardField::Height};
+```
 
-    const auto pulse_out = [&](Layer& layer, const std::vector<double>& hits, double fade_time,
-                               double fade_value, const osbtk::sdk::Color4& color_value,
-                               bool additive_flag) {
-        for (const double hit : hits) {
-            Sprite sprite = layer.create_sprite("sb/pixel.png", OsbOrigin::Centre);
-            sprite.command(CommandRequestKind::Move, hit, Vector2{320.0, 240.0});
+A full-screen flash on each hit time that fades out.
 
-            if (color_value.r != 1.0 || color_value.g != 1.0 || color_value.b != 1.0) {
-                sprite.command(CommandRequestKind::Color, hit, color_value);
-            }
+```cpp
+const auto pulse_out = [&](Layer& layer, const std::vector<double>& hits, double fade_time,
+                           double fade_value, const osbtk::sdk::Color4& color_value,
+                           bool additive_flag) {
+    for (const double hit : hits) {
+        Sprite sprite = layer.create_sprite("sb/pixel.png", OsbOrigin::Centre);
+        sprite.command(CommandRequestKind::Move, hit, Vector2{320.0, 240.0});
 
-            if (additive_flag) {
-                sprite.command(CommandRequestKind::Additive, hit, hit + fade_time, 1.0, 1.0);
-            }
-
-            sprite.command(CommandRequestKind::Fade, hit, hit + fade_time, fade_value, 0.0);
-            sprite.command(CommandRequestKind::ScaleVec, hit, scale_value);
+        if (color_value.r != 1.0 || color_value.g != 1.0 || color_value.b != 1.0) {
+            sprite.command(CommandRequestKind::Color, hit, color_value);
         }
-    };
 
+        if (additive_flag) {
+            sprite.command(CommandRequestKind::Additive, hit, hit + fade_time, 1.0, 1.0);
+        }
+
+        sprite.command(CommandRequestKind::Fade, hit, hit + fade_time, fade_value, 0.0);
+        sprite.command(CommandRequestKind::ScaleVec, hit, scale_value);
+    }
+};
+```
+
+A full-screen glow that fades in and ends on each hit time.
+
+```cpp
     const auto pulse_in = [&](Layer& layer, const std::vector<double>& hits, double fade_time,
                               double fade_value, const osbtk::sdk::Color4& color_value,
                               bool additive_flag) {
@@ -1713,7 +1759,11 @@ struct ParticleOptions {
     bool varying_speed = false;
     bool feather = false;
 };
+```
 
+Presets: drifting feathers, and small dots rising from the bottom of the screen.
+
+```cpp
 inline const ParticleOptions FEATHER_A{
     "sb/feather/feather1.png",
     osbtk::sdk::OsbOrigin::Centre,
@@ -1808,95 +1858,109 @@ inline void addParticleEffect(Generator& generator, std::optional<int> seed, dou
     Layer layer = generator.get_layer(name, options.osb_layer);
 
     for (int index = 0; index < options.particle_count; ++index) {
-        const double spawn_angle = generator.random(0.0, Math::TWO_PI);
+```
 
-        const double spawn_distance =
-            Math::sqrt(generator.random(0.0, 1.0)) * options.spawn_spread;
+Spawn at a random point around the emitter and fly at the emitter's angle, give or take half its spread.
 
-        const double speed = options.varying_speed
-                                 ? options.speed * generator.random(0.5, 1.5)
-                                 : options.speed;
+```cpp
+const double spawn_angle = generator.random(0.0, Math::TWO_PI);
 
-        const double move_angle =
-            Math::radians(options.angle +
-                          generator.random(-options.angle_spread, options.angle_spread) * 0.5);
+const double spawn_distance =
+    Math::sqrt(generator.random(0.0, 1.0)) * options.spawn_spread;
 
-        const double move_distance = speed * options.lifetime * 0.001;
-        const double sprite_rotation = move_angle + Math::radians(options.rotation);
+const double speed = options.varying_speed
+                         ? options.speed * generator.random(0.5, 1.5)
+                         : options.speed;
 
-        const Vector2 start_position{
-            options.spawn_origin.x + std::cos(spawn_angle) * spawn_distance,
-            options.spawn_origin.y + std::sin(spawn_angle) * spawn_distance,
-        };
+const double move_angle =
+    Math::radians(options.angle +
+                  generator.random(-options.angle_spread, options.angle_spread) * 0.5);
 
-        const Vector2 end_position_real{
-            start_position.x + std::cos(move_angle) * move_distance,
-            start_position.y + std::sin(move_angle) * move_distance,
-        };
+const double move_distance = speed * options.lifetime * 0.001;
+const double sprite_rotation = move_angle + Math::radians(options.rotation);
 
-        const Vector2 end_position{
-            end_position_real.x,
-            Math::clamp(end_position_real.y, options.cutoff_at_y, 1000.0),
-        };
+const Vector2 start_position{
+    options.spawn_origin.x + std::cos(spawn_angle) * spawn_distance,
+    options.spawn_origin.y + std::sin(spawn_angle) * spawn_distance,
+};
 
-        const double loop_duration = duration / loop_count;
+const Vector2 end_position_real{
+    start_position.x + std::cos(move_angle) * move_distance,
+    start_position.y + std::sin(move_angle) * move_distance,
+};
 
-        const double start_time =
-            start + (static_cast<double>(index) * loop_duration) / options.particle_count;
+const Vector2 end_position{
+    end_position_real.x,
+    Math::clamp(end_position_real.y, options.cutoff_at_y, 1000.0),
+};
 
-        const double end_time = start_time + loop_duration * loop_count;
-        Vector2 scale_value;
+const double loop_duration = duration / loop_count;
 
-        if (options.feather) {
-            scale_value = Vector2{options.scale.x * generator.random(0.5, 1.5),
-                                  options.scale.y * generator.random(0.5, 1.5)};
-        } else {
-            const double shift = generator.random(0.5, 1.2);
-            scale_value = Vector2{options.scale.x * shift, options.scale.y * shift};
-        }
+const double start_time =
+    start + (static_cast<double>(index) * loop_duration) / options.particle_count;
 
-        const int feather_index = options.feather
-                                      ? static_cast<int>(generator.random_int(1, 4)
-                                                             .at("value")
-                                                             .number())
-                                      : 0;
+const double end_time = start_time + loop_duration * loop_count;
+Vector2 scale_value;
 
-        const int flip_h_value = options.feather
-                                     ? static_cast<int>(generator.random_int(0, 20)
-                                                            .at("value")
-                                                            .number())
-                                     : 0;
+if (options.feather) {
+    scale_value = Vector2{options.scale.x * generator.random(0.5, 1.5),
+                          options.scale.y * generator.random(0.5, 1.5)};
+} else {
+    const double shift = generator.random(0.5, 1.2);
+    scale_value = Vector2{options.scale.x * shift, options.scale.y * shift};
+}
 
-        const std::string path =
-            options.feather ? "sb/feather/feather" + std::to_string(feather_index) + ".png"
-                            : options.path;
+const int feather_index = options.feather
+                              ? static_cast<int>(generator.random_int(1, 4)
+                                                     .at("value")
+                                                     .number())
+                              : 0;
 
-        const Vector2 bitmap = image_size(path);
-        const Vector2 size{bitmap.x * scale_value.x, bitmap.y * scale_value.y};
+const int flip_h_value = options.feather
+                             ? static_cast<int>(generator.random_int(0, 20)
+                                                    .at("value")
+                                                    .number())
+                             : 0;
 
-        const Vector2 origin_vector =
-            Origin::get_origin_vector(options.origin, size.x, size.y);
+const std::string path =
+    options.feather ? "sb/feather/feather" + std::to_string(feather_index) + ".png"
+                    : options.path;
 
-        bool visible = false;
+const Vector2 bitmap = image_size(path);
+const Vector2 size{bitmap.x * scale_value.x, bitmap.y * scale_value.y};
 
-        for (double time = 0.0; time < loop_duration; time += 200.0) {
-            const double progress = loop_duration == 0.0 ? 0.0 : time / loop_duration;
+const Vector2 origin_vector =
+    Origin::get_origin_vector(options.origin, size.x, size.y);
+```
 
-            const Vector2 position{
-                Math::lerp(start_position.x, end_position.x, progress),
-                Math::lerp(start_position.y, end_position.y, progress),
-            };
+Skip a particle whose whole flight stays off screen.
 
-            if (Origin::in_screen_bounds(position, size, sprite_rotation, origin_vector)) {
-                visible = true;
-                break;
-            }
-        }
+```cpp
+bool visible = false;
 
-        if (!visible) continue;
-        Color4 color_value = options.color;
+for (double time = 0.0; time < loop_duration; time += 200.0) {
+    const double progress = loop_duration == 0.0 ? 0.0 : time / loop_duration;
 
-        if (options.color_variance > 0.0) {
+    const Vector2 position{
+        Math::lerp(start_position.x, end_position.x, progress),
+        Math::lerp(start_position.y, end_position.y, progress),
+    };
+
+    if (Origin::in_screen_bounds(position, size, sprite_rotation, origin_vector)) {
+        visible = true;
+        break;
+    }
+}
+
+if (!visible) continue;
+Color4 color_value = options.color;
+
+if (options.color_variance > 0.0) {
+```
+
+Vary the saturation and lightness around the base color, keeping the hue.
+
+```cpp
             const double variance = Math::clamp(options.color_variance, 0.0, 1.0);
             const osbtk::sdk::Json hsl_json = Color::to_hsl(color_value);
 
@@ -1992,69 +2056,79 @@ inline void addPhyllotaxis(Generator& generator) {
     // ## Feather spirals
 
     const double duration = end_time - start_time;
-    const double smoothness = 5000.0;
+```
 
-    for (int amount = 0; amount < 15; ++amount) {
-        const double start =
-            start_time + static_cast<int>(generator
-                                              .random_int(
-                                                  0, static_cast<int>(std::floor(duration / 6.0)))
-                                              .at("value")
-                                              .number());
+Feather spirals: each spiral places its feathers like seeds in a sunflower (radius grows with the square root of the index), turning slowly over time. The path is sampled every `smoothness` ms.
 
-        const double end =
-            end_time - static_cast<int>(generator
-                                            .random_int(
-                                                0, static_cast<int>(std::floor(duration / 6.0)))
-                                            .at("value")
-                                            .number());
+```cpp
+const double smoothness = 5000.0;
 
-        const int count =
-            static_cast<int>(generator.random_int(40, 70).at("value").number());
+for (int amount = 0; amount < 15; ++amount) {
+    const double start =
+        start_time + static_cast<int>(generator
+                                          .random_int(
+                                              0, static_cast<int>(std::floor(duration / 6.0)))
+                                          .at("value")
+                                          .number());
 
-        const double angle = generator.random(-5.0, 6.0);
-        const double angle_radians = Math::radians(angle);
+    const double end =
+        end_time - static_cast<int>(generator
+                                        .random_int(
+                                            0, static_cast<int>(std::floor(duration / 6.0)))
+                                        .at("value")
+                                        .number());
 
-        const int spacing =
-            static_cast<int>(generator.random_int(5, 20).at("value").number());
+    const int count =
+        static_cast<int>(generator.random_int(40, 70).at("value").number());
 
-        const int center_x =
-            static_cast<int>(generator.random_int(100, 600).at("value").number());
+    const double angle = generator.random(-5.0, 6.0);
+    const double angle_radians = Math::radians(angle);
 
-        const int center_y =
-            static_cast<int>(generator.random_int(50, 430).at("value").number());
+    const int spacing =
+        static_cast<int>(generator.random_int(5, 20).at("value").number());
 
-        std::vector<std::vector<std::pair<double, Vector2>>> points(
-            static_cast<std::size_t>(count));
+    const int center_x =
+        static_cast<int>(generator.random_int(100, 600).at("value").number());
 
-        const bool opposite_angle = angle <= 0.0;
-        const double angle_step = 0.000001;
+    const int center_y =
+        static_cast<int>(generator.random_int(50, 430).at("value").number());
 
-        for (int index = 0; index < count; ++index) {
-            const double radius =
-                static_cast<double>(spacing) * Math::sqrt(static_cast<double>(index));
+    std::vector<std::vector<std::pair<double, Vector2>>> points(
+        static_cast<std::size_t>(count));
 
-            for (double t = start; t < end; t += smoothness) {
-                const double theta =
-                    index * (angle_radians + angle_step * (start - t));
+    const bool opposite_angle = angle <= 0.0;
+    const double angle_step = 0.000001;
 
-                const double actual = opposite_angle ? -theta : theta;
+    for (int index = 0; index < count; ++index) {
+        const double radius =
+            static_cast<double>(spacing) * Math::sqrt(static_cast<double>(index));
 
-                points[static_cast<std::size_t>(index)].push_back(
-                    {t, Vector2{radius * Math::cos(actual) + center_x,
-                                radius * Math::sin(actual) + center_y}});
-            }
+        for (double t = start; t < end; t += smoothness) {
+            const double theta =
+                index * (angle_radians + angle_step * (start - t));
+
+            const double actual = opposite_angle ? -theta : theta;
+
+            points[static_cast<std::size_t>(index)].push_back(
+                {t, Vector2{radius * Math::cos(actual) + center_x,
+                            radius * Math::sin(actual) + center_y}});
         }
+    }
 
-        for (int index = 0; index < count; ++index) {
-            const int feather_index =
-                static_cast<int>(generator.random_int(2, 4).at("value").number());
+    for (int index = 0; index < count; ++index) {
+        const int feather_index =
+            static_cast<int>(generator.random_int(2, 4).at("value").number());
 
-            Sprite sprite = layer.create_sprite(
-                "sb/feather/feather" + std::to_string(feather_index) + ".png",
-                OsbOrigin::Centre);
+        Sprite sprite = layer.create_sprite(
+            "sb/feather/feather" + std::to_string(feather_index) + ".png",
+            OsbOrigin::Centre);
 
-            sprite.command(CommandRequestKind::Move, 0.0, Vector2{0.0, 0.0});
+        sprite.command(CommandRequestKind::Move, 0.0, Vector2{0.0, 0.0});
+```
+
+Feathers appear one after another, 10 ms apart, and leave in reverse order.
+
+```cpp
             const double time_per_sprite = 10.0;
 
             sprite.command(CommandRequestKind::Fade, start + time_per_sprite * index - 200.0,

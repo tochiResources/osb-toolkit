@@ -27,24 +27,29 @@ fn exports_osu_and_osz_archives() {
 }
 
 #[test]
-fn transactions_rollback_and_commit_through_the_guard() {
-    let mut sb = Runtime::new(640.0, 480.0);
-    {
-        let mut transaction = sb.transaction().unwrap();
-        transaction
-            .create_sprite("Foreground", "sb/temporary.png", OsbOrigin::Centre)
-            .unwrap();
-        assert_eq!(transaction.sprite_count().unwrap(), 1);
-    }
+fn transactions_rollback_and_commit() {
+    let mut sb = Generator::new((640.0, 480.0));
+    sb.begin_transaction().unwrap();
+    sb.get_layer("Foreground")
+        .unwrap()
+        .create_sprite(CreateSpriteOptions::new(
+            "sb/temporary.png".into(),
+            OsbOrigin::Centre,
+        ))
+        .unwrap();
+    assert_eq!(sb.sprite_count().unwrap(), 1);
+    assert!(sb.rollback_transaction().unwrap());
     assert_eq!(sb.sprite_count().unwrap(), 0);
 
-    {
-        let mut transaction = sb.transaction().unwrap();
-        transaction
-            .create_sprite("Foreground", "sb/kept.png", OsbOrigin::Centre)
-            .unwrap();
-        transaction.commit().unwrap();
-    }
+    sb.begin_transaction().unwrap();
+    sb.get_layer("Foreground")
+        .unwrap()
+        .create_sprite(CreateSpriteOptions::new(
+            "sb/kept.png".into(),
+            OsbOrigin::Centre,
+        ))
+        .unwrap();
+    assert!(sb.commit_transaction().unwrap());
     assert_eq!(sb.sprite_count().unwrap(), 1);
 }
 

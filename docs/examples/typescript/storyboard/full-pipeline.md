@@ -49,36 +49,36 @@ import { buildAngelicLayer } from './angelic';
 const client = createClient();
 
 async function main(): Promise<void> {
-  const storyboard = buildAngelicLayer(client);
-  const report = client.diagnostics.diagnoseStoryboard({ storyboard });
+    const storyboard = buildAngelicLayer(client);
+    const report = client.diagnostics.diagnoseStoryboard({ storyboard });
 
-  const exported = client.optimize.optimizeStoryboard({
-    storyboard,
-    options: {},
-    exportSettings: { useFloatForTime: false, numberPrecision: 4 },
-  });
+    const exported = client.optimize.optimizeStoryboard({
+        storyboard,
+        options: {},
+        exportSettings: { useFloatForTime: false, numberPrecision: 4 },
+    });
 
-  const parsed = Parsing.parseOsb(exported.osb);
+    const parsed = Parsing.parseOsb(exported.osb);
 
-  const rootDir = await createTempRoot('full-pipeline', client);
-  const outputPath = join(rootDir, '2301567.osb');
-  await client.io.writeString(outputPath, exported.osb);
-  const bytes = await client.io.fileSize(outputPath);
-  await client.io.removeDirAll(rootDir);
+    const rootDir = await createTempRoot('full-pipeline', client);
+    const outputPath = join(rootDir, '2301567.osb');
+    await client.io.writeString(outputPath, exported.osb);
+    const bytes = await client.io.fileSize(outputPath);
+    await client.io.removeDirAll(rootDir);
 
-  console.log({
-    layers: storyboard.layers.length,
-    sprites: storyboard.layers.reduce((count, layer) => count + layer.sprites.length, 0),
-    parsedSprites: parsed.spriteCount,
-    diagnostics: {
-      errors: report.errorCount,
-      warnings: report.warningCount,
-    },
+    console.log({
+        layers: storyboard.layers.length,
+        sprites: storyboard.layers.reduce((count, layer) => count + layer.sprites.length, 0),
+        parsedSprites: parsed.spriteCount,
+        diagnostics: {
+            errors: report.errorCount,
+            warnings: report.warningCount,
+        },
 
-    commandsBefore: exported.stats.commandsBefore,
-    commandsAfter: exported.stats.commandsAfter,
-    bytes,
-  });
+        commandsBefore: exported.stats.commandsBefore,
+        commandsAfter: exported.stats.commandsAfter,
+        bytes,
+    });
 }
 
 await main();
@@ -96,267 +96,279 @@ Recreates Storybrew's Abstract3D effect: a rotating depth-sorted tunnel of feath
 
 ```ts
 import {
-  Color4,
-  CoreMath,
-  OsbOrigin,
-  StoryboardField,
-  type Generator,
-  type Keyframe1,
-  type Keyframe2,
-  type Keyframe3,
-  type Keyframe4,
-  type Object3dAddChildrenOptions,
-  type Storyboard,
-  type Vector3,
-  type World,
+    Color4,
+    CoreMath,
+    OsbOrigin,
+    StoryboardField,
+    type Generator,
+    type Keyframe1,
+    type Keyframe2,
+    type Keyframe3,
+    type Keyframe4,
+    type Object3dAddChildrenOptions,
+    type Storyboard,
+    type Vector3,
+    type World,
 } from '@tochii/osb-sdk-js';
 
 export function addAbstract3D(generator: Generator, world: World): Storyboard {
-  // ## Backdrop
+    // ## Backdrop
 
-  generator.seed(1);
-  const backgroundLayer = generator.getLayer2d('abstract feathers', 'Background');
+    generator.seed(1);
+    const backgroundLayer = generator.getLayer2d('abstract feathers', 'Background');
 
-  const bg = backgroundLayer.createSprite({
-    texturePath: 'sb/pixel.png',
-    origin: OsbOrigin.Centre,
-  });
+    const bg = backgroundLayer.createSprite({
+        texturePath: 'sb/pixel.png',
+        origin: OsbOrigin.Centre,
+    });
 
-  bg.move(59067, { x: 320, y: 240 });
-  bg.scaleVec(59067, { x: StoryboardField.WidthWidescreen, y: StoryboardField.Height });
-  bg.color(59067, Color4(0.9137547, 0.9137547, 0.9137547, 1));
-  bg.fade(117249, 117249 + 1500, 1, 0);
+    bg.move(59067, { x: 320, y: 240 });
+    bg.scaleVec(59067, { x: StoryboardField.WidthWidescreen, y: StoryboardField.Height });
+    bg.color(59067, Color4(0.9137547, 0.9137547, 0.9137547, 1));
+    bg.fade(117249, 117249 + 1500, 1, 0);
 
-  const depthOverlay = backgroundLayer.createSprite({
-    texturePath: 'sb/highlight.png',
-    origin: OsbOrigin.Centre,
-  });
+    const depthOverlay = backgroundLayer.createSprite({
+        texturePath: 'sb/highlight.png',
+        origin: OsbOrigin.Centre,
+    });
 
-  depthOverlay.move(59067, { x: 320, y: 240 });
-  depthOverlay.scale(59067, 0.6);
-  depthOverlay.color(59067, Color4.White);
-  depthOverlay.fade(59067, 59067 + 1500, 0, 1);
-  depthOverlay.fade(117249, 117249 + 50, 1, 0);
+    depthOverlay.move(59067, { x: 320, y: 240 });
+    depthOverlay.scale(59067, 0.6);
+    depthOverlay.color(59067, Color4.White);
+    depthOverlay.fade(59067, 59067 + 1500, 0, 1);
+    depthOverlay.fade(117249, 117249 + 50, 1, 0);
 
-  generator.seed(1);
+    generator.seed(1);
 
-  // ## World transforms
+    // ## World transforms
 
-  const beatDuration = generator.beatDurationAt(59067);
-  const intBeat = Math.trunc(beatDuration);
-  const startTime = 59067;
-  const endTime = 117249;
-  const fadeTime = 100;
-  const baseLength = 50;
-  const depth = 5000;
-  const feathersCount = 30;
-  const duration = endTime - startTime;
+    const beatDuration = generator.beatDurationAt(59067);
+    const intBeat = Math.trunc(beatDuration);
+    const startTime = 59067;
+    const endTime = 117249;
+    const fadeTime = 100;
+    const baseLength = 50;
+    const depth = 5000;
+    const feathersCount = 30;
+    const duration = endTime - startTime;
 
-  const parentZAtPulse = CoreMath.lerp(-depth, depth, (103158 - startTime) / duration);
+    const parentZAtPulse = CoreMath.lerp(-depth, depth, (103158 - startTime) / duration);
 
-  const parentPosition: Keyframe3[] = [
-    { time: startTime, value: [0, 0, -depth] },
-    { time: endTime, value: [0, 0, depth] },
-    { time: 103158, value: [0, 0, parentZAtPulse] },
-    { time: 103316, value: [0, 0, -1000] },
-    { time: 117022, value: [0, 0, -1000] },
-  ];
+    const parentPosition: Keyframe3[] = [
+        { time: startTime, value: [0, 0, -depth] },
+        { time: endTime, value: [0, 0, depth] },
+        { time: 103158, value: [0, 0, parentZAtPulse] },
+        { time: 103316, value: [0, 0, -1000] },
+        { time: 117022, value: [0, 0, -1000] },
+    ];
 
-  const parentRotation: Keyframe3[] = [
-    { time: startTime, value: [CoreMath.radians(-5), CoreMath.radians(-5), 0] },
-    { time: 73613, value: [CoreMath.radians(-5), CoreMath.radians(-5), 0] },
-    { time: 73771, value: [CoreMath.radians(10), CoreMath.radians(5), 0] },
-    { time: 88158, value: [CoreMath.radians(10), 0, 0] },
-    { time: 95438, value: [CoreMath.radians(10), 0, 0] },
-    { time: 103158, value: [0, CoreMath.radians(5), 0] },
-    { time: 103316, value: [0, CoreMath.radians(5), 0] },
-    { time: 117022, value: [0, 0, 0] },
-    { time: 117040, value: [0, 0, 0] },
-    { time: endTime, value: [CoreMath.radians(-5), CoreMath.radians(-5), 0] },
-    { time: endTime + 18, value: [CoreMath.radians(5), CoreMath.radians(5), 0] },
-  ];
+    const parentRotation: Keyframe3[] = [
+        { time: startTime, value: [CoreMath.radians(-5), CoreMath.radians(-5), 0] },
+        { time: 73613, value: [CoreMath.radians(-5), CoreMath.radians(-5), 0] },
+        { time: 73771, value: [CoreMath.radians(10), CoreMath.radians(5), 0] },
+        { time: 88158, value: [CoreMath.radians(10), 0, 0] },
+        { time: 95438, value: [CoreMath.radians(10), 0, 0] },
+        { time: 103158, value: [0, CoreMath.radians(5), 0] },
+        { time: 103316, value: [0, CoreMath.radians(5), 0] },
+        { time: 117022, value: [0, 0, 0] },
+        { time: 117040, value: [0, 0, 0] },
+        { time: endTime, value: [CoreMath.radians(-5), CoreMath.radians(-5), 0] },
+        { time: endTime + 18, value: [CoreMath.radians(5), CoreMath.radians(5), 0] },
+    ];
 
-  const parent = generator.createNode3d({ name: 'parent', layer: 'Background' });
+    const parent = generator.createNode3d({ name: 'parent', layer: 'Background' });
 
-  for (let index = 0; index < parentPosition.length - 1; index++) {
-    const a = parentPosition[index]!;
-    const b = parentPosition[index + 1]!;
+    for (let index = 0; index < parentPosition.length - 1; index++) {
+        const a = parentPosition[index]!;
+        const b = parentPosition[index + 1]!;
 
-    parent.move(
-      a.time,
-      b.time,
-      { x: a.value[0]!, y: a.value[1]!, z: a.value[2]! },
-      { x: b.value[0]!, y: b.value[1]!, z: b.value[2]! }
-    );
-  }
+        parent.move(
+            a.time,
+            b.time,
+            { x: a.value[0]!, y: a.value[1]!, z: a.value[2]! },
+            { x: b.value[0]!, y: b.value[1]!, z: b.value[2]! }
+        );
+    }
 
-  for (let index = 0; index < parentRotation.length - 1; index++) {
-    const a = parentRotation[index]!;
-    const b = parentRotation[index + 1]!;
-    parent.rotateX(a.time, b.time, a.value[0]!, b.value[0]!);
-    parent.rotateY(a.time, b.time, a.value[1]!, b.value[1]!);
-    parent.rotateZ(a.time, b.time, a.value[2]!, b.value[2]!);
-  }
+    for (let index = 0; index < parentRotation.length - 1; index++) {
+        const a = parentRotation[index]!;
+        const b = parentRotation[index + 1]!;
+        parent.rotateX(a.time, b.time, a.value[0]!, b.value[0]!);
+        parent.rotateY(a.time, b.time, a.value[1]!, b.value[1]!);
+        parent.rotateZ(a.time, b.time, a.value[2]!, b.value[2]!);
+    }
 
-  // ## Feather tunnel objects
+    // ## Feather tunnel objects
 
-  const objects = generator.getLayer3d('abstract feathers', 'Background');
-  const children: Object3dAddChildrenOptions['children'] = [];
+    const objects = generator.getLayer3d('abstract feathers', 'Background');
+    const children: Object3dAddChildrenOptions['children'] = [];
 
-  for (let object = 0; object < 30; object++) {
-    const delay = generator.randomInt(0, Math.floor(duration / 2)).value;
+    for (let object = 0; object < 30; object++) {
+        const delay = generator.randomInt(0, Math.floor(duration / 2)).value;
 
-    const rand1 = {
-      x: generator.randomInt(-100, 0).value,
-      y: generator.randomInt(-200, 200).value,
-    };
+        const rand1 = {
+            x: generator.randomInt(-100, 0).value,
+            y: generator.randomInt(-200, 200).value,
+        };
 
-    const rand2 = { x: generator.randomInt(0, 200).value, y: generator.randomInt(-200, 200).value };
+        const rand2 = {
+            x: generator.randomInt(0, 200).value,
+            y: generator.randomInt(-200, 200).value,
+        };
 
-    const rand3 = {
-      x: generator.randomInt(-200, -100).value,
-      y: generator.randomInt(-200, 200).value,
-    };
+        const rand3 = {
+            x: generator.randomInt(-200, -100).value,
+            y: generator.randomInt(-200, 200).value,
+        };
 
-    generator.randomInt(1, 3).value;
-    const length = generator.randomInt(baseLength - 200, baseLength + 200).value;
+        generator.randomInt(1, 3).value;
+        const length = generator.randomInt(baseLength - 200, baseLength + 200).value;
 
-    const startPosition = {
-      x: generator.randomInt(-300, 300).value,
-      y: generator.randomInt(-300, 300).value,
-    };
+        const startPosition = {
+            x: generator.randomInt(-300, 300).value,
+            y: generator.randomInt(-300, 300).value,
+        };
 
-    const startPositionZ = generator.randomInt(-depth, depth).value;
+        const startPositionZ = generator.randomInt(-depth, depth).value;
 
-    const finalFeatherCount =
-      feathersCount + generator.randomInt(-(feathersCount / 2), feathersCount / 2).value;
+        const finalFeatherCount =
+            feathersCount + generator.randomInt(-(feathersCount / 2), feathersCount / 2).value;
 
-    for (let index = 0; index < finalFeatherCount; index++) {
-      const path = `sb/feather/feather${generator.randomInt(2, 4).value}.png`;
-      const sTime = delay + startTime + fadeTime * index;
-      const colorNum = generator.randomInt(0, 2).value;
+        for (let index = 0; index < finalFeatherCount; index++) {
+            const path = `sb/feather/feather${generator.randomInt(2, 4).value}.png`;
+            const sTime = delay + startTime + fadeTime * index;
+            const colorNum = generator.randomInt(0, 2).value;
 
-      const featherColor =
-        colorNum > 0 ? Color4(0.21321559, 0.2646741, 0.28693986, 1) : Color4.Black;
+            const featherColor =
+                colorNum > 0 ? Color4(0.21321559, 0.2646741, 0.28693986, 1) : Color4.Black;
 
-      const delta = index / (feathersCount - 1);
+            const delta = index / (feathersCount - 1);
 
-      const position: Keyframe3[] = [
-        {
-          time: sTime,
-          value: [
-            startPosition.x +
-              (delta < 0.5
-                ? CoreMath.lerp(rand1.x, rand2.x, delta * 2)
-                : CoreMath.lerp(rand2.x, rand3.x, delta * 2 - 1)),
+            const position: Keyframe3[] = [
+                {
+                    time: sTime,
+                    value: [
+                        startPosition.x +
+                            (delta < 0.5
+                                ? CoreMath.lerp(rand1.x, rand2.x, delta * 2)
+                                : CoreMath.lerp(rand2.x, rand3.x, delta * 2 - 1)),
 
-            startPosition.y +
-              (delta < 0.5
-                ? CoreMath.lerp(rand1.y, rand2.y, delta * 2)
-                : CoreMath.lerp(rand2.y, rand3.y, delta * 2 - 1)),
+                        startPosition.y +
+                            (delta < 0.5
+                                ? CoreMath.lerp(rand1.y, rand2.y, delta * 2)
+                                : CoreMath.lerp(rand2.y, rand3.y, delta * 2 - 1)),
 
-            startPositionZ + index * length,
-          ],
-        },
-      ];
+                        startPositionZ + index * length,
+                    ],
+                },
+            ];
 
-      const opacity: Keyframe1[] = [
-        { time: sTime, value: 0 },
-        { time: sTime + fadeTime, value: 1 },
-      ];
+            const opacity: Keyframe1[] = [
+                { time: sTime, value: 0 },
+                { time: sTime + fadeTime, value: 1 },
+            ];
 
-      const rotation: Keyframe1[] = [
-        { time: startTime, value: generator.randomInt(-1, 1).value },
-        { time: endTime, value: generator.randomInt(-1, 1).value },
-      ];
+            const rotation: Keyframe1[] = [
+                { time: startTime, value: generator.randomInt(-1, 1).value },
+                { time: endTime, value: generator.randomInt(-1, 1).value },
+            ];
 
-      const startScale =
-        index % 2 === 0
-          ? -Math.fround(generator.random(0.05, 0.5))
-          : Math.fround(generator.random(0.05, 0.5));
+            const startScale =
+                index % 2 === 0
+                    ? -Math.fround(generator.random(0.05, 0.5))
+                    : Math.fround(generator.random(0.05, 0.5));
 
-      const endScale =
-        index % 2 === 0
-          ? -Math.fround(generator.random(0.05, 0.5))
-          : Math.fround(generator.random(0.05, 0.5));
+            const endScale =
+                index % 2 === 0
+                    ? -Math.fround(generator.random(0.05, 0.5))
+                    : Math.fround(generator.random(0.05, 0.5));
 
-      const pulseBase = CoreMath.lerp(startScale, endScale, (73158 - startTime) / duration);
-      const resetDuration = 50 + 20 * index;
+            const pulseBase = CoreMath.lerp(startScale, endScale, (73158 - startTime) / duration);
+            const resetDuration = 50 + 20 * index;
 
-      const scale: Keyframe2[] = [
-        { time: startTime, value: [startScale, startScale] },
-        { time: endTime, value: [endScale, endScale] },
-        { time: 73158, value: [pulseBase, pulseBase] },
-        {
-          time: 73176,
-          value: [Math.fround(generator.random(0.5, 2)), Math.fround(generator.random(0.5, 2))],
-        },
+            const scale: Keyframe2[] = [
+                { time: startTime, value: [startScale, startScale] },
+                { time: endTime, value: [endScale, endScale] },
+                { time: 73158, value: [pulseBase, pulseBase] },
+                {
+                    time: 73176,
+                    value: [
+                        Math.fround(generator.random(0.5, 2)),
+                        Math.fround(generator.random(0.5, 2)),
+                    ],
+                },
 
-        { time: 73176 + resetDuration, value: [pulseBase, pulseBase] },
-      ];
+                { time: 73176 + resetDuration, value: [pulseBase, pulseBase] },
+            ];
 
-      const color: Keyframe4[] = [
-        { time: 0, value: [featherColor.r, featherColor.g, featherColor.b, featherColor.a] },
-        { time: 73158, value: [featherColor.r, featherColor.g, featherColor.b, featherColor.a] },
-        { time: 73176, value: [0.2549, 0.4118, 0.8824, 1] },
-        {
-          time: 73176 + resetDuration,
-          value: [featherColor.r, featherColor.g, featherColor.b, featherColor.a],
-        },
-      ];
+            const color: Keyframe4[] = [
+                {
+                    time: 0,
+                    value: [featherColor.r, featherColor.g, featherColor.b, featherColor.a],
+                },
+                {
+                    time: 73158,
+                    value: [featherColor.r, featherColor.g, featherColor.b, featherColor.a],
+                },
+                { time: 73176, value: [0.2549, 0.4118, 0.8824, 1] },
+                {
+                    time: 73176 + resetDuration,
+                    value: [featherColor.r, featherColor.g, featherColor.b, featherColor.a],
+                },
+            ];
 
-      if (index >= generator.randomInt(0, finalFeatherCount).value) {
-        const pulseReset = Math.trunc(beatDuration / 8);
+            if (index >= generator.randomInt(0, finalFeatherCount).value) {
+                const pulseReset = Math.trunc(beatDuration / 8);
 
-        for (let time = startTime; time < endTime; time += intBeat) {
-          if (time >= 88158) continue;
-          if (time >= 73045 && time < 73499) continue;
-          const base = CoreMath.lerp(startScale, endScale, (time - startTime) / duration);
-          scale.push({ time, value: [base, base] });
-          scale.push({ time: time + 18, value: [base + 0.03, base + 0.03] });
-          scale.push({ time: time + 18 + pulseReset, value: [base, base] });
-        }
-      }
+                for (let time = startTime; time < endTime; time += intBeat) {
+                    if (time >= 88158) continue;
+                    if (time >= 73045 && time < 73499) continue;
+                    const base = CoreMath.lerp(startScale, endScale, (time - startTime) / duration);
+                    scale.push({ time, value: [base, base] });
+                    scale.push({ time: time + 18, value: [base + 0.03, base + 0.03] });
+                    scale.push({ time: time + 18 + pulseReset, value: [base, base] });
+                }
+            }
 
-      scale.sort((a, b) => a.time - b.time);
+            scale.sort((a, b) => a.time - b.time);
 
-      const child = objects.createSprite({
-        texturePath: path,
-        origin: 4,
-      });
+            const child = objects.createSprite({
+                texturePath: path,
+                origin: 4,
+            });
 ```
 
 Keyframed channels are set on the typed Sprite3d value and handed to the parent node in one batch by addChildren.
 
 ```ts
-    child.value.position = position.map(key => ({
-      time: key.time,
-      value: [key.value[0]!, key.value[1]!, key.value[2]!],
-    }));
+        child.value.position = position.map(key => ({
+            time: key.time,
+            value: [key.value[0]!, key.value[1]!, key.value[2]!],
+        }));
 
-    child.value.scale = scale.map(key => ({
-      time: key.time,
-      value: [key.value[0]!, key.value[1]!, 1],
-    }));
+        child.value.scale = scale.map(key => ({
+            time: key.time,
+            value: [key.value[0]!, key.value[1]!, 1],
+        }));
 
-    child.value.spriteRotation = rotation;
-    child.value.color = color;
-    child.value.opacity = opacity;
-    children.push(child.value);
-  }
+        child.value.spriteRotation = rotation;
+        child.value.color = color;
+        child.value.opacity = opacity;
+        children.push(child.value);
+    }
 }
 
 const root = parent.addChildren(children);
 
 const withScene = world.addScene({
-  scene: { scene3d: { nodes: [root.value] } },
+    scene: { scene3d: { nodes: [root.value] } },
 });
 
 const camera = generator.createCamera3d({ name: 'abstract feathers camera' });
 
 camera.value.position = [
-  { time: startTime, value: [0, 0, 4000] },
-  { time: endTime, value: [0, 0, 4000] },
+    { time: startTime, value: [0, 0, 4000] },
+    { time: endTime, value: [0, 0, 4000] },
 ];
 
 camera.value.nearClip = [{ time: startTime, value: 1000 }];
@@ -367,15 +379,15 @@ camera.value.resolution = [1366, 768];
 const withCamera = withScene.addCamera({ camera3d: camera.value });
 
 return withCamera.generate({
-  startTime,
-  endTime,
-  timeStep: 500,
-  adaptiveSampling: false,
-  tolerance2d: 5,
-  tolerance1d: 0.001,
-  decimals: 4,
-  multithreaded: true,
-  depthSort: false,
+    startTime,
+    endTime,
+    timeStep: 500,
+    adaptiveSampling: false,
+    tolerance2d: 5,
+    tolerance1d: 0.001,
+    decimals: 4,
+    multithreaded: true,
+    depthSort: false,
 });
 ```
 
@@ -387,7 +399,7 @@ Showcase mapset fixture location for the Angelic Layer pipeline.
 import { fileURLToPath } from 'node:url';
 
 export const MAPSET_DIRECTORY = fileURLToPath(
-  new URL('../../../../fixtures/storyboards/2301567', import.meta.url)
+    new URL('../../../../fixtures/storyboards/2301567', import.meta.url)
 );
 ```
 
@@ -399,13 +411,13 @@ Mirrors the Storybrew HitobjectFollow effect: each time window turns the active 
 
 ```ts
 import {
-  Color4,
-  CoreMath,
-  OsbEasing,
-  OsbOrigin,
-  OsuPlayfield,
-  type Generator,
-  type HitObject,
+    Color4,
+    CoreMath,
+    OsbEasing,
+    OsbOrigin,
+    OsuPlayfield,
+    type Generator,
+    type HitObject,
 } from '@tochii/osb-sdk-js';
 
 /**
@@ -414,90 +426,90 @@ import {
  * HitobjectFollow generator.
  */
 export function addHitobjectFollow(generator: Generator, hitObjects: HitObject[]): void {
-  generator.seed(0);
-  const layer = generator.getLayer2d('spotlights follow', 'Background');
+    generator.seed(0);
+    const layer = generator.getLayer2d('spotlights follow', 'Background');
 
-  const follow = (
-    startTime: number,
-    endTime: number,
-    fadeOutThreshold: number,
-    opacity = 0.8,
-    flicker = 0.1,
-    useColor = false,
-    paths: string[] | null = null,
-    fixedScale = 0,
-    fadeTime = 0
-  ) => {
-    for (let index = 0; index < hitObjects.length; index++) {
-      const hit = hitObjects[index]!;
-      if (hit.startTime < startTime - 5 || endTime - 5 <= hit.startTime) continue;
+    const follow = (
+        startTime: number,
+        endTime: number,
+        fadeOutThreshold: number,
+        opacity = 0.8,
+        flicker = 0.1,
+        useColor = false,
+        paths: string[] | null = null,
+        fixedScale = 0,
+        fadeTime = 0
+    ) => {
+        for (let index = 0; index < hitObjects.length; index++) {
+            const hit = hitObjects[index]!;
+            if (hit.startTime < startTime - 5 || endTime - 5 <= hit.startTime) continue;
 
-      const fadeOutDisabled = hit.endTime < endTime - fadeOutThreshold;
+            const fadeOutDisabled = hit.endTime < endTime - fadeOutThreshold;
 
-      const next =
-        !fadeOutDisabled || index === hitObjects.length - 1 ? null : hitObjects[index + 1]!;
+            const next =
+                !fadeOutDisabled || index === hitObjects.length - 1 ? null : hitObjects[index + 1]!;
 
-      const realEnd = next ? next.startTime : hit.endTime + (fadeTime > 0 ? fadeTime : 500);
+            const realEnd = next ? next.startTime : hit.endTime + (fadeTime > 0 ? fadeTime : 500);
 
-      const path = paths
-        ? paths[generator.randomInt(0, paths.length).value]!
-        : `sb/spotlight${generator.randomInt(0, 3).value}.png`.replaceAll('0', '');
+            const path = paths
+                ? paths[generator.randomInt(0, paths.length).value]!
+                : `sb/spotlight${generator.randomInt(0, 3).value}.png`.replaceAll('0', '');
 
-      const sprite = layer.createSprite({
-        texturePath: path,
-        origin: OsbOrigin.Centre,
-      });
+            const sprite = layer.createSprite({
+                texturePath: path,
+                origin: OsbOrigin.Centre,
+            });
 
-      if (hit.kind !== 'Slider') {
-        sprite.move(hit.startTime, { x: hit.x, y: hit.y });
-      }
+            if (hit.kind !== 'Slider') {
+                sprite.move(hit.startTime, { x: hit.x, y: hit.y });
+            }
 
-      sprite.scale(
-        hit.startTime,
-        fixedScale > 0 ? fixedScale : path.endsWith('spotlight.png') ? 4 : 2
-      );
+            sprite.scale(
+                hit.startTime,
+                fixedScale > 0 ? fixedScale : path.endsWith('spotlight.png') ? 4 : 2
+            );
 
-      sprite.fade(
-        OsbEasing.InSine,
-        hit.startTime,
-        realEnd,
-        opacity,
-        fadeOutDisabled ? opacity + flicker : 0
-      );
+            sprite.fade(
+                OsbEasing.InSine,
+                hit.startTime,
+                realEnd,
+                opacity,
+                fadeOutDisabled ? opacity + flicker : 0
+            );
 
-      if (useColor) {
-        sprite.additive(hit.startTime, realEnd);
-        sprite.color(hit.startTime, hit.color);
-      } else {
-        sprite.color(hit.startTime, Color4.Black);
-      }
+            if (useColor) {
+                sprite.additive(hit.startTime, realEnd);
+                sprite.color(hit.startTime, hit.color);
+            } else {
+                sprite.color(hit.startTime, Color4.Black);
+            }
 
-      sprite.rotate(hit.startTime, CoreMath.radians(generator.random(-70, 70)));
+            sprite.rotate(hit.startTime, CoreMath.radians(generator.random(-70, 70)));
 
-      if (hit.kind === 'Slider') {
-        const timestep = generator.beatDurationAt(hit.startTime) / 8;
-        let time = hit.startTime;
+            if (hit.kind === 'Slider') {
+                const timestep = generator.beatDurationAt(hit.startTime) / 8;
+                let time = hit.startTime;
 
-        for (;;) {
-          let segmentEnd = time + timestep;
-          const complete = hit.endTime - segmentEnd < 5;
-          if (complete) segmentEnd = hit.endTime;
+                for (;;) {
+                    let segmentEnd = time + timestep;
+                    const complete = hit.endTime - segmentEnd < 5;
+                    if (complete) segmentEnd = hit.endTime;
 
-          sprite.move(
-            time,
-            segmentEnd,
-            OsuPlayfield.hitObjectPositionAt(hit, time),
-            OsuPlayfield.hitObjectPositionAt(hit, segmentEnd)
-          );
+                    sprite.move(
+                        time,
+                        segmentEnd,
+                        OsuPlayfield.hitObjectPositionAt(hit, time),
+                        OsuPlayfield.hitObjectPositionAt(hit, segmentEnd)
+                    );
 
-          if (complete) break;
-          time += timestep;
+                    if (complete) break;
+                    time += timestep;
+                }
+            }
         }
-      }
-    }
-  };
+    };
 
-  // ## Follow windows
+    // ## Follow windows
 ```
 
 Short intro/break flashes.
@@ -542,12 +554,12 @@ Mirrors the Storybrew HitObjectHighlight effect: one spotlight sprite per sectio
 
 ```ts
 import {
-  Color4,
-  OsbOrigin,
-  OsuPlayfield,
-  type Generator,
-  type HitObject,
-  type Vector2,
+    Color4,
+    OsbOrigin,
+    OsuPlayfield,
+    type Generator,
+    type HitObject,
+    type Vector2,
 } from '@tochii/osb-sdk-js';
 
 /**
@@ -556,74 +568,74 @@ import {
  * object active in its section.
  */
 export function addHitobjectHighlight(generator: Generator, hitObjects: HitObject[]): void {
-  generator.seed(0);
-  const layer = generator.getLayer2d('spotlights highlight', 'Foreground');
+    generator.seed(0);
+    const layer = generator.getLayer2d('spotlights highlight', 'Foreground');
 
-  // ## Highlight sections
+    // ## Highlight sections
 
-  const sections: [number, number][] = [
-    [233613, 236795],
-    [237249, 240431],
-    [240886, 244067],
-    [244522, 247931],
-    [248158, 251340],
-    [251795, 254976],
-    [255431, 258613],
-    [259067, 262476],
-  ];
+    const sections: [number, number][] = [
+        [233613, 236795],
+        [237249, 240431],
+        [240886, 244067],
+        [244522, 247931],
+        [248158, 251340],
+        [251795, 254976],
+        [255431, 258613],
+        [259067, 262476],
+    ];
 
-  for (const [startTime, endTime] of sections) {
-    const sprite = layer.createSprite({
-      texturePath: 'sb/spotlight.png',
-      origin: OsbOrigin.Centre,
-    });
+    for (const [startTime, endTime] of sections) {
+        const sprite = layer.createSprite({
+            texturePath: 'sb/spotlight.png',
+            origin: OsbOrigin.Centre,
+        });
 
-    sprite.scale(startTime, 3);
-    sprite.fade(startTime, startTime + 200, 0, 0.9);
-    sprite.fade(endTime, endTime + 200, 0.9, 0);
-    sprite.color(startTime, Color4.Black);
+        sprite.scale(startTime, 3);
+        sprite.fade(startTime, startTime + 200, 0, 0.9);
+        sprite.fade(endTime, endTime + 200, 0.9, 0);
+        sprite.color(startTime, Color4.Black);
 
-    const positions = new Map<number, Vector2>();
+        const positions = new Map<number, Vector2>();
 
-    for (const hit of hitObjects) {
-      if (startTime !== 0 || endTime !== 0) {
-        if (hit.startTime < startTime - 5 || endTime - 5 <= hit.startTime) continue;
-      }
+        for (const hit of hitObjects) {
+            if (startTime !== 0 || endTime !== 0) {
+                if (hit.startTime < startTime - 5 || endTime - 5 <= hit.startTime) continue;
+            }
 
-      const offset = hit.stackOffset ?? { x: 0, y: 0 };
+            const offset = hit.stackOffset ?? { x: 0, y: 0 };
 
-      const positionAt = (time: number) => {
-        const position = OsuPlayfield.hitObjectPositionAt(hit, time);
+            const positionAt = (time: number) => {
+                const position = OsuPlayfield.hitObjectPositionAt(hit, time);
 
-        return {
-          x: position.x + offset.x,
-          y: position.y + offset.y,
-        };
-      };
+                return {
+                    x: position.x + offset.x,
+                    y: position.y + offset.y,
+                };
+            };
 
-      if (hit.kind === 'Slider') {
-        const timestep = generator.beatDurationAt(hit.startTime) / 16;
-        let time = hit.startTime;
+            if (hit.kind === 'Slider') {
+                const timestep = generator.beatDurationAt(hit.startTime) / 16;
+                let time = hit.startTime;
 
-        for (;;) {
-          const complete = hit.endTime - (time + timestep) < 5;
-          positions.set(time, positionAt(complete ? hit.endTime : time + timestep));
-          if (complete) break;
-          time += timestep;
+                for (;;) {
+                    const complete = hit.endTime - (time + timestep) < 5;
+                    positions.set(time, positionAt(complete ? hit.endTime : time + timestep));
+                    if (complete) break;
+                    time += timestep;
+                }
+            } else {
+                positions.set(hit.startTime, positionAt(hit.startTime));
+            }
         }
-      } else {
-        positions.set(hit.startTime, positionAt(hit.startTime));
-      }
-    }
 
-    const keys = [...positions.entries()].sort((a, b) => a[0] - b[0]);
+        const keys = [...positions.entries()].sort((a, b) => a[0] - b[0]);
 
-    for (let index = 0; index < keys.length - 1; index++) {
-      const [ta, pa] = keys[index]!;
-      const [tb, pb] = keys[index + 1]!;
-      sprite.move(ta, tb, pa, pb);
+        for (let index = 0; index < keys.length - 1; index++) {
+            const [ta, pa] = keys[index]!;
+            const [tb, pb] = keys[index + 1]!;
+            sprite.move(ta, tb, pa, pb);
+        }
     }
-  }
 }
 ```
 
@@ -652,52 +664,52 @@ Each line is a text node whose letters are animated independently on the beat, r
 import { OsbEasing, OsbOrigin, TextUnit, type Generator } from '@tochii/osb-sdk-js';
 
 export function addLyrics(generator: Generator) {
-  // ## Text lines
+    // ## Text lines
 
-  const layer = generator.getLayer2d('lyrics', 'Background');
-  const sectionStart = 117249;
-  const sectionEnd = 204522;
-  const lyricsBeat = Math.trunc(generator.beatDurationAt(168158));
+    const layer = generator.getLayer2d('lyrics', 'Background');
+    const sectionStart = 117249;
+    const sectionEnd = 204522;
+    const lyricsBeat = Math.trunc(generator.beatDurationAt(168158));
 
-  const lines = [
-    { text: 'beatmap : lince cosmico', y: 200 },
-    { text: 'storyboard : tochiii', y: 260 },
-    { text: 'hitsounds : ttmnzk', y: 320 },
-  ];
+    const lines = [
+        { text: 'beatmap : lince cosmico', y: 200 },
+        { text: 'storyboard : tochiii', y: 260 },
+        { text: 'hitsounds : ttmnzk', y: 320 },
+    ];
 
-  const pulseTimes = [160886, 162022, 162476, 162704, 164522, 166340, 167476];
-  for (let time = 168158; time < 174295; time += lyricsBeat) pulseTimes.push(time);
+    const pulseTimes = [160886, 162022, 162476, 162704, 164522, 166340, 167476];
+    for (let time = 168158; time < 174295; time += lyricsBeat) pulseTimes.push(time);
 
-  for (const line of lines) {
-    const text = layer.createText(
-      line.text,
-      { x: 320, y: line.y },
-      TextUnit.Letter,
-      { size: 20 },
-      { anchor: OsbOrigin.Centre, directory: 'sb/lyrics' }
-    );
+    for (const line of lines) {
+        const text = layer.createText(
+            line.text,
+            { x: 320, y: line.y },
+            TextUnit.Letter,
+            { size: 20 },
+            { anchor: OsbOrigin.Centre, directory: 'sb/lyrics' }
+        );
 
-    text.fade(sectionStart, sectionStart + 100, 0, 1);
-    text.fade(sectionEnd - 100, sectionEnd, 1, 0);
+        text.fade(sectionStart, sectionStart + 100, 0, 1);
+        text.fade(sectionEnd - 100, sectionEnd, 1, 0);
 
-    text.move(
-      OsbEasing.OutSine,
-      sectionStart,
-      sectionStart + 600,
-      { x: 340, y: line.y + 20 },
-      { x: 320, y: line.y }
-    );
+        text.move(
+            OsbEasing.OutSine,
+            sectionStart,
+            sectionStart + 600,
+            { x: 340, y: line.y + 20 },
+            { x: 320, y: line.y }
+        );
 
-    const letterCount = text.value.children?.length ?? 0;
+        const letterCount = text.value.children?.length ?? 0;
 
-    for (let index = 0; index < letterCount; index++) {
-      const letter = text.getChild(index);
+        for (let index = 0; index < letterCount; index++) {
+            const letter = text.getChild(index);
 
-      for (const base of pulseTimes) {
-        letter.scale(OsbEasing.OutExpo, base + 13, base + 143, 2.5, 1);
-      }
+            for (const base of pulseTimes) {
+                letter.scale(OsbEasing.OutExpo, base + 13, base + 143, 2.5, 1);
+            }
+        }
     }
-  }
 }
 ```
 
@@ -707,53 +719,57 @@ Live 2D main effect for the Angelic Layer pipeline: background swaps, flares, go
 
 ```ts
 import {
-  Color4,
-  CoreMath,
-  OsbEasing,
-  OsbOrigin,
-  StoryboardField,
-  type Generator,
+    Color4,
+    CoreMath,
+    OsbEasing,
+    OsbOrigin,
+    StoryboardField,
+    type Generator,
 } from '@tochii/osb-sdk-js';
 
 export function addMain(generator: Generator) {
-  // ## Setup
+    // ## Setup
 
-  generator.seed(0);
+    generator.seed(0);
 
-  const layer = (name: string, osbLayer: 'Background' | 'Foreground' | 'Overlay') =>
-    generator.getLayer2d(name, osbLayer);
+    const layer = (name: string, osbLayer: 'Background' | 'Foreground' | 'Overlay') =>
+        generator.getLayer2d(name, osbLayer);
 
-  const mainLayer = layer('main', 'Background');
+    const mainLayer = layer('main', 'Background');
 
-  const centered = mainLayer.createSprite({
-    texturePath: 'centered.jpg',
-    origin: OsbOrigin.Centre,
-  });
+    const centered = mainLayer.createSprite({
+        texturePath: 'centered.jpg',
+        origin: OsbOrigin.Centre,
+    });
 
-  centered.move(0, { x: 320, y: 240 });
-  centered.fade(0, 0);
+    centered.move(0, { x: 320, y: 240 });
+    centered.fade(0, 0);
+```
 
-  const introStart = 885;
-  const introStart2 = 26340;
-  const introEnd = 59067;
-  const outroStart = 291795;
-  const outroEnd = 320885;
-  const kiaiStart = 204522;
-  const kiaiEnd = 233613;
-  const kiaiEnd2 = 262704;
-  const fadeTime = 200;
-  const smokeCount = 100;
-  const smokeSize = 0.5;
-  const godraysWidth = 640;
-  const godraysAngle = 10;
-  const vignetteOpacity = 0.5;
+Section times in milliseconds: the intro, the kiai sections and the outro.
 
-  // ## Builders
+```ts
+const introStart = 885;
+const introStart2 = 26340;
+const introEnd = 59067;
+const outroStart = 291795;
+const outroEnd = 320885;
+const kiaiStart = 204522;
+const kiaiEnd = 233613;
+const kiaiEnd2 = 262704;
+const fadeTime = 200;
+const smokeCount = 100;
+const smokeSize = 0.5;
+const godraysWidth = 640;
+const godraysAngle = 10;
+const vignetteOpacity = 0.5;
 
-  const background = (start: number, end: number, opacity = 1, fadeOut = true) => {
+// ## Builders
+
+const background = (start: number, end: number, opacity = 1, fadeOut = true) => {
     const sprite = layer('bg', 'Background').createSprite({
-      texturePath: 'sb/bg.jpg',
-      origin: OsbOrigin.Centre,
+        texturePath: 'sb/bg.jpg',
+        origin: OsbOrigin.Centre,
     });
 
     sprite.move(start, { x: 320, y: 240 });
@@ -762,22 +778,26 @@ export function addMain(generator: Generator) {
     sprite.fade(start, opacity);
     sprite.fade(end, end + realFadeTime, opacity, 0);
     sprite.scale(start, scale);
-  };
+};
+```
 
-  const girl = (
+The character art, anchored at the bottom. The intro copy sits on a background layer so the flare draws over it.
+
+```ts
+const girl = (
     start: number,
     end: number,
     opacity = 1,
     fadeIn = 0,
     layerName = 'girl',
     fadeOut = true
-  ) => {
+) => {
     const sprite = layer(
-      layerName,
-      layerName === 'girl' ? 'Foreground' : 'Background'
+        layerName,
+        layerName === 'girl' ? 'Foreground' : 'Background'
     ).createSprite({
-      texturePath: 'sb/girl_faded.png',
-      origin: OsbOrigin.BottomCentre,
+        texturePath: 'sb/girl_faded.png',
+        origin: OsbOrigin.BottomCentre,
     });
 
     const scale = (StoryboardField.Height / 901) * 0.88;
@@ -786,10 +806,10 @@ export function addMain(generator: Generator) {
     sprite.fade(end, end + realFadeTime, opacity, 0);
     sprite.scale(start, scale);
     sprite.move(start, { x: 350, y: 480 });
-  };
-  // ## Flares and smoke
+};
+// ## Flares and smoke
 
-  const lightFlareCenter = (
+const lightFlareCenter = (
     start: number,
     end: number,
     opacity = 0.3,
@@ -798,10 +818,10 @@ export function addMain(generator: Generator) {
     flicker = false,
     flickerIntensity = 1.5,
     fadeOut = true
-  ) => {
+) => {
     const sprite = layer('flare center', 'Foreground').createSprite({
-      texturePath: 'sb/flare1.jpg',
-      origin: OsbOrigin.Centre,
+        texturePath: 'sb/flare1.jpg',
+        origin: OsbOrigin.Centre,
     });
 
     const realFadeTime = fadeOut ? fadeTime : 0;
@@ -809,32 +829,36 @@ export function addMain(generator: Generator) {
     sprite.rotate(start, end, 0, Math.PI * 2);
 
     if (flicker) {
-      const timeStep = Math.trunc(generator.beatDurationAt(start));
-      const flickerEnd = end - fadeTime > 319295 ? 319295 : end - fadeTime;
+        const timeStep = Math.trunc(generator.beatDurationAt(start));
+        const flickerEnd = end - fadeTime > 319295 ? 319295 : end - fadeTime;
 
-      for (let time = start; time < flickerEnd; time += timeStep) {
-        sprite.fade(time, time + timeStep, opacity, opacity / flickerIntensity);
-      }
+        for (let time = start; time < flickerEnd; time += timeStep) {
+            sprite.fade(time, time + timeStep, opacity, opacity / flickerIntensity);
+        }
 
-      sprite.fade(end - fadeTime, end, opacity, 0);
+        sprite.fade(end - fadeTime, end, opacity, 0);
     } else {
-      sprite.fade(start, start + fadeIn, 0, opacity);
-      sprite.fade(end, end + realFadeTime, opacity, 0);
+        sprite.fade(start, start + fadeIn, 0, opacity);
+        sprite.fade(end, end + realFadeTime, opacity, 0);
     }
 
     sprite.scale(start, scale);
     sprite.move(start, { x: 320, y: 200 });
-  };
+};
+```
 
-  const lightFlareHighlight = (start: number, end: number) => {
+A flare that pulses once per beat: a loop group repeats one fade for the length of the window.
+
+```ts
+const lightFlareHighlight = (start: number, end: number) => {
     const opacity = 0.8;
     const length = end - start;
     const beatDuration = generator.beatDurationAt(start);
     const loopCount = Math.max(1, Math.floor(length / beatDuration));
 
     const sprite = layer('flare highlight', 'Overlay').createSprite({
-      texturePath: 'sb/flare2.jpg',
-      origin: OsbOrigin.Centre,
+        texturePath: 'sb/flare2.jpg',
+        origin: OsbOrigin.Centre,
     });
 
     sprite.additive(start, end);
@@ -843,9 +867,13 @@ export function addMain(generator: Generator) {
     sprite.endGroup();
     sprite.scale(start, 1.5);
     sprite.move(start, { x: 320, y: 450 });
-  };
+};
+```
 
-  const smoke = (
+Smoke clouds: each gets a random texture, size, opacity, height and drift across the screen, starting in the first half of the window.
+
+```ts
+const smoke = (
     start: number,
     end: number,
     cloudCount: number,
@@ -853,46 +881,54 @@ export function addMain(generator: Generator) {
     scale: number,
     opacity = 1,
     layerName = 'smoke bottom'
-  ) => {
+) => {
     const duration = end - start;
     const target = layer(layerName, layerName === 'smoke top' ? 'Overlay' : 'Background');
 
     for (let index = 0; index < cloudCount; index++) {
-      const randomFade = generator.random(0.05, 0.2) * opacity;
-      const randomizeScale = generator.random(0.8, 1.5);
-      const randomStartTime = generator.randomInt(start, start + Math.floor(duration / 2)).value;
+        const randomFade = generator.random(0.05, 0.2) * opacity;
+        const randomizeScale = generator.random(0.8, 1.5);
+        const randomStartTime = generator.randomInt(
+            start,
+            start + Math.floor(duration / 2)
+        ).value;
 
-      const randomEndTime = generator.randomInt(
-        randomStartTime + 10000,
-        randomStartTime + 10000 + Math.floor(duration / divider)
-      ).value;
+        const randomEndTime = generator.randomInt(
+            randomStartTime + 10000,
+            randomStartTime + 10000 + Math.floor(duration / divider)
+        ).value;
 
-      const sprite = target.createSprite({
-        texturePath: `sb/smoke/s${generator.randomInt(0, 8).value}.png`,
-        origin: OsbOrigin.Centre,
-      });
+        const sprite = target.createSprite({
+            texturePath: `sb/smoke/s${generator.randomInt(0, 8).value}.png`,
+            origin: OsbOrigin.Centre,
+        });
 
-      sprite.additive(randomStartTime, randomEndTime);
-      sprite.color(randomStartTime, Color4(0.5266665, 0.8390663, 1, 1));
-      sprite.scale(randomStartTime, scale * randomizeScale);
-      sprite.fade(randomStartTime, randomStartTime + 2000, 0, randomFade);
-      if (randomEndTime < end) sprite.fade(randomEndTime - 2000, randomEndTime, randomFade, 0);
-      else sprite.fade(end, end + 1000, randomFade, 0);
-      const y = generator.randomInt(300, 500).value;
+        sprite.additive(randomStartTime, randomEndTime);
+        sprite.color(randomStartTime, Color4(0.5266665, 0.8390663, 1, 1));
+        sprite.scale(randomStartTime, scale * randomizeScale);
+        sprite.fade(randomStartTime, randomStartTime + 2000, 0, randomFade);
+        if (randomEndTime < end)
+            sprite.fade(randomEndTime - 2000, randomEndTime, randomFade, 0);
+        else sprite.fade(end, end + 1000, randomFade, 0);
+        const y = generator.randomInt(300, 500).value;
 
-      sprite.move(
-        randomStartTime,
-        randomEndTime,
-        { x: generator.randomInt(-107, 747).value, y },
-        { x: generator.randomInt(-107, 747).value, y }
-      );
+        sprite.move(
+            randomStartTime,
+            randomEndTime,
+            { x: generator.randomInt(-107, 747).value, y },
+            { x: generator.randomInt(-107, 747).value, y }
+        );
     }
-  };
+};
+```
 
-  const vignette = (start: number, end: number, fadeInTime: number, fadeOutTime: number) => {
+Darkened screen edges, stretched to the widescreen playfield.
+
+```ts
+const vignette = (start: number, end: number, fadeInTime: number, fadeOutTime: number) => {
     const sprite = layer('vignette', 'Overlay').createSprite({
-      texturePath: 'sb/vignette.png',
-      origin: OsbOrigin.Centre,
+        texturePath: 'sb/vignette.png',
+        origin: OsbOrigin.Centre,
     });
 
     sprite.move(start, { x: 320, y: 240 });
@@ -900,70 +936,73 @@ export function addMain(generator: Generator) {
     sprite.fade(end - fadeOutTime, end, vignetteOpacity, 0);
 
     sprite.scaleVec(start, {
-      x: StoryboardField.WidthWidescreen / 1920,
-      y: StoryboardField.Height / 1080,
+        x: StoryboardField.WidthWidescreen / 1920,
+        y: StoryboardField.Height / 1080,
     });
-  };
+};
+```
 
-  const godRays = (start: number, end: number, layerName: string) => {
+Light rays hanging from the top edge, swinging side to side in a loop.
+
+```ts
+const godRays = (start: number, end: number, layerName: string) => {
     const lightCount = 4;
     const length = end - start;
     const duration = generator.randomInt(8000, 16000).value;
 
     for (let index = 0; index < lightCount; index++) {
-      const posX = Math.trunc(godraysWidth / lightCount);
-      const posXOffset = Math.abs(854 - godraysWidth) / 2;
+        const posX = Math.trunc(godraysWidth / lightCount);
+        const posXOffset = Math.abs(854 - godraysWidth) / 2;
 
-      const rotationStart = CoreMath.radians(
-        90 + generator.randomInt(-godraysAngle, godraysAngle).value
-      );
+        const rotationStart = CoreMath.radians(
+            90 + generator.randomInt(-godraysAngle, godraysAngle).value
+        );
 
-      const rotationEnd = CoreMath.radians(
-        90 + generator.randomInt(-godraysAngle * 2, godraysAngle).value
-      );
+        const rotationEnd = CoreMath.radians(
+            90 + generator.randomInt(-godraysAngle * 2, godraysAngle).value
+        );
 
-      const sprite = layer(layerName, 'Foreground').createSprite({
-        texturePath: 'sb/godray.png',
-        origin: OsbOrigin.CentreLeft,
-      });
+        const sprite = layer(layerName, 'Foreground').createSprite({
+            texturePath: 'sb/godray.png',
+            origin: OsbOrigin.CentreLeft,
+        });
 
-      sprite.move(start, {
-        x: posXOffset + posX * index,
-        y: -50,
-      });
+        sprite.move(start, {
+            x: posXOffset + posX * index,
+            y: -50,
+        });
 
-      sprite.scaleVec(start, { x: 0.5 * 1.5, y: 1 * 1.5 });
-      sprite.additive(start, end);
-      sprite.fade(start, start + fadeTime, 0, 0.35);
-      sprite.fade(end - fadeTime, end, 0.35, 0);
-      sprite.color(start, Color4.White);
-      sprite.startLoopGroup(Math.trunc(length / duration), { startTime: start });
-      sprite.rotate(OsbEasing.InOutSine, 0, duration / 2, rotationStart, rotationEnd);
-      sprite.rotate(OsbEasing.InOutSine, duration / 2, duration, rotationEnd, rotationStart);
-      sprite.endGroup();
+        sprite.scaleVec(start, { x: 0.5 * 1.5, y: 1 * 1.5 });
+        sprite.additive(start, end);
+        sprite.fade(start, start + fadeTime, 0, 0.35);
+        sprite.fade(end - fadeTime, end, 0.35, 0);
+        sprite.color(start, Color4.White);
+        sprite.startLoopGroup(Math.trunc(length / duration), { startTime: start });
+        sprite.rotate(OsbEasing.InOutSine, 0, duration / 2, rotationStart, rotationEnd);
+        sprite.rotate(OsbEasing.InOutSine, duration / 2, duration, rotationEnd, rotationStart);
+        sprite.endGroup();
     }
-  };
+};
 
-  // ## Render calls
+// ## Render calls
 
-  background(introStart, introEnd, 0.1, false);
-  background(kiaiStart, kiaiEnd2, 1);
-  background(outroStart, outroEnd, 0.1);
-  girl(introStart, introEnd, 0.3, 3000, 'girl intro', false);
-  girl(kiaiStart, kiaiEnd2);
-  girl(outroStart, outroEnd, 0.3);
-  lightFlareCenter(introStart, introEnd, 0.8, 3000, 0.5, false, 1.5, false);
-  lightFlareCenter(kiaiStart, kiaiEnd2);
-  lightFlareCenter(outroStart, outroEnd, 0.8, 0, 0.5, true);
-  lightFlareHighlight(kiaiStart, kiaiEnd);
-  smoke(introStart2, introEnd, smokeCount, 4, smokeSize, 0.6, 'smoke top');
-  smoke(kiaiStart, kiaiEnd2, smokeCount, 4, smokeSize * 2);
-  smoke(kiaiStart, kiaiEnd2, smokeCount, 4, smokeSize, 1, 'smoke top');
-  godRays(kiaiStart, kiaiEnd2, 'godrays');
-  const beatDuration = Math.trunc(generator.beatDurationAt(204522));
-  vignette(kiaiStart, kiaiEnd2, beatDuration * 3, fadeTime);
-  vignette(outroStart, outroEnd, beatDuration * 2, fadeTime);
-}
+background(introStart, introEnd, 0.1, false);
+background(kiaiStart, kiaiEnd2, 1);
+background(outroStart, outroEnd, 0.1);
+girl(introStart, introEnd, 0.3, 3000, 'girl intro', false);
+girl(kiaiStart, kiaiEnd2);
+girl(outroStart, outroEnd, 0.3);
+lightFlareCenter(introStart, introEnd, 0.8, 3000, 0.5, false, 1.5, false);
+lightFlareCenter(kiaiStart, kiaiEnd2);
+lightFlareCenter(outroStart, outroEnd, 0.8, 0, 0.5, true);
+lightFlareHighlight(kiaiStart, kiaiEnd);
+smoke(introStart2, introEnd, smokeCount, 4, smokeSize, 0.6, 'smoke top');
+smoke(kiaiStart, kiaiEnd2, smokeCount, 4, smokeSize * 2);
+smoke(kiaiStart, kiaiEnd2, smokeCount, 4, smokeSize, 1, 'smoke top');
+godRays(kiaiStart, kiaiEnd2, 'godrays');
+const beatDuration = Math.trunc(generator.beatDurationAt(204522));
+vignette(kiaiStart, kiaiEnd2, beatDuration * 3, fadeTime);
+vignette(outroStart, outroEnd, beatDuration * 2, fadeTime);
 ```
 
 ### [`typescript/storyboard/angelic/effects/particles.ts`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/typescript/storyboard/angelic/effects/particles.ts)
@@ -974,248 +1013,263 @@ Reusable 2D particle effect (slow particles and feather bursts) for the Angelic 
 import { join } from 'node:path';
 
 import {
-  Color4,
-  CoreColor,
-  CoreMath,
-  CoreOrigin,
-  OsbEasing,
-  OsbOrigin,
-  type Client,
-  type Generator,
-  type Vector2,
+    Color4,
+    CoreColor,
+    CoreMath,
+    CoreOrigin,
+    OsbEasing,
+    OsbOrigin,
+    type Client,
+    type Generator,
+    type Vector2,
 } from '@tochii/osb-sdk-js';
 
 import { MAPSET_DIRECTORY } from '../beatmap';
 
 export interface ParticleOptions {
-  path: string;
-  origin: OsbOrigin;
-  scale: Vector2;
-  rotation: number;
-  color: Color4;
-  colorVariance: number;
-  additive: boolean;
-  particleCount: number;
-  lifetime: number;
-  spawnOrigin: Vector2;
-  spawnSpread: number;
-  angle: number;
-  cutoffAtY: number;
-  angleSpread: number;
-  speed: number;
-  easing: OsbEasing;
-  layerName: string;
-  osbLayer: 'Background' | 'Foreground' | 'Overlay';
-  varyingSpeed?: boolean;
-  feather?: boolean;
+    path: string;
+    origin: OsbOrigin;
+    scale: Vector2;
+    rotation: number;
+    color: Color4;
+    colorVariance: number;
+    additive: boolean;
+    particleCount: number;
+    lifetime: number;
+    spawnOrigin: Vector2;
+    spawnSpread: number;
+    angle: number;
+    cutoffAtY: number;
+    angleSpread: number;
+    speed: number;
+    easing: OsbEasing;
+    layerName: string;
+    osbLayer: 'Background' | 'Foreground' | 'Overlay';
+    varyingSpeed?: boolean;
+    feather?: boolean;
 }
 
 // ## Particle presets
 
 export const FEATHER_A: ParticleOptions = {
-  path: 'sb/feather/feather1.png',
-  origin: OsbOrigin.Centre,
-  scale: { x: 0.05, y: 0.05 },
-  rotation: 360,
-  color: Color4(0.7372549, 0.9333334, 1, 0.1),
-  colorVariance: 0.2,
-  additive: true,
-  particleCount: 200,
-  lifetime: 5000,
-  spawnOrigin: { x: 320, y: 200 },
-  spawnSpread: 100,
-  angle: -20,
-  cutoffAtY: 0,
-  angleSpread: 20,
-  speed: 50,
-  easing: OsbEasing.None,
-  layerName: 'feathers',
-  osbLayer: 'Foreground',
-  varyingSpeed: true,
-  feather: true,
+    path: 'sb/feather/feather1.png',
+    origin: OsbOrigin.Centre,
+    scale: { x: 0.05, y: 0.05 },
+    rotation: 360,
+    color: Color4(0.7372549, 0.9333334, 1, 0.1),
+    colorVariance: 0.2,
+    additive: true,
+    particleCount: 200,
+    lifetime: 5000,
+    spawnOrigin: { x: 320, y: 200 },
+    spawnSpread: 100,
+    angle: -20,
+    cutoffAtY: 0,
+    angleSpread: 20,
+    speed: 50,
+    easing: OsbEasing.None,
+    layerName: 'feathers',
+    osbLayer: 'Foreground',
+    varyingSpeed: true,
+    feather: true,
 };
 
 export const FEATHER_B: ParticleOptions = {
-  ...FEATHER_A,
-  color: Color4(0.7399999, 0.93500006, 1, 0.10333328),
-  colorVariance: 0.6,
-  angle: -160,
+    ...FEATHER_A,
+    color: Color4(0.7399999, 0.93500006, 1, 0.10333328),
+    colorVariance: 0.6,
+    angle: -160,
 };
 
 export const SLOW_OPTIONS: ParticleOptions = {
-  path: 'sb/p.png',
-  origin: OsbOrigin.Centre,
-  scale: { x: 0.01, y: 0.01 },
-  rotation: 0,
-  color: Color4.White,
-  colorVariance: 0,
-  additive: true,
-  particleCount: 150,
-  lifetime: 10000,
-  spawnOrigin: { x: 320, y: 480 },
-  spawnSpread: 360,
-  angle: -90,
-  cutoffAtY: 300,
-  angleSpread: 60,
-  speed: 10,
-  easing: OsbEasing.None,
-  layerName: '',
-  osbLayer: 'Background',
+    path: 'sb/p.png',
+    origin: OsbOrigin.Centre,
+    scale: { x: 0.01, y: 0.01 },
+    rotation: 0,
+    color: Color4.White,
+    colorVariance: 0,
+    additive: true,
+    particleCount: 150,
+    lifetime: 10000,
+    spawnOrigin: { x: 320, y: 480 },
+    spawnSpread: 360,
+    angle: -90,
+    cutoffAtY: 300,
+    angleSpread: 60,
+    speed: 10,
+    easing: OsbEasing.None,
+    layerName: '',
+    osbLayer: 'Background',
 };
 
 export const PARTICLE_BOTTOM: ParticleOptions = {
-  ...SLOW_OPTIONS,
-  path: 'sb/p.png',
-  scale: { x: 0.005, y: 0.005 },
-  particleCount: 200,
-  speed: 50,
-  layerName: 'particles bottom',
-  osbLayer: 'Background',
+    ...SLOW_OPTIONS,
+    path: 'sb/p.png',
+    scale: { x: 0.005, y: 0.005 },
+    particleCount: 200,
+    speed: 50,
+    layerName: 'particles bottom',
+    osbLayer: 'Background',
 };
 
 export const PARTICLE_TOP: ParticleOptions = {
-  ...PARTICLE_BOTTOM,
-  scale: { x: 0.01, y: 0.01 },
-  particleCount: 100,
-  layerName: 'particles top',
-  osbLayer: 'Overlay',
+    ...PARTICLE_BOTTOM,
+    scale: { x: 0.01, y: 0.01 },
+    particleCount: 100,
+    layerName: 'particles top',
+    osbLayer: 'Overlay',
 };
 
 export function addParticleEffect(
-  generator: Generator,
-  client: Client,
-  seed: number | null,
-  start: number,
-  end: number,
-  options: ParticleOptions
+    generator: Generator,
+    client: Client,
+    seed: number | null,
+    start: number,
+    end: number,
+    options: ParticleOptions
 ) {
-  if (seed !== null) generator.seed(seed);
-  const audioDuration = generator.audioDuration();
-  if (audioDuration > 0) end = Math.min(end, audioDuration);
-  start = Math.min(start, end);
-  const duration = end - start;
-  // ## Particle loop
+    if (seed !== null) generator.seed(seed);
+    const audioDuration = generator.audioDuration();
+    if (audioDuration > 0) end = Math.min(end, audioDuration);
+    start = Math.min(start, end);
+    const duration = end - start;
+    // ## Particle loop
 
-  const loopCount = Math.max(1, Math.floor(duration / options.lifetime));
-  const layer = generator.getLayer2d(options.layerName || options.osbLayer, options.osbLayer);
+    const loopCount = Math.max(1, Math.floor(duration / options.lifetime));
+    const layer = generator.getLayer2d(options.layerName || options.osbLayer, options.osbLayer);
 
-  for (let index = 0; index < options.particleCount; index++) {
-    const spawnAngle = generator.random(0, Math.PI * 2);
-    const spawnDistance = CoreMath.sqrt(generator.random(0, 1)) * options.spawnSpread;
-    const speed = options.varyingSpeed ? options.speed * generator.random(0.5, 1.5) : options.speed;
+    for (let index = 0; index < options.particleCount; index++) {
+```
 
-    const moveAngle = CoreMath.radians(
-      options.angle + generator.random(-options.angleSpread, options.angleSpread) * 0.5
-    );
+Spawn at a random point around the emitter and fly at the emitter's angle, give or take half its spread.
 
-    const moveDistance = speed * options.lifetime * 0.001;
-    const spriteRotation = moveAngle + CoreMath.radians(options.rotation);
+```ts
+const spawnAngle = generator.random(0, Math.PI * 2);
+const spawnDistance = CoreMath.sqrt(generator.random(0, 1)) * options.spawnSpread;
+const speed = options.varyingSpeed
+    ? options.speed * generator.random(0.5, 1.5)
+    : options.speed;
 
-    const startPosition = {
-      x: options.spawnOrigin.x + Math.cos(spawnAngle) * spawnDistance,
-      y: options.spawnOrigin.y + Math.sin(spawnAngle) * spawnDistance,
-    };
+const moveAngle = CoreMath.radians(
+    options.angle + generator.random(-options.angleSpread, options.angleSpread) * 0.5
+);
 
-    const endPositionReal = {
-      x: startPosition.x + Math.cos(moveAngle) * moveDistance,
-      y: startPosition.y + Math.sin(moveAngle) * moveDistance,
-    };
+const moveDistance = speed * options.lifetime * 0.001;
+const spriteRotation = moveAngle + CoreMath.radians(options.rotation);
 
-    const endPosition = {
-      x: endPositionReal.x,
-      y: CoreMath.clamp(endPositionReal.y, options.cutoffAtY, 1000),
-    };
+const startPosition = {
+    x: options.spawnOrigin.x + Math.cos(spawnAngle) * spawnDistance,
+    y: options.spawnOrigin.y + Math.sin(spawnAngle) * spawnDistance,
+};
 
-    const loopDuration = duration / loopCount;
-    const startTime = start + (index * loopDuration) / options.particleCount;
-    const endTime = startTime + loopDuration * loopCount;
-    let scale: Vector2;
+const endPositionReal = {
+    x: startPosition.x + Math.cos(moveAngle) * moveDistance,
+    y: startPosition.y + Math.sin(moveAngle) * moveDistance,
+};
 
-    if (options.feather) {
-      scale = {
+const endPosition = {
+    x: endPositionReal.x,
+    y: CoreMath.clamp(endPositionReal.y, options.cutoffAtY, 1000),
+};
+
+const loopDuration = duration / loopCount;
+const startTime = start + (index * loopDuration) / options.particleCount;
+const endTime = startTime + loopDuration * loopCount;
+let scale: Vector2;
+
+if (options.feather) {
+    scale = {
         x: options.scale.x * generator.random(0.5, 1.5),
         y: options.scale.y * generator.random(0.5, 1.5),
-      };
-    } else {
-      const shift = generator.random(0.5, 1.2);
-      scale = { x: options.scale.x * shift, y: options.scale.y * shift };
-    }
+    };
+} else {
+    const shift = generator.random(0.5, 1.2);
+    scale = { x: options.scale.x * shift, y: options.scale.y * shift };
+}
 
-    const featherIndex = options.feather ? generator.randomInt(1, 4).value : 0;
-    const flipH = options.feather ? generator.randomInt(0, 20).value : 0;
-    const path = options.feather ? `sb/feather/feather${featherIndex}.png` : options.path;
-    const bitmap = client.image.info(join(MAPSET_DIRECTORY, path));
-    const size = { x: bitmap.width * scale.x, y: bitmap.height * scale.y };
-    const originVector = CoreOrigin.getOriginVector(options.origin, size.x, size.y);
-    let visible = false;
+const featherIndex = options.feather ? generator.randomInt(1, 4).value : 0;
+const flipH = options.feather ? generator.randomInt(0, 20).value : 0;
+const path = options.feather ? `sb/feather/feather${featherIndex}.png` : options.path;
+const bitmap = client.image.info(join(MAPSET_DIRECTORY, path));
+const size = { x: bitmap.width * scale.x, y: bitmap.height * scale.y };
+const originVector = CoreOrigin.getOriginVector(options.origin, size.x, size.y);
+```
 
-    for (let time = 0; time < loopDuration; time += 200) {
-      const progress = loopDuration === 0 ? 0 : time / loopDuration;
+Skip a particle whose whole flight stays off screen.
 
-      const position = {
+```ts
+let visible = false;
+
+for (let time = 0; time < loopDuration; time += 200) {
+    const progress = loopDuration === 0 ? 0 : time / loopDuration;
+
+    const position = {
         x: CoreMath.lerp(startPosition.x, endPosition.x, progress),
         y: CoreMath.lerp(startPosition.y, endPosition.y, progress),
-      };
+    };
 
-      if (CoreOrigin.inScreenBounds(position, size, spriteRotation, originVector)) {
+    if (CoreOrigin.inScreenBounds(position, size, spriteRotation, originVector)) {
         visible = true;
         break;
-      }
     }
+}
 
-    if (!visible) continue;
-    let color: Color4 = options.color;
+if (!visible) continue;
+let color: Color4 = options.color;
 
-    if (options.colorVariance > 0) {
-      const variance = CoreMath.clamp(options.colorVariance, 0, 1);
-      const hsba = CoreColor.toHsl(color);
-      const sMin = Math.max(0, hsba.y - variance * 0.5);
-      const sMax = Math.min(sMin + variance, 1);
-      const vMin = Math.max(0, hsba.z - variance * 0.5);
-      const vMax = Math.min(vMin + variance, 1);
+if (options.colorVariance > 0) {
+```
 
-      color = CoreColor.fromHsl({
+Vary the saturation and lightness around the base color, keeping the hue.
+
+```ts
+    const variance = CoreMath.clamp(options.colorVariance, 0, 1);
+    const hsba = CoreColor.toHsl(color);
+    const sMin = Math.max(0, hsba.y - variance * 0.5);
+    const sMax = Math.min(sMin + variance, 1);
+    const vMin = Math.max(0, hsba.z - variance * 0.5);
+    const vMax = Math.min(vMin + variance, 1);
+
+    color = CoreColor.fromHsl({
         x: hsba.x,
         y: generator.random(sMin, sMax),
         z: generator.random(vMin, vMax),
         w: color.a,
-      });
-    }
-
-    const sprite = layer.createSprite({
-      texturePath: path,
-      origin: options.origin,
     });
-
-    if (options.feather) {
-      if (spriteRotation !== 0) {
-        sprite.rotate(
-          startTime,
-          endTime,
-          generator.random(-spriteRotation, spriteRotation),
-          generator.random(-spriteRotation, spriteRotation)
-        );
-      }
-    } else if (spriteRotation !== 0) {
-      sprite.rotate(startTime, spriteRotation);
-    }
-
-    if (color.r !== 1 || color.g !== 1 || color.b !== 1) sprite.color(startTime, color);
-
-    if (scale.x !== 1 || scale.y !== 1) {
-      if (scale.x !== scale.y) sprite.scaleVec(startTime, scale);
-      else sprite.scale(startTime, scale.x);
-    }
-
-    if (options.additive) sprite.additive(startTime, endTime);
-    if (options.feather && flipH > 10) sprite.flipH(startTime, endTime);
-    sprite.startLoopGroup(loopCount, { startTime });
-    sprite.fade(OsbEasing.Out, 0, loopDuration * 0.2, 0, color.a);
-    sprite.fade(OsbEasing.In, loopDuration * 0.8, loopDuration, color.a, 0);
-    sprite.move(options.easing, 0, loopDuration, startPosition, endPosition);
-    sprite.endGroup();
-  }
 }
+
+const sprite = layer.createSprite({
+    texturePath: path,
+    origin: options.origin,
+});
+
+if (options.feather) {
+    if (spriteRotation !== 0) {
+        sprite.rotate(
+            startTime,
+            endTime,
+            generator.random(-spriteRotation, spriteRotation),
+            generator.random(-spriteRotation, spriteRotation)
+        );
+    }
+} else if (spriteRotation !== 0) {
+    sprite.rotate(startTime, spriteRotation);
+}
+
+if (color.r !== 1 || color.g !== 1 || color.b !== 1) sprite.color(startTime, color);
+
+if (scale.x !== 1 || scale.y !== 1) {
+    if (scale.x !== scale.y) sprite.scaleVec(startTime, scale);
+    else sprite.scale(startTime, scale.x);
+}
+
+if (options.additive) sprite.additive(startTime, endTime);
+if (options.feather && flipH > 10) sprite.flipH(startTime, endTime);
+sprite.startLoopGroup(loopCount, { startTime });
+sprite.fade(OsbEasing.Out, 0, loopDuration * 0.2, 0, color.a);
+sprite.fade(OsbEasing.In, loopDuration * 0.8, loopDuration, color.a, 0);
+sprite.move(options.easing, 0, loopDuration, startPosition, endPosition);
+sprite.endGroup();
 ```
 
 ### [`typescript/storyboard/angelic/effects/phyllotaxis.ts`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/typescript/storyboard/angelic/effects/phyllotaxis.ts)
@@ -1226,44 +1280,49 @@ export function addParticleEffect(
 import { Color4, CoreMath, OsbOrigin, StoryboardField, type Generator } from '@tochii/osb-sdk-js';
 
 export function addPhyllotaxis(generator: Generator) {
-  // ## Backdrop
+    // ## Backdrop
 
-  generator.seed(2);
-  const layer = generator.getLayer2d('phyllotaxis', 'Background');
-  const startTime = 262704;
-  const endTime = 291795;
+    generator.seed(2);
+    const layer = generator.getLayer2d('phyllotaxis', 'Background');
+    const startTime = 262704;
+    const endTime = 291795;
 
-  const bg = layer.createSprite({
-    texturePath: 'sb/pixel.png',
-    origin: OsbOrigin.Centre,
-  });
+    const bg = layer.createSprite({
+        texturePath: 'sb/pixel.png',
+        origin: OsbOrigin.Centre,
+    });
 
-  bg.move(startTime, { x: 320, y: 240 });
+    bg.move(startTime, { x: 320, y: 240 });
 
-  bg.scaleVec(startTime, {
-    x: StoryboardField.WidthWidescreen,
-    y: StoryboardField.Height,
-  });
+    bg.scaleVec(startTime, {
+        x: StoryboardField.WidthWidescreen,
+        y: StoryboardField.Height,
+    });
 
-  bg.fade(startTime, startTime + 150, 0, 1);
-  bg.fade(endTime, endTime + 1500, 1, 0);
+    bg.fade(startTime, startTime + 150, 0, 1);
+    bg.fade(endTime, endTime + 1500, 1, 0);
 
-  const overlay = layer.createSprite({
-    texturePath: 'sb/highlight.png',
-    origin: OsbOrigin.Centre,
-  });
+    const overlay = layer.createSprite({
+        texturePath: 'sb/highlight.png',
+        origin: OsbOrigin.Centre,
+    });
 
-  overlay.move(startTime, { x: 320, y: 240 });
-  overlay.scale(startTime, 0.6);
-  overlay.color(startTime, Color4.FromRgba8(233, 233, 233));
-  overlay.fade(startTime, startTime + 1500, 0, 1);
-  overlay.fade(endTime, endTime + 50, 1, 0);
-  // ## Feather spirals
+    overlay.move(startTime, { x: 320, y: 240 });
+    overlay.scale(startTime, 0.6);
+    overlay.color(startTime, Color4.FromRgba8(233, 233, 233));
+    overlay.fade(startTime, startTime + 1500, 0, 1);
+    overlay.fade(endTime, endTime + 50, 1, 0);
+    // ## Feather spirals
 
-  const duration = endTime - startTime;
-  const smoothness = 5000;
+    const duration = endTime - startTime;
+```
 
-  for (let amount = 0; amount < 15; amount++) {
+Feather spirals: each spiral places its feathers like seeds in a sunflower (radius grows with the square root of the index), turning slowly over time. The path is sampled every `smoothness` ms.
+
+```ts
+const smoothness = 5000;
+
+for (let amount = 0; amount < 15; amount++) {
     const start = startTime + generator.randomInt(0, Math.floor(duration / 6)).value;
     const end = endTime - generator.randomInt(0, Math.floor(duration / 6)).value;
     const count = generator.randomInt(40, 70).value;
@@ -1272,68 +1331,69 @@ export function addPhyllotaxis(generator: Generator) {
     const spacing = generator.randomInt(5, 20).value;
 
     const center = {
-      x: generator.randomInt(100, 600).value,
-      y: generator.randomInt(50, 430).value,
+        x: generator.randomInt(100, 600).value,
+        y: generator.randomInt(50, 430).value,
     };
 
     const points: { time: number; x: number; y: number }[][] = Array.from(
-      { length: count },
-      () => []
+        { length: count },
+        () => []
     );
 
     const oppositeAngle = angle <= 0;
     const angleStep = 0.000001;
 
     for (let index = 0; index < count; index++) {
-      const radius = spacing * Math.sqrt(index);
+        const radius = spacing * Math.sqrt(index);
 
-      for (let t = start; t < end; t += smoothness) {
-        const theta = index * (angleRadians + angleStep * (start - t));
-        const actual = oppositeAngle ? -theta : theta;
+        for (let t = start; t < end; t += smoothness) {
+            const theta = index * (angleRadians + angleStep * (start - t));
+            const actual = oppositeAngle ? -theta : theta;
 
-        points[index]!.push({
-          time: t,
-          x: radius * Math.cos(actual) + center.x,
-          y: radius * Math.sin(actual) + center.y,
-        });
-      }
+            points[index]!.push({
+                time: t,
+                x: radius * Math.cos(actual) + center.x,
+                y: radius * Math.sin(actual) + center.y,
+            });
+        }
     }
 
     for (let index = 0; index < count; index++) {
-      const sprite = layer.createSprite({
-        texturePath: `sb/feather/feather${generator.randomInt(2, 4).value}.png`,
-        origin: OsbOrigin.Centre,
-      });
+        const sprite = layer.createSprite({
+            texturePath: `sb/feather/feather${generator.randomInt(2, 4).value}.png`,
+            origin: OsbOrigin.Centre,
+        });
+```
 
-      const timePerSprite = 10;
-      sprite.fade(start + timePerSprite * index - 200, start + timePerSprite * index, 0, 1);
-      sprite.fade(end - timePerSprite * index - 200, end - timePerSprite * index, 1, 0);
-      const frames = points[index]!;
+Feathers appear one after another, 10 ms apart, and leave in reverse order.
 
-      for (let frame = 0; frame < frames.length - 1; frame++) {
-        const a = frames[frame]!;
-        const b = frames[frame + 1]!;
-        sprite.move(a.time, b.time, { x: a.x, y: a.y }, { x: b.x, y: b.y });
-      }
+```ts
+const timePerSprite = 10;
+sprite.fade(start + timePerSprite * index - 200, start + timePerSprite * index, 0, 1);
+sprite.fade(end - timePerSprite * index - 200, end - timePerSprite * index, 1, 0);
+const frames = points[index]!;
 
-      const scaleMultiplier = generator.random(0.1, 1);
-      const realScaling = generator.random(0.03, 0.3);
-
-      sprite.scale(
-        start + timePerSprite * index,
-        start + timePerSprite * index + 200,
-        0.03 * scaleMultiplier,
-        realScaling * scaleMultiplier
-      );
-
-      const rotationAngle = generator.random(0, 360);
-      const rotationRadians = CoreMath.radians(rotationAngle);
-      sprite.rotate(start, end, rotationRadians, rotationRadians);
-      const black = generator.random(0, 0.25);
-      sprite.color(index, Color4(black, black, black, 1));
-    }
-  }
+for (let frame = 0; frame < frames.length - 1; frame++) {
+    const a = frames[frame]!;
+    const b = frames[frame + 1]!;
+    sprite.move(a.time, b.time, { x: a.x, y: a.y }, { x: b.x, y: b.y });
 }
+
+const scaleMultiplier = generator.random(0.1, 1);
+const realScaling = generator.random(0.03, 0.3);
+
+sprite.scale(
+    start + timePerSprite * index,
+    start + timePerSprite * index + 200,
+    0.03 * scaleMultiplier,
+    realScaling * scaleMultiplier
+);
+
+const rotationAngle = generator.random(0, 360);
+const rotationRadians = CoreMath.radians(rotationAngle);
+sprite.rotate(start, end, rotationRadians, rotationRadians);
+const black = generator.random(0, 0.25);
+sprite.color(index, Color4(black, black, black, 1));
 ```
 
 ### [`typescript/storyboard/angelic/effects/pulses.ts`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/typescript/storyboard/angelic/effects/pulses.ts)
@@ -1342,87 +1402,94 @@ Full-screen additive pixel pulses for the Angelic Layer pipeline.
 
 ```ts
 import {
-  Color4,
-  OsbOrigin,
-  StoryboardField,
-  type Generator,
-  type Layer2d,
+    Color4,
+    OsbOrigin,
+    StoryboardField,
+    type Generator,
+    type Layer2d,
 } from '@tochii/osb-sdk-js';
 
 export function addPulses(generator: Generator) {
-  // ## Pulse builders
+    // ## Pulse builders
 
-  generator.seed(0);
-  const antiqueWhite = Color4.FromRgba8(250, 235, 215);
-  const pulsesLayer = generator.getLayer2d('pulses', 'Overlay');
-  const foreground = generator.getLayer2d('pulses foreground', 'Foreground');
-  const scale = { x: StoryboardField.WidthWidescreen, y: StoryboardField.Height };
+    generator.seed(0);
+    const antiqueWhite = Color4.FromRgba8(250, 235, 215);
+    const pulsesLayer = generator.getLayer2d('pulses', 'Overlay');
+    const foreground = generator.getLayer2d('pulses foreground', 'Foreground');
+    const scale = { x: StoryboardField.WidthWidescreen, y: StoryboardField.Height };
+```
 
-  const pulseOut = (
+A full-screen flash on each hit time that fades out.
+
+```ts
+const pulseOut = (
     layer: Layer2d,
     hits: number[],
     fadeTime: number,
     fade: number,
     color: Color4,
     additive = true
-  ) => {
+) => {
     for (const hit of hits) {
-      const sprite = layer.createSprite({
-        texturePath: 'sb/pixel.png',
-        origin: OsbOrigin.Centre,
-      });
+        const sprite = layer.createSprite({
+            texturePath: 'sb/pixel.png',
+            origin: OsbOrigin.Centre,
+        });
 
-      sprite.move(hit, { x: 320, y: 240 });
-      if (color.r !== 1 || color.g !== 1 || color.b !== 1) sprite.color(hit, color);
-      if (additive) sprite.additive(hit, hit + fadeTime);
-      sprite.fade(hit, hit + fadeTime, fade, 0);
-      sprite.scaleVec(hit, scale);
+        sprite.move(hit, { x: 320, y: 240 });
+        if (color.r !== 1 || color.g !== 1 || color.b !== 1) sprite.color(hit, color);
+        if (additive) sprite.additive(hit, hit + fadeTime);
+        sprite.fade(hit, hit + fadeTime, fade, 0);
+        sprite.scaleVec(hit, scale);
     }
-  };
+};
+```
 
-  const pulseIn = (
+A full-screen glow that fades in and ends on each hit time.
+
+```ts
+const pulseIn = (
     layer: Layer2d,
     hits: number[],
     fadeTime: number,
     fade: number,
     color: Color4,
     additive = true
-  ) => {
+) => {
     for (const hit of hits) {
-      const sprite = layer.createSprite({
-        texturePath: 'sb/pixel.png',
-        origin: OsbOrigin.Centre,
-      });
+        const sprite = layer.createSprite({
+            texturePath: 'sb/pixel.png',
+            origin: OsbOrigin.Centre,
+        });
 
-      sprite.move(hit - fadeTime, { x: 320, y: 240 });
-      if (color.r !== 1 || color.g !== 1 || color.b !== 1) sprite.color(hit, color);
-      if (additive) sprite.additive(hit - fadeTime, hit);
-      sprite.fade(hit - fadeTime, hit, 0, fade);
-      sprite.scaleVec(hit, scale);
+        sprite.move(hit - fadeTime, { x: 320, y: 240 });
+        if (color.r !== 1 || color.g !== 1 || color.b !== 1) sprite.color(hit, color);
+        if (additive) sprite.additive(hit - fadeTime, hit);
+        sprite.fade(hit - fadeTime, hit, 0, fade);
+        sprite.scaleVec(hit, scale);
     }
-  };
-  // ## Pulse schedule
+};
+// ## Pulse schedule
 
-  const beatDuration = Math.trunc(generator.beatDurationAt(204522));
+const beatDuration = Math.trunc(generator.beatDurationAt(204522));
 
-  pulseOut(
+pulseOut(
     pulsesLayer,
     [73613, 88158, 103158, 219067, 233613, 248158, 277249, 291795],
     1000,
     0.35,
     antiqueWhite
-  );
+);
 
-  pulseIn(pulsesLayer, [117249], 500, 0.35, antiqueWhite);
-  pulseOut(pulsesLayer, [117249], 3000, 0.35, antiqueWhite);
-  pulseOut(pulsesLayer, [175431], 5000, 0.15, antiqueWhite);
-  pulseOut(pulsesLayer, [189976], 5000, 0.05, antiqueWhite);
-  pulseIn(foreground, [59067], beatDuration * 4, 1, Color4.White, false);
-  pulseOut(foreground, [59067], beatDuration * 4, 0.35, antiqueWhite);
-  pulseIn(foreground, [204522], beatDuration * 4, 1, Color4.White, false);
-  pulseOut(foreground, [204522], beatDuration * 3, 1, Color4.White, false);
-  pulseOut(pulsesLayer, [204522], beatDuration * 3, 0.35, antiqueWhite);
-}
+pulseIn(pulsesLayer, [117249], 500, 0.35, antiqueWhite);
+pulseOut(pulsesLayer, [117249], 3000, 0.35, antiqueWhite);
+pulseOut(pulsesLayer, [175431], 5000, 0.15, antiqueWhite);
+pulseOut(pulsesLayer, [189976], 5000, 0.05, antiqueWhite);
+pulseIn(foreground, [59067], beatDuration * 4, 1, Color4.White, false);
+pulseOut(foreground, [59067], beatDuration * 4, 0.35, antiqueWhite);
+pulseIn(foreground, [204522], beatDuration * 4, 1, Color4.White, false);
+pulseOut(foreground, [204522], beatDuration * 3, 1, Color4.White, false);
+pulseOut(pulsesLayer, [204522], beatDuration * 3, 0.35, antiqueWhite);
 ```
 
 ### [`typescript/storyboard/angelic/effects/trademark.ts`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/typescript/storyboard/angelic/effects/trademark.ts)
@@ -1431,78 +1498,90 @@ Intro trademark card and its orbiting particles for the Angelic Layer pipeline.
 
 ```ts
 import {
-  Color4,
-  CoreMath,
-  OsbEasing,
-  OsbOrigin,
-  StoryboardField,
-  type Generator,
+    Color4,
+    CoreMath,
+    OsbEasing,
+    OsbOrigin,
+    StoryboardField,
+    type Generator,
 } from '@tochii/osb-sdk-js';
 
 export function addTrademark(generator: Generator) {
-  // ## Trademark card
+    // ## Trademark card
 
-  generator.seed(0);
-  const layer = generator.getLayer2d('trademark', 'Background');
-  const startTime = 0;
-  const logoWidth = 258;
-  const logoHeight = 120;
+    generator.seed(0);
+    const layer = generator.getLayer2d('trademark', 'Background');
+    const startTime = 0;
+    const logoWidth = 258;
+    const logoHeight = 120;
 
-  const bg = layer.createSprite({
-    texturePath: 'sb/trademark/p.png',
-    origin: OsbOrigin.Centre,
-  });
+    const bg = layer.createSprite({
+        texturePath: 'sb/trademark/p.png',
+        origin: OsbOrigin.Centre,
+    });
 
-  bg.move(startTime - 10000, { x: 320, y: 240 });
+    bg.move(startTime - 10000, { x: 320, y: 240 });
 
-  const logo = layer.createSprite({
-    texturePath: 'sb/trademark/tochi.png',
-    origin: OsbOrigin.Centre,
-  });
+    const logo = layer.createSprite({
+        texturePath: 'sb/trademark/tochi.png',
+        origin: OsbOrigin.Centre,
+    });
+```
 
-  const logo2 = layer.createSprite({
+The logo, a shadow copy behind it and two masks that wipe across it.
+
+```ts
+const logo2 = layer.createSprite({
     texturePath: 'sb/trademark/tochi2.png',
     origin: OsbOrigin.Centre,
-  });
+});
 
-  const mask = layer.createSprite({
+const mask = layer.createSprite({
     texturePath: 'sb/trademark/p.png',
     origin: OsbOrigin.Centre,
-  });
+});
 
-  const mask2 = layer.createSprite({
+const mask2 = layer.createSprite({
     texturePath: 'sb/trademark/p.png',
     origin: OsbOrigin.Centre,
-  });
+});
 
-  generator
+generator
     .getLayer('trademark', 'Background')
     .createSample('sb/trademark/voicetag2.ogg', startTime - 10000, 90);
 
-  bg.scaleVec(startTime - 10000, { x: StoryboardField.WidthWidescreen, y: StoryboardField.Height });
-  bg.fade(startTime - 10000, startTime - 9000, 0, 1);
-  bg.fade(startTime - 800, startTime, 1, 0);
-  const position = { x: 320, y: 240 };
-  logo2.move(startTime - 7200, position);
-  logo2.color(startTime - 7200, Color4.Black);
-  logo2.scale(OsbEasing.OutSine, startTime - 7200, startTime - 6300, 0.4, 0.5);
-  logo2.fade(startTime - 7200, startTime - 6800, 0, 0.4);
-  logo2.fade(startTime - 7200, startTime - 6300, 0.4, 0);
-  logo.move(startTime - 7200, position);
-  logo.scale(OsbEasing.OutBack, startTime - 7200, startTime - 6300, 0.6, 0.5);
-  logo.fade(startTime - 7200, startTime - 6300, 0, 1);
-  logo.fade(startTime - 1300, startTime - 800, 1, 0);
+bg.scaleVec(startTime - 10000, {
+    x: StoryboardField.WidthWidescreen,
+    y: StoryboardField.Height,
+});
+bg.fade(startTime - 10000, startTime - 9000, 0, 1);
+bg.fade(startTime - 800, startTime, 1, 0);
+const position = { x: 320, y: 240 };
+logo2.move(startTime - 7200, position);
+logo2.color(startTime - 7200, Color4.Black);
+logo2.scale(OsbEasing.OutSine, startTime - 7200, startTime - 6300, 0.4, 0.5);
+logo2.fade(startTime - 7200, startTime - 6800, 0, 0.4);
+logo2.fade(startTime - 7200, startTime - 6300, 0.4, 0);
+logo.move(startTime - 7200, position);
+logo.scale(OsbEasing.OutBack, startTime - 7200, startTime - 6300, 0.6, 0.5);
+logo.fade(startTime - 7200, startTime - 6300, 0, 1);
+logo.fade(startTime - 1300, startTime - 800, 1, 0);
 
-  // ## Orbiting particles
+// ## Orbiting particles
 
-  const sTime = startTime - 9000;
-  const stop = startTime - 7200;
-  const particleLayer = generator.getLayer2d('trademark particles', 'Background');
+const sTime = startTime - 9000;
+const stop = startTime - 7200;
+```
 
-  for (let index = 0; index < 50; index++) {
+Particles fly in from outside the screen, gather around the logo, then burst outward when it appears.
+
+```ts
+const particleLayer = generator.getLayer2d('trademark particles', 'Background');
+
+for (let index = 0; index < 50; index++) {
     const sprite = particleLayer.createSprite({
-      texturePath: 'sb/trademark/c.png',
-      origin: OsbOrigin.Centre,
+        texturePath: 'sb/trademark/c.png',
+        origin: OsbOrigin.Centre,
     });
 
     const radiusStart = generator.randomInt(600, 854).value;
@@ -1510,15 +1589,15 @@ export function addTrademark(generator: Generator) {
     const angle = generator.random(0, Math.PI * 2);
 
     const startPos = {
-      x: 320 + Math.cos(angle) * radiusStart,
-      y: 240 + Math.sin(angle) * radiusStart,
+        x: 320 + Math.cos(angle) * radiusStart,
+        y: 240 + Math.sin(angle) * radiusStart,
     };
 
     const center = { x: 320 + Math.cos(angle), y: 240 + Math.sin(angle) };
 
     const endPos = {
-      x: 320 + Math.cos(angle) * radiusEnd,
-      y: 240 + Math.sin(angle) * radiusEnd,
+        x: 320 + Math.cos(angle) * radiusEnd,
+        y: 240 + Math.sin(angle) * radiusEnd,
     };
 
     const fade = generator.random(0.2, 1);
@@ -1536,24 +1615,23 @@ export function addTrademark(generator: Generator) {
     mask.scaleVec(stop + 1400, { x: 30, y: logoHeight * 0.5 + 30 });
 
     mask.move(
-      OsbEasing.InOutExpo,
-      stop + 1400,
-      stop + 2900,
-      { x: 320 + logoWidth / 2.7, y: 235 },
-      { x: 320 - logoWidth / 2.7, y: 235 }
+        OsbEasing.InOutExpo,
+        stop + 1400,
+        stop + 2900,
+        { x: 320 + logoWidth / 2.7, y: 235 },
+        { x: 320 - logoWidth / 2.7, y: 235 }
     );
 
     mask2.rotate(stop + 2500, CoreMath.radians(100));
     mask2.scaleVec(stop + 2500, { x: 30, y: logoWidth * 0.5 + 30 });
 
     mask2.move(
-      OsbEasing.InOutExpo,
-      stop + 2500,
-      stop + 4000,
-      { x: 320, y: 235 - logoHeight * 0.5 },
-      { x: 320, y: 235 + logoHeight * 0.5 }
+        OsbEasing.InOutExpo,
+        stop + 2500,
+        stop + 4000,
+        { x: 320, y: 235 - logoHeight * 0.5 },
+        { x: 320, y: 235 + logoHeight * 0.5 }
     );
-  }
 }
 ```
 
@@ -1570,32 +1648,32 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import {
-  OsbLayer,
-  StoryboardField,
-  createStoryboard,
-  type Client,
-  type Storyboard,
-  type StoryboardLayer,
+    OsbLayer,
+    StoryboardField,
+    createStoryboard,
+    type Client,
+    type Storyboard,
+    type StoryboardLayer,
 } from '@tochii/osb-sdk-js';
 
 import { addAbstract3D } from './abstract3d';
 import { MAPSET_DIRECTORY } from './beatmap';
 import {
-  addHitobjectFollow,
-  addHitobjectHighlight,
-  addLyrics,
-  addMain,
-  addPhyllotaxis,
-  addPulses,
-  addTrademark,
+    addHitobjectFollow,
+    addHitobjectHighlight,
+    addLyrics,
+    addMain,
+    addPhyllotaxis,
+    addPulses,
+    addTrademark,
 } from './effects';
 import {
-  FEATHER_A,
-  FEATHER_B,
-  PARTICLE_BOTTOM,
-  PARTICLE_TOP,
-  SLOW_OPTIONS,
-  addParticleEffect,
+    FEATHER_A,
+    FEATHER_B,
+    PARTICLE_BOTTOM,
+    PARTICLE_TOP,
+    SLOW_OPTIONS,
+    addParticleEffect,
 } from './effects/particles';
 import { addParticles3D } from './particles3d';
 
@@ -1603,80 +1681,80 @@ const generatedMapsetDirectory = join(tmpdir(), 'osbtk-angelic-layer');
 
 /** Builds the full Angelic Layer storyboard through the SDK runtime. */
 export function buildAngelicLayer(client: Client): Storyboard {
-  return createStoryboard(
-    {
-      width: StoryboardField.WidthWidescreen,
-      height: StoryboardField.Height,
-      randomSeed: 0,
-      mapsetPath: generatedMapsetDirectory,
-    },
+    return createStoryboard(
+        {
+            width: StoryboardField.WidthWidescreen,
+            height: StoryboardField.Height,
+            randomSeed: 0,
+            mapsetPath: generatedMapsetDirectory,
+        },
 
-    generator => {
-      generator.configureContext({ mapsetPath: generatedMapsetDirectory });
-      generator.loadMapset(MAPSET_DIRECTORY);
-      const hitObjects = generator.hitObjects().hitObjects;
-      const world = generator.createWorld();
+        generator => {
+            generator.configureContext({ mapsetPath: generatedMapsetDirectory });
+            generator.loadMapset(MAPSET_DIRECTORY);
+            const hitObjects = generator.hitObjects().hitObjects;
+            const world = generator.createWorld();
 
-      // ## Live 2D layers
+            // ## Live 2D layers
 
-      addMain(generator);
-      addTrademark(generator);
-      addPulses(generator);
-      addLyrics(generator);
+            addMain(generator);
+            addTrademark(generator);
+            addPulses(generator);
+            addLyrics(generator);
 
-      // ## Particle presets
+            // ## Particle presets
 
-      const particle3d = addParticles3D(generator, world);
+            const particle3d = addParticles3D(generator, world);
 
-      addParticleEffect(generator, client, 0, 204522, 262704, PARTICLE_BOTTOM);
-      addParticleEffect(generator, client, 10, 204522, 262704, PARTICLE_TOP);
+            addParticleEffect(generator, client, 0, 204522, 262704, PARTICLE_BOTTOM);
+            addParticleEffect(generator, client, 10, 204522, 262704, PARTICLE_TOP);
 
-      generator.seed(10);
-      addParticleEffect(generator, client, null, 44522, 51795, SLOW_OPTIONS);
-      addParticleEffect(generator, client, null, 291795, 306340, SLOW_OPTIONS);
-      addParticleEffect(generator, client, 0, 204522, 233613, FEATHER_A);
-      addParticleEffect(generator, client, 0, 204522, 233613, FEATHER_B);
+            generator.seed(10);
+            addParticleEffect(generator, client, null, 44522, 51795, SLOW_OPTIONS);
+            addParticleEffect(generator, client, null, 291795, 306340, SLOW_OPTIONS);
+            addParticleEffect(generator, client, 0, 204522, 233613, FEATHER_A);
+            addParticleEffect(generator, client, 0, 204522, 233613, FEATHER_B);
 
-      // ## Remaining 2D effects
+            // ## Remaining 2D effects
 
-      addPhyllotaxis(generator);
-      const abstract = addAbstract3D(generator, world);
-      addHitobjectFollow(generator, hitObjects);
-      addHitobjectHighlight(generator, hitObjects);
+            addPhyllotaxis(generator);
+            const abstract = addAbstract3D(generator, world);
+            addHitobjectFollow(generator, hitObjects);
+            addHitobjectHighlight(generator, hitObjects);
 
-      // Merge the live storyboard with the baked 3D scenes in osu! layer order.
+            // Merge the live storyboard with the baked 3D scenes in osu! layer order.
 
-      const live = generator.storyboard();
-      const parts = [live, particle3d, abstract];
+            const live = generator.storyboard();
+            const parts = [live, particle3d, abstract];
 
-      const order: StoryboardLayer['osbLayer'][] = [
-        OsbLayer.Background,
-        OsbLayer.Fail,
-        OsbLayer.Pass,
-        OsbLayer.Foreground,
-        OsbLayer.Overlay,
-      ];
+            const order: StoryboardLayer['osbLayer'][] = [
+                OsbLayer.Background,
+                OsbLayer.Fail,
+                OsbLayer.Pass,
+                OsbLayer.Foreground,
+                OsbLayer.Overlay,
+            ];
 
-      const layers: StoryboardLayer[] = order.map((osbLayer, index) => ({
-        identifier: osbLayer,
-        index,
-        osbLayer,
-        reverseDepth: false,
-        samples: [],
-        sprites: [],
-      }));
+            const layers: StoryboardLayer[] = order.map((osbLayer, index) => ({
+                identifier: osbLayer,
+                index,
+                osbLayer,
+                reverseDepth: false,
+                samples: [],
+                sprites: [],
+            }));
 
-      for (const part of parts) {
-        for (const layer of part.layers) {
-          const target = layers[order.indexOf(layer.osbLayer)]!;
-          target.sprites.push(...layer.sprites);
-          target.samples.push(...layer.samples);
+            for (const part of parts) {
+                for (const layer of part.layers) {
+                    const target = layers[order.indexOf(layer.osbLayer)]!;
+                    target.sprites.push(...layer.sprites);
+                    target.samples.push(...layer.samples);
+                }
+            }
+
+            return { layers };
         }
-      }
-
-      return { layers };
-    }
-  );
+    );
 }
 ```
 
@@ -1688,170 +1766,171 @@ Recreates Storybrew's 3D particle tunnel: additive particles moving through dept
 
 ```ts
 import {
-  Color4,
-  CoreMath,
-  OsbOrigin,
-  StoryboardField,
-  type Generator,
-  type Keyframe1,
-  type Keyframe2,
-  type Keyframe3,
-  type Object3dAddChildrenOptions,
-  type Storyboard,
-  type World,
+    Color4,
+    CoreMath,
+    OsbOrigin,
+    StoryboardField,
+    type Generator,
+    type Keyframe1,
+    type Keyframe2,
+    type Keyframe3,
+    type Object3dAddChildrenOptions,
+    type Storyboard,
+    type World,
 } from '@tochii/osb-sdk-js';
 
 export function addParticles3D(generator: Generator, world: World): Storyboard {
-  // ## Backdrop
+    // ## Backdrop
 
-  generator.seed(5);
-  const startTime = 117249;
-  const endTime = 204522;
-  const depth = 50000;
-  const count = 700;
-  const layer = generator.getLayer2d('particles 3d', 'Background');
+    generator.seed(5);
+    const startTime = 117249;
+    const endTime = 204522;
+    const depth = 50000;
+    const count = 700;
+    const layer = generator.getLayer2d('particles 3d', 'Background');
 
-  const bg = layer.createSprite({
-    texturePath: 'sb/pixel.png',
-    origin: OsbOrigin.Centre,
-  });
+    const bg = layer.createSprite({
+        texturePath: 'sb/pixel.png',
+        origin: OsbOrigin.Centre,
+    });
 
-  bg.move(startTime, { x: 320, y: 240 });
+    bg.move(startTime, { x: 320, y: 240 });
 
-  bg.scaleVec(startTime, {
-    x: StoryboardField.WidthWidescreen,
-    y: StoryboardField.Height,
-  });
+    bg.scaleVec(startTime, {
+        x: StoryboardField.WidthWidescreen,
+        y: StoryboardField.Height,
+    });
 
-  bg.color(startTime, Color4.Black);
-  bg.fade(startTime, startTime + 150, 0, 1);
-  bg.fade(startTime + 150, endTime, 1, 1);
+    bg.color(startTime, Color4.Black);
+    bg.fade(startTime, startTime + 150, 0, 1);
+    bg.fade(startTime + 150, endTime, 1, 1);
 
-  const overlay = layer.createSprite({
-    texturePath: 'sb/highlight.png',
-    origin: OsbOrigin.Centre,
-  });
+    const overlay = layer.createSprite({
+        texturePath: 'sb/highlight.png',
+        origin: OsbOrigin.Centre,
+    });
 
-  overlay.move(startTime, { x: 320, y: 240 });
-  overlay.scale(startTime, 1.2);
-  overlay.color(startTime, Color4(0.06653965, 0.07356328, 0.07689026, 1));
-  overlay.fade(startTime, startTime + 1500, 0, 0.6);
-  overlay.fade(endTime, endTime + 500, 0.6, 0);
+    overlay.move(startTime, { x: 320, y: 240 });
+    overlay.scale(startTime, 1.2);
+    overlay.color(startTime, Color4(0.06653965, 0.07356328, 0.07689026, 1));
+    overlay.fade(startTime, startTime + 1500, 0, 0.6);
+    overlay.fade(endTime, endTime + 500, 0.6, 0);
 
-  generator.seed(5);
+    generator.seed(5);
 
-  // ## World transforms
+    // ## World transforms
 
-  const parentZKeys: [number, number][] = [
-    [startTime, -depth],
-    [startTime + 10000, -depth + 50000],
-    [146340 - 500, -depth + 50000],
-    [146340, -depth + 10000],
-    [175431, -depth + 20000],
-    [179067, -(depth * 2)],
-    [endTime, depth * 10],
-  ];
+    const parentZKeys: [number, number][] = [
+        [startTime, -depth],
+        [startTime + 10000, -depth + 50000],
+        [146340 - 500, -depth + 50000],
+        [146340, -depth + 10000],
+        [175431, -depth + 20000],
+        [179067, -(depth * 2)],
+        [endTime, depth * 10],
+    ];
 
-  const duration = endTime - startTime;
+    const duration = endTime - startTime;
 
-  const parentPosition: Keyframe3[] = parentZKeys.map(([time, z]) => ({
-    time,
-    value: [0, CoreMath.lerp(500, -500, (time - startTime) / duration), z],
-  }));
+    const parentPosition: Keyframe3[] = parentZKeys.map(([time, z]) => ({
+        time,
+        value: [0, CoreMath.lerp(500, -500, (time - startTime) / duration), z],
+    }));
 
-  const parentRotation: Keyframe3[] = [
-    { time: startTime, value: [0, 0, CoreMath.radians(70)] },
-    { time: 202704, value: [0, 0, 0] },
-    { time: endTime, value: [0, 0, CoreMath.radians(-170)] },
-  ];
+    const parentRotation: Keyframe3[] = [
+        { time: startTime, value: [0, 0, CoreMath.radians(70)] },
+        { time: 202704, value: [0, 0, 0] },
+        { time: endTime, value: [0, 0, CoreMath.radians(-170)] },
+    ];
 
-  const parent = generator.createNode3d({ name: 'particle group', layer: 'Background' });
+    const parent = generator.createNode3d({ name: 'particle group', layer: 'Background' });
 
-  for (let index = 0; index < parentPosition.length - 1; index++) {
-    const a = parentPosition[index]!;
-    const b = parentPosition[index + 1]!;
+    for (let index = 0; index < parentPosition.length - 1; index++) {
+        const a = parentPosition[index]!;
+        const b = parentPosition[index + 1]!;
 
-    parent.move(
-      a.time,
-      b.time,
-      { x: a.value[0]!, y: a.value[1]!, z: a.value[2]! },
-      { x: b.value[0]!, y: b.value[1]!, z: b.value[2]! }
-    );
-  }
+        parent.move(
+            a.time,
+            b.time,
+            { x: a.value[0]!, y: a.value[1]!, z: a.value[2]! },
+            { x: b.value[0]!, y: b.value[1]!, z: b.value[2]! }
+        );
+    }
 
-  for (let index = 0; index < parentRotation.length - 1; index++) {
-    const a = parentRotation[index]!;
-    const b = parentRotation[index + 1]!;
-    parent.rotateX(a.time, b.time, a.value[0]!, b.value[0]!);
-    parent.rotateY(a.time, b.time, a.value[1]!, b.value[1]!);
-    parent.rotateZ(a.time, b.time, a.value[2]!, b.value[2]!);
-  }
+    for (let index = 0; index < parentRotation.length - 1; index++) {
+        const a = parentRotation[index]!;
+        const b = parentRotation[index + 1]!;
+        parent.rotateX(a.time, b.time, a.value[0]!, b.value[0]!);
+        parent.rotateY(a.time, b.time, a.value[1]!, b.value[1]!);
+        parent.rotateZ(a.time, b.time, a.value[2]!, b.value[2]!);
+    }
 
-  // ## Particle batches
+    // ## Particle batches
 
-  const particleLayer = generator.getLayer3d('particles 3d', 'Background');
-  const particleChildren: Object3dAddChildrenOptions['children'] = [];
+    const particleLayer = generator.getLayer3d('particles 3d', 'Background');
+    const particleChildren: Object3dAddChildrenOptions['children'] = [];
 
-  const particles = (
-    start: number,
-    initialDepthMin: number,
-    initialDepthMax: number,
-    particlesFadeIn: number,
-    particleCount: number
-  ) => {
-    for (let index = 0; index < particleCount; index++) {
-      const scaleValue = generator.random(0.1, 0.6);
-      const endFactor = generator.randomInt(2, 5).value;
+    const particles = (
+        start: number,
+        initialDepthMin: number,
+        initialDepthMax: number,
+        particlesFadeIn: number,
+        particleCount: number
+    ) => {
+        for (let index = 0; index < particleCount; index++) {
+            const scaleValue = generator.random(0.1, 0.6);
+            const endFactor = generator.randomInt(2, 5).value;
 
-      const scale: Keyframe2[] = [
-        { time: 189976, value: [scaleValue, scaleValue] },
-        { time: endTime, value: [scaleValue * endFactor, scaleValue * endFactor] },
-      ];
+            const scale: Keyframe2[] = [
+                { time: 189976, value: [scaleValue, scaleValue] },
+                { time: endTime, value: [scaleValue * endFactor, scaleValue * endFactor] },
+            ];
 
-      const opacity: Keyframe1[] = [
-        { time: start, value: 0 },
-        {
-          time:
-            start +
-            particlesFadeIn +
-            generator.randomInt(Math.floor(particlesFadeIn / 2), particlesFadeIn * 4).value,
-          value: generator.random(0.7, 1),
-        },
-      ];
+            const opacity: Keyframe1[] = [
+                { time: start, value: 0 },
+                {
+                    time:
+                        start +
+                        particlesFadeIn +
+                        generator.randomInt(Math.floor(particlesFadeIn / 2), particlesFadeIn * 4)
+                            .value,
+                    value: generator.random(0.7, 1),
+                },
+            ];
 
-      const position: Keyframe3[] = [
-        {
-          time: start,
-          value: [
-            generator.randomInt(-3000, 3000).value,
-            generator.randomInt(-3000, 3000).value,
-            generator.randomInt(initialDepthMin, initialDepthMax).value,
-          ],
-        },
-      ];
+            const position: Keyframe3[] = [
+                {
+                    time: start,
+                    value: [
+                        generator.randomInt(-3000, 3000).value,
+                        generator.randomInt(-3000, 3000).value,
+                        generator.randomInt(initialDepthMin, initialDepthMax).value,
+                    ],
+                },
+            ];
 
-      const child = particleLayer.createSprite({
-        texturePath: 'sb/p2.png',
-        origin: 4,
-        additive: true,
-      });
+            const child = particleLayer.createSprite({
+                texturePath: 'sb/p2.png',
+                origin: 4,
+                additive: true,
+            });
 ```
 
 Typed Sprite3d keyframes travel with the child model to the parent node in the batch addChildren call.
 
 ```ts
-    child.value.position = position;
+        child.value.position = position;
 
-    child.value.scale = scale.map(key => ({
-      time: key.time,
-      value: [key.value[0]!, key.value[1]!, 1],
-    }));
+        child.value.scale = scale.map(key => ({
+            time: key.time,
+            value: [key.value[0]!, key.value[1]!, 1],
+        }));
 
-    child.value.opacity = opacity;
-    child.value.additive = true;
-    child.value.rotationMode = 'fixed';
-    particleChildren.push(child.value);
-  }
+        child.value.opacity = opacity;
+        child.value.additive = true;
+        child.value.rotationMode = 'fixed';
+        particleChildren.push(child.value);
+    }
 };
 
 particles(startTime, -depth, depth, 1000, count);
@@ -1869,14 +1948,14 @@ particles(195431, -(depth * 10), -(depth * 9), 50, Math.trunc(count / 4));
 const root = parent.addChildren(particleChildren);
 
 const sceneWorld = world.addScene({
-  scene: { scene3d: { nodes: [root.value] } },
+    scene: { scene3d: { nodes: [root.value] } },
 });
 
 const camera = generator.createCamera3d({ name: 'particles camera' });
 
 camera.value.position = [
-  { time: startTime, value: [0, 0, 4000] },
-  { time: endTime, value: [0, 0, 4000] },
+    { time: startTime, value: [0, 0, 4000] },
+    { time: endTime, value: [0, 0, 4000] },
 ];
 
 camera.value.nearClip = [{ time: startTime, value: 500 }];
@@ -1887,14 +1966,14 @@ camera.value.resolution = [1366, 768];
 const withCamera = sceneWorld.addCamera({ camera3d: camera.value });
 
 return withCamera.generate({
-  startTime,
-  endTime,
-  timeStep: 2000,
-  adaptiveSampling: false,
-  tolerance2d: 5,
-  tolerance1d: 0.001,
-  decimals: 4,
-  multithreaded: true,
-  depthSort: false,
+    startTime,
+    endTime,
+    timeStep: 2000,
+    adaptiveSampling: false,
+    tolerance2d: 5,
+    tolerance1d: 0.001,
+    decimals: 4,
+    multithreaded: true,
+    depthSort: false,
 });
 ```

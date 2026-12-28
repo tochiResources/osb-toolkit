@@ -7,87 +7,87 @@ import { invoke } from '../wasm.js';
  * Stateless `KeyingEffects` bridge operations.
  */
 export class KeyingEffects {
-  /**
-   * Create a configured `Advanced Spill Suppressor` Keying effect model with EffectCraft's parameters and defaults.
-   */
-  static createAdvancedSpillSuppressor(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'KeyingEffects.createAdvancedSpillSuppressor' });
-  }
+    /**
+     * Create a configured `Advanced Spill Suppressor` Keying effect model with EffectCraft's parameters and defaults.
+     */
+    static createAdvancedSpillSuppressor(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'KeyingEffects.createAdvancedSpillSuppressor' });
+    }
 
-  /**
-   * Create a configured `Color Difference Key` Keying effect model with EffectCraft's parameters and defaults.
-   */
-  static createColorDifferenceKey(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'KeyingEffects.createColorDifferenceKey' });
-  }
+    /**
+     * Create a configured `Color Difference Key` Keying effect model with EffectCraft's parameters and defaults.
+     */
+    static createColorDifferenceKey(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'KeyingEffects.createColorDifferenceKey' });
+    }
 
-  /**
-   * Create a configured `Color Range` Keying effect model with EffectCraft's parameters and defaults.
-   */
-  static createColorRange(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'KeyingEffects.createColorRange' });
-  }
+    /**
+     * Create a configured `Color Range` Keying effect model with EffectCraft's parameters and defaults.
+     */
+    static createColorRange(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'KeyingEffects.createColorRange' });
+    }
 
-  /**
-   * Create a configured `Difference Matte` Keying effect model with EffectCraft's parameters and defaults.
-   */
-  static createDifferenceMatte(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'KeyingEffects.createDifferenceMatte' });
-  }
+    /**
+     * Create a configured `Difference Matte` Keying effect model with EffectCraft's parameters and defaults.
+     */
+    static createDifferenceMatte(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'KeyingEffects.createDifferenceMatte' });
+    }
 
-  /**
-   * Create a configured `Extract` Keying effect model with EffectCraft's parameters and defaults.
-   */
-  static createExtract(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'KeyingEffects.createExtract' });
-  }
+    /**
+     * Create a configured `Extract` Keying effect model with EffectCraft's parameters and defaults.
+     */
+    static createExtract(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'KeyingEffects.createExtract' });
+    }
 
-  /**
-   * Create a configured `Inner/Outer Key` Keying effect model with EffectCraft's parameters and defaults.
-   */
-  static createInnerOuterKey(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'KeyingEffects.createInnerOuterKey' });
-  }
+    /**
+     * Create a configured `Inner/Outer Key` Keying effect model with EffectCraft's parameters and defaults.
+     */
+    static createInnerOuterKey(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'KeyingEffects.createInnerOuterKey' });
+    }
 
-  /**
-   * Create a configured `Key Cleaner` Keying effect model with EffectCraft's parameters and defaults.
-   */
-  static createKeyCleaner(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'KeyingEffects.createKeyCleaner' });
-  }
+    /**
+     * Create a configured `Key Cleaner` Keying effect model with EffectCraft's parameters and defaults.
+     */
+    static createKeyCleaner(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'KeyingEffects.createKeyCleaner' });
+    }
 
-  /**
-   * Create a configured `Line Removal` Keying effect model with EffectCraft's parameters and defaults.
-   */
-  static createLineRemoval(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'KeyingEffects.createLineRemoval' });
-  }
+    /**
+     * Create a configured `Line Removal` Keying effect model with EffectCraft's parameters and defaults.
+     */
+    static createLineRemoval(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'KeyingEffects.createLineRemoval' });
+    }
 
-  /**
-   * Create a configured `Linear Color Key` Keying effect model with EffectCraft's parameters and defaults.
-   */
-  static createLinearColorKey(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'KeyingEffects.createLinearColorKey' });
-  }
+    /**
+     * Create a configured `Linear Color Key` Keying effect model with EffectCraft's parameters and defaults.
+     */
+    static createLinearColorKey(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'KeyingEffects.createLinearColorKey' });
+    }
 
-  /**
-   * Create a configured `Screen Color Key` Keying effect model with EffectCraft's parameters and defaults.
-   */
-  static createScreenColorKey(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'KeyingEffects.createScreenColorKey' });
-  }
+    /**
+     * Create a configured `Screen Color Key` Keying effect model with EffectCraft's parameters and defaults.
+     */
+    static createScreenColorKey(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'KeyingEffects.createScreenColorKey' });
+    }
 
-  /**
-   * Create a configured `Screen Key` Keying effect model with EffectCraft's parameters and defaults.
-   */
-  static createScreenKey(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'KeyingEffects.createScreenKey' });
-  }
+    /**
+     * Create a configured `Screen Key` Keying effect model with EffectCraft's parameters and defaults.
+     */
+    static createScreenKey(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'KeyingEffects.createScreenKey' });
+    }
 
-  /**
-   * Create a configured `Unmult` Keying effect model with EffectCraft's parameters and defaults.
-   */
-  static createUnmult(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'KeyingEffects.createUnmult' });
-  }
+    /**
+     * Create a configured `Unmult` Keying effect model with EffectCraft's parameters and defaults.
+     */
+    static createUnmult(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'KeyingEffects.createUnmult' });
+    }
 }

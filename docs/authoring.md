@@ -21,9 +21,9 @@ built live model is read back with `Generator.storyboard()`.
 - [Rust](#rust)
 - [C# / Java / Python / Go / C++](#c-java-python-go-c)
 - [Scene values](#scene-values)
-  - [Scene-object client inheritance](#scene-object-client-inheritance)
-  - [Generic storyboard sprites and sprite groups as children](#generic-storyboard-sprites-and-sprite-groups-as-children)
-  - [Effect layers and effect factories](#effect-layers-and-effect-factories)
+    - [Scene-object client inheritance](#scene-object-client-inheritance)
+    - [Generic storyboard sprites and sprite groups as children](#generic-storyboard-sprites-and-sprite-groups-as-children)
+    - [Effect layers and effect factories](#effect-layers-and-effect-factories)
 - [Worlds, scenes, cameras and timelines](#worlds-scenes-cameras-and-timelines)
 - [Layer objects, command sampling and generate options](#layer-objects-command-sampling-and-generate-options)
 - [Media export and hardware acceleration](#media-export-and-hardware-acceleration)
@@ -56,25 +56,25 @@ required fields positionally (for example
 import { OsbEasing, OsbOrigin, createStoryboard } from '@tochii/osb-sdk-js';
 
 const storyboard = createStoryboard(generator => {
-  const layer = generator.getLayer('Foreground');
-  const sprite = layer.createSprite('sb/dot.png', OsbOrigin.Centre, {
-    x: 320,
-    y: 240,
-  });
-  sprite.move(OsbEasing.OutQuad, 0, 1000, { x: 320, y: 240 }, { x: 320, y: 100 });
-  sprite.fade([0.42, 0, 0.58, 1], 0, 1000, 0, 1);
-  sprite.endGroup();
-  return generator.storyboard();
+    const layer = generator.getLayer('Foreground');
+    const sprite = layer.createSprite('sb/dot.png', OsbOrigin.Centre, {
+        x: 320,
+        y: 240,
+    });
+    sprite.move(OsbEasing.OutQuad, 0, 1000, { x: 320, y: 240 }, { x: 320, y: 100 });
+    sprite.fade([0.42, 0, 0.58, 1], 0, 1000, 0, 1);
+    sprite.endGroup();
+    return generator.storyboard();
 });
 
 console.log(`layers: ${storyboard.layers.length}`);
 
 // Resolution can be passed positionally or through the options object:
 const custom = createStoryboard(800, 600, generator => {
-  return generator.storyboard();
+    return generator.storyboard();
 });
 const same = createStoryboard({ width: 800, height: 600 }, generator => {
-  return generator.storyboard();
+    return generator.storyboard();
 });
 ```
 
@@ -301,10 +301,10 @@ import { Beatmap } from '@tochii/osb-sdk-js';
 const parsed = client.parsing.parseOsu({ text: osuText });
 const beatmap = new Beatmap(parsed);
 const { samples, events } = beatmap.hitsounds({
-  mapsetPath: 'path/to/mapset', // optional: mapset custom samples
-  skinPath: 'path/to/skin.osk', // optional: defaults to the bundled skin
-  skinHitsounds: false, // prefer mapset samples (default false)
-  audioOffset: 0, // optional osu! audio offset in ms (positive = objects earlier)
+    mapsetPath: 'path/to/mapset', // optional: mapset custom samples
+    skinPath: 'path/to/skin.osk', // optional: defaults to the bundled skin
+    skinHitsounds: false, // prefer mapset samples (default false)
+    audioOffset: 0, // optional osu! audio offset in ms (positive = objects earlier)
 });
 beatmap.dispose();
 ```
@@ -351,11 +351,11 @@ const parsed = client.parsing.parseOsb(text);
 
 // Losslessly re-serialize, or optimize with the same pass.
 const { osb: exported, stats } = client.optimize.optimizeOsb(text, {
-  options: {
-    removeRedundant: false,
-    deduplicate: false,
-    mergeAdjacent: false,
-  },
+    options: {
+        removeRedundant: false,
+        deduplicate: false,
+        mergeAdjacent: false,
+    },
 });
 const written = await client.io.writeString({ path: 'storyboard.out.osb', content: exported });
 console.log(parsed.spriteCount, stats);
@@ -391,7 +391,7 @@ generation uses are also `Optimize` operations:
 
 ```ts
 const { keyframes } = client.optimize.reduceKeyframes(tracked, {
-  sampling: { algorithm: SamplingAlgorithm.Optimal, tolerance: 0.5, smoothing: {} },
+    sampling: { algorithm: SamplingAlgorithm.Optimal, tolerance: 0.5, smoothing: {} },
 });
 const reduced = client.optimize.reduceCommands(model);
 ```
@@ -548,8 +548,8 @@ node leaves.
 ```ts
 const root = client.scene2d.createNode({ name: 'root' });
 const sprite = client.scene2d.createSprite({
-  texturePath: 'sb/dot.png',
-  origin: OsbOrigin.Centre,
+    texturePath: 'sb/dot.png',
+    origin: OsbOrigin.Centre,
 });
 const scene = client.scene2d.addChild(sprite, { root });
 const storyboard = client.scene2d.generate(scene); // Storyboard model
@@ -570,10 +570,10 @@ const sprite = client.scene3d.createSprite({ texturePath: 'sb/dot.png', origin: 
 const node = client.scene3d.createNode({ name: 'root' });
 const scene3d = client.scene3d.addChild(sprite, { nodes: [node] });
 const values = createStoryboard(generator => {
-  const scene = generator.generateScene({
-    scene: { scene3d: { nodes: scene3d.nodes, options: { endTime: 0 } } },
-  });
-  return { sprite, node, scene };
+    const scene = generator.generateScene({
+        scene: { scene3d: { nodes: scene3d.nodes, options: { endTime: 0 } } },
+    });
+    return { sprite, node, scene };
 });
 ```
 
@@ -698,15 +698,15 @@ merges EffectCraft's defaults, returning the unified `Effect` model:
 
 ```ts
 createStoryboard(generator => {
-  const world = generator.createWorld();
-  const blur = BlurSharpenEffects.createGaussianBlur({ blurriness: 12 });
-  const adjustment = world.createEffectLayer2d({
-    name: 'Adjustments',
-    osbLayer: OsbLayer.Foreground,
-  });
-  adjustment.addEffect(blur);
-  const effects = adjustment.getEffects().effects;
-  return generator.generate();
+    const world = generator.createWorld();
+    const blur = BlurSharpenEffects.createGaussianBlur({ blurriness: 12 });
+    const adjustment = world.createEffectLayer2d({
+        name: 'Adjustments',
+        osbLayer: OsbLayer.Foreground,
+    });
+    adjustment.addEffect(blur);
+    const effects = adjustment.getEffects().effects;
+    return generator.generate();
 });
 ```
 
@@ -762,7 +762,7 @@ difficulty first:
 
 ```ts
 sb.assignMapset({
-  mapset: { name: 'mapset', beatmaps: [easy, hard] },
+    mapset: { name: 'mapset', beatmaps: [easy, hard] },
 });
 sb.selectDifficulty({ difficulty: 'Hard' });
 const bpm = sb.bpmAt({ time: 0 });
@@ -862,17 +862,17 @@ command reduction concurrently when `multithreaded` is enabled; it defaults to
 
 ```ts
 const storyboard = createStoryboard(generator => {
-  const layer = generator.getLayer2d('Foreground');
-  const text = layer.createText('hello', { x: 320, y: 240 }, TextUnit.Letter, { size: 24 });
-  text.move(OsbEasing.OutCubic, 0, 1000, { x: 320, y: 240 }, { x: 320, y: 120 });
-  text.configure({ activeSpans: [{ inPoint: 250 }] });
+    const layer = generator.getLayer2d('Foreground');
+    const text = layer.createText('hello', { x: 320, y: 240 }, TextUnit.Letter, { size: 24 });
+    text.move(OsbEasing.OutCubic, 0, 1000, { x: 320, y: 240 }, { x: 320, y: 120 });
+    text.configure({ activeSpans: [{ inPoint: 250 }] });
 
-  const options = generator.createGenerateOptions({
-    sampling: { move: generator.createSamplingMove(SamplingAlgorithm.EasingFit, 0.5) },
-    offsets: [generator.createCommandOffset(1000)],
-    loops: [generator.createCommandLoop(4, null, ['fade'])],
-  });
-  return generator.generate(options);
+    const options = generator.createGenerateOptions({
+        sampling: { move: generator.createSamplingMove(SamplingAlgorithm.EasingFit, 0.5) },
+        offsets: [generator.createCommandOffset(1000)],
+        loops: [generator.createCommandLoop(4, null, ['fade'])],
+    });
+    return generator.generate(options);
 });
 ```
 
@@ -907,13 +907,13 @@ each, listed in the result's `files`:
 
 ```ts
 await client.media.exportStoryboardVideo(osb, root, 'out/clip.mp4', 1280, 720, {
-  segments: [
-    { start: 10, end: 15 },
-    { start: 42, end: 47, output: 'out/chorus.mp4' },
-  ],
+    segments: [
+        { start: 10, end: 15 },
+        { start: 42, end: 47, output: 'out/chorus.mp4' },
+    ],
 });
 await client.media.exportStoryboardFrames(osb, root, 'out/stills', 1280, 720, {
-  times: [12.5, 44],
+    times: [12.5, 44],
 });
 ```
 

@@ -44,6 +44,7 @@ public static class Image
                 "Image/ImageGen",
                 () =>
                 {
+                    // Draw a shape to a PNG to work on.
                     ImageInfo rendered = ImageGen.RenderShapes(
                         64,
                         64,
@@ -98,6 +99,7 @@ public static class Image
                     ImageInfo processed = ImageLib.Process(shape, Out("processed"), options);
                     ImageInfo info = ImageLib.Info(Out("processed"));
 
+                    // Pack several images into one atlas texture, with the position of each.
                     AtlasResult atlas = ImageGen.PackAtlas(
                         [shape, Out("glow"), Out("shadow")],
                         Out("atlas"),
@@ -155,21 +157,26 @@ public static class Image
                 "Image/ImageGen",
                 () =>
                 {
-                    ImageInfo rendered = ImageGen.RenderShapes(
-                        64,
-                        64,
-                        [
-                            new Shape(
-                                kind: ShapeKind.Rect,
-                                center: new Vector2(32, 32),
-                                size: new Vector2(32, 32),
-                                fill: new RgbaColor { R = 255, G = 80, B = 40, A = 255 }
-                            ),
-                        ],
+```
 
-                        shape,
-                        new RgbaColor { R = 0, G = 0, B = 0, A = 0 }
-                    );
+Draw a shape to a PNG to work on.
+
+```csharp
+ImageInfo rendered = ImageGen.RenderShapes(
+    64,
+    64,
+    [
+        new Shape(
+            kind: ShapeKind.Rect,
+            center: new Vector2(32, 32),
+            size: new Vector2(32, 32),
+            fill: new RgbaColor { R = 255, G = 80, B = 40, A = 255 }
+        ),
+    ],
+
+    shape,
+    new RgbaColor { R = 0, G = 0, B = 0, A = 0 }
+);
 ```
 
 Each effect has its own operation: source, output, then the effect's values.
@@ -206,15 +213,19 @@ ImageInfo resized = ImageLib.Resize(shape, Out("small"), 16);
 Effect values can also be built once and combined in a single Process call.
 
 ```csharp
-            var options = new ImageOptions(
-                outline: ImageLib.CreateOutline(1, black),
-                dropShadow: ImageLib.CreateDropShadow(2, 2, 3, black),
-                grayscale: true
-            );
+var options = new ImageOptions(
+    outline: ImageLib.CreateOutline(1, black),
+    dropShadow: ImageLib.CreateDropShadow(2, 2, 3, black),
+    grayscale: true
+);
 
-            ImageInfo processed = ImageLib.Process(shape, Out("processed"), options);
-            ImageInfo info = ImageLib.Info(Out("processed"));
+ImageInfo processed = ImageLib.Process(shape, Out("processed"), options);
+ImageInfo info = ImageLib.Info(Out("processed"));
+```
 
+Pack several images into one atlas texture, with the position of each.
+
+```csharp
             AtlasResult atlas = ImageGen.PackAtlas(
                 [shape, Out("glow"), Out("shadow")],
                 Out("atlas"),

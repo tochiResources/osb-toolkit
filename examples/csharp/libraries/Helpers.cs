@@ -46,6 +46,8 @@ public static class Helpers
 
         var helperResults = new
         {
+            // `call` runs any helper by its operation name; the typed helpers below call one
+            // directly.
             call = osb.Helpers.Call(
                 "easing.stretchEasing",
                 new JObject

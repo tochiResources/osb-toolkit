@@ -12,6 +12,7 @@ public static class Orientation
 {
     public static void Main()
     {
+        // Resolve the camera's orientation (where it looks and which way is up) from its context.
         ResolvedSpriteOutput orientation = tochiRes.osbTK.Client.Libraries.Orientation.Resolve(
             new OrientationResolveOptions
             {

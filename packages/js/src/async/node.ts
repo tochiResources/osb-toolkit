@@ -10,7 +10,7 @@ import '../hosts/browser';
 
 /** Initializes the WASM runtime through the asynchronous loader. */
 export async function initialize(): Promise<void> {
-  await initializeWasm();
+    await initializeWasm();
 }
 
 /** Alias for {@link initialize}. */
@@ -21,11 +21,11 @@ export const init = initialize;
  * and in-memory browser IO hosts installed (like `@tochii/osb-sdk-js/node`).
  */
 export async function createClient(
-  configuration?: Configuration,
-  context?: IOContext
+    configuration?: Configuration,
+    context?: IOContext
 ): Promise<Client> {
-  await initialize();
-  return createSdkClient(configuration, context);
+    await initialize();
+    return createSdkClient(configuration, context);
 }
 
 /** Alias for {@link createClient}. */
@@ -38,8 +38,8 @@ export const createClientAsync = createClient;
  * Open runtime handles (SQLite databases, sessions) do not carry over.
  */
 export async function resetRuntime(): Promise<void> {
-  await recycleWasm();
-  await initialize();
+    await recycleWasm();
+    await initialize();
 }
 
 /**

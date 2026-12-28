@@ -45,6 +45,8 @@ func main() {
 			return nil, err
 		}
 
+		// Media helpers use ffmpeg: file info, frame extraction, encoding frames to video and
+		// extracting audio.
 		info, _, err := client.Media.Info(ctx, options.NewMediaInfoOptions(shapeOutput))
 		if err != nil {
 			return nil, err
@@ -88,6 +90,7 @@ func main() {
 			return "ok", err
 		})
 
+		// Render storyboard text to a video, here only its first 0.1 s at 2 frames per second.
 		storyboard, _, err := client.Media.ExportStoryboardVideo(
 			ctx,
 			options.StoryboardVideoOptions{

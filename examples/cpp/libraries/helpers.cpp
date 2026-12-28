@@ -18,6 +18,8 @@ int main() {
         osbtk::osb_client::HelperOptions call;
         call.name = "easing.stretchEasing";
         call.input_json = R"({"easing":"InQuad","t":50,"from":0,"to":100})";
+
+        // `call` runs any helper by its operation name; the typed helpers below call one directly.
         examples::print_field("call", osbtk::osb_client::Helpers::call(call));
 
         osbtk::osb_client::HelperOptions keyframe_call;

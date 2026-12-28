@@ -50,10 +50,14 @@ public static class Timeline
 
         var results = new
         {
+            // A timeline holds clips (channels placed at a start time) and child timelines. `add`
+            // places a channel at 500 ms.
             add = tochiRes.osbTK.Client.Core.Timeline.Add(
                 new TimelineAddOptions { Timeline = timeline, Channel = channel, Start = 500 }
             ),
 
+            // Queries: every clip (children included), the child and clip counts and the total
+            // duration.
             allClips = tochiRes.osbTK.Client.Core.Timeline.AllClips(
                 new TimelineAllClipsOptions { Timeline = timeline }
             ),
@@ -70,6 +74,8 @@ public static class Timeline
                 new TimelineDurationOptions { Timeline = timeline }
             ),
 
+            // `flush` bakes the clips into a single timeline; `group` nests one as a child and
+            // `merge` joins two.
             flush = tochiRes.osbTK.Client.Core.Timeline.Flush(
                 new TimelineFlushOptions { Timeline = timeline }
             ),
@@ -83,6 +89,9 @@ public static class Timeline
             ),
 
             create = tochiRes.osbTK.Client.Core.Timeline.New(),
+
+            // Time edits on the whole tree: repeat, reverse, scale, shift, slice a window and
+            // stagger the clips `step` ms apart.
             repeat = tochiRes.osbTK.Client.Core.Timeline.Repeat(
                 new TimelineRepeatOptions { Timeline = timeline, Count = 2 }
             ),

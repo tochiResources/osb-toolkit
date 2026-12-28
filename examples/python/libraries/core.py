@@ -27,12 +27,16 @@ from osbtk.models import Color4, CubicBezierEasing, OsbEasing, OsbOrigin, Vector
 
 def main() -> None:
     version = client.version()
+
+    # Evaluate a named easing, or a custom cubic bezier one, at a progress from 0 to 1.
     eased = client.easing.apply_easing(ApplyEasingOptions(easing=OsbEasing.INQUAD, t=0.5))
 
     custom_eased = client.easing.easing_value(
         EasingValueOptions(t=0.5, easing=CubicBezierEasing(0.42, 0, 0.58, 1))
     )
 
+    # Origins: the offset an origin puts on a sprite of a given size, and whether a sprite is on
+    # screen.
     origin_vector = client.origin.get_origin_vector(
         OriginGetOriginVectorOptions(origin=OsbOrigin.CENTRE, width=100, height=100)
     )

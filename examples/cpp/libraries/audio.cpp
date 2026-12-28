@@ -9,6 +9,7 @@ int main() {
         const std::string wav_path = temp.file("tone.wav");
         examples::write_wav(wav_path);
 
+        // The audio spectrum (FFT) of a file, reduced to a few magnitudes.
         const auto audio_fft = examples::attempt("Audio.fft", [&] {
             osbtk::osb_client::FftOptions options;
             options.path = wav_path;
@@ -24,6 +25,7 @@ int main() {
             examples::print_field("audioFft", audio_fft.error);
         }
 
+        // The frequency, in Hz, that the FFT bins are measured against.
         const auto audio_frequency = examples::attempt("Audio.getFftFrequency", [&] {
             return osbtk::osb_client::create_storyboard(
                 lib, [&](osbtk::osb_client::Generator& sb) {

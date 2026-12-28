@@ -15,7 +15,6 @@ pub mod models;
 pub mod bridge;
 mod client;
 mod error;
-mod generator;
 pub mod helpers;
 mod libraries;
 mod runtime;
@@ -25,16 +24,12 @@ pub mod osb_client;
 pub use bridge::{RawClient, RawFrame, RawGenerator};
 pub use client::Client;
 pub use error::Error;
-pub use generator::{run, Generate, Generator, IntoObjectLookup, ObjectLookup};
 pub use libraries::{
     animations, audio, curve, diagnostics, image, image_gen, media, optimize, storyboarding,
     storyboarding3d,
 };
 pub use osb_client::{OsuPlayfield, StoryboardField};
-pub use runtime::{
-    create_storyboard, create_storyboard_with, Disposable, Group, IntoLayerLookup, LayerLookup,
-    Runtime, StoryboardOptions, Transaction,
-};
+pub use runtime::{Disposable, IntoObjectLookup, ObjectLookup, Runtime, StoryboardOptions};
 
 /// The static After Effects project parser (`osb-ae`): `.aep`/`.aepx` files without After Effects.
 pub use osb_ae as ae;

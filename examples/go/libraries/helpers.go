@@ -37,6 +37,7 @@ func main() {
 	timeline := osb.TimelineTree{}
 
 	call := func(name string, input map[string]any) any {
+		// `call` runs any helper by its operation name; the typed helpers below call one directly.
 		value, _, err := client.Helpers.Call(ctx, options.HelperOptions{Name: name, Input: input})
 		if err != nil {
 			return map[string]any{"error": err.Error()}

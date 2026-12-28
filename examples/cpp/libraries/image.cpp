@@ -32,6 +32,8 @@ int main() {
             background.a = 0;
             render.background = background;
             render.supersample = 2;
+
+            // Draw a shape to a PNG to work on.
             const osbtk::sdk::Json rendered = osbtk::osb_client::ImageGen::render_shapes(render);
 
             osbtk::osb_client::ImageProcessOptions process;
@@ -49,6 +51,8 @@ int main() {
             atlas.output = temp.file("atlas.png");
             atlas.paths = {shape_output, processed_path};
             atlas.padding = 1;
+
+            // Pack several images into one atlas texture, with the position of each.
             const osbtk::sdk::Json packed = osbtk::osb_client::ImageGen::pack_atlas(atlas);
 
             std::string summary = "{\"rendered\":" +

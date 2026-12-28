@@ -19,6 +19,9 @@ int main() {
         options.min_period = 10.0;
         options.max_period = 40.0;
         options.tolerance = 0.01;
+
+        // Look for a repeating pattern in sampled values: the shortest period between min and max
+        // that repeats within the tolerance, so the commands can become a loop.
         examples::print_field("loop", osbtk::osb_client::Loop::detect(options));
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << "\n";

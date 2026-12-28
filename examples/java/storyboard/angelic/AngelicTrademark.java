@@ -48,6 +48,7 @@ final class AngelicTrademark {
 
         logo.move(0.0, new Vector2(0.0, 0.0));
 
+        // The logo, a shadow copy behind it and two masks that wipe across it.
         Sprite2d logo2 =
                 layer.createSprite(
                         Layer2dSpriteCreateOptions.builder()
@@ -100,6 +101,9 @@ final class AngelicTrademark {
 
         double sTime = startTime - 9000.0;
         double stop = startTime - 7200.0;
+
+        // Particles fly in from outside the screen, gather around the logo, then burst outward when
+        // it appears.
         Layer2d particleLayer = generator.getLayer2d("trademark particles", OsbLayer.BACKGROUND);
 
         for (int index = 0; index < 50; index++) {

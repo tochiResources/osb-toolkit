@@ -38,18 +38,7 @@ cargo run --manifest-path examples/rust/Cargo.toml --example full_pipeline
 
 > The entry point below is orchestration only: the storyboard is built by the SDK storyboard sources linked under [Storyboard sources](#storyboard-sources), not by importing or parsing a finished `.osb`.
 
-::: details Full source
-
 ```rust
-// Full storyboard pipeline: recreates the "Angelic layer (Kurubukko Remix)"
-// storyboard by [tochiii](https://osu.ppy.sh/users/3664366) for
-// https://osu.ppy.sh/beatmapsets/2301567 using only the Rust SDK, then
-// diagnoses it, optimizes/exports the `.osb`, parses the result and writes it
-// through IO.
-//
-// Run from the repository root:
-//   cargo run --manifest-path examples/rust/Cargo.toml --example full_pipeline
-
 mod angelic;
 
 #[path = "../helpers.rs"]
@@ -58,10 +47,11 @@ mod helpers;
 use angelic::build_angelic_layer;
 use helpers::create_temp_root;
 use osb_sdk::io;
-use osb_sdk::models::{ExportSettings, OptimizeOptions, OptimizeResult};
+use osb_sdk::models::{ExportSettings, OptimizeOptions};
 
 use osb_sdk::osb_client::{
-    DiagnoseStoryboardOptions, Diagnostics, OptimizeStoryboardOptions, Parsing, TextRequestOptions,
+    DiagnoseStoryboardOptions, Diagnostics, Optimize, OptimizeStoryboardOptions, Parsing,
+    TextRequestOptions,
 };
 
 use serde_json::json;
@@ -89,13 +79,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             ..Default::default()
         }),
     };
-    // `Optimize::optimize_storyboard` currently omits `export_settings`; send
-    // the generated options request through the SDK runtime so the writer
-    // settings are applied.
-    let mut runtime = osb_sdk::Runtime::new(640.0, 480.0);
-    let mut export_request = serde_json::to_value(optimize_options)?;
-    export_request["op"] = json!("Optimize.optimizeStoryboard");
-    let exported: OptimizeResult = runtime.exec(export_request)?;
+    let exported = Optimize::optimize_storyboard(optimize_options)?;
 
     let parsed = Parsing::parse_osb(TextRequestOptions {
         text: exported.osb.clone(),
@@ -124,86 +108,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("{}", serde_json::to_string_pretty(&summary)?);
     Ok(())
 }
-```
-
-:::
-
-```rust
-mod angelic;
-
-#[path = "../helpers.rs"]
-mod helpers;
-
-use angelic::build_angelic_layer;
-use helpers::create_temp_root;
-use osb_sdk::io;
-use osb_sdk::models::{ExportSettings, OptimizeOptions, OptimizeResult};
-
-use osb_sdk::osb_client::{
-    DiagnoseStoryboardOptions, Diagnostics, OptimizeStoryboardOptions, Parsing, TextRequestOptions,
-};
-
-use serde_json::json;
-
-fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let storyboard = build_angelic_layer()?;
-    let layers = storyboard.layers.len();
-
-    let sprites: usize = storyboard
-        .layers
-        .iter()
-        .map(|layer| layer.sprites.len())
-        .sum();
-
-    let report = Diagnostics::diagnose_storyboard(DiagnoseStoryboardOptions {
-        storyboard: storyboard.clone(),
-    })?;
-
-    let optimize_options = OptimizeStoryboardOptions {
-        storyboard,
-        options: OptimizeOptions::default(),
-        export_settings: Some(ExportSettings {
-            use_float_for_time: Some(Some(false)),
-            number_precision: Some(Some(4)),
-            ..Default::default()
-        }),
-    };
-```
-
-`Optimize::optimize_storyboard` currently omits `export_settings`; send the generated options request through the SDK runtime so the writer settings are applied.
-
-```rust
-let mut runtime = osb_sdk::Runtime::new(640.0, 480.0);
-let mut export_request = serde_json::to_value(optimize_options)?;
-export_request["op"] = json!("Optimize.optimizeStoryboard");
-let exported: OptimizeResult = runtime.exec(export_request)?;
-
-let parsed = Parsing::parse_osb(TextRequestOptions {
-    text: exported.osb.clone(),
-})?;
-
-let root_dir = create_temp_root("full-pipeline")?;
-let output_path = root_dir.join("2301567.osb");
-io::write_string(&output_path, &exported.osb)?;
-let bytes = io::file_size(&output_path)?;
-io::remove_dir_all(&root_dir)?;
-
-let summary = json!({
-    "layers": layers,
-    "sprites": sprites,
-    "parsedSprites": parsed.sprite_count,
-    "diagnostics": {
-        "errors": report.error_count,
-        "warnings": report.warning_count,
-    },
-
-    "commandsBefore": exported.stats.commands_before,
-    "commandsAfter": exported.stats.commands_after,
-    "bytes": bytes,
-});
-
-println!("{}", serde_json::to_string_pretty(&summary)?);
-Ok(())
 ```
 
 ## Storyboard sources
@@ -1594,7 +1498,11 @@ use osb_sdk::osb_client::{
 };
 
 use super::super::beatmap::{SMOKE, WHITE};
+```
 
+Section times in milliseconds: the intro, the kiai sections and the outro.
+
+```rust
 const INTRO_START: f64 = 885.0;
 const INTRO_START2: f64 = 26340.0;
 const INTRO_END: f64 = 59067.0;
@@ -1609,7 +1517,11 @@ const SMOKE_SIZE: f64 = 0.5;
 const GODRAYS_WIDTH: f64 = 640.0;
 const GODRAYS_ANGLE: f64 = 10.0;
 const VIGNETTE_OPACITY: f64 = 0.5;
+```
 
+The background image, scaled from its 1080p source to the playfield height.
+
+```rust
 fn background(
     generator: &mut Generator,
     start: f64,
@@ -1677,6 +1589,11 @@ fn background(
 }
 
 #[allow(clippy::too_many_arguments)]
+```
+
+The character art, anchored at the bottom. The intro copy sits on a background layer so the flare draws over it.
+
+```rust
 fn girl(
     generator: &mut Generator,
     start: f64,
@@ -1752,6 +1669,11 @@ fn girl(
 }
 
 #[allow(clippy::too_many_arguments)]
+```
+
+A flare that turns once over its window. With `flicker`, it dims on every beat instead of fading in.
+
+```rust
 fn light_flare_center(
     generator: &mut Generator,
     start: f64,
@@ -1880,7 +1802,11 @@ fn light_flare_center(
 
     Ok(())
 }
+```
 
+A flare that pulses once per beat: a loop group repeats one fade for the length of the window.
+
+```rust
 fn light_flare_highlight(
     generator: &mut Generator,
     start: f64,
@@ -1952,6 +1878,11 @@ fn light_flare_highlight(
 }
 
 #[allow(clippy::too_many_arguments)]
+```
+
+Smoke clouds: each gets a random texture, size, opacity, height and drift across the screen, starting in the first half of the window.
+
+```rust
 fn smoke(
     generator: &mut Generator,
     start: f64,
@@ -2088,7 +2019,11 @@ fn smoke(
 
     Ok(())
 }
+```
 
+Darkened screen edges, stretched to the widescreen playfield.
+
+```rust
 fn vignette(
     generator: &mut Generator,
     start: f64,
@@ -2159,7 +2094,11 @@ fn vignette(
 
     Ok(())
 }
+```
 
+Light rays hanging from the top edge, swinging side to side in a loop.
+
+```rust
 fn god_rays(
     generator: &mut Generator,
     start: f64,
@@ -2505,7 +2444,11 @@ pub struct ParticleOptions {
     pub varying_speed: bool,
     pub feather: bool,
 }
+```
 
+Presets: drifting feathers, and small dots rising from the bottom of the screen.
+
+```rust
 pub fn feather_a() -> ParticleOptions {
     ParticleOptions {
         path: "sb/feather/feather1.png",
@@ -2607,300 +2550,317 @@ pub fn add_particle_effect(
 
     start = start.min(end);
     let duration = end - start;
-    let loop_count = (duration / options.lifetime).floor().max(1.0);
+```
 
-    let layer_name = if options.layer_name.is_empty() {
-        options.osb_layer.to_string()
+Each particle loops its flight for the whole window; the particles start evenly spread over one flight so the stream looks continuous.
+
+```rust
+let loop_count = (duration / options.lifetime).floor().max(1.0);
+
+let layer_name = if options.layer_name.is_empty() {
+    options.osb_layer.to_string()
+} else {
+    options.layer_name.to_string()
+};
+
+{
+    let _ = generator.get_layer(LayerHandleOptions {
+        name: Some(layer_name.clone()),
+        osb_layer: Some(options.osb_layer),
+        index: None,
+    })?;
+}
+```
+
+Spawn at a random point around the emitter and fly at the emitter's angle, give or take half its spread.
+
+```rust
+for index in 0..options.particle_count {
+    let spawn_angle = generator.random((0.0, std::f64::consts::PI * 2.0))?;
+    let spawn_distance = Math::sqrt((generator.random((0.0, 1.0))?,))? * options.spawn_spread;
+
+    let speed = if options.varying_speed {
+        options.speed * generator.random((0.5, 1.5))?
     } else {
-        options.layer_name.to_string()
+        options.speed
     };
 
-    {
-        let _ = generator.get_layer(LayerHandleOptions {
-            name: Some(layer_name.clone()),
-            osb_layer: Some(options.osb_layer),
-            index: None,
+    let move_angle =
+        Math::radians((options.angle
+            + generator.random((-options.angle_spread, options.angle_spread))? * 0.5,))?;
+
+    let move_distance = speed * options.lifetime * 0.001;
+    let sprite_rotation = move_angle + Math::radians((options.rotation,))?;
+
+    let start_position = Vector2::new(
+        options.spawn_origin.x + spawn_angle.cos() * spawn_distance,
+        options.spawn_origin.y + spawn_angle.sin() * spawn_distance,
+    );
+
+    let end_position_real = Vector2::new(
+        start_position.x + move_angle.cos() * move_distance,
+        start_position.y + move_angle.sin() * move_distance,
+    );
+
+    let end_position = Vector2::new(
+        end_position_real.x,
+        Math::clamp((end_position_real.y, options.cutoff_at_y, 1000.0))?,
+    );
+
+    let loop_duration = duration / loop_count;
+    let start_time = start + (index as f64 * loop_duration) / options.particle_count as f64;
+    let end_time = start_time + loop_duration * loop_count;
+
+    let scale = if options.feather {
+        Vector2::new(
+            options.scale.x * generator.random((0.5, 1.5))?,
+            options.scale.y * generator.random((0.5, 1.5))?,
+        )
+    } else {
+        let shift = generator.random((0.5, 1.2))?;
+        Vector2::new(options.scale.x * shift, options.scale.y * shift)
+    };
+
+    let feather_index = if options.feather {
+        generator.random_int(RandomIntOptions::new(1, 4))?.value as i32
+    } else {
+        0
+    };
+
+    let flip_h = if options.feather {
+        generator.random_int(RandomIntOptions::new(0, 20))?.value as i32
+    } else {
+        0
+    };
+
+    let path = if options.feather {
+        format!("sb/feather/feather{feather_index}.png")
+    } else {
+        options.path.to_string()
+    };
+
+    let bitmap = osb_sdk::image::info(&mapset_asset(&path))?;
+
+    let size = Vector2::new(
+        bitmap.width as f64 * scale.x,
+        bitmap.height as f64 * scale.y,
+    );
+
+    let origin_vector = Origin::get_origin_vector(OriginGetOriginVectorOptions::new(
+        options.origin,
+        size.x,
+        size.y,
+    ))?;
+
+    let mut time = 0.0;
+```
+
+Skip a particle whose whole flight stays off screen.
+
+```rust
+let mut visible = false;
+
+while time < loop_duration {
+    let progress = if loop_duration == 0.0 {
+        0.0
+    } else {
+        time / loop_duration
+    };
+
+    let position = Vector2::new(
+        Math::lerp((start_position.x, end_position.x, progress))?,
+        Math::lerp((start_position.y, end_position.y, progress))?,
+    );
+
+    if Origin::in_screen_bounds(OriginInScreenBoundsOptions::new(
+        position,
+        size,
+        sprite_rotation,
+        origin_vector,
+    ))? {
+        visible = true;
+        break;
+    }
+
+    time += 200.0;
+}
+
+if !visible {
+    continue;
+}
+
+let mut color: Color4 = options.color;
+```
+
+Vary the saturation and lightness around the base color, keeping the hue.
+
+```rust
+    if options.color_variance > 0.0 {
+        let variance = Math::clamp((options.color_variance, 0.0, 1.0))?;
+        let hsba: Vector4 = Color::to_hsl(options.color)?;
+        let s_min = (hsba.y - variance * 0.5).max(0.0);
+        let s_max = (s_min + variance).min(1.0);
+        let v_min = (hsba.z - variance * 0.5).max(0.0);
+        let v_max = (v_min + variance).min(1.0);
+        let saturation = generator.random((s_min, s_max))?;
+        let lightness = generator.random((v_min, v_max))?;
+
+        color = Color::from_hsl(Vector4 {
+            x: hsba.x,
+            y: saturation,
+            z: lightness,
+            w: color.a,
         })?;
     }
 
-    for index in 0..options.particle_count {
-        let spawn_angle = generator.random((0.0, std::f64::consts::PI * 2.0))?;
-        let spawn_distance = Math::sqrt((generator.random((0.0, 1.0))?,))? * options.spawn_spread;
-
-        let speed = if options.varying_speed {
-            options.speed * generator.random((0.5, 1.5))?
-        } else {
-            options.speed
-        };
-
-        let move_angle =
-            Math::radians((options.angle
-                + generator.random((-options.angle_spread, options.angle_spread))? * 0.5,))?;
-
-        let move_distance = speed * options.lifetime * 0.001;
-        let sprite_rotation = move_angle + Math::radians((options.rotation,))?;
-
-        let start_position = Vector2::new(
-            options.spawn_origin.x + spawn_angle.cos() * spawn_distance,
-            options.spawn_origin.y + spawn_angle.sin() * spawn_distance,
-        );
-
-        let end_position_real = Vector2::new(
-            start_position.x + move_angle.cos() * move_distance,
-            start_position.y + move_angle.sin() * move_distance,
-        );
-
-        let end_position = Vector2::new(
-            end_position_real.x,
-            Math::clamp((end_position_real.y, options.cutoff_at_y, 1000.0))?,
-        );
-
-        let loop_duration = duration / loop_count;
-        let start_time = start + (index as f64 * loop_duration) / options.particle_count as f64;
-        let end_time = start_time + loop_duration * loop_count;
-
-        let scale = if options.feather {
-            Vector2::new(
-                options.scale.x * generator.random((0.5, 1.5))?,
-                options.scale.y * generator.random((0.5, 1.5))?,
-            )
-        } else {
-            let shift = generator.random((0.5, 1.2))?;
-            Vector2::new(options.scale.x * shift, options.scale.y * shift)
-        };
-
-        let feather_index = if options.feather {
-            generator.random_int(RandomIntOptions::new(1, 4))?.value as i32
-        } else {
-            0
-        };
-
-        let flip_h = if options.feather {
-            generator.random_int(RandomIntOptions::new(0, 20))?.value as i32
-        } else {
-            0
-        };
-
-        let path = if options.feather {
-            format!("sb/feather/feather{feather_index}.png")
-        } else {
-            options.path.to_string()
-        };
-
-        let bitmap = osb_sdk::image::info(&mapset_asset(&path))?;
-
-        let size = Vector2::new(
-            bitmap.width as f64 * scale.x,
-            bitmap.height as f64 * scale.y,
-        );
-
-        let origin_vector = Origin::get_origin_vector(OriginGetOriginVectorOptions::new(
-            options.origin,
-            size.x,
-            size.y,
-        ))?;
-
-        let mut time = 0.0;
-        let mut visible = false;
-
-        while time < loop_duration {
-            let progress = if loop_duration == 0.0 {
-                0.0
-            } else {
-                time / loop_duration
-            };
-
-            let position = Vector2::new(
-                Math::lerp((start_position.x, end_position.x, progress))?,
-                Math::lerp((start_position.y, end_position.y, progress))?,
-            );
-
-            if Origin::in_screen_bounds(OriginInScreenBoundsOptions::new(
-                position,
-                size,
-                sprite_rotation,
-                origin_vector,
-            ))? {
-                visible = true;
-                break;
-            }
-
-            time += 200.0;
-        }
-
-        if !visible {
-            continue;
-        }
-
-        let mut color: Color4 = options.color;
-
-        if options.color_variance > 0.0 {
-            let variance = Math::clamp((options.color_variance, 0.0, 1.0))?;
-            let hsba: Vector4 = Color::to_hsl(options.color)?;
-            let s_min = (hsba.y - variance * 0.5).max(0.0);
-            let s_max = (s_min + variance).min(1.0);
-            let v_min = (hsba.z - variance * 0.5).max(0.0);
-            let v_max = (v_min + variance).min(1.0);
-            let saturation = generator.random((s_min, s_max))?;
-            let lightness = generator.random((v_min, v_max))?;
-
-            color = Color::from_hsl(Vector4 {
-                x: hsba.x,
-                y: saturation,
-                z: lightness,
-                w: color.a,
-            })?;
-        }
-
-        let rotation = if options.feather {
-            if sprite_rotation != 0.0 {
-                Some((
-                    generator.random((-sprite_rotation, sprite_rotation))?,
-                    generator.random((-sprite_rotation, sprite_rotation))?,
-                ))
-            } else {
-                None
-            }
-        } else if sprite_rotation != 0.0 {
-            Some((sprite_rotation, sprite_rotation))
+    let rotation = if options.feather {
+        if sprite_rotation != 0.0 {
+            Some((
+                generator.random((-sprite_rotation, sprite_rotation))?,
+                generator.random((-sprite_rotation, sprite_rotation))?,
+            ))
         } else {
             None
-        };
+        }
+    } else if sprite_rotation != 0.0 {
+        Some((sprite_rotation, sprite_rotation))
+    } else {
+        None
+    };
 
-        let mut layer = generator.get_layer(LayerHandleOptions {
-            name: Some(layer_name.clone()),
-            osb_layer: Some(options.osb_layer),
-            index: None,
-        })?;
+    let mut layer = generator.get_layer(LayerHandleOptions {
+        name: Some(layer_name.clone()),
+        osb_layer: Some(options.osb_layer),
+        index: None,
+    })?;
 
-        let mut sprite = layer.create_sprite(CreateSpriteOptions {
-            path: path.clone(),
-            origin: options.origin,
-            position: None,
-            layer: None,
-        })?;
+    let mut sprite = layer.create_sprite(CreateSpriteOptions {
+        path: path.clone(),
+        origin: options.origin,
+        position: None,
+        layer: None,
+    })?;
 
-        if options.feather {
-            if let Some((rotation_start, rotation_end)) = rotation {
-                sprite.command(CommandOptions {
-                    kind: CommandRequestKind::Rotate,
-                    start_time,
-                    end_time,
-                    easing: Some(OsbEasing::None.into()),
-                    start: Some(CommandValue::scalar(rotation_start)),
-                    end: Some(CommandValue::scalar(rotation_end)),
-                    parameter: None,
-                })?;
-            }
-        } else if let Some((rotation_value, _)) = rotation {
+    if options.feather {
+        if let Some((rotation_start, rotation_end)) = rotation {
             sprite.command(CommandOptions {
                 kind: CommandRequestKind::Rotate,
                 start_time,
-                end_time: start_time,
-                easing: Some(OsbEasing::None.into()),
-                start: Some(CommandValue::scalar(rotation_value)),
-                end: Some(CommandValue::scalar(rotation_value)),
-                parameter: None,
-            })?;
-        }
-
-        if color.r != 1.0 || color.g != 1.0 || color.b != 1.0 {
-            sprite.command(CommandOptions {
-                kind: CommandRequestKind::Color,
-                start_time,
-                end_time: start_time,
-                easing: Some(OsbEasing::None.into()),
-                start: Some(CommandValue::color(color)),
-                end: Some(CommandValue::color(color)),
-                parameter: None,
-            })?;
-        }
-
-        if scale.x != 1.0 || scale.y != 1.0 {
-            if scale.x != scale.y {
-                sprite.command(CommandOptions {
-                    kind: CommandRequestKind::ScaleVec,
-                    start_time,
-                    end_time: start_time,
-                    easing: Some(OsbEasing::None.into()),
-                    start: Some(CommandValue::vector2(scale)),
-                    end: Some(CommandValue::vector2(scale)),
-                    parameter: None,
-                })?;
-            } else {
-                sprite.command(CommandOptions {
-                    kind: CommandRequestKind::Scale,
-                    start_time,
-                    end_time: start_time,
-                    easing: Some(OsbEasing::None.into()),
-                    start: Some(CommandValue::scalar(scale.x)),
-                    end: Some(CommandValue::scalar(scale.x)),
-                    parameter: None,
-                })?;
-            }
-        }
-
-        if options.additive {
-            sprite.command(CommandOptions {
-                kind: CommandRequestKind::Additive,
-                start_time,
                 end_time,
                 easing: Some(OsbEasing::None.into()),
-                start: None,
-                end: None,
+                start: Some(CommandValue::scalar(rotation_start)),
+                end: Some(CommandValue::scalar(rotation_end)),
                 parameter: None,
             })?;
         }
-
-        if options.feather && flip_h > 10 {
-            sprite.command(CommandOptions {
-                kind: CommandRequestKind::FlipH,
-                start_time,
-                end_time,
-                easing: Some(OsbEasing::None.into()),
-                start: None,
-                end: None,
-                parameter: None,
-            })?;
-        }
-
-        sprite.start_loop_group(StartLoopGroupOptions::new(start_time, loop_count))?;
-
+    } else if let Some((rotation_value, _)) = rotation {
         sprite.command(CommandOptions {
-            kind: CommandRequestKind::Fade,
-            start_time: 0.0,
-            end_time: loop_duration * 0.2,
-            easing: Some(OsbEasing::Out.into()),
-            start: Some(CommandValue::scalar(0.0)),
-            end: Some(CommandValue::scalar(color.a)),
+            kind: CommandRequestKind::Rotate,
+            start_time,
+            end_time: start_time,
+            easing: Some(OsbEasing::None.into()),
+            start: Some(CommandValue::scalar(rotation_value)),
+            end: Some(CommandValue::scalar(rotation_value)),
             parameter: None,
         })?;
-
-        sprite.command(CommandOptions {
-            kind: CommandRequestKind::Fade,
-            start_time: loop_duration * 0.8,
-            end_time: loop_duration,
-            easing: Some(OsbEasing::In.into()),
-            start: Some(CommandValue::scalar(color.a)),
-            end: Some(CommandValue::scalar(0.0)),
-            parameter: None,
-        })?;
-
-        sprite.command(CommandOptions {
-            kind: CommandRequestKind::Move,
-            start_time: 0.0,
-            end_time: loop_duration,
-            easing: Some(options.easing.into()),
-            start: Some(CommandValue::vector2(start_position)),
-            end: Some(CommandValue::vector2(end_position)),
-            parameter: None,
-        })?;
-
-        sprite.end_group()?;
     }
 
-    Ok(())
+    if color.r != 1.0 || color.g != 1.0 || color.b != 1.0 {
+        sprite.command(CommandOptions {
+            kind: CommandRequestKind::Color,
+            start_time,
+            end_time: start_time,
+            easing: Some(OsbEasing::None.into()),
+            start: Some(CommandValue::color(color)),
+            end: Some(CommandValue::color(color)),
+            parameter: None,
+        })?;
+    }
+
+    if scale.x != 1.0 || scale.y != 1.0 {
+        if scale.x != scale.y {
+            sprite.command(CommandOptions {
+                kind: CommandRequestKind::ScaleVec,
+                start_time,
+                end_time: start_time,
+                easing: Some(OsbEasing::None.into()),
+                start: Some(CommandValue::vector2(scale)),
+                end: Some(CommandValue::vector2(scale)),
+                parameter: None,
+            })?;
+        } else {
+            sprite.command(CommandOptions {
+                kind: CommandRequestKind::Scale,
+                start_time,
+                end_time: start_time,
+                easing: Some(OsbEasing::None.into()),
+                start: Some(CommandValue::scalar(scale.x)),
+                end: Some(CommandValue::scalar(scale.x)),
+                parameter: None,
+            })?;
+        }
+    }
+
+    if options.additive {
+        sprite.command(CommandOptions {
+            kind: CommandRequestKind::Additive,
+            start_time,
+            end_time,
+            easing: Some(OsbEasing::None.into()),
+            start: None,
+            end: None,
+            parameter: None,
+        })?;
+    }
+
+    if options.feather && flip_h > 10 {
+        sprite.command(CommandOptions {
+            kind: CommandRequestKind::FlipH,
+            start_time,
+            end_time,
+            easing: Some(OsbEasing::None.into()),
+            start: None,
+            end: None,
+            parameter: None,
+        })?;
+    }
+
+    sprite.start_loop_group(StartLoopGroupOptions::new(start_time, loop_count))?;
+
+    sprite.command(CommandOptions {
+        kind: CommandRequestKind::Fade,
+        start_time: 0.0,
+        end_time: loop_duration * 0.2,
+        easing: Some(OsbEasing::Out.into()),
+        start: Some(CommandValue::scalar(0.0)),
+        end: Some(CommandValue::scalar(color.a)),
+        parameter: None,
+    })?;
+
+    sprite.command(CommandOptions {
+        kind: CommandRequestKind::Fade,
+        start_time: loop_duration * 0.8,
+        end_time: loop_duration,
+        easing: Some(OsbEasing::In.into()),
+        start: Some(CommandValue::scalar(color.a)),
+        end: Some(CommandValue::scalar(0.0)),
+        parameter: None,
+    })?;
+
+    sprite.command(CommandOptions {
+        kind: CommandRequestKind::Move,
+        start_time: 0.0,
+        end_time: loop_duration,
+        easing: Some(options.easing.into()),
+        start: Some(CommandValue::vector2(start_position)),
+        end: Some(CommandValue::vector2(end_position)),
+        parameter: None,
+    })?;
+
+    sprite.end_group()?;
 }
+
+Ok(())
 ```
 
 ### [`rust/storyboard/angelic/effects/phyllotaxis.rs`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/rust/storyboard/angelic/effects/phyllotaxis.rs)
@@ -3047,160 +3007,168 @@ pub fn add_phyllotaxis(generator: &mut Generator) -> Result<(), osb_sdk::Error> 
     }
 
     let duration = end_time - start_time;
-    let smoothness = 5000.0;
+```
 
-    for _ in 0..15 {
-        let start = start_time
-            + generator
-                .random_int(RandomIntOptions::new(0, (duration / 6.0).floor() as i32))?
-                .value as f64;
+Feather spirals: each spiral places its feathers like seeds in a sunflower (radius grows with the square root of the index), turning slowly over time. The path is sampled every `smoothness` ms.
 
-        let end = end_time
-            - generator
-                .random_int(RandomIntOptions::new(0, (duration / 6.0).floor() as i32))?
-                .value as f64;
+```rust
+let smoothness = 5000.0;
 
-        let count = generator.random_int(RandomIntOptions::new(40, 70))?.value as i32;
-        let angle = generator.random((-5.0, 6.0))?;
-        let angle_radians = Math::radians((angle,))?;
-        let spacing = generator.random_int(RandomIntOptions::new(5, 20))?.value as f64;
-        let center_x = generator.random_int(RandomIntOptions::new(100, 600))?.value as f64;
-        let center_y = generator.random_int(RandomIntOptions::new(50, 430))?.value as f64;
-        let mut points: Vec<Vec<Point>> = (0..count).map(|_| Vec::new()).collect();
-        let opposite_angle = angle <= 0.0;
-        let angle_step = 0.000001;
+for _ in 0..15 {
+    let start = start_time
+        + generator
+            .random_int(RandomIntOptions::new(0, (duration / 6.0).floor() as i32))?
+            .value as f64;
 
-        for index in 0..count {
-            let radius = spacing * Math::sqrt((index as f64,))?;
-            let mut t = start;
+    let end = end_time
+        - generator
+            .random_int(RandomIntOptions::new(0, (duration / 6.0).floor() as i32))?
+            .value as f64;
 
-            while t < end {
-                let theta = index as f64 * (angle_radians + angle_step * (start - t));
-                let actual = if opposite_angle { -theta } else { theta };
+    let count = generator.random_int(RandomIntOptions::new(40, 70))?.value as i32;
+    let angle = generator.random((-5.0, 6.0))?;
+    let angle_radians = Math::radians((angle,))?;
+    let spacing = generator.random_int(RandomIntOptions::new(5, 20))?.value as f64;
+    let center_x = generator.random_int(RandomIntOptions::new(100, 600))?.value as f64;
+    let center_y = generator.random_int(RandomIntOptions::new(50, 430))?.value as f64;
+    let mut points: Vec<Vec<Point>> = (0..count).map(|_| Vec::new()).collect();
+    let opposite_angle = angle <= 0.0;
+    let angle_step = 0.000001;
 
-                points[index as usize].push(Point {
-                    time: t,
-                    x: radius * actual.cos() + center_x,
-                    y: radius * actual.sin() + center_y,
-                });
+    for index in 0..count {
+        let radius = spacing * Math::sqrt((index as f64,))?;
+        let mut t = start;
 
-                t += smoothness;
-            }
-        }
+        while t < end {
+            let theta = index as f64 * (angle_radians + angle_step * (start - t));
+            let actual = if opposite_angle { -theta } else { theta };
 
-        for index in 0..count {
-            let path = format!(
-                "sb/feather/feather{}.png",
-                generator.random_int(RandomIntOptions::new(2, 4))?.value
-            );
+            points[index as usize].push(Point {
+                time: t,
+                x: radius * actual.cos() + center_x,
+                y: radius * actual.sin() + center_y,
+            });
 
-            let scale_multiplier = generator.random((0.1, 1.0))?;
-            let real_scaling = generator.random((0.03, 0.3))?;
-            let rotation_angle = generator.random((0.0, 360.0))?;
-            let rotation_radians = Math::radians((rotation_angle,))?;
-            let black = generator.random((0.0, 0.25))?;
-
-            let mut layer = generator.get_layer(LayerHandleOptions {
-                name: Some("phyllotaxis".to_string()),
-                osb_layer: Some(osb_sdk::models::OsbLayer::Background),
-                index: None,
-            })?;
-
-            let mut sprite = layer.create_sprite(CreateSpriteOptions {
-                path,
-                origin: OsbOrigin::Centre,
-                position: None,
-                layer: None,
-            })?;
-
-            let time_per_sprite = 10.0;
-            let base = start + time_per_sprite * index as f64;
-
-            sprite.command(CommandOptions {
-                kind: CommandRequestKind::Fade,
-                start_time: base - 200.0,
-                end_time: base,
-                easing: Some(OsbEasing::None.into()),
-                start: Some(CommandValue::scalar(0.0)),
-                end: Some(CommandValue::scalar(1.0)),
-                parameter: None,
-            })?;
-
-            let tail = end - time_per_sprite * index as f64;
-
-            sprite.command(CommandOptions {
-                kind: CommandRequestKind::Fade,
-                start_time: tail - 200.0,
-                end_time: tail,
-                easing: Some(OsbEasing::None.into()),
-                start: Some(CommandValue::scalar(1.0)),
-                end: Some(CommandValue::scalar(0.0)),
-                parameter: None,
-            })?;
-
-            let frames = &points[index as usize];
-
-            for frame in 0..frames.len().saturating_sub(1) {
-                let a = &frames[frame];
-                let b = &frames[frame + 1];
-
-                sprite.command(CommandOptions {
-                    kind: CommandRequestKind::Move,
-                    start_time: a.time,
-                    end_time: b.time,
-                    easing: Some(OsbEasing::None.into()),
-                    start: Some(CommandValue::vector2(Vector2::new(a.x, a.y))),
-                    end: Some(CommandValue::vector2(Vector2::new(b.x, b.y))),
-                    parameter: None,
-                })?;
-            }
-
-            sprite.command(CommandOptions {
-                kind: CommandRequestKind::Scale,
-                start_time: base,
-                end_time: base + 200.0,
-                easing: Some(OsbEasing::None.into()),
-                start: Some(CommandValue::scalar(0.03 * scale_multiplier)),
-                end: Some(CommandValue::scalar(real_scaling * scale_multiplier)),
-                parameter: None,
-            })?;
-
-            sprite.command(CommandOptions {
-                kind: CommandRequestKind::Rotate,
-                start_time: start,
-                end_time: end,
-                easing: Some(OsbEasing::None.into()),
-                start: Some(CommandValue::scalar(rotation_radians)),
-                end: Some(CommandValue::scalar(rotation_radians)),
-                parameter: None,
-            })?;
-
-            sprite.command(CommandOptions {
-                kind: CommandRequestKind::Color,
-                start_time: index as f64,
-                end_time: index as f64,
-                easing: Some(OsbEasing::None.into()),
-                start: Some(CommandValue::color(Color4 {
-                    r: black,
-                    g: black,
-                    b: black,
-                    a: 1.0,
-                })),
-
-                end: Some(CommandValue::color(Color4 {
-                    r: black,
-                    g: black,
-                    b: black,
-                    a: 1.0,
-                })),
-
-                parameter: None,
-            })?;
+            t += smoothness;
         }
     }
 
-    Ok(())
+    for index in 0..count {
+        let path = format!(
+            "sb/feather/feather{}.png",
+            generator.random_int(RandomIntOptions::new(2, 4))?.value
+        );
+
+        let scale_multiplier = generator.random((0.1, 1.0))?;
+        let real_scaling = generator.random((0.03, 0.3))?;
+        let rotation_angle = generator.random((0.0, 360.0))?;
+        let rotation_radians = Math::radians((rotation_angle,))?;
+        let black = generator.random((0.0, 0.25))?;
+
+        let mut layer = generator.get_layer(LayerHandleOptions {
+            name: Some("phyllotaxis".to_string()),
+            osb_layer: Some(osb_sdk::models::OsbLayer::Background),
+            index: None,
+        })?;
+
+        let mut sprite = layer.create_sprite(CreateSpriteOptions {
+            path,
+            origin: OsbOrigin::Centre,
+            position: None,
+            layer: None,
+        })?;
+```
+
+Feathers appear one after another, 10 ms apart, and leave in reverse order.
+
+```rust
+        let time_per_sprite = 10.0;
+        let base = start + time_per_sprite * index as f64;
+
+        sprite.command(CommandOptions {
+            kind: CommandRequestKind::Fade,
+            start_time: base - 200.0,
+            end_time: base,
+            easing: Some(OsbEasing::None.into()),
+            start: Some(CommandValue::scalar(0.0)),
+            end: Some(CommandValue::scalar(1.0)),
+            parameter: None,
+        })?;
+
+        let tail = end - time_per_sprite * index as f64;
+
+        sprite.command(CommandOptions {
+            kind: CommandRequestKind::Fade,
+            start_time: tail - 200.0,
+            end_time: tail,
+            easing: Some(OsbEasing::None.into()),
+            start: Some(CommandValue::scalar(1.0)),
+            end: Some(CommandValue::scalar(0.0)),
+            parameter: None,
+        })?;
+
+        let frames = &points[index as usize];
+
+        for frame in 0..frames.len().saturating_sub(1) {
+            let a = &frames[frame];
+            let b = &frames[frame + 1];
+
+            sprite.command(CommandOptions {
+                kind: CommandRequestKind::Move,
+                start_time: a.time,
+                end_time: b.time,
+                easing: Some(OsbEasing::None.into()),
+                start: Some(CommandValue::vector2(Vector2::new(a.x, a.y))),
+                end: Some(CommandValue::vector2(Vector2::new(b.x, b.y))),
+                parameter: None,
+            })?;
+        }
+
+        sprite.command(CommandOptions {
+            kind: CommandRequestKind::Scale,
+            start_time: base,
+            end_time: base + 200.0,
+            easing: Some(OsbEasing::None.into()),
+            start: Some(CommandValue::scalar(0.03 * scale_multiplier)),
+            end: Some(CommandValue::scalar(real_scaling * scale_multiplier)),
+            parameter: None,
+        })?;
+
+        sprite.command(CommandOptions {
+            kind: CommandRequestKind::Rotate,
+            start_time: start,
+            end_time: end,
+            easing: Some(OsbEasing::None.into()),
+            start: Some(CommandValue::scalar(rotation_radians)),
+            end: Some(CommandValue::scalar(rotation_radians)),
+            parameter: None,
+        })?;
+
+        sprite.command(CommandOptions {
+            kind: CommandRequestKind::Color,
+            start_time: index as f64,
+            end_time: index as f64,
+            easing: Some(OsbEasing::None.into()),
+            start: Some(CommandValue::color(Color4 {
+                r: black,
+                g: black,
+                b: black,
+                a: 1.0,
+            })),
+
+            end: Some(CommandValue::color(Color4 {
+                r: black,
+                g: black,
+                b: black,
+                a: 1.0,
+            })),
+
+            parameter: None,
+        })?;
+    }
 }
+
+Ok(())
 ```
 
 ### [`rust/storyboard/angelic/effects/pulses.rs`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/rust/storyboard/angelic/effects/pulses.rs)
@@ -3217,7 +3185,11 @@ use osb_sdk::osb_client::{
 };
 
 use super::super::beatmap::ANTIQUE_WHITE;
+```
 
+A full-screen flash on each hit time that fades out.
+
+```rust
 fn pulse_out(
     generator: &mut Generator,
     layer_name: &str,
@@ -3307,7 +3279,11 @@ fn pulse_out(
 
     Ok(())
 }
+```
 
+A full-screen glow that fades in and ends on each hit time.
+
+```rust
 fn pulse_in(
     generator: &mut Generator,
     layer_name: &str,
@@ -3658,60 +3634,227 @@ pub fn add_trademark(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
 
     {
         let mut layer = generator.get_layer(layer_options())?;
+```
 
-        let mut logo2 = layer.create_sprite(CreateSpriteOptions {
-            path: "sb/trademark/tochi2.png".to_string(),
+The logo, a shadow copy behind it and two masks that wipe across it.
+
+```rust
+    let mut logo2 = layer.create_sprite(CreateSpriteOptions {
+        path: "sb/trademark/tochi2.png".to_string(),
+        origin: OsbOrigin::Centre,
+        position: None,
+        layer: None,
+    })?;
+
+    logo2.command(CommandOptions {
+        kind: CommandRequestKind::Move,
+        start_time: start_time - 7200.0,
+        end_time: start_time - 7200.0,
+        easing: Some(OsbEasing::None.into()),
+        start: Some(CommandValue::vector2(Vector2::new(320.0, 240.0))),
+        end: Some(CommandValue::vector2(Vector2::new(320.0, 240.0))),
+        parameter: None,
+    })?;
+
+    logo2.command(CommandOptions {
+        kind: CommandRequestKind::Color,
+        start_time: start_time - 7200.0,
+        end_time: start_time - 7200.0,
+        easing: Some(OsbEasing::None.into()),
+        start: Some(CommandValue::color(Color4::BLACK)),
+        end: Some(CommandValue::color(Color4::BLACK)),
+        parameter: None,
+    })?;
+
+    logo2.command(CommandOptions {
+        kind: CommandRequestKind::Scale,
+        start_time: start_time - 7200.0,
+        end_time: start_time - 6300.0,
+        easing: Some(OsbEasing::OutSine.into()),
+        start: Some(CommandValue::scalar(0.4)),
+        end: Some(CommandValue::scalar(0.5)),
+        parameter: None,
+    })?;
+
+    logo2.command(CommandOptions {
+        kind: CommandRequestKind::Fade,
+        start_time: start_time - 7200.0,
+        end_time: start_time - 6800.0,
+        easing: Some(OsbEasing::None.into()),
+        start: Some(CommandValue::scalar(0.0)),
+        end: Some(CommandValue::scalar(0.4)),
+        parameter: None,
+    })?;
+
+    logo2.command(CommandOptions {
+        kind: CommandRequestKind::Fade,
+        start_time: start_time - 7200.0,
+        end_time: start_time - 6300.0,
+        easing: Some(OsbEasing::None.into()),
+        start: Some(CommandValue::scalar(0.4)),
+        end: Some(CommandValue::scalar(0.0)),
+        parameter: None,
+    })?;
+}
+
+{
+    let mut layer = generator.get_layer(layer_options())?;
+
+    let _mask = layer.create_sprite(CreateSpriteOptions {
+        path: "sb/trademark/p.png".to_string(),
+        origin: OsbOrigin::Centre,
+        position: None,
+        layer: None,
+    })?;
+}
+
+{
+    let mut layer = generator.get_layer(layer_options())?;
+
+    let _mask2 = layer.create_sprite(CreateSpriteOptions {
+        path: "sb/trademark/p.png".to_string(),
+        origin: OsbOrigin::Centre,
+        position: None,
+        layer: None,
+    })?;
+}
+
+{
+    let mut layer = generator.get_layer(layer_options())?;
+
+    let _sample = layer.create_sample(CreateSampleOptions {
+        path: "sb/trademark/voicetag2.ogg".to_string(),
+        time: start_time - 10000.0,
+        volume: Some(90.0),
+        layer: None,
+    })?;
+}
+
+let s_time = start_time - 9000.0;
+let stop = start_time - 7200.0;
+
+for _ in 0..50 {
+    let radius_start = generator.random_int(RandomIntOptions::new(600, 854))?.value as f64;
+    let radius_end = generator.random_int(RandomIntOptions::new(200, 400))?.value as f64;
+    let angle = generator.random((0.0, std::f64::consts::PI * 2.0))?;
+
+    let start_pos = Vector2::new(
+        320.0 + angle.cos() * radius_start,
+        240.0 + angle.sin() * radius_start,
+    );
+
+    let center = Vector2::new(320.0 + angle.cos(), 240.0 + angle.sin());
+
+    let end_pos = Vector2::new(
+        320.0 + angle.cos() * radius_end,
+        240.0 + angle.sin() * radius_end,
+    );
+
+    let fade = generator.random((0.2, 1.0))?;
+    let scale = generator.random((0.1, 0.5))?;
+    let delay = generator.random_int(RandomIntOptions::new(0, 2000))?.value as f64;
+    let end_scale = scale * generator.random((1.5, 4.0))?;
+
+    let fade_start = s_time
+        - generator
+            .random_int(RandomIntOptions::new(500, 1000))?
+            .value as f64;
+
+    {
+```
+
+Particles fly in from outside the screen, gather around the logo, then burst outward when it appears.
+
+```rust
+        let mut particle_layer = generator.get_layer(LayerHandleOptions {
+            name: Some("trademark particles".to_string()),
+            osb_layer: Some(OsbLayer::Background),
+            index: None,
+        })?;
+
+        let mut sprite = particle_layer.create_sprite(CreateSpriteOptions {
+            path: "sb/trademark/c.png".to_string(),
             origin: OsbOrigin::Centre,
             position: None,
             layer: None,
         })?;
 
-        logo2.command(CommandOptions {
-            kind: CommandRequestKind::Move,
-            start_time: start_time - 7200.0,
-            end_time: start_time - 7200.0,
+        sprite.command(CommandOptions {
+            kind: CommandRequestKind::Scale,
+            start_time: s_time - 1000.0,
+            end_time: s_time - 1000.0,
             easing: Some(OsbEasing::None.into()),
-            start: Some(CommandValue::vector2(Vector2::new(320.0, 240.0))),
-            end: Some(CommandValue::vector2(Vector2::new(320.0, 240.0))),
+            start: Some(CommandValue::scalar(scale)),
+            end: Some(CommandValue::scalar(scale)),
             parameter: None,
         })?;
 
-        logo2.command(CommandOptions {
+        sprite.command(CommandOptions {
+            kind: CommandRequestKind::Scale,
+            start_time: s_time + delay,
+            end_time: stop,
+            easing: Some(OsbEasing::None.into()),
+            start: Some(CommandValue::scalar(scale)),
+            end: Some(CommandValue::scalar(end_scale)),
+            parameter: None,
+        })?;
+
+        sprite.command(CommandOptions {
+            kind: CommandRequestKind::Scale,
+            start_time: stop,
+            end_time: stop,
+            easing: Some(OsbEasing::None.into()),
+            start: Some(CommandValue::scalar(scale)),
+            end: Some(CommandValue::scalar(scale)),
+            parameter: None,
+        })?;
+
+        sprite.command(CommandOptions {
             kind: CommandRequestKind::Color,
-            start_time: start_time - 7200.0,
-            end_time: start_time - 7200.0,
+            start_time: s_time - 1000.0,
+            end_time: s_time - 1000.0,
             easing: Some(OsbEasing::None.into()),
             start: Some(CommandValue::color(Color4::BLACK)),
             end: Some(CommandValue::color(Color4::BLACK)),
             parameter: None,
         })?;
 
-        logo2.command(CommandOptions {
-            kind: CommandRequestKind::Scale,
-            start_time: start_time - 7200.0,
-            end_time: start_time - 6300.0,
+        sprite.command(CommandOptions {
+            kind: CommandRequestKind::Move,
+            start_time: s_time - 1000.0,
+            end_time: s_time + delay,
             easing: Some(OsbEasing::OutSine.into()),
-            start: Some(CommandValue::scalar(0.4)),
-            end: Some(CommandValue::scalar(0.5)),
+            start: Some(CommandValue::vector2(start_pos)),
+            end: Some(CommandValue::vector2(center)),
             parameter: None,
         })?;
 
-        logo2.command(CommandOptions {
+        sprite.command(CommandOptions {
+            kind: CommandRequestKind::Move,
+            start_time: stop,
+            end_time: stop + 2000.0,
+            easing: Some(OsbEasing::OutElastic.into()),
+            start: Some(CommandValue::vector2(center)),
+            end: Some(CommandValue::vector2(end_pos)),
+            parameter: None,
+        })?;
+
+        sprite.command(CommandOptions {
             kind: CommandRequestKind::Fade,
-            start_time: start_time - 7200.0,
-            end_time: start_time - 6800.0,
+            start_time: fade_start,
+            end_time: s_time,
             easing: Some(OsbEasing::None.into()),
             start: Some(CommandValue::scalar(0.0)),
-            end: Some(CommandValue::scalar(0.4)),
+            end: Some(CommandValue::scalar(fade)),
             parameter: None,
         })?;
 
-        logo2.command(CommandOptions {
+        sprite.command(CommandOptions {
             kind: CommandRequestKind::Fade,
-            start_time: start_time - 7200.0,
-            end_time: start_time - 6300.0,
+            start_time: start_time - 1300.0,
+            end_time: start_time - 800.0,
             easing: Some(OsbEasing::None.into()),
-            start: Some(CommandValue::scalar(0.4)),
+            start: Some(CommandValue::scalar(fade)),
             end: Some(CommandValue::scalar(0.0)),
             parameter: None,
         })?;
@@ -3719,267 +3862,108 @@ pub fn add_trademark(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
 
     {
         let mut layer = generator.get_layer(layer_options())?;
+        let mut mask = layer.get_sprite(LayerObjectOptions::new(3))?;
 
-        let _mask = layer.create_sprite(CreateSpriteOptions {
-            path: "sb/trademark/p.png".to_string(),
-            origin: OsbOrigin::Centre,
-            position: None,
-            layer: None,
+        mask.command(CommandOptions {
+            kind: CommandRequestKind::Rotate,
+            start_time: stop + 1400.0,
+            end_time: stop + 1400.0,
+            easing: Some(OsbEasing::None.into()),
+            start: Some(CommandValue::scalar(20.0_f64.to_radians())),
+            end: Some(CommandValue::scalar(20.0_f64.to_radians())),
+            parameter: None,
+        })?;
+
+        mask.command(CommandOptions {
+            kind: CommandRequestKind::ScaleVec,
+            start_time: stop + 1400.0,
+            end_time: stop + 1400.0,
+            easing: Some(OsbEasing::None.into()),
+            start: Some(CommandValue::vector2(Vector2::new(
+                30.0,
+                logo_height * 0.5 + 30.0,
+            ))),
+
+            end: Some(CommandValue::vector2(Vector2::new(
+                30.0,
+                logo_height * 0.5 + 30.0,
+            ))),
+
+            parameter: None,
+        })?;
+
+        mask.command(CommandOptions {
+            kind: CommandRequestKind::Move,
+            start_time: stop + 1400.0,
+            end_time: stop + 2900.0,
+            easing: Some(OsbEasing::InOutExpo.into()),
+            start: Some(CommandValue::vector2(Vector2::new(
+                320.0 + logo_width / 2.7,
+                235.0,
+            ))),
+
+            end: Some(CommandValue::vector2(Vector2::new(
+                320.0 - logo_width / 2.7,
+                235.0,
+            ))),
+
+            parameter: None,
         })?;
     }
 
     {
         let mut layer = generator.get_layer(layer_options())?;
+        let mut mask2 = layer.get_sprite(LayerObjectOptions::new(4))?;
 
-        let _mask2 = layer.create_sprite(CreateSpriteOptions {
-            path: "sb/trademark/p.png".to_string(),
-            origin: OsbOrigin::Centre,
-            position: None,
-            layer: None,
+        mask2.command(CommandOptions {
+            kind: CommandRequestKind::Rotate,
+            start_time: stop + 2500.0,
+            end_time: stop + 2500.0,
+            easing: Some(OsbEasing::None.into()),
+            start: Some(CommandValue::scalar(100.0_f64.to_radians())),
+            end: Some(CommandValue::scalar(100.0_f64.to_radians())),
+            parameter: None,
+        })?;
+
+        mask2.command(CommandOptions {
+            kind: CommandRequestKind::ScaleVec,
+            start_time: stop + 2500.0,
+            end_time: stop + 2500.0,
+            easing: Some(OsbEasing::None.into()),
+            start: Some(CommandValue::vector2(Vector2::new(
+                30.0,
+                logo_width * 0.5 + 30.0,
+            ))),
+
+            end: Some(CommandValue::vector2(Vector2::new(
+                30.0,
+                logo_width * 0.5 + 30.0,
+            ))),
+
+            parameter: None,
+        })?;
+
+        mask2.command(CommandOptions {
+            kind: CommandRequestKind::Move,
+            start_time: stop + 2500.0,
+            end_time: stop + 4000.0,
+            easing: Some(OsbEasing::InOutExpo.into()),
+            start: Some(CommandValue::vector2(Vector2::new(
+                320.0,
+                235.0 - logo_height * 0.5,
+            ))),
+
+            end: Some(CommandValue::vector2(Vector2::new(
+                320.0,
+                235.0 + logo_height * 0.5,
+            ))),
+
+            parameter: None,
         })?;
     }
-
-    {
-        let mut layer = generator.get_layer(layer_options())?;
-
-        let _sample = layer.create_sample(CreateSampleOptions {
-            path: "sb/trademark/voicetag2.ogg".to_string(),
-            time: start_time - 10000.0,
-            volume: Some(90.0),
-            layer: None,
-        })?;
-    }
-
-    let s_time = start_time - 9000.0;
-    let stop = start_time - 7200.0;
-
-    for _ in 0..50 {
-        let radius_start = generator.random_int(RandomIntOptions::new(600, 854))?.value as f64;
-        let radius_end = generator.random_int(RandomIntOptions::new(200, 400))?.value as f64;
-        let angle = generator.random((0.0, std::f64::consts::PI * 2.0))?;
-
-        let start_pos = Vector2::new(
-            320.0 + angle.cos() * radius_start,
-            240.0 + angle.sin() * radius_start,
-        );
-
-        let center = Vector2::new(320.0 + angle.cos(), 240.0 + angle.sin());
-
-        let end_pos = Vector2::new(
-            320.0 + angle.cos() * radius_end,
-            240.0 + angle.sin() * radius_end,
-        );
-
-        let fade = generator.random((0.2, 1.0))?;
-        let scale = generator.random((0.1, 0.5))?;
-        let delay = generator.random_int(RandomIntOptions::new(0, 2000))?.value as f64;
-        let end_scale = scale * generator.random((1.5, 4.0))?;
-
-        let fade_start = s_time
-            - generator
-                .random_int(RandomIntOptions::new(500, 1000))?
-                .value as f64;
-
-        {
-            let mut particle_layer = generator.get_layer(LayerHandleOptions {
-                name: Some("trademark particles".to_string()),
-                osb_layer: Some(OsbLayer::Background),
-                index: None,
-            })?;
-
-            let mut sprite = particle_layer.create_sprite(CreateSpriteOptions {
-                path: "sb/trademark/c.png".to_string(),
-                origin: OsbOrigin::Centre,
-                position: None,
-                layer: None,
-            })?;
-
-            sprite.command(CommandOptions {
-                kind: CommandRequestKind::Scale,
-                start_time: s_time - 1000.0,
-                end_time: s_time - 1000.0,
-                easing: Some(OsbEasing::None.into()),
-                start: Some(CommandValue::scalar(scale)),
-                end: Some(CommandValue::scalar(scale)),
-                parameter: None,
-            })?;
-
-            sprite.command(CommandOptions {
-                kind: CommandRequestKind::Scale,
-                start_time: s_time + delay,
-                end_time: stop,
-                easing: Some(OsbEasing::None.into()),
-                start: Some(CommandValue::scalar(scale)),
-                end: Some(CommandValue::scalar(end_scale)),
-                parameter: None,
-            })?;
-
-            sprite.command(CommandOptions {
-                kind: CommandRequestKind::Scale,
-                start_time: stop,
-                end_time: stop,
-                easing: Some(OsbEasing::None.into()),
-                start: Some(CommandValue::scalar(scale)),
-                end: Some(CommandValue::scalar(scale)),
-                parameter: None,
-            })?;
-
-            sprite.command(CommandOptions {
-                kind: CommandRequestKind::Color,
-                start_time: s_time - 1000.0,
-                end_time: s_time - 1000.0,
-                easing: Some(OsbEasing::None.into()),
-                start: Some(CommandValue::color(Color4::BLACK)),
-                end: Some(CommandValue::color(Color4::BLACK)),
-                parameter: None,
-            })?;
-
-            sprite.command(CommandOptions {
-                kind: CommandRequestKind::Move,
-                start_time: s_time - 1000.0,
-                end_time: s_time + delay,
-                easing: Some(OsbEasing::OutSine.into()),
-                start: Some(CommandValue::vector2(start_pos)),
-                end: Some(CommandValue::vector2(center)),
-                parameter: None,
-            })?;
-
-            sprite.command(CommandOptions {
-                kind: CommandRequestKind::Move,
-                start_time: stop,
-                end_time: stop + 2000.0,
-                easing: Some(OsbEasing::OutElastic.into()),
-                start: Some(CommandValue::vector2(center)),
-                end: Some(CommandValue::vector2(end_pos)),
-                parameter: None,
-            })?;
-
-            sprite.command(CommandOptions {
-                kind: CommandRequestKind::Fade,
-                start_time: fade_start,
-                end_time: s_time,
-                easing: Some(OsbEasing::None.into()),
-                start: Some(CommandValue::scalar(0.0)),
-                end: Some(CommandValue::scalar(fade)),
-                parameter: None,
-            })?;
-
-            sprite.command(CommandOptions {
-                kind: CommandRequestKind::Fade,
-                start_time: start_time - 1300.0,
-                end_time: start_time - 800.0,
-                easing: Some(OsbEasing::None.into()),
-                start: Some(CommandValue::scalar(fade)),
-                end: Some(CommandValue::scalar(0.0)),
-                parameter: None,
-            })?;
-        }
-
-        {
-            let mut layer = generator.get_layer(layer_options())?;
-            let mut mask = layer.get_sprite(LayerObjectOptions::new(3))?;
-
-            mask.command(CommandOptions {
-                kind: CommandRequestKind::Rotate,
-                start_time: stop + 1400.0,
-                end_time: stop + 1400.0,
-                easing: Some(OsbEasing::None.into()),
-                start: Some(CommandValue::scalar(20.0_f64.to_radians())),
-                end: Some(CommandValue::scalar(20.0_f64.to_radians())),
-                parameter: None,
-            })?;
-
-            mask.command(CommandOptions {
-                kind: CommandRequestKind::ScaleVec,
-                start_time: stop + 1400.0,
-                end_time: stop + 1400.0,
-                easing: Some(OsbEasing::None.into()),
-                start: Some(CommandValue::vector2(Vector2::new(
-                    30.0,
-                    logo_height * 0.5 + 30.0,
-                ))),
-
-                end: Some(CommandValue::vector2(Vector2::new(
-                    30.0,
-                    logo_height * 0.5 + 30.0,
-                ))),
-
-                parameter: None,
-            })?;
-
-            mask.command(CommandOptions {
-                kind: CommandRequestKind::Move,
-                start_time: stop + 1400.0,
-                end_time: stop + 2900.0,
-                easing: Some(OsbEasing::InOutExpo.into()),
-                start: Some(CommandValue::vector2(Vector2::new(
-                    320.0 + logo_width / 2.7,
-                    235.0,
-                ))),
-
-                end: Some(CommandValue::vector2(Vector2::new(
-                    320.0 - logo_width / 2.7,
-                    235.0,
-                ))),
-
-                parameter: None,
-            })?;
-        }
-
-        {
-            let mut layer = generator.get_layer(layer_options())?;
-            let mut mask2 = layer.get_sprite(LayerObjectOptions::new(4))?;
-
-            mask2.command(CommandOptions {
-                kind: CommandRequestKind::Rotate,
-                start_time: stop + 2500.0,
-                end_time: stop + 2500.0,
-                easing: Some(OsbEasing::None.into()),
-                start: Some(CommandValue::scalar(100.0_f64.to_radians())),
-                end: Some(CommandValue::scalar(100.0_f64.to_radians())),
-                parameter: None,
-            })?;
-
-            mask2.command(CommandOptions {
-                kind: CommandRequestKind::ScaleVec,
-                start_time: stop + 2500.0,
-                end_time: stop + 2500.0,
-                easing: Some(OsbEasing::None.into()),
-                start: Some(CommandValue::vector2(Vector2::new(
-                    30.0,
-                    logo_width * 0.5 + 30.0,
-                ))),
-
-                end: Some(CommandValue::vector2(Vector2::new(
-                    30.0,
-                    logo_width * 0.5 + 30.0,
-                ))),
-
-                parameter: None,
-            })?;
-
-            mask2.command(CommandOptions {
-                kind: CommandRequestKind::Move,
-                start_time: stop + 2500.0,
-                end_time: stop + 4000.0,
-                easing: Some(OsbEasing::InOutExpo.into()),
-                start: Some(CommandValue::vector2(Vector2::new(
-                    320.0,
-                    235.0 - logo_height * 0.5,
-                ))),
-
-                end: Some(CommandValue::vector2(Vector2::new(
-                    320.0,
-                    235.0 + logo_height * 0.5,
-                ))),
-
-                parameter: None,
-            })?;
-        }
-    }
-
-    Ok(())
 }
+
+Ok(())
 ```
 
 ### [`rust/storyboard/angelic/mod.rs`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/rust/storyboard/angelic/mod.rs)

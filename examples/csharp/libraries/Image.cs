@@ -26,6 +26,7 @@ public static class Image
                 "Image/ImageGen",
                 () =>
                 {
+                    // Draw a shape to a PNG to work on.
                     ImageInfo rendered = ImageGen.RenderShapes(
                         64,
                         64,
@@ -80,6 +81,7 @@ public static class Image
                     ImageInfo processed = ImageLib.Process(shape, Out("processed"), options);
                     ImageInfo info = ImageLib.Info(Out("processed"));
 
+                    // Pack several images into one atlas texture, with the position of each.
                     AtlasResult atlas = ImageGen.PackAtlas(
                         [shape, Out("glow"), Out("shadow")],
                         Out("atlas"),

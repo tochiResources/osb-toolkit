@@ -43,6 +43,8 @@ public final class Diagnostics {
 
         System.out.println(
                 Examples.map(
+                        // Diagnostics check text or parsed objects and return warnings and errors,
+                        // such as missing files or commands that never show.
                         "osu",
                         summary(
                                 moe.tochi.osbtk.client.libraries.Diagnostics.diagnoseOsu(Examples.OSU)),

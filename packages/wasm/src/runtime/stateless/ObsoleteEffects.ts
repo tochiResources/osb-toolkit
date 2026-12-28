@@ -7,66 +7,66 @@ import { invoke } from '../wasm.js';
  * Stateless `ObsoleteEffects` bridge operations.
  */
 export class ObsoleteEffects {
-  /**
-   * Create a configured `Basic 3D` Obsolete effect model with EffectCraft's parameters and defaults.
-   */
-  static createBasic3D(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ObsoleteEffects.createBasic3D' });
-  }
+    /**
+     * Create a configured `Basic 3D` Obsolete effect model with EffectCraft's parameters and defaults.
+     */
+    static createBasic3D(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ObsoleteEffects.createBasic3D' });
+    }
 
-  /**
-   * Create a configured `Basic Text` Obsolete effect model with EffectCraft's parameters and defaults.
-   */
-  static createBasicText(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ObsoleteEffects.createBasicText' });
-  }
+    /**
+     * Create a configured `Basic Text` Obsolete effect model with EffectCraft's parameters and defaults.
+     */
+    static createBasicText(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ObsoleteEffects.createBasicText' });
+    }
 
-  /**
-   * Create a configured `Color Key` Obsolete effect model with EffectCraft's parameters and defaults.
-   */
-  static createColorKey(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ObsoleteEffects.createColorKey' });
-  }
+    /**
+     * Create a configured `Color Key` Obsolete effect model with EffectCraft's parameters and defaults.
+     */
+    static createColorKey(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ObsoleteEffects.createColorKey' });
+    }
 
-  /**
-   * Create a configured `Gaussian Blur (Legacy)` Obsolete effect model with EffectCraft's parameters and defaults.
-   */
-  static createGaussianBlurLegacy(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ObsoleteEffects.createGaussianBlurLegacy' });
-  }
+    /**
+     * Create a configured `Gaussian Blur (Legacy)` Obsolete effect model with EffectCraft's parameters and defaults.
+     */
+    static createGaussianBlurLegacy(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ObsoleteEffects.createGaussianBlurLegacy' });
+    }
 
-  /**
-   * Create a configured `Lightning` Obsolete effect model with EffectCraft's parameters and defaults.
-   */
-  static createLightning(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ObsoleteEffects.createLightning' });
-  }
+    /**
+     * Create a configured `Lightning` Obsolete effect model with EffectCraft's parameters and defaults.
+     */
+    static createLightning(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ObsoleteEffects.createLightning' });
+    }
 
-  /**
-   * Create a configured `Luma Key` Obsolete effect model with EffectCraft's parameters and defaults.
-   */
-  static createLumaKey(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ObsoleteEffects.createLumaKey' });
-  }
+    /**
+     * Create a configured `Luma Key` Obsolete effect model with EffectCraft's parameters and defaults.
+     */
+    static createLumaKey(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ObsoleteEffects.createLumaKey' });
+    }
 
-  /**
-   * Create a configured `Path Text` Obsolete effect model with EffectCraft's parameters and defaults.
-   */
-  static createPathText(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ObsoleteEffects.createPathText' });
-  }
+    /**
+     * Create a configured `Path Text` Obsolete effect model with EffectCraft's parameters and defaults.
+     */
+    static createPathText(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ObsoleteEffects.createPathText' });
+    }
 
-  /**
-   * Create a configured `Reduce Interlace Flicker` Obsolete effect model with EffectCraft's parameters and defaults.
-   */
-  static createReduceInterlaceFlicker(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ObsoleteEffects.createReduceInterlaceFlicker' });
-  }
+    /**
+     * Create a configured `Reduce Interlace Flicker` Obsolete effect model with EffectCraft's parameters and defaults.
+     */
+    static createReduceInterlaceFlicker(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ObsoleteEffects.createReduceInterlaceFlicker' });
+    }
 
-  /**
-   * Create a configured `Spill Suppressor` Obsolete effect model with EffectCraft's parameters and defaults.
-   */
-  static createSpillSuppressor(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ObsoleteEffects.createSpillSuppressor' });
-  }
+    /**
+     * Create a configured `Spill Suppressor` Obsolete effect model with EffectCraft's parameters and defaults.
+     */
+    static createSpillSuppressor(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ObsoleteEffects.createSpillSuppressor' });
+    }
 }

@@ -30,6 +30,8 @@ public final class Timeline {
         Channel2d channel = Examples.channel();
         TimelineTree timeline = Examples.timeline();
 
+        // A timeline holds clips (channels placed at a start time) and child timelines. `add`
+        // places a channel at 500 ms.
         Map<String, Object> results =
                 Examples.map(
                         "add",
@@ -40,6 +42,8 @@ public final class Timeline {
                                                 .start(500.0)
                                                 .build()),
 
+                        // Queries: every clip (children included), the child and clip counts and
+                        // the total duration.
                         "allClips",
                                 moe.tochi.osbtk.client.core.Timeline.allClips(
                                         TimelineAllClipsOptions.builder()
@@ -64,6 +68,8 @@ public final class Timeline {
                                                 .timeline(timeline)
                                                 .build()),
 
+                        // `flush` bakes the clips into a single timeline; `group` nests one as a
+                        // child and `merge` joins two.
                         "flush",
                                 moe.tochi.osbtk.client.core.Timeline.flush(
                                         TimelineFlushOptions.builder().timeline(timeline).build()),
@@ -83,6 +89,9 @@ public final class Timeline {
                                                 .build()),
 
                         "create", moe.tochi.osbtk.client.core.Timeline.newOp(),
+
+                        // Time edits on the whole tree: repeat, reverse, scale, shift, slice a
+                        // window and stagger the clips `step` ms apart.
                         "repeat",
                                 moe.tochi.osbtk.client.core.Timeline.repeat(
                                         TimelineRepeatOptions.builder()

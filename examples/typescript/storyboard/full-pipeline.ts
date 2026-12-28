@@ -17,36 +17,36 @@ import { buildAngelicLayer } from './angelic';
 const client = createClient();
 
 async function main(): Promise<void> {
-  const storyboard = buildAngelicLayer(client);
-  const report = client.diagnostics.diagnoseStoryboard({ storyboard });
+    const storyboard = buildAngelicLayer(client);
+    const report = client.diagnostics.diagnoseStoryboard({ storyboard });
 
-  const exported = client.optimize.optimizeStoryboard({
-    storyboard,
-    options: {},
-    exportSettings: { useFloatForTime: false, numberPrecision: 4 },
-  });
+    const exported = client.optimize.optimizeStoryboard({
+        storyboard,
+        options: {},
+        exportSettings: { useFloatForTime: false, numberPrecision: 4 },
+    });
 
-  const parsed = Parsing.parseOsb(exported.osb);
+    const parsed = Parsing.parseOsb(exported.osb);
 
-  const rootDir = await createTempRoot('full-pipeline', client);
-  const outputPath = join(rootDir, '2301567.osb');
-  await client.io.writeString(outputPath, exported.osb);
-  const bytes = await client.io.fileSize(outputPath);
-  await client.io.removeDirAll(rootDir);
+    const rootDir = await createTempRoot('full-pipeline', client);
+    const outputPath = join(rootDir, '2301567.osb');
+    await client.io.writeString(outputPath, exported.osb);
+    const bytes = await client.io.fileSize(outputPath);
+    await client.io.removeDirAll(rootDir);
 
-  console.log({
-    layers: storyboard.layers.length,
-    sprites: storyboard.layers.reduce((count, layer) => count + layer.sprites.length, 0),
-    parsedSprites: parsed.spriteCount,
-    diagnostics: {
-      errors: report.errorCount,
-      warnings: report.warningCount,
-    },
+    console.log({
+        layers: storyboard.layers.length,
+        sprites: storyboard.layers.reduce((count, layer) => count + layer.sprites.length, 0),
+        parsedSprites: parsed.spriteCount,
+        diagnostics: {
+            errors: report.errorCount,
+            warnings: report.warningCount,
+        },
 
-    commandsBefore: exported.stats.commandsBefore,
-    commandsAfter: exported.stats.commandsAfter,
-    bytes,
-  });
+        commandsBefore: exported.stats.commandsBefore,
+        commandsAfter: exported.stats.commandsAfter,
+        bytes,
+    });
 }
 
 await main();

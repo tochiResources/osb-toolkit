@@ -35,6 +35,8 @@ def summarize(report: object) -> dict[str, object]:
 def main() -> None:
     beatmap = client.parsing.parse_osu(TextRequestOptions(text=OSU))
 
+    # Diagnostics check text or parsed objects and return warnings and errors, such as missing files
+    # or commands that never show.
     results = {
         "osu": summarize(client.diagnostics.diagnose_osu(TextRequestOptions(text=OSU))),
         "osb": summarize(client.diagnostics.diagnose_osb(TextRequestOptions(text=OSB))),

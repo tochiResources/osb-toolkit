@@ -141,6 +141,8 @@ def add_particle_effect(
     layer = generator.get_layer2d(layer_name, options.osb_layer)
 
     for index in range(options.particle_count):
+        # Spawn at a random point around the emitter and fly at the emitter's angle, give or take
+        # half its spread.
         spawn_angle = generator.random(0, Math.PI * 2)
         spawn_distance = Math.sqrt(generator.random(0, 1)) * options.spawn_spread
 
@@ -188,6 +190,8 @@ def add_particle_effect(
         bitmap = client.image.info(str(MAPSET_DIRECTORY / path))
         origin_vector = Origin.get_origin_vector(options.origin, bitmap.width, bitmap.height)
         size = Vector2(bitmap.width * scale.x, bitmap.height * scale.y)
+
+        # Skip a particle whose whole flight stays off screen.
         visible = False
         time = 0
 
@@ -208,6 +212,7 @@ def add_particle_effect(
         color = options.color
 
         if options.color_variance > 0:
+            # Vary the saturation and lightness around the base color, keeping the hue.
             variance = Math.clamp(options.color_variance, 0, 1)
             hsba = client.color.to_hsl(color)
             s_min = max(0, hsba.y - variance * 0.5)

@@ -28,6 +28,7 @@ func main() {
 	height := 100.0
 
 	callResult := helpers.Attempt("Origin.call", func() (any, error) {
+		// Resolve an origin to an anchor point (0 to 1 on each axis), in 2D and 3D.
 		value, _, err := client.Origin.Call(ctx, options.HelperOptions{Name: "origin.resolveAnchor", Input: map[string]any{
 			"origin":       osb.OSBORIGIN_CENTRE,
 			"anchorOffset": map[string]any{"x": 10.0, "y": -5.0},
@@ -38,6 +39,8 @@ func main() {
 		return value, err
 	})
 
+	// The offset from a sprite's top-left corner to its origin point, for a sprite of the given
+	// size.
 	getOriginVector, _, err := client.Origin.GetOriginVector(
 		ctx,
 		options.OriginGetOriginVectorOptions{Origin: centre, Width: width, Height: height},
@@ -47,6 +50,7 @@ func main() {
 		panic(err)
 	}
 
+	// Whether a sprite at a position, size and rotation shows on the widescreen playfield.
 	inScreenBounds, _, err := client.Origin.InScreenBounds(ctx, options.OriginInScreenBoundsOptions{
 		Origin:   osb.Vector2{X: 50, Y: 50},
 		Position: osb.Vector2{X: 427, Y: 240},

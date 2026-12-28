@@ -61,18 +61,28 @@ def main() -> None:
         ]
     }
 
+    # A timeline holds clips (channels placed at a start time) and child timelines. `add` places a
+    # channel at 500 ms.
     results = {
         "add": timeline_client.add(
             TimelineAddOptions(timeline=timeline, channel=channel, start=500)
         ),
+
+        # Queries: every clip (children included), the child and clip counts and the total duration.
         "allClips": timeline_client.all_clips(TimelineAllClipsOptions(timeline=timeline)),
         "childCount": timeline_client.child_count(TimelineChildCountOptions(timeline=timeline)),
         "clipCount": timeline_client.clip_count(TimelineClipCountOptions(timeline=timeline)),
         "duration": timeline_client.duration(TimelineDurationOptions(timeline=timeline)),
+
+        # `flush` bakes the clips into a single timeline; `group` nests one as a child and `merge`
+        # joins two.
         "flush": timeline_client.flush(TimelineFlushOptions(timeline=timeline)),
         "group": timeline_client.group(TimelineGroupOptions(timeline=timeline, child=timeline)),
         "merge": timeline_client.merge(TimelineMergeOptions(timeline=timeline, other=timeline)),
         "create": timeline_client.new(),
+
+        # Time edits on the whole tree: repeat, reverse, scale, shift, slice a window and stagger
+        # the clips `step` ms apart.
         "repeat": timeline_client.repeat(TimelineRepeatOptions(timeline=timeline, count=2)),
         "reverse": timeline_client.reverse(TimelineReverseOptions(timeline=timeline)),
         "scale": timeline_client.scale(TimelineScaleOptions(timeline=timeline, factor=2)),

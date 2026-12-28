@@ -64,6 +64,7 @@ func main() {
 		panic(err)
 	}
 
+	// Parse `.osu` and `.osb` text into objects.
 	beatmap, _, err := client.Parsing.ParseOsu(ctx, options.TextRequestOptions{Text: helpers.OSU})
 	if err != nil {
 		panic(err)
@@ -84,6 +85,7 @@ func main() {
 		panic(err)
 	}
 
+	// Write the beatmap back as `.osu` text.
 	exportedOsu, _, err := client.IO.ExportOsu(ctx, options.ExportOsuOptions{Beatmap: *beatmap})
 	if err != nil {
 		panic(err)
@@ -155,31 +157,39 @@ func main() {
 	if err := os.MkdirAll(oszDir, 0o755); err != nil {
 		panic(err)
 	}
+```
 
-	beatmap, _, err := client.Parsing.ParseOsu(ctx, options.TextRequestOptions{Text: helpers.OSU})
-	if err != nil {
-		panic(err)
-	}
+Parse `.osu` and `.osb` text into objects.
 
-	parsedOsb, _, err := client.Parsing.ParseOsb(ctx, options.TextRequestOptions{Text: helpers.OSB})
-	if err != nil {
-		panic(err)
-	}
+```go
+beatmap, _, err := client.Parsing.ParseOsu(ctx, options.TextRequestOptions{Text: helpers.OSU})
+if err != nil {
+	panic(err)
+}
 
-	simplified, _, err := client.Curve.Simplify(ctx, options.SimplifyOptions{Points: []osb.Vector2{
-		{X: 0, Y: 0},
-		{X: 1, Y: 0.05},
-		{X: 2, Y: 0},
-	}, Tolerance: 0.1})
+parsedOsb, _, err := client.Parsing.ParseOsb(ctx, options.TextRequestOptions{Text: helpers.OSB})
+if err != nil {
+	panic(err)
+}
 
-	if err != nil {
-		panic(err)
-	}
+simplified, _, err := client.Curve.Simplify(ctx, options.SimplifyOptions{Points: []osb.Vector2{
+	{X: 0, Y: 0},
+	{X: 1, Y: 0.05},
+	{X: 2, Y: 0},
+}, Tolerance: 0.1})
 
-	exportedOsu, _, err := client.IO.ExportOsu(ctx, options.ExportOsuOptions{Beatmap: *beatmap})
-	if err != nil {
-		panic(err)
-	}
+if err != nil {
+	panic(err)
+}
+```
+
+Write the beatmap back as `.osu` text.
+
+```go
+exportedOsu, _, err := client.IO.ExportOsu(ctx, options.ExportOsuOptions{Beatmap: *beatmap})
+if err != nil {
+	panic(err)
+}
 ```
 
 Curve simplification lives on Curve; .osu export and .osz archives on IO.

@@ -25,6 +25,7 @@ public static class Optimize
             sortSprites: false
         );
 
+        // Each flag turns on one optimization pass; the rest stay off for this example.
         OptimizeResult optimizedOsb = tochiRes.osbTK.Client.Libraries.Optimize.OptimizeOsb(
             new OptimizeRequestOptions { Text = ExampleHelpers.Osb, Options = optimizeOptions }
         );
@@ -51,6 +52,7 @@ public static class Optimize
             }
         );
 
+        // `optimizeStoryboard` optimizes a storyboard object and writes it as `.osb` text.
         OptimizeResult optimizedStoryboard = tochiRes.osbTK.Client.Libraries.Optimize.OptimizeStoryboard(
             new OptimizeStoryboardOptions
             {

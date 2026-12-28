@@ -7,10 +7,10 @@ import { invoke } from '../wasm.js';
  * Stateless `Procedural` bridge operations.
  */
 export class Procedural {
-  /**
-   * Generate procedural sprite resources and return the manifest of written files.
-   */
-  static generate(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Procedural.generate' });
-  }
+    /**
+     * Generate procedural sprite resources and return the manifest of written files.
+     */
+    static generate(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Procedural.generate' });
+    }
 }

@@ -28,18 +28,18 @@ Create a configured `3D Camera Tracker` Perspective effect model with EffectCraf
 
 ```ts [TypeScript]
 const result = PerspectiveEffects.create3DCameraTracker(
-  shotType,
-  horizontalAngleOfView,
-  showTrackPoints,
-  renderTrackPoints,
-  trackPointSize,
-  targetSize,
-  advancedSolveMethod,
-  advancedDetailedAnalysis,
-  advancedLensDistortion,
-  advancedUndistort,
-  advancedAutoDeletePoints,
-  advancedHideWarningBanner
+    shotType,
+    horizontalAngleOfView,
+    showTrackPoints,
+    renderTrackPoints,
+    trackPointSize,
+    targetSize,
+    advancedSolveMethod,
+    advancedDetailedAnalysis,
+    advancedLensDistortion,
+    advancedUndistort,
+    advancedAutoDeletePoints,
+    advancedHideWarningBanner
 );
 ```
 
@@ -100,14 +100,14 @@ Create a configured `3D Glasses` Perspective effect model with EffectCraft's par
 
 ```ts [TypeScript]
 const result = PerspectiveEffects.create3DGlasses(
-  leftView,
-  rightView,
-  sceneConvergence,
-  verticalAlignment,
-  units,
-  leftRightSwap,
-  view3d,
-  balance
+    leftView,
+    rightView,
+    sceneConvergence,
+    verticalAlignment,
+    units,
+    leftRightSwap,
+    view3d,
+    balance
 );
 ```
 
@@ -164,10 +164,10 @@ Create a configured `Bevel Alpha` Perspective effect model with EffectCraft's pa
 
 ```ts [TypeScript]
 const result = PerspectiveEffects.createBevelAlpha(
-  edgeThickness,
-  lightAngle,
-  lightColor,
-  lightIntensity
+    edgeThickness,
+    lightAngle,
+    lightColor,
+    lightIntensity
 );
 ```
 
@@ -220,10 +220,10 @@ Create a configured `Bevel Edges` Perspective effect model with EffectCraft's pa
 
 ```ts [TypeScript]
 const result = PerspectiveEffects.createBevelEdges(
-  edgeThickness,
-  lightAngle,
-  lightColor,
-  lightIntensity
+    edgeThickness,
+    lightAngle,
+    lightColor,
+    lightIntensity
 );
 ```
 
@@ -276,24 +276,24 @@ Create a configured `Cylinder Wrap` Perspective effect model with EffectCraft's 
 
 ```ts [TypeScript]
 const result = PerspectiveEffects.createCylinderWrap(
-  radius,
-  position,
-  positionZ,
-  rotation,
-  rotationX,
-  rotationY,
-  rotationZ,
-  rotationOrder,
-  render,
-  lightIntensity,
-  lightColor,
-  lightHeight,
-  lightDirection,
-  ambient,
-  diffuse,
-  specular,
-  roughness,
-  metal
+    radius,
+    position,
+    positionZ,
+    rotation,
+    rotationX,
+    rotationY,
+    rotationZ,
+    rotationOrder,
+    render,
+    lightIntensity,
+    lightColor,
+    lightHeight,
+    lightDirection,
+    ambient,
+    diffuse,
+    specular,
+    roughness,
+    metal
 );
 ```
 
@@ -360,12 +360,12 @@ Create a configured `Drop Shadow` Perspective effect model with EffectCraft's pa
 
 ```ts [TypeScript]
 const result = PerspectiveEffects.createDropShadow(
-  color,
-  opacity,
-  direction,
-  distance,
-  softness,
-  shadowOnly
+    color,
+    opacity,
+    direction,
+    distance,
+    softness,
+    shadowOnly
 );
 ```
 
@@ -420,11 +420,11 @@ Create a configured `Environment Map` Perspective effect model with EffectCraft'
 
 ```ts [TypeScript]
 const result = PerspectiveEffects.createEnvironmentMap(
-  environment,
-  mapping,
-  horizontalPan,
-  filterEnvironment,
-  height
+    environment,
+    mapping,
+    horizontalPan,
+    filterEnvironment,
+    height
 );
 ```
 
@@ -478,15 +478,15 @@ Create a configured `Radial Shadow` Perspective effect model with EffectCraft's 
 
 ```ts [TypeScript]
 const result = PerspectiveEffects.createRadialShadow(
-  color,
-  opacity,
-  lightSource,
-  projectionDistance,
-  softness,
-  render,
-  colorInfluence,
-  shadowOnly,
-  resizeLayer
+    color,
+    opacity,
+    lightSource,
+    projectionDistance,
+    softness,
+    render,
+    colorInfluence,
+    shadowOnly,
+    resizeLayer
 );
 ```
 
@@ -544,26 +544,26 @@ Create a configured `Sphere Wrap` Perspective effect model with EffectCraft's pa
 
 ```ts [TypeScript]
 const result = PerspectiveEffects.createSphereWrap(
-  radius,
-  offset,
-  rotationX,
-  rotationY,
-  rotationZ,
-  rotationOrder,
-  render,
-  lightIntensity,
-  lightColor,
-  lightHeight,
-  lightDirection,
-  ambient,
-  diffuse,
-  specular,
-  roughness,
-  metal,
-  reflective,
-  reflectionMap,
-  internalShadows,
-  transparencyFalloff
+    radius,
+    offset,
+    rotationX,
+    rotationY,
+    rotationZ,
+    rotationOrder,
+    render,
+    lightIntensity,
+    lightColor,
+    lightHeight,
+    lightDirection,
+    ambient,
+    diffuse,
+    specular,
+    roughness,
+    metal,
+    reflective,
+    reflectionMap,
+    internalShadows,
+    transparencyFalloff
 );
 ```
 
@@ -632,15 +632,15 @@ Create a configured `Surface Spotlight` Perspective effect model with EffectCraf
 
 ```ts [TypeScript]
 const result = PerspectiveEffects.createSurfaceSpotlight(
-  from,
-  to,
-  height,
-  coneAngle,
-  edgeSoftness,
-  color,
-  intensity,
-  render,
-  gelLayer
+    from,
+    to,
+    height,
+    coneAngle,
+    edgeSoftness,
+    color,
+    intensity,
+    render,
+    gelLayer
 );
 ```
 

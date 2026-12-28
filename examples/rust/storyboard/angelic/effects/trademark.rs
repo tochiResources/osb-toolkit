@@ -136,6 +136,7 @@ pub fn add_trademark(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
     {
         let mut layer = generator.get_layer(layer_options())?;
 
+        // The logo, a shadow copy behind it and two masks that wipe across it.
         let mut logo2 = layer.create_sprite(CreateSpriteOptions {
             path: "sb/trademark/tochi2.png".to_string(),
             origin: OsbOrigin::Centre,
@@ -258,6 +259,8 @@ pub fn add_trademark(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
                 .value as f64;
 
         {
+            // Particles fly in from outside the screen, gather around the logo, then burst outward
+            // when it appears.
             let mut particle_layer = generator.get_layer(LayerHandleOptions {
                 name: Some("trademark particles".to_string()),
                 osb_layer: Some(OsbLayer::Background),

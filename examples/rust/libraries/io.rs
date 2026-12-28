@@ -26,6 +26,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .map(|entry| entry.name)
         .collect();
 
+    // Query the file system host and files: the environment, the global host, existence and type
+    // checks, size, text and bytes.
     let summary = json!({
         "environment": "native",
         "exists": io::exists(&renamed),

@@ -16,6 +16,7 @@ int main() {
         optimize_options.deduplicate_sprites = false;
         optimize_options.sort_sprites = false;
 
+        // Each flag turns on one optimization pass; the rest stay off for this example.
         const osbtk::sdk::Json optimized_osb = osbtk::osb_client::Optimize::optimize_osb(
             optimize_options
         );
@@ -66,6 +67,7 @@ int main() {
             "\"flattenLoops\":false,\"flattenTriggers\":false,\"deduplicateSprites\":false,"
             "\"sortSprites\":false}";
 
+        // `optimizeStoryboard` optimizes a storyboard object and writes it as `.osb` text.
         const osbtk::sdk::Json optimized_storyboard =
             osbtk::osb_client::Optimize::optimize_storyboard(storyboard_options);
 

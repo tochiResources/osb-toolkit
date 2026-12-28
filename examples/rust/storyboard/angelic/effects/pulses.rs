@@ -10,6 +10,7 @@ use osb_sdk::osb_client::{
 
 use super::super::beatmap::ANTIQUE_WHITE;
 
+// A full-screen flash on each hit time that fades out.
 fn pulse_out(
     generator: &mut Generator,
     layer_name: &str,
@@ -100,6 +101,7 @@ fn pulse_out(
     Ok(())
 }
 
+// A full-screen glow that fades in and ends on each hit time.
 fn pulse_in(
     generator: &mut Generator,
     layer_name: &str,

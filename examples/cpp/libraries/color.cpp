@@ -19,6 +19,8 @@ int main() {
         osbtk::osb_client::ColorAdjustHueOptions adjust;
         adjust.color = base;
         adjust.degrees = 120.0;
+
+        // Hue: `adjustHue` and `rotateHue` turn the color around the color wheel by degrees.
         examples::print_field("adjustHue", osbtk::osb_client::Color::adjust_hue(adjust));
 
         // `op` collides with the flattened bridge operation key, matching the
@@ -58,15 +60,23 @@ int main() {
 
         osbtk::osb_client::ColorComplementOptions complement;
         complement.color = base;
+
+        // `complement`, `grayscale` and `invert` need only the color.
         examples::print_field("complement", osbtk::osb_client::Color::complement(complement));
 
         osbtk::osb_client::ColorDarkenOptions darken{0.2, base};
+
+        // `lighten`, `darken`, `saturate` and `desaturate` move one HSL component by an amount from
+        // 0 to 1.
         examples::print_field("darken", osbtk::osb_client::Color::darken(darken));
         osbtk::osb_client::ColorDesaturateOptions desaturate{0.2, base};
         examples::print_field("desaturate", osbtk::osb_client::Color::desaturate(desaturate));
         osbtk::osb_client::ColorFadeOptions fade{0.2, base};
         examples::print_field("fade", osbtk::osb_client::Color::fade(fade));
         osbtk::osb_client::ColorFadeInOptions fade_in{0.2, base};
+
+        // Alpha: `fade` and `withAlpha` set it, `fadeIn`/`opacify` raise it and
+        // `fadeOut`/`transparentize` lower it.
         examples::print_field("fadeIn", osbtk::osb_client::Color::fade_in(fade_in));
         osbtk::osb_client::ColorFadeOutOptions fade_out{0.2, base};
         examples::print_field("fadeOut", osbtk::osb_client::Color::fade_out(fade_out));
@@ -74,12 +84,18 @@ int main() {
         osbtk::osb_client::ColorFromSpaceOptions from_space;
         from_space.value = osbtk::sdk::Vector4{1.0, 0.0, 0.0, 1.0};
         from_space.space = osbtk::sdk::ColorSpace::Rgb;
+
+        // Color spaces: `toSpace` converts to HSL or another space and `fromSpace` back, the
+        // components held in x, y, z and w.
         examples::print_field("fromSpace", osbtk::osb_client::Color::from_space(from_space));
 
         osbtk::osb_client::ColorGradientOptions gradient;
         gradient.stops = stops;
         gradient.t = 0.5;
         gradient.space = osbtk::sdk::ColorSpace::Rgb;
+
+        // A gradient samples its color stops at a position from 0 to 1; `gradientChannel` bakes it
+        // into keyframes over a time range.
         examples::print_field("gradient", osbtk::osb_client::Color::gradient(gradient));
 
         osbtk::osb_client::ColorGradientChannelOptions gradient_channel;
@@ -106,12 +122,18 @@ int main() {
         mix.color = base;
         mix.other = osbtk::sdk::Color4{0.0, 0.0, 1.0, 1.0};
         mix.weight = 0.5;
+
+        // `mix` blends toward another color by a weight; `shade` and `tint` blend toward black and
+        // white.
         examples::print_field("mix", osbtk::osb_client::Color::mix(mix));
 
         osbtk::osb_client::ColorOffsetOptions offset;
         offset.color = base;
         offset.space = osbtk::sdk::ColorSpace::Rgb;
         offset.delta = osbtk::sdk::Vector4{0.1, 0.0, 0.0, 0.0};
+
+        // `offset` adds to and `scale` multiplies the components in the given space; the
+        // `...Channel` forms change every keyframe of a color channel.
         examples::print_field("offset", osbtk::osb_client::Color::offset(offset));
 
         osbtk::osb_client::ColorOffsetChannelOptions offset_channel;
@@ -132,6 +154,9 @@ int main() {
         randomize.seed = 1;
         randomize.min = osbtk::sdk::Vector4{0.0, 0.0, 0.0, 0.0};
         randomize.max = osbtk::sdk::Vector4{1.0, 1.0, 1.0, 1.0};
+
+        // `randomize` picks each component between min and max from a seed, so the same seed gives
+        // the same color.
         examples::print_field("randomize", osbtk::osb_client::Color::randomize(randomize));
 
         osbtk::osb_client::ColorRandomizeChannelOptions randomize_channel;
@@ -172,6 +197,7 @@ int main() {
         set_component.component = 0;
         set_component.value = 0.5;
 
+        // `setComponent` replaces one component by index (0 = red).
         examples::print_field(
             "setComponent",
             osbtk::osb_client::Color::set_component(set_component)

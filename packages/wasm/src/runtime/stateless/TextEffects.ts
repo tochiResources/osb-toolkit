@@ -7,17 +7,17 @@ import { invoke } from '../wasm.js';
  * Stateless `TextEffects` bridge operations.
  */
 export class TextEffects {
-  /**
-   * Create a configured `Numbers` Text effect model with EffectCraft's parameters and defaults.
-   */
-  static createNumbers(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'TextEffects.createNumbers' });
-  }
+    /**
+     * Create a configured `Numbers` Text effect model with EffectCraft's parameters and defaults.
+     */
+    static createNumbers(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'TextEffects.createNumbers' });
+    }
 
-  /**
-   * Create a configured `Timecode` Text effect model with EffectCraft's parameters and defaults.
-   */
-  static createTimecode(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'TextEffects.createTimecode' });
-  }
+    /**
+     * Create a configured `Timecode` Text effect model with EffectCraft's parameters and defaults.
+     */
+    static createTimecode(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'TextEffects.createTimecode' });
+    }
 }

@@ -42,6 +42,10 @@ internal static class AngelicPhyllotaxis
         // ## Feather spirals
 
         double duration = endTime - startTime;
+
+        // Feather spirals: each spiral places its feathers like seeds in a sunflower (radius grows
+        // with the square root of the index), turning slowly over time. The path is sampled every
+        // `smoothness` ms.
         const double smoothness = 5000;
         for (int amount = 0; amount < 15; amount++)
         {
@@ -104,6 +108,8 @@ internal static class AngelicPhyllotaxis
                 );
 
                 sprite.Move(0, new Vector2(0, 0));
+
+                // Feathers appear one after another, 10 ms apart, and leave in reverse order.
                 const int timePerSprite = 10;
 
                 sprite.Fade(

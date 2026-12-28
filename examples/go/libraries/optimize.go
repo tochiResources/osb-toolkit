@@ -37,6 +37,7 @@ func main() {
 	var floatSettings osb.ExportSettings
 	floatSettings.SetUseFloatForMove(true)
 
+	// Each flag turns on one optimization pass; the rest stay off for this example.
 	optimizedOsb, _, err := client.Optimize.OptimizeOsb(ctx, options.OptimizeRequestOptions{
 		Text:    helpers.OSB,
 		Options: optimizeOptions,
@@ -74,6 +75,7 @@ func main() {
 		panic(err)
 	}
 
+	// `optimizeStoryboard` optimizes a storyboard object and writes it as `.osb` text.
 	optimizedStoryboard, _, err := client.Optimize.OptimizeStoryboard(
 		ctx,
 		options.OptimizeStoryboardOptions{

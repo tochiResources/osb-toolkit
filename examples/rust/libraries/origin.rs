@@ -13,6 +13,7 @@ use serde_json::json;
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let vector = origin::origin_vector(OsbOrigin::Centre, 100.0, 100.0)?;
 
+    // Whether a sprite at a position, size and rotation shows on the widescreen playfield.
     let in_bounds = origin::in_screen_bounds(
         Vector2::new(427.0, 240.0),
         Vector2::new(100.0, 100.0),
@@ -20,6 +21,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Vector2::new(50.0, 50.0),
     )?;
 
+    // Resolve an origin to an anchor point (0 to 1 on each axis), in 2D and 3D.
     let anchor = origin::resolve_anchor(
         OsbOrigin::Centre,
         Vector2 { x: 10.0, y: -5.0 },
@@ -48,6 +50,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }),
     )?;
 
+    // The offset from a sprite's top-left corner to its origin point, for a sprite of the given
+    // size.
     let summary = json!({
         "getOriginVector": vector,
         "inScreenBounds": in_bounds,

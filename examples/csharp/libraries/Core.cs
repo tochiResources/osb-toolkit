@@ -13,6 +13,8 @@ public static class Core
     public static void Main()
     {
         string version = tochiRes.osbTK.Client.Core.Engine.Version();
+
+        // Evaluate a named easing, or a custom cubic bezier one, at a progress from 0 to 1.
         double eased = tochiRes.osbTK.Client.Core.Easing.ApplyEasing(OsbEasing.InQuad, 0.5);
 
         double customEased = tochiRes.osbTK.Client.Core.Easing.EasingValue(
@@ -23,6 +25,8 @@ public static class Core
             }
         );
 
+        // Origins: the offset an origin puts on a sprite of a given size, and whether a sprite is
+        // on screen.
         Vector2 originVector = tochiRes.osbTK.Client.Core.Origin.GetOriginVector(
             OsbOrigin.Centre,
             100,

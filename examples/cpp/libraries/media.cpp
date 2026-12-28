@@ -30,6 +30,9 @@ int main() {
 
             osbtk::osb_client::MediaInfoOptions info_options;
             info_options.path = shape_output;
+
+            // Media helpers use ffmpeg: file info, frame extraction, encoding frames to video and
+            // extracting audio.
             const osbtk::sdk::Json info = osbtk::osb_client::Media::info(info_options);
 
             const std::string frames_dir = temp.file("frames");
@@ -64,6 +67,7 @@ int main() {
             video.end = 0.1;
             video.fps = 2.0;
 
+            // Render storyboard text to a video, here only its first 0.1 s at 2 frames per second.
             const osbtk::sdk::Json storyboard = osbtk::osb_client::Media::export_storyboard_video(
                 examples::OSB, temp.path.string(), temp.file("storyboard.mp4"), 320, 180, video);
 

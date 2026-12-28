@@ -166,6 +166,8 @@ func AddParticleEffect(
 	twoPi := client.Math.TWO_PI()
 
 	for index := 0; index < opts.ParticleCount; index++ {
+		// Spawn at a random point around the emitter and fly at the emitter's angle, give or take
+		// half its spread.
 		spawnAngle, _, err := generator.Random(ctx, options.NewRandomOptions(0, twoPi))
 		if err != nil {
 			return err
@@ -339,6 +341,7 @@ func AddParticleEffect(
 			return err
 		}
 
+		// Skip a particle whose whole flight stays off screen.
 		visible := false
 
 		for time := 0.0; time < loopDuration; time += 200 {
@@ -376,6 +379,7 @@ func AddParticleEffect(
 
 		color := opts.Color
 
+		// Vary the saturation and lightness around the base color, keeping the hue.
 		if opts.ColorVariance > 0 {
 			variance, _, err := client.Math.Clamp(
 				ctx,

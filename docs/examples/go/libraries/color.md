@@ -90,11 +90,14 @@ func main() {
 			return v, e
 		}, options.HelperOptions{}),
 
+		// `complement`, `grayscale` and `invert` need only the color.
 		"complement": helpers.Call(func(o options.ColorComplementOptions) (any, error) {
 			v, _, e := client.Color.Complement(ctx, o)
 			return v, e
 		}, options.ColorComplementOptions{Color: rgb}),
 
+		// `lighten`, `darken`, `saturate` and `desaturate` move one HSL component by an amount from
+		// 0 to 1.
 		"darken": helpers.Call(func(o options.ColorDarkenOptions) (any, error) {
 			v, _, e := client.Color.Darken(ctx, o)
 			return v, e
@@ -110,6 +113,8 @@ func main() {
 			return v, e
 		}, options.ColorFadeOptions{Color: rgb, Alpha: 0.2}),
 
+		// Alpha: `fade` and `withAlpha` set it, `fadeIn`/`opacify` raise it and
+		// `fadeOut`/`transparentize` lower it.
 		"fadeIn": helpers.Call(func(o options.ColorFadeInOptions) (any, error) {
 			v, _, e := client.Color.FadeIn(ctx, o)
 			return v, e
@@ -120,6 +125,8 @@ func main() {
 			return v, e
 		}, options.ColorFadeOutOptions{Color: rgb, Amount: 0.2}),
 
+		// Color spaces: `toSpace` converts to HSL or another space and `fromSpace` back, the
+		// components held in x, y, z and w.
 		"fromSpace": helpers.Call(func(o options.ColorFromSpaceOptions) (any, error) {
 			v, _, e := client.Color.FromSpace(ctx, o)
 			return v, e
@@ -127,6 +134,8 @@ func main() {
 
 			Space: helpers.Ptr(osb.COLORSPACE_RGB)}),
 
+		// A gradient samples its color stops at a position from 0 to 1; `gradientChannel` bakes it
+		// into keyframes over a time range.
 		"gradient": helpers.Call(func(o options.ColorGradientOptions) (any, error) {
 			v, _, e := client.Color.Gradient(ctx, o)
 			return v, e
@@ -159,11 +168,15 @@ func main() {
 			return v, e
 		}, options.ColorLightenOptions{Color: rgb, Amount: 0.2}),
 
+		// `mix` blends toward another color by a weight; `shade` and `tint` blend toward black and
+		// white.
 		"mix": helpers.Call(func(o options.ColorMixOptions) (any, error) {
 			v, _, e := client.Color.Mix(ctx, o)
 			return v, e
 		}, options.ColorMixOptions{Color: rgb, Other: other, Weight: helpers.Ptr(0.5)}),
 
+		// `offset` adds to and `scale` multiplies the components in the given space; the
+		// `...Channel` forms change every keyframe of a color channel.
 		"offset": helpers.Call(func(o options.ColorOffsetOptions) (any, error) {
 			v, _, e := client.Color.Offset(ctx, o)
 			return v, e
@@ -185,6 +198,8 @@ func main() {
 			return v, e
 		}, options.ColorOpacifyOptions{Color: rgb, Amount: 0.2}),
 
+		// `randomize` picks each component between min and max from a seed, so the same seed gives
+		// the same color.
 		"randomize": helpers.Call(func(o options.ColorRandomizeOptions) (any, error) {
 			v, _, e := client.Color.Randomize(ctx, o)
 			return v, e
@@ -229,6 +244,7 @@ func main() {
 			Space:  helpers.Ptr(osb.COLORSPACE_RGB),
 			Factor: osb.Vector4{X: 1.1, Y: 1, Z: 1, W: 1}}),
 
+		// `setComponent` replaces one component by index (0 = red).
 		"setComponent": helpers.Call(func(o options.ColorSetComponentOptions) (any, error) {
 			v, _, e := client.Color.SetComponent(ctx, o)
 			return v, e
@@ -328,146 +344,182 @@ results := map[string]any{
 
 		return v, e
 	}, options.HelperOptions{}),
+```
 
-	"complement": helpers.Call(func(o options.ColorComplementOptions) (any, error) {
-		v, _, e := client.Color.Complement(ctx, o)
-		return v, e
-	}, options.ColorComplementOptions{Color: rgb}),
+`complement`, `grayscale` and `invert` need only the color.
 
-	"darken": helpers.Call(func(o options.ColorDarkenOptions) (any, error) {
-		v, _, e := client.Color.Darken(ctx, o)
-		return v, e
-	}, options.ColorDarkenOptions{Color: rgb, Amount: 0.2}),
+```go
+"complement": helpers.Call(func(o options.ColorComplementOptions) (any, error) {
+	v, _, e := client.Color.Complement(ctx, o)
+	return v, e
+}, options.ColorComplementOptions{Color: rgb}),
+```
 
-	"desaturate": helpers.Call(func(o options.ColorDesaturateOptions) (any, error) {
-		v, _, e := client.Color.Desaturate(ctx, o)
-		return v, e
-	}, options.ColorDesaturateOptions{Color: rgb, Amount: 0.2}),
+`lighten`, `darken`, `saturate` and `desaturate` move one HSL component by an amount from 0 to 1.
 
-	"fade": helpers.Call(func(o options.ColorFadeOptions) (any, error) {
-		v, _, e := client.Color.Fade(ctx, o)
-		return v, e
-	}, options.ColorFadeOptions{Color: rgb, Alpha: 0.2}),
+```go
+"darken": helpers.Call(func(o options.ColorDarkenOptions) (any, error) {
+	v, _, e := client.Color.Darken(ctx, o)
+	return v, e
+}, options.ColorDarkenOptions{Color: rgb, Amount: 0.2}),
 
-	"fadeIn": helpers.Call(func(o options.ColorFadeInOptions) (any, error) {
-		v, _, e := client.Color.FadeIn(ctx, o)
-		return v, e
-	}, options.ColorFadeInOptions{Color: rgb, Amount: 0.2}),
+"desaturate": helpers.Call(func(o options.ColorDesaturateOptions) (any, error) {
+	v, _, e := client.Color.Desaturate(ctx, o)
+	return v, e
+}, options.ColorDesaturateOptions{Color: rgb, Amount: 0.2}),
 
-	"fadeOut": helpers.Call(func(o options.ColorFadeOutOptions) (any, error) {
-		v, _, e := client.Color.FadeOut(ctx, o)
-		return v, e
-	}, options.ColorFadeOutOptions{Color: rgb, Amount: 0.2}),
+"fade": helpers.Call(func(o options.ColorFadeOptions) (any, error) {
+	v, _, e := client.Color.Fade(ctx, o)
+	return v, e
+}, options.ColorFadeOptions{Color: rgb, Alpha: 0.2}),
+```
 
-	"fromSpace": helpers.Call(func(o options.ColorFromSpaceOptions) (any, error) {
-		v, _, e := client.Color.FromSpace(ctx, o)
-		return v, e
-	}, options.ColorFromSpaceOptions{Value: osb.Vector4{X: 1, Y: 0, Z: 0, W: 1},
+Alpha: `fade` and `withAlpha` set it, `fadeIn`/`opacify` raise it and `fadeOut`/`transparentize` lower it.
 
-		Space: helpers.Ptr(osb.COLORSPACE_RGB)}),
+```go
+"fadeIn": helpers.Call(func(o options.ColorFadeInOptions) (any, error) {
+	v, _, e := client.Color.FadeIn(ctx, o)
+	return v, e
+}, options.ColorFadeInOptions{Color: rgb, Amount: 0.2}),
 
-	"gradient": helpers.Call(func(o options.ColorGradientOptions) (any, error) {
-		v, _, e := client.Color.Gradient(ctx, o)
-		return v, e
-	}, options.ColorGradientOptions{Stops: stops,
+"fadeOut": helpers.Call(func(o options.ColorFadeOutOptions) (any, error) {
+	v, _, e := client.Color.FadeOut(ctx, o)
+	return v, e
+}, options.ColorFadeOutOptions{Color: rgb, Amount: 0.2}),
+```
 
-		T:     0.5,
-		Space: helpers.Ptr(osb.COLORSPACE_RGB)}),
+Color spaces: `toSpace` converts to HSL or another space and `fromSpace` back, the components held in x, y, z and w.
 
-	"gradientChannel": helpers.Call(func(o options.ColorGradientChannelOptions) (any, error) {
-		v, _, e := client.Color.GradientChannel(ctx, o)
-		return v, e
-	}, options.ColorGradientChannelOptions{Stops: stops,
+```go
+"fromSpace": helpers.Call(func(o options.ColorFromSpaceOptions) (any, error) {
+	v, _, e := client.Color.FromSpace(ctx, o)
+	return v, e
+}, options.ColorFromSpaceOptions{Value: osb.Vector4{X: 1, Y: 0, Z: 0, W: 1},
 
-		Count: helpers.Ptr(int32(5)),
-		Start: helpers.Ptr(0.0),
-		End:   helpers.Ptr(100.0)}),
+	Space: helpers.Ptr(osb.COLORSPACE_RGB)}),
+```
 
-	"grayscale": helpers.Call(func(o options.ColorGrayscaleOptions) (any, error) {
-		v, _, e := client.Color.Grayscale(ctx, o)
-		return v, e
-	}, options.ColorGrayscaleOptions{Color: rgb}),
+A gradient samples its color stops at a position from 0 to 1; `gradientChannel` bakes it into keyframes over a time range.
 
-	"invert": helpers.Call(func(o options.ColorInvertOptions) (any, error) {
-		v, _, e := client.Color.Invert(ctx, o)
-		return v, e
-	}, options.ColorInvertOptions{Color: rgb}),
+```go
+"gradient": helpers.Call(func(o options.ColorGradientOptions) (any, error) {
+	v, _, e := client.Color.Gradient(ctx, o)
+	return v, e
+}, options.ColorGradientOptions{Stops: stops,
 
-	"lighten": helpers.Call(func(o options.ColorLightenOptions) (any, error) {
-		v, _, e := client.Color.Lighten(ctx, o)
-		return v, e
-	}, options.ColorLightenOptions{Color: rgb, Amount: 0.2}),
+	T:     0.5,
+	Space: helpers.Ptr(osb.COLORSPACE_RGB)}),
 
-	"mix": helpers.Call(func(o options.ColorMixOptions) (any, error) {
-		v, _, e := client.Color.Mix(ctx, o)
-		return v, e
-	}, options.ColorMixOptions{Color: rgb, Other: other, Weight: helpers.Ptr(0.5)}),
+"gradientChannel": helpers.Call(func(o options.ColorGradientChannelOptions) (any, error) {
+	v, _, e := client.Color.GradientChannel(ctx, o)
+	return v, e
+}, options.ColorGradientChannelOptions{Stops: stops,
 
-	"offset": helpers.Call(func(o options.ColorOffsetOptions) (any, error) {
-		v, _, e := client.Color.Offset(ctx, o)
-		return v, e
-	}, options.ColorOffsetOptions{Color: rgb,
+	Count: helpers.Ptr(int32(5)),
+	Start: helpers.Ptr(0.0),
+	End:   helpers.Ptr(100.0)}),
 
-		Space: helpers.Ptr(osb.COLORSPACE_RGB),
-		Delta: osb.Vector4{X: 0.1, Y: 0, Z: 0, W: 0}}),
+"grayscale": helpers.Call(func(o options.ColorGrayscaleOptions) (any, error) {
+	v, _, e := client.Color.Grayscale(ctx, o)
+	return v, e
+}, options.ColorGrayscaleOptions{Color: rgb}),
 
-	"offsetChannel": helpers.Call(func(o options.ColorOffsetChannelOptions) (any, error) {
-		v, _, e := client.Color.OffsetChannel(ctx, o)
-		return v, e
-	}, options.ColorOffsetChannelOptions{Channel: channel,
+"invert": helpers.Call(func(o options.ColorInvertOptions) (any, error) {
+	v, _, e := client.Color.Invert(ctx, o)
+	return v, e
+}, options.ColorInvertOptions{Color: rgb}),
 
-		Space: helpers.Ptr(osb.COLORSPACE_RGB),
-		Delta: osb.Vector4{X: 0.1, Y: 0, Z: 0, W: 0}}),
+"lighten": helpers.Call(func(o options.ColorLightenOptions) (any, error) {
+	v, _, e := client.Color.Lighten(ctx, o)
+	return v, e
+}, options.ColorLightenOptions{Color: rgb, Amount: 0.2}),
+```
 
-	"opacify": helpers.Call(func(o options.ColorOpacifyOptions) (any, error) {
-		v, _, e := client.Color.Opacify(ctx, o)
-		return v, e
-	}, options.ColorOpacifyOptions{Color: rgb, Amount: 0.2}),
+`mix` blends toward another color by a weight; `shade` and `tint` blend toward black and white.
 
-	"randomize": helpers.Call(func(o options.ColorRandomizeOptions) (any, error) {
-		v, _, e := client.Color.Randomize(ctx, o)
-		return v, e
-	}, options.ColorRandomizeOptions{Color: rgb,
+```go
+"mix": helpers.Call(func(o options.ColorMixOptions) (any, error) {
+	v, _, e := client.Color.Mix(ctx, o)
+	return v, e
+}, options.ColorMixOptions{Color: rgb, Other: other, Weight: helpers.Ptr(0.5)}),
+```
 
-		Seed: helpers.Ptr(int64(1)),
-		Min:  helpers.Ptr(osb.Vector4{}),
-		Max:  helpers.Ptr(osb.Vector4{X: 1, Y: 1, Z: 1, W: 1})}),
+`offset` adds to and `scale` multiplies the components in the given space; the `...Channel` forms change every keyframe of a color channel.
 
-	"randomizeChannel": helpers.Call(func(o options.ColorRandomizeChannelOptions) (any, error) {
-		v, _, e := client.Color.RandomizeChannel(ctx, o)
-		return v, e
-	}, options.ColorRandomizeChannelOptions{Channel: channel,
+```go
+"offset": helpers.Call(func(o options.ColorOffsetOptions) (any, error) {
+	v, _, e := client.Color.Offset(ctx, o)
+	return v, e
+}, options.ColorOffsetOptions{Color: rgb,
 
-		Seed: helpers.Ptr(int64(1)),
-		Min:  helpers.Ptr(osb.Vector4{}),
-		Max:  helpers.Ptr(osb.Vector4{X: 1, Y: 1, Z: 1, W: 1})}),
+	Space: helpers.Ptr(osb.COLORSPACE_RGB),
+	Delta: osb.Vector4{X: 0.1, Y: 0, Z: 0, W: 0}}),
 
-	"rotateHue": helpers.Call(func(o options.ColorRotateHueOptions) (any, error) {
-		v, _, e := client.Color.RotateHue(ctx, o)
-		return v, e
-	}, options.ColorRotateHueOptions{Color: rgb, Degrees: 45.0}),
+"offsetChannel": helpers.Call(func(o options.ColorOffsetChannelOptions) (any, error) {
+	v, _, e := client.Color.OffsetChannel(ctx, o)
+	return v, e
+}, options.ColorOffsetChannelOptions{Channel: channel,
 
-	"saturate": helpers.Call(func(o options.ColorSaturateOptions) (any, error) {
-		v, _, e := client.Color.Saturate(ctx, o)
-		return v, e
-	}, options.ColorSaturateOptions{Color: rgb, Amount: 0.2}),
+	Space: helpers.Ptr(osb.COLORSPACE_RGB),
+	Delta: osb.Vector4{X: 0.1, Y: 0, Z: 0, W: 0}}),
 
-	"scale": helpers.Call(func(o options.ColorScaleOptions) (any, error) {
-		v, _, e := client.Color.Scale(ctx, o)
-		return v, e
-	}, options.ColorScaleOptions{Color: rgb,
+"opacify": helpers.Call(func(o options.ColorOpacifyOptions) (any, error) {
+	v, _, e := client.Color.Opacify(ctx, o)
+	return v, e
+}, options.ColorOpacifyOptions{Color: rgb, Amount: 0.2}),
+```
 
-		Space:  helpers.Ptr(osb.COLORSPACE_RGB),
-		Factor: osb.Vector4{X: 1.1, Y: 1, Z: 1, W: 1}}),
+`randomize` picks each component between min and max from a seed, so the same seed gives the same color.
 
-	"scaleChannel": helpers.Call(func(o options.ColorScaleChannelOptions) (any, error) {
-		v, _, e := client.Color.ScaleChannel(ctx, o)
-		return v, e
-	}, options.ColorScaleChannelOptions{Channel: channel,
+```go
+"randomize": helpers.Call(func(o options.ColorRandomizeOptions) (any, error) {
+	v, _, e := client.Color.Randomize(ctx, o)
+	return v, e
+}, options.ColorRandomizeOptions{Color: rgb,
 
-		Space:  helpers.Ptr(osb.COLORSPACE_RGB),
-		Factor: osb.Vector4{X: 1.1, Y: 1, Z: 1, W: 1}}),
+	Seed: helpers.Ptr(int64(1)),
+	Min:  helpers.Ptr(osb.Vector4{}),
+	Max:  helpers.Ptr(osb.Vector4{X: 1, Y: 1, Z: 1, W: 1})}),
 
+"randomizeChannel": helpers.Call(func(o options.ColorRandomizeChannelOptions) (any, error) {
+	v, _, e := client.Color.RandomizeChannel(ctx, o)
+	return v, e
+}, options.ColorRandomizeChannelOptions{Channel: channel,
+
+	Seed: helpers.Ptr(int64(1)),
+	Min:  helpers.Ptr(osb.Vector4{}),
+	Max:  helpers.Ptr(osb.Vector4{X: 1, Y: 1, Z: 1, W: 1})}),
+
+"rotateHue": helpers.Call(func(o options.ColorRotateHueOptions) (any, error) {
+	v, _, e := client.Color.RotateHue(ctx, o)
+	return v, e
+}, options.ColorRotateHueOptions{Color: rgb, Degrees: 45.0}),
+
+"saturate": helpers.Call(func(o options.ColorSaturateOptions) (any, error) {
+	v, _, e := client.Color.Saturate(ctx, o)
+	return v, e
+}, options.ColorSaturateOptions{Color: rgb, Amount: 0.2}),
+
+"scale": helpers.Call(func(o options.ColorScaleOptions) (any, error) {
+	v, _, e := client.Color.Scale(ctx, o)
+	return v, e
+}, options.ColorScaleOptions{Color: rgb,
+
+	Space:  helpers.Ptr(osb.COLORSPACE_RGB),
+	Factor: osb.Vector4{X: 1.1, Y: 1, Z: 1, W: 1}}),
+
+"scaleChannel": helpers.Call(func(o options.ColorScaleChannelOptions) (any, error) {
+	v, _, e := client.Color.ScaleChannel(ctx, o)
+	return v, e
+}, options.ColorScaleChannelOptions{Channel: channel,
+
+	Space:  helpers.Ptr(osb.COLORSPACE_RGB),
+	Factor: osb.Vector4{X: 1.1, Y: 1, Z: 1, W: 1}}),
+```
+
+`setComponent` replaces one component by index (0 = red).
+
+```go
 	"setComponent": helpers.Call(func(o options.ColorSetComponentOptions) (any, error) {
 		v, _, e := client.Color.SetComponent(ctx, o)
 		return v, e

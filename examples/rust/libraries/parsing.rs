@@ -27,6 +27,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     io::create_dir_all(&osz_dir)?;
     let _client = Client::new();
 
+    // Parse `.osu` and `.osb` text into objects.
     let beatmap = osb_sdk::osb_client::Parsing::parse_osu(TextRequestOptions {
         text: OSU.to_string(),
     })?;
@@ -55,6 +56,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         tolerance: 0.1,
     })?;
 
+    // Write the beatmap back as `.osu` text.
     let exported_osu = osb_sdk::osb_client::IO::export_osu(ExportOsuOptions { beatmap })?;
 
     let osz_path_text = osz_path.to_string_lossy().to_string();

@@ -25,8 +25,8 @@
 // map audio are available. Flags override the defaults:
 //   --storyboard FILE --beatmap FILE --mapset DIR --mods HD,HR --skin DIR
 //   --width N --height N --fps N --start S --end S --audio FILE
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 
 import {
     Color4,
@@ -37,10 +37,10 @@ import {
     type RgbaColor,
     type Shape,
     type TextStyle,
-} from "@tochii/osb-sdk-js";
+} from '@tochii/osb-sdk-js';
 
 const client = createClient();
-const VIDEO_DIR = resolve("artifacts/videos");
+const VIDEO_DIR = resolve('artifacts/videos');
 
 function rgba(r: number, g: number, b: number, a = 255): RgbaColor {
     return { r, g, b, a };
@@ -52,18 +52,18 @@ function option(name: string): string | undefined {
 }
 
 function numberOption(name: string, fallback: number): number {
-    const parsed = Number.parseFloat(option(name) ?? "");
+    const parsed = Number.parseFloat(option(name) ?? '');
     return Number.isFinite(parsed) ? parsed : fallback;
 }
 
 function progressLogger(label: string) {
-    let lastPhase = "";
+    let lastPhase = '';
     return (event: ProgressEvent) => {
-        const percent = event.percent === undefined ? "" : ` ${event.percent.toFixed(0)}%`;
+        const percent = event.percent === undefined ? '' : ` ${event.percent.toFixed(0)}%`;
         const key = `${event.phase}:${percent}`;
         if (event.done || key !== lastPhase) {
             lastPhase = key;
-            console.log(`  ${label} ${event.phase}${percent}${event.done ? " (done)" : ""}`);
+            console.log(`  ${label} ${event.phase}${percent}${event.done ? ' (done)' : ''}`);
         }
     };
 }
@@ -140,7 +140,7 @@ function createShowcaseAssets(assetsDir: string): {
         width: 640,
         height: 480,
         shapes: background,
-        output: join(assetsDir, "bg.png"),
+        output: join(assetsDir, 'bg.png'),
     });
 
     // Cyan orb with a soft halo.
@@ -176,7 +176,7 @@ function createShowcaseAssets(assetsDir: string): {
         width: 200,
         height: 200,
         shapes: orb,
-        output: join(assetsDir, "orb-cyan.png"),
+        output: join(assetsDir, 'orb-cyan.png'),
     });
 
     // Pink orb for the opposite side of the orbit.
@@ -205,7 +205,7 @@ function createShowcaseAssets(assetsDir: string): {
         width: 200,
         height: 200,
         shapes: orbPink,
-        output: join(assetsDir, "orb-pink.png"),
+        output: join(assetsDir, 'orb-pink.png'),
     });
 
     // Dashed rotating ring.
@@ -230,7 +230,7 @@ function createShowcaseAssets(assetsDir: string): {
                 dash: [6, 10],
             },
         ],
-        output: join(assetsDir, "ring.png"),
+        output: join(assetsDir, 'ring.png'),
     });
 
     // Four-point sparkle.
@@ -255,7 +255,7 @@ function createShowcaseAssets(assetsDir: string): {
                 fill: rgba(255, 255, 255, 245),
             },
         ],
-        output: join(assetsDir, "sparkle.png"),
+        output: join(assetsDir, 'sparkle.png'),
     });
 
     // Rounded card behind the text, with a subtle border.
@@ -273,7 +273,7 @@ function createShowcaseAssets(assetsDir: string): {
                 strokeWidth: 1.5,
             },
         ],
-        output: join(assetsDir, "card.png"),
+        output: join(assetsDir, 'card.png'),
     });
 
     const renderText = (name: string, text: string, style: TextStyle) => {
@@ -283,7 +283,7 @@ function createShowcaseAssets(assetsDir: string): {
             rendered = client.text.render({
                 text,
                 output,
-                style: { ...style, font: { family: style.font?.family ?? "Segoe UI" } },
+                style: { ...style, font: { family: style.font?.family ?? 'Segoe UI' } },
             });
         } catch {
             rendered = client.text.render({ text, output, style });
@@ -291,19 +291,19 @@ function createShowcaseAssets(assetsDir: string): {
         return { width: rendered.width, height: rendered.height };
     };
 
-    const title = renderText("title.png", "osbTK", {
+    const title = renderText('title.png', 'osbTK', {
         size: 104,
         color: Color4(1, 1, 1, 1),
         letterSpacing: 6,
         padding: 8,
     });
-    const subtitle = renderText("subtitle.png", "STORYBOARD VIDEO EXPORT", {
+    const subtitle = renderText('subtitle.png', 'STORYBOARD VIDEO EXPORT', {
         size: 24,
         color: Color4(0.75, 0.9, 1, 1),
         letterSpacing: 5,
         padding: 4,
     });
-    const footer = renderText("footer.png", "pure-Rust media encode  ·  640x480  ·  30 fps", {
+    const footer = renderText('footer.png', 'pure-Rust media encode  ·  640x480  ·  30 fps', {
         size: 18,
         color: Color4(0.65, 0.75, 0.9, 1),
         letterSpacing: 1,
@@ -344,10 +344,10 @@ function writeSoundtrack(path: string): void {
         data.writeInt16LE(Math.round(sample * 28000), i * 2);
     }
     const header = Buffer.alloc(44);
-    header.write("RIFF", 0);
+    header.write('RIFF', 0);
     header.writeUInt32LE(36 + data.length, 4);
-    header.write("WAVE", 8);
-    header.write("fmt ", 12);
+    header.write('WAVE', 8);
+    header.write('fmt ', 12);
     header.writeUInt32LE(16, 16);
     header.writeUInt16LE(1, 20);
     header.writeUInt16LE(1, 22);
@@ -355,7 +355,7 @@ function writeSoundtrack(path: string): void {
     header.writeUInt32LE(sampleRate * 2, 28);
     header.writeUInt16LE(2, 32);
     header.writeUInt16LE(16, 34);
-    header.write("data", 36);
+    header.write('data', 36);
     header.writeUInt32LE(data.length, 40);
     writeFileSync(path, Buffer.concat([header, data]));
 }
@@ -368,7 +368,7 @@ function showcaseStoryboard(): string {
                 const start = index * 500;
                 return `  M,0,${start},${start + 500},${x},${y},${next[0]},${next[1]}`;
             })
-            .join("\n");
+            .join('\n');
 
     return `[Events]
 //Background
@@ -441,17 +441,17 @@ Sprite,Foreground,Centre,"footer.png",320,336
 }
 
 async function renderShowcase(): Promise<void> {
-    const assetsDir = join(VIDEO_DIR, "assets");
-    console.log("generating showcase assets...");
+    const assetsDir = join(VIDEO_DIR, 'assets');
+    console.log('generating showcase assets...');
     createShowcaseAssets(assetsDir);
     const storyboard = showcaseStoryboard();
-    writeFileSync(join(assetsDir, "showcase.osb"), `${storyboard}\n`);
-    const soundtrack = join(assetsDir, "soundtrack.wav");
+    writeFileSync(join(assetsDir, 'showcase.osb'), `${storyboard}\n`);
+    const soundtrack = join(assetsDir, 'soundtrack.wav');
     writeSoundtrack(soundtrack);
 
     mkdirSync(VIDEO_DIR, { recursive: true });
 
-    const mp4 = join(VIDEO_DIR, "showcase.mp4");
+    const mp4 = join(VIDEO_DIR, 'showcase.mp4');
     console.log(`rendering ${mp4} ...`);
     const info = await client.media.exportStoryboardVideo(storyboard, assetsDir, mp4, 640, 480, {
         fps: 30,
@@ -460,29 +460,29 @@ async function renderShowcase(): Promise<void> {
         crf: 22,
         preset: VideoPreset.Medium,
         audioPath: soundtrack,
-        onProgress: progressLogger("mp4"),
+        onProgress: progressLogger('mp4'),
     });
     console.log(
-        `  wrote ${mp4}: ${info.width}x${info.height}, ${info.duration}s, ${info.videoCodec}/${info.audioCodec}`,
+        `  wrote ${mp4}: ${info.width}x${info.height}, ${info.duration}s, ${info.videoCodec}/${info.audioCodec}`
     );
 
-    const gif = join(VIDEO_DIR, "showcase.gif");
+    const gif = join(VIDEO_DIR, 'showcase.gif');
     console.log(`rendering ${gif} ...`);
     const gifInfo = client.media.exportStoryboardGIF(storyboard, assetsDir, gif, 480, 360, {
         fps: 12,
         start: 0,
         end: 4,
-        onProgress: progressLogger("gif"),
+        onProgress: progressLogger('gif'),
     });
     console.log(`  wrote ${gif}: ${gifInfo.width}x${gifInfo.height}, ${gifInfo.duration}s`);
 
-    const framesDir = join(VIDEO_DIR, "showcase-frames");
+    const framesDir = join(VIDEO_DIR, 'showcase-frames');
     console.log(`rendering ${framesDir} ...`);
     const frames = client.media.exportStoryboardFrames(storyboard, assetsDir, framesDir, 640, 480, {
         fps: 1,
         start: 1,
         end: 4,
-        onProgress: progressLogger("frames"),
+        onProgress: progressLogger('frames'),
     });
     console.log(`  wrote ${frames.count} frames (${frames.pattern}) to ${framesDir}`);
 
@@ -513,14 +513,14 @@ interface RenderDefaults {
 type BeatmapModel = Awaited<ReturnType<typeof client.parsing.parseOsu>>;
 
 function loadBeatmap(path: string): BeatmapModel {
-    return client.parsing.parseOsu({ text: readFileSync(path, "utf8") });
+    return client.parsing.parseOsu({ text: readFileSync(path, 'utf8') });
 }
 
 function findHardestBeatmap(resourceDir: string): string | undefined {
     let best: { path: string; score: number } | undefined;
     try {
         for (const entry of readdirSync(resourceDir, { withFileTypes: true })) {
-            if (!entry.isFile() || !entry.name.toLowerCase().endsWith(".osu")) continue;
+            if (!entry.isFile() || !entry.name.toLowerCase().endsWith('.osu')) continue;
             const path = join(resourceDir, entry.name);
             const beatmap = loadBeatmap(path);
             const score =
@@ -554,47 +554,44 @@ async function renderFile(
     osbPath: string,
     resourceDir: string,
     output: string,
-    defaults: RenderDefaults,
+    defaults: RenderDefaults
 ): Promise<void> {
-    const text = readFileSync(osbPath, "utf8");
-    const width = Math.round(numberOption("--width", defaults.width));
-    const height = Math.round(numberOption("--height", defaults.height));
-    const fps = numberOption("--fps", defaults.fps);
-    const startOption = option("--start");
-    const start =
-        startOption !== undefined
-            ? Number.parseFloat(startOption)
-            : defaults.start;
-    const crf = Math.round(numberOption("--crf", defaults.crf ?? 20));
-    const endOption = option("--end");
+    const text = readFileSync(osbPath, 'utf8');
+    const width = Math.round(numberOption('--width', defaults.width));
+    const height = Math.round(numberOption('--height', defaults.height));
+    const fps = numberOption('--fps', defaults.fps);
+    const startOption = option('--start');
+    const start = startOption !== undefined ? Number.parseFloat(startOption) : defaults.start;
+    const crf = Math.round(numberOption('--crf', defaults.crf ?? 20));
+    const endOption = option('--end');
     const end = endOption !== undefined ? Number.parseFloat(endOption) : defaults.end;
-    const audioPath = option("--audio") ?? defaults.audioPath;
+    const audioPath = option('--audio') ?? defaults.audioPath;
     const beatmapPath =
-        option("--beatmap") ?? defaults.beatmapPath ?? findHardestBeatmap(resourceDir);
+        option('--beatmap') ?? defaults.beatmapPath ?? findHardestBeatmap(resourceDir);
     const beatmap = beatmapPath ? loadBeatmap(beatmapPath) : undefined;
-    const mapsetPath = option("--mapset") ?? defaults.mapsetPath;
-    const hitobjects = process.argv.includes("--no-hitobjects")
+    const mapsetPath = option('--mapset') ?? defaults.mapsetPath;
+    const hitobjects = process.argv.includes('--no-hitobjects')
         ? false
-        : process.argv.includes("--hitobjects")
+        : process.argv.includes('--hitobjects')
           ? true
           : defaults.hitobjects;
-    const hitsounds = process.argv.includes("--no-hitsounds")
+    const hitsounds = process.argv.includes('--no-hitsounds')
         ? false
-        : process.argv.includes("--hitobjects")
+        : process.argv.includes('--hitobjects')
           ? true
           : defaults.hitsounds;
-    const modsOption = option("--mods");
+    const modsOption = option('--mods');
     const mods = modsOption
         ? modsOption
-              .split(",")
-              .map((mod) => mod.trim())
+              .split(',')
+              .map(mod => mod.trim())
               .filter(Boolean)
         : defaults.mods;
-    const skinPath = option("--skin") ?? defaults.skinPath;
-    const skinHitsounds = process.argv.includes("--skin-hitsounds") ? true : defaults.skinHitsounds;
-    const presetName = (option("--preset") ??
+    const skinPath = option('--skin') ?? defaults.skinPath;
+    const skinHitsounds = process.argv.includes('--skin-hitsounds') ? true : defaults.skinHitsounds;
+    const presetName = (option('--preset') ??
         defaults.preset ??
-        "medium") as keyof typeof VideoPreset;
+        'medium') as keyof typeof VideoPreset;
     const options = {
         width,
         height,
@@ -611,7 +608,7 @@ async function renderFile(
         ...(skinPath ? { skinPath } : {}),
         ...(skinHitsounds !== undefined ? { skinHitsounds } : {}),
         ...(presetName in VideoPreset ? { preset: VideoPreset[presetName] } : {}),
-        onProgress: progressLogger(output.endsWith(".gif") ? "gif" : "video"),
+        onProgress: progressLogger(output.endsWith('.gif') ? 'gif' : 'video'),
     };
     const parent = dirname(resolve(output));
     mkdirSync(parent, { recursive: true });
@@ -622,7 +619,7 @@ async function renderFile(
             output,
             width,
             height,
-            options,
+            options
         );
         console.log(`wrote ${output}: ${info.width}x${info.height}, ${info.duration}s`);
     } else {
@@ -632,37 +629,37 @@ async function renderFile(
             output,
             width,
             height,
-            options,
+            options
         );
         console.log(
-            `wrote ${output}: ${info.width}x${info.height}, ${info.duration}s, ${info.videoCodec}/${info.audioCodec}`,
+            `wrote ${output}: ${info.width}x${info.height}, ${info.duration}s, ${info.videoCodec}/${info.audioCodec}`
         );
     }
 }
 
 const VALUE_FLAGS = new Set([
-    "--width",
-    "--height",
-    "--fps",
-    "--start",
-    "--end",
-    "--audio",
-    "--crf",
-    "--preset",
-    "--storyboard",
-    "--resources",
-    "--output",
-    "--beatmap",
-    "--mapset",
-    "--mods",
-    "--skin",
+    '--width',
+    '--height',
+    '--fps',
+    '--start',
+    '--end',
+    '--audio',
+    '--crf',
+    '--preset',
+    '--storyboard',
+    '--resources',
+    '--output',
+    '--beatmap',
+    '--mapset',
+    '--mods',
+    '--skin',
 ]);
 
 function positionalArgs(args: string[]): string[] {
     const positional: string[] = [];
     for (let index = 0; index < args.length; index++) {
         const arg = args[index]!;
-        if (arg.startsWith("--")) {
+        if (arg.startsWith('--')) {
             if (VALUE_FLAGS.has(arg)) index++;
             continue;
         }
@@ -675,7 +672,7 @@ async function renderExisting(positional: string[]): Promise<void> {
     const [osbPath, resourceDir, output] = positional;
     if (!osbPath || !resourceDir || !output) {
         throw new Error(
-            "usage: tsx scripts/render-video.ts <storyboard.osb> <resourceDir> <output>",
+            'usage: tsx scripts/render-video.ts <storyboard.osb> <resourceDir> <output>'
         );
     }
     await renderFile(osbPath, resourceDir, output, {
@@ -687,25 +684,25 @@ async function renderExisting(positional: string[]): Promise<void> {
 
 async function renderFull(positional: string[]): Promise<void> {
     const storyboard =
-        option("--storyboard") ?? resolve("fixtures/storyboards/2301567/2301567.osb");
+        option('--storyboard') ?? resolve('fixtures/storyboards/2301567/2301567.osb');
     const resourceDir =
         positional[0] ??
-        option("--resources") ??
+        option('--resources') ??
         process.env.OSBTK_VIDEO_RESOURCE_DIR ??
-        resolve("fixtures/storyboards/2301567");
+        resolve('fixtures/storyboards/2301567');
     const output =
         positional[1] ??
-        option("--output") ??
+        option('--output') ??
         process.env.OSBTK_VIDEO_OUTPUT ??
-        join(VIDEO_DIR, "angelic-layer-full.mp4");
+        join(VIDEO_DIR, 'angelic-layer-full.mp4');
     if (!existsSync(storyboard)) {
         throw new Error(`Angelic Layer storyboard not found: ${storyboard}`);
     }
-    const audioPath = option("--audio") ?? findMapAudio(resourceDir);
-    const beatmapPath = option("--beatmap") ?? findHardestBeatmap(resourceDir);
-    if (!existsSync(join(resourceDir, "sb"))) {
+    const audioPath = option('--audio') ?? findMapAudio(resourceDir);
+    const beatmapPath = option('--beatmap') ?? findHardestBeatmap(resourceDir);
+    if (!existsSync(join(resourceDir, 'sb'))) {
         console.warn(
-            `warning: no storyboard texture folder at ${join(resourceDir, "sb")}; pass the mapset folder or set OSBTK_VIDEO_RESOURCE_DIR for the artwork`,
+            `warning: no storyboard texture folder at ${join(resourceDir, 'sb')}; pass the mapset folder or set OSBTK_VIDEO_RESOURCE_DIR for the artwork`
         );
     }
     console.log(`rendering full Angelic Layer map from ${storyboard}`);
@@ -729,7 +726,7 @@ async function renderFull(positional: string[]): Promise<void> {
 
 const args = process.argv.slice(2);
 const mode = args[0];
-if (mode === "full" || mode === "angelic" || mode === "angelic-layer") {
+if (mode === 'full' || mode === 'angelic' || mode === 'angelic-layer') {
     await renderFull(positionalArgs(args.slice(1)));
 } else if (positionalArgs(args).length >= 3) {
     await renderExisting(positionalArgs(args));

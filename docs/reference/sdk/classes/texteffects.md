@@ -20,20 +20,20 @@ Create a configured `Numbers` Text effect model with EffectCraft's parameters an
 
 ```ts [TypeScript]
 const result = TextEffects.createNumbers(
-  formatType,
-  formatRandomValues,
-  formatValue,
-  formatDecimalPlaces,
-  formatCurrentTimeDate,
-  fillAndStrokePosition,
-  fillAndStrokeDisplayOptions,
-  fillAndStrokeFillColor,
-  fillAndStrokeStrokeColor,
-  fillAndStrokeStrokeWidth,
-  size,
-  tracking,
-  proportionalSpacing,
-  compositeOnOriginal
+    formatType,
+    formatRandomValues,
+    formatValue,
+    formatDecimalPlaces,
+    formatCurrentTimeDate,
+    fillAndStrokePosition,
+    fillAndStrokeDisplayOptions,
+    fillAndStrokeFillColor,
+    fillAndStrokeStrokeColor,
+    fillAndStrokeStrokeWidth,
+    size,
+    tracking,
+    proportionalSpacing,
+    compositeOnOriginal
 );
 ```
 
@@ -96,18 +96,18 @@ Create a configured `Timecode` Text effect model with EffectCraft's parameters a
 
 ```ts [TypeScript]
 const result = TextEffects.createTimecode(
-  displayFormat,
-  timeSource,
-  timeUnits,
-  dropFrame,
-  startingFrame,
-  textPosition,
-  textSize,
-  textColor,
-  showBox,
-  boxColor,
-  opacity,
-  renderOnOriginal
+    displayFormat,
+    timeSource,
+    timeUnits,
+    dropFrame,
+    startingFrame,
+    textPosition,
+    textSize,
+    textColor,
+    showBox,
+    boxColor,
+    opacity,
+    renderOnOriginal
 );
 ```
 

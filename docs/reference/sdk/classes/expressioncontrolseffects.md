@@ -411,11 +411,11 @@ Create a configured `Stereo 3D Controls` Expression Controls effect model with E
 
 ```ts [TypeScript]
 const result = ExpressionControlsEffects.createStereo3DControls(
-  configuration,
-  sceneDepth,
-  convergence,
-  convergenceOf,
-  zOffset
+    configuration,
+    sceneDepth,
+    convergence,
+    convergenceOf,
+    zOffset
 );
 ```
 

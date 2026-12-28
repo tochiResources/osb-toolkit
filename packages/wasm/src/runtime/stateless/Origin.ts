@@ -7,38 +7,38 @@ import { invoke } from '../wasm.js';
  * Stateless `Origin` bridge operations.
  */
 export class Origin {
-  /**
-   * Dispatch a raw origin helper by name.
-   */
-  static call(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Origin.call' });
-  }
+    /**
+     * Dispatch a raw origin helper by name.
+     */
+    static call(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Origin.call' });
+    }
 
-  /**
-   * Return an anchor origin's offset vector for an image size.
-   */
-  static getOriginVector(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Origin.getOriginVector' });
-  }
+    /**
+     * Return an anchor origin's offset vector for an image size.
+     */
+    static getOriginVector(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Origin.getOriginVector' });
+    }
 
-  /**
-   * Check whether a rotated sprite's bounds intersect the screen.
-   */
-  static inScreenBounds(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Origin.inScreenBounds' });
-  }
+    /**
+     * Check whether a rotated sprite's bounds intersect the screen.
+     */
+    static inScreenBounds(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Origin.inScreenBounds' });
+    }
 
-  /**
-   * Resolve a 2D anchor point relative to an image size and origin.
-   */
-  static resolveAnchor(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Origin.resolveAnchor' });
-  }
+    /**
+     * Resolve a 2D anchor point relative to an image size and origin.
+     */
+    static resolveAnchor(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Origin.resolveAnchor' });
+    }
 
-  /**
-   * Resolve a 3D anchor point relative to an image size and origin.
-   */
-  static resolveAnchor3d(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Origin.resolveAnchor3d' });
-  }
+    /**
+     * Resolve a 3D anchor point relative to an image size and origin.
+     */
+    static resolveAnchor3d(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Origin.resolveAnchor3d' });
+    }
 }

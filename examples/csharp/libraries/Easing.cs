@@ -16,6 +16,8 @@ public static class Easing
     {
         var results = new
         {
+            // Every helper evaluates an easing at progress `t` (0 to 1) and returns the eased
+            // value. `amplify` exaggerates the curve by an amount.
             amplify = tochiRes.osbTK.Client.Core.Easing.AmplifyEasing(
                 new EasingAmplifyEasingOptions { Easing = OsbEasing.InQuad, T = 0.5, Amount = 2 }
             ),
@@ -32,6 +34,8 @@ public static class Easing
                 }
             ),
 
+            // Cubic bezier easing from its two control points (x1, y1, x2, y2), like CSS
+            // `cubic-bezier`.
             bezier = tochiRes.osbTK.Client.Core.Easing.BezierValue(
                 new EasingBezierValueOptions
                 {
@@ -43,6 +47,8 @@ public static class Easing
                 }
             ),
 
+            // `blendEasing` mixes two easings by an amount; `composeEasing` feeds the inner
+            // easing's result into the outer one.
             blend = tochiRes.osbTK.Client.Core.Easing.BlendEasing(
                 new EasingBlendEasingOptions
                 {
@@ -71,6 +77,8 @@ public static class Easing
                 }
             ),
 
+            // `mirrorEasing` plays the easing forward then back; `pingPongEasing` keeps bouncing
+            // past t = 1; `repeatEasing` restarts it `count` times.
             mirror = tochiRes.osbTK.Client.Core.Easing.MirrorEasing(
                 new EasingMirrorEasingOptions { Easing = OsbEasing.InQuad, T = 0.25 }
             ),
@@ -79,6 +87,8 @@ public static class Easing
                 new EasingPingPongEasingOptions { Easing = OsbEasing.InQuad, T = 0.75 }
             ),
 
+            // `remapEasing` builds one curve from segments, each mapping a slice of progress to a
+            // value range with its own easing.
             remap = tochiRes.osbTK.Client.Core.Easing.RemapEasing(
                 new EasingRemapEasingOptions
                 {
@@ -118,6 +128,7 @@ public static class Easing
                 new EasingReverseEasingOptions { Easing = OsbEasing.InQuad, T = 0.25 }
             ),
 
+            // `sampleEasing` and `sampleBezier` return `count` evenly spaced values of the curve.
             sample = tochiRes.osbTK.Client.Core.Easing.SampleEasing(
                 new EasingSampleEasingOptions { Easing = OsbEasing.InQuad, Count = 5 }
             ),
@@ -133,6 +144,8 @@ public static class Easing
                 }
             ),
 
+            // `staggerEasing` gives the delay of item `index` when items start `step` ms apart;
+            // `stretchEasing` evaluates the easing over a from..to range instead of 0..1.
             stagger = tochiRes.osbTK.Client.Core.Easing.StaggerEasing(
                 new EasingStaggerEasingOptions { Index = 3, Step = 100 }
             ),

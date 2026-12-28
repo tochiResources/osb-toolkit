@@ -17,6 +17,7 @@ public static class Origin
         var results = new
         {
             call = ExampleHelpers.Attempt(
+                // Resolve an origin to an anchor point (0 to 1 on each axis), in 2D and 3D.
                 "Origin.call",
                 () =>
                     tochiRes.osbTK.Client.Core.Origin.Call(
@@ -31,6 +32,8 @@ public static class Origin
                     )
             ),
 
+            // The offset from a sprite's top-left corner to its origin point, for a sprite of the
+            // given size.
             getOriginVector = tochiRes.osbTK.Client.Core.Origin.GetOriginVector(
                 new OriginGetOriginVectorOptions
                 {
@@ -40,6 +43,7 @@ public static class Origin
                 }
             ),
 
+            // Whether a sprite at a position, size and rotation shows on the widescreen playfield.
             inScreenBounds = tochiRes.osbTK.Client.Core.Origin.InScreenBounds(
                 new OriginInScreenBoundsOptions
                 {

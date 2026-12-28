@@ -16,6 +16,7 @@ def add_main(generator: Generator) -> None:
     centered.move(0, Vector2(320, 240))
     centered.fade(0, 0)
 
+    # Section times in milliseconds: the intro, the kiai sections and the outro.
     intro_start = 885
     intro_start2 = 26340
     intro_end = 59067
@@ -45,6 +46,8 @@ def add_main(generator: Generator) -> None:
         sprite.fade(end, end + real_fade_time, opacity, 0)
         sprite.scale(start, scale)
 
+    # The character art, anchored at the bottom. The intro copy sits on a background layer so the
+    # flare draws over it.
     def girl(
         start: float,
         end: float,
@@ -67,6 +70,8 @@ def add_main(generator: Generator) -> None:
         sprite.scale(start, scale)
         sprite.move(start, Vector2(350, 480))
 
+    # A flare that turns once over its window. With `flicker`, it dims on every beat instead of
+    # fading in.
     def light_flare_center(
         start: float,
         end: float,
@@ -101,6 +106,7 @@ def add_main(generator: Generator) -> None:
         sprite.scale(start, scale)
         sprite.move(start, Vector2(320, 200))
 
+    # A flare that pulses once per beat: a loop group repeats one fade for the length of the window.
     def light_flare_highlight(start: float, end: float) -> None:
         opacity = 0.8
         length = end - start
@@ -119,6 +125,8 @@ def add_main(generator: Generator) -> None:
         sprite.scale(start, 1.5)
         sprite.move(start, Vector2(320, 450))
 
+    # Smoke clouds: each gets a random texture, size, opacity, height and drift across the screen,
+    # starting in the first half of the window.
     def smoke(
         start: float,
         end: float,
@@ -169,6 +177,7 @@ def add_main(generator: Generator) -> None:
                 Vector2(generator.random_int(-107, 747).value, y),
             )
 
+    # Darkened screen edges, stretched to the widescreen playfield.
     def vignette(start: float, end: float, fade_in_time: float, fade_out_time: float) -> None:
         sprite = generator.get_layer2d("vignette", OsbLayer.OVERLAY).create_sprite(
             "sb/vignette.png", OsbOrigin.CENTRE
@@ -186,6 +195,7 @@ def add_main(generator: Generator) -> None:
             ),
         )
 
+    # Light rays hanging from the top edge, swinging side to side in a loop.
     def god_rays(start: float, end: float, layer_name: str) -> None:
         light_count = 4
         length = end - start

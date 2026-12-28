@@ -7,66 +7,66 @@ import { invoke } from '../wasm.js';
  * Stateless `AfterEffects` bridge operations.
  */
 export class AfterEffects {
-  /**
-   * Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
-   */
-  static buildAep(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'AfterEffects.buildAep' });
-  }
+    /**
+     * Build an editable After Effects document tree from a storyboard model or an import plan without After Effects: compositions and bins, imported image/sequence/audio footage, per-layer transform keyframes (position, anchor, scale, rotation and opacity including multi-axis eased channels), markers and samples. Pass the returned document to `AfterEffects.writeAep` to save it.
+     */
+    static buildAep(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'AfterEffects.buildAep' });
+    }
 
-  /**
-   * Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
-   */
-  static buildAepFile(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'AfterEffects.buildAepFile' });
-  }
+    /**
+     * Build an After Effects project from a storyboard model or an import plan and write it to `path` as a binary `.aep` in one call. Unlike `AfterEffects.buildAep` followed by `AfterEffects.writeAep`, the document tree never leaves the toolkit, which keeps memory use down for large storyboards.
+     */
+    static buildAepFile(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'AfterEffects.buildAepFile' });
+    }
 
-  /**
-   * Clear the shared memory and disk cache used by After Effects baking and generator caching.
-   */
-  static clearCache(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'AfterEffects.clearCache' });
-  }
+    /**
+     * Clear the shared memory and disk cache used by After Effects baking and generator caching.
+     */
+    static clearCache(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'AfterEffects.clearCache' });
+    }
 
-  /**
-   * Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
-   */
-  static parseAep(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'AfterEffects.parseAep' });
-  }
+    /**
+     * Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
+     */
+    static parseAep(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'AfterEffects.parseAep' });
+    }
 
-  /**
-   * Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
-   */
-  static parseAepx(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'AfterEffects.parseAepx' });
-  }
+    /**
+     * Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
+     */
+    static parseAepx(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'AfterEffects.parseAepx' });
+    }
 
-  /**
-   * Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
-   */
-  static parseDocument(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'AfterEffects.parseDocument' });
-  }
+    /**
+     * Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
+     */
+    static parseDocument(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'AfterEffects.parseDocument' });
+    }
 
-  /**
-   * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
-   */
-  static parseLive(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'AfterEffects.parseLive' });
-  }
+    /**
+     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
+     */
+    static parseLive(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'AfterEffects.parseLive' });
+    }
 
-  /**
-   * Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
-   */
-  static writeAep(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'AfterEffects.writeAep' });
-  }
+    /**
+     * Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
+     */
+    static writeAep(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'AfterEffects.writeAep' });
+    }
 
-  /**
-   * Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
-   */
-  static writeAepx(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'AfterEffects.writeAepx' });
-  }
+    /**
+     * Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
+     */
+    static writeAepx(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'AfterEffects.writeAepx' });
+    }
 }

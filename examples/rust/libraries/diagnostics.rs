@@ -13,6 +13,8 @@ use serde_json::json;
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let _client = Client::new();
 
+    // Diagnostics check text or parsed objects and return warnings and errors, such as missing
+    // files or commands that never show.
     let osu = osb_sdk::osb_client::Diagnostics::diagnose_osu(TextRequestOptions {
         text: OSU.to_string(),
     })?;

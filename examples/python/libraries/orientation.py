@@ -10,6 +10,7 @@ import json
 import sys
 from pathlib import Path
 
+# Resolve the camera's orientation (where it looks and which way is up) from its context.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from helpers import CAMERA_CONTEXT, STATELESS

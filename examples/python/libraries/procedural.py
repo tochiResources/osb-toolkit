@@ -63,6 +63,8 @@ def main() -> None:
 
             procedural = Procedural
 
+            # Generate procedural sprite pieces from a source image: here a 2x2 grid projected
+            # through the camera, written to the output folder.
             return procedural.generate(
                 SpriteGenerateOptions(
                     anchor=[0.5, 0.5],

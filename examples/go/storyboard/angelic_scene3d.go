@@ -47,6 +47,8 @@ func AddAbstract3D(
 	}
 
 	centre := osb.OSBORIGIN_CENTRE
+
+	// Presets: drifting feathers, and small dots rising from the bottom of the screen.
 	featherA := osb.Color4{R: 0.21321559, G: 0.2646741, B: 0.28693986, A: 1}
 
 	bg, _, err := backgroundLayer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{

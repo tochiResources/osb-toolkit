@@ -31,115 +31,57 @@ cargo run --manifest-path examples/rust/Cargo.toml --example animations_and_samp
 #[path = "../helpers.rs"]
 mod helpers;
 
-use osb_sdk::models::{
-    FrameIndexResult, OkResult, OsbLoopType, OsbOrigin, SampleHandle, SampleInfo, SamplesResult,
-    ScalarResult, SpriteInfo, StringResult, Vector2,
-};
+use osb_sdk::models::{ExportSettings, OsbLoopType, OsbOrigin, Vector2};
+use osb_sdk::osb_client::{CreateAnimationOptions, CreateSampleOptions, SampleWriteOsbOptions};
 
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let summary = osb_sdk::create_storyboard(
+    let summary = osb_sdk::osb_client::create_storyboard(
         |sb| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
-            let layer_id;
-            let animation_id;
+            let mut foreground = sb.get_layer("Foreground")?;
 
-            {
-                let layer_handle = sb.get_layer("Foreground")?;
-                let mut layer = sb.group(layer_handle);
-                layer_id = layer.handle().layer;
-
-                // An animation is a sprite that cycles through numbered frame files (`frame0.png`,
-                // `frame1.png`, ...).
-                let animation = layer.create_animation(
-                    "sb/frame.png",
-                    4,
-                    50.0,
-                    OsbLoopType::LoopForever,
-                    OsbOrigin::Centre,
-                    Vector2::new(100.0, 100.0),
-                )?;
-
-                animation_id = animation.sprite;
-            }
-
-            let animation_info: SpriteInfo = sb.exec(json!({
-                "op": "Animation.info",
-                "layer": layer_id,
-                "sprite": animation_id,
-            }))?;
+            // An animation is a sprite that cycles through numbered frame files (`frame0.png`,
+            // `frame1.png`, ...).
+            let mut animation = foreground.create_animation(CreateAnimationOptions::new(
+                "sb/frame.png".into(),
+                4,
+                50.0,
+                OsbLoopType::LoopForever,
+                OsbOrigin::Centre,
+                Vector2::new(100.0, 100.0),
+            ))?;
 
             // Query the animation: when it ends, which frame and texture show at a time, and its
             // loop length.
-            let animation_end: ScalarResult = sb.exec(json!({
-                "op": "Animation.endTime",
-                "layer": layer_id,
-                "sprite": animation_id,
-            }))?;
-
-            let animation_frame: FrameIndexResult = sb.exec(json!({
-                "op": "Animation.frameAt",
-                "layer": layer_id,
-                "sprite": animation_id,
-                "time": 100.0,
-            }))?;
-
-            let loop_duration: ScalarResult = sb.exec(json!({
-                "op": "Animation.loopDuration",
-                "layer": layer_id,
-                "sprite": animation_id,
-            }))?;
-
-            let texture_path: StringResult = sb.exec(json!({
-                "op": "Animation.texturePathAt",
-                "layer": layer_id,
-                "sprite": animation_id,
-                "time": 100.0,
-            }))?;
+            let animation_end = animation.end_time()?;
+            let animation_frame = animation.frame_at(100.0)?;
+            let animation_info = animation.info()?;
+            let loop_duration = animation.loop_duration()?;
+            let texture_path = animation.texture_path_at(100.0)?;
 
             // A sample plays an audio file at a time and volume.
-            let _sample: SampleHandle = sb.exec(json!({
-                "op": "Layer.createSample",
-                "layer": "Foreground",
-                "path": "audio/hit.wav",
-                "time": 500.0,
-                "volume": 80.0,
-            }))?;
+            let mut sample = foreground.create_sample(CreateSampleOptions {
+                volume: Some(80.0),
+                ..CreateSampleOptions::new("audio/hit.wav".into(), 500.0)
+            })?;
 
-            let samples: SamplesResult = sb.exec(json!({
-                "op": "Layer.samples",
-                "layer": layer_id,
-            }))?;
+            let sample_info = sample.info()?;
+            sample.set_exclude(false)?;
 
-            let first_sample = samples.samples.first().ok_or("layer has no samples")?;
+            let sample_line = sample.write_osb(SampleWriteOsbOptions {
+                export_settings: Some(ExportSettings {
+                    number_precision: Some(Some(2)),
+                    ..ExportSettings::new()
+                }),
+            })?;
 
-            let sample_info: SampleInfo = sb.exec(json!({
-                "op": "Sample.info",
-                "layer": first_sample.layer,
-                "sample": first_sample.sample,
-            }))?;
-
-            let _: OkResult = sb.exec(json!({
-                "op": "Sample.setExclude",
-                "layer": first_sample.layer,
-                "sample": first_sample.sample,
-                "exclude": false,
-            }))?;
-
-            let sample_line: StringResult = sb.exec(json!({
-                "op": "Sample.writeOsb",
-                "layer": first_sample.layer,
-                "sample": first_sample.sample,
-                "exportSettings": { "numberPrecision": 2 },
-            }))?;
-
-            let _second_sample: SampleHandle = sb.exec(json!({
-                "op": "Layer.createSample",
-                "layer": "Foreground",
-                "path": "audio/hit.wav",
-                "time": 750.0,
-                "volume": 70.0,
-            }))?;
+            // `Sample::create` adds another sample, here on the same layer.
+            sample.create(CreateSampleOptions {
+                volume: Some(70.0),
+                layer: Some("Foreground".into()),
+                ..CreateSampleOptions::new("audio/hit.wav".into(), 750.0)
+            })?;
 
             let animation_meta = animation_info
                 .animation
@@ -155,17 +97,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
             let summary = json!({
                 "animation": {
-                    "end": animation_end.value,
+                    "end": animation_end,
                     "frame": animation_frame.frame,
                     "info": animation_info.texture_path,
                     "animation": animation_meta,
-                    "loopDuration": loop_duration.value,
-                    "texturePath": texture_path.value,
+                    "loopDuration": loop_duration,
+                    "texturePath": texture_path,
                 },
 
                 "sample": {
                     "info": sample_info.path,
-                    "line": sample_line.value,
+                    "line": sample_line,
                 },
             });
 
@@ -184,122 +126,67 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 #[path = "../helpers.rs"]
 mod helpers;
 
-use osb_sdk::models::{
-    FrameIndexResult, OkResult, OsbLoopType, OsbOrigin, SampleHandle, SampleInfo, SamplesResult,
-    ScalarResult, SpriteInfo, StringResult, Vector2,
-};
+use osb_sdk::models::{ExportSettings, OsbLoopType, OsbOrigin, Vector2};
+use osb_sdk::osb_client::{CreateAnimationOptions, CreateSampleOptions, SampleWriteOsbOptions};
 
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let summary = osb_sdk::create_storyboard(
+    let summary = osb_sdk::osb_client::create_storyboard(
         |sb| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
-            let layer_id;
-            let animation_id;
-
-            {
-                let layer_handle = sb.get_layer("Foreground")?;
-                let mut layer = sb.group(layer_handle);
-                layer_id = layer.handle().layer;
+            let mut foreground = sb.get_layer("Foreground")?;
 ```
 
 An animation is a sprite that cycles through numbered frame files (`frame0.png`, `frame1.png`, ...).
 
 ```rust
-    let animation = layer.create_animation(
-        "sb/frame.png",
-        4,
-        50.0,
-        OsbLoopType::LoopForever,
-        OsbOrigin::Centre,
-        Vector2::new(100.0, 100.0),
-    )?;
-
-    animation_id = animation.sprite;
-}
-
-let animation_info: SpriteInfo = sb.exec(json!({
-    "op": "Animation.info",
-    "layer": layer_id,
-    "sprite": animation_id,
-}))?;
+let mut animation = foreground.create_animation(CreateAnimationOptions::new(
+    "sb/frame.png".into(),
+    4,
+    50.0,
+    OsbLoopType::LoopForever,
+    OsbOrigin::Centre,
+    Vector2::new(100.0, 100.0),
+))?;
 ```
 
 Query the animation: when it ends, which frame and texture show at a time, and its loop length.
 
 ```rust
-let animation_end: ScalarResult = sb.exec(json!({
-    "op": "Animation.endTime",
-    "layer": layer_id,
-    "sprite": animation_id,
-}))?;
-
-let animation_frame: FrameIndexResult = sb.exec(json!({
-    "op": "Animation.frameAt",
-    "layer": layer_id,
-    "sprite": animation_id,
-    "time": 100.0,
-}))?;
-
-let loop_duration: ScalarResult = sb.exec(json!({
-    "op": "Animation.loopDuration",
-    "layer": layer_id,
-    "sprite": animation_id,
-}))?;
-
-let texture_path: StringResult = sb.exec(json!({
-    "op": "Animation.texturePathAt",
-    "layer": layer_id,
-    "sprite": animation_id,
-    "time": 100.0,
-}))?;
+let animation_end = animation.end_time()?;
+let animation_frame = animation.frame_at(100.0)?;
+let animation_info = animation.info()?;
+let loop_duration = animation.loop_duration()?;
+let texture_path = animation.texture_path_at(100.0)?;
 ```
 
 A sample plays an audio file at a time and volume.
 
 ```rust
-        let _sample: SampleHandle = sb.exec(json!({
-            "op": "Layer.createSample",
-            "layer": "Foreground",
-            "path": "audio/hit.wav",
-            "time": 500.0,
-            "volume": 80.0,
-        }))?;
+let mut sample = foreground.create_sample(CreateSampleOptions {
+    volume: Some(80.0),
+    ..CreateSampleOptions::new("audio/hit.wav".into(), 500.0)
+})?;
 
-        let samples: SamplesResult = sb.exec(json!({
-            "op": "Layer.samples",
-            "layer": layer_id,
-        }))?;
+let sample_info = sample.info()?;
+sample.set_exclude(false)?;
 
-        let first_sample = samples.samples.first().ok_or("layer has no samples")?;
+let sample_line = sample.write_osb(SampleWriteOsbOptions {
+    export_settings: Some(ExportSettings {
+        number_precision: Some(Some(2)),
+        ..ExportSettings::new()
+    }),
+})?;
+```
 
-        let sample_info: SampleInfo = sb.exec(json!({
-            "op": "Sample.info",
-            "layer": first_sample.layer,
-            "sample": first_sample.sample,
-        }))?;
+`Sample::create` adds another sample, here on the same layer.
 
-        let _: OkResult = sb.exec(json!({
-            "op": "Sample.setExclude",
-            "layer": first_sample.layer,
-            "sample": first_sample.sample,
-            "exclude": false,
-        }))?;
-
-        let sample_line: StringResult = sb.exec(json!({
-            "op": "Sample.writeOsb",
-            "layer": first_sample.layer,
-            "sample": first_sample.sample,
-            "exportSettings": { "numberPrecision": 2 },
-        }))?;
-
-        let _second_sample: SampleHandle = sb.exec(json!({
-            "op": "Layer.createSample",
-            "layer": "Foreground",
-            "path": "audio/hit.wav",
-            "time": 750.0,
-            "volume": 70.0,
-        }))?;
+```rust
+        sample.create(CreateSampleOptions {
+            volume: Some(70.0),
+            layer: Some("Foreground".into()),
+            ..CreateSampleOptions::new("audio/hit.wav".into(), 750.0)
+        })?;
 
         let animation_meta = animation_info
             .animation
@@ -315,17 +202,17 @@ A sample plays an audio file at a time and volume.
 
         let summary = json!({
             "animation": {
-                "end": animation_end.value,
+                "end": animation_end,
                 "frame": animation_frame.frame,
                 "info": animation_info.texture_path,
                 "animation": animation_meta,
-                "loopDuration": loop_duration.value,
-                "texturePath": texture_path.value,
+                "loopDuration": loop_duration,
+                "texturePath": texture_path,
             },
 
             "sample": {
                 "info": sample_info.path,
-                "line": sample_line.value,
+                "line": sample_line,
             },
         });
 

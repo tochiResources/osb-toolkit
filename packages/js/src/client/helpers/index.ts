@@ -25,27 +25,27 @@ export * from './types';
  * namespaced helper classes, mirroring the other stateless SDK clients.
  */
 export abstract class Helpers {
-  /** Calls any helper by name (`keyframe.*`, `scene3d.*`, `command.*`, `origin.*`, `color.*`, `scene2d.*`). */
-  static call<T = unknown>(name: string, input?: unknown): T {
-    return callHelper<T>(name, input);
-  }
+    /** Calls any helper by name (`keyframe.*`, `scene3d.*`, `command.*`, `origin.*`, `color.*`, `scene2d.*`). */
+    static call<T = unknown>(name: string, input?: unknown): T {
+        return callHelper<T>(name, input);
+    }
 
-  /** Dispatches a command helper through the generated stateless `Helpers` client. */
-  static commands(name: string, input: unknown = {}): StoryboardCommand[] {
-    return GeneratedHelpers.commands(name, input);
-  }
+    /** Dispatches a command helper through the generated stateless `Helpers` client. */
+    static commands(name: string, input: unknown = {}): StoryboardCommand[] {
+        return GeneratedHelpers.commands(name, input);
+    }
 
-  /** Dispatches a keyframe helper through the generated stateless `Helpers` client. */
-  static keyframes(name: string, input: unknown = {}): unknown {
-    return GeneratedHelpers.keyframes(name, input);
-  }
+    /** Dispatches a keyframe helper through the generated stateless `Helpers` client. */
+    static keyframes(name: string, input: unknown = {}): unknown {
+        return GeneratedHelpers.keyframes(name, input);
+    }
 
-  static readonly keyframe = KeyframeHelpers;
-  static readonly command = CommandHelpers;
-  static readonly origin = OriginHelpers;
-  static readonly easing = EasingHelpers;
-  static readonly timeline = TimelineHelpers;
-  static readonly color = ColorHelpers;
-  static readonly scene2d = Scene2dHelpers;
-  static readonly scene3d = Scene3dHelpers;
+    static readonly keyframe = KeyframeHelpers;
+    static readonly command = CommandHelpers;
+    static readonly origin = OriginHelpers;
+    static readonly easing = EasingHelpers;
+    static readonly timeline = TimelineHelpers;
+    static readonly color = ColorHelpers;
+    static readonly scene2d = Scene2dHelpers;
+    static readonly scene3d = Scene3dHelpers;
 }

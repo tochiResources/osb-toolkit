@@ -33,6 +33,8 @@ func main() {
 		},
 	}
 
+	// Measure the curve: bounding box and length, then the point, tangent, normal and curvature
+	// halfway along (t = 0.5).
 	bounds, _, err := client.Curve.BoundingBox(ctx, options.CurveOptions{Curve: line})
 	if err != nil {
 		panic(err)
@@ -63,6 +65,7 @@ func main() {
 		panic(err)
 	}
 
+	// `sample` returns evenly spaced points; `flatten` turns the curve into a polyline.
 	sample, _, err := client.Curve.Sample(ctx, options.CurveSampleOptions{Curve: line, Count: 9})
 	if err != nil {
 		panic(err)
@@ -73,6 +76,7 @@ func main() {
 		panic(err)
 	}
 
+	// Distance from a point to the curve, and the curve offset sideways by a distance.
 	distance, _, err := client.Curve.DistanceTo(ctx, options.CurveDistanceOptions{
 		Curve: line,
 		Point: osb.Vector2{X: 50, Y: 20},
@@ -87,6 +91,7 @@ func main() {
 		panic(err)
 	}
 
+	// Shape builders: an arc from a center, radius and angles, and an ellipse from its two radii.
 	arc, _, err := client.Curve.Arc(ctx, options.ArcOptions{
 		Center:     osb.Vector2{X: 0, Y: 0},
 		Radius:     20,
@@ -110,6 +115,7 @@ func main() {
 		panic(err)
 	}
 
+	// Where two line segments cross.
 	intersection, _, err := client.Curve.LineIntersect(ctx, options.LineIntersectOptions{
 		A1: osb.Vector2{X: 0, Y: 0},
 		A2: osb.Vector2{X: 10, Y: 10},
@@ -121,11 +127,13 @@ func main() {
 		panic(err)
 	}
 
+	// `fit` turns points back into a smooth bezier curve within a tolerance.
 	fit, _, err := client.Curve.Fit(ctx, options.FitOptions{Points: sample.Points, Tolerance: 0.5})
 	if err != nil {
 		panic(err)
 	}
 
+	// `stroke` outlines a polyline at a width, giving the shape a sprite would cover.
 	stroke, _, err := client.Curve.Stroke(ctx, options.StrokeOptions{Points: []osb.Vector2{
 		{X: 0, Y: 0},
 		{X: 10, Y: 0},
@@ -145,6 +153,8 @@ func main() {
 		}
 	}
 
+	// Polygon boolean operations (union, intersection, difference) between a subject and a clip
+	// shape.
 	boolean, _, err := client.Curve.Boolean(ctx, options.BooleanOptions{
 		Subject:   square(0),
 		Clip:      square(5),

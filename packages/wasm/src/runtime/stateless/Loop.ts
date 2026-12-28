@@ -7,10 +7,10 @@ import { invoke } from '../wasm.js';
  * Stateless `Loop` bridge operations.
  */
 export class Loop {
-  /**
-   * Detect a repeating loop period in a channel or sample sequence.
-   */
-  static detect(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Loop.detect' });
-  }
+    /**
+     * Detect a repeating loop period in a channel or sample sequence.
+     */
+    static detect(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Loop.detect' });
+    }
 }

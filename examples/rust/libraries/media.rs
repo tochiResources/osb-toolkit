@@ -74,6 +74,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         })
         .map_err(|error| error.to_string())?;
 
+        // Media helpers use ffmpeg: file info, frame extraction, encoding frames to video and
+        // extracting audio.
         let info = osb_sdk::osb_client::Media::info(MediaInfoOptions {
             path: shape_text.clone(),
             ..Default::default()
@@ -107,6 +109,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         })
         .map_err(|error| error.to_string())?;
 
+        // Render storyboard text to a video, here only its first 0.1 s at 2 frames per second.
         let storyboard =
             osb_sdk::osb_client::Media::export_storyboard_video(StoryboardVideoOptions {
                 text: OSB.to_string(),

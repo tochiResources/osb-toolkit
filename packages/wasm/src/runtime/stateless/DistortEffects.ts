@@ -7,276 +7,276 @@ import { invoke } from '../wasm.js';
  * Stateless `DistortEffects` bridge operations.
  */
 export class DistortEffects {
-  /**
-   * Create a configured `Bezier Warp` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createBezierWarp(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createBezierWarp' });
-  }
+    /**
+     * Create a configured `Bezier Warp` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createBezierWarp(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createBezierWarp' });
+    }
 
-  /**
-   * Create a configured `Bulge` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createBulge(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createBulge' });
-  }
+    /**
+     * Create a configured `Bulge` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createBulge(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createBulge' });
+    }
 
-  /**
-   * Create a configured `Corner Pin` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createCornerPin(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createCornerPin' });
-  }
+    /**
+     * Create a configured `Corner Pin` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createCornerPin(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createCornerPin' });
+    }
 
-  /**
-   * Create a configured `Detail-preserving Upscale` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createDetailPreservingUpscale(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createDetailPreservingUpscale' });
-  }
+    /**
+     * Create a configured `Detail-preserving Upscale` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createDetailPreservingUpscale(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createDetailPreservingUpscale' });
+    }
 
-  /**
-   * Create a configured `Directional Smear` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createDirectionalSmear(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createDirectionalSmear' });
-  }
+    /**
+     * Create a configured `Directional Smear` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createDirectionalSmear(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createDirectionalSmear' });
+    }
 
-  /**
-   * Create a configured `Displacement Map` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createDisplacementMap(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createDisplacementMap' });
-  }
+    /**
+     * Create a configured `Displacement Map` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createDisplacementMap(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createDisplacementMap' });
+    }
 
-  /**
-   * Create a configured `Dual Lens Warp` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createDualLensWarp(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createDualLensWarp' });
-  }
+    /**
+     * Create a configured `Dual Lens Warp` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createDualLensWarp(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createDualLensWarp' });
+    }
 
-  /**
-   * Create a configured `Dual Split Warp` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createDualSplitWarp(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createDualSplitWarp' });
-  }
+    /**
+     * Create a configured `Dual Split Warp` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createDualSplitWarp(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createDualSplitWarp' });
+    }
 
-  /**
-   * Create a configured `Flexible Bend` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createFlexibleBend(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createFlexibleBend' });
-  }
+    /**
+     * Create a configured `Flexible Bend` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createFlexibleBend(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createFlexibleBend' });
+    }
 
-  /**
-   * Create a configured `Lens Distortion` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createLensDistortion(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createLensDistortion' });
-  }
+    /**
+     * Create a configured `Lens Distortion` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createLensDistortion(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createLensDistortion' });
+    }
 
-  /**
-   * Create a configured `Liquify` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createLiquify(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createLiquify' });
-  }
+    /**
+     * Create a configured `Liquify` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createLiquify(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createLiquify' });
+    }
 
-  /**
-   * Create a configured `Magnify` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createMagnify(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createMagnify' });
-  }
+    /**
+     * Create a configured `Magnify` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createMagnify(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createMagnify' });
+    }
 
-  /**
-   * Create a configured `Mesh Warp` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createMeshWarp(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createMeshWarp' });
-  }
+    /**
+     * Create a configured `Mesh Warp` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createMeshWarp(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createMeshWarp' });
+    }
 
-  /**
-   * Create a configured `Mirror` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createMirror(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createMirror' });
-  }
+    /**
+     * Create a configured `Mirror` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createMirror(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createMirror' });
+    }
 
-  /**
-   * Create a configured `Offset` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createOffset(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createOffset' });
-  }
+    /**
+     * Create a configured `Offset` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createOffset(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createOffset' });
+    }
 
-  /**
-   * Create a configured `Optics Compensation` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createOpticsCompensation(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createOpticsCompensation' });
-  }
+    /**
+     * Create a configured `Optics Compensation` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createOpticsCompensation(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createOpticsCompensation' });
+    }
 
-  /**
-   * Create a configured `Organic Displacement` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createOrganicDisplacement(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createOrganicDisplacement' });
-  }
+    /**
+     * Create a configured `Organic Displacement` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createOrganicDisplacement(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createOrganicDisplacement' });
+    }
 
-  /**
-   * Create a configured `Page Curl` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createPageCurl(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createPageCurl' });
-  }
+    /**
+     * Create a configured `Page Curl` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createPageCurl(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createPageCurl' });
+    }
 
-  /**
-   * Create a configured `Perspective Pin` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createPerspectivePin(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createPerspectivePin' });
-  }
+    /**
+     * Create a configured `Perspective Pin` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createPerspectivePin(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createPerspectivePin' });
+    }
 
-  /**
-   * Create a configured `Polar Coordinates` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createPolarCoordinates(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createPolarCoordinates' });
-  }
+    /**
+     * Create a configured `Polar Coordinates` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createPolarCoordinates(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createPolarCoordinates' });
+    }
 
-  /**
-   * Create a configured `Pulsed Ripple` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createPulsedRipple(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createPulsedRipple' });
-  }
+    /**
+     * Create a configured `Pulsed Ripple` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createPulsedRipple(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createPulsedRipple' });
+    }
 
-  /**
-   * Create a configured `Puppet` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createPuppet(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createPuppet' });
-  }
+    /**
+     * Create a configured `Puppet` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createPuppet(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createPuppet' });
+    }
 
-  /**
-   * Create a configured `Reshape` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createReshape(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createReshape' });
-  }
+    /**
+     * Create a configured `Reshape` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createReshape(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createReshape' });
+    }
 
-  /**
-   * Create a configured `Ripple` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createRipple(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createRipple' });
-  }
+    /**
+     * Create a configured `Ripple` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createRipple(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createRipple' });
+    }
 
-  /**
-   * Create a configured `Rolling Shutter Repair` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createRollingShutterRepair(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createRollingShutterRepair' });
-  }
+    /**
+     * Create a configured `Rolling Shutter Repair` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createRollingShutterRepair(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createRollingShutterRepair' });
+    }
 
-  /**
-   * Create a configured `Scaled Tiles` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createScaledTiles(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createScaledTiles' });
-  }
+    /**
+     * Create a configured `Scaled Tiles` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createScaledTiles(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createScaledTiles' });
+    }
 
-  /**
-   * Create a configured `Slant` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createSlant(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createSlant' });
-  }
+    /**
+     * Create a configured `Slant` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createSlant(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createSlant' });
+    }
 
-  /**
-   * Create a configured `Smear` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createSmear(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createSmear' });
-  }
+    /**
+     * Create a configured `Smear` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createSmear(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createSmear' });
+    }
 
-  /**
-   * Create a configured `Spherize` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createSpherize(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createSpherize' });
-  }
+    /**
+     * Create a configured `Spherize` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createSpherize(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createSpherize' });
+    }
 
-  /**
-   * Create a configured `Split Warp` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createSplitWarp(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createSplitWarp' });
-  }
+    /**
+     * Create a configured `Split Warp` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createSplitWarp(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createSplitWarp' });
+    }
 
-  /**
-   * Create a configured `Tile Grid` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createTileGrid(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createTileGrid' });
-  }
+    /**
+     * Create a configured `Tile Grid` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createTileGrid(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createTileGrid' });
+    }
 
-  /**
-   * Create a configured `Transform` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createTransform(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createTransform' });
-  }
+    /**
+     * Create a configured `Transform` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createTransform(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createTransform' });
+    }
 
-  /**
-   * Create a configured `Turbulent Displace` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createTurbulentDisplace(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createTurbulentDisplace' });
-  }
+    /**
+     * Create a configured `Turbulent Displace` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createTurbulentDisplace(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createTurbulentDisplace' });
+    }
 
-  /**
-   * Create a configured `Twirl` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createTwirl(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createTwirl' });
-  }
+    /**
+     * Create a configured `Twirl` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createTwirl(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createTwirl' });
+    }
 
-  /**
-   * Create a configured `Twirl (Legacy)` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createTwirlLegacy(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createTwirlLegacy' });
-  }
+    /**
+     * Create a configured `Twirl (Legacy)` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createTwirlLegacy(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createTwirlLegacy' });
+    }
 
-  /**
-   * Create a configured `Two-Point Bend` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createTwoPointBend(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createTwoPointBend' });
-  }
+    /**
+     * Create a configured `Two-Point Bend` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createTwoPointBend(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createTwoPointBend' });
+    }
 
-  /**
-   * Create a configured `Warp` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createWarp(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createWarp' });
-  }
+    /**
+     * Create a configured `Warp` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createWarp(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createWarp' });
+    }
 
-  /**
-   * Create a configured `Warp Stabilizer` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createWarpStabilizer(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createWarpStabilizer' });
-  }
+    /**
+     * Create a configured `Warp Stabilizer` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createWarpStabilizer(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createWarpStabilizer' });
+    }
 
-  /**
-   * Create a configured `Wave Warp` Distort effect model with EffectCraft's parameters and defaults.
-   */
-  static createWaveWarp(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'DistortEffects.createWaveWarp' });
-  }
+    /**
+     * Create a configured `Wave Warp` Distort effect model with EffectCraft's parameters and defaults.
+     */
+    static createWaveWarp(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'DistortEffects.createWaveWarp' });
+    }
 }

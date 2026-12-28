@@ -27,6 +27,8 @@ def main() -> None:
 
     subdivision = Subdivision
 
+    # Split a sprite into a grid of smaller sprites, so each piece can be projected on its own (for
+    # 3D or warps).
     subdivided = attempt(
         "Subdivision.sprite",
         lambda: subdivision.sprite(

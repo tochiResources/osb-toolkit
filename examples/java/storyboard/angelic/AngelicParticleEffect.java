@@ -347,6 +347,8 @@ final class AngelicParticleEffect {
         Layer2d layer = generator.getLayer2d(layerName, options.osbLayer());
 
         for (int index = 0; index < options.particleCount(); index++) {
+            // Spawn at a random point around the emitter and fly at the emitter's angle, give or
+            // take half its spread.
             double spawnAngle = generator.random(0.0, PI * 2.0);
             double spawnDistance = sqrt(generator.random(0.0, 1.0)) * options.spawnSpread();
 
@@ -410,6 +412,8 @@ final class AngelicParticleEffect {
                     getOriginVector(options.origin(), bitmapWidth, bitmapHeight);
 
             Vector2 size = new Vector2(bitmapWidth * scaleX, bitmapHeight * scaleY);
+
+            // Skip a particle whose whole flight stays off screen.
             boolean visible = false;
 
             for (double time = 0.0; time < loopDuration; time += 200.0) {
@@ -431,6 +435,7 @@ final class AngelicParticleEffect {
             Color4 color = options.color();
 
             if (options.colorVariance() > 0.0) {
+                // Vary the saturation and lightness around the base color, keeping the hue.
                 double variance = clamp(options.colorVariance(), 0.0, 1.0);
                 Vector4 hsl = toHsl(color);
                 double sMin = max(0.0, hsl.getY() - variance * 0.5);

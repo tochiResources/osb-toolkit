@@ -1882,12 +1882,12 @@ const result = node3d.orientation(time, orientation);
 const result = node3d.orientation(startTime, endTime, startOrientation, endOrientation);
 const result = node3d.orientation(easing, startTime, endTime, startOrientation, endOrientation);
 const result = node3d.orientation(
-  easing,
-  startTime,
-  endTime,
-  startOrientation,
-  endOrientation,
-  options
+    easing,
+    startTime,
+    endTime,
+    startOrientation,
+    endOrientation,
+    options
 );
 ```
 

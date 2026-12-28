@@ -38,22 +38,26 @@ fn storyboarding3d_reuses_the_storyboarding_surface() {
 
 #[test]
 fn drives_the_storyboard_through_the_bridge() {
-    let mut sb = Runtime::new(640.0, 480.0);
-    let handle = sb
-        .create_sprite("Foreground", "sb/dot.png", OsbOrigin::Centre)
+    let mut sb = Generator::new((640.0, 480.0));
+    let mut foreground = sb.get_layer("Foreground").unwrap();
+    let mut sprite = foreground
+        .create_sprite(CreateSpriteOptions::new(
+            "sb/dot.png".into(),
+            OsbOrigin::Centre,
+        ))
         .unwrap();
-    sb.move_(
-        &handle,
-        OsbEasing::None,
-        0.0,
-        1000.0,
-        Vector2::new(0.0, 0.0),
-        Vector2::new(100.0, 0.0),
-    )
-    .unwrap();
-    sb.flip_h(&handle, 0.0, 1000.0).unwrap();
-    sb.flip_v(&handle, 0.0, 1000.0).unwrap();
-    let state = sb.sprite_state_at(&handle, 500.0).unwrap();
+    sprite
+        .move_(
+            OsbEasing::None,
+            0.0,
+            1000.0,
+            Vector2::new(0.0, 0.0),
+            Vector2::new(100.0, 0.0),
+        )
+        .unwrap();
+    sprite.flip_h(0.0, 1000.0).unwrap();
+    sprite.flip_v(0.0, 1000.0).unwrap();
+    let state = sprite.state_at(500.0).unwrap();
     assert!((state.position.x - 50.0).abs() < 0.1);
     assert!(state.flip_h);
     assert!(state.flip_v);
@@ -62,16 +66,19 @@ fn drives_the_storyboard_through_the_bridge() {
 
 #[test]
 fn create_storyboard_scopes_the_runtime() {
-    let storyboard = osb_sdk::create_storyboard(|sb| {
-        let handle = sb.create_sprite("Foreground", "sb/dot.png", OsbOrigin::Centre)?;
-        sb.move_(
-            &handle,
-            OsbEasing::None,
-            0.0,
-            1000.0,
-            Vector2::new(0.0, 0.0),
-            Vector2::new(100.0, 0.0),
-        )?;
+    let storyboard = create_storyboard(|sb| {
+        sb.get_layer("Foreground")?
+            .create_sprite(CreateSpriteOptions::new(
+                "sb/dot.png".into(),
+                OsbOrigin::Centre,
+            ))?
+            .move_(
+                OsbEasing::None,
+                0.0,
+                1000.0,
+                Vector2::new(0.0, 0.0),
+                Vector2::new(100.0, 0.0),
+            )?;
         sb.storyboard()
     })
     .unwrap();
@@ -105,7 +112,7 @@ fn create_storyboard_scopes_the_runtime() {
     assert_eq!(value["sortIndex"], 7.0);
     assert!(value.get("index").is_none());
 
-    let custom = osb_sdk::create_storyboard_with(
+    let custom = create_storyboard_with(
         osb_sdk::StoryboardOptions {
             context: osb_sdk::osb_client::GeneratorContextOptions {
                 width: Some(800.0),
@@ -118,18 +125,22 @@ fn create_storyboard_scopes_the_runtime() {
     )
     .unwrap();
     assert!(custom.layers.iter().all(|layer| layer.sprites.is_empty()));
-    let sized = osb_sdk::create_storyboard_with((800.0, 600.0), |sb| sb.storyboard()).unwrap();
+    let sized = create_storyboard_with((800.0, 600.0), |sb| sb.storyboard()).unwrap();
     assert!(sized.layers.iter().all(|layer| layer.sprites.is_empty()));
-    let wide = osb_sdk::create_storyboard_with(800.0, |sb| sb.storyboard()).unwrap();
+    let wide = create_storyboard_with(800.0, |sb| sb.storyboard()).unwrap();
     assert!(wide.layers.iter().all(|layer| layer.sprites.is_empty()));
 
-    let kept = osb_sdk::create_storyboard_with(
+    let kept = create_storyboard_with(
         osb_sdk::StoryboardOptions {
             dispose: false,
             ..Default::default()
         },
         |sb| {
-            sb.create_sprite("Foreground", "sb/kept.png", OsbOrigin::Centre)?;
+            sb.get_layer("Foreground")?
+                .create_sprite(CreateSpriteOptions::new(
+                    "sb/kept.png".into(),
+                    OsbOrigin::Centre,
+                ))?;
             sb.storyboard()
         },
     )
@@ -146,14 +157,14 @@ fn create_storyboard_scopes_the_runtime() {
 
     fn assert_disposable<T: osb_sdk::Disposable>() {}
     assert_disposable::<osb_sdk::Runtime>();
-    assert_disposable::<osb_sdk::Generator>();
+    assert_disposable::<Generator>();
 
     let failed: Result<osb_sdk::models::Storyboard, _> =
-        osb_sdk::create_storyboard(|sb| sb.get_layer(999usize).map(|_| unreachable!()));
+        create_storyboard(|sb| sb.get_layer(999).map(|_| unreachable!()));
     assert!(failed.is_err());
 
     let panicked = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let _ = osb_sdk::create_storyboard(|_runtime| -> Result<(), osb_sdk::Error> {
+        let _ = create_storyboard(|_generator| -> Result<(), osb_sdk::Error> {
             panic!("callback panic");
         });
     }));
@@ -162,11 +173,22 @@ fn create_storyboard_scopes_the_runtime() {
 
 #[test]
 fn resolves_layers_by_name_or_index_through_get_layer() {
-    let mut sb = Runtime::new(640.0, 480.0);
+    let mut sb = Generator::new((640.0, 480.0));
+    let overlay = |name: &str, osb_layer: OsbLayer| LayerHandleOptions {
+        name: Some(name.into()),
+        osb_layer: Some(osb_layer),
+        ..LayerHandleOptions::default()
+    };
     let lyrics = sb
-        .get_layer_with_osb_layer("Lyrics", Some(OsbLayer::Overlay))
-        .unwrap();
-    sb.create_sprite("Lyrics", "sb/lyrics.png", OsbOrigin::Centre)
+        .get_layer(overlay("Lyrics", OsbLayer::Overlay))
+        .unwrap()
+        .handle();
+    sb.get_layer("Lyrics")
+        .unwrap()
+        .create_sprite(CreateSpriteOptions::new(
+            "sb/lyrics.png".into(),
+            OsbOrigin::Centre,
+        ))
         .unwrap();
     let storyboard = sb.storyboard().unwrap();
     let created = storyboard
@@ -177,9 +199,11 @@ fn resolves_layers_by_name_or_index_through_get_layer() {
     assert_eq!(created.osb_layer, OsbLayer::Overlay);
     assert_eq!(created.sprites.len(), 1);
 
+    // Asking again for an existing layer keeps its original osu! layer.
     let again = sb
-        .get_layer_with_osb_layer("Lyrics", Some(OsbLayer::Pass))
-        .unwrap();
+        .get_layer(overlay("Lyrics", OsbLayer::Pass))
+        .unwrap()
+        .handle();
     assert_eq!(lyrics.layer, again.layer);
     let storyboard = sb.storyboard().unwrap();
     let lyrics_layer = storyboard
@@ -190,11 +214,13 @@ fn resolves_layers_by_name_or_index_through_get_layer() {
     assert_eq!(lyrics_layer.osb_layer, OsbLayer::Overlay);
 
     let hud = sb
-        .get_layer_with_osb_layer("Hud", Some(OsbLayer::Pass))
-        .unwrap();
+        .get_layer(overlay("Hud", OsbLayer::Pass))
+        .unwrap()
+        .handle();
     let hud_again = sb
-        .get_layer_with_osb_layer("Hud", Some(OsbLayer::Fail))
-        .unwrap();
+        .get_layer(overlay("Hud", OsbLayer::Fail))
+        .unwrap()
+        .handle();
     let storyboard = sb.storyboard().unwrap();
     let hud_layer = storyboard
         .layers
@@ -204,94 +230,84 @@ fn resolves_layers_by_name_or_index_through_get_layer() {
     assert_eq!(hud_layer.osb_layer, OsbLayer::Pass);
     assert_eq!(hud.layer, hud_again.layer);
 
-    let background = sb.get_layer(0).unwrap();
-    let background_by_name = sb.get_layer("Background").unwrap();
+    let background = sb.get_layer(0).unwrap().handle();
+    let background_by_name = sb.get_layer("Background").unwrap().handle();
     assert_eq!(background.layer, background_by_name.layer);
-    let foreground = sb
-        .get_layer_with_osb_layer(0, Some(OsbLayer::Foreground))
-        .unwrap();
-    let foreground_by_name = sb.get_layer("Foreground").unwrap();
-    assert_eq!(foreground.layer, foreground_by_name.layer);
-    let foreground_handle = foreground;
-    let mut foreground = sb.group(foreground_handle);
+    let foreground_by_name = sb.get_layer("Foreground").unwrap().handle();
+    let mut foreground = sb.get_layer("Foreground").unwrap();
+    assert_eq!(foreground.handle().layer, foreground_by_name.layer);
     let sprite = foreground
-        .create_sprite("sb/indexed.png", OsbOrigin::Centre)
+        .create_sprite(CreateSpriteOptions::new(
+            "sb/indexed.png".into(),
+            OsbOrigin::Centre,
+        ))
+        .unwrap()
+        .sprite();
+    let mut named = foreground
+        .create_sprite(CreateSpriteOptions::new(
+            "sb/named.png".into(),
+            OsbOrigin::Centre,
+        ))
         .unwrap();
-    let named = foreground
-        .create_sprite("sb/named.png", OsbOrigin::Centre)
-        .unwrap();
-    assert_eq!(sprite.sprite, 0);
-    assert_eq!(named.sprite, 1);
-    let _: osb_sdk::models::OkResult = sb
-        .exec(serde_json::json!({
-            "op": "Sprite.setName",
-            "layer": named.layer,
-            "sprite": named.sprite,
-            "name": "named-dot"
-        }))
-        .unwrap();
-    let found: osb_sdk::models::LayerHandle = sb
-        .exec(serde_json::json!({ "op": "Generator.createGroup", "name": "Foreground" }))
-        .unwrap();
-    assert!(found.layer >= 0);
+    assert_eq!(sprite, 0);
+    assert_eq!(named.sprite(), 1);
+    named.set_name("named-dot".to_string()).unwrap();
+    assert!(sb.create_group("Foreground").unwrap().handle().layer >= 0);
 }
 
 #[test]
 fn nests_groups_through_the_object_facade() {
-    let mut sb = Runtime::new(640.0, 480.0);
+    let mut sb = Generator::new((640.0, 480.0));
     {
-        let group_handle = sb.get_layer("Group").unwrap();
-        let mut group = sb.group(group_handle);
+        let mut group = sb.get_layer("Group").unwrap();
         group
-            .create_sprite("sb/group.png", OsbOrigin::Centre)
+            .create_sprite(CreateSpriteOptions::new(
+                "sb/group.png".into(),
+                OsbOrigin::Centre,
+            ))
             .unwrap();
         let mut child = group.create_group().unwrap();
         child
-            .create_sprite("sb/child.png", OsbOrigin::Centre)
+            .create_sprite(CreateSpriteOptions::new(
+                "sb/child.png".into(),
+                OsbOrigin::Centre,
+            ))
             .unwrap();
-        child.set_reverse_depth(true).unwrap();
+        child.reverse_depth(true).unwrap();
         child.add_index(3.0).unwrap();
         child.add_index(-1.0).unwrap();
         let indexes = child.indexes().unwrap();
         assert_eq!(indexes.highest, 3.0);
         assert_eq!(indexes.lowest, -1.0);
-    }
-    assert_eq!(sb.sprite_count().unwrap(), 2);
-
-    {
-        let group_handle = sb.get_layer("Group").unwrap();
-        let group = sb.group(group_handle);
-        let child = group.handle();
-        sb.group_discard(&child).unwrap();
+        child.discard().unwrap();
     }
     assert_eq!(sb.sprite_count().unwrap(), 1);
 }
 
 #[test]
 fn group_transforms_reach_descendant_sprites() {
-    let mut sb = Runtime::new(640.0, 480.0);
-    let (handle, group_rotation) = {
-        let foreground_handle = sb.get_layer("Foreground").unwrap();
-        let mut foreground = sb.group(foreground_handle);
-        let mut group = foreground.create_group().unwrap();
-        group
-            .command(
-                "rotate",
-                OsbEasing::None,
-                0.0,
-                1000.0,
-                serde_json::json!(0.0),
-                serde_json::json!(std::f64::consts::FRAC_PI_2),
-            )
-            .unwrap();
-        let sprite = group
-            .create_sprite_at("sb/dot.png", OsbOrigin::Centre, Vector2::new(10.0, 0.0))
-            .unwrap();
-        let state = group.state_at(500.0).unwrap();
-        (sprite, state.rotation)
-    };
+    let mut sb = Generator::new((640.0, 480.0));
+    let mut foreground = sb.get_layer("Foreground").unwrap();
+    let mut group = foreground.create_group().unwrap();
+    group
+        .rotate(
+            OsbEasing::None,
+            0.0,
+            1000.0,
+            0.0,
+            std::f64::consts::FRAC_PI_2,
+        )
+        .unwrap();
+    let sprite = group
+        .create_sprite(CreateSpriteOptions {
+            position: Some(Vector2::new(10.0, 0.0)),
+            ..CreateSpriteOptions::new("sb/dot.png".into(), OsbOrigin::Centre)
+        })
+        .unwrap()
+        .sprite();
+    let group_rotation = group.state_at(500.0).unwrap().rotation;
     assert!((group_rotation - std::f64::consts::FRAC_PI_4).abs() < 1e-6);
-    let state = sb.sprite_state_at(&handle, 500.0).unwrap();
+    let state = group.get_sprite(sprite).unwrap().state_at(500.0).unwrap();
     assert!((state.position.x - 10.0 * std::f64::consts::FRAC_PI_4.cos()).abs() < 1e-6);
     assert!((state.position.y - 10.0 * std::f64::consts::FRAC_PI_4.sin()).abs() < 1e-6);
 }

@@ -11,6 +11,8 @@ int main() {
         osbtk::osb_client::ApplyEasingOptions easing;
         easing.easing = "InQuad";
         easing.t = 0.5;
+
+        // Evaluate a named easing, or a custom cubic bezier one, at a progress from 0 to 1.
         examples::print_field("eased", osbtk::osb_client::Easing::apply_easing(easing));
 
         osbtk::osb_client::EasingValueOptions custom;
@@ -23,6 +25,8 @@ int main() {
         origin_options.width = 100.0;
         origin_options.height = 100.0;
 
+        // Origins: the offset an origin puts on a sprite of a given size, and whether a sprite is
+        // on screen.
         const osbtk::sdk::Vector2 origin_vector =
             osbtk::osb_client::Origin::get_origin_vector(origin_options);
 

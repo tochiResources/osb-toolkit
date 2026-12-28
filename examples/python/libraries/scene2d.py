@@ -35,6 +35,7 @@ from osbtk.models import (
 
 def main() -> None:
     with Generator() as generator, Scene2dClient() as scene_client:
+        # A 2D scene is a tree of nodes; each passes its transform on to its children.
         root = scene_client.create_node(Node2dCreateOptions(layer=OsbLayer.FOREGROUND, name="root"))
         sprite = scene_client.get_layer2d("main").create_sprite("sb/dot.png", OsbOrigin.CENTRE)
 
@@ -68,6 +69,8 @@ def main() -> None:
 
         with Scene2dClient(scene) as bound:
             time_range = bound.time_range()
+
+        # Bake the scene into storyboard sprites.
         baked = generator.generate_scene(Scene(scene2d=scene))
 
         print(

@@ -7,45 +7,45 @@ import { invoke } from '../wasm.js';
  * Stateless `Text` bridge operations.
  */
 export class Text {
-  /**
-   * Create a reusable text style (font, size, color, spacing, direction, alignment, wrapping, padding and image effects) with defaults filled in.
-   */
-  static createStyle(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Text.createStyle' });
-  }
+    /**
+     * Create a reusable text style (font, size, color, spacing, direction, alignment, wrapping, padding and image effects) with defaults filled in.
+     */
+    static createStyle(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Text.createStyle' });
+    }
 
-  /**
-   * Lay out text against a bitmap glyph atlas and return positioned glyphs.
-   */
-  static layout(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Text.layout' });
-  }
+    /**
+     * Lay out text against a bitmap glyph atlas and return positioned glyphs.
+     */
+    static layout(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Text.layout' });
+    }
 
-  /**
-   * Lay out a text and return its measured data (size, lines, baseline and every character's position and indices) without rendering.
-   */
-  static measure(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Text.measure' });
-  }
+    /**
+     * Lay out a text and return its measured data (size, lines, baseline and every character's position and indices) without rendering.
+     */
+    static measure(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Text.measure' });
+    }
 
-  /**
-   * Create a 3D text node ready to add to a scene from laid-out glyphs.
-   */
-  static plane(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Text.plane' });
-  }
+    /**
+     * Create a 3D text node ready to add to a scene from laid-out glyphs.
+     */
+    static plane(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Text.plane' });
+    }
 
-  /**
-   * Render a whole text into one image with a font, style and image effects.
-   */
-  static render(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Text.render' });
-  }
+    /**
+     * Render a whole text into one image with a font, style and image effects.
+     */
+    static render(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Text.render' });
+    }
 
-  /**
-   * Render each letter, word, sentence, line or paragraph of a text into its own image, reusing cached images with the same content hash.
-   */
-  static renderUnits(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Text.renderUnits' });
-  }
+    /**
+     * Render each letter, word, sentence, line or paragraph of a text into its own image, reusing cached images with the same content hash.
+     */
+    static renderUnits(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Text.renderUnits' });
+    }
 }

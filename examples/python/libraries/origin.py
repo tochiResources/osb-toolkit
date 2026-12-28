@@ -30,6 +30,7 @@ from osbtk.models import OsbOrigin, Vector2, Vector3
 def main() -> None:
     origin = Origin
 
+    # Resolve an origin to an anchor point (0 to 1 on each axis), in 2D and 3D.
     results = {
         "call": origin.call(
             HelperOptions(
@@ -42,9 +43,14 @@ def main() -> None:
                 },
             )
         ),
+
+        # The offset from a sprite's top-left corner to its origin point, for a sprite of the given
+        # size.
         "getOriginVector": origin.get_origin_vector(
             OriginGetOriginVectorOptions(origin=OsbOrigin.CENTRE, width=100, height=100)
         ),
+
+        # Whether a sprite at a position, size and rotation shows on the widescreen playfield.
         "inScreenBounds": origin.in_screen_bounds(
             OriginInScreenBoundsOptions(
                 origin=Vector2(x=50, y=50),

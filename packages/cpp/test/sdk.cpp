@@ -5,6 +5,7 @@
 #include <iostream>
 #include <string>
 
+#include "osbtk_osb_client.hpp"
 #include "osbtk_sdk.hpp"
 
 namespace fs = std::filesystem;
@@ -77,43 +78,39 @@ int main() {
         return fail("easing: " + std::to_string(eased));
     }
 
-    int created = osbtk::sdk::create_storyboard(lib, [](osbtk::sdk::Runtime& sb) {
-        return sb.create_sprite("Foreground", "sb/dot.png").sprite;
+    using osbtk::osb_client::Generator;
+    using osbtk::sdk::OsbOrigin;
+    int created = osbtk::osb_client::create_storyboard(lib, [](Generator& sb) {
+        return sb.get_layer("Foreground").create_sprite("sb/dot.png", OsbOrigin::Centre).sprite();
     });
     if (created < 0) {
         return fail("create_storyboard result");
     }
-    osbtk::sdk::StoryboardOptions options;
+    osbtk::osb_client::StoryboardOptions options;
     options.width = 800.0;
     options.height = 600.0;
-    int custom = osbtk::sdk::create_storyboard(lib, options, [](osbtk::sdk::Runtime& sb) {
+    int custom = osbtk::osb_client::create_storyboard(lib, options, [](Generator& sb) {
         return sb.sprite_count();
     });
     if (custom != 0) {
         return fail("create_storyboard options");
     }
-    int positioned = osbtk::sdk::create_storyboard(lib, 320.0, 240.0, [](osbtk::sdk::Runtime& sb) {
-        return sb.sprite_count();
-    });
-    if (positioned != 0) {
-        return fail("create_storyboard positional overload");
-    }
-    osbtk::sdk::StoryboardOptions keep_options;
+    osbtk::osb_client::StoryboardOptions keep_options;
     keep_options.dispose = false;
-    osbtk::sdk::Runtime* kept_runtime = nullptr;
-    int kept_count = osbtk::sdk::create_storyboard(lib, keep_options, [&](osbtk::sdk::Runtime& sb) {
-        kept_runtime = &sb;
-        sb.create_sprite("Foreground", "sb/kept.png");
+    Generator* kept_generator = nullptr;
+    int kept_count = osbtk::osb_client::create_storyboard(lib, keep_options, [&](Generator& sb) {
+        kept_generator = &sb;
+        sb.get_layer("Foreground").create_sprite("sb/kept.png", OsbOrigin::Centre);
         return sb.sprite_count();
     });
-    if (kept_runtime == nullptr || kept_count != 1 || kept_runtime->sprite_count() != 1) {
+    if (kept_generator == nullptr || kept_count != 1 || kept_generator->sprite_count() != 1) {
         return fail("create_storyboard dispose=false");
     }
-    delete kept_runtime;
+    delete kept_generator;
     bool callback_threw = false;
     try {
-        osbtk::sdk::create_storyboard(lib, [](osbtk::sdk::Runtime& sb) {
-            sb.create_sprite("Foreground", "sb/throw.png");
+        osbtk::osb_client::create_storyboard(lib, [](Generator& sb) {
+            sb.get_layer("Foreground").create_sprite("sb/throw.png", OsbOrigin::Centre);
             throw std::runtime_error("callback failure");
         });
     } catch (const std::runtime_error&) {
@@ -245,42 +242,37 @@ int main() {
         return fail("media error not surfaced");
     }
 
-    class Pulse : public osbtk::sdk::Generator {
-    public:
-        using Generator::Generator;
-        void generate() override { create_sprite("Foreground", "sb/dot.png"); }
-    };
-    Pulse effect(lib);
-    effect.generate();
-    if (effect.sprite_count() != 1) {
-        return fail("generator sprite count");
-    }
-
-    osbtk::sdk::Layer layer = effect.get_layer("Foreground");
-    osbtk::sdk::Sprite sprite = layer.create_sprite("sb/dot.png");
-    sprite.move(osbtk::sdk::OsbEasing::None, 0.0, 1000.0, {0.0, 0.0}, {100.0, 0.0})
-        .start_loop_group(1000.0, 2.0)
-        .fade(0.0, 100.0, 0.0, 1.0)
-        .fade(200.0, 1.0)
-        .end_group();
-    if (std::abs(sprite.position_at(500.0).x - 50.0) > 0.1) {
+    Generator effect(lib);
+    osbtk::osb_client::Layer layer = effect.get_layer("Foreground");
+    osbtk::osb_client::Sprite sprite = layer.create_sprite("sb/dot.png", OsbOrigin::Centre);
+    sprite.move(osbtk::sdk::OsbEasing::None, 0.0, 1000.0, {0.0, 0.0}, {100.0, 0.0});
+    sprite.start_loop_group(1000.0, 2.0);
+    sprite.fade(osbtk::sdk::OsbEasing::None, 0.0, 100.0, 0.0, 1.0);
+    sprite.end_group();
+    if (std::abs(sprite.state_at(osbtk::osb_client::SpriteTimeOptions{500.0}).position.x - 50.0) > 0.1) {
         return fail("sprite position");
     }
+    sprite.flip_h(0.0, 1000.0);
+    sprite.additive(0.0, 1000.0);
+    if (!sprite.state_at(osbtk::osb_client::SpriteTimeOptions{500.0}).additive) {
+        return fail("sprite additive");
+    }
 
-    osbtk::sdk::Sprite cubic_sprite = effect.get_layer("Anchor").create_sprite("sb/dot.png");
+    osbtk::osb_client::Sprite cubic_sprite = effect.get_layer("Anchor").create_sprite("sb/dot.png", OsbOrigin::Centre);
     cubic_sprite.fade(osbtk::sdk::CubicBezierEasing(0.42, 0.0, 0.58, 1.0, 2.0), 0.0, 1000.0, 0.0, 1.0);
-    cubic_sprite.move_x({0.42, 0.0, 0.58, 1.0}, 0.0, 1000.0, 0.0, 1.0);
-    if (cubic_sprite.opacity_at(250.0) >= 0.05) {
+    cubic_sprite.move_x(osbtk::sdk::CubicBezierEasing(0.42, 0.0, 0.58, 1.0), 0.0, 1000.0, 0.0, 1.0);
+    osbtk::sdk::SpriteState cubic_state = cubic_sprite.state_at(osbtk::osb_client::SpriteTimeOptions{250.0});
+    if (cubic_state.opacity >= 0.05) {
         return fail("amplified cubic opacity");
     }
-    if (cubic_sprite.position_at(250.0).x <= 0.12 || cubic_sprite.position_at(250.0).x >= 0.13) {
+    if (cubic_state.position.x <= 0.12 || cubic_state.position.x >= 0.13) {
         return fail("inline cubic position");
     }
 
-    osbtk::sdk::Sprite anchored = effect.get_layer("Anchor").create_sprite("sb/dot.png");
+    osbtk::osb_client::Sprite anchored = effect.get_layer("Anchor").create_sprite("sb/dot.png", OsbOrigin::Centre);
     anchored.anchor(osbtk::sdk::OsbEasing::None, 0.0, 1000.0, {0.0, 0.0}, {100.0, 50.0});
-    if (std::abs(anchored.anchor_at(500.0).x - 50.0) > 0.1 ||
-        std::abs(anchored.anchor_at(500.0).y - 25.0) > 0.1) {
+    osbtk::sdk::Vector2 anchor = anchored.state_at(osbtk::osb_client::SpriteTimeOptions{500.0}).anchor;
+    if (std::abs(anchor.x - 50.0) > 0.1 || std::abs(anchor.y - 25.0) > 0.1) {
         return fail("sprite anchor");
     }
 
@@ -305,14 +297,16 @@ int main() {
         return fail("storyboard foreground layer");
     }
 
-    osbtk::sdk::Layer group = effect.get_layer("Group");
-    group.create_sprite("sb/group.png");
-    osbtk::sdk::Layer child = group.create_group();
-    child.create_sprite("sb/child.png");
+    osbtk::osb_client::Layer group = effect.get_layer("Group");
+    group.create_sprite("sb/group.png", OsbOrigin::Centre);
+    osbtk::osb_client::Group child = group.create_group();
+    child.create_sprite("sb/child.png", OsbOrigin::Centre);
     if (effect.sprite_count() != before + 2) {
         return fail("group sprite count");
     }
-    child.set_reverse_depth(true).add_index(3).add_index(-1);
+    child.reverse_depth(true);
+    child.add_index(3.0);
+    child.add_index(-1.0);
     auto indexes = child.indexes();
     if (indexes.at("highest").number() != 3.0 || indexes.at("lowest").number() != -1.0) {
         return fail("group indexes");
@@ -327,14 +321,6 @@ int main() {
     }
     if (!client.in_screen_bounds({427.0, 240.0}, {100.0, 100.0}, 0.0, {50.0, 50.0})) {
         return fail("in screen bounds");
-    }
-
-    osbtk::sdk::Runtime sb(lib);
-    osbtk::sdk::Handle handle = sb.create_sprite("Foreground", "sb/dot.png");
-    sb.move(handle, 0.0, 1000.0, {0.0, 0.0}, {100.0, 0.0});
-    osbtk::sdk::SpriteState state = sb.sprite_state_at(handle, 500.0);
-    if (state.position.x < 49.9 || state.position.x > 50.1) {
-        return fail("runtime state x: " + std::to_string(state.position.x));
     }
 
     osbtk::sdk::Scene3d::Helpers::Channel channel;

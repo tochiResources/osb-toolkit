@@ -729,6 +729,13 @@ fn export_storyboard_video_segment(
     request: &StoryboardVideoRequest,
 ) -> Result<(MediaInfo, ExportedSegment), String> {
     if request.ffmpeg_path.is_none() {
+        // A configured ffmpeg with a working hardware encoder beats the CPU encoder.
+        let configured = crate::tools::tools().ffmpeg;
+        if let Some(ffmpeg) = configured.as_deref().filter(|path| !path.trim().is_empty()) {
+            if crate::hwenc::auto_codec(request, Path::new(ffmpeg)).is_some() {
+                return export_storyboard_video_with_ffmpeg(request);
+            }
+        }
         if crate::native_video::handles(request) {
             let frames = StoryboardFrames::new(request)?;
             let segment = frames.exported_segment(&request.output);
@@ -754,6 +761,17 @@ fn export_storyboard_video_with_ffmpeg(
     request: &StoryboardVideoRequest,
 ) -> Result<(MediaInfo, ExportedSegment), String> {
     let ffmpeg = crate::tools::ffmpeg(request.ffmpeg_path.as_deref())?;
+    let hardware;
+    let request = match crate::hwenc::auto_codec(request, &ffmpeg) {
+        Some(codec) => {
+            hardware = StoryboardVideoRequest {
+                codec: Some(codec),
+                ..request.clone()
+            };
+            &hardware
+        }
+        None => request,
+    };
     let frames = StoryboardFrames::new(request)?;
     let segment = frames.exported_segment(&request.output);
     if let Some(parent) = Path::new(&request.output).parent() {
@@ -776,12 +794,17 @@ fn export_storyboard_video_with_ffmpeg(
     let mut written = Ok(());
     let total = frames.frame_count();
     osb_core::progress::report("encode", 0.0, Some(total as f64));
-    for index in 0..total {
-        if let Err(error) = stdin.write_all(&frames.render(index)) {
-            written = Err(format!("ffmpeg: {error}"));
-            break;
-        }
-        osb_core::progress::report("encode", (index + 1) as f64, Some(total as f64));
+    if let Err(error) = crate::prefetch::for_each_frame(
+        total,
+        true,
+        &|index| frames.render(index),
+        |index, rgba| {
+            stdin.write_all(&rgba)?;
+            osb_core::progress::report("encode", (index + 1) as f64, Some(total as f64));
+            Ok::<(), std::io::Error>(())
+        },
+    ) {
+        written = Err(format!("ffmpeg: {error}"));
     }
     drop(stdin);
     let output = child

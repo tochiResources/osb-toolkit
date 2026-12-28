@@ -45,6 +45,8 @@ public static class Media
                     ).Width
             );
 
+            // Media helpers use ffmpeg: file info, frame extraction, encoding frames to video and
+            // extracting audio.
             object info = ExampleHelpers.Attempt(
                 "Media.info",
                 () => tochiRes.osbTK.Client.Libraries.Media.Info(shapeOutput).Format
@@ -90,6 +92,7 @@ public static class Media
                 }
             );
 
+            // Render storyboard text to a video, here only its first 0.1 s at 2 frames per second.
             object storyboard = ExampleHelpers.Attempt(
                 "Media.exportStoryboardVideo",
                 () =>

@@ -26,6 +26,8 @@ int main() {
         examples::TempDir temp("libraries-procedural");
         const std::string shape_output = temp.file("shape.png");
 
+        // Generate procedural sprite pieces from a source image: here a 2x2 grid projected through
+        // the camera, written to the output folder.
         const auto procedural = examples::attempt("Procedural.generate", [&] {
             osbtk::osb_client::RenderShapesOptions render;
             render.width = 32;
@@ -91,24 +93,28 @@ int main() {
         osbtk::osb_client::Client client(lib);
         examples::TempDir temp("libraries-procedural");
         const std::string shape_output = temp.file("shape.png");
+```
 
-        const auto procedural = examples::attempt("Procedural.generate", [&] {
-            osbtk::osb_client::RenderShapesOptions render;
-            render.width = 32;
-            render.height = 32;
-            render.output = shape_output;
-            osbtk::osb_client::Shape shape;
-            shape.kind = "Rect";
-            shape.center = {16.0, 16.0};
-            shape.size = {16.0, 16.0};
-            osbtk::osb_client::RgbaColor fill;
-            fill.r = 255;
-            fill.g = 80;
-            fill.b = 40;
-            fill.a = 255;
-            shape.fill = fill;
-            render.shapes.push_back(shape);
-            osbtk::osb_client::ImageGen::render_shapes(render);
+Generate procedural sprite pieces from a source image: here a 2x2 grid projected through the camera, written to the output folder.
+
+```cpp
+const auto procedural = examples::attempt("Procedural.generate", [&] {
+    osbtk::osb_client::RenderShapesOptions render;
+    render.width = 32;
+    render.height = 32;
+    render.output = shape_output;
+    osbtk::osb_client::Shape shape;
+    shape.kind = "Rect";
+    shape.center = {16.0, 16.0};
+    shape.size = {16.0, 16.0};
+    osbtk::osb_client::RgbaColor fill;
+    fill.r = 255;
+    fill.g = 80;
+    fill.b = 40;
+    fill.a = 255;
+    shape.fill = fill;
+    render.shapes.push_back(shape);
+    osbtk::osb_client::ImageGen::render_shapes(render);
 ```
 
 The generated C++ option struct stores `projection` as a string; send the tagged projection object directly through the public bridge.

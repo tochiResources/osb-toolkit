@@ -35,10 +35,13 @@ from osbtk.models import (
 
 def main() -> None:
     with Generator() as generator, Scene3dClient() as scene_client:
+        # A 3D scene is a tree of nodes; each passes its transform on to its children.
         node = scene_client.create_node(
             Node3dCreateOptions(layer=OsbLayer.FOREGROUND, name="root3d")
         )
 
+        # Leaves come from one of the scene's 3D layers and are projected through the camera when
+        # baked.
         sprite = scene_client.get_layer3d("main").create_sprite("sb/dot3d.png", 4)
         line = scene_client.get_layer3d("main").create_line("sb/line3d.png")
         triangle = scene_client.get_layer3d("main").create_triangle("sb/tri3d.png")
@@ -62,6 +65,8 @@ def main() -> None:
 
         with Scene3dClient(scene) as bound:
             time_range = bound.time_range()
+
+        # Bake the scene into storyboard sprites.
         baked = generator.generate_scene(Scene(scene3d=scene))
 
     print(

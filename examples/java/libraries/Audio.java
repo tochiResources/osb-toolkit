@@ -25,6 +25,7 @@ public final class Audio {
                     generator -> {
                         var audio = generator.createAudio();
 
+                        // The audio spectrum (FFT) of a file, reduced to a few magnitudes.
                         Object audioFft =
                                 Examples.attempt(
                                         "Audio.fft",
@@ -40,6 +41,7 @@ public final class Audio {
                                                     "magnitudes", result.getMagnitudes().size());
                                         });
 
+                        // The frequency, in Hz, that the FFT bins are measured against.
                         Object audioFrequency =
                                 Examples.attempt(
                                         "Audio.getFftFrequency",

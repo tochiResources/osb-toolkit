@@ -28,6 +28,7 @@ public final class Optimize {
                         .deduplicateSprites(false)
                         .sortSprites(false);
 
+        // Each flag turns on one optimization pass; the rest stay off for this example.
         OptimizeResult optimizedOsb = moe.tochi.osbtk.client.libraries.Optimize.optimizeOsb(
                 Examples.OSB, optimizeOptions);
 
@@ -47,6 +48,7 @@ public final class Optimize {
                         ExportStoryboardOptions.builder()
                                 .exportSettings(new ExportSettings().useFloatForMove(true)));
 
+        // `optimizeStoryboard` optimizes a storyboard object and writes it as `.osb` text.
         OptimizeResult optimizedStoryboard =
                 moe.tochi.osbtk.client.libraries.Optimize.optimizeStoryboard(
                         emptyStoryboard,

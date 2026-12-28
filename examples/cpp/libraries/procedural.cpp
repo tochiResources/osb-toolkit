@@ -8,6 +8,8 @@ int main() {
         examples::TempDir temp("libraries-procedural");
         const std::string shape_output = temp.file("shape.png");
 
+        // Generate procedural sprite pieces from a source image: here a 2x2 grid projected through
+        // the camera, written to the output folder.
         const auto procedural = examples::attempt("Procedural.generate", [&] {
             osbtk::osb_client::RenderShapesOptions render;
             render.width = 32;

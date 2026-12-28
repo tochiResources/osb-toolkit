@@ -7,94 +7,94 @@ import { invoke } from '../wasm.js';
  * Stateless `ChannelEffects` bridge operations.
  */
 export class ChannelEffects {
-  /**
-   * Create a configured `Arithmetic` Channel effect model with EffectCraft's parameters and defaults.
-   */
-  static createArithmetic(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ChannelEffects.createArithmetic' });
-  }
+    /**
+     * Create a configured `Arithmetic` Channel effect model with EffectCraft's parameters and defaults.
+     */
+    static createArithmetic(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ChannelEffects.createArithmetic' });
+    }
 
-  /**
-   * Create a configured `Blend` Channel effect model with EffectCraft's parameters and defaults.
-   */
-  static createBlend(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ChannelEffects.createBlend' });
-  }
+    /**
+     * Create a configured `Blend` Channel effect model with EffectCraft's parameters and defaults.
+     */
+    static createBlend(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ChannelEffects.createBlend' });
+    }
 
-  /**
-   * Create a configured `Calculations` Channel effect model with EffectCraft's parameters and defaults.
-   */
-  static createCalculations(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ChannelEffects.createCalculations' });
-  }
+    /**
+     * Create a configured `Calculations` Channel effect model with EffectCraft's parameters and defaults.
+     */
+    static createCalculations(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ChannelEffects.createCalculations' });
+    }
 
-  /**
-   * Create a configured `Channel Combiner` Channel effect model with EffectCraft's parameters and defaults.
-   */
-  static createChannelCombiner(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ChannelEffects.createChannelCombiner' });
-  }
+    /**
+     * Create a configured `Channel Combiner` Channel effect model with EffectCraft's parameters and defaults.
+     */
+    static createChannelCombiner(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ChannelEffects.createChannelCombiner' });
+    }
 
-  /**
-   * Create a configured `Compound Arithmetic` Channel effect model with EffectCraft's parameters and defaults.
-   */
-  static createCompoundArithmetic(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ChannelEffects.createCompoundArithmetic' });
-  }
+    /**
+     * Create a configured `Compound Arithmetic` Channel effect model with EffectCraft's parameters and defaults.
+     */
+    static createCompoundArithmetic(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ChannelEffects.createCompoundArithmetic' });
+    }
 
-  /**
-   * Create a configured `Invert` Channel effect model with EffectCraft's parameters and defaults.
-   */
-  static createInvert(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ChannelEffects.createInvert' });
-  }
+    /**
+     * Create a configured `Invert` Channel effect model with EffectCraft's parameters and defaults.
+     */
+    static createInvert(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ChannelEffects.createInvert' });
+    }
 
-  /**
-   * Create a configured `Minimax` Channel effect model with EffectCraft's parameters and defaults.
-   */
-  static createMinimax(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ChannelEffects.createMinimax' });
-  }
+    /**
+     * Create a configured `Minimax` Channel effect model with EffectCraft's parameters and defaults.
+     */
+    static createMinimax(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ChannelEffects.createMinimax' });
+    }
 
-  /**
-   * Create a configured `Remove Color Matting` Channel effect model with EffectCraft's parameters and defaults.
-   */
-  static createRemoveColorMatting(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ChannelEffects.createRemoveColorMatting' });
-  }
+    /**
+     * Create a configured `Remove Color Matting` Channel effect model with EffectCraft's parameters and defaults.
+     */
+    static createRemoveColorMatting(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ChannelEffects.createRemoveColorMatting' });
+    }
 
-  /**
-   * Create a configured `Set Channels` Channel effect model with EffectCraft's parameters and defaults.
-   */
-  static createSetChannels(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ChannelEffects.createSetChannels' });
-  }
+    /**
+     * Create a configured `Set Channels` Channel effect model with EffectCraft's parameters and defaults.
+     */
+    static createSetChannels(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ChannelEffects.createSetChannels' });
+    }
 
-  /**
-   * Create a configured `Set Matte` Channel effect model with EffectCraft's parameters and defaults.
-   */
-  static createSetMatte(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ChannelEffects.createSetMatte' });
-  }
+    /**
+     * Create a configured `Set Matte` Channel effect model with EffectCraft's parameters and defaults.
+     */
+    static createSetMatte(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ChannelEffects.createSetMatte' });
+    }
 
-  /**
-   * Create a configured `Shift Channels` Channel effect model with EffectCraft's parameters and defaults.
-   */
-  static createShiftChannels(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ChannelEffects.createShiftChannels' });
-  }
+    /**
+     * Create a configured `Shift Channels` Channel effect model with EffectCraft's parameters and defaults.
+     */
+    static createShiftChannels(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ChannelEffects.createShiftChannels' });
+    }
 
-  /**
-   * Create a configured `Solid Composite` Channel effect model with EffectCraft's parameters and defaults.
-   */
-  static createSolidComposite(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ChannelEffects.createSolidComposite' });
-  }
+    /**
+     * Create a configured `Solid Composite` Channel effect model with EffectCraft's parameters and defaults.
+     */
+    static createSolidComposite(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ChannelEffects.createSolidComposite' });
+    }
 
-  /**
-   * Create a configured `Source Composite` Channel effect model with EffectCraft's parameters and defaults.
-   */
-  static createSourceComposite(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ChannelEffects.createSourceComposite' });
-  }
+    /**
+     * Create a configured `Source Composite` Channel effect model with EffectCraft's parameters and defaults.
+     */
+    static createSourceComposite(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ChannelEffects.createSourceComposite' });
+    }
 }

@@ -140,6 +140,10 @@ pub fn add_phyllotaxis(generator: &mut Generator) -> Result<(), osb_sdk::Error> 
     }
 
     let duration = end_time - start_time;
+
+    // Feather spirals: each spiral places its feathers like seeds in a sunflower (radius grows with
+    // the square root of the index), turning slowly over time. The path is sampled every
+    // `smoothness` ms.
     let smoothness = 5000.0;
 
     for _ in 0..15 {
@@ -206,6 +210,7 @@ pub fn add_phyllotaxis(generator: &mut Generator) -> Result<(), osb_sdk::Error> 
                 layer: None,
             })?;
 
+            // Feathers appear one after another, 10 ms apart, and leave in reverse order.
             let time_per_sprite = 10.0;
             let base = start + time_per_sprite * index as f64;
 

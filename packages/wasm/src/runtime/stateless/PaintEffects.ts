@@ -7,10 +7,10 @@ import { invoke } from '../wasm.js';
  * Stateless `PaintEffects` bridge operations.
  */
 export class PaintEffects {
-  /**
-   * Create a configured `Paint` Paint effect model with EffectCraft's parameters and defaults.
-   */
-  static createPaint(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'PaintEffects.createPaint' });
-  }
+    /**
+     * Create a configured `Paint` Paint effect model with EffectCraft's parameters and defaults.
+     */
+    static createPaint(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'PaintEffects.createPaint' });
+    }
 }

@@ -14,6 +14,8 @@ int main() {
 
         osbtk::osb_client::TextRequestOptions text_options;
         text_options.text = examples::OSU;
+
+        // Parse `.osu` and `.osb` text into objects.
         const osbtk::sdk::Beatmap beatmap = osbtk::osb_client::Parsing::parse_osu(text_options);
         examples::print_field("audio", beatmap.audio_filename);
 
@@ -27,6 +29,7 @@ int main() {
 
         examples::print_field("simplified", static_cast<int>(simplified.points.size()));
 
+        // Write the beatmap back as `.osu` text.
         const osbtk::sdk::Json exported_osu =
             osbtk::osb_client::IO::export_osu(osbtk::osb_client::BeatmapModel(beatmap));
 

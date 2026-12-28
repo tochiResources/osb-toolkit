@@ -61,23 +61,44 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         a: 1.0,
     };
 
+    // Hue: `adjustHue` and `rotateHue` turn the color around the color wheel by degrees.
     let adjust_hue = color::adjust_hue(RGB, 120.0)?;
     let apply = color::apply(RGB, "lighten", json!({ "amount": 0.2 }))?;
     let apply_channel = color::apply_channel(channel.clone(), "lighten", json!({ "amount": 0.2 }))?;
     let grayscale_via_call = call("color.grayscale", json!({ "color": RGB }))?;
+
+    // `complement`, `grayscale` and `invert` need only the color.
     let complement = color::complement(RGB)?;
+
+    // `lighten`, `darken`, `saturate` and `desaturate` move one HSL component by an amount from 0
+    // to 1.
     let darken = color::darken(RGB, 0.2)?;
     let desaturate = color::desaturate(RGB, 0.2)?;
+
+    // Color spaces: `toSpace` converts to HSL or another space and `fromSpace` back, the components
+    // held in x, y, z and w.
     let from_space = color::from_space([1.0, 0.0, 0.0, 1.0], "rgb")?;
+
+    // A gradient samples its color stops at a position from 0 to 1; `gradientChannel` bakes it into
+    // keyframes over a time range.
     let gradient = color::gradient(stops.clone(), 0.5, "rgb", false)?;
     let gradient_channel = color::gradient_channel(stops.clone(), "rgb", 5, 0.0, 100.0, false)?;
     let grayscale = color::grayscale(RGB)?;
     let invert = color::invert(RGB)?;
     let lighten = color::lighten(RGB, 0.2)?;
+
+    // `mix` blends toward another color by a weight; `shade` and `tint` blend toward black and
+    // white.
     let mix = color::mix(RGB, blue, 0.5)?;
+
+    // `offset` adds to and `scale` multiplies the components in the given space; the `...Channel`
+    // forms change every keyframe of a color channel.
     let offset = color::offset(RGB, "rgb", [0.1, 0.0, 0.0, 0.0])?;
     let offset_channel = color::offset_channel(channel.clone(), "rgb", [0.1, 0.0, 0.0, 0.0])?;
     let opacify = color::opacify(RGB, 0.2)?;
+
+    // `randomize` picks each component between min and max from a seed, so the same seed gives the
+    // same color.
     let randomize = color::randomize(RGB, "rgb", 1, [0.0, 0.0, 0.0, 0.0], [1.0, 1.0, 1.0, 1.0])?;
 
     let randomize_channel = color::randomize_channel(

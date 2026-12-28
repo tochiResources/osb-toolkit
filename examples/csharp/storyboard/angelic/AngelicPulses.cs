@@ -23,6 +23,7 @@ internal static class AngelicPulses
         Layer2d foreground = generator.GetLayer2d("pulses foreground", OsbLayer.Foreground);
         Vector2 scale = new(StoryboardField.WidthWidescreen, StoryboardField.Height);
 
+        // A full-screen flash on each hit time that fades out.
         void PulseOut(
             Layer2d layer,
             double[] hits,
@@ -52,6 +53,7 @@ internal static class AngelicPulses
             }
         }
 
+        // A full-screen glow that fades in and ends on each hit time.
         void PulseIn(
             Layer2d layer,
             double[] hits,

@@ -66,6 +66,10 @@ final class AngelicPhyllotaxis {
         // ## Feather spirals
 
         double duration = endTime - startTime;
+
+        // Feather spirals: each spiral places its feathers like seeds in a sunflower (radius grows
+        // with the square root of the index), turning slowly over time. The path is sampled every
+        // `smoothness` ms.
         double smoothness = 5000.0;
 
         for (int amount = 0; amount < 15; amount++) {
@@ -124,6 +128,8 @@ final class AngelicPhyllotaxis {
                                         .build());
 
                 sprite.move(0.0, new Vector2(0.0, 0.0));
+
+                // Feathers appear one after another, 10 ms apart, and leave in reverse order.
                 double timePerSprite = 10.0;
 
                 sprite.fade(

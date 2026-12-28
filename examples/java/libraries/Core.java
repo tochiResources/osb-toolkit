@@ -17,6 +17,8 @@ public final class Core {
 
     public static void main(String[] args) throws Exception {
         String version = moe.tochi.osbtk.client.core.Engine.version();
+
+        // Evaluate a named easing, or a custom cubic bezier one, at a progress from 0 to 1.
         double eased = moe.tochi.osbtk.client.core.Easing.applyEasing(OsbEasing.IN_QUAD, 0.5);
 
         double customEased =
@@ -26,6 +28,8 @@ public final class Core {
                                 .easing(new CubicBezierEasing(0.42, 0.0, 0.58, 1.0))
                                 .build());
 
+        // Origins: the offset an origin puts on a sprite of a given size, and whether a sprite is
+        // on screen.
         Vector2 originVector =
                 moe.tochi.osbtk.client.core.Origin.getOriginVector(OsbOrigin.CENTRE, 100.0, 100.0);
 

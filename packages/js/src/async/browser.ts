@@ -8,7 +8,7 @@ import '../hosts/browser';
 
 /** Initializes the WASM runtime through the asynchronous loader. */
 export async function initialize(): Promise<void> {
-  await initializeWasm();
+    await initializeWasm();
 }
 
 /** Alias for {@link initialize}. */
@@ -19,11 +19,11 @@ export const init = initialize;
  * browser in-memory IO host installed (like `@tochii/osb-sdk-js/browser`).
  */
 export async function createClient(
-  configuration?: Configuration,
-  context?: IOContext
+    configuration?: Configuration,
+    context?: IOContext
 ): Promise<Client> {
-  await initialize();
-  return createSdkClient(configuration, context);
+    await initialize();
+    return createSdkClient(configuration, context);
 }
 
 /** Alias for {@link createClient}. */

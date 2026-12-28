@@ -10,12 +10,16 @@ int main() {
         osbtk::osb_client::Node3dCreateOptions node_options;
         node_options.layer = osbtk::sdk::OsbLayer::Foreground;
         node_options.name = "root3d";
+
+        // A 3D scene is a tree of nodes; each passes its transform on to its children.
         const osbtk::osb_client::Node3d node = scene.create_node(node_options);
 
         osbtk::osb_client::Layer3dSpriteCreateOptions sprite_options;
         sprite_options.texture_path = "sb/dot3d.png";
         sprite_options.origin = 4;
 
+        // Leaves come from one of the scene's 3D layers and are projected through the camera when
+        // baked.
         const osbtk::osb_client::Sprite3d sprite = scene.get_layer3d(
             "main"
         ).create_sprite(sprite_options);
@@ -86,6 +90,8 @@ int main() {
                 auto& generator = sb;
                 osbtk::osb_client::SceneGenerateOptions generate;
                 generate.scene.scene3d = scene_model;
+
+                // Bake the scene into storyboard sprites.
                 const osbtk::sdk::Json baked = generator.generate_scene(generate);
 
                 int sprites = 0;

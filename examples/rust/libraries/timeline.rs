@@ -51,14 +51,24 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         children: Vec::new(),
     };
 
+    // A timeline holds clips (channels placed at a start time) and child timelines. `add` places a
+    // channel at 500 ms.
     let added = add(&timeline, channel.clone(), 500.0)?;
+
+    // Queries: every clip (children included), the child and clip counts and the total duration.
     let clips = all_clips(&timeline)?;
     let child = group(&timeline, timeline.clone())?;
     let count = clip_count(&timeline)?;
     let total = duration(&timeline)?;
     let range = time_range(&timeline)?;
+
+    // `flush` bakes the clips into a single timeline; `group` nests one as a child and `merge`
+    // joins two.
     let flushed = flush(&timeline)?;
     let merged = merge(&timeline, &timeline)?;
+
+    // Time edits on the whole tree: repeat, reverse, scale, shift, slice a window and stagger the
+    // clips `step` ms apart.
     let repeated = repeat(&timeline, 2, false)?;
     let reversed = reverse(&timeline, 0.0, 1200.0)?;
     let scaled = scale(&timeline, 2.0, 0.0)?;

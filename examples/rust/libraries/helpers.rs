@@ -44,6 +44,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let timeline = timeline::Timeline::default();
 
+    // `call` runs any helper by its operation name; the typed helpers below call one directly.
     let helper_results = json!({
         "call": osb_sdk::helpers::call(
             "easing.stretchEasing",

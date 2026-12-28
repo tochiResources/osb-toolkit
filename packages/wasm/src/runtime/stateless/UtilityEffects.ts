@@ -7,66 +7,66 @@ import { invoke } from '../wasm.js';
  * Stateless `UtilityEffects` bridge operations.
  */
 export class UtilityEffects {
-  /**
-   * Create a configured `Apply Color LUT` Utility effect model with EffectCraft's parameters and defaults.
-   */
-  static createApplyColorLUT(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'UtilityEffects.createApplyColorLUT' });
-  }
+    /**
+     * Create a configured `Apply Color LUT` Utility effect model with EffectCraft's parameters and defaults.
+     */
+    static createApplyColorLUT(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'UtilityEffects.createApplyColorLUT' });
+    }
 
-  /**
-   * Create a configured `Cineon Converter` Utility effect model with EffectCraft's parameters and defaults.
-   */
-  static createCineonConverter(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'UtilityEffects.createCineonConverter' });
-  }
+    /**
+     * Create a configured `Cineon Converter` Utility effect model with EffectCraft's parameters and defaults.
+     */
+    static createCineonConverter(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'UtilityEffects.createCineonConverter' });
+    }
 
-  /**
-   * Create a configured `Color Profile Converter` Utility effect model with EffectCraft's parameters and defaults.
-   */
-  static createColorProfileConverter(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'UtilityEffects.createColorProfileConverter' });
-  }
+    /**
+     * Create a configured `Color Profile Converter` Utility effect model with EffectCraft's parameters and defaults.
+     */
+    static createColorProfileConverter(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'UtilityEffects.createColorProfileConverter' });
+    }
 
-  /**
-   * Create a configured `Face Measurements` Utility effect model with EffectCraft's parameters and defaults.
-   */
-  static createFaceMeasurements(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'UtilityEffects.createFaceMeasurements' });
-  }
+    /**
+     * Create a configured `Face Measurements` Utility effect model with EffectCraft's parameters and defaults.
+     */
+    static createFaceMeasurements(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'UtilityEffects.createFaceMeasurements' });
+    }
 
-  /**
-   * Create a configured `Face Track Points` Utility effect model with EffectCraft's parameters and defaults.
-   */
-  static createFaceTrackPoints(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'UtilityEffects.createFaceTrackPoints' });
-  }
+    /**
+     * Create a configured `Face Track Points` Utility effect model with EffectCraft's parameters and defaults.
+     */
+    static createFaceTrackPoints(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'UtilityEffects.createFaceTrackPoints' });
+    }
 
-  /**
-   * Create a configured `Grow Bounds` Utility effect model with EffectCraft's parameters and defaults.
-   */
-  static createGrowBounds(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'UtilityEffects.createGrowBounds' });
-  }
+    /**
+     * Create a configured `Grow Bounds` Utility effect model with EffectCraft's parameters and defaults.
+     */
+    static createGrowBounds(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'UtilityEffects.createGrowBounds' });
+    }
 
-  /**
-   * Create a configured `HDR Compander` Utility effect model with EffectCraft's parameters and defaults.
-   */
-  static createHDRCompander(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'UtilityEffects.createHDRCompander' });
-  }
+    /**
+     * Create a configured `HDR Compander` Utility effect model with EffectCraft's parameters and defaults.
+     */
+    static createHDRCompander(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'UtilityEffects.createHDRCompander' });
+    }
 
-  /**
-   * Create a configured `HDR Highlight Compression` Utility effect model with EffectCraft's parameters and defaults.
-   */
-  static createHDRHighlightCompression(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'UtilityEffects.createHDRHighlightCompression' });
-  }
+    /**
+     * Create a configured `HDR Highlight Compression` Utility effect model with EffectCraft's parameters and defaults.
+     */
+    static createHDRHighlightCompression(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'UtilityEffects.createHDRHighlightCompression' });
+    }
 
-  /**
-   * Create a configured `Out-of-Range Display` Utility effect model with EffectCraft's parameters and defaults.
-   */
-  static createOutOfRangeDisplay(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'UtilityEffects.createOutOfRangeDisplay' });
-  }
+    /**
+     * Create a configured `Out-of-Range Display` Utility effect model with EffectCraft's parameters and defaults.
+     */
+    static createOutOfRangeDisplay(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'UtilityEffects.createOutOfRangeDisplay' });
+    }
 }
