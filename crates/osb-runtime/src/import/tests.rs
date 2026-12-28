@@ -208,7 +208,7 @@ fn reuse_keeps_sprites_on_different_layers_apart() {
 
 #[test]
 fn estimates_and_formats() {
-    let layers: Vec<EstimateLayer<'_>> = (0..120)
+    let layers: Vec<EstimateLayer<'_>> = (0..2000)
         .map(|_| EstimateLayer {
             kind: ImportLayerKind::Sprite,
             osb_layer: OsbLayer::Foreground,
@@ -218,12 +218,12 @@ fn estimates_and_formats() {
         .collect();
     let uncapped = estimate("Map", &layers, 0);
     let capped = estimate("Map", &layers, 50);
-    assert_eq!(uncapped.layers, 120);
-    assert_eq!(uncapped.commands, 1200);
+    assert_eq!(uncapped.layers, 2000);
+    assert_eq!(uncapped.commands, 20000);
     assert_eq!(uncapped.assets, 1);
-    assert_eq!(uncapped.largest_composition, 120);
-    // 50 layers plus the two overflow sub-compositions.
-    assert_eq!(capped.largest_composition, 52);
+    assert_eq!(uncapped.largest_composition, 2000);
+    // 50 layers plus the 39 overflow sub-compositions.
+    assert_eq!(capped.largest_composition, 89);
     assert!(capped.compositions > uncapped.compositions);
     assert!(capped.estimated_seconds < uncapped.estimated_seconds);
     assert_eq!(format_duration(45.0), "45s");

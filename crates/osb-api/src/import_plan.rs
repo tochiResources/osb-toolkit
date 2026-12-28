@@ -4,8 +4,8 @@ use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
 pub use osb_runtime::import::{
-    AeBakeFilter, AeBakeReport, AeExpressionErrorMode, AeStoryboardOptions, ImportAudio,
-    ImportEstimate, ImportEstimateComposition, ImportLayerGroup, ImportLayerKind,
+    AeBakeFilter, AeBakeReport, AeExpressionErrorMode, AeGeneratorEffectMode, AeStoryboardOptions,
+    ImportAudio, ImportEstimate, ImportEstimateComposition, ImportLayerGroup, ImportLayerKind,
     ImportPlanOptions, ImportStructure, VisibilityWindow,
 };
 
@@ -95,8 +95,14 @@ impl From<&osb_runtime::import::ImportPlan> for ImportPlan {
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ImportPlanCreateRequest {
-    /// The storyboard to import (e.g. from `Parsing.parseStoryboard`).
-    pub storyboard: Storyboard,
+    /// The storyboard to import (e.g. from `Parsing.parseStoryboard`). Give
+    /// `text` instead to parse and plan in one call.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub storyboard: Option<Storyboard>,
+    /// The `.osb` or `.osu` text to parse and plan (alternative to
+    /// `storyboard`), honouring `options.detectLoops`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub text: Option<String>,
     /// The plan options.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub options: Option<ImportPlanOptions>,
@@ -132,7 +138,17 @@ pub struct ImportPlanBaseNameRequest {
 #[serde(rename_all = "camelCase")]
 pub struct ImportPlanFromAeProjectRequest {
     /// The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
-    pub project: AeProject,
+    /// Give `snapshot` instead to parse a live snapshot and bake in one call.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub project: Option<AeProject>,
+    /// Live After Effects rows to parse with the default parse options
+    /// (alternative to `project`, as `AfterEffects.parseLive` would).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub snapshot: Option<crate::after_effects::AeLiveSnapshot>,
+    /// `ImportPlan.bakeAeProject` only: also export the baked storyboard as
+    /// `.osb` text with these settings and return `osb` instead of `storyboard`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub export_settings: Option<crate::optimize::ExportSettings>,
     /// The baking options.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub options: Option<AeStoryboardOptions>,
@@ -146,8 +162,12 @@ pub struct ImportPlanFromAeProjectRequest {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct AeBakeResult {
-    /// The baked storyboard.
-    pub storyboard: Storyboard,
+    /// The baked storyboard (absent when `exportSettings` asked for `osb`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub storyboard: Option<Storyboard>,
+    /// The baked storyboard as `.osb` text, when `exportSettings` was given.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub osb: Option<String>,
     /// Generated textures, unsupported features, loops and mapped markers.
     pub report: AeBakeReport,
 }

@@ -10,13 +10,68 @@ use crate::{error_json, to_json};
 pub(crate) fn import_plan_create_typed(
     mut request: osb_api::import_plan::ImportPlanCreateRequest,
 ) -> String {
-    let storyboard = request.storyboard.to_runtime();
     let options = request.options.take().unwrap_or_default();
+    let storyboard = match (request.storyboard.take(), request.text.take()) {
+        (Some(storyboard), _) => storyboard.to_runtime(),
+        (None, Some(text)) => {
+            let mut storyboard = osb_runtime::storyboarding::Storyboard::new();
+            osb_runtime::storyboarding::import_osb_with_options(
+                &mut storyboard,
+                &text,
+                &osb_runtime::storyboarding::ImportOsbOptions {
+                    detect_loops: options.detect_loops,
+                },
+            );
+            report_parsed(&storyboard);
+            storyboard
+        }
+        (None, None) => return error_json("ImportPlan.create requires `storyboard` or `text`"),
+    };
     // Drop the API model before planning so large storyboards only hold one
     // full copy in WASM memory; `plan_owned` moves sprites into the plan.
     drop(request);
     let plan = osb_runtime::import::plan_owned(storyboard, &options);
     to_json(&osb_api::import_plan::ImportPlan::from(&plan))
+}
+
+/// Reports what a parsed storyboard holds before planning starts (a `parsed`
+/// event), so callers that only send text still see the storyboard's size:
+/// layers to create, and one composition per osu! layer with sprites plus
+/// the main one and a samples one.
+fn report_parsed(storyboard: &osb_runtime::storyboarding::Storyboard) {
+    if !osb_core::progress::active() {
+        return;
+    }
+    let (mut sprites, mut animations, mut samples) = (0usize, 0usize, 0usize);
+    let mut sprite_layers = Vec::new();
+    for layer in storyboard.layers() {
+        for sprite in layer.sprites().iter().filter(|sprite| !sprite.exclude) {
+            if sprite.animation.is_some() {
+                animations += 1;
+            } else {
+                sprites += 1;
+            }
+            if !sprite_layers.contains(&layer.osb_layer()) {
+                sprite_layers.push(layer.osb_layer());
+            }
+        }
+        samples += layer
+            .samples()
+            .iter()
+            .filter(|sample| !sample.exclude)
+            .count();
+    }
+    let layers = sprites + animations + samples;
+    let compositions = sprite_layers.len() + usize::from(samples > 0) + 1;
+    osb_core::progress::report_with_message(
+        "parsed",
+        1.0,
+        Some(1.0),
+        Some(format!(
+            "{layers} layer(s) across {compositions} composition(s): {sprites} sprite(s), \
+             {animations} animation(s), {samples} sample(s)"
+        )),
+    );
 }
 
 pub(super) fn import_plan_create(value: &Value) -> String {
@@ -73,7 +128,7 @@ pub(super) fn import_plan_estimate(value: &Value) -> String {
 pub(crate) fn import_plan_estimate_typed(
     request: osb_api::import_plan::ImportPlanEstimateRequest,
 ) -> String {
-    use osb_runtime::import::{count_commands, estimate, EstimateLayer};
+    use osb_runtime::import::{estimate, EstimateLayer};
     let tracking = osb_core::progress::active();
     let total_layers = request.plan.layers.len();
     if tracking {
@@ -87,18 +142,11 @@ pub(crate) fn import_plan_estimate_typed(
             );
         }
     }
-    let sprites: Vec<Option<osb_runtime::storyboarding::OsbSprite>> = request
-        .plan
-        .layers
-        .iter()
-        .map(|layer| layer.sprite.as_ref().map(|sprite| sprite.to_runtime()))
-        .collect();
     let layers: Vec<EstimateLayer<'_>> = request
         .plan
         .layers
         .iter()
-        .zip(&sprites)
-        .map(|(layer, sprite)| EstimateLayer {
+        .map(|layer| EstimateLayer {
             kind: layer.kind,
             osb_layer: layer.osb_layer,
             path: layer
@@ -107,7 +155,7 @@ pub(crate) fn import_plan_estimate_typed(
                 .map(|sprite| sprite.texture_path.as_str())
                 .or(layer.sample.as_ref().map(|sample| sample.path.as_str()))
                 .unwrap_or(""),
-            commands: sprite.as_ref().map_or(0, count_commands),
+            commands: layer.sprite.as_ref().map_or(0, plan_sprite_commands),
         })
         .collect();
     let result = estimate(
@@ -142,6 +190,25 @@ pub(crate) fn import_plan_estimate_typed(
     to_json(&result)
 }
 
+/// The commands a plan sprite applies, loop bodies counted per iteration
+/// (parameter commands and triggers are free), read straight from the plan
+/// so estimating never rebuilds runtime sprites.
+fn plan_sprite_commands(sprite: &osb_api::storyboard::StoryboardSprite) -> usize {
+    use osb_api::storyboard::{StoryboardCommand, StoryboardCommandKind};
+    let count = |commands: &[StoryboardCommand]| {
+        commands
+            .iter()
+            .filter(|command| command.kind != StoryboardCommandKind::Parameter)
+            .count()
+    };
+    sprite
+        .loops
+        .iter()
+        .fold(count(&sprite.commands), |total, group| {
+            total + group.count.max(1) as usize * count(&group.commands)
+        })
+}
+
 pub(super) fn import_plan_base_name(value: &Value) -> String {
     let request: osb_api::import_plan::ImportPlanBaseNameRequest = request!(value);
     to_json(&osb_api::StringResult {
@@ -153,9 +220,34 @@ pub(super) fn import_plan_base_name(value: &Value) -> String {
     })
 }
 
+/// The project of a bake request: `project`, or `snapshot` parsed as
+/// `AfterEffects.parseLive` would with the default options.
+fn bake_source(
+    project: Option<osb_api::after_effects::AeProject>,
+    snapshot: Option<osb_api::after_effects::AeLiveSnapshot>,
+    op: &str,
+) -> Result<osb_api::after_effects::AeProject, String> {
+    match (project, snapshot) {
+        (Some(project), _) => Ok(project),
+        (None, Some(snapshot)) => Ok(osb_api::after_effects::AeProject::from_live(
+            &snapshot,
+            &Default::default(),
+        )),
+        (None, None) => Err(format!("{op} requires `project` or `snapshot`")),
+    }
+}
+
 pub(super) fn import_plan_from_ae_project(value: &Value) -> String {
     let request: osb_api::import_plan::ImportPlanFromAeProjectRequest = request!(value);
-    let (project, options) = bake_ae(request.project, request.options, request.generate.as_ref());
+    let source = match bake_source(
+        request.project,
+        request.snapshot,
+        "ImportPlan.fromAeProject",
+    ) {
+        Ok(source) => source,
+        Err(error) => return error_json(&error),
+    };
+    let (project, options) = bake_ae(source, request.options, request.generate.as_ref());
     let mut rasterizer = ImageGenRaster;
     match osb_runtime::import::from_ae_project_with(&project, &options, Some(&mut rasterizer)) {
         Ok((storyboard, _report)) => to_json(&osb_api::Storyboard::from(&storyboard)),
@@ -165,12 +257,34 @@ pub(super) fn import_plan_from_ae_project(value: &Value) -> String {
 
 pub(super) fn import_plan_bake_ae_project(value: &Value) -> String {
     let request: osb_api::import_plan::ImportPlanFromAeProjectRequest = request!(value);
-    let (project, options) = bake_ae(request.project, request.options, request.generate.as_ref());
+    let source = match bake_source(
+        request.project,
+        request.snapshot,
+        "ImportPlan.bakeAeProject",
+    ) {
+        Ok(source) => source,
+        Err(error) => return error_json(&error),
+    };
+    let (project, options) = bake_ae(source, request.options, request.generate.as_ref());
     let mut rasterizer = ImageGenRaster;
-    match osb_runtime::import::from_ae_project_with(&project, &options, Some(&mut rasterizer)) {
-        Ok((storyboard, report)) => to_json(&osb_api::import_plan::AeBakeResult {
-            storyboard: osb_api::Storyboard::from(&storyboard),
-            report,
+    let baked =
+        osb_runtime::import::from_ae_project_with(&project, &options, Some(&mut rasterizer));
+    drop(project);
+    match baked {
+        Ok((storyboard, report)) => to_json(&match request.export_settings {
+            Some(settings) => osb_api::import_plan::AeBakeResult {
+                storyboard: None,
+                osb: Some(osb_runtime::optimize::export_osb_with_settings(
+                    &storyboard,
+                    &settings.to_runtime(),
+                )),
+                report,
+            },
+            None => osb_api::import_plan::AeBakeResult {
+                storyboard: Some(osb_api::Storyboard::from(&storyboard)),
+                osb: None,
+                report,
+            },
         }),
         Err(error) => error_json(&error),
     }
