@@ -1,8 +1,20 @@
 # Changelog
 
-## 0.17.1 (December 2026)
+## 0.17.2 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Documentation</summary>
+
+- Describe the SDKs as generated from a shared OpenAPI contract and fix the README contents ([#76f5945](https://github.com/tochiResources/osb-toolkit/commit/76f5945) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.17.1 (December 2026)
 
 <details>
 <summary>Documentation</summary>
@@ -11,9 +23,6 @@
 - Correct the authoring, getting started and home pages after the docs audit ([#0c1147d](https://github.com/tochiResources/osb-toolkit/commit/0c1147d) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.17.0 (December 2026)
 
