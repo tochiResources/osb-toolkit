@@ -206,6 +206,8 @@ mod adobe_cache;
 mod ae_camera;
 mod ae_filter;
 mod ae_frames;
+mod ae_generators;
+pub use ae_generators::AeGeneratorEffectMode;
 mod ae_projection;
 mod ae_warp;
 mod after_effects;

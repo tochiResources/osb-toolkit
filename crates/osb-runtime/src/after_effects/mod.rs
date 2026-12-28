@@ -457,6 +457,7 @@ pub use audio_cache::*;
 mod details;
 pub use details::*;
 mod extract;
+mod extract_generators;
 mod shapes;
 use extract::*;
 use shapes::*;

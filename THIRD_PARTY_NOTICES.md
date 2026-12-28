@@ -24,7 +24,13 @@ Mediabunny's own files, not osbTK's code.
 After Effects keyframe evaluation in
 `crates/osb-runtime/src/after_effects/keyframes/`, the effect/GPU pipeline
 ideas in `crates/osb-image-gen/src/ae/` and `crates/osb-gpu/` (Lumetri Color
-parameter mapping and GPU compute architecture) reimplement ideas and numeric
+parameter mapping and GPU compute architecture), and the Audio Spectrum/
+Waveform analysis, CC particle engine (Particle World, Particle Systems II,
+Mr. Mercury), CC Rainfall/Snowfall/Bubbles/Drizzle/Star Burst layouts, Radio
+Waves outlines, Foam simulation, Shatter/Card Dance/CC Pixel Polly pieces,
+Lightning and Advanced Lightning bolts, the Numbers/Timecode stroke font, the
+Stroke/Write-on/Vegas paths and image contours and the Scribble scan lines in
+`crates/osb-runtime/src/import/ae_generators/` reimplement ideas and numeric
 behaviour from [EffectCraft](https://github.com/storytold/effectcraft)
 (`crates/keyframe`, `crates/geom`, `crates/effects`, `crates/gpu`) and
 [craft-libs](https://github.com/storytold/craft-libs), Copyright (c) 2026
