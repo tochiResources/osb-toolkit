@@ -28,6 +28,7 @@ built live model is read back with `Generator.storyboard()`.
 - [Layer objects, command sampling and generate options](#layer-objects-command-sampling-and-generate-options)
 - [Media export and hardware acceleration](#media-export-and-hardware-acceleration)
 - [After Effects baking and native storyboard features](#after-effects-baking-and-native-storyboard-features)
+- [Memory limits](#memory-limits)
 - [Progress callbacks](#progress-callbacks)
 
 ## TypeScript authoring
@@ -52,7 +53,7 @@ required fields positionally (for example
 `layer.createSprite('sb/dot.png', OsbOrigin.Centre)`) before the options form.
 
 ```ts
-import { Easing, OsbOrigin, createStoryboard } from '@tochii/osb-sdk-js';
+import { OsbEasing, OsbOrigin, createStoryboard } from '@tochii/osb-sdk-js';
 
 const storyboard = createStoryboard(generator => {
   const layer = generator.getLayer('Foreground');
@@ -163,7 +164,7 @@ Publishing is gated by per-SDK version tags, so unchanged SDKs are skipped; use
 publish job uses GitHub OIDC trusted publishing for npm, NuGet, PyPI and
 crates.io (plus the built-in `GITHUB_TOKEN` for Go tags and the GitHub
 Release); Maven Central currently still requires Central Portal and GPG signing
-credentials as repository secrets. Setup details are in `osbTK-PUBLISHING.md`.
+credentials as repository secrets.
 
 The build staging pipeline copies the root `LICENSE` into each SDK distribution
 folder and package output (NuGet, Maven JAR, Python wheel, Go module, staged
@@ -187,8 +188,8 @@ Clean client classes are split by runtime-ness and category:
 
 The shared osu! geometry constants are available in every SDK as
 `StoryboardField` and `OsuPlayfield`, both as static constants and as stateless
-bridge operations (`StoryboardField.getSizeCompact` etc.) described in each SDK's
-OpenAPI document (`packages/openapi/sdk`). The values are defined once
+bridge operations (`StoryboardField.getSizeCompact` etc.) listed in the
+[SDK reference](/reference/sdk/). The values are defined once
 in Rust and used by the runtime, preview builder, diagnostics and native bridge:
 
 | Constant                                | Value                   | Meaning                                                                                                            |
@@ -668,7 +669,7 @@ descendant sprite:
 
 ```ts
 const group = foreground.createGroup();
-group.rotate(Easing.OutSine, 0, 1000, 0, 0.35);
+group.rotate(OsbEasing.OutSine, 0, 1000, 0, 0.35);
 group.fade(OsbEasing.OutQuad, 0, 1000, 1, 0.8);
 const child = group.createSprite('sb/child.png', OsbOrigin.Centre);
 ```
@@ -736,7 +737,7 @@ const scene = sb.createScene2d();
 const timeline = sb.createTimeline({ name: 'context' });
 
 const camA = client.camera2d.create();
-const camB = { ...(client.camera2d.create()), index: 10 };
+const camB = { ...client.camera2d.create(), index: 10 };
 const withCamera = client.world.addCamera({ world, camera: { camera2d: camB } });
 const active = client.world.activeCamera({ world: withCamera, time: 0 });
 ```
@@ -812,8 +813,8 @@ start-time order.
 `createSamplingMoveX`, `createSamplingMoveY`, `createSamplingScale`,
 `createSamplingScaleVec`, `createSamplingRotate`, `createSamplingFade` and
 `createSamplingColor` cover one kind. A sampling chooses the algorithm (`Raw`,
-`DouglasPeucker` (the default), `Visvalingam` or `EasingFit`, which fits named
-`OsbEasing` curves), the tolerance, rounding decimals and the start/end
+`DouglasPeucker` (the default), `Visvalingam`, `Optimal` or `EasingFit`, which
+fits named `OsbEasing` curves), the tolerance, rounding decimals and the start/end
 thresholds: keyframes within a threshold of a command set's start or end are
 kept as sampled, which preserves imported keyframes (for example from After
 Effects) at a layer's edges. `Generator.configureSampling*` sets the
@@ -982,6 +983,14 @@ temporal eases, frame-baked non-linear easings). Pass the returned `AeDocument`
 to `AfterEffects.writeAep` (optionally with `path`) to save the `.aep` binary
 and verify the image with `AfterEffects.parseAep` or `parseDocument`.
 
+`AfterEffects.buildAepFile` builds and writes in one call, so the document tree
+never leaves the toolkit; prefer it for large storyboards. Each composition is
+encoded as soon as it is built, and the file is streamed to `<path>.partial`
+and renamed to `path` only once it is complete: a failed, cancelled or
+interrupted build never leaves a truncated `.aep` behind. With the in-memory
+filesystem the file is written in one piece instead. The result reports the
+written path, its size and the loss report.
+
 The After Effects importer prefers native storyboard features whenever a layer
 can be represented without rasterizing whole frames. Transform channels keep
 their exact cubic-bezier easings, holds and keyframe interpolation. Animated
@@ -992,6 +1001,24 @@ channels, and glyph texture changes use texture-swapping spans instead of frame
 sequences. Image-generation effect/text parameters also sample keyed values
 with their named easing, cubic-bezier control points and hold segments.
 
+## Memory limits
+
+The toolkit keeps decoded beatmaps, images and other inputs in in-memory caches
+and can release memory a long-lived host no longer needs. `Engine.memoryUsage`
+reports the cached bytes and entries, open stateful handles, the reserved WASM
+linear memory (WASM only) and the current limits. `Engine.configureMemory`
+changes them process-wide; absent fields keep their value:
+
+| Limit           | Default | Meaning                                                                                                                                    |
+| --------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `cacheBytes`    | 256 MiB | The most bytes the in-memory caches keep (`0` disables them).                                                                              |
+| `recycleBytes`  | 1 GiB   | Release memory once an idle runtime retains at least this much (`0` = never): native SDKs drop their caches, WASM starts a fresh instance. |
+| `recycleIdleMs` | 60000   | How long the runtime must be idle before that release (`0` = never).                                                                       |
+
+`Engine.releaseMemory` drops the caches at once (disk caches are kept). The
+WASM-backed JavaScript SDK also exports `resetRuntime()`, which replaces the
+WASM instance to give a memory peak back while no call is in flight; open
+runtime handles (SQLite databases, sessions) do not carry over.
 
 ## Progress callbacks
 
