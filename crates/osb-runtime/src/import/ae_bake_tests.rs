@@ -553,7 +553,7 @@ fn bakes_mattes_camera_projection_lights_and_reports_unsupported() {
     let mut shape = shape_layer(10, "shape");
     shape.channels.push(static_channel("position", "x", 100.0));
     shape.channels.push(static_channel("position", "y", 100.0));
-    shape.blending_mode = "Screen".to_string();
+    shape.blending_mode = "Multiply".to_string();
     let project = make_project("Main", vec![camera, light, shape]);
     let options = AeStoryboardOptions {
         texture_directory: Some(directory.to_string_lossy().to_string()),
@@ -575,7 +575,7 @@ fn bakes_mattes_camera_projection_lights_and_reports_unsupported() {
     assert!(report
         .unsupported
         .iter()
-        .any(|entry| entry.contains("blend-mode") && entry.contains("Screen")));
+        .any(|entry| entry.contains("blend-mode") && entry.contains("Multiply")));
 }
 
 #[test]

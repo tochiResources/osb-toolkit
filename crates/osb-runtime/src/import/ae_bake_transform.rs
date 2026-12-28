@@ -521,14 +521,17 @@ pub(super) fn inflate_precomp_child(
         ));
     }
     if !parent.blending_mode.is_empty()
-        && !matches!(parent.blending_mode.as_str(), "Normal" | "Add" | "Dissolve")
+        && !matches!(
+            parent.blending_mode.as_str(),
+            "Normal" | "Add" | "Screen" | "Dissolve"
+        )
     {
         report.unsupported.push(format!(
             "precomp-blend-mode: `{}` on precomp layer `{}` is not baked",
             parent.blending_mode, parent.name
         ));
     }
-    if parent.additive && parent.blending_mode != "Add" {
+    if parent.additive && !matches!(parent.blending_mode.as_str(), "Add" | "Screen") {
         report.unsupported.push(format!(
             "precomp-blend-mode: additive on precomp layer `{}` is not baked",
             parent.name

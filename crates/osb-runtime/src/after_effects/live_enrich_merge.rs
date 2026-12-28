@@ -295,7 +295,7 @@ pub(super) fn merge_layer(
     if let Some(mode) = &meta.blending_mode {
         if live.blending_mode == "Normal" && mode != "Normal" {
             live.blending_mode = mode.clone();
-            live.additive = mode == "Add";
+            live.additive = matches!(mode.as_str(), "Add" | "Screen");
             outcome.changed = true;
         } else if live.blending_mode != "Normal" && live.blending_mode != *mode {
             outcome.conflicts.push(format!(

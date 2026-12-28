@@ -613,6 +613,16 @@ impl BakeContext<'_> {
                 return;
             }
         }
+        let remaining;
+        let layer = match self.computed_generators(comp, composition_name, layer, forced_layer, out)
+        {
+            None => return,
+            Some(None) => layer,
+            Some(Some(rest)) => {
+                remaining = rest;
+                &remaining
+            }
+        };
         let can_texture = self.rasterizer.is_some() && self.options.bake_textures;
         if !can_texture && !layer.effects.is_empty() && layer.effects_enabled {
             let skip_reason = if self.processing.use_gpu {
@@ -695,11 +705,13 @@ impl BakeContext<'_> {
                 layer.name
             ));
         }
-        if !matches!(layer.blending_mode.as_str(), "Normal" | "Add" | "Dissolve")
-            && !layer.blending_mode.is_empty()
+        if !matches!(
+            layer.blending_mode.as_str(),
+            "Normal" | "Add" | "Screen" | "Dissolve"
+        ) && !layer.blending_mode.is_empty()
         {
             self.report.unsupported.push(format!(
-                "blend-mode: `{}` on `{}` baked without native osu! blend support",
+                "blend-mode: `{}` on `{}` is ignored (only Add and Screen map to osu! additive)",
                 layer.blending_mode, layer.name
             ));
         }

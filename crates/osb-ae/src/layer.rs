@@ -159,9 +159,10 @@ impl Layer {
         blending_mode_name(self.blending_mode)
     }
 
-    /// Whether the layer uses the additive blending mode.
+    /// Whether the layer blends additively: Add, or Screen, which osu!'s
+    /// additive `P,A` stands in for.
     pub fn is_additive(&self) -> bool {
-        self.blending_mode == 4
+        matches!(self.blending_mode, 4 | 6)
     }
 
     /// The composition in point in seconds: `start_time + in_point * stretch / 100`.
