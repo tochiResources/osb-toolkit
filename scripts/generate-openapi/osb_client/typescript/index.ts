@@ -13,10 +13,8 @@ import {
     ancestorsOf,
     clear,
     clientName,
-    commandValueNames,
     isValueTag,
     jsdoc,
-    operationSummary,
     optionFor,
     optionsDescription,
     orderedProperties,
@@ -32,24 +30,17 @@ import {
     syntheticClientTags,
     tagConstants,
     valueModelName,
-    valueRequestBinding,
 } from '../shared';
-import type { Contract, Operation, OptionModel, OptionProperty, TagConstant } from '../shared';
+import type { Contract } from '../shared';
 import {
     isLayerCreateOption,
-    tsApiMethodName,
-    tsConstantLiteral,
     tsConstants,
     tsDoc,
-    tsGuard,
     tsGuardName,
     tsModelAliasResolver,
     tsParamName,
-    tsPropertyType,
     tsPropertyTypeFor,
-    tsReserved,
     tsResultType,
-    usesFileHost,
     writeFileSync,
 } from './common';
 import { tsSpriteExtras } from './extras';

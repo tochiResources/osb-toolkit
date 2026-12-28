@@ -132,7 +132,7 @@ describe('export/import progress callbacks', () => {
 
     it('reports progress for After Effects document reads and writes', async () => {
         const build: ProgressEvent[] = [];
-        const document = await client.afterEffects.parseLive({
+        await client.afterEffects.parseLive({
             snapshot: {
                 compositions: [{ id: 1, name: 'Comp' }],
                 layers: [],

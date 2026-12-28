@@ -216,7 +216,7 @@ function annotatePythonSpec(document: any): void {
             ? (schema.properties ?? {})
             : flattened.properties;
         const required = annotated ? new Set<string>(schema.required ?? []) : flattened.required;
-        for (const [property, definition] of Object.entries<any>(effectiveProperties)) {
+        for (const [, definition] of Object.entries<any>(effectiveProperties)) {
             if (!definition || typeof definition !== 'object') continue;
             definition['x-osbtk-py-ctor-type'] = definition['x-osbtk-bytes']
                 ? 'bytes'

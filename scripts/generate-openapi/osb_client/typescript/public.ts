@@ -1,12 +1,5 @@
 import { relativeSpecifier } from '../../layout';
-import {
-    ancestorsOf,
-    jsdoc,
-    operationSummary,
-    optionFor,
-    runtimeValueTags,
-    valueModelName,
-} from '../shared';
+import { ancestorsOf, jsdoc, optionFor, runtimeValueTags, valueModelName } from '../shared';
 import type { Contract, Operation } from '../shared';
 import { tsDoc, usesFileHost } from './common';
 

@@ -1,14 +1,7 @@
 import { writeFileSync as writeFile } from 'node:fs';
 
-import {
-    clientSegments,
-    modelSegments,
-    relativeSpecifier,
-    tagCategory,
-    tagSection,
-} from '../../layout';
 import { jsdoc, operationSummary, osbClientResultInfo } from '../shared';
-import type { Contract, Operation, OptionModel, OptionProperty, TagConstant } from '../shared';
+import type { Operation, OptionModel, OptionProperty, TagConstant } from '../shared';
 
 /** Drops import specifiers a generated file never references (and imports left empty). */
 export function pruneUnusedImports(text: string): string {

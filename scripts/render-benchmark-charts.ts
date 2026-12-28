@@ -57,8 +57,6 @@ const METRICS = [
     { key: 'videoMsPerSecond', label: 'Media.exportStoryboardVideo / second' },
 ] as const;
 
-type MetricKey = (typeof METRICS)[number]['key'];
-
 const SDK_COLORS: Record<string, string> = {
     rust: '#f7c948',
     typescript: '#60a5fa',

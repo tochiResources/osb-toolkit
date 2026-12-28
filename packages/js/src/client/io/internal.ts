@@ -1,6 +1,5 @@
 import type {
     BytesWriteResult,
-    IOBufferSource,
     IOStreamSource,
     IOSyncDataSource,
 } from '@tochii/osb-sdk-wasm/types';

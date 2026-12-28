@@ -37,7 +37,6 @@ export function createIoTypeScript(deps: IoTypeScriptDeps) {
         tsPropertyTypeFor,
         tsGuardName,
         tsParamName,
-        orderedProperties,
         overloadSets,
         restParamName,
         parameterDescription,
@@ -148,7 +147,6 @@ export function createIoTypeScript(deps: IoTypeScriptDeps) {
         const name = `${base}${isSync ? 'Sync' : ''}`;
         const prefix = isSync ? 'static ' : 'static async ';
         const promise = (type: string): string => (isSync ? type : `Promise<${type}>`);
-        const syncSuffix = isSync ? 'Sync' : '';
         const helper = (baseName: string, sync = isSync): string =>
             `io${baseName.charAt(0).toUpperCase()}${baseName.slice(1)}${sync ? 'Sync' : ''}`;
         const pathPrelude = (method: string = name) => tsIoPathPrelude(method);
@@ -449,7 +447,6 @@ ${tsIoDoc(summary)}
             return `${tsDoc(tag, op, option, [])}    ${methodPrefix}${op.name}(): ${result} {\n${unwrap(call)}\n    }`;
         }
         const optionType = option.name;
-        const overload = orderedProperties(option);
         const sets = overloadSets(op, option);
         const signatures = sets.map(set => {
             const positional = set.map(

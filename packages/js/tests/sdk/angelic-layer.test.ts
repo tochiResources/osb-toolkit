@@ -76,8 +76,8 @@ describe('Angelic Layer storyboard pipeline', { timeout: 120_000 }, () => {
         // in the fixture into one loop group.
         expect(expected.commands).toBe(186128);
 
-        expect([...actual.layers.map(layer => layer.osbLayer)].sort()).toEqual(
-            [...fixture.layers.map(layer => layer.osbLayer)].sort()
+        expect(actual.layers.map(layer => layer.osbLayer).sort()).toEqual(
+            fixture.layers.map(layer => layer.osbLayer).sort()
         );
         for (const [layerName, expectedLayer] of expected.layers) {
             const builtLayer = built.layers.get(layerName)!;

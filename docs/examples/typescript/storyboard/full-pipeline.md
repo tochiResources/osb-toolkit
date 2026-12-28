@@ -107,7 +107,6 @@ import {
     type Keyframe4,
     type Object3dAddChildrenOptions,
     type Storyboard,
-    type Vector3,
     type World,
 } from '@tochii/osb-sdk-js';
 
@@ -221,7 +220,7 @@ export function addAbstract3D(generator: Generator, world: World): Storyboard {
             y: generator.randomInt(-200, 200).value,
         };
 
-        generator.randomInt(1, 3).value;
+        const _skipped = generator.randomInt(1, 3).value; // Keeps the random sequence in step with the other languages.
         const length = generator.randomInt(baseLength - 200, baseLength + 200).value;
 
         const startPosition = {

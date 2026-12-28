@@ -1,47 +1,22 @@
 import {
-    clientSegments,
-    modelSegments,
-    relativeSpecifier,
-    tagCategory,
-    tagSection,
-} from '../../layout';
-import { targets } from '../../shared';
-import {
-    ancestorsOf,
-    clear,
-    clientName,
-    commandValueNames,
     isValueTag,
-    jsdoc,
-    operationSummary,
-    optionFor,
     optionsDescription,
     orderedProperties,
     osbClientResultInfo,
     overloadSets,
-    ownOperations,
     parameterDescription,
-    parentOf,
-    readContract,
     restParamName,
-    runtimeTags,
-    runtimeValueTags,
-    syntheticClientTags,
-    tagConstants,
-    valueModelName,
     valueRequestBinding,
 } from '../shared';
-import type { Contract, Operation, OptionModel, OptionProperty, TagConstant } from '../shared';
+import type { Contract, Operation, OptionModel } from '../shared';
 import {
     identityType,
-    isLayerCreateOption,
     tsApiMethodName,
     tsAsyncOperation,
     tsDoc,
     tsGuardName,
     tsParamName,
     tsPropertyTypeFor,
-    tsReserved,
     tsResultType,
     type TsTypeMapper,
 } from './common';

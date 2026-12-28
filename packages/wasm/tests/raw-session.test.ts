@@ -51,7 +51,7 @@ describe('raw binary session transport', () => {
         const client = new RawClient();
         const opened = [...client.callRaw({ op: 'call.open', request: { op: 'Engine.version' } })];
         const session = (
-            opened.find(frame => frame.kind === FRAME_RESULT)?.value as { session: number }
+            opened.find(frame => frame.kind === FRAME_RESULT)!.value as { session: number }
         ).session;
         expect(session).toBeGreaterThan(0);
 
@@ -67,7 +67,7 @@ describe('raw binary session transport', () => {
 
         const closed = [...client.callRaw({ op: 'call.close', session })];
         expect(
-            (closed.find(frame => frame.kind === FRAME_RESULT)?.value as { closed: boolean }).closed
+            (closed.find(frame => frame.kind === FRAME_RESULT)!.value as { closed: boolean }).closed
         ).toBe(true);
     });
 

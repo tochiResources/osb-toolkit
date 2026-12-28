@@ -325,8 +325,8 @@ function decodeFrom(reader: WireReader): unknown {
             return reader.slice(reader.u32()).slice();
         case WIRE_ARRAY: {
             const count = reader.u32();
-            const out = new Array(count);
-            for (let index = 0; index < count; index++) out[index] = decodeFrom(reader);
+            const out: unknown[] = [];
+            for (let index = 0; index < count; index++) out.push(decodeFrom(reader));
             return out;
         }
         case WIRE_MAP: {

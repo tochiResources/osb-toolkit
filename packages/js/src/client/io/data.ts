@@ -1,6 +1,5 @@
 import type {
     BytesWriteResult,
-    IOBufferSource,
     IODataSource,
     IOStreamSource,
     IOSyncDataSource,

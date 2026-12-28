@@ -45,12 +45,12 @@ export function emitStatelessWasmApi(): void {
             .map(op => {
                 const id = `${tag}.${op.name}`;
                 const description = operationDescription(op.description, id);
-                return `  /**
-   * ${description}
-   */
-  static ${op.name}(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: '${id}' });
-  }`;
+                return `    /**
+     * ${description}
+     */
+    static ${op.name}(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: '${id}' });
+    }`;
             })
             .join('\n\n');
         writeFileSync(
@@ -71,8 +71,8 @@ ${methods}
     }
 
     const imports = tags.map(({ tag }) => `import { ${tag} } from './${tag}.js';`).join('\n');
-    const exports = tags.map(({ tag }) => `  ${tag},`).join('\n');
-    const members = tags.map(({ tag }) => `  static readonly ${tag} = ${tag};`).join('\n');
+    const exports = tags.map(({ tag }) => `    ${tag},`).join('\n');
+    const members = tags.map(({ tag }) => `    static readonly ${tag} = ${tag};`).join('\n');
     writeFileSync(
         join(statelessDir, 'index.ts'),
         `${header}${imports}
