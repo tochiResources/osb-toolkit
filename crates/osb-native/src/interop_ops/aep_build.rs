@@ -404,12 +404,15 @@ impl<'a> Assembler<'a> {
         // Loops kept as loops are keyed for one iteration (the reduced
         // sprite) and replayed by a property expression.
         let (reduced, loop_windows) = self.loop_expressions(sprite);
+        let scale_unconstrained = uses_vector_scale(sprite);
         let sprite = reduced.as_ref().unwrap_or(sprite);
         let mut output = LayerSpec::new(self.id(), layer.name.clone());
         output.source_id = Some(source_id);
         output.kind = LayerKind::Av;
         output.blend_mode = super::aep_blend::BLEND_NORMAL;
         output.quality = DRAFT_QUALITY;
+        // `V` scales each axis on its own: unlink After Effects' Scale.
+        output.transform.scale_unconstrained = scale_unconstrained;
         output.video_enabled = layer.visibility.visible;
         output.audio_enabled = false;
         output.in_ms = if layer.visibility.visible {
@@ -487,6 +490,8 @@ impl<'a> Assembler<'a> {
             anchor_expression: loop_expression(&loop_windows[1]),
             scale_expression: loop_expression(&loop_windows[2]),
             rotation_expression: loop_expression(&loop_windows[3]),
+            // `V` scales each axis on its own: unlink After Effects' Scale.
+            scale_unconstrained,
         };
         if let Some(animation) = sprite.animation {
             let remap = self.time_remap_property(
@@ -1115,6 +1120,21 @@ fn gain_effect_definitions() -> Vec<EffectParamDefinition> {
     ]
 }
 
+/// Whether a sprite scales its axes separately (`V` commands, in loops too).
+fn uses_vector_scale(sprite: &OsbSprite) -> bool {
+    let vector = |kind: &CommandType| *kind == CommandType::ScaleVec;
+    sprite
+        .commands()
+        .iter()
+        .any(|(kind, list)| vector(kind) && !list.is_empty())
+        || sprite.loops().iter().any(|group| {
+            group
+                .commands()
+                .iter()
+                .any(|(kind, list)| vector(kind) && !list.is_empty())
+        })
+}
+
 /// After Effects' Draft layer quality (`ldta` quality `1`): nearest-neighbour
 /// sampling, as osu! draws sprites, so scaled-up 1-pixel sprites keep hard
 /// edges instead of fading out under Best quality's bilinear/bicubic filter.
@@ -1693,13 +1713,19 @@ pub(crate) fn build_aep_file_typed(request: AeBuildAepFileRequest) -> String {
     if path.trim().is_empty() {
         return crate::error_json("AfterEffects.buildAepFile requires `path`");
     }
-    let document = match build_aep_typed(AeBuildAepRequest {
+    let builder = match plan_builder(AeBuildAepRequest {
         storyboard: request.storyboard,
         plan: request.plan,
         options: request.options,
     }) {
-        Ok(document) => document,
+        Ok(builder) => builder,
         Err(error) => return crate::error_json(&error),
+    };
+    // Compositions are encoded as they are built, so the specs and a full
+    // chunk tree are never held together; the file streams from the result.
+    let document = match builder.build_compact() {
+        Ok(document) => document,
+        Err(error) => return crate::error_json(&format!("AfterEffects.buildAep: {error}")),
     };
     super::after_effects::write_document_file(document, path)
 }
@@ -1719,6 +1745,14 @@ pub(crate) fn build_aep_file_request_str(request: &str) -> String {
 }
 
 pub(crate) fn build_aep_typed(request: AeBuildAepRequest) -> Result<AeDocument, String> {
+    plan_builder(request)?
+        .build()
+        .map_err(|error| format!("AfterEffects.buildAep: {error}"))
+}
+
+/// The document builder for a request's plan (or storyboard), with the plan
+/// already freed.
+fn plan_builder(request: AeBuildAepRequest) -> Result<osb_ae::DocumentBuilder, String> {
     let options = request.options.unwrap_or_default();
     let plan = match (request.plan, request.storyboard) {
         (Some(plan), _) => plan,
@@ -1735,9 +1769,7 @@ pub(crate) fn build_aep_typed(request: AeBuildAepRequest) -> Result<AeDocument, 
     let builder = assemble_plan(&plan, &options)?;
     // The plan can be as large as the project: free it before the chunk tree.
     drop(plan);
-    builder
-        .build()
-        .map_err(|error| format!("AfterEffects.buildAep: {error}"))
+    Ok(builder)
 }
 
 #[cfg(test)]

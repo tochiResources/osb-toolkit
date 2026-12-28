@@ -22,6 +22,7 @@ macro_rules! request {
 mod ae_raster;
 mod aep_blend;
 mod aep_build;
+mod aep_write;
 mod after_effects;
 mod import_plan;
 mod mask;

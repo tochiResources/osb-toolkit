@@ -8,7 +8,7 @@
 
 use crate::error::AeResult;
 use crate::report::AeReport;
-use crate::tree::{AepFile, Chunk};
+use crate::tree::{AepFile, Body, Chunk};
 use crate::AeDocument;
 
 use crate::build_chunks::*;
@@ -880,28 +880,103 @@ impl DocumentBuilder {
     /// Build the lossless owned document.
     pub fn build(&self) -> AeResult<AeDocument> {
         let mut next_id = Self::max_item_id(&self.items).saturating_add(1).max(2);
-        let mut fold_children = vec![data(b"fdta", {
-            let mut bytes = vec![0u8; 10];
-            bytes.extend_from_slice(&[0x1f, 0x44, 0x84, 0x00]);
-            bytes
-        })];
+        let timebase = self.effect_timebase();
+        let mut fold_children = vec![Self::fdta()];
         for item in &self.items {
             let (chunk, view) = self.build_item(item, &mut next_id)?;
             fold_children.push(chunk);
             fold_children.extend(view);
         }
+        self.finish(fold_children, next_id, timebase)
+    }
+
+    /// Build like [`DocumentBuilder::build`], consuming the builder: each
+    /// composition is encoded as soon as it is built (an opaque list holding
+    /// the bytes [`AeDocument::write_aep`] would write) and its spec is
+    /// dropped, so a huge project never holds its specs and a full chunk tree
+    /// at once. The document writes the same bytes; its typed view sees the
+    /// compositions as opaque.
+    pub fn build_compact(mut self) -> AeResult<AeDocument> {
+        let mut next_id = Self::max_item_id(&self.items).saturating_add(1).max(2);
+        let timebase = self.effect_timebase();
+        let items = std::mem::take(&mut self.items);
+        let mut fold_children = vec![Self::fdta()];
+        for item in items {
+            let (chunk, view) = self.build_item_compact(item, &mut next_id)?;
+            fold_children.push(chunk);
+            fold_children.extend(view);
+        }
+        self.finish(fold_children, next_id, timebase)
+    }
+
+    fn build_item_compact(
+        &self,
+        item: ProjectItem,
+        next_id: &mut u32,
+    ) -> AeResult<(Chunk, Vec<Chunk>)> {
+        match item.content {
+            ItemContent::Folder(items) => {
+                let (chunk, view) = self.build_item(
+                    &ProjectItem {
+                        content: ItemContent::Folder(Vec::new()),
+                        ..item
+                    },
+                    next_id,
+                )?;
+                // Refill the (empty) `Sfdr` container with the compacted children.
+                let mut chunk = chunk;
+                if let Body::List { children, .. } = &mut chunk.body {
+                    if let Some(Body::List {
+                        children: container,
+                        ..
+                    }) = children.last_mut().map(|sfdr| &mut sfdr.body)
+                    {
+                        for child in items {
+                            let (child, child_view) = self.build_item_compact(child, next_id)?;
+                            container.push(child);
+                            container.extend(child_view);
+                        }
+                    }
+                }
+                Ok((chunk, view))
+            }
+            ItemContent::Composition(_) => {
+                let (chunk, view) = self.build_item(&item, next_id)?;
+                drop(item);
+                Ok((crate::tree::compact(chunk)?, view))
+            }
+            _ => self.build_item(&item, next_id),
+        }
+    }
+
+    fn fdta() -> Chunk {
+        data(b"fdta", {
+            let mut bytes = vec![0u8; 10];
+            bytes.extend_from_slice(&[0x1f, 0x44, 0x84, 0x00]);
+            bytes
+        })
+    }
+
+    fn effect_timebase(&self) -> Timebase {
+        self.items
+            .iter()
+            .find_map(|item| match &item.content {
+                ItemContent::Composition(comp) => Some(comp.timebase),
+                ItemContent::Folder(children) => Self::first_timebase(children),
+                _ => None,
+            })
+            .unwrap_or_else(|| Timebase::from_frame_rate(30.0).expect("30 fps"))
+    }
+
+    fn finish(
+        &self,
+        fold_children: Vec<Chunk>,
+        next_id: u32,
+        timebase: Timebase,
+    ) -> AeResult<AeDocument> {
         let effect_definitions = if self.config.effect_definitions.is_empty() {
             None
         } else {
-            let timebase = self
-                .items
-                .iter()
-                .find_map(|item| match &item.content {
-                    ItemContent::Composition(comp) => Some(comp.timebase),
-                    ItemContent::Folder(children) => Self::first_timebase(children),
-                    _ => None,
-                })
-                .unwrap_or_else(|| Timebase::from_frame_rate(30.0).expect("30 fps"));
             Some(effect_definitions_chunk(
                 &self.config.effect_definitions,
                 &timebase,

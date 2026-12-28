@@ -50,6 +50,12 @@ fn document_roundtrips_binary_and_xml_losslessly() {
     let tree = document_tree();
     let document = AeDocument::from_file(tree.clone());
     let binary = document.write_aep().unwrap();
+    // Streaming writes the same bytes as the in-memory writer.
+    let mut streamed = Vec::new();
+    let (written, _) = document.write_aep_to(&mut streamed).unwrap();
+    assert_eq!(streamed, binary);
+    assert_eq!(written, binary.len() as u64);
+    assert_eq!(document.encoded_len().unwrap(), written);
     let parsed_binary = AeDocument::parse_aep(&binary).unwrap();
     assert_eq!(parsed_binary.file(), &tree);
     assert!(parsed_binary.view().is_some());

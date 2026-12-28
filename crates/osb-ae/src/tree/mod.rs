@@ -19,7 +19,7 @@ mod write;
 
 pub use index::{Draft, EntryKind, IndexEntry, TreeIndex};
 pub use parse::{parse, parse_with_limits};
-pub use write::{write, write_to};
+pub use write::{compact, encoded_len, write, write_to};
 
 /// The `LIST` chunk id.
 pub const LIST_ID: [u8; 4] = *b"LIST";

@@ -429,14 +429,6 @@ pub(crate) fn parse_document_request(request: &str) -> String {
 /// Write a built document straight to `path` as `.aep`, returning only the
 /// path, size and loss report (`AfterEffects.buildAepFile`).
 pub(super) fn write_document_file(document: osb_ae::AeDocument, path: String) -> String {
-    osb_core::progress::report("encode", 0.0, Some(1.0));
-    let written = document.write_aep_with_report();
-    drop(document);
-    let (bytes, report) = match written {
-        Ok(written) => written,
-        Err(error) => return error_json(&error.to_string()),
-    };
-    osb_core::progress::report("encode", 1.0, Some(1.0));
     osb_core::progress::report("write", 0.0, Some(1.0));
     if let Some(parent) = std::path::Path::new(&path).parent() {
         let parent = parent.to_string_lossy();
@@ -446,13 +438,46 @@ pub(super) fn write_document_file(document: osb_ae::AeDocument, path: String) ->
             }
         }
     }
-    if let Err(error) = osb_core::io::write(&path, &bytes) {
-        return error_json(&error.to_string());
-    }
+    let written = if osb_core::io::filesystem() == osb_core::io::FilesystemContext::Memory
+        && !osb_core::io::has_host()
+    {
+        // The memory filesystem holds whole files anyway: write in one go.
+        document
+            .write_aep_with_report()
+            .and_then(|(bytes, report)| {
+                osb_core::io::write(&path, &bytes)
+                    .map(|_| (bytes.len() as u64, report))
+                    .map_err(|error| osb_ae::AeError::IO(error.into()))
+            })
+    } else {
+        // Stream into `<path>.partial` and rename it on success, so a huge
+        // project is never held encoded in memory and a failed or
+        // interrupted write never leaves a truncated `.aep` behind.
+        let mut file = match super::aep_write::TempFile::create(
+            super::aep_write::partial_path(&path),
+            document.encoded_len().ok(),
+        ) {
+            Ok(file) => file,
+            Err(error) => return error_json(&error),
+        };
+        let streamed = document.write_aep_to(&mut file);
+        drop(document);
+        match streamed {
+            Ok(done) => file
+                .commit(&path)
+                .map(|()| done)
+                .map_err(|error| osb_ae::AeError::IO(std::io::Error::other(error))),
+            Err(error) => Err(error),
+        }
+    };
+    let (byte_length, report) = match written {
+        Ok(written) => written,
+        Err(error) => return error_json(&error.to_string()),
+    };
     osb_core::progress::report("write", 1.0, Some(1.0));
     to_json(&osb_api::after_effects::AeBuildAepFileResult {
         path,
-        byte_length: bytes.len() as u64,
+        byte_length,
         report: report_to_wire(&report),
     })
 }

@@ -121,6 +121,19 @@ impl AeDocument {
         Ok((bytes, AeReport::new().with_document_limitations()))
     }
 
+    /// The byte length of the binary `.aep` container this document writes.
+    pub fn encoded_len(&self) -> AeResult<u64> {
+        tree::encoded_len(&self.file)
+    }
+
+    /// Stream the owned tree as a binary `.aep` container into `writer`
+    /// without holding the encoded file in memory. Returns the byte count
+    /// and the same report as [`AeDocument::write_aep_with_report`].
+    pub fn write_aep_to(&self, writer: &mut impl std::io::Write) -> AeResult<(u64, AeReport)> {
+        let written = tree::write_to(&self.file, writer)?;
+        Ok((written, AeReport::new().with_document_limitations()))
+    }
+
     /// Serialise the inverse `.aepx` XML mapping without enforcing strictness.
     pub fn write_aepx_with_report(&self) -> AeResult<(Vec<u8>, AeReport)> {
         let (bytes, report) = crate::aepx_write::write(&self.file)?;
