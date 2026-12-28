@@ -1,8 +1,20 @@
 # Changelog
 
-## 0.19.0 (December 2026)
+## 0.19.1 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>CI</summary>
+
+- Build only `packages/*` in `build:packages` and quote the OpenAPI generator properties ([#51c4aba](https://github.com/tochiResources/osb-toolkit/commit/51c4aba) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.19.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -17,9 +29,6 @@
 #### Updated
 - `@tochii/osb-toolkit`
   - `@deltabox/toolchain` `^3.4.14` → `^3.5.0`
-
-<!-- release:end -->
-
 
 ## 0.18.6 (December 2026)
 
