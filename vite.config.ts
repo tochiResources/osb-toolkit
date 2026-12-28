@@ -441,8 +441,10 @@ function releaseWorkflow(): GitHubWorkflowSetting {
         provider: 'github',
         workflow: {
             name: 'Release',
+            // Manual only for now: pushes to `main` release nothing until this is
+            // switched back to `push: { branches: ['main'] }`.
             on: {
-                push: { branches: ['main'] },
+                workflow_dispatch: {},
             },
             permissions: { contents: 'write' },
             concurrency: { group: 'release', 'cancel-in-progress': false },
