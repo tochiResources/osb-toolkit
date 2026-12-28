@@ -3,25 +3,26 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/libraries/loop.ts
 
-import { createClient } from "@tochii/osb-sdk-js";
+import { createClient } from '@tochii/osb-sdk-js';
 
 const client = createClient();
 
 function main(): void {
-    const loop = client.loop.detect({
-        samples: [
-            { time: 0, value: 0 },
-            { time: 10, value: 0.5 },
-            { time: 20, value: 0 },
-            { time: 30, value: 0.5 },
-            { time: 40, value: 0 },
-        ],
-        minPeriod: 10,
-        maxPeriod: 40,
-        tolerance: 0.01,
-    });
+  const loop = client.loop.detect({
+    samples: [
+      { time: 0, value: 0 },
+      { time: 10, value: 0.5 },
+      { time: 20, value: 0 },
+      { time: 30, value: 0.5 },
+      { time: 40, value: 0 },
+    ],
 
-    console.log(loop);
+    minPeriod: 10,
+    maxPeriod: 40,
+    tolerance: 0.01,
+  });
+
+  console.log(loop);
 }
 
 main();

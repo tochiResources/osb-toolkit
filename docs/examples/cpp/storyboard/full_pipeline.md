@@ -47,10 +47,12 @@ int main() {
         const std::string asset_root = examples::persistent_temp_directory("angelic-layer");
 
         osbtk::sdk::Json storyboard;
+
         osbtk::osb_client::create_storyboard(
             lib,
             osbtk::sdk::StoryboardOptions{osbtk::osb_client::StoryboardField::WidthWidescreen,
                                           osbtk::osb_client::StoryboardField::Height},
+
             [&](osbtk::osb_client::Generator& generator) {
                 storyboard = examples::angelic::build_angelic_layer(generator, asset_root);
             });
@@ -59,13 +61,16 @@ int main() {
         osbtk::osb_client::OptimizeStoryboardOptions optimize_options;
         optimize_options.storyboard_json = storyboard_json;
         optimize_options.options_json = "{}";
+
         const osbtk::sdk::Json optimized =
             osbtk::osb_client::Optimize::optimize_storyboard(optimize_options);
+
         osbtk::osb_client::ExportOsbOptions export_options;
         osbtk::osb_client::ExportSettings export_settings;
         export_settings.use_float_for_time = false;
         export_settings.number_precision = 4;
         export_options.export_settings = export_settings;
+
         const std::string exported_osb =
             osbtk::osb_client::IO::export_osb(optimized.at("osb").string(), export_options);
 
@@ -79,22 +84,31 @@ int main() {
         examples::write_text(output_path, exported_osb);
 
         int sprites = 0;
+
         for (const auto& layer : storyboard.at("layers").array()) {
             sprites += static_cast<int>(layer.at("sprites").array().size());
         }
+
         examples::print_field("layers", static_cast<int>(storyboard.at("layers").array().size()));
         examples::print_field("sprites", sprites);
         examples::print_field("parsedSprites", parsed.at("spriteCount").number());
         examples::print_field("diagnosticsErrors", report.at("errorCount").number());
         examples::print_field("diagnosticsWarnings", report.at("warningCount").number());
-        examples::print_field("commandsBefore", optimized.at("stats").at("commandsBefore").number());
+
+        examples::print_field(
+            "commandsBefore",
+            optimized.at("stats").at("commandsBefore").number()
+        );
+
         examples::print_field("commandsAfter", optimized.at("stats").at("commandsAfter").number());
+
         examples::print_field(
             "bytes", static_cast<double>(std::filesystem::file_size(output_path)));
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }
 ```
@@ -116,10 +130,12 @@ Generated runtime assets (for example lyric text units) are written to a tempora
     const std::string asset_root = examples::persistent_temp_directory("angelic-layer");
 
     osbtk::sdk::Json storyboard;
+
     osbtk::osb_client::create_storyboard(
         lib,
         osbtk::sdk::StoryboardOptions{osbtk::osb_client::StoryboardField::WidthWidescreen,
                                       osbtk::osb_client::StoryboardField::Height},
+
         [&](osbtk::osb_client::Generator& generator) {
             storyboard = examples::angelic::build_angelic_layer(generator, asset_root);
         });
@@ -128,13 +144,16 @@ Generated runtime assets (for example lyric text units) are written to a tempora
     osbtk::osb_client::OptimizeStoryboardOptions optimize_options;
     optimize_options.storyboard_json = storyboard_json;
     optimize_options.options_json = "{}";
+
     const osbtk::sdk::Json optimized =
         osbtk::osb_client::Optimize::optimize_storyboard(optimize_options);
+
     osbtk::osb_client::ExportOsbOptions export_options;
     osbtk::osb_client::ExportSettings export_settings;
     export_settings.use_float_for_time = false;
     export_settings.number_precision = 4;
     export_options.export_settings = export_settings;
+
     const std::string exported_osb =
         osbtk::osb_client::IO::export_osb(optimized.at("osb").string(), export_options);
 
@@ -148,22 +167,31 @@ Generated runtime assets (for example lyric text units) are written to a tempora
     examples::write_text(output_path, exported_osb);
 
     int sprites = 0;
+
     for (const auto& layer : storyboard.at("layers").array()) {
         sprites += static_cast<int>(layer.at("sprites").array().size());
     }
+
     examples::print_field("layers", static_cast<int>(storyboard.at("layers").array().size()));
     examples::print_field("sprites", sprites);
     examples::print_field("parsedSprites", parsed.at("spriteCount").number());
     examples::print_field("diagnosticsErrors", report.at("errorCount").number());
     examples::print_field("diagnosticsWarnings", report.at("warningCount").number());
-    examples::print_field("commandsBefore", optimized.at("stats").at("commandsBefore").number());
+
+    examples::print_field(
+        "commandsBefore",
+        optimized.at("stats").at("commandsBefore").number()
+    );
+
     examples::print_field("commandsAfter", optimized.at("stats").at("commandsAfter").number());
+
     examples::print_field(
         "bytes", static_cast<double>(std::filesystem::file_size(output_path)));
 } catch (const std::exception& error) {
     std::cerr << "FAIL: " << error.what() << "\n";
     return 1;
 }
+
 return 0;
 ```
 
@@ -190,7 +218,6 @@ These files live in the SDK storyboard folder and are called directly by the ent
 #include "beatmap.hpp"
 
 namespace examples::angelic {
-
 using osbtk::osb_client::BakeOptions;
 using osbtk::osb_client::Camera3dModel;
 using osbtk::osb_client::Generator;
@@ -225,9 +252,11 @@ inline osbtk::sdk::Json addAbstract3D(Generator& generator, World& world) {
 generator.get_layer("abstract feathers", OsbLayer::Background);
     Sprite bg = background_layer.create_sprite("sb/pixel.png", OsbOrigin::Centre);
     bg.command(CommandRequestKind::Move, 59067.0, Vector2{320.0, 240.0});
+
     bg.command(CommandRequestKind::ScaleVec, 59067.0,
        Vector2{osbtk::osb_client::StoryboardField::WidthWidescreen,
                osbtk::osb_client::StoryboardField::Height});
+
     bg.command(CommandRequestKind::Color, 59067.0, BEIGE);
     bg.command(CommandRequestKind::Fade, 117249.0, 117249.0 + 1500.0, 1.0, 0.0);
     Sprite depth_overlay =
@@ -256,9 +285,11 @@ background_layer.create_sprite("sb/highlight.png", OsbOrigin::Centre);
     parent.kind = "group";
     parent.layer = OsbLayer::Background;
     parent.name = "parent";
+
     const double parent_z_at_pulse = Math::lerp(
         -static_cast<double>(depth), static_cast<double>(depth),
         (103158.0 - start_time) / duration);
+
     parent.position = std::vector<Keyframe3>{
         {start_time, {0.0, 0.0, -static_cast<double>(depth)}},
         {end_time, {0.0, 0.0, static_cast<double>(depth)}},
@@ -266,9 +297,11 @@ background_layer.create_sprite("sb/highlight.png", OsbOrigin::Centre);
         {103316.0, {0.0, 0.0, -1000.0}},
         {117022.0, {0.0, 0.0, -1000.0}},
     };
+
     const std::vector<Keyframe3> parent_rotation = {
         {start_time,
          {Math::radians(-5.0), Math::radians(-5.0), 0.0}},
+
         {73613.0, {Math::radians(-5.0), Math::radians(-5.0), 0.0}},
         {73771.0, {Math::radians(10.0), Math::radians(5.0), 0.0}},
         {88158.0, {Math::radians(10.0), 0.0, 0.0}},
@@ -280,9 +313,11 @@ background_layer.create_sprite("sb/highlight.png", OsbOrigin::Centre);
         {end_time, {Math::radians(-5.0), Math::radians(-5.0), 0.0}},
         {end_time + 18.0, {Math::radians(5.0), Math::radians(5.0), 0.0}},
     };
+
     parent.rotation_x = std::vector<Keyframe1>{};
     parent.rotation_y = std::vector<Keyframe1>{};
     parent.rotation_z = std::vector<Keyframe1>{};
+
     for (const Keyframe3& key : parent_rotation) {
         parent.rotation_x->push_back({key.time, key.value[0]});
         parent.rotation_y->push_back({key.time, key.value[1]});
@@ -294,35 +329,49 @@ background_layer.create_sprite("sb/highlight.png", OsbOrigin::Centre);
     const auto fround = [](double value) {
         return static_cast<double>(static_cast<float>(value));
     };
+
     std::vector<Node3dModel> children;
+
     for (int object = 0; object < 30; ++object) {
         const int delay = static_cast<int>(
             generator.random_int(0, static_cast<int>(std::floor(duration / 2.0)))
                 .at("value")
                 .number());
+
         const int rand1_x = static_cast<int>(
             generator.random_int(-100, 0).at("value").number());
+
         const int rand1_y = static_cast<int>(
             generator.random_int(-200, 200).at("value").number());
+
         const int rand2_x = static_cast<int>(
             generator.random_int(0, 200).at("value").number());
+
         const int rand2_y = static_cast<int>(
             generator.random_int(-200, 200).at("value").number());
+
         const int rand3_x = static_cast<int>(
             generator.random_int(-200, -100).at("value").number());
+
         const int rand3_y = static_cast<int>(
             generator.random_int(-200, 200).at("value").number());
+
         (void)generator.random_int(1, 3);
+
         const int length = static_cast<int>(
             generator.random_int(base_length - 200, base_length + 200)
                 .at("value")
                 .number());
+
         const int start_x = static_cast<int>(
             generator.random_int(-300, 300).at("value").number());
+
         const int start_y = static_cast<int>(
             generator.random_int(-300, 300).at("value").number());
+
         const int start_position_z = static_cast<int>(
             generator.random_int(-depth, depth).at("value").number());
+
         const int final_feather_count =
             feathers_count +
             static_cast<int>(generator
@@ -330,16 +379,22 @@ background_layer.create_sprite("sb/highlight.png", OsbOrigin::Centre);
                                              feathers_count / 2)
                                  .at("value")
                                  .number());
+
         for (int index = 0; index < final_feather_count; ++index) {
             const int feather_index = static_cast<int>(
                 generator.random_int(2, 4).at("value").number());
+
             const std::string path =
                 "sb/feather/feather" + std::to_string(feather_index) + ".png";
+
             const double s_time = delay + start_time + fade_time * index;
+
             const int color_num = static_cast<int>(
                 generator.random_int(0, 2).at("value").number());
+
             const Color4 feather_color = color_num > 0 ? FEATHER1 : BLACK;
             const double delta = static_cast<double>(index) / (feathers_count - 1);
+
             const double x_value =
                 start_x +
                 (delta < 0.5
@@ -347,6 +402,7 @@ background_layer.create_sprite("sb/highlight.png", OsbOrigin::Centre);
                                   static_cast<double>(rand2_x), delta * 2.0)
                      : Math::lerp(static_cast<double>(rand2_x),
                                   static_cast<double>(rand3_x), delta * 2.0 - 1.0));
+
             const double y_value =
                 start_y +
                 (delta < 0.5
@@ -354,19 +410,26 @@ background_layer.create_sprite("sb/highlight.png", OsbOrigin::Centre);
                                   static_cast<double>(rand2_y), delta * 2.0)
                      : Math::lerp(static_cast<double>(rand2_y),
                                   static_cast<double>(rand3_y), delta * 2.0 - 1.0));
+
             const double rotation_start = static_cast<double>(
                 static_cast<int>(generator.random_int(-1, 1).at("value").number()));
+
             const double rotation_end = static_cast<double>(
                 static_cast<int>(generator.random_int(-1, 1).at("value").number()));
+
             const double start_scale =
                 index % 2 == 0 ? -fround(generator.random(0.05, 0.5))
                                : fround(generator.random(0.05, 0.5));
+
             const double end_scale =
                 index % 2 == 0 ? -fround(generator.random(0.05, 0.5))
                                : fround(generator.random(0.05, 0.5));
+
             const double pulse_base =
                 Math::lerp(start_scale, end_scale, (73158.0 - start_time) / duration);
+
             const double reset_duration = 50.0 + 20.0 * index;
+
             std::vector<Keyframe3> scale_keys = {
                 {start_time, {start_scale, start_scale, 1.0}},
                 {end_time, {end_scale, end_scale, 1.0}},
@@ -374,38 +437,49 @@ background_layer.create_sprite("sb/highlight.png", OsbOrigin::Centre);
                 {73176.0,
                  {fround(generator.random(0.5, 2.0)),
                   fround(generator.random(0.5, 2.0)), 1.0}},
+
                 {73176.0 + reset_duration, {pulse_base, pulse_base, 1.0}},
             };
+
             const std::vector<Keyframe4> color_keys = {
                 {0.0,
                  {feather_color.r, feather_color.g, feather_color.b,
                   feather_color.a}},
+
                 {73158.0,
                  {feather_color.r, feather_color.g, feather_color.b,
                   feather_color.a}},
+
                 {73176.0, {0.2549, 0.4118, 0.8824, 1.0}},
                 {73176.0 + reset_duration,
                  {feather_color.r, feather_color.g, feather_color.b,
                   feather_color.a}},
             };
+
             if (index >=
                 static_cast<int>(generator.random_int(0, final_feather_count)
                                      .at("value")
                                      .number())) {
                 const double pulse_reset = std::trunc(beat_duration / 8.0);
+
                 for (double time = start_time; time < end_time; time += int_beat) {
                     if (time >= 88158.0) continue;
                     if (time >= 73045.0 && time < 73499.0) continue;
+
                     const double base =
                         Math::lerp(start_scale, end_scale,
                                    (time - start_time) / duration);
+
                     scale_keys.push_back({time, {base, base, 1.0}});
+
                     scale_keys.push_back(
                         {time + 18.0, {base + 0.03, base + 0.03, 1.0}});
+
                     scale_keys.push_back(
                         {time + 18.0 + pulse_reset, {base, base, 1.0}});
                 }
             }
+
             std::stable_sort(scale_keys.begin(), scale_keys.end(),
                              [](const Keyframe3& a, const Keyframe3& b) {
                                  return a.time < b.time;
@@ -418,22 +492,27 @@ background_layer.create_sprite("sb/highlight.png", OsbOrigin::Centre);
             child.layer = OsbLayer::Background;
             child.rotation_mode = LegacyAxis::UnitX;
             child.use_distance_fade = true;
+
             child.position = std::vector<Keyframe3>{
                 {s_time, {x_value, y_value,
                           static_cast<double>(start_position_z) + index * length}}};
+
             child.opacity = std::vector<Keyframe1>{
                 {s_time, 0.0},
                 {s_time + fade_time, 1.0},
             };
+
             child.sprite_rotation = std::vector<Keyframe1>{
                 {start_time, rotation_start},
                 {end_time, rotation_end},
             };
+
             child.scale = std::move(scale_keys);
             child.color = color_keys;
             children.push_back(std::move(child));
         }
     }
+
     parent.children = std::move(children);
 
     Scene3dModel scene_model;
@@ -446,10 +525,12 @@ background_layer.create_sprite("sb/highlight.png", OsbOrigin::Centre);
 
     Camera3dModel camera_model;
     camera_model.name = "abstract feathers camera";
+
     camera_model.position = std::vector<Keyframe3>{
         {start_time, {0.0, 0.0, 4000.0}},
         {end_time, {0.0, 0.0, 4000.0}},
     };
+
     camera_model.near_clip = std::vector<Keyframe1>{{start_time, 1000.0}};
     camera_model.near_fade = std::vector<Keyframe1>{{start_time, 3000.0}};
     camera_model.far_fade = std::vector<Keyframe1>{{start_time, 700000.0}};
@@ -507,17 +588,17 @@ background_layer.create_sprite("sb/highlight.png", OsbOrigin::Centre);
 #include "particles3d.hpp"
 
 namespace examples::angelic {
-
 using osbtk::osb_client::Generator;
 using osbtk::sdk::Json;
 
 namespace detail {
-
 inline Json copied_array(const Json& object, const char* key) {
     const Json* value = object.find(key);
+
     if (value != nullptr && value->is_array()) {
         return *value;
     }
+
     return Json{Json::Array{}};
 }
 
@@ -527,29 +608,39 @@ inline Json copied_array(const Json& object, const char* key) {
 inline Json merge_storyboards(const std::vector<Json>& parts) {
     const std::vector<std::string> order = {"Background", "Fail", "Pass", "Foreground",
                                             "Overlay"};
+
     std::vector<Json::Array> sprites(order.size());
     std::vector<Json::Array> samples(order.size());
+
     for (const Json& part : parts) {
         const Json* layers = part.find("layers");
         if (layers == nullptr || !layers->is_array()) continue;
+
         for (const Json& layer : layers->array()) {
             const Json* osb_layer = layer.find("osbLayer");
             if (osb_layer == nullptr) continue;
             const std::string name = osb_layer->string();
             const auto found = std::find(order.begin(), order.end(), name);
+
             if (found == order.end()) {
                 throw std::runtime_error("unknown storyboard layer: " + name);
             }
+
             const std::size_t index = static_cast<std::size_t>(found - order.begin());
             const Json layer_sprites = detail::copied_array(layer, "sprites");
+
             sprites[index].insert(sprites[index].end(), layer_sprites.array().begin(),
                                   layer_sprites.array().end());
+
             const Json layer_samples = detail::copied_array(layer, "samples");
+
             samples[index].insert(samples[index].end(), layer_samples.array().begin(),
                                   layer_samples.array().end());
         }
     }
+
     Json::Array layers;
+
     for (std::size_t index = 0; index < order.size(); ++index) {
         Json::Object layer;
         layer.emplace_back("identifier", Json{order[index]});
@@ -560,6 +651,7 @@ inline Json merge_storyboards(const std::vector<Json>& parts) {
         layer.emplace_back("sprites", Json{std::move(sprites[index])});
         layers.push_back(Json{std::move(layer)});
     }
+
     Json::Object storyboard;
     storyboard.emplace_back("layers", Json{std::move(layers)});
     return Json{std::move(storyboard)};
@@ -578,6 +670,7 @@ inline Json build_angelic_layer(Generator& generator, const std::string& asset_r
     generator.configure_context(context);
     generator.load_mapset(examples::mapset_directory());
     const std::vector<BeatmapHit> hit_objects = load_hit_objects(generator);
+
     osbtk::osb_client::World world =
         generator.create_world(osbtk::osb_client::WorldCreateOptions{});
 
@@ -635,19 +728,23 @@ Merge the live storyboard with the baked 3D scenes in osu! layer order.
 #include "osbtk_osb_client.hpp"
 
 namespace examples::angelic {
-
 inline const osbtk::sdk::Color4 WHITE = osbtk::sdk::Color4::White;
 inline const osbtk::sdk::Color4 BLACK = osbtk::sdk::Color4::Black;
+
 inline const osbtk::sdk::Color4 ANTIQUE_WHITE =
     osbtk::sdk::Color4::from_rgba8(250, 235, 215);
+
 inline const osbtk::sdk::Color4 SMOKE{0.5266665, 0.8390663, 1.0, 1.0};
 inline const osbtk::sdk::Color4 BEIGE{0.9137547, 0.9137547, 0.9137547, 1.0};
 inline const osbtk::sdk::Color4 FEATHER1{0.21321559, 0.2646741, 0.28693986, 1.0};
 inline const osbtk::sdk::Color4 ROYAL_BLUE{0.2549, 0.4118, 0.8824, 1.0};
 inline const osbtk::sdk::Color4 FEATHER_A_COLOR{0.7372549, 0.9333334, 1.0, 0.1};
+
 inline const osbtk::sdk::Color4 FEATHER_B_COLOR{
     0.7399999, 0.93500006, 1.0, 0.10333328};
+
 inline const osbtk::sdk::Color4 LYRICS_MIN{1.0, 1.0, 1.0, 1.0};
+
 inline const osbtk::sdk::Color4 LYRICS_MAX{
     120.0 / 255.0, 120.0 / 255.0, 120.0 / 255.0, 1.0};
 
@@ -671,7 +768,6 @@ inline const osbtk::sdk::Color4 LYRICS_MAX{
 #include "beatmap.hpp"
 
 namespace examples::angelic {
-
 using osbtk::osb_client::Generator;
 using osbtk::osb_client::Layer;
 using osbtk::osb_client::Math;
@@ -696,7 +792,6 @@ struct BeatmapHit {
 };
 
 namespace detail {
-
 /// Converts a hit object's JSON into the SDK model, keeping the fields that
 /// position sampling reads (kind, timing, position and slider geometry).
 inline osbtk::osb_client::HitObject hit_object_model(const osbtk::sdk::Json& object) {
@@ -704,22 +799,30 @@ inline osbtk::osb_client::HitObject hit_object_model(const osbtk::sdk::Json& obj
         const osbtk::sdk::Json* value = json.find(key);
         return value != nullptr && value->is_number() ? value->number() : fallback;
     };
+
     const auto curve_type = [](const osbtk::sdk::Json& json) {
         const osbtk::sdk::Json* value = json.find("curveType");
+
         return osbtk::sdk::slider_curve_type_from(
             value != nullptr && value->is_string() ? value->string() : "");
     };
+
     osbtk::osb_client::HitObject model;
     model.start_time = number(object, "startTime", 0.0);
     model.end_time = number(object, "endTime", model.start_time);
     model.x = number(object, "x", 0.0);
     model.y = number(object, "y", 0.0);
+
     if (const osbtk::sdk::Json* kind = object.find("kind"); kind != nullptr && kind->is_string()) {
         model.kind = kind->string();
     }
-    if (const osbtk::sdk::Json* end = object.find("endPosition"); end != nullptr && end->is_object()) {
+
+    if (
+        const osbtk::sdk::Json* end = object.find("endPosition"); end != nullptr && end->is_object()
+    ) {
         model.end_position = osbtk::sdk::parse_vec2(*end);
     }
+
     if (const osbtk::sdk::Json* slider = object.find("slider");
         slider != nullptr && slider->is_object()) {
         osbtk::osb_client::SliderData data;
@@ -729,28 +832,35 @@ inline osbtk::osb_client::HitObject hit_object_model(const osbtk::sdk::Json& obj
                 data.control_points.push_back(osbtk::sdk::parse_vec2(point));
             }
         }
+
         data.curve_type = curve_type(*slider);
         if (const osbtk::sdk::Json* segments = slider->find("segments");
             segments != nullptr && segments->is_array()) {
             std::vector<osbtk::osb_client::SliderSegment> parsed;
+
             for (const osbtk::sdk::Json& segment : segments->array()) {
                 osbtk::osb_client::SliderSegment entry;
                 entry.start_index = static_cast<int>(number(segment, "startIndex", 0.0));
                 entry.curve_type = curve_type(segment);
                 parsed.push_back(entry);
             }
+
             data.segments = std::move(parsed);
         }
+
         data.pixel_length = number(*slider, "pixelLength", 0.0);
         data.repeat_count = static_cast<int>(number(*slider, "repeatCount", 0.0));
         data.repeats = static_cast<int>(number(*slider, "repeats", 0.0));
+
         if (const osbtk::sdk::Json* tip = slider->find("tipPosition"); tip != nullptr) {
             data.tip_position = osbtk::sdk::parse_vec2(*tip);
         }
+
         data.travel_count = static_cast<int>(number(*slider, "travelCount", 0.0));
         data.travel_duration = number(*slider, "travelDuration", 0.0);
         model.slider = std::move(data);
     }
+
     return model;
 }
 
@@ -762,34 +872,40 @@ inline std::vector<BeatmapHit> load_hit_objects(Generator& generator) {
     std::vector<BeatmapHit> hits;
     const osbtk::sdk::Json* objects = result.find("hitObjects");
     if (objects == nullptr || !objects->is_array()) return hits;
+
     for (const osbtk::sdk::Json& object : objects->array()) {
         BeatmapHit hit;
         hit.start_time = object.at("startTime").number();
+
         hit.end_time = object.find("endTime") != nullptr
                            ? object.at("endTime").number()
                            : hit.start_time;
+
         hit.x = object.at("x").number();
         hit.y = object.at("y").number();
         if (const osbtk::sdk::Json* offset = object.find("stackOffset");
             offset != nullptr && offset->is_object()) {
             hit.stack_offset = osbtk::sdk::parse_vec2(*offset);
         }
+
         if (const osbtk::sdk::Json* kind = object.find("kind");
             kind != nullptr && kind->is_string()) {
             hit.kind = kind->string();
         }
+
         if (const osbtk::sdk::Json* color = object.find("color");
             color != nullptr && color->is_object()) {
             hit.color = osbtk::sdk::parse_color(*color);
         }
+
         hit.model = detail::hit_object_model(object);
         hits.push_back(std::move(hit));
     }
+
     return hits;
 }
 
 namespace detail {
-
 inline bool ends_with(const std::string& value, const std::string& suffix) {
     return value.size() >= suffix.size() &&
            value.compare(value.size() - suffix.size(), suffix.size(), suffix) == 0;
@@ -814,60 +930,80 @@ inline void addHitobjectFollow(Generator& generator, const std::vector<BeatmapHi
                             double fixed_scale, double fade_time) {
         for (std::size_t index = 0; index < hit_objects.size(); ++index) {
             const BeatmapHit& hit = hit_objects[index];
+
             if (hit.start_time < start_time - 5.0 || end_time - 5.0 <= hit.start_time) {
                 continue;
             }
+
             const bool fade_out_disabled = hit.end_time < end_time - fade_out_threshold;
+
             const BeatmapHit* next =
                 !fade_out_disabled || index + 1 == hit_objects.size()
                     ? nullptr
                     : &hit_objects[index + 1];
+
             const double real_end =
                 next != nullptr ? next->start_time
                                 : hit.end_time + (fade_time > 0.0 ? fade_time : 500.0);
+
             std::string path;
+
             if (paths) {
                 const int path_index = static_cast<int>(
                     generator.random_int(0, static_cast<int>(paths->size()))
                         .at("value")
                         .number());
+
                 path = (*paths)[static_cast<std::size_t>(path_index)];
             } else {
                 const int image_index = static_cast<int>(
                     generator.random_int(0, 3).at("value").number());
+
                 path = detail::strip_zeroes("sb/spotlight" + std::to_string(image_index) + ".png");
             }
+
             Sprite sprite = layer.create_sprite(path, OsbOrigin::Centre);
+
             if (hit.kind != "Slider") {
                 sprite.command(CommandRequestKind::Move, hit.start_time,
                                Vector2{hit.x, hit.y});
             }
+
             const double scale_value =
                 fixed_scale > 0.0
                     ? fixed_scale
                     : (detail::ends_with(path, "spotlight.png") ? 4.0 : 2.0);
+
             sprite.command(CommandRequestKind::Scale, hit.start_time, scale_value);
+
             sprite.command(CommandRequestKind::Fade, OsbEasing::InSine, hit.start_time, real_end,
                            opacity, fade_out_disabled ? opacity + flicker : 0.0);
+
             if (use_color) {
                 sprite.command(CommandRequestKind::Additive, hit.start_time, real_end, 1.0, 1.0);
                 sprite.command(CommandRequestKind::Color, hit.start_time, hit.color);
             } else {
                 sprite.command(CommandRequestKind::Color, hit.start_time, Color4::Black);
             }
+
             sprite.command(CommandRequestKind::Rotate, hit.start_time,
                            Math::radians(generator.random(-70.0, 70.0)));
+
             if (hit.kind == "Slider") {
                 const double timestep = generator.beat_duration_at(hit.start_time) / 8.0;
                 double time = hit.start_time;
+
                 for (;;) {
                     double segment_end = time + timestep;
                     const bool complete = hit.end_time - segment_end < 5.0;
                     if (complete) segment_end = hit.end_time;
+
                     const Vector2 start_pos =
                         OsuPlayfield::hit_object_position_at(hit.model, time);
+
                     const Vector2 end_pos =
                         OsuPlayfield::hit_object_position_at(hit.model, segment_end);
+
                     sprite.command(CommandRequestKind::Move, time, segment_end, start_pos, end_pos);
                     if (complete) break;
                     time += timestep;
@@ -885,6 +1021,7 @@ inline void addHitobjectFollow(Generator& generator, const std::vector<BeatmapHi
 
     const std::optional<std::vector<std::string>> one_path =
         std::vector<std::string>{"sb/spotlight.png"};
+
     follow(91795.0, 92590.0, 200.0, 0.8, 0.02, false, one_path, 2.0, 0.0);
     follow(92704.0, 93499.0, 200.0, 0.8, 0.02, false, one_path, 2.0, 0.0);
     follow(93613.0, 94408.0, 200.0, 0.8, 0.02, false, one_path, 2.0, 0.0);
@@ -899,8 +1036,10 @@ inline void addHitobjectFollow(Generator& generator, const std::vector<BeatmapHi
     follow(95431.0 + offset, 96795.0 + offset, 200.0, 0.8, 0.02, false, one_path, 2.0, 0.0);
 
     follow(262704.0, 284522.0, 50.0, 0.8, 0.04, false, one_path, 3.0, 150.0);
+
     const std::optional<std::vector<std::string>> two_paths =
         std::vector<std::string>{"sb/spotlight1.png", "sb/spotlight2.png"};
+
     follow(284522.0, 285885.0, 200.0, 0.8, 0.02, false, two_paths, 0.0, 0.0);
     follow(285885.0, 291795.0, 50.0, 0.8, 0.04, false, one_path, 3.0, 150.0);
 }
@@ -909,6 +1048,7 @@ inline void addHitobjectFollow(Generator& generator, const std::vector<BeatmapHi
 inline void addHitobjectHighlight(Generator& generator,
                                   const std::vector<BeatmapHit>& hit_objects) {
     generator.seed(0);
+
     Layer layer =
         generator.get_layer("spotlights highlight", osbtk::sdk::OsbLayer::Foreground);
 
@@ -919,6 +1059,7 @@ inline void addHitobjectHighlight(Generator& generator,
         {244522.0, 247931.0}, {248158.0, 251340.0}, {251795.0, 254976.0},
         {255431.0, 258613.0}, {259067.0, 262476.0},
     };
+
     for (const auto& [start_time, end_time] : sections) {
         Sprite sprite = layer.create_sprite("sb/spotlight.png", OsbOrigin::Centre);
         sprite.command(CommandRequestKind::Scale, start_time, 3.0);
@@ -927,24 +1068,31 @@ inline void addHitobjectHighlight(Generator& generator,
         sprite.command(CommandRequestKind::Color, start_time, Color4::Black);
 
         std::map<double, Vector2> positions;
+
         const auto position_at = [](const BeatmapHit& hit, double time, const Vector2& offset) {
             const Vector2 position = OsuPlayfield::hit_object_position_at(hit.model, time);
             return Vector2{position.x + offset.x, position.y + offset.y};
         };
+
         for (const BeatmapHit& hit : hit_objects) {
             if (start_time != 0.0 || end_time != 0.0) {
                 if (hit.start_time < start_time - 5.0 || end_time - 5.0 <= hit.start_time) {
                     continue;
                 }
             }
+
             const Vector2 offset = hit.stack_offset;
+
             if (hit.kind == "Slider") {
                 const double timestep = generator.beat_duration_at(hit.start_time) / 16.0;
                 double time = hit.start_time;
+
                 for (;;) {
                     const bool complete = hit.end_time - (time + timestep) < 5.0;
+
                     positions[time] = position_at(
                         hit, complete ? hit.end_time : time + timestep, offset);
+
                     if (complete) break;
                     time += timestep;
                 }
@@ -956,6 +1104,7 @@ inline void addHitobjectHighlight(Generator& generator,
         for (auto it = positions.begin(); it != positions.end(); ++it) {
             const auto next = std::next(it);
             if (next == positions.end()) break;
+
             sprite.command(CommandRequestKind::Move, it->first, next->first, it->second,
                            next->second);
         }
@@ -977,7 +1126,6 @@ inline void addHitobjectHighlight(Generator& generator,
 #include "beatmap.hpp"
 
 namespace examples::angelic {
-
 using osbtk::osb_client::Generator;
 using osbtk::osb_client::Group;
 using osbtk::osb_client::Layer;
@@ -998,10 +1146,12 @@ inline void addLyrics(Generator& generator) {
     const double section_start = 117249.0;
     const double section_end = 204522.0;
     const double lyrics_beat = std::trunc(generator.beat_duration_at(168158.0));
+
     struct Line {
         std::string text;
         double y = 0.0;
     };
+
     const std::vector<Line> lines = {
         {"beatmap : lince cosmico", 200.0},
         {"storyboard : tochiii", 260.0},
@@ -1010,6 +1160,7 @@ inline void addLyrics(Generator& generator) {
 
     std::vector<double> pulse_times = {160886.0, 162022.0, 162476.0, 162704.0,
                                        164522.0, 166340.0, 167476.0};
+
     for (double time = 168158.0; time < 174295.0; time += lyrics_beat) {
         pulse_times.push_back(time);
     }
@@ -1027,13 +1178,16 @@ inline void addLyrics(Generator& generator) {
         Group text = layer.create_text(options);
         text.command(CommandRequestKind::Fade, section_start, section_start + 100.0, 0.0, 1.0);
         text.command(CommandRequestKind::Fade, section_end - 100.0, section_end, 1.0, 0.0);
+
         text.command(CommandRequestKind::Move, OsbEasing::OutSine, section_start,
                      section_start + 600.0, Vector2{340.0, line.y + 20.0},
                      Vector2{320.0, line.y});
 
         const std::size_t letter_count = text.sprites().at("sprites").array().size();
+
         for (std::size_t index = 0; index < letter_count; ++index) {
             Sprite letter = text.get_sprite(static_cast<int>(index));
+
             for (const double base : pulse_times) {
                 letter.command(CommandRequestKind::Scale, OsbEasing::OutExpo, base + 13.0,
                                base + 143.0, 2.5, 1.0);
@@ -1059,7 +1213,6 @@ inline void addLyrics(Generator& generator) {
 #include "beatmap.hpp"
 
 namespace examples::angelic {
-
 using osbtk::osb_client::Generator;
 using osbtk::osb_client::Layer;
 using osbtk::osb_client::Sprite;
@@ -1108,10 +1261,12 @@ inline void addMain(Generator& generator) {
         sprite.command(CommandRequestKind::Fade, end, end + real_fade_time, opacity, 0.0);
         sprite.command(CommandRequestKind::Scale, start, scale_value);
     };
+
     const auto girl = [&](double start, double end, double opacity, double fade_in,
                           const std::string& layer_name, bool fade_out) {
         Layer girl_layer = generator.get_layer(
             layer_name, layer_name == "girl" ? OsbLayer::Foreground : OsbLayer::Background);
+
         Sprite sprite = girl_layer.create_sprite("sb/girl_faded.png", OsbOrigin::BottomCentre);
         const double scale_value = (StoryboardField::Height / 901.0) * 0.88;
         const double real_fade_time = fade_out ? fade_time : 0.0;
@@ -1120,6 +1275,7 @@ inline void addMain(Generator& generator) {
         sprite.command(CommandRequestKind::Scale, start, scale_value);
         sprite.command(CommandRequestKind::Move, start, Vector2{350.0, 480.0});
     };
+
     const auto light_flare_center = [&](double start, double end, double opacity,
                                         double fade_in, double scale_value, bool flicker,
                                         double flicker_intensity, bool fade_out) {
@@ -1127,23 +1283,29 @@ inline void addMain(Generator& generator) {
         Sprite sprite = flare_layer.create_sprite("sb/flare1.jpg", OsbOrigin::Centre);
         const double real_fade_time = fade_out ? fade_time : 0.0;
         sprite.command(CommandRequestKind::Additive, start, end + real_fade_time, 1.0, 1.0);
+
         sprite.command(CommandRequestKind::Rotate, start, end, 0.0,
                        osbtk::osb_client::Math::TWO_PI);
+
         if (flicker) {
             const double time_step = std::trunc(generator.beat_duration_at(start));
             const double flicker_end = end - fade_time > 319295.0 ? 319295.0 : end - fade_time;
+
             for (double time = start; time < flicker_end; time += time_step) {
                 sprite.command(CommandRequestKind::Fade, time, time + time_step, opacity,
                                opacity / flicker_intensity);
             }
+
             sprite.command(CommandRequestKind::Fade, end - fade_time, end, opacity, 0.0);
         } else {
             sprite.command(CommandRequestKind::Fade, start, start + fade_in, 0.0, opacity);
             sprite.command(CommandRequestKind::Fade, end, end + real_fade_time, opacity, 0.0);
         }
+
         sprite.command(CommandRequestKind::Scale, start, scale_value);
         sprite.command(CommandRequestKind::Move, start, Vector2{320.0, 200.0});
     };
+
     const auto light_flare_highlight = [&](double start, double end) {
         const double opacity = 0.8;
         const double length = end - start;
@@ -1158,20 +1320,25 @@ inline void addMain(Generator& generator) {
         sprite.command(CommandRequestKind::Scale, start, 1.5);
         sprite.command(CommandRequestKind::Move, start, Vector2{320.0, 450.0});
     };
+
     const auto smoke = [&](double start, double end, int cloud_count, double divider,
                            double scale_value, double opacity, const std::string& layer_name) {
         const double duration = end - start;
+
         Layer target = generator.get_layer(
             layer_name, layer_name == "smoke top" ? OsbLayer::Overlay : OsbLayer::Background);
+
         for (int index = 0; index < cloud_count; ++index) {
             const double random_fade = generator.random(0.05, 0.2) * opacity;
             const double randomize_scale = generator.random(0.8, 1.5);
+
             const int random_start_time = static_cast<int>(
                 generator
                     .random_int(static_cast<int>(start),
                                 static_cast<int>(start + std::floor(duration / 2.0)))
                     .at("value")
                     .number());
+
             const int random_end_time = static_cast<int>(
                 generator
                     .random_int(
@@ -1180,78 +1347,108 @@ inline void addMain(Generator& generator) {
                             static_cast<int>(std::floor(duration / divider)))
                     .at("value")
                     .number());
+
             const int smoke_index = static_cast<int>(
                 generator.random_int(0, 8).at("value").number());
+
             Sprite sprite = target.create_sprite(
                 "sb/smoke/s" + std::to_string(smoke_index) + ".png", OsbOrigin::Centre);
+
             sprite.command(CommandRequestKind::Additive, random_start_time, random_end_time, 1.0,
                            1.0);
-            sprite.command(CommandRequestKind::Color, static_cast<double>(random_start_time), SMOKE);
+
+            sprite.command(
+                CommandRequestKind::Color,
+                static_cast<double>(random_start_time),
+                SMOKE
+            );
+
             sprite.command(CommandRequestKind::Scale, static_cast<double>(random_start_time),
                            scale_value * randomize_scale);
+
             sprite.command(CommandRequestKind::Fade, static_cast<double>(random_start_time),
                            random_start_time + 2000.0, 0.0, random_fade);
+
             if (random_end_time < end) {
                 sprite.command(CommandRequestKind::Fade, random_end_time - 2000.0,
                                random_end_time, random_fade, 0.0);
             } else {
                 sprite.command(CommandRequestKind::Fade, end, end + 1000.0, random_fade, 0.0);
             }
+
             const int y = static_cast<int>(generator.random_int(300, 500).at("value").number());
+
             const int x1 =
                 static_cast<int>(generator.random_int(-107, 747).at("value").number());
+
             const int x2 =
                 static_cast<int>(generator.random_int(-107, 747).at("value").number());
+
             sprite.command(CommandRequestKind::Move, static_cast<double>(random_start_time),
                            static_cast<double>(random_end_time),
                            Vector2{static_cast<double>(x1), static_cast<double>(y)},
                            Vector2{static_cast<double>(x2), static_cast<double>(y)});
         }
     };
+
     const auto vignette = [&](double start, double end, double fade_in_time,
                               double fade_out_time) {
         Layer vignette_layer = generator.get_layer("vignette", OsbLayer::Overlay);
         Sprite sprite = vignette_layer.create_sprite("sb/vignette.png", OsbOrigin::Centre);
         sprite.command(CommandRequestKind::Move, start, Vector2{320.0, 240.0});
+
         sprite.command(CommandRequestKind::Fade, start, start + fade_in_time, 0.0,
                        vignette_opacity);
+
         sprite.command(CommandRequestKind::Fade, end - fade_out_time, end, vignette_opacity, 0.0);
+
         sprite.command(CommandRequestKind::ScaleVec, start,
                        Vector2{StoryboardField::WidthWidescreen / 1920.0,
                                StoryboardField::Height / 1080.0});
     };
+
     const auto god_rays = [&](double start, double end, const std::string& layer_name) {
         const int light_count = 4;
         const double length = end - start;
+
         const int duration = static_cast<int>(
             generator.random_int(8000, 16000).at("value").number());
+
         for (int index = 0; index < light_count; ++index) {
             const int pos_x = static_cast<int>(godrays_width / light_count);
             const double pos_x_offset = std::fabs(854.0 - godrays_width) / 2.0;
+
             const double rotation_start = osbtk::osb_client::Math::radians(
                 90.0 + static_cast<int>(generator
                                             .random_int(-godrays_angle, godrays_angle)
                                             .at("value")
                                             .number()));
+
             const double rotation_end = osbtk::osb_client::Math::radians(
                 90.0 + static_cast<int>(generator
                                             .random_int(-godrays_angle * 2, godrays_angle)
                                             .at("value")
                                             .number()));
+
             Layer rays_layer = generator.get_layer(layer_name, OsbLayer::Foreground);
             Sprite sprite = rays_layer.create_sprite("sb/godray.png", OsbOrigin::CentreLeft);
+
             sprite.command(CommandRequestKind::Move, start,
                            Vector2{pos_x_offset + static_cast<double>(pos_x * index), -50.0});
+
             sprite.command(CommandRequestKind::ScaleVec, start, Vector2{0.5 * 1.5, 1.0 * 1.5});
             sprite.command(CommandRequestKind::Additive, start, end, 1.0, 1.0);
             sprite.command(CommandRequestKind::Fade, start, start + fade_time, 0.0, 0.35);
             sprite.command(CommandRequestKind::Fade, end - fade_time, end, 0.35, 0.0);
             sprite.command(CommandRequestKind::Color, start, WHITE);
             sprite.start_loop_group(start, std::trunc(length / duration));
+
             sprite.command(CommandRequestKind::Rotate, OsbEasing::InOutSine, 0.0, duration / 2.0,
                            rotation_start, rotation_end);
+
             sprite.command(CommandRequestKind::Rotate, OsbEasing::InOutSine, duration / 2.0,
                            duration, rotation_end, rotation_start);
+
             sprite.end_group();
         }
     };
@@ -1292,23 +1489,29 @@ inline void addTrademark(Generator& generator) {
     Sprite logo2 = layer.create_sprite("sb/trademark/tochi2.png", OsbOrigin::Centre);
     Sprite mask = layer.create_sprite("sb/trademark/p.png", OsbOrigin::Centre);
     Sprite mask2 = layer.create_sprite("sb/trademark/p.png", OsbOrigin::Centre);
+
     generator.get_layer("trademark", OsbLayer::Background)
         .create_sample("sb/trademark/voicetag2.ogg", start_time - 10000.0, 90.0);
 
     bg.command(CommandRequestKind::ScaleVec, start_time - 10000.0,
                Vector2{StoryboardField::WidthWidescreen, StoryboardField::Height});
+
     bg.command(CommandRequestKind::Fade, start_time - 10000.0, start_time - 9000.0, 0.0, 1.0);
     bg.command(CommandRequestKind::Fade, start_time - 800.0, start_time, 1.0, 0.0);
     const Vector2 position{320.0, 240.0};
     logo2.command(CommandRequestKind::Move, start_time - 7200.0, position);
     logo2.command(CommandRequestKind::Color, start_time - 7200.0, BLACK);
+
     logo2.command(CommandRequestKind::Scale, OsbEasing::OutSine, start_time - 7200.0,
                   start_time - 6300.0, 0.4, 0.5);
+
     logo2.command(CommandRequestKind::Fade, start_time - 7200.0, start_time - 6800.0, 0.0, 0.4);
     logo2.command(CommandRequestKind::Fade, start_time - 7200.0, start_time - 6300.0, 0.4, 0.0);
     logo.command(CommandRequestKind::Move, start_time - 7200.0, position);
+
     logo.command(CommandRequestKind::Scale, OsbEasing::OutBack, start_time - 7200.0,
                  start_time - 6300.0, 0.6, 0.5);
+
     logo.command(CommandRequestKind::Fade, start_time - 7200.0, start_time - 6300.0, 0.0, 1.0);
     logo.command(CommandRequestKind::Fade, start_time - 1300.0, start_time - 800.0, 1.0, 0.0);
 
@@ -1317,47 +1520,68 @@ inline void addTrademark(Generator& generator) {
     const double s_time = start_time - 9000.0;
     const double stop = start_time - 7200.0;
     Layer particle_layer = generator.get_layer("trademark particles", OsbLayer::Background);
+
     for (int index = 0; index < 50; ++index) {
         Sprite sprite = particle_layer.create_sprite("sb/trademark/c.png", OsbOrigin::Centre);
+
         const int radius_start = static_cast<int>(
             generator.random_int(600, 854).at("value").number());
+
         const int radius_end = static_cast<int>(
             generator.random_int(200, 400).at("value").number());
+
         const double angle = generator.random(0.0, osbtk::osb_client::Math::TWO_PI);
+
         const Vector2 start_pos{320.0 + std::cos(angle) * radius_start,
                                 240.0 + std::sin(angle) * radius_start};
+
         const Vector2 center{320.0 + std::cos(angle), 240.0 + std::sin(angle)};
+
         const Vector2 end_pos{320.0 + std::cos(angle) * radius_end,
                               240.0 + std::sin(angle) * radius_end};
+
         const double fade_value = generator.random(0.2, 1.0);
         const double scale_value = generator.random(0.1, 0.5);
         const int delay = static_cast<int>(generator.random_int(0, 2000).at("value").number());
         sprite.command(CommandRequestKind::Scale, s_time - 1000.0, scale_value);
+
         sprite.command(CommandRequestKind::Scale, s_time + delay, stop, scale_value,
                        scale_value * generator.random(1.5, 4.0));
+
         sprite.command(CommandRequestKind::Scale, stop, scale_value);
         sprite.command(CommandRequestKind::Color, s_time - 1000.0, BLACK);
+
         sprite.command(CommandRequestKind::Move, OsbEasing::OutSine, s_time - 1000.0,
                        s_time + delay, start_pos, center);
+
         sprite.command(CommandRequestKind::Move, OsbEasing::OutElastic, stop, stop + 2000.0,
                        center, end_pos);
+
         const int fade_delay =
             static_cast<int>(generator.random_int(500, 1000).at("value").number());
+
         sprite.command(CommandRequestKind::Fade, s_time - static_cast<double>(fade_delay), s_time,
                        0.0, fade_value);
+
         sprite.command(CommandRequestKind::Fade, start_time - 1300.0, start_time - 800.0,
                        fade_value, 0.0);
+
         mask.command(CommandRequestKind::Rotate, stop + 1400.0,
                      osbtk::osb_client::Math::radians(20.0));
+
         mask.command(CommandRequestKind::ScaleVec, stop + 1400.0,
                      Vector2{30.0, logo_height * 0.5 + 30.0});
+
         mask.command(CommandRequestKind::Move, OsbEasing::InOutExpo, stop + 1400.0, stop + 2900.0,
                      Vector2{320.0 + logo_width / 2.7, 235.0},
                      Vector2{320.0 - logo_width / 2.7, 235.0});
+
         mask2.command(CommandRequestKind::Rotate, stop + 2500.0,
                       osbtk::osb_client::Math::radians(100.0));
+
         mask2.command(CommandRequestKind::ScaleVec, stop + 2500.0,
                       Vector2{30.0, logo_width * 0.5 + 30.0});
+
         mask2.command(CommandRequestKind::Move, OsbEasing::InOutExpo, stop + 2500.0, stop + 4000.0,
                       Vector2{320.0, 235.0 - logo_height * 0.5},
                       Vector2{320.0, 235.0 + logo_height * 0.5});
@@ -1373,34 +1597,42 @@ inline void addPulses(Generator& generator) {
     Layer pulses_layer = generator.get_layer("pulses", OsbLayer::Overlay);
     Layer foreground = generator.get_layer("pulses foreground", OsbLayer::Foreground);
     const Vector2 scale_value{StoryboardField::WidthWidescreen, StoryboardField::Height};
+
     const auto pulse_out = [&](Layer& layer, const std::vector<double>& hits, double fade_time,
                                double fade_value, const osbtk::sdk::Color4& color_value,
                                bool additive_flag) {
         for (const double hit : hits) {
             Sprite sprite = layer.create_sprite("sb/pixel.png", OsbOrigin::Centre);
             sprite.command(CommandRequestKind::Move, hit, Vector2{320.0, 240.0});
+
             if (color_value.r != 1.0 || color_value.g != 1.0 || color_value.b != 1.0) {
                 sprite.command(CommandRequestKind::Color, hit, color_value);
             }
+
             if (additive_flag) {
                 sprite.command(CommandRequestKind::Additive, hit, hit + fade_time, 1.0, 1.0);
             }
+
             sprite.command(CommandRequestKind::Fade, hit, hit + fade_time, fade_value, 0.0);
             sprite.command(CommandRequestKind::ScaleVec, hit, scale_value);
         }
     };
+
     const auto pulse_in = [&](Layer& layer, const std::vector<double>& hits, double fade_time,
                               double fade_value, const osbtk::sdk::Color4& color_value,
                               bool additive_flag) {
         for (const double hit : hits) {
             Sprite sprite = layer.create_sprite("sb/pixel.png", OsbOrigin::Centre);
             sprite.command(CommandRequestKind::Move, hit - fade_time, Vector2{320.0, 240.0});
+
             if (color_value.r != 1.0 || color_value.g != 1.0 || color_value.b != 1.0) {
                 sprite.command(CommandRequestKind::Color, hit, color_value);
             }
+
             if (additive_flag) {
                 sprite.command(CommandRequestKind::Additive, hit - fade_time, hit, 1.0, 1.0);
             }
+
             sprite.command(CommandRequestKind::Fade, hit - fade_time, hit, 0.0, fade_value);
             sprite.command(CommandRequestKind::ScaleVec, hit, scale_value);
         }
@@ -1409,8 +1641,10 @@ inline void addPulses(Generator& generator) {
     // ## Pulse schedule
 
     const double beat_duration = std::trunc(generator.beat_duration_at(204522.0));
+
     pulse_out(pulses_layer, {73613, 88158, 103158, 219067, 233613, 248158, 277249, 291795},
               1000.0, 0.35, antique_white, true);
+
     pulse_in(pulses_layer, {117249}, 500.0, 0.35, antique_white, true);
     pulse_out(pulses_layer, {117249}, 3000.0, 0.35, antique_white, true);
     pulse_out(pulses_layer, {175431}, 5000.0, 0.15, antique_white, true);
@@ -1441,7 +1675,6 @@ inline void addPulses(Generator& generator) {
 #include "beatmap.hpp"
 
 namespace examples::angelic {
-
 using osbtk::osb_client::Color;
 using osbtk::osb_client::Generator;
 using osbtk::osb_client::Image;
@@ -1567,39 +1800,53 @@ inline void addParticleEffect(Generator& generator, std::optional<int> seed, dou
 
     const double loop_count =
         std::max(1.0, std::floor(duration / static_cast<double>(options.lifetime)));
+
     const std::string name =
         options.layer_name.empty() ? std::string(osbtk::sdk::to_string(options.osb_layer))
                                    : options.layer_name;
+
     Layer layer = generator.get_layer(name, options.osb_layer);
+
     for (int index = 0; index < options.particle_count; ++index) {
         const double spawn_angle = generator.random(0.0, Math::TWO_PI);
+
         const double spawn_distance =
             Math::sqrt(generator.random(0.0, 1.0)) * options.spawn_spread;
+
         const double speed = options.varying_speed
                                  ? options.speed * generator.random(0.5, 1.5)
                                  : options.speed;
+
         const double move_angle =
             Math::radians(options.angle +
                           generator.random(-options.angle_spread, options.angle_spread) * 0.5);
+
         const double move_distance = speed * options.lifetime * 0.001;
         const double sprite_rotation = move_angle + Math::radians(options.rotation);
+
         const Vector2 start_position{
             options.spawn_origin.x + std::cos(spawn_angle) * spawn_distance,
             options.spawn_origin.y + std::sin(spawn_angle) * spawn_distance,
         };
+
         const Vector2 end_position_real{
             start_position.x + std::cos(move_angle) * move_distance,
             start_position.y + std::sin(move_angle) * move_distance,
         };
+
         const Vector2 end_position{
             end_position_real.x,
             Math::clamp(end_position_real.y, options.cutoff_at_y, 1000.0),
         };
+
         const double loop_duration = duration / loop_count;
+
         const double start_time =
             start + (static_cast<double>(index) * loop_duration) / options.particle_count;
+
         const double end_time = start_time + loop_duration * loop_count;
         Vector2 scale_value;
+
         if (options.feather) {
             scale_value = Vector2{options.scale.x * generator.random(0.5, 1.5),
                                   options.scale.y * generator.random(0.5, 1.5)};
@@ -1607,52 +1854,69 @@ inline void addParticleEffect(Generator& generator, std::optional<int> seed, dou
             const double shift = generator.random(0.5, 1.2);
             scale_value = Vector2{options.scale.x * shift, options.scale.y * shift};
         }
+
         const int feather_index = options.feather
                                       ? static_cast<int>(generator.random_int(1, 4)
                                                              .at("value")
                                                              .number())
                                       : 0;
+
         const int flip_h_value = options.feather
                                      ? static_cast<int>(generator.random_int(0, 20)
                                                             .at("value")
                                                             .number())
                                      : 0;
+
         const std::string path =
             options.feather ? "sb/feather/feather" + std::to_string(feather_index) + ".png"
                             : options.path;
+
         const Vector2 bitmap = image_size(path);
         const Vector2 size{bitmap.x * scale_value.x, bitmap.y * scale_value.y};
+
         const Vector2 origin_vector =
             Origin::get_origin_vector(options.origin, size.x, size.y);
+
         bool visible = false;
+
         for (double time = 0.0; time < loop_duration; time += 200.0) {
             const double progress = loop_duration == 0.0 ? 0.0 : time / loop_duration;
+
             const Vector2 position{
                 Math::lerp(start_position.x, end_position.x, progress),
                 Math::lerp(start_position.y, end_position.y, progress),
             };
+
             if (Origin::in_screen_bounds(position, size, sprite_rotation, origin_vector)) {
                 visible = true;
                 break;
             }
         }
+
         if (!visible) continue;
         Color4 color_value = options.color;
+
         if (options.color_variance > 0.0) {
             const double variance = Math::clamp(options.color_variance, 0.0, 1.0);
             const osbtk::sdk::Json hsl_json = Color::to_hsl(color_value);
+
             const Vector4 hsla{hsl_json.at("x").number(), hsl_json.at("y").number(),
                                hsl_json.at("z").number(), hsl_json.at("w").number()};
+
             const double s_min = std::max(0.0, hsla.y - variance * 0.5);
             const double s_max = std::min(s_min + variance, 1.0);
             const double v_min = std::max(0.0, hsla.z - variance * 0.5);
             const double v_max = std::min(v_min + variance, 1.0);
+
             const Vector4 varied{hsla.x, generator.random(s_min, s_max),
                                  generator.random(v_min, v_max), color_value.a};
+
             color_value = osbtk::sdk::parse_color(Color::from_hsl(varied));
         }
+
         Sprite sprite = layer.create_sprite(path, options.origin);
         sprite.command(CommandRequestKind::Move, 0.0, Vector2{0.0, 0.0});
+
         if (options.feather) {
             if (sprite_rotation != 0.0) {
                 sprite.command(CommandRequestKind::Rotate, start_time, end_time,
@@ -1662,9 +1926,11 @@ inline void addParticleEffect(Generator& generator, std::optional<int> seed, dou
         } else if (sprite_rotation != 0.0) {
             sprite.command(CommandRequestKind::Rotate, start_time, sprite_rotation);
         }
+
         if (color_value.r != 1.0 || color_value.g != 1.0 || color_value.b != 1.0) {
             sprite.command(CommandRequestKind::Color, start_time, color_value);
         }
+
         if (scale_value.x != 1.0 || scale_value.y != 1.0) {
             if (scale_value.x != scale_value.y) {
                 sprite.command(CommandRequestKind::ScaleVec, start_time, scale_value);
@@ -1672,19 +1938,26 @@ inline void addParticleEffect(Generator& generator, std::optional<int> seed, dou
                 sprite.command(CommandRequestKind::Scale, start_time, scale_value.x);
             }
         }
+
         if (options.additive) {
             sprite.command(CommandRequestKind::Additive, start_time, end_time, 1.0, 1.0);
         }
+
         if (options.feather && flip_h_value > 10) {
             sprite.command(CommandRequestKind::FlipH, start_time, end_time, 1.0, 1.0);
         }
+
         sprite.start_loop_group(start_time, loop_count);
+
         sprite.command(CommandRequestKind::Fade, OsbEasing::Out, 0.0, loop_duration * 0.2, 0.0,
                        color_value.a);
+
         sprite.command(CommandRequestKind::Fade, OsbEasing::In, loop_duration * 0.8, loop_duration,
                        color_value.a, 0.0);
+
         sprite.command(CommandRequestKind::Move, options.easing, 0.0, loop_duration, start_position,
                        end_position);
+
         sprite.end_group();
     }
 }
@@ -1699,16 +1972,20 @@ inline void addPhyllotaxis(Generator& generator) {
     const double end_time = 291795.0;
     Sprite bg = layer.create_sprite("sb/pixel.png", OsbOrigin::Centre);
     bg.command(CommandRequestKind::Move, 0.0, Vector2{320.0, 240.0});
+
     bg.command(CommandRequestKind::ScaleVec, start_time,
                Vector2{osbtk::osb_client::StoryboardField::WidthWidescreen,
                        osbtk::osb_client::StoryboardField::Height});
+
     bg.command(CommandRequestKind::Fade, start_time, start_time + 150.0, 0.0, 1.0);
     bg.command(CommandRequestKind::Fade, end_time, end_time + 1500.0, 1.0, 0.0);
     Sprite overlay = layer.create_sprite("sb/highlight.png", OsbOrigin::Centre);
     overlay.command(CommandRequestKind::Move, 0.0, Vector2{320.0, 240.0});
     overlay.command(CommandRequestKind::Scale, start_time, 0.6);
+
     overlay.command(CommandRequestKind::Color, start_time,
                     Color4::from_rgba8(233, 233, 233));
+
     overlay.command(CommandRequestKind::Fade, start_time, start_time + 1500.0, 0.0, 1.0);
     overlay.command(CommandRequestKind::Fade, end_time, end_time + 50.0, 1.0, 0.0);
 
@@ -1716,6 +1993,7 @@ inline void addPhyllotaxis(Generator& generator) {
 
     const double duration = end_time - start_time;
     const double smoothness = 5000.0;
+
     for (int amount = 0; amount < 15; ++amount) {
         const double start =
             start_time + static_cast<int>(generator
@@ -1723,66 +2001,91 @@ inline void addPhyllotaxis(Generator& generator) {
                                                   0, static_cast<int>(std::floor(duration / 6.0)))
                                               .at("value")
                                               .number());
+
         const double end =
             end_time - static_cast<int>(generator
                                             .random_int(
                                                 0, static_cast<int>(std::floor(duration / 6.0)))
                                             .at("value")
                                             .number());
+
         const int count =
             static_cast<int>(generator.random_int(40, 70).at("value").number());
+
         const double angle = generator.random(-5.0, 6.0);
         const double angle_radians = Math::radians(angle);
+
         const int spacing =
             static_cast<int>(generator.random_int(5, 20).at("value").number());
+
         const int center_x =
             static_cast<int>(generator.random_int(100, 600).at("value").number());
+
         const int center_y =
             static_cast<int>(generator.random_int(50, 430).at("value").number());
+
         std::vector<std::vector<std::pair<double, Vector2>>> points(
             static_cast<std::size_t>(count));
+
         const bool opposite_angle = angle <= 0.0;
         const double angle_step = 0.000001;
+
         for (int index = 0; index < count; ++index) {
             const double radius =
                 static_cast<double>(spacing) * Math::sqrt(static_cast<double>(index));
+
             for (double t = start; t < end; t += smoothness) {
                 const double theta =
                     index * (angle_radians + angle_step * (start - t));
+
                 const double actual = opposite_angle ? -theta : theta;
+
                 points[static_cast<std::size_t>(index)].push_back(
                     {t, Vector2{radius * Math::cos(actual) + center_x,
                                 radius * Math::sin(actual) + center_y}});
             }
         }
+
         for (int index = 0; index < count; ++index) {
             const int feather_index =
                 static_cast<int>(generator.random_int(2, 4).at("value").number());
+
             Sprite sprite = layer.create_sprite(
                 "sb/feather/feather" + std::to_string(feather_index) + ".png",
                 OsbOrigin::Centre);
+
             sprite.command(CommandRequestKind::Move, 0.0, Vector2{0.0, 0.0});
             const double time_per_sprite = 10.0;
+
             sprite.command(CommandRequestKind::Fade, start + time_per_sprite * index - 200.0,
                            start + time_per_sprite * index, 0.0, 1.0);
+
             sprite.command(CommandRequestKind::Fade, end - time_per_sprite * index - 200.0,
                            end - time_per_sprite * index, 1.0, 0.0);
+
             const auto& frames = points[static_cast<std::size_t>(index)];
+
             for (std::size_t frame = 0; frame + 1 < frames.size(); ++frame) {
                 const auto& a = frames[frame];
                 const auto& b = frames[frame + 1];
                 sprite.command(CommandRequestKind::Move, a.first, b.first, a.second, b.second);
             }
+
             const double scale_multiplier = generator.random(0.1, 1.0);
             const double real_scaling = generator.random(0.03, 0.3);
+
             sprite.command(CommandRequestKind::Scale, start + time_per_sprite * index,
                            start + time_per_sprite * index + 200.0,
                            0.03 * scale_multiplier, real_scaling * scale_multiplier);
+
             const double rotation_angle = generator.random(0.0, 360.0);
             const double rotation_radians = Math::radians(rotation_angle);
+
             sprite.command(CommandRequestKind::Rotate, start, end, rotation_radians,
                            rotation_radians);
+
             const double black = generator.random(0.0, 0.25);
+
             sprite.command(CommandRequestKind::Color, static_cast<double>(index),
                            Color4{black, black, black, 1.0});
         }
@@ -1790,7 +2093,6 @@ inline void addPhyllotaxis(Generator& generator) {
 }
 
 namespace detail {
-
 inline Vector2 image_size_cached(const std::string& path) {
     static std::map<std::string, Vector2> cache;
     const auto found = cache.find(path);
@@ -1828,7 +2130,6 @@ inline Vector2 image_size(const std::string& path) {
 #include "beatmap.hpp"
 
 namespace examples::angelic {
-
 using osbtk::osb_client::BakeOptions;
 using osbtk::osb_client::Camera3dModel;
 using osbtk::osb_client::Generator;
@@ -1864,17 +2165,21 @@ inline osbtk::sdk::Json addParticles3D(Generator& generator, World& world) {
     Layer layer = generator.get_layer("particles 3d", OsbLayer::Background);
     Sprite bg = layer.create_sprite("sb/pixel.png", OsbOrigin::Centre);
     bg.command(CommandRequestKind::Move, start_time, Vector2{320.0, 240.0});
+
     bg.command(CommandRequestKind::ScaleVec, start_time,
        Vector2{osbtk::osb_client::StoryboardField::WidthWidescreen,
                osbtk::osb_client::StoryboardField::Height});
+
     bg.command(CommandRequestKind::Color, start_time, BLACK);
     bg.command(CommandRequestKind::Fade, start_time, start_time + 150.0, 0.0, 1.0);
     bg.command(CommandRequestKind::Fade, start_time + 150.0, end_time, 1.0, 1.0);
     Sprite overlay = layer.create_sprite("sb/highlight.png", OsbOrigin::Centre);
     overlay.command(CommandRequestKind::Move, start_time, Vector2{320.0, 240.0});
     overlay.command(CommandRequestKind::Scale, start_time, 1.2);
+
     overlay.command(CommandRequestKind::Color, start_time,
             Color4{0.06653965, 0.07356328, 0.07689026, 1.0});
+
     overlay.command(CommandRequestKind::Fade, start_time, start_time + 1500.0, 0.0, 0.6);
     overlay.command(CommandRequestKind::Fade, end_time, end_time + 500.0, 0.6, 0.0);
 
@@ -1891,21 +2196,26 @@ inline osbtk::sdk::Json addParticles3D(Generator& generator, World& world) {
         {179067.0, -static_cast<double>(depth) * 2.0},
         {end_time, static_cast<double>(depth) * 10.0},
     };
+
     const double duration = end_time - start_time;
     Node3dModel parent;
     parent.kind = "group";
     parent.layer = OsbLayer::Background;
     parent.name = "particle group";
     parent.position = std::vector<Keyframe3>{};
+
     for (const auto& [time, z] : parent_z_keys) {
         parent.position->push_back(
             {time,
              {0.0, Math::lerp(500.0, -500.0, (time - start_time) / duration), z}});
     }
+
     parent.rotation_x = std::vector<Keyframe1>{
         {start_time, 0.0}, {202704.0, 0.0}, {end_time, 0.0}};
+
     parent.rotation_y = std::vector<Keyframe1>{
         {start_time, 0.0}, {202704.0, 0.0}, {end_time, 0.0}};
+
     parent.rotation_z = std::vector<Keyframe1>{
         {start_time, Math::radians(70.0)},
         {202704.0, 0.0},
@@ -1919,19 +2229,25 @@ inline osbtk::sdk::Json addParticles3D(Generator& generator, World& world) {
                                int particle_count) {
         for (int index = 0; index < particle_count; ++index) {
             const double scale_value = generator.random(0.1, 0.6);
+
             const int end_factor = static_cast<int>(
                 generator.random_int(2, 5).at("value").number());
+
             const double fade_delay = static_cast<int>(
                 generator
                     .random_int(static_cast<int>(std::floor(particles_fade_in / 2.0)),
                                 particles_fade_in * 4)
                     .at("value")
                     .number());
+
             const double fade_opacity = generator.random(0.7, 1.0);
+
             const int x_value = static_cast<int>(
                 generator.random_int(-3000, 3000).at("value").number());
+
             const int y_value = static_cast<int>(
                 generator.random_int(-3000, 3000).at("value").number());
+
             const int z_value = static_cast<int>(
                 generator.random_int(initial_depth_min, initial_depth_max)
                     .at("value")
@@ -1945,23 +2261,28 @@ inline osbtk::sdk::Json addParticles3D(Generator& generator, World& world) {
             child.additive = true;
             child.rotation_mode = LegacyAxis::Fixed;
             child.use_distance_fade = true;
+
             child.position = std::vector<Keyframe3>{
                 {start,
                  {static_cast<double>(x_value), static_cast<double>(y_value),
                   static_cast<double>(z_value)}},
             };
+
             child.scale = std::vector<Keyframe3>{
                 {189976.0, {scale_value, scale_value, 1.0}},
                 {end_time,
                  {scale_value * end_factor, scale_value * end_factor, 1.0}},
             };
+
             child.opacity = std::vector<Keyframe1>{
                 {start, 0.0},
                 {start + particles_fade_in + fade_delay, fade_opacity},
             };
+
             parent.children->push_back(std::move(child));
         }
     };
+
     parent.children = std::vector<Node3dModel>{};
     particles(start_time, -depth, depth, 1000, count);
     particles(174976.0, depth, depth * 2, 200, count);
@@ -1985,10 +2306,12 @@ inline osbtk::sdk::Json addParticles3D(Generator& generator, World& world) {
 
     Camera3dModel camera_model;
     camera_model.name = "particles camera";
+
     camera_model.position = std::vector<Keyframe3>{
         {start_time, {0.0, 0.0, 4000.0}},
         {end_time, {0.0, 0.0, 4000.0}},
     };
+
     camera_model.near_clip = std::vector<Keyframe1>{{start_time, 500.0}};
     camera_model.near_fade = std::vector<Keyframe1>{{start_time, 1000.0}};
     camera_model.far_fade = std::vector<Keyframe1>{{start_time, 249500.0}};

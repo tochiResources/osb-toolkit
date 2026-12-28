@@ -21,7 +21,6 @@
 #include "osbtk_osb_client.hpp"
 
 namespace examples {
-
 namespace fs = std::filesystem;
 using osbtk::Library;
 using osbtk::sdk::Box2;
@@ -65,6 +64,7 @@ inline const std::vector<double>& identity_matrix_values() {
         0, 0, 1, 0,
         0, 0, 0, 1,
     };
+
     return values;
 }
 
@@ -92,16 +92,21 @@ inline osbtk::osb_client::ProjectionContext camera_context() {
 /// Locates the repository's showcase storyboard mapset directory.
 inline std::string mapset_directory() {
     fs::path directory = fs::current_path();
+
     for (int depth = 0; depth < 8; ++depth) {
         const fs::path candidate = directory / "fixtures" / "storyboards" / "2301567";
+
         if (fs::exists(candidate) && fs::is_directory(candidate)) {
             return candidate.string();
         }
+
         if (!directory.has_parent_path()) {
             break;
         }
+
         directory = directory.parent_path();
     }
+
     throw std::runtime_error(
         "storyboard fixture fixtures/storyboards/2301567 not found (run from the repository root)");
 }
@@ -117,21 +122,27 @@ inline std::string find_library() {
             return configured;
         }
     }
+
     fs::path directory = fs::current_path();
+
     for (int depth = 0; depth < 8; ++depth) {
         for (const char* name : {"osb_native.dll", "libosb_native.so", "libosb_native.dylib"}) {
             for (const char* profile : {"debug", "release"}) {
                 fs::path candidate = directory / "target" / profile / name;
+
                 if (fs::exists(candidate)) {
                     return candidate.string();
                 }
             }
         }
+
         if (!directory.has_parent_path()) {
             break;
         }
+
         directory = directory.parent_path();
     }
+
     throw std::runtime_error(
         "osb_native library not found (run from the repository root or set OSBTK_NATIVE_LIB)");
 }
@@ -148,6 +159,7 @@ struct AttemptResult {
 template <typename Fn>
 auto attempt(const std::string& label, Fn&& run) -> AttemptResult<std::invoke_result_t<Fn>> {
     using Value = std::invoke_result_t<Fn>;
+
     try {
         return AttemptResult<Value>{true, run(), {}};
     } catch (const std::exception& error) {
@@ -219,18 +231,22 @@ inline std::string persistent_temp_directory(const std::string& name) {
 inline void write_text(const fs::path& path, const std::string& text) {
     fs::create_directories(path.parent_path());
     std::ofstream stream(path, std::ios::binary);
+
     if (!stream) {
         throw std::runtime_error("cannot write " + path.string());
     }
+
     stream << text;
 }
 
 inline void write_bytes(const fs::path& path, const std::vector<std::uint8_t>& bytes) {
     fs::create_directories(path.parent_path());
     std::ofstream stream(path, std::ios::binary);
+
     if (!stream) {
         throw std::runtime_error("cannot write " + path.string());
     }
+
     stream.write(reinterpret_cast<const char*>(bytes.data()),
                  static_cast<std::streamsize>(bytes.size()));
 }
@@ -240,21 +256,25 @@ inline void write_wav(const fs::path& path) {
     const std::uint32_t sample_rate = 8000;
     const std::uint32_t samples = 800;
     std::vector<std::uint8_t> bytes(44 + samples * 2, 0);
+
     auto put32 = [&](std::size_t offset, std::uint32_t value) {
         bytes[offset] = static_cast<std::uint8_t>(value & 0xFF);
         bytes[offset + 1] = static_cast<std::uint8_t>((value >> 8) & 0xFF);
         bytes[offset + 2] = static_cast<std::uint8_t>((value >> 16) & 0xFF);
         bytes[offset + 3] = static_cast<std::uint8_t>((value >> 24) & 0xFF);
     };
+
     auto put16 = [&](std::size_t offset, std::uint16_t value) {
         bytes[offset] = static_cast<std::uint8_t>(value & 0xFF);
         bytes[offset + 1] = static_cast<std::uint8_t>((value >> 8) & 0xFF);
     };
+
     auto put_text = [&](std::size_t offset, const char* text) {
         for (std::size_t index = 0; text[index] != '\0'; ++index) {
             bytes[offset + index] = static_cast<std::uint8_t>(text[index]);
         }
     };
+
     put_text(0, "RIFF");
     put32(4, 36 + samples * 2);
     put_text(8, "WAVEfmt ");
@@ -267,12 +287,14 @@ inline void write_wav(const fs::path& path) {
     put16(34, 16);
     put_text(36, "data");
     put32(40, samples * 2);
+
     for (std::uint32_t index = 0; index < samples; ++index) {
         const double time = static_cast<double>(index) / static_cast<double>(sample_rate);
         const double wave = std::sin(time * 2.0 * 3.14159265358979323846 * 440.0);
         const int value = static_cast<int>(std::lround(wave * 12000.0));
         put16(44 + index * 2, static_cast<std::uint16_t>(static_cast<std::int16_t>(value)));
     }
+
     write_bytes(path, bytes);
 }
 

@@ -31,11 +31,14 @@ import helpers  # noqa: F401  (adds packages/python to sys.path)
 from helpers import as_model
 
 from osbtk import Generator
+
 from osbtk.client import (
     Object2d,
     Scene2d as Scene2dClient,
 )
+
 from osbtk.client.options import Node2dCreateOptions
+
 from osbtk.models import (
     Node2d,
     Object2d as Object2dModel,
@@ -48,18 +51,26 @@ from osbtk.models import (
 
 def main() -> None:
     with Generator() as generator, Scene2dClient() as scene_client:
-        root = scene_client.create_node(
-            Node2dCreateOptions(layer=OsbLayer.FOREGROUND, name="root")
-        )
+        root = scene_client.create_node(Node2dCreateOptions(layer=OsbLayer.FOREGROUND, name="root"))
         sprite = scene_client.get_layer2d("main").create_sprite("sb/dot.png", OsbOrigin.CENTRE)
-        line = scene_client.get_layer2d("main").create_line("sb/line.png", [100, 100], OsbOrigin.CENTRELEFT)
-        triangle = scene_client.get_layer2d("main").create_triangle("sb/tri.png", [100, 100], OsbOrigin.TOPLEFT)
-        mesh = scene_client.get_layer2d("main").create_mesh("sb/mesh.png", OsbOrigin.TOPLEFT, bitmapSize=[100, 100])
+
+        line = scene_client.get_layer2d("main").create_line(
+            "sb/line.png", [100, 100], OsbOrigin.CENTRELEFT
+        )
+
+        triangle = scene_client.get_layer2d("main").create_triangle(
+            "sb/tri.png", [100, 100], OsbOrigin.TOPLEFT
+        )
+
+        mesh = scene_client.get_layer2d("main").create_mesh(
+            "sb/mesh.png", OsbOrigin.TOPLEFT, bitmapSize=[100, 100]
+        )
 
         sprite_model = as_model(Node2d, sprite.value)
         line_model = as_model(Node2d, line.value)
         triangle_model = as_model(Node2d, triangle.value)
         mesh_model = as_model(Node2d, mesh.value)
+
         with Object2d(as_model(Object2dModel, root.value)) as root_object:
             with_children = (
                 root_object.add_child(sprite_model)
@@ -67,8 +78,10 @@ def main() -> None:
                 .add_child(triangle_model)
                 .add_child(mesh_model)
             )
+
             root_model = as_model(Node2d, with_children.value)
         scene = Scene2dModel(root=root_model)
+
         with Scene2dClient(scene) as bound:
             time_range = bound.time_range()
         baked = generator.generate_scene(Scene(scene2d=scene))

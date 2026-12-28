@@ -22,23 +22,41 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+
 	beatmap, _, err := client.Parsing.ParseOsu(ctx, options.TextRequestOptions{Text: helpers.OSU})
 	if err != nil {
 		panic(err)
 	}
-	osuReport, _, err := client.Diagnostics.DiagnoseOsu(ctx, options.TextRequestOptions{Text: helpers.OSU})
+
+	osuReport, _, err := client.Diagnostics.DiagnoseOsu(ctx, options.TextRequestOptions{
+		Text: helpers.OSU,
+	})
+
 	if err != nil {
 		panic(err)
 	}
-	osbReport, _, err := client.Diagnostics.DiagnoseOsb(ctx, options.TextRequestOptions{Text: helpers.OSB})
+
+	osbReport, _, err := client.Diagnostics.DiagnoseOsb(ctx, options.TextRequestOptions{
+		Text: helpers.OSB,
+	})
+
 	if err != nil {
 		panic(err)
 	}
-	beatmapReport, _, err := client.Diagnostics.DiagnoseBeatmap(ctx, options.DiagnoseBeatmapOptions{Beatmap: *beatmap})
+
+	beatmapReport, _, err := client.Diagnostics.DiagnoseBeatmap(ctx, options.DiagnoseBeatmapOptions{
+		Beatmap: *beatmap,
+	})
+
 	if err != nil {
 		panic(err)
 	}
-	storyboardReport, _, err := client.Diagnostics.DiagnoseStoryboard(ctx, options.DiagnoseStoryboardOptions{Storyboard: osb.Storyboard{Layers: []osb.StoryboardLayer{}}})
+
+	storyboardReport, _, err := client.Diagnostics.DiagnoseStoryboard(
+		ctx,
+		options.DiagnoseStoryboardOptions{Storyboard: osb.Storyboard{Layers: []osb.StoryboardLayer{}}},
+	)
+
 	if err != nil {
 		panic(err)
 	}

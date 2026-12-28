@@ -56,28 +56,38 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+
 	storyboardModel, err := storyboard.BuildAngelicLayer(ctx, client)
 	if err != nil {
 		panic(err)
 	}
+
 	report, _, err := client.Diagnostics.DiagnoseStoryboard(ctx, options.DiagnoseStoryboardOptions{
 		Storyboard: storyboardModel,
 	})
+
 	if err != nil {
 		panic(err)
 	}
+
 	exportSettings := osb.NewExportSettings()
 	exportSettings.SetUseFloatForTime(false)
 	exportSettings.SetNumberPrecision(4)
+
 	exported, _, err := client.Optimize.OptimizeStoryboard(ctx, options.OptimizeStoryboardOptions{
 		Storyboard:     storyboardModel,
 		Options:        osb.OptimizeOptions{},
 		ExportSettings: exportSettings,
 	})
+
 	if err != nil {
 		panic(err)
 	}
-	parsed, _, err := client.Parsing.ParseOsb(ctx, options.TextRequestOptions{Text: exported.GetOsb()})
+
+	parsed, _, err := client.Parsing.ParseOsb(ctx, options.TextRequestOptions{
+		Text: exported.GetOsb(),
+	})
+
 	if err != nil {
 		panic(err)
 	}
@@ -85,18 +95,23 @@ func main() {
 	rootDir := helpers.CreateTempRoot("full-pipeline")
 	defer helpers.RemoveDirAll(rootDir)
 	outputPath := filepath.Join(rootDir, "2301567.osb")
+
 	if err := os.WriteFile(outputPath, []byte(exported.GetOsb()), 0o644); err != nil {
 		panic(err)
 	}
+
 	stat, err := os.Stat(outputPath)
 	if err != nil {
 		panic(err)
 	}
+
 	stats := exported.GetStats()
 	sprites := 0
+
 	for _, layer := range storyboardModel.Layers {
 		sprites += len(layer.Sprites)
 	}
+
 	helpers.Print(map[string]any{
 		"layers":        len(storyboardModel.Layers),
 		"sprites":       sprites,
@@ -105,6 +120,7 @@ func main() {
 			"errors":   report.GetErrorCount(),
 			"warnings": report.GetWarningCount(),
 		},
+
 		"commandsBefore": stats.GetCommandsBefore(),
 		"commandsAfter":  stats.GetCommandsAfter(),
 		"bytes":          stat.Size(),
@@ -141,17 +157,30 @@ import (
 AddHitobjectFollow authors the spotlight followers for every configured timing window in the showcase map.
 
 ```go
-func AddHitobjectFollow(ctx context.Context, generator *osbClientRuntime.Generator, client *clientkit.Client, hitObjects []osb.HitObject) error {
+func AddHitobjectFollow(
+	ctx context.Context,
+	generator *osbClientRuntime.Generator,
+	client *clientkit.Client,
+	hitObjects []osb.HitObject,
+) error {
 	if _, _, err := generator.Seed(ctx, options.RandomSeedOptions{Seed: 0}); err != nil {
 		return err
 	}
+
 	layerName := "spotlights follow"
 	background := osb.OSBLAYER_BACKGROUND
-	layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &background})
+
+	layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+		Name:     &layerName,
+		OsbLayer: &background,
+	})
+
 	if err != nil {
 		return err
 	}
+
 	centre := osb.OSBORIGIN_CENTRE
+
 	follow := func(
 		startTime, endTime, fadeOutThreshold float64,
 		opacity, flicker float64,
@@ -161,56 +190,90 @@ func AddHitobjectFollow(ctx context.Context, generator *osbClientRuntime.Generat
 	) error {
 		for index := 0; index < len(hitObjects); index++ {
 			hit := hitObjects[index]
+
 			if hit.StartTime < startTime-5 || endTime-5 <= hit.StartTime {
 				continue
 			}
+
 			fadeOutDisabled := hit.EndTime < endTime-fadeOutThreshold
 			var next *osb.HitObject
+
 			if fadeOutDisabled && index != len(hitObjects)-1 {
 				next = &hitObjects[index+1]
 			}
+
 			realEnd := hit.EndTime + 500
+
 			if next != nil {
 				realEnd = next.StartTime
 			} else if fadeTime > 0 {
 				realEnd = hit.EndTime + fadeTime
 			}
+
 			var path string
+
 			if paths != nil {
-				result, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(0, int64(len(paths))))
+				result, _, err := generator.RandomInt(
+					ctx,
+					options.NewRandomIntOptions(0, int64(len(paths))),
+				)
+
 				if err != nil {
 					return err
 				}
+
 				path = paths[result.Value]
 			} else {
 				result, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(0, 3))
 				if err != nil {
 					return err
 				}
+
 				path = strings.ReplaceAll(fmt.Sprintf("sb/spotlight%d.png", result.Value), "0", "")
 			}
-			sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: path, Origin: &centre})
+
+			sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+				TexturePath: path,
+				Origin:      &centre,
+			})
+
 			if err != nil {
 				return err
 			}
+
 			if hit.Kind != osb.HITOBJECTKIND_SLIDER {
-				if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(hit.StartTime, osb.Vector2{X: hit.X, Y: hit.Y})); err != nil {
+				if _, err := sprite.Move(
+					ctx,
+					options.NewNode2dVectorCommandOptions(hit.StartTime, osb.Vector2{
+						X: hit.X,
+						Y: hit.Y,
+					}),
+				); err != nil {
 					return err
 				}
 			}
+
 			scaleValue := 2.0
+
 			if fixedScale > 0 {
 				scaleValue = fixedScale
 			} else if strings.HasSuffix(path, "spotlight.png") {
 				scaleValue = 4
 			}
-			if _, err := sprite.Scale(ctx, options.NewNode2dScalarCommandOptions(hit.StartTime, scaleValue)); err != nil {
+
+			if _, err := sprite.Scale(
+				ctx,
+				options.NewNode2dScalarCommandOptions(hit.StartTime, scaleValue),
+			); err != nil {
 				return err
 			}
+
 			endOpacity := 0.0
+
 			if fadeOutDisabled {
 				endOpacity = opacity + flicker
 			}
+
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 				StartTime: hit.StartTime,
 				EndTime:   helpers.Ptr(realEnd),
@@ -220,6 +283,7 @@ func AddHitobjectFollow(ctx context.Context, generator *osbClientRuntime.Generat
 			}); err != nil {
 				return err
 			}
+
 			if useColor {
 				if _, err := sprite.Additive(ctx, options.Object2dAdditiveOptions{
 					Additive:  helpers.Ptr(true),
@@ -228,7 +292,9 @@ func AddHitobjectFollow(ctx context.Context, generator *osbClientRuntime.Generat
 				}); err != nil {
 					return err
 				}
+
 				hitColor := hit.Color
+
 				if _, err := sprite.Color(ctx, options.Object2dColorOptions{
 					StartTime: hit.StartTime,
 					EndTime:   helpers.Ptr(hit.StartTime),
@@ -238,6 +304,7 @@ func AddHitobjectFollow(ctx context.Context, generator *osbClientRuntime.Generat
 				}
 			} else {
 				black := osb.Color4Black
+
 				if _, err := sprite.Color(ctx, options.Object2dColorOptions{
 					StartTime: hit.StartTime,
 					EndTime:   helpers.Ptr(hit.StartTime),
@@ -246,38 +313,66 @@ func AddHitobjectFollow(ctx context.Context, generator *osbClientRuntime.Generat
 					return err
 				}
 			}
+
 			rotationDegrees, _, err := generator.Random(ctx, options.NewRandomOptions(-70, 70))
 			if err != nil {
 				return err
 			}
-			rotationRadians, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{Degrees: rotationDegrees})
+
+			rotationRadians, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{
+				Degrees: rotationDegrees,
+			})
+
 			if err != nil {
 				return err
 			}
-			if _, err := sprite.Rotate(ctx, options.NewNode2dScalarCommandOptions(hit.StartTime, rotationRadians)); err != nil {
+
+			if _, err := sprite.Rotate(
+				ctx,
+				options.NewNode2dScalarCommandOptions(hit.StartTime, rotationRadians),
+			); err != nil {
 				return err
 			}
+
 			if hit.Kind == osb.HITOBJECTKIND_SLIDER {
-				beatDuration, _, err := generator.BeatDurationAt(ctx, options.NewTimeOptions(hit.StartTime))
+				beatDuration, _, err := generator.BeatDurationAt(
+					ctx,
+					options.NewTimeOptions(hit.StartTime),
+				)
+
 				if err != nil {
 					return err
 				}
+
 				timestep := beatDuration / 8
 				time := hit.StartTime
+
 				for {
 					segmentEnd := time + timestep
 					complete := hit.EndTime-segmentEnd < 5
+
 					if complete {
 						segmentEnd = hit.EndTime
 					}
-					startPosition, _, err := client.OsuPlayfield.HitObjectPositionAt(ctx, options.NewHitObjectPositionOptions(hit, time))
+
+					startPosition, _, err := client.OsuPlayfield.HitObjectPositionAt(
+						ctx,
+						options.NewHitObjectPositionOptions(hit, time),
+					)
+
 					if err != nil {
 						return err
 					}
-					endPosition, _, err := client.OsuPlayfield.HitObjectPositionAt(ctx, options.NewHitObjectPositionOptions(hit, segmentEnd))
+
+					endPosition, _, err := client.OsuPlayfield.HitObjectPositionAt(
+						ctx,
+						options.NewHitObjectPositionOptions(hit, segmentEnd),
+					)
+
 					if err != nil {
 						return err
 					}
+
 					if _, err := sprite.Move(ctx, options.Node2dVectorCommandOptions{
 						StartTime: time,
 						Start:     *startPosition,
@@ -286,13 +381,16 @@ func AddHitobjectFollow(ctx context.Context, generator *osbClientRuntime.Generat
 					}); err != nil {
 						return err
 					}
+
 					if complete {
 						break
 					}
+
 					time += timestep
 				}
 			}
 		}
+
 		return nil
 	}
 
@@ -301,56 +399,125 @@ func AddHitobjectFollow(ctx context.Context, generator *osbClientRuntime.Generat
 	if err := follow(75431, 77022, 250, 0.8, 0.1, false, nil, 0, 0); err != nil {
 		return err
 	}
+
 	if err := follow(79976, 80772, 150, 0.8, 0.1, false, nil, 0, 0); err != nil {
 		return err
 	}
+
 	if err := follow(82704, 84181, 250, 0.8, 0.1, false, nil, 0, 0); err != nil {
 		return err
 	}
+
 	if err := follow(86795, 88045, 250, 0.8, 0.1, false, nil, 0, 0); err != nil {
 		return err
 	}
+
 	spotlightPath := []string{"sb/spotlight.png"}
+
 	if err := follow(91795, 92590, 200, 0.8, 0.02, false, spotlightPath, 2, 0); err != nil {
 		return err
 	}
+
 	if err := follow(92704, 93499, 200, 0.8, 0.02, false, spotlightPath, 2, 0); err != nil {
 		return err
 	}
+
 	if err := follow(93613, 94408, 200, 0.8, 0.02, false, spotlightPath, 2, 0); err != nil {
 		return err
 	}
+
 	if err := follow(94522, 95317, 200, 0.8, 0.02, false, nil, 0, 0); err != nil {
 		return err
 	}
+
 	if err := follow(95431, 96795, 200, 0.8, 0.02, false, spotlightPath, 2, 0); err != nil {
 		return err
 	}
+
 	offset := 14545.0
-	if err := follow(91795+offset, 92590+offset, 200, 0.8, 0.02, false, spotlightPath, 2, 0); err != nil {
+
+	if err := follow(
+		91795+offset,
+		92590+offset,
+		200,
+		0.8,
+		0.02,
+		false,
+		spotlightPath,
+		2,
+		0,
+	); err != nil {
 		return err
 	}
-	if err := follow(92704+offset, 93499+offset, 200, 0.8, 0.02, false, spotlightPath, 2, 0); err != nil {
+
+	if err := follow(
+		92704+offset,
+		93499+offset,
+		200,
+		0.8,
+		0.02,
+		false,
+		spotlightPath,
+		2,
+		0,
+	); err != nil {
 		return err
 	}
-	if err := follow(93613+offset, 94408+offset, 200, 0.8, 0.02, false, spotlightPath, 2, 0); err != nil {
+
+	if err := follow(
+		93613+offset,
+		94408+offset,
+		200,
+		0.8,
+		0.02,
+		false,
+		spotlightPath,
+		2,
+		0,
+	); err != nil {
 		return err
 	}
+
 	if err := follow(94522+offset, 95317+offset, 200, 0.8, 0.02, false, nil, 0, 0); err != nil {
 		return err
 	}
-	if err := follow(95431+offset, 96795+offset, 200, 0.8, 0.02, false, spotlightPath, 2, 0); err != nil {
+
+	if err := follow(
+		95431+offset,
+		96795+offset,
+		200,
+		0.8,
+		0.02,
+		false,
+		spotlightPath,
+		2,
+		0,
+	); err != nil {
 		return err
 	}
+
 	if err := follow(262704, 284522, 50, 0.8, 0.04, false, spotlightPath, 3, 150); err != nil {
 		return err
 	}
-	if err := follow(284522, 285885, 200, 0.8, 0.02, false, []string{"sb/spotlight1.png", "sb/spotlight2.png"}, 0, 0); err != nil {
+
+	if err := follow(
+		284522,
+		285885,
+		200,
+		0.8,
+		0.02,
+		false,
+		[]string{"sb/spotlight1.png", "sb/spotlight2.png"},
+		0,
+		0,
+	); err != nil {
 		return err
 	}
+
 	if err := follow(285885, 291795, 50, 0.8, 0.04, false, spotlightPath, 3, 150); err != nil {
 		return err
 	}
+
 	return nil
 }
 ```
@@ -358,14 +525,24 @@ func AddHitobjectFollow(ctx context.Context, generator *osbClientRuntime.Generat
 AddHitobjectHighlight authors the eight highlight sprites across the kiai section of the showcase map.
 
 ```go
-func AddHitobjectHighlight(ctx context.Context, generator *osbClientRuntime.Generator, hitObjects []osb.HitObject) error {
+func AddHitobjectHighlight(
+	ctx context.Context,
+	generator *osbClientRuntime.Generator,
+	hitObjects []osb.HitObject,
+) error {
 	if _, _, err := generator.Seed(ctx, options.RandomSeedOptions{Seed: 0}); err != nil {
 		return err
 	}
+
 	playfield := new(osbClientCore.OsuPlayfield)
 	layerName := "spotlights highlight"
 	foreground := osb.OSBLAYER_FOREGROUND
-	layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &foreground})
+
+	layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+		Name:     &layerName,
+		OsbLayer: &foreground,
+	})
+
 	if err != nil {
 		return err
 	}
@@ -382,16 +559,28 @@ func AddHitobjectHighlight(ctx context.Context, generator *osbClientRuntime.Gene
 		{255431, 258613},
 		{259067, 262476},
 	}
+
 	centre := osb.OSBORIGIN_CENTRE
+
 	for _, section := range sections {
 		startTime, endTime := section[0], section[1]
-		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/spotlight.png", Origin: &centre})
+
+		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+			TexturePath: "sb/spotlight.png",
+			Origin:      &centre,
+		})
+
 		if err != nil {
 			return err
 		}
-		if _, err := sprite.Scale(ctx, options.NewNode2dScalarCommandOptions(startTime, 3)); err != nil {
+
+		if _, err := sprite.Scale(
+			ctx,
+			options.NewNode2dScalarCommandOptions(startTime, 3),
+		); err != nil {
 			return err
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: startTime,
 			EndTime:   helpers.Ptr(startTime + 200),
@@ -400,6 +589,7 @@ func AddHitobjectHighlight(ctx context.Context, generator *osbClientRuntime.Gene
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: endTime,
 			EndTime:   helpers.Ptr(endTime + 200),
@@ -408,7 +598,9 @@ func AddHitobjectHighlight(ctx context.Context, generator *osbClientRuntime.Gene
 		}); err != nil {
 			return err
 		}
+
 		black := osb.Color4Black
+
 		if _, err := sprite.Color(ctx, options.Object2dColorOptions{
 			StartTime: startTime,
 			EndTime:   helpers.Ptr(startTime),
@@ -418,41 +610,61 @@ func AddHitobjectHighlight(ctx context.Context, generator *osbClientRuntime.Gene
 		}
 
 		positions := map[float64]osb.Vector2{}
+
 		for _, hit := range hitObjects {
 			if startTime != 0 || endTime != 0 {
 				if hit.StartTime < startTime-5 || endTime-5 <= hit.StartTime {
 					continue
 				}
 			}
+
 			offset := hit.StackOffset
+
 			positionAt := func(time float64) (osb.Vector2, error) {
-				position, _, err := playfield.HitObjectPositionAt(ctx, options.NewHitObjectPositionOptions(hit, time))
+				position, _, err := playfield.HitObjectPositionAt(
+					ctx,
+					options.NewHitObjectPositionOptions(hit, time),
+				)
+
 				if err != nil {
 					return osb.Vector2{}, err
 				}
+
 				return osb.Vector2{X: position.X + offset.X, Y: position.Y + offset.Y}, nil
 			}
+
 			if hit.Kind == osb.HITOBJECTKIND_SLIDER {
-				beatDuration, _, err := generator.BeatDurationAt(ctx, options.NewTimeOptions(hit.StartTime))
+				beatDuration, _, err := generator.BeatDurationAt(
+					ctx,
+					options.NewTimeOptions(hit.StartTime),
+				)
+
 				if err != nil {
 					return err
 				}
+
 				timestep := beatDuration / 16
 				time := hit.StartTime
+
 				for {
 					complete := hit.EndTime-(time+timestep) < 5
 					positionTime := time + timestep
+
 					if complete {
 						positionTime = hit.EndTime
 					}
+
 					position, err := positionAt(positionTime)
 					if err != nil {
 						return err
 					}
+
 					positions[time] = position
+
 					if complete {
 						break
 					}
+
 					time += timestep
 				}
 			} else {
@@ -460,18 +672,23 @@ func AddHitobjectHighlight(ctx context.Context, generator *osbClientRuntime.Gene
 				if err != nil {
 					return err
 				}
+
 				positions[hit.StartTime] = position
 			}
 		}
 
 		keys := make([]float64, 0, len(positions))
+
 		for key := range positions {
 			keys = append(keys, key)
 		}
+
 		sort.Float64s(keys)
+
 		for index := 0; index < len(keys)-1; index++ {
 			ta, pa := keys[index], positions[keys[index]]
 			tb, pb := keys[index+1], positions[keys[index+1]]
+
 			if _, err := sprite.Move(ctx, options.Node2dVectorCommandOptions{
 				StartTime: ta,
 				Start:     pa,
@@ -482,6 +699,7 @@ func AddHitobjectHighlight(ctx context.Context, generator *osbClientRuntime.Gene
 			}
 		}
 	}
+
 	return nil
 }
 ```
@@ -512,17 +730,25 @@ func AddLyrics(ctx context.Context, generator *osbClientRuntime.Generator) error
 
 	layerName := "lyrics"
 	background := osb.OSBLAYER_BACKGROUND
-	layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &background})
+
+	layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+		Name:     &layerName,
+		OsbLayer: &background,
+	})
+
 	if err != nil {
 		return err
 	}
+
 	sectionStart := 117249.0
 	sectionEnd := 204522.0
 	lyricsBeat, _, err := generator.BeatDurationAt(ctx, options.NewTimeOptions(168158))
 	if err != nil {
 		return err
 	}
+
 	lyricsBeat = math.Trunc(lyricsBeat)
+
 	lines := []struct {
 		text string
 		y    float64
@@ -533,6 +759,7 @@ func AddLyrics(ctx context.Context, generator *osbClientRuntime.Generator) error
 	}
 
 	pulseTimes := []float64{160886, 162022, 162476, 162704, 164522, 166340, 167476}
+
 	for time := 168158.0; time < 174295; time += lyricsBeat {
 		pulseTimes = append(pulseTimes, time)
 	}
@@ -541,6 +768,7 @@ func AddLyrics(ctx context.Context, generator *osbClientRuntime.Generator) error
 	anchor := osb.OSBORIGIN_CENTRE
 	directory := "sb/lyrics"
 	style := osb.TextStyle{Size: helpers.Ptr(20.0)}
+
 	for _, line := range lines {
 		text, _, err := layer.CreateText(ctx, options.Layer2dTextCreateOptions{
 			Text:      line.text,
@@ -550,9 +778,11 @@ func AddLyrics(ctx context.Context, generator *osbClientRuntime.Generator) error
 			Anchor:    &anchor,
 			Directory: &directory,
 		})
+
 		if err != nil {
 			return err
 		}
+
 		if _, err := text.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: sectionStart,
 			EndTime:   helpers.Ptr(sectionStart + 100),
@@ -561,6 +791,7 @@ func AddLyrics(ctx context.Context, generator *osbClientRuntime.Generator) error
 		}); err != nil {
 			return err
 		}
+
 		if _, err := text.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: sectionEnd - 100,
 			EndTime:   helpers.Ptr(sectionEnd),
@@ -569,6 +800,7 @@ func AddLyrics(ctx context.Context, generator *osbClientRuntime.Generator) error
 		}); err != nil {
 			return err
 		}
+
 		if _, err := text.Move(ctx, options.Node2dVectorCommandOptions{
 			StartTime: sectionStart,
 			Start:     osb.Vector2{X: 340, Y: line.y + 20},
@@ -580,11 +812,16 @@ func AddLyrics(ctx context.Context, generator *osbClientRuntime.Generator) error
 		}
 
 		textModel := helpers.AsModel[osb.Node2d](text.Value())
+
 		for index := 0; index < len(textModel.Children); index++ {
-			letter, _, err := text.GetChild(ctx, options.Object2dGetChildOptions{Index: int32(index)})
+			letter, _, err := text.GetChild(ctx, options.Object2dGetChildOptions{
+				Index: int32(index),
+			})
+
 			if err != nil {
 				return err
 			}
+
 			for _, base := range pulseTimes {
 				if _, err := letter.Scale(ctx, options.Node2dScalarCommandOptions{
 					StartTime: base + 13,
@@ -598,6 +835,7 @@ func AddLyrics(ctx context.Context, generator *osbClientRuntime.Generator) error
 			}
 		}
 	}
+
 	return nil
 }
 ```
@@ -625,26 +863,47 @@ import (
 AddMain authors the main background, overlays, smoke, god rays and flares.
 
 ```go
-func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client *clientkit.Client) error {
+func AddMain(
+	ctx context.Context,
+	generator *osbClientRuntime.Generator,
+	client *clientkit.Client,
+) error {
 	// ## Setup
 
 	if _, _, err := generator.Seed(ctx, options.RandomSeedOptions{Seed: 0}); err != nil {
 		return err
 	}
+
 	mainLayerName := "main"
 	backgroundLayer := osb.OSBLAYER_BACKGROUND
-	mainLayer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &mainLayerName, OsbLayer: &backgroundLayer})
+
+	mainLayer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+		Name:     &mainLayerName,
+		OsbLayer: &backgroundLayer,
+	})
+
 	if err != nil {
 		return err
 	}
+
 	centre := osb.OSBORIGIN_CENTRE
-	centered, _, err := mainLayer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "centered.jpg", Origin: &centre})
+
+	centered, _, err := mainLayer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+		TexturePath: "centered.jpg",
+		Origin:      &centre,
+	})
+
 	if err != nil {
 		return err
 	}
-	if _, err := centered.Move(ctx, options.NewNode2dVectorCommandOptions(0, osb.Vector2{X: 320, Y: 240})); err != nil {
+
+	if _, err := centered.Move(
+		ctx,
+		options.NewNode2dVectorCommandOptions(0, osb.Vector2{X: 320, Y: 240}),
+	); err != nil {
 		return err
 	}
+
 	if _, err := centered.Fade(ctx, options.Object2dFadeOptions{
 		StartTime: 0,
 		EndTime:   helpers.Ptr(0.0),
@@ -672,22 +931,39 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 
 	background := func(start, end, opacity float64, fadeOut bool) error {
 		layerName := "bg"
-		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &backgroundLayer})
+
+		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+			Name:     &layerName,
+			OsbLayer: &backgroundLayer,
+		})
+
 		if err != nil {
 			return err
 		}
-		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/bg.jpg", Origin: &centre})
+
+		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+			TexturePath: "sb/bg.jpg",
+			Origin:      &centre,
+		})
+
 		if err != nil {
 			return err
 		}
-		if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 320, Y: 240})); err != nil {
+
+		if _, err := sprite.Move(
+			ctx,
+			options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 320, Y: 240}),
+		); err != nil {
 			return err
 		}
+
 		scale := client.StoryboardField.Height() / 1080.0
 		realFadeTime := 0.0
+
 		if fadeOut {
 			realFadeTime = fadeTime
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: start,
 			EndTime:   helpers.Ptr(start),
@@ -695,6 +971,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: end,
 			EndTime:   helpers.Ptr(end + realFadeTime),
@@ -703,31 +980,51 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
-		if _, err := sprite.Scale(ctx, options.NewNode2dScalarCommandOptions(start, scale)); err != nil {
+
+		if _, err := sprite.Scale(
+			ctx,
+			options.NewNode2dScalarCommandOptions(start, scale),
+		); err != nil {
 			return err
 		}
+
 		return nil
 	}
 
 	girl := func(start, end, opacity, fadeIn float64, layerName string, fadeOut bool) error {
 		layerOSBLayer := osb.OSBLAYER_BACKGROUND
+
 		if layerName == "girl" {
 			layerOSBLayer = osb.OSBLAYER_FOREGROUND
 		}
-		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &layerOSBLayer})
+
+		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+			Name:     &layerName,
+			OsbLayer: &layerOSBLayer,
+		})
+
 		if err != nil {
 			return err
 		}
+
 		bottomCentre := osb.OSBORIGIN_BOTTOM_CENTRE
-		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/girl_faded.png", Origin: &bottomCentre})
+
+		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+			TexturePath: "sb/girl_faded.png",
+			Origin:      &bottomCentre,
+		})
+
 		if err != nil {
 			return err
 		}
+
 		scale := (client.StoryboardField.Height() / 901.0) * 0.88
 		realFadeTime := 0.0
+
 		if fadeOut {
 			realFadeTime = fadeTime
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: start,
 			EndTime:   helpers.Ptr(start + fadeIn),
@@ -736,6 +1033,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: end,
 			EndTime:   helpers.Ptr(end + realFadeTime),
@@ -744,32 +1042,63 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
-		if _, err := sprite.Scale(ctx, options.NewNode2dScalarCommandOptions(start, scale)); err != nil {
+
+		if _, err := sprite.Scale(
+			ctx,
+			options.NewNode2dScalarCommandOptions(start, scale),
+		); err != nil {
 			return err
 		}
-		if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 350, Y: 480})); err != nil {
+
+		if _, err := sprite.Move(
+			ctx,
+			options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 350, Y: 480}),
+		); err != nil {
 			return err
 		}
+
 		return nil
 	}
 
 	// ## Flares and smoke
 
-	lightFlareCenter := func(start, end, opacity, fadeIn, scaleValue, flickerIntensity float64, flicker, fadeOut bool) error {
+	lightFlareCenter := func(
+		start,
+		end,
+		opacity,
+		fadeIn,
+		scaleValue,
+		flickerIntensity float64,
+		flicker,
+		fadeOut bool,
+	) error {
 		layerName := "flare center"
 		foreground := osb.OSBLAYER_FOREGROUND
-		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &foreground})
+
+		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+			Name:     &layerName,
+			OsbLayer: &foreground,
+		})
+
 		if err != nil {
 			return err
 		}
-		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/flare1.jpg", Origin: &centre})
+
+		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+			TexturePath: "sb/flare1.jpg",
+			Origin:      &centre,
+		})
+
 		if err != nil {
 			return err
 		}
+
 		realFadeTime := 0.0
+
 		if fadeOut {
 			realFadeTime = fadeTime
 		}
+
 		if _, err := sprite.Additive(ctx, options.Object2dAdditiveOptions{
 			Additive:  helpers.Ptr(true),
 			StartTime: helpers.Ptr(start),
@@ -777,7 +1106,9 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
+
 		twoPi := client.Math.TWO_PI()
+
 		if _, err := sprite.Rotate(ctx, options.Node2dScalarCommandOptions{
 			StartTime: start,
 			Start:     0,
@@ -786,16 +1117,20 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
+
 		if flicker {
 			beatDuration, _, err := generator.BeatDurationAt(ctx, options.NewTimeOptions(start))
 			if err != nil {
 				return err
 			}
+
 			timeStep := math.Trunc(beatDuration)
 			flickerEnd := end - fadeTime
+
 			if flickerEnd > 319295 {
 				flickerEnd = 319295
 			}
+
 			for moment := start; moment < flickerEnd; moment += timeStep {
 				if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 					StartTime: moment,
@@ -806,6 +1141,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 					return err
 				}
 			}
+
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 				StartTime: end - fadeTime,
 				EndTime:   helpers.Ptr(end),
@@ -823,6 +1159,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 				StartTime: end,
 				EndTime:   helpers.Ptr(end + realFadeTime),
@@ -832,12 +1169,21 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 				return err
 			}
 		}
-		if _, err := sprite.Scale(ctx, options.NewNode2dScalarCommandOptions(start, scaleValue)); err != nil {
+
+		if _, err := sprite.Scale(
+			ctx,
+			options.NewNode2dScalarCommandOptions(start, scaleValue),
+		); err != nil {
 			return err
 		}
-		if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 320, Y: 200})); err != nil {
+
+		if _, err := sprite.Move(
+			ctx,
+			options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 320, Y: 200}),
+		); err != nil {
 			return err
 		}
+
 		return nil
 	}
 
@@ -848,17 +1194,29 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		if err != nil {
 			return err
 		}
+
 		loopCount := math.Max(1, math.Floor(length/beatDuration))
 		layerName := "flare highlight"
 		overlay := osb.OSBLAYER_OVERLAY
-		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &overlay})
+
+		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+			Name:     &layerName,
+			OsbLayer: &overlay,
+		})
+
 		if err != nil {
 			return err
 		}
-		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/flare2.jpg", Origin: &centre})
+
+		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+			TexturePath: "sb/flare2.jpg",
+			Origin:      &centre,
+		})
+
 		if err != nil {
 			return err
 		}
+
 		if _, err := sprite.Additive(ctx, options.Object2dAdditiveOptions{
 			Additive:  helpers.Ptr(true),
 			StartTime: helpers.Ptr(start),
@@ -866,12 +1224,14 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.StartLoopGroup(ctx, options.Node2dLoopOptions{
 			Count:     helpers.Ptr(loopCount),
 			StartTime: helpers.Ptr(start),
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: 0,
 			EndTime:   helpers.Ptr(beatDuration),
@@ -880,60 +1240,102 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.EndGroup(ctx); err != nil {
 			return err
 		}
-		if _, err := sprite.Scale(ctx, options.NewNode2dScalarCommandOptions(start, 1.5)); err != nil {
+
+		if _, err := sprite.Scale(
+			ctx,
+			options.NewNode2dScalarCommandOptions(start, 1.5),
+		); err != nil {
 			return err
 		}
-		if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 320, Y: 450})); err != nil {
+
+		if _, err := sprite.Move(
+			ctx,
+			options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 320, Y: 450}),
+		); err != nil {
 			return err
 		}
+
 		return nil
 	}
 
-	smoke := func(start, end float64, cloudCount int, divider, scale, opacity float64, layerName string) error {
+	smoke := func(
+		start,
+		end float64,
+		cloudCount int,
+		divider,
+		scale,
+		opacity float64,
+		layerName string,
+	) error {
 		duration := end - start
 		osbLayerValue := osb.OSBLAYER_BACKGROUND
+
 		if layerName == "smoke top" {
 			osbLayerValue = osb.OSBLAYER_OVERLAY
 		}
-		target, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &osbLayerValue})
+
+		target, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+			Name:     &layerName,
+			OsbLayer: &osbLayerValue,
+		})
+
 		if err != nil {
 			return err
 		}
+
 		for index := 0; index < cloudCount; index++ {
 			randomFade, _, err := generator.Random(ctx, options.NewRandomOptions(0.05, 0.2))
 			if err != nil {
 				return err
 			}
+
 			randomFade *= opacity
 			randomizeScale, _, err := generator.Random(ctx, options.NewRandomOptions(0.8, 1.5))
 			if err != nil {
 				return err
 			}
-			randomStartResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(int64(start), int64(start+math.Floor(duration/2))))
+
+			randomStartResult, _, err := generator.RandomInt(
+				ctx,
+				options.NewRandomIntOptions(int64(start), int64(start+math.Floor(duration/2))),
+			)
+
 			if err != nil {
 				return err
 			}
+
 			randomStartTime := float64(randomStartResult.Value)
+
 			randomEndResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(
 				int64(randomStartTime)+10000,
 				int64(randomStartTime)+10000+int64(math.Floor(duration/divider)),
 			))
+
 			if err != nil {
 				return err
 			}
+
 			randomEndTime := float64(randomEndResult.Value)
 			smokeIndexResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(0, 8))
 			if err != nil {
 				return err
 			}
+
 			path := "sb/smoke/s" + strconv.FormatInt(smokeIndexResult.Value, 10) + ".png"
-			sprite, _, err := target.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: path, Origin: &centre})
+
+			sprite, _, err := target.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+				TexturePath: path,
+				Origin:      &centre,
+			})
+
 			if err != nil {
 				return err
 			}
+
 			if _, err := sprite.Additive(ctx, options.Object2dAdditiveOptions{
 				Additive:  helpers.Ptr(true),
 				StartTime: helpers.Ptr(randomStartTime),
@@ -941,7 +1343,9 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			smokeColor := osb.Color4{R: 0.5266665, G: 0.8390663, B: 1, A: 1}
+
 			if _, err := sprite.Color(ctx, options.Object2dColorOptions{
 				StartTime: randomStartTime,
 				EndTime:   helpers.Ptr(randomStartTime),
@@ -949,9 +1353,14 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
-			if _, err := sprite.Scale(ctx, options.NewNode2dScalarCommandOptions(randomStartTime, scale*randomizeScale)); err != nil {
+
+			if _, err := sprite.Scale(
+				ctx,
+				options.NewNode2dScalarCommandOptions(randomStartTime, scale*randomizeScale),
+			); err != nil {
 				return err
 			}
+
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 				StartTime: randomStartTime,
 				EndTime:   helpers.Ptr(randomStartTime + 2000),
@@ -960,6 +1369,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			if randomEndTime < end {
 				if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 					StartTime: randomEndTime - 2000,
@@ -979,19 +1389,23 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 					return err
 				}
 			}
+
 			yResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(300, 500))
 			if err != nil {
 				return err
 			}
+
 			y := float64(yResult.Value)
 			startXResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(-107, 747))
 			if err != nil {
 				return err
 			}
+
 			endXResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(-107, 747))
 			if err != nil {
 				return err
 			}
+
 			if _, err := sprite.Move(ctx, options.Node2dVectorCommandOptions{
 				StartTime: randomStartTime,
 				Start:     osb.Vector2{X: float64(startXResult.Value), Y: y},
@@ -1001,23 +1415,39 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 				return err
 			}
 		}
+
 		return nil
 	}
 
 	vignette := func(start, end, fadeInTime, fadeOutTime float64) error {
 		layerName := "vignette"
 		overlay := osb.OSBLAYER_OVERLAY
-		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &overlay})
+
+		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+			Name:     &layerName,
+			OsbLayer: &overlay,
+		})
+
 		if err != nil {
 			return err
 		}
-		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/vignette.png", Origin: &centre})
+
+		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+			TexturePath: "sb/vignette.png",
+			Origin:      &centre,
+		})
+
 		if err != nil {
 			return err
 		}
-		if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 320, Y: 240})); err != nil {
+
+		if _, err := sprite.Move(
+			ctx,
+			options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 320, Y: 240}),
+		); err != nil {
 			return err
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: start,
 			EndTime:   helpers.Ptr(start + fadeInTime),
@@ -1026,6 +1456,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: end - fadeOutTime,
 			EndTime:   helpers.Ptr(end),
@@ -1034,13 +1465,19 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
+
 		scaleVec := osb.Vector2{
 			X: client.StoryboardField.WidthWidescreen() / 1920.0,
 			Y: client.StoryboardField.Height() / 1080.0,
 		}
-		if _, err := sprite.ScaleVec(ctx, options.NewNode2dVectorCommandOptions(start, scaleVec)); err != nil {
+
+		if _, err := sprite.ScaleVec(
+			ctx,
+			options.NewNode2dVectorCommandOptions(start, scaleVec),
+		); err != nil {
 			return err
 		}
+
 		return nil
 	}
 
@@ -1051,45 +1488,92 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		if err != nil {
 			return err
 		}
+
 		duration := float64(durationResult.Value)
+
 		for index := 0; index < lightCount; index++ {
 			posX := math.Trunc(godraysWidth / float64(lightCount))
 			posXOffset := math.Abs(854-godraysWidth) / 2
-			rotStartOffsetResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(-int64(godraysAngle), int64(godraysAngle)))
+
+			rotStartOffsetResult, _, err := generator.RandomInt(
+				ctx,
+				options.NewRandomIntOptions(-int64(godraysAngle), int64(godraysAngle)),
+			)
+
 			if err != nil {
 				return err
 			}
+
 			rotStartDegrees := 90 + float64(rotStartOffsetResult.Value)
-			rotationStart, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{Degrees: rotStartDegrees})
+
+			rotationStart, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{
+				Degrees: rotStartDegrees,
+			})
+
 			if err != nil {
 				return err
 			}
-			rotEndOffsetResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(-int64(godraysAngle*2), int64(godraysAngle)))
+
+			rotEndOffsetResult, _, err := generator.RandomInt(
+				ctx,
+				options.NewRandomIntOptions(-int64(godraysAngle*2), int64(godraysAngle)),
+			)
+
 			if err != nil {
 				return err
 			}
+
 			rotEndDegrees := 90 + float64(rotEndOffsetResult.Value)
-			rotationEnd, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{Degrees: rotEndDegrees})
+
+			rotationEnd, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{
+				Degrees: rotEndDegrees,
+			})
+
 			if err != nil {
 				return err
 			}
+
 			foreground := osb.OSBLAYER_FOREGROUND
-			layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &foreground})
+
+			layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+				Name:     &layerName,
+				OsbLayer: &foreground,
+			})
+
 			if err != nil {
 				return err
 			}
+
 			centreLeft := osb.OSBORIGIN_CENTRE_LEFT
-			sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/godray.png", Origin: &centreLeft})
+
+			sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+				TexturePath: "sb/godray.png",
+				Origin:      &centreLeft,
+			})
+
 			if err != nil {
 				return err
 			}
-			if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: posXOffset + posX*float64(index), Y: -50})); err != nil {
+
+			if _, err := sprite.Move(
+				ctx,
+				options.NewNode2dVectorCommandOptions(start, osb.Vector2{
+					X: posXOffset + posX*float64(index),
+					Y: -50,
+				}),
+			); err != nil {
 				return err
 			}
+
 			scaleVec := osb.Vector2{X: 0.5 * 1.5, Y: 1 * 1.5}
-			if _, err := sprite.ScaleVec(ctx, options.NewNode2dVectorCommandOptions(start, scaleVec)); err != nil {
+
+			if _, err := sprite.ScaleVec(
+				ctx,
+				options.NewNode2dVectorCommandOptions(start, scaleVec),
+			); err != nil {
 				return err
 			}
+
 			if _, err := sprite.Additive(ctx, options.Object2dAdditiveOptions{
 				Additive:  helpers.Ptr(true),
 				StartTime: helpers.Ptr(start),
@@ -1097,6 +1581,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 				StartTime: start,
 				EndTime:   helpers.Ptr(start + fadeTime),
@@ -1105,6 +1590,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 				StartTime: end - fadeTime,
 				EndTime:   helpers.Ptr(end),
@@ -1113,7 +1599,9 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			white := osb.Color4White
+
 			if _, err := sprite.Color(ctx, options.Object2dColorOptions{
 				StartTime: start,
 				EndTime:   helpers.Ptr(start),
@@ -1121,12 +1609,14 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			if _, err := sprite.StartLoopGroup(ctx, options.Node2dLoopOptions{
 				Count:     helpers.Ptr(math.Trunc(length / duration)),
 				StartTime: helpers.Ptr(start),
 			}); err != nil {
 				return err
 			}
+
 			if _, err := sprite.Rotate(ctx, options.Node2dScalarCommandOptions{
 				StartTime: 0,
 				Start:     rotationStart,
@@ -1136,6 +1626,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			if _, err := sprite.Rotate(ctx, options.Node2dScalarCommandOptions{
 				StartTime: duration / 2,
 				Start:     rotationEnd,
@@ -1145,10 +1636,12 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			if _, err := sprite.EndGroup(ctx); err != nil {
 				return err
 			}
 		}
+
 		return nil
 	}
 
@@ -1157,56 +1650,91 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 	if err := background(introStart, introEnd, 0.1, false); err != nil {
 		return err
 	}
+
 	if err := background(kiaiStart, kiaiEnd2, 1, true); err != nil {
 		return err
 	}
+
 	if err := background(outroStart, outroEnd, 0.1, true); err != nil {
 		return err
 	}
+
 	if err := girl(introStart, introEnd, 0.3, 3000, "girl intro", false); err != nil {
 		return err
 	}
+
 	if err := girl(kiaiStart, kiaiEnd2, 1, 0, "girl", true); err != nil {
 		return err
 	}
+
 	if err := girl(outroStart, outroEnd, 0.3, 0, "girl", true); err != nil {
 		return err
 	}
-	if err := lightFlareCenter(introStart, introEnd, 0.8, 3000, 0.5, 1.5, false, false); err != nil {
+
+	if err := lightFlareCenter(
+		introStart,
+		introEnd,
+		0.8,
+		3000,
+		0.5,
+		1.5,
+		false,
+		false,
+	); err != nil {
 		return err
 	}
+
 	if err := lightFlareCenter(kiaiStart, kiaiEnd2, 0.3, 0, 1, 1.5, false, true); err != nil {
 		return err
 	}
+
 	if err := lightFlareCenter(outroStart, outroEnd, 0.8, 0, 0.5, 1.5, true, true); err != nil {
 		return err
 	}
+
 	if err := lightFlareHighlight(kiaiStart, kiaiEnd); err != nil {
 		return err
 	}
+
 	if err := smoke(introStart2, introEnd, smokeCount, 4, smokeSize, 0.6, "smoke top"); err != nil {
 		return err
 	}
-	if err := smoke(kiaiStart, kiaiEnd2, smokeCount, 4, smokeSize*2, 1, "smoke bottom"); err != nil {
+
+	if err := smoke(
+		kiaiStart,
+		kiaiEnd2,
+		smokeCount,
+		4,
+		smokeSize*2,
+		1,
+		"smoke bottom",
+	); err != nil {
 		return err
 	}
+
 	if err := smoke(kiaiStart, kiaiEnd2, smokeCount, 4, smokeSize, 1, "smoke top"); err != nil {
 		return err
 	}
+
 	if err := godRays(kiaiStart, kiaiEnd2, "godrays"); err != nil {
 		return err
 	}
+
 	beatDuration, _, err := generator.BeatDurationAt(ctx, options.NewTimeOptions(204522))
 	if err != nil {
 		return err
 	}
+
 	beatDuration = math.Trunc(beatDuration)
+
 	if err := vignette(kiaiStart, kiaiEnd2, beatDuration*3, fadeTime); err != nil {
 		return err
 	}
+
 	if err := vignette(outroStart, outroEnd, beatDuration*2, fadeTime); err != nil {
 		return err
 	}
+
 	return nil
 }
 ```
@@ -1342,111 +1870,160 @@ func AddParticleEffect(
 	opts particleOptions,
 ) error {
 	if seed != nil {
-		if _, _, err := generator.Seed(ctx, options.RandomSeedOptions{Seed: int64(*seed)}); err != nil {
+		if _, _, err := generator.Seed(ctx, options.RandomSeedOptions{
+			Seed: int64(*seed),
+		}); err != nil {
 			return err
 		}
 	}
+
 	audioDuration, _, err := generator.AudioDuration(ctx)
 	if err != nil {
 		return err
 	}
+
 	if audioDuration > 0 {
 		end = math.Min(end, audioDuration)
 	}
+
 	start = math.Min(start, end)
 	duration := end - start
 	// ## Particle loop
 
 	loopCount := math.Max(1, math.Floor(duration/opts.Lifetime))
 	layerName := opts.LayerName
+
 	if layerName == "" {
 		layerName = string(opts.OsbLayer)
 	}
+
 	osbLayerValue := opts.OsbLayer
-	layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &osbLayerValue})
+
+	layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+		Name:     &layerName,
+		OsbLayer: &osbLayerValue,
+	})
+
 	if err != nil {
 		return err
 	}
+
 	twoPi := client.Math.TWO_PI()
+
 	for index := 0; index < opts.ParticleCount; index++ {
 		spawnAngle, _, err := generator.Random(ctx, options.NewRandomOptions(0, twoPi))
 		if err != nil {
 			return err
 		}
+
 		randomRadius, _, err := generator.Random(ctx, options.NewRandomOptions(0, 1))
 		if err != nil {
 			return err
 		}
+
 		sqrtRadius, _, err := client.Math.Sqrt(ctx, options.NewMathSqrtOptions(randomRadius))
 		if err != nil {
 			return err
 		}
+
 		spawnDistance := sqrtRadius * opts.SpawnSpread
 		speed := opts.Speed
+
 		if opts.VaryingSpeed {
 			varying, _, err := generator.Random(ctx, options.NewRandomOptions(0.5, 1.5))
 			if err != nil {
 				return err
 			}
+
 			speed *= varying
 		}
-		angleSpread, _, err := generator.Random(ctx, options.NewRandomOptions(-opts.AngleSpread, opts.AngleSpread))
+
+		angleSpread, _, err := generator.Random(
+			ctx,
+			options.NewRandomOptions(-opts.AngleSpread, opts.AngleSpread),
+		)
+
 		if err != nil {
 			return err
 		}
+
 		moveAngleDegrees := opts.Angle + angleSpread*0.5
-		moveAngle, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{Degrees: moveAngleDegrees})
+
+		moveAngle, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{
+			Degrees: moveAngleDegrees,
+		})
+
 		if err != nil {
 			return err
 		}
+
 		moveDistance := speed * opts.Lifetime * 0.001
-		rotationRadians, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{Degrees: opts.Rotation})
+
+		rotationRadians, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{
+			Degrees: opts.Rotation,
+		})
+
 		if err != nil {
 			return err
 		}
+
 		spriteRotation := moveAngle + rotationRadians
 		spawnCos, _, err := client.Math.Cos(ctx, options.MathCosOptions{Value: spawnAngle})
 		if err != nil {
 			return err
 		}
+
 		spawnSin, _, err := client.Math.Sin(ctx, options.MathSinOptions{Value: spawnAngle})
 		if err != nil {
 			return err
 		}
+
 		startPosition := osb.Vector2{
 			X: opts.SpawnOrigin.X + spawnCos*spawnDistance,
 			Y: opts.SpawnOrigin.Y + spawnSin*spawnDistance,
 		}
+
 		moveCos, _, err := client.Math.Cos(ctx, options.MathCosOptions{Value: moveAngle})
 		if err != nil {
 			return err
 		}
+
 		moveSin, _, err := client.Math.Sin(ctx, options.MathSinOptions{Value: moveAngle})
 		if err != nil {
 			return err
 		}
+
 		endPositionReal := osb.Vector2{
 			X: startPosition.X + moveCos*moveDistance,
 			Y: startPosition.Y + moveSin*moveDistance,
 		}
-		endY, _, err := client.Math.Clamp(ctx, options.NewMathClampOptions(endPositionReal.Y, opts.CutoffAtY, 1000))
+
+		endY, _, err := client.Math.Clamp(
+			ctx,
+			options.NewMathClampOptions(endPositionReal.Y, opts.CutoffAtY, 1000),
+		)
+
 		if err != nil {
 			return err
 		}
+
 		endPosition := osb.Vector2{X: endPositionReal.X, Y: endY}
 		loopDuration := duration / loopCount
 		startTime := start + (float64(index)*loopDuration)/float64(opts.ParticleCount)
 		endTime := startTime + loopDuration*loopCount
 		var scale osb.Vector2
+
 		if opts.Feather {
 			scaleXRandom, _, err := generator.Random(ctx, options.NewRandomOptions(0.5, 1.5))
 			if err != nil {
 				return err
 			}
+
 			scaleYRandom, _, err := generator.Random(ctx, options.NewRandomOptions(0.5, 1.5))
 			if err != nil {
 				return err
 			}
+
 			scale = osb.Vector2{
 				X: opts.Scale.X * scaleXRandom,
 				Y: opts.Scale.Y * scaleYRandom,
@@ -1456,69 +2033,109 @@ func AddParticleEffect(
 			if err != nil {
 				return err
 			}
+
 			scale = osb.Vector2{X: opts.Scale.X * shift, Y: opts.Scale.Y * shift}
 		}
+
 		featherIndex := int64(0)
+
 		if opts.Feather {
 			result, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(1, 4))
 			if err != nil {
 				return err
 			}
+
 			featherIndex = result.Value
 		}
+
 		flipH := int64(0)
+
 		if opts.Feather {
 			result, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(0, 20))
 			if err != nil {
 				return err
 			}
+
 			flipH = result.Value
 		}
+
 		path := opts.Path
+
 		if opts.Feather {
 			path = fmt.Sprintf("sb/feather/feather%d.png", featherIndex)
 		}
-		bitmap, _, err := generator.GetBitmap(ctx, options.PathOptions{Path: filepath.Join(helpers.FixtureMapset(), path)})
+
+		bitmap, _, err := generator.GetBitmap(ctx, options.PathOptions{
+			Path: filepath.Join(helpers.FixtureMapset(), path),
+		})
+
 		if err != nil {
 			return err
 		}
+
 		size := osb.Vector2{X: bitmap.Width * scale.X, Y: bitmap.Height * scale.Y}
-		originVector, _, err := client.Origin.GetOriginVector(ctx, options.NewOriginGetOriginVectorOptions(opts.Origin, size.X, size.Y))
+
+		originVector, _, err := client.Origin.GetOriginVector(
+			ctx,
+			options.NewOriginGetOriginVectorOptions(opts.Origin, size.X, size.Y),
+		)
+
 		if err != nil {
 			return err
 		}
+
 		visible := false
+
 		for time := 0.0; time < loopDuration; time += 200 {
 			progress := 0.0
+
 			if loopDuration != 0 {
 				progress = time / loopDuration
 			}
+
 			position := startPosition.Lerp(endPosition, progress)
+
 			inBounds, _, err := client.Origin.InScreenBounds(
 				ctx,
-				options.NewOriginInScreenBoundsOptions(position, size, spriteRotation, *originVector),
+				options.NewOriginInScreenBoundsOptions(
+					position,
+					size,
+					spriteRotation,
+					*originVector,
+				),
 			)
+
 			if err != nil {
 				return err
 			}
+
 			if inBounds {
 				visible = true
 				break
 			}
 		}
+
 		if !visible {
 			continue
 		}
+
 		color := opts.Color
+
 		if opts.ColorVariance > 0 {
-			variance, _, err := client.Math.Clamp(ctx, options.NewMathClampOptions(opts.ColorVariance, 0, 1))
+			variance, _, err := client.Math.Clamp(
+				ctx,
+				options.NewMathClampOptions(opts.ColorVariance, 0, 1),
+			)
+
 			if err != nil {
 				return err
 			}
+
 			hsba, _, err := client.Color.ToHsl(ctx, options.NewColorToHslOptions(color))
 			if err != nil {
 				return err
 			}
+
 			sMin := math.Max(0, hsba.Y-variance*0.5)
 			sMax := math.Min(sMin+variance, 1)
 			vMin := math.Max(0, hsba.Z-variance*0.5)
@@ -1527,30 +2144,58 @@ func AddParticleEffect(
 			if err != nil {
 				return err
 			}
+
 			vValue, _, err := generator.Random(ctx, options.NewRandomOptions(vMin, vMax))
 			if err != nil {
 				return err
 			}
-			colorValue, _, err := client.Color.FromHsl(ctx, options.NewColorFromHslOptions(osb.Vector4{X: hsba.X, Y: sValue, Z: vValue, W: color.A}))
+
+			colorValue, _, err := client.Color.FromHsl(
+				ctx,
+				options.NewColorFromHslOptions(osb.Vector4{
+					X: hsba.X,
+					Y: sValue,
+					Z: vValue,
+					W: color.A,
+				}),
+			)
+
 			if err != nil {
 				return err
 			}
+
 			color = *colorValue
 		}
-		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: path, Origin: &opts.Origin})
+
+		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+			TexturePath: path,
+			Origin:      &opts.Origin,
+		})
+
 		if err != nil {
 			return err
 		}
+
 		if opts.Feather {
 			if spriteRotation != 0 {
-				startRotation, _, err := generator.Random(ctx, options.NewRandomOptions(-spriteRotation, spriteRotation))
+				startRotation, _, err := generator.Random(
+					ctx,
+					options.NewRandomOptions(-spriteRotation, spriteRotation),
+				)
+
 				if err != nil {
 					return err
 				}
-				endRotation, _, err := generator.Random(ctx, options.NewRandomOptions(-spriteRotation, spriteRotation))
+
+				endRotation, _, err := generator.Random(
+					ctx,
+					options.NewRandomOptions(-spriteRotation, spriteRotation),
+				)
+
 				if err != nil {
 					return err
 				}
+
 				if _, err := sprite.Rotate(ctx, options.Node2dScalarCommandOptions{
 					StartTime: startTime,
 					Start:     startRotation,
@@ -1561,10 +2206,14 @@ func AddParticleEffect(
 				}
 			}
 		} else if spriteRotation != 0 {
-			if _, err := sprite.Rotate(ctx, options.NewNode2dScalarCommandOptions(startTime, spriteRotation)); err != nil {
+			if _, err := sprite.Rotate(
+				ctx,
+				options.NewNode2dScalarCommandOptions(startTime, spriteRotation),
+			); err != nil {
 				return err
 			}
 		}
+
 		if color.R != 1 || color.G != 1 || color.B != 1 {
 			if _, err := sprite.Color(ctx, options.Object2dColorOptions{
 				StartTime: startTime,
@@ -1574,17 +2223,25 @@ func AddParticleEffect(
 				return err
 			}
 		}
+
 		if scale.X != 1 || scale.Y != 1 {
 			if scale.X != scale.Y {
-				if _, err := sprite.ScaleVec(ctx, options.NewNode2dVectorCommandOptions(startTime, scale)); err != nil {
+				if _, err := sprite.ScaleVec(
+					ctx,
+					options.NewNode2dVectorCommandOptions(startTime, scale),
+				); err != nil {
 					return err
 				}
 			} else {
-				if _, err := sprite.Scale(ctx, options.NewNode2dScalarCommandOptions(startTime, scale.X)); err != nil {
+				if _, err := sprite.Scale(
+					ctx,
+					options.NewNode2dScalarCommandOptions(startTime, scale.X),
+				); err != nil {
 					return err
 				}
 			}
 		}
+
 		if opts.Additive {
 			if _, err := sprite.Additive(ctx, options.Object2dAdditiveOptions{
 				Additive:  helpers.Ptr(true),
@@ -1594,6 +2251,7 @@ func AddParticleEffect(
 				return err
 			}
 		}
+
 		if opts.Feather && flipH > 10 {
 			if _, err := sprite.FlipH(ctx, options.Node2dToggleCommandOptions{
 				StartTime: startTime,
@@ -1602,12 +2260,14 @@ func AddParticleEffect(
 				return err
 			}
 		}
+
 		if _, err := sprite.StartLoopGroup(ctx, options.Node2dLoopOptions{
 			Count:     &loopCount,
 			StartTime: &startTime,
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: 0,
 			EndTime:   helpers.Ptr(loopDuration * 0.2),
@@ -1617,6 +2277,7 @@ func AddParticleEffect(
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: loopDuration * 0.8,
 			EndTime:   helpers.Ptr(loopDuration),
@@ -1626,6 +2287,7 @@ func AddParticleEffect(
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.Move(ctx, options.Node2dVectorCommandOptions{
 			StartTime: 0,
 			Start:     startPosition,
@@ -1635,10 +2297,12 @@ func AddParticleEffect(
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.EndGroup(ctx); err != nil {
 			return err
 		}
 	}
+
 	return nil
 }
 ```
@@ -1672,32 +2336,61 @@ type phylloPoint struct {
 AddPhyllotaxis authors the 2D phyllotaxis (golden-spiral) feather swirls.
 
 ```go
-func AddPhyllotaxis(ctx context.Context, generator *osbClientRuntime.Generator, client *clientkit.Client) error {
+func AddPhyllotaxis(
+	ctx context.Context,
+	generator *osbClientRuntime.Generator,
+	client *clientkit.Client,
+) error {
 	// ## Backdrop
 
 	if _, _, err := generator.Seed(ctx, options.RandomSeedOptions{Seed: 2}); err != nil {
 		return err
 	}
+
 	layerName := "phyllotaxis"
 	background := osb.OSBLAYER_BACKGROUND
-	layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &background})
+
+	layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+		Name:     &layerName,
+		OsbLayer: &background,
+	})
+
 	if err != nil {
 		return err
 	}
+
 	startTime := 262704.0
 	endTime := 291795.0
 	centre := osb.OSBORIGIN_CENTRE
-	bg, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/pixel.png", Origin: &centre})
+
+	bg, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+		TexturePath: "sb/pixel.png",
+		Origin:      &centre,
+	})
+
 	if err != nil {
 		return err
 	}
-	if _, err := bg.Move(ctx, options.NewNode2dVectorCommandOptions(startTime, osb.Vector2{X: 320, Y: 240})); err != nil {
+
+	if _, err := bg.Move(
+		ctx,
+		options.NewNode2dVectorCommandOptions(startTime, osb.Vector2{X: 320, Y: 240}),
+	); err != nil {
 		return err
 	}
-	scaleVec := osb.Vector2{X: client.StoryboardField.WidthWidescreen(), Y: client.StoryboardField.Height()}
-	if _, err := bg.ScaleVec(ctx, options.NewNode2dVectorCommandOptions(startTime, scaleVec)); err != nil {
+
+	scaleVec := osb.Vector2{
+		X: client.StoryboardField.WidthWidescreen(),
+		Y: client.StoryboardField.Height(),
+	}
+
+	if _, err := bg.ScaleVec(
+		ctx,
+		options.NewNode2dVectorCommandOptions(startTime, scaleVec),
+	); err != nil {
 		return err
 	}
+
 	if _, err := bg.Fade(ctx, options.Object2dFadeOptions{
 		StartTime: startTime,
 		EndTime:   helpers.Ptr(startTime + 150),
@@ -1706,6 +2399,7 @@ func AddPhyllotaxis(ctx context.Context, generator *osbClientRuntime.Generator, 
 	}); err != nil {
 		return err
 	}
+
 	if _, err := bg.Fade(ctx, options.Object2dFadeOptions{
 		StartTime: endTime,
 		EndTime:   helpers.Ptr(endTime + 1500),
@@ -1714,17 +2408,32 @@ func AddPhyllotaxis(ctx context.Context, generator *osbClientRuntime.Generator, 
 	}); err != nil {
 		return err
 	}
-	overlay, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/highlight.png", Origin: &centre})
+
+	overlay, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+		TexturePath: "sb/highlight.png",
+		Origin:      &centre,
+	})
+
 	if err != nil {
 		return err
 	}
-	if _, err := overlay.Move(ctx, options.NewNode2dVectorCommandOptions(startTime, osb.Vector2{X: 320, Y: 240})); err != nil {
+
+	if _, err := overlay.Move(
+		ctx,
+		options.NewNode2dVectorCommandOptions(startTime, osb.Vector2{X: 320, Y: 240}),
+	); err != nil {
 		return err
 	}
-	if _, err := overlay.Scale(ctx, options.NewNode2dScalarCommandOptions(startTime, 0.6)); err != nil {
+
+	if _, err := overlay.Scale(
+		ctx,
+		options.NewNode2dScalarCommandOptions(startTime, 0.6),
+	); err != nil {
 		return err
 	}
+
 	overlayColor := osb.Color4FromRgba8(233, 233, 233, 255)
+
 	if _, err := overlay.Color(ctx, options.Object2dColorOptions{
 		StartTime: startTime,
 		EndTime:   helpers.Ptr(startTime),
@@ -1732,6 +2441,7 @@ func AddPhyllotaxis(ctx context.Context, generator *osbClientRuntime.Generator, 
 	}); err != nil {
 		return err
 	}
+
 	if _, err := overlay.Fade(ctx, options.Object2dFadeOptions{
 		StartTime: startTime,
 		EndTime:   helpers.Ptr(startTime + 1500),
@@ -1740,6 +2450,7 @@ func AddPhyllotaxis(ctx context.Context, generator *osbClientRuntime.Generator, 
 	}); err != nil {
 		return err
 	}
+
 	if _, err := overlay.Fade(ctx, options.Object2dFadeOptions{
 		StartTime: endTime,
 		EndTime:   helpers.Ptr(endTime + 50),
@@ -1754,67 +2465,92 @@ func AddPhyllotaxis(ctx context.Context, generator *osbClientRuntime.Generator, 
 	duration := endTime - startTime
 	smoothness := 5000.0
 	maxOffset := int64(math.Floor(duration / 6))
+
 	for amount := 0; amount < 15; amount++ {
-		startOffsetResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(0, maxOffset))
+		startOffsetResult, _, err := generator.RandomInt(
+			ctx,
+			options.NewRandomIntOptions(0, maxOffset),
+		)
+
 		if err != nil {
 			return err
 		}
+
 		start := startTime + float64(startOffsetResult.Value)
-		endOffsetResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(0, maxOffset))
+
+		endOffsetResult, _, err := generator.RandomInt(
+			ctx,
+			options.NewRandomIntOptions(0, maxOffset),
+		)
+
 		if err != nil {
 			return err
 		}
+
 		end := endTime - float64(endOffsetResult.Value)
 		countResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(40, 70))
 		if err != nil {
 			return err
 		}
+
 		count := int(countResult.Value)
 		angle, _, err := generator.Random(ctx, options.NewRandomOptions(-5.0, 6.0))
 		if err != nil {
 			return err
 		}
+
 		angleRadians, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{Degrees: angle})
 		if err != nil {
 			return err
 		}
+
 		spacingResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(5, 20))
 		if err != nil {
 			return err
 		}
+
 		spacing := float64(spacingResult.Value)
 		centerXResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(100, 600))
 		if err != nil {
 			return err
 		}
+
 		centerYResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(50, 430))
 		if err != nil {
 			return err
 		}
+
 		center := osb.Vector2{X: float64(centerXResult.Value), Y: float64(centerYResult.Value)}
 		points := make([][]phylloPoint, count)
 		oppositeAngle := angle <= 0
 		const angleStep = 0.000001
+
 		for index := 0; index < count; index++ {
 			radiusSqrt, _, err := client.Math.Sqrt(ctx, options.NewMathSqrtOptions(float64(index)))
 			if err != nil {
 				return err
 			}
+
 			radius := spacing * radiusSqrt
+
 			for t := start; t < end; t += smoothness {
 				theta := float64(index) * (angleRadians + angleStep*(start-t))
 				actual := theta
+
 				if oppositeAngle {
 					actual = -theta
 				}
+
 				cosValue, _, err := client.Math.Cos(ctx, options.MathCosOptions{Value: actual})
 				if err != nil {
 					return err
 				}
+
 				sinValue, _, err := client.Math.Sin(ctx, options.MathSinOptions{Value: actual})
 				if err != nil {
 					return err
 				}
+
 				points[index] = append(points[index], phylloPoint{
 					time: t,
 					x:    radius*cosValue + center.X,
@@ -1822,19 +2558,28 @@ func AddPhyllotaxis(ctx context.Context, generator *osbClientRuntime.Generator, 
 				})
 			}
 		}
+
 		for index := 0; index < count; index++ {
-			featherIndexResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(2, 4))
+			featherIndexResult, _, err := generator.RandomInt(
+				ctx,
+				options.NewRandomIntOptions(2, 4),
+			)
+
 			if err != nil {
 				return err
 			}
+
 			sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
 				TexturePath: fmt.Sprintf("sb/feather/feather%d.png", featherIndexResult.Value),
 				Origin:      &centre,
 			})
+
 			if err != nil {
 				return err
 			}
+
 			timePerSprite := 10.0
+
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 				StartTime: start + timePerSprite*float64(index) - 200,
 				EndTime:   helpers.Ptr(start + timePerSprite*float64(index)),
@@ -1843,6 +2588,7 @@ func AddPhyllotaxis(ctx context.Context, generator *osbClientRuntime.Generator, 
 			}); err != nil {
 				return err
 			}
+
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 				StartTime: end - timePerSprite*float64(index) - 200,
 				EndTime:   helpers.Ptr(end - timePerSprite*float64(index)),
@@ -1851,10 +2597,13 @@ func AddPhyllotaxis(ctx context.Context, generator *osbClientRuntime.Generator, 
 			}); err != nil {
 				return err
 			}
+
 			frames := points[index]
+
 			for frame := 0; frame < len(frames)-1; frame++ {
 				a := frames[frame]
 				b := frames[frame+1]
+
 				if _, err := sprite.Move(ctx, options.Node2dVectorCommandOptions{
 					StartTime: a.time,
 					Start:     osb.Vector2{X: a.x, Y: a.y},
@@ -1864,14 +2613,17 @@ func AddPhyllotaxis(ctx context.Context, generator *osbClientRuntime.Generator, 
 					return err
 				}
 			}
+
 			scaleMultiplier, _, err := generator.Random(ctx, options.NewRandomOptions(0.1, 1))
 			if err != nil {
 				return err
 			}
+
 			realScaling, _, err := generator.Random(ctx, options.NewRandomOptions(0.03, 0.3))
 			if err != nil {
 				return err
 			}
+
 			if _, err := sprite.Scale(ctx, options.Node2dScalarCommandOptions{
 				StartTime: start + timePerSprite*float64(index),
 				Start:     0.03 * scaleMultiplier,
@@ -1880,14 +2632,20 @@ func AddPhyllotaxis(ctx context.Context, generator *osbClientRuntime.Generator, 
 			}); err != nil {
 				return err
 			}
+
 			rotationAngle, _, err := generator.Random(ctx, options.NewRandomOptions(0, 360))
 			if err != nil {
 				return err
 			}
-			rotationRadians, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{Degrees: rotationAngle})
+
+			rotationRadians, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{
+				Degrees: rotationAngle,
+			})
+
 			if err != nil {
 				return err
 			}
+
 			if _, err := sprite.Rotate(ctx, options.Node2dScalarCommandOptions{
 				StartTime: start,
 				Start:     rotationRadians,
@@ -1896,11 +2654,14 @@ func AddPhyllotaxis(ctx context.Context, generator *osbClientRuntime.Generator, 
 			}); err != nil {
 				return err
 			}
+
 			black, _, err := generator.Random(ctx, options.NewRandomOptions(0, 0.25))
 			if err != nil {
 				return err
 			}
+
 			blackColor := osb.Color4{R: black, G: black, B: black, A: 1}
+
 			if _, err := sprite.Color(ctx, options.Object2dColorOptions{
 				StartTime: float64(index),
 				EndTime:   helpers.Ptr(float64(index)),
@@ -1910,6 +2671,7 @@ func AddPhyllotaxis(ctx context.Context, generator *osbClientRuntime.Generator, 
 			}
 		}
 	}
+
 	return nil
 }
 ```
@@ -1936,39 +2698,74 @@ import (
 AddPulses authors the full-screen additive pixel pulses on the beat hits.
 
 ```go
-func AddPulses(ctx context.Context, generator *osbClientRuntime.Generator, client *clientkit.Client) error {
+func AddPulses(
+	ctx context.Context,
+	generator *osbClientRuntime.Generator,
+	client *clientkit.Client,
+) error {
 	// ## Pulse builders
 
 	if _, _, err := generator.Seed(ctx, options.RandomSeedOptions{Seed: 0}); err != nil {
 		return err
 	}
+
 	antiqueWhite := osb.Color4FromRgba8(250, 235, 215, 255)
 	pulsesLayerName := "pulses"
 	overlay := osb.OSBLAYER_OVERLAY
-	pulsesLayer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &pulsesLayerName, OsbLayer: &overlay})
+
+	pulsesLayer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+		Name:     &pulsesLayerName,
+		OsbLayer: &overlay,
+	})
+
 	if err != nil {
 		return err
 	}
+
 	foregroundLayerName := "pulses foreground"
 	foregroundOSBLayer := osb.OSBLAYER_FOREGROUND
-	foreground, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &foregroundLayerName, OsbLayer: &foregroundOSBLayer})
+
+	foreground, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+		Name:     &foregroundLayerName,
+		OsbLayer: &foregroundOSBLayer,
+	})
+
 	if err != nil {
 		return err
 	}
+
 	scale := osb.Vector2{
 		X: client.StoryboardField.WidthWidescreen(),
 		Y: client.StoryboardField.Height(),
 	}
+
 	centre := osb.OSBORIGIN_CENTRE
-	pulseOut := func(layer *osbClientRuntime.Layer2d, hits []float64, fadeTime, fade float64, color osb.Color4, additive bool) error {
+
+	pulseOut := func(
+		layer *osbClientRuntime.Layer2d,
+		hits []float64,
+		fadeTime,
+		fade float64,
+		color osb.Color4,
+		additive bool,
+	) error {
 		for _, hit := range hits {
-			sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/pixel.png", Origin: &centre})
+			sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+				TexturePath: "sb/pixel.png",
+				Origin:      &centre,
+			})
+
 			if err != nil {
 				return err
 			}
-			if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(hit, osb.Vector2{X: 320, Y: 240})); err != nil {
+
+			if _, err := sprite.Move(
+				ctx,
+				options.NewNode2dVectorCommandOptions(hit, osb.Vector2{X: 320, Y: 240}),
+			); err != nil {
 				return err
 			}
+
 			if color.R != 1 || color.G != 1 || color.B != 1 {
 				if _, err := sprite.Color(ctx, options.Object2dColorOptions{
 					StartTime: hit,
@@ -1978,6 +2775,7 @@ func AddPulses(ctx context.Context, generator *osbClientRuntime.Generator, clien
 					return err
 				}
 			}
+
 			if additive {
 				if _, err := sprite.Additive(ctx, options.Object2dAdditiveOptions{
 					Additive:  helpers.Ptr(true),
@@ -1987,6 +2785,7 @@ func AddPulses(ctx context.Context, generator *osbClientRuntime.Generator, clien
 					return err
 				}
 			}
+
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 				StartTime: hit,
 				EndTime:   helpers.Ptr(hit + fadeTime),
@@ -1995,21 +2794,43 @@ func AddPulses(ctx context.Context, generator *osbClientRuntime.Generator, clien
 			}); err != nil {
 				return err
 			}
-			if _, err := sprite.ScaleVec(ctx, options.NewNode2dVectorCommandOptions(hit, scale)); err != nil {
+
+			if _, err := sprite.ScaleVec(
+				ctx,
+				options.NewNode2dVectorCommandOptions(hit, scale),
+			); err != nil {
 				return err
 			}
 		}
+
 		return nil
 	}
-	pulseIn := func(layer *osbClientRuntime.Layer2d, hits []float64, fadeTime, fade float64, color osb.Color4, additive bool) error {
+
+	pulseIn := func(
+		layer *osbClientRuntime.Layer2d,
+		hits []float64,
+		fadeTime,
+		fade float64,
+		color osb.Color4,
+		additive bool,
+	) error {
 		for _, hit := range hits {
-			sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/pixel.png", Origin: &centre})
+			sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+				TexturePath: "sb/pixel.png",
+				Origin:      &centre,
+			})
+
 			if err != nil {
 				return err
 			}
-			if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(hit-fadeTime, osb.Vector2{X: 320, Y: 240})); err != nil {
+
+			if _, err := sprite.Move(
+				ctx,
+				options.NewNode2dVectorCommandOptions(hit-fadeTime, osb.Vector2{X: 320, Y: 240}),
+			); err != nil {
 				return err
 			}
+
 			if color.R != 1 || color.G != 1 || color.B != 1 {
 				if _, err := sprite.Color(ctx, options.Object2dColorOptions{
 					StartTime: hit,
@@ -2019,6 +2840,7 @@ func AddPulses(ctx context.Context, generator *osbClientRuntime.Generator, clien
 					return err
 				}
 			}
+
 			if additive {
 				if _, err := sprite.Additive(ctx, options.Object2dAdditiveOptions{
 					Additive:  helpers.Ptr(true),
@@ -2028,6 +2850,7 @@ func AddPulses(ctx context.Context, generator *osbClientRuntime.Generator, clien
 					return err
 				}
 			}
+
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 				StartTime: hit - fadeTime,
 				EndTime:   helpers.Ptr(hit),
@@ -2036,10 +2859,15 @@ func AddPulses(ctx context.Context, generator *osbClientRuntime.Generator, clien
 			}); err != nil {
 				return err
 			}
-			if _, err := sprite.ScaleVec(ctx, options.NewNode2dVectorCommandOptions(hit, scale)); err != nil {
+
+			if _, err := sprite.ScaleVec(
+				ctx,
+				options.NewNode2dVectorCommandOptions(hit, scale),
+			); err != nil {
 				return err
 			}
 		}
+
 		return nil
 	}
 
@@ -2049,37 +2877,91 @@ func AddPulses(ctx context.Context, generator *osbClientRuntime.Generator, clien
 	if err != nil {
 		return err
 	}
+
 	beatDuration = math.Trunc(beatDuration)
-	if err := pulseOut(pulsesLayer, []float64{73613, 88158, 103158, 219067, 233613, 248158, 277249, 291795}, 1000, 0.35, antiqueWhite, true); err != nil {
+
+	if err := pulseOut(
+		pulsesLayer,
+		[]float64{73613, 88158, 103158, 219067, 233613, 248158, 277249, 291795},
+		1000,
+		0.35,
+		antiqueWhite,
+		true,
+	); err != nil {
 		return err
 	}
+
 	if err := pulseIn(pulsesLayer, []float64{117249}, 500, 0.35, antiqueWhite, true); err != nil {
 		return err
 	}
+
 	if err := pulseOut(pulsesLayer, []float64{117249}, 3000, 0.35, antiqueWhite, true); err != nil {
 		return err
 	}
+
 	if err := pulseOut(pulsesLayer, []float64{175431}, 5000, 0.15, antiqueWhite, true); err != nil {
 		return err
 	}
+
 	if err := pulseOut(pulsesLayer, []float64{189976}, 5000, 0.05, antiqueWhite, true); err != nil {
 		return err
 	}
-	if err := pulseIn(foreground, []float64{59067}, beatDuration*4, 1, osb.Color4White, false); err != nil {
+
+	if err := pulseIn(
+		foreground,
+		[]float64{59067},
+		beatDuration*4,
+		1,
+		osb.Color4White,
+		false,
+	); err != nil {
 		return err
 	}
-	if err := pulseOut(foreground, []float64{59067}, beatDuration*4, 0.35, antiqueWhite, true); err != nil {
+
+	if err := pulseOut(
+		foreground,
+		[]float64{59067},
+		beatDuration*4,
+		0.35,
+		antiqueWhite,
+		true,
+	); err != nil {
 		return err
 	}
-	if err := pulseIn(foreground, []float64{204522}, beatDuration*4, 1, osb.Color4White, false); err != nil {
+
+	if err := pulseIn(
+		foreground,
+		[]float64{204522},
+		beatDuration*4,
+		1,
+		osb.Color4White,
+		false,
+	); err != nil {
 		return err
 	}
-	if err := pulseOut(foreground, []float64{204522}, beatDuration*3, 1, osb.Color4White, false); err != nil {
+
+	if err := pulseOut(
+		foreground,
+		[]float64{204522},
+		beatDuration*3,
+		1,
+		osb.Color4White,
+		false,
+	); err != nil {
 		return err
 	}
-	if err := pulseOut(pulsesLayer, []float64{204522}, beatDuration*3, 0.35, antiqueWhite, true); err != nil {
+
+	if err := pulseOut(
+		pulsesLayer,
+		[]float64{204522},
+		beatDuration*3,
+		0.35,
+		antiqueWhite,
+		true,
+	); err != nil {
 		return err
 	}
+
 	return nil
 }
 ```
@@ -2105,54 +2987,86 @@ import (
 AddTrademark authors the intro trademark logo, masks and orbiting particles.
 
 ```go
-func AddTrademark(ctx context.Context, generator *osbClientRuntime.Generator, client *clientkit.Client) error {
+func AddTrademark(
+	ctx context.Context,
+	generator *osbClientRuntime.Generator,
+	client *clientkit.Client,
+) error {
 	// ## Trademark card
 
 	if _, _, err := generator.Seed(ctx, options.RandomSeedOptions{Seed: 0}); err != nil {
 		return err
 	}
+
 	layerName := "trademark"
 	layerOSBLayer := osb.OSBLAYER_BACKGROUND
-	layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &layerOSBLayer})
+
+	layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+		Name:     &layerName,
+		OsbLayer: &layerOSBLayer,
+	})
+
 	if err != nil {
 		return err
 	}
+
 	startTime := 0.0
 	logoWidth := 258.0
 	logoHeight := 120.0
 	centre := osb.OSBORIGIN_CENTRE
+
 	createSprite := func(path string) (*osbClientRuntime.Sprite2d, error) {
-		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: path, Origin: &centre})
+		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+			TexturePath: path,
+			Origin:      &centre,
+		})
+
 		return sprite, err
 	}
+
 	bg, err := createSprite("sb/trademark/p.png")
 	if err != nil {
 		return err
 	}
-	if _, err := bg.Move(ctx, options.NewNode2dVectorCommandOptions(startTime-10000, osb.Vector2{X: 320, Y: 240})); err != nil {
+
+	if _, err := bg.Move(
+		ctx,
+		options.NewNode2dVectorCommandOptions(startTime-10000, osb.Vector2{X: 320, Y: 240}),
+	); err != nil {
 		return err
 	}
+
 	logo, err := createSprite("sb/trademark/tochi.png")
 	if err != nil {
 		return err
 	}
+
 	logo2, err := createSprite("sb/trademark/tochi2.png")
 	if err != nil {
 		return err
 	}
+
 	mask, err := createSprite("sb/trademark/p.png")
 	if err != nil {
 		return err
 	}
+
 	mask2, err := createSprite("sb/trademark/p.png")
 	if err != nil {
 		return err
 	}
+
 	sampleLayerName := "trademark"
-	sampleLayer, _, err := generator.GetLayer(ctx, options.LayerHandleOptions{Name: &sampleLayerName, OsbLayer: &layerOSBLayer})
+
+	sampleLayer, _, err := generator.GetLayer(ctx, options.LayerHandleOptions{
+		Name:     &sampleLayerName,
+		OsbLayer: &layerOSBLayer,
+	})
+
 	if err != nil {
 		return err
 	}
+
 	if _, _, err := sampleLayer.CreateSample(ctx, options.CreateSampleOptions{
 		Path:   "sb/trademark/voicetag2.ogg",
 		Time:   startTime - 10000,
@@ -2162,6 +3076,7 @@ func AddTrademark(ctx context.Context, generator *osbClientRuntime.Generator, cl
 	}
 
 	scaleVec := osb.Vector2{X: angelicWidth, Y: angelicHeight}
+
 	if _, err := bg.ScaleVec(ctx, options.Node2dVectorCommandOptions{
 		StartTime: startTime - 10000,
 		Start:     scaleVec,
@@ -2170,6 +3085,7 @@ func AddTrademark(ctx context.Context, generator *osbClientRuntime.Generator, cl
 	}); err != nil {
 		return err
 	}
+
 	if _, err := bg.Fade(ctx, options.Object2dFadeOptions{
 		StartTime: startTime - 10000,
 		EndTime:   helpers.Ptr(startTime - 9000),
@@ -2178,6 +3094,7 @@ func AddTrademark(ctx context.Context, generator *osbClientRuntime.Generator, cl
 	}); err != nil {
 		return err
 	}
+
 	if _, err := bg.Fade(ctx, options.Object2dFadeOptions{
 		StartTime: startTime - 800,
 		EndTime:   helpers.Ptr(startTime),
@@ -2186,10 +3103,16 @@ func AddTrademark(ctx context.Context, generator *osbClientRuntime.Generator, cl
 	}); err != nil {
 		return err
 	}
+
 	position := osb.Vector2{X: 320, Y: 240}
-	if _, err := logo2.Move(ctx, options.NewNode2dVectorCommandOptions(startTime-7200, position)); err != nil {
+
+	if _, err := logo2.Move(
+		ctx,
+		options.NewNode2dVectorCommandOptions(startTime-7200, position),
+	); err != nil {
 		return err
 	}
+
 	if _, err := logo2.Color(ctx, options.Object2dColorOptions{
 		StartTime: startTime - 7200,
 		EndTime:   helpers.Ptr(startTime - 7200),
@@ -2197,6 +3120,7 @@ func AddTrademark(ctx context.Context, generator *osbClientRuntime.Generator, cl
 	}); err != nil {
 		return err
 	}
+
 	if _, err := logo2.Scale(ctx, options.Node2dScalarCommandOptions{
 		StartTime: startTime - 7200,
 		Start:     0.4,
@@ -2206,6 +3130,7 @@ func AddTrademark(ctx context.Context, generator *osbClientRuntime.Generator, cl
 	}); err != nil {
 		return err
 	}
+
 	if _, err := logo2.Fade(ctx, options.Object2dFadeOptions{
 		StartTime: startTime - 7200,
 		EndTime:   helpers.Ptr(startTime - 6800),
@@ -2214,6 +3139,7 @@ func AddTrademark(ctx context.Context, generator *osbClientRuntime.Generator, cl
 	}); err != nil {
 		return err
 	}
+
 	if _, err := logo2.Fade(ctx, options.Object2dFadeOptions{
 		StartTime: startTime - 7200,
 		EndTime:   helpers.Ptr(startTime - 6300),
@@ -2222,9 +3148,14 @@ func AddTrademark(ctx context.Context, generator *osbClientRuntime.Generator, cl
 	}); err != nil {
 		return err
 	}
-	if _, err := logo.Move(ctx, options.NewNode2dVectorCommandOptions(startTime-7200, position)); err != nil {
+
+	if _, err := logo.Move(
+		ctx,
+		options.NewNode2dVectorCommandOptions(startTime-7200, position),
+	); err != nil {
 		return err
 	}
+
 	if _, err := logo.Scale(ctx, options.Node2dScalarCommandOptions{
 		StartTime: startTime - 7200,
 		Start:     0.6,
@@ -2234,6 +3165,7 @@ func AddTrademark(ctx context.Context, generator *osbClientRuntime.Generator, cl
 	}); err != nil {
 		return err
 	}
+
 	if _, err := logo.Fade(ctx, options.Object2dFadeOptions{
 		StartTime: startTime - 7200,
 		EndTime:   helpers.Ptr(startTime - 6300),
@@ -2242,6 +3174,7 @@ func AddTrademark(ctx context.Context, generator *osbClientRuntime.Generator, cl
 	}); err != nil {
 		return err
 	}
+
 	if _, err := logo.Fade(ctx, options.Object2dFadeOptions{
 		StartTime: startTime - 1300,
 		EndTime:   helpers.Ptr(startTime - 800),
@@ -2256,68 +3189,97 @@ func AddTrademark(ctx context.Context, generator *osbClientRuntime.Generator, cl
 	sTime := startTime - 9000
 	stop := startTime - 7200
 	particleLayerName := "trademark particles"
-	particleLayer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &particleLayerName, OsbLayer: &layerOSBLayer})
+
+	particleLayer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+		Name:     &particleLayerName,
+		OsbLayer: &layerOSBLayer,
+	})
+
 	if err != nil {
 		return err
 	}
+
 	twoPi := client.Math.TWO_PI()
+
 	for index := 0; index < 50; index++ {
-		sprite, _, err := particleLayer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/trademark/c.png", Origin: &centre})
+		sprite, _, err := particleLayer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+			TexturePath: "sb/trademark/c.png",
+			Origin:      &centre,
+		})
+
 		if err != nil {
 			return err
 		}
+
 		radiusStartResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(600, 854))
 		if err != nil {
 			return err
 		}
+
 		radiusEndResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(200, 400))
 		if err != nil {
 			return err
 		}
+
 		angle, _, err := generator.Random(ctx, options.NewRandomOptions(0, twoPi))
 		if err != nil {
 			return err
 		}
+
 		cosAngle, _, err := client.Math.Cos(ctx, options.MathCosOptions{Value: angle})
 		if err != nil {
 			return err
 		}
+
 		sinAngle, _, err := client.Math.Sin(ctx, options.MathSinOptions{Value: angle})
 		if err != nil {
 			return err
 		}
+
 		startPos := osb.Vector2{
 			X: 320 + cosAngle*float64(radiusStartResult.Value),
 			Y: 240 + sinAngle*float64(radiusStartResult.Value),
 		}
+
 		center := osb.Vector2{
 			X: 320 + cosAngle,
 			Y: 240 + sinAngle,
 		}
+
 		endPos := osb.Vector2{
 			X: 320 + cosAngle*float64(radiusEndResult.Value),
 			Y: 240 + sinAngle*float64(radiusEndResult.Value),
 		}
+
 		fade, _, err := generator.Random(ctx, options.NewRandomOptions(0.2, 1))
 		if err != nil {
 			return err
 		}
+
 		scale, _, err := generator.Random(ctx, options.NewRandomOptions(0.1, 0.5))
 		if err != nil {
 			return err
 		}
+
 		delayResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(0, 2000))
 		if err != nil {
 			return err
 		}
+
 		delay := float64(delayResult.Value)
-		if _, err := sprite.Scale(ctx, options.NewNode2dScalarCommandOptions(sTime-1000, scale)); err != nil {
+
+		if _, err := sprite.Scale(
+			ctx,
+			options.NewNode2dScalarCommandOptions(sTime-1000, scale),
+		); err != nil {
 			return err
 		}
+
 		scaleEndFactor, _, err := generator.Random(ctx, options.NewRandomOptions(1.5, 4))
 		if err != nil {
 			return err
 		}
+
 		if _, err := sprite.Scale(ctx, options.Node2dScalarCommandOptions{
 			StartTime: sTime + delay,
 			Start:     scale,
@@ -2326,9 +3288,14 @@ func AddTrademark(ctx context.Context, generator *osbClientRuntime.Generator, cl
 		}); err != nil {
 			return err
 		}
-		if _, err := sprite.Scale(ctx, options.NewNode2dScalarCommandOptions(stop, scale)); err != nil {
+
+		if _, err := sprite.Scale(
+			ctx,
+			options.NewNode2dScalarCommandOptions(stop, scale),
+		); err != nil {
 			return err
 		}
+
 		if _, err := sprite.Color(ctx, options.Object2dColorOptions{
 			StartTime: sTime - 1000,
 			EndTime:   helpers.Ptr(sTime - 1000),
@@ -2336,6 +3303,7 @@ func AddTrademark(ctx context.Context, generator *osbClientRuntime.Generator, cl
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.Move(ctx, options.Node2dVectorCommandOptions{
 			StartTime: sTime - 1000,
 			Start:     startPos,
@@ -2345,6 +3313,7 @@ func AddTrademark(ctx context.Context, generator *osbClientRuntime.Generator, cl
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.Move(ctx, options.Node2dVectorCommandOptions{
 			StartTime: stop,
 			Start:     center,
@@ -2354,10 +3323,12 @@ func AddTrademark(ctx context.Context, generator *osbClientRuntime.Generator, cl
 		}); err != nil {
 			return err
 		}
+
 		fadeDelayResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(500, 1000))
 		if err != nil {
 			return err
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: sTime - float64(fadeDelayResult.Value),
 			EndTime:   helpers.Ptr(sTime),
@@ -2366,6 +3337,7 @@ func AddTrademark(ctx context.Context, generator *osbClientRuntime.Generator, cl
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: startTime - 1300,
 			EndTime:   helpers.Ptr(startTime - 800),
@@ -2374,17 +3346,28 @@ func AddTrademark(ctx context.Context, generator *osbClientRuntime.Generator, cl
 		}); err != nil {
 			return err
 		}
+
 		rotateAngle, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{Degrees: 20})
 		if err != nil {
 			return err
 		}
-		if _, err := mask.Rotate(ctx, options.NewNode2dScalarCommandOptions(stop+1400, rotateAngle)); err != nil {
+
+		if _, err := mask.Rotate(
+			ctx,
+			options.NewNode2dScalarCommandOptions(stop+1400, rotateAngle),
+		); err != nil {
 			return err
 		}
+
 		maskScale := osb.Vector2{X: 30, Y: logoHeight*0.5 + 30}
-		if _, err := mask.ScaleVec(ctx, options.NewNode2dVectorCommandOptions(stop+1400, maskScale)); err != nil {
+
+		if _, err := mask.ScaleVec(
+			ctx,
+			options.NewNode2dVectorCommandOptions(stop+1400, maskScale),
+		); err != nil {
 			return err
 		}
+
 		if _, err := mask.Move(ctx, options.Node2dVectorCommandOptions{
 			StartTime: stop + 1400,
 			Start:     osb.Vector2{X: 320 + logoWidth/2.7, Y: 235},
@@ -2394,17 +3377,28 @@ func AddTrademark(ctx context.Context, generator *osbClientRuntime.Generator, cl
 		}); err != nil {
 			return err
 		}
+
 		mask2Angle, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{Degrees: 100})
 		if err != nil {
 			return err
 		}
-		if _, err := mask2.Rotate(ctx, options.NewNode2dScalarCommandOptions(stop+2500, mask2Angle)); err != nil {
+
+		if _, err := mask2.Rotate(
+			ctx,
+			options.NewNode2dScalarCommandOptions(stop+2500, mask2Angle),
+		); err != nil {
 			return err
 		}
+
 		mask2Scale := osb.Vector2{X: 30, Y: logoWidth*0.5 + 30}
-		if _, err := mask2.ScaleVec(ctx, options.NewNode2dVectorCommandOptions(stop+2500, mask2Scale)); err != nil {
+
+		if _, err := mask2.ScaleVec(
+			ctx,
+			options.NewNode2dVectorCommandOptions(stop+2500, mask2Scale),
+		); err != nil {
 			return err
 		}
+
 		if _, err := mask2.Move(ctx, options.Node2dVectorCommandOptions{
 			StartTime: stop + 2500,
 			Start:     osb.Vector2{X: 320, Y: 235 - logoHeight*0.5},
@@ -2415,6 +3409,7 @@ func AddTrademark(ctx context.Context, generator *osbClientRuntime.Generator, cl
 			return err
 		}
 	}
+
 	return nil
 }
 ```
@@ -2456,7 +3451,9 @@ func BuildAngelicLayer(ctx context.Context, client *clientkit.Client) (osb.Story
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	var result osb.Storyboard
+
 	err = clientkit.CreateStoryboardWithOptions(clientkit.StoryboardOptions{
 		GeneratorContextOptions: options.GeneratorContextOptions{
 			Width:      helpers.Ptr(angelicWidth),
@@ -2473,13 +3470,18 @@ func BuildAngelicLayer(ctx context.Context, client *clientkit.Client) (osb.Story
 		}); err != nil {
 			return err
 		}
-		if _, _, err := generator.LoadMapset(ctx, options.PathOptions{Path: fixtureMapset}); err != nil {
+
+		if _, _, err := generator.LoadMapset(ctx, options.PathOptions{
+			Path: fixtureMapset,
+		}); err != nil {
 			return err
 		}
+
 		hitObjectsResult, _, err := generator.HitObjects(ctx)
 		if err != nil {
 			return err
 		}
+
 		hitObjects := hitObjectsResult.HitObjects
 		world, _, err := generator.CreateWorld(ctx, options.WorldCreateOptions{})
 		if err != nil {
@@ -2491,12 +3493,15 @@ func BuildAngelicLayer(ctx context.Context, client *clientkit.Client) (osb.Story
 		if err := AddMain(ctx, generator, client); err != nil {
 			return err
 		}
+
 		if err := AddTrademark(ctx, generator, client); err != nil {
 			return err
 		}
+
 		if err := AddPulses(ctx, generator, client); err != nil {
 			return err
 		}
+
 		if err := AddLyrics(ctx, generator); err != nil {
 			return err
 		}
@@ -2510,25 +3515,80 @@ func BuildAngelicLayer(ctx context.Context, client *clientkit.Client) (osb.Story
 
 		seedZero := 0
 		seedTen := 10
-		if err := AddParticleEffect(ctx, generator, client, &seedZero, 204522, 262704, particleBottomOptions); err != nil {
+
+		if err := AddParticleEffect(
+			ctx,
+			generator,
+			client,
+			&seedZero,
+			204522,
+			262704,
+			particleBottomOptions,
+		); err != nil {
 			return err
 		}
-		if err := AddParticleEffect(ctx, generator, client, &seedTen, 204522, 262704, particleTopOptions); err != nil {
+
+		if err := AddParticleEffect(
+			ctx,
+			generator,
+			client,
+			&seedTen,
+			204522,
+			262704,
+			particleTopOptions,
+		); err != nil {
 			return err
 		}
+
 		if _, _, err := generator.Seed(ctx, options.RandomSeedOptions{Seed: 10}); err != nil {
 			return err
 		}
-		if err := AddParticleEffect(ctx, generator, client, nil, 44522, 51795, slowOptions); err != nil {
+
+		if err := AddParticleEffect(
+			ctx,
+			generator,
+			client,
+			nil,
+			44522,
+			51795,
+			slowOptions,
+		); err != nil {
 			return err
 		}
-		if err := AddParticleEffect(ctx, generator, client, nil, 291795, 306340, slowOptions); err != nil {
+
+		if err := AddParticleEffect(
+			ctx,
+			generator,
+			client,
+			nil,
+			291795,
+			306340,
+			slowOptions,
+		); err != nil {
 			return err
 		}
-		if err := AddParticleEffect(ctx, generator, client, &seedZero, 204522, 233613, featherAOptions); err != nil {
+
+		if err := AddParticleEffect(
+			ctx,
+			generator,
+			client,
+			&seedZero,
+			204522,
+			233613,
+			featherAOptions,
+		); err != nil {
 			return err
 		}
-		if err := AddParticleEffect(ctx, generator, client, &seedZero, 204522, 233613, featherBOptions); err != nil {
+
+		if err := AddParticleEffect(
+			ctx,
+			generator,
+			client,
+			&seedZero,
+			204522,
+			233613,
+			featherBOptions,
+		); err != nil {
 			return err
 		}
 
@@ -2537,13 +3597,16 @@ func BuildAngelicLayer(ctx context.Context, client *clientkit.Client) (osb.Story
 		if err := AddPhyllotaxis(ctx, generator, client); err != nil {
 			return err
 		}
+
 		abstract, err := AddAbstract3D(ctx, generator, client, world)
 		if err != nil {
 			return err
 		}
+
 		if err := AddHitobjectFollow(ctx, generator, client, hitObjects); err != nil {
 			return err
 		}
+
 		if err := AddHitobjectHighlight(ctx, generator, hitObjects); err != nil {
 			return err
 		}
@@ -2554,13 +3617,16 @@ func BuildAngelicLayer(ctx context.Context, client *clientkit.Client) (osb.Story
 		if err != nil {
 			return err
 		}
+
 		parts := []osb.Storyboard{*live, particle3d, abstract}
 		result = combineStoryboards(parts)
 		return nil
 	})
+
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	return result, nil
 }
 
@@ -2572,8 +3638,10 @@ func combineStoryboards(parts []osb.Storyboard) osb.Storyboard {
 		osb.OSBLAYER_FOREGROUND,
 		osb.OSBLAYER_OVERLAY,
 	}
+
 	layers := make([]osb.StoryboardLayer, len(order))
 	indexByLayer := make(map[osb.OsbLayer]int, len(order))
+
 	for index, osbLayer := range order {
 		layers[index] = osb.StoryboardLayer{
 			Identifier:   string(osbLayer),
@@ -2583,19 +3651,24 @@ func combineStoryboards(parts []osb.Storyboard) osb.Storyboard {
 			Samples:      make([]osb.StoryboardSample, 0),
 			Sprites:      make([]osb.StoryboardSprite, 0),
 		}
+
 		indexByLayer[osbLayer] = index
 	}
+
 	for _, part := range parts {
 		for _, layer := range part.Layers {
 			targetIndex, ok := indexByLayer[layer.OsbLayer]
+
 			if !ok {
 				panic(fmt.Sprintf("unknown storyboard layer %q", layer.OsbLayer))
 			}
+
 			target := &layers[targetIndex]
 			target.Sprites = append(target.Sprites, layer.Sprites...)
 			target.Samples = append(target.Samples, layer.Samples...)
 		}
 	}
+
 	return osb.Storyboard{Layers: layers}
 }
 ```
@@ -2626,32 +3699,63 @@ import (
 AddAbstract3D authors the 3D abstract feather tunnel and returns its baked storyboard.
 
 ```go
-func AddAbstract3D(ctx context.Context, generator *osbClientRuntime.Generator, client *clientkit.Client, baseWorld *osbClientRuntime.World) (osb.Storyboard, error) {
+func AddAbstract3D(
+	ctx context.Context,
+	generator *osbClientRuntime.Generator,
+	client *clientkit.Client,
+	baseWorld *osbClientRuntime.World,
+) (osb.Storyboard, error) {
 	// ## Backdrop
 
 	if _, _, err := generator.Seed(ctx, options.RandomSeedOptions{Seed: 1}); err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	backgroundLayerName := "abstract feathers"
 	background := osb.OSBLAYER_BACKGROUND
-	backgroundLayer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &backgroundLayerName, OsbLayer: &background})
+
+	backgroundLayer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+		Name:     &backgroundLayerName,
+		OsbLayer: &background,
+	})
+
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	centre := osb.OSBORIGIN_CENTRE
 	featherA := osb.Color4{R: 0.21321559, G: 0.2646741, B: 0.28693986, A: 1}
-	bg, _, err := backgroundLayer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/pixel.png", Origin: &centre})
+
+	bg, _, err := backgroundLayer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+		TexturePath: "sb/pixel.png",
+		Origin:      &centre,
+	})
+
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
-	if _, err := bg.Move(ctx, options.NewNode2dVectorCommandOptions(59067, osb.Vector2{X: 320, Y: 240})); err != nil {
+
+	if _, err := bg.Move(
+		ctx,
+		options.NewNode2dVectorCommandOptions(59067, osb.Vector2{X: 320, Y: 240}),
+	); err != nil {
 		return osb.Storyboard{}, err
 	}
-	bgScale := osb.Vector2{X: client.StoryboardField.WidthWidescreen(), Y: client.StoryboardField.Height()}
-	if _, err := bg.ScaleVec(ctx, options.NewNode2dVectorCommandOptions(59067, bgScale)); err != nil {
+
+	bgScale := osb.Vector2{
+		X: client.StoryboardField.WidthWidescreen(),
+		Y: client.StoryboardField.Height(),
+	}
+
+	if _, err := bg.ScaleVec(
+		ctx,
+		options.NewNode2dVectorCommandOptions(59067, bgScale),
+	); err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	beige := osb.Color4{R: 0.9137547, G: 0.9137547, B: 0.9137547, A: 1}
+
 	if _, err := bg.Color(ctx, options.Object2dColorOptions{
 		StartTime: 59067,
 		EndTime:   helpers.Ptr(59067.0),
@@ -2659,6 +3763,7 @@ func AddAbstract3D(ctx context.Context, generator *osbClientRuntime.Generator, c
 	}); err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	if _, err := bg.Fade(ctx, options.Object2dFadeOptions{
 		StartTime: 117249,
 		EndTime:   helpers.Ptr(117249.0 + 1500),
@@ -2667,17 +3772,32 @@ func AddAbstract3D(ctx context.Context, generator *osbClientRuntime.Generator, c
 	}); err != nil {
 		return osb.Storyboard{}, err
 	}
-	depthOverlay, _, err := backgroundLayer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/highlight.png", Origin: &centre})
+
+	depthOverlay, _, err := backgroundLayer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+		TexturePath: "sb/highlight.png",
+		Origin:      &centre,
+	})
+
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
-	if _, err := depthOverlay.Move(ctx, options.NewNode2dVectorCommandOptions(59067, osb.Vector2{X: 320, Y: 240})); err != nil {
+
+	if _, err := depthOverlay.Move(
+		ctx,
+		options.NewNode2dVectorCommandOptions(59067, osb.Vector2{X: 320, Y: 240}),
+	); err != nil {
 		return osb.Storyboard{}, err
 	}
-	if _, err := depthOverlay.Scale(ctx, options.NewNode2dScalarCommandOptions(59067, 0.6)); err != nil {
+
+	if _, err := depthOverlay.Scale(
+		ctx,
+		options.NewNode2dScalarCommandOptions(59067, 0.6),
+	); err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	white := osb.Color4White
+
 	if _, err := depthOverlay.Color(ctx, options.Object2dColorOptions{
 		StartTime: 59067,
 		EndTime:   helpers.Ptr(59067.0),
@@ -2685,6 +3805,7 @@ func AddAbstract3D(ctx context.Context, generator *osbClientRuntime.Generator, c
 	}); err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	if _, err := depthOverlay.Fade(ctx, options.Object2dFadeOptions{
 		StartTime: 59067,
 		EndTime:   helpers.Ptr(59067.0 + 1500),
@@ -2693,6 +3814,7 @@ func AddAbstract3D(ctx context.Context, generator *osbClientRuntime.Generator, c
 	}); err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	if _, err := depthOverlay.Fade(ctx, options.Object2dFadeOptions{
 		StartTime: 117249,
 		EndTime:   helpers.Ptr(117249.0 + 50),
@@ -2712,6 +3834,7 @@ func AddAbstract3D(ctx context.Context, generator *osbClientRuntime.Generator, c
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	intBeat := math.Trunc(beatDuration)
 	startTime := 59067.0
 	endTime := 117249.0
@@ -2721,10 +3844,15 @@ func AddAbstract3D(ctx context.Context, generator *osbClientRuntime.Generator, c
 	feathersCount := 30
 	duration := endTime - startTime
 
-	parentZAtPulse, _, err := client.Math.Lerp(ctx, options.NewMathLerpOptions(-depth, depth, (103158-startTime)/duration))
+	parentZAtPulse, _, err := client.Math.Lerp(
+		ctx,
+		options.NewMathLerpOptions(-depth, depth, (103158-startTime)/duration),
+	)
+
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	parentPosition := []osb.Keyframe3{
 		{Time: startTime, Value: []float64{0, 0, -depth}},
 		{Time: endTime, Value: []float64{0, 0, depth}},
@@ -2732,7 +3860,9 @@ func AddAbstract3D(ctx context.Context, generator *osbClientRuntime.Generator, c
 		{Time: 103316, Value: []float64{0, 0, -1000}},
 		{Time: 117022, Value: []float64{0, 0, -1000}},
 	}
+
 	toRadians := client.Math.DEGREES_TO_RADIANS()
+
 	parentRotation := []osb.Keyframe3{
 		{Time: startTime, Value: []float64{-5 * toRadians, -5 * toRadians, 0}},
 		{Time: 73613, Value: []float64{-5 * toRadians, -5 * toRadians, 0}},
@@ -2749,15 +3879,22 @@ func AddAbstract3D(ctx context.Context, generator *osbClientRuntime.Generator, c
 
 	parentName := "parent"
 	nodeLayer := osb.OSBLAYER_BACKGROUND
-	parent, _, err := generator.CreateNode3d(ctx, options.Node3dCreateOptions{Name: &parentName, Layer: &nodeLayer})
+
+	parent, _, err := generator.CreateNode3d(ctx, options.Node3dCreateOptions{
+		Name:  &parentName,
+		Layer: &nodeLayer,
+	})
+
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	for index := 0; index < len(parentPosition)-1; index++ {
 		a := parentPosition[index]
 		b := parentPosition[index+1]
 		start := osb.Vector3{X: a.Value[0], Y: a.Value[1], Z: a.Value[2]}
 		end := osb.Vector3{X: b.Value[0], Y: b.Value[1], Z: b.Value[2]}
+
 		if _, err := parent.Move(ctx, options.Node3dVectorCommandOptions{
 			StartTime: a.Time,
 			Start:     start,
@@ -2767,9 +3904,11 @@ func AddAbstract3D(ctx context.Context, generator *osbClientRuntime.Generator, c
 			return osb.Storyboard{}, err
 		}
 	}
+
 	for index := 0; index < len(parentRotation)-1; index++ {
 		a := parentRotation[index]
 		b := parentRotation[index+1]
+
 		if _, err := parent.RotateX(ctx, options.Node3dScalarCommandOptions{
 			StartTime: a.Time,
 			Start:     a.Value[0],
@@ -2778,6 +3917,7 @@ func AddAbstract3D(ctx context.Context, generator *osbClientRuntime.Generator, c
 		}); err != nil {
 			return osb.Storyboard{}, err
 		}
+
 		if _, err := parent.RotateY(ctx, options.Node3dScalarCommandOptions{
 			StartTime: a.Time,
 			Start:     a.Value[1],
@@ -2786,6 +3926,7 @@ func AddAbstract3D(ctx context.Context, generator *osbClientRuntime.Generator, c
 		}); err != nil {
 			return osb.Storyboard{}, err
 		}
+
 		if _, err := parent.RotateZ(ctx, options.Node3dScalarCommandOptions{
 			StartTime: a.Time,
 			Start:     a.Value[2],
@@ -2798,154 +3939,269 @@ func AddAbstract3D(ctx context.Context, generator *osbClientRuntime.Generator, c
 
 	// ## Feather tunnel objects
 
-	objects, _, err := generator.GetLayer3d(ctx, options.LayerHandleOptions{Name: &backgroundLayerName, OsbLayer: &background})
+	objects, _, err := generator.GetLayer3d(ctx, options.LayerHandleOptions{
+		Name:     &backgroundLayerName,
+		OsbLayer: &background,
+	})
+
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	origin4 := int32(4)
 	models := make([]osb.Node3d, 0)
+
 	for object := 0; object < 30; object++ {
-		delayResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(0, int64(math.Floor(duration/2))))
+		delayResult, _, err := generator.RandomInt(
+			ctx,
+			options.NewRandomIntOptions(0, int64(math.Floor(duration/2))),
+		)
+
 		if err != nil {
 			return osb.Storyboard{}, err
 		}
+
 		delay := float64(delayResult.Value)
 		rand1XResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(-100, 0))
 		if err != nil {
 			return osb.Storyboard{}, err
 		}
+
 		rand1YResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(-200, 200))
 		if err != nil {
 			return osb.Storyboard{}, err
 		}
+
 		rand2XResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(0, 200))
 		if err != nil {
 			return osb.Storyboard{}, err
 		}
+
 		rand2YResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(-200, 200))
 		if err != nil {
 			return osb.Storyboard{}, err
 		}
+
 		rand3XResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(-200, -100))
 		if err != nil {
 			return osb.Storyboard{}, err
 		}
+
 		rand3YResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(-200, 200))
 		if err != nil {
 			return osb.Storyboard{}, err
 		}
+
 		if _, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(1, 3)); err != nil {
 			return osb.Storyboard{}, err
 		}
-		lengthResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(int64(baseLength-200), int64(baseLength+200)))
+
+		lengthResult, _, err := generator.RandomInt(
+			ctx,
+			options.NewRandomIntOptions(int64(baseLength-200), int64(baseLength+200)),
+		)
+
 		if err != nil {
 			return osb.Storyboard{}, err
 		}
+
 		length := float64(lengthResult.Value)
 		startPosXResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(-300, 300))
 		if err != nil {
 			return osb.Storyboard{}, err
 		}
+
 		startPosYResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(-300, 300))
 		if err != nil {
 			return osb.Storyboard{}, err
 		}
-		startPosition := osb.Vector2{X: float64(startPosXResult.Value), Y: float64(startPosYResult.Value)}
-		startPositionZResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(int64(-depth), int64(depth)))
+
+		startPosition := osb.Vector2{
+			X: float64(startPosXResult.Value),
+			Y: float64(startPosYResult.Value),
+		}
+
+		startPositionZResult, _, err := generator.RandomInt(
+			ctx,
+			options.NewRandomIntOptions(int64(-depth), int64(depth)),
+		)
+
 		if err != nil {
 			return osb.Storyboard{}, err
 		}
+
 		startPositionZ := float64(startPositionZResult.Value)
-		finalFeatherCountResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(int64(-(feathersCount/2)), int64(feathersCount/2)))
+
+		finalFeatherCountResult, _, err := generator.RandomInt(
+			ctx,
+			options.NewRandomIntOptions(int64(-(feathersCount/2)), int64(feathersCount/2)),
+		)
+
 		if err != nil {
 			return osb.Storyboard{}, err
 		}
+
 		finalFeatherCount := feathersCount + int(finalFeatherCountResult.Value)
+
 		for index := 0; index < finalFeatherCount; index++ {
-			featherIndexResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(2, 4))
+			featherIndexResult, _, err := generator.RandomInt(
+				ctx,
+				options.NewRandomIntOptions(2, 4),
+			)
+
 			if err != nil {
 				return osb.Storyboard{}, err
 			}
+
 			path := fmt.Sprintf("sb/feather/feather%d.png", featherIndexResult.Value)
 			sTime := delay + startTime + fadeTime*float64(index)
 			colorNumResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(0, 2))
 			if err != nil {
 				return osb.Storyboard{}, err
 			}
+
 			featherColor := osb.Color4Black
+
 			if colorNumResult.Value > 0 {
 				featherColor = featherA
 			}
+
 			delta := float64(index) / float64(feathersCount-1)
 			var offsetX, offsetY float64
+
 			if delta < 0.5 {
-				offsetX, _, err = client.Math.Lerp(ctx, options.NewMathLerpOptions(float64(rand1XResult.Value), float64(rand2XResult.Value), delta*2))
+				offsetX, _, err = client.Math.Lerp(
+					ctx,
+					options.NewMathLerpOptions(
+						float64(rand1XResult.Value),
+						float64(rand2XResult.Value),
+						delta*2,
+					),
+				)
+
 				if err != nil {
 					return osb.Storyboard{}, err
 				}
-				offsetY, _, err = client.Math.Lerp(ctx, options.NewMathLerpOptions(float64(rand1YResult.Value), float64(rand2YResult.Value), delta*2))
+
+				offsetY, _, err = client.Math.Lerp(
+					ctx,
+					options.NewMathLerpOptions(
+						float64(rand1YResult.Value),
+						float64(rand2YResult.Value),
+						delta*2,
+					),
+				)
+
 				if err != nil {
 					return osb.Storyboard{}, err
 				}
 			} else {
-				offsetX, _, err = client.Math.Lerp(ctx, options.NewMathLerpOptions(float64(rand2XResult.Value), float64(rand3XResult.Value), delta*2-1))
+				offsetX, _, err = client.Math.Lerp(
+					ctx,
+					options.NewMathLerpOptions(
+						float64(rand2XResult.Value),
+						float64(rand3XResult.Value),
+						delta*2-1,
+					),
+				)
+
 				if err != nil {
 					return osb.Storyboard{}, err
 				}
-				offsetY, _, err = client.Math.Lerp(ctx, options.NewMathLerpOptions(float64(rand2YResult.Value), float64(rand3YResult.Value), delta*2-1))
+
+				offsetY, _, err = client.Math.Lerp(
+					ctx,
+					options.NewMathLerpOptions(
+						float64(rand2YResult.Value),
+						float64(rand3YResult.Value),
+						delta*2-1,
+					),
+				)
+
 				if err != nil {
 					return osb.Storyboard{}, err
 				}
 			}
+
 			position := osb.Keyframe3{
-				Time:  sTime,
-				Value: []float64{startPosition.X + offsetX, startPosition.Y + offsetY, startPositionZ + float64(index)*length},
+				Time: sTime,
+				Value: []float64{
+					startPosition.X + offsetX,
+					startPosition.Y + offsetY,
+					startPositionZ + float64(index)*length,
+				},
 			}
+
 			opacity := []osb.Keyframe1{
 				{Time: sTime, Value: 0},
 				{Time: sTime + fadeTime, Value: 1},
 			}
-			rotationStartResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(-1, 1))
+
+			rotationStartResult, _, err := generator.RandomInt(
+				ctx,
+				options.NewRandomIntOptions(-1, 1),
+			)
+
 			if err != nil {
 				return osb.Storyboard{}, err
 			}
-			rotationEndResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(-1, 1))
+
+			rotationEndResult, _, err := generator.RandomInt(
+				ctx,
+				options.NewRandomIntOptions(-1, 1),
+			)
+
 			if err != nil {
 				return osb.Storyboard{}, err
 			}
+
 			rotation := []osb.Keyframe1{
 				{Time: startTime, Value: float64(rotationStartResult.Value)},
 				{Time: endTime, Value: float64(rotationEndResult.Value)},
 			}
+
 			startScaleRandom, _, err := generator.Random(ctx, options.NewRandomOptions(0.05, 0.5))
 			if err != nil {
 				return osb.Storyboard{}, err
 			}
+
 			startScale := float64(float32(startScaleRandom))
+
 			if index%2 == 0 {
 				startScale = -startScale
 			}
+
 			endScaleRandom, _, err := generator.Random(ctx, options.NewRandomOptions(0.05, 0.5))
 			if err != nil {
 				return osb.Storyboard{}, err
 			}
+
 			endScale := float64(float32(endScaleRandom))
+
 			if index%2 == 0 {
 				endScale = -endScale
 			}
-			pulseBase, _, err := client.Math.Lerp(ctx, options.NewMathLerpOptions(startScale, endScale, (73158-startTime)/duration))
+
+			pulseBase, _, err := client.Math.Lerp(
+				ctx,
+				options.NewMathLerpOptions(startScale, endScale, (73158-startTime)/duration),
+			)
+
 			if err != nil {
 				return osb.Storyboard{}, err
 			}
+
 			resetDuration := float64(50 + 20*index)
 			pulseXRandom, _, err := generator.Random(ctx, options.NewRandomOptions(0.5, 2))
 			if err != nil {
 				return osb.Storyboard{}, err
 			}
+
 			pulseYRandom, _, err := generator.Random(ctx, options.NewRandomOptions(0.5, 2))
 			if err != nil {
 				return osb.Storyboard{}, err
 			}
+
 			scale := []osb.Keyframe2{
 				{Time: startTime, Value: []float64{startScale, startScale}},
 				{Time: endTime, Value: []float64{endScale, endScale}},
@@ -2953,31 +4209,47 @@ func AddAbstract3D(ctx context.Context, generator *osbClientRuntime.Generator, c
 				{Time: 73176, Value: []float64{float64(float32(pulseXRandom)), float64(float32(pulseYRandom))}},
 				{Time: 73176 + resetDuration, Value: []float64{pulseBase, pulseBase}},
 			}
+
 			featherRGBA := []float64{featherColor.R, featherColor.G, featherColor.B, featherColor.A}
 			royalBlueRGBA := []float64{0.2549, 0.4118, 0.8824, 1}
+
 			color := []osb.Keyframe4{
 				{Time: 0, Value: append([]float64(nil), featherRGBA...)},
 				{Time: 73158, Value: append([]float64(nil), featherRGBA...)},
 				{Time: 73176, Value: append([]float64(nil), royalBlueRGBA...)},
 				{Time: 73176 + resetDuration, Value: append([]float64(nil), featherRGBA...)},
 			}
-			thresholdResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(0, int64(finalFeatherCount)))
+
+			thresholdResult, _, err := generator.RandomInt(
+				ctx,
+				options.NewRandomIntOptions(0, int64(finalFeatherCount)),
+			)
+
 			if err != nil {
 				return osb.Storyboard{}, err
 			}
+
 			if int64(index) >= thresholdResult.Value {
 				pulseReset := math.Trunc(beatDuration / 8)
+
 				for time := startTime; time < endTime; time += intBeat {
 					if time >= 88158 {
 						continue
 					}
+
 					if time >= 73045 && time < 73499 {
 						continue
 					}
-					base, _, err := client.Math.Lerp(ctx, options.NewMathLerpOptions(startScale, endScale, (time-startTime)/duration))
+
+					base, _, err := client.Math.Lerp(
+						ctx,
+						options.NewMathLerpOptions(startScale, endScale, (time-startTime)/duration),
+					)
+
 					if err != nil {
 						return osb.Storyboard{}, err
 					}
+
 					scale = append(scale,
 						osb.Keyframe2{Time: time, Value: []float64{base, base}},
 						osb.Keyframe2{Time: time + 18, Value: []float64{base + 0.03, base + 0.03}},
@@ -2985,23 +4257,31 @@ func AddAbstract3D(ctx context.Context, generator *osbClientRuntime.Generator, c
 					)
 				}
 			}
+
 			sort.SliceStable(scale, func(i, j int) bool { return scale[i].Time < scale[j].Time })
 
-			child, _, err := objects.CreateSprite(ctx, options.Layer3dSpriteCreateOptions{TexturePath: path, Origin: &origin4})
+			child, _, err := objects.CreateSprite(ctx, options.Layer3dSpriteCreateOptions{
+				TexturePath: path,
+				Origin:      &origin4,
+			})
+
 			if err != nil {
 				return osb.Storyboard{}, err
 			}
+
 			childModel := helpers.AsModel[osb.Node3d](child.Value())
 			childModel.Id.Unset()
 			childModel.Position = []osb.Keyframe3{position}
 			childModel.Opacity = opacity
 			childModel.Scale = make([]osb.Keyframe3, len(scale))
+
 			for key, frame := range scale {
 				childModel.Scale[key] = osb.Keyframe3{
 					Time:  frame.Time,
 					Value: []float64{frame.Value[0], frame.Value[1], 1},
 				}
 			}
+
 			childModel.SpriteRotation = rotation
 			childModel.Color = color
 			models = append(models, childModel)
@@ -3009,13 +4289,16 @@ func AddAbstract3D(ctx context.Context, generator *osbClientRuntime.Generator, c
 	}
 
 	children := make([]osb.Node3dChild, len(models))
+
 	for index := range models {
 		children[index] = osb.Node3dAsNode3dChild(&models[index])
 	}
+
 	root, _, err := parent.AddChildren(ctx, options.Object3dAddChildrenOptions{Children: children})
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	rootModel := helpers.AsModel[osb.Node3d](root.Value())
 	rootModel.Id.Unset()
 	scene := osb.NewScene()
@@ -3024,16 +4307,24 @@ func AddAbstract3D(ctx context.Context, generator *osbClientRuntime.Generator, c
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	cameraName := "abstract feathers camera"
-	camera, _, err := generator.CreateCamera3d(ctx, options.GeneratorCamera3dCreateOptions{Name: &cameraName})
+
+	camera, _, err := generator.CreateCamera3d(ctx, options.GeneratorCamera3dCreateOptions{
+		Name: &cameraName,
+	})
+
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	cameraModel := helpers.AsModel[osb.Camera3d](camera.Value())
+
 	cameraModel.Position = []osb.Keyframe3{
 		{Time: startTime, Value: []float64{0, 0, 4000}},
 		{Time: endTime, Value: []float64{0, 0, 4000}},
 	}
+
 	cameraModel.NearClip = []osb.Keyframe1{{Time: startTime, Value: 1000}}
 	cameraModel.NearFade = []osb.Keyframe1{{Time: startTime, Value: 3000}}
 	cameraModel.FarFade = []osb.Keyframe1{{Time: startTime, Value: 700000}}
@@ -3041,10 +4332,15 @@ func AddAbstract3D(ctx context.Context, generator *osbClientRuntime.Generator, c
 	cameraModel.Resolution = []float64{1366, 768}
 	var cameraValue osb.SceneCameraValue
 	cameraValue.SetCamera3d(cameraModel)
-	withCamera, _, err := sceneWorld.AddCamera(ctx, options.WorldAddCameraOptions{Camera: cameraValue})
+
+	withCamera, _, err := sceneWorld.AddCamera(ctx, options.WorldAddCameraOptions{
+		Camera: cameraValue,
+	})
+
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	bakeOptions := osb.NewBakeOptions()
 	bakeOptions.SetStartTime(startTime)
 	bakeOptions.SetEndTime(endTime)
@@ -3059,6 +4355,7 @@ func AddAbstract3D(ctx context.Context, generator *osbClientRuntime.Generator, c
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	return *baked, nil
 }
 ```
@@ -3087,35 +4384,66 @@ import (
 AddParticles3D authors the 3D particle field and returns its baked storyboard.
 
 ```go
-func AddParticles3D(ctx context.Context, generator *osbClientRuntime.Generator, client *clientkit.Client, baseWorld *osbClientRuntime.World) (osb.Storyboard, error) {
+func AddParticles3D(
+	ctx context.Context,
+	generator *osbClientRuntime.Generator,
+	client *clientkit.Client,
+	baseWorld *osbClientRuntime.World,
+) (osb.Storyboard, error) {
 	// ## Backdrop
 
 	if _, _, err := generator.Seed(ctx, options.RandomSeedOptions{Seed: 5}); err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	startTime := 117249.0
 	endTime := 204522.0
 	depth := 50000.0
 	count := 700
 	layerName := "particles 3d"
 	background := osb.OSBLAYER_BACKGROUND
-	layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &background})
+
+	layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+		Name:     &layerName,
+		OsbLayer: &background,
+	})
+
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	centre := osb.OSBORIGIN_CENTRE
-	bg, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/pixel.png", Origin: &centre})
+
+	bg, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+		TexturePath: "sb/pixel.png",
+		Origin:      &centre,
+	})
+
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
-	if _, err := bg.Move(ctx, options.NewNode2dVectorCommandOptions(startTime, osb.Vector2{X: 320, Y: 240})); err != nil {
+
+	if _, err := bg.Move(
+		ctx,
+		options.NewNode2dVectorCommandOptions(startTime, osb.Vector2{X: 320, Y: 240}),
+	); err != nil {
 		return osb.Storyboard{}, err
 	}
-	bgScale := osb.Vector2{X: client.StoryboardField.WidthWidescreen(), Y: client.StoryboardField.Height()}
-	if _, err := bg.ScaleVec(ctx, options.NewNode2dVectorCommandOptions(startTime, bgScale)); err != nil {
+
+	bgScale := osb.Vector2{
+		X: client.StoryboardField.WidthWidescreen(),
+		Y: client.StoryboardField.Height(),
+	}
+
+	if _, err := bg.ScaleVec(
+		ctx,
+		options.NewNode2dVectorCommandOptions(startTime, bgScale),
+	); err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	black := osb.Color4Black
+
 	if _, err := bg.Color(ctx, options.Object2dColorOptions{
 		StartTime: startTime,
 		EndTime:   helpers.Ptr(startTime),
@@ -3123,6 +4451,7 @@ func AddParticles3D(ctx context.Context, generator *osbClientRuntime.Generator, 
 	}); err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	if _, err := bg.Fade(ctx, options.Object2dFadeOptions{
 		StartTime: startTime,
 		EndTime:   helpers.Ptr(startTime + 150),
@@ -3131,6 +4460,7 @@ func AddParticles3D(ctx context.Context, generator *osbClientRuntime.Generator, 
 	}); err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	if _, err := bg.Fade(ctx, options.Object2dFadeOptions{
 		StartTime: startTime + 150,
 		EndTime:   helpers.Ptr(endTime),
@@ -3139,17 +4469,32 @@ func AddParticles3D(ctx context.Context, generator *osbClientRuntime.Generator, 
 	}); err != nil {
 		return osb.Storyboard{}, err
 	}
-	overlay, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/highlight.png", Origin: &centre})
+
+	overlay, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+		TexturePath: "sb/highlight.png",
+		Origin:      &centre,
+	})
+
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
-	if _, err := overlay.Move(ctx, options.NewNode2dVectorCommandOptions(startTime, osb.Vector2{X: 320, Y: 240})); err != nil {
+
+	if _, err := overlay.Move(
+		ctx,
+		options.NewNode2dVectorCommandOptions(startTime, osb.Vector2{X: 320, Y: 240}),
+	); err != nil {
 		return osb.Storyboard{}, err
 	}
-	if _, err := overlay.Scale(ctx, options.NewNode2dScalarCommandOptions(startTime, 1.2)); err != nil {
+
+	if _, err := overlay.Scale(
+		ctx,
+		options.NewNode2dScalarCommandOptions(startTime, 1.2),
+	); err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	overlayColor := osb.Color4{R: 0.06653965, G: 0.07356328, B: 0.07689026, A: 1}
+
 	if _, err := overlay.Color(ctx, options.Object2dColorOptions{
 		StartTime: startTime,
 		EndTime:   helpers.Ptr(startTime),
@@ -3157,6 +4502,7 @@ func AddParticles3D(ctx context.Context, generator *osbClientRuntime.Generator, 
 	}); err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	if _, err := overlay.Fade(ctx, options.Object2dFadeOptions{
 		StartTime: startTime,
 		EndTime:   helpers.Ptr(startTime + 1500),
@@ -3165,6 +4511,7 @@ func AddParticles3D(ctx context.Context, generator *osbClientRuntime.Generator, 
 	}); err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	if _, err := overlay.Fade(ctx, options.Object2dFadeOptions{
 		StartTime: endTime,
 		EndTime:   helpers.Ptr(endTime + 500),
@@ -3189,33 +4536,55 @@ func AddParticles3D(ctx context.Context, generator *osbClientRuntime.Generator, 
 		{179067, -(depth * 2)},
 		{endTime, depth * 10},
 	}
+
 	duration := endTime - startTime
 	parentPosition := make([]osb.Keyframe3, 0, len(parentZKeys))
+
 	for _, item := range parentZKeys {
 		time, z := item[0], item[1]
-		y, _, err := client.Math.Lerp(ctx, options.NewMathLerpOptions(500, -500, (time-startTime)/duration))
+
+		y, _, err := client.Math.Lerp(
+			ctx,
+			options.NewMathLerpOptions(500, -500, (time-startTime)/duration),
+		)
+
 		if err != nil {
 			return osb.Storyboard{}, err
 		}
-		parentPosition = append(parentPosition, osb.Keyframe3{Time: time, Value: []float64{0, y, z}})
+
+		parentPosition = append(parentPosition, osb.Keyframe3{Time: time, Value: []float64{
+			0,
+			y,
+			z,
+		}})
 	}
+
 	toRadians := client.Math.DEGREES_TO_RADIANS()
+
 	parentRotation := []osb.Keyframe3{
 		{Time: startTime, Value: []float64{0, 0, 70 * toRadians}},
 		{Time: 202704, Value: []float64{0, 0, 0}},
 		{Time: endTime, Value: []float64{0, 0, -170 * toRadians}},
 	}
+
 	parentName := "particle group"
 	nodeLayer := osb.OSBLAYER_BACKGROUND
-	parent, _, err := generator.CreateNode3d(ctx, options.Node3dCreateOptions{Name: &parentName, Layer: &nodeLayer})
+
+	parent, _, err := generator.CreateNode3d(ctx, options.Node3dCreateOptions{
+		Name:  &parentName,
+		Layer: &nodeLayer,
+	})
+
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	for index := 0; index < len(parentPosition)-1; index++ {
 		a := parentPosition[index]
 		b := parentPosition[index+1]
 		start := osb.Vector3{X: a.Value[0], Y: a.Value[1], Z: a.Value[2]}
 		end := osb.Vector3{X: b.Value[0], Y: b.Value[1], Z: b.Value[2]}
+
 		if _, err := parent.Move(ctx, options.Node3dVectorCommandOptions{
 			StartTime: a.Time,
 			Start:     start,
@@ -3225,9 +4594,11 @@ func AddParticles3D(ctx context.Context, generator *osbClientRuntime.Generator, 
 			return osb.Storyboard{}, err
 		}
 	}
+
 	for index := 0; index < len(parentRotation)-1; index++ {
 		a := parentRotation[index]
 		b := parentRotation[index+1]
+
 		if _, err := parent.RotateX(ctx, options.Node3dScalarCommandOptions{
 			StartTime: a.Time,
 			Start:     a.Value[0],
@@ -3236,6 +4607,7 @@ func AddParticles3D(ctx context.Context, generator *osbClientRuntime.Generator, 
 		}); err != nil {
 			return osb.Storyboard{}, err
 		}
+
 		if _, err := parent.RotateY(ctx, options.Node3dScalarCommandOptions{
 			StartTime: a.Time,
 			Start:     a.Value[1],
@@ -3244,6 +4616,7 @@ func AddParticles3D(ctx context.Context, generator *osbClientRuntime.Generator, 
 		}); err != nil {
 			return osb.Storyboard{}, err
 		}
+
 		if _, err := parent.RotateZ(ctx, options.Node3dScalarCommandOptions{
 			StartTime: a.Time,
 			Start:     a.Value[2],
@@ -3256,13 +4629,19 @@ func AddParticles3D(ctx context.Context, generator *osbClientRuntime.Generator, 
 
 	// ## Particle batches
 
-	particleLayer, _, err := generator.GetLayer3d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &background})
+	particleLayer, _, err := generator.GetLayer3d(ctx, options.LayerHandleOptions{
+		Name:     &layerName,
+		OsbLayer: &background,
+	})
+
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	origin4 := int32(4)
 	additive := true
 	models := make([]osb.Node3d, 0)
+
 	particles := func(
 		start, initialDepthMin, initialDepthMax, particlesFadeIn float64,
 		particleCount int,
@@ -3272,45 +4651,60 @@ func AddParticles3D(ctx context.Context, generator *osbClientRuntime.Generator, 
 			if err != nil {
 				return err
 			}
+
 			endFactorResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(2, 5))
 			if err != nil {
 				return err
 			}
+
 			fadeDelayResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(
 				int64(math.Floor(particlesFadeIn/2)),
 				int64(particlesFadeIn*4),
 			))
+
 			if err != nil {
 				return err
 			}
+
 			fadeValue, _, err := generator.Random(ctx, options.NewRandomOptions(0.7, 1))
 			if err != nil {
 				return err
 			}
+
 			posXResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(-3000, 3000))
 			if err != nil {
 				return err
 			}
+
 			posYResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(-3000, 3000))
 			if err != nil {
 				return err
 			}
-			posZResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(int64(initialDepthMin), int64(initialDepthMax)))
+
+			posZResult, _, err := generator.RandomInt(
+				ctx,
+				options.NewRandomIntOptions(int64(initialDepthMin), int64(initialDepthMax)),
+			)
+
 			if err != nil {
 				return err
 			}
+
 			child, _, err := particleLayer.CreateSprite(ctx, options.Layer3dSpriteCreateOptions{
 				TexturePath: "sb/p2.png",
 				Origin:      &origin4,
 				Additive:    &additive,
 			})
+
 			if err != nil {
 				return err
 			}
+
 			childModel := helpers.AsModel[osb.Node3d](child.Value())
 			childModel.Id.Unset()
 			childModel.SetAdditive(true)
 			childModel.SetRotationMode(osb.LEGACYAXIS_FIXED)
+
 			childModel.Position = []osb.Keyframe3{{
 				Time: start,
 				Value: []float64{
@@ -3319,62 +4713,134 @@ func AddParticles3D(ctx context.Context, generator *osbClientRuntime.Generator, 
 					float64(posZResult.Value),
 				},
 			}}
+
 			scaleEndValue := scaleValue * float64(endFactorResult.Value)
+
 			childModel.Scale = []osb.Keyframe3{
 				{Time: 189976, Value: []float64{scaleValue, scaleValue, 1}},
 				{Time: endTime, Value: []float64{scaleEndValue, scaleEndValue, 1}},
 			}
+
 			childModel.Opacity = []osb.Keyframe1{
 				{Time: start, Value: 0},
 				{Time: start + particlesFadeIn + float64(fadeDelayResult.Value), Value: fadeValue},
 			}
+
 			models = append(models, childModel)
 		}
+
 		return nil
 	}
 
 	if err := particles(startTime, -depth, depth, 1000, count); err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	if err := particles(174976, depth, depth*2, 200, count); err != nil {
 		return osb.Storyboard{}, err
 	}
-	if err := particles(175431, -(depth * 2), depth, 2000, int(math.Trunc(float64(count)/2))); err != nil {
+
+	if err := particles(
+		175431,
+		-(depth * 2),
+		depth,
+		2000,
+		int(math.Trunc(float64(count)/2)),
+	); err != nil {
 		return osb.Storyboard{}, err
 	}
-	if err := particles(184522, -(depth * 3), -(depth * 2), 2000, int(math.Trunc(float64(count)/2))); err != nil {
+
+	if err := particles(
+		184522,
+		-(depth * 3),
+		-(depth * 2),
+		2000,
+		int(math.Trunc(float64(count)/2)),
+	); err != nil {
 		return osb.Storyboard{}, err
 	}
-	if err := particles(189976, -(depth * 4), -(depth * 3), 2000, int(math.Trunc(float64(count)/2))); err != nil {
+
+	if err := particles(
+		189976,
+		-(depth * 4),
+		-(depth * 3),
+		2000,
+		int(math.Trunc(float64(count)/2)),
+	); err != nil {
 		return osb.Storyboard{}, err
 	}
-	if err := particles(186340, -(depth * 5), -(depth * 4), 2000, int(math.Trunc(float64(count)/2))); err != nil {
+
+	if err := particles(
+		186340,
+		-(depth * 5),
+		-(depth * 4),
+		2000,
+		int(math.Trunc(float64(count)/2)),
+	); err != nil {
 		return osb.Storyboard{}, err
 	}
-	if err := particles(188158, -(depth * 6), -(depth * 5), 1000, int(math.Trunc(float64(count)/3))); err != nil {
+
+	if err := particles(
+		188158,
+		-(depth * 6),
+		-(depth * 5),
+		1000,
+		int(math.Trunc(float64(count)/3)),
+	); err != nil {
 		return osb.Storyboard{}, err
 	}
-	if err := particles(189976, -(depth * 7), -(depth * 6), 500, int(math.Trunc(float64(count)/3))); err != nil {
+
+	if err := particles(
+		189976,
+		-(depth * 7),
+		-(depth * 6),
+		500,
+		int(math.Trunc(float64(count)/3)),
+	); err != nil {
 		return osb.Storyboard{}, err
 	}
-	if err := particles(191795, -(depth * 8), -(depth * 7), 200, int(math.Trunc(float64(count)/4))); err != nil {
+
+	if err := particles(
+		191795,
+		-(depth * 8),
+		-(depth * 7),
+		200,
+		int(math.Trunc(float64(count)/4)),
+	); err != nil {
 		return osb.Storyboard{}, err
 	}
-	if err := particles(193613, -(depth * 9), -(depth * 8), 100, int(math.Trunc(float64(count)/4))); err != nil {
+
+	if err := particles(
+		193613,
+		-(depth * 9),
+		-(depth * 8),
+		100,
+		int(math.Trunc(float64(count)/4)),
+	); err != nil {
 		return osb.Storyboard{}, err
 	}
-	if err := particles(195431, -(depth * 10), -(depth * 9), 50, int(math.Trunc(float64(count)/4))); err != nil {
+
+	if err := particles(
+		195431,
+		-(depth * 10),
+		-(depth * 9),
+		50,
+		int(math.Trunc(float64(count)/4)),
+	); err != nil {
 		return osb.Storyboard{}, err
 	}
 
 	children := make([]osb.Node3dChild, len(models))
+
 	for index := range models {
 		children[index] = osb.Node3dAsNode3dChild(&models[index])
 	}
+
 	root, _, err := parent.AddChildren(ctx, options.Object3dAddChildrenOptions{Children: children})
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	rootModel := helpers.AsModel[osb.Node3d](root.Value())
 	rootModel.Id.Unset()
 	scene := osb.NewScene()
@@ -3383,16 +4849,24 @@ func AddParticles3D(ctx context.Context, generator *osbClientRuntime.Generator, 
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	cameraName := "particles camera"
-	camera, _, err := generator.CreateCamera3d(ctx, options.GeneratorCamera3dCreateOptions{Name: &cameraName})
+
+	camera, _, err := generator.CreateCamera3d(ctx, options.GeneratorCamera3dCreateOptions{
+		Name: &cameraName,
+	})
+
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	cameraModel := helpers.AsModel[osb.Camera3d](camera.Value())
+
 	cameraModel.Position = []osb.Keyframe3{
 		{Time: startTime, Value: []float64{0, 0, 4000}},
 		{Time: endTime, Value: []float64{0, 0, 4000}},
 	}
+
 	cameraModel.NearClip = []osb.Keyframe1{{Time: startTime, Value: 500}}
 	cameraModel.NearFade = []osb.Keyframe1{{Time: startTime, Value: 1000}}
 	cameraModel.FarFade = []osb.Keyframe1{{Time: startTime, Value: 249500}}
@@ -3400,10 +4874,15 @@ func AddParticles3D(ctx context.Context, generator *osbClientRuntime.Generator, 
 	cameraModel.Resolution = []float64{1366, 768}
 	var cameraValue osb.SceneCameraValue
 	cameraValue.SetCamera3d(cameraModel)
-	withCamera, _, err := sceneWorld.AddCamera(ctx, options.WorldAddCameraOptions{Camera: cameraValue})
+
+	withCamera, _, err := sceneWorld.AddCamera(ctx, options.WorldAddCameraOptions{
+		Camera: cameraValue,
+	})
+
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	bakeOptions := osb.NewBakeOptions()
 	bakeOptions.SetStartTime(startTime)
 	bakeOptions.SetEndTime(endTime)
@@ -3418,6 +4897,7 @@ func AddParticles3D(ctx context.Context, generator *osbClientRuntime.Generator, 
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	return *baked, nil
 }
 ```

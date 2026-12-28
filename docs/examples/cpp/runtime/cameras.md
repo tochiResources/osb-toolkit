@@ -27,6 +27,7 @@ int main() {
             key.value = std::move(value);
             return key;
         };
+
         osbtk::osb_client::Channel2d position;
         position.keys.push_back(keyframe(0.0, {0.0, 0.0}));
         osbtk::osb_client::Channel2d zoom;
@@ -50,6 +51,7 @@ int main() {
         osbtk::osb_client::Camera3dStateOptions camera3d_options;
         camera3d_options.time = 0.0;
         const osbtk::sdk::Json camera3d_state_json = camera3d_client.state_at(camera3d_options);
+
         const osbtk::osb_client::Camera3dState camera3d_state =
             examples::camera_context().camera;
 
@@ -78,6 +80,7 @@ int main() {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }
 ```

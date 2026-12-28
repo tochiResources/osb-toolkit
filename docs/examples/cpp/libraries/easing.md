@@ -34,7 +34,11 @@ int main() {
         amplify_bezier.y2 = 1.0;
         amplify_bezier.t = 0.5;
         amplify_bezier.amount = 2.0;
-        examples::print_field("amplifyBezier", osbtk::osb_client::Easing::amplify_bezier(amplify_bezier));
+
+        examples::print_field(
+            "amplifyBezier",
+            osbtk::osb_client::Easing::amplify_bezier(amplify_bezier)
+        );
 
         osbtk::osb_client::EasingBezierValueOptions bezier;
         bezier.x1 = 0.42;
@@ -111,7 +115,11 @@ int main() {
         sample_bezier.x2 = 0.58;
         sample_bezier.y2 = 1.0;
         sample_bezier.count = 5;
-        examples::print_field("sampleBezier", osbtk::osb_client::Easing::sample_bezier(sample_bezier));
+
+        examples::print_field(
+            "sampleBezier",
+            osbtk::osb_client::Easing::sample_bezier(sample_bezier)
+        );
 
         osbtk::osb_client::EasingStaggerEasingOptions stagger;
         stagger.index = 3;
@@ -128,6 +136,7 @@ int main() {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }
 ```

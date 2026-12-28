@@ -42,16 +42,19 @@ int main() {
         // Curve simplification lives on Curve; .osu export and .osz archives on IO.
         const osbtk::sdk::PointList simplified =
             osbtk::osb_client::Curve::simplify({{0.0, 0.0}, {1.0, 0.05}, {2.0, 0.0}}, 0.1);
+
         examples::print_field("simplified", static_cast<int>(simplified.points.size()));
 
         const osbtk::sdk::Json exported_osu =
             osbtk::osb_client::IO::export_osu(osbtk::osb_client::BeatmapModel(beatmap));
+
         examples::print_field("exportedOsu",
                               static_cast<int>(exported_osu.at("text").string().size()));
 
         const auto export_archive = examples::attempt("IO.exportOsz", [&] {
             return osbtk::osb_client::IO::export_osz(osz_path, {osu_path});
         });
+
         if (export_archive.ok) {
             examples::print_field("exportArchive", export_archive.value);
         } else {
@@ -61,6 +64,7 @@ int main() {
         const auto import_archive = examples::attempt("IO.importOsz", [&] {
             return osbtk::osb_client::IO::import_osz(osz_path, osz_dir);
         });
+
         if (import_archive.ok) {
             examples::print_field("importArchive", import_archive.value);
         } else {
@@ -70,6 +74,7 @@ int main() {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }
 ```
@@ -105,16 +110,19 @@ Curve simplification lives on Curve; .osu export and .osz archives on IO.
 ```cpp
     const osbtk::sdk::PointList simplified =
         osbtk::osb_client::Curve::simplify({{0.0, 0.0}, {1.0, 0.05}, {2.0, 0.0}}, 0.1);
+
     examples::print_field("simplified", static_cast<int>(simplified.points.size()));
 
     const osbtk::sdk::Json exported_osu =
         osbtk::osb_client::IO::export_osu(osbtk::osb_client::BeatmapModel(beatmap));
+
     examples::print_field("exportedOsu",
                           static_cast<int>(exported_osu.at("text").string().size()));
 
     const auto export_archive = examples::attempt("IO.exportOsz", [&] {
         return osbtk::osb_client::IO::export_osz(osz_path, {osu_path});
     });
+
     if (export_archive.ok) {
         examples::print_field("exportArchive", export_archive.value);
     } else {
@@ -124,6 +132,7 @@ Curve simplification lives on Curve; .osu export and .osz archives on IO.
     const auto import_archive = examples::attempt("IO.importOsz", [&] {
         return osbtk::osb_client::IO::import_osz(osz_path, osz_dir);
     });
+
     if (import_archive.ok) {
         examples::print_field("importArchive", import_archive.value);
     } else {
@@ -133,5 +142,6 @@ Curve simplification lives on Curve; .osu export and .osz archives on IO.
     std::cerr << "FAIL: " << error.what() << "\n";
     return 1;
 }
+
 return 0;
 ```

@@ -8,6 +8,7 @@ section, with stack offsets and slider segments sampled at beat divisor 16.
 from __future__ import annotations
 
 from osbtk import Generator, OsuPlayfield
+
 from osbtk.models import (
     Color4,
     HitObject,
@@ -18,9 +19,7 @@ from osbtk.models import (
 )
 
 
-def add_hitobject_highlight(
-    generator: Generator, hit_objects: list[HitObject]
-) -> None:
+def add_hitobject_highlight(generator: Generator, hit_objects: list[HitObject]) -> None:
     generator.seed(0)
     layer = generator.get_layer2d("spotlights highlight", OsbLayer.FOREGROUND)
 
@@ -53,14 +52,11 @@ def add_hitobject_highlight(
                 if hit.start_time < start_time - 5 or end_time - 5 <= hit.start_time:
                     continue
 
-            offset = (
-                hit.stack_offset
-                if hit.stack_offset is not None
-                else Vector2(0, 0)
-            )
+            offset = hit.stack_offset if hit.stack_offset is not None else Vector2(0, 0)
 
             def position_at(time: float) -> Vector2:
                 position = OsuPlayfield.hit_object_position_at(hit, time)
+
                 return Vector2(
                     position.x + offset.x,
                     position.y + offset.y,
@@ -69,11 +65,11 @@ def add_hitobject_highlight(
             if hit.kind == HitObjectKind.SLIDER:
                 timestep = generator.beat_duration_at(hit.start_time) / 16
                 time = hit.start_time
+
                 while True:
                     complete = hit.end_time - (time + timestep) < 5
-                    positions[time] = position_at(
-                        hit.end_time if complete else time + timestep
-                    )
+                    positions[time] = position_at(hit.end_time if complete else time + timestep)
+
                     if complete:
                         break
                     time += timestep
@@ -81,6 +77,7 @@ def add_hitobject_highlight(
                 positions[hit.start_time] = position_at(hit.start_time)
 
         keys = sorted(positions.items(), key=lambda item: item[0])
+
         for index in range(len(keys) - 1):
             ta, pa = keys[index]
             tb, pb = keys[index + 1]

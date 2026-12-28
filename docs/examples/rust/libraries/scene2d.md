@@ -23,6 +23,7 @@ cargo run --manifest-path examples/rust/Cargo.toml --example scene2d
 use osb_sdk::helpers::scene2d::{
     self, Scene2d, Scene2dNode, Scene2dOptions, Scene2dSprite, Scene2dTransform,
 };
+
 use osb_sdk::helpers::{Channel, ChannelKey};
 use osb_sdk::models::{Color4, OsbOrigin};
 use serde_json::json;
@@ -50,6 +51,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                                 easing: None,
                             },
                         ])),
+
                         opacity: Some(Channel::new(vec![
                             ChannelKey {
                                 time: 0.0,
@@ -64,6 +66,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         ])),
                         ..Default::default()
                     }),
+
                     commands: Vec::new(),
                 }),
                 ..Default::default()
@@ -77,9 +80,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         end_time: 1000.0,
         ..Default::default()
     };
+
     let moved = scene2d::translate(&scene, [15.0, 25.0])?;
     let scaled = scene2d::scale(&moved, 2.0)?;
     let rotated = scene2d::rotate(&scaled, 0.5)?;
+
     let tinted = scene2d::set_color(
         &rotated,
         Color4 {
@@ -89,6 +94,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             a: 1.0,
         },
     )?;
+
     let faded = scene2d::set_opacity(&tinted, 0.75)?;
     let shifted = scene2d::shift(&faded, 100.0)?;
     let retimed = scene2d::scale_time(&shifted, 2.0, 0.0)?;
@@ -107,6 +113,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "bakedLayers": baked.layers.len(),
         "transformedResolved": scene2d::resolve(&flattened, &options)?.len(),
     });
+
     println!("{}", serde_json::to_string_pretty(&summary)?);
     Ok(())
 }

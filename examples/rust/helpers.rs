@@ -31,6 +31,7 @@ pub const OSB: &str = r#"[Events]
 Sprite,Foreground,Centre,"sb/dot.png",320,240
  F,0,0,1000,0,1
  M,0,0,1000,320,240,420,240
+
 "#;
 
 pub const RGB: Color4 = Color4 {
@@ -79,10 +80,12 @@ pub fn write_wav(path: &Path) -> Result<(), io::Error> {
     bytes.extend_from_slice(&16u16.to_le_bytes());
     bytes.extend_from_slice(b"data");
     bytes.extend_from_slice(&data_len.to_le_bytes());
+
     for index in 0..samples {
         let phase = 2.0 * std::f64::consts::PI * 440.0 * index as f64 / sample_rate as f64;
         let sample = (phase.sin() * 12000.0).round() as i16;
         bytes.extend_from_slice(&sample.to_le_bytes());
     }
+
     io::write(path, bytes).map(|_| ())
 }

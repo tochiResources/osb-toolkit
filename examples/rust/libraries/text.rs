@@ -8,19 +8,23 @@
 mod helpers;
 
 use helpers::create_temp_root;
+
 use osb_sdk::models::{
     Color4, CommandRequestKind, CommandValue, ImageColor, ImageOptions, OsbOrigin, TextFont,
     TextUnit, Vector2,
 };
+
 use osb_sdk::osb_client::{
     CommandOptions, Generator, GeneratorContextOptions, Image, LayerTextCreateOptions, Text,
     TextRenderOptions, TextStyleCreateOptions, TextUnitsOptions,
 };
+
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let root = create_temp_root("libraries-text")?;
     let root_text = root.to_string_lossy().to_string();
+
     let black = ImageColor {
         r: 0,
         g: 0,
@@ -38,6 +42,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             b: 1.0,
             a: 1.0,
         }),
+
         font: Some(TextFont::default()),
         letter_spacing: Some(2.0),
         effects: Some(ImageOptions {
@@ -48,6 +53,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     })?;
 
     let metrics = Text::measure(("Hello osbTK".to_string(),))?;
+
     let image = Text::render(TextRenderOptions {
         style: Some(style.clone()),
         ..(
@@ -70,11 +76,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     // createText returns a new group holding one sprite per letter, in reading order.
     let mut generator = Generator::new((640.0, 480.0));
+
     generator.configure_context(GeneratorContextOptions {
         mapset_path: Some(root_text.clone()),
         ..Default::default()
     })?;
+
     let mut layer = generator.get_layer("Foreground")?;
+
     let mut text = layer.create_text(LayerTextCreateOptions {
         position: Some(Vector2::new(320.0, 240.0)),
         unit: Some(TextUnit::Letter),
@@ -82,10 +91,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         anchor: Some(OsbOrigin::Centre),
         .."HELLO".to_string().into()
     })?;
+
     let units = text.sprites()?.sprites;
+
     for index in 0..units.len() {
         let start = index as f64 * 80.0;
         let mut letter = text.get_sprite(index as i32)?;
+
         letter.command(CommandOptions {
             start: Some(CommandValue::scalar(0.0)),
             end: Some(CommandValue::scalar(1.0)),
@@ -99,6 +111,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "words": words.units.iter().map(|unit| unit.text.clone()).collect::<Vec<_>>(),
         "letters": units.len(),
     });
+
     println!("{}", serde_json::to_string_pretty(&summary)?);
     std::fs::remove_dir_all(&root)?;
     Ok(())

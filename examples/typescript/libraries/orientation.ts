@@ -3,19 +3,19 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/libraries/orientation.ts
 
-import { createClient } from "@tochii/osb-sdk-js";
+import { createClient } from '@tochii/osb-sdk-js';
 
-import { cameraContext } from "../helpers";
+import { cameraContext } from '../helpers';
 
 const client = createClient();
 
 function main(): void {
-    const orientation = client.orientation.resolve({
-        orientation: { mode: "legacy", axis: "unitX" },
-        context: cameraContext,
-    });
+  const orientation = client.orientation.resolve({
+    orientation: { mode: 'legacy', axis: 'unitX' },
+    context: cameraContext,
+  });
 
-    console.log(orientation);
+  console.log(orientation);
 }
 
 main();

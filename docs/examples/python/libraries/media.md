@@ -36,6 +36,7 @@ from helpers import (
 )
 
 from osbtk import client
+
 from osbtk.client.options import (
     EncodeVideoOptions,
     ExtractAudioOptions,
@@ -44,6 +45,7 @@ from osbtk.client.options import (
     RenderShapesOptions,
     StoryboardVideoOptions,
 )
+
 from osbtk.models import (
     RgbaColor,
     Shape,
@@ -59,6 +61,7 @@ def main() -> None:
     write_wav(wav_path)
 
     try:
+
         def run_media() -> dict[str, object]:
             rendered = client.image_gen.render_shapes(
                 RenderShapesOptions(
@@ -75,6 +78,7 @@ def main() -> None:
                     ],
                 )
             )
+
             texture_path = root / "sb" / "dot.png"
             texture_path.parent.mkdir(parents=True, exist_ok=True)
             texture_path.write_bytes(shape_output.read_bytes())
@@ -82,13 +86,16 @@ def main() -> None:
             info = client.media.info(PathOptions(path=str(shape_output)))
             frames_dir = root / "frames"
             frames_dir.mkdir(parents=True, exist_ok=True)
+
             frames = client.media.extract_frames(
                 ExtractFramesOptions(
                     input=str(shape_output),
                     outputDir=str(frames_dir),
                 )
             )
+
             clip_path = root / "clip.mp4"
+
             clip = client.media.encode_video(
                 EncodeVideoOptions(
                     inputPattern=str(frames_dir / "frame_%04d.png"),
@@ -96,6 +103,7 @@ def main() -> None:
                     fps=2,
                 )
             )
+
             storyboard_path = root / "storyboard.mp4"
             # Export an audio-bearing storyboard video so extract_audio has a
             # stream to probe.
@@ -111,12 +119,14 @@ def main() -> None:
                     audioPath=str(wav_path),
                 )
             )
+
             client.media.extract_audio(
                 ExtractAudioOptions(
                     input=str(storyboard_path),
                     output=str(root / "extracted.wav"),
                 )
             )
+
             return {
                 "rendered": rendered.width,
                 "info": info.format,

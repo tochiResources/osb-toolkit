@@ -38,14 +38,24 @@ public final class Scene2d {
                         new moe.tochi.osbtk.client.runtime.Scene2d()) {
             moe.tochi.osbtk.client.runtime.Node2d root =
                     sceneClient.createNode(OsbLayer.FOREGROUND, "root");
+
             moe.tochi.osbtk.client.runtime.Sprite2d sprite =
                     sceneClient.getLayer2d("main").createSprite("sb/dot.png", OsbOrigin.CENTRE);
+
             moe.tochi.osbtk.client.runtime.Line2d line =
-                    sceneClient.getLayer2d("main").createLine("sb/line.png", List.of(100.0, 100.0), OsbOrigin.CENTRE_LEFT);
+                    sceneClient.getLayer2d("main").createLine(
+                            "sb/line.png", List.of(100.0, 100.0), OsbOrigin.CENTRE_LEFT);
+
             moe.tochi.osbtk.client.runtime.Triangle2d triangle =
-                    sceneClient.getLayer2d("main").createTriangle("sb/tri.png", List.of(100.0, 100.0), OsbOrigin.TOP_LEFT);
+                    sceneClient.getLayer2d("main").createTriangle(
+                            "sb/tri.png", List.of(100.0, 100.0), OsbOrigin.TOP_LEFT);
+
             moe.tochi.osbtk.client.runtime.Mesh2d mesh =
-                    sceneClient.getLayer2d("main").createMesh("sb/mesh.png", OsbOrigin.TOP_LEFT, null, Layer2dMeshCreateOptions.builder().bitmapSize(List.of(100.0, 100.0)));
+                    sceneClient.getLayer2d("main").createMesh(
+                            "sb/mesh.png",
+                            OsbOrigin.TOP_LEFT,
+                            null,
+                            Layer2dMeshCreateOptions.builder().bitmapSize(List.of(100.0, 100.0)));
 
             try (moe.tochi.osbtk.client.runtime.Object2d rootObject =
                     new moe.tochi.osbtk.client.runtime.Object2d(root.value())) {
@@ -55,14 +65,17 @@ public final class Scene2d {
                                 .addChild(Examples.asModel(line.value(), Node2d.class))
                                 .addChild(Examples.asModel(triangle.value(), Node2d.class))
                                 .addChild(Examples.asModel(mesh.value(), Node2d.class));
+
                 moe.tochi.osbtk.model.Scene2d scene =
                         new moe.tochi.osbtk.model.Scene2d()
                                 .root(
                                         Examples.asModel(
                                                 withChildren.value(), Node2d.class));
+
                 try (moe.tochi.osbtk.client.runtime.Scene2d bound =
                         new moe.tochi.osbtk.client.runtime.Scene2d(scene)) {
                     TimeRangeResult range = bound.timeRange();
+
                     Storyboard baked =
                             generator.generateScene(new Scene().scene2d(scene));
 
@@ -74,15 +87,18 @@ public final class Scene2d {
                                                             Examples.asModel(
                                                                             triangle
                                                                                     .value(),
+
                                                                             Node2d.class)
                                                                     .getTriangle()
                                                                     != null,
+
                                                     "mesh",
                                                             Examples.asModel(
                                                                             mesh.value(),
                                                                             Node2d.class)
                                                                     .getMesh()
                                                                     != null),
+
                                     "layers", baked.getLayers().size(),
                                     "range",
                                             Examples.map(

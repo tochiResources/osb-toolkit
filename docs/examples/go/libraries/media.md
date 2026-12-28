@@ -50,7 +50,13 @@ func main() {
 		shape.SetCenter(osb.Vector2{X: 16, Y: 16})
 		shape.SetSize(osb.Vector2{X: 16, Y: 16})
 		shape.SetFill(osb.RgbaColor{R: 255, G: 80, B: 40, A: 255})
-		if _, _, err := client.ImageGen.RenderShapes(ctx, options.RenderShapesOptions{Width: 32, Height: 32, Output: shapeOutput, Shapes: []osb.Shape{shape}}); err != nil {
+
+		if _, _, err := client.ImageGen.RenderShapes(ctx, options.RenderShapesOptions{
+			Width:  32,
+			Height: 32,
+			Output: shapeOutput,
+			Shapes: []osb.Shape{shape},
+		}); err != nil {
 			return nil, err
 		}
 
@@ -58,28 +64,62 @@ func main() {
 		if err != nil {
 			return nil, err
 		}
+
 		framesDir := filepath.Join(root, "frames")
+
 		if err := os.MkdirAll(framesDir, 0o755); err != nil {
 			return nil, err
 		}
-		frames, _, err := client.Media.ExtractFrames(ctx, options.ExtractFramesOptions{Input: shapeOutput, OutputDir: framesDir})
+
+		frames, _, err := client.Media.ExtractFrames(ctx, options.ExtractFramesOptions{
+			Input:     shapeOutput,
+			OutputDir: framesDir,
+		})
+
 		if err != nil {
 			return nil, err
 		}
+
 		clipPath := filepath.Join(root, "clip.mp4")
-		clip, _, err := client.Media.EncodeVideo(ctx, options.EncodeVideoOptions{InputPattern: filepath.Join(framesDir, "frame_%04d.png"), Output: clipPath, Fps: 2})
+
+		clip, _, err := client.Media.EncodeVideo(ctx, options.EncodeVideoOptions{
+			InputPattern: filepath.Join(framesDir, "frame_%04d.png"),
+			Output:       clipPath,
+			Fps:          2,
+		})
+
 		if err != nil {
 			return nil, err
 		}
+
 		audioPath := filepath.Join(root, "extracted.wav")
+
 		audio := helpers.Attempt("Media.extractAudio", func() (string, error) {
-			_, err := client.Media.ExtractAudio(ctx, options.ExtractAudioOptions{Input: clipPath, Output: audioPath})
+			_, err := client.Media.ExtractAudio(ctx, options.ExtractAudioOptions{
+				Input:  clipPath,
+				Output: audioPath,
+			})
+
 			return "ok", err
 		})
-		storyboard, _, err := client.Media.ExportStoryboardVideo(ctx, options.StoryboardVideoOptions{Text: helpers.OSB, ResourceDir: root, Output: filepath.Join(root, "storyboard.mp4"), Width: 320, Height: 180, End: helpers.Ptr(0.1), Fps: helpers.Ptr(2.0)})
+
+		storyboard, _, err := client.Media.ExportStoryboardVideo(
+			ctx,
+			options.StoryboardVideoOptions{
+				Text:        helpers.OSB,
+				ResourceDir: root,
+				Output:      filepath.Join(root, "storyboard.mp4"),
+				Width:       320,
+				Height:      180,
+				End:         helpers.Ptr(0.1),
+				Fps:         helpers.Ptr(2.0),
+			},
+		)
+
 		if err != nil {
 			return nil, err
 		}
+
 		return map[string]any{
 			"info":       info.Format,
 			"frames":     frames.Count,

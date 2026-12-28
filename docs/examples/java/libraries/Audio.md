@@ -31,9 +31,11 @@ public final class Audio {
 
     public static void main(String[] args) throws Exception {
         Path root = Examples.createTempRoot("libraries-audio");
+
         try {
             Path wavPath = root.resolve("tone.wav");
             Examples.writeWav(wavPath);
+
             osb.Storyboarding.createStoryboard(
                     StoryboardOptions.defaults(),
                     generator -> {
@@ -49,9 +51,11 @@ public final class Audio {
                                                                     .path(wavPath.toString())
                                                                     .magnitudes(4)
                                                                     .build());
+
                                             return Examples.map(
                                                     "magnitudes", result.getMagnitudes().size());
                                         });
+
                         Object audioFrequency =
                                 Examples.attempt(
                                         "Audio.getFftFrequency",

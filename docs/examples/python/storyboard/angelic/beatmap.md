@@ -18,7 +18,5 @@ from __future__ import annotations
 
 from pathlib import Path
 
-MAPSET_DIRECTORY = (
-    Path(__file__).resolve().parents[4] / "fixtures" / "storyboards" / "2301567"
-)
+MAPSET_DIRECTORY = Path(__file__).resolve().parents[4] / "fixtures" / "storyboards" / "2301567"
 ```

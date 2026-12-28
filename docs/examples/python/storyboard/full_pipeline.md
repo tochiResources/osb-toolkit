@@ -57,6 +57,7 @@ from osbtk.models import ExportSettings, OptimizeOptions
 def main() -> None:
     storyboard = build_angelic_layer()
     report = client.diagnostics.diagnose_storyboard(storyboard)
+
     exported = client.optimize.optimize_storyboard(
         OptimizeStoryboardOptions(
             storyboard=storyboard,
@@ -64,13 +65,16 @@ def main() -> None:
             exportSettings=ExportSettings(useFloatForTime=False, numberPrecision=4),
         )
     )
+
     parsed = client.parsing.parse_osb(exported.osb)
 
     root_dir = create_temp_root("full-pipeline")
+
     try:
         output_path = root_dir / "2301567.osb"
         output_path.write_text(exported.osb, encoding="utf-8", newline="")
         bytes_written = output_path.stat().st_size
+
         print(
             {
                 "layers": len(storyboard.layers),
@@ -112,16 +116,19 @@ import tempfile
 from pathlib import Path
 
 import helpers  # noqa: F401  (adds packages/python to sys.path)
+
 from osbtk import (
     Generator,
     StoryboardField,
     StoryboardOptions,
     create_storyboard,
 )
+
 from osbtk.models import OsbLayer, Storyboard, StoryboardLayer
 
 from .abstract3d import add_abstract_3d
 from .beatmap import MAPSET_DIRECTORY
+
 from .effects import (
     add_hitobject_follow,
     add_hitobject_highlight,
@@ -131,6 +138,7 @@ from .effects import (
     add_pulses,
     add_trademark,
 )
+
 from .effects.particles import (
     FEATHER_A,
     FEATHER_B,
@@ -139,6 +147,7 @@ from .effects.particles import (
     SLOW_OPTIONS,
     add_particle_effect,
 )
+
 from .particles3d import add_particles_3d
 
 GENERATED_MAPSET_DIRECTORY = Path(tempfile.gettempdir()) / "osbtk-angelic-layer"
@@ -185,6 +194,7 @@ def build_angelic_layer() -> Storyboard:
 
         live = generator.storyboard()
         parts = [live, particle3d, abstract]
+
         order = [
             OsbLayer.BACKGROUND,
             OsbLayer.FAIL,
@@ -192,8 +202,10 @@ def build_angelic_layer() -> Storyboard:
             OsbLayer.FOREGROUND,
             OsbLayer.OVERLAY,
         ]
+
         sprites_by_layer: dict[OsbLayer, list] = {layer: [] for layer in order}
         samples_by_layer: dict[OsbLayer, list] = {layer: [] for layer in order}
+
         for part in parts:
             for layer in part.layers:
                 sprites_by_layer[layer.osb_layer].extend(layer.sprites)
@@ -209,6 +221,7 @@ def build_angelic_layer() -> Storyboard:
             )
             for index, osb_layer in enumerate(order)
         ]
+
         return Storyboard(layers=layers)
 
     return create_storyboard(
@@ -236,8 +249,10 @@ from osbtk import (
     Math,
     StoryboardField,
 )
+
 from osbtk.client.options import WorldGenerateOptions
 from osbtk.client.runtime.scene.world import World
+
 from osbtk.models import (
     BakeOptions,
     Color4,
@@ -260,20 +275,18 @@ def add_abstract_3d(generator: Generator, world: World) -> Storyboard:
     # ## Backdrop
 
     generator.seed(1)
-    background_layer = generator.get_layer2d(
-        "abstract feathers", OsbLayer.BACKGROUND
-    )
+    background_layer = generator.get_layer2d("abstract feathers", OsbLayer.BACKGROUND)
     bg = background_layer.create_sprite("sb/pixel.png", OsbOrigin.CENTRE)
     bg.move(0, Vector2(320, 240))
+
     bg.scale_vec(
         59067,
         Vector2(StoryboardField.WidthWidescreen, StoryboardField.Height),
     )
+
     bg.color(59067, Color4(0.9137547, 0.9137547, 0.9137547, 1))
     bg.fade(117249, 117249 + 1500, 1, 0)
-    depth_overlay = background_layer.create_sprite(
-        "sb/highlight.png", OsbOrigin.CENTRE
-    )
+    depth_overlay = background_layer.create_sprite("sb/highlight.png", OsbOrigin.CENTRE)
     depth_overlay.move(0, Vector2(320, 240))
     depth_overlay.scale(59067, 0.6)
     depth_overlay.color(59067, Color4.White)
@@ -295,9 +308,8 @@ def add_abstract_3d(generator: Generator, world: World) -> Storyboard:
 
         beat_duration = generator.beat_duration_at(59067)
         int_beat = int(Math.trunc(beat_duration))
-        parent_z_at_pulse = Math.lerp(
-            -depth, depth, (103158 - start_time) / duration
-        )
+        parent_z_at_pulse = Math.lerp(-depth, depth, (103158 - start_time) / duration)
+
         parent_position: list[tuple[float, Vector3]] = [
             (start_time, Vector3(0, 0, -depth)),
             (end_time, Vector3(0, 0, depth)),
@@ -305,6 +317,7 @@ def add_abstract_3d(generator: Generator, world: World) -> Storyboard:
             (103316, Vector3(0, 0, -1000)),
             (117022, Vector3(0, 0, -1000)),
         ]
+
         parent_rotation: list[tuple[float, Vector3]] = [
             (start_time, Vector3(Math.radians(-5), Math.radians(-5), 0)),
             (73613, Vector3(Math.radians(-5), Math.radians(-5), 0)),
@@ -320,65 +333,73 @@ def add_abstract_3d(generator: Generator, world: World) -> Storyboard:
         ]
 
         parent = generator.create_node3d(name="parent", layer=OsbLayer.BACKGROUND)
+
         parent.value.position = [
             Keyframe3(time=time, value=[value.x, value.y, value.z])
             for time, value in parent_position
         ]
+
         parent.value.rotation_x = [
-            Keyframe1(time=time, value=value.x)
-            for time, value in parent_rotation
+            Keyframe1(time=time, value=value.x) for time, value in parent_rotation
         ]
+
         parent.value.rotation_y = [
-            Keyframe1(time=time, value=value.y)
-            for time, value in parent_rotation
+            Keyframe1(time=time, value=value.y) for time, value in parent_rotation
         ]
+
         parent.value.rotation_z = [
-            Keyframe1(time=time, value=value.z)
-            for time, value in parent_rotation
+            Keyframe1(time=time, value=value.z) for time, value in parent_rotation
         ]
 
         # ## Feather tunnel objects
 
         objects = generator.get_layer3d("abstract feathers", OsbLayer.BACKGROUND)
         children: list[Node3d] = []
+
         for _object in range(30):
-            delay = generator.random_int(
-                0, int(Math.floor(duration / 2))
-            ).value
+            delay = generator.random_int(0, int(Math.floor(duration / 2))).value
+
             rand1 = Vector2(
                 generator.random_int(-100, 0).value,
                 generator.random_int(-200, 200).value,
             )
+
             rand2 = Vector2(
                 generator.random_int(0, 200).value,
                 generator.random_int(-200, 200).value,
             )
+
             rand3 = Vector2(
                 generator.random_int(-200, -100).value,
                 generator.random_int(-200, 200).value,
             )
+
             _ = generator.random_int(1, 3).value
-            length = generator.random_int(
-                base_length - 200, base_length + 200
-            ).value
+            length = generator.random_int(base_length - 200, base_length + 200).value
+
             start_position = Vector2(
                 generator.random_int(-300, 300).value,
                 generator.random_int(-300, 300).value,
             )
+
             start_position_z = generator.random_int(-depth, depth).value
-            final_feather_count = feathers_count + generator.random_int(
-                -(feathers_count // 2), feathers_count // 2
-            ).value
+
+            final_feather_count = (
+                feathers_count
+                + generator.random_int(-(feathers_count // 2), feathers_count // 2).value
+            )
+
             for index in range(int(final_feather_count)):
                 path = f"sb/feather/feather{generator.random_int(2, 4).value}.png"
                 s_time = delay + start_time + fade_time * index
                 color_num = generator.random_int(0, 2).value
+
                 feather_color = (
-                    Color4(0.21321559, 0.2646741, 0.28693986, 1)
-                    if color_num > 0
-                    else Color4.Black
+                    Color4(0.21321559, 0.2646741, 0.28693986, 1) if color_num > 0 else Color4.Black
                 )
+
                 delta = index / (feathers_count - 1)
+
                 position = Vector3(
                     start_position.x
                     + (
@@ -394,6 +415,7 @@ def add_abstract_3d(generator: Generator, world: World) -> Storyboard:
                     ),
                     start_position_z + index * length,
                 )
+
                 rotation_keys = [
                     Keyframe1(
                         time=start_time,
@@ -404,24 +426,25 @@ def add_abstract_3d(generator: Generator, world: World) -> Storyboard:
                         value=generator.random_int(-1, 1).value,
                     ),
                 ]
+
                 start_scale = (
-                    -generator.random(0.05, 0.5)
-                    if index % 2 == 0
-                    else generator.random(0.05, 0.5)
+                    -generator.random(0.05, 0.5) if index % 2 == 0 else generator.random(0.05, 0.5)
                 )
+
                 end_scale = (
-                    -generator.random(0.05, 0.5)
-                    if index % 2 == 0
-                    else generator.random(0.05, 0.5)
+                    -generator.random(0.05, 0.5) if index % 2 == 0 else generator.random(0.05, 0.5)
                 )
+
                 pulse_base = Math.lerp(
                     start_scale,
                     end_scale,
                     (73158 - start_time) / duration,
                 )
+
                 reset_duration = 50 + 20 * index
                 random_scale_x = generator.random(0.5, 2)
                 random_scale_y = generator.random(0.5, 2)
+
                 scale_keys: list[tuple[float, tuple[float, float]]] = [
                     (start_time, (start_scale, start_scale)),
                     (end_time, (end_scale, end_scale)),
@@ -429,21 +452,26 @@ def add_abstract_3d(generator: Generator, world: World) -> Storyboard:
                     (73176, (random_scale_x, random_scale_y)),
                     (73176 + reset_duration, (pulse_base, pulse_base)),
                 ]
+
                 feather_rgba = [
                     feather_color.r,
                     feather_color.g,
                     feather_color.b,
                     feather_color.a,
                 ]
+
                 blue_rgba = [0.2549, 0.4118, 0.8824, 1]
+
                 color_keys: list[tuple[float, list[float]]] = [
                     (0, feather_rgba),
                     (73158, feather_rgba),
                     (73176, blue_rgba),
                     (73176 + reset_duration, feather_rgba),
                 ]
+
                 if index >= generator.random_int(0, final_feather_count).value:
                     pulse_reset = Math.trunc(beat_duration / 8)
+
                     for time in range(int(start_time), int(end_time), int_beat):
                         if time >= 88158:
                             continue
@@ -454,36 +482,41 @@ def add_abstract_3d(generator: Generator, world: World) -> Storyboard:
                             end_scale,
                             (time - start_time) / duration,
                         )
+
                         scale_keys.append((time, (base, base)))
                         scale_keys.append((time + 18, (base + 0.03, base + 0.03)))
-                        scale_keys.append(
-                            (time + 18 + pulse_reset, (base, base))
-                        )
+                        scale_keys.append((time + 18 + pulse_reset, (base, base)))
                 scale_keys.sort(key=lambda key: key[0])
 
                 child = objects.create_sprite(path, 4)
+
                 child.value.position = [
                     Keyframe3(
                         time=s_time,
                         value=[position.x, position.y, position.z],
                     )
                 ]
+
                 child.value.scale = [
                     Keyframe3(time=time, value=[value[0], value[1], 1])
                     for time, value in scale_keys
                 ]
+
                 child.value.sprite_rotation = rotation_keys
+
                 child.value.color = [
-                    Keyframe4(time=time, value=list(value))
-                    for time, value in color_keys
+                    Keyframe4(time=time, value=list(value)) for time, value in color_keys
                 ]
+
                 child.value.opacity = [
                     Keyframe1(time=s_time, value=0),
                     Keyframe1(time=s_time + fade_time, value=1),
                 ]
+
                 children.append(Node3d.from_dict(child.value.to_dict()))
 
         root = parent.add_children(children)
+
         scene_world = world.add_scene(
             Scene(
                 scene3d=Scene3d(
@@ -491,19 +524,21 @@ def add_abstract_3d(generator: Generator, world: World) -> Storyboard:
                 )
             )
         )
+
         camera = generator.create_camera3d(name="abstract feathers camera")
+
         camera.value.position = [
             Keyframe3(time=start_time, value=[0, 0, 4000]),
             Keyframe3(time=end_time, value=[0, 0, 4000]),
         ]
+
         camera.value.near_clip = [Keyframe1(time=start_time, value=1000)]
         camera.value.near_fade = [Keyframe1(time=start_time, value=3000)]
         camera.value.far_fade = [Keyframe1(time=start_time, value=700000)]
         camera.value.far_clip = [Keyframe1(time=start_time, value=800000)]
         camera.value.resolution = [1366, 768]
-        with_camera = scene_world.add_camera(
-            camera=SceneCameraValue(camera3d=camera.value)
-        )
+        with_camera = scene_world.add_camera(camera=SceneCameraValue(camera3d=camera.value))
+
         return with_camera.generate(
             WorldGenerateOptions(
                 options=BakeOptions(
@@ -532,9 +567,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-MAPSET_DIRECTORY = (
-    Path(__file__).resolve().parents[4] / "fixtures" / "storyboards" / "2301567"
-)
+MAPSET_DIRECTORY = Path(__file__).resolve().parents[4] / "fixtures" / "storyboards" / "2301567"
 ```
 
 ### [`python/storyboard/angelic/effects/__init__.py`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/python/storyboard/angelic/effects/__init__.py)
@@ -573,6 +606,7 @@ Mirrors the Storybrew HitobjectFollow effect: each time window turns the active 
 from __future__ import annotations
 
 from osbtk import Generator, Math, OsuPlayfield
+
 from osbtk.models import (
     Color4,
     HitObject,
@@ -584,9 +618,7 @@ from osbtk.models import (
 )
 
 
-def add_hitobject_follow(
-    generator: Generator, hit_objects: list[HitObject]
-) -> None:
+def add_hitobject_follow(generator: Generator, hit_objects: list[HitObject]) -> None:
     generator.seed(0)
     layer = generator.get_layer2d("spotlights follow", OsbLayer.BACKGROUND)
 
@@ -606,11 +638,13 @@ def add_hitobject_follow(
                 continue
 
             fade_out_disabled = hit.end_time < end_time - fade_out_threshold
+
             next_hit = (
                 None
                 if not fade_out_disabled or index == len(hit_objects) - 1
                 else hit_objects[index + 1]
             )
+
             real_end = (
                 next_hit.start_time
                 if next_hit is not None
@@ -620,19 +654,17 @@ def add_hitobject_follow(
             path = (
                 paths[generator.random_int(0, len(paths)).value]
                 if paths
-                else f"sb/spotlight{generator.random_int(0, 3).value}.png".replace(
-                    "0", ""
-                )
+                else f"sb/spotlight{generator.random_int(0, 3).value}.png".replace("0", "")
             )
+
             sprite = layer.create_sprite(path, OsbOrigin.CENTRE)
             sprite.move(0, Vector2(hit.x, hit.y))
 
             sprite.scale(
                 hit.start_time,
-                fixed_scale
-                if fixed_scale > 0
-                else (4 if path.endswith("spotlight.png") else 2),
+                fixed_scale if fixed_scale > 0 else (4 if path.endswith("spotlight.png") else 2),
             )
+
             sprite.fade(
                 OsbEasing.INSINE,
                 hit.start_time,
@@ -647,16 +679,16 @@ def add_hitobject_follow(
             else:
                 sprite.color(hit.start_time, Color4.Black)
 
-            sprite.rotate(
-                hit.start_time, Math.radians(generator.random(-70, 70))
-            )
+            sprite.rotate(hit.start_time, Math.radians(generator.random(-70, 70)))
 
             if hit.kind == HitObjectKind.SLIDER:
                 timestep = generator.beat_duration_at(hit.start_time) / 8
                 time = hit.start_time
+
                 while True:
                     segment_end = time + timestep
                     complete = hit.end_time - segment_end < 5
+
                     if complete:
                         segment_end = hit.end_time
                     sprite.move(
@@ -665,6 +697,7 @@ def add_hitobject_follow(
                         OsuPlayfield.hit_object_position_at(hit, time),
                         OsuPlayfield.hit_object_position_at(hit, segment_end),
                     )
+
                     if complete:
                         break
                     time += timestep
@@ -691,25 +724,18 @@ follow(94522, 95317, 200, 0.8, 0.02, False)
 follow(95431, 96795, 200, 0.8, 0.02, False, ["sb/spotlight.png"], 2)
 
 offset = 14545
-follow(
-    91795 + offset, 92590 + offset, 200, 0.8, 0.02, False, ["sb/spotlight.png"], 2
-)
-follow(
-    92704 + offset, 93499 + offset, 200, 0.8, 0.02, False, ["sb/spotlight.png"], 2
-)
-follow(
-    93613 + offset, 94408 + offset, 200, 0.8, 0.02, False, ["sb/spotlight.png"], 2
-)
+follow(91795 + offset, 92590 + offset, 200, 0.8, 0.02, False, ["sb/spotlight.png"], 2)
+follow(92704 + offset, 93499 + offset, 200, 0.8, 0.02, False, ["sb/spotlight.png"], 2)
+follow(93613 + offset, 94408 + offset, 200, 0.8, 0.02, False, ["sb/spotlight.png"], 2)
 follow(94522 + offset, 95317 + offset, 200, 0.8, 0.02, False)
-follow(
-    95431 + offset, 96795 + offset, 200, 0.8, 0.02, False, ["sb/spotlight.png"], 2
-)
+follow(95431 + offset, 96795 + offset, 200, 0.8, 0.02, False, ["sb/spotlight.png"], 2)
 ```
 
 Post-kiai passage and outro.
 
 ```python
 follow(262704, 284522, 50, 0.8, 0.04, False, ["sb/spotlight.png"], 3, 150)
+
 follow(
     284522,
     285885,
@@ -719,6 +745,7 @@ follow(
     False,
     ["sb/spotlight1.png", "sb/spotlight2.png"],
 )
+
 follow(285885, 291795, 50, 0.8, 0.04, False, ["sb/spotlight.png"], 3, 150)
 ```
 
@@ -732,6 +759,7 @@ Mirrors the Storybrew HitObjectHighlight effect: one spotlight sprite per sectio
 from __future__ import annotations
 
 from osbtk import Generator, OsuPlayfield
+
 from osbtk.models import (
     Color4,
     HitObject,
@@ -742,9 +770,7 @@ from osbtk.models import (
 )
 
 
-def add_hitobject_highlight(
-    generator: Generator, hit_objects: list[HitObject]
-) -> None:
+def add_hitobject_highlight(generator: Generator, hit_objects: list[HitObject]) -> None:
     generator.seed(0)
     layer = generator.get_layer2d("spotlights highlight", OsbLayer.FOREGROUND)
 
@@ -777,14 +803,11 @@ def add_hitobject_highlight(
                 if hit.start_time < start_time - 5 or end_time - 5 <= hit.start_time:
                     continue
 
-            offset = (
-                hit.stack_offset
-                if hit.stack_offset is not None
-                else Vector2(0, 0)
-            )
+            offset = hit.stack_offset if hit.stack_offset is not None else Vector2(0, 0)
 
             def position_at(time: float) -> Vector2:
                 position = OsuPlayfield.hit_object_position_at(hit, time)
+
                 return Vector2(
                     position.x + offset.x,
                     position.y + offset.y,
@@ -793,11 +816,11 @@ def add_hitobject_highlight(
             if hit.kind == HitObjectKind.SLIDER:
                 timestep = generator.beat_duration_at(hit.start_time) / 16
                 time = hit.start_time
+
                 while True:
                     complete = hit.end_time - (time + timestep) < 5
-                    positions[time] = position_at(
-                        hit.end_time if complete else time + timestep
-                    )
+                    positions[time] = position_at(hit.end_time if complete else time + timestep)
+
                     if complete:
                         break
                     time += timestep
@@ -805,6 +828,7 @@ def add_hitobject_highlight(
                 positions[hit.start_time] = position_at(hit.start_time)
 
         keys = sorted(positions.items(), key=lambda item: item[0])
+
         for index in range(len(keys) - 1):
             ta, pa = keys[index]
             tb, pb = keys[index + 1]
@@ -821,6 +845,7 @@ Each line is a text node whose letters are animated independently on the beat, r
 from __future__ import annotations
 
 from osbtk import Generator
+
 from osbtk.models import (
     OsbEasing,
     OsbOrigin,
@@ -837,6 +862,7 @@ def add_lyrics(generator: Generator) -> None:
     section_start = 117249
     section_end = 204522
     lyrics_beat = int(generator.beat_duration_at(168158))
+
     lines = [
         ("beatmap : lince cosmico", 200),
         ("storyboard : tochiii", 260),
@@ -844,6 +870,7 @@ def add_lyrics(generator: Generator) -> None:
     ]
 
     pulse_times = [160886, 162022, 162476, 162704, 164522, 166340, 167476]
+
     for time in range(168158, 174295, lyrics_beat):
         pulse_times.append(time)
 
@@ -856,8 +883,10 @@ def add_lyrics(generator: Generator) -> None:
             anchor=OsbOrigin.CENTRE,
             directory="sb/lyrics",
         )
+
         node.fade(section_start, section_start + 100, 0, 1)
         node.fade(section_end - 100, section_end, 1, 0)
+
         node.move(
             OsbEasing.OUTSINE,
             section_start,
@@ -867,8 +896,10 @@ def add_lyrics(generator: Generator) -> None:
         )
 
         letter_count = len(node.value.children or [])
+
         for index in range(letter_count):
             letter = node.get_child(index)
+
             for base in pulse_times:
                 letter.scale(OsbEasing.OUTEXPO, base + 13, base + 143, 2.5, 1)
 ```
@@ -911,12 +942,11 @@ def add_main(generator: Generator) -> None:
 
     # ## Builders
 
-    def background(
-        start: float, end: float, opacity: float = 1, fade_out: bool = True
-    ) -> None:
+    def background(start: float, end: float, opacity: float = 1, fade_out: bool = True) -> None:
         sprite = generator.get_layer2d("bg", OsbLayer.BACKGROUND).create_sprite(
             "sb/bg.jpg", OsbOrigin.CENTRE
         )
+
         sprite.move(0, Vector2(320, 240))
         scale = StoryboardField.Height / 1080
         real_fade_time = fade_time if fade_out else 0
@@ -932,12 +962,12 @@ def add_main(generator: Generator) -> None:
         layer_name: str = "girl",
         fade_out: bool = True,
     ) -> None:
-        osb_layer = (
-            OsbLayer.FOREGROUND if layer_name == "girl" else OsbLayer.BACKGROUND
-        )
+        osb_layer = OsbLayer.FOREGROUND if layer_name == "girl" else OsbLayer.BACKGROUND
+
         sprite = generator.get_layer2d(layer_name, osb_layer).create_sprite(
             "sb/girl_faded.png", OsbOrigin.BOTTOMCENTRE
         )
+
         sprite.move(0, Vector2(0, 0))
         scale = (StoryboardField.Height / 901) * 0.88
         real_fade_time = fade_time if fade_out else 0
@@ -956,17 +986,20 @@ def add_main(generator: Generator) -> None:
         flicker_intensity: float = 1.5,
         fade_out: bool = True,
     ) -> None:
-        sprite = generator.get_layer2d(
-            "flare center", OsbLayer.FOREGROUND
-        ).create_sprite("sb/flare1.jpg", OsbOrigin.CENTRE)
+        sprite = generator.get_layer2d("flare center", OsbLayer.FOREGROUND).create_sprite(
+            "sb/flare1.jpg", OsbOrigin.CENTRE
+        )
+
         sprite.move(0, Vector2(0, 0))
         real_fade_time = fade_time if fade_out else 0
         sprite.additive(start, end + real_fade_time)
         sprite.rotate(start, end, 0, Math.PI * 2)
+
         if flicker:
             time_step = int(generator.beat_duration_at(start))
             flicker_end = 319295 if end - fade_time > 319295 else end - fade_time
             time = start
+
             while time < flicker_end:
                 sprite.fade(time, time + time_step, opacity, opacity / flicker_intensity)
                 time += time_step
@@ -982,9 +1015,11 @@ def add_main(generator: Generator) -> None:
         length = end - start
         beat_duration = generator.beat_duration_at(start)
         loop_count = max(1, Math.floor(length / beat_duration))
-        sprite = generator.get_layer2d(
-            "flare highlight", OsbLayer.OVERLAY
-        ).create_sprite("sb/flare2.jpg", OsbOrigin.CENTRE)
+
+        sprite = generator.get_layer2d("flare highlight", OsbLayer.OVERLAY).create_sprite(
+            "sb/flare2.jpg", OsbOrigin.CENTRE
+        )
+
         sprite.move(0, Vector2(0, 0))
         sprite.additive(start, end)
         sprite.start_loop_group(loop_count, startTime=start)
@@ -1003,38 +1038,39 @@ def add_main(generator: Generator) -> None:
         layer_name: str = "smoke bottom",
     ) -> None:
         duration = end - start
-        osb_layer = (
-            OsbLayer.OVERLAY if layer_name == "smoke top" else OsbLayer.BACKGROUND
-        )
+        osb_layer = OsbLayer.OVERLAY if layer_name == "smoke top" else OsbLayer.BACKGROUND
         target = generator.get_layer2d(layer_name, osb_layer)
+
         for _ in range(cloud_count):
             random_fade = generator.random(0.05, 0.2) * opacity
             randomize_scale = generator.random(0.8, 1.5)
+
             random_start_time = generator.random_int(
                 int(start), int(start + Math.floor(duration / 2))
             ).value
+
             random_end_time = generator.random_int(
                 int(random_start_time + 10000),
-                int(
-                    random_start_time
-                    + 10000
-                    + Math.floor(duration / divider)
-                ),
+                int(random_start_time + 10000 + Math.floor(duration / divider)),
             ).value
+
             sprite = target.create_sprite(
                 f"sb/smoke/s{generator.random_int(0, 8).value}.png",
                 OsbOrigin.CENTRE,
             )
+
             sprite.move(0, Vector2(0, 0))
             sprite.additive(random_start_time, random_end_time)
             sprite.color(random_start_time, Color4(0.5266665, 0.8390663, 1, 1))
             sprite.scale(random_start_time, scale * randomize_scale)
             sprite.fade(random_start_time, random_start_time + 2000, 0, random_fade)
+
             if random_end_time < end:
                 sprite.fade(random_end_time - 2000, random_end_time, random_fade, 0)
             else:
                 sprite.fade(end, end + 1000, random_fade, 0)
             y = generator.random_int(300, 500).value
+
             sprite.move(
                 random_start_time,
                 random_end_time,
@@ -1042,15 +1078,15 @@ def add_main(generator: Generator) -> None:
                 Vector2(generator.random_int(-107, 747).value, y),
             )
 
-    def vignette(
-        start: float, end: float, fade_in_time: float, fade_out_time: float
-    ) -> None:
+    def vignette(start: float, end: float, fade_in_time: float, fade_out_time: float) -> None:
         sprite = generator.get_layer2d("vignette", OsbLayer.OVERLAY).create_sprite(
             "sb/vignette.png", OsbOrigin.CENTRE
         )
+
         sprite.move(0, Vector2(320, 240))
         sprite.fade(start, start + fade_in_time, 0, vignette_opacity)
         sprite.fade(end - fade_out_time, end, vignette_opacity, 0)
+
         sprite.scale_vec(
             start,
             Vector2(
@@ -1063,27 +1099,30 @@ def add_main(generator: Generator) -> None:
         light_count = 4
         length = end - start
         duration = generator.random_int(8000, 16000).value
+
         for index in range(light_count):
             pos_x = Math.trunc(godrays_width / light_count)
             pos_x_offset = abs(854 - godrays_width) / 2
+
             rotation_start = Math.radians(
                 90 + generator.random_int(-godrays_angle, godrays_angle).value
             )
+
             rotation_end = Math.radians(
                 90 + generator.random_int(-godrays_angle * 2, godrays_angle).value
             )
-            sprite = generator.get_layer2d(
-                layer_name, OsbLayer.FOREGROUND
-            ).create_sprite("sb/godray.png", OsbOrigin.CENTRELEFT)
+
+            sprite = generator.get_layer2d(layer_name, OsbLayer.FOREGROUND).create_sprite(
+                "sb/godray.png", OsbOrigin.CENTRELEFT
+            )
+
             sprite.move(0, Vector2(pos_x_offset + pos_x * index, -50))
             sprite.scale_vec(start, Vector2(0.5 * 1.5, 1 * 1.5))
             sprite.additive(start, end)
             sprite.fade(start, start + fade_time, 0, 0.35)
             sprite.fade(end - fade_time, end, 0.35, 0)
             sprite.color(start, Color4.White)
-            sprite.start_loop_group(
-                int(Math.trunc(length / duration)), startTime=start
-            )
+            sprite.start_loop_group(int(Math.trunc(length / duration)), startTime=start)
             sprite.rotate(OsbEasing.INOUTSINE, 0, duration / 2, rotation_start, rotation_end)
             sprite.rotate(OsbEasing.INOUTSINE, duration / 2, duration, rotation_end, rotation_start)
             sprite.end_group()
@@ -1121,6 +1160,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 
 from osbtk import Generator, Math, Origin, client
+
 from osbtk.models import (
     Color4,
     OsbEasing,
@@ -1239,6 +1279,7 @@ def add_particle_effect(
     if seed is not None:
         generator.seed(seed)
     audio_duration = generator.audio_duration()
+
     if audio_duration > 0:
         end = min(end, audio_duration)
     start = min(start, end)
@@ -1249,37 +1290,41 @@ def add_particle_effect(
     loop_count = max(1, int(Math.floor(duration / options.lifetime)))
     layer_name = options.layer_name or options.osb_layer.value
     layer = generator.get_layer2d(layer_name, options.osb_layer)
+
     for index in range(options.particle_count):
         spawn_angle = generator.random(0, Math.PI * 2)
-        spawn_distance = (
-            Math.sqrt(generator.random(0, 1)) * options.spawn_spread
-        )
+        spawn_distance = Math.sqrt(generator.random(0, 1)) * options.spawn_spread
+
         speed = (
-            options.speed * generator.random(0.5, 1.5)
-            if options.varying_speed
-            else options.speed
+            options.speed * generator.random(0.5, 1.5) if options.varying_speed else options.speed
         )
+
         move_angle = Math.radians(
-            options.angle
-            + generator.random(-options.angle_spread, options.angle_spread) * 0.5
+            options.angle + generator.random(-options.angle_spread, options.angle_spread) * 0.5
         )
+
         move_distance = speed * options.lifetime * 0.001
         sprite_rotation = move_angle + Math.radians(options.rotation)
+
         start_position = Vector2(
             options.spawn_origin.x + Math.cos(spawn_angle) * spawn_distance,
             options.spawn_origin.y + Math.sin(spawn_angle) * spawn_distance,
         )
+
         end_position_real = Vector2(
             start_position.x + Math.cos(move_angle) * move_distance,
             start_position.y + Math.sin(move_angle) * move_distance,
         )
+
         end_position = Vector2(
             end_position_real.x,
             Math.clamp(end_position_real.y, options.cutoff_at_y, 1000),
         )
+
         loop_duration = duration / loop_count
         start_time = start + (index * loop_duration) / options.particle_count
         end_time = start_time + loop_duration * loop_count
+
         if options.feather:
             scale = Vector2(
                 options.scale.x * generator.random(0.5, 1.5),
@@ -1288,37 +1333,31 @@ def add_particle_effect(
         else:
             shift = generator.random(0.5, 1.2)
             scale = Vector2(options.scale.x * shift, options.scale.y * shift)
-        feather_index = (
-            generator.random_int(1, 4).value if options.feather else 0
-        )
+        feather_index = generator.random_int(1, 4).value if options.feather else 0
         flip_h = generator.random_int(0, 20).value if options.feather else 0
-        path = (
-            f"sb/feather/feather{feather_index}.png"
-            if options.feather
-            else options.path
-        )
+        path = f"sb/feather/feather{feather_index}.png" if options.feather else options.path
         bitmap = client.image.info(str(MAPSET_DIRECTORY / path))
-        origin_vector = Origin.get_origin_vector(
-            options.origin, bitmap.width, bitmap.height
-        )
+        origin_vector = Origin.get_origin_vector(options.origin, bitmap.width, bitmap.height)
         size = Vector2(bitmap.width * scale.x, bitmap.height * scale.y)
         visible = False
         time = 0
+
         while time < loop_duration:
             progress = 0 if loop_duration == 0 else time / loop_duration
+
             position = Vector2(
                 Math.lerp(start_position.x, end_position.x, progress),
                 Math.lerp(start_position.y, end_position.y, progress),
             )
-            if Origin.in_screen_bounds(
-                position, size, sprite_rotation, origin_vector
-            ):
+
+            if Origin.in_screen_bounds(position, size, sprite_rotation, origin_vector):
                 visible = True
                 break
             time += 200
         if not visible:
             continue
         color = options.color
+
         if options.color_variance > 0:
             variance = Math.clamp(options.color_variance, 0, 1)
             hsba = client.color.to_hsl(color)
@@ -1326,6 +1365,7 @@ def add_particle_effect(
             s_max = min(s_min + variance, 1)
             v_min = max(0, hsba.z - variance * 0.5)
             v_max = min(v_min + variance, 1)
+
             color = client.color.from_hsl(
                 Vector4(
                     x=hsba.x,
@@ -1336,6 +1376,7 @@ def add_particle_effect(
             )
         sprite = layer.create_sprite(path, options.origin)
         sprite.move(0, Vector2(0, 0))
+
         if options.feather:
             if sprite_rotation != 0:
                 sprite.rotate(
@@ -1384,10 +1425,12 @@ def add_phyllotaxis(generator: Generator) -> None:
     end_time = 291795
     bg = layer.create_sprite("sb/pixel.png", OsbOrigin.CENTRE)
     bg.move(0, Vector2(320, 240))
+
     bg.scale_vec(
         start_time,
         Vector2(StoryboardField.WidthWidescreen, StoryboardField.Height),
     )
+
     bg.fade(start_time, start_time + 150, 0, 1)
     bg.fade(end_time, end_time + 1500, 1, 0)
     overlay = layer.create_sprite("sb/highlight.png", OsbOrigin.CENTRE)
@@ -1401,30 +1444,32 @@ def add_phyllotaxis(generator: Generator) -> None:
 
     duration = end_time - start_time
     smoothness = 5000
+
     for _ in range(15):
-        start = start_time + generator.random_int(
-            0, int(Math.floor(duration / 6))
-        ).value
-        end = end_time - generator.random_int(
-            0, int(Math.floor(duration / 6))
-        ).value
+        start = start_time + generator.random_int(0, int(Math.floor(duration / 6))).value
+        end = end_time - generator.random_int(0, int(Math.floor(duration / 6))).value
         count = generator.random_int(40, 70).value
         angle = generator.random(-5.0, 6.0)
         angle_radians = Math.radians(angle)
         spacing = generator.random_int(5, 20).value
+
         center = Vector2(
             generator.random_int(100, 600).value,
             generator.random_int(50, 430).value,
         )
+
         points: list[list[tuple[float, Vector2]]] = [[] for _ in range(count)]
         opposite_angle = angle <= 0
         angle_step = 0.000001
+
         for index in range(count):
             radius = spacing * Math.sqrt(index)
             t = start
+
             while t < end:
                 theta = index * (angle_radians + angle_step * (start - t))
                 actual = -theta if opposite_angle else theta
+
                 points[index].append(
                     (
                         t,
@@ -1434,39 +1479,44 @@ def add_phyllotaxis(generator: Generator) -> None:
                         ),
                     )
                 )
+
                 t += smoothness
         for index in range(count):
-            path = (
-                f"sb/feather/feather{generator.random_int(2, 4).value}.png"
-            )
+            path = f"sb/feather/feather{generator.random_int(2, 4).value}.png"
             sprite = layer.create_sprite(path, OsbOrigin.CENTRE)
             sprite.move(0, Vector2(0, 0))
             time_per_sprite = 10
+
             sprite.fade(
                 start + time_per_sprite * index - 200,
                 start + time_per_sprite * index,
                 0,
                 1,
             )
+
             sprite.fade(
                 end - time_per_sprite * index - 200,
                 end - time_per_sprite * index,
                 1,
                 0,
             )
+
             frames = points[index]
+
             for frame in range(len(frames) - 1):
                 a_time, a_pos = frames[frame]
                 b_time, b_pos = frames[frame + 1]
                 sprite.move(a_time, b_time, a_pos, b_pos)
             scale_multiplier = generator.random(0.1, 1)
             real_scaling = generator.random(0.03, 0.3)
+
             sprite.scale(
                 start + time_per_sprite * index,
                 start + time_per_sprite * index + 200,
                 0.03 * scale_multiplier,
                 real_scaling * scale_multiplier,
             )
+
             rotation_angle = generator.random(0, 360)
             rotation_radians = Math.radians(rotation_angle)
             sprite.rotate(start, end, rotation_radians, rotation_radians)
@@ -1505,6 +1555,7 @@ def add_pulses(generator: Generator) -> None:
         for hit in hits:
             sprite = layer.create_sprite("sb/pixel.png", OsbOrigin.CENTRE)
             sprite.move(0, Vector2(320, 240))
+
             if color.r != 1 or color.g != 1 or color.b != 1:
                 sprite.color(hit, color)
             if additive:
@@ -1523,6 +1574,7 @@ def add_pulses(generator: Generator) -> None:
         for hit in hits:
             sprite = layer.create_sprite("sb/pixel.png", OsbOrigin.CENTRE)
             sprite.move(0, Vector2(320, 240))
+
             if color.r != 1 or color.g != 1 or color.b != 1:
                 sprite.color(hit, color)
             if additive:
@@ -1533,6 +1585,7 @@ def add_pulses(generator: Generator) -> None:
     # ## Pulse schedule
 
     beat_duration = int(generator.beat_duration_at(204522))
+
     pulse_out(
         pulses_layer,
         [73613, 88158, 103158, 219067, 233613, 248158, 277249, 291795],
@@ -1540,6 +1593,7 @@ def add_pulses(generator: Generator) -> None:
         0.35,
         antique_white,
     )
+
     pulse_in(pulses_layer, [117249], 500, 0.35, antique_white)
     pulse_out(pulses_layer, [117249], 3000, 0.35, antique_white)
     pulse_out(pulses_layer, [175431], 5000, 0.15, antique_white)
@@ -1581,16 +1635,16 @@ def add_trademark(generator: Generator) -> None:
     mask.move(0, Vector2(0, 0))
     mask2 = layer.create_sprite("sb/trademark/p.png", OsbOrigin.CENTRE)
     mask2.move(0, Vector2(0, 0))
+
     generator.get_layer("trademark", OsbLayer.BACKGROUND).create_sample(
-        CreateSampleOptions(
-            path="sb/trademark/voicetag2.ogg", time=start_time - 10000, volume=90
-        )
+        CreateSampleOptions(path="sb/trademark/voicetag2.ogg", time=start_time - 10000, volume=90)
     )
 
     bg.scale_vec(
         start_time - 10000,
         Vector2(StoryboardField.WidthWidescreen, StoryboardField.Height),
     )
+
     bg.fade(start_time - 10000, start_time - 9000, 0, 1)
     bg.fade(start_time - 800, start_time, 1, 0)
     position = Vector2(320, 240)
@@ -1608,48 +1662,48 @@ def add_trademark(generator: Generator) -> None:
 
     s_time = start_time - 9000
     stop = start_time - 7200
-    particle_layer = generator.get_layer2d(
-        "trademark particles", OsbLayer.BACKGROUND
-    )
+    particle_layer = generator.get_layer2d("trademark particles", OsbLayer.BACKGROUND)
+
     for _ in range(50):
-        sprite = particle_layer.create_sprite(
-            "sb/trademark/c.png", OsbOrigin.CENTRE
-        )
+        sprite = particle_layer.create_sprite("sb/trademark/c.png", OsbOrigin.CENTRE)
         sprite.move(0, Vector2(0, 0))
         radius_start = generator.random_int(600, 854).value
         radius_end = generator.random_int(200, 400).value
         angle = generator.random(0, Math.PI * 2)
+
         start_pos = Vector2(
             320 + Math.cos(angle) * radius_start,
             240 + Math.sin(angle) * radius_start,
         )
+
         center = Vector2(320 + Math.cos(angle), 240 + Math.sin(angle))
+
         end_pos = Vector2(
             320 + Math.cos(angle) * radius_end,
             240 + Math.sin(angle) * radius_end,
         )
+
         fade = generator.random(0.2, 1)
         scale = generator.random(0.1, 0.5)
         delay = generator.random_int(0, 2000).value
         sprite.scale(s_time - 1000, scale)
+
         sprite.scale(
             min(s_time + delay, stop),
             stop,
             scale,
             scale * generator.random(1.5, 4),
         )
+
         sprite.scale(stop, scale)
         sprite.color(s_time - 1000, Color4.Black)
         sprite.move(OsbEasing.OUTSINE, s_time - 1000, s_time + delay, start_pos, center)
         sprite.move(OsbEasing.OUTELASTIC, stop, stop + 2000, center, end_pos)
-        sprite.fade(
-            s_time - generator.random_int(500, 1000).value, s_time, 0, fade
-        )
+        sprite.fade(s_time - generator.random_int(500, 1000).value, s_time, 0, fade)
         sprite.fade(start_time - 1300, start_time - 800, fade, 0)
         mask.rotate(stop + 1400, Math.radians(20))
-        mask.scale_vec(
-            stop + 1400, Vector2(30, logo_height * 0.5 + 30)
-        )
+        mask.scale_vec(stop + 1400, Vector2(30, logo_height * 0.5 + 30))
+
         mask.move(
             OsbEasing.INOUTEXPO,
             stop + 1400,
@@ -1657,10 +1711,10 @@ def add_trademark(generator: Generator) -> None:
             Vector2(320 + logo_width / 2.7, 235),
             Vector2(320 - logo_width / 2.7, 235),
         )
+
         mask2.rotate(stop + 2500, Math.radians(100))
-        mask2.scale_vec(
-            stop + 2500, Vector2(30, logo_width * 0.5 + 30)
-        )
+        mask2.scale_vec(stop + 2500, Vector2(30, logo_width * 0.5 + 30))
+
         mask2.move(
             OsbEasing.INOUTEXPO,
             stop + 2500,
@@ -1684,8 +1738,10 @@ from osbtk import (
     Math,
     StoryboardField,
 )
+
 from osbtk.client.options import WorldGenerateOptions
 from osbtk.client.runtime.scene.world import World
+
 from osbtk.models import (
     BakeOptions,
     Color4,
@@ -1713,6 +1769,7 @@ def build_particles_world(generator: Generator, world: World) -> Storyboard:
     end_time = 204522
     depth = 50000
     count = 700
+
     parent_z_keys: list[tuple[float, float]] = [
         (start_time, -depth),
         (start_time + 10000, -depth + 50000),
@@ -1722,7 +1779,9 @@ def build_particles_world(generator: Generator, world: World) -> Storyboard:
         (179067, -(depth * 2)),
         (end_time, depth * 10),
     ]
+
     duration = end_time - start_time
+
     parent_position: list[tuple[float, Vector3]] = [
         (
             time,
@@ -1734,6 +1793,7 @@ def build_particles_world(generator: Generator, world: World) -> Storyboard:
         )
         for time, z in parent_z_keys
     ]
+
     parent_rotation: list[tuple[float, Vector3]] = [
         (start_time, Vector3(0, 0, Math.radians(70))),
         (202704, Vector3(0, 0, 0)),
@@ -1741,16 +1801,19 @@ def build_particles_world(generator: Generator, world: World) -> Storyboard:
     ]
 
     parent = generator.create_node3d(name="particle group", layer=OsbLayer.BACKGROUND)
+
     parent.value.position = [
-        Keyframe3(time=time, value=[value.x, value.y, value.z])
-        for time, value in parent_position
+        Keyframe3(time=time, value=[value.x, value.y, value.z]) for time, value in parent_position
     ]
+
     parent.value.rotation_x = [
         Keyframe1(time=time, value=value.x) for time, value in parent_rotation
     ]
+
     parent.value.rotation_y = [
         Keyframe1(time=time, value=value.y) for time, value in parent_rotation
     ]
+
     parent.value.rotation_z = [
         Keyframe1(time=time, value=value.z) for time, value in parent_rotation
     ]
@@ -1770,6 +1833,7 @@ def build_particles_world(generator: Generator, world: World) -> Storyboard:
         for _ in range(particle_count):
             scale_value = generator.random(0.1, 0.6)
             end_factor = generator.random_int(2, 5).value
+
             scale = [
                 (189976, Vector3(scale_value, scale_value, 1)),
                 (
@@ -1781,6 +1845,7 @@ def build_particles_world(generator: Generator, world: World) -> Storyboard:
                     ),
                 ),
             ]
+
             fade_in_end = (
                 start
                 + particles_fade_in
@@ -1789,34 +1854,34 @@ def build_particles_world(generator: Generator, world: World) -> Storyboard:
                     int(particles_fade_in * 4),
                 ).value
             )
+
             opacity_value = generator.random(0.7, 1)
+
             opacity = [
                 (start, 0.0),
                 (fade_in_end, opacity_value),
             ]
+
             position = Vector3(
                 generator.random_int(-3000, 3000).value,
                 generator.random_int(-3000, 3000).value,
-                generator.random_int(
-                    int(initial_depth_min), int(initial_depth_max)
-                ).value,
+                generator.random_int(int(initial_depth_min), int(initial_depth_max)).value,
             )
-            child = particle_layer.create_sprite(
-                "sb/p2.png", 4, additive=True
-            )
+
+            child = particle_layer.create_sprite("sb/p2.png", 4, additive=True)
+
             child.value.position = [
                 Keyframe3(
                     time=start,
                     value=[position.x, position.y, position.z],
                 )
             ]
+
             child.value.scale = [
-                Keyframe3(time=time, value=[value.x, value.y, value.z])
-                for time, value in scale
+                Keyframe3(time=time, value=[value.x, value.y, value.z]) for time, value in scale
             ]
-            child.value.opacity = [
-                Keyframe1(time=time, value=value) for time, value in opacity
-            ]
+
+            child.value.opacity = [Keyframe1(time=time, value=value) for time, value in opacity]
             child.value.additive = True
             child.value.rotation_mode = LegacyAxis.FIXED
             particle_children.append(Node3d.from_dict(child.value.to_dict()))
@@ -1834,6 +1899,7 @@ def build_particles_world(generator: Generator, world: World) -> Storyboard:
     particles(195431, -(depth * 10), -(depth * 9), 50, count // 4)
 
     root = parent.add_children(particle_children)
+
     scene_world = world.add_scene(
         Scene(
             scene3d=Scene3d(
@@ -1841,19 +1907,21 @@ def build_particles_world(generator: Generator, world: World) -> Storyboard:
             )
         )
     )
+
     camera = generator.create_camera3d(name="particles camera")
+
     camera.value.position = [
         Keyframe3(time=start_time, value=[0, 0, 4000]),
         Keyframe3(time=end_time, value=[0, 0, 4000]),
     ]
+
     camera.value.near_clip = [Keyframe1(time=start_time, value=500)]
     camera.value.near_fade = [Keyframe1(time=start_time, value=1000)]
     camera.value.far_fade = [Keyframe1(time=start_time, value=249500)]
     camera.value.far_clip = [Keyframe1(time=start_time, value=250000)]
     camera.value.resolution = [1366, 768]
-    with_camera = scene_world.add_camera(
-        camera=SceneCameraValue(camera3d=camera.value)
-    )
+    with_camera = scene_world.add_camera(camera=SceneCameraValue(camera3d=camera.value))
+
     return with_camera.generate(
         WorldGenerateOptions(
             options=BakeOptions(
@@ -1880,10 +1948,12 @@ def add_particles_3d(generator: Generator, world: World) -> Storyboard:
     layer = generator.get_layer2d("particles 3d", OsbLayer.BACKGROUND)
     bg = layer.create_sprite("sb/pixel.png", OsbOrigin.CENTRE)
     bg.move(0, Vector2(320, 240))
+
     bg.scale_vec(
         start_time,
         Vector2(StoryboardField.WidthWidescreen, StoryboardField.Height),
     )
+
     bg.color(start_time, Color4.Black)
     bg.fade(start_time, start_time + 150, 0, 1)
     bg.fade(start_time + 150, end_time, 1, 1)

@@ -19,21 +19,27 @@ import (
 
 func main() {
 	ctx := context.Background()
-	err := clientkit.CreateStoryboard(func(sb *osbClientRuntime.Generator) error {
 
-		foreground, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: helpers.Ptr("Foreground")})
+	err := clientkit.CreateStoryboard(func(sb *osbClientRuntime.Generator) error {
+		foreground, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{
+			Name: helpers.Ptr("Foreground"),
+		})
+
 		if err != nil {
 			panic(err)
 		}
 
+		// Changes made inside a transaction are dropped by `rollbackTransaction`...
 		if _, err := sb.BeginTransaction(ctx); err != nil {
 			panic(err)
 		}
+
 		if _, _, err := foreground.CreateSprite(ctx, options.CreateSpriteOptions{
 			Path: "sb/temporary.png", Origin: osb.OSBORIGIN_CENTRE,
 		}); err != nil {
 			panic(err)
 		}
+
 		rolledBack, _, err := sb.RollbackTransaction(ctx)
 		if err != nil {
 			panic(err)
@@ -42,11 +48,14 @@ func main() {
 		if _, err := sb.BeginTransaction(ctx); err != nil {
 			panic(err)
 		}
+
+		// ...and kept by `commitTransaction`.
 		if _, _, err := foreground.CreateSprite(ctx, options.CreateSpriteOptions{
 			Path: "sb/committed.png", Origin: osb.OSBORIGIN_CENTRE,
 		}); err != nil {
 			panic(err)
 		}
+
 		committed, _, err := sb.CommitTransaction(ctx)
 		if err != nil {
 			panic(err)
@@ -55,13 +64,16 @@ func main() {
 		if _, err := sb.BeginTransaction(ctx); err != nil {
 			panic(err)
 		}
+
 		generatorRolledBack, _, err := sb.RollbackTransaction(ctx)
 		if err != nil {
 			panic(err)
 		}
+
 		if _, err := sb.BeginTransaction(ctx); err != nil {
 			panic(err)
 		}
+
 		generatorCommitted, _, err := sb.CommitTransaction(ctx)
 		if err != nil {
 			panic(err)
@@ -73,8 +85,10 @@ func main() {
 			"generatorRolledBack": generatorRolledBack,
 			"generatorCommitted":  generatorCommitted,
 		})
+
 		return nil
 	})
+
 	if err != nil {
 		panic(err)
 	}

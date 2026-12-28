@@ -75,11 +75,13 @@ internal static class AngelicHitobjectHighlight
                         {
                             segmentEnd = hit.EndTime;
                         }
+
                         positions[time] = PositionAt(segmentEnd);
                         if (complete)
                         {
                             break;
                         }
+
                         time += timestep;
                     }
                 }

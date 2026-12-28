@@ -37,6 +37,7 @@ public static class Loop
                     new LoopSample(30, 0.5),
                     new LoopSample(40, 0),
                 ],
+
                 MinPeriod = 10,
                 MaxPeriod = 40,
                 Tolerance = 0.01,

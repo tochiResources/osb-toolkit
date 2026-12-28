@@ -47,9 +47,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             ..(200.0, 1.0).into()
         })?,
     ];
+
     let instant_move_x = Command::create_move_x((0.0, 320.0))?;
 
     let align = commands::align_commands(commands_input.clone(), 500.0, 0.0, 4, 0.0)?;
+
     let apply_bezier = commands::apply_bezier(
         commands_input.clone(),
         StoryboardCommandKind::Fade,
@@ -59,40 +61,48 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         1.0,
         4,
     )?;
+
     let apply_easing = commands::apply_easing(
         commands_input.clone(),
         StoryboardCommandKind::Fade,
         OsbEasing::OutQuad,
         4,
     )?;
+
     let call_value = commands::call(
         "shiftCommands",
         json!({ "commands": commands_input.clone(), "delta": 50.0 }),
     )?;
+
     let duplicate = commands::duplicate_commands(commands_input.clone(), 1000.0, 2)?;
+
     let filter = commands::filter_commands(
         commands_input.clone(),
         Some(StoryboardCommandKind::Fade),
         Some(0.0),
         Some(150.0),
     )?;
+
     let flatten = commands::flatten_commands(commands_input.clone(), None, "mean")?;
     let map = commands::map_commands(commands_input.clone(), 2.0, 0.0)?;
     let merge = commands::merge_commands(commands_input.clone(), 0.0)?;
     let quantize = commands::quantize_commands(commands_input.clone(), 50.0, 0.1)?;
     let randomize = commands::randomize_commands(commands_input.clone(), 0.0, 1.0, 1)?;
+
     let remove = commands::remove_commands(
         commands_input.clone(),
         Some(StoryboardCommandKind::Fade),
         Some(0.0),
         Some(100.0),
     )?;
+
     let reverse = commands::reverse_commands(commands_input.clone(), 0.0, 300.0)?;
     let scale = commands::scale_commands(commands_input.clone(), 2.0, 0.0)?;
     let select = commands::select_commands(commands_input.clone(), None, Some(150.0), None)?;
     let set_easing = commands::set_easing(commands_input.clone(), OsbEasing::OutQuad)?;
     let shift = commands::shift_commands(commands_input.clone(), 100.0)?;
     let split = commands::split_commands(commands_input.clone(), 150.0)?;
+
     let keyframe = commands::keyframe_transform(
         commands_input.clone(),
         StoryboardCommandKind::Fade,
@@ -122,6 +132,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "split": split.len(),
         "keyframeTransform": keyframe.len(),
     });
+
     println!("{}", serde_json::to_string_pretty(&summary)?);
     Ok(())
 }
@@ -154,9 +165,11 @@ let commands_input = vec![
         ..(200.0, 1.0).into()
     })?,
 ];
+
 let instant_move_x = Command::create_move_x((0.0, 320.0))?;
 
 let align = commands::align_commands(commands_input.clone(), 500.0, 0.0, 4, 0.0)?;
+
 let apply_bezier = commands::apply_bezier(
     commands_input.clone(),
     StoryboardCommandKind::Fade,
@@ -166,40 +179,48 @@ let apply_bezier = commands::apply_bezier(
     1.0,
     4,
 )?;
+
 let apply_easing = commands::apply_easing(
     commands_input.clone(),
     StoryboardCommandKind::Fade,
     OsbEasing::OutQuad,
     4,
 )?;
+
 let call_value = commands::call(
     "shiftCommands",
     json!({ "commands": commands_input.clone(), "delta": 50.0 }),
 )?;
+
 let duplicate = commands::duplicate_commands(commands_input.clone(), 1000.0, 2)?;
+
 let filter = commands::filter_commands(
     commands_input.clone(),
     Some(StoryboardCommandKind::Fade),
     Some(0.0),
     Some(150.0),
 )?;
+
 let flatten = commands::flatten_commands(commands_input.clone(), None, "mean")?;
 let map = commands::map_commands(commands_input.clone(), 2.0, 0.0)?;
 let merge = commands::merge_commands(commands_input.clone(), 0.0)?;
 let quantize = commands::quantize_commands(commands_input.clone(), 50.0, 0.1)?;
 let randomize = commands::randomize_commands(commands_input.clone(), 0.0, 1.0, 1)?;
+
 let remove = commands::remove_commands(
     commands_input.clone(),
     Some(StoryboardCommandKind::Fade),
     Some(0.0),
     Some(100.0),
 )?;
+
 let reverse = commands::reverse_commands(commands_input.clone(), 0.0, 300.0)?;
 let scale = commands::scale_commands(commands_input.clone(), 2.0, 0.0)?;
 let select = commands::select_commands(commands_input.clone(), None, Some(150.0), None)?;
 let set_easing = commands::set_easing(commands_input.clone(), OsbEasing::OutQuad)?;
 let shift = commands::shift_commands(commands_input.clone(), 100.0)?;
 let split = commands::split_commands(commands_input.clone(), 150.0)?;
+
 let keyframe = commands::keyframe_transform(
     commands_input.clone(),
     StoryboardCommandKind::Fade,
@@ -229,6 +250,7 @@ let summary = json!({
     "split": split.len(),
     "keyframeTransform": keyframe.len(),
 });
+
 println!("{}", serde_json::to_string_pretty(&summary)?);
 Ok(())
 ```

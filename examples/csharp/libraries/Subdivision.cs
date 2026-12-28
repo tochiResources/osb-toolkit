@@ -19,6 +19,7 @@ public static class Subdivision
                 slicesY: 2
             )
         );
+
         object subdivided = ExampleHelpers.Attempt(
             "Subdivision.sprite",
             () =>
@@ -35,6 +36,7 @@ public static class Subdivision
 
         object subdividedSummary =
             subdivided is SubdivisionResult result ? result.Cells.Count : subdivided;
+
         ExampleHelpers.Print(new { subdivided = subdividedSummary });
     }
 }

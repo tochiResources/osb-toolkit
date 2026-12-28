@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from helpers import attempt, create_temp_root, remove_tree
 
 from osbtk import client
+
 from osbtk.models import (
     ImageColor,
     ImageOptions,
@@ -36,6 +37,7 @@ def main() -> None:
         return str(root / f"{name}.png")
 
     try:
+
         def render_and_process() -> dict[str, object]:
             rendered = client.image_gen.render_shapes(
                 64,
@@ -60,9 +62,12 @@ def main() -> None:
                 client.image.outline(shape, out("outline"), 2, WHITE),
                 client.image.bevel(shape, out("bevel"), 160, WHITE, BLACK),
                 client.image.gradient_map(shape, out("mapped"), BLACK, WHITE),
-                client.image.pattern(shape, out("pattern"), ImagePatternKind.STRIPES, 4, WHITE, 0.3),
+                client.image.pattern(
+                    shape, out("pattern"), ImagePatternKind.STRIPES, 4, WHITE, 0.3
+                ),
                 client.image.blur(shape, out("blur"), 2),
             ]
+
             resized = client.image.resize(shape, out("small"), 16, None)
 
             # Effect values can also be built once and combined in a single process call.
@@ -71,9 +76,14 @@ def main() -> None:
                 dropShadow=client.image.create_drop_shadow(2, 2, 3, BLACK),
                 grayscale=True,
             )
+
             processed = client.image.process(shape, out("processed"), options)
             info = client.image.info(out("processed"))
-            atlas = client.image_gen.pack_atlas([shape, out("glow"), out("shadow")], out("atlas"), 256)
+
+            atlas = client.image_gen.pack_atlas(
+                [shape, out("glow"), out("shadow")], out("atlas"), 256
+            )
+
             return {
                 "rendered": rendered.width,
                 "effects": [image.width for image in effects],

@@ -22,13 +22,12 @@ public final class Media {
 
     public static void main(String[] args) throws Exception {
         Path root = Examples.createTempRoot("libraries-media");
+
         try {
             Path shapeOutput = root.resolve("shape.png");
             Path framesDir = root.resolve("frames");
             Path clipPath = root.resolve("clip.mp4");
             Path audioPath = root.resolve("extracted.wav");
-
-
 
             Object rendered =
                     Examples.attempt(
@@ -62,15 +61,18 @@ public final class Media {
                                                                                                     .a(255))))
                                                             .build())
                                             .getWidth());
+
             Object info =
                     Examples.attempt(
                             "Media.info",
                             () -> moe.tochi.osbtk.client.libraries.Media.info(shapeOutput.toString()).getFormat());
+
             Object frames =
                     Examples.attempt(
                             "Media.extractFrames",
                             () -> {
                                 Files.createDirectories(framesDir);
+
                                 return moe.tochi.osbtk.client.libraries.Media.extractFrames(
                                                 ExtractFramesOptions.builder()
                                                         .input(shapeOutput.toString())
@@ -78,6 +80,7 @@ public final class Media {
                                                         .build())
                                         .getCount();
                             });
+
             Object clip =
                     Examples.attempt(
                             "Media.encodeVideo",
@@ -93,16 +96,21 @@ public final class Media {
                                                             .fps(2.0)
                                                             .build())
                                             .getDuration());
+
             Object audio =
                     Examples.attempt(
                             "Media.extractAudio",
                             () -> {
-                                moe.tochi.osbtk.client.libraries.Media.extractAudio(clipPath.toString(), audioPath.toString());
+                                moe.tochi.osbtk.client.libraries.Media.extractAudio(
+                                        clipPath.toString(), audioPath.toString());
+
                                 return Examples.map("status", "ok");
                             });
+
             if (!(audio instanceof java.util.Map)) {
                 audio = "unavailable (Media.extractAudio)";
             }
+
             Object storyboard =
                     Examples.attempt(
                             "Media.exportStoryboardVideo",
@@ -113,7 +121,9 @@ public final class Media {
                                                     root.resolve("storyboard.mp4").toString(),
                                                     320,
                                                     180,
-                                                    StoryboardVideoOptions.builder().end(0.1).fps(2.0))
+                                                    StoryboardVideoOptions.builder()
+                                                            .end(0.1)
+                                                            .fps(2.0))
                                             .getDuration());
 
             System.out.println(

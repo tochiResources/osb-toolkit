@@ -34,26 +34,47 @@ import (
 )
 
 // AddMain authors the main background, overlays, smoke, god rays and flares.
-func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client *clientkit.Client) error {
+func AddMain(
+	ctx context.Context,
+	generator *osbClientRuntime.Generator,
+	client *clientkit.Client,
+) error {
 	// ## Setup
 
 	if _, _, err := generator.Seed(ctx, options.RandomSeedOptions{Seed: 0}); err != nil {
 		return err
 	}
+
 	mainLayerName := "main"
 	backgroundLayer := osb.OSBLAYER_BACKGROUND
-	mainLayer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &mainLayerName, OsbLayer: &backgroundLayer})
+
+	mainLayer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+		Name:     &mainLayerName,
+		OsbLayer: &backgroundLayer,
+	})
+
 	if err != nil {
 		return err
 	}
+
 	centre := osb.OSBORIGIN_CENTRE
-	centered, _, err := mainLayer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "centered.jpg", Origin: &centre})
+
+	centered, _, err := mainLayer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+		TexturePath: "centered.jpg",
+		Origin:      &centre,
+	})
+
 	if err != nil {
 		return err
 	}
-	if _, err := centered.Move(ctx, options.NewNode2dVectorCommandOptions(0, osb.Vector2{X: 320, Y: 240})); err != nil {
+
+	if _, err := centered.Move(
+		ctx,
+		options.NewNode2dVectorCommandOptions(0, osb.Vector2{X: 320, Y: 240}),
+	); err != nil {
 		return err
 	}
+
 	if _, err := centered.Fade(ctx, options.Object2dFadeOptions{
 		StartTime: 0,
 		EndTime:   helpers.Ptr(0.0),
@@ -81,22 +102,39 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 
 	background := func(start, end, opacity float64, fadeOut bool) error {
 		layerName := "bg"
-		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &backgroundLayer})
+
+		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+			Name:     &layerName,
+			OsbLayer: &backgroundLayer,
+		})
+
 		if err != nil {
 			return err
 		}
-		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/bg.jpg", Origin: &centre})
+
+		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+			TexturePath: "sb/bg.jpg",
+			Origin:      &centre,
+		})
+
 		if err != nil {
 			return err
 		}
-		if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 320, Y: 240})); err != nil {
+
+		if _, err := sprite.Move(
+			ctx,
+			options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 320, Y: 240}),
+		); err != nil {
 			return err
 		}
+
 		scale := client.StoryboardField.Height() / 1080.0
 		realFadeTime := 0.0
+
 		if fadeOut {
 			realFadeTime = fadeTime
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: start,
 			EndTime:   helpers.Ptr(start),
@@ -104,6 +142,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: end,
 			EndTime:   helpers.Ptr(end + realFadeTime),
@@ -112,31 +151,51 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
-		if _, err := sprite.Scale(ctx, options.NewNode2dScalarCommandOptions(start, scale)); err != nil {
+
+		if _, err := sprite.Scale(
+			ctx,
+			options.NewNode2dScalarCommandOptions(start, scale),
+		); err != nil {
 			return err
 		}
+
 		return nil
 	}
 
 	girl := func(start, end, opacity, fadeIn float64, layerName string, fadeOut bool) error {
 		layerOSBLayer := osb.OSBLAYER_BACKGROUND
+
 		if layerName == "girl" {
 			layerOSBLayer = osb.OSBLAYER_FOREGROUND
 		}
-		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &layerOSBLayer})
+
+		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+			Name:     &layerName,
+			OsbLayer: &layerOSBLayer,
+		})
+
 		if err != nil {
 			return err
 		}
+
 		bottomCentre := osb.OSBORIGIN_BOTTOM_CENTRE
-		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/girl_faded.png", Origin: &bottomCentre})
+
+		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+			TexturePath: "sb/girl_faded.png",
+			Origin:      &bottomCentre,
+		})
+
 		if err != nil {
 			return err
 		}
+
 		scale := (client.StoryboardField.Height() / 901.0) * 0.88
 		realFadeTime := 0.0
+
 		if fadeOut {
 			realFadeTime = fadeTime
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: start,
 			EndTime:   helpers.Ptr(start + fadeIn),
@@ -145,6 +204,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: end,
 			EndTime:   helpers.Ptr(end + realFadeTime),
@@ -153,32 +213,63 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
-		if _, err := sprite.Scale(ctx, options.NewNode2dScalarCommandOptions(start, scale)); err != nil {
+
+		if _, err := sprite.Scale(
+			ctx,
+			options.NewNode2dScalarCommandOptions(start, scale),
+		); err != nil {
 			return err
 		}
-		if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 350, Y: 480})); err != nil {
+
+		if _, err := sprite.Move(
+			ctx,
+			options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 350, Y: 480}),
+		); err != nil {
 			return err
 		}
+
 		return nil
 	}
 
 	// ## Flares and smoke
 
-	lightFlareCenter := func(start, end, opacity, fadeIn, scaleValue, flickerIntensity float64, flicker, fadeOut bool) error {
+	lightFlareCenter := func(
+		start,
+		end,
+		opacity,
+		fadeIn,
+		scaleValue,
+		flickerIntensity float64,
+		flicker,
+		fadeOut bool,
+	) error {
 		layerName := "flare center"
 		foreground := osb.OSBLAYER_FOREGROUND
-		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &foreground})
+
+		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+			Name:     &layerName,
+			OsbLayer: &foreground,
+		})
+
 		if err != nil {
 			return err
 		}
-		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/flare1.jpg", Origin: &centre})
+
+		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+			TexturePath: "sb/flare1.jpg",
+			Origin:      &centre,
+		})
+
 		if err != nil {
 			return err
 		}
+
 		realFadeTime := 0.0
+
 		if fadeOut {
 			realFadeTime = fadeTime
 		}
+
 		if _, err := sprite.Additive(ctx, options.Object2dAdditiveOptions{
 			Additive:  helpers.Ptr(true),
 			StartTime: helpers.Ptr(start),
@@ -186,7 +277,9 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
+
 		twoPi := client.Math.TWO_PI()
+
 		if _, err := sprite.Rotate(ctx, options.Node2dScalarCommandOptions{
 			StartTime: start,
 			Start:     0,
@@ -195,16 +288,20 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
+
 		if flicker {
 			beatDuration, _, err := generator.BeatDurationAt(ctx, options.NewTimeOptions(start))
 			if err != nil {
 				return err
 			}
+
 			timeStep := math.Trunc(beatDuration)
 			flickerEnd := end - fadeTime
+
 			if flickerEnd > 319295 {
 				flickerEnd = 319295
 			}
+
 			for moment := start; moment < flickerEnd; moment += timeStep {
 				if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 					StartTime: moment,
@@ -215,6 +312,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 					return err
 				}
 			}
+
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 				StartTime: end - fadeTime,
 				EndTime:   helpers.Ptr(end),
@@ -232,6 +330,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 				StartTime: end,
 				EndTime:   helpers.Ptr(end + realFadeTime),
@@ -241,12 +340,21 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 				return err
 			}
 		}
-		if _, err := sprite.Scale(ctx, options.NewNode2dScalarCommandOptions(start, scaleValue)); err != nil {
+
+		if _, err := sprite.Scale(
+			ctx,
+			options.NewNode2dScalarCommandOptions(start, scaleValue),
+		); err != nil {
 			return err
 		}
-		if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 320, Y: 200})); err != nil {
+
+		if _, err := sprite.Move(
+			ctx,
+			options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 320, Y: 200}),
+		); err != nil {
 			return err
 		}
+
 		return nil
 	}
 
@@ -257,17 +365,29 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		if err != nil {
 			return err
 		}
+
 		loopCount := math.Max(1, math.Floor(length/beatDuration))
 		layerName := "flare highlight"
 		overlay := osb.OSBLAYER_OVERLAY
-		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &overlay})
+
+		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+			Name:     &layerName,
+			OsbLayer: &overlay,
+		})
+
 		if err != nil {
 			return err
 		}
-		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/flare2.jpg", Origin: &centre})
+
+		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+			TexturePath: "sb/flare2.jpg",
+			Origin:      &centre,
+		})
+
 		if err != nil {
 			return err
 		}
+
 		if _, err := sprite.Additive(ctx, options.Object2dAdditiveOptions{
 			Additive:  helpers.Ptr(true),
 			StartTime: helpers.Ptr(start),
@@ -275,12 +395,14 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.StartLoopGroup(ctx, options.Node2dLoopOptions{
 			Count:     helpers.Ptr(loopCount),
 			StartTime: helpers.Ptr(start),
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: 0,
 			EndTime:   helpers.Ptr(beatDuration),
@@ -289,60 +411,102 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.EndGroup(ctx); err != nil {
 			return err
 		}
-		if _, err := sprite.Scale(ctx, options.NewNode2dScalarCommandOptions(start, 1.5)); err != nil {
+
+		if _, err := sprite.Scale(
+			ctx,
+			options.NewNode2dScalarCommandOptions(start, 1.5),
+		); err != nil {
 			return err
 		}
-		if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 320, Y: 450})); err != nil {
+
+		if _, err := sprite.Move(
+			ctx,
+			options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 320, Y: 450}),
+		); err != nil {
 			return err
 		}
+
 		return nil
 	}
 
-	smoke := func(start, end float64, cloudCount int, divider, scale, opacity float64, layerName string) error {
+	smoke := func(
+		start,
+		end float64,
+		cloudCount int,
+		divider,
+		scale,
+		opacity float64,
+		layerName string,
+	) error {
 		duration := end - start
 		osbLayerValue := osb.OSBLAYER_BACKGROUND
+
 		if layerName == "smoke top" {
 			osbLayerValue = osb.OSBLAYER_OVERLAY
 		}
-		target, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &osbLayerValue})
+
+		target, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+			Name:     &layerName,
+			OsbLayer: &osbLayerValue,
+		})
+
 		if err != nil {
 			return err
 		}
+
 		for index := 0; index < cloudCount; index++ {
 			randomFade, _, err := generator.Random(ctx, options.NewRandomOptions(0.05, 0.2))
 			if err != nil {
 				return err
 			}
+
 			randomFade *= opacity
 			randomizeScale, _, err := generator.Random(ctx, options.NewRandomOptions(0.8, 1.5))
 			if err != nil {
 				return err
 			}
-			randomStartResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(int64(start), int64(start+math.Floor(duration/2))))
+
+			randomStartResult, _, err := generator.RandomInt(
+				ctx,
+				options.NewRandomIntOptions(int64(start), int64(start+math.Floor(duration/2))),
+			)
+
 			if err != nil {
 				return err
 			}
+
 			randomStartTime := float64(randomStartResult.Value)
+
 			randomEndResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(
 				int64(randomStartTime)+10000,
 				int64(randomStartTime)+10000+int64(math.Floor(duration/divider)),
 			))
+
 			if err != nil {
 				return err
 			}
+
 			randomEndTime := float64(randomEndResult.Value)
 			smokeIndexResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(0, 8))
 			if err != nil {
 				return err
 			}
+
 			path := "sb/smoke/s" + strconv.FormatInt(smokeIndexResult.Value, 10) + ".png"
-			sprite, _, err := target.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: path, Origin: &centre})
+
+			sprite, _, err := target.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+				TexturePath: path,
+				Origin:      &centre,
+			})
+
 			if err != nil {
 				return err
 			}
+
 			if _, err := sprite.Additive(ctx, options.Object2dAdditiveOptions{
 				Additive:  helpers.Ptr(true),
 				StartTime: helpers.Ptr(randomStartTime),
@@ -350,7 +514,9 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			smokeColor := osb.Color4{R: 0.5266665, G: 0.8390663, B: 1, A: 1}
+
 			if _, err := sprite.Color(ctx, options.Object2dColorOptions{
 				StartTime: randomStartTime,
 				EndTime:   helpers.Ptr(randomStartTime),
@@ -358,9 +524,14 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
-			if _, err := sprite.Scale(ctx, options.NewNode2dScalarCommandOptions(randomStartTime, scale*randomizeScale)); err != nil {
+
+			if _, err := sprite.Scale(
+				ctx,
+				options.NewNode2dScalarCommandOptions(randomStartTime, scale*randomizeScale),
+			); err != nil {
 				return err
 			}
+
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 				StartTime: randomStartTime,
 				EndTime:   helpers.Ptr(randomStartTime + 2000),
@@ -369,6 +540,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			if randomEndTime < end {
 				if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 					StartTime: randomEndTime - 2000,
@@ -388,19 +560,23 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 					return err
 				}
 			}
+
 			yResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(300, 500))
 			if err != nil {
 				return err
 			}
+
 			y := float64(yResult.Value)
 			startXResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(-107, 747))
 			if err != nil {
 				return err
 			}
+
 			endXResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(-107, 747))
 			if err != nil {
 				return err
 			}
+
 			if _, err := sprite.Move(ctx, options.Node2dVectorCommandOptions{
 				StartTime: randomStartTime,
 				Start:     osb.Vector2{X: float64(startXResult.Value), Y: y},
@@ -410,23 +586,39 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 				return err
 			}
 		}
+
 		return nil
 	}
 
 	vignette := func(start, end, fadeInTime, fadeOutTime float64) error {
 		layerName := "vignette"
 		overlay := osb.OSBLAYER_OVERLAY
-		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &overlay})
+
+		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+			Name:     &layerName,
+			OsbLayer: &overlay,
+		})
+
 		if err != nil {
 			return err
 		}
-		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/vignette.png", Origin: &centre})
+
+		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+			TexturePath: "sb/vignette.png",
+			Origin:      &centre,
+		})
+
 		if err != nil {
 			return err
 		}
-		if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 320, Y: 240})); err != nil {
+
+		if _, err := sprite.Move(
+			ctx,
+			options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 320, Y: 240}),
+		); err != nil {
 			return err
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: start,
 			EndTime:   helpers.Ptr(start + fadeInTime),
@@ -435,6 +627,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: end - fadeOutTime,
 			EndTime:   helpers.Ptr(end),
@@ -443,13 +636,19 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
+
 		scaleVec := osb.Vector2{
 			X: client.StoryboardField.WidthWidescreen() / 1920.0,
 			Y: client.StoryboardField.Height() / 1080.0,
 		}
-		if _, err := sprite.ScaleVec(ctx, options.NewNode2dVectorCommandOptions(start, scaleVec)); err != nil {
+
+		if _, err := sprite.ScaleVec(
+			ctx,
+			options.NewNode2dVectorCommandOptions(start, scaleVec),
+		); err != nil {
 			return err
 		}
+
 		return nil
 	}
 
@@ -460,45 +659,92 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		if err != nil {
 			return err
 		}
+
 		duration := float64(durationResult.Value)
+
 		for index := 0; index < lightCount; index++ {
 			posX := math.Trunc(godraysWidth / float64(lightCount))
 			posXOffset := math.Abs(854-godraysWidth) / 2
-			rotStartOffsetResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(-int64(godraysAngle), int64(godraysAngle)))
+
+			rotStartOffsetResult, _, err := generator.RandomInt(
+				ctx,
+				options.NewRandomIntOptions(-int64(godraysAngle), int64(godraysAngle)),
+			)
+
 			if err != nil {
 				return err
 			}
+
 			rotStartDegrees := 90 + float64(rotStartOffsetResult.Value)
-			rotationStart, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{Degrees: rotStartDegrees})
+
+			rotationStart, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{
+				Degrees: rotStartDegrees,
+			})
+
 			if err != nil {
 				return err
 			}
-			rotEndOffsetResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(-int64(godraysAngle*2), int64(godraysAngle)))
+
+			rotEndOffsetResult, _, err := generator.RandomInt(
+				ctx,
+				options.NewRandomIntOptions(-int64(godraysAngle*2), int64(godraysAngle)),
+			)
+
 			if err != nil {
 				return err
 			}
+
 			rotEndDegrees := 90 + float64(rotEndOffsetResult.Value)
-			rotationEnd, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{Degrees: rotEndDegrees})
+
+			rotationEnd, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{
+				Degrees: rotEndDegrees,
+			})
+
 			if err != nil {
 				return err
 			}
+
 			foreground := osb.OSBLAYER_FOREGROUND
-			layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &foreground})
+
+			layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+				Name:     &layerName,
+				OsbLayer: &foreground,
+			})
+
 			if err != nil {
 				return err
 			}
+
 			centreLeft := osb.OSBORIGIN_CENTRE_LEFT
-			sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/godray.png", Origin: &centreLeft})
+
+			sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+				TexturePath: "sb/godray.png",
+				Origin:      &centreLeft,
+			})
+
 			if err != nil {
 				return err
 			}
-			if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: posXOffset + posX*float64(index), Y: -50})); err != nil {
+
+			if _, err := sprite.Move(
+				ctx,
+				options.NewNode2dVectorCommandOptions(start, osb.Vector2{
+					X: posXOffset + posX*float64(index),
+					Y: -50,
+				}),
+			); err != nil {
 				return err
 			}
+
 			scaleVec := osb.Vector2{X: 0.5 * 1.5, Y: 1 * 1.5}
-			if _, err := sprite.ScaleVec(ctx, options.NewNode2dVectorCommandOptions(start, scaleVec)); err != nil {
+
+			if _, err := sprite.ScaleVec(
+				ctx,
+				options.NewNode2dVectorCommandOptions(start, scaleVec),
+			); err != nil {
 				return err
 			}
+
 			if _, err := sprite.Additive(ctx, options.Object2dAdditiveOptions{
 				Additive:  helpers.Ptr(true),
 				StartTime: helpers.Ptr(start),
@@ -506,6 +752,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 				StartTime: start,
 				EndTime:   helpers.Ptr(start + fadeTime),
@@ -514,6 +761,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 				StartTime: end - fadeTime,
 				EndTime:   helpers.Ptr(end),
@@ -522,7 +770,9 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			white := osb.Color4White
+
 			if _, err := sprite.Color(ctx, options.Object2dColorOptions{
 				StartTime: start,
 				EndTime:   helpers.Ptr(start),
@@ -530,12 +780,14 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			if _, err := sprite.StartLoopGroup(ctx, options.Node2dLoopOptions{
 				Count:     helpers.Ptr(math.Trunc(length / duration)),
 				StartTime: helpers.Ptr(start),
 			}); err != nil {
 				return err
 			}
+
 			if _, err := sprite.Rotate(ctx, options.Node2dScalarCommandOptions{
 				StartTime: 0,
 				Start:     rotationStart,
@@ -545,6 +797,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			if _, err := sprite.Rotate(ctx, options.Node2dScalarCommandOptions{
 				StartTime: duration / 2,
 				Start:     rotationEnd,
@@ -554,10 +807,12 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			if _, err := sprite.EndGroup(ctx); err != nil {
 				return err
 			}
 		}
+
 		return nil
 	}
 
@@ -566,56 +821,91 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 	if err := background(introStart, introEnd, 0.1, false); err != nil {
 		return err
 	}
+
 	if err := background(kiaiStart, kiaiEnd2, 1, true); err != nil {
 		return err
 	}
+
 	if err := background(outroStart, outroEnd, 0.1, true); err != nil {
 		return err
 	}
+
 	if err := girl(introStart, introEnd, 0.3, 3000, "girl intro", false); err != nil {
 		return err
 	}
+
 	if err := girl(kiaiStart, kiaiEnd2, 1, 0, "girl", true); err != nil {
 		return err
 	}
+
 	if err := girl(outroStart, outroEnd, 0.3, 0, "girl", true); err != nil {
 		return err
 	}
-	if err := lightFlareCenter(introStart, introEnd, 0.8, 3000, 0.5, 1.5, false, false); err != nil {
+
+	if err := lightFlareCenter(
+		introStart,
+		introEnd,
+		0.8,
+		3000,
+		0.5,
+		1.5,
+		false,
+		false,
+	); err != nil {
 		return err
 	}
+
 	if err := lightFlareCenter(kiaiStart, kiaiEnd2, 0.3, 0, 1, 1.5, false, true); err != nil {
 		return err
 	}
+
 	if err := lightFlareCenter(outroStart, outroEnd, 0.8, 0, 0.5, 1.5, true, true); err != nil {
 		return err
 	}
+
 	if err := lightFlareHighlight(kiaiStart, kiaiEnd); err != nil {
 		return err
 	}
+
 	if err := smoke(introStart2, introEnd, smokeCount, 4, smokeSize, 0.6, "smoke top"); err != nil {
 		return err
 	}
-	if err := smoke(kiaiStart, kiaiEnd2, smokeCount, 4, smokeSize*2, 1, "smoke bottom"); err != nil {
+
+	if err := smoke(
+		kiaiStart,
+		kiaiEnd2,
+		smokeCount,
+		4,
+		smokeSize*2,
+		1,
+		"smoke bottom",
+	); err != nil {
 		return err
 	}
+
 	if err := smoke(kiaiStart, kiaiEnd2, smokeCount, 4, smokeSize, 1, "smoke top"); err != nil {
 		return err
 	}
+
 	if err := godRays(kiaiStart, kiaiEnd2, "godrays"); err != nil {
 		return err
 	}
+
 	beatDuration, _, err := generator.BeatDurationAt(ctx, options.NewTimeOptions(204522))
 	if err != nil {
 		return err
 	}
+
 	beatDuration = math.Trunc(beatDuration)
+
 	if err := vignette(kiaiStart, kiaiEnd2, beatDuration*3, fadeTime); err != nil {
 		return err
 	}
+
 	if err := vignette(outroStart, outroEnd, beatDuration*2, fadeTime); err != nil {
 		return err
 	}
+
 	return nil
 }
 ```
@@ -641,26 +931,47 @@ import (
 AddMain authors the main background, overlays, smoke, god rays and flares.
 
 ```go
-func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client *clientkit.Client) error {
+func AddMain(
+	ctx context.Context,
+	generator *osbClientRuntime.Generator,
+	client *clientkit.Client,
+) error {
 	// ## Setup
 
 	if _, _, err := generator.Seed(ctx, options.RandomSeedOptions{Seed: 0}); err != nil {
 		return err
 	}
+
 	mainLayerName := "main"
 	backgroundLayer := osb.OSBLAYER_BACKGROUND
-	mainLayer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &mainLayerName, OsbLayer: &backgroundLayer})
+
+	mainLayer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+		Name:     &mainLayerName,
+		OsbLayer: &backgroundLayer,
+	})
+
 	if err != nil {
 		return err
 	}
+
 	centre := osb.OSBORIGIN_CENTRE
-	centered, _, err := mainLayer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "centered.jpg", Origin: &centre})
+
+	centered, _, err := mainLayer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+		TexturePath: "centered.jpg",
+		Origin:      &centre,
+	})
+
 	if err != nil {
 		return err
 	}
-	if _, err := centered.Move(ctx, options.NewNode2dVectorCommandOptions(0, osb.Vector2{X: 320, Y: 240})); err != nil {
+
+	if _, err := centered.Move(
+		ctx,
+		options.NewNode2dVectorCommandOptions(0, osb.Vector2{X: 320, Y: 240}),
+	); err != nil {
 		return err
 	}
+
 	if _, err := centered.Fade(ctx, options.Object2dFadeOptions{
 		StartTime: 0,
 		EndTime:   helpers.Ptr(0.0),
@@ -688,22 +999,39 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 
 	background := func(start, end, opacity float64, fadeOut bool) error {
 		layerName := "bg"
-		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &backgroundLayer})
+
+		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+			Name:     &layerName,
+			OsbLayer: &backgroundLayer,
+		})
+
 		if err != nil {
 			return err
 		}
-		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/bg.jpg", Origin: &centre})
+
+		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+			TexturePath: "sb/bg.jpg",
+			Origin:      &centre,
+		})
+
 		if err != nil {
 			return err
 		}
-		if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 320, Y: 240})); err != nil {
+
+		if _, err := sprite.Move(
+			ctx,
+			options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 320, Y: 240}),
+		); err != nil {
 			return err
 		}
+
 		scale := client.StoryboardField.Height() / 1080.0
 		realFadeTime := 0.0
+
 		if fadeOut {
 			realFadeTime = fadeTime
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: start,
 			EndTime:   helpers.Ptr(start),
@@ -711,6 +1039,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: end,
 			EndTime:   helpers.Ptr(end + realFadeTime),
@@ -719,31 +1048,51 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
-		if _, err := sprite.Scale(ctx, options.NewNode2dScalarCommandOptions(start, scale)); err != nil {
+
+		if _, err := sprite.Scale(
+			ctx,
+			options.NewNode2dScalarCommandOptions(start, scale),
+		); err != nil {
 			return err
 		}
+
 		return nil
 	}
 
 	girl := func(start, end, opacity, fadeIn float64, layerName string, fadeOut bool) error {
 		layerOSBLayer := osb.OSBLAYER_BACKGROUND
+
 		if layerName == "girl" {
 			layerOSBLayer = osb.OSBLAYER_FOREGROUND
 		}
-		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &layerOSBLayer})
+
+		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+			Name:     &layerName,
+			OsbLayer: &layerOSBLayer,
+		})
+
 		if err != nil {
 			return err
 		}
+
 		bottomCentre := osb.OSBORIGIN_BOTTOM_CENTRE
-		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/girl_faded.png", Origin: &bottomCentre})
+
+		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+			TexturePath: "sb/girl_faded.png",
+			Origin:      &bottomCentre,
+		})
+
 		if err != nil {
 			return err
 		}
+
 		scale := (client.StoryboardField.Height() / 901.0) * 0.88
 		realFadeTime := 0.0
+
 		if fadeOut {
 			realFadeTime = fadeTime
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: start,
 			EndTime:   helpers.Ptr(start + fadeIn),
@@ -752,6 +1101,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: end,
 			EndTime:   helpers.Ptr(end + realFadeTime),
@@ -760,32 +1110,63 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
-		if _, err := sprite.Scale(ctx, options.NewNode2dScalarCommandOptions(start, scale)); err != nil {
+
+		if _, err := sprite.Scale(
+			ctx,
+			options.NewNode2dScalarCommandOptions(start, scale),
+		); err != nil {
 			return err
 		}
-		if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 350, Y: 480})); err != nil {
+
+		if _, err := sprite.Move(
+			ctx,
+			options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 350, Y: 480}),
+		); err != nil {
 			return err
 		}
+
 		return nil
 	}
 
 	// ## Flares and smoke
 
-	lightFlareCenter := func(start, end, opacity, fadeIn, scaleValue, flickerIntensity float64, flicker, fadeOut bool) error {
+	lightFlareCenter := func(
+		start,
+		end,
+		opacity,
+		fadeIn,
+		scaleValue,
+		flickerIntensity float64,
+		flicker,
+		fadeOut bool,
+	) error {
 		layerName := "flare center"
 		foreground := osb.OSBLAYER_FOREGROUND
-		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &foreground})
+
+		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+			Name:     &layerName,
+			OsbLayer: &foreground,
+		})
+
 		if err != nil {
 			return err
 		}
-		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/flare1.jpg", Origin: &centre})
+
+		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+			TexturePath: "sb/flare1.jpg",
+			Origin:      &centre,
+		})
+
 		if err != nil {
 			return err
 		}
+
 		realFadeTime := 0.0
+
 		if fadeOut {
 			realFadeTime = fadeTime
 		}
+
 		if _, err := sprite.Additive(ctx, options.Object2dAdditiveOptions{
 			Additive:  helpers.Ptr(true),
 			StartTime: helpers.Ptr(start),
@@ -793,7 +1174,9 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
+
 		twoPi := client.Math.TWO_PI()
+
 		if _, err := sprite.Rotate(ctx, options.Node2dScalarCommandOptions{
 			StartTime: start,
 			Start:     0,
@@ -802,16 +1185,20 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
+
 		if flicker {
 			beatDuration, _, err := generator.BeatDurationAt(ctx, options.NewTimeOptions(start))
 			if err != nil {
 				return err
 			}
+
 			timeStep := math.Trunc(beatDuration)
 			flickerEnd := end - fadeTime
+
 			if flickerEnd > 319295 {
 				flickerEnd = 319295
 			}
+
 			for moment := start; moment < flickerEnd; moment += timeStep {
 				if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 					StartTime: moment,
@@ -822,6 +1209,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 					return err
 				}
 			}
+
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 				StartTime: end - fadeTime,
 				EndTime:   helpers.Ptr(end),
@@ -839,6 +1227,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 				StartTime: end,
 				EndTime:   helpers.Ptr(end + realFadeTime),
@@ -848,12 +1237,21 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 				return err
 			}
 		}
-		if _, err := sprite.Scale(ctx, options.NewNode2dScalarCommandOptions(start, scaleValue)); err != nil {
+
+		if _, err := sprite.Scale(
+			ctx,
+			options.NewNode2dScalarCommandOptions(start, scaleValue),
+		); err != nil {
 			return err
 		}
-		if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 320, Y: 200})); err != nil {
+
+		if _, err := sprite.Move(
+			ctx,
+			options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 320, Y: 200}),
+		); err != nil {
 			return err
 		}
+
 		return nil
 	}
 
@@ -864,17 +1262,29 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		if err != nil {
 			return err
 		}
+
 		loopCount := math.Max(1, math.Floor(length/beatDuration))
 		layerName := "flare highlight"
 		overlay := osb.OSBLAYER_OVERLAY
-		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &overlay})
+
+		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+			Name:     &layerName,
+			OsbLayer: &overlay,
+		})
+
 		if err != nil {
 			return err
 		}
-		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/flare2.jpg", Origin: &centre})
+
+		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+			TexturePath: "sb/flare2.jpg",
+			Origin:      &centre,
+		})
+
 		if err != nil {
 			return err
 		}
+
 		if _, err := sprite.Additive(ctx, options.Object2dAdditiveOptions{
 			Additive:  helpers.Ptr(true),
 			StartTime: helpers.Ptr(start),
@@ -882,12 +1292,14 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.StartLoopGroup(ctx, options.Node2dLoopOptions{
 			Count:     helpers.Ptr(loopCount),
 			StartTime: helpers.Ptr(start),
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: 0,
 			EndTime:   helpers.Ptr(beatDuration),
@@ -896,60 +1308,102 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.EndGroup(ctx); err != nil {
 			return err
 		}
-		if _, err := sprite.Scale(ctx, options.NewNode2dScalarCommandOptions(start, 1.5)); err != nil {
+
+		if _, err := sprite.Scale(
+			ctx,
+			options.NewNode2dScalarCommandOptions(start, 1.5),
+		); err != nil {
 			return err
 		}
-		if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 320, Y: 450})); err != nil {
+
+		if _, err := sprite.Move(
+			ctx,
+			options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 320, Y: 450}),
+		); err != nil {
 			return err
 		}
+
 		return nil
 	}
 
-	smoke := func(start, end float64, cloudCount int, divider, scale, opacity float64, layerName string) error {
+	smoke := func(
+		start,
+		end float64,
+		cloudCount int,
+		divider,
+		scale,
+		opacity float64,
+		layerName string,
+	) error {
 		duration := end - start
 		osbLayerValue := osb.OSBLAYER_BACKGROUND
+
 		if layerName == "smoke top" {
 			osbLayerValue = osb.OSBLAYER_OVERLAY
 		}
-		target, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &osbLayerValue})
+
+		target, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+			Name:     &layerName,
+			OsbLayer: &osbLayerValue,
+		})
+
 		if err != nil {
 			return err
 		}
+
 		for index := 0; index < cloudCount; index++ {
 			randomFade, _, err := generator.Random(ctx, options.NewRandomOptions(0.05, 0.2))
 			if err != nil {
 				return err
 			}
+
 			randomFade *= opacity
 			randomizeScale, _, err := generator.Random(ctx, options.NewRandomOptions(0.8, 1.5))
 			if err != nil {
 				return err
 			}
-			randomStartResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(int64(start), int64(start+math.Floor(duration/2))))
+
+			randomStartResult, _, err := generator.RandomInt(
+				ctx,
+				options.NewRandomIntOptions(int64(start), int64(start+math.Floor(duration/2))),
+			)
+
 			if err != nil {
 				return err
 			}
+
 			randomStartTime := float64(randomStartResult.Value)
+
 			randomEndResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(
 				int64(randomStartTime)+10000,
 				int64(randomStartTime)+10000+int64(math.Floor(duration/divider)),
 			))
+
 			if err != nil {
 				return err
 			}
+
 			randomEndTime := float64(randomEndResult.Value)
 			smokeIndexResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(0, 8))
 			if err != nil {
 				return err
 			}
+
 			path := "sb/smoke/s" + strconv.FormatInt(smokeIndexResult.Value, 10) + ".png"
-			sprite, _, err := target.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: path, Origin: &centre})
+
+			sprite, _, err := target.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+				TexturePath: path,
+				Origin:      &centre,
+			})
+
 			if err != nil {
 				return err
 			}
+
 			if _, err := sprite.Additive(ctx, options.Object2dAdditiveOptions{
 				Additive:  helpers.Ptr(true),
 				StartTime: helpers.Ptr(randomStartTime),
@@ -957,7 +1411,9 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			smokeColor := osb.Color4{R: 0.5266665, G: 0.8390663, B: 1, A: 1}
+
 			if _, err := sprite.Color(ctx, options.Object2dColorOptions{
 				StartTime: randomStartTime,
 				EndTime:   helpers.Ptr(randomStartTime),
@@ -965,9 +1421,14 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
-			if _, err := sprite.Scale(ctx, options.NewNode2dScalarCommandOptions(randomStartTime, scale*randomizeScale)); err != nil {
+
+			if _, err := sprite.Scale(
+				ctx,
+				options.NewNode2dScalarCommandOptions(randomStartTime, scale*randomizeScale),
+			); err != nil {
 				return err
 			}
+
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 				StartTime: randomStartTime,
 				EndTime:   helpers.Ptr(randomStartTime + 2000),
@@ -976,6 +1437,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			if randomEndTime < end {
 				if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 					StartTime: randomEndTime - 2000,
@@ -995,19 +1457,23 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 					return err
 				}
 			}
+
 			yResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(300, 500))
 			if err != nil {
 				return err
 			}
+
 			y := float64(yResult.Value)
 			startXResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(-107, 747))
 			if err != nil {
 				return err
 			}
+
 			endXResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(-107, 747))
 			if err != nil {
 				return err
 			}
+
 			if _, err := sprite.Move(ctx, options.Node2dVectorCommandOptions{
 				StartTime: randomStartTime,
 				Start:     osb.Vector2{X: float64(startXResult.Value), Y: y},
@@ -1017,23 +1483,39 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 				return err
 			}
 		}
+
 		return nil
 	}
 
 	vignette := func(start, end, fadeInTime, fadeOutTime float64) error {
 		layerName := "vignette"
 		overlay := osb.OSBLAYER_OVERLAY
-		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &overlay})
+
+		layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+			Name:     &layerName,
+			OsbLayer: &overlay,
+		})
+
 		if err != nil {
 			return err
 		}
-		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/vignette.png", Origin: &centre})
+
+		sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+			TexturePath: "sb/vignette.png",
+			Origin:      &centre,
+		})
+
 		if err != nil {
 			return err
 		}
-		if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 320, Y: 240})); err != nil {
+
+		if _, err := sprite.Move(
+			ctx,
+			options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: 320, Y: 240}),
+		); err != nil {
 			return err
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: start,
 			EndTime:   helpers.Ptr(start + fadeInTime),
@@ -1042,6 +1524,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
+
 		if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 			StartTime: end - fadeOutTime,
 			EndTime:   helpers.Ptr(end),
@@ -1050,13 +1533,19 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		}); err != nil {
 			return err
 		}
+
 		scaleVec := osb.Vector2{
 			X: client.StoryboardField.WidthWidescreen() / 1920.0,
 			Y: client.StoryboardField.Height() / 1080.0,
 		}
-		if _, err := sprite.ScaleVec(ctx, options.NewNode2dVectorCommandOptions(start, scaleVec)); err != nil {
+
+		if _, err := sprite.ScaleVec(
+			ctx,
+			options.NewNode2dVectorCommandOptions(start, scaleVec),
+		); err != nil {
 			return err
 		}
+
 		return nil
 	}
 
@@ -1067,45 +1556,92 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 		if err != nil {
 			return err
 		}
+
 		duration := float64(durationResult.Value)
+
 		for index := 0; index < lightCount; index++ {
 			posX := math.Trunc(godraysWidth / float64(lightCount))
 			posXOffset := math.Abs(854-godraysWidth) / 2
-			rotStartOffsetResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(-int64(godraysAngle), int64(godraysAngle)))
+
+			rotStartOffsetResult, _, err := generator.RandomInt(
+				ctx,
+				options.NewRandomIntOptions(-int64(godraysAngle), int64(godraysAngle)),
+			)
+
 			if err != nil {
 				return err
 			}
+
 			rotStartDegrees := 90 + float64(rotStartOffsetResult.Value)
-			rotationStart, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{Degrees: rotStartDegrees})
+
+			rotationStart, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{
+				Degrees: rotStartDegrees,
+			})
+
 			if err != nil {
 				return err
 			}
-			rotEndOffsetResult, _, err := generator.RandomInt(ctx, options.NewRandomIntOptions(-int64(godraysAngle*2), int64(godraysAngle)))
+
+			rotEndOffsetResult, _, err := generator.RandomInt(
+				ctx,
+				options.NewRandomIntOptions(-int64(godraysAngle*2), int64(godraysAngle)),
+			)
+
 			if err != nil {
 				return err
 			}
+
 			rotEndDegrees := 90 + float64(rotEndOffsetResult.Value)
-			rotationEnd, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{Degrees: rotEndDegrees})
+
+			rotationEnd, _, err := client.Math.Radians(ctx, options.MathRadiansOptions{
+				Degrees: rotEndDegrees,
+			})
+
 			if err != nil {
 				return err
 			}
+
 			foreground := osb.OSBLAYER_FOREGROUND
-			layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &layerName, OsbLayer: &foreground})
+
+			layer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+				Name:     &layerName,
+				OsbLayer: &foreground,
+			})
+
 			if err != nil {
 				return err
 			}
+
 			centreLeft := osb.OSBORIGIN_CENTRE_LEFT
-			sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/godray.png", Origin: &centreLeft})
+
+			sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+				TexturePath: "sb/godray.png",
+				Origin:      &centreLeft,
+			})
+
 			if err != nil {
 				return err
 			}
-			if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(start, osb.Vector2{X: posXOffset + posX*float64(index), Y: -50})); err != nil {
+
+			if _, err := sprite.Move(
+				ctx,
+				options.NewNode2dVectorCommandOptions(start, osb.Vector2{
+					X: posXOffset + posX*float64(index),
+					Y: -50,
+				}),
+			); err != nil {
 				return err
 			}
+
 			scaleVec := osb.Vector2{X: 0.5 * 1.5, Y: 1 * 1.5}
-			if _, err := sprite.ScaleVec(ctx, options.NewNode2dVectorCommandOptions(start, scaleVec)); err != nil {
+
+			if _, err := sprite.ScaleVec(
+				ctx,
+				options.NewNode2dVectorCommandOptions(start, scaleVec),
+			); err != nil {
 				return err
 			}
+
 			if _, err := sprite.Additive(ctx, options.Object2dAdditiveOptions{
 				Additive:  helpers.Ptr(true),
 				StartTime: helpers.Ptr(start),
@@ -1113,6 +1649,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 				StartTime: start,
 				EndTime:   helpers.Ptr(start + fadeTime),
@@ -1121,6 +1658,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 				StartTime: end - fadeTime,
 				EndTime:   helpers.Ptr(end),
@@ -1129,7 +1667,9 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			white := osb.Color4White
+
 			if _, err := sprite.Color(ctx, options.Object2dColorOptions{
 				StartTime: start,
 				EndTime:   helpers.Ptr(start),
@@ -1137,12 +1677,14 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			if _, err := sprite.StartLoopGroup(ctx, options.Node2dLoopOptions{
 				Count:     helpers.Ptr(math.Trunc(length / duration)),
 				StartTime: helpers.Ptr(start),
 			}); err != nil {
 				return err
 			}
+
 			if _, err := sprite.Rotate(ctx, options.Node2dScalarCommandOptions{
 				StartTime: 0,
 				Start:     rotationStart,
@@ -1152,6 +1694,7 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			if _, err := sprite.Rotate(ctx, options.Node2dScalarCommandOptions{
 				StartTime: duration / 2,
 				Start:     rotationEnd,
@@ -1161,10 +1704,12 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 			}); err != nil {
 				return err
 			}
+
 			if _, err := sprite.EndGroup(ctx); err != nil {
 				return err
 			}
 		}
+
 		return nil
 	}
 
@@ -1173,56 +1718,91 @@ func AddMain(ctx context.Context, generator *osbClientRuntime.Generator, client 
 	if err := background(introStart, introEnd, 0.1, false); err != nil {
 		return err
 	}
+
 	if err := background(kiaiStart, kiaiEnd2, 1, true); err != nil {
 		return err
 	}
+
 	if err := background(outroStart, outroEnd, 0.1, true); err != nil {
 		return err
 	}
+
 	if err := girl(introStart, introEnd, 0.3, 3000, "girl intro", false); err != nil {
 		return err
 	}
+
 	if err := girl(kiaiStart, kiaiEnd2, 1, 0, "girl", true); err != nil {
 		return err
 	}
+
 	if err := girl(outroStart, outroEnd, 0.3, 0, "girl", true); err != nil {
 		return err
 	}
-	if err := lightFlareCenter(introStart, introEnd, 0.8, 3000, 0.5, 1.5, false, false); err != nil {
+
+	if err := lightFlareCenter(
+		introStart,
+		introEnd,
+		0.8,
+		3000,
+		0.5,
+		1.5,
+		false,
+		false,
+	); err != nil {
 		return err
 	}
+
 	if err := lightFlareCenter(kiaiStart, kiaiEnd2, 0.3, 0, 1, 1.5, false, true); err != nil {
 		return err
 	}
+
 	if err := lightFlareCenter(outroStart, outroEnd, 0.8, 0, 0.5, 1.5, true, true); err != nil {
 		return err
 	}
+
 	if err := lightFlareHighlight(kiaiStart, kiaiEnd); err != nil {
 		return err
 	}
+
 	if err := smoke(introStart2, introEnd, smokeCount, 4, smokeSize, 0.6, "smoke top"); err != nil {
 		return err
 	}
-	if err := smoke(kiaiStart, kiaiEnd2, smokeCount, 4, smokeSize*2, 1, "smoke bottom"); err != nil {
+
+	if err := smoke(
+		kiaiStart,
+		kiaiEnd2,
+		smokeCount,
+		4,
+		smokeSize*2,
+		1,
+		"smoke bottom",
+	); err != nil {
 		return err
 	}
+
 	if err := smoke(kiaiStart, kiaiEnd2, smokeCount, 4, smokeSize, 1, "smoke top"); err != nil {
 		return err
 	}
+
 	if err := godRays(kiaiStart, kiaiEnd2, "godrays"); err != nil {
 		return err
 	}
+
 	beatDuration, _, err := generator.BeatDurationAt(ctx, options.NewTimeOptions(204522))
 	if err != nil {
 		return err
 	}
+
 	beatDuration = math.Trunc(beatDuration)
+
 	if err := vignette(kiaiStart, kiaiEnd2, beatDuration*3, fadeTime); err != nil {
 		return err
 	}
+
 	if err := vignette(outroStart, outroEnd, beatDuration*2, fadeTime); err != nil {
 		return err
 	}
+
 	return nil
 }
 ```

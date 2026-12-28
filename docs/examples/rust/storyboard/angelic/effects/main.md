@@ -15,6 +15,7 @@ Source: [`examples/rust/storyboard/angelic/effects/main.rs`](https://github.com/
 
 ```rust
 use osb_sdk::models::{CommandRequestKind, CommandValue, OsbEasing, OsbLayer, OsbOrigin, Vector2};
+
 use osb_sdk::osb_client::{
     CommandOptions, CreateSpriteOptions, Generator, LayerHandleOptions, RandomIntOptions,
     StartLoopGroupOptions, StoryboardField,
@@ -49,12 +50,14 @@ fn background(
         osb_layer: Some(OsbLayer::Background),
         index: None,
     })?;
+
     let mut sprite = layer.create_sprite(CreateSpriteOptions {
         path: "sb/bg.jpg".to_string(),
         origin: OsbOrigin::Centre,
         position: None,
         layer: None,
     })?;
+
     sprite.command(CommandOptions {
         kind: CommandRequestKind::Move,
         start_time: start,
@@ -64,8 +67,10 @@ fn background(
         end: Some(CommandValue::vector2(Vector2::new(320.0, 240.0))),
         parameter: None,
     })?;
+
     let scale = StoryboardField::HEIGHT / 1080.0;
     let real_fade_time = if fade_out { FADE_TIME } else { 0.0 };
+
     sprite.command(CommandOptions {
         kind: CommandRequestKind::Fade,
         start_time: start,
@@ -75,6 +80,7 @@ fn background(
         end: Some(CommandValue::scalar(opacity)),
         parameter: None,
     })?;
+
     sprite.command(CommandOptions {
         kind: CommandRequestKind::Fade,
         start_time: end,
@@ -84,6 +90,7 @@ fn background(
         end: Some(CommandValue::scalar(0.0)),
         parameter: None,
     })?;
+
     sprite.command(CommandOptions {
         kind: CommandRequestKind::Scale,
         start_time: start,
@@ -93,6 +100,7 @@ fn background(
         end: Some(CommandValue::scalar(scale)),
         parameter: None,
     })?;
+
     Ok(())
 }
 
@@ -111,19 +119,23 @@ fn girl(
     } else {
         OsbLayer::Background
     };
+
     let mut layer = generator.get_layer(LayerHandleOptions {
         name: Some(layer_name.to_string()),
         osb_layer: Some(osb_layer),
         index: None,
     })?;
+
     let mut sprite = layer.create_sprite(CreateSpriteOptions {
         path: "sb/girl_faded.png".to_string(),
         origin: OsbOrigin::BottomCentre,
         position: None,
         layer: None,
     })?;
+
     let scale = (StoryboardField::HEIGHT / 901.0) * 0.88;
     let real_fade_time = if fade_out { FADE_TIME } else { 0.0 };
+
     sprite.command(CommandOptions {
         kind: CommandRequestKind::Fade,
         start_time: start,
@@ -133,6 +145,7 @@ fn girl(
         end: Some(CommandValue::scalar(opacity)),
         parameter: None,
     })?;
+
     sprite.command(CommandOptions {
         kind: CommandRequestKind::Fade,
         start_time: end,
@@ -142,6 +155,7 @@ fn girl(
         end: Some(CommandValue::scalar(0.0)),
         parameter: None,
     })?;
+
     sprite.command(CommandOptions {
         kind: CommandRequestKind::Scale,
         start_time: start,
@@ -151,6 +165,7 @@ fn girl(
         end: Some(CommandValue::scalar(scale)),
         parameter: None,
     })?;
+
     sprite.command(CommandOptions {
         kind: CommandRequestKind::Move,
         start_time: start,
@@ -160,6 +175,7 @@ fn girl(
         end: Some(CommandValue::vector2(Vector2::new(350.0, 480.0))),
         parameter: None,
     })?;
+
     Ok(())
 }
 
@@ -180,18 +196,22 @@ fn light_flare_center(
     } else {
         0.0
     };
+
     let mut layer = generator.get_layer(LayerHandleOptions {
         name: Some("flare center".to_string()),
         osb_layer: Some(OsbLayer::Foreground),
         index: None,
     })?;
+
     let mut sprite = layer.create_sprite(CreateSpriteOptions {
         path: "sb/flare1.jpg".to_string(),
         origin: OsbOrigin::Centre,
         position: None,
         layer: None,
     })?;
+
     let real_fade_time = if fade_out { FADE_TIME } else { 0.0 };
+
     sprite.command(CommandOptions {
         kind: CommandRequestKind::Additive,
         start_time: start,
@@ -201,6 +221,7 @@ fn light_flare_center(
         end: None,
         parameter: None,
     })?;
+
     sprite.command(CommandOptions {
         kind: CommandRequestKind::Rotate,
         start_time: start,
@@ -210,13 +231,16 @@ fn light_flare_center(
         end: Some(CommandValue::scalar(std::f64::consts::PI * 2.0)),
         parameter: None,
     })?;
+
     if flicker {
         let flicker_end = if end - FADE_TIME > 319295.0 {
             319295.0
         } else {
             end - FADE_TIME
         };
+
         let mut time = start;
+
         while time < flicker_end {
             sprite.command(CommandOptions {
                 kind: CommandRequestKind::Fade,
@@ -227,8 +251,10 @@ fn light_flare_center(
                 end: Some(CommandValue::scalar(opacity / flicker_intensity)),
                 parameter: None,
             })?;
+
             time += time_step;
         }
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Fade,
             start_time: end - FADE_TIME,
@@ -248,6 +274,7 @@ fn light_flare_center(
             end: Some(CommandValue::scalar(opacity)),
             parameter: None,
         })?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Fade,
             start_time: end,
@@ -258,6 +285,7 @@ fn light_flare_center(
             parameter: None,
         })?;
     }
+
     sprite.command(CommandOptions {
         kind: CommandRequestKind::Scale,
         start_time: start,
@@ -267,6 +295,7 @@ fn light_flare_center(
         end: Some(CommandValue::scalar(scale)),
         parameter: None,
     })?;
+
     sprite.command(CommandOptions {
         kind: CommandRequestKind::Move,
         start_time: start,
@@ -276,6 +305,7 @@ fn light_flare_center(
         end: Some(CommandValue::vector2(Vector2::new(320.0, 200.0))),
         parameter: None,
     })?;
+
     Ok(())
 }
 
@@ -288,17 +318,20 @@ fn light_flare_highlight(
     let length = end - start;
     let beat_duration = generator.beat_duration_at(start)?;
     let loop_count = (length / beat_duration).floor().max(1.0);
+
     let mut layer = generator.get_layer(LayerHandleOptions {
         name: Some("flare highlight".to_string()),
         osb_layer: Some(OsbLayer::Overlay),
         index: None,
     })?;
+
     let mut sprite = layer.create_sprite(CreateSpriteOptions {
         path: "sb/flare2.jpg".to_string(),
         origin: OsbOrigin::Centre,
         position: None,
         layer: None,
     })?;
+
     sprite.command(CommandOptions {
         kind: CommandRequestKind::Additive,
         start_time: start,
@@ -308,7 +341,9 @@ fn light_flare_highlight(
         end: None,
         parameter: None,
     })?;
+
     sprite.start_loop_group(StartLoopGroupOptions::new(start, loop_count))?;
+
     sprite.command(CommandOptions {
         kind: CommandRequestKind::Fade,
         start_time: 0.0,
@@ -318,7 +353,9 @@ fn light_flare_highlight(
         end: Some(CommandValue::scalar(opacity * 0.4)),
         parameter: None,
     })?;
+
     sprite.end_group()?;
+
     sprite.command(CommandOptions {
         kind: CommandRequestKind::Scale,
         start_time: start,
@@ -328,6 +365,7 @@ fn light_flare_highlight(
         end: Some(CommandValue::scalar(1.5)),
         parameter: None,
     })?;
+
     sprite.command(CommandOptions {
         kind: CommandRequestKind::Move,
         start_time: start,
@@ -337,6 +375,7 @@ fn light_flare_highlight(
         end: Some(CommandValue::vector2(Vector2::new(320.0, 450.0))),
         parameter: None,
     })?;
+
     Ok(())
 }
 
@@ -352,44 +391,56 @@ fn smoke(
     layer_name: &str,
 ) -> Result<(), osb_sdk::Error> {
     let duration = end - start;
+
     let osb_layer = if layer_name == "smoke top" {
         OsbLayer::Overlay
     } else {
         OsbLayer::Background
     };
+
     for _ in 0..cloud_count {
         let target = LayerHandleOptions {
             name: Some(layer_name.to_string()),
             osb_layer: Some(osb_layer),
             index: None,
         };
+
         let random_fade = generator.random((0.05, 0.2))? * opacity;
         let randomize_scale = generator.random((0.8, 1.5))?;
+
         let random_start_time = generator.random_int(RandomIntOptions::new(
             start as i32,
             (start + (duration / 2.0).floor()) as i32,
         ))?;
+
         let random_start_time = random_start_time.value as f64;
+
         let random_end_time = generator.random_int(RandomIntOptions::new(
             (random_start_time + 10000.0) as i32,
             (random_start_time + 10000.0 + (duration / divider).floor()) as i32,
         ))?;
+
         let random_end_time = random_end_time.value as f64;
         let smoke_index = generator.random_int(RandomIntOptions::new(0, 8))?.value;
         let y = generator.random_int(RandomIntOptions::new(300, 500))?.value as f64;
+
         let start_x = generator
             .random_int(RandomIntOptions::new(-107, 747))?
             .value as f64;
+
         let end_x = generator
             .random_int(RandomIntOptions::new(-107, 747))?
             .value as f64;
+
         let mut target = generator.get_layer(target)?;
+
         let mut sprite = target.create_sprite(CreateSpriteOptions {
             path: format!("sb/smoke/s{smoke_index}.png"),
             origin: OsbOrigin::Centre,
             position: None,
             layer: None,
         })?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Additive,
             start_time: random_start_time,
@@ -399,6 +450,7 @@ fn smoke(
             end: None,
             parameter: None,
         })?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Color,
             start_time: random_start_time,
@@ -408,6 +460,7 @@ fn smoke(
             end: Some(CommandValue::color(SMOKE)),
             parameter: None,
         })?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Scale,
             start_time: random_start_time,
@@ -417,6 +470,7 @@ fn smoke(
             end: Some(CommandValue::scalar(scale * randomize_scale)),
             parameter: None,
         })?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Fade,
             start_time: random_start_time,
@@ -426,6 +480,7 @@ fn smoke(
             end: Some(CommandValue::scalar(random_fade)),
             parameter: None,
         })?;
+
         if random_end_time < end {
             sprite.command(CommandOptions {
                 kind: CommandRequestKind::Fade,
@@ -447,6 +502,7 @@ fn smoke(
                 parameter: None,
             })?;
         }
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Move,
             start_time: random_start_time,
@@ -457,6 +513,7 @@ fn smoke(
             parameter: None,
         })?;
     }
+
     Ok(())
 }
 
@@ -472,12 +529,14 @@ fn vignette(
         osb_layer: Some(OsbLayer::Overlay),
         index: None,
     })?;
+
     let mut sprite = layer.create_sprite(CreateSpriteOptions {
         path: "sb/vignette.png".to_string(),
         origin: OsbOrigin::Centre,
         position: None,
         layer: None,
     })?;
+
     sprite.command(CommandOptions {
         kind: CommandRequestKind::Move,
         start_time: start,
@@ -487,6 +546,7 @@ fn vignette(
         end: Some(CommandValue::vector2(Vector2::new(320.0, 240.0))),
         parameter: None,
     })?;
+
     sprite.command(CommandOptions {
         kind: CommandRequestKind::Fade,
         start_time: start,
@@ -496,6 +556,7 @@ fn vignette(
         end: Some(CommandValue::scalar(VIGNETTE_OPACITY)),
         parameter: None,
     })?;
+
     sprite.command(CommandOptions {
         kind: CommandRequestKind::Fade,
         start_time: end - fade_out_time,
@@ -505,6 +566,7 @@ fn vignette(
         end: Some(CommandValue::scalar(0.0)),
         parameter: None,
     })?;
+
     sprite.command(CommandOptions {
         kind: CommandRequestKind::ScaleVec,
         start_time: start,
@@ -514,12 +576,15 @@ fn vignette(
             StoryboardField::WIDTH_WIDESCREEN / 1920.0,
             StoryboardField::HEIGHT / 1080.0,
         ))),
+
         end: Some(CommandValue::vector2(Vector2::new(
             StoryboardField::WIDTH_WIDESCREEN / 1920.0,
             StoryboardField::HEIGHT / 1080.0,
         ))),
+
         parameter: None,
     })?;
+
     Ok(())
 }
 
@@ -531,12 +596,15 @@ fn god_rays(
 ) -> Result<(), osb_sdk::Error> {
     let light_count = 4.0;
     let length = end - start;
+
     let duration = generator
         .random_int(RandomIntOptions::new(8000, 16000))?
         .value as f64;
+
     for index in 0..4 {
         let pos_x = (GODRAYS_WIDTH / light_count).trunc();
         let pos_x_offset = (854.0 - GODRAYS_WIDTH).abs() / 2.0;
+
         let rotation_start = (90.0
             + generator
                 .random_int(RandomIntOptions::new(
@@ -545,6 +613,7 @@ fn god_rays(
                 ))?
                 .value as f64)
             .to_radians();
+
         let rotation_end = (90.0
             + generator
                 .random_int(RandomIntOptions::new(
@@ -553,17 +622,20 @@ fn god_rays(
                 ))?
                 .value as f64)
             .to_radians();
+
         let mut layer = generator.get_layer(LayerHandleOptions {
             name: Some(layer_name.to_string()),
             osb_layer: Some(OsbLayer::Foreground),
             index: None,
         })?;
+
         let mut sprite = layer.create_sprite(CreateSpriteOptions {
             path: "sb/godray.png".to_string(),
             origin: OsbOrigin::CentreLeft,
             position: None,
             layer: None,
         })?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Move,
             start_time: start,
@@ -573,12 +645,15 @@ fn god_rays(
                 pos_x_offset + pos_x * index as f64,
                 -50.0,
             ))),
+
             end: Some(CommandValue::vector2(Vector2::new(
                 pos_x_offset + pos_x * index as f64,
                 -50.0,
             ))),
+
             parameter: None,
         })?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::ScaleVec,
             start_time: start,
@@ -588,6 +663,7 @@ fn god_rays(
             end: Some(CommandValue::vector2(Vector2::new(0.75, 1.5))),
             parameter: None,
         })?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Additive,
             start_time: start,
@@ -597,6 +673,7 @@ fn god_rays(
             end: None,
             parameter: None,
         })?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Fade,
             start_time: start,
@@ -606,6 +683,7 @@ fn god_rays(
             end: Some(CommandValue::scalar(0.35)),
             parameter: None,
         })?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Fade,
             start_time: end - FADE_TIME,
@@ -615,6 +693,7 @@ fn god_rays(
             end: Some(CommandValue::scalar(0.0)),
             parameter: None,
         })?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Color,
             start_time: start,
@@ -624,10 +703,12 @@ fn god_rays(
             end: Some(CommandValue::color(WHITE)),
             parameter: None,
         })?;
+
         sprite.start_loop_group(StartLoopGroupOptions::new(
             start,
             (length / duration).trunc(),
         ))?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Rotate,
             start_time: 0.0,
@@ -637,6 +718,7 @@ fn god_rays(
             end: Some(CommandValue::scalar(rotation_end)),
             parameter: None,
         })?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Rotate,
             start_time: duration / 2.0,
@@ -646,25 +728,30 @@ fn god_rays(
             end: Some(CommandValue::scalar(rotation_start)),
             parameter: None,
         })?;
+
         sprite.end_group()?;
     }
+
     Ok(())
 }
 
 /// Authors the main background, overlays, smoke, god rays and flares.
 pub fn add_main(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
     generator.seed(0)?;
+
     let mut main_layer = generator.get_layer(LayerHandleOptions {
         name: Some("main".to_string()),
         osb_layer: Some(OsbLayer::Background),
         index: None,
     })?;
+
     let mut centered = main_layer.create_sprite(CreateSpriteOptions {
         path: "centered.jpg".to_string(),
         origin: OsbOrigin::Centre,
         position: None,
         layer: None,
     })?;
+
     centered.command(CommandOptions {
         kind: CommandRequestKind::Move,
         start_time: 0.0,
@@ -674,6 +761,7 @@ pub fn add_main(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
         end: Some(CommandValue::vector2(Vector2::new(320.0, 240.0))),
         parameter: None,
     })?;
+
     centered.command(CommandOptions {
         kind: CommandRequestKind::Fade,
         start_time: 0.0,
@@ -683,12 +771,14 @@ pub fn add_main(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
         end: Some(CommandValue::scalar(0.0)),
         parameter: None,
     })?;
+
     drop(centered);
     drop(main_layer);
 
     background(generator, INTRO_START, INTRO_END, 0.1, false)?;
     background(generator, KIAI_START, KIAI_END2, 1.0, true)?;
     background(generator, OUTRO_START, OUTRO_END, 0.1, true)?;
+
     girl(
         generator,
         INTRO_START,
@@ -698,8 +788,10 @@ pub fn add_main(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
         "girl intro",
         false,
     )?;
+
     girl(generator, KIAI_START, KIAI_END2, 1.0, 0.0, "girl", true)?;
     girl(generator, OUTRO_START, OUTRO_END, 0.3, 0.0, "girl", true)?;
+
     light_flare_center(
         generator,
         INTRO_START,
@@ -711,9 +803,11 @@ pub fn add_main(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
         1.5,
         false,
     )?;
+
     light_flare_center(
         generator, KIAI_START, KIAI_END2, 0.3, 0.0, 1.0, false, 1.5, true,
     )?;
+
     light_flare_center(
         generator,
         OUTRO_START,
@@ -725,7 +819,9 @@ pub fn add_main(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
         1.5,
         true,
     )?;
+
     light_flare_highlight(generator, KIAI_START, KIAI_END)?;
+
     smoke(
         generator,
         INTRO_START2,
@@ -736,6 +832,7 @@ pub fn add_main(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
         0.6,
         "smoke top",
     )?;
+
     smoke(
         generator,
         KIAI_START,
@@ -746,6 +843,7 @@ pub fn add_main(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
         1.0,
         "smoke bottom",
     )?;
+
     smoke(
         generator,
         KIAI_START,
@@ -756,8 +854,10 @@ pub fn add_main(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
         1.0,
         "smoke top",
     )?;
+
     god_rays(generator, KIAI_START, KIAI_END2, "godrays")?;
     let beat_duration = generator.beat_duration_at(204522.0)?.trunc();
+
     vignette(
         generator,
         KIAI_START,
@@ -765,6 +865,7 @@ pub fn add_main(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
         beat_duration * 3.0,
         FADE_TIME,
     )?;
+
     vignette(
         generator,
         OUTRO_START,
@@ -772,6 +873,7 @@ pub fn add_main(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
         beat_duration * 2.0,
         FADE_TIME,
     )?;
+
     Ok(())
 }
 ```

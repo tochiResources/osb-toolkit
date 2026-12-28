@@ -49,10 +49,14 @@ var IdentityMatrix = osb.Matrix4Identity
 // FixtureMapset returns the repository's Angelic Layer fixture mapset directory.
 func FixtureMapset() string {
 	_, file, _, ok := goruntime.Caller(0)
+
 	if !ok {
 		panic("osb examples: cannot resolve the fixture mapset path")
 	}
-	return filepath.Clean(filepath.Join(filepath.Dir(file), "..", "..", "fixtures", "storyboards", "2301567"))
+
+	return filepath.Clean(
+		filepath.Join(filepath.Dir(file), "..", "..", "fixtures", "storyboards", "2301567"),
+	)
 }
 
 // PrepareAngelicAssetRoot creates a clean temporary asset root so
@@ -60,12 +64,15 @@ func FixtureMapset() string {
 // mapset tree.
 func PrepareAngelicAssetRoot() (string, error) {
 	root := filepath.Join(os.TempDir(), "osbtk-go-angelic-layer")
+
 	if err := os.RemoveAll(root); err != nil {
 		return "", err
 	}
+
 	if err := os.MkdirAll(root, 0o755); err != nil {
 		return "", err
 	}
+
 	return root, nil
 }
 
@@ -86,6 +93,7 @@ func CameraContext() osb.ProjectionContext {
 			DofRange:        Ptr(0.0),
 			DofMaxBlur:      Ptr(0.0),
 		},
+
 		SpriteScale: osb.Vector2One,
 		WorldScale:  osb.Vector3One,
 		RotationXyz: osb.Vector3Zero,
@@ -100,6 +108,7 @@ func Attempt[T any](label string, run func() (T, error)) any {
 	if err != nil {
 		return map[string]any{"unavailable": fmt.Sprintf("%s: %v", label, err)}
 	}
+
 	return value
 }
 
@@ -108,17 +117,21 @@ func AsModel[T any](value any) T {
 	if typed, ok := value.(T); ok {
 		return typed
 	}
+
 	var model T
 	raw, err := json.Marshal(value)
 	if err != nil {
 		panic(err)
 	}
+
 	if err := json.Unmarshal(raw, &model); err != nil {
 		if strings.Contains(err.Error(), "required property index") {
 			var object map[string]any
+
 			if err := json.Unmarshal(raw, &object); err == nil {
 				if _, ok := object["index"]; !ok {
 					object["index"] = 0
+
 					if fixed, err := json.Marshal(object); err == nil {
 						if retry := json.Unmarshal(fixed, &model); retry == nil {
 							return model
@@ -127,8 +140,10 @@ func AsModel[T any](value any) T {
 				}
 			}
 		}
+
 		panic(err)
 	}
+
 	return model
 }
 
@@ -143,45 +158,67 @@ func Call[T any](run func(T) (any, error), options T) any {
 	if err != nil {
 		return map[string]any{"error": err.Error()}
 	}
+
 	return value
 }
 
 // Channel returns the shared 2D keyframe channel fixture.
 func Channel() osb.Channel2d {
 	var channel osb.Channel2d
-	if err := json.Unmarshal([]byte(`{"keys":[{"time":0,"value":[0,0]},{"time":1000,"value":[100,50]}]}`), &channel); err != nil {
+
+	if err := json.Unmarshal(
+		[]byte(`{"keys":[{"time":0,"value":[0,0]},{"time":1000,"value":[100,50]}]}`),
+		&channel,
+	); err != nil {
 		panic(err)
 	}
+
 	return channel
 }
 
 // ColorChannel returns the shared color keyframe channel fixture.
 func ColorChannel() osb.Channel2d {
 	var channel osb.Channel2d
-	if err := json.Unmarshal([]byte(`{"keys":[{"time":0,"value":[1,0,0,1]},{"time":100,"value":[0,0,1,1]}]}`), &channel); err != nil {
+
+	if err := json.Unmarshal(
+		[]byte(`{"keys":[{"time":0,"value":[1,0,0,1]},{"time":100,"value":[0,0,1,1]}]}`),
+		&channel,
+	); err != nil {
 		panic(err)
 	}
+
 	return channel
 }
 
 // Timeline returns the shared timeline fixture.
 func Timeline() osb.TimelineTree {
 	var timeline osb.TimelineTree
-	if err := json.Unmarshal([]byte(`{"clips":[{"start":0,"channel":{"keys":[{"time":0,"value":[0]},{"time":100,"value":[1]}]}},{"start":200,"channel":{"keys":[{"time":0,"value":[0,0]},{"time":1000,"value":[100,50]}]}}]}`), &timeline); err != nil {
+
+	if err := json.Unmarshal(
+		[]byte(
+			`{"clips":[{"start":0,"channel":{"keys":[{"time":0,"value":[0]},{"time":100,"value":[1]}]}},{"start":200,"channel":{"keys":[{"time":0,"value":[0,0]},{"time":1000,"value":[100,50]}]}}]}`,
+		),
+
+		&timeline,
+	); err != nil {
 		panic(err)
 	}
+
 	return timeline
 }
 
 // CreateTempRoot creates a deterministic temporary directory for an example.
 func CreateTempRoot(name string) string {
 	root := filepath.Join(os.TempDir(), "osb-go-examples", name)
+
 	if err := os.RemoveAll(root); err != nil {
 		panic(err)
 	}
+
 	if err := os.MkdirAll(root, 0o755); err != nil {
 		panic(err)
 	}
+
 	return root
 }
 
@@ -201,6 +238,7 @@ func ReadText(path string) (string, error) {
 	if err != nil {
 		return "", err
 	}
+
 	return string(data), nil
 }
 
@@ -221,10 +259,12 @@ func WriteWav(path string) error {
 	binary.LittleEndian.PutUint16(bytes[34:36], 16)
 	copy(bytes[36:40], "data")
 	binary.LittleEndian.PutUint32(bytes[40:44], samples*2)
+
 	for i := 0; i < samples; i++ {
 		value := int16(math.Round(math.Sin((float64(i)/sampleRate)*2*math.Pi*440) * 12000))
 		binary.LittleEndian.PutUint16(bytes[44+i*2:46+i*2], uint16(value))
 	}
+
 	return os.WriteFile(path, bytes, 0o644)
 }
 
@@ -235,5 +275,6 @@ func Print(value any) {
 		fmt.Printf("%+v\n", value)
 		return
 	}
+
 	fmt.Println(string(data))
 }

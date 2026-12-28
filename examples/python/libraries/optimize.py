@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from helpers import OSB, OSU
 
 from osbtk import client
+
 from osbtk.models import (
     ExportSettings,
     OptimizeOptions,
@@ -32,15 +33,16 @@ def main() -> None:
         deduplicate_sprites=False,
         sort_sprites=False,
     )
+
     optimized_osb = client.optimize.optimize_osb(OSB, optimize_options)
     optimized_osu = client.optimize.optimize_osu(OSU)
     # Plain export (no optimization) lives on IO.
-    exported_osb = client.io.export_osb(
-        OSB, exportSettings=ExportSettings(numberPrecision=3)
-    )
+    exported_osb = client.io.export_osb(OSB, exportSettings=ExportSettings(numberPrecision=3))
+
     exported_storyboard = client.io.export_storyboard(
         Storyboard(layers=[]), exportSettings=ExportSettings(useFloatForMove=True)
     )
+
     optimized_storyboard = client.optimize.optimize_storyboard(
         Storyboard(layers=[]),
         optimize_options,

@@ -22,10 +22,9 @@ public final class Procedural {
 
     public static void main(String[] args) throws Exception {
         Path root = Examples.createTempRoot("libraries-procedural");
+
         try {
             Path shapeOutput = root.resolve("shape.png");
-
-
 
             Object proceduralResult =
                     Examples.attempt(
@@ -55,6 +54,7 @@ public final class Procedural {
                                                                                         .b(40)
                                                                                         .a(255))))
                                                 .build());
+
                                 SpriteProjection projection =
                                         new SpriteProjection(
                                                 new SpriteProjectionGrid()
@@ -63,8 +63,10 @@ public final class Procedural {
                                                                         .GRID)
                                                         .slicesX(2)
                                                         .slicesY(2));
+
                                 Path outDir = root.resolve("procedural");
                                 Files.createDirectories(outDir);
+
                                 return moe.tochi.osbtk.client.libraries.Procedural
                                         .generate(
                                                 SpriteGenerateOptions.builder()

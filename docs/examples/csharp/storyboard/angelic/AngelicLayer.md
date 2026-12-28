@@ -51,10 +51,12 @@ public static class AngelicLayer
                     StoryboardField.WidthWidescreen,
                     StoryboardField.Height
                 )
+
                 {
                     MapsetPath = generatedDirectory,
                     RandomSeed = 0,
                 },
+
                 generator =>
                 {
                     generator.ConfigureContext(
@@ -66,6 +68,7 @@ public static class AngelicLayer
                             RandomSeed = 0,
                         }
                     );
+
                     generator.LoadMapset(mapsetDirectory);
                     List<HitObject> hitObjects = generator.HitObjects().HitObjects;
                     WorldRuntime world = generator.CreateWorld();
@@ -79,7 +82,10 @@ public static class AngelicLayer
 
                     // ## Particle presets
 
-                    StoryboardModel particle3d = AngelicParticles3d.AddParticles3D(generator, world);
+                    StoryboardModel particle3d = AngelicParticles3d.AddParticles3D(
+                        generator,
+                        world
+                    );
 
                     AngelicParticles.AddParticleEffect(
                         generator,
@@ -88,6 +94,7 @@ public static class AngelicLayer
                         262704,
                         AngelicParticles.ParticleBottom
                     );
+
                     AngelicParticles.AddParticleEffect(
                         generator,
                         10,
@@ -97,6 +104,7 @@ public static class AngelicLayer
                     );
 
                     generator.Seed(10);
+
                     AngelicParticles.AddParticleEffect(
                         generator,
                         null,
@@ -104,6 +112,7 @@ public static class AngelicLayer
                         51795,
                         AngelicParticles.SlowOptions
                     );
+
                     AngelicParticles.AddParticleEffect(
                         generator,
                         null,
@@ -111,6 +120,7 @@ public static class AngelicLayer
                         306340,
                         AngelicParticles.SlowOptions
                     );
+
                     AngelicParticles.AddParticleEffect(
                         generator,
                         0,
@@ -118,6 +128,7 @@ public static class AngelicLayer
                         233613,
                         AngelicParticles.FeatherA
                     );
+
                     AngelicParticles.AddParticleEffect(
                         generator,
                         0,
@@ -156,6 +167,7 @@ public static class AngelicLayer
             OsbLayer.Foreground,
             OsbLayer.Overlay,
         ];
+
         List<StoryboardLayer> layers =
         [
             .. order.Select(osbLayer => new StoryboardLayer(
@@ -166,6 +178,7 @@ public static class AngelicLayer
                 sprites: []
             )),
         ];
+
         foreach (StoryboardModel part in parts)
         {
             foreach (StoryboardLayer layer in part.Layers)
@@ -175,11 +188,13 @@ public static class AngelicLayer
                 {
                     continue;
                 }
+
                 StoryboardLayer target = layers[targetIndex];
                 target.Sprites.AddRange(layer.Sprites);
                 target.Samples.AddRange(layer.Samples);
             }
         }
+
         return new StoryboardModel(layers: layers);
     }
 }
@@ -213,10 +228,12 @@ public static class AngelicLayer
                     StoryboardField.WidthWidescreen,
                     StoryboardField.Height
                 )
+
                 {
                     MapsetPath = generatedDirectory,
                     RandomSeed = 0,
                 },
+
                 generator =>
                 {
                     generator.ConfigureContext(
@@ -228,6 +245,7 @@ public static class AngelicLayer
                             RandomSeed = 0,
                         }
                     );
+
                     generator.LoadMapset(mapsetDirectory);
                     List<HitObject> hitObjects = generator.HitObjects().HitObjects;
                     WorldRuntime world = generator.CreateWorld();
@@ -241,7 +259,10 @@ public static class AngelicLayer
 
                     // ## Particle presets
 
-                    StoryboardModel particle3d = AngelicParticles3d.AddParticles3D(generator, world);
+                    StoryboardModel particle3d = AngelicParticles3d.AddParticles3D(
+                        generator,
+                        world
+                    );
 
                     AngelicParticles.AddParticleEffect(
                         generator,
@@ -250,6 +271,7 @@ public static class AngelicLayer
                         262704,
                         AngelicParticles.ParticleBottom
                     );
+
                     AngelicParticles.AddParticleEffect(
                         generator,
                         10,
@@ -259,6 +281,7 @@ public static class AngelicLayer
                     );
 
                     generator.Seed(10);
+
                     AngelicParticles.AddParticleEffect(
                         generator,
                         null,
@@ -266,6 +289,7 @@ public static class AngelicLayer
                         51795,
                         AngelicParticles.SlowOptions
                     );
+
                     AngelicParticles.AddParticleEffect(
                         generator,
                         null,
@@ -273,6 +297,7 @@ public static class AngelicLayer
                         306340,
                         AngelicParticles.SlowOptions
                     );
+
                     AngelicParticles.AddParticleEffect(
                         generator,
                         0,
@@ -280,6 +305,7 @@ public static class AngelicLayer
                         233613,
                         AngelicParticles.FeatherA
                     );
+
                     AngelicParticles.AddParticleEffect(
                         generator,
                         0,
@@ -320,6 +346,7 @@ private static StoryboardModel MergeStoryboards(IEnumerable<StoryboardModel> par
         OsbLayer.Foreground,
         OsbLayer.Overlay,
     ];
+
     List<StoryboardLayer> layers =
     [
         .. order.Select(osbLayer => new StoryboardLayer(
@@ -330,6 +357,7 @@ private static StoryboardModel MergeStoryboards(IEnumerable<StoryboardModel> par
             sprites: []
         )),
     ];
+
     foreach (StoryboardModel part in parts)
     {
         foreach (StoryboardLayer layer in part.Layers)
@@ -339,11 +367,13 @@ private static StoryboardModel MergeStoryboards(IEnumerable<StoryboardModel> par
             {
                 continue;
             }
+
             StoryboardLayer target = layers[targetIndex];
             target.Sprites.AddRange(layer.Sprites);
             target.Samples.AddRange(layer.Samples);
         }
     }
+
     return new StoryboardModel(layers: layers);
 }
 ```

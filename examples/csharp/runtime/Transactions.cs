@@ -18,11 +18,14 @@ public static class Transactions
             {
                 tochiRes.osbTK.Client.Runtime.Layer foreground = sb.GetLayer("Foreground");
 
+                // Changes made inside a transaction are dropped by `rollbackTransaction`...
                 sb.BeginTransaction();
                 foreground.CreateSprite("sb/temporary.png", OsbOrigin.Centre);
                 bool rolledBack = sb.RollbackTransaction();
 
                 sb.BeginTransaction();
+
+                // ...and kept by `commitTransaction`.
                 foreground.CreateSprite("sb/committed.png", OsbOrigin.Centre);
                 bool committed = sb.CommitTransaction();
 

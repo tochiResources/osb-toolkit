@@ -32,39 +32,74 @@ import (
 )
 
 // AddPulses authors the full-screen additive pixel pulses on the beat hits.
-func AddPulses(ctx context.Context, generator *osbClientRuntime.Generator, client *clientkit.Client) error {
+func AddPulses(
+	ctx context.Context,
+	generator *osbClientRuntime.Generator,
+	client *clientkit.Client,
+) error {
 	// ## Pulse builders
 
 	if _, _, err := generator.Seed(ctx, options.RandomSeedOptions{Seed: 0}); err != nil {
 		return err
 	}
+
 	antiqueWhite := osb.Color4FromRgba8(250, 235, 215, 255)
 	pulsesLayerName := "pulses"
 	overlay := osb.OSBLAYER_OVERLAY
-	pulsesLayer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &pulsesLayerName, OsbLayer: &overlay})
+
+	pulsesLayer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+		Name:     &pulsesLayerName,
+		OsbLayer: &overlay,
+	})
+
 	if err != nil {
 		return err
 	}
+
 	foregroundLayerName := "pulses foreground"
 	foregroundOSBLayer := osb.OSBLAYER_FOREGROUND
-	foreground, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &foregroundLayerName, OsbLayer: &foregroundOSBLayer})
+
+	foreground, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+		Name:     &foregroundLayerName,
+		OsbLayer: &foregroundOSBLayer,
+	})
+
 	if err != nil {
 		return err
 	}
+
 	scale := osb.Vector2{
 		X: client.StoryboardField.WidthWidescreen(),
 		Y: client.StoryboardField.Height(),
 	}
+
 	centre := osb.OSBORIGIN_CENTRE
-	pulseOut := func(layer *osbClientRuntime.Layer2d, hits []float64, fadeTime, fade float64, color osb.Color4, additive bool) error {
+
+	pulseOut := func(
+		layer *osbClientRuntime.Layer2d,
+		hits []float64,
+		fadeTime,
+		fade float64,
+		color osb.Color4,
+		additive bool,
+	) error {
 		for _, hit := range hits {
-			sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/pixel.png", Origin: &centre})
+			sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+				TexturePath: "sb/pixel.png",
+				Origin:      &centre,
+			})
+
 			if err != nil {
 				return err
 			}
-			if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(hit, osb.Vector2{X: 320, Y: 240})); err != nil {
+
+			if _, err := sprite.Move(
+				ctx,
+				options.NewNode2dVectorCommandOptions(hit, osb.Vector2{X: 320, Y: 240}),
+			); err != nil {
 				return err
 			}
+
 			if color.R != 1 || color.G != 1 || color.B != 1 {
 				if _, err := sprite.Color(ctx, options.Object2dColorOptions{
 					StartTime: hit,
@@ -74,6 +109,7 @@ func AddPulses(ctx context.Context, generator *osbClientRuntime.Generator, clien
 					return err
 				}
 			}
+
 			if additive {
 				if _, err := sprite.Additive(ctx, options.Object2dAdditiveOptions{
 					Additive:  helpers.Ptr(true),
@@ -83,6 +119,7 @@ func AddPulses(ctx context.Context, generator *osbClientRuntime.Generator, clien
 					return err
 				}
 			}
+
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 				StartTime: hit,
 				EndTime:   helpers.Ptr(hit + fadeTime),
@@ -91,21 +128,43 @@ func AddPulses(ctx context.Context, generator *osbClientRuntime.Generator, clien
 			}); err != nil {
 				return err
 			}
-			if _, err := sprite.ScaleVec(ctx, options.NewNode2dVectorCommandOptions(hit, scale)); err != nil {
+
+			if _, err := sprite.ScaleVec(
+				ctx,
+				options.NewNode2dVectorCommandOptions(hit, scale),
+			); err != nil {
 				return err
 			}
 		}
+
 		return nil
 	}
-	pulseIn := func(layer *osbClientRuntime.Layer2d, hits []float64, fadeTime, fade float64, color osb.Color4, additive bool) error {
+
+	pulseIn := func(
+		layer *osbClientRuntime.Layer2d,
+		hits []float64,
+		fadeTime,
+		fade float64,
+		color osb.Color4,
+		additive bool,
+	) error {
 		for _, hit := range hits {
-			sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/pixel.png", Origin: &centre})
+			sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+				TexturePath: "sb/pixel.png",
+				Origin:      &centre,
+			})
+
 			if err != nil {
 				return err
 			}
-			if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(hit-fadeTime, osb.Vector2{X: 320, Y: 240})); err != nil {
+
+			if _, err := sprite.Move(
+				ctx,
+				options.NewNode2dVectorCommandOptions(hit-fadeTime, osb.Vector2{X: 320, Y: 240}),
+			); err != nil {
 				return err
 			}
+
 			if color.R != 1 || color.G != 1 || color.B != 1 {
 				if _, err := sprite.Color(ctx, options.Object2dColorOptions{
 					StartTime: hit,
@@ -115,6 +174,7 @@ func AddPulses(ctx context.Context, generator *osbClientRuntime.Generator, clien
 					return err
 				}
 			}
+
 			if additive {
 				if _, err := sprite.Additive(ctx, options.Object2dAdditiveOptions{
 					Additive:  helpers.Ptr(true),
@@ -124,6 +184,7 @@ func AddPulses(ctx context.Context, generator *osbClientRuntime.Generator, clien
 					return err
 				}
 			}
+
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 				StartTime: hit - fadeTime,
 				EndTime:   helpers.Ptr(hit),
@@ -132,10 +193,15 @@ func AddPulses(ctx context.Context, generator *osbClientRuntime.Generator, clien
 			}); err != nil {
 				return err
 			}
-			if _, err := sprite.ScaleVec(ctx, options.NewNode2dVectorCommandOptions(hit, scale)); err != nil {
+
+			if _, err := sprite.ScaleVec(
+				ctx,
+				options.NewNode2dVectorCommandOptions(hit, scale),
+			); err != nil {
 				return err
 			}
 		}
+
 		return nil
 	}
 
@@ -145,37 +211,91 @@ func AddPulses(ctx context.Context, generator *osbClientRuntime.Generator, clien
 	if err != nil {
 		return err
 	}
+
 	beatDuration = math.Trunc(beatDuration)
-	if err := pulseOut(pulsesLayer, []float64{73613, 88158, 103158, 219067, 233613, 248158, 277249, 291795}, 1000, 0.35, antiqueWhite, true); err != nil {
+
+	if err := pulseOut(
+		pulsesLayer,
+		[]float64{73613, 88158, 103158, 219067, 233613, 248158, 277249, 291795},
+		1000,
+		0.35,
+		antiqueWhite,
+		true,
+	); err != nil {
 		return err
 	}
+
 	if err := pulseIn(pulsesLayer, []float64{117249}, 500, 0.35, antiqueWhite, true); err != nil {
 		return err
 	}
+
 	if err := pulseOut(pulsesLayer, []float64{117249}, 3000, 0.35, antiqueWhite, true); err != nil {
 		return err
 	}
+
 	if err := pulseOut(pulsesLayer, []float64{175431}, 5000, 0.15, antiqueWhite, true); err != nil {
 		return err
 	}
+
 	if err := pulseOut(pulsesLayer, []float64{189976}, 5000, 0.05, antiqueWhite, true); err != nil {
 		return err
 	}
-	if err := pulseIn(foreground, []float64{59067}, beatDuration*4, 1, osb.Color4White, false); err != nil {
+
+	if err := pulseIn(
+		foreground,
+		[]float64{59067},
+		beatDuration*4,
+		1,
+		osb.Color4White,
+		false,
+	); err != nil {
 		return err
 	}
-	if err := pulseOut(foreground, []float64{59067}, beatDuration*4, 0.35, antiqueWhite, true); err != nil {
+
+	if err := pulseOut(
+		foreground,
+		[]float64{59067},
+		beatDuration*4,
+		0.35,
+		antiqueWhite,
+		true,
+	); err != nil {
 		return err
 	}
-	if err := pulseIn(foreground, []float64{204522}, beatDuration*4, 1, osb.Color4White, false); err != nil {
+
+	if err := pulseIn(
+		foreground,
+		[]float64{204522},
+		beatDuration*4,
+		1,
+		osb.Color4White,
+		false,
+	); err != nil {
 		return err
 	}
-	if err := pulseOut(foreground, []float64{204522}, beatDuration*3, 1, osb.Color4White, false); err != nil {
+
+	if err := pulseOut(
+		foreground,
+		[]float64{204522},
+		beatDuration*3,
+		1,
+		osb.Color4White,
+		false,
+	); err != nil {
 		return err
 	}
-	if err := pulseOut(pulsesLayer, []float64{204522}, beatDuration*3, 0.35, antiqueWhite, true); err != nil {
+
+	if err := pulseOut(
+		pulsesLayer,
+		[]float64{204522},
+		beatDuration*3,
+		0.35,
+		antiqueWhite,
+		true,
+	); err != nil {
 		return err
 	}
+
 	return nil
 }
 ```
@@ -200,39 +320,74 @@ import (
 AddPulses authors the full-screen additive pixel pulses on the beat hits.
 
 ```go
-func AddPulses(ctx context.Context, generator *osbClientRuntime.Generator, client *clientkit.Client) error {
+func AddPulses(
+	ctx context.Context,
+	generator *osbClientRuntime.Generator,
+	client *clientkit.Client,
+) error {
 	// ## Pulse builders
 
 	if _, _, err := generator.Seed(ctx, options.RandomSeedOptions{Seed: 0}); err != nil {
 		return err
 	}
+
 	antiqueWhite := osb.Color4FromRgba8(250, 235, 215, 255)
 	pulsesLayerName := "pulses"
 	overlay := osb.OSBLAYER_OVERLAY
-	pulsesLayer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &pulsesLayerName, OsbLayer: &overlay})
+
+	pulsesLayer, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+		Name:     &pulsesLayerName,
+		OsbLayer: &overlay,
+	})
+
 	if err != nil {
 		return err
 	}
+
 	foregroundLayerName := "pulses foreground"
 	foregroundOSBLayer := osb.OSBLAYER_FOREGROUND
-	foreground, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{Name: &foregroundLayerName, OsbLayer: &foregroundOSBLayer})
+
+	foreground, _, err := generator.GetLayer2d(ctx, options.LayerHandleOptions{
+		Name:     &foregroundLayerName,
+		OsbLayer: &foregroundOSBLayer,
+	})
+
 	if err != nil {
 		return err
 	}
+
 	scale := osb.Vector2{
 		X: client.StoryboardField.WidthWidescreen(),
 		Y: client.StoryboardField.Height(),
 	}
+
 	centre := osb.OSBORIGIN_CENTRE
-	pulseOut := func(layer *osbClientRuntime.Layer2d, hits []float64, fadeTime, fade float64, color osb.Color4, additive bool) error {
+
+	pulseOut := func(
+		layer *osbClientRuntime.Layer2d,
+		hits []float64,
+		fadeTime,
+		fade float64,
+		color osb.Color4,
+		additive bool,
+	) error {
 		for _, hit := range hits {
-			sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/pixel.png", Origin: &centre})
+			sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+				TexturePath: "sb/pixel.png",
+				Origin:      &centre,
+			})
+
 			if err != nil {
 				return err
 			}
-			if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(hit, osb.Vector2{X: 320, Y: 240})); err != nil {
+
+			if _, err := sprite.Move(
+				ctx,
+				options.NewNode2dVectorCommandOptions(hit, osb.Vector2{X: 320, Y: 240}),
+			); err != nil {
 				return err
 			}
+
 			if color.R != 1 || color.G != 1 || color.B != 1 {
 				if _, err := sprite.Color(ctx, options.Object2dColorOptions{
 					StartTime: hit,
@@ -242,6 +397,7 @@ func AddPulses(ctx context.Context, generator *osbClientRuntime.Generator, clien
 					return err
 				}
 			}
+
 			if additive {
 				if _, err := sprite.Additive(ctx, options.Object2dAdditiveOptions{
 					Additive:  helpers.Ptr(true),
@@ -251,6 +407,7 @@ func AddPulses(ctx context.Context, generator *osbClientRuntime.Generator, clien
 					return err
 				}
 			}
+
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 				StartTime: hit,
 				EndTime:   helpers.Ptr(hit + fadeTime),
@@ -259,21 +416,43 @@ func AddPulses(ctx context.Context, generator *osbClientRuntime.Generator, clien
 			}); err != nil {
 				return err
 			}
-			if _, err := sprite.ScaleVec(ctx, options.NewNode2dVectorCommandOptions(hit, scale)); err != nil {
+
+			if _, err := sprite.ScaleVec(
+				ctx,
+				options.NewNode2dVectorCommandOptions(hit, scale),
+			); err != nil {
 				return err
 			}
 		}
+
 		return nil
 	}
-	pulseIn := func(layer *osbClientRuntime.Layer2d, hits []float64, fadeTime, fade float64, color osb.Color4, additive bool) error {
+
+	pulseIn := func(
+		layer *osbClientRuntime.Layer2d,
+		hits []float64,
+		fadeTime,
+		fade float64,
+		color osb.Color4,
+		additive bool,
+	) error {
 		for _, hit := range hits {
-			sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/pixel.png", Origin: &centre})
+			sprite, _, err := layer.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+				TexturePath: "sb/pixel.png",
+				Origin:      &centre,
+			})
+
 			if err != nil {
 				return err
 			}
-			if _, err := sprite.Move(ctx, options.NewNode2dVectorCommandOptions(hit-fadeTime, osb.Vector2{X: 320, Y: 240})); err != nil {
+
+			if _, err := sprite.Move(
+				ctx,
+				options.NewNode2dVectorCommandOptions(hit-fadeTime, osb.Vector2{X: 320, Y: 240}),
+			); err != nil {
 				return err
 			}
+
 			if color.R != 1 || color.G != 1 || color.B != 1 {
 				if _, err := sprite.Color(ctx, options.Object2dColorOptions{
 					StartTime: hit,
@@ -283,6 +462,7 @@ func AddPulses(ctx context.Context, generator *osbClientRuntime.Generator, clien
 					return err
 				}
 			}
+
 			if additive {
 				if _, err := sprite.Additive(ctx, options.Object2dAdditiveOptions{
 					Additive:  helpers.Ptr(true),
@@ -292,6 +472,7 @@ func AddPulses(ctx context.Context, generator *osbClientRuntime.Generator, clien
 					return err
 				}
 			}
+
 			if _, err := sprite.Fade(ctx, options.Object2dFadeOptions{
 				StartTime: hit - fadeTime,
 				EndTime:   helpers.Ptr(hit),
@@ -300,10 +481,15 @@ func AddPulses(ctx context.Context, generator *osbClientRuntime.Generator, clien
 			}); err != nil {
 				return err
 			}
-			if _, err := sprite.ScaleVec(ctx, options.NewNode2dVectorCommandOptions(hit, scale)); err != nil {
+
+			if _, err := sprite.ScaleVec(
+				ctx,
+				options.NewNode2dVectorCommandOptions(hit, scale),
+			); err != nil {
 				return err
 			}
 		}
+
 		return nil
 	}
 
@@ -313,37 +499,91 @@ func AddPulses(ctx context.Context, generator *osbClientRuntime.Generator, clien
 	if err != nil {
 		return err
 	}
+
 	beatDuration = math.Trunc(beatDuration)
-	if err := pulseOut(pulsesLayer, []float64{73613, 88158, 103158, 219067, 233613, 248158, 277249, 291795}, 1000, 0.35, antiqueWhite, true); err != nil {
+
+	if err := pulseOut(
+		pulsesLayer,
+		[]float64{73613, 88158, 103158, 219067, 233613, 248158, 277249, 291795},
+		1000,
+		0.35,
+		antiqueWhite,
+		true,
+	); err != nil {
 		return err
 	}
+
 	if err := pulseIn(pulsesLayer, []float64{117249}, 500, 0.35, antiqueWhite, true); err != nil {
 		return err
 	}
+
 	if err := pulseOut(pulsesLayer, []float64{117249}, 3000, 0.35, antiqueWhite, true); err != nil {
 		return err
 	}
+
 	if err := pulseOut(pulsesLayer, []float64{175431}, 5000, 0.15, antiqueWhite, true); err != nil {
 		return err
 	}
+
 	if err := pulseOut(pulsesLayer, []float64{189976}, 5000, 0.05, antiqueWhite, true); err != nil {
 		return err
 	}
-	if err := pulseIn(foreground, []float64{59067}, beatDuration*4, 1, osb.Color4White, false); err != nil {
+
+	if err := pulseIn(
+		foreground,
+		[]float64{59067},
+		beatDuration*4,
+		1,
+		osb.Color4White,
+		false,
+	); err != nil {
 		return err
 	}
-	if err := pulseOut(foreground, []float64{59067}, beatDuration*4, 0.35, antiqueWhite, true); err != nil {
+
+	if err := pulseOut(
+		foreground,
+		[]float64{59067},
+		beatDuration*4,
+		0.35,
+		antiqueWhite,
+		true,
+	); err != nil {
 		return err
 	}
-	if err := pulseIn(foreground, []float64{204522}, beatDuration*4, 1, osb.Color4White, false); err != nil {
+
+	if err := pulseIn(
+		foreground,
+		[]float64{204522},
+		beatDuration*4,
+		1,
+		osb.Color4White,
+		false,
+	); err != nil {
 		return err
 	}
-	if err := pulseOut(foreground, []float64{204522}, beatDuration*3, 1, osb.Color4White, false); err != nil {
+
+	if err := pulseOut(
+		foreground,
+		[]float64{204522},
+		beatDuration*3,
+		1,
+		osb.Color4White,
+		false,
+	); err != nil {
 		return err
 	}
-	if err := pulseOut(pulsesLayer, []float64{204522}, beatDuration*3, 0.35, antiqueWhite, true); err != nil {
+
+	if err := pulseOut(
+		pulsesLayer,
+		[]float64{204522},
+		beatDuration*3,
+		0.35,
+		antiqueWhite,
+		true,
+	); err != nil {
 		return err
 	}
+
 	return nil
 }
 ```

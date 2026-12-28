@@ -4,6 +4,7 @@
 int main() {
     try {
         examples::Library lib(examples::find_library());
+
         osbtk::osb_client::create_storyboard(
             lib,
             osbtk::sdk::StoryboardOptions{640.0, 480.0},
@@ -17,10 +18,16 @@ int main() {
                 animation_options.loop_type = osbtk::sdk::OsbLoopType::LoopForever;
                 animation_options.origin = osbtk::sdk::OsbOrigin::Centre;
                 animation_options.position = osbtk::sdk::Vector2{100.0, 100.0};
+
+                // An animation is a sprite that cycles through numbered frame files (`frame0.png`,
+                // `frame1.png`, ...).
                 osbtk::osb_client::Animation animation =
                     foreground.create_animation(animation_options);
 
                 osbtk::osb_client::SpriteTimeOptions frame_time{100.0};
+
+                // Query the animation: when it ends, which frame and texture show at a time, and
+                // its loop length.
                 const double animation_end = animation.end_time();
                 const osbtk::sdk::Json animation_frame = animation.frame_at(frame_time);
                 const osbtk::sdk::Json animation_info = animation.info();
@@ -31,6 +38,8 @@ int main() {
                 sample_options.path = "audio/hit.wav";
                 sample_options.time = 500.0;
                 sample_options.volume = 80.0;
+
+                // A sample plays an audio file at a time and volume.
                 osbtk::osb_client::Sample sample = foreground.create_sample(sample_options);
                 const osbtk::sdk::Json sample_info = sample.info();
                 osbtk::osb_client::SampleExcludeOptions exclude;
@@ -51,7 +60,11 @@ int main() {
 
                 const bool animation_is_sprite =
                     std::is_base_of<osbtk::osb_client::Sprite, osbtk::osb_client::Animation>::value;
-                const bool sample_is_sample = std::is_same<decltype(sample), osbtk::osb_client::Sample>::value;
+
+                const bool sample_is_sample = std::is_same<decltype(
+                    sample
+                ), osbtk::osb_client::Sample>::value;
+
                 const bool sample2_is_sample =
                     std::is_same<decltype(sample2), osbtk::osb_client::Sample>::value;
 
@@ -70,5 +83,6 @@ int main() {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }

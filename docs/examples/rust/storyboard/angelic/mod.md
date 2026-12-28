@@ -37,6 +37,7 @@ mod effects;
 mod particles3d;
 
 use osb_sdk::models::{OsbLayer, Storyboard, StoryboardLayer};
+
 use osb_sdk::osb_client::{
     create_storyboard_with, GeneratorContextOptions, PathOptions, WorldCreateOptions,
 };
@@ -64,8 +65,10 @@ pub fn build_angelic_layer() -> Result<Storyboard, osb_sdk::Error> {
         // beatmap data loads from the fixture while generated assets resolve
         // under the temporary output directory.
         let temp_dir = std::env::temp_dir().join("osbtk-rust-angelic-layer");
+
         osb_sdk::io::create_dir_all(&temp_dir)
             .map_err(|error| osb_sdk::Error::Bridge(error.to_string()))?;
+
         generator.configure_context(GeneratorContextOptions {
             name: Some("AngelicLayer".to_string()),
             width: Some(WIDTH),
@@ -74,6 +77,7 @@ pub fn build_angelic_layer() -> Result<Storyboard, osb_sdk::Error> {
             random_seed: Some(0),
             ..Default::default()
         })?;
+
         generator.load_mapset(PathOptions::new(mapset_directory()))?;
         let hit_objects = generator.hit_objects()?.hit_objects;
         let world = generator.create_world(WorldCreateOptions::default())?;
@@ -113,6 +117,7 @@ pub fn build_angelic_layer() -> Result<Storyboard, osb_sdk::Error> {
 
         // Merge the live storyboard with the baked 3D scenes in osu! layer order.
         let live = generator.storyboard()?;
+
         let order = [
             OsbLayer::Background,
             OsbLayer::Fail,
@@ -120,6 +125,7 @@ pub fn build_angelic_layer() -> Result<Storyboard, osb_sdk::Error> {
             OsbLayer::Foreground,
             OsbLayer::Overlay,
         ];
+
         let mut layers: Vec<StoryboardLayer> = order
             .iter()
             .enumerate()
@@ -133,14 +139,17 @@ pub fn build_angelic_layer() -> Result<Storyboard, osb_sdk::Error> {
                 sprites: Vec::new(),
             })
             .collect();
+
         for part in [live, particles_3d, abstract_3d] {
             for layer in part.layers {
                 let target_index = order
                     .iter()
                     .position(|&candidate| candidate == layer.osb_layer)
                     .expect("known osb layer");
+
                 layers[target_index].sprites.extend(layer.sprites);
                 layers[target_index].samples.extend(layer.samples);
+
                 if let Some(effects) = layer.effects {
                     layers[target_index]
                         .effects
@@ -149,6 +158,7 @@ pub fn build_angelic_layer() -> Result<Storyboard, osb_sdk::Error> {
                 }
             }
         }
+
         Ok(Storyboard { layers })
     })
 }
@@ -163,6 +173,7 @@ mod effects;
 mod particles3d;
 
 use osb_sdk::models::{OsbLayer, Storyboard, StoryboardLayer};
+
 use osb_sdk::osb_client::{
     create_storyboard_with, GeneratorContextOptions, PathOptions, WorldCreateOptions,
 };
@@ -192,8 +203,10 @@ Keep runtime-rendered lyric textures out of the fixture mapset: beatmap data loa
 
 ```rust
 let temp_dir = std::env::temp_dir().join("osbtk-rust-angelic-layer");
+
 osb_sdk::io::create_dir_all(&temp_dir)
     .map_err(|error| osb_sdk::Error::Bridge(error.to_string()))?;
+
 generator.configure_context(GeneratorContextOptions {
     name: Some("AngelicLayer".to_string()),
     width: Some(WIDTH),
@@ -202,6 +215,7 @@ generator.configure_context(GeneratorContextOptions {
     random_seed: Some(0),
     ..Default::default()
 })?;
+
 generator.load_mapset(PathOptions::new(mapset_directory()))?;
 let hit_objects = generator.hit_objects()?.hit_objects;
 let world = generator.create_world(WorldCreateOptions::default())?;
@@ -244,6 +258,7 @@ Merge the live storyboard with the baked 3D scenes in osu! layer order.
 
 ```rust
 let live = generator.storyboard()?;
+
 let order = [
     OsbLayer::Background,
     OsbLayer::Fail,
@@ -251,6 +266,7 @@ let order = [
     OsbLayer::Foreground,
     OsbLayer::Overlay,
 ];
+
 let mut layers: Vec<StoryboardLayer> = order
     .iter()
     .enumerate()
@@ -264,14 +280,17 @@ let mut layers: Vec<StoryboardLayer> = order
         sprites: Vec::new(),
     })
     .collect();
+
 for part in [live, particles_3d, abstract_3d] {
     for layer in part.layers {
         let target_index = order
             .iter()
             .position(|&candidate| candidate == layer.osb_layer)
             .expect("known osb layer");
+
         layers[target_index].sprites.extend(layer.sprites);
         layers[target_index].samples.extend(layer.samples);
+
         if let Some(effects) = layer.effects {
             layers[target_index]
                 .effects
@@ -280,5 +299,6 @@ for part in [live, particles_3d, abstract_3d] {
         }
     }
 }
+
 Ok(Storyboard { layers })
 ```

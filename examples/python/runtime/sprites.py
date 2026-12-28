@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import helpers  # noqa: F401  (adds packages/python to sys.path)
 
 from osbtk import Generator, StoryboardOptions, create_storyboard
+
 from osbtk.client.options import (
     CommandOptions,
     CreateSpriteOptions,
@@ -26,6 +27,7 @@ from osbtk.client.options import (
     SpriteTimeOptions,
     SpriteWriteOsbOptions,
 )
+
 from osbtk.models import (
     CubicBezierEasing,
     OsbEasing,
@@ -37,9 +39,10 @@ from osbtk.models import (
 
 
 def main() -> None:
-
     def run_example(sb: Generator) -> None:
         foreground = sb.get_layer("Foreground")
+
+        # Create a sprite on the Foreground layer, centred on the playfield.
         sprite = foreground.create_sprite(
             CreateSpriteOptions(
                 path="sb/dot.png",
@@ -48,6 +51,8 @@ def main() -> None:
             )
         )
 
+        # `command` is the generic form: a command kind, easing, start/end times and typed start/end
+        # values.
         sprite.command(
             "move",
             OsbEasing.OUTQUAD,
@@ -56,6 +61,7 @@ def main() -> None:
             {"x": 0, "y": 0},
             {"x": 100, "y": 0},
         )
+
         sprite.command(
             CommandOptions(
                 kind="fade",
@@ -66,13 +72,12 @@ def main() -> None:
                 end=1,
             )
         )
+
         sprite.move(OsbEasing.OUTQUAD, 0, 1000, {"x": 0, "y": 0}, {"x": 200, "y": 0})
         sprite.move_x(0, 10)
         sprite.move_y(0, 20)
         sprite.scale(0, 1.2)
-        sprite.scale_vec(
-            OsbEasing.NONE, 0, 1000, {"x": 1, "y": 1}, {"x": 2, "y": 2}
-        )
+        sprite.scale_vec(OsbEasing.NONE, 0, 1000, {"x": 1, "y": 1}, {"x": 2, "y": 2})
         sprite.rotate(0, 0.5)
         sprite.fade(0, 1)
         sprite.color(0, {"r": 1, "g": 1, "b": 1, "a": 1})
@@ -82,6 +87,9 @@ def main() -> None:
         sprite.flip_h(0, 500)
         sprite.flip_v(0, 500)
         sprite.parameter(OsbEasing.NONE, 0, 500, ParameterType.ADDITIVE)
+
+        # Loop and trigger groups: the commands added until `endGroup` belong to the group, timed
+        # relative to its start.
         sprite.start_loop_group(1000, 2)
         sprite.fade(0, 1)
         sprite.end_group()
@@ -89,15 +97,20 @@ def main() -> None:
         sprite.fade(0, 1)
         sprite.end_group()
 
+        # Read the sprite back: its state at a time, metadata, commands, command statistics and the
+        # time range they cover.
         state = sprite.state_at(SpriteTimeOptions(time=500))
         sprite_info = sprite.info()
         sprite_commands = sprite.commands()
         sprite_stats = sprite.command_stats()
         sprite_time_range = sprite.time_range()
         active = sprite.is_active(SpriteTimeOptions(time=500))
+
         in_bounds = sprite.in_screen_bounds(
             SpriteBoundsOptions(size=Vector2(x=100, y=100), time=500)
         )
+
+        # text.
         initial_state = sprite.set_initial_state(
             SpriteInitialStateOptions(
                 name="Dot",
@@ -105,13 +118,16 @@ def main() -> None:
                 exclude=False,
             )
         )
+
         sprite.set_name(SpriteNameOptions(name="DotRenamed"))
         sprite.set_exclude(SpriteExcludeOptions(exclude=False))
+
         osb_text = sprite.write_osb(
-            SpriteWriteOsbOptions(
-                exportSettings=ExportSettings(numberPrecision=3)
-            )
+            SpriteWriteOsbOptions(exportSettings=ExportSettings(numberPrecision=3))
         )
+
+        # Remove the fade commands inside a time window (cutting the ones that cross it), then every
+        # command.
         cleared = sprite.clear_commands(
             SpriteClearCommandsOptions(
                 kind=StoryboardCommandKind.FADE,
@@ -120,6 +136,7 @@ def main() -> None:
                 toTime=1000,
             )
         )
+
         sprite.clear_all_commands()
 
         zero = sprite.state_at(SpriteTimeOptions(time=0))

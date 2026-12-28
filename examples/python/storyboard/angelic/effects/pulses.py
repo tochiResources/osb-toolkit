@@ -26,6 +26,7 @@ def add_pulses(generator: Generator) -> None:
         for hit in hits:
             sprite = layer.create_sprite("sb/pixel.png", OsbOrigin.CENTRE)
             sprite.move(0, Vector2(320, 240))
+
             if color.r != 1 or color.g != 1 or color.b != 1:
                 sprite.color(hit, color)
             if additive:
@@ -44,6 +45,7 @@ def add_pulses(generator: Generator) -> None:
         for hit in hits:
             sprite = layer.create_sprite("sb/pixel.png", OsbOrigin.CENTRE)
             sprite.move(0, Vector2(320, 240))
+
             if color.r != 1 or color.g != 1 or color.b != 1:
                 sprite.color(hit, color)
             if additive:
@@ -54,6 +56,7 @@ def add_pulses(generator: Generator) -> None:
     # ## Pulse schedule
 
     beat_duration = int(generator.beat_duration_at(204522))
+
     pulse_out(
         pulses_layer,
         [73613, 88158, 103158, 219067, 233613, 248158, 277249, 291795],
@@ -61,6 +64,7 @@ def add_pulses(generator: Generator) -> None:
         0.35,
         antique_white,
     )
+
     pulse_in(pulses_layer, [117249], 500, 0.35, antique_white)
     pulse_out(pulses_layer, [117249], 3000, 0.35, antique_white)
     pulse_out(pulses_layer, [175431], 5000, 0.15, antique_white)

@@ -35,25 +35,33 @@ int main() {
         auto helpers = sdk.helpers();
 
         examples::print_field("align", command_lib.align(commands, 500.0, 0.0, 4, 0.0));
+
         examples::print_field("applyBezier",
                               helpers.apply_bezier(commands, "fade", 0.42, 0.0, 0.58, 1.0, 4));
+
         examples::print_field("applyEasing",
                               helpers.apply_easing(commands, "fade", "OutQuad", 4));
+
         examples::print_field("call",
                               helpers.call("command.shiftCommands",
                                            "{\"commands\":" + commands + ",\"delta\":50}"));
+
         examples::print_field("duplicate", command_lib.duplicate(commands, 1000.0, 2));
+
         examples::print_field("filter",
                               command_lib.filter(commands,
                                                  ",\"kind\":\"fade\",\"start\":0,\"end\":150"));
+
         examples::print_field("flatten", command_lib.flatten(commands, "mean"));
         examples::print_field("map", command_lib.map(commands, 2.0, 0.0));
         examples::print_field("merge", command_lib.merge(commands, 0.0));
         examples::print_field("quantize", command_lib.quantize(commands, 50.0, 0.1));
         examples::print_field("randomize", command_lib.randomize(commands, 0.0, 1.0, 1));
+
         examples::print_field("remove",
                               command_lib.remove(commands,
                                                  ",\"kind\":\"fade\",\"start\":0,\"end\":100"));
+
         examples::print_field("reverse", command_lib.reverse(commands, 0.0, 0.0));
         examples::print_field("scale", command_lib.scale(commands, 2.0, 0.0));
         examples::print_field("select", command_lib.select(commands, ",\"start\":150"));
@@ -64,6 +72,7 @@ int main() {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }
 ```
@@ -90,25 +99,33 @@ Command helper inputs are raw JSON arrays so the typed command value shapes (`{k
         auto helpers = sdk.helpers();
 
         examples::print_field("align", command_lib.align(commands, 500.0, 0.0, 4, 0.0));
+
         examples::print_field("applyBezier",
                               helpers.apply_bezier(commands, "fade", 0.42, 0.0, 0.58, 1.0, 4));
+
         examples::print_field("applyEasing",
                               helpers.apply_easing(commands, "fade", "OutQuad", 4));
+
         examples::print_field("call",
                               helpers.call("command.shiftCommands",
                                            "{\"commands\":" + commands + ",\"delta\":50}"));
+
         examples::print_field("duplicate", command_lib.duplicate(commands, 1000.0, 2));
+
         examples::print_field("filter",
                               command_lib.filter(commands,
                                                  ",\"kind\":\"fade\",\"start\":0,\"end\":150"));
+
         examples::print_field("flatten", command_lib.flatten(commands, "mean"));
         examples::print_field("map", command_lib.map(commands, 2.0, 0.0));
         examples::print_field("merge", command_lib.merge(commands, 0.0));
         examples::print_field("quantize", command_lib.quantize(commands, 50.0, 0.1));
         examples::print_field("randomize", command_lib.randomize(commands, 0.0, 1.0, 1));
+
         examples::print_field("remove",
                               command_lib.remove(commands,
                                                  ",\"kind\":\"fade\",\"start\":0,\"end\":100"));
+
         examples::print_field("reverse", command_lib.reverse(commands, 0.0, 0.0));
         examples::print_field("scale", command_lib.scale(commands, 2.0, 0.0));
         examples::print_field("select", command_lib.select(commands, ",\"start\":150"));
@@ -119,6 +136,7 @@ Command helper inputs are raw JSON arrays so the typed command value shapes (`{k
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }
 ```

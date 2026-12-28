@@ -48,12 +48,14 @@ final class AngelicMain {
 
         generator.seed(0L);
         Layer2d mainLayer = generator.getLayer2d("main", OsbLayer.BACKGROUND);
+
         Sprite2d centered =
                 mainLayer.createSprite(
                         Layer2dSpriteCreateOptions.builder()
                                 .texturePath("centered.jpg")
                                 .origin(OsbOrigin.CENTRE)
                                 .build());
+
         centered.move(0.0, new Vector2(320.0, 240.0));
         centered.fade(0.0, 0.0);
 
@@ -80,12 +82,16 @@ final class AngelicMain {
         girl(generator, introStart, introEnd, 0.3, 3000.0, "girl intro", false, fadeTime);
         girl(generator, kiaiStart, kiaiEnd2, 1.0, 0.0, "girl", true, fadeTime);
         girl(generator, outroStart, outroEnd, 0.3, 0.0, "girl", true, fadeTime);
+
         lightFlareCenter(
                 generator, introStart, introEnd, 0.8, 3000.0, 0.5, false, 1.5, false, fadeTime);
+
         lightFlareCenter(
                 generator, kiaiStart, kiaiEnd2, 0.3, 0.0, 1.0, false, 1.5, true, fadeTime);
+
         lightFlareCenter(
                 generator, outroStart, outroEnd, 0.8, 0.0, 0.5, true, 1.5, true, fadeTime);
+
         lightFlareHighlight(generator, kiaiStart, kiaiEnd);
         smoke(generator, introStart2, introEnd, smokeCount, 4, smokeSize, 0.6, "smoke top");
         smoke(generator, kiaiStart, kiaiEnd2, smokeCount, 4, smokeSize * 2.0, 1.0, "smoke bottom");
@@ -105,12 +111,14 @@ final class AngelicMain {
             double fadeTime)
             throws ApiException {
         Layer2d layer = generator.getLayer2d("bg", OsbLayer.BACKGROUND);
+
         Sprite2d sprite =
                 layer.createSprite(
                         Layer2dSpriteCreateOptions.builder()
                                 .texturePath("sb/bg.jpg")
                                 .origin(OsbOrigin.CENTRE)
                                 .build());
+
         sprite.move(0.0, new Vector2(320.0, 240.0));
         double scale = StoryboardField.Height / 1080.0;
         double realFadeTime = fadeOut ? fadeTime : 0.0;
@@ -133,12 +141,14 @@ final class AngelicMain {
                 generator.getLayer2d(
                         layerName,
                         layerName.equals("girl") ? OsbLayer.FOREGROUND : OsbLayer.BACKGROUND);
+
         Sprite2d sprite =
                 layer.createSprite(
                         Layer2dSpriteCreateOptions.builder()
                                 .texturePath("sb/girl_faded.png")
                                 .origin(OsbOrigin.BOTTOM_CENTRE)
                                 .build());
+
         sprite.move(0.0, new Vector2(0.0, 0.0));
         double scale = (StoryboardField.Height / 901.0) * 0.88;
         double realFadeTime = fadeOut ? fadeTime : 0.0;
@@ -161,27 +171,33 @@ final class AngelicMain {
             double fadeTime)
             throws ApiException {
         Layer2d layer = generator.getLayer2d("flare center", OsbLayer.FOREGROUND);
+
         Sprite2d sprite =
                 layer.createSprite(
                         Layer2dSpriteCreateOptions.builder()
                                 .texturePath("sb/flare1.jpg")
                                 .origin(OsbOrigin.CENTRE)
                                 .build());
+
         sprite.move(0.0, new Vector2(0.0, 0.0));
         double realFadeTime = fadeOut ? fadeTime : 0.0;
         sprite.additive(start, end + realFadeTime);
         sprite.rotate(start, end, 0.0, 2.0 * PI);
+
         if (flicker) {
             double timeStep = trunc(generator.beatDurationAt(start));
             double flickerEnd = end - fadeTime > 319295.0 ? 319295.0 : end - fadeTime;
+
             for (double time = start; time < flickerEnd; time += timeStep) {
                 sprite.fade(time, time + timeStep, opacity, opacity / flickerIntensity);
             }
+
             sprite.fade(end - fadeTime, end, opacity, 0.0);
         } else {
             sprite.fade(start, start + fadeIn, 0.0, opacity);
             sprite.fade(end, end + realFadeTime, opacity, 0.0);
         }
+
         sprite.scale(start, scale);
         sprite.move(start, new Vector2(320.0, 200.0));
     }
@@ -193,16 +209,20 @@ final class AngelicMain {
         double beatDuration = generator.beatDurationAt(start);
         double loopCount = max(1.0, floor(length / beatDuration));
         Layer2d layer = generator.getLayer2d("flare highlight", OsbLayer.OVERLAY);
+
         Sprite2d sprite =
                 layer.createSprite(
                         Layer2dSpriteCreateOptions.builder()
                                 .texturePath("sb/flare2.jpg")
                                 .origin(OsbOrigin.CENTRE)
                                 .build());
+
         sprite.move(0.0, new Vector2(0.0, 0.0));
         sprite.additive(start, end);
+
         sprite.startLoopGroup(
                 Node2dLoopOptions.builder().count(loopCount).startTime(start).build());
+
         sprite.fade(0.0, beatDuration, opacity, opacity * 0.4);
         sprite.endGroup();
         sprite.scale(start, 1.5);
@@ -220,17 +240,21 @@ final class AngelicMain {
             String layerName)
             throws ApiException {
         double duration = end - start;
+
         Layer2d target =
                 generator.getLayer2d(
                         layerName,
                         layerName.equals("smoke top") ? OsbLayer.OVERLAY : OsbLayer.BACKGROUND);
+
         for (int index = 0; index < cloudCount; index++) {
             double randomFade = generator.random(0.05, 0.2) * opacity;
             double randomizeScale = generator.random(0.8, 1.5);
+
             long randomStartTime =
                     generator
                             .randomInt((long) start, (long) (start + floor(duration / 2.0)))
                             .getValue();
+
             long randomEndTime =
                     generator
                             .randomInt(
@@ -239,6 +263,7 @@ final class AngelicMain {
                                             + 10000L
                                             + (long) floor(duration / divider))
                             .getValue();
+
             Sprite2d sprite =
                     target.createSprite(
                             Layer2dSpriteCreateOptions.builder()
@@ -248,17 +273,22 @@ final class AngelicMain {
                                                     + ".png")
                                     .origin(OsbOrigin.CENTRE)
                                     .build());
+
             sprite.move(0.0, new Vector2(0.0, 0.0));
             sprite.additive((double) randomStartTime, (double) randomEndTime);
+
             sprite.color(
                     (double) randomStartTime,
                     new Color4(0.5266665, 0.8390663, 1.0, 1.0));
+
             sprite.scale((double) randomStartTime, scale * randomizeScale);
+
             sprite.fade(
                     (double) randomStartTime,
                     randomStartTime + 2000.0,
                     0.0,
                     randomFade);
+
             if (randomEndTime < end) {
                 sprite.fade(
                         randomEndTime - 2000.0,
@@ -268,9 +298,11 @@ final class AngelicMain {
             } else {
                 sprite.fade(end, end + 1000.0, randomFade, 0.0);
             }
+
             double y = generator.randomInt(300L, 500L).getValue();
             double x1 = generator.randomInt(-107L, 747L).getValue();
             double x2 = generator.randomInt(-107L, 747L).getValue();
+
             sprite.move(
                     (double) randomStartTime,
                     (double) randomEndTime,
@@ -288,15 +320,18 @@ final class AngelicMain {
             double opacity)
             throws ApiException {
         Layer2d layer = generator.getLayer2d("vignette", OsbLayer.OVERLAY);
+
         Sprite2d sprite =
                 layer.createSprite(
                         Layer2dSpriteCreateOptions.builder()
                                 .texturePath("sb/vignette.png")
                                 .origin(OsbOrigin.CENTRE)
                                 .build());
+
         sprite.move(0.0, new Vector2(320.0, 240.0));
         sprite.fade(start, start + fadeInTime, 0.0, opacity);
         sprite.fade(end - fadeOutTime, end, opacity, 0.0);
+
         sprite.scaleVec(
                 start,
                 new Vector2(
@@ -316,9 +351,11 @@ final class AngelicMain {
         int lightCount = 4;
         double length = end - start;
         double duration = generator.randomInt(8000L, 16000L).getValue();
+
         for (int index = 0; index < lightCount; index++) {
             int posX = godraysWidth / lightCount;
             double posXOffset = abs(854.0 - godraysWidth) / 2.0;
+
             double rotationStart =
                     radians(
                             90.0
@@ -326,6 +363,7 @@ final class AngelicMain {
                                             .randomInt(
                                                     (long) -godraysAngle, (long) godraysAngle)
                                             .getValue());
+
             double rotationEnd =
                     radians(
                             90.0
@@ -334,26 +372,34 @@ final class AngelicMain {
                                                     (long) (-godraysAngle * 2),
                                                     (long) godraysAngle)
                                             .getValue());
+
             Layer2d layer = generator.getLayer2d(layerName, OsbLayer.FOREGROUND);
+
             Sprite2d sprite =
                     layer.createSprite(
                             Layer2dSpriteCreateOptions.builder()
                                     .texturePath("sb/godray.png")
                                     .origin(OsbOrigin.CENTRE_LEFT)
                                     .build());
+
             sprite.move(0.0, new Vector2(posXOffset + posX * index, -50.0));
             sprite.scaleVec(start, new Vector2(0.5 * 1.5, 1.0 * 1.5));
             sprite.additive(start, end);
             sprite.fade(start, start + fadeTime, 0.0, 0.35);
             sprite.fade(end - fadeTime, end, 0.35, 0.0);
             sprite.color(start, Color4.WHITE);
+
             sprite.startLoopGroup(
                     Node2dLoopOptions.builder()
                             .count(trunc(length / duration))
                             .startTime(start)
                             .build());
+
             sprite.rotate(OsbEasing.IN_OUT_SINE, 0.0, duration / 2.0, rotationStart, rotationEnd);
-            sprite.rotate(OsbEasing.IN_OUT_SINE, duration / 2.0, duration, rotationEnd, rotationStart);
+
+            sprite.rotate(
+                    OsbEasing.IN_OUT_SINE, duration / 2.0, duration, rotationEnd, rotationStart);
+
             sprite.endGroup();
         }
     }

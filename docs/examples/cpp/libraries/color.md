@@ -24,9 +24,11 @@ int main() {
         examples::Library lib(examples::find_library());
         osbtk::osb_client::Client client(lib);
         const auto base = examples::rgb();
+
         const osbtk::osb_client::Channel2d channel = {
             {osbtk::osb_client::ChannelKeyframe{std::nullopt, 0.0, {1.0, 0.0, 0.0, 1.0}},
              osbtk::osb_client::ChannelKeyframe{std::nullopt, 100.0, {0.0, 0.0, 1.0, 1.0}}}};
+
         const std::vector<osbtk::osb_client::ColorStop> stops = {
             {osbtk::sdk::Color4{0.0, 0.0, 0.0, 1.0}, 0.0},
             {osbtk::sdk::Color4{1.0, 1.0, 1.0, 1.0}, 1.0},
@@ -46,6 +48,7 @@ int main() {
             call.amount = 0.2;
             return osbtk::osb_client::Color::apply(call);
         });
+
         if (apply.ok) {
             examples::print_field("apply", apply.value);
         } else {
@@ -59,6 +62,7 @@ int main() {
             call.amount = 0.2;
             return osbtk::osb_client::Color::apply_channel(call);
         });
+
         if (apply_channel.ok) {
             examples::print_field("applyChannel", apply_channel.value);
         } else {
@@ -100,7 +104,11 @@ int main() {
         gradient_channel.stops = stops;
         gradient_channel.count = 5;
         gradient_channel.end = 100.0;
-        examples::print_field("gradientChannel", osbtk::osb_client::Color::gradient_channel(gradient_channel));
+
+        examples::print_field(
+            "gradientChannel",
+            osbtk::osb_client::Color::gradient_channel(gradient_channel)
+        );
 
         osbtk::osb_client::ColorGrayscaleOptions grayscale;
         grayscale.color = base;
@@ -128,7 +136,11 @@ int main() {
         offset_channel.channel = channel;
         offset_channel.space = osbtk::sdk::ColorSpace::Rgb;
         offset_channel.delta = osbtk::sdk::Vector4{0.1, 0.0, 0.0, 0.0};
-        examples::print_field("offsetChannel", osbtk::osb_client::Color::offset_channel(offset_channel));
+
+        examples::print_field(
+            "offsetChannel",
+            osbtk::osb_client::Color::offset_channel(offset_channel)
+        );
 
         osbtk::osb_client::ColorOpacifyOptions opacify{0.2, base};
         examples::print_field("opacify", osbtk::osb_client::Color::opacify(opacify));
@@ -145,6 +157,7 @@ int main() {
         randomize_channel.seed = 1;
         randomize_channel.min = osbtk::sdk::Vector4{0.0, 0.0, 0.0, 0.0};
         randomize_channel.max = osbtk::sdk::Vector4{1.0, 1.0, 1.0, 1.0};
+
         examples::print_field(
             "randomizeChannel", osbtk::osb_client::Color::randomize_channel(randomize_channel));
 
@@ -166,13 +179,21 @@ int main() {
         scale_channel.channel = channel;
         scale_channel.space = osbtk::sdk::ColorSpace::Rgb;
         scale_channel.factor = osbtk::sdk::Vector4{1.1, 1.0, 1.0, 1.0};
-        examples::print_field("scaleChannel", osbtk::osb_client::Color::scale_channel(scale_channel));
+
+        examples::print_field(
+            "scaleChannel",
+            osbtk::osb_client::Color::scale_channel(scale_channel)
+        );
 
         osbtk::osb_client::ColorSetComponentOptions set_component;
         set_component.color = base;
         set_component.component = 0;
         set_component.value = 0.5;
-        examples::print_field("setComponent", osbtk::osb_client::Color::set_component(set_component));
+
+        examples::print_field(
+            "setComponent",
+            osbtk::osb_client::Color::set_component(set_component)
+        );
 
         osbtk::osb_client::ColorShadeOptions shade;
         shade.color = base;
@@ -189,7 +210,11 @@ int main() {
         examples::print_field("toSpace", osbtk::osb_client::Color::to_space(to_space));
 
         osbtk::osb_client::ColorTransparentizeOptions transparentize{0.2, base};
-        examples::print_field("transparentize", osbtk::osb_client::Color::transparentize(transparentize));
+
+        examples::print_field(
+            "transparentize",
+            osbtk::osb_client::Color::transparentize(transparentize)
+        );
 
         osbtk::osb_client::ColorWithAlphaOptions with_alpha;
         with_alpha.color = base;
@@ -199,6 +224,7 @@ int main() {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }
 ```
@@ -213,9 +239,11 @@ int main() {
         examples::Library lib(examples::find_library());
         osbtk::osb_client::Client client(lib);
         const auto base = examples::rgb();
+
         const osbtk::osb_client::Channel2d channel = {
             {osbtk::osb_client::ChannelKeyframe{std::nullopt, 0.0, {1.0, 0.0, 0.0, 1.0}},
              osbtk::osb_client::ChannelKeyframe{std::nullopt, 100.0, {0.0, 0.0, 1.0, 1.0}}}};
+
         const std::vector<osbtk::osb_client::ColorStop> stops = {
             {osbtk::sdk::Color4{0.0, 0.0, 0.0, 1.0}, 0.0},
             {osbtk::sdk::Color4{1.0, 1.0, 1.0, 1.0}, 1.0},
@@ -237,6 +265,7 @@ int main() {
         call.amount = 0.2;
         return osbtk::osb_client::Color::apply(call);
     });
+
     if (apply.ok) {
         examples::print_field("apply", apply.value);
     } else {
@@ -250,6 +279,7 @@ int main() {
         call.amount = 0.2;
         return osbtk::osb_client::Color::apply_channel(call);
     });
+
     if (apply_channel.ok) {
         examples::print_field("applyChannel", apply_channel.value);
     } else {
@@ -291,7 +321,11 @@ int main() {
     gradient_channel.stops = stops;
     gradient_channel.count = 5;
     gradient_channel.end = 100.0;
-    examples::print_field("gradientChannel", osbtk::osb_client::Color::gradient_channel(gradient_channel));
+
+    examples::print_field(
+        "gradientChannel",
+        osbtk::osb_client::Color::gradient_channel(gradient_channel)
+    );
 
     osbtk::osb_client::ColorGrayscaleOptions grayscale;
     grayscale.color = base;
@@ -319,7 +353,11 @@ int main() {
     offset_channel.channel = channel;
     offset_channel.space = osbtk::sdk::ColorSpace::Rgb;
     offset_channel.delta = osbtk::sdk::Vector4{0.1, 0.0, 0.0, 0.0};
-    examples::print_field("offsetChannel", osbtk::osb_client::Color::offset_channel(offset_channel));
+
+    examples::print_field(
+        "offsetChannel",
+        osbtk::osb_client::Color::offset_channel(offset_channel)
+    );
 
     osbtk::osb_client::ColorOpacifyOptions opacify{0.2, base};
     examples::print_field("opacify", osbtk::osb_client::Color::opacify(opacify));
@@ -336,6 +374,7 @@ int main() {
     randomize_channel.seed = 1;
     randomize_channel.min = osbtk::sdk::Vector4{0.0, 0.0, 0.0, 0.0};
     randomize_channel.max = osbtk::sdk::Vector4{1.0, 1.0, 1.0, 1.0};
+
     examples::print_field(
         "randomizeChannel", osbtk::osb_client::Color::randomize_channel(randomize_channel));
 
@@ -357,13 +396,21 @@ int main() {
     scale_channel.channel = channel;
     scale_channel.space = osbtk::sdk::ColorSpace::Rgb;
     scale_channel.factor = osbtk::sdk::Vector4{1.1, 1.0, 1.0, 1.0};
-    examples::print_field("scaleChannel", osbtk::osb_client::Color::scale_channel(scale_channel));
+
+    examples::print_field(
+        "scaleChannel",
+        osbtk::osb_client::Color::scale_channel(scale_channel)
+    );
 
     osbtk::osb_client::ColorSetComponentOptions set_component;
     set_component.color = base;
     set_component.component = 0;
     set_component.value = 0.5;
-    examples::print_field("setComponent", osbtk::osb_client::Color::set_component(set_component));
+
+    examples::print_field(
+        "setComponent",
+        osbtk::osb_client::Color::set_component(set_component)
+    );
 
     osbtk::osb_client::ColorShadeOptions shade;
     shade.color = base;
@@ -380,7 +427,11 @@ int main() {
     examples::print_field("toSpace", osbtk::osb_client::Color::to_space(to_space));
 
     osbtk::osb_client::ColorTransparentizeOptions transparentize{0.2, base};
-    examples::print_field("transparentize", osbtk::osb_client::Color::transparentize(transparentize));
+
+    examples::print_field(
+        "transparentize",
+        osbtk::osb_client::Color::transparentize(transparentize)
+    );
 
     osbtk::osb_client::ColorWithAlphaOptions with_alpha;
     with_alpha.color = base;
@@ -390,5 +441,6 @@ int main() {
     std::cerr << "FAIL: " << error.what() << "\n";
     return 1;
 }
+
 return 0;
 ```

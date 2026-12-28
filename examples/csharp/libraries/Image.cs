@@ -37,6 +37,7 @@ public static class Image
                                 fill: new RgbaColor { R = 255, G = 80, B = 40, A = 255 }
                             ),
                         ],
+
                         shape,
                         new RgbaColor { R = 0, G = 0, B = 0, A = 0 }
                     );
@@ -44,14 +45,29 @@ public static class Image
                     // Each effect has its own operation: source, output, then the effect's values.
                     ImageInfo[] effects =
                     [
-                        ImageLib.Glow(shape, Out("glow"), 6, new ImageColor(r: 255, g: 200, b: 80, a: 255)),
+                        ImageLib.Glow(
+                            shape,
+                            Out("glow"),
+                            6,
+                            new ImageColor(r: 255, g: 200, b: 80, a: 255)
+                        ),
+
                         ImageLib.DropShadow(shape, Out("shadow"), 3, 3, 4, black),
                         ImageLib.Outline(shape, Out("outline"), 2, white),
                         ImageLib.Bevel(shape, Out("bevel"), 160, white, black),
                         ImageLib.GradientMap(shape, Out("mapped"), black, white),
-                        ImageLib.Pattern(shape, Out("pattern"), ImagePatternKind.Stripes, 4, white, 0.3),
+                        ImageLib.Pattern(
+                            shape,
+                            Out("pattern"),
+                            ImagePatternKind.Stripes,
+                            4,
+                            white,
+                            0.3
+                        ),
+
                         ImageLib.Blur(shape, Out("blur"), 2),
                     ];
+
                     ImageInfo resized = ImageLib.Resize(shape, Out("small"), 16);
 
                     // Effect values can also be built once and combined in a single Process call.
@@ -60,9 +76,16 @@ public static class Image
                         dropShadow: ImageLib.CreateDropShadow(2, 2, 3, black),
                         grayscale: true
                     );
+
                     ImageInfo processed = ImageLib.Process(shape, Out("processed"), options);
                     ImageInfo info = ImageLib.Info(Out("processed"));
-                    AtlasResult atlas = ImageGen.PackAtlas([shape, Out("glow"), Out("shadow")], Out("atlas"), 256);
+
+                    AtlasResult atlas = ImageGen.PackAtlas(
+                        [shape, Out("glow"), Out("shadow")],
+                        Out("atlas"),
+                        256
+                    );
+
                     return new
                     {
                         rendered = rendered.Width,

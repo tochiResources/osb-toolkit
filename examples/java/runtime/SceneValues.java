@@ -29,12 +29,18 @@ public final class SceneValues {
                 generator -> {
                     moe.tochi.osbtk.client.runtime.Sprite2d sprite =
                             generator
+
+                                    // 2D layers create sprites, lines, triangles and meshes that
+                                    // are baked when the storyboard is generated.
                                     .getLayer2d("Foreground")
                                     .createSprite("sb/dot.png", OsbOrigin.CENTRE);
+
                     moe.tochi.osbtk.client.runtime.Line2d line =
                             generator.getLayer2d("Foreground").createLine("sb/line.png");
+
                     moe.tochi.osbtk.client.runtime.Triangle2d triangle =
                             generator.getLayer2d("Foreground").createTriangle("sb/tri.png");
+
                     moe.tochi.osbtk.client.runtime.Mesh2d mesh =
                             generator
                                     .getLayer2d("Foreground")
@@ -42,19 +48,26 @@ public final class SceneValues {
                                             Layer2dMeshCreateOptions.builder()
                                                     .name("mesh")
                                                     .build());
+
                     moe.tochi.osbtk.client.runtime.Node3d node =
+                            // them.
                             generator.createNode3d(
                                     Node3dCreateOptions.builder().name("root").build());
+
                     moe.tochi.osbtk.client.runtime.Camera3d camera =
                             generator.createCamera3d(
                                     GeneratorCamera3dCreateOptions.builder().build());
+
                     moe.tochi.osbtk.client.runtime.Scene2d scene2d =
                             generator.createScene2d(SceneCreateOptions.builder().build());
+
                     moe.tochi.osbtk.client.runtime.World3d world = generator.createWorld3d();
                     Node2d spriteModel = Examples.asModel(sprite.value(), Node2d.class);
                     Node2d lineModel = Examples.asModel(line.value(), Node2d.class);
                     Node2d triangleModel = Examples.asModel(triangle.value(), Node2d.class);
                     Node2d meshModel = Examples.asModel(mesh.value(), Node2d.class);
+
+                    // Bake a scene into storyboard sprites.
                     Storyboard generatedScene =
                             generator.generateScene(
                                     new Scene()
@@ -83,13 +96,17 @@ public final class SceneValues {
                                     "node",
                                             Examples.asModel(node.value(), Node3d.class).getName()
                                                     != null,
+
                                     "camera", camera.value() instanceof Camera3d,
                                     "scene2d",
-                                            Examples.asModel(scene2d.value(), Scene2d.class).getRoot()
+                                            Examples.asModel(
+                                                    scene2d.value(), Scene2d.class).getRoot()
                                                     != null,
+
                                     "world",
                                             Examples.asModel(world.value(), World.class).getSpace()
                                                     != null,
+
                                     "generatedScene", generatedScene.getLayers().size()));
                 });
     }

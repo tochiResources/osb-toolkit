@@ -27,6 +27,7 @@ def main() -> None:
             {"time": 1000, "value": [100, 50]},
         ]
     }
+
     commands = [
         {
             "kind": "fade",
@@ -37,6 +38,7 @@ def main() -> None:
             "end": {"kind": "scalar", "value": 1},
         }
     ]
+
     timeline = {"clips": []}
 
     helper_results = {
@@ -52,20 +54,15 @@ def main() -> None:
         "keyframeCall": client.helpers.scale_keyframes(channel, 2),
         "commandCall": client.storyboarding.Commands.shift_commands(commands, 50),
         "colorCall": client.helpers.lighten(RGB, 0.2),
-        "originCall": client.helpers.resolve_anchor(
-            "Centre", {"x": 10, "y": -5}, 100, 100
-        ),
+        "originCall": client.helpers.resolve_anchor("Centre", {"x": 10, "y": -5}, 100, 100),
         "easingCall": client.helpers.amplify_easing("InQuad", 0.5, 2),
         "timelineCall": client.helpers.timeline_duration(timeline),
-        "scene2dCall": client.helpers.resolve_scene2d(
-            {"root": {"name": "root", "children": []}}
-        ),
-        "scene3dCall": client.storyboarding3d.Helpers.orbit(
-            radius_x=10, radius_y=10, count=5
-        ),
+        "scene2dCall": client.helpers.resolve_scene2d({"root": {"name": "root", "children": []}}),
+        "scene3dCall": client.storyboarding3d.Helpers.orbit(radius_x=10, radius_y=10, count=5),
     }
 
     helper_client = Helpers
+
     helper_service = {
         "call": helper_client.call(
             HelperOptions(

@@ -37,7 +37,6 @@ using osbtk::sdk::OsbOrigin;
 using osbtk::sdk::Vector2;
 
 namespace {
-
 void build_storyboard(osbtk::osb_client::Generator& generator) {
     // ## Layers and sprites
     //
@@ -51,9 +50,11 @@ void build_storyboard(osbtk::osb_client::Generator& generator) {
     Sprite backdrop = background.create_sprite(background_options);
     backdrop.command(CommandRequestKind::Fade, OsbEasing::OutQuad, 0.0, 800.0, 0.0, 1.0);
     backdrop.command(CommandRequestKind::Scale, OsbEasing::OutSine, 0.0, 4000.0, 1.05, 1.0);
+
     backdrop.command(CommandRequestKind::Move, OsbEasing::OutQuad, 0.0, 4000.0,
                      Vector2{320.0, 245.0}, Vector2{320.0, 235.0});
 
+    // The title pops in on the foreground layer.
     Layer foreground = generator.get_layer("Foreground");
     CreateSpriteOptions title_options;
     title_options.path = "sb/title.png";
@@ -62,6 +63,7 @@ void build_storyboard(osbtk::osb_client::Generator& generator) {
     Sprite title = foreground.create_sprite(title_options);
     title.command(CommandRequestKind::Fade, OsbEasing::OutBack, 500.0, 1200.0, 0.0, 1.0);
     title.command(CommandRequestKind::ScaleVec, 0.0, Vector2{0.8, 0.8});
+
     title.command(CommandRequestKind::Anchor, OsbEasing::OutQuad, 500.0, 1200.0, Vector2{0.0, 0.0},
                   Vector2{12.0, 6.0});
 
@@ -96,8 +98,10 @@ void build_storyboard(osbtk::osb_client::Generator& generator) {
     animation_options.origin = OsbOrigin::Centre;
     animation_options.position = Vector2{160.0, 320.0};
     Animation particle = foreground.create_animation(animation_options);
+
     particle.command(CommandRequestKind::Move, OsbEasing::OutExpo, 0.0, 3000.0,
                      Vector2{160.0, 320.0}, Vector2{500.0, 120.0});
+
     particle.command(CommandRequestKind::Scale, OsbEasing::InQuad, 0.0, 3000.0, 1.0, 0.0);
     particle.command(CommandRequestKind::Additive, 0.0, 3000.0, 1.0, 1.0);
 
@@ -123,6 +127,7 @@ void build_storyboard(osbtk::osb_client::Generator& generator) {
     accent_options.origin = OsbOrigin::Centre;
     accent_options.position = Vector2{320.0, 360.0};
     Sprite accent = child.create_sprite(accent_options);
+
     accent.command(CommandRequestKind::Move, CubicBezierEasing{0.42, 0.0, 0.58, 1.0}, 0.0, 1500.0,
                    Vector2{320.0, 360.0}, Vector2{320.0, 300.0});
 }
@@ -144,26 +149,36 @@ int main() {
                 const int sprite_count = generator.sprite_count();
 
                 osbtk::osb_client::OptimizeStoryboardOptions optimize_options;
+
                 optimize_options.storyboard_json =
                     osbtk::osb_client::detail::encode_json(storyboard);
+
                 optimize_options.options_json = "{}";
+
                 const osbtk::sdk::Json optimized =
                     osbtk::osb_client::Optimize::optimize_storyboard(optimize_options);
+
                 osbtk::osb_client::ExportOsbOptions export_options;
                 osbtk::osb_client::ExportSettings export_settings;
                 export_settings.use_float_for_time = false;
                 export_settings.number_precision = 3;
                 export_options.export_settings = export_settings;
+
                 const std::string exported_osb =
                     osbtk::osb_client::IO::export_osb(optimized.at("osb").string(), export_options);
 
                 osbtk::osb_client::TextRequestOptions osb_text;
                 osb_text.text = exported_osb;
-                const osbtk::sdk::Json report = osbtk::osb_client::Diagnostics::diagnose_osb(osb_text);
+
+                const osbtk::sdk::Json report = osbtk::osb_client::Diagnostics::diagnose_osb(
+                    osb_text
+                );
+
                 const osbtk::sdk::Json parsed = osbtk::osb_client::Parsing::parse_osb(osb_text);
 
                 osbtk::osb_client::TextRequestOptions osu_text;
                 osu_text.text = examples::OSU;
+
                 const osbtk::sdk::Beatmap beatmap =
                     osbtk::osb_client::Parsing::parse_osu(osu_text);
 
@@ -183,6 +198,7 @@ int main() {
                 examples::print_field("diagnosticsErrors", report.at("errorCount").number());
                 examples::print_field("diagnosticsWarnings", report.at("warningCount").number());
                 examples::print_field("stats", optimized.at("stats"));
+
                 examples::print_field(
                     "bytes", static_cast<double>(std::filesystem::file_size(output_path)));
             });
@@ -190,6 +206,7 @@ int main() {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }
 ```
@@ -214,7 +231,6 @@ using osbtk::sdk::OsbOrigin;
 using osbtk::sdk::Vector2;
 
 namespace {
-
 void build_storyboard(osbtk::osb_client::Generator& generator) {
     // ## Layers and sprites
     //
@@ -228,9 +244,14 @@ void build_storyboard(osbtk::osb_client::Generator& generator) {
     Sprite backdrop = background.create_sprite(background_options);
     backdrop.command(CommandRequestKind::Fade, OsbEasing::OutQuad, 0.0, 800.0, 0.0, 1.0);
     backdrop.command(CommandRequestKind::Scale, OsbEasing::OutSine, 0.0, 4000.0, 1.05, 1.0);
+
     backdrop.command(CommandRequestKind::Move, OsbEasing::OutQuad, 0.0, 4000.0,
                      Vector2{320.0, 245.0}, Vector2{320.0, 235.0});
+```
 
+The title pops in on the foreground layer.
+
+```cpp
     Layer foreground = generator.get_layer("Foreground");
     CreateSpriteOptions title_options;
     title_options.path = "sb/title.png";
@@ -239,6 +260,7 @@ void build_storyboard(osbtk::osb_client::Generator& generator) {
     Sprite title = foreground.create_sprite(title_options);
     title.command(CommandRequestKind::Fade, OsbEasing::OutBack, 500.0, 1200.0, 0.0, 1.0);
     title.command(CommandRequestKind::ScaleVec, 0.0, Vector2{0.8, 0.8});
+
     title.command(CommandRequestKind::Anchor, OsbEasing::OutQuad, 500.0, 1200.0, Vector2{0.0, 0.0},
                   Vector2{12.0, 6.0});
 
@@ -273,8 +295,10 @@ void build_storyboard(osbtk::osb_client::Generator& generator) {
     animation_options.origin = OsbOrigin::Centre;
     animation_options.position = Vector2{160.0, 320.0};
     Animation particle = foreground.create_animation(animation_options);
+
     particle.command(CommandRequestKind::Move, OsbEasing::OutExpo, 0.0, 3000.0,
                      Vector2{160.0, 320.0}, Vector2{500.0, 120.0});
+
     particle.command(CommandRequestKind::Scale, OsbEasing::InQuad, 0.0, 3000.0, 1.0, 0.0);
     particle.command(CommandRequestKind::Additive, 0.0, 3000.0, 1.0, 1.0);
 
@@ -300,6 +324,7 @@ void build_storyboard(osbtk::osb_client::Generator& generator) {
     accent_options.origin = OsbOrigin::Centre;
     accent_options.position = Vector2{320.0, 360.0};
     Sprite accent = child.create_sprite(accent_options);
+
     accent.command(CommandRequestKind::Move, CubicBezierEasing{0.42, 0.0, 0.58, 1.0}, 0.0, 1500.0,
                    Vector2{320.0, 360.0}, Vector2{320.0, 300.0});
 }
@@ -324,26 +349,36 @@ Inspect the live model and typed handles.
             const int sprite_count = generator.sprite_count();
 
             osbtk::osb_client::OptimizeStoryboardOptions optimize_options;
+
             optimize_options.storyboard_json =
                 osbtk::osb_client::detail::encode_json(storyboard);
+
             optimize_options.options_json = "{}";
+
             const osbtk::sdk::Json optimized =
                 osbtk::osb_client::Optimize::optimize_storyboard(optimize_options);
+
             osbtk::osb_client::ExportOsbOptions export_options;
             osbtk::osb_client::ExportSettings export_settings;
             export_settings.use_float_for_time = false;
             export_settings.number_precision = 3;
             export_options.export_settings = export_settings;
+
             const std::string exported_osb =
                 osbtk::osb_client::IO::export_osb(optimized.at("osb").string(), export_options);
 
             osbtk::osb_client::TextRequestOptions osb_text;
             osb_text.text = exported_osb;
-            const osbtk::sdk::Json report = osbtk::osb_client::Diagnostics::diagnose_osb(osb_text);
+
+            const osbtk::sdk::Json report = osbtk::osb_client::Diagnostics::diagnose_osb(
+                osb_text
+            );
+
             const osbtk::sdk::Json parsed = osbtk::osb_client::Parsing::parse_osb(osb_text);
 
             osbtk::osb_client::TextRequestOptions osu_text;
             osu_text.text = examples::OSU;
+
             const osbtk::sdk::Beatmap beatmap =
                 osbtk::osb_client::Parsing::parse_osu(osu_text);
 
@@ -363,6 +398,7 @@ Inspect the live model and typed handles.
             examples::print_field("diagnosticsErrors", report.at("errorCount").number());
             examples::print_field("diagnosticsWarnings", report.at("warningCount").number());
             examples::print_field("stats", optimized.at("stats"));
+
             examples::print_field(
                 "bytes", static_cast<double>(std::filesystem::file_size(output_path)));
         });
@@ -370,5 +406,6 @@ Inspect the live model and typed handles.
     std::cerr << "FAIL: " << error.what() << "\n";
     return 1;
 }
+
 return 0;
 ```

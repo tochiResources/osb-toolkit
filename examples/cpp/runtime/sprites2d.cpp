@@ -10,29 +10,47 @@ int main() {
         osbtk::osb_client::Layer2dSpriteCreateOptions sprite_options;
         sprite_options.texture_path = "sb/dot.png";
         sprite_options.origin = osbtk::sdk::OsbOrigin::Centre;
-        const osbtk::osb_client::Sprite2d sprite2d = scene.get_layer2d("main").create_sprite(sprite_options);
+
+        const osbtk::osb_client::Sprite2d sprite2d = scene.get_layer2d(
+            "main"
+
+        // Every 2D object is created on a 2D layer and baked into storyboard sprites.
+        ).create_sprite(sprite_options);
 
         osbtk::osb_client::Layer2dTriangleCreateOptions triangle_options;
         triangle_options.texture_path = "sb/tri.png";
         triangle_options.origin = osbtk::sdk::OsbOrigin::TopLeft;
         triangle_options.bitmap_size = std::vector<double>{100.0, 100.0};
-        const osbtk::osb_client::Triangle2d triangle2d = scene.get_layer2d("main").create_triangle(triangle_options);
+
+        const osbtk::osb_client::Triangle2d triangle2d = scene.get_layer2d(
+            "main"
+
+        // Triangles, lines and meshes are drawn with stretched sprites.
+        ).create_triangle(triangle_options);
 
         osbtk::osb_client::Layer2dLineCreateOptions line_options;
         line_options.texture_path = "sb/line.png";
         line_options.origin = osbtk::sdk::OsbOrigin::CentreLeft;
         line_options.bitmap_size = std::vector<double>{100.0, 100.0};
-        const osbtk::osb_client::Line2d line2d = scene.get_layer2d("main").create_line(line_options);
+
+        const osbtk::osb_client::Line2d line2d = scene.get_layer2d(
+            "main"
+        ).create_line(line_options);
 
         osbtk::osb_client::Layer2dMeshCreateOptions mesh_options;
         mesh_options.texture_path = "sb/mesh.png";
         mesh_options.origin = osbtk::sdk::OsbOrigin::TopLeft;
         mesh_options.bitmap_size = std::vector<double>{100.0, 100.0};
-        const osbtk::osb_client::Mesh2d mesh2d = scene.get_layer2d("main").create_mesh(mesh_options);
+
+        const osbtk::osb_client::Mesh2d mesh2d = scene.get_layer2d(
+            "main"
+        ).create_mesh(mesh_options);
 
         osbtk::osb_client::Node2dCreateOptions node_options;
         node_options.layer = osbtk::sdk::OsbLayer::Foreground;
         node_options.name = "root";
+
+        // Nodes group objects and pass their transform on to their children.
         const osbtk::osb_client::Node2d node2d = scene.create_node(node_options);
 
         osbtk::osb_client::Object2dModel root_model;
@@ -74,5 +92,6 @@ int main() {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }

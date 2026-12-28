@@ -22,11 +22,13 @@ public final class GeneratorSceneAndFiles {
                     "width", info.getWidth(),
                     "height", info.getHeight());
         }
+
         return result;
     }
 
     public static void main(String[] args) throws Exception {
         Path root = Examples.createTempRoot("runtime-generator");
+
         try {
             Files.writeString(root.resolve("map.osu"), Examples.OSU);
             Path projectFile = root.resolve("project.txt");
@@ -41,31 +43,44 @@ public final class GeneratorSceneAndFiles {
                         int groupHandle = sb.createGroup(foreground).handle();
                         int createdLayer = sb.getLayer("Lyrics", OsbLayer.OVERLAY).handle();
                         int gotLayer = sb.getLayer(createdLayer).handle();
+
                         int imported =
                                 sb
+
+                                        // built.
                                         .importOsb(
                                                 "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n");
+
                         Storyboard storyboard = sb.storyboard();
                         int spriteCount = sb.spriteCount();
+
+                        // Audio helpers: the track length and its spectrum.
                         double audioDuration = sb.audioDuration();
                         double generatorFftFrequency = sb.getFftFrequency(1000.0);
+
+                        // Mapset and project files: read text files and load bitmaps relative to
+                        // each folder.
                         Object mapset =
                                 Examples.attempt(
                                         "Generator.loadMapset",
                                         () -> sb.loadMapset(root.toString()));
+
                         Object mapsetSummary =
                                 mapset instanceof BeatmapsResult result
                                         ? Examples.map("count", result.getCount())
                                         : mapset;
+
                         Object mapsetFile =
                                 Examples.attempt(
                                         "Generator.readMapsetFile",
                                         () -> sb.readMapsetFile("map.osu"));
+
                         Object mapsetBitmap =
                                 bitmapSummary(
                                         Examples.attempt(
                                                 "Generator.getMapsetBitmap",
                                                 () -> sb.getMapsetBitmap("bg.png")));
+
                         Object projectBitmap =
                                 bitmapSummary(
                                         Examples.attempt(
@@ -73,6 +88,7 @@ public final class GeneratorSceneAndFiles {
                                                 () ->
                                                         sb
                                                                 .getProjectBitmap(projectFile.toString())));
+
                         Object anyBitmap =
                                 bitmapSummary(
                                         Examples.attempt(

@@ -20,6 +20,7 @@ async function main(): Promise<void> {
     createStoryboard(generator => {
       const audio = generator.createAudio();
       const audioFft = attempt('Audio.fft', () => audio.fft({ path: wavPath, magnitudes: 4 }));
+
       const audioFrequency = attempt('Audio.getFftFrequency', () =>
         audio.getFftFrequency({ customFrequency: 800 })
       );

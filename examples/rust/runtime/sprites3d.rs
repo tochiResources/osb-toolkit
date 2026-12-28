@@ -4,11 +4,13 @@
 //   cargo run --manifest-path examples/rust/Cargo.toml --example sprites3d
 
 use osb_sdk::models::{BakeOptions, Node3d, Node3dKind, OsbLayer, OsbOrigin, Scene3d};
+
 use osb_sdk::osb_client::{
     Client, Generator, Layer3dLineCreateOptions, Layer3dMeshCreateOptions,
     Layer3dSpriteCreateOptions, Layer3dTriangleCreateOptions, Node3dCreateOptions,
     Scene3d as Scene3dClient, SceneGenerateOptions,
 };
+
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -22,20 +24,27 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     })?;
     // Leaves come from a layer of the scene.
     let layer = scene.get_layer3d("main")?;
+
+    // Every 3D object is created on a 3D layer and projected through the camera when baked.
     let sprite = layer.create_sprite(Layer3dSpriteCreateOptions {
         origin: Some(4),
         ..Layer3dSpriteCreateOptions::new("sb/dot.png".to_string())
     })?;
+
     let line = layer.create_line(Layer3dLineCreateOptions {
         bitmap_size: Some(vec![100.0, 100.0]),
         origin: Some(4),
         ..Layer3dLineCreateOptions::new("sb/line.png".to_string())
     })?;
+
+    // Triangles, lines and meshes are drawn with stretched sprites.
     let triangle = layer.create_triangle(Layer3dTriangleCreateOptions {
         bitmap_size: Some(vec![100.0, 100.0]),
         origin: Some(4),
         ..Layer3dTriangleCreateOptions::new("sb/tri.png".to_string())
     })?;
+
+    // Meshes take their faces from an OBJ, STL or glTF model.
     let mesh = layer.create_mesh(Layer3dMeshCreateOptions {
         name: Some("mesh".to_string()),
     })?;
@@ -47,6 +56,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         triangle.value().clone(),
         mesh.value().clone(),
     ];
+
     let scene_model = Scene3d {
         nodes: std::mem::take(&mut model_nodes),
         options: Some(Box::new(BakeOptions {
@@ -55,29 +65,35 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         })),
         ..Default::default()
     };
+
     let range = Scene3dClient::new(scene_model.clone()).time_range()?;
+
     let baked = generator.generate_scene(SceneGenerateOptions::new(osb_sdk::models::Scene {
         scene2d: None,
         scene3d: Some(Some(Box::new(scene_model))),
     }))?;
+
     let paths: Vec<String> = baked
         .layers
         .iter()
         .flat_map(|layer| layer.sprites.iter())
         .map(|sprite| sprite.texture_path.clone())
         .collect();
+
     let command_count: usize = baked
         .layers
         .iter()
         .flat_map(|layer| layer.sprites.iter())
         .map(|sprite| sprite.commands.len())
         .sum();
+
     let sprite_node = Node3d {
         kind: Some(Some(Node3dKind::Sprite)),
         sprite: Some("sb/2d.png".to_string()),
         origin: Some(Some(4)),
         ..Default::default()
     };
+
     let summary = json!({
         "nodes": model_nodes.len(),
         "range": range,
@@ -87,6 +103,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "spriteNode": sprite_node.sprite,
         "origin": format!("{}", OsbOrigin::Centre),
     });
+
     println!("{}", serde_json::to_string_pretty(&summary)?);
     Ok(())
 }

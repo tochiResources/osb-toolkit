@@ -19,6 +19,7 @@ Each line is a text node whose letters are animated independently on the beat, r
 from __future__ import annotations
 
 from osbtk import Generator
+
 from osbtk.models import (
     OsbEasing,
     OsbOrigin,
@@ -35,6 +36,7 @@ def add_lyrics(generator: Generator) -> None:
     section_start = 117249
     section_end = 204522
     lyrics_beat = int(generator.beat_duration_at(168158))
+
     lines = [
         ("beatmap : lince cosmico", 200),
         ("storyboard : tochiii", 260),
@@ -42,6 +44,7 @@ def add_lyrics(generator: Generator) -> None:
     ]
 
     pulse_times = [160886, 162022, 162476, 162704, 164522, 166340, 167476]
+
     for time in range(168158, 174295, lyrics_beat):
         pulse_times.append(time)
 
@@ -54,8 +57,10 @@ def add_lyrics(generator: Generator) -> None:
             anchor=OsbOrigin.CENTRE,
             directory="sb/lyrics",
         )
+
         node.fade(section_start, section_start + 100, 0, 1)
         node.fade(section_end - 100, section_end, 1, 0)
+
         node.move(
             OsbEasing.OUTSINE,
             section_start,
@@ -65,8 +70,10 @@ def add_lyrics(generator: Generator) -> None:
         )
 
         letter_count = len(node.value.children or [])
+
         for index in range(letter_count):
             letter = node.get_child(index)
+
             for base in pulse_times:
                 letter.scale(OsbEasing.OUTEXPO, base + 13, base + 143, 2.5, 1)
 ```

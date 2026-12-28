@@ -37,6 +37,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let copied_bytes = io::copy(&io_path, &copied)?;
     let renamed = io_dir.join("c.txt");
     io::rename(&copied, &renamed)?;
+
     let entries: Vec<String> = io::read_dir(&io_dir)?
         .into_iter()
         .map(|entry| entry.name)
@@ -53,6 +54,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "copiedBytes": copied_bytes,
         "entries": entries,
     });
+
     println!("{}", serde_json::to_string_pretty(&summary)?);
 
     io::remove_dir_all(&root)?;

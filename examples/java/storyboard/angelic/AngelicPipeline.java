@@ -36,8 +36,10 @@ public final class AngelicPipeline {
     public static Storyboard buildAngelicLayer() throws Exception {
         Path generatedMapsetDirectory =
                 Path.of(System.getProperty("java.io.tmpdir"), "osbtk-java-angelic-layer");
+
         Files.createDirectories(generatedMapsetDirectory);
         Storyboard[] result = new Storyboard[1];
+
         osb.Storyboarding.createStoryboard(
                 StoryboardOptions.builder()
                         .width(StoryboardField.WidthWidescreen)
@@ -45,6 +47,7 @@ public final class AngelicPipeline {
                         .randomSeed(0L)
                         .mapsetPath(generatedMapsetDirectory.toString())
                         .build(),
+
                 generator -> {
                     // Load beatmap data from the fixture, but write generated text textures
                     // (sb/lyrics/*.png) into the temporary mapset directory.
@@ -53,6 +56,7 @@ public final class AngelicPipeline {
                                     .mapsetPath(generatedMapsetDirectory.toString())
                                     .randomSeed(0L)
                                     .build());
+
                     generator.loadMapset(AngelicBeatmap.MAPSET_DIRECTORY);
                     List<HitObject> hitObjects = generator.hitObjects().getHitObjects();
                     World world = generator.createWorld();
@@ -74,6 +78,7 @@ public final class AngelicPipeline {
                             204522.0,
                             262704.0,
                             AngelicParticleEffect.PARTICLE_BOTTOM);
+
                     AngelicParticleEffect.addParticleEffect(
                             generator,
                             10,
@@ -82,12 +87,16 @@ public final class AngelicPipeline {
                             AngelicParticleEffect.PARTICLE_TOP);
 
                     generator.seed(10L);
+
                     AngelicParticleEffect.addParticleEffect(
                             generator, null, 44522.0, 51795.0, AngelicParticleEffect.SLOW_OPTIONS);
+
                     AngelicParticleEffect.addParticleEffect(
                             generator, null, 291795.0, 306340.0, AngelicParticleEffect.SLOW_OPTIONS);
+
                     AngelicParticleEffect.addParticleEffect(
                             generator, 0, 204522.0, 233613.0, AngelicParticleEffect.FEATHER_A);
+
                     AngelicParticleEffect.addParticleEffect(
                             generator, 0, 204522.0, 233613.0, AngelicParticleEffect.FEATHER_B);
 
@@ -107,6 +116,7 @@ public final class AngelicPipeline {
                     parts.add(abstract3d);
                     result[0] = mergeStoryboards(parts);
                 });
+
         return result[0];
     }
 
@@ -118,25 +128,33 @@ public final class AngelicPipeline {
             OsbLayer.FOREGROUND,
             OsbLayer.OVERLAY,
         };
+
         List<List<StoryboardSprite>> sprites = new ArrayList<>();
         List<List<StoryboardSample>> samples = new ArrayList<>();
+
         for (int index = 0; index < order.length; index++) {
             sprites.add(new ArrayList<>());
             samples.add(new ArrayList<>());
         }
+
         for (Storyboard part : parts) {
             for (StoryboardLayer layer : part.getLayers()) {
                 int targetIndex = indexOfLayer(order, layer.getOsbLayer());
+
                 if (targetIndex < 0) {
                     continue;
                 }
+
                 sprites.get(targetIndex).addAll(layer.getSprites());
                 samples.get(targetIndex).addAll(layer.getSamples());
             }
         }
+
         List<StoryboardLayer> layers = new ArrayList<>();
+
         for (int index = 0; index < order.length; index++) {
             OsbLayer osbLayer = order[index];
+
             layers.add(
                     new StoryboardLayer(
                             osbLayer.getValue(),
@@ -145,6 +163,7 @@ public final class AngelicPipeline {
                             samples.get(index),
                             sprites.get(index)));
         }
+
         return new Storyboard(layers);
     }
 
@@ -154,6 +173,7 @@ public final class AngelicPipeline {
                 return index;
             }
         }
+
         return -1;
     }
 }

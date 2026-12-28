@@ -35,22 +35,29 @@ func main() {
 	root := helpers.CreateTempRoot("libraries-io")
 	defer helpers.RemoveDirAll(root)
 	ioDir := filepath.Join(root, "io")
+
 	if err := os.MkdirAll(ioDir, 0o755); err != nil {
 		panic(err)
 	}
+
 	ioPath := filepath.Join(ioDir, "a.txt")
+
 	if err := helpers.WriteText(ioPath, "hello"); err != nil {
 		panic(err)
 	}
+
 	copied := filepath.Join(ioDir, "b.txt")
 	data, err := os.ReadFile(ioPath)
 	if err != nil {
 		panic(err)
 	}
+
 	if err := os.WriteFile(copied, data, 0o644); err != nil {
 		panic(err)
 	}
+
 	renamed := filepath.Join(ioDir, "c.txt")
+
 	if err := os.Rename(copied, renamed); err != nil {
 		panic(err)
 	}
@@ -59,22 +66,28 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+
 	dirInfo, err := os.Stat(ioDir)
 	if err != nil {
 		panic(err)
 	}
+
 	renamedBytes, err := os.ReadFile(renamed)
 	if err != nil {
 		panic(err)
 	}
+
 	entries, err := os.ReadDir(ioDir)
 	if err != nil {
 		panic(err)
 	}
+
 	names := make([]string, 0, len(entries))
+
 	for _, entry := range entries {
 		names = append(names, entry.Name())
 	}
+
 	sort.Strings(names)
 
 	helpers.Print(map[string]any{
@@ -83,6 +96,7 @@ func main() {
 			"goarch": goruntime.GOARCH,
 			"tmpDir": os.TempDir(),
 		},
+
 		"globalHost": true,
 		"exists":     true,
 		"isFile":     renamedInfo.Mode().IsRegular(),

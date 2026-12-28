@@ -21,10 +21,12 @@ from osbtk import (
     Generator,
     client,
 )
+
 from osbtk.client import (
     Object2d,
     Scene2d as Scene2dClient,
 )
+
 from osbtk.client.options import (
     WorldCreateOptions,
     Node2dCreateOptions,
@@ -37,6 +39,7 @@ from osbtk.client.options import (
     WorldGenerateOptions,
     WorldTimeOptions,
 )
+
 from osbtk.models import (
     BakeOptions,
     Mapset,
@@ -49,18 +52,17 @@ from osbtk.models import (
 
 
 def main() -> None:
-    easy = client.parsing.parse_osu(
-        OSU.replace("Version:Normal", "Version:Easy")
-    )
+    easy = client.parsing.parse_osu(OSU.replace("Version:Normal", "Version:Easy"))
+
     hard = client.parsing.parse_osu(
         OSU.replace("Version:Normal", "Version:Hard").replace("0,500,4", "0,400,4")
     )
 
     timeline = client.timeline_context.create(
-        TimelineContextCreateOptions(
-            name="runtime-timeline", startTime=0, endTime=4000
-        )
+        TimelineContextCreateOptions(name="runtime-timeline", startTime=0, endTime=4000)
     )
+
+    # Assign a mapset to the timeline and select the difficulty its queries read.
     timeline = client.timeline_context.assign_mapset(
         TimelineContextAssignMapsetOptions(
             timeline=timeline,
@@ -68,42 +70,44 @@ def main() -> None:
             select=True,
         )
     )
+
     timeline = client.timeline_context.select_difficulty(
         TimelineContextSelectDifficultyOptions(timeline=timeline, difficulty="Hard")
     )
+
     active = client.timeline_context.active_beatmap(timeline)
+
     info = client.timeline_context.context_info(
         TimelineContextTimeOptions(timeline=timeline, time=1000)
     )
 
     with Scene2dClient() as scene_client:
         root = scene_client.create_node(Node2dCreateOptions(name="root"))
-        sprite = scene_client.get_layer2d("main").create_sprite("sb/dot.png", OsbOrigin.CENTRE, "dot")
+
+        sprite = scene_client.get_layer2d("main").create_sprite(
+            "sb/dot.png", OsbOrigin.CENTRE, "dot"
+        )
+
         sprite_model = as_model(Node2d, sprite.value)
+
         with Object2d(as_model(Object2dModel, root.value)) as root_object:
             with_child = root_object.add_child(sprite_model)
             root_model = as_model(Node2d, with_child.value)
         scene = Scene2d(name="timeline-scene", root=root_model)
+
+    # Timelines host scenes, and worlds host timelines.
     timeline = client.timeline_context.add_scene(
-        TimelineContextAddSceneOptions(
-            timeline=timeline, scene=Scene(scene2d=scene)
-        )
+        TimelineContextAddSceneOptions(timeline=timeline, scene=Scene(scene2d=scene))
     )
 
     with Generator() as generator:
-        with generator.create_world(
-            WorldCreateOptions(name="timeline-world")
-        ) as world:
-            with world.add_timeline(
-                WorldAddTimelineOptions(timeline=timeline)
-            ) as with_timeline:
-                active_timeline = with_timeline.active_timeline(
-                    WorldTimeOptions(time=1000)
-                )
+        with generator.create_world(WorldCreateOptions(name="timeline-world")) as world:
+            with world.add_timeline(WorldAddTimelineOptions(timeline=timeline)) as with_timeline:
+                active_timeline = with_timeline.active_timeline(WorldTimeOptions(time=1000))
+
+                # Generate the world, then reduce the generated commands.
                 baked = with_timeline.generate(
-                    WorldGenerateOptions(
-                        options=BakeOptions(startTime=0, endTime=0)
-                    )
+                    WorldGenerateOptions(options=BakeOptions(startTime=0, endTime=0))
                 )
 
     print(

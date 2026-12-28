@@ -149,9 +149,11 @@ public final class Examples {
             return run.run();
         } catch (Exception | LinkageError error) {
             String message = error.getMessage();
+
             if (message == null || message.isBlank()) {
                 message = error.getClass().getSimpleName();
             }
+
             return "unavailable (" + label + "): " + message;
         }
     }
@@ -169,6 +171,7 @@ public final class Examples {
         if (root == null || !Files.exists(root)) {
             return;
         }
+
         try (Stream<Path> paths = Files.walk(root)) {
             paths.sorted(Comparator.reverseOrder())
                     .forEach(
@@ -202,13 +205,16 @@ public final class Examples {
         buffer.putShort((short) 16);
         buffer.put("data".getBytes(StandardCharsets.US_ASCII));
         buffer.putInt(samples * 2);
+
         for (int i = 0; i < samples; i += 1) {
             double value = Math.sin((i / (double) sampleRate) * 2.0 * Math.PI * 440.0) * 12000.0;
             buffer.putShort((short) Math.round(value));
         }
+
         if (path.getParent() != null) {
             Files.createDirectories(path.getParent());
         }
+
         Files.write(path, bytes);
     }
 
@@ -217,10 +223,13 @@ public final class Examples {
         if (pairs.length % 2 != 0) {
             throw new IllegalArgumentException("map() requires key/value pairs");
         }
+
         Map<String, Object> result = new LinkedHashMap<>();
+
         for (int i = 0; i < pairs.length; i += 2) {
             result.put(String.valueOf(pairs[i]), pairs[i + 1]);
         }
+
         return result;
     }
 }

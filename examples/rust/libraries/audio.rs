@@ -16,6 +16,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let wav_path = root.join("tone.wav");
     write_wav(&wav_path)?;
     let wav_text = wav_path.to_string_lossy().to_string();
+
     let summary = osb_sdk::osb_client::create_storyboard(
         |sb| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
             let audio_fft = attempt("Audio.fft", || {
@@ -51,9 +52,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 "audioFft": describe(&audio_fft),
                 "audioFrequency": describe(&audio_frequency),
             });
+
             Ok(summary)
         },
     )?;
+
     println!("{}", serde_json::to_string_pretty(&summary)?);
 
     io::remove_dir_all(&root)?;

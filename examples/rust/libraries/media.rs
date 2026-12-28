@@ -10,10 +10,12 @@ mod helpers;
 use helpers::{attempt, create_temp_root, write_wav, OSB};
 use osb_sdk::io;
 use osb_sdk::models::{RgbaColor, Shape, ShapeKind, Vector2};
+
 use osb_sdk::osb_client::{
     Client, EncodeVideoOptions, ExtractAudioOptions, ExtractFramesOptions, MediaInfoOptions,
     RenderShapesOptions, StoryboardVideoOptions,
 };
+
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -44,12 +46,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             ShapeKind::Rect,
             Vector2::new(16.0, 16.0),
         );
+
         shape.fill = Some(Some(Box::new(RgbaColor {
             r: 255,
             g: 80,
             b: 40,
             a: 255,
         })));
+
         osb_sdk::osb_client::ImageGen::render_shapes(RenderShapesOptions {
             width: 32,
             height: 32,
@@ -59,6 +63,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             supersample: None,
         })
         .map_err(|error| error.to_string())?;
+
         osb_sdk::osb_client::ImageGen::render_shapes(RenderShapesOptions {
             width: 32,
             height: 32,
@@ -74,16 +79,19 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             ..Default::default()
         })
         .map_err(|error| error.to_string())?;
+
         let frames = osb_sdk::osb_client::Media::extract_frames(ExtractFramesOptions {
             input: shape_text.clone(),
             output_dir: frames_text.clone(),
             ..Default::default()
         })
         .map_err(|error| error.to_string())?;
+
         let input_pattern = frames_dir
             .join("frame_%04d.png")
             .to_string_lossy()
             .to_string();
+
         let clip = osb_sdk::osb_client::Media::encode_video(EncodeVideoOptions {
             input_pattern,
             output: clip_text.clone(),
@@ -91,12 +99,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             ..Default::default()
         })
         .map_err(|error| error.to_string())?;
+
         osb_sdk::osb_client::Media::extract_audio(ExtractAudioOptions {
             input: tone_text.clone(),
             output: audio_text.clone(),
             ..Default::default()
         })
         .map_err(|error| error.to_string())?;
+
         let storyboard =
             osb_sdk::osb_client::Media::export_storyboard_video(StoryboardVideoOptions {
                 text: OSB.to_string(),
@@ -109,6 +119,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 ..Default::default()
             })
             .map_err(|error| error.to_string())?;
+
         Ok(json!({
             "info": info.format,
             "frames": frames.count,
@@ -122,6 +133,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Ok(value) => value.clone(),
         Err(error) => json!({ "unavailable": error }),
     };
+
     println!("{}", serde_json::to_string_pretty(&summary)?);
 
     io::remove_dir_all(&root)?;

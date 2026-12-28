@@ -51,6 +51,7 @@ final class AngelicLyrics {
         double sectionStart = 117249.0;
         double sectionEnd = 204522.0;
         double lyricsBeat = trunc(generator.beatDurationAt(168158.0));
+
         List<Line> lines =
                 List.of(
                         new Line("beatmap : lince cosmico", 200.0),
@@ -67,6 +68,7 @@ final class AngelicLyrics {
                                 164522.0,
                                 166340.0,
                                 167476.0));
+
         for (double time = 168158.0; time < 174295.0; time += lyricsBeat) {
             pulseTimes.add(time);
         }
@@ -82,8 +84,10 @@ final class AngelicLyrics {
                                     .anchor(OsbOrigin.CENTRE)
                                     .directory("sb/lyrics")
                                     .build());
+
             text.fade(sectionStart, sectionStart + 100.0, 0.0, 1.0);
             text.fade(sectionEnd - 100.0, sectionEnd, 1.0, 0.0);
+
             text.move(
                     OsbEasing.OUT_SINE,
                     sectionStart,
@@ -93,9 +97,12 @@ final class AngelicLyrics {
 
             moe.tochi.osbtk.model.Node2d model =
                     (moe.tochi.osbtk.model.Node2d) text.value();
+
             int letterCount = model.getChildren() == null ? 0 : model.getChildren().size();
+
             for (int index = 0; index < letterCount; index++) {
                 Node2d letter = text.getChild(index);
+
                 for (double base : pulseTimes) {
                     letter.scale(OsbEasing.OUT_EXPO, base + 13.0, base + 143.0, 2.5, 1.0);
                 }

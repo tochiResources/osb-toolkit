@@ -37,10 +37,9 @@ from osbtk.models import SpriteOrientation
 
 
 def main() -> None:
-    orientation_input = SpriteOrientation.from_json(
-        json.dumps({"mode": "legacy", "axis": "unitX"})
-    )
+    orientation_input = SpriteOrientation.from_json(json.dumps({"mode": "legacy", "axis": "unitX"}))
     orientation = Orientation
+
     resolved = orientation.resolve(
         OrientationResolveOptions(
             orientation=orientation_input,

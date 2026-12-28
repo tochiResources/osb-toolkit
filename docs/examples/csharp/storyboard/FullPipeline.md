@@ -57,6 +57,7 @@ public static class FullPipeline
     {
         StoryboardModel storyboard = AngelicLayer.BuildAngelicLayer();
         DiagnosticReport report = Diagnostics.DiagnoseStoryboard(storyboard);
+
         OptimizeResult exported = Optimize.OptimizeStoryboard(
             new OptimizeStoryboardOptions
             {
@@ -65,6 +66,7 @@ public static class FullPipeline
                 ExportSettings = new ExportSettings(useFloatForTime: false, numberPrecision: 4),
             }
         );
+
         ParseOsbResult parsed = Parsing.ParseOsb(exported.Osb);
 
         string rootDir = ExampleHelpers.CreateTempRoot("full-pipeline");
@@ -80,7 +82,12 @@ public static class FullPipeline
                     layers = storyboard.Layers.Count,
                     sprites = storyboard.Layers.Sum(layer => layer.Sprites.Count),
                     parsedSprites = parsed.SpriteCount,
-                    diagnostics = new { errors = report.ErrorCount, warnings = report.WarningCount },
+                    diagnostics = new
+                    {
+                        errors = report.ErrorCount,
+                        warnings = report.WarningCount,
+                    },
+
                     commandsBefore = exported.Stats.CommandsBefore,
                     commandsAfter = exported.Stats.CommandsAfter,
                     bytes,
@@ -138,19 +145,24 @@ internal static class AngelicAbstract3d
         // ## Backdrop
 
         generator.Seed(1);
+
 Layer2d backgroundLayer = generator.GetLayer2d("abstract feathers", OsbLayer.Background);
 Sprite2d bg = backgroundLayer.CreateSprite("sb/pixel.png", OsbOrigin.Centre);
 bg.Move(0, new Vector2(320, 240));
+
 bg.ScaleVec(
     59067,
     new Vector2(StoryboardField.WidthWidescreen, StoryboardField.Height)
 );
+
 bg.Color(59067, new Color4(0.9137547, 0.9137547, 0.9137547, 1));
 bg.Fade(117249, 117249 + 1500, 1, 0);
+
 Sprite2d depthOverlay = backgroundLayer.CreateSprite(
     "sb/highlight.png",
     OsbOrigin.Centre
 );
+
 depthOverlay.Move(0, new Vector2(320, 240));
 depthOverlay.Scale(59067, 0.6);
 depthOverlay.Color(59067, Color4.White);
@@ -176,6 +188,7 @@ generator.Seed(1);
             depth,
             (103158 - startTime) / duration
         );
+
         List<Keyframe3> parentPosition =
         [
             new Keyframe3(startTime, [0, 0, -depth]),
@@ -184,16 +197,19 @@ generator.Seed(1);
             new Keyframe3(117022, [0, 0, -1000]),
             new Keyframe3(endTime, [0, 0, depth]),
         ];
+
         List<Keyframe3> parentRotation =
         [
             new Keyframe3(
                 startTime,
                 [CoreMath.Radians(-5), CoreMath.Radians(-5), 0]
             ),
+
             new Keyframe3(
                 73613,
                 [CoreMath.Radians(-5), CoreMath.Radians(-5), 0]
             ),
+
             new Keyframe3(73771, [CoreMath.Radians(10), CoreMath.Radians(5), 0]),
             new Keyframe3(88158, [CoreMath.Radians(10), 0, 0]),
             new Keyframe3(95438, [CoreMath.Radians(10), 0, 0]),
@@ -205,6 +221,7 @@ generator.Seed(1);
                 endTime,
                 [CoreMath.Radians(-5), CoreMath.Radians(-5), 0]
             ),
+
             new Keyframe3(
                 endTime + 18,
                 [CoreMath.Radians(5), CoreMath.Radians(5), 0]
@@ -214,10 +231,12 @@ generator.Seed(1);
         Node3dRuntime parent = generator.CreateNode3d(
             new Node3dCreateOptions { Name = "parent", Layer = OsbLayer.Background }
         );
+
         for (int index = 0; index < parentPosition.Count - 1; index++)
         {
             Keyframe3 a = parentPosition[index];
             Keyframe3 b = parentPosition[index + 1];
+
             parent.Move(
                 a.Time,
                 b.Time,
@@ -225,6 +244,7 @@ generator.Seed(1);
                 new Vector3(b.Value[0], b.Value[1], b.Value[2])
             );
         }
+
         for (int index = 0; index < parentRotation.Count - 1; index++)
         {
             Keyframe3 a = parentRotation[index];
@@ -240,6 +260,7 @@ generator.Seed(1);
             "abstract feathers",
             OsbLayer.Background
         );
+
         List<Node3dChild> children = [];
         for (int obj = 0; obj < 30; obj++)
         {
@@ -247,6 +268,7 @@ generator.Seed(1);
                 generator
                     .RandomInt(0, (int)CoreMath.Floor(duration / 2))
                     .Value;
+
             int rand1X = (int)generator.RandomInt(-100, 0).Value;
             int rand1Y = (int)generator.RandomInt(-200, 200).Value;
             int rand2X = (int)generator.RandomInt(0, 200).Value;
@@ -254,27 +276,34 @@ generator.Seed(1);
             int rand3X = (int)generator.RandomInt(-200, -100).Value;
             int rand3Y = (int)generator.RandomInt(-200, 200).Value;
             _ = generator.RandomInt(1, 3).Value;
+
             int length = (int)
                 generator.RandomInt(baseLength - 200, baseLength + 200).Value;
+
             int startPositionX = (int)generator.RandomInt(-300, 300).Value;
             int startPositionY = (int)generator.RandomInt(-300, 300).Value;
             int startPositionZ = (int)generator.RandomInt(-depth, depth).Value;
+
             int finalFeatherCount =
                 feathersCount
                 + (int)
                     generator
                         .RandomInt(-(feathersCount / 2), feathersCount / 2)
                         .Value;
+
             for (int index = 0; index < finalFeatherCount; index++)
             {
                 string path = $"sb/feather/feather{generator.RandomInt(2, 4).Value}.png";
                 double sTime = delay + startTime + (fadeTime * index);
                 int colorNum = (int)generator.RandomInt(0, 2).Value;
+
                 Color4 featherColor =
                     colorNum > 0
                         ? new Color4(0.21321559, 0.2646741, 0.28693986, 1)
                         : Color4.Black;
+
                 double delta = index / (double)(feathersCount - 1);
+
                 double positionX =
                     startPositionX
                     + (
@@ -282,6 +311,7 @@ generator.Seed(1);
                             ? CoreMath.Lerp(rand1X, rand2X, delta * 2)
                             : CoreMath.Lerp(rand2X, rand3X, (delta * 2) - 1)
                     );
+
                 double positionY =
                     startPositionY
                     + (
@@ -289,22 +319,27 @@ generator.Seed(1);
                             ? CoreMath.Lerp(rand1Y, rand2Y, delta * 2)
                             : CoreMath.Lerp(rand2Y, rand3Y, (delta * 2) - 1)
                     );
+
                 double positionZ = startPositionZ + (index * length);
                 double rotationStart = generator.RandomInt(-1, 1).Value;
                 double rotationEnd = generator.RandomInt(-1, 1).Value;
+
                 double startScale =
                     index % 2 == 0
                         ? -(double)(float)generator.Random(0.05, 0.5)
                         : (double)(float)generator.Random(0.05, 0.5);
+
                 double endScale =
                     index % 2 == 0
                         ? -(double)(float)generator.Random(0.05, 0.5)
                         : (double)(float)generator.Random(0.05, 0.5);
+
                 double pulseBase = CoreMath.Lerp(
                     startScale,
                     endScale,
                     (73158 - startTime) / duration
                 );
+
                 int resetDuration = 50 + (20 * index);
                 double boostX = (double)(float)generator.Random(0.5, 2);
                 double boostY = (double)(float)generator.Random(0.5, 2);
@@ -316,51 +351,62 @@ generator.Seed(1);
                     new Keyframe2(73176, [boostX, boostY]),
                     new Keyframe2(73176 + resetDuration, [pulseBase, pulseBase]),
                 ];
+
                 List<Keyframe4> color =
                 [
                     new Keyframe4(
                         0,
                         [featherColor.R, featherColor.G, featherColor.B, featherColor.A]
                     ),
+
                     new Keyframe4(
                         73158,
                         [featherColor.R, featherColor.G, featherColor.B, featherColor.A]
                     ),
+
                     new Keyframe4(73176, [0.2549, 0.4118, 0.8824, 1]),
                     new Keyframe4(
                         73176 + resetDuration,
                         [featherColor.R, featherColor.G, featherColor.B, featherColor.A]
                     ),
                 ];
+
                 if (index >= generator.RandomInt(0, finalFeatherCount).Value)
                 {
                     double pulseReset = CoreMath.Floor(beatDuration / 8);
+
                     for (
                         double time = startTime;
                         time < endTime;
                         time += intBeat
                     )
+
                     {
                         if (time >= 88158)
                         {
                             continue;
                         }
+
                         if (time >= 73045 && time < 73499)
                         {
                             continue;
                         }
+
                         double baseScale = CoreMath.Lerp(
                             startScale,
                             endScale,
                             (time - startTime) / duration
                         );
+
                         scale.Add(new Keyframe2(time, [baseScale, baseScale]));
+
                         scale.Add(
                             new Keyframe2(
                                 time + 18,
                                 [baseScale + 0.03, baseScale + 0.03]
                             )
                         );
+
                         scale.Add(
                             new Keyframe2(
                                 time + 18 + pulseReset,
@@ -369,6 +415,7 @@ generator.Seed(1);
                         );
                     }
                 }
+
                 scale.Sort((a, b) => a.Time.CompareTo(b.Time));
 
                 Sprite3d child = objects.CreateSprite(path, 4);
@@ -378,27 +425,32 @@ generator.Seed(1);
                     new Keyframe1(sTime, 0),
                     new Keyframe1(sTime + fadeTime, 1),
                 ];
+
                 for (int key = 0; key < opacity.Count - 1; key++)
                 {
                     Keyframe1 a = opacity[key];
                     Keyframe1 b = opacity[key + 1];
                     child.Fade(a.Time, b.Time, a.Value, b.Value);
                 }
+
                 List<Keyframe1> rotation =
                 [
                     new Keyframe1(startTime, rotationStart),
                     new Keyframe1(endTime, rotationEnd),
                 ];
+
                 for (int key = 0; key < rotation.Count - 1; key++)
                 {
                     Keyframe1 a = rotation[key];
                     Keyframe1 b = rotation[key + 1];
                     child.Rotate(a.Time, b.Time, a.Value, b.Value);
                 }
+
                 for (int key = 0; key < scale.Count - 1; key++)
                 {
                     Keyframe2 a = scale[key];
                     Keyframe2 b = scale[key + 1];
+
                     child.ScaleVec(
                         a.Time,
                         b.Time,
@@ -406,10 +458,12 @@ generator.Seed(1);
                         new Vector3(b.Value[0], b.Value[1], 1)
                     );
                 }
+
                 for (int key = 0; key < color.Count - 1; key++)
                 {
                     Keyframe4 a = color[key];
                     Keyframe4 b = color[key + 1];
+
                     child.Color(
                         a.Time,
                         b.Time,
@@ -421,6 +475,7 @@ generator.Seed(1);
                 Node3dModel childModel = ExampleHelpers.AsModel<Node3dModel>(
                     child.Value
                 );
+
                 children.Add(childModel);
             }
         }
@@ -430,30 +485,37 @@ generator.Seed(1);
         {
             root = root.AddChildren(children.GetRange(1, children.Count - 1));
         }
+
         Node3dModel rootModel = ExampleHelpers.AsModel<Node3dModel>(root.Value);
+
         WorldRuntime sceneWorld = world.AddScene(
             new SceneModel(scene3d: new Scene3dModel([rootModel]))
         );
+
         Camera3dRuntime camera = generator.CreateCamera3d(
             new GeneratorCamera3dCreateOptions
             {
                 Name = "abstract feathers camera",
             }
         );
+
         Camera3dModel cameraModel = (Camera3dModel)camera.Value;
         cameraModel.Position =
         [
             new Keyframe3(startTime, [0, 0, 4000]),
             new Keyframe3(endTime, [0, 0, 4000]),
         ];
+
         cameraModel.NearClip = [new Keyframe1(startTime, 1000)];
         cameraModel.NearFade = [new Keyframe1(startTime, 3000)];
         cameraModel.FarFade = [new Keyframe1(startTime, 700000)];
         cameraModel.FarClip = [new Keyframe1(startTime, 800000)];
         cameraModel.Resolution = [1366, 768];
+
         WorldRuntime withCamera = sceneWorld.AddCamera(
             new SceneCameraValue(camera3d: cameraModel)
         );
+
         return withCamera.Generate(
             new BakeOptions(
                 startTime: startTime,
@@ -521,6 +583,7 @@ internal static class AngelicHitobjectFollow
             double fixedScale = 0,
             double fadeTime = 0
         )
+
         {
             for (int index = 0; index < hitObjects.Count; index++)
             {
@@ -531,10 +594,12 @@ internal static class AngelicHitobjectFollow
                 }
 
                 bool fadeOutDisabled = hit.EndTime < endTime - fadeOutThreshold;
+
                 HitObject? next =
                     !fadeOutDisabled || index == hitObjects.Count - 1
                         ? null
                         : hitObjects[index + 1];
+
                 double realEnd =
                     next is not null
                         ? next.StartTime
@@ -547,6 +612,7 @@ internal static class AngelicHitobjectFollow
                         "",
                         StringComparison.Ordinal
                     );
+
                 Sprite2d sprite = layer.CreateSprite(path, OsbOrigin.Centre);
                 sprite.Move(0, new Vector2(hit.X, hit.Y));
 
@@ -558,6 +624,7 @@ internal static class AngelicHitobjectFollow
                             ? 4
                             : 2
                 );
+
                 sprite.Fade(
                     OsbEasing.InSine,
                     hit.StartTime,
@@ -593,16 +660,19 @@ internal static class AngelicHitobjectFollow
                         {
                             segmentEnd = hit.EndTime;
                         }
+
                         sprite.Move(
                             time,
                             segmentEnd,
                             OsuPlayfield.HitObjectPositionAt(hit, time),
                             OsuPlayfield.HitObjectPositionAt(hit, segmentEnd)
                         );
+
                         if (complete)
                         {
                             break;
                         }
+
                         time += timestep;
                     }
                 }
@@ -724,11 +794,13 @@ internal static class AngelicHitobjectHighlight
                         {
                             segmentEnd = hit.EndTime;
                         }
+
                         positions[time] = PositionAt(segmentEnd);
                         if (complete)
                         {
                             break;
                         }
+
                         time += timestep;
                     }
                 }
@@ -782,10 +854,12 @@ public static class AngelicLayer
                     StoryboardField.WidthWidescreen,
                     StoryboardField.Height
                 )
+
                 {
                     MapsetPath = generatedDirectory,
                     RandomSeed = 0,
                 },
+
                 generator =>
                 {
                     generator.ConfigureContext(
@@ -797,6 +871,7 @@ public static class AngelicLayer
                             RandomSeed = 0,
                         }
                     );
+
                     generator.LoadMapset(mapsetDirectory);
                     List<HitObject> hitObjects = generator.HitObjects().HitObjects;
                     WorldRuntime world = generator.CreateWorld();
@@ -810,7 +885,10 @@ public static class AngelicLayer
 
                     // ## Particle presets
 
-                    StoryboardModel particle3d = AngelicParticles3d.AddParticles3D(generator, world);
+                    StoryboardModel particle3d = AngelicParticles3d.AddParticles3D(
+                        generator,
+                        world
+                    );
 
                     AngelicParticles.AddParticleEffect(
                         generator,
@@ -819,6 +897,7 @@ public static class AngelicLayer
                         262704,
                         AngelicParticles.ParticleBottom
                     );
+
                     AngelicParticles.AddParticleEffect(
                         generator,
                         10,
@@ -828,6 +907,7 @@ public static class AngelicLayer
                     );
 
                     generator.Seed(10);
+
                     AngelicParticles.AddParticleEffect(
                         generator,
                         null,
@@ -835,6 +915,7 @@ public static class AngelicLayer
                         51795,
                         AngelicParticles.SlowOptions
                     );
+
                     AngelicParticles.AddParticleEffect(
                         generator,
                         null,
@@ -842,6 +923,7 @@ public static class AngelicLayer
                         306340,
                         AngelicParticles.SlowOptions
                     );
+
                     AngelicParticles.AddParticleEffect(
                         generator,
                         0,
@@ -849,6 +931,7 @@ public static class AngelicLayer
                         233613,
                         AngelicParticles.FeatherA
                     );
+
                     AngelicParticles.AddParticleEffect(
                         generator,
                         0,
@@ -889,6 +972,7 @@ private static StoryboardModel MergeStoryboards(IEnumerable<StoryboardModel> par
         OsbLayer.Foreground,
         OsbLayer.Overlay,
     ];
+
     List<StoryboardLayer> layers =
     [
         .. order.Select(osbLayer => new StoryboardLayer(
@@ -899,6 +983,7 @@ private static StoryboardModel MergeStoryboards(IEnumerable<StoryboardModel> par
             sprites: []
         )),
     ];
+
     foreach (StoryboardModel part in parts)
     {
         foreach (StoryboardLayer layer in part.Layers)
@@ -908,11 +993,13 @@ private static StoryboardModel MergeStoryboards(IEnumerable<StoryboardModel> par
             {
                 continue;
             }
+
             StoryboardLayer target = layers[targetIndex];
             target.Sprites.AddRange(layer.Sprites);
             target.Samples.AddRange(layer.Samples);
         }
     }
+
     return new StoryboardModel(layers: layers);
 }
 ```
@@ -962,6 +1049,7 @@ internal static class AngelicLyrics
             166340,
             167476,
         ];
+
         for (double time = 168158; time < 174295; time += lyricsBeat)
         {
             pulseTimes.Add(time);
@@ -980,8 +1068,10 @@ internal static class AngelicLyrics
                     Directory = "sb/lyrics",
                 }
             );
+
             node.Fade(sectionStart, sectionStart + 100, 0, 1);
             node.Fade(sectionEnd - 100, sectionEnd, 1, 0);
+
             node.Move(
                 OsbEasing.OutSine,
                 sectionStart,
@@ -1055,6 +1145,7 @@ internal static class AngelicMain
         {
             Sprite2d sprite = Layer("bg", OsbLayer.Background)
                 .CreateSprite("sb/bg.jpg", OsbOrigin.Centre);
+
             sprite.Move(0, new Vector2(320, 240));
             double scale = StoryboardField.Height / 1080;
             double realFadeTime = fadeOut ? fadeTime : 0;
@@ -1071,12 +1162,14 @@ internal static class AngelicMain
             string layerName = "girl",
             bool fadeOut = true
         )
+
         {
             Sprite2d sprite = Layer(
                     layerName,
                     layerName == "girl" ? OsbLayer.Foreground : OsbLayer.Background
                 )
                 .CreateSprite("sb/girl_faded.png", OsbOrigin.BottomCentre);
+
             sprite.Move(0, new Vector2(0, 0));
             double scale = (StoryboardField.Height / 901) * 0.88;
             double realFadeTime = fadeOut ? fadeTime : 0;
@@ -1098,9 +1191,11 @@ internal static class AngelicMain
             double flickerIntensity = 1.5,
             bool fadeOut = true
         )
+
         {
             Sprite2d sprite = Layer("flare center", OsbLayer.Foreground)
                 .CreateSprite("sb/flare1.jpg", OsbOrigin.Centre);
+
             sprite.Move(0, new Vector2(0, 0));
             double realFadeTime = fadeOut ? fadeTime : 0;
             sprite.Additive(start, end + realFadeTime);
@@ -1113,6 +1208,7 @@ internal static class AngelicMain
                 {
                     sprite.Fade(time, time + timeStep, opacity, opacity / flickerIntensity);
                 }
+
                 sprite.Fade(end - fadeTime, end, opacity, 0);
             }
             else
@@ -1120,6 +1216,7 @@ internal static class AngelicMain
                 sprite.Fade(start, start + fadeIn, 0, opacity);
                 sprite.Fade(end, end + realFadeTime, opacity, 0);
             }
+
             sprite.Scale(start, scale);
             sprite.Move(start, new Vector2(320, 200));
         }
@@ -1130,13 +1227,17 @@ internal static class AngelicMain
             double length = end - start;
             double beatDuration = generator.BeatDurationAt(start);
             double loopCount = CoreMath.Max(1, CoreMath.Floor(length / beatDuration));
+
             Sprite2d sprite = Layer("flare highlight", OsbLayer.Overlay)
                 .CreateSprite("sb/flare2.jpg", OsbOrigin.Centre);
+
             sprite.Move(0, new Vector2(0, 0));
             sprite.Additive(start, end);
+
             sprite.StartLoopGroup(
                 new Node2dLoopOptions { Count = loopCount, StartTime = start }
             );
+
             sprite.Fade(0, beatDuration, opacity, opacity * 0.4);
             sprite.EndGroup();
             sprite.Scale(start, 1.5);
@@ -1152,19 +1253,24 @@ internal static class AngelicMain
             double opacity = 1,
             string layerName = "smoke bottom"
         )
+
         {
             double duration = end - start;
+
             Layer2d target = Layer(
                 layerName,
                 layerName == "smoke top" ? OsbLayer.Overlay : OsbLayer.Background
             );
+
             for (int index = 0; index < cloudCount; index++)
             {
                 double randomFade = generator.Random(0.05, 0.2) * opacity;
                 double randomizeScale = generator.Random(0.8, 1.5);
+
                 long randomStartTime = generator
                     .RandomInt((int)start, (int)(start + CoreMath.Floor(duration / 2)))
                     .Value;
+
                 long randomEndTime = generator
                     .RandomInt(
                         (int)(randomStartTime + 10000),
@@ -1175,10 +1281,12 @@ internal static class AngelicMain
                         )
                     )
                     .Value;
+
                 Sprite2d sprite = target.CreateSprite(
                     $"sb/smoke/s{generator.RandomInt(0, 8).Value}.png",
                     OsbOrigin.Centre
                 );
+
                 sprite.Move(0, new Vector2(0, 0));
                 sprite.Additive(randomStartTime, randomEndTime);
                 sprite.Color(randomStartTime, new Color4(0.5266665, 0.8390663, 1, 1));
@@ -1192,9 +1300,11 @@ internal static class AngelicMain
                 {
                     sprite.Fade(end, end + 1000, randomFade, 0);
                 }
+
                 double y = generator.RandomInt(300, 500).Value;
                 double startX = generator.RandomInt(-107, 747).Value;
                 double endX = generator.RandomInt(-107, 747).Value;
+
                 sprite.Move(
                     randomStartTime,
                     randomEndTime,
@@ -1208,9 +1318,11 @@ internal static class AngelicMain
         {
             Sprite2d sprite = Layer("vignette", OsbLayer.Overlay)
                 .CreateSprite("sb/vignette.png", OsbOrigin.Centre);
+
             sprite.Move(0, new Vector2(320, 240));
             sprite.Fade(start, start + fadeInTime, 0, vignetteOpacity);
             sprite.Fade(end - fadeOutTime, end, vignetteOpacity, 0);
+
             sprite.ScaleVec(
                 start,
                 new Vector2(StoryboardField.WidthWidescreen / 1920, StoryboardField.Height / 1080)
@@ -1225,21 +1337,29 @@ internal static class AngelicMain
             for (int index = 0; index < lightCount; index++)
             {
                 double posX = CoreMath.Floor(godraysWidth / lightCount);
-                double posXOffset = CoreMath.Abs(StoryboardField.WidthWidescreen - godraysWidth) / 2;
+
+                double posXOffset = CoreMath.Abs(
+                    StoryboardField.WidthWidescreen - godraysWidth
+                ) / 2;
+
                 double rotationStart = CoreMath.Radians(
                     90 + generator.RandomInt(-godraysAngle, godraysAngle).Value
                 );
+
                 double rotationEnd = CoreMath.Radians(
                     90 + generator.RandomInt(-godraysAngle * 2, godraysAngle).Value
                 );
+
                 Sprite2d sprite = Layer(layerName, OsbLayer.Foreground)
                     .CreateSprite("sb/godray.png", OsbOrigin.CentreLeft);
+
                 sprite.Move(0, new Vector2(posXOffset + (posX * index), -50));
                 sprite.ScaleVec(start, new Vector2(0.5 * 1.5, 1 * 1.5));
                 sprite.Additive(start, end);
                 sprite.Fade(start, start + fadeTime, 0, 0.35);
                 sprite.Fade(end - fadeTime, end, 0.35, 0);
                 sprite.Color(start, Color4.White);
+
                 sprite.StartLoopGroup(
                     new Node2dLoopOptions
                     {
@@ -1247,7 +1367,9 @@ internal static class AngelicMain
                         StartTime = start,
                     }
                 );
+
                 sprite.Rotate(OsbEasing.InOutSine, 0, duration / 2, rotationStart, rotationEnd);
+
                 sprite.Rotate(
                     OsbEasing.InOutSine,
                     duration / 2,
@@ -1255,6 +1377,7 @@ internal static class AngelicMain
                     rotationEnd,
                     rotationStart
                 );
+
                 sprite.EndGroup();
             }
         }
@@ -1406,25 +1529,30 @@ internal static class AngelicParticles
         double end,
         ParticleOptions options
     )
+
     {
         if (seed.HasValue)
         {
             generator.Seed(seed.Value);
         }
+
         double audioDuration = generator.AudioDuration();
         if (audioDuration > 0)
         {
             end = CoreMath.Min(end, audioDuration);
         }
+
         start = CoreMath.Min(start, end);
         double duration = end - start;
 
         // ## Particle loop
 
         double loopCount = CoreMath.Max(1, CoreMath.Floor(duration / options.Lifetime));
+
         string layerName = string.IsNullOrEmpty(options.LayerName)
             ? options.OsbLayer.ToString()
             : options.LayerName;
+
         Layer2d layer = generator.GetLayer2d(layerName, options.OsbLayer);
         Dictionary<string, ImageInfo> bitmaps = new();
         ImageInfo Bitmap(string path)
@@ -1434,35 +1562,44 @@ internal static class AngelicParticles
                 info = ImageLib.Info(Path.Combine(AngelicBeatmap.MapsetDirectory, path));
                 bitmaps[path] = info;
             }
+
             return info;
         }
 
         for (int index = 0; index < options.ParticleCount; index++)
         {
             double spawnAngle = generator.Random(0, CoreMath.TWO_PI);
+
             double spawnDistance =
                 CoreMath.Sqrt(generator.Random(0, 1)) * options.SpawnSpread;
+
             double speed = options.VaryingSpeed
                 ? options.Speed * generator.Random(0.5, 1.5)
                 : options.Speed;
+
             double moveAngle = CoreMath.Radians(
                 options.Angle
                     + (generator.Random(-options.AngleSpread, options.AngleSpread) * 0.5)
             );
+
             double moveDistance = speed * options.Lifetime * 0.001;
             double spriteRotation = moveAngle + CoreMath.Radians(options.Rotation);
+
             Vector2 startPosition = new(
                 options.SpawnOrigin.X + (CoreMath.Cos(spawnAngle) * spawnDistance),
                 options.SpawnOrigin.Y + (CoreMath.Sin(spawnAngle) * spawnDistance)
             );
+
             Vector2 endPositionReal = new(
                 startPosition.X + (CoreMath.Cos(moveAngle) * moveDistance),
                 startPosition.Y + (CoreMath.Sin(moveAngle) * moveDistance)
             );
+
             Vector2 endPosition = new(
                 endPositionReal.X,
                 CoreMath.Clamp(endPositionReal.Y, options.CutoffAtY, 1000)
             );
+
             double loopDuration = duration / loopCount;
             double startTime = start + ((index * loopDuration) / options.ParticleCount);
             double endTime = startTime + (loopDuration * loopCount);
@@ -1478,36 +1615,45 @@ internal static class AngelicParticles
                 double shift = generator.Random(0.5, 1.2);
                 scale = new Vector2(options.Scale.X * shift, options.Scale.Y * shift);
             }
+
             int featherIndex = options.Feather ? (int)generator.RandomInt(1, 4).Value : 0;
             int flipH = options.Feather ? (int)generator.RandomInt(0, 20).Value : 0;
+
             string path = options.Feather
                 ? $"sb/feather/feather{featherIndex}.png"
                 : options.Path;
+
             ImageInfo bitmap = Bitmap(path);
+
             Vector2 originVector = CoreOrigin.GetOriginVector(
                 options.Origin,
                 bitmap.Width,
                 bitmap.Height
             );
+
             Vector2 size = new(bitmap.Width * scale.X, bitmap.Height * scale.Y);
             bool visible = false;
             for (double time = 0; time < loopDuration; time += 200)
             {
                 double progress = loopDuration == 0 ? 0 : time / loopDuration;
+
                 Vector2 position = new(
                     CoreMath.Lerp(startPosition.X, endPosition.X, progress),
                     CoreMath.Lerp(startPosition.Y, endPosition.Y, progress)
                 );
+
                 if (CoreOrigin.InScreenBounds(position, size, spriteRotation, originVector))
                 {
                     visible = true;
                     break;
                 }
             }
+
             if (!visible)
             {
                 continue;
             }
+
             Color4 color = options.Color;
             if (options.ColorVariance > 0)
             {
@@ -1517,6 +1663,7 @@ internal static class AngelicParticles
                 double sMax = CoreMath.Min(sMin + variance, 1);
                 double vMin = CoreMath.Max(0, hsba.Z - (variance * 0.5));
                 double vMax = CoreMath.Min(vMin + variance, 1);
+
                 color = CoreColor.FromHsl(
                     new Vector4(
                         hsba.X,
@@ -1526,6 +1673,7 @@ internal static class AngelicParticles
                     )
                 );
             }
+
             Sprite2d sprite = layer.CreateSprite(path, options.Origin);
             sprite.Move(0, new Vector2(0, 0));
             if (options.Feather)
@@ -1541,10 +1689,12 @@ internal static class AngelicParticles
             {
                 sprite.Rotate(startTime, spriteRotation);
             }
+
             if (color.R != 1 || color.G != 1 || color.B != 1)
             {
                 sprite.Color(startTime, color);
             }
+
             if (scale.X != 1 || scale.Y != 1)
             {
                 if (scale.X != scale.Y)
@@ -1556,17 +1706,21 @@ internal static class AngelicParticles
                     sprite.Scale(startTime, scale.X);
                 }
             }
+
             if (options.Additive)
             {
                 sprite.Additive(startTime, endTime);
             }
+
             if (options.Feather && flipH > 10)
             {
                 sprite.FlipH(startTime, endTime);
             }
+
             sprite.StartLoopGroup(
                 new Node2dLoopOptions { Count = loopCount, StartTime = startTime }
             );
+
             sprite.Fade(OsbEasing.Out, 0, loopDuration * 0.2, 0, color.A);
             sprite.Fade(OsbEasing.In, loopDuration * 0.8, loopDuration, color.A, 0);
             sprite.Move(options.Easing, 0, loopDuration, startPosition, endPosition);
@@ -1615,6 +1769,7 @@ internal static class AngelicParticles3d
         // ## Backdrop
 
         generator.Seed(5);
+
 const double startTime = 117249;
 const double endTime = 204522;
 const int depth = 50000;
@@ -1622,10 +1777,12 @@ const int count = 700;
 Layer2d layer = generator.GetLayer2d("particles 3d", OsbLayer.Background);
 Sprite2d bg = layer.CreateSprite("sb/pixel.png", OsbOrigin.Centre);
 bg.Move(0, new Vector2(320, 240));
+
 bg.ScaleVec(
     startTime,
     new Vector2(StoryboardField.WidthWidescreen, StoryboardField.Height)
 );
+
 bg.Color(startTime, Color4.Black);
 bg.Fade(startTime, startTime + 150, 0, 1);
 bg.Fade(startTime + 150, endTime, 1, 1);
@@ -1650,6 +1807,7 @@ generator.Seed(5);
             (179067, -(depth * 2)),
             (endTime, depth * 10),
         ];
+
         double duration = endTime - startTime;
         List<Keyframe3> parentPosition =
         [
@@ -1662,6 +1820,7 @@ generator.Seed(5);
                 ]
             )),
         ];
+
         List<Keyframe3> parentRotation =
         [
             new Keyframe3(startTime, [0, 0, CoreMath.Radians(70)]),
@@ -1676,10 +1835,12 @@ generator.Seed(5);
                 Layer = OsbLayer.Background,
             }
         );
+
         for (int index = 0; index < parentPosition.Count - 1; index++)
         {
             Keyframe3 a = parentPosition[index];
             Keyframe3 b = parentPosition[index + 1];
+
             parent.Move(
                 a.Time,
                 b.Time,
@@ -1687,6 +1848,7 @@ generator.Seed(5);
                 new Vector3(b.Value[0], b.Value[1], b.Value[2])
             );
         }
+
         for (int index = 0; index < parentRotation.Count - 1; index++)
         {
             Keyframe3 a = parentRotation[index];
@@ -1702,7 +1864,9 @@ generator.Seed(5);
             "particles 3d",
             OsbLayer.Background
         );
+
         List<Node3dChild> children = [];
+
         void Particles(
             double start,
             double initialDepthMin,
@@ -1710,6 +1874,7 @@ generator.Seed(5);
             double particlesFadeIn,
             int particleCount
         )
+
         {
             for (int index = 0; index < particleCount; index++)
             {
@@ -1723,6 +1888,7 @@ generator.Seed(5);
                         [scaleValue * endFactor, scaleValue * endFactor]
                     ),
                 ];
+
                 double opacityTime =
                     start
                     + particlesFadeIn
@@ -1732,12 +1898,15 @@ generator.Seed(5);
                             (int)(particlesFadeIn * 4)
                         )
                         .Value;
+
                 double opacityValue = generator.Random(0.7, 1);
                 double positionX = generator.RandomInt(-3000, 3000).Value;
                 double positionY = generator.RandomInt(-3000, 3000).Value;
+
                 double positionZ = generator
                     .RandomInt((int)initialDepthMin, (int)initialDepthMax)
                     .Value;
+
                 List<Keyframe1> opacity =
                 [
                     new Keyframe1(start, 0),
@@ -1752,12 +1921,14 @@ generator.Seed(5);
                         Additive = true,
                     }
                 );
+
                 ((Object3d)child.Value).RotationMode = LegacyAxis.Fixed;
                 child.Move(start, new Vector3(positionX, positionY, positionZ));
                 for (int key = 0; key < scale.Count - 1; key++)
                 {
                     Keyframe2 a = scale[key];
                     Keyframe2 b = scale[key + 1];
+
                     child.ScaleVec(
                         a.Time,
                         b.Time,
@@ -1765,6 +1936,7 @@ generator.Seed(5);
                         new Vector3(b.Value[0], b.Value[1], 1)
                     );
                 }
+
                 for (int key = 0; key < opacity.Count - 1; key++)
                 {
                     Keyframe1 a = opacity[key];
@@ -1775,6 +1947,7 @@ generator.Seed(5);
                 Node3dModel childModel = ExampleHelpers.AsModel<Node3dModel>(
                     child.Value
                 );
+
                 children.Add(childModel);
             }
         }
@@ -1796,27 +1969,34 @@ generator.Seed(5);
         {
             root = root.AddChildren(children.GetRange(1, children.Count - 1));
         }
+
         Node3dModel rootModel = ExampleHelpers.AsModel<Node3dModel>(root.Value);
+
         WorldRuntime sceneWorld = world.AddScene(
             new SceneModel(scene3d: new Scene3dModel([rootModel]))
         );
+
         Camera3dRuntime camera = generator.CreateCamera3d(
             new GeneratorCamera3dCreateOptions { Name = "particles camera" }
         );
+
         Camera3dModel cameraModel = (Camera3dModel)camera.Value;
         cameraModel.Position =
         [
             new Keyframe3(startTime, [0, 0, 4000]),
             new Keyframe3(endTime, [0, 0, 4000]),
         ];
+
         cameraModel.NearClip = [new Keyframe1(startTime, 500)];
         cameraModel.NearFade = [new Keyframe1(startTime, 1000)];
         cameraModel.FarFade = [new Keyframe1(startTime, 249500)];
         cameraModel.FarClip = [new Keyframe1(startTime, 250000)];
         cameraModel.Resolution = [1366, 768];
+
         WorldRuntime withCamera = sceneWorld.AddCamera(
             new SceneCameraValue(camera3d: cameraModel)
         );
+
         return withCamera.Generate(
             new BakeOptions(
                 startTime: startTime,
@@ -1862,10 +2042,12 @@ internal static class AngelicPhyllotaxis
         double endTime = 291795;
         Sprite2d bg = layer.CreateSprite("sb/pixel.png", OsbOrigin.Centre);
         bg.Move(0, new Vector2(320, 240));
+
         bg.ScaleVec(
             startTime,
             new Vector2(StoryboardField.WidthWidescreen, StoryboardField.Height)
         );
+
         bg.Fade(startTime, startTime + 150, 0, 1);
         bg.Fade(endTime, endTime + 1500, 1, 0);
         Sprite2d overlay = layer.CreateSprite("sb/highlight.png", OsbOrigin.Centre);
@@ -1886,26 +2068,31 @@ internal static class AngelicPhyllotaxis
                 + generator
                     .RandomInt(0, (int)CoreMath.Floor(duration / 6))
                     .Value;
+
             double end =
                 endTime
                 - generator
                     .RandomInt(0, (int)CoreMath.Floor(duration / 6))
                     .Value;
+
             int count = (int)generator.RandomInt(40, 70).Value;
             double angle = generator.Random(-5.0, 6.0);
             double angleRadians = CoreMath.Radians(angle);
             int spacing = (int)generator.RandomInt(5, 20).Value;
             double centerX = generator.RandomInt(100, 600).Value;
             double centerY = generator.RandomInt(50, 430).Value;
+
             List<(double Time, double X, double Y)>[] points = new List<(
                 double Time,
                 double X,
                 double Y
             )>[count];
+
             for (int index = 0; index < count; index++)
             {
                 points[index] = [];
             }
+
             bool oppositeAngle = angle <= 0;
             const double angleStep = 0.000001;
             for (int index = 0; index < count; index++)
@@ -1915,6 +2102,7 @@ internal static class AngelicPhyllotaxis
                 {
                     double theta = index * (angleRadians + (angleStep * (start - t)));
                     double actual = oppositeAngle ? -theta : theta;
+
                     points[index]
                         .Add(
                             (
@@ -1925,31 +2113,37 @@ internal static class AngelicPhyllotaxis
                         );
                 }
             }
+
             for (int index = 0; index < count; index++)
             {
                 Sprite2d sprite = layer.CreateSprite(
                     $"sb/feather/feather{generator.RandomInt(2, 4).Value}.png",
                     OsbOrigin.Centre
                 );
+
                 sprite.Move(0, new Vector2(0, 0));
                 const int timePerSprite = 10;
+
                 sprite.Fade(
                     start + (timePerSprite * index) - 200,
                     start + (timePerSprite * index),
                     0,
                     1
                 );
+
                 sprite.Fade(
                     end - (timePerSprite * index) - 200,
                     end - (timePerSprite * index),
                     1,
                     0
                 );
+
                 List<(double Time, double X, double Y)> frames = points[index];
                 for (int frame = 0; frame < frames.Count - 1; frame++)
                 {
                     (double aTime, double aX, double aY) = frames[frame];
                     (double bTime, double bX, double bY) = frames[frame + 1];
+
                     sprite.Move(
                         aTime,
                         bTime,
@@ -1957,14 +2151,17 @@ internal static class AngelicPhyllotaxis
                         new Vector2(bX, bY)
                     );
                 }
+
                 double scaleMultiplier = generator.Random(0.1, 1);
                 double realScaling = generator.Random(0.03, 0.3);
+
                 sprite.Scale(
                     start + (timePerSprite * index),
                     start + (timePerSprite * index) + 200,
                     0.03 * scaleMultiplier,
                     realScaling * scaleMultiplier
                 );
+
                 double rotationAngle = generator.Random(0, 360);
                 double rotationRadians = CoreMath.Radians(rotationAngle);
                 sprite.Rotate(start, end, rotationRadians, rotationRadians);
@@ -2012,6 +2209,7 @@ internal static class AngelicPulses
             Color4 color,
             bool additive = true
         )
+
         {
             foreach (double hit in hits)
             {
@@ -2021,10 +2219,12 @@ internal static class AngelicPulses
                 {
                     sprite.Color(hit, color);
                 }
+
                 if (additive)
                 {
                     sprite.Additive(hit, hit + fadeTime);
                 }
+
                 sprite.Fade(hit, hit + fadeTime, fade, 0);
                 sprite.ScaleVec(hit, scale);
             }
@@ -2038,6 +2238,7 @@ internal static class AngelicPulses
             Color4 color,
             bool additive = true
         )
+
         {
             foreach (double hit in hits)
             {
@@ -2047,10 +2248,12 @@ internal static class AngelicPulses
                 {
                     sprite.Color(hit, color);
                 }
+
                 if (additive)
                 {
                     sprite.Additive(hit - fadeTime, hit);
                 }
+
                 sprite.Fade(hit - fadeTime, hit, 0, fade);
                 sprite.ScaleVec(hit, scale);
             }
@@ -2059,6 +2262,7 @@ internal static class AngelicPulses
         // ## Pulse schedule
 
         int beatDuration = (int)CoreMath.Floor(generator.BeatDurationAt(204522));
+
         PulseOut(
             pulsesLayer,
             [73613, 88158, 103158, 219067, 233613, 248158, 277249, 291795],
@@ -2066,6 +2270,7 @@ internal static class AngelicPulses
             0.35,
             antiqueWhite
         );
+
         PulseIn(pulsesLayer, [117249], 500, 0.35, antiqueWhite);
         PulseOut(pulsesLayer, [117249], 3000, 0.35, antiqueWhite);
         PulseOut(pulsesLayer, [175431], 5000, 0.15, antiqueWhite);
@@ -2116,11 +2321,16 @@ internal static class AngelicTrademark
         mask.Move(0, new Vector2(0, 0));
         Sprite2d mask2 = layer.CreateSprite("sb/trademark/p.png", OsbOrigin.Centre);
         mask2.Move(0, new Vector2(0, 0));
+
         generator
             .GetLayer("trademark", OsbLayer.Background)
             .CreateSample("sb/trademark/voicetag2.ogg", startTime - 10000, 90);
 
-        bg.ScaleVec(startTime - 10000, new Vector2(StoryboardField.WidthWidescreen, StoryboardField.Height));
+        bg.ScaleVec(
+            startTime - 10000,
+            new Vector2(StoryboardField.WidthWidescreen, StoryboardField.Height)
+        );
+
         bg.Fade(startTime - 10000, startTime - 9000, 0, 1);
         bg.Fade(startTime - 800, startTime, 1, 0);
         Vector2 position = new(320, 240);
@@ -2146,28 +2356,34 @@ internal static class AngelicTrademark
             double radiusStart = generator.RandomInt(600, 854).Value;
             double radiusEnd = generator.RandomInt(200, 400).Value;
             double angle = generator.Random(0, CoreMath.TWO_PI);
+
             Vector2 startPos = new(
                 320 + (CoreMath.Cos(angle) * radiusStart),
                 240 + (CoreMath.Sin(angle) * radiusStart)
             );
+
             Vector2 center = new(
                 320 + CoreMath.Cos(angle),
                 240 + CoreMath.Sin(angle)
             );
+
             Vector2 endPos = new(
                 320 + (CoreMath.Cos(angle) * radiusEnd),
                 240 + (CoreMath.Sin(angle) * radiusEnd)
             );
+
             double fade = generator.Random(0.2, 1);
             double scale = generator.Random(0.1, 0.5);
             double delay = generator.RandomInt(0, 2000).Value;
             sprite.Scale(sTime - 1000, scale);
+
             sprite.Scale(
                 sTime + delay,
                 stop,
                 scale,
                 scale * generator.Random(1.5, 4)
             );
+
             sprite.Scale(stop, scale);
             sprite.Color(sTime - 1000, Color4.Black);
             sprite.Move(OsbEasing.OutSine, sTime - 1000, sTime + delay, startPos, center);
@@ -2176,6 +2392,7 @@ internal static class AngelicTrademark
             sprite.Fade(startTime - 1300, startTime - 800, fade, 0);
             mask.Rotate(stop + 1400, CoreMath.Radians(20));
             mask.ScaleVec(stop + 1400, new Vector2(30, (logoHeight * 0.5) + 30));
+
             mask.Move(
                 OsbEasing.InOutExpo,
                 stop + 1400,
@@ -2183,8 +2400,10 @@ internal static class AngelicTrademark
                 new Vector2(320 + (logoWidth / 2.7), 235),
                 new Vector2(320 - (logoWidth / 2.7), 235)
             );
+
             mask2.Rotate(stop + 2500, CoreMath.Radians(100));
             mask2.ScaleVec(stop + 2500, new Vector2(30, (logoWidth * 0.5) + 30));
+
             mask2.Move(
                 OsbEasing.InOutExpo,
                 stop + 2500,

@@ -15,12 +15,21 @@ from helpers import STATELESS
 
 from osbtk.api import OriginAPI
 from osbtk.client import Origin
-from osbtk.client.options import HelperOptions, OriginGetOriginVectorOptions, OriginInScreenBoundsOptions, OriginResolveAnchor3dOptions, OriginResolveAnchorOptions
+
+from osbtk.client.options import (
+    HelperOptions,
+    OriginGetOriginVectorOptions,
+    OriginInScreenBoundsOptions,
+    OriginResolveAnchor3dOptions,
+    OriginResolveAnchorOptions,
+)
+
 from osbtk.models import OsbOrigin, Vector2, Vector3
 
 
 def main() -> None:
     origin = Origin
+
     results = {
         "call": origin.call(
             HelperOptions(

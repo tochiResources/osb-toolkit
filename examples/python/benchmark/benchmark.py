@@ -69,6 +69,7 @@ def video_export(osb: str, resource_dir: str, beatmap: object | None) -> tuple[f
     output = os.path.join(tempfile.gettempdir(), f"osbtk-bench-video-{os.getpid()}.mp4")
     preview_ms = getattr(beatmap, "preview_time", None) if beatmap is not None else None
     preview_seconds = preview_ms / 1000 if preview_ms is not None and preview_ms >= 0 else 0.0
+
     options = StoryboardVideoOptions(
         text=osb,
         resourceDir=resource_dir,
@@ -81,6 +82,7 @@ def video_export(osb: str, resource_dir: str, beatmap: object | None) -> tuple[f
         crf=40,
         preset=VideoPreset.ULTRAFAST,
     )
+
     duration = [0.0]
 
     def export() -> None:
@@ -95,16 +97,22 @@ def video_export(osb: str, resource_dir: str, beatmap: object | None) -> tuple[f
 
 
 def storyboard() -> str:
-    """The OSBTK_BENCH_OSB file, or the generated storyboard every SDK's benchmark builds the same way."""
+    """The OSBTK_BENCH_OSB file, or the generated storyboard every SDK's benchmark builds the same
+    way.
+    """
     path = os.environ.get("OSBTK_BENCH_OSB")
+
     if path:
         return Path(path).read_text(encoding="utf-8")
     lines = ["[Events]"]
+
     for i in range(setting("OSBTK_BENCH_SPRITES", 4000)):
         lines.append(f'Sprite,Foreground,Centre,"sb/p{i % 50}.png",320,240')
+
         for k in range(setting("OSBTK_BENCH_COMMANDS", 24)):
             c = k // 2
             s = i * 10 + c * 500
+
             if k % 2 == 0:
                 lines.append(f" F,0,{s},{s + 500},0,1")
             else:
@@ -114,9 +122,11 @@ def storyboard() -> str:
 
 def median(action: Callable[[], object]) -> float:
     """The median of `RUNS` timed runs after the warm-ups, in milliseconds."""
+
     for _ in range(WARMUPS):
         action()
     runs = []
+
     for _ in range(RUNS):
         start = time.perf_counter()
         action()
@@ -151,6 +161,7 @@ OPTIMIZE_PROFILES = [
 def optimization_profiles(osb: str) -> list[dict[str, object]]:
     bytes_before = len(osb.encode("utf-8"))
     profiles: list[dict[str, object]] = []
+
     for profile_id, options in OPTIMIZE_PROFILES:
         result: list[object] = [None]
 
@@ -160,6 +171,7 @@ def optimization_profiles(osb: str) -> list[dict[str, object]]:
         ms = median(optimize)
         exported = result[0]
         stats = exported.stats  # type: ignore[union-attr]
+
         profiles.append(
             {
                 "id": profile_id,
@@ -180,6 +192,7 @@ def io_context_benchmarks(osb: str) -> dict[str, dict[str, float]]:
 
     native_path = os.path.join(tempfile.gettempdir(), f"osbtk-bench-io-{os.getpid()}.osb")
     set_filesystem_context("native")
+
     try:
         native_write = median(lambda: client.io.write_string(native_path, osb))
         native_read = median(lambda: check_read(native_path))
@@ -189,9 +202,11 @@ def io_context_benchmarks(osb: str) -> dict[str, dict[str, float]]:
 
     memory_path = "/osbtk-bench-io.osb"
     set_filesystem_context("memory")
+
     try:
         memory_write = median(lambda: client.io.write_string(memory_path, osb))
         memory_read = median(lambda: check_read(memory_path))
+
         try:
             client.io.remove_file(memory_path)
         except Exception:
@@ -206,6 +221,7 @@ def io_context_benchmarks(osb: str) -> dict[str, dict[str, float]]:
 
 def main() -> None:
     osb = storyboard()
+
     optimize_options = OptimizeOptions(
         deduplicate=True,
         remove_redundant=False,
@@ -235,25 +251,32 @@ def main() -> None:
         if os.environ.get("OSBTK_BENCH_PIPELINE") == "1"
         else client.parsing.parse_storyboard(osb)
     )
+
     export_path = os.path.join(tempfile.gettempdir(), f"osbtk-bench-{os.getpid()}.osb")
 
     def export() -> None:
         client.io.write_string(export_path, client.io.export_storyboard(model))
 
     export_ms = median(export)
+
     if os.path.exists(export_path):
         os.remove(export_path)
 
     source = os.environ.get("OSBTK_BENCH_OSB")
     resource_dir = os.path.dirname(os.path.abspath(source)) if source else os.getcwd()
     beatmap_path = os.environ.get("OSBTK_BENCH_BEATMAP")
+
     beatmap = (
-        client.parsing.parse_osu(TextRequestOptions(text=Path(beatmap_path).read_text(encoding="utf-8")))
+        client.parsing.parse_osu(
+            TextRequestOptions(text=Path(beatmap_path).read_text(encoding="utf-8"))
+        )
         if beatmap_path and os.path.exists(beatmap_path)
         else None
     )
+
     video_ms, video_duration = video_export(osb, resource_dir, beatmap)
     io = io_context_benchmarks(osb)
+
     result = {
         "sdk": "python",
         "versionUs": round(version_ms * 1000 / VERSION_CALLS, 2),
@@ -266,6 +289,7 @@ def main() -> None:
         "videoSeconds": round(video_duration, 3),
         "io": io,
     }
+
     if os.environ.get("OSBTK_BENCH_OPTIMIZE") == "1":
         result["optimization"] = optimization_profiles(osb)
     print("BENCH " + json.dumps(result, separators=(",", ":")))

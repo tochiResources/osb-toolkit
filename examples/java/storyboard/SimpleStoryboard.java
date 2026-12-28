@@ -41,15 +41,18 @@ final class SimpleStoryboard {
         // ## Layers and sprites
 
         Layer2d background = sb.getLayer2d("Background");
+
         Sprite2d backdrop =
                 background.createSprite(
                         Layer2dSpriteCreateOptions.builder()
                                 .texturePath("sb/bg.png")
                                 .origin(OsbOrigin.CENTRE)
                                 .build());
+
         backdrop.move(0.0, new Vector2(320.0, 240.0));
         backdrop.fade(OsbEasing.OUT_QUAD, 0.0, 800.0, 0.0, 1.0);
         backdrop.scale(OsbEasing.OUT_SINE, 0.0, 4000.0, 1.05, 1.0);
+
         backdrop.move(
                 OsbEasing.OUT_QUAD,
                 0.0,
@@ -57,16 +60,20 @@ final class SimpleStoryboard {
                 new Vector2(320.0, 245.0),
                 new Vector2(320.0, 235.0));
 
+        // The title pops in on the foreground layer.
         Layer2d foreground = sb.getLayer2d("Foreground");
+
         Sprite2d title =
                 foreground.createSprite(
                         Layer2dSpriteCreateOptions.builder()
                                 .texturePath("sb/title.png")
                                 .origin(OsbOrigin.CENTRE)
                                 .build());
+
         title.move(0.0, new Vector2(320.0, 220.0));
         title.fade(OsbEasing.OUT_BACK, 500.0, 1200.0, 0.0, 1.0);
         title.scaleVec(0.0, new Vector2(0.8, 0.8));
+
         title.anchor(
                 OsbEasing.OUT_QUAD,
                 500.0,
@@ -79,6 +86,7 @@ final class SimpleStoryboard {
         // A looping pulse, then a trigger-group flash.
         title.startLoopGroup(
                 Node2dLoopOptions.builder().count(3.0).startTime(1500.0).build());
+
         title.fade(OsbEasing.OUT_QUAD, 0.0, 250.0, 1.0, 0.35);
         title.fade(OsbEasing.IN_QUAD, 250.0, 500.0, 0.35, 1.0);
         title.endGroup();
@@ -90,6 +98,7 @@ final class SimpleStoryboard {
                         .endTime(3200.0)
                         .group(1)
                         .build());
+
         title.fade(OsbEasing.NONE, 0.0, 150.0, 1.0, 0.0);
         title.fade(OsbEasing.NONE, 150.0, 300.0, 0.0, 1.0);
         title.endGroup();
@@ -106,17 +115,22 @@ final class SimpleStoryboard {
                                 .loopType(OsbLoopType.LOOP_FOREVER)
                                 .origin(OsbOrigin.CENTRE)
                                 .build());
+
         particle.move(0.0, new Vector2(160.0, 320.0));
+
         particle.move(
                 OsbEasing.OUT_EXPO,
                 0.0,
                 3000.0,
                 new Vector2(160.0, 320.0),
                 new Vector2(500.0, 120.0));
+
         particle.scale(OsbEasing.IN_QUAD, 0.0, 3000.0, 1.0, 0.0);
         particle.additive(0.0, 3000.0);
+
         Sample sample =
                 sb.getLayer("Foreground").createSample("audio/hit.wav", 2500.0, 80.0);
+
         sample.setExclude(false);
 
         // ## Groups
@@ -129,9 +143,11 @@ final class SimpleStoryboard {
         child.reverseDepth(true);
         child.addIndex(3.0);
         child.addIndex(-1.0);
+
         Sprite accent =
                 child.createSprite(
                         "sb/accent.png", OsbOrigin.CENTRE, new Vector2(320.0, 360.0));
+
         accent.command(
                 CommandOptions.builder()
                         .kind(CommandRequestKind.MOVE)
@@ -145,6 +161,7 @@ final class SimpleStoryboard {
 
     public static void main(String[] args) throws Exception {
         Path root = Examples.createTempRoot("simple-storyboard");
+
         try {
             osb.Storyboarding.createStoryboard(
                     StoryboardOptions.builder().width(640.0).height(480.0).build(),
@@ -156,6 +173,7 @@ final class SimpleStoryboard {
                         // Inspect the live model and helper-created handles.
                         Storyboard storyboard = sb.storyboard();
                         int spriteCount = sb.spriteCount();
+
                         DiagnosticReport report =
                                 moe.tochi.osbtk.client.libraries.Diagnostics
                                         .diagnoseStoryboard(storyboard);
@@ -172,6 +190,7 @@ final class SimpleStoryboard {
                                                                         .useFloatForTime(false)
                                                                         .numberPrecision(3))
                                                         .build());
+
                         ParseOsbResult parsed =
                                 moe.tochi.osbtk.client.core.Parsing.parseOsb(exported.getOsb());
 
@@ -197,12 +216,14 @@ final class SimpleStoryboard {
                                                 Examples.map(
                                                         "errors", report.getErrorCount(),
                                                         "warnings", report.getWarningCount()),
+
                                         "stats",
                                                 Examples.map(
                                                         "commandsBefore",
                                                         exported.getStats().getCommandsBefore(),
                                                         "commandsAfter",
                                                         exported.getStats().getCommandsAfter()),
+
                                         "bytes", Files.size(outputPath)));
                     });
         } finally {

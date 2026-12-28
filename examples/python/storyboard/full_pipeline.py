@@ -26,6 +26,7 @@ from osbtk.models import ExportSettings, OptimizeOptions
 def main() -> None:
     storyboard = build_angelic_layer()
     report = client.diagnostics.diagnose_storyboard(storyboard)
+
     exported = client.optimize.optimize_storyboard(
         OptimizeStoryboardOptions(
             storyboard=storyboard,
@@ -33,13 +34,16 @@ def main() -> None:
             exportSettings=ExportSettings(useFloatForTime=False, numberPrecision=4),
         )
     )
+
     parsed = client.parsing.parse_osb(exported.osb)
 
     root_dir = create_temp_root("full-pipeline")
+
     try:
         output_path = root_dir / "2301567.osb"
         output_path.write_text(exported.osb, encoding="utf-8", newline="")
         bytes_written = output_path.stat().st_size
+
         print(
             {
                 "layers": len(storyboard.layers),

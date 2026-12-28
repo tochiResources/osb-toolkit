@@ -27,46 +27,47 @@ yarn tsx examples/typescript/libraries/optimize.ts
 // Run from the repository root:
 //   yarn tsx examples/typescript/libraries/optimize.ts
 
-import { createClient } from "@tochii/osb-sdk-js";
+import { createClient } from '@tochii/osb-sdk-js';
 
-import { OSB, OSU } from "../helpers";
+import { OSB, OSU } from '../helpers';
 
 const client = createClient();
 
 async function main(): Promise<void> {
-    const optimizeOptions = {
-        deduplicate: true,
-        removeRedundant: false,
-        mergeAdjacent: false,
-        splitThreshold: null,
-        flattenLoops: false,
-        flattenTriggers: false,
-        deduplicateSprites: false,
-        sortSprites: false,
-    };
-    const optimizedOsb = client.optimize.optimizeOsb(OSB, optimizeOptions);
-    const optimizedOsu = client.optimize.optimizeOsu(OSU);
-    // Plain export (no optimization) lives on IO.
-    const exportedOsb = await client.io.exportOsb(OSB, {
-        exportSettings: { numberPrecision: 3 },
-    });
-    const exportedStoryboard = await client.io.exportStoryboard(
-        { layers: [] },
-        { exportSettings: { useFloatForMove: true } },
-    );
-    const optimizedStoryboard = client.optimize.optimizeStoryboard(
-        { layers: [] },
-        optimizeOptions,
-        { exportSettings: { numberPrecision: 3 } },
-    );
+  const optimizeOptions = {
+    deduplicate: true,
+    removeRedundant: false,
+    mergeAdjacent: false,
+    splitThreshold: null,
+    flattenLoops: false,
+    flattenTriggers: false,
+    deduplicateSprites: false,
+    sortSprites: false,
+  };
 
-    console.log({
-        osb: optimizedOsb.osb.length,
-        osu: optimizedOsu.text.length,
-        exportedOsb: exportedOsb.length,
-        exportedStoryboard: exportedStoryboard.length,
-        optimizedStoryboard: optimizedStoryboard.osb.length,
-    });
+  const optimizedOsb = client.optimize.optimizeOsb(OSB, optimizeOptions);
+  const optimizedOsu = client.optimize.optimizeOsu(OSU);
+  // Plain export (no optimization) lives on IO.
+  const exportedOsb = await client.io.exportOsb(OSB, {
+    exportSettings: { numberPrecision: 3 },
+  });
+
+  const exportedStoryboard = await client.io.exportStoryboard(
+    { layers: [] },
+    { exportSettings: { useFloatForMove: true } }
+  );
+
+  const optimizedStoryboard = client.optimize.optimizeStoryboard({ layers: [] }, optimizeOptions, {
+    exportSettings: { numberPrecision: 3 },
+  });
+
+  console.log({
+    osb: optimizedOsb.osb.length,
+    osu: optimizedOsu.text.length,
+    exportedOsb: exportedOsb.length,
+    exportedStoryboard: exportedStoryboard.length,
+    optimizedStoryboard: optimizedStoryboard.osb.length,
+  });
 }
 
 await main();
@@ -75,50 +76,51 @@ await main();
 :::
 
 ```ts
-import { createClient } from "@tochii/osb-sdk-js";
+import { createClient } from '@tochii/osb-sdk-js';
 
-import { OSB, OSU } from "../helpers";
+import { OSB, OSU } from '../helpers';
 
 const client = createClient();
 
 async function main(): Promise<void> {
-    const optimizeOptions = {
-        deduplicate: true,
-        removeRedundant: false,
-        mergeAdjacent: false,
-        splitThreshold: null,
-        flattenLoops: false,
-        flattenTriggers: false,
-        deduplicateSprites: false,
-        sortSprites: false,
-    };
-    const optimizedOsb = client.optimize.optimizeOsb(OSB, optimizeOptions);
-    const optimizedOsu = client.optimize.optimizeOsu(OSU);
+  const optimizeOptions = {
+    deduplicate: true,
+    removeRedundant: false,
+    mergeAdjacent: false,
+    splitThreshold: null,
+    flattenLoops: false,
+    flattenTriggers: false,
+    deduplicateSprites: false,
+    sortSprites: false,
+  };
+
+  const optimizedOsb = client.optimize.optimizeOsb(OSB, optimizeOptions);
+  const optimizedOsu = client.optimize.optimizeOsu(OSU);
 ```
 
 Plain export (no optimization) lives on IO.
 
 ```ts
-    const exportedOsb = await client.io.exportOsb(OSB, {
-        exportSettings: { numberPrecision: 3 },
-    });
-    const exportedStoryboard = await client.io.exportStoryboard(
-        { layers: [] },
-        { exportSettings: { useFloatForMove: true } },
-    );
-    const optimizedStoryboard = client.optimize.optimizeStoryboard(
-        { layers: [] },
-        optimizeOptions,
-        { exportSettings: { numberPrecision: 3 } },
-    );
+  const exportedOsb = await client.io.exportOsb(OSB, {
+    exportSettings: { numberPrecision: 3 },
+  });
 
-    console.log({
-        osb: optimizedOsb.osb.length,
-        osu: optimizedOsu.text.length,
-        exportedOsb: exportedOsb.length,
-        exportedStoryboard: exportedStoryboard.length,
-        optimizedStoryboard: optimizedStoryboard.osb.length,
-    });
+  const exportedStoryboard = await client.io.exportStoryboard(
+    { layers: [] },
+    { exportSettings: { useFloatForMove: true } }
+  );
+
+  const optimizedStoryboard = client.optimize.optimizeStoryboard({ layers: [] }, optimizeOptions, {
+    exportSettings: { numberPrecision: 3 },
+  });
+
+  console.log({
+    osb: optimizedOsb.osb.length,
+    osu: optimizedOsu.text.length,
+    exportedOsb: exportedOsb.length,
+    exportedStoryboard: exportedStoryboard.length,
+    optimizedStoryboard: optimizedStoryboard.osb.length,
+  });
 }
 
 await main();

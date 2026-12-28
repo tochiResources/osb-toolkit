@@ -46,11 +46,16 @@ internal static class AngelicTrademark
         mask.Move(0, new Vector2(0, 0));
         Sprite2d mask2 = layer.CreateSprite("sb/trademark/p.png", OsbOrigin.Centre);
         mask2.Move(0, new Vector2(0, 0));
+
         generator
             .GetLayer("trademark", OsbLayer.Background)
             .CreateSample("sb/trademark/voicetag2.ogg", startTime - 10000, 90);
 
-        bg.ScaleVec(startTime - 10000, new Vector2(StoryboardField.WidthWidescreen, StoryboardField.Height));
+        bg.ScaleVec(
+            startTime - 10000,
+            new Vector2(StoryboardField.WidthWidescreen, StoryboardField.Height)
+        );
+
         bg.Fade(startTime - 10000, startTime - 9000, 0, 1);
         bg.Fade(startTime - 800, startTime, 1, 0);
         Vector2 position = new(320, 240);
@@ -76,28 +81,34 @@ internal static class AngelicTrademark
             double radiusStart = generator.RandomInt(600, 854).Value;
             double radiusEnd = generator.RandomInt(200, 400).Value;
             double angle = generator.Random(0, CoreMath.TWO_PI);
+
             Vector2 startPos = new(
                 320 + (CoreMath.Cos(angle) * radiusStart),
                 240 + (CoreMath.Sin(angle) * radiusStart)
             );
+
             Vector2 center = new(
                 320 + CoreMath.Cos(angle),
                 240 + CoreMath.Sin(angle)
             );
+
             Vector2 endPos = new(
                 320 + (CoreMath.Cos(angle) * radiusEnd),
                 240 + (CoreMath.Sin(angle) * radiusEnd)
             );
+
             double fade = generator.Random(0.2, 1);
             double scale = generator.Random(0.1, 0.5);
             double delay = generator.RandomInt(0, 2000).Value;
             sprite.Scale(sTime - 1000, scale);
+
             sprite.Scale(
                 sTime + delay,
                 stop,
                 scale,
                 scale * generator.Random(1.5, 4)
             );
+
             sprite.Scale(stop, scale);
             sprite.Color(sTime - 1000, Color4.Black);
             sprite.Move(OsbEasing.OutSine, sTime - 1000, sTime + delay, startPos, center);
@@ -106,6 +117,7 @@ internal static class AngelicTrademark
             sprite.Fade(startTime - 1300, startTime - 800, fade, 0);
             mask.Rotate(stop + 1400, CoreMath.Radians(20));
             mask.ScaleVec(stop + 1400, new Vector2(30, (logoHeight * 0.5) + 30));
+
             mask.Move(
                 OsbEasing.InOutExpo,
                 stop + 1400,
@@ -113,8 +125,10 @@ internal static class AngelicTrademark
                 new Vector2(320 + (logoWidth / 2.7), 235),
                 new Vector2(320 - (logoWidth / 2.7), 235)
             );
+
             mask2.Rotate(stop + 2500, CoreMath.Radians(100));
             mask2.ScaleVec(stop + 2500, new Vector2(30, (logoWidth * 0.5) + 30));
+
             mask2.Move(
                 OsbEasing.InOutExpo,
                 stop + 2500,

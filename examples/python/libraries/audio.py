@@ -30,17 +30,15 @@ def main() -> None:
     try:
         with Generator() as generator:
             audio = generator.create_audio()
+
             audio_fft = attempt(
                 "Audio.fft",
-                lambda: audio.fft(
-                    FftOptions(path=str(wav_path), magnitudes=4)
-                ),
+                lambda: audio.fft(FftOptions(path=str(wav_path), magnitudes=4)),
             )
+
             audio_frequency = attempt(
                 "Audio.getFftFrequency",
-                lambda: audio.get_fft_frequency(
-                    FftFrequencyOptions(customFrequency=800)
-                ),
+                lambda: audio.get_fft_frequency(FftFrequencyOptions(customFrequency=800)),
             )
 
         print(

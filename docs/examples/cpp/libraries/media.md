@@ -24,6 +24,7 @@ int main() {
         const std::string shape_output = temp.file("shape.png");
 
         std::string audio_status = "ok";
+
         const auto results = examples::attempt("Media", [&] {
             osbtk::osb_client::RenderShapesOptions render;
             render.width = 32;
@@ -64,10 +65,12 @@ int main() {
             osbtk::osb_client::ExtractAudioOptions extract_audio;
             extract_audio.input = clip_path;
             extract_audio.output = audio_path;
+
             const auto audio_result = examples::attempt("Media.extractAudio", [&] {
                 osbtk::osb_client::Media::extract_audio(extract_audio);
                 return true;
             });
+
             if (!audio_result.ok) {
                 audio_status = "unavailable";
             }
@@ -75,6 +78,7 @@ int main() {
             osbtk::osb_client::StoryboardVideoOptions video;
             video.end = 0.1;
             video.fps = 2.0;
+
             const osbtk::sdk::Json storyboard = osbtk::osb_client::Media::export_storyboard_video(
                 examples::OSB, temp.path.string(), temp.file("storyboard.mp4"), 320, 180, video);
 
@@ -86,6 +90,7 @@ int main() {
                 osbtk::sdk::detail::number(clip.at("duration").number()) +
                 ",\"audio\":" + osbtk::sdk::detail::quote(audio_status) + ",\"storyboard\":" +
                 osbtk::sdk::detail::number(storyboard.at("duration").number()) + "}";
+
             return osbtk::sdk::detail::parse_json(summary);
         });
 
@@ -98,6 +103,7 @@ int main() {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }
 ```

@@ -47,18 +47,22 @@ public static class Scene3d
                 children: [ExampleHelpers.AsModel<Node3dModel>(node.Value)]
             )
         );
+
         var withChildren = root
             .AddChild(ExampleHelpers.AsModel<Node3dModel>(sprite.Value))
             .AddChild(ExampleHelpers.AsModel<Node3dModel>(line.Value))
             .AddChild(ExampleHelpers.AsModel<Node3dModel>(triangle.Value))
             .AddChild(ExampleHelpers.AsModel<Node3dModel>(mesh.Value));
+
         List<Node3dModel> nodes = ExampleHelpers
             .AsModel<Object3dModel>(withChildren.Value)
             .Children;
+
         Scene3dModel model = new(
             nodes: nodes,
             options: new BakeOptions(endTime: 100)
         );
+
         using var bound = new Scene3dRuntime(model);
         TimeRangeResult range = bound.TimeRange();
         StoryboardModel baked = generator.GenerateScene(new Scene(scene3d: model));

@@ -34,6 +34,7 @@ public static class Helpers
                 new ChannelKeyframe(time: 1000, value: [100, 50]),
             ]
         );
+
         List<StoryboardCommand> commands =
         [
             new StoryboardCommand(
@@ -44,6 +45,7 @@ public static class Helpers
                 endTime: 100,
                 kind: StoryboardCommandKind.Fade
             ),
+
             new StoryboardCommand(
                 easing: OsbEasing.None,
                 start: 1,
@@ -53,6 +55,7 @@ public static class Helpers
                 kind: StoryboardCommandKind.Fade
             ),
         ];
+
         TimelineTree timeline = new();
 
         var helperResults = new
@@ -67,21 +70,26 @@ public static class Helpers
                     ["to"] = 100,
                 }
             ),
+
             keyframeCall = tochiRes.osbTK.Client.Core.Keyframe.ScaleKeyframes(
                 new KeyframeScaleKeyframesOptions { Channel = channel, Factor = 2 }
             ),
+
             commandCall = tochiRes.osbTK.Client.Core.Command.ShiftCommands(
                 new CommandShiftCommandsOptions { Commands = commands, Delta = 50 }
             ),
+
             colorCall = tochiRes.osbTK.Client.Core.Color.Lighten(
                 new ColorLightenOptions { Color = ExampleHelpers.Rgb, Amount = 0.2 }
             ),
+
             originCall = osb.Helpers.ResolveAnchor(
                 OsbOrigin.Centre,
                 new Vector2(10, -5),
                 100,
                 100
             ),
+
             easingCall = tochiRes.osbTK.Client.Core.Easing.StretchEasing(
                 new EasingStretchEasingOptions
                 {
@@ -91,6 +99,7 @@ public static class Helpers
                     To = 100,
                 }
             ),
+
             timelineCall = osb.Helpers.TimelineDuration(JToken.FromObject(timeline)),
             scene2dCall = osb.Helpers.ResolveScene2d(
                 new JObject
@@ -102,6 +111,7 @@ public static class Helpers
                     },
                 }
             ),
+
             scene3dCall = osb.Storyboarding3d.Helpers.Orbit(
                 radiusX: 10,
                 radiusY: 10,
@@ -124,6 +134,7 @@ public static class Helpers
                     },
                 }
             ),
+
             commands = tochiRes.osbTK.Client.Libraries.Helpers.Commands(
                 new HelperOptions
                 {
@@ -135,11 +146,16 @@ public static class Helpers
                     },
                 }
             ),
+
             keyframes = tochiRes.osbTK.Client.Libraries.Helpers.Keyframes(
                 new HelperOptions
                 {
                     Name = "keyframe.scaleKeyframes",
-                    Input = new JObject { ["channel"] = JToken.FromObject(channel), ["factor"] = 2 },
+                    Input = new JObject
+                    {
+                        ["channel"] = JToken.FromObject(channel),
+                        ["factor"] = 2,
+                    },
                 }
             ),
         };

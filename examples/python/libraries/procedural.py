@@ -24,6 +24,7 @@ from osbtk import client
 from osbtk.api import ProceduralAPI
 from osbtk.client import Procedural
 from osbtk.client.options import RenderShapesOptions, SpriteGenerateOptions
+
 from osbtk.models import (
     RgbaColor,
     Shape,
@@ -36,11 +37,13 @@ from osbtk.models import (
 def main() -> None:
     root = create_temp_root("libraries-procedural")
     shape_output = root / "shape.png"
+
     projection = SpriteProjection.from_json(
         json.dumps({"mode": "grid", "slicesX": 2, "slicesY": 2})
     )
 
     try:
+
         def run_procedural() -> object:
             client.image_gen.render_shapes(
                 RenderShapesOptions(
@@ -57,7 +60,9 @@ def main() -> None:
                     ],
                 )
             )
+
             procedural = Procedural
+
             return procedural.generate(
                 SpriteGenerateOptions(
                     anchor=[0.5, 0.5],

@@ -8,6 +8,7 @@ use osb_sdk::models::{
     Color4, CommandRequestKind, CommandValue, HitObject, HitObjectKind, OsbEasing, OsbLayer,
     OsbOrigin, Vector2,
 };
+
 use osb_sdk::osb_client::{
     CommandOptions, CreateSpriteOptions, Generator, LayerHandleOptions, Math, OsuPlayfield,
     RandomIntOptions,
@@ -33,31 +34,39 @@ fn follow(
         if hit.start_time < start_time - 5.0 || end_time - 5.0 <= hit.start_time {
             continue;
         }
+
         let fade_out_disabled = hit.end_time < end_time - fade_out_threshold;
+
         let next = if !fade_out_disabled || index == hit_objects.len() - 1 {
             None
         } else {
             hit_objects.get(index + 1)
         };
+
         let real_end = if let Some(next) = next {
             next.start_time
         } else {
             hit.end_time + if fade_time > 0.0 { fade_time } else { 500.0 }
         };
+
         let path = if let Some(paths) = paths {
             let path_index = generator
                 .random_int(RandomIntOptions::new(0, paths.len() as i32))?
                 .value as usize;
+
             paths[path_index].to_string()
         } else {
             let spotlight_index = generator.random_int(RandomIntOptions::new(0, 3))?.value;
+
             if spotlight_index == 0 {
                 "sb/spotlight.png".to_string()
             } else {
                 format!("sb/spotlight{spotlight_index}.png")
             }
         };
+
         let rotation = Math::radians((generator.random((-70.0, 70.0))?,))?;
+
         let scale = if fixed_scale > 0.0 {
             fixed_scale
         } else if path.ends_with("spotlight.png") {
@@ -65,36 +74,46 @@ fn follow(
         } else {
             2.0
         };
+
         let mut slider_segments: Vec<(f64, f64, Vector2, Vector2)> = Vec::new();
+
         if hit.kind == HitObjectKind::Slider {
             let timestep = generator.beat_duration_at(hit.start_time)? / 8.0;
             let mut time = hit.start_time;
+
             loop {
                 let mut segment_end = time + timestep;
                 let complete = hit.end_time - segment_end < 5.0;
+
                 if complete {
                     segment_end = hit.end_time;
                 }
+
                 let start_pos = OsuPlayfield::hit_object_position_at((hit.clone(), time))?;
                 let end_pos = OsuPlayfield::hit_object_position_at((hit.clone(), segment_end))?;
                 slider_segments.push((time, segment_end, start_pos, end_pos));
+
                 if complete {
                     break;
                 }
+
                 time += timestep;
             }
         }
+
         let mut layer = generator.get_layer(LayerHandleOptions {
             name: Some(layer_name.to_string()),
             osb_layer: Some(osb_layer),
             index: None,
         })?;
+
         let mut sprite = layer.create_sprite(CreateSpriteOptions {
             path,
             origin: OsbOrigin::Centre,
             position: None,
             layer: None,
         })?;
+
         if hit.kind != HitObjectKind::Slider {
             sprite.command(CommandOptions {
                 kind: CommandRequestKind::Move,
@@ -106,6 +125,7 @@ fn follow(
                 parameter: None,
             })?;
         }
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Scale,
             start_time: hit.start_time,
@@ -115,6 +135,7 @@ fn follow(
             end: Some(CommandValue::scalar(scale)),
             parameter: None,
         })?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Fade,
             start_time: hit.start_time,
@@ -126,8 +147,10 @@ fn follow(
             } else {
                 0.0
             })),
+
             parameter: None,
         })?;
+
         if use_color {
             sprite.command(CommandOptions {
                 kind: CommandRequestKind::Additive,
@@ -138,6 +161,7 @@ fn follow(
                 end: None,
                 parameter: None,
             })?;
+
             sprite.command(CommandOptions {
                 kind: CommandRequestKind::Color,
                 start_time: hit.start_time,
@@ -158,6 +182,7 @@ fn follow(
                 parameter: None,
             })?;
         }
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Rotate,
             start_time: hit.start_time,
@@ -167,6 +192,7 @@ fn follow(
             end: Some(CommandValue::scalar(rotation)),
             parameter: None,
         })?;
+
         for (start_time, end_time, start_pos, end_pos) in slider_segments {
             sprite.command(CommandOptions {
                 kind: CommandRequestKind::Move,
@@ -179,6 +205,7 @@ fn follow(
             })?;
         }
     }
+
     Ok(())
 }
 
@@ -209,6 +236,7 @@ pub fn add_hitobject_follow(
         0.0,
         0.0,
     )?;
+
     follow(
         generator,
         layer_name,
@@ -224,6 +252,7 @@ pub fn add_hitobject_follow(
         0.0,
         0.0,
     )?;
+
     follow(
         generator,
         layer_name,
@@ -239,6 +268,7 @@ pub fn add_hitobject_follow(
         0.0,
         0.0,
     )?;
+
     follow(
         generator,
         layer_name,
@@ -271,6 +301,7 @@ pub fn add_hitobject_follow(
         2.0,
         0.0,
     )?;
+
     follow(
         generator,
         layer_name,
@@ -286,6 +317,7 @@ pub fn add_hitobject_follow(
         2.0,
         0.0,
     )?;
+
     follow(
         generator,
         layer_name,
@@ -301,6 +333,7 @@ pub fn add_hitobject_follow(
         2.0,
         0.0,
     )?;
+
     follow(
         generator,
         layer_name,
@@ -316,6 +349,7 @@ pub fn add_hitobject_follow(
         0.0,
         0.0,
     )?;
+
     follow(
         generator,
         layer_name,
@@ -333,6 +367,7 @@ pub fn add_hitobject_follow(
     )?;
 
     let offset = 14545.0;
+
     follow(
         generator,
         layer_name,
@@ -348,6 +383,7 @@ pub fn add_hitobject_follow(
         2.0,
         0.0,
     )?;
+
     follow(
         generator,
         layer_name,
@@ -363,6 +399,7 @@ pub fn add_hitobject_follow(
         2.0,
         0.0,
     )?;
+
     follow(
         generator,
         layer_name,
@@ -378,6 +415,7 @@ pub fn add_hitobject_follow(
         2.0,
         0.0,
     )?;
+
     follow(
         generator,
         layer_name,
@@ -393,6 +431,7 @@ pub fn add_hitobject_follow(
         0.0,
         0.0,
     )?;
+
     follow(
         generator,
         layer_name,
@@ -425,6 +464,7 @@ pub fn add_hitobject_follow(
         3.0,
         150.0,
     )?;
+
     follow(
         generator,
         layer_name,
@@ -440,6 +480,7 @@ pub fn add_hitobject_follow(
         0.0,
         0.0,
     )?;
+
     follow(
         generator,
         layer_name,
@@ -455,5 +496,6 @@ pub fn add_hitobject_follow(
         3.0,
         150.0,
     )?;
+
     Ok(())
 }

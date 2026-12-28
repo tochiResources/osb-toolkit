@@ -64,14 +64,15 @@ public final class Color {
     private Color() {}
 
     public static void main(String[] args) throws Exception {
-
         Color4 rgb = Examples.rgb();
         Channel2d channel = Examples.colorChannel();
+
         List<ColorStop> stops =
                 List.of(
                         new ColorStop()
                                 .offset(0.0)
                                 .color(new Color4().r(0.0).g(0.0).b(0.0).a(1.0)),
+
                         new ColorStop()
                                 .offset(1.0)
                                 .color(new Color4().r(1.0).g(1.0).b(1.0).a(1.0)));
@@ -80,7 +81,10 @@ public final class Color {
                 Examples.map(
                         "adjustHue",
                                 moe.tochi.osbtk.client.core.Color.adjustHue(
-                                        ColorAdjustHueOptions.builder().color(rgb).degrees(120.0).build()),
+                                        ColorAdjustHueOptions.builder()
+                                                .color(rgb)
+                                                .degrees(120.0)
+                                                .build()),
                         // The typed `Color.apply` request `op` field collides with the flattened bridge
                         // operation key, so these two calls are reported as unavailable; the
                         // equivalent working path is `osb.Helpers.lighten(...)`.
@@ -93,6 +97,7 @@ public final class Color {
                                                                 .op(ColorApplyOp.LIGHTEN)
                                                                 .amount(0.2)
                                                                 .build())),
+
                         "applyChannel",
                                 Examples.attempt(
                                         "Color.applyChannel",
@@ -103,22 +108,48 @@ public final class Color {
                                                                 .op(ColorApplyOp.LIGHTEN)
                                                                 .amount(0.2)
                                                                 .build())),
+
                         "call",
                                 moe.tochi.osbtk.client.core.Color.call(
                                         "color.grayscale", Map.of("color", rgb)),
-                        "complement", moe.tochi.osbtk.client.core.Color.complement(ColorComplementOptions.builder().color(rgb).build()),
+
+                        "complement",
+                        moe.tochi.osbtk.client.core.Color.complement(
+                                ColorComplementOptions.builder().color(rgb).build()),
+
                         "darken",
-                                moe.tochi.osbtk.client.core.Color.darken(ColorDarkenOptions.builder().color(rgb).amount(0.2).build()),
+                                moe.tochi.osbtk.client.core.Color.darken(
+                                        ColorDarkenOptions.builder()
+                                                .color(rgb)
+                                                .amount(0.2)
+                                                .build()),
+
                         "desaturate",
-                                moe.tochi.osbtk.client.core.Color.desaturate(ColorDesaturateOptions.builder().color(rgb).amount(0.2).build()),
-                        "fade", moe.tochi.osbtk.client.core.Color.fade(ColorFadeOptions.builder().color(rgb).alpha(0.2).build()),
-                        "fadeIn", moe.tochi.osbtk.client.core.Color.fadeIn(ColorFadeInOptions.builder().color(rgb).amount(0.2).build()),
-                        "fadeOut", moe.tochi.osbtk.client.core.Color.fadeOut(ColorFadeOutOptions.builder().color(rgb).amount(0.2).build()),
+                                moe.tochi.osbtk.client.core.Color.desaturate(
+                                        ColorDesaturateOptions.builder()
+                                                .color(rgb)
+                                                .amount(0.2)
+                                                .build()),
+
+                        "fade",
+                        moe.tochi.osbtk.client.core.Color.fade(
+                                ColorFadeOptions.builder().color(rgb).alpha(0.2).build()),
+
+                        "fadeIn",
+                        moe.tochi.osbtk.client.core.Color.fadeIn(
+                                ColorFadeInOptions.builder().color(rgb).amount(0.2).build()),
+
+                        "fadeOut",
+                        moe.tochi.osbtk.client.core.Color.fadeOut(
+                                ColorFadeOutOptions.builder().color(rgb).amount(0.2).build()),
+
                         "fromSpace",
                                 moe.tochi.osbtk.client.core.Color.fromSpace(
-                                        ColorFromSpaceOptions.builder().value(new Vector4().w(1.0).x(1.0).y(0.0).z(0.0))
+                                        ColorFromSpaceOptions.builder().value(
+                                                new Vector4().w(1.0).x(1.0).y(0.0).z(0.0))
                                                 .space(ColorSpace.RGB)
                                                 .build()),
+
                         "gradient",
                                 moe.tochi.osbtk.client.core.Color.gradient(
                                         ColorGradientOptions.builder()
@@ -126,6 +157,7 @@ public final class Color {
                                                 .t(0.5)
                                                 .space(ColorSpace.RGB)
                                                 .build()),
+
                         "gradientChannel",
                                 moe.tochi.osbtk.client.core.Color.gradientChannel(
                                         ColorGradientChannelOptions.builder()
@@ -134,21 +166,33 @@ public final class Color {
                                                 .start(0.0)
                                                 .end(100.0)
                                                 .build()),
-                        "grayscale", moe.tochi.osbtk.client.core.Color.grayscale(ColorGrayscaleOptions.builder().color(rgb).build()),
-                        "invert", moe.tochi.osbtk.client.core.Color.invert(ColorInvertOptions.builder().color(rgb).build()),
-                        "lighten", moe.tochi.osbtk.client.core.Color.lighten(ColorLightenOptions.builder().color(rgb).amount(0.2).build()),
+
+                        "grayscale",
+                        moe.tochi.osbtk.client.core.Color.grayscale(
+                                ColorGrayscaleOptions.builder().color(rgb).build()),
+
+                        "invert",
+                        moe.tochi.osbtk.client.core.Color.invert(
+                                ColorInvertOptions.builder().color(rgb).build()),
+
+                        "lighten",
+                        moe.tochi.osbtk.client.core.Color.lighten(
+                                ColorLightenOptions.builder().color(rgb).amount(0.2).build()),
+
                         "mix",
                                 moe.tochi.osbtk.client.core.Color.mix(
                                         ColorMixOptions.builder().color(rgb)
                                                 .other(new Color4().r(0.0).g(0.0).b(1.0).a(1.0))
                                                 .weight(0.5)
                                                 .build()),
+
                         "offset",
                                 moe.tochi.osbtk.client.core.Color.offset(
                                         ColorOffsetOptions.builder().color(rgb)
                                                 .space(ColorSpace.RGB)
                                                 .delta(new Vector4().w(0.0).x(0.1).y(0.0).z(0.0))
                                                 .build()),
+
                         "offsetChannel",
                                 moe.tochi.osbtk.client.core.Color.offsetChannel(
                                         ColorOffsetChannelOptions.builder()
@@ -156,7 +200,11 @@ public final class Color {
                                                 .space(ColorSpace.RGB)
                                                 .delta(new Vector4().w(0.0).x(0.1).y(0.0).z(0.0))
                                                 .build()),
-                        "opacify", moe.tochi.osbtk.client.core.Color.opacify(ColorOpacifyOptions.builder().color(rgb).amount(0.2).build()),
+
+                        "opacify",
+                        moe.tochi.osbtk.client.core.Color.opacify(
+                                ColorOpacifyOptions.builder().color(rgb).amount(0.2).build()),
+
                         "randomize",
                                 moe.tochi.osbtk.client.core.Color.randomize(
                                         ColorRandomizeOptions.builder().color(rgb)
@@ -164,6 +212,7 @@ public final class Color {
                                                 .min(new Vector4().w(0.0).x(0.0).y(0.0).z(0.0))
                                                 .max(new Vector4().w(1.0).x(1.0).y(1.0).z(1.0))
                                                 .build()),
+
                         "randomizeChannel",
                                 moe.tochi.osbtk.client.core.Color.randomizeChannel(
                                         ColorRandomizeChannelOptions.builder()
@@ -172,16 +221,28 @@ public final class Color {
                                                 .min(new Vector4().w(0.0).x(0.0).y(0.0).z(0.0))
                                                 .max(new Vector4().w(1.0).x(1.0).y(1.0).z(1.0))
                                                 .build()),
+
                         "rotateHue",
-                                moe.tochi.osbtk.client.core.Color.rotateHue(ColorRotateHueOptions.builder().color(rgb).degrees(45.0).build()),
+                                moe.tochi.osbtk.client.core.Color.rotateHue(
+                                        ColorRotateHueOptions.builder()
+                                                .color(rgb)
+                                                .degrees(45.0)
+                                                .build()),
+
                         "saturate",
-                                moe.tochi.osbtk.client.core.Color.saturate(ColorSaturateOptions.builder().color(rgb).amount(0.2).build()),
+                                moe.tochi.osbtk.client.core.Color.saturate(
+                                        ColorSaturateOptions.builder()
+                                                .color(rgb)
+                                                .amount(0.2)
+                                                .build()),
+
                         "scale",
                                 moe.tochi.osbtk.client.core.Color.scale(
                                         ColorScaleOptions.builder().color(rgb)
                                                 .space(ColorSpace.RGB)
                                                 .factor(new Vector4().w(1.0).x(1.1).y(1.0).z(1.0))
                                                 .build()),
+
                         "scaleChannel",
                                 moe.tochi.osbtk.client.core.Color.scaleChannel(
                                         ColorScaleChannelOptions.builder()
@@ -189,17 +250,43 @@ public final class Color {
                                                 .space(ColorSpace.RGB)
                                                 .factor(new Vector4().w(1.0).x(1.1).y(1.0).z(1.0))
                                                 .build()),
+
                         "setComponent",
                                 moe.tochi.osbtk.client.core.Color.setComponent(
-                                        ColorSetComponentOptions.builder().color(rgb).component(0).value(0.5).build()),
-                        "shade", moe.tochi.osbtk.client.core.Color.shade(ColorShadeOptions.builder().color(rgb).weight(0.5).build()),
-                        "tint", moe.tochi.osbtk.client.core.Color.tint(ColorTintOptions.builder().color(rgb).weight(0.5).build()),
+                                        ColorSetComponentOptions.builder()
+                                                .color(rgb)
+                                                .component(0)
+                                                .value(0.5)
+                                                .build()),
+
+                        "shade",
+                        moe.tochi.osbtk.client.core.Color.shade(
+                                ColorShadeOptions.builder().color(rgb).weight(0.5).build()),
+
+                        "tint",
+                        moe.tochi.osbtk.client.core.Color.tint(
+                                ColorTintOptions.builder().color(rgb).weight(0.5).build()),
+
                         "toSpace",
-                                moe.tochi.osbtk.client.core.Color.toSpace(ColorToSpaceOptions.builder().color(rgb).space(ColorSpace.HSL).build()),
+                                moe.tochi.osbtk.client.core.Color.toSpace(
+                                        ColorToSpaceOptions.builder()
+                                                .color(rgb)
+                                                .space(ColorSpace.HSL)
+                                                .build()),
+
                         "transparentize",
-                                moe.tochi.osbtk.client.core.Color.transparentize(ColorTransparentizeOptions.builder().color(rgb).amount(0.2).build()),
+                                moe.tochi.osbtk.client.core.Color.transparentize(
+                                        ColorTransparentizeOptions.builder()
+                                                .color(rgb)
+                                                .amount(0.2)
+                                                .build()),
+
                         "withAlpha",
-                                moe.tochi.osbtk.client.core.Color.withAlpha(ColorWithAlphaOptions.builder().color(rgb).alpha(0.5).build()));
+                                moe.tochi.osbtk.client.core.Color.withAlpha(
+                                        ColorWithAlphaOptions.builder()
+                                                .color(rgb)
+                                                .alpha(0.5)
+                                                .build()));
 
         System.out.println(results);
     }

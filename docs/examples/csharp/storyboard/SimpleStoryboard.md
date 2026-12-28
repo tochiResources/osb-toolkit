@@ -48,14 +48,18 @@ public static class SimpleStoryboard
             new Storyboarding.StoryboardOptions { Width = 640, Height = 480 },
             sb =>
             {
+                // The background sprite fades in and slowly zooms and drifts.
                 Layer background = sb.GetLayer("Background");
+
                 Sprite backdrop = background.CreateSprite(
                     "sb/bg.png",
                     OsbOrigin.Centre,
                     new Vector2(320, 240)
                 );
+
                 backdrop.Fade(OsbEasing.OutQuad, 0, 800, 0, 1);
                 backdrop.Scale(OsbEasing.OutSine, 0, 4000, 1.05, 1.0);
+
                 backdrop.Move(
                     OsbEasing.OutQuad,
                     0,
@@ -64,14 +68,18 @@ public static class SimpleStoryboard
                     new Vector2(320, 235)
                 );
 
+                // The title pops in on the foreground layer.
                 Layer foreground = sb.GetLayer("Foreground");
+
                 Sprite title = foreground.CreateSprite(
                     "sb/title.png",
                     OsbOrigin.Centre,
                     new Vector2(320, 220)
                 );
+
                 title.Fade(OsbEasing.OutBack, 500, 1200, 0, 1);
                 title.ScaleVec(0, new Vector2(0.8, 0.8));
+
                 title.Anchor(
                     OsbEasing.OutQuad,
                     500,
@@ -100,6 +108,7 @@ public static class SimpleStoryboard
                     OsbOrigin.Centre,
                     new Vector2(160, 320)
                 );
+
                 particle.Move(
                     OsbEasing.OutExpo,
                     0,
@@ -107,6 +116,7 @@ public static class SimpleStoryboard
                     new Vector2(160, 320),
                     new Vector2(500, 120)
                 );
+
                 particle.Scale(OsbEasing.InQuad, 0, 3000, 1, 0);
                 particle.Additive(0, 3000);
                 foreground.CreateSample("audio/hit.wav", 2500, 80);
@@ -119,11 +129,13 @@ public static class SimpleStoryboard
                 child.ReverseDepth(true);
                 child.AddIndex(3);
                 child.AddIndex(-1);
+
                 Sprite accent = child.CreateSprite(
                     "sb/accent.png",
                     OsbOrigin.Centre,
                     new Vector2(320, 360)
                 );
+
                 accent.Command(
                     new CommandOptions
                     {
@@ -153,6 +165,7 @@ public static class SimpleStoryboard
                         ),
                     }
                 );
+
                 ParseOsbResult parsed = Parsing.ParseOsb(exported.Osb);
 
                 // Round-trip `.osu` text through the parser/exporter, and load it
@@ -166,6 +179,7 @@ public static class SimpleStoryboard
                     Path.GetTempPath(),
                     "osbtk-cs-simple-storyboard.osb"
                 );
+
                 File.WriteAllText(outputPath, exported.Osb);
                 long bytes = new FileInfo(outputPath).Length;
 
@@ -183,6 +197,7 @@ public static class SimpleStoryboard
                             errors = report.ErrorCount,
                             warnings = report.WarningCount,
                         },
+
                         stats = exported.Stats,
                         bytes,
                     }
@@ -223,37 +238,52 @@ public static class SimpleStoryboard
             new Storyboarding.StoryboardOptions { Width = 640, Height = 480 },
             sb =>
             {
-                Layer background = sb.GetLayer("Background");
-                Sprite backdrop = background.CreateSprite(
-                    "sb/bg.png",
-                    OsbOrigin.Centre,
-                    new Vector2(320, 240)
-                );
-                backdrop.Fade(OsbEasing.OutQuad, 0, 800, 0, 1);
-                backdrop.Scale(OsbEasing.OutSine, 0, 4000, 1.05, 1.0);
-                backdrop.Move(
-                    OsbEasing.OutQuad,
-                    0,
-                    4000,
-                    new Vector2(320, 245),
-                    new Vector2(320, 235)
-                );
+```
 
-                Layer foreground = sb.GetLayer("Foreground");
-                Sprite title = foreground.CreateSprite(
-                    "sb/title.png",
-                    OsbOrigin.Centre,
-                    new Vector2(320, 220)
-                );
-                title.Fade(OsbEasing.OutBack, 500, 1200, 0, 1);
-                title.ScaleVec(0, new Vector2(0.8, 0.8));
-                title.Anchor(
-                    OsbEasing.OutQuad,
-                    500,
-                    1200,
-                    new Vector2(0, 0),
-                    new Vector2(12, 6)
-                );
+The background sprite fades in and slowly zooms and drifts.
+
+```csharp
+Layer background = sb.GetLayer("Background");
+
+Sprite backdrop = background.CreateSprite(
+    "sb/bg.png",
+    OsbOrigin.Centre,
+    new Vector2(320, 240)
+);
+
+backdrop.Fade(OsbEasing.OutQuad, 0, 800, 0, 1);
+backdrop.Scale(OsbEasing.OutSine, 0, 4000, 1.05, 1.0);
+
+backdrop.Move(
+    OsbEasing.OutQuad,
+    0,
+    4000,
+    new Vector2(320, 245),
+    new Vector2(320, 235)
+);
+```
+
+The title pops in on the foreground layer.
+
+```csharp
+Layer foreground = sb.GetLayer("Foreground");
+
+Sprite title = foreground.CreateSprite(
+    "sb/title.png",
+    OsbOrigin.Centre,
+    new Vector2(320, 220)
+);
+
+title.Fade(OsbEasing.OutBack, 500, 1200, 0, 1);
+title.ScaleVec(0, new Vector2(0.8, 0.8));
+
+title.Anchor(
+    OsbEasing.OutQuad,
+    500,
+    1200,
+    new Vector2(0, 0),
+    new Vector2(12, 6)
+);
 ```
 
 A looping pulse, then a trigger-group flash.
@@ -281,6 +311,7 @@ Animation particle = foreground.CreateAnimation(
     OsbOrigin.Centre,
     new Vector2(160, 320)
 );
+
 particle.Move(
     OsbEasing.OutExpo,
     0,
@@ -288,6 +319,7 @@ particle.Move(
     new Vector2(160, 320),
     new Vector2(500, 120)
 );
+
 particle.Scale(OsbEasing.InQuad, 0, 3000, 1, 0);
 particle.Additive(0, 3000);
 foreground.CreateSample("audio/hit.wav", 2500, 80);
@@ -303,11 +335,13 @@ child.Fade(OsbEasing.OutQuad, 0, 1500, 1, 0.8);
 child.ReverseDepth(true);
 child.AddIndex(3);
 child.AddIndex(-1);
+
 Sprite accent = child.CreateSprite(
     "sb/accent.png",
     OsbOrigin.Centre,
     new Vector2(320, 360)
 );
+
 accent.Command(
     new CommandOptions
     {
@@ -343,6 +377,7 @@ OptimizeResult exported = Optimize.OptimizeStoryboard(
         ),
     }
 );
+
 ParseOsbResult parsed = Parsing.ParseOsb(exported.Osb);
 ```
 
@@ -361,6 +396,7 @@ string outputPath = Path.Combine(
     Path.GetTempPath(),
     "osbtk-cs-simple-storyboard.osb"
 );
+
 File.WriteAllText(outputPath, exported.Osb);
 long bytes = new FileInfo(outputPath).Length;
 
@@ -378,6 +414,7 @@ ExampleHelpers.Print(
             errors = report.ErrorCount,
             warnings = report.WarningCount,
         },
+
         stats = exported.Stats,
         bytes,
     }

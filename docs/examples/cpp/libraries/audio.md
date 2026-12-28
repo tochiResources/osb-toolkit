@@ -31,6 +31,7 @@ int main() {
             osbtk::osb_client::Generator generator(lib);
             return generator.create_audio().fft(options);
         });
+
         if (audio_fft.ok) {
             examples::print_field(
                 "audioFft", static_cast<int>(audio_fft.value.at("magnitudes").array().size()));
@@ -46,6 +47,7 @@ int main() {
                     return sb.create_audio().get_fft_frequency(options);
                 });
         });
+
         if (audio_frequency.ok) {
             examples::print_field("audioFrequency", audio_frequency.value);
         } else {
@@ -55,6 +57,7 @@ int main() {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }
 ```

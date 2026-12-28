@@ -15,7 +15,10 @@ int main() {
         osbtk::osb_client::Layer3dSpriteCreateOptions sprite_options;
         sprite_options.texture_path = "sb/dot3d.png";
         sprite_options.origin = 4;
-        const osbtk::osb_client::Sprite3d sprite = scene.get_layer3d("main").create_sprite(sprite_options);
+
+        const osbtk::osb_client::Sprite3d sprite = scene.get_layer3d(
+            "main"
+        ).create_sprite(sprite_options);
 
         osbtk::osb_client::Layer3dLineCreateOptions line_options;
         line_options.texture_path = "sb/line3d.png";
@@ -23,7 +26,10 @@ int main() {
 
         osbtk::osb_client::Layer3dTriangleCreateOptions triangle_options;
         triangle_options.texture_path = "sb/tri3d.png";
-        const osbtk::osb_client::Triangle3d triangle = scene.get_layer3d("main").create_triangle(triangle_options);
+
+        const osbtk::osb_client::Triangle3d triangle = scene.get_layer3d(
+            "main"
+        ).create_triangle(triangle_options);
 
         osbtk::osb_client::Layer3dMeshCreateOptions mesh_options;
         mesh_options.name = "mesh3d";
@@ -63,8 +69,10 @@ int main() {
         root_node.kind = "group";
         root_node.layer = osbtk::sdk::OsbLayer::Foreground;
         root_node.name = "root3d";
+
         root_node.children = std::vector<osbtk::osb_client::Node3dModel>{
             sprite_node, line_node, triangle_node, mesh_node};
+
         scene_model.nodes = std::vector<osbtk::osb_client::Node3dModel>{root_node};
         scene_model.options = osbtk::osb_client::BakeOptions{};
         scene_model.options->end_time = 0.0;
@@ -81,16 +89,22 @@ int main() {
                 const osbtk::sdk::Json baked = generator.generate_scene(generate);
 
                 int sprites = 0;
+
                 for (const auto& layer : baked.at("layers").array()) {
                     sprites += static_cast<int>(layer.at("sprites").array().size());
                 }
+
                 examples::print_field("node", node.value().is_object());
                 examples::print_field("sprite", sprite.value().find("kind") != nullptr);
                 examples::print_field("line", line.value().find("kind") != nullptr);
                 examples::print_field("triangle", triangle.value().find("kind") != nullptr);
                 examples::print_field("mesh", mesh.value().find("kind") != nullptr);
+
                 examples::print_field("children",
-                                      static_cast<int>(complete.value().at("children").array().size()));
+                                      static_cast<int>(
+                                          complete.value().at("children").array().size()
+                                      ));
+
                 examples::print_field("sprites", sprites);
                 examples::print_field("range", range);
             });
@@ -98,5 +112,6 @@ int main() {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }

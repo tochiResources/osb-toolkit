@@ -25,6 +25,7 @@ public final class GeneratorContext {
     public static void main(String[] args) throws Exception {
         Path root = Examples.createTempRoot("runtime-context");
         Path wavPath = root.resolve("tone.wav");
+
         try {
             Examples.writeWav(wavPath);
             Path projectFile = root.resolve("project.txt");
@@ -35,6 +36,9 @@ public final class GeneratorContext {
                     sb -> {
                         GeneratorContextInfo context =
                                 sb
+
+                                        // The context names the effect and sets its folders,
+                                        // threading and random seed.
                                         .configureContext(
                                                 GeneratorContextOptions.builder()
                                                         .name("ExampleEffect")
@@ -45,28 +49,51 @@ public final class GeneratorContext {
                                                         .projectPath(root.toString())
                                                         .mapsetPath(root.toString())
                                                         .build());
+
                         GeneratorContextInfo info = sb.contextInfo();
+
+                        // Log lines are collected on the generator and can be read back or
+                        // replaced.
                         sb.log("runtime example");
                         sb.log(TextRequestOptions.builder().text("second line").build());
                         String logText = sb.logText();
                         sb.setLog("reset");
+
+                        // Declare files the effect depends on, so a watcher can rebuild it when
+                        // they change.
                         sb.addDependency("dep.txt");
                         boolean watched = sb.isWatched("dep.txt");
+
+                        // Seeded random numbers: the same seed always gives the same sequence.
                         SeedResult seeded = sb.seed(123L);
                         SeedResult seed = sb.randomSeed();
+
                         double random =
                                 sb
                                         .random(RandomOptions.builder().max(10.0).min(0.0).build());
+
                         IntResult randomInt =
                                 sb
-                                        .randomInt(RandomIntOptions.builder().max(10L).min(0L).build());
+                                        .randomInt(
+                                                RandomIntOptions.builder()
+                                                        .max(10L)
+                                                        .min(0L)
+                                                        .build());
+
                         Object audioDuration =
                                 Examples.attempt(
+                                        // time.
                                         "Generator.loadAudio",
                                         () -> sb.loadAudio(wavPath.toString()));
+
                         FftResult fft =
                                 sb
-                                        .getFft(GetFftOptions.builder().time(0.0).magnitudes(4).build());
+                                        .getFft(
+                                                GetFftOptions.builder()
+                                                        .time(0.0)
+                                                        .magnitudes(4)
+                                                        .build());
+
                         Object fftFrequency =
                                 Examples.attempt(
                                         "Generator.getFftFrequency",
@@ -76,6 +103,8 @@ public final class GeneratorContext {
                                                                 FftFrequencyOptions.builder()
                                                                         .customFrequency(800.0)
                                                                         .build()));
+
+                        // Read a file relative to the project folder.
                         Object projectText =
                                 Examples.attempt(
                                         "Generator.readProjectFile",

@@ -7,9 +7,11 @@
 mod helpers;
 
 use helpers::RGB;
+
 use osb_sdk::helpers::{
     color, easing, keyframe, origin, scene2d, scene3d, timeline, Channel, ChannelKey,
 };
+
 use osb_sdk::models::{OsbEasing, OsbOrigin, StoryboardCommand, Vector2};
 use osb_sdk::osb_client::{Client, HelperOptions};
 use osb_sdk::storyboarding::commands;
@@ -28,6 +30,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             easing: None,
         },
     ]);
+
     let commands_input: Vec<StoryboardCommand> = serde_json::from_value(json!([
         {
             "kind": "fade",
@@ -38,6 +41,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             "end": { "kind": "scalar", "value": 1.0 }
         }
     ]))?;
+
     let timeline = timeline::Timeline::default();
 
     let helper_results = json!({
@@ -45,6 +49,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             "easing.stretchEasing",
             json!({ "easing": OsbEasing::InQuad, "t": 50.0, "from": 0.0, "to": 100.0 })
         )?,
+
         "keyframeCall": keyframe::scale_keyframes(channel.clone(), 2.0)?,
         "commandCall": commands::shift_commands(commands_input.clone(), 50.0)?,
         "colorCall": color::lighten(RGB, 0.2)?,
@@ -54,12 +59,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             100.0,
             100.0,
         )?,
+
         "easingCall": easing::stretch(OsbEasing::InQuad, 50.0, 0.0, 100.0)?,
         "timelineCall": timeline::duration(&timeline)?,
         "scene2dCall": scene2d::resolve(
             &scene2d::Scene2d {
                 root: scene2d::Scene2dNode::default(),
             },
+
             &scene2d::Scene2dOptions::default(),
         )?
         .len(),
@@ -76,6 +83,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     });
 
     let _client = Client::new();
+
     let helper_service = json!({
         "call": osb_sdk::osb_client::Helpers::call(HelperOptions {
             name: "easing.stretchEasing".to_string(),
@@ -86,6 +94,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 "to": 100.0,
             })),
         })?,
+
         "commands": osb_sdk::osb_client::Helpers::commands(HelperOptions {
             name: "command.shiftCommands".to_string(),
             input: Some(json!({
@@ -93,6 +102,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 "delta": 50.0,
             })),
         })?,
+
         "keyframes": osb_sdk::osb_client::Helpers::keyframes(HelperOptions {
             name: "keyframe.scaleKeyframes".to_string(),
             input: Some(json!({
@@ -106,6 +116,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "helperResults": helper_results,
         "helperService": helper_service,
     });
+
     println!("{}", serde_json::to_string_pretty(&summary)?);
     Ok(())
 }

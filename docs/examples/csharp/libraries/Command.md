@@ -46,6 +46,7 @@ public static class Command
             CommandLib.CreateParameter(0, 300, ParameterType.Additive),
             CommandLib.CreateRotate(0, 0.5),
         ];
+
         List<StoryboardCommand> fades = CommandLib.SelectCommands(
             commands,
             new CommandSelectCommandsOptions { Kind = StoryboardCommandKind.Fade }
@@ -61,44 +62,58 @@ public static class Command
                 commands,
                 new CommandAlignCommandsOptions { Beat = 500, Subdivision = 4 }
             ).Count,
+
             applyBezier = CommandLib.ApplyBezier(
                 fades, fade, 0.42, 0, 0.58, 1,
                 new CommandApplyBezierOptions { Samples = 4 }
             ).Count,
+
             applyEasing = CommandLib.ApplyEasing(
                 fades, fade, OsbEasing.OutQuad,
                 new CommandApplyEasingOptions { Samples = 4 }
             ).Count,
+
             call = CommandLib.Call(
                 "command.shiftCommands",
                 new JObject { ["commands"] = JArray.FromObject(fades), ["delta"] = 50 }
             ).Count,
+
             duplicate = CommandLib.DuplicateCommands(
                 fades,
                 new CommandDuplicateCommandsOptions { Offset = 1000, Count = 2 }
             ).Count,
+
             filter = CommandLib.FilterCommands(
                 commands,
                 new CommandFilterCommandsOptions { Kind = fade, Start = 0, End = 150 }
             ).Count,
+
             flatten = CommandLib.FlattenCommands(
                 fades,
                 new CommandFlattenCommandsOptions { Mode = FlattenMode.Mean }
             ).Count,
-            map = CommandLib.MapCommands(fades, new CommandMapCommandsOptions { ValueScale = 2 }).Count,
+
+            map = CommandLib.MapCommands(
+                fades,
+                new CommandMapCommandsOptions { ValueScale = 2 }
+            ).Count,
+
             merge = CommandLib.MergeCommands(fades).Count,
             quantize = CommandLib.QuantizeCommands(
                 fades,
                 new CommandQuantizeCommandsOptions { TimeStep = 50, ValueStep = 0.1 }
             ).Count,
+
             randomize = CommandLib.RandomizeCommands(
                 fades,
                 new CommandRandomizeCommandsOptions { Seed = 1, Min = 0, Max = 1 }
             ).Count,
+
             remove = CommandLib.RemoveCommands(
                 commands,
                 new CommandRemoveCommandsOptions { Kind = fade, Start = 0, End = 100 }
             ).Count,
+
             reverse = CommandLib.ReverseCommands(fades, 0, 300).Count,
             scale = CommandLib.ScaleCommands(fades, 2).Count,
             setEasing = CommandLib.SetEasing(fades, OsbEasing.OutQuad).Count,
@@ -145,6 +160,7 @@ List<StoryboardCommand> commands =
     CommandLib.CreateParameter(0, 300, ParameterType.Additive),
     CommandLib.CreateRotate(0, 0.5),
 ];
+
 List<StoryboardCommand> fades = CommandLib.SelectCommands(
     commands,
     new CommandSelectCommandsOptions { Kind = StoryboardCommandKind.Fade }
@@ -163,44 +179,58 @@ var results = new
         commands,
         new CommandAlignCommandsOptions { Beat = 500, Subdivision = 4 }
     ).Count,
+
     applyBezier = CommandLib.ApplyBezier(
         fades, fade, 0.42, 0, 0.58, 1,
         new CommandApplyBezierOptions { Samples = 4 }
     ).Count,
+
     applyEasing = CommandLib.ApplyEasing(
         fades, fade, OsbEasing.OutQuad,
         new CommandApplyEasingOptions { Samples = 4 }
     ).Count,
+
     call = CommandLib.Call(
         "command.shiftCommands",
         new JObject { ["commands"] = JArray.FromObject(fades), ["delta"] = 50 }
     ).Count,
+
     duplicate = CommandLib.DuplicateCommands(
         fades,
         new CommandDuplicateCommandsOptions { Offset = 1000, Count = 2 }
     ).Count,
+
     filter = CommandLib.FilterCommands(
         commands,
         new CommandFilterCommandsOptions { Kind = fade, Start = 0, End = 150 }
     ).Count,
+
     flatten = CommandLib.FlattenCommands(
         fades,
         new CommandFlattenCommandsOptions { Mode = FlattenMode.Mean }
     ).Count,
-    map = CommandLib.MapCommands(fades, new CommandMapCommandsOptions { ValueScale = 2 }).Count,
+
+    map = CommandLib.MapCommands(
+        fades,
+        new CommandMapCommandsOptions { ValueScale = 2 }
+    ).Count,
+
     merge = CommandLib.MergeCommands(fades).Count,
     quantize = CommandLib.QuantizeCommands(
         fades,
         new CommandQuantizeCommandsOptions { TimeStep = 50, ValueStep = 0.1 }
     ).Count,
+
     randomize = CommandLib.RandomizeCommands(
         fades,
         new CommandRandomizeCommandsOptions { Seed = 1, Min = 0, Max = 1 }
     ).Count,
+
     remove = CommandLib.RemoveCommands(
         commands,
         new CommandRemoveCommandsOptions { Kind = fade, Start = 0, End = 100 }
     ).Count,
+
     reverse = CommandLib.ReverseCommands(fades, 0, 300).Count,
     scale = CommandLib.ScaleCommands(fades, 2).Count,
     setEasing = CommandLib.SetEasing(fades, OsbEasing.OutQuad).Count,

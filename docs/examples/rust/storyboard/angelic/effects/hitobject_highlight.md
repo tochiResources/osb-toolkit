@@ -20,6 +20,7 @@ use osb_sdk::models::{
     Color4, CommandRequestKind, CommandValue, HitObject, HitObjectKind, OsbEasing, OsbLayer,
     OsbOrigin, Vector2,
 };
+
 use osb_sdk::osb_client::{
     CommandOptions, CreateSpriteOptions, Generator, LayerHandleOptions, OsuPlayfield,
 };
@@ -39,6 +40,7 @@ pub fn add_hitobject_highlight(
     hit_objects: &[HitObject],
 ) -> Result<(), osb_sdk::Error> {
     generator.seed(0)?;
+
     let sections: [(f64, f64); 8] = [
         (233613.0, 236795.0),
         (237249.0, 240431.0),
@@ -52,38 +54,47 @@ pub fn add_hitobject_highlight(
 
     for (start_time, end_time) in sections {
         let mut positions: Vec<(f64, Vector2)> = Vec::new();
+
         for hit in hit_objects.iter() {
             if start_time != 0.0 || end_time != 0.0 {
                 if hit.start_time < start_time - 5.0 || end_time - 5.0 <= hit.start_time {
                     continue;
                 }
             }
+
             let offset = *hit.stack_offset;
+
             if hit.kind == HitObjectKind::Slider {
                 let timestep = generator.beat_duration_at(hit.start_time)? / 16.0;
                 let mut time = hit.start_time;
+
                 loop {
                     let complete = hit.end_time - (time + timestep) < 5.0;
+
                     let sampled_time = if complete {
                         hit.end_time
                     } else {
                         time + timestep
                     };
+
                     let position =
                         OsuPlayfield::hit_object_position_at((hit.clone(), sampled_time))?;
+
                     set_position(
                         &mut positions,
                         time,
                         Vector2::new(position.x + offset.x, position.y + offset.y),
                     );
+
                     if complete {
                         break;
                     }
+
                     time += timestep;
                 }
             } else {
-                let position =
-                    OsuPlayfield::hit_object_position_at((hit.clone(), hit.start_time))?;
+                let position = OsuPlayfield::hit_object_position_at((hit.clone(), hit.start_time))?;
+
                 set_position(
                     &mut positions,
                     hit.start_time,
@@ -91,6 +102,7 @@ pub fn add_hitobject_highlight(
                 );
             }
         }
+
         positions.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
 
         let mut layer = generator.get_layer(LayerHandleOptions {
@@ -98,12 +110,14 @@ pub fn add_hitobject_highlight(
             osb_layer: Some(OsbLayer::Foreground),
             index: None,
         })?;
+
         let mut sprite = layer.create_sprite(CreateSpriteOptions {
             path: "sb/spotlight.png".to_string(),
             origin: OsbOrigin::Centre,
             position: None,
             layer: None,
         })?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Scale,
             start_time,
@@ -113,6 +127,7 @@ pub fn add_hitobject_highlight(
             end: Some(CommandValue::scalar(3.0)),
             parameter: None,
         })?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Fade,
             start_time,
@@ -122,6 +137,7 @@ pub fn add_hitobject_highlight(
             end: Some(CommandValue::scalar(0.9)),
             parameter: None,
         })?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Fade,
             start_time: end_time,
@@ -131,6 +147,7 @@ pub fn add_hitobject_highlight(
             end: Some(CommandValue::scalar(0.0)),
             parameter: None,
         })?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Color,
             start_time,
@@ -140,9 +157,11 @@ pub fn add_hitobject_highlight(
             end: Some(CommandValue::color(Color4::BLACK)),
             parameter: None,
         })?;
+
         for index in 0..positions.len().saturating_sub(1) {
             let (ta, pa) = positions[index];
             let (tb, pb) = positions[index + 1];
+
             sprite.command(CommandOptions {
                 kind: CommandRequestKind::Move,
                 start_time: ta,
@@ -154,6 +173,7 @@ pub fn add_hitobject_highlight(
             })?;
         }
     }
+
     Ok(())
 }
 ```

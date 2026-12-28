@@ -23,6 +23,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+
 	defer sb.Close()
 
 	sceneClient := osbClientRuntime.NewScene2d()
@@ -30,31 +31,67 @@ func main() {
 
 	layer := osb.OSBLAYER_FOREGROUND
 	rootName := "root"
-	root, _, err := sceneClient.CreateNode(ctx, options.Node2dCreateOptions{Layer: &layer, Name: &rootName})
+
+	root, _, err := sceneClient.CreateNode(ctx, options.Node2dCreateOptions{
+		Layer: &layer,
+		Name:  &rootName,
+	})
+
 	if err != nil {
 		panic(err)
 	}
+
 	centre := osb.OSBORIGIN_CENTRE
-	layer2d, _, err := sceneClient.GetLayer2d(ctx, options.LayerHandleOptions{Name: helpers.Ptr("main")})
+
+	layer2d, _, err := sceneClient.GetLayer2d(ctx, options.LayerHandleOptions{
+		Name: helpers.Ptr("main"),
+	})
+
 	if err != nil {
 		panic(err)
 	}
-	sprite, _, err := layer2d.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/dot.png", Origin: &centre})
+
+	sprite, _, err := layer2d.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
+		TexturePath: "sb/dot.png",
+		Origin:      &centre,
+	})
+
 	if err != nil {
 		panic(err)
 	}
+
 	left := osb.OSBORIGIN_CENTRE_LEFT
-	line, _, err := layer2d.CreateLine(ctx, options.Layer2dLineCreateOptions{TexturePath: "sb/line.png", Origin: &left, BitmapSize: []float64{100, 100}})
+
+	line, _, err := layer2d.CreateLine(ctx, options.Layer2dLineCreateOptions{
+		TexturePath: "sb/line.png",
+		Origin:      &left,
+		BitmapSize:  []float64{100, 100},
+	})
+
 	if err != nil {
 		panic(err)
 	}
+
 	topLeft := osb.OSBORIGIN_TOP_LEFT
-	triangle, _, err := layer2d.CreateTriangle(ctx, options.Layer2dTriangleCreateOptions{TexturePath: "sb/tri.png", Origin: &topLeft, BitmapSize: []float64{100, 100}})
+
+	triangle, _, err := layer2d.CreateTriangle(ctx, options.Layer2dTriangleCreateOptions{
+		TexturePath: "sb/tri.png",
+		Origin:      &topLeft,
+		BitmapSize:  []float64{100, 100},
+	})
+
 	if err != nil {
 		panic(err)
 	}
+
 	meshPath := "sb/mesh.png"
-	mesh, _, err := layer2d.CreateMesh(ctx, options.Layer2dMeshCreateOptions{TexturePath: &meshPath, Origin: &topLeft, BitmapSize: []float64{100, 100}})
+
+	mesh, _, err := layer2d.CreateMesh(ctx, options.Layer2dMeshCreateOptions{
+		TexturePath: &meshPath,
+		Origin:      &topLeft,
+		BitmapSize:  []float64{100, 100},
+	})
+
 	if err != nil {
 		panic(err)
 	}
@@ -66,19 +103,35 @@ func main() {
 
 	rootObject := osbClientRuntime.NewObject2dWithValue(helpers.AsModel[osb.Object2d](root.Value()))
 	defer rootObject.Close()
-	withSprite, _, err := rootObject.AddChild(ctx, options.Object2dAddChildOptions{Child: osb.Node2dAsNode2dChild(&spriteModel)})
+
+	withSprite, _, err := rootObject.AddChild(ctx, options.Object2dAddChildOptions{
+		Child: osb.Node2dAsNode2dChild(&spriteModel),
+	})
+
 	if err != nil {
 		panic(err)
 	}
-	withLine, _, err := withSprite.AddChild(ctx, options.Object2dAddChildOptions{Child: osb.Node2dAsNode2dChild(&lineModel)})
+
+	withLine, _, err := withSprite.AddChild(ctx, options.Object2dAddChildOptions{
+		Child: osb.Node2dAsNode2dChild(&lineModel),
+	})
+
 	if err != nil {
 		panic(err)
 	}
-	withTriangle, _, err := withLine.AddChild(ctx, options.Object2dAddChildOptions{Child: osb.Node2dAsNode2dChild(&triangleModel)})
+
+	withTriangle, _, err := withLine.AddChild(ctx, options.Object2dAddChildOptions{
+		Child: osb.Node2dAsNode2dChild(&triangleModel),
+	})
+
 	if err != nil {
 		panic(err)
 	}
-	withChildren, _, err := withTriangle.AddChild(ctx, options.Object2dAddChildOptions{Child: osb.Node2dAsNode2dChild(&meshModel)})
+
+	withChildren, _, err := withTriangle.AddChild(ctx, options.Object2dAddChildOptions{
+		Child: osb.Node2dAsNode2dChild(&meshModel),
+	})
+
 	if err != nil {
 		panic(err)
 	}
@@ -91,6 +144,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+
 	var scene osb.Scene
 	scene.SetScene2d(sceneValue)
 	baked, _, err := sb.GenerateScene(ctx, options.SceneGenerateOptions{Scene: scene})
@@ -103,6 +157,7 @@ func main() {
 			"triangle": triangleModel.Triangle.IsSet(),
 			"mesh":     meshModel.Mesh.IsSet(),
 		},
+
 		"layers": len(baked.Layers),
 		"range":  timeRange,
 	})

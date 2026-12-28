@@ -26,6 +26,7 @@ public static class FullPipeline
     {
         StoryboardModel storyboard = AngelicLayer.BuildAngelicLayer();
         DiagnosticReport report = Diagnostics.DiagnoseStoryboard(storyboard);
+
         OptimizeResult exported = Optimize.OptimizeStoryboard(
             new OptimizeStoryboardOptions
             {
@@ -34,6 +35,7 @@ public static class FullPipeline
                 ExportSettings = new ExportSettings(useFloatForTime: false, numberPrecision: 4),
             }
         );
+
         ParseOsbResult parsed = Parsing.ParseOsb(exported.Osb);
 
         string rootDir = ExampleHelpers.CreateTempRoot("full-pipeline");
@@ -49,7 +51,12 @@ public static class FullPipeline
                     layers = storyboard.Layers.Count,
                     sprites = storyboard.Layers.Sum(layer => layer.Sprites.Count),
                     parsedSprites = parsed.SpriteCount,
-                    diagnostics = new { errors = report.ErrorCount, warnings = report.WarningCount },
+                    diagnostics = new
+                    {
+                        errors = report.ErrorCount,
+                        warnings = report.WarningCount,
+                    },
+
                     commandsBefore = exported.Stats.CommandsBefore,
                     commandsAfter = exported.Stats.CommandsAfter,
                     bytes,

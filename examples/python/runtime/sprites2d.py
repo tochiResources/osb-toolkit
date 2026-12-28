@@ -18,10 +18,12 @@ from osbtk.client import (
     Object2d,
     Scene2d as Scene2dClient,
 )
+
 from osbtk.client.options import (
     Node2dCreateOptions,
     Object2dStateOptions,
 )
+
 from osbtk.models import (
     Node2d,
     Object2d as Object2dModel,
@@ -32,10 +34,23 @@ from osbtk.models import (
 
 def main() -> None:
     with Scene2dClient() as scene_client:
+        # Every 2D object is created on a 2D layer and baked into storyboard sprites.
         sprite2d = scene_client.get_layer2d("main").create_sprite("sb/dot.png", OsbOrigin.CENTRE)
-        triangle2d = scene_client.get_layer2d("main").create_triangle("sb/tri.png", [100, 100], OsbOrigin.TOPLEFT)
-        line2d = scene_client.get_layer2d("main").create_line("sb/line.png", [100, 100], OsbOrigin.CENTRELEFT)
-        mesh2d = scene_client.get_layer2d("main").create_mesh("sb/mesh.png", OsbOrigin.TOPLEFT, bitmapSize=[100, 100])
+
+        # Triangles, lines and meshes are drawn with stretched sprites.
+        triangle2d = scene_client.get_layer2d("main").create_triangle(
+            "sb/tri.png", [100, 100], OsbOrigin.TOPLEFT
+        )
+
+        line2d = scene_client.get_layer2d("main").create_line(
+            "sb/line.png", [100, 100], OsbOrigin.CENTRELEFT
+        )
+
+        mesh2d = scene_client.get_layer2d("main").create_mesh(
+            "sb/mesh.png", OsbOrigin.TOPLEFT, bitmapSize=[100, 100]
+        )
+
+        # Nodes group objects and pass their transform on to their children.
         node2d = scene_client.create_node(
             Node2dCreateOptions(layer=OsbLayer.FOREGROUND, name="root")
         )

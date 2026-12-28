@@ -17,8 +17,6 @@ public final class Origin {
     private Origin() {}
 
     public static void main(String[] args) throws Exception {
-
-
         Map<String, Object> results =
                 Examples.map(
                         "call",
@@ -36,6 +34,7 @@ public final class Origin {
                                                                 100.0,
                                                                 "height",
                                                                 100.0))),
+
                         "getOriginVector",
                                 moe.tochi.osbtk.client.core.Origin.getOriginVector(
                                         OriginGetOriginVectorOptions.builder()
@@ -43,6 +42,7 @@ public final class Origin {
                                                 .width(100.0)
                                                 .height(100.0)
                                                 .build()),
+
                         "inScreenBounds",
                                 moe.tochi.osbtk.client.core.Origin.inScreenBounds(
                                         OriginInScreenBoundsOptions.builder()
@@ -51,6 +51,7 @@ public final class Origin {
                                                 .rotation(0.0)
                                                 .origin(new Vector2().x(50.0).y(50.0))
                                                 .build()),
+
                         "resolveAnchor",
                                 moe.tochi.osbtk.client.core.Origin.resolveAnchor(
                                         OriginResolveAnchorOptions.builder()
@@ -59,6 +60,7 @@ public final class Origin {
                                                 .width(100.0)
                                                 .height(100.0)
                                                 .build()),
+
                         "resolveAnchor3d",
                                 moe.tochi.osbtk.client.core.Origin.resolveAnchor3d(
                                         OriginResolveAnchor3dOptions.builder()

@@ -28,14 +28,15 @@ public final class Orientation {
     private Orientation() {}
 
     public static void main(String[] args) throws Exception {
-
         SpriteOrientation orientation =
                 new SpriteOrientation(
                         new SpriteOrientationLegacy()
                                 .mode(SpriteOrientationLegacy.ModeEnum.LEGACY)
                                 .axis(LegacyAxis.UNIT_X));
+
         ResolvedSpriteOutput resolved =
-                moe.tochi.osbtk.client.libraries.Orientation.resolve(orientation, Examples.cameraContext());
+                moe.tochi.osbtk.client.libraries.Orientation.resolve(
+                        orientation, Examples.cameraContext());
 
         System.out.println(
                 Examples.map(

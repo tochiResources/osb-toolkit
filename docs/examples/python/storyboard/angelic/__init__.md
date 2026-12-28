@@ -24,16 +24,19 @@ import tempfile
 from pathlib import Path
 
 import helpers  # noqa: F401  (adds packages/python to sys.path)
+
 from osbtk import (
     Generator,
     StoryboardField,
     StoryboardOptions,
     create_storyboard,
 )
+
 from osbtk.models import OsbLayer, Storyboard, StoryboardLayer
 
 from .abstract3d import add_abstract_3d
 from .beatmap import MAPSET_DIRECTORY
+
 from .effects import (
     add_hitobject_follow,
     add_hitobject_highlight,
@@ -43,6 +46,7 @@ from .effects import (
     add_pulses,
     add_trademark,
 )
+
 from .effects.particles import (
     FEATHER_A,
     FEATHER_B,
@@ -51,6 +55,7 @@ from .effects.particles import (
     SLOW_OPTIONS,
     add_particle_effect,
 )
+
 from .particles3d import add_particles_3d
 
 GENERATED_MAPSET_DIRECTORY = Path(tempfile.gettempdir()) / "osbtk-angelic-layer"
@@ -97,6 +102,7 @@ def build_angelic_layer() -> Storyboard:
 
         live = generator.storyboard()
         parts = [live, particle3d, abstract]
+
         order = [
             OsbLayer.BACKGROUND,
             OsbLayer.FAIL,
@@ -104,8 +110,10 @@ def build_angelic_layer() -> Storyboard:
             OsbLayer.FOREGROUND,
             OsbLayer.OVERLAY,
         ]
+
         sprites_by_layer: dict[OsbLayer, list] = {layer: [] for layer in order}
         samples_by_layer: dict[OsbLayer, list] = {layer: [] for layer in order}
+
         for part in parts:
             for layer in part.layers:
                 sprites_by_layer[layer.osb_layer].extend(layer.sprites)
@@ -121,6 +129,7 @@ def build_angelic_layer() -> Storyboard:
             )
             for index, osb_layer in enumerate(order)
         ]
+
         return Storyboard(layers=layers)
 
     return create_storyboard(

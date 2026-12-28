@@ -36,20 +36,28 @@ public static class Parsing
         try
         {
             Beatmap beatmap = tochiRes.osbTK.Client.Core.Parsing.ParseOsu(ExampleHelpers.Osu);
-            ParseOsbResult parsedOsb = tochiRes.osbTK.Client.Core.Parsing.ParseOsb(ExampleHelpers.Osb);
+
+            ParseOsbResult parsedOsb = tochiRes.osbTK.Client.Core.Parsing.ParseOsb(
+                ExampleHelpers.Osb
+            );
+
             PointListResult simplified = tochiRes.osbTK.Client.Core.Curve.Simplify(
                 [
                     new Vector2(0, 0),
                     new Vector2(1, 0.05),
                     new Vector2(2, 0),
                 ],
+
                 0.1
             );
+
             ExportOsuResult exportedOsu = tochiRes.osbTK.Client.Libraries.IO.ExportOsu(beatmap);
+
             object exportArchive = ExampleHelpers.Attempt(
                 "IO.exportOsz",
                 () => tochiRes.osbTK.Client.Libraries.IO.ExportOsz(oszPath, [osuPath])
             );
+
             object importArchive = ExampleHelpers.Attempt(
                 "IO.importOsz",
                 () => tochiRes.osbTK.Client.Libraries.IO.ImportOsz(oszPath, oszDir)

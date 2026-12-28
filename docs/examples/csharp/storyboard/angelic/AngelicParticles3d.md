@@ -48,6 +48,7 @@ internal static class AngelicParticles3d
         // ## Backdrop
 
         generator.Seed(5);
+
 const double startTime = 117249;
 const double endTime = 204522;
 const int depth = 50000;
@@ -55,10 +56,12 @@ const int count = 700;
 Layer2d layer = generator.GetLayer2d("particles 3d", OsbLayer.Background);
 Sprite2d bg = layer.CreateSprite("sb/pixel.png", OsbOrigin.Centre);
 bg.Move(0, new Vector2(320, 240));
+
 bg.ScaleVec(
     startTime,
     new Vector2(StoryboardField.WidthWidescreen, StoryboardField.Height)
 );
+
 bg.Color(startTime, Color4.Black);
 bg.Fade(startTime, startTime + 150, 0, 1);
 bg.Fade(startTime + 150, endTime, 1, 1);
@@ -83,6 +86,7 @@ generator.Seed(5);
             (179067, -(depth * 2)),
             (endTime, depth * 10),
         ];
+
         double duration = endTime - startTime;
         List<Keyframe3> parentPosition =
         [
@@ -95,6 +99,7 @@ generator.Seed(5);
                 ]
             )),
         ];
+
         List<Keyframe3> parentRotation =
         [
             new Keyframe3(startTime, [0, 0, CoreMath.Radians(70)]),
@@ -109,10 +114,12 @@ generator.Seed(5);
                 Layer = OsbLayer.Background,
             }
         );
+
         for (int index = 0; index < parentPosition.Count - 1; index++)
         {
             Keyframe3 a = parentPosition[index];
             Keyframe3 b = parentPosition[index + 1];
+
             parent.Move(
                 a.Time,
                 b.Time,
@@ -120,6 +127,7 @@ generator.Seed(5);
                 new Vector3(b.Value[0], b.Value[1], b.Value[2])
             );
         }
+
         for (int index = 0; index < parentRotation.Count - 1; index++)
         {
             Keyframe3 a = parentRotation[index];
@@ -135,7 +143,9 @@ generator.Seed(5);
             "particles 3d",
             OsbLayer.Background
         );
+
         List<Node3dChild> children = [];
+
         void Particles(
             double start,
             double initialDepthMin,
@@ -143,6 +153,7 @@ generator.Seed(5);
             double particlesFadeIn,
             int particleCount
         )
+
         {
             for (int index = 0; index < particleCount; index++)
             {
@@ -156,6 +167,7 @@ generator.Seed(5);
                         [scaleValue * endFactor, scaleValue * endFactor]
                     ),
                 ];
+
                 double opacityTime =
                     start
                     + particlesFadeIn
@@ -165,12 +177,15 @@ generator.Seed(5);
                             (int)(particlesFadeIn * 4)
                         )
                         .Value;
+
                 double opacityValue = generator.Random(0.7, 1);
                 double positionX = generator.RandomInt(-3000, 3000).Value;
                 double positionY = generator.RandomInt(-3000, 3000).Value;
+
                 double positionZ = generator
                     .RandomInt((int)initialDepthMin, (int)initialDepthMax)
                     .Value;
+
                 List<Keyframe1> opacity =
                 [
                     new Keyframe1(start, 0),
@@ -185,12 +200,14 @@ generator.Seed(5);
                         Additive = true,
                     }
                 );
+
                 ((Object3d)child.Value).RotationMode = LegacyAxis.Fixed;
                 child.Move(start, new Vector3(positionX, positionY, positionZ));
                 for (int key = 0; key < scale.Count - 1; key++)
                 {
                     Keyframe2 a = scale[key];
                     Keyframe2 b = scale[key + 1];
+
                     child.ScaleVec(
                         a.Time,
                         b.Time,
@@ -198,6 +215,7 @@ generator.Seed(5);
                         new Vector3(b.Value[0], b.Value[1], 1)
                     );
                 }
+
                 for (int key = 0; key < opacity.Count - 1; key++)
                 {
                     Keyframe1 a = opacity[key];
@@ -208,6 +226,7 @@ generator.Seed(5);
                 Node3dModel childModel = ExampleHelpers.AsModel<Node3dModel>(
                     child.Value
                 );
+
                 children.Add(childModel);
             }
         }
@@ -229,27 +248,34 @@ generator.Seed(5);
         {
             root = root.AddChildren(children.GetRange(1, children.Count - 1));
         }
+
         Node3dModel rootModel = ExampleHelpers.AsModel<Node3dModel>(root.Value);
+
         WorldRuntime sceneWorld = world.AddScene(
             new SceneModel(scene3d: new Scene3dModel([rootModel]))
         );
+
         Camera3dRuntime camera = generator.CreateCamera3d(
             new GeneratorCamera3dCreateOptions { Name = "particles camera" }
         );
+
         Camera3dModel cameraModel = (Camera3dModel)camera.Value;
         cameraModel.Position =
         [
             new Keyframe3(startTime, [0, 0, 4000]),
             new Keyframe3(endTime, [0, 0, 4000]),
         ];
+
         cameraModel.NearClip = [new Keyframe1(startTime, 500)];
         cameraModel.NearFade = [new Keyframe1(startTime, 1000)];
         cameraModel.FarFade = [new Keyframe1(startTime, 249500)];
         cameraModel.FarClip = [new Keyframe1(startTime, 250000)];
         cameraModel.Resolution = [1366, 768];
+
         WorldRuntime withCamera = sceneWorld.AddCamera(
             new SceneCameraValue(camera3d: cameraModel)
         );
+
         return withCamera.Generate(
             new BakeOptions(
                 startTime: startTime,

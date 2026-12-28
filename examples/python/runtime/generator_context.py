@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from helpers import attempt, create_temp_root, remove_tree, write_text, write_wav
 
 from osbtk import Generator, StoryboardOptions, create_storyboard
+
 from osbtk.client.options import (
     FftFrequencyOptions,
     GeneratorContextOptions,
@@ -35,6 +36,8 @@ def main() -> None:
 
     def run_example(sb: Generator) -> None:
         generator = sb
+
+        # The context names the effect and sets its folders, threading and random seed.
         context = generator.configure_context(
             GeneratorContextOptions(
                 name="ExampleEffect",
@@ -46,25 +49,35 @@ def main() -> None:
                 mapsetPath=str(root),
             )
         )
+
         info = generator.context_info()
+
+        # Log lines are collected on the generator and can be read back or replaced.
         generator.log("runtime example")
         generator.log(TextRequestOptions(text="second line"))
         log_text = generator.log_text()
         generator.set_log(TextRequestOptions(text="reset"))
+
+        # Declare files the effect depends on, so a watcher can rebuild it when they change.
         generator.add_dependency("dep.txt")
         watched = generator.is_watched("dep.txt")
+
+        # Seeded random numbers: the same seed always gives the same sequence.
         seeded = generator.seed(RandomSeedOptions(seed=123))
         seed = generator.random_seed()
         random_value = generator.random(RandomOptions(max=10, min=0))
         random_int = generator.random_int(RandomIntOptions(max=10, min=0))
+
+        # Load the audio track and sample its spectrum (FFT) at a time.
         audio_duration = attempt(
             "Generator.loadAudio",
             lambda: generator.load_audio(PathOptions(path=str(wav_path))),
         )
+
         fft = generator.get_fft(GetFftOptions(time=0, magnitudes=4))
-        fft_frequency = generator.get_fft_frequency(
-            FftFrequencyOptions(customFrequency=800)
-        )
+        fft_frequency = generator.get_fft_frequency(FftFrequencyOptions(customFrequency=800))
+
+        # Read a file relative to the project folder.
         project_text = attempt(
             "Generator.readProjectFile",
             lambda: generator.read_project_file(PathOptions(path=str(project_file))),
@@ -92,9 +105,7 @@ def main() -> None:
         )
 
     try:
-        create_storyboard(
-            StoryboardOptions(width=640, height=480), run_example
-        )
+        create_storyboard(StoryboardOptions(width=640, height=480), run_example)
     finally:
         remove_tree(root)
 

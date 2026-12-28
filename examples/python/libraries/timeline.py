@@ -15,17 +15,37 @@ from helpers import STATELESS
 
 from osbtk.api import TimelineAPI
 from osbtk.client import Timeline
-from osbtk.client.options import HelperOptions, TimelineAddOptions, TimelineAllClipsOptions, TimelineChildCountOptions, TimelineClipCountOptions, TimelineDurationOptions, TimelineFlushOptions, TimelineGroupOptions, TimelineMergeOptions, TimelineRepeatOptions, TimelineReverseOptions, TimelineScaleOptions, TimelineShiftOptions, TimelineSliceOptions, TimelineStaggerOptions, TimelineTimeRangeOptions
+
+from osbtk.client.options import (
+    HelperOptions,
+    TimelineAddOptions,
+    TimelineAllClipsOptions,
+    TimelineChildCountOptions,
+    TimelineClipCountOptions,
+    TimelineDurationOptions,
+    TimelineFlushOptions,
+    TimelineGroupOptions,
+    TimelineMergeOptions,
+    TimelineRepeatOptions,
+    TimelineReverseOptions,
+    TimelineScaleOptions,
+    TimelineShiftOptions,
+    TimelineSliceOptions,
+    TimelineStaggerOptions,
+    TimelineTimeRangeOptions,
+)
 
 
 def main() -> None:
     timeline_client = Timeline
+
     channel = {
         "keys": [
             {"time": 0, "value": [0, 0]},
             {"time": 1000, "value": [100, 50]},
         ]
     }
+
     timeline = {
         "clips": [
             {
@@ -40,6 +60,7 @@ def main() -> None:
             {"start": 200, "channel": channel},
         ]
     }
+
     results = {
         "add": timeline_client.add(
             TimelineAddOptions(timeline=timeline, channel=channel, start=500)
@@ -50,26 +71,14 @@ def main() -> None:
         "duration": timeline_client.duration(TimelineDurationOptions(timeline=timeline)),
         "flush": timeline_client.flush(TimelineFlushOptions(timeline=timeline)),
         "group": timeline_client.group(TimelineGroupOptions(timeline=timeline, child=timeline)),
-        "merge": timeline_client.merge(
-            TimelineMergeOptions(timeline=timeline, other=timeline)
-        ),
+        "merge": timeline_client.merge(TimelineMergeOptions(timeline=timeline, other=timeline)),
         "create": timeline_client.new(),
-        "repeat": timeline_client.repeat(
-            TimelineRepeatOptions(timeline=timeline, count=2)
-        ),
+        "repeat": timeline_client.repeat(TimelineRepeatOptions(timeline=timeline, count=2)),
         "reverse": timeline_client.reverse(TimelineReverseOptions(timeline=timeline)),
-        "scale": timeline_client.scale(
-            TimelineScaleOptions(timeline=timeline, factor=2)
-        ),
-        "shift": timeline_client.shift(
-            TimelineShiftOptions(timeline=timeline, delta=100)
-        ),
-        "slice": timeline_client.slice(
-            TimelineSliceOptions(timeline=timeline, start=0, end=100)
-        ),
-        "stagger": timeline_client.stagger(
-            TimelineStaggerOptions(timeline=timeline, step=100)
-        ),
+        "scale": timeline_client.scale(TimelineScaleOptions(timeline=timeline, factor=2)),
+        "shift": timeline_client.shift(TimelineShiftOptions(timeline=timeline, delta=100)),
+        "slice": timeline_client.slice(TimelineSliceOptions(timeline=timeline, start=0, end=100)),
+        "stagger": timeline_client.stagger(TimelineStaggerOptions(timeline=timeline, step=100)),
         "timeRange": timeline_client.time_range(TimelineTimeRangeOptions(timeline=timeline)),
         "call": timeline_client.call(
             HelperOptions(name="timeline.durationOf", input={"timeline": timeline})

@@ -24,7 +24,9 @@ def main() -> None:
     projection = SpriteProjection.from_json(
         json.dumps({"mode": "grid", "slicesX": 2, "slicesY": 2})
     )
+
     subdivision = Subdivision
+
     subdivided = attempt(
         "Subdivision.sprite",
         lambda: subdivision.sprite(
@@ -40,9 +42,7 @@ def main() -> None:
     print(
         {
             "subdivided": (
-                subdivided["unavailable"]
-                if isinstance(subdivided, dict)
-                else len(subdivided.cells)
+                subdivided["unavailable"] if isinstance(subdivided, dict) else len(subdivided.cells)
             )
         }
     )

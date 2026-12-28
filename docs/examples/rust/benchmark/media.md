@@ -40,31 +40,37 @@ fn positive_arg(args: &[String], index: usize, fallback: f64) -> f64 {
 
 fn median(action: &mut dyn FnMut() -> Result<(), String>, runs: usize) -> Result<f64, String> {
     let mut times = Vec::with_capacity(runs.max(1));
+
     for _ in 0..runs.max(1) {
         let started = Instant::now();
         action()?;
         times.push(started.elapsed().as_secs_f64() * 1000.0);
     }
+
     times.sort_by(f64::total_cmp);
     Ok(times[times.len() / 2])
 }
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+
     if args.len() < 5 {
         eprintln!("usage: media_benchmark <osb> <mapsetDir> <osu> <outputBase> [seconds] [runs]");
         std::process::exit(2);
     }
+
     let osb_path = &args[1];
     let mapset_dir = &args[2];
     let osu_path = &args[3];
     let output_base = &args[4];
     let seconds = positive_arg(&args, 5, 15.0);
+
     let runs = args
         .get(6)
         .and_then(|value| value.parse::<usize>().ok())
         .unwrap_or(1)
         .max(1);
+
     if let Err(error) = run(osb_path, mapset_dir, osu_path, output_base, seconds, runs) {
         eprintln!("{error}");
         std::process::exit(1);
@@ -81,20 +87,25 @@ fn run(
 ) -> Result<(), String> {
     let osb = std::fs::read_to_string(osb_path).map_err(|error| error.to_string())?;
     let osu = std::fs::read_to_string(osu_path).map_err(|error| error.to_string())?;
+
     let beatmap = Parsing::parse_osu(TextRequestOptions {
         text: osu,
         ..Default::default()
     })
     .map_err(|error| format!("parse beatmap: {error}"))?;
+
     let preview_ms = beatmap
         .preview_time
         .filter(|value| value.is_finite() && *value >= 0.0)
         .unwrap_or(0.0);
+
     let preview_seconds = preview_ms / 1000.0;
     let end = preview_seconds + seconds;
+
     if let Some(parent) = Path::new(output_base).parent() {
         std::fs::create_dir_all(parent).map_err(|error| error.to_string())?;
     }
+
     let video_path = format!("{output_base}.mp4");
     let gif_path = format!("{output_base}.gif");
     let frames_dir = format!("{output_base}-frames");
@@ -131,11 +142,14 @@ fn run(
         embed_thumbnail: Some(false),
         ..Default::default()
     };
+
     let mut video_duration = 0.0;
+
     let video_ms = median(
         &mut || {
             let info = Media::export_storyboard_video(video_options.clone())
                 .map_err(|error| format!("video: {error}"))?;
+
             video_duration = info.duration;
             Ok(())
         },
@@ -150,11 +164,14 @@ fn run(
         end: Some(end),
         ..video_options.clone()
     };
+
     let mut gif_duration = 0.0;
+
     let gif_ms = median(
         &mut || {
             let info = Media::export_storyboard_gif(gif_options.clone())
                 .map_err(|error| format!("gif: {error}"))?;
+
             gif_duration = info.duration;
             Ok(())
         },
@@ -169,11 +186,14 @@ fn run(
         end: Some(end),
         ..video_options.clone()
     };
+
     let mut frame_count = 0i32;
+
     let frames_ms = median(
         &mut || {
             let result = Media::export_storyboard_frames(frames_options.clone())
                 .map_err(|error| format!("frames: {error}"))?;
+
             frame_count = result.count;
             Ok(())
         },
@@ -181,11 +201,13 @@ fn run(
     )?;
 
     let mut json = String::from("{");
+
     write!(
         json,
         "\"previewTimeMs\":{preview_ms},\"startSeconds\":{preview_seconds},\"clipSeconds\":{seconds}"
     )
     .unwrap();
+
     write!(
         json,
         ",\"video\":{{\"ms\":{video_ms:.1},\"duration\":{video_duration:.3},\"frames\":{},\"width\":{video_width},\"height\":{video_height},\"fps\":{video_fps},\"path\":{}}}",
@@ -193,12 +215,14 @@ fn run(
         serde_json::to_string(&video_path).unwrap()
     )
     .unwrap();
+
     write!(
         json,
         ",\"gif\":{{\"ms\":{gif_ms:.1},\"duration\":{gif_duration:.3},\"width\":{gif_width},\"height\":{gif_height},\"fps\":{gif_fps},\"path\":{}}}",
         serde_json::to_string(&gif_path).unwrap()
     )
     .unwrap();
+
     write!(
         json,
         ",\"framesExport\":{{\"ms\":{frames_ms:.1},\"count\":{frame_count},\"width\":{frames_width},\"height\":{frames_height},\"fps\":{frames_fps},\"path\":{}}}",

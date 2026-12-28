@@ -29,6 +29,7 @@ int main() {
             // The generated C++ option struct stores `projection` as a string;
             // send the tagged projection object directly through the public bridge.
             const std::string out_dir = temp.file("procedural");
+
             const std::string request =
                 "{\"op\":\"Procedural.generate\",\"anchor\":[0.5,0.5],"
                 "\"bitmapSize\":{\"x\":100,\"y\":100},\"context\":" +
@@ -37,10 +38,13 @@ int main() {
                 "\"sourcePath\":" +
                 osbtk::sdk::detail::quote(shape_output) +
                 ",\"outDir\":" + osbtk::sdk::detail::quote(out_dir) + "}";
+
             const osbtk::sdk::Json result = osbtk::sdk::detail::parse_json(lib.exec(request));
+
             if (const osbtk::sdk::Json* error = result.find("error"); error != nullptr) {
                 throw std::runtime_error("osbtk: " + error->string());
             }
+
             return static_cast<int>(result.at("cells").array().size());
         });
 
@@ -53,5 +57,6 @@ int main() {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }

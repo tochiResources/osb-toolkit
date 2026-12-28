@@ -14,12 +14,12 @@ Live 2D effects for the Angelic Layer storyboard pipeline.
 Source: [`examples/typescript/storyboard/angelic/effects/index.ts`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/typescript/storyboard/angelic/effects/index.ts)
 
 ```ts
-export { addHitobjectFollow } from "./hitobject-follow";
-export { addHitobjectHighlight } from "./hitobject-highlight";
-export { addLyrics } from "./lyrics";
-export { addMain } from "./main";
-export { addParticleEffect } from "./particles";
-export { addPhyllotaxis } from "./phyllotaxis";
-export { addPulses } from "./pulses";
-export { addTrademark } from "./trademark";
+export { addHitobjectFollow } from './hitobject-follow';
+export { addHitobjectHighlight } from './hitobject-highlight';
+export { addLyrics } from './lyrics';
+export { addMain } from './main';
+export { addParticleEffect } from './particles';
+export { addPhyllotaxis } from './phyllotaxis';
+export { addPulses } from './pulses';
+export { addTrademark } from './trademark';
 ```

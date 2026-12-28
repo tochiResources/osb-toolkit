@@ -30,7 +30,10 @@ int main() {
         osbtk::osb_client::Layer2dSpriteCreateOptions sprite_options;
         sprite_options.texture_path = "sb/dot.png";
         sprite_options.origin = osbtk::sdk::OsbOrigin::Centre;
-        const osbtk::osb_client::Sprite2d sprite = scene.get_layer2d("main").create_sprite(sprite_options);
+
+        const osbtk::osb_client::Sprite2d sprite = scene.get_layer2d(
+            "main"
+        ).create_sprite(sprite_options);
 
         osbtk::osb_client::Layer2dLineCreateOptions line_options;
         line_options.texture_path = "sb/line.png";
@@ -42,7 +45,10 @@ int main() {
         triangle_options.texture_path = "sb/tri.png";
         triangle_options.origin = osbtk::sdk::OsbOrigin::TopLeft;
         triangle_options.bitmap_size = std::vector<double>{100.0, 100.0};
-        const osbtk::osb_client::Triangle2d triangle = scene.get_layer2d("main").create_triangle(triangle_options);
+
+        const osbtk::osb_client::Triangle2d triangle = scene.get_layer2d(
+            "main"
+        ).create_triangle(triangle_options);
 
         osbtk::osb_client::Layer2dMeshCreateOptions mesh_options;
         mesh_options.texture_path = "sb/mesh.png";
@@ -96,15 +102,26 @@ int main() {
                 examples::print_field("line", line.value().find("line") != nullptr);
                 examples::print_field("triangle", triangle.value().find("triangle") != nullptr);
                 examples::print_field("mesh", mesh.value().find("mesh") != nullptr);
-                examples::print_field("withSprite", with_sprite.value().find("children") != nullptr);
+
+                examples::print_field(
+                    "withSprite",
+                    with_sprite.value().find("children") != nullptr
+                );
+
                 examples::print_field("withLine", with_line.value().find("children") != nullptr);
-                examples::print_field("layers", static_cast<int>(baked.at("layers").array().size()));
+
+                examples::print_field(
+                    "layers",
+                    static_cast<int>(baked.at("layers").array().size())
+                );
+
                 examples::print_field("range", range);
             });
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }
 ```

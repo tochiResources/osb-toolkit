@@ -37,14 +37,17 @@ def main() -> None:
     try:
         beatmap = client.parsing.parse_osu(OSU)
         parsed_osb = client.parsing.parse_osb(OSB)
+
         simplified = client.curve.simplify(
             [Vector2(x=0, y=0), Vector2(x=1, y=0.05), Vector2(x=2, y=0)], 0.1
         )
+
         exported_osu = client.io.export_osu(beatmap)
         # Archives pack and unpack mapset files.
         export_archive = attempt(
             "IO.exportOsz", lambda: client.io.export_osz(str(osz_path), [str(osu_path)])
         )
+
         import_archive = attempt(
             "IO.importOsz", lambda: client.io.import_osz(str(osz_path), str(osz_dir))
         )

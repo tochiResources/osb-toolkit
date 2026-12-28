@@ -37,6 +37,7 @@ public static class ExampleHelpers
         Sprite,Foreground,Centre,"sb/dot.png",320,240
          F,0,0,1000,0,1
          M,0,0,1000,320,240,420,240
+
         """;
 
     public static Color4 Rgb => Color4.FromRgb(1, 0.5, 0.25);
@@ -58,6 +59,7 @@ public static class ExampleHelpers
                 resolutionScale: 1,
                 viewProjection: Identity
             ),
+
             rotationXyz: Vector3.Zero,
             spriteScale: Vector2.One,
             w: 1,
@@ -80,13 +82,16 @@ public static class ExampleHelpers
             {
                 return candidate;
             }
+
             current = Directory.GetParent(current)?.FullName;
         }
+
         string fromWorkingDirectory = Path.GetFullPath(relative);
         if (Directory.Exists(fromWorkingDirectory))
         {
             return fromWorkingDirectory;
         }
+
         throw new DirectoryNotFoundException(
             $"Storyboard fixture mapset '{mapset}' was not found under fixtures/storyboards."
         );
@@ -120,6 +125,7 @@ public static class ExampleHelpers
                 @" @ [0-9A-Fa-f]+",
                 " @ <addr>"
             );
+
             return new Dictionary<string, string> { ["unavailable"] = $"{label}: {message}" };
         }
     }
@@ -132,6 +138,7 @@ public static class ExampleHelpers
         {
             Directory.Delete(root, recursive: true);
         }
+
         Directory.CreateDirectory(root);
         return root;
     }

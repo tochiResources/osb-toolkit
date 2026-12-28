@@ -73,6 +73,7 @@ int main() {
                 ",\"info\":" +
                 osbtk::sdk::detail::number(info.at("width").number()) +
                 ",\"atlas\":" + osbtk::osb_client::detail::encode_json(packed) + "}";
+
             return osbtk::sdk::detail::parse_json(summary);
         });
 
@@ -85,6 +86,7 @@ int main() {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }
 ```

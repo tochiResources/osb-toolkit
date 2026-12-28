@@ -1243,15 +1243,16 @@ dependencies = [
 
 [[package]]
 name = "osb-ae"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "osb-core",
+ "smallvec",
  "thiserror",
 ]
 
 [[package]]
 name = "osb-api"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "osb-image",
  "osb-project",
@@ -1264,7 +1265,7 @@ dependencies = [
 
 [[package]]
 name = "osb-core"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "i_overlay",
  "js-sys",
@@ -1277,7 +1278,7 @@ dependencies = [
 
 [[package]]
 name = "osb-gameplay"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "image",
  "lzma-rs",
@@ -1288,7 +1289,7 @@ dependencies = [
 
 [[package]]
 name = "osb-gpu"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "bytemuck",
  "pollster",
@@ -1297,7 +1298,7 @@ dependencies = [
 
 [[package]]
 name = "osb-image"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "image",
  "osb-core",
@@ -1307,7 +1308,7 @@ dependencies = [
 
 [[package]]
 name = "osb-image-gen"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "ab_glyph",
  "exr",
@@ -1323,7 +1324,7 @@ dependencies = [
 
 [[package]]
 name = "osb-media"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "craft-audio",
  "craft-audio-dsp",
@@ -1342,7 +1343,7 @@ dependencies = [
 
 [[package]]
 name = "osb-native"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "osb-ae",
  "osb-api",
@@ -1362,7 +1363,7 @@ dependencies = [
 
 [[package]]
 name = "osb-project"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "flate2",
  "osb-core",
@@ -1377,7 +1378,7 @@ dependencies = [
 
 [[package]]
 name = "osb-runtime"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "image",
  "osb-ae",
@@ -1387,6 +1388,7 @@ dependencies = [
  "rustfft",
  "serde",
  "serde_json",
+ "smallvec",
  "thiserror",
  "utoipa",
  "zip",
@@ -1394,7 +1396,7 @@ dependencies = [
 
 [[package]]
 name = "osb-scriptgen"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "osb-runtime",
  "serde",
@@ -1404,7 +1406,7 @@ dependencies = [
 
 [[package]]
 name = "osb-sdk"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "osb-ae",
  "osb-core",
@@ -1425,7 +1427,7 @@ dependencies = [
 
 [[package]]
 name = "osb-sqlite"
-version = "0.17.0"
+version = "0.18.0"
 dependencies = [
  "libsqlite3-sys",
  "osb-core",

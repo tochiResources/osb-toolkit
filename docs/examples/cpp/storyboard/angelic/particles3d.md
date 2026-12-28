@@ -29,7 +29,6 @@ Source: [`examples/cpp/storyboard/angelic/particles3d.hpp`](https://github.com/t
 #include "beatmap.hpp"
 
 namespace examples::angelic {
-
 using osbtk::osb_client::BakeOptions;
 using osbtk::osb_client::Camera3dModel;
 using osbtk::osb_client::Generator;
@@ -65,17 +64,21 @@ inline osbtk::sdk::Json addParticles3D(Generator& generator, World& world) {
     Layer layer = generator.get_layer("particles 3d", OsbLayer::Background);
     Sprite bg = layer.create_sprite("sb/pixel.png", OsbOrigin::Centre);
     bg.command(CommandRequestKind::Move, start_time, Vector2{320.0, 240.0});
+
     bg.command(CommandRequestKind::ScaleVec, start_time,
        Vector2{osbtk::osb_client::StoryboardField::WidthWidescreen,
                osbtk::osb_client::StoryboardField::Height});
+
     bg.command(CommandRequestKind::Color, start_time, BLACK);
     bg.command(CommandRequestKind::Fade, start_time, start_time + 150.0, 0.0, 1.0);
     bg.command(CommandRequestKind::Fade, start_time + 150.0, end_time, 1.0, 1.0);
     Sprite overlay = layer.create_sprite("sb/highlight.png", OsbOrigin::Centre);
     overlay.command(CommandRequestKind::Move, start_time, Vector2{320.0, 240.0});
     overlay.command(CommandRequestKind::Scale, start_time, 1.2);
+
     overlay.command(CommandRequestKind::Color, start_time,
             Color4{0.06653965, 0.07356328, 0.07689026, 1.0});
+
     overlay.command(CommandRequestKind::Fade, start_time, start_time + 1500.0, 0.0, 0.6);
     overlay.command(CommandRequestKind::Fade, end_time, end_time + 500.0, 0.6, 0.0);
 
@@ -92,21 +95,26 @@ inline osbtk::sdk::Json addParticles3D(Generator& generator, World& world) {
         {179067.0, -static_cast<double>(depth) * 2.0},
         {end_time, static_cast<double>(depth) * 10.0},
     };
+
     const double duration = end_time - start_time;
     Node3dModel parent;
     parent.kind = "group";
     parent.layer = OsbLayer::Background;
     parent.name = "particle group";
     parent.position = std::vector<Keyframe3>{};
+
     for (const auto& [time, z] : parent_z_keys) {
         parent.position->push_back(
             {time,
              {0.0, Math::lerp(500.0, -500.0, (time - start_time) / duration), z}});
     }
+
     parent.rotation_x = std::vector<Keyframe1>{
         {start_time, 0.0}, {202704.0, 0.0}, {end_time, 0.0}};
+
     parent.rotation_y = std::vector<Keyframe1>{
         {start_time, 0.0}, {202704.0, 0.0}, {end_time, 0.0}};
+
     parent.rotation_z = std::vector<Keyframe1>{
         {start_time, Math::radians(70.0)},
         {202704.0, 0.0},
@@ -120,19 +128,25 @@ inline osbtk::sdk::Json addParticles3D(Generator& generator, World& world) {
                                int particle_count) {
         for (int index = 0; index < particle_count; ++index) {
             const double scale_value = generator.random(0.1, 0.6);
+
             const int end_factor = static_cast<int>(
                 generator.random_int(2, 5).at("value").number());
+
             const double fade_delay = static_cast<int>(
                 generator
                     .random_int(static_cast<int>(std::floor(particles_fade_in / 2.0)),
                                 particles_fade_in * 4)
                     .at("value")
                     .number());
+
             const double fade_opacity = generator.random(0.7, 1.0);
+
             const int x_value = static_cast<int>(
                 generator.random_int(-3000, 3000).at("value").number());
+
             const int y_value = static_cast<int>(
                 generator.random_int(-3000, 3000).at("value").number());
+
             const int z_value = static_cast<int>(
                 generator.random_int(initial_depth_min, initial_depth_max)
                     .at("value")
@@ -146,23 +160,28 @@ inline osbtk::sdk::Json addParticles3D(Generator& generator, World& world) {
             child.additive = true;
             child.rotation_mode = LegacyAxis::Fixed;
             child.use_distance_fade = true;
+
             child.position = std::vector<Keyframe3>{
                 {start,
                  {static_cast<double>(x_value), static_cast<double>(y_value),
                   static_cast<double>(z_value)}},
             };
+
             child.scale = std::vector<Keyframe3>{
                 {189976.0, {scale_value, scale_value, 1.0}},
                 {end_time,
                  {scale_value * end_factor, scale_value * end_factor, 1.0}},
             };
+
             child.opacity = std::vector<Keyframe1>{
                 {start, 0.0},
                 {start + particles_fade_in + fade_delay, fade_opacity},
             };
+
             parent.children->push_back(std::move(child));
         }
     };
+
     parent.children = std::vector<Node3dModel>{};
     particles(start_time, -depth, depth, 1000, count);
     particles(174976.0, depth, depth * 2, 200, count);
@@ -186,10 +205,12 @@ inline osbtk::sdk::Json addParticles3D(Generator& generator, World& world) {
 
     Camera3dModel camera_model;
     camera_model.name = "particles camera";
+
     camera_model.position = std::vector<Keyframe3>{
         {start_time, {0.0, 0.0, 4000.0}},
         {end_time, {0.0, 0.0, 4000.0}},
     };
+
     camera_model.near_clip = std::vector<Keyframe1>{{start_time, 500.0}};
     camera_model.near_fade = std::vector<Keyframe1>{{start_time, 1000.0}};
     camera_model.far_fade = std::vector<Keyframe1>{{start_time, 249500.0}};

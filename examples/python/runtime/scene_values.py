@@ -15,12 +15,14 @@ import helpers  # noqa: F401  (adds packages/python to sys.path)
 from helpers import as_model
 
 from osbtk import Generator
+
 from osbtk.client.options import (
     GeneratorCamera3dCreateOptions,
     Node3dCreateOptions,
     SceneCreateOptions,
     SceneGenerateOptions,
 )
+
 from osbtk.models import (
     Camera3d,
     Node2d,
@@ -35,10 +37,14 @@ from osbtk.models import (
 
 def main() -> None:
     with Generator() as generator:
+        # 2D layers create sprites, lines, triangles and meshes that are baked when the storyboard
+        # is generated.
         sprite = generator.get_layer2d("Foreground").create_sprite("sb/dot.png", OsbOrigin.CENTRE)
         line = generator.get_layer2d("Foreground").create_line("sb/line.png")
         triangle = generator.get_layer2d("Foreground").create_triangle("sb/tri.png")
         mesh = generator.get_layer2d("Foreground").create_mesh(name="mesh")
+
+        # Scene values: 3D nodes, a camera, a 2D scene and the world that hosts them.
         node = generator.create_node3d(Node3dCreateOptions(name="root"))
         camera = generator.create_camera3d(GeneratorCamera3dCreateOptions())
         scene2d = generator.create_scene2d(SceneCreateOptions())
@@ -52,6 +58,8 @@ def main() -> None:
         camera_model = as_model(Camera3d, camera.value)
         scene2d_model = as_model(Scene2d, scene2d.value)
         world_model = as_model(World, world.value)
+
+        # Bake a scene into storyboard sprites.
         generated_scene = generator.generate_scene(
             SceneGenerateOptions(
                 scene=Scene(

@@ -41,6 +41,7 @@ func main() {
 	centre := osb.OSBORIGIN_CENTRE
 	width := 100.0
 	height := 100.0
+
 	callResult := helpers.Attempt("Origin.call", func() (any, error) {
 		value, _, err := client.Origin.Call(ctx, options.HelperOptions{Name: "origin.resolveAnchor", Input: map[string]any{
 			"origin":       osb.OSBORIGIN_CENTRE,
@@ -48,21 +49,51 @@ func main() {
 			"width":        100.0,
 			"height":       100.0,
 		}})
+
 		return value, err
 	})
-	getOriginVector, _, err := client.Origin.GetOriginVector(ctx, options.OriginGetOriginVectorOptions{Origin: centre, Width: width, Height: height})
+
+	getOriginVector, _, err := client.Origin.GetOriginVector(
+		ctx,
+		options.OriginGetOriginVectorOptions{Origin: centre, Width: width, Height: height},
+	)
+
 	if err != nil {
 		panic(err)
 	}
-	inScreenBounds, _, err := client.Origin.InScreenBounds(ctx, options.OriginInScreenBoundsOptions{Origin: osb.Vector2{X: 50, Y: 50}, Position: osb.Vector2{X: 427, Y: 240}, Size: osb.Vector2{X: 100, Y: 100}, Rotation: 0.0})
+
+	inScreenBounds, _, err := client.Origin.InScreenBounds(ctx, options.OriginInScreenBoundsOptions{
+		Origin:   osb.Vector2{X: 50, Y: 50},
+		Position: osb.Vector2{X: 427, Y: 240},
+		Size:     osb.Vector2{X: 100, Y: 100},
+		Rotation: 0.0,
+	})
+
 	if err != nil {
 		panic(err)
 	}
-	resolveAnchor, _, err := client.Origin.ResolveAnchor(ctx, options.OriginResolveAnchorOptions{Origin: centre, Anchor: osb.Vector2{X: 10, Y: -5}, Width: width, Height: height})
+
+	resolveAnchor, _, err := client.Origin.ResolveAnchor(ctx, options.OriginResolveAnchorOptions{
+		Origin: centre,
+		Anchor: osb.Vector2{X: 10, Y: -5},
+		Width:  width,
+		Height: height,
+	})
+
 	if err != nil {
 		panic(err)
 	}
-	resolveAnchor3d, _, err := client.Origin.ResolveAnchor3d(ctx, options.OriginResolveAnchor3dOptions{Origin: centre, Anchor: osb.Vector3{X: 10, Y: -5, Z: 42}, Width: width, Height: height})
+
+	resolveAnchor3d, _, err := client.Origin.ResolveAnchor3d(
+		ctx,
+		options.OriginResolveAnchor3dOptions{
+			Origin: centre,
+			Anchor: osb.Vector3{X: 10, Y: -5, Z: 42},
+			Width:  width,
+			Height: height,
+		},
+	)
+
 	if err != nil {
 		panic(err)
 	}

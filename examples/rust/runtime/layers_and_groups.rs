@@ -10,6 +10,7 @@ use osb_sdk::models::{
     OsbEasing, OsbLayer, OsbLoopType, OsbOrigin, SampleHandle, SamplesResult, SpritesResult,
     Vector2,
 };
+
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -22,12 +23,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             {
                 let foreground_handle = sb.get_layer("Foreground")?;
                 let mut foreground = sb.group(foreground_handle);
+
                 let sprite = foreground.create_sprite_at(
                     "sb/dot.png",
                     OsbOrigin::Centre,
                     Vector2::new(320.0, 240.0),
                 )?;
+
                 sprite_info = foreground.sb().sprite_info(&sprite)?;
+
                 let animation = foreground.create_animation(
                     "sb/frame.png",
                     4,
@@ -36,9 +40,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     OsbOrigin::Centre,
                     Vector2::new(100.0, 100.0),
                 )?;
+
                 foreground
                     .sb()
                     .fade(&animation, OsbEasing::None, 0.0, 1000.0, 0.0, 1.0)?;
+
                 animation_info = foreground.sb().sprite_info(&animation)?;
             }
 
@@ -50,10 +56,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 "volume": 80.0,
             }))?;
 
+            // List what the layer holds, then change its draw order among the other layers.
             let sprites: SpritesResult = sb.exec(json!({
                 "op": "Layer.sprites",
                 "layer": foreground_id,
             }))?;
+
             let samples: SamplesResult = sb.exec(json!({
                 "op": "Layer.samples",
                 "layer": foreground_id,
@@ -74,14 +82,23 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 foreground.move_to_bottom()?;
                 foreground.set_reverse_depth(true)?;
                 foreground.change_position(OsbLayer::Foreground)?;
+
+                // `flush` writes pending objects to the storyboard; `discardSprite` and `discard`
+                // remove them instead.
                 flushed = foreground.flush()?.removed;
+
+                // Layers hold sprites, animations and samples.
                 let discard_target = foreground.create_sprite("sb/extra.png", OsbOrigin::Centre)?;
                 let discard_target_info = foreground.sb().sprite_info(&discard_target)?;
                 let _ = discard_target_info.texture_path;
                 discarded_sprite = foreground.discard_sprite(&discard_target)?.value;
+
                 {
+                    // A group collects sprites inside the layer and is moved, flushed or discarded
+                    // as one.
                     let mut group = foreground.create_group()?;
                     group.add_index(2.0)?;
+
                     group.command(
                         "rotate",
                         OsbEasing::None,
@@ -90,6 +107,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         json!(0.0),
                         json!(0.35),
                     )?;
+
                     group_indexes = group.indexes()?;
                     let group_child = group.create_sprite("sb/group.png", OsbOrigin::Centre)?;
                     group_child_info = group.sb().sprite_info(&group_child)?;
@@ -110,9 +128,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 "groupChild": group_child_info.texture_path,
                 "discardedLayerCount": discarded_layer_count,
             });
+
             Ok(summary)
         },
     )?;
+
     println!("{}", serde_json::to_string_pretty(&summary)?);
     Ok(())
 }

@@ -14,9 +14,9 @@ Showcase mapset fixture location for the Angelic Layer pipeline.
 Source: [`examples/typescript/storyboard/angelic/beatmap.ts`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/typescript/storyboard/angelic/beatmap.ts)
 
 ```ts
-import { fileURLToPath } from "node:url";
+import { fileURLToPath } from 'node:url';
 
 export const MAPSET_DIRECTORY = fileURLToPath(
-    new URL("../../../../fixtures/storyboards/2301567", import.meta.url),
+  new URL('../../../../fixtures/storyboards/2301567', import.meta.url)
 );
 ```

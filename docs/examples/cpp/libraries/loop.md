@@ -22,6 +22,7 @@ int main() {
         osbtk::osb_client::Client client(lib);
 
         osbtk::osb_client::LoopDetectOptions options;
+
         options.samples = {
             {0.0, 0.0},
             {10.0, 0.5},
@@ -29,6 +30,7 @@ int main() {
             {30.0, 0.5},
             {40.0, 0.0},
         };
+
         options.min_period = 10.0;
         options.max_period = 40.0;
         options.tolerance = 0.01;
@@ -37,6 +39,7 @@ int main() {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }
 ```

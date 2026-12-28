@@ -31,6 +31,7 @@ internal static class AngelicPulses
             Color4 color,
             bool additive = true
         )
+
         {
             foreach (double hit in hits)
             {
@@ -40,10 +41,12 @@ internal static class AngelicPulses
                 {
                     sprite.Color(hit, color);
                 }
+
                 if (additive)
                 {
                     sprite.Additive(hit, hit + fadeTime);
                 }
+
                 sprite.Fade(hit, hit + fadeTime, fade, 0);
                 sprite.ScaleVec(hit, scale);
             }
@@ -57,6 +60,7 @@ internal static class AngelicPulses
             Color4 color,
             bool additive = true
         )
+
         {
             foreach (double hit in hits)
             {
@@ -66,10 +70,12 @@ internal static class AngelicPulses
                 {
                     sprite.Color(hit, color);
                 }
+
                 if (additive)
                 {
                     sprite.Additive(hit - fadeTime, hit);
                 }
+
                 sprite.Fade(hit - fadeTime, hit, 0, fade);
                 sprite.ScaleVec(hit, scale);
             }
@@ -78,6 +84,7 @@ internal static class AngelicPulses
         // ## Pulse schedule
 
         int beatDuration = (int)CoreMath.Floor(generator.BeatDurationAt(204522));
+
         PulseOut(
             pulsesLayer,
             [73613, 88158, 103158, 219067, 233613, 248158, 277249, 291795],
@@ -85,6 +92,7 @@ internal static class AngelicPulses
             0.35,
             antiqueWhite
         );
+
         PulseIn(pulsesLayer, [117249], 500, 0.35, antiqueWhite);
         PulseOut(pulsesLayer, [117249], 3000, 0.35, antiqueWhite);
         PulseOut(pulsesLayer, [175431], 5000, 0.15, antiqueWhite);

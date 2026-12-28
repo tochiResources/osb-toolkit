@@ -8,6 +8,7 @@ slide along slider paths sampled by the runtime generator.
 from __future__ import annotations
 
 from osbtk import Generator, Math, OsuPlayfield
+
 from osbtk.models import (
     Color4,
     HitObject,
@@ -19,9 +20,7 @@ from osbtk.models import (
 )
 
 
-def add_hitobject_follow(
-    generator: Generator, hit_objects: list[HitObject]
-) -> None:
+def add_hitobject_follow(generator: Generator, hit_objects: list[HitObject]) -> None:
     generator.seed(0)
     layer = generator.get_layer2d("spotlights follow", OsbLayer.BACKGROUND)
 
@@ -41,11 +40,13 @@ def add_hitobject_follow(
                 continue
 
             fade_out_disabled = hit.end_time < end_time - fade_out_threshold
+
             next_hit = (
                 None
                 if not fade_out_disabled or index == len(hit_objects) - 1
                 else hit_objects[index + 1]
             )
+
             real_end = (
                 next_hit.start_time
                 if next_hit is not None
@@ -55,19 +56,17 @@ def add_hitobject_follow(
             path = (
                 paths[generator.random_int(0, len(paths)).value]
                 if paths
-                else f"sb/spotlight{generator.random_int(0, 3).value}.png".replace(
-                    "0", ""
-                )
+                else f"sb/spotlight{generator.random_int(0, 3).value}.png".replace("0", "")
             )
+
             sprite = layer.create_sprite(path, OsbOrigin.CENTRE)
             sprite.move(0, Vector2(hit.x, hit.y))
 
             sprite.scale(
                 hit.start_time,
-                fixed_scale
-                if fixed_scale > 0
-                else (4 if path.endswith("spotlight.png") else 2),
+                fixed_scale if fixed_scale > 0 else (4 if path.endswith("spotlight.png") else 2),
             )
+
             sprite.fade(
                 OsbEasing.INSINE,
                 hit.start_time,
@@ -82,16 +81,16 @@ def add_hitobject_follow(
             else:
                 sprite.color(hit.start_time, Color4.Black)
 
-            sprite.rotate(
-                hit.start_time, Math.radians(generator.random(-70, 70))
-            )
+            sprite.rotate(hit.start_time, Math.radians(generator.random(-70, 70)))
 
             if hit.kind == HitObjectKind.SLIDER:
                 timestep = generator.beat_duration_at(hit.start_time) / 8
                 time = hit.start_time
+
                 while True:
                     segment_end = time + timestep
                     complete = hit.end_time - segment_end < 5
+
                     if complete:
                         segment_end = hit.end_time
                     sprite.move(
@@ -100,6 +99,7 @@ def add_hitobject_follow(
                         OsuPlayfield.hit_object_position_at(hit, time),
                         OsuPlayfield.hit_object_position_at(hit, segment_end),
                     )
+
                     if complete:
                         break
                     time += timestep
@@ -120,22 +120,15 @@ def add_hitobject_follow(
     follow(95431, 96795, 200, 0.8, 0.02, False, ["sb/spotlight.png"], 2)
 
     offset = 14545
-    follow(
-        91795 + offset, 92590 + offset, 200, 0.8, 0.02, False, ["sb/spotlight.png"], 2
-    )
-    follow(
-        92704 + offset, 93499 + offset, 200, 0.8, 0.02, False, ["sb/spotlight.png"], 2
-    )
-    follow(
-        93613 + offset, 94408 + offset, 200, 0.8, 0.02, False, ["sb/spotlight.png"], 2
-    )
+    follow(91795 + offset, 92590 + offset, 200, 0.8, 0.02, False, ["sb/spotlight.png"], 2)
+    follow(92704 + offset, 93499 + offset, 200, 0.8, 0.02, False, ["sb/spotlight.png"], 2)
+    follow(93613 + offset, 94408 + offset, 200, 0.8, 0.02, False, ["sb/spotlight.png"], 2)
     follow(94522 + offset, 95317 + offset, 200, 0.8, 0.02, False)
-    follow(
-        95431 + offset, 96795 + offset, 200, 0.8, 0.02, False, ["sb/spotlight.png"], 2
-    )
+    follow(95431 + offset, 96795 + offset, 200, 0.8, 0.02, False, ["sb/spotlight.png"], 2)
 
     # Post-kiai passage and outro.
     follow(262704, 284522, 50, 0.8, 0.04, False, ["sb/spotlight.png"], 3, 150)
+
     follow(
         284522,
         285885,
@@ -145,4 +138,5 @@ def add_hitobject_follow(
         False,
         ["sb/spotlight1.png", "sb/spotlight2.png"],
     )
+
     follow(285885, 291795, 50, 0.8, 0.04, False, ["sb/spotlight.png"], 3, 150)

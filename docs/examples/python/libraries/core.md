@@ -30,24 +30,29 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import helpers  # noqa: F401  (adds packages/python to sys.path)
 
 from osbtk import client
+
 from osbtk.client.options import (
     ApplyEasingOptions,
     EasingValueOptions,
     OriginGetOriginVectorOptions,
     OriginInScreenBoundsOptions,
 )
+
 from osbtk.models import Color4, CubicBezierEasing, OsbEasing, OsbOrigin, Vector2
 
 
 def main() -> None:
     version = client.version()
     eased = client.easing.apply_easing(ApplyEasingOptions(easing=OsbEasing.INQUAD, t=0.5))
+
     custom_eased = client.easing.easing_value(
         EasingValueOptions(t=0.5, easing=CubicBezierEasing(0.42, 0, 0.58, 1))
     )
+
     origin_vector = client.origin.get_origin_vector(
         OriginGetOriginVectorOptions(origin=OsbOrigin.CENTRE, width=100, height=100)
     )
+
     in_bounds = client.origin.in_screen_bounds(
         OriginInScreenBoundsOptions(
             position=Vector2(x=427, y=240),

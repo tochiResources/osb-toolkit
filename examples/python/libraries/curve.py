@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import helpers  # noqa: F401  (adds packages/python to sys.path)
 
 from osbtk import client
+
 from osbtk.client.options import (
     ArcOptions,
     BooleanOptions,
@@ -27,6 +28,7 @@ from osbtk.client.options import (
     LineIntersectOptions,
     StrokeOptions,
 )
+
 from osbtk.models import BooleanOperation, CurveKind, CurveSpec, Vector2
 
 
@@ -40,6 +42,7 @@ def main() -> None:
             Vector2(x=100, y=0),
         ],
     )
+
     bounds = client.curve.bounding_box(CurveOptions(curve=line))
     length = client.curve.length(CurveOptions(curve=line))
     point = client.curve.point(CurvePointOptions(curve=line, t=0.5))
@@ -48,10 +51,9 @@ def main() -> None:
     curvature = client.curve.curvature(CurvePointOptions(curve=line, t=0.5))
     sample = client.curve.sample(CurveSampleOptions(curve=line, count=9))
     flatten = client.curve.flatten(CurveOptions(curve=line))
-    distance = client.curve.distance_to(
-        CurveDistanceOptions(curve=line, point=Vector2(x=50, y=20))
-    )
+    distance = client.curve.distance_to(CurveDistanceOptions(curve=line, point=Vector2(x=50, y=20)))
     offset = client.curve.offset(CurveOffsetOptions(curve=line, distance=4))
+
     arc = client.curve.arc(
         ArcOptions(
             center=Vector2(x=0, y=0),
@@ -61,6 +63,7 @@ def main() -> None:
             count=9,
         )
     )
+
     ellipse = client.curve.ellipse(
         EllipseOptions(
             center=Vector2(x=0, y=0),
@@ -69,6 +72,7 @@ def main() -> None:
             count=12,
         )
     )
+
     intersection = client.curve.line_intersect(
         LineIntersectOptions(
             a1=Vector2(x=0, y=0),
@@ -77,7 +81,9 @@ def main() -> None:
             b2=Vector2(x=10, y=0),
         )
     )
+
     fit = client.curve.fit(FitOptions(points=sample.points, tolerance=0.5))
+
     stroke = client.curve.stroke(
         StrokeOptions(
             points=[

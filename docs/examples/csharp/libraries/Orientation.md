@@ -35,6 +35,7 @@ public static class Orientation
                         mode: SpriteOrientationLegacy.ModeEnum.Legacy
                     )
                 ),
+
                 Context = ExampleHelpers.CameraContext(),
             }
         );

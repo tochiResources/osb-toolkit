@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 
 from osbtk import Generator, Math, Origin, client
+
 from osbtk.models import (
     Color4,
     OsbEasing,
@@ -127,6 +128,7 @@ def add_particle_effect(
     if seed is not None:
         generator.seed(seed)
     audio_duration = generator.audio_duration()
+
     if audio_duration > 0:
         end = min(end, audio_duration)
     start = min(start, end)
@@ -137,37 +139,41 @@ def add_particle_effect(
     loop_count = max(1, int(Math.floor(duration / options.lifetime)))
     layer_name = options.layer_name or options.osb_layer.value
     layer = generator.get_layer2d(layer_name, options.osb_layer)
+
     for index in range(options.particle_count):
         spawn_angle = generator.random(0, Math.PI * 2)
-        spawn_distance = (
-            Math.sqrt(generator.random(0, 1)) * options.spawn_spread
-        )
+        spawn_distance = Math.sqrt(generator.random(0, 1)) * options.spawn_spread
+
         speed = (
-            options.speed * generator.random(0.5, 1.5)
-            if options.varying_speed
-            else options.speed
+            options.speed * generator.random(0.5, 1.5) if options.varying_speed else options.speed
         )
+
         move_angle = Math.radians(
-            options.angle
-            + generator.random(-options.angle_spread, options.angle_spread) * 0.5
+            options.angle + generator.random(-options.angle_spread, options.angle_spread) * 0.5
         )
+
         move_distance = speed * options.lifetime * 0.001
         sprite_rotation = move_angle + Math.radians(options.rotation)
+
         start_position = Vector2(
             options.spawn_origin.x + Math.cos(spawn_angle) * spawn_distance,
             options.spawn_origin.y + Math.sin(spawn_angle) * spawn_distance,
         )
+
         end_position_real = Vector2(
             start_position.x + Math.cos(move_angle) * move_distance,
             start_position.y + Math.sin(move_angle) * move_distance,
         )
+
         end_position = Vector2(
             end_position_real.x,
             Math.clamp(end_position_real.y, options.cutoff_at_y, 1000),
         )
+
         loop_duration = duration / loop_count
         start_time = start + (index * loop_duration) / options.particle_count
         end_time = start_time + loop_duration * loop_count
+
         if options.feather:
             scale = Vector2(
                 options.scale.x * generator.random(0.5, 1.5),
@@ -176,37 +182,31 @@ def add_particle_effect(
         else:
             shift = generator.random(0.5, 1.2)
             scale = Vector2(options.scale.x * shift, options.scale.y * shift)
-        feather_index = (
-            generator.random_int(1, 4).value if options.feather else 0
-        )
+        feather_index = generator.random_int(1, 4).value if options.feather else 0
         flip_h = generator.random_int(0, 20).value if options.feather else 0
-        path = (
-            f"sb/feather/feather{feather_index}.png"
-            if options.feather
-            else options.path
-        )
+        path = f"sb/feather/feather{feather_index}.png" if options.feather else options.path
         bitmap = client.image.info(str(MAPSET_DIRECTORY / path))
-        origin_vector = Origin.get_origin_vector(
-            options.origin, bitmap.width, bitmap.height
-        )
+        origin_vector = Origin.get_origin_vector(options.origin, bitmap.width, bitmap.height)
         size = Vector2(bitmap.width * scale.x, bitmap.height * scale.y)
         visible = False
         time = 0
+
         while time < loop_duration:
             progress = 0 if loop_duration == 0 else time / loop_duration
+
             position = Vector2(
                 Math.lerp(start_position.x, end_position.x, progress),
                 Math.lerp(start_position.y, end_position.y, progress),
             )
-            if Origin.in_screen_bounds(
-                position, size, sprite_rotation, origin_vector
-            ):
+
+            if Origin.in_screen_bounds(position, size, sprite_rotation, origin_vector):
                 visible = True
                 break
             time += 200
         if not visible:
             continue
         color = options.color
+
         if options.color_variance > 0:
             variance = Math.clamp(options.color_variance, 0, 1)
             hsba = client.color.to_hsl(color)
@@ -214,6 +214,7 @@ def add_particle_effect(
             s_max = min(s_min + variance, 1)
             v_min = max(0, hsba.z - variance * 0.5)
             v_max = min(v_min + variance, 1)
+
             color = client.color.from_hsl(
                 Vector4(
                     x=hsba.x,
@@ -224,6 +225,7 @@ def add_particle_effect(
             )
         sprite = layer.create_sprite(path, options.origin)
         sprite.move(0, Vector2(0, 0))
+
         if options.feather:
             if sprite_rotation != 0:
                 sprite.rotate(

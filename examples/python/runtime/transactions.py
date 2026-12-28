@@ -19,20 +19,25 @@ from osbtk.models import OsbOrigin
 
 
 def main() -> None:
-
     def run_example(sb: Generator) -> None:
         foreground = sb.get_layer("Foreground")
 
+        # Changes made inside a transaction are dropped by `rollbackTransaction`...
         sb.begin_transaction()
+
         foreground.create_sprite(
             CreateSpriteOptions(path="sb/temporary.png", origin=OsbOrigin.CENTRE)
         )
+
         rolled_back = sb.rollback_transaction()
 
         sb.begin_transaction()
+
+        # ...and kept by `commitTransaction`.
         foreground.create_sprite(
             CreateSpriteOptions(path="sb/committed.png", origin=OsbOrigin.CENTRE)
         )
+
         committed = sb.commit_transaction()
 
         sb.begin_transaction()

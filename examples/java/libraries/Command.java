@@ -39,9 +39,12 @@ public final class Command {
                         Commands.createColor(0.0, new Color4(1.0, 0.5, 0.2, 1.0)),
                         Commands.createParameter(0.0, 300.0, ParameterType.ADDITIVE),
                         Commands.createRotate(0.0, 0.5));
+
         StoryboardCommandKind fade = StoryboardCommandKind.FADE;
+
         List<StoryboardCommand> fades =
-                Commands.selectCommands(commands, CommandSelectCommandsOptions.builder().kind(fade));
+                Commands.selectCommands(
+                        commands, CommandSelectCommandsOptions.builder().kind(fade));
 
         // Editing helpers take the command list first, then their main values.
         Map<String, Object> results =
@@ -51,60 +54,88 @@ public final class Command {
                         "align",
                                 Commands.alignCommands(
                                                 commands,
-                                                CommandAlignCommandsOptions.builder().beat(500.0).subdivision(4))
+                                                CommandAlignCommandsOptions.builder()
+                                                        .beat(500.0)
+                                                        .subdivision(4))
                                         .size(),
+
                         "applyBezier",
                                 Commands.applyBezier(
                                                 fades, fade, 0.42, 0.0, 0.58, 1.0,
                                                 CommandApplyBezierOptions.builder().samples(4))
                                         .size(),
+
                         "applyEasing",
                                 Commands.applyEasing(
                                                 fades, fade, OsbEasing.OUT_QUAD,
                                                 CommandApplyEasingOptions.builder().samples(4))
                                         .size(),
+
                         "call",
                                 Commands.call(
                                                 "command.shiftCommands",
                                                 Map.of("commands", fades, "delta", 50))
                                         .size(),
+
                         "duplicate",
                                 Commands.duplicateCommands(
-                                                fades, CommandDuplicateCommandsOptions.builder().offset(1000.0).count(2))
+                                                fades, CommandDuplicateCommandsOptions.builder()
+                                                        .offset(1000.0)
+                                                        .count(2))
                                         .size(),
+
                         "filter",
                                 Commands.filterCommands(
                                                 commands,
-                                                CommandFilterCommandsOptions.builder().kind(fade).start(0.0).end(150.0))
+                                                CommandFilterCommandsOptions.builder()
+                                                        .kind(fade)
+                                                        .start(0.0)
+                                                        .end(150.0))
                                         .size(),
+
                         "flatten",
                                 Commands.flattenCommands(
                                                 fades, CommandFlattenCommandsOptions.builder().mode(FlattenMode.MEAN))
                                         .size(),
+
                         "map",
-                                Commands.mapCommands(fades, CommandMapCommandsOptions.builder().valueScale(2.0))
+                                Commands.mapCommands(
+                                        fades, CommandMapCommandsOptions.builder().valueScale(2.0))
                                         .size(),
+
                         "merge", Commands.mergeCommands(fades).size(),
                         "quantize",
                                 Commands.quantizeCommands(
                                                 fades,
-                                                CommandQuantizeCommandsOptions.builder().timeStep(50.0).valueStep(0.1))
+                                                CommandQuantizeCommandsOptions.builder()
+                                                        .timeStep(50.0)
+                                                        .valueStep(0.1))
                                         .size(),
+
                         "randomize",
                                 Commands.randomizeCommands(
                                                 fades,
-                                                CommandRandomizeCommandsOptions.builder().seed(1L).min(0.0).max(1.0))
+                                                CommandRandomizeCommandsOptions.builder()
+                                                        .seed(1L)
+                                                        .min(0.0)
+                                                        .max(1.0))
                                         .size(),
+
                         "remove",
                                 Commands.removeCommands(
                                                 commands,
-                                                CommandRemoveCommandsOptions.builder().kind(fade).start(0.0).end(100.0))
+                                                CommandRemoveCommandsOptions.builder()
+                                                        .kind(fade)
+                                                        .start(0.0)
+                                                        .end(100.0))
                                         .size(),
+
                         "reverse", Commands.reverseCommands(fades, 0.0, 300.0).size(),
                         "scale", Commands.scaleCommands(fades, 2.0).size(),
                         "setEasing", Commands.setEasing(fades, OsbEasing.OUT_QUAD).size(),
                         "shift", Commands.shiftCommands(commands, 100.0).size(),
                         "split", Commands.splitCommands(fades, 150.0).size());
+
         System.out.println(results);
     }
 

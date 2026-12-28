@@ -24,11 +24,11 @@ int main() {
 
         const std::string channel =
             R"({"keys":[{"time":0,"value":[0,0]},{"time":1000,"value":[100,50]}]})";
+
         const std::string commands = R"([
   {"kind":"fade","startTime":0,"endTime":100,"easing":"None","start":{"kind":"scalar","value":0},"end":{"kind":"scalar","value":1}}
 ])";
         const std::string timeline = R"({"clips":[]})";
-
 
         osbtk::osb_client::HelperOptions call;
         call.name = "easing.stretchEasing";
@@ -47,14 +47,18 @@ int main() {
 
         osbtk::osb_client::HelperOptions color_call;
         color_call.name = "color.lighten";
+
         color_call.input_json = "{\"color\":" + osbtk::osb_client::json(examples::rgb()) +
                                 ",\"amount\":0.2}";
+
         examples::print_field("colorCall", osbtk::osb_client::Helpers::call(color_call));
 
         osbtk::osb_client::HelperOptions origin_call;
         origin_call.name = "origin.resolveAnchor";
+
         origin_call.input_json =
             R"({"origin":"Centre","anchor":{"x":10,"y":-5},"width":100,"height":100})";
+
         examples::print_field("originCall", osbtk::osb_client::Helpers::call(origin_call));
 
         osbtk::osb_client::HelperOptions easing_call;
@@ -68,7 +72,12 @@ int main() {
         examples::print_field("timelineCall", osbtk::osb_client::Helpers::call(timeline_call));
 
         auto typed = sdk.helpers();
-        examples::print_field("scene2dCall", typed.resolve_scene2d(R"({"root":{"name":"root","children":[]}})"));
+
+        examples::print_field(
+            "scene2dCall",
+            typed.resolve_scene2d(R"({"root":{"name":"root","children":[]}})")
+        );
+
         const auto orbit = typed.orbit(10.0, 10.0, 0.0, 6.283185307179586, 5);
         examples::print_field("scene3dCall", static_cast<int>(orbit.keys.size()));
 
@@ -80,16 +89,25 @@ int main() {
         osbtk::osb_client::HelperOptions commands_service;
         commands_service.name = "command.shiftCommands";
         commands_service.input_json = "{\"commands\":" + commands + ",\"delta\":50}";
-        examples::print_field("serviceCommands", osbtk::osb_client::Helpers::commands(commands_service));
+
+        examples::print_field(
+            "serviceCommands",
+            osbtk::osb_client::Helpers::commands(commands_service)
+        );
 
         osbtk::osb_client::HelperOptions keyframes_service;
         keyframes_service.name = "keyframe.scaleKeyframes";
         keyframes_service.input_json = "{\"channel\":" + channel + ",\"factor\":2}";
-        examples::print_field("serviceKeyframes", osbtk::osb_client::Helpers::keyframes(keyframes_service));
+
+        examples::print_field(
+            "serviceKeyframes",
+            osbtk::osb_client::Helpers::keyframes(keyframes_service)
+        );
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }
 ```

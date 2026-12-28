@@ -18,6 +18,7 @@ from helpers import OSU, as_model, create_temp_root, remove_tree, write_text
 
 from osbtk import Generator, StoryboardOptions, create_storyboard
 from osbtk.client import ControlPoint
+
 from osbtk.client.options import (
     BeatmapNameOptions,
     BeatmapTimeOptions,
@@ -27,6 +28,7 @@ from osbtk.client.options import (
     TimingTickOptions,
     TimingTickSpanOptions,
 )
+
 from osbtk.models import Beatmap as BeatmapModel, ControlPoint as ControlPointModel
 
 
@@ -36,40 +38,49 @@ def main() -> None:
 
     def run_example(sb: Generator) -> None:
         generator = sb
+
+        # Load the whole mapset folder, then pick a difficulty by name.
         mapset = generator.load_mapset(PathOptions(path=str(root)))
         beatmap_count = generator.beatmap_count()
         beatmaps = generator.beatmaps()
         selected = generator.select_beatmap(BeatmapNameOptions(name="Normal"))
         beatmap = generator.get_beatmap(BeatmapNameOptions(name="Normal"))
         active_beatmap = generator.beatmap()
+
+        # Read the beatmap: hit objects, control points, timing points and ticks.
         hit_objects = generator.hit_objects()
         control_points = generator.control_points()
         timing_points = generator.timing_points()
+
         timing_ticks = generator.timing_ticks(
             TimingTickSpanOptions(startTime=0, endTime=2000, snapDivisor=4)
         )
+
+        # Timing queries at a time: the active timing point, control point, BPM and beat length.
         timing_point_at = generator.timing_point_at(TimeOptions(time=1000))
         control_point_at = generator.control_point_at(TimeOptions(time=1000))
 
         beatmap_info = as_model(BeatmapModel, beatmap.info().value)
+
         beatmap_difficulty = beatmap.difficulty_range(
             DifficultyRangeOptions(difficulty=5, max=10, mid=6, min=4)
         )
+
         bpm_at = beatmap.bpm_at(BeatmapTimeOptions(time=1000))
         beat_duration_at = beatmap.beat_duration_at(BeatmapTimeOptions(time=1000))
-        beatmap_control_point = beatmap.control_point_at(
-            BeatmapTimeOptions(time=1000)
-        )
+        beatmap_control_point = beatmap.control_point_at(BeatmapTimeOptions(time=1000))
         beatmap_control_points = beatmap.control_points()
         beatmap_timing_point = beatmap.timing_point_at(BeatmapTimeOptions(time=1000))
         beatmap_timing_points = beatmap.timing_points()
         beatmap_hit_objects = beatmap.hit_objects()
         beatmap_hit_object_count = beatmap.hit_object_count()
+
         beatmap_ticks = beatmap.timing_ticks(
             TimingTickOptions(startTime=0, endTime=1000, snapDivisor=4)
         )
 
         control_point = as_model(BeatmapModel, beatmap.value).timing_points[0]
+
         with ControlPoint(control_point) as cp:
             cp_bpm = cp.bpm()
             cp_inherited = cp.is_inherited()
@@ -97,9 +108,7 @@ def main() -> None:
                     else None
                 ),
                 "cpCount": len(beatmap_control_points.control_points),
-                "timingPoint": as_model(
-                    ControlPointModel, beatmap_timing_point.value
-                ).time,
+                "timingPoint": as_model(ControlPointModel, beatmap_timing_point.value).time,
                 "timingPointCount": len(beatmap_timing_points.timing_points),
                 "beatmapHitObjects": len(beatmap_hit_objects.hit_objects),
                 "hitObjectCount": beatmap_hit_object_count,

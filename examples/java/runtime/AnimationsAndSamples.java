@@ -29,6 +29,8 @@ public final class AnimationsAndSamples {
                     Layer foreground =
                             sb.getLayer("Foreground");
 
+                    // An animation is a sprite that cycles through numbered frame files
+                    // (`frame0.png`, `frame1.png`, ...).
                     Animation animation =
                             foreground.createAnimation(
                                     CreateAnimationOptions.builder()
@@ -39,17 +41,24 @@ public final class AnimationsAndSamples {
                                             .origin(OsbOrigin.CENTRE)
                                             .position(new Vector2().x(100.0).y(100.0))
                                             .build());
+
+                    // Query the animation: when it ends, which frame and texture show at a time,
+                    // and its loop length.
                     double animationEnd = animation.endTime();
                     FrameIndexResult animationFrame = animation.frameAt(100.0);
                     SpriteInfo animationInfo = animation.info();
                     double loopDuration = animation.loopDuration();
                     String texturePath = animation.texturePathAt(100.0);
 
+                    // A sample plays an audio file at a time and volume.
                     Sample sample = foreground.createSample("audio/hit.wav", 500.0, 80.0);
                     SampleInfo sampleInfo = sample.info();
                     sample.setExclude(false);
                     String sampleLine = sample.writeOsb(new ExportSettings().numberPrecision(2));
                     Sample sample2 = sample.create("audio/hit.wav", 750.0, 70.0, "Foreground");
+
+                    // Class guards tell the runtime client types apart; an animation is also a
+                    // sprite.
                     List<Boolean> guards =
                             List.of(
                                     Animation.instanceOf(animation),
@@ -66,10 +75,12 @@ public final class AnimationsAndSamples {
                                                     "info", animationInfo.getName(),
                                                     "loopDuration", loopDuration,
                                                     "texturePath", texturePath),
+
                                     "sample",
                                             Examples.map(
                                                     "info", sampleInfo.getPath(),
                                                     "line", sampleLine),
+
                                     "guards", guards));
         });
     }

@@ -24,15 +24,23 @@ int main() {
         style.effects = effects;
 
         const osbtk::sdk::Json metrics = osbtk::osb_client::Text::measure("Hello osbTK", style);
-        const osbtk::sdk::Json image = osbtk::osb_client::Text::render("Hello osbTK", temp.file("title.png"), style);
+
+        const osbtk::sdk::Json image = osbtk::osb_client::Text::render(
+            "Hello osbTK",
+            temp.file("title.png"),
+            style
+        );
+
         examples::print_field("width", metrics.at("width").number());
         examples::print_field("image", image.at("width").number());
 
         // One PNG per word; cleanup removes stale unit images from the folder.
         osbtk::osb_client::TextUnitsOptions units_options;
         units_options.cleanup = true;
+
         const osbtk::sdk::Json words = osbtk::osb_client::Text::render_units(
             "Hello wide world", temp.file("words"), "Word", style, units_options);
+
         examples::print_field("words", static_cast<int>(words.at("units").array().size()));
 
         // create_text returns a new group holding one sprite per letter, in reading order.
@@ -46,9 +54,12 @@ int main() {
 
                 osbtk::osb_client::LayerTextCreateOptions placement;
                 placement.anchor = osbtk::sdk::OsbOrigin::Centre;
+
                 auto text = sb.get_layer("Foreground").create_text(
                     "HELLO", osbtk::sdk::Vector2{320.0, 240.0}, "Letter", style, placement);
+
                 const int letters = static_cast<int>(text.sprites().at("sprites").array().size());
+
                 for (int index = 0; index < letters; ++index) {
                     // Each letter is a sprite of the group; fade them in one after another.
                     auto letter = text.get_sprite(index);
@@ -61,6 +72,7 @@ int main() {
                     fade.end = osbtk::sdk::CommandValue::from_scalar(1.0);
                     letter.command(fade);
                 }
+
                 examples::print_field("letters", letters);
                 examples::print_field("sprites", sb.sprite_count());
             });
@@ -69,14 +81,17 @@ int main() {
         osbtk::osb_client::TextLayoutOptions layout_options;
         layout_options.text = "AB";
         layout_options.atlas.line_height = 16.0;
+
         layout_options.atlas.glyphs =
             R"({"A":{"sprite":"sb/a.png","advance":12,"width":10,"height":12},)"
             R"("B":{"sprite":"sb/b.png","advance":11,"width":10,"height":12}})";
+
         const osbtk::sdk::Json layout = osbtk::osb_client::Text::layout(layout_options);
         examples::print_field("layout", static_cast<int>(layout.at("glyphs").array().size()));
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }

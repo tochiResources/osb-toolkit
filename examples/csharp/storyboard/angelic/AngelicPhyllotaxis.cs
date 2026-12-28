@@ -24,10 +24,12 @@ internal static class AngelicPhyllotaxis
         double endTime = 291795;
         Sprite2d bg = layer.CreateSprite("sb/pixel.png", OsbOrigin.Centre);
         bg.Move(0, new Vector2(320, 240));
+
         bg.ScaleVec(
             startTime,
             new Vector2(StoryboardField.WidthWidescreen, StoryboardField.Height)
         );
+
         bg.Fade(startTime, startTime + 150, 0, 1);
         bg.Fade(endTime, endTime + 1500, 1, 0);
         Sprite2d overlay = layer.CreateSprite("sb/highlight.png", OsbOrigin.Centre);
@@ -48,26 +50,31 @@ internal static class AngelicPhyllotaxis
                 + generator
                     .RandomInt(0, (int)CoreMath.Floor(duration / 6))
                     .Value;
+
             double end =
                 endTime
                 - generator
                     .RandomInt(0, (int)CoreMath.Floor(duration / 6))
                     .Value;
+
             int count = (int)generator.RandomInt(40, 70).Value;
             double angle = generator.Random(-5.0, 6.0);
             double angleRadians = CoreMath.Radians(angle);
             int spacing = (int)generator.RandomInt(5, 20).Value;
             double centerX = generator.RandomInt(100, 600).Value;
             double centerY = generator.RandomInt(50, 430).Value;
+
             List<(double Time, double X, double Y)>[] points = new List<(
                 double Time,
                 double X,
                 double Y
             )>[count];
+
             for (int index = 0; index < count; index++)
             {
                 points[index] = [];
             }
+
             bool oppositeAngle = angle <= 0;
             const double angleStep = 0.000001;
             for (int index = 0; index < count; index++)
@@ -77,6 +84,7 @@ internal static class AngelicPhyllotaxis
                 {
                     double theta = index * (angleRadians + (angleStep * (start - t)));
                     double actual = oppositeAngle ? -theta : theta;
+
                     points[index]
                         .Add(
                             (
@@ -87,31 +95,37 @@ internal static class AngelicPhyllotaxis
                         );
                 }
             }
+
             for (int index = 0; index < count; index++)
             {
                 Sprite2d sprite = layer.CreateSprite(
                     $"sb/feather/feather{generator.RandomInt(2, 4).Value}.png",
                     OsbOrigin.Centre
                 );
+
                 sprite.Move(0, new Vector2(0, 0));
                 const int timePerSprite = 10;
+
                 sprite.Fade(
                     start + (timePerSprite * index) - 200,
                     start + (timePerSprite * index),
                     0,
                     1
                 );
+
                 sprite.Fade(
                     end - (timePerSprite * index) - 200,
                     end - (timePerSprite * index),
                     1,
                     0
                 );
+
                 List<(double Time, double X, double Y)> frames = points[index];
                 for (int frame = 0; frame < frames.Count - 1; frame++)
                 {
                     (double aTime, double aX, double aY) = frames[frame];
                     (double bTime, double bX, double bY) = frames[frame + 1];
+
                     sprite.Move(
                         aTime,
                         bTime,
@@ -119,14 +133,17 @@ internal static class AngelicPhyllotaxis
                         new Vector2(bX, bY)
                     );
                 }
+
                 double scaleMultiplier = generator.Random(0.1, 1);
                 double realScaling = generator.Random(0.03, 0.3);
+
                 sprite.Scale(
                     start + (timePerSprite * index),
                     start + (timePerSprite * index) + 200,
                     0.03 * scaleMultiplier,
                     realScaling * scaleMultiplier
                 );
+
                 double rotationAngle = generator.Random(0, 360);
                 double rotationRadians = CoreMath.Radians(rotationAngle);
                 sprite.Rotate(start, end, rotationRadians, rotationRadians);

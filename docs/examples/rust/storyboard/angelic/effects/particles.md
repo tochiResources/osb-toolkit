@@ -17,6 +17,7 @@ Source: [`examples/rust/storyboard/angelic/effects/particles.rs`](https://github
 use osb_sdk::models::{
     Color4, CommandRequestKind, CommandValue, OsbEasing, OsbLayer, OsbOrigin, Vector2, Vector4,
 };
+
 use osb_sdk::osb_client::{
     Color, CommandOptions, CreateSpriteOptions, Generator, LayerHandleOptions, Math, Origin,
     OriginGetOriginVectorOptions, OriginInScreenBoundsOptions, RandomIntOptions,
@@ -141,18 +142,23 @@ pub fn add_particle_effect(
     if let Some(seed) = seed {
         generator.seed(seed)?;
     }
+
     let audio_duration = generator.audio_duration()?;
+
     if audio_duration > 0.0 {
         end = end.min(audio_duration);
     }
+
     start = start.min(end);
     let duration = end - start;
     let loop_count = (duration / options.lifetime).floor().max(1.0);
+
     let layer_name = if options.layer_name.is_empty() {
         options.osb_layer.to_string()
     } else {
         options.layer_name.to_string()
     };
+
     {
         let _ = generator.get_layer(LayerHandleOptions {
             name: Some(layer_name.clone()),
@@ -160,34 +166,43 @@ pub fn add_particle_effect(
             index: None,
         })?;
     }
+
     for index in 0..options.particle_count {
         let spawn_angle = generator.random((0.0, std::f64::consts::PI * 2.0))?;
         let spawn_distance = Math::sqrt((generator.random((0.0, 1.0))?,))? * options.spawn_spread;
+
         let speed = if options.varying_speed {
             options.speed * generator.random((0.5, 1.5))?
         } else {
             options.speed
         };
+
         let move_angle =
             Math::radians((options.angle
                 + generator.random((-options.angle_spread, options.angle_spread))? * 0.5,))?;
+
         let move_distance = speed * options.lifetime * 0.001;
         let sprite_rotation = move_angle + Math::radians((options.rotation,))?;
+
         let start_position = Vector2::new(
             options.spawn_origin.x + spawn_angle.cos() * spawn_distance,
             options.spawn_origin.y + spawn_angle.sin() * spawn_distance,
         );
+
         let end_position_real = Vector2::new(
             start_position.x + move_angle.cos() * move_distance,
             start_position.y + move_angle.sin() * move_distance,
         );
+
         let end_position = Vector2::new(
             end_position_real.x,
             Math::clamp((end_position_real.y, options.cutoff_at_y, 1000.0))?,
         );
+
         let loop_duration = duration / loop_count;
         let start_time = start + (index as f64 * loop_duration) / options.particle_count as f64;
         let end_time = start_time + loop_duration * loop_count;
+
         let scale = if options.feather {
             Vector2::new(
                 options.scale.x * generator.random((0.5, 1.5))?,
@@ -197,43 +212,53 @@ pub fn add_particle_effect(
             let shift = generator.random((0.5, 1.2))?;
             Vector2::new(options.scale.x * shift, options.scale.y * shift)
         };
+
         let feather_index = if options.feather {
             generator.random_int(RandomIntOptions::new(1, 4))?.value as i32
         } else {
             0
         };
+
         let flip_h = if options.feather {
             generator.random_int(RandomIntOptions::new(0, 20))?.value as i32
         } else {
             0
         };
+
         let path = if options.feather {
             format!("sb/feather/feather{feather_index}.png")
         } else {
             options.path.to_string()
         };
+
         let bitmap = osb_sdk::image::info(&mapset_asset(&path))?;
+
         let size = Vector2::new(
             bitmap.width as f64 * scale.x,
             bitmap.height as f64 * scale.y,
         );
+
         let origin_vector = Origin::get_origin_vector(OriginGetOriginVectorOptions::new(
             options.origin,
             size.x,
             size.y,
         ))?;
+
         let mut time = 0.0;
         let mut visible = false;
+
         while time < loop_duration {
             let progress = if loop_duration == 0.0 {
                 0.0
             } else {
                 time / loop_duration
             };
+
             let position = Vector2::new(
                 Math::lerp((start_position.x, end_position.x, progress))?,
                 Math::lerp((start_position.y, end_position.y, progress))?,
             );
+
             if Origin::in_screen_bounds(OriginInScreenBoundsOptions::new(
                 position,
                 size,
@@ -243,12 +268,16 @@ pub fn add_particle_effect(
                 visible = true;
                 break;
             }
+
             time += 200.0;
         }
+
         if !visible {
             continue;
         }
+
         let mut color: Color4 = options.color;
+
         if options.color_variance > 0.0 {
             let variance = Math::clamp((options.color_variance, 0.0, 1.0))?;
             let hsba: Vector4 = Color::to_hsl(options.color)?;
@@ -258,6 +287,7 @@ pub fn add_particle_effect(
             let v_max = (v_min + variance).min(1.0);
             let saturation = generator.random((s_min, s_max))?;
             let lightness = generator.random((v_min, v_max))?;
+
             color = Color::from_hsl(Vector4 {
                 x: hsba.x,
                 y: saturation,
@@ -265,6 +295,7 @@ pub fn add_particle_effect(
                 w: color.a,
             })?;
         }
+
         let rotation = if options.feather {
             if sprite_rotation != 0.0 {
                 Some((
@@ -285,12 +316,14 @@ pub fn add_particle_effect(
             osb_layer: Some(options.osb_layer),
             index: None,
         })?;
+
         let mut sprite = layer.create_sprite(CreateSpriteOptions {
             path: path.clone(),
             origin: options.origin,
             position: None,
             layer: None,
         })?;
+
         if options.feather {
             if let Some((rotation_start, rotation_end)) = rotation {
                 sprite.command(CommandOptions {
@@ -314,6 +347,7 @@ pub fn add_particle_effect(
                 parameter: None,
             })?;
         }
+
         if color.r != 1.0 || color.g != 1.0 || color.b != 1.0 {
             sprite.command(CommandOptions {
                 kind: CommandRequestKind::Color,
@@ -325,6 +359,7 @@ pub fn add_particle_effect(
                 parameter: None,
             })?;
         }
+
         if scale.x != 1.0 || scale.y != 1.0 {
             if scale.x != scale.y {
                 sprite.command(CommandOptions {
@@ -348,6 +383,7 @@ pub fn add_particle_effect(
                 })?;
             }
         }
+
         if options.additive {
             sprite.command(CommandOptions {
                 kind: CommandRequestKind::Additive,
@@ -359,6 +395,7 @@ pub fn add_particle_effect(
                 parameter: None,
             })?;
         }
+
         if options.feather && flip_h > 10 {
             sprite.command(CommandOptions {
                 kind: CommandRequestKind::FlipH,
@@ -370,7 +407,9 @@ pub fn add_particle_effect(
                 parameter: None,
             })?;
         }
+
         sprite.start_loop_group(StartLoopGroupOptions::new(start_time, loop_count))?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Fade,
             start_time: 0.0,
@@ -380,6 +419,7 @@ pub fn add_particle_effect(
             end: Some(CommandValue::scalar(color.a)),
             parameter: None,
         })?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Fade,
             start_time: loop_duration * 0.8,
@@ -389,6 +429,7 @@ pub fn add_particle_effect(
             end: Some(CommandValue::scalar(0.0)),
             parameter: None,
         })?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Move,
             start_time: 0.0,
@@ -398,8 +439,10 @@ pub fn add_particle_effect(
             end: Some(CommandValue::vector2(end_position)),
             parameter: None,
         })?;
+
         sprite.end_group()?;
     }
+
     Ok(())
 }
 ```

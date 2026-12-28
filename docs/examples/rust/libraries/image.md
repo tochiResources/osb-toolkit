@@ -26,9 +26,11 @@ mod helpers;
 use helpers::{attempt, create_temp_root};
 use osb_sdk::io;
 use osb_sdk::models::{ImageOptions, RgbaColor, Shape, ShapeKind, Vector2};
+
 use osb_sdk::osb_client::{
     AtlasOptions, Client, ImageProcessOptions, PathOptions, RenderShapesOptions,
 };
+
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -47,12 +49,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             ShapeKind::Rect,
             Vector2::new(16.0, 16.0),
         );
+
         shape.fill = Some(Some(Box::new(RgbaColor {
             r: 255,
             g: 80,
             b: 40,
             a: 255,
         })));
+
         let rendered = osb_sdk::osb_client::ImageGen::render_shapes(RenderShapesOptions {
             width: 32,
             height: 32,
@@ -64,9 +68,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 b: 0,
                 a: 0,
             }),
+
             supersample: Some(2),
         })
         .map_err(|error| error.to_string())?;
+
         let processed = osb_sdk::osb_client::Image::process(ImageProcessOptions {
             path: shape_output_text.clone(),
             output: processed_text.clone(),
@@ -76,10 +82,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             },
         })
         .map_err(|error| error.to_string())?;
+
         let info = osb_sdk::osb_client::Image::info(PathOptions {
             path: processed_text.clone(),
         })
         .map_err(|error| error.to_string())?;
+
         let atlas = osb_sdk::osb_client::ImageGen::pack_atlas(AtlasOptions {
             max_width: 64,
             output: atlas_text.clone(),
@@ -87,6 +95,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             padding: Some(1),
         })
         .map_err(|error| error.to_string())?;
+
         Ok(json!({
             "rendered": rendered.width,
             "processed": processed.format,
@@ -103,6 +112,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Ok(value) => value.clone(),
         Err(error) => json!({ "unavailable": error }),
     };
+
     println!("{}", serde_json::to_string_pretty(&summary)?);
 
     io::remove_dir_all(&root)?;

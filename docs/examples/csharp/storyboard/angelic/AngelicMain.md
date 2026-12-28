@@ -60,6 +60,7 @@ internal static class AngelicMain
         {
             Sprite2d sprite = Layer("bg", OsbLayer.Background)
                 .CreateSprite("sb/bg.jpg", OsbOrigin.Centre);
+
             sprite.Move(0, new Vector2(320, 240));
             double scale = StoryboardField.Height / 1080;
             double realFadeTime = fadeOut ? fadeTime : 0;
@@ -76,12 +77,14 @@ internal static class AngelicMain
             string layerName = "girl",
             bool fadeOut = true
         )
+
         {
             Sprite2d sprite = Layer(
                     layerName,
                     layerName == "girl" ? OsbLayer.Foreground : OsbLayer.Background
                 )
                 .CreateSprite("sb/girl_faded.png", OsbOrigin.BottomCentre);
+
             sprite.Move(0, new Vector2(0, 0));
             double scale = (StoryboardField.Height / 901) * 0.88;
             double realFadeTime = fadeOut ? fadeTime : 0;
@@ -103,9 +106,11 @@ internal static class AngelicMain
             double flickerIntensity = 1.5,
             bool fadeOut = true
         )
+
         {
             Sprite2d sprite = Layer("flare center", OsbLayer.Foreground)
                 .CreateSprite("sb/flare1.jpg", OsbOrigin.Centre);
+
             sprite.Move(0, new Vector2(0, 0));
             double realFadeTime = fadeOut ? fadeTime : 0;
             sprite.Additive(start, end + realFadeTime);
@@ -118,6 +123,7 @@ internal static class AngelicMain
                 {
                     sprite.Fade(time, time + timeStep, opacity, opacity / flickerIntensity);
                 }
+
                 sprite.Fade(end - fadeTime, end, opacity, 0);
             }
             else
@@ -125,6 +131,7 @@ internal static class AngelicMain
                 sprite.Fade(start, start + fadeIn, 0, opacity);
                 sprite.Fade(end, end + realFadeTime, opacity, 0);
             }
+
             sprite.Scale(start, scale);
             sprite.Move(start, new Vector2(320, 200));
         }
@@ -135,13 +142,17 @@ internal static class AngelicMain
             double length = end - start;
             double beatDuration = generator.BeatDurationAt(start);
             double loopCount = CoreMath.Max(1, CoreMath.Floor(length / beatDuration));
+
             Sprite2d sprite = Layer("flare highlight", OsbLayer.Overlay)
                 .CreateSprite("sb/flare2.jpg", OsbOrigin.Centre);
+
             sprite.Move(0, new Vector2(0, 0));
             sprite.Additive(start, end);
+
             sprite.StartLoopGroup(
                 new Node2dLoopOptions { Count = loopCount, StartTime = start }
             );
+
             sprite.Fade(0, beatDuration, opacity, opacity * 0.4);
             sprite.EndGroup();
             sprite.Scale(start, 1.5);
@@ -157,19 +168,24 @@ internal static class AngelicMain
             double opacity = 1,
             string layerName = "smoke bottom"
         )
+
         {
             double duration = end - start;
+
             Layer2d target = Layer(
                 layerName,
                 layerName == "smoke top" ? OsbLayer.Overlay : OsbLayer.Background
             );
+
             for (int index = 0; index < cloudCount; index++)
             {
                 double randomFade = generator.Random(0.05, 0.2) * opacity;
                 double randomizeScale = generator.Random(0.8, 1.5);
+
                 long randomStartTime = generator
                     .RandomInt((int)start, (int)(start + CoreMath.Floor(duration / 2)))
                     .Value;
+
                 long randomEndTime = generator
                     .RandomInt(
                         (int)(randomStartTime + 10000),
@@ -180,10 +196,12 @@ internal static class AngelicMain
                         )
                     )
                     .Value;
+
                 Sprite2d sprite = target.CreateSprite(
                     $"sb/smoke/s{generator.RandomInt(0, 8).Value}.png",
                     OsbOrigin.Centre
                 );
+
                 sprite.Move(0, new Vector2(0, 0));
                 sprite.Additive(randomStartTime, randomEndTime);
                 sprite.Color(randomStartTime, new Color4(0.5266665, 0.8390663, 1, 1));
@@ -197,9 +215,11 @@ internal static class AngelicMain
                 {
                     sprite.Fade(end, end + 1000, randomFade, 0);
                 }
+
                 double y = generator.RandomInt(300, 500).Value;
                 double startX = generator.RandomInt(-107, 747).Value;
                 double endX = generator.RandomInt(-107, 747).Value;
+
                 sprite.Move(
                     randomStartTime,
                     randomEndTime,
@@ -213,9 +233,11 @@ internal static class AngelicMain
         {
             Sprite2d sprite = Layer("vignette", OsbLayer.Overlay)
                 .CreateSprite("sb/vignette.png", OsbOrigin.Centre);
+
             sprite.Move(0, new Vector2(320, 240));
             sprite.Fade(start, start + fadeInTime, 0, vignetteOpacity);
             sprite.Fade(end - fadeOutTime, end, vignetteOpacity, 0);
+
             sprite.ScaleVec(
                 start,
                 new Vector2(StoryboardField.WidthWidescreen / 1920, StoryboardField.Height / 1080)
@@ -230,21 +252,29 @@ internal static class AngelicMain
             for (int index = 0; index < lightCount; index++)
             {
                 double posX = CoreMath.Floor(godraysWidth / lightCount);
-                double posXOffset = CoreMath.Abs(StoryboardField.WidthWidescreen - godraysWidth) / 2;
+
+                double posXOffset = CoreMath.Abs(
+                    StoryboardField.WidthWidescreen - godraysWidth
+                ) / 2;
+
                 double rotationStart = CoreMath.Radians(
                     90 + generator.RandomInt(-godraysAngle, godraysAngle).Value
                 );
+
                 double rotationEnd = CoreMath.Radians(
                     90 + generator.RandomInt(-godraysAngle * 2, godraysAngle).Value
                 );
+
                 Sprite2d sprite = Layer(layerName, OsbLayer.Foreground)
                     .CreateSprite("sb/godray.png", OsbOrigin.CentreLeft);
+
                 sprite.Move(0, new Vector2(posXOffset + (posX * index), -50));
                 sprite.ScaleVec(start, new Vector2(0.5 * 1.5, 1 * 1.5));
                 sprite.Additive(start, end);
                 sprite.Fade(start, start + fadeTime, 0, 0.35);
                 sprite.Fade(end - fadeTime, end, 0.35, 0);
                 sprite.Color(start, Color4.White);
+
                 sprite.StartLoopGroup(
                     new Node2dLoopOptions
                     {
@@ -252,7 +282,9 @@ internal static class AngelicMain
                         StartTime = start,
                     }
                 );
+
                 sprite.Rotate(OsbEasing.InOutSine, 0, duration / 2, rotationStart, rotationEnd);
+
                 sprite.Rotate(
                     OsbEasing.InOutSine,
                     duration / 2,
@@ -260,6 +292,7 @@ internal static class AngelicMain
                     rotationEnd,
                     rotationStart
                 );
+
                 sprite.EndGroup();
             }
         }

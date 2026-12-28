@@ -29,15 +29,19 @@ public static class Beatmaps
                 new Storyboarding.StoryboardOptions { Width = 640, Height = 480 },
                 sb =>
                 {
+                    // Load the whole mapset folder, then pick a difficulty by name.
                     BeatmapsResult mapset = sb.LoadMapset(root);
                     double beatmapCount = sb.BeatmapCount();
                     BeatmapsResult beatmaps = sb.Beatmaps();
                     bool selected = sb.SelectBeatmap("Normal");
                     BeatmapRuntime beatmap = sb.GetBeatmap("Normal");
                     BeatmapModel activeBeatmap = sb.Beatmap()!;
+
+                    // Read the beatmap: hit objects, control points, timing points and ticks.
                     HitObjectsResult hitObjects = sb.HitObjects();
                     ControlPointsResult controlPoints = sb.ControlPoints();
                     TimingPointsResult timingPoints = sb.TimingPoints();
+
                     TimingTicksResult timingTicks = sb.TimingTicks(
                         new TimingTickSpanOptions
                         {
@@ -46,12 +50,16 @@ public static class Beatmaps
                             SnapDivisor = 4,
                         }
                     );
+
+                    // Timing queries at a time: the active timing point, control point, BPM and
+                    // beat length.
                     ControlPointModel timingPointAt = sb.TimingPointAt(1000);
                     ControlPointModel? controlPointAt = sb.ControlPointAt(1000);
 
                     BeatmapModel beatmapInfo = ExampleHelpers.AsModel<BeatmapModel>(
                         beatmap.Info().Value
                     );
+
                     double beatmapDifficulty = beatmap.DifficultyRange(
                         new DifficultyRangeOptions
                         {
@@ -61,6 +69,7 @@ public static class Beatmaps
                             Min = 4,
                         }
                     );
+
                     double bpmAt = beatmap.BpmAt(1000);
                     double beatDurationAt = beatmap.BeatDurationAt(1000);
                     OptionalControlPointResult beatmapControlPoint = beatmap.ControlPointAt(1000);
@@ -69,6 +78,7 @@ public static class Beatmaps
                     TimingPointsResult beatmapTimingPoints = beatmap.TimingPoints();
                     HitObjectsResult beatmapHitObjects = beatmap.HitObjects();
                     double beatmapHitObjectCount = beatmap.HitObjectCount();
+
                     TimingTicksResult beatmapTicks = beatmap.TimingTicks(
                         new TimingTickOptions
                         {
@@ -106,6 +116,7 @@ public static class Beatmaps
                             timingPoint = ExampleHelpers
                                 .AsModel<ControlPointModel>(beatmapTimingPoint.Value)
                                 .Time,
+
                             timingPointCount = beatmapTimingPoints.TimingPoints.Count,
                             beatmapHitObjects = beatmapHitObjects.HitObjects.Count,
                             hitObjectCount = beatmapHitObjectCount,

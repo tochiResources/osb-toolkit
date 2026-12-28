@@ -21,10 +21,12 @@ public static class Audio
             osb.Storyboarding.CreateStoryboard(sb =>
             {
                 using var audio = sb.CreateAudio();
+
                 object audioFft = ExampleHelpers.Attempt(
                     "Audio.fft",
                     () => audio.Fft(new FftOptions { Path = wavPath, Magnitudes = 4 })
                 );
+
                 object audioFrequency = ExampleHelpers.Attempt(
                     "Audio.getFftFrequency",
                     () =>
@@ -35,6 +37,7 @@ public static class Audio
 
                 object fftSummary =
                     audioFft is FftResult result ? result.Magnitudes.Count : audioFft;
+
                 ExampleHelpers.Print(new { audioFft = fftSummary, audioFrequency });
             });
         }

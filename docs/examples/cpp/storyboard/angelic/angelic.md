@@ -41,17 +41,17 @@ Source: [`examples/cpp/storyboard/angelic/angelic.hpp`](https://github.com/tochi
 #include "particles3d.hpp"
 
 namespace examples::angelic {
-
 using osbtk::osb_client::Generator;
 using osbtk::sdk::Json;
 
 namespace detail {
-
 inline Json copied_array(const Json& object, const char* key) {
     const Json* value = object.find(key);
+
     if (value != nullptr && value->is_array()) {
         return *value;
     }
+
     return Json{Json::Array{}};
 }
 
@@ -61,29 +61,39 @@ inline Json copied_array(const Json& object, const char* key) {
 inline Json merge_storyboards(const std::vector<Json>& parts) {
     const std::vector<std::string> order = {"Background", "Fail", "Pass", "Foreground",
                                             "Overlay"};
+
     std::vector<Json::Array> sprites(order.size());
     std::vector<Json::Array> samples(order.size());
+
     for (const Json& part : parts) {
         const Json* layers = part.find("layers");
         if (layers == nullptr || !layers->is_array()) continue;
+
         for (const Json& layer : layers->array()) {
             const Json* osb_layer = layer.find("osbLayer");
             if (osb_layer == nullptr) continue;
             const std::string name = osb_layer->string();
             const auto found = std::find(order.begin(), order.end(), name);
+
             if (found == order.end()) {
                 throw std::runtime_error("unknown storyboard layer: " + name);
             }
+
             const std::size_t index = static_cast<std::size_t>(found - order.begin());
             const Json layer_sprites = detail::copied_array(layer, "sprites");
+
             sprites[index].insert(sprites[index].end(), layer_sprites.array().begin(),
                                   layer_sprites.array().end());
+
             const Json layer_samples = detail::copied_array(layer, "samples");
+
             samples[index].insert(samples[index].end(), layer_samples.array().begin(),
                                   layer_samples.array().end());
         }
     }
+
     Json::Array layers;
+
     for (std::size_t index = 0; index < order.size(); ++index) {
         Json::Object layer;
         layer.emplace_back("identifier", Json{order[index]});
@@ -94,6 +104,7 @@ inline Json merge_storyboards(const std::vector<Json>& parts) {
         layer.emplace_back("sprites", Json{std::move(sprites[index])});
         layers.push_back(Json{std::move(layer)});
     }
+
     Json::Object storyboard;
     storyboard.emplace_back("layers", Json{std::move(layers)});
     return Json{std::move(storyboard)};
@@ -112,6 +123,7 @@ inline Json build_angelic_layer(Generator& generator, const std::string& asset_r
     generator.configure_context(context);
     generator.load_mapset(examples::mapset_directory());
     const std::vector<BeatmapHit> hit_objects = load_hit_objects(generator);
+
     osbtk::osb_client::World world =
         generator.create_world(osbtk::osb_client::WorldCreateOptions{});
 
@@ -183,17 +195,17 @@ inline Json build_angelic_layer(Generator& generator, const std::string& asset_r
 #include "particles3d.hpp"
 
 namespace examples::angelic {
-
 using osbtk::osb_client::Generator;
 using osbtk::sdk::Json;
 
 namespace detail {
-
 inline Json copied_array(const Json& object, const char* key) {
     const Json* value = object.find(key);
+
     if (value != nullptr && value->is_array()) {
         return *value;
     }
+
     return Json{Json::Array{}};
 }
 
@@ -203,29 +215,39 @@ inline Json copied_array(const Json& object, const char* key) {
 inline Json merge_storyboards(const std::vector<Json>& parts) {
     const std::vector<std::string> order = {"Background", "Fail", "Pass", "Foreground",
                                             "Overlay"};
+
     std::vector<Json::Array> sprites(order.size());
     std::vector<Json::Array> samples(order.size());
+
     for (const Json& part : parts) {
         const Json* layers = part.find("layers");
         if (layers == nullptr || !layers->is_array()) continue;
+
         for (const Json& layer : layers->array()) {
             const Json* osb_layer = layer.find("osbLayer");
             if (osb_layer == nullptr) continue;
             const std::string name = osb_layer->string();
             const auto found = std::find(order.begin(), order.end(), name);
+
             if (found == order.end()) {
                 throw std::runtime_error("unknown storyboard layer: " + name);
             }
+
             const std::size_t index = static_cast<std::size_t>(found - order.begin());
             const Json layer_sprites = detail::copied_array(layer, "sprites");
+
             sprites[index].insert(sprites[index].end(), layer_sprites.array().begin(),
                                   layer_sprites.array().end());
+
             const Json layer_samples = detail::copied_array(layer, "samples");
+
             samples[index].insert(samples[index].end(), layer_samples.array().begin(),
                                   layer_samples.array().end());
         }
     }
+
     Json::Array layers;
+
     for (std::size_t index = 0; index < order.size(); ++index) {
         Json::Object layer;
         layer.emplace_back("identifier", Json{order[index]});
@@ -236,6 +258,7 @@ inline Json merge_storyboards(const std::vector<Json>& parts) {
         layer.emplace_back("sprites", Json{std::move(sprites[index])});
         layers.push_back(Json{std::move(layer)});
     }
+
     Json::Object storyboard;
     storyboard.emplace_back("layers", Json{std::move(layers)});
     return Json{std::move(storyboard)};
@@ -254,6 +277,7 @@ inline Json build_angelic_layer(Generator& generator, const std::string& asset_r
     generator.configure_context(context);
     generator.load_mapset(examples::mapset_directory());
     const std::vector<BeatmapHit> hit_objects = load_hit_objects(generator);
+
     osbtk::osb_client::World world =
         generator.create_world(osbtk::osb_client::WorldCreateOptions{});
 

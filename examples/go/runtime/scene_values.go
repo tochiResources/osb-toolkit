@@ -23,48 +23,73 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+
 	defer sb.Close()
 
 	centre := osb.OSBORIGIN_CENTRE
-	layer2d, _, err := sb.GetLayer2d(ctx, options.LayerHandleOptions{Name: helpers.Ptr("Foreground")})
+
+	// 2D layers create sprites, lines, triangles and meshes that are baked when the storyboard is
+	// generated.
+	layer2d, _, err := sb.GetLayer2d(ctx, options.LayerHandleOptions{
+		Name: helpers.Ptr("Foreground"),
+	})
+
 	if err != nil {
 		panic(err)
 	}
+
 	sprite, _, err := layer2d.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
 		TexturePath: "sb/dot.png",
 		Origin:      &centre,
 	})
+
 	if err != nil {
 		panic(err)
 	}
-	line, _, err := layer2d.CreateLine(ctx, options.Layer2dLineCreateOptions{TexturePath: "sb/line.png"})
+
+	line, _, err := layer2d.CreateLine(ctx, options.Layer2dLineCreateOptions{
+		TexturePath: "sb/line.png",
+	})
+
 	if err != nil {
 		panic(err)
 	}
-	triangle, _, err := layer2d.CreateTriangle(ctx, options.Layer2dTriangleCreateOptions{TexturePath: "sb/tri.png"})
+
+	triangle, _, err := layer2d.CreateTriangle(ctx, options.Layer2dTriangleCreateOptions{
+		TexturePath: "sb/tri.png",
+	})
+
 	if err != nil {
 		panic(err)
 	}
+
 	meshName := "mesh"
 	mesh, _, err := layer2d.CreateMesh(ctx, options.Layer2dMeshCreateOptions{Name: &meshName})
 	if err != nil {
 		panic(err)
 	}
+
 	rootName := "root"
+
+	// Scene values: 3D nodes, a camera, a 2D scene and the world that hosts them.
 	node, _, err := sb.CreateNode3d(ctx, options.Node3dCreateOptions{
 		Name: &rootName,
 	})
+
 	if err != nil {
 		panic(err)
 	}
+
 	camera, _, err := sb.CreateCamera3d(ctx, options.GeneratorCamera3dCreateOptions{})
 	if err != nil {
 		panic(err)
 	}
+
 	scene2d, _, err := sb.CreateScene2d(ctx, options.SceneCreateOptions{})
 	if err != nil {
 		panic(err)
 	}
+
 	world, _, err := sb.CreateWorld3d(ctx, options.WorldCreateOptions{})
 	if err != nil {
 		panic(err)
@@ -83,16 +108,21 @@ func main() {
 	var root osb.Node2d
 	root.SetName("root")
 	var child osb.Node2d
+
 	child.SetSprite(osb.Sprite2d{
 		TexturePath: "sb/dot.png",
 		Origin:      osb.OSBORIGIN_CENTRE,
 	})
+
 	root.Children = []osb.Node2d{child}
 	scene2dInput.Root = &root
 	scene.SetScene2d(scene2dInput)
+
+	// Bake a scene into storyboard sprites.
 	generatedScene, _, err := sb.GenerateScene(ctx, options.SceneGenerateOptions{
 		Scene: scene,
 	})
+
 	if err != nil {
 		panic(err)
 	}

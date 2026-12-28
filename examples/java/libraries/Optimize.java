@@ -18,7 +18,6 @@ public final class Optimize {
     private Optimize() {}
 
     public static void main(String[] args) throws Exception {
-
         OptimizeOptions optimizeOptions =
                 new OptimizeOptions()
                         .deduplicate(true)
@@ -28,18 +27,26 @@ public final class Optimize {
                         .flattenTriggers(false)
                         .deduplicateSprites(false)
                         .sortSprites(false);
-        OptimizeResult optimizedOsb = moe.tochi.osbtk.client.libraries.Optimize.optimizeOsb(Examples.OSB, optimizeOptions);
+
+        OptimizeResult optimizedOsb = moe.tochi.osbtk.client.libraries.Optimize.optimizeOsb(
+                Examples.OSB, optimizeOptions);
+
         OptimizeOsuResult optimizedOsu = moe.tochi.osbtk.client.libraries.Optimize.optimizeOsu(Examples.OSU);
+
         String exportedOsb =
                 moe.tochi.osbtk.client.libraries.IO.exportOsb(
                         Examples.OSB,
-                        ExportOsbOptions.builder().exportSettings(new ExportSettings().numberPrecision(3)));
+                        ExportOsbOptions.builder().exportSettings(
+                                new ExportSettings().numberPrecision(3)));
+
         Storyboard emptyStoryboard = new Storyboard().layers(List.of());
+
         String exportedStoryboard =
                 moe.tochi.osbtk.client.libraries.IO.exportStoryboard(
                         emptyStoryboard,
                         ExportStoryboardOptions.builder()
                                 .exportSettings(new ExportSettings().useFloatForMove(true)));
+
         OptimizeResult optimizedStoryboard =
                 moe.tochi.osbtk.client.libraries.Optimize.optimizeStoryboard(
                         emptyStoryboard,

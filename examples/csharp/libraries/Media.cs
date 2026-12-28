@@ -44,12 +44,15 @@ public static class Media
                         }
                     ).Width
             );
+
             object info = ExampleHelpers.Attempt(
                 "Media.info",
                 () => tochiRes.osbTK.Client.Libraries.Media.Info(shapeOutput).Format
             );
+
             string framesDir = Path.Combine(root, "frames");
             Directory.CreateDirectory(framesDir);
+
             object frames = ExampleHelpers.Attempt(
                 "Media.extractFrames",
                 () =>
@@ -57,7 +60,9 @@ public static class Media
                         new ExtractFramesOptions { Input = shapeOutput, OutputDir = framesDir }
                     ).Count
             );
+
             string clipPath = Path.Combine(root, "clip.mp4");
+
             object clip = ExampleHelpers.Attempt(
                 "Media.encodeVideo",
                 () =>
@@ -70,7 +75,9 @@ public static class Media
                         }
                     ).Duration
             );
+
             string audioPath = Path.Combine(root, "extracted.wav");
+
             object extractAudio = ExampleHelpers.Attempt(
                 "Media.extractAudio",
                 () =>
@@ -78,9 +85,11 @@ public static class Media
                     tochiRes.osbTK.Client.Libraries.Media.ExtractAudio(
                         new ExtractAudioOptions { Input = clipPath, Output = audioPath }
                     );
+
                     return "ok";
                 }
             );
+
             object storyboard = ExampleHelpers.Attempt(
                 "Media.exportStoryboardVideo",
                 () =>

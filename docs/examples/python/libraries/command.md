@@ -38,6 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import helpers  # noqa: F401  (puts the local SDK on the import path)
 
 from osbtk import client
+
 from osbtk.models import (
     Color4,
     CommandValue,
@@ -61,18 +62,24 @@ def main() -> None:
         command.create_color(0, Color4(r=1, g=0.5, b=0.2, a=1)),
         command.create_parameter(0, 300, ParameterType.ADDITIVE),
         command.create_command(
-            StoryboardCommandKind.ROTATE, 0, CommandValue.from_dict({"kind": "scalar", "value": 0.5})
+            StoryboardCommandKind.ROTATE,
+            0,
+            CommandValue.from_dict({"kind": "scalar", "value": 0.5}),
         ),
     ]
+
     fades = command.select_commands(commands, kind=StoryboardCommandKind.FADE)
 
     # Editing helpers take the command list first, then their main values.
     fade = StoryboardCommandKind.FADE
+
     results = {
         "align": command.align_commands(commands, beat=500, subdivision=4),
         "applyBezier": command.apply_bezier(fades, fade, 0.42, 0, 0.58, 1, samples=4),
         "applyEasing": command.apply_easing(fades, fade, OsbEasing.OUTQUAD, samples=4),
-        "call": command.call("command.shiftCommands", {"commands": [c.to_dict() for c in commands], "delta": 50}),
+        "call": command.call(
+            "command.shiftCommands", {"commands": [c.to_dict() for c in commands], "delta": 50}
+        ),
         "duplicate": command.duplicate_commands(fades, offset=1000, count=2),
         "filter": command.filter_commands(commands, kind=fade, start=0, end=150),
         "flatten": command.flatten_commands(fades, mode=FlattenMode.MEAN),
@@ -92,7 +99,10 @@ def main() -> None:
         {
             "created": len(commands),
             "fades": len(fades),
-            **{name: len(value) if isinstance(value, list) else value for name, value in results.items()},
+            **{
+                name: len(value) if isinstance(value, list) else value
+                for name, value in results.items()
+            },
         }
     )
 
@@ -114,6 +124,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import helpers  # noqa: F401  (puts the local SDK on the import path)
 
 from osbtk import client
+
 from osbtk.models import (
     Color4,
     CommandValue,
@@ -137,9 +148,12 @@ def main() -> None:
         command.create_color(0, Color4(r=1, g=0.5, b=0.2, a=1)),
         command.create_parameter(0, 300, ParameterType.ADDITIVE),
         command.create_command(
-            StoryboardCommandKind.ROTATE, 0, CommandValue.from_dict({"kind": "scalar", "value": 0.5})
+            StoryboardCommandKind.ROTATE,
+            0,
+            CommandValue.from_dict({"kind": "scalar", "value": 0.5}),
         ),
     ]
+
     fades = command.select_commands(commands, kind=StoryboardCommandKind.FADE)
 ```
 
@@ -147,11 +161,14 @@ Editing helpers take the command list first, then their main values.
 
 ```python
     fade = StoryboardCommandKind.FADE
+
     results = {
         "align": command.align_commands(commands, beat=500, subdivision=4),
         "applyBezier": command.apply_bezier(fades, fade, 0.42, 0, 0.58, 1, samples=4),
         "applyEasing": command.apply_easing(fades, fade, OsbEasing.OUTQUAD, samples=4),
-        "call": command.call("command.shiftCommands", {"commands": [c.to_dict() for c in commands], "delta": 50}),
+        "call": command.call(
+            "command.shiftCommands", {"commands": [c.to_dict() for c in commands], "delta": 50}
+        ),
         "duplicate": command.duplicate_commands(fades, offset=1000, count=2),
         "filter": command.filter_commands(commands, kind=fade, start=0, end=150),
         "flatten": command.flatten_commands(fades, mode=FlattenMode.MEAN),
@@ -171,7 +188,10 @@ Editing helpers take the command list first, then their main values.
         {
             "created": len(commands),
             "fades": len(fades),
-            **{name: len(value) if isinstance(value, list) else value for name, value in results.items()},
+            **{
+                name: len(value) if isinstance(value, list) else value
+                for name, value in results.items()
+            },
         }
     )
 

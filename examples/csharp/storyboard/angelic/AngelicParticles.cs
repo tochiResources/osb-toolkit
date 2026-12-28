@@ -120,25 +120,30 @@ internal static class AngelicParticles
         double end,
         ParticleOptions options
     )
+
     {
         if (seed.HasValue)
         {
             generator.Seed(seed.Value);
         }
+
         double audioDuration = generator.AudioDuration();
         if (audioDuration > 0)
         {
             end = CoreMath.Min(end, audioDuration);
         }
+
         start = CoreMath.Min(start, end);
         double duration = end - start;
 
         // ## Particle loop
 
         double loopCount = CoreMath.Max(1, CoreMath.Floor(duration / options.Lifetime));
+
         string layerName = string.IsNullOrEmpty(options.LayerName)
             ? options.OsbLayer.ToString()
             : options.LayerName;
+
         Layer2d layer = generator.GetLayer2d(layerName, options.OsbLayer);
         Dictionary<string, ImageInfo> bitmaps = new();
         ImageInfo Bitmap(string path)
@@ -148,35 +153,44 @@ internal static class AngelicParticles
                 info = ImageLib.Info(Path.Combine(AngelicBeatmap.MapsetDirectory, path));
                 bitmaps[path] = info;
             }
+
             return info;
         }
 
         for (int index = 0; index < options.ParticleCount; index++)
         {
             double spawnAngle = generator.Random(0, CoreMath.TWO_PI);
+
             double spawnDistance =
                 CoreMath.Sqrt(generator.Random(0, 1)) * options.SpawnSpread;
+
             double speed = options.VaryingSpeed
                 ? options.Speed * generator.Random(0.5, 1.5)
                 : options.Speed;
+
             double moveAngle = CoreMath.Radians(
                 options.Angle
                     + (generator.Random(-options.AngleSpread, options.AngleSpread) * 0.5)
             );
+
             double moveDistance = speed * options.Lifetime * 0.001;
             double spriteRotation = moveAngle + CoreMath.Radians(options.Rotation);
+
             Vector2 startPosition = new(
                 options.SpawnOrigin.X + (CoreMath.Cos(spawnAngle) * spawnDistance),
                 options.SpawnOrigin.Y + (CoreMath.Sin(spawnAngle) * spawnDistance)
             );
+
             Vector2 endPositionReal = new(
                 startPosition.X + (CoreMath.Cos(moveAngle) * moveDistance),
                 startPosition.Y + (CoreMath.Sin(moveAngle) * moveDistance)
             );
+
             Vector2 endPosition = new(
                 endPositionReal.X,
                 CoreMath.Clamp(endPositionReal.Y, options.CutoffAtY, 1000)
             );
+
             double loopDuration = duration / loopCount;
             double startTime = start + ((index * loopDuration) / options.ParticleCount);
             double endTime = startTime + (loopDuration * loopCount);
@@ -192,36 +206,45 @@ internal static class AngelicParticles
                 double shift = generator.Random(0.5, 1.2);
                 scale = new Vector2(options.Scale.X * shift, options.Scale.Y * shift);
             }
+
             int featherIndex = options.Feather ? (int)generator.RandomInt(1, 4).Value : 0;
             int flipH = options.Feather ? (int)generator.RandomInt(0, 20).Value : 0;
+
             string path = options.Feather
                 ? $"sb/feather/feather{featherIndex}.png"
                 : options.Path;
+
             ImageInfo bitmap = Bitmap(path);
+
             Vector2 originVector = CoreOrigin.GetOriginVector(
                 options.Origin,
                 bitmap.Width,
                 bitmap.Height
             );
+
             Vector2 size = new(bitmap.Width * scale.X, bitmap.Height * scale.Y);
             bool visible = false;
             for (double time = 0; time < loopDuration; time += 200)
             {
                 double progress = loopDuration == 0 ? 0 : time / loopDuration;
+
                 Vector2 position = new(
                     CoreMath.Lerp(startPosition.X, endPosition.X, progress),
                     CoreMath.Lerp(startPosition.Y, endPosition.Y, progress)
                 );
+
                 if (CoreOrigin.InScreenBounds(position, size, spriteRotation, originVector))
                 {
                     visible = true;
                     break;
                 }
             }
+
             if (!visible)
             {
                 continue;
             }
+
             Color4 color = options.Color;
             if (options.ColorVariance > 0)
             {
@@ -231,6 +254,7 @@ internal static class AngelicParticles
                 double sMax = CoreMath.Min(sMin + variance, 1);
                 double vMin = CoreMath.Max(0, hsba.Z - (variance * 0.5));
                 double vMax = CoreMath.Min(vMin + variance, 1);
+
                 color = CoreColor.FromHsl(
                     new Vector4(
                         hsba.X,
@@ -240,6 +264,7 @@ internal static class AngelicParticles
                     )
                 );
             }
+
             Sprite2d sprite = layer.CreateSprite(path, options.Origin);
             sprite.Move(0, new Vector2(0, 0));
             if (options.Feather)
@@ -255,10 +280,12 @@ internal static class AngelicParticles
             {
                 sprite.Rotate(startTime, spriteRotation);
             }
+
             if (color.R != 1 || color.G != 1 || color.B != 1)
             {
                 sprite.Color(startTime, color);
             }
+
             if (scale.X != 1 || scale.Y != 1)
             {
                 if (scale.X != scale.Y)
@@ -270,17 +297,21 @@ internal static class AngelicParticles
                     sprite.Scale(startTime, scale.X);
                 }
             }
+
             if (options.Additive)
             {
                 sprite.Additive(startTime, endTime);
             }
+
             if (options.Feather && flipH > 10)
             {
                 sprite.FlipH(startTime, endTime);
             }
+
             sprite.StartLoopGroup(
                 new Node2dLoopOptions { Count = loopCount, StartTime = startTime }
             );
+
             sprite.Fade(OsbEasing.Out, 0, loopDuration * 0.2, 0, color.A);
             sprite.Fade(OsbEasing.In, loopDuration * 0.8, loopDuration, color.A, 0);
             sprite.Move(options.Easing, 0, loopDuration, startPosition, endPosition);

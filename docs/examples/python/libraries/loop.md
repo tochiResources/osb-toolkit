@@ -37,6 +37,7 @@ from osbtk.models import LoopSample
 
 def main() -> None:
     loop = Loop
+
     result = loop.detect(
         LoopDetectOptions(
             samples=[

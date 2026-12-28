@@ -17,6 +17,7 @@ Source: [`examples/rust/storyboard/angelic/effects/pulses.rs`](https://github.co
 use osb_sdk::models::{
     Color4, CommandRequestKind, CommandValue, OsbEasing, OsbLayer, OsbOrigin, Vector2,
 };
+
 use osb_sdk::osb_client::{
     CommandOptions, CreateSpriteOptions, Generator, LayerHandleOptions, StoryboardField,
 };
@@ -38,6 +39,7 @@ fn pulse_out(
         osb_layer: Some(osb_layer),
         index: None,
     })?;
+
     for &hit in hits {
         let mut sprite = layer.create_sprite(CreateSpriteOptions {
             path: "sb/pixel.png".to_string(),
@@ -45,6 +47,7 @@ fn pulse_out(
             position: None,
             layer: None,
         })?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Move,
             start_time: hit,
@@ -54,6 +57,7 @@ fn pulse_out(
             end: Some(CommandValue::vector2(Vector2::new(320.0, 240.0))),
             parameter: None,
         })?;
+
         if color.r != 1.0 || color.g != 1.0 || color.b != 1.0 {
             sprite.command(CommandOptions {
                 kind: CommandRequestKind::Color,
@@ -65,6 +69,7 @@ fn pulse_out(
                 parameter: None,
             })?;
         }
+
         if additive {
             sprite.command(CommandOptions {
                 kind: CommandRequestKind::Additive,
@@ -76,6 +81,7 @@ fn pulse_out(
                 parameter: None,
             })?;
         }
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Fade,
             start_time: hit,
@@ -85,6 +91,7 @@ fn pulse_out(
             end: Some(CommandValue::scalar(0.0)),
             parameter: None,
         })?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::ScaleVec,
             start_time: hit,
@@ -94,13 +101,16 @@ fn pulse_out(
                 StoryboardField::WIDTH_WIDESCREEN,
                 StoryboardField::HEIGHT,
             ))),
+
             end: Some(CommandValue::vector2(Vector2::new(
                 StoryboardField::WIDTH_WIDESCREEN,
                 StoryboardField::HEIGHT,
             ))),
+
             parameter: None,
         })?;
     }
+
     Ok(())
 }
 
@@ -119,6 +129,7 @@ fn pulse_in(
         osb_layer: Some(osb_layer),
         index: None,
     })?;
+
     for &hit in hits {
         let mut sprite = layer.create_sprite(CreateSpriteOptions {
             path: "sb/pixel.png".to_string(),
@@ -126,6 +137,7 @@ fn pulse_in(
             position: None,
             layer: None,
         })?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Move,
             start_time: hit - fade_time,
@@ -135,6 +147,7 @@ fn pulse_in(
             end: Some(CommandValue::vector2(Vector2::new(320.0, 240.0))),
             parameter: None,
         })?;
+
         if color.r != 1.0 || color.g != 1.0 || color.b != 1.0 {
             sprite.command(CommandOptions {
                 kind: CommandRequestKind::Color,
@@ -146,6 +159,7 @@ fn pulse_in(
                 parameter: None,
             })?;
         }
+
         if additive {
             sprite.command(CommandOptions {
                 kind: CommandRequestKind::Additive,
@@ -157,6 +171,7 @@ fn pulse_in(
                 parameter: None,
             })?;
         }
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::Fade,
             start_time: hit - fade_time,
@@ -166,6 +181,7 @@ fn pulse_in(
             end: Some(CommandValue::scalar(fade)),
             parameter: None,
         })?;
+
         sprite.command(CommandOptions {
             kind: CommandRequestKind::ScaleVec,
             start_time: hit,
@@ -175,13 +191,16 @@ fn pulse_in(
                 StoryboardField::WIDTH_WIDESCREEN,
                 StoryboardField::HEIGHT,
             ))),
+
             end: Some(CommandValue::vector2(Vector2::new(
                 StoryboardField::WIDTH_WIDESCREEN,
                 StoryboardField::HEIGHT,
             ))),
+
             parameter: None,
         })?;
     }
+
     Ok(())
 }
 
@@ -189,6 +208,7 @@ fn pulse_in(
 pub fn add_pulses(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
     generator.seed(0)?;
     let beat_duration = generator.beat_duration_at(204522.0)?.trunc();
+
     pulse_out(
         generator,
         "pulses",
@@ -201,6 +221,7 @@ pub fn add_pulses(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
         ANTIQUE_WHITE,
         true,
     )?;
+
     pulse_in(
         generator,
         "pulses",
@@ -211,6 +232,7 @@ pub fn add_pulses(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
         ANTIQUE_WHITE,
         true,
     )?;
+
     pulse_out(
         generator,
         "pulses",
@@ -221,6 +243,7 @@ pub fn add_pulses(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
         ANTIQUE_WHITE,
         true,
     )?;
+
     pulse_out(
         generator,
         "pulses",
@@ -231,6 +254,7 @@ pub fn add_pulses(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
         ANTIQUE_WHITE,
         true,
     )?;
+
     pulse_out(
         generator,
         "pulses",
@@ -241,6 +265,7 @@ pub fn add_pulses(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
         ANTIQUE_WHITE,
         true,
     )?;
+
     pulse_in(
         generator,
         "pulses foreground",
@@ -251,6 +276,7 @@ pub fn add_pulses(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
         Color4::WHITE,
         false,
     )?;
+
     pulse_out(
         generator,
         "pulses foreground",
@@ -261,6 +287,7 @@ pub fn add_pulses(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
         ANTIQUE_WHITE,
         true,
     )?;
+
     pulse_in(
         generator,
         "pulses foreground",
@@ -271,6 +298,7 @@ pub fn add_pulses(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
         Color4::WHITE,
         false,
     )?;
+
     pulse_out(
         generator,
         "pulses foreground",
@@ -281,6 +309,7 @@ pub fn add_pulses(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
         Color4::WHITE,
         false,
     )?;
+
     pulse_out(
         generator,
         "pulses",
@@ -291,6 +320,7 @@ pub fn add_pulses(generator: &mut Generator) -> Result<(), osb_sdk::Error> {
         ANTIQUE_WHITE,
         true,
     )?;
+
     Ok(())
 }
 ```

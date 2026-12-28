@@ -9,13 +9,16 @@ int main() {
         const osbtk::osb_client::Channel2d channel = {
             {osbtk::osb_client::ChannelKeyframe{std::nullopt, 0.0, {0.0, 0.0}},
              osbtk::osb_client::ChannelKeyframe{std::nullopt, 1000.0, {100.0, 50.0}}}};
+
         const osbtk::osb_client::TimelineTree timeline = {
             std::nullopt,
             std::vector<osbtk::osb_client::TimelineClipItem>{
                 osbtk::osb_client::TimelineClipItem{
                     osbtk::osb_client::Channel2d{{osbtk::osb_client::ChannelKeyframe{
                         std::nullopt, 0.0, {0.0}}}},
+
                     0.0},
+
                 osbtk::osb_client::TimelineClipItem{channel, 200.0},
             }};
 
@@ -95,5 +98,6 @@ int main() {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }

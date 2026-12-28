@@ -22,10 +22,21 @@ public static class SceneValues
     public static void Main()
     {
         using Generator generator = new();
-        var sprite = generator.GetLayer2d("Foreground").CreateSprite("sb/dot.png", OsbOrigin.Centre);
+
+        // 2D layers create sprites, lines, triangles and meshes that are baked when the storyboard
+        // is generated.
+        var sprite = generator.GetLayer2d(
+            "Foreground"
+        ).CreateSprite("sb/dot.png", OsbOrigin.Centre);
+
         var line = generator.GetLayer2d("Foreground").CreateLine("sb/line.png");
         var triangle = generator.GetLayer2d("Foreground").CreateTriangle("sb/tri.png");
-        var mesh = generator.GetLayer2d("Foreground").CreateMesh(new Layer2dMeshCreateOptions { Name = "mesh" });
+
+        var mesh = generator.GetLayer2d(
+            "Foreground"
+        ).CreateMesh(new Layer2dMeshCreateOptions { Name = "mesh" });
+
+        // Scene values: 3D nodes, a camera, a 2D scene and the world that hosts them.
         var node = generator.CreateNode3d(new Node3dCreateOptions { Name = "root" });
         var camera = generator.CreateCamera3d(new GeneratorCamera3dCreateOptions());
         var scene2d = generator.CreateScene2d(new SceneCreateOptions());
@@ -34,6 +45,8 @@ public static class SceneValues
         Node2dModel lineModel = ExampleHelpers.AsModel<Node2dModel>(line.Value);
         Node2dModel triangleModel = ExampleHelpers.AsModel<Node2dModel>(triangle.Value);
         Node2dModel meshModel = ExampleHelpers.AsModel<Node2dModel>(mesh.Value);
+
+        // Bake a scene into storyboard sprites.
         StoryboardModel generatedScene = generator.GenerateScene(
             new Scene(
                 scene2d: new Scene2dModel(

@@ -17,11 +17,14 @@ public final class Transactions {
                     Layer foreground =
                             sb.getLayer("Foreground");
 
+                    // Changes made inside a transaction are dropped by `rollbackTransaction`...
                     sb.beginTransaction();
                     foreground.createSprite("sb/temporary.png", OsbOrigin.CENTRE);
                     boolean rolledBack = sb.rollbackTransaction();
 
                     sb.beginTransaction();
+
+                    // ...and kept by `commitTransaction`.
                     foreground.createSprite("sb/committed.png", OsbOrigin.CENTRE);
                     boolean committed = sb.commitTransaction();
 

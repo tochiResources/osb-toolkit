@@ -44,6 +44,7 @@ public static class Origin
                         }
                     )
             ),
+
             getOriginVector = tochiRes.osbTK.Client.Core.Origin.GetOriginVector(
                 new OriginGetOriginVectorOptions
                 {
@@ -52,6 +53,7 @@ public static class Origin
                     Height = 100,
                 }
             ),
+
             inScreenBounds = tochiRes.osbTK.Client.Core.Origin.InScreenBounds(
                 new OriginInScreenBoundsOptions
                 {
@@ -61,6 +63,7 @@ public static class Origin
                     Origin = new Vector2(50, 50),
                 }
             ),
+
             resolveAnchor = tochiRes.osbTK.Client.Core.Origin.ResolveAnchor(
                 new OriginResolveAnchorOptions
                 {
@@ -70,6 +73,7 @@ public static class Origin
                     Height = 100,
                 }
             ),
+
             resolveAnchor3d = tochiRes.osbTK.Client.Core.Origin.ResolveAnchor3d(
                 new OriginResolveAnchor3dOptions
                 {

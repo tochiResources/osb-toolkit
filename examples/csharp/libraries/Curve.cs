@@ -22,6 +22,7 @@ public static class Curve
                 new Vector2(100, 0),
             ]
         );
+
         Box2 bounds = tochiRes.osbTK.Client.Core.Curve.BoundingBox(line);
         double length = tochiRes.osbTK.Client.Core.Curve.Length(line);
         Vector2 point = tochiRes.osbTK.Client.Core.Curve.Point(line, 0.5);
@@ -32,6 +33,7 @@ public static class Curve
         PointListResult flatten = tochiRes.osbTK.Client.Core.Curve.Flatten(line);
         double distance = tochiRes.osbTK.Client.Core.Curve.DistanceTo(line, new Vector2(50, 20));
         PointListResult offset = tochiRes.osbTK.Client.Core.Curve.Offset(line, 4);
+
         PointListResult arc = tochiRes.osbTK.Client.Core.Curve.Arc(
             new ArcOptions
             {
@@ -42,6 +44,7 @@ public static class Curve
                 Count = 9,
             }
         );
+
         PointListResult ellipse = tochiRes.osbTK.Client.Core.Curve.Ellipse(
             new EllipseOptions
             {
@@ -51,6 +54,7 @@ public static class Curve
                 Count = 12,
             }
         );
+
         Vector2 intersection = tochiRes.osbTK.Client.Core.Curve.LineIntersect(
             new LineIntersectOptions
             {
@@ -60,7 +64,11 @@ public static class Curve
                 B2 = new Vector2(10, 0),
             }
         );
-        FitResult fit = tochiRes.osbTK.Client.Core.Curve.Fit(new FitOptions { Points = sample.Points, Tolerance = 0.5 });
+
+        FitResult fit = tochiRes.osbTK.Client.Core.Curve.Fit(
+            new FitOptions { Points = sample.Points, Tolerance = 0.5 }
+        );
+
         PointListResult stroke = tochiRes.osbTK.Client.Core.Curve.Stroke(
             new StrokeOptions
             {
@@ -70,10 +78,12 @@ public static class Curve
                     new Vector2(10, 0),
                     new Vector2(10, 10),
                 ],
+
                 Width = 2,
                 Closed = false,
             }
         );
+
         ContourListResult boolean = tochiRes.osbTK.Client.Core.Curve.Boolean(
             new BooleanOptions
             {

@@ -55,7 +55,9 @@ func BuildAngelicLayer(ctx context.Context, client *clientkit.Client) (osb.Story
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	var result osb.Storyboard
+
 	err = clientkit.CreateStoryboardWithOptions(clientkit.StoryboardOptions{
 		GeneratorContextOptions: options.GeneratorContextOptions{
 			Width:      helpers.Ptr(angelicWidth),
@@ -72,13 +74,18 @@ func BuildAngelicLayer(ctx context.Context, client *clientkit.Client) (osb.Story
 		}); err != nil {
 			return err
 		}
-		if _, _, err := generator.LoadMapset(ctx, options.PathOptions{Path: fixtureMapset}); err != nil {
+
+		if _, _, err := generator.LoadMapset(ctx, options.PathOptions{
+			Path: fixtureMapset,
+		}); err != nil {
 			return err
 		}
+
 		hitObjectsResult, _, err := generator.HitObjects(ctx)
 		if err != nil {
 			return err
 		}
+
 		hitObjects := hitObjectsResult.HitObjects
 		world, _, err := generator.CreateWorld(ctx, options.WorldCreateOptions{})
 		if err != nil {
@@ -90,12 +97,15 @@ func BuildAngelicLayer(ctx context.Context, client *clientkit.Client) (osb.Story
 		if err := AddMain(ctx, generator, client); err != nil {
 			return err
 		}
+
 		if err := AddTrademark(ctx, generator, client); err != nil {
 			return err
 		}
+
 		if err := AddPulses(ctx, generator, client); err != nil {
 			return err
 		}
+
 		if err := AddLyrics(ctx, generator); err != nil {
 			return err
 		}
@@ -109,25 +119,80 @@ func BuildAngelicLayer(ctx context.Context, client *clientkit.Client) (osb.Story
 
 		seedZero := 0
 		seedTen := 10
-		if err := AddParticleEffect(ctx, generator, client, &seedZero, 204522, 262704, particleBottomOptions); err != nil {
+
+		if err := AddParticleEffect(
+			ctx,
+			generator,
+			client,
+			&seedZero,
+			204522,
+			262704,
+			particleBottomOptions,
+		); err != nil {
 			return err
 		}
-		if err := AddParticleEffect(ctx, generator, client, &seedTen, 204522, 262704, particleTopOptions); err != nil {
+
+		if err := AddParticleEffect(
+			ctx,
+			generator,
+			client,
+			&seedTen,
+			204522,
+			262704,
+			particleTopOptions,
+		); err != nil {
 			return err
 		}
+
 		if _, _, err := generator.Seed(ctx, options.RandomSeedOptions{Seed: 10}); err != nil {
 			return err
 		}
-		if err := AddParticleEffect(ctx, generator, client, nil, 44522, 51795, slowOptions); err != nil {
+
+		if err := AddParticleEffect(
+			ctx,
+			generator,
+			client,
+			nil,
+			44522,
+			51795,
+			slowOptions,
+		); err != nil {
 			return err
 		}
-		if err := AddParticleEffect(ctx, generator, client, nil, 291795, 306340, slowOptions); err != nil {
+
+		if err := AddParticleEffect(
+			ctx,
+			generator,
+			client,
+			nil,
+			291795,
+			306340,
+			slowOptions,
+		); err != nil {
 			return err
 		}
-		if err := AddParticleEffect(ctx, generator, client, &seedZero, 204522, 233613, featherAOptions); err != nil {
+
+		if err := AddParticleEffect(
+			ctx,
+			generator,
+			client,
+			&seedZero,
+			204522,
+			233613,
+			featherAOptions,
+		); err != nil {
 			return err
 		}
-		if err := AddParticleEffect(ctx, generator, client, &seedZero, 204522, 233613, featherBOptions); err != nil {
+
+		if err := AddParticleEffect(
+			ctx,
+			generator,
+			client,
+			&seedZero,
+			204522,
+			233613,
+			featherBOptions,
+		); err != nil {
 			return err
 		}
 
@@ -136,13 +201,16 @@ func BuildAngelicLayer(ctx context.Context, client *clientkit.Client) (osb.Story
 		if err := AddPhyllotaxis(ctx, generator, client); err != nil {
 			return err
 		}
+
 		abstract, err := AddAbstract3D(ctx, generator, client, world)
 		if err != nil {
 			return err
 		}
+
 		if err := AddHitobjectFollow(ctx, generator, client, hitObjects); err != nil {
 			return err
 		}
+
 		if err := AddHitobjectHighlight(ctx, generator, hitObjects); err != nil {
 			return err
 		}
@@ -153,13 +221,16 @@ func BuildAngelicLayer(ctx context.Context, client *clientkit.Client) (osb.Story
 		if err != nil {
 			return err
 		}
+
 		parts := []osb.Storyboard{*live, particle3d, abstract}
 		result = combineStoryboards(parts)
 		return nil
 	})
+
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	return result, nil
 }
 
@@ -171,8 +242,10 @@ func combineStoryboards(parts []osb.Storyboard) osb.Storyboard {
 		osb.OSBLAYER_FOREGROUND,
 		osb.OSBLAYER_OVERLAY,
 	}
+
 	layers := make([]osb.StoryboardLayer, len(order))
 	indexByLayer := make(map[osb.OsbLayer]int, len(order))
+
 	for index, osbLayer := range order {
 		layers[index] = osb.StoryboardLayer{
 			Identifier:   string(osbLayer),
@@ -182,19 +255,24 @@ func combineStoryboards(parts []osb.Storyboard) osb.Storyboard {
 			Samples:      make([]osb.StoryboardSample, 0),
 			Sprites:      make([]osb.StoryboardSprite, 0),
 		}
+
 		indexByLayer[osbLayer] = index
 	}
+
 	for _, part := range parts {
 		for _, layer := range part.Layers {
 			targetIndex, ok := indexByLayer[layer.OsbLayer]
+
 			if !ok {
 				panic(fmt.Sprintf("unknown storyboard layer %q", layer.OsbLayer))
 			}
+
 			target := &layers[targetIndex]
 			target.Sprites = append(target.Sprites, layer.Sprites...)
 			target.Samples = append(target.Samples, layer.Samples...)
 		}
 	}
+
 	return osb.Storyboard{Layers: layers}
 }
 ```
@@ -230,7 +308,9 @@ func BuildAngelicLayer(ctx context.Context, client *clientkit.Client) (osb.Story
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	var result osb.Storyboard
+
 	err = clientkit.CreateStoryboardWithOptions(clientkit.StoryboardOptions{
 		GeneratorContextOptions: options.GeneratorContextOptions{
 			Width:      helpers.Ptr(angelicWidth),
@@ -247,13 +327,18 @@ func BuildAngelicLayer(ctx context.Context, client *clientkit.Client) (osb.Story
 		}); err != nil {
 			return err
 		}
-		if _, _, err := generator.LoadMapset(ctx, options.PathOptions{Path: fixtureMapset}); err != nil {
+
+		if _, _, err := generator.LoadMapset(ctx, options.PathOptions{
+			Path: fixtureMapset,
+		}); err != nil {
 			return err
 		}
+
 		hitObjectsResult, _, err := generator.HitObjects(ctx)
 		if err != nil {
 			return err
 		}
+
 		hitObjects := hitObjectsResult.HitObjects
 		world, _, err := generator.CreateWorld(ctx, options.WorldCreateOptions{})
 		if err != nil {
@@ -265,12 +350,15 @@ func BuildAngelicLayer(ctx context.Context, client *clientkit.Client) (osb.Story
 		if err := AddMain(ctx, generator, client); err != nil {
 			return err
 		}
+
 		if err := AddTrademark(ctx, generator, client); err != nil {
 			return err
 		}
+
 		if err := AddPulses(ctx, generator, client); err != nil {
 			return err
 		}
+
 		if err := AddLyrics(ctx, generator); err != nil {
 			return err
 		}
@@ -284,25 +372,80 @@ func BuildAngelicLayer(ctx context.Context, client *clientkit.Client) (osb.Story
 
 		seedZero := 0
 		seedTen := 10
-		if err := AddParticleEffect(ctx, generator, client, &seedZero, 204522, 262704, particleBottomOptions); err != nil {
+
+		if err := AddParticleEffect(
+			ctx,
+			generator,
+			client,
+			&seedZero,
+			204522,
+			262704,
+			particleBottomOptions,
+		); err != nil {
 			return err
 		}
-		if err := AddParticleEffect(ctx, generator, client, &seedTen, 204522, 262704, particleTopOptions); err != nil {
+
+		if err := AddParticleEffect(
+			ctx,
+			generator,
+			client,
+			&seedTen,
+			204522,
+			262704,
+			particleTopOptions,
+		); err != nil {
 			return err
 		}
+
 		if _, _, err := generator.Seed(ctx, options.RandomSeedOptions{Seed: 10}); err != nil {
 			return err
 		}
-		if err := AddParticleEffect(ctx, generator, client, nil, 44522, 51795, slowOptions); err != nil {
+
+		if err := AddParticleEffect(
+			ctx,
+			generator,
+			client,
+			nil,
+			44522,
+			51795,
+			slowOptions,
+		); err != nil {
 			return err
 		}
-		if err := AddParticleEffect(ctx, generator, client, nil, 291795, 306340, slowOptions); err != nil {
+
+		if err := AddParticleEffect(
+			ctx,
+			generator,
+			client,
+			nil,
+			291795,
+			306340,
+			slowOptions,
+		); err != nil {
 			return err
 		}
-		if err := AddParticleEffect(ctx, generator, client, &seedZero, 204522, 233613, featherAOptions); err != nil {
+
+		if err := AddParticleEffect(
+			ctx,
+			generator,
+			client,
+			&seedZero,
+			204522,
+			233613,
+			featherAOptions,
+		); err != nil {
 			return err
 		}
-		if err := AddParticleEffect(ctx, generator, client, &seedZero, 204522, 233613, featherBOptions); err != nil {
+
+		if err := AddParticleEffect(
+			ctx,
+			generator,
+			client,
+			&seedZero,
+			204522,
+			233613,
+			featherBOptions,
+		); err != nil {
 			return err
 		}
 
@@ -311,13 +454,16 @@ func BuildAngelicLayer(ctx context.Context, client *clientkit.Client) (osb.Story
 		if err := AddPhyllotaxis(ctx, generator, client); err != nil {
 			return err
 		}
+
 		abstract, err := AddAbstract3D(ctx, generator, client, world)
 		if err != nil {
 			return err
 		}
+
 		if err := AddHitobjectFollow(ctx, generator, client, hitObjects); err != nil {
 			return err
 		}
+
 		if err := AddHitobjectHighlight(ctx, generator, hitObjects); err != nil {
 			return err
 		}
@@ -328,13 +474,16 @@ func BuildAngelicLayer(ctx context.Context, client *clientkit.Client) (osb.Story
 		if err != nil {
 			return err
 		}
+
 		parts := []osb.Storyboard{*live, particle3d, abstract}
 		result = combineStoryboards(parts)
 		return nil
 	})
+
 	if err != nil {
 		return osb.Storyboard{}, err
 	}
+
 	return result, nil
 }
 
@@ -346,8 +495,10 @@ func combineStoryboards(parts []osb.Storyboard) osb.Storyboard {
 		osb.OSBLAYER_FOREGROUND,
 		osb.OSBLAYER_OVERLAY,
 	}
+
 	layers := make([]osb.StoryboardLayer, len(order))
 	indexByLayer := make(map[osb.OsbLayer]int, len(order))
+
 	for index, osbLayer := range order {
 		layers[index] = osb.StoryboardLayer{
 			Identifier:   string(osbLayer),
@@ -357,19 +508,24 @@ func combineStoryboards(parts []osb.Storyboard) osb.Storyboard {
 			Samples:      make([]osb.StoryboardSample, 0),
 			Sprites:      make([]osb.StoryboardSprite, 0),
 		}
+
 		indexByLayer[osbLayer] = index
 	}
+
 	for _, part := range parts {
 		for _, layer := range part.Layers {
 			targetIndex, ok := indexByLayer[layer.OsbLayer]
+
 			if !ok {
 				panic(fmt.Sprintf("unknown storyboard layer %q", layer.OsbLayer))
 			}
+
 			target := &layers[targetIndex]
 			target.Sprites = append(target.Sprites, layer.Sprites...)
 			target.Samples = append(target.Samples, layer.Samples...)
 		}
 	}
+
 	return osb.Storyboard{Layers: layers}
 }
 ```

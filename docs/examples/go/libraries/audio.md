@@ -37,6 +37,7 @@ func main() {
 	root := helpers.CreateTempRoot("libraries-audio")
 	defer helpers.RemoveDirAll(root)
 	wavPath := filepath.Join(root, "tone.wav")
+
 	if err := helpers.WriteWav(wavPath); err != nil {
 		panic(err)
 	}
@@ -45,6 +46,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+
 	defer sb.Close()
 	audio, _, err := sb.CreateAudio(ctx)
 	if err != nil {
@@ -52,11 +54,19 @@ func main() {
 	}
 
 	audioFft := helpers.Attempt("Audio.fft", func() (*osb.FftResult, error) {
-		value, _, err := audio.Fft(ctx, options.FftOptions{Path: wavPath, Magnitudes: helpers.Ptr(int32(4))})
+		value, _, err := audio.Fft(ctx, options.FftOptions{
+			Path:       wavPath,
+			Magnitudes: helpers.Ptr(int32(4)),
+		})
+
 		return value, err
 	})
+
 	audioFrequency := helpers.Attempt("Audio.getFftFrequency", func() (float64, error) {
-		value, _, err := audio.GetFftFrequency(ctx, options.FftFrequencyOptions{CustomFrequency: helpers.Ptr(800.0)})
+		value, _, err := audio.GetFftFrequency(ctx, options.FftFrequencyOptions{
+			CustomFrequency: helpers.Ptr(800.0),
+		})
+
 		return value, err
 	})
 

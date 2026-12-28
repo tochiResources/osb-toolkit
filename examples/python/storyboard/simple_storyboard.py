@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from helpers import OSU, create_temp_root, remove_tree, write_text
 
 from osbtk import Generator, StoryboardOptions, create_storyboard, client
+
 from osbtk.client.options import (
     CommandOptions,
     CreateAnimationOptions,
@@ -29,11 +30,14 @@ from osbtk.client.options import (
     OptimizeStoryboardOptions,
     TextRequestOptions,
 )
+
 from osbtk.models import CubicBezierEasing, OsbEasing, OsbLoopType, OsbOrigin, Vector2
 
 
 def build_storyboard(sb: Generator) -> None:
+    # The background sprite fades in and slowly zooms and drifts.
     background = sb.get_layer("Background")
+
     backdrop = background.create_sprite(
         CreateSpriteOptions(
             path="sb/bg.png",
@@ -41,8 +45,10 @@ def build_storyboard(sb: Generator) -> None:
             position=Vector2(x=320, y=240),
         )
     )
+
     backdrop.fade(OsbEasing.OUTQUAD, 0, 800, 0, 1)
     backdrop.scale(OsbEasing.OUTSINE, 0, 4000, 1.05, 1.0)
+
     backdrop.move(
         OsbEasing.OUTQUAD,
         0,
@@ -51,7 +57,9 @@ def build_storyboard(sb: Generator) -> None:
         {"x": 320, "y": 235},
     )
 
+    # The title pops in on the foreground layer.
     foreground = sb.get_layer("Foreground")
+
     title = foreground.create_sprite(
         CreateSpriteOptions(
             path="sb/title.png",
@@ -59,6 +67,7 @@ def build_storyboard(sb: Generator) -> None:
             position=Vector2(x=320, y=220),
         )
     )
+
     title.fade(OsbEasing.OUTBACK, 500, 1200, 0, 1)
     title.scale_vec(0, {"x": 0.8, "y": 0.8})
     title.anchor(OsbEasing.OUTQUAD, 500, 1200, {"x": 0, "y": 0}, {"x": 12, "y": 6})
@@ -85,6 +94,7 @@ def build_storyboard(sb: Generator) -> None:
             position=Vector2(x=160, y=320),
         )
     )
+
     particle.move(
         OsbEasing.OUTEXPO,
         0,
@@ -92,11 +102,10 @@ def build_storyboard(sb: Generator) -> None:
         {"x": 160, "y": 320},
         {"x": 500, "y": 120},
     )
+
     particle.scale(OsbEasing.INQUAD, 0, 3000, 1, 0)
     particle.additive(0, 3000)
-    foreground.create_sample(
-        CreateSampleOptions(path="audio/hit.wav", time=2500, volume=80)
-    )
+    foreground.create_sample(CreateSampleOptions(path="audio/hit.wav", time=2500, volume=80))
 
     # A nested group with a transform, reversed depth and custom indices.
     child = sb.get_layer("Group").create_group()
@@ -105,6 +114,7 @@ def build_storyboard(sb: Generator) -> None:
     child.reverse_depth(True)
     child.add_index(3)
     child.add_index(-1)
+
     accent = child.create_sprite(
         CreateSpriteOptions(
             path="sb/accent.png",
@@ -112,6 +122,7 @@ def build_storyboard(sb: Generator) -> None:
             position=Vector2(x=320, y=360),
         )
     )
+
     accent.command(
         CommandOptions(
             kind="move",
@@ -126,6 +137,7 @@ def build_storyboard(sb: Generator) -> None:
 
 def main() -> None:
     root = create_temp_root("simple-storyboard")
+
     try:
 
         def run(sb: Generator) -> None:
@@ -134,6 +146,7 @@ def main() -> None:
             # Inspect the live model and handles.
             storyboard = sb.storyboard()
             sprite_count = sb.sprite_count()
+
             report = client.diagnostics.diagnose_storyboard(
                 DiagnoseStoryboardOptions(storyboard=storyboard)
             )
@@ -143,11 +156,10 @@ def main() -> None:
                 OptimizeStoryboardOptions(
                     storyboard=storyboard,
                     options=OptimizeOptions(),
-                    exportSettings=ExportSettings(
-                        useFloatForTime=False, numberPrecision=3
-                    ),
+                    exportSettings=ExportSettings(useFloatForTime=False, numberPrecision=3),
                 )
             )
+
             parsed = client.parsing.parse_osb(TextRequestOptions(text=exported.osb))
 
             # Round-trip `.osu` text through the parser/exporter, and load it

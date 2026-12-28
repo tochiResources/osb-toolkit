@@ -20,12 +20,16 @@ public static class Sprites
             sb =>
             {
                 tochiRes.osbTK.Client.Runtime.Layer foreground = sb.GetLayer("Foreground");
+
+                // Create a sprite on the Foreground layer, centred on the playfield.
                 Sprite sprite = foreground.CreateSprite(
                     "sb/dot.png",
                     OsbOrigin.Centre,
                     new Vector2(320, 240)
                 );
 
+                // `command` is the generic form: a command kind, easing, start/end times and typed
+                // start/end values.
                 sprite.Command(new CommandOptions
                 {
                     Kind = CommandRequestKind.Move,
@@ -35,6 +39,7 @@ public static class Sprites
                     Start = new Vector2(0, 0),
                     End = new Vector2(100, 0),
                 });
+
                 sprite.Command(
                     new CommandOptions
                     {
@@ -46,6 +51,7 @@ public static class Sprites
                         End = 1.0,
                         }
                 );
+
                 sprite.Move(OsbEasing.OutQuad, 0, 1000, new Vector2(0, 0), new Vector2(200, 0));
                 sprite.MoveX(0, 10);
                 sprite.MoveY(0, 20);
@@ -60,6 +66,9 @@ public static class Sprites
                 sprite.FlipH(0, 500);
                 sprite.FlipV(0, 500);
                 sprite.Parameter(OsbEasing.None, 0, 500, ParameterType.Additive);
+
+                // Loop and trigger groups: the commands added until `endGroup` belong to the group,
+                // timed relative to its start.
                 sprite.StartLoopGroup(1000, 2);
                 sprite.Fade(0, 1);
                 sprite.EndGroup();
@@ -67,6 +76,8 @@ public static class Sprites
                 sprite.Fade(0, 1);
                 sprite.EndGroup();
 
+                // Read the sprite back: its state at a time, metadata, commands, command statistics
+                // and the time range they cover.
                 SpriteState state = sprite.StateAt(500);
                 SpriteInfo spriteInfo = sprite.Info();
                 SpriteCommandsResult spriteCommands = sprite.Commands();
@@ -74,6 +85,9 @@ public static class Sprites
                 TimeRangeResult spriteTimeRange = sprite.TimeRange();
                 bool active = sprite.IsActive(500);
                 bool inBounds = sprite.InScreenBounds(500, new Vector2(100, 100));
+
+                // Edit the sprite itself: its initial state, name and export flag, then write it as
+                // `.osb` text.
                 SpriteInfo initialState = sprite.SetInitialState(
                     new SpriteInitialStateOptions
                     {
@@ -82,14 +96,19 @@ public static class Sprites
                         Exclude = false,
                     }
                 );
+
                 sprite.SetName("DotRenamed");
                 sprite.SetExclude(false);
+
                 string osbText = sprite.WriteOsb(
                     new SpriteWriteOsbOptions
                     {
                         ExportSettings = new ExportSettings(numberPrecision: 3),
                     }
                 );
+
+                // Remove the fade commands inside a time window (cutting the ones that cross it),
+                // then every command.
                 sprite.ClearCommands(
                     new SpriteClearCommandsOptions
                     {
@@ -99,8 +118,11 @@ public static class Sprites
                         ToTime = 500,
                     }
                 );
+
                 sprite.ClearAllCommands();
 
+                // Sample single channels at a time: anchor, position, scale, rotation, opacity,
+                // colour and the parameter flags.
                 Vector2 anchor = sprite.AnchorAt(0);
                 sprite.SetAnchor(anchor);
                 Vector2 positionAt = sprite.PositionAt(0);

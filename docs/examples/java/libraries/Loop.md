@@ -30,7 +30,6 @@ public final class Loop {
     private Loop() {}
 
     public static void main(String[] args) throws Exception {
-
         List<LoopSample> samples =
                 List.of(
                         new LoopSample().time(0.0).value(0.0),
@@ -38,6 +37,7 @@ public final class Loop {
                         new LoopSample().time(20.0).value(0.0),
                         new LoopSample().time(30.0).value(0.5),
                         new LoopSample().time(40.0).value(0.0));
+
         LoopDetectResult result =
                 moe.tochi.osbtk.client.libraries.Loop.detect(
                         LoopDetectOptions.builder()
@@ -46,6 +46,7 @@ public final class Loop {
                                 .maxPeriod(40.0)
                                 .tolerance(0.01)
                                 .build());
+
         LoopDetectionOutput detection = result.getDetection();
 
         System.out.println(

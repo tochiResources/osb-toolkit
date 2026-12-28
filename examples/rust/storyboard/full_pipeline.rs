@@ -16,22 +16,27 @@ use angelic::build_angelic_layer;
 use helpers::create_temp_root;
 use osb_sdk::io;
 use osb_sdk::models::{ExportSettings, OptimizeOptions, OptimizeResult};
+
 use osb_sdk::osb_client::{
     DiagnoseStoryboardOptions, Diagnostics, OptimizeStoryboardOptions, Parsing, TextRequestOptions,
 };
+
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let storyboard = build_angelic_layer()?;
     let layers = storyboard.layers.len();
+
     let sprites: usize = storyboard
         .layers
         .iter()
         .map(|layer| layer.sprites.len())
         .sum();
+
     let report = Diagnostics::diagnose_storyboard(DiagnoseStoryboardOptions {
         storyboard: storyboard.clone(),
     })?;
+
     let optimize_options = OptimizeStoryboardOptions {
         storyboard,
         options: OptimizeOptions::default(),
@@ -48,6 +53,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut export_request = serde_json::to_value(optimize_options)?;
     export_request["op"] = json!("Optimize.optimizeStoryboard");
     let exported: OptimizeResult = runtime.exec(export_request)?;
+
     let parsed = Parsing::parse_osb(TextRequestOptions {
         text: exported.osb.clone(),
     })?;
@@ -66,10 +72,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             "errors": report.error_count,
             "warnings": report.warning_count,
         },
+
         "commandsBefore": exported.stats.commands_before,
         "commandsAfter": exported.stats.commands_after,
         "bytes": bytes,
     });
+
     println!("{}", serde_json::to_string_pretty(&summary)?);
     Ok(())
 }

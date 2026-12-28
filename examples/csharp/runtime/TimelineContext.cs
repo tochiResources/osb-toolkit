@@ -24,9 +24,15 @@ public static class TimelineContext
 {
     public static void Main()
     {
-        tochiRes.osbTK.Model.Beatmap easy = Parsing.ParseOsu(ExampleHelpers.Osu.Replace("Version:Normal", "Version:Easy"));
+        tochiRes.osbTK.Model.Beatmap easy = Parsing.ParseOsu(
+            ExampleHelpers.Osu.Replace("Version:Normal", "Version:Easy")
+        );
+
         tochiRes.osbTK.Model.Beatmap hard = Parsing.ParseOsu(
-            ExampleHelpers.Osu.Replace("Version:Normal", "Version:Hard").Replace("0,500,4", "0,400,4")
+            ExampleHelpers.Osu.Replace(
+                "Version:Normal",
+                "Version:Hard"
+            ).Replace("0,500,4", "0,400,4")
         );
 
         TimelineContextModel timeline = TimelineContextClient.Create(
@@ -37,6 +43,8 @@ public static class TimelineContext
                 EndTime = 4000,
             }
         );
+
+        // Assign a mapset to the timeline and select the difficulty its queries read.
         timeline = TimelineContextClient.AssignMapset(
             new TimelineContextAssignMapsetOptions
             {
@@ -45,10 +53,13 @@ public static class TimelineContext
                 Select = true,
             }
         );
+
         timeline = TimelineContextClient.SelectDifficulty(
             new TimelineContextSelectDifficultyOptions { Timeline = timeline, Difficulty = "Hard" }
         );
+
         OptionalBeatmapResult active = TimelineContextClient.ActiveBeatmap(timeline);
+
         TimelineContextInfo info = TimelineContextClient.ContextInfo(
             new TimelineContextTimeOptions { Timeline = timeline, Time = 1000 }
         );
@@ -57,18 +68,26 @@ public static class TimelineContext
         using (Scene2dRuntime sceneClient = new())
         {
             var root = sceneClient.CreateNode(new Node2dCreateOptions());
-            var sprite = sceneClient.GetLayer2d("main").CreateSprite("sb/dot.png", OsbOrigin.Centre, "dot");
+
+            var sprite = sceneClient.GetLayer2d(
+                "main"
+            ).CreateSprite("sb/dot.png", OsbOrigin.Centre, "dot");
+
             using var rootObject = new Object2dRuntime(
                 ExampleHelpers.AsModel<Object2dModel>(root.Value)
             );
+
             var withChild = rootObject.AddChild(
                 ExampleHelpers.AsModel<Node2dModel>(sprite.Value)
             );
+
             scene = new Scene2dModel(
                 name: "timeline-scene",
                 root: ExampleHelpers.AsModel<Node2dModel>(withChild.Value)
             );
         }
+
+        // Timelines host scenes, and worlds host timelines.
         timeline = TimelineContextClient.AddScene(
             new TimelineContextAddSceneOptions
             {
@@ -79,12 +98,16 @@ public static class TimelineContext
 
         using Generator generator = new();
         using var world = generator.CreateWorld(new WorldCreateOptions { Name = "timeline-world" });
+
         using var withTimeline = world.AddTimeline(
             new WorldAddTimelineOptions { Timeline = timeline }
         );
+
         ActiveItemResult activeTimeline = withTimeline.ActiveTimeline(
             new WorldTimeOptions { Time = 1000 }
         );
+
+        // Generate the world, then reduce the generated commands.
         StoryboardModel baked = withTimeline.Generate(
             new WorldGenerateOptions
             {

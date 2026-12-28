@@ -30,6 +30,7 @@ func main() {
 		{Time: 30, Value: 0.5},
 		{Time: 40, Value: 0},
 	}, MinPeriod: 10, MaxPeriod: 40, Tolerance: 0.01})
+
 	if err != nil {
 		panic(err)
 	}

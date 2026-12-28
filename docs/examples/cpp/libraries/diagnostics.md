@@ -33,15 +33,23 @@ int main() {
 
         osbtk::osb_client::DiagnoseBeatmapOptions beatmap_options;
         beatmap_options.beatmap = osbtk::osb_client::BeatmapModel(beatmap);
-        examples::print_field("beatmap", osbtk::osb_client::Diagnostics::diagnose_beatmap(beatmap_options));
+
+        examples::print_field(
+            "beatmap",
+            osbtk::osb_client::Diagnostics::diagnose_beatmap(beatmap_options)
+        );
 
         osbtk::osb_client::DiagnoseStoryboardOptions storyboard_options;
+
         examples::print_field("storyboard",
-                              osbtk::osb_client::Diagnostics::diagnose_storyboard(storyboard_options));
+                              osbtk::osb_client::Diagnostics::diagnose_storyboard(
+                                  storyboard_options
+                              ));
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }
 ```

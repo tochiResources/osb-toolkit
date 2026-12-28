@@ -4,6 +4,7 @@
 int main() {
     try {
         examples::Library lib(examples::find_library());
+
         osbtk::osb_client::create_storyboard(
             lib,
             osbtk::sdk::StoryboardOptions{640.0, 480.0},
@@ -14,11 +15,14 @@ int main() {
                 temporary.path = "sb/temporary.png";
                 temporary.origin = osbtk::sdk::OsbOrigin::Centre;
 
+                // Changes made inside a transaction are dropped by `rollbackTransaction`...
                 sb.native().begin_transaction();
                 foreground.create_sprite(temporary);
                 const bool rolled_back = sb.native().rollback_transaction();
 
                 osbtk::osb_client::CreateSpriteOptions committed_sprite;
+
+                // ...and kept by `commitTransaction`.
                 committed_sprite.path = "sb/committed.png";
                 committed_sprite.origin = osbtk::sdk::OsbOrigin::Centre;
                 sb.native().begin_transaction();
@@ -40,5 +44,6 @@ int main() {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }

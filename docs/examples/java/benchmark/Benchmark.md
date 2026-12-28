@@ -57,10 +57,13 @@ public final class Benchmark {
     private static final int RUNS = setting("OSBTK_BENCH_RUNS", 7);
     private static final int WARMUPS = setting("OSBTK_BENCH_WARMUPS", 1);
     private static final int VERSION_CALLS = setting("OSBTK_BENCH_VERSION_CALLS", 10000);
+
     private static final int VIDEO_WIDTH =
             Math.max(1, (int) Math.round(positiveSetting("OSBTK_BENCH_VIDEO_WIDTH", 320)));
+
     private static final int VIDEO_HEIGHT =
             Math.max(1, (int) Math.round(positiveSetting("OSBTK_BENCH_VIDEO_HEIGHT", 180)));
+
     private static final double VIDEO_FPS = positiveSetting("OSBTK_BENCH_VIDEO_FPS", 24);
     private static final double VIDEO_SECONDS = positiveSetting("OSBTK_BENCH_VIDEO_SECONDS", 0);
 
@@ -73,9 +76,11 @@ public final class Benchmark {
 
     private static double positiveSetting(String name, double fallback) {
         String value = System.getenv(name);
+
         if (value == null || value.isEmpty()) {
             return fallback;
         }
+
         try {
             double parsed = Double.parseDouble(value);
             return parsed > 0 ? parsed : fallback;
@@ -90,17 +95,22 @@ public final class Benchmark {
      */
     private static String storyboard() throws Exception {
         String path = System.getenv("OSBTK_BENCH_OSB");
+
         if (path != null && !path.isEmpty()) {
             return Files.readString(Path.of(path), StandardCharsets.UTF_8);
         }
+
         int sprites = setting("OSBTK_BENCH_SPRITES", 4000);
         int commands = setting("OSBTK_BENCH_COMMANDS", 24);
         StringBuilder osb = new StringBuilder("[Events]\n");
+
         for (int i = 0; i < sprites; i++) {
             osb.append("Sprite,Foreground,Centre,\"sb/p").append(i % 50).append(".png\",320,240\n");
+
             for (int k = 0; k < commands; k++) {
                 int c = k / 2;
                 int s = i * 10 + c * 500;
+
                 if (k % 2 == 0) {
                     osb.append(" F,0,").append(s).append(',').append(s + 500).append(",0,1\n");
                 } else {
@@ -110,6 +120,7 @@ public final class Benchmark {
                 }
             }
         }
+
         return osb.toString();
     }
 
@@ -123,12 +134,15 @@ public final class Benchmark {
         for (int i = 0; i < WARMUPS; i++) {
             action.run();
         }
+
         double[] runs = new double[RUNS];
+
         for (int i = 0; i < RUNS; i++) {
             long start = System.nanoTime();
             action.run();
             runs[i] = (System.nanoTime() - start) / 1e6;
         }
+
         Arrays.sort(runs);
         return runs[RUNS / 2];
     }
@@ -140,8 +154,10 @@ public final class Benchmark {
                 Path.of(
                         System.getProperty("java.io.tmpdir"),
                         "osbtk-bench-video-" + ProcessHandle.current().pid() + ".mp4");
+
         Double previewMs = beatmap != null ? beatmap.getPreviewTime() : null;
         double previewSeconds = previewMs != null && previewMs >= 0 ? previewMs / 1000.0 : 0.0;
+
         StoryboardVideoOptions.Builder builder =
                 StoryboardVideoOptions.builder()
                         .text(osb)
@@ -153,11 +169,14 @@ public final class Benchmark {
                         .beatmap(beatmap)
                         .crf(40)
                         .preset(VideoPreset.ULTRAFAST);
+
         if (VIDEO_SECONDS > 0) {
             builder.end(previewSeconds + VIDEO_SECONDS);
         }
+
         StoryboardVideoOptions options = builder.build();
         double[] duration = {0.0};
+
         try {
             double milliseconds =
                     median(
@@ -167,6 +186,7 @@ public final class Benchmark {
                                                         options)
                                                 .getDuration();
                             });
+
             return new double[] {milliseconds, duration[0]};
         } finally {
             Files.deleteIfExists(output);
@@ -178,11 +198,13 @@ public final class Benchmark {
                 Path.of(
                         System.getProperty("java.io.tmpdir"),
                         "osbtk-bench-io-" + ProcessHandle.current().pid() + ".osb");
+
         double nativeWrite =
                 median(
                         () ->
                                 moe.tochi.osbtk.client.libraries.IO.writeString(
                                         nativePath.toString(), osb));
+
         double nativeRead =
                 median(
                         () -> {
@@ -192,17 +214,20 @@ public final class Benchmark {
                                 throw new IllegalStateException("IO read length mismatch");
                             }
                         });
+
         Files.deleteIfExists(nativePath);
         String memoryPath = "/osbtk-bench-io.osb";
         moe.tochi.osbtk.bridge.BridgeInterceptor.setFilesystemContext("memory");
         double memoryWrite;
         double memoryRead;
+
         try {
             memoryWrite =
                     median(
                             () ->
                                     moe.tochi.osbtk.client.libraries.IO.writeString(
                                             memoryPath, osb));
+
             memoryRead =
                     median(
                             () -> {
@@ -211,6 +236,7 @@ public final class Benchmark {
                                     throw new IllegalStateException("IO read length mismatch");
                                 }
                             });
+
             try {
                 moe.tochi.osbtk.client.libraries.IO.removeFile(memoryPath);
             } catch (Exception ignored) {
@@ -219,6 +245,7 @@ public final class Benchmark {
         } finally {
             moe.tochi.osbtk.bridge.BridgeInterceptor.setFilesystemContext("native");
         }
+
         return String.format(
                 java.util.Locale.ROOT,
                 ",\"io\":{\"native\":{\"writeMs\":%.1f,\"readMs\":%.1f},\"memory\":{\"writeMs\":%.1f,\"readMs\":%.1f}}",
@@ -230,6 +257,7 @@ public final class Benchmark {
 
     public static void main(String[] args) throws Exception {
         String osb = storyboard();
+
         OptimizeOptions optimizeOptions =
                 new OptimizeOptions()
                         .deduplicate(true)
@@ -247,9 +275,12 @@ public final class Benchmark {
                                 moe.tochi.osbtk.client.core.Engine.version();
                             }
                         });
+
         double parseMs = median(() -> moe.tochi.osbtk.client.core.Parsing.parseOsb(osb));
+
         double diagnoseMs =
                 median(() -> moe.tochi.osbtk.client.libraries.Diagnostics.diagnoseOsb(osb));
+
         double optimizeMs =
                 median(
                         () ->
@@ -264,21 +295,29 @@ public final class Benchmark {
                 "1".equals(System.getenv("OSBTK_BENCH_PIPELINE"))
                         ? storyboard.angelic.AngelicPipeline.buildAngelicLayer()
                         : moe.tochi.osbtk.client.core.Parsing.parseStoryboard(osb);
+
         Path exportPath =
-                Path.of(System.getProperty("java.io.tmpdir"), "osbtk-bench-" + ProcessHandle.current().pid() + ".osb");
+                Path.of(
+                        System.getProperty("java.io.tmpdir"),
+                        "osbtk-bench-" + ProcessHandle.current().pid() + ".osb");
+
         double exportMs =
                 median(
                         () ->
                                 moe.tochi.osbtk.client.libraries.IO.writeString(
                                         exportPath.toString(),
                                         moe.tochi.osbtk.client.libraries.IO.exportStoryboard(model)));
+
         Files.deleteIfExists(exportPath);
         String source = System.getenv("OSBTK_BENCH_OSB");
+
         String resourceDir =
                 source != null && !source.isEmpty()
                         ? Path.of(source).toAbsolutePath().getParent().toString()
                         : Path.of("").toAbsolutePath().toString();
+
         String beatmapPath = System.getenv("OSBTK_BENCH_BEATMAP");
+
         Beatmap beatmap =
                 beatmapPath != null
                                 && !beatmapPath.isEmpty()
@@ -286,8 +325,10 @@ public final class Benchmark {
                         ? moe.tochi.osbtk.client.core.Parsing.parseOsu(
                                 Files.readString(Path.of(beatmapPath), StandardCharsets.UTF_8))
                         : null;
+
         double[] video = videoExport(osb, resourceDir, beatmap);
         int videoFrames = Math.max(1, (int) Math.round(video[1] * VIDEO_FPS));
+
         String videoJson =
                 String.format(
                         java.util.Locale.ROOT,
@@ -300,7 +341,9 @@ public final class Benchmark {
                 "1".equals(System.getenv("OSBTK_BENCH_OPTIMIZE"))
                         ? ",\"optimization\":" + optimizationProfiles(osb)
                         : "";
+
         String ioJson = ioBenchmarks(osb);
+
         System.out.println(
                 String.format(
                         java.util.Locale.ROOT,
@@ -321,24 +364,33 @@ public final class Benchmark {
         return java.util.List.of(
                 new OptimizeProfile(
                         "removeRedundant", new OptimizeOptions().removeRedundant(true)),
+
                 new OptimizeProfile(
                         "deduplicate", new OptimizeOptions().deduplicate(true)),
+
                 new OptimizeProfile(
                         "mergeAdjacent", new OptimizeOptions().mergeAdjacent(true)),
+
                 new OptimizeProfile(
                         "deduplicateSprites",
                         new OptimizeOptions().deduplicateSprites(true)),
+
                 new OptimizeProfile(
                         "removeInvisibleSprites",
                         new OptimizeOptions().removeInvisibleSprites(true)),
+
                 new OptimizeProfile(
                         "flattenLoops", new OptimizeOptions().flattenLoops(true)),
+
                 new OptimizeProfile(
                         "flattenTriggers", new OptimizeOptions().flattenTriggers(true)),
+
                 new OptimizeProfile(
                         "splitThreshold", new OptimizeOptions().splitThreshold(1000.0)),
+
                 new OptimizeProfile(
                         "sortSprites", new OptimizeOptions().sortSprites(true)),
+
                 new OptimizeProfile(
                         "all",
                         new OptimizeOptions()
@@ -358,20 +410,26 @@ public final class Benchmark {
         int bytesBefore = utf8Bytes(osb);
         StringBuilder json = new StringBuilder("[");
         boolean first = true;
+
         for (OptimizeProfile profile : optimizeProfiles()) {
             moe.tochi.osbtk.model.OptimizeResult[] result =
                     new moe.tochi.osbtk.model.OptimizeResult[1];
+
             double ms =
                     median(
                             () ->
                                     result[0] =
                                             moe.tochi.osbtk.client.libraries.Optimize
                                                     .optimizeOsb(osb, profile.options()));
+
             moe.tochi.osbtk.model.OptimizeStats stats = result[0].getStats();
+
             if (!first) {
                 json.append(',');
             }
+
             first = false;
+
             json.append(
                     String.format(
                             java.util.Locale.ROOT,
@@ -383,6 +441,7 @@ public final class Benchmark {
                             bytesBefore,
                             utf8Bytes(result[0].getOsb())));
         }
+
         return json.append(']').toString();
     }
 }
@@ -424,10 +483,13 @@ public final class Benchmark {
     private static final int RUNS = setting("OSBTK_BENCH_RUNS", 7);
     private static final int WARMUPS = setting("OSBTK_BENCH_WARMUPS", 1);
     private static final int VERSION_CALLS = setting("OSBTK_BENCH_VERSION_CALLS", 10000);
+
     private static final int VIDEO_WIDTH =
             Math.max(1, (int) Math.round(positiveSetting("OSBTK_BENCH_VIDEO_WIDTH", 320)));
+
     private static final int VIDEO_HEIGHT =
             Math.max(1, (int) Math.round(positiveSetting("OSBTK_BENCH_VIDEO_HEIGHT", 180)));
+
     private static final double VIDEO_FPS = positiveSetting("OSBTK_BENCH_VIDEO_FPS", 24);
     private static final double VIDEO_SECONDS = positiveSetting("OSBTK_BENCH_VIDEO_SECONDS", 0);
 
@@ -440,9 +502,11 @@ public final class Benchmark {
 
     private static double positiveSetting(String name, double fallback) {
         String value = System.getenv(name);
+
         if (value == null || value.isEmpty()) {
             return fallback;
         }
+
         try {
             double parsed = Double.parseDouble(value);
             return parsed > 0 ? parsed : fallback;
@@ -457,17 +521,22 @@ public final class Benchmark {
      */
     private static String storyboard() throws Exception {
         String path = System.getenv("OSBTK_BENCH_OSB");
+
         if (path != null && !path.isEmpty()) {
             return Files.readString(Path.of(path), StandardCharsets.UTF_8);
         }
+
         int sprites = setting("OSBTK_BENCH_SPRITES", 4000);
         int commands = setting("OSBTK_BENCH_COMMANDS", 24);
         StringBuilder osb = new StringBuilder("[Events]\n");
+
         for (int i = 0; i < sprites; i++) {
             osb.append("Sprite,Foreground,Centre,\"sb/p").append(i % 50).append(".png\",320,240\n");
+
             for (int k = 0; k < commands; k++) {
                 int c = k / 2;
                 int s = i * 10 + c * 500;
+
                 if (k % 2 == 0) {
                     osb.append(" F,0,").append(s).append(',').append(s + 500).append(",0,1\n");
                 } else {
@@ -477,6 +546,7 @@ public final class Benchmark {
                 }
             }
         }
+
         return osb.toString();
     }
 
@@ -490,12 +560,15 @@ public final class Benchmark {
         for (int i = 0; i < WARMUPS; i++) {
             action.run();
         }
+
         double[] runs = new double[RUNS];
+
         for (int i = 0; i < RUNS; i++) {
             long start = System.nanoTime();
             action.run();
             runs[i] = (System.nanoTime() - start) / 1e6;
         }
+
         Arrays.sort(runs);
         return runs[RUNS / 2];
     }
@@ -507,8 +580,10 @@ public final class Benchmark {
                 Path.of(
                         System.getProperty("java.io.tmpdir"),
                         "osbtk-bench-video-" + ProcessHandle.current().pid() + ".mp4");
+
         Double previewMs = beatmap != null ? beatmap.getPreviewTime() : null;
         double previewSeconds = previewMs != null && previewMs >= 0 ? previewMs / 1000.0 : 0.0;
+
         StoryboardVideoOptions.Builder builder =
                 StoryboardVideoOptions.builder()
                         .text(osb)
@@ -520,11 +595,14 @@ public final class Benchmark {
                         .beatmap(beatmap)
                         .crf(40)
                         .preset(VideoPreset.ULTRAFAST);
+
         if (VIDEO_SECONDS > 0) {
             builder.end(previewSeconds + VIDEO_SECONDS);
         }
+
         StoryboardVideoOptions options = builder.build();
         double[] duration = {0.0};
+
         try {
             double milliseconds =
                     median(
@@ -534,6 +612,7 @@ public final class Benchmark {
                                                         options)
                                                 .getDuration();
                             });
+
             return new double[] {milliseconds, duration[0]};
         } finally {
             Files.deleteIfExists(output);
@@ -545,11 +624,13 @@ public final class Benchmark {
                 Path.of(
                         System.getProperty("java.io.tmpdir"),
                         "osbtk-bench-io-" + ProcessHandle.current().pid() + ".osb");
+
         double nativeWrite =
                 median(
                         () ->
                                 moe.tochi.osbtk.client.libraries.IO.writeString(
                                         nativePath.toString(), osb));
+
         double nativeRead =
                 median(
                         () -> {
@@ -559,17 +640,20 @@ public final class Benchmark {
                                 throw new IllegalStateException("IO read length mismatch");
                             }
                         });
+
         Files.deleteIfExists(nativePath);
         String memoryPath = "/osbtk-bench-io.osb";
         moe.tochi.osbtk.bridge.BridgeInterceptor.setFilesystemContext("memory");
         double memoryWrite;
         double memoryRead;
+
         try {
             memoryWrite =
                     median(
                             () ->
                                     moe.tochi.osbtk.client.libraries.IO.writeString(
                                             memoryPath, osb));
+
             memoryRead =
                     median(
                             () -> {
@@ -578,6 +662,7 @@ public final class Benchmark {
                                     throw new IllegalStateException("IO read length mismatch");
                                 }
                             });
+
             try {
                 moe.tochi.osbtk.client.libraries.IO.removeFile(memoryPath);
             } catch (Exception ignored) {
@@ -590,6 +675,7 @@ The in-memory filesystem disappears with the process.
     } finally {
         moe.tochi.osbtk.bridge.BridgeInterceptor.setFilesystemContext("native");
     }
+
     return String.format(
             java.util.Locale.ROOT,
             ",\"io\":{\"native\":{\"writeMs\":%.1f,\"readMs\":%.1f},\"memory\":{\"writeMs\":%.1f,\"readMs\":%.1f}}",
@@ -601,6 +687,7 @@ The in-memory filesystem disappears with the process.
 
 public static void main(String[] args) throws Exception {
     String osb = storyboard();
+
     OptimizeOptions optimizeOptions =
             new OptimizeOptions()
                     .deduplicate(true)
@@ -618,9 +705,12 @@ public static void main(String[] args) throws Exception {
                             moe.tochi.osbtk.client.core.Engine.version();
                         }
                     });
+
     double parseMs = median(() -> moe.tochi.osbtk.client.core.Parsing.parseOsb(osb));
+
     double diagnoseMs =
             median(() -> moe.tochi.osbtk.client.libraries.Diagnostics.diagnoseOsb(osb));
+
     double optimizeMs =
             median(
                     () ->
@@ -635,21 +725,29 @@ The export starts from the storyboard model, the way a script that builds or edi
             "1".equals(System.getenv("OSBTK_BENCH_PIPELINE"))
                     ? storyboard.angelic.AngelicPipeline.buildAngelicLayer()
                     : moe.tochi.osbtk.client.core.Parsing.parseStoryboard(osb);
+
     Path exportPath =
-            Path.of(System.getProperty("java.io.tmpdir"), "osbtk-bench-" + ProcessHandle.current().pid() + ".osb");
+            Path.of(
+                    System.getProperty("java.io.tmpdir"),
+                    "osbtk-bench-" + ProcessHandle.current().pid() + ".osb");
+
     double exportMs =
             median(
                     () ->
                             moe.tochi.osbtk.client.libraries.IO.writeString(
                                     exportPath.toString(),
                                     moe.tochi.osbtk.client.libraries.IO.exportStoryboard(model)));
+
     Files.deleteIfExists(exportPath);
     String source = System.getenv("OSBTK_BENCH_OSB");
+
     String resourceDir =
             source != null && !source.isEmpty()
                     ? Path.of(source).toAbsolutePath().getParent().toString()
                     : Path.of("").toAbsolutePath().toString();
+
     String beatmapPath = System.getenv("OSBTK_BENCH_BEATMAP");
+
     Beatmap beatmap =
             beatmapPath != null
                             && !beatmapPath.isEmpty()
@@ -657,8 +755,10 @@ The export starts from the storyboard model, the way a script that builds or edi
                     ? moe.tochi.osbtk.client.core.Parsing.parseOsu(
                             Files.readString(Path.of(beatmapPath), StandardCharsets.UTF_8))
                     : null;
+
     double[] video = videoExport(osb, resourceDir, beatmap);
     int videoFrames = Math.max(1, (int) Math.round(video[1] * VIDEO_FPS));
+
     String videoJson =
             String.format(
                     java.util.Locale.ROOT,
@@ -671,7 +771,9 @@ The export starts from the storyboard model, the way a script that builds or edi
             "1".equals(System.getenv("OSBTK_BENCH_OPTIMIZE"))
                     ? ",\"optimization\":" + optimizationProfiles(osb)
                     : "";
+
     String ioJson = ioBenchmarks(osb);
+
     System.out.println(
             String.format(
                     java.util.Locale.ROOT,
@@ -692,24 +794,33 @@ private static java.util.List<OptimizeProfile> optimizeProfiles() {
     return java.util.List.of(
             new OptimizeProfile(
                     "removeRedundant", new OptimizeOptions().removeRedundant(true)),
+
             new OptimizeProfile(
                     "deduplicate", new OptimizeOptions().deduplicate(true)),
+
             new OptimizeProfile(
                     "mergeAdjacent", new OptimizeOptions().mergeAdjacent(true)),
+
             new OptimizeProfile(
                     "deduplicateSprites",
                     new OptimizeOptions().deduplicateSprites(true)),
+
             new OptimizeProfile(
                     "removeInvisibleSprites",
                     new OptimizeOptions().removeInvisibleSprites(true)),
+
             new OptimizeProfile(
                     "flattenLoops", new OptimizeOptions().flattenLoops(true)),
+
             new OptimizeProfile(
                     "flattenTriggers", new OptimizeOptions().flattenTriggers(true)),
+
             new OptimizeProfile(
                     "splitThreshold", new OptimizeOptions().splitThreshold(1000.0)),
+
             new OptimizeProfile(
                     "sortSprites", new OptimizeOptions().sortSprites(true)),
+
             new OptimizeProfile(
                     "all",
                     new OptimizeOptions()
@@ -729,20 +840,26 @@ private static String optimizationProfiles(String osb) throws Exception {
     int bytesBefore = utf8Bytes(osb);
     StringBuilder json = new StringBuilder("[");
     boolean first = true;
+
     for (OptimizeProfile profile : optimizeProfiles()) {
         moe.tochi.osbtk.model.OptimizeResult[] result =
                 new moe.tochi.osbtk.model.OptimizeResult[1];
+
         double ms =
                 median(
                         () ->
                                 result[0] =
                                         moe.tochi.osbtk.client.libraries.Optimize
                                                 .optimizeOsb(osb, profile.options()));
+
         moe.tochi.osbtk.model.OptimizeStats stats = result[0].getStats();
+
         if (!first) {
             json.append(',');
         }
+
         first = false;
+
         json.append(
                 String.format(
                         java.util.Locale.ROOT,
@@ -754,6 +871,7 @@ private static String optimizationProfiles(String osb) throws Exception {
                         bytesBefore,
                         utf8Bytes(result[0].getOsb())));
     }
+
     return json.append(']').toString();
 }
 ```

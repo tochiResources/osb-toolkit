@@ -72,6 +72,7 @@ public static class Text
             Storyboarding.CreateStoryboard(sb =>
             {
                 sb.ConfigureContext(new GeneratorContextOptions { MapsetPath = root });
+
                 using var text = sb.GetLayer("Foreground")
                     .CreateText(
                         "HELLO",
@@ -80,6 +81,7 @@ public static class Text
                         style,
                         new LayerTextCreateOptions { Anchor = OsbOrigin.Centre }
                     );
+
                 text.Fade(0, 1);
                 var units = text.Sprites().Sprites;
                 for (int index = 0; index < units.Count; index++)
@@ -92,6 +94,7 @@ public static class Text
                 // A hard cut to another texture: the sprite ends and a new one continues.
                 using (var first = text.GetSprite(0))
                     first.SwitchTexture(1000, units[1].TexturePath);
+
                 letters = units.Count;
             });
 
@@ -179,6 +182,7 @@ int letters = 0;
 Storyboarding.CreateStoryboard(sb =>
 {
     sb.ConfigureContext(new GeneratorContextOptions { MapsetPath = root });
+
     using var text = sb.GetLayer("Foreground")
         .CreateText(
             "HELLO",
@@ -187,6 +191,7 @@ Storyboarding.CreateStoryboard(sb =>
             style,
             new LayerTextCreateOptions { Anchor = OsbOrigin.Centre }
         );
+
     text.Fade(0, 1);
     var units = text.Sprites().Sprites;
     for (int index = 0; index < units.Count; index++)
@@ -203,6 +208,7 @@ A hard cut to another texture: the sprite ends and a new one continues.
 ```csharp
         using (var first = text.GetSprite(0))
             first.SwitchTexture(1000, units[1].TexturePath);
+
         letters = units.Count;
     });
 

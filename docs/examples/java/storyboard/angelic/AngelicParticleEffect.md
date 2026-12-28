@@ -344,25 +344,33 @@ final class AngelicParticleEffect {
         if (seed != null) {
             generator.seed(seed.longValue());
         }
+
         double audioDuration = generator.audioDuration();
+
         if (audioDuration > 0) {
             end = min(end, audioDuration);
         }
+
         start = min(start, end);
         double duration = end - start;
         double loopCount = max(1.0, floor(duration / options.lifetime()));
+
         String layerName =
                 options.layerName().isEmpty()
                         ? options.osbLayer().getValue()
                         : options.layerName();
+
         Layer2d layer = generator.getLayer2d(layerName, options.osbLayer());
+
         for (int index = 0; index < options.particleCount(); index++) {
             double spawnAngle = generator.random(0.0, PI * 2.0);
             double spawnDistance = sqrt(generator.random(0.0, 1.0)) * options.spawnSpread();
+
             double speed =
                     options.varyingSpeed()
                             ? options.speed() * generator.random(0.5, 1.5)
                             : options.speed();
+
             double moveAngle =
                     radians(
                             options.angle()
@@ -372,10 +380,13 @@ final class AngelicParticleEffect {
                                             * 0.5);
             double moveDistance = speed * options.lifetime() * 0.001;
             double spriteRotation = moveAngle + radians(options.rotation());
+
             double startX =
                     options.spawnOrigin().getX() + cos(spawnAngle) * spawnDistance;
+
             double startY =
                     options.spawnOrigin().getY() + sin(spawnAngle) * spawnDistance;
+
             double endPositionRealX = startX + cos(moveAngle) * moveDistance;
             double endPositionRealY = startY + sin(moveAngle) * moveDistance;
             double endX = endPositionRealX;
@@ -385,6 +396,7 @@ final class AngelicParticleEffect {
             double endTime = startTime + loopDuration * loopCount;
             double scaleX;
             double scaleY;
+
             if (options.feather()) {
                 scaleX = options.scale().getX() * generator.random(0.5, 1.5);
                 scaleY = options.scale().getY() * generator.random(0.5, 1.5);
@@ -393,33 +405,47 @@ final class AngelicParticleEffect {
                 scaleX = options.scale().getX() * shift;
                 scaleY = options.scale().getY() * shift;
             }
+
             long featherIndex =
                     options.feather() ? generator.randomInt(1L, 4L).getValue() : 0L;
+
             long flipH = options.feather() ? generator.randomInt(0L, 20L).getValue() : 0L;
+
             String path =
                     options.feather()
                             ? "sb/feather/feather" + featherIndex + ".png"
                             : options.path();
+
             ImageInfo bitmap =
                     Image.info(Path.of(AngelicBeatmap.MAPSET_DIRECTORY).resolve(path).toString());
+
             double bitmapWidth = bitmap.getWidth();
             double bitmapHeight = bitmap.getHeight();
+
             Vector2 originVector =
                     getOriginVector(options.origin(), bitmapWidth, bitmapHeight);
+
             Vector2 size = new Vector2(bitmapWidth * scaleX, bitmapHeight * scaleY);
             boolean visible = false;
+
             for (double time = 0.0; time < loopDuration; time += 200.0) {
                 double progress = loopDuration == 0.0 ? 0.0 : time / loopDuration;
-                Vector2 position = new Vector2(lerp(startX, endX, progress), lerp(startY, endY, progress));
+
+                Vector2 position = new Vector2(
+                        lerp(startX, endX, progress), lerp(startY, endY, progress));
+
                 if (inScreenBounds(position, size, spriteRotation, originVector)) {
                     visible = true;
                     break;
                 }
             }
+
             if (!visible) {
                 continue;
             }
+
             Color4 color = options.color();
+
             if (options.colorVariance() > 0.0) {
                 double variance = clamp(options.colorVariance(), 0.0, 1.0);
                 Vector4 hsl = toHsl(color);
@@ -427,6 +453,7 @@ final class AngelicParticleEffect {
                 double sMax = min(sMin + variance, 1.0);
                 double vMin = max(0.0, hsl.getZ() - variance * 0.5);
                 double vMax = min(vMin + variance, 1.0);
+
                 color =
                         fromHsl(
                                 new Vector4(
@@ -435,13 +462,16 @@ final class AngelicParticleEffect {
                                         generator.random(vMin, vMax),
                                         color.getA()));
             }
+
             Sprite2d sprite =
                     layer.createSprite(
                             Layer2dSpriteCreateOptions.builder()
                                     .texturePath(path)
                                     .origin(options.origin())
                                     .build());
+
             sprite.move(0.0, new Vector2(0.0, 0.0));
+
             if (options.feather()) {
                 if (spriteRotation != 0.0) {
                     double rotationStart = generator.random(-spriteRotation, spriteRotation);
@@ -451,9 +481,11 @@ final class AngelicParticleEffect {
             } else if (spriteRotation != 0.0) {
                 sprite.rotate(startTime, spriteRotation);
             }
+
             if (color.getR() != 1.0 || color.getG() != 1.0 || color.getB() != 1.0) {
                 sprite.color(startTime, color);
             }
+
             if (scaleX != 1.0 || scaleY != 1.0) {
                 if (scaleX != scaleY) {
                     sprite.scaleVec(startTime, new Vector2(scaleX, scaleY));
@@ -461,22 +493,28 @@ final class AngelicParticleEffect {
                     sprite.scale(startTime, scaleX);
                 }
             }
+
             if (options.additive()) {
                 sprite.additive(startTime, endTime);
             }
+
             if (options.feather() && flipH > 10) {
                 sprite.flipH(startTime, endTime);
             }
+
             sprite.startLoopGroup(
                     Node2dLoopOptions.builder().count(loopCount).startTime(startTime).build());
+
             sprite.fade(OsbEasing.OUT, 0.0, loopDuration * 0.2, 0.0, color.getA());
             sprite.fade(OsbEasing.IN, loopDuration * 0.8, loopDuration, color.getA(), 0.0);
+
             sprite.move(
                     options.easing(),
                     0.0,
                     loopDuration,
                     new Vector2(startX, startY),
                     new Vector2(endX, endY));
+
             sprite.endGroup();
         }
     }

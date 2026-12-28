@@ -15,10 +15,12 @@ int main() {
         const std::string asset_root = examples::persistent_temp_directory("angelic-layer");
 
         osbtk::sdk::Json storyboard;
+
         osbtk::osb_client::create_storyboard(
             lib,
             osbtk::sdk::StoryboardOptions{osbtk::osb_client::StoryboardField::WidthWidescreen,
                                           osbtk::osb_client::StoryboardField::Height},
+
             [&](osbtk::osb_client::Generator& generator) {
                 storyboard = examples::angelic::build_angelic_layer(generator, asset_root);
             });
@@ -27,13 +29,16 @@ int main() {
         osbtk::osb_client::OptimizeStoryboardOptions optimize_options;
         optimize_options.storyboard_json = storyboard_json;
         optimize_options.options_json = "{}";
+
         const osbtk::sdk::Json optimized =
             osbtk::osb_client::Optimize::optimize_storyboard(optimize_options);
+
         osbtk::osb_client::ExportOsbOptions export_options;
         osbtk::osb_client::ExportSettings export_settings;
         export_settings.use_float_for_time = false;
         export_settings.number_precision = 4;
         export_options.export_settings = export_settings;
+
         const std::string exported_osb =
             osbtk::osb_client::IO::export_osb(optimized.at("osb").string(), export_options);
 
@@ -47,21 +52,30 @@ int main() {
         examples::write_text(output_path, exported_osb);
 
         int sprites = 0;
+
         for (const auto& layer : storyboard.at("layers").array()) {
             sprites += static_cast<int>(layer.at("sprites").array().size());
         }
+
         examples::print_field("layers", static_cast<int>(storyboard.at("layers").array().size()));
         examples::print_field("sprites", sprites);
         examples::print_field("parsedSprites", parsed.at("spriteCount").number());
         examples::print_field("diagnosticsErrors", report.at("errorCount").number());
         examples::print_field("diagnosticsWarnings", report.at("warningCount").number());
-        examples::print_field("commandsBefore", optimized.at("stats").at("commandsBefore").number());
+
+        examples::print_field(
+            "commandsBefore",
+            optimized.at("stats").at("commandsBefore").number()
+        );
+
         examples::print_field("commandsAfter", optimized.at("stats").at("commandsAfter").number());
+
         examples::print_field(
             "bytes", static_cast<double>(std::filesystem::file_size(output_path)));
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }

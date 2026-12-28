@@ -24,41 +24,57 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+
 	sb, err := osbClientRuntime.NewGenerator(640.0, 480)
 	if err != nil {
 		panic(err)
 	}
+
 	defer sb.Close()
 
 	origin := int32(4)
-	layer3d, _, err := sb.GetLayer3d(ctx, options.LayerHandleOptions{Name: helpers.Ptr("Foreground")})
+
+	layer3d, _, err := sb.GetLayer3d(ctx, options.LayerHandleOptions{
+		Name: helpers.Ptr("Foreground"),
+	})
+
 	if err != nil {
 		panic(err)
 	}
+
+	// Every 3D object is created on a 3D layer and projected through the camera when baked.
 	sprite3d, _, err := layer3d.CreateSprite(ctx, options.Layer3dSpriteCreateOptions{
 		TexturePath: "sb/3d.png",
 		Origin:      &origin,
 	})
+
 	if err != nil {
 		panic(err)
 	}
+
+	// Triangles, lines and meshes are drawn with stretched sprites.
 	triangle3d, _, err := layer3d.CreateTriangle(ctx, options.Layer3dTriangleCreateOptions{
 		TexturePath: "sb/tri3d.png",
 	})
+
 	if err != nil {
 		panic(err)
 	}
+
 	line3dNode, _, err := layer3d.CreateLine(ctx, options.Layer3dLineCreateOptions{
 		TexturePath: "sb/body3d.png",
 	})
+
 	if err != nil {
 		panic(err)
 	}
+
 	edge := "sb/edge.png"
 	capSprite := "sb/cap.png"
 	startThickness := 1.0
 	endThickness := 3.0
 	orientedCaps := true
+
 	line3dEx, _, err := layer3d.CreateLineEx(ctx, options.Layer3dLineExCreateOptions{
 		TexturePath:    "sb/body3d.png",
 		EdgeSprite:     &edge,
@@ -67,23 +83,31 @@ func main() {
 		EndThickness:   &endThickness,
 		OrientedCaps:   &orientedCaps,
 	})
+
 	if err != nil {
 		panic(err)
 	}
+
 	meshName := "mesh"
+
+	// Meshes take their faces from an OBJ, STL or glTF model.
 	mesh3d, _, err := layer3d.CreateMesh(ctx, options.Layer3dMeshCreateOptions{
 		Name: &meshName,
 	})
+
 	if err != nil {
 		panic(err)
 	}
 
 	rootName := "root3d"
 	layer := osb.OSBLAYER_FOREGROUND
+
+	// Nodes group objects and pass their transform on to their children.
 	node3d, _, err := sb.CreateNode3d(ctx, options.Node3dCreateOptions{
 		Name:  &rootName,
 		Layer: &layer,
 	})
+
 	if err != nil {
 		panic(err)
 	}
@@ -96,43 +120,56 @@ func main() {
 
 	root := osbClientRuntime.NewObject3dWithValue(helpers.AsModel[osb.Object3d](node3d.Value()))
 	defer root.Close()
+
 	withChild, _, err := root.AddChild(ctx, options.Object3dAddChildOptions{
 		Child: osb.Node3dAsNode3dChild(&spriteModel),
 	})
+
 	if err != nil {
 		panic(err)
 	}
+
 	node3dRange, _, err := withChild.TimeRange(ctx)
 	if err != nil {
 		panic(err)
 	}
+
 	object3dState, _, err := withChild.StateAt(ctx, options.Object3dStateOptions{Time: 0})
 	if err != nil {
 		panic(err)
 	}
+
 	flip := true
+
 	flipped, _, err := mesh3d.RotationFlip(ctx, options.Mesh3dRotationFlipOptions{
 		State: *object3dState,
 		Flip:  &flip,
 	})
+
 	if err != nil {
 		panic(err)
 	}
+
 	parsedObj, _, err := client.Parsing.ParseObj(ctx, options.ParseObjOptions{
 		Text: "v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n",
 	})
+
 	if err != nil {
 		panic(err)
 	}
+
 	parsedStl := helpers.Attempt("Parsing.parseStl", func() (*osb.Node3d, error) {
 		value, _, err := client.Parsing.ParseStl(ctx, options.ParseBytesOptions{Bytes: []int32{0}})
 		return value, err
 	})
+
 	gltfJSON := `{"asset":{"version":"2.0"},"scenes":[{"nodes":[0]}],"nodes":[{"mesh":0}],"meshes":[{"primitives":[{"attributes":{"POSITION":0}}]}],"buffers":[{"byteLength":36,"uri":"data:application/octet-stream;base64,AAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAgD8AAAAAAA=="}],"bufferViews":[{"buffer":0,"byteOffset":0,"byteLength":36}],"accessors":[{"bufferView":0,"componentType":5126,"count":3,"type":"VEC3"}]}`
 	bytes := make([]int32, len(gltfJSON))
+
 	for i := 0; i < len(gltfJSON); i++ {
 		bytes[i] = int32(gltfJSON[i])
 	}
+
 	parsedGltf := helpers.Attempt("Parsing.parseGltf", func() (*osb.Node3d, error) {
 		value, _, err := client.Parsing.ParseGltf(ctx, options.ParseBytesOptions{Bytes: bytes})
 		return value, err
@@ -146,6 +183,7 @@ func main() {
 			"lineEx":   lineExModel.Kind.IsSet(),
 			"mesh":     meshModel.Kind.IsSet(),
 		},
+
 		"node3dRange":   node3dRange,
 		"object3dState": object3dState,
 		"flipped":       flipped,

@@ -64,12 +64,14 @@ final class AngelicHitobjectHighlight {
         for (double[] section : sections) {
             double startTime = section[0];
             double endTime = section[1];
+
             Sprite2d sprite =
                     layer.createSprite(
                             Layer2dSpriteCreateOptions.builder()
                                     .texturePath("sb/spotlight.png")
                                     .origin(OsbOrigin.CENTRE)
                                     .build());
+
             sprite.move(0.0, new Vector2(0.0, 0.0));
             sprite.scale(startTime, 3.0);
             sprite.fade(startTime, startTime + 200.0, 0.0, 0.9);
@@ -77,6 +79,7 @@ final class AngelicHitobjectHighlight {
             sprite.color(startTime, Color4.BLACK);
 
             TreeMap<Double, Vector2> positions = new TreeMap<>();
+
             for (HitObject hit : hitObjects) {
                 if (startTime != 0.0 || endTime != 0.0) {
                     if (hit.getStartTime() < startTime - 5.0
@@ -84,27 +87,34 @@ final class AngelicHitobjectHighlight {
                         continue;
                     }
                 }
+
                 Vector2 stack = hit.getStackOffset();
                 double offsetX = stack == null ? 0.0 : stack.getX();
                 double offsetY = stack == null ? 0.0 : stack.getY();
+
                 if (hit.getKind() == HitObjectKind.SLIDER) {
                     double timestep = generator.beatDurationAt(hit.getStartTime()) / 16.0;
                     double time = hit.getStartTime();
+
                     while (true) {
                         boolean complete = hit.getEndTime() - (time + timestep) < 5.0;
                         double sampleTime = complete ? hit.getEndTime() : time + timestep;
                         Vector2 position = OsuPlayfield.hitObjectPositionAt(hit, sampleTime);
+
                         positions.put(
                                 time,
                                 new Vector2(position.getX() + offsetX, position.getY() + offsetY));
+
                         if (complete) {
                             break;
                         }
+
                         time += timestep;
                     }
                 } else {
                     Vector2 position =
                             OsuPlayfield.hitObjectPositionAt(hit, hit.getStartTime());
+
                     positions.put(
                             hit.getStartTime(),
                             new Vector2(position.getX() + offsetX, position.getY() + offsetY));
@@ -113,9 +123,11 @@ final class AngelicHitobjectHighlight {
 
             List<Map.Entry<Double, Vector2>> keys =
                     List.copyOf(positions.entrySet());
+
             for (int index = 0; index < keys.size() - 1; index++) {
                 Map.Entry<Double, Vector2> a = keys.get(index);
                 Map.Entry<Double, Vector2> b = keys.get(index + 1);
+
                 sprite.move(
                         a.getKey(),
                         b.getKey(),

@@ -29,28 +29,38 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+
 	storyboardModel, err := storyboard.BuildAngelicLayer(ctx, client)
 	if err != nil {
 		panic(err)
 	}
+
 	report, _, err := client.Diagnostics.DiagnoseStoryboard(ctx, options.DiagnoseStoryboardOptions{
 		Storyboard: storyboardModel,
 	})
+
 	if err != nil {
 		panic(err)
 	}
+
 	exportSettings := osb.NewExportSettings()
 	exportSettings.SetUseFloatForTime(false)
 	exportSettings.SetNumberPrecision(4)
+
 	exported, _, err := client.Optimize.OptimizeStoryboard(ctx, options.OptimizeStoryboardOptions{
 		Storyboard:     storyboardModel,
 		Options:        osb.OptimizeOptions{},
 		ExportSettings: exportSettings,
 	})
+
 	if err != nil {
 		panic(err)
 	}
-	parsed, _, err := client.Parsing.ParseOsb(ctx, options.TextRequestOptions{Text: exported.GetOsb()})
+
+	parsed, _, err := client.Parsing.ParseOsb(ctx, options.TextRequestOptions{
+		Text: exported.GetOsb(),
+	})
+
 	if err != nil {
 		panic(err)
 	}
@@ -58,18 +68,23 @@ func main() {
 	rootDir := helpers.CreateTempRoot("full-pipeline")
 	defer helpers.RemoveDirAll(rootDir)
 	outputPath := filepath.Join(rootDir, "2301567.osb")
+
 	if err := os.WriteFile(outputPath, []byte(exported.GetOsb()), 0o644); err != nil {
 		panic(err)
 	}
+
 	stat, err := os.Stat(outputPath)
 	if err != nil {
 		panic(err)
 	}
+
 	stats := exported.GetStats()
 	sprites := 0
+
 	for _, layer := range storyboardModel.Layers {
 		sprites += len(layer.Sprites)
 	}
+
 	helpers.Print(map[string]any{
 		"layers":        len(storyboardModel.Layers),
 		"sprites":       sprites,
@@ -78,6 +93,7 @@ func main() {
 			"errors":   report.GetErrorCount(),
 			"warnings": report.GetWarningCount(),
 		},
+
 		"commandsBefore": stats.GetCommandsBefore(),
 		"commandsAfter":  stats.GetCommandsAfter(),
 		"bytes":          stat.Size(),

@@ -24,11 +24,17 @@ func main() {
 	}
 
 	axis := osb.LEGACYAXIS_UNIT_X
+
 	orientation := osb.SpriteOrientationLegacyAsSpriteOrientation(&osb.SpriteOrientationLegacy{
 		Mode: "legacy",
 		Axis: &axis,
 	})
-	resolved, _, err := client.Orientation.Resolve(ctx, options.OrientationResolveOptions{Orientation: orientation, Context: helpers.CameraContext()})
+
+	resolved, _, err := client.Orientation.Resolve(ctx, options.OrientationResolveOptions{
+		Orientation: orientation,
+		Context:     helpers.CameraContext(),
+	})
+
 	if err != nil {
 		panic(err)
 	}

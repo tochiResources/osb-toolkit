@@ -37,11 +37,13 @@ public final class Parsing {
         if (result instanceof OszManifest manifest) {
             return manifest.getFiles();
         }
+
         return result;
     }
 
     public static void main(String[] args) throws Exception {
         Path root = Examples.createTempRoot("libraries-parsing");
+
         try {
             Path osuPath = root.resolve("map.osu");
             Files.writeString(osuPath, Examples.OSU);
@@ -51,14 +53,18 @@ public final class Parsing {
 
             Beatmap beatmap = moe.tochi.osbtk.client.core.Parsing.parseOsu(Examples.OSU);
             ParseOsbResult parsedOsb = moe.tochi.osbtk.client.core.Parsing.parseOsb(Examples.OSB);
+
             PointListResult simplified =
                     moe.tochi.osbtk.client.core.Curve.simplify(
                             List.of(
                                     new Vector2().x(0.0).y(0.0),
                                     new Vector2().x(1.0).y(0.05),
                                     new Vector2().x(2.0).y(0.0)),
+
                             0.1);
+
             ExportOsuResult exportedOsu = moe.tochi.osbtk.client.libraries.IO.exportOsu(beatmap);
+
             Object exportArchive =
                     archiveSummary(
                             Examples.attempt(
@@ -67,6 +73,7 @@ public final class Parsing {
                                             moe.tochi.osbtk.client.libraries.IO.exportOsz(
                                                     oszPath.toString(),
                                                     List.of(osuPath.toString()))));
+
             Object importArchive =
                     archiveSummary(
                             Examples.attempt(

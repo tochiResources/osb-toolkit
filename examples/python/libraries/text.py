@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from helpers import create_temp_root, remove_tree
 
 from osbtk import Generator, create_storyboard, client
+
 from osbtk.models import (
     Color4,
     Glyph,
@@ -32,6 +33,7 @@ from osbtk.models import (
 def main() -> None:
     root = create_temp_root("libraries-text")
     black = ImageColor(r=0, g=0, b=0, a=255)
+
     try:
         # An empty font uses the built-in bitmap font; set family for a system font
         # or path for a font file. Effects apply to every rendered image.
@@ -45,6 +47,7 @@ def main() -> None:
                 dropShadow=client.image.create_drop_shadow(2, 2, 2, black),
             ),
         )
+
         metrics = client.text.measure("Hello osbTK", style)
         image = client.text.render("Hello osbTK", str(root / "title.png"), style)
         # One PNG per word, named by content so reruns reuse them.
@@ -57,13 +60,16 @@ def main() -> None:
 
         def run(sb: Generator) -> None:
             sb.configure_context(None, mapsetPath=str(root))
+
             with sb.get_layer("Foreground").create_text(
                 "HELLO", Vector2(x=320, y=240), TextUnit.LETTER, style, anchor=OsbOrigin.CENTRE
             ) as text:
                 text.fade(0, 1)
                 letters = text.sprites().sprites
+
                 for index in range(len(letters)):
                     start = index * 80
+
                     with text.get_sprite(index) as letter:
                         letter.fade(OsbEasing.OUTQUAD, start, start + 300, 0, 1)
                         letter.move_y(OsbEasing.OUTBACK, start, start + 300, 260, 240)
@@ -83,6 +89,7 @@ def main() -> None:
                 "B": Glyph(sprite="sb/b.png", advance=11, width=10, height=12),
             },
         )
+
         layout = client.text.layout("AB", atlas)
 
         print(

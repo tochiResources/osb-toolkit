@@ -53,6 +53,7 @@ internal static class AngelicHitobjectFollow
             double fixedScale = 0,
             double fadeTime = 0
         )
+
         {
             for (int index = 0; index < hitObjects.Count; index++)
             {
@@ -63,10 +64,12 @@ internal static class AngelicHitobjectFollow
                 }
 
                 bool fadeOutDisabled = hit.EndTime < endTime - fadeOutThreshold;
+
                 HitObject? next =
                     !fadeOutDisabled || index == hitObjects.Count - 1
                         ? null
                         : hitObjects[index + 1];
+
                 double realEnd =
                     next is not null
                         ? next.StartTime
@@ -79,6 +82,7 @@ internal static class AngelicHitobjectFollow
                         "",
                         StringComparison.Ordinal
                     );
+
                 Sprite2d sprite = layer.CreateSprite(path, OsbOrigin.Centre);
                 sprite.Move(0, new Vector2(hit.X, hit.Y));
 
@@ -90,6 +94,7 @@ internal static class AngelicHitobjectFollow
                             ? 4
                             : 2
                 );
+
                 sprite.Fade(
                     OsbEasing.InSine,
                     hit.StartTime,
@@ -125,16 +130,19 @@ internal static class AngelicHitobjectFollow
                         {
                             segmentEnd = hit.EndTime;
                         }
+
                         sprite.Move(
                             time,
                             segmentEnd,
                             OsuPlayfield.HitObjectPositionAt(hit, time),
                             OsuPlayfield.HitObjectPositionAt(hit, segmentEnd)
                         );
+
                         if (complete)
                         {
                             break;
                         }
+
                         time += timestep;
                     }
                 }
@@ -203,6 +211,7 @@ internal static class AngelicHitobjectFollow
             double fixedScale = 0,
             double fadeTime = 0
         )
+
         {
             for (int index = 0; index < hitObjects.Count; index++)
             {
@@ -213,10 +222,12 @@ internal static class AngelicHitobjectFollow
                 }
 
                 bool fadeOutDisabled = hit.EndTime < endTime - fadeOutThreshold;
+
                 HitObject? next =
                     !fadeOutDisabled || index == hitObjects.Count - 1
                         ? null
                         : hitObjects[index + 1];
+
                 double realEnd =
                     next is not null
                         ? next.StartTime
@@ -229,6 +240,7 @@ internal static class AngelicHitobjectFollow
                         "",
                         StringComparison.Ordinal
                     );
+
                 Sprite2d sprite = layer.CreateSprite(path, OsbOrigin.Centre);
                 sprite.Move(0, new Vector2(hit.X, hit.Y));
 
@@ -240,6 +252,7 @@ internal static class AngelicHitobjectFollow
                             ? 4
                             : 2
                 );
+
                 sprite.Fade(
                     OsbEasing.InSine,
                     hit.StartTime,
@@ -275,16 +288,19 @@ internal static class AngelicHitobjectFollow
                         {
                             segmentEnd = hit.EndTime;
                         }
+
                         sprite.Move(
                             time,
                             segmentEnd,
                             OsuPlayfield.HitObjectPositionAt(hit, time),
                             OsuPlayfield.HitObjectPositionAt(hit, segmentEnd)
                         );
+
                         if (complete)
                         {
                             break;
                         }
+
                         time += timestep;
                     }
                 }

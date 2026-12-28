@@ -21,10 +21,12 @@ cargo run --manifest-path examples/rust/Cargo.toml --example easing
 
 ```rust
 use osb_sdk::helpers::call;
+
 use osb_sdk::helpers::easing::{
     amplify, amplify_bezier, bezier, blend, compose, mirror, ping_pong, remap, repeat, reverse,
     sample, stagger, stretch,
 };
+
 use osb_sdk::models::OsbEasing;
 use serde_json::json;
 
@@ -33,7 +35,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         { "start": 0.0, "end": 0.5, "from": 0.0, "to": 0.5, "easing": OsbEasing::InQuad },
         { "start": 0.5, "end": 1.0, "from": 0.5, "to": 1.0, "easing": OsbEasing::OutQuad }
     ]);
+
     let samples = sample(OsbEasing::InQuad, 5)?;
+
     let call_value = call(
         "easing.reverseEasing",
         json!({ "easing": OsbEasing::InQuad, "t": 0.5 }),
@@ -55,6 +59,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "stagger": stagger(3, 100.0)?,
         "stretch": stretch(OsbEasing::InQuad, 50.0, 0.0, 100.0)?,
     });
+
     println!("{}", serde_json::to_string_pretty(&summary)?);
     Ok(())
 }

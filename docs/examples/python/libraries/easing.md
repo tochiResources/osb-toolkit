@@ -31,12 +31,31 @@ from helpers import STATELESS
 
 from osbtk.api import EasingAPI
 from osbtk.client import Easing as EasingClient
-from osbtk.client.options import EasingAmplifyBezierOptions, EasingAmplifyEasingOptions, EasingBezierValueOptions, EasingBlendEasingOptions, EasingComposeEasingOptions, EasingMirrorEasingOptions, EasingPingPongEasingOptions, EasingRemapEasingOptions, EasingRepeatEasingOptions, EasingReverseEasingOptions, EasingSampleBezierOptions, EasingSampleEasingOptions, EasingStaggerEasingOptions, EasingStretchEasingOptions, HelperOptions
+
+from osbtk.client.options import (
+    EasingAmplifyBezierOptions,
+    EasingAmplifyEasingOptions,
+    EasingBezierValueOptions,
+    EasingBlendEasingOptions,
+    EasingComposeEasingOptions,
+    EasingMirrorEasingOptions,
+    EasingPingPongEasingOptions,
+    EasingRemapEasingOptions,
+    EasingRepeatEasingOptions,
+    EasingReverseEasingOptions,
+    EasingSampleBezierOptions,
+    EasingSampleEasingOptions,
+    EasingStaggerEasingOptions,
+    EasingStretchEasingOptions,
+    HelperOptions,
+)
+
 from osbtk.models import OsbEasing, EasingSegment
 
 
 def main() -> None:
     easing = EasingClient
+
     segments = [
         EasingSegment(
             **{
@@ -57,6 +76,7 @@ def main() -> None:
             }
         ),
     ]
+
     results = {
         "amplify": easing.amplify_easing(
             EasingAmplifyEasingOptions(easing=OsbEasing.INQUAD, t=0.5, amount=2)
@@ -95,24 +115,18 @@ def main() -> None:
                 t=0.5,
             )
         ),
-        "mirror": easing.mirror_easing(
-            EasingMirrorEasingOptions(easing=OsbEasing.INQUAD, t=0.25)
-        ),
+        "mirror": easing.mirror_easing(EasingMirrorEasingOptions(easing=OsbEasing.INQUAD, t=0.25)),
         "pingPong": easing.ping_pong_easing(
             EasingPingPongEasingOptions(easing=OsbEasing.INQUAD, t=0.75)
         ),
-        "remap": easing.remap_easing(
-            EasingRemapEasingOptions(segments=segments, t=0.5)
-        ),
+        "remap": easing.remap_easing(EasingRemapEasingOptions(segments=segments, t=0.5)),
         "repeat": easing.repeat_easing(
             EasingRepeatEasingOptions(easing=OsbEasing.INQUAD, t=1.25, count=2)
         ),
         "reverse": easing.reverse_easing(
             EasingReverseEasingOptions(easing=OsbEasing.INQUAD, t=0.25)
         ),
-        "sample": easing.sample_easing(
-            EasingSampleEasingOptions(easing=OsbEasing.INQUAD, count=5)
-        ),
+        "sample": easing.sample_easing(EasingSampleEasingOptions(easing=OsbEasing.INQUAD, count=5)),
         "sampleBezier": easing.sample_bezier(
             EasingSampleBezierOptions(
                 x1=0.42,
@@ -122,9 +136,7 @@ def main() -> None:
                 count=5,
             )
         ),
-        "stagger": easing.stagger_easing(
-            EasingStaggerEasingOptions(index=3, step=100)
-        ),
+        "stagger": easing.stagger_easing(EasingStaggerEasingOptions(index=3, step=100)),
         "stretch": easing.stretch_easing(
             EasingStretchEasingOptions(
                 easing=OsbEasing.INQUAD,

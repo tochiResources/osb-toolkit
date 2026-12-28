@@ -29,6 +29,7 @@ public final class FullPipeline {
     public static void main(String[] args) throws Exception {
         Storyboard storyboard = AngelicPipeline.buildAngelicLayer();
         DiagnosticReport report = Diagnostics.diagnoseStoryboard(storyboard);
+
         OptimizeResult exported =
                 Optimize.optimizeStoryboard(
                         OptimizeStoryboardOptions.builder()
@@ -39,17 +40,21 @@ public final class FullPipeline {
                                                 .useFloatForTime(false)
                                                 .numberPrecision(4))
                                 .build());
+
         ParseOsbResult parsed = Parsing.parseOsb(exported.getOsb());
 
         Path rootDir = Examples.createTempRoot("full-pipeline");
+
         try {
             Path outputPath = rootDir.resolve("2301567.osb");
             Files.writeString(outputPath, exported.getOsb());
             long bytes = Files.size(outputPath);
+
             int sprites =
                     storyboard.getLayers().stream()
                             .mapToInt(layer -> layer.getSprites().size())
                             .sum();
+
             System.out.println(
                     Examples.map(
                             "layers", storyboard.getLayers().size(),
@@ -58,6 +63,7 @@ public final class FullPipeline {
                             "diagnostics", Examples.map(
                                     "errors", report.getErrorCount(),
                                     "warnings", report.getWarningCount()),
+
                             "commandsBefore", exported.getStats().getCommandsBefore(),
                             "commandsAfter", exported.getStats().getCommandsAfter(),
                             "bytes", bytes));

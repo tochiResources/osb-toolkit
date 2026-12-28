@@ -41,6 +41,7 @@ internal static class AngelicLyrics
             166340,
             167476,
         ];
+
         for (double time = 168158; time < 174295; time += lyricsBeat)
         {
             pulseTimes.Add(time);
@@ -59,8 +60,10 @@ internal static class AngelicLyrics
                     Directory = "sb/lyrics",
                 }
             );
+
             node.Fade(sectionStart, sectionStart + 100, 0, 1);
             node.Fade(sectionEnd - 100, sectionEnd, 1, 0);
+
             node.Move(
                 OsbEasing.OutSine,
                 sectionStart,

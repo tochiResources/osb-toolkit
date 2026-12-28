@@ -29,9 +29,11 @@ use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let _client = Client::new();
+
     let osu = osb_sdk::osb_client::Diagnostics::diagnose_osu(TextRequestOptions {
         text: OSU.to_string(),
     })?;
+
     let osb = osb_sdk::osb_client::Diagnostics::diagnose_osb(TextRequestOptions {
         text: OSB.to_string(),
     })?;
@@ -43,6 +45,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             "infos": osu.info_count,
             "findings": osu.diagnostics.len(),
         },
+
         "osb": {
             "errors": osb.error_count,
             "warnings": osb.warning_count,
@@ -50,6 +53,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             "findings": osb.diagnostics.len(),
         },
     });
+
     println!("{}", serde_json::to_string_pretty(&summary)?);
     Ok(())
 }

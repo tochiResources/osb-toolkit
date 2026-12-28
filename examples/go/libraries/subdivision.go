@@ -28,11 +28,19 @@ func main() {
 		SlicesX: helpers.Ptr(int32(2)),
 		SlicesY: helpers.Ptr(int32(2)),
 	})
+
 	subdivided := helpers.Attempt("Subdivision.sprite", func() (int, error) {
-		result, _, err := client.Subdivision.Sprite(ctx, options.SubdivisionOptions{Anchor: []float64{0.5, 0.5}, BitmapSize: osb.Vector2{X: 100, Y: 100}, Context: helpers.CameraContext(), Projection: projection})
+		result, _, err := client.Subdivision.Sprite(ctx, options.SubdivisionOptions{
+			Anchor:     []float64{0.5, 0.5},
+			BitmapSize: osb.Vector2{X: 100, Y: 100},
+			Context:    helpers.CameraContext(),
+			Projection: projection,
+		})
+
 		if err != nil {
 			return 0, err
 		}
+
 		return len(result.Cells), nil
 	})
 

@@ -25,6 +25,7 @@ use osb_sdk::helpers::keyframe::{
     randomize, raw, repeat_keyframes, resample_keyframes, reverse_keyframes, scale_keyframes,
     scatter, simplify_keyframes, smooth_keyframes, stagger,
 };
+
 use osb_sdk::helpers::{Channel, ChannelKey};
 use serde_json::json;
 
@@ -66,6 +67,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let smoothed = smooth_keyframes(channel.clone(), 3)?;
     let stagger_ms = stagger(3, 100.0)?;
     let resampled = resample_keyframes(channel.clone(), 0.0, 5)?;
+
     let raw_result = raw(
         "keyframe.scaleKeyframes",
         json!({ "channel": channel, "factor": 2.0 }),
@@ -90,6 +92,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "stagger": stagger_ms,
         "raw": raw_result,
     });
+
     println!("{}", serde_json::to_string_pretty(&summary)?);
     Ok(())
 }

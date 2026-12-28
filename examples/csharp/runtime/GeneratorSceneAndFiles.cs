@@ -29,36 +29,50 @@ public static class GeneratorSceneAndFiles
                     sb.ConfigureContext(
                         new GeneratorContextOptions { MapsetPath = root, ProjectPath = root }
                     );
+
                     StoryboardModel generated = sb.Generate();
                     int layerHandle = sb.GetLayer("Foreground").Handle;
                     int groupHandle = sb.CreateGroup("Foreground").Handle;
                     int createdLayer = sb.GetLayer("Lyrics", OsbLayer.Overlay).Handle;
                     int gotLayer = sb.GetLayer(createdLayer).Handle;
+
+                    // Import an existing `.osb` into the storyboard being built.
                     int imported = sb.ImportOsb(
                         "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n"
                     );
+
                     StoryboardModel storyboard = sb.Storyboard();
                     int spriteCount = sb.SpriteCount();
+
+                    // Audio helpers: the track length and its spectrum.
                     double audioDuration = sb.AudioDuration();
+
                     double generatorFftFrequency = sb.GetFftFrequency(
                         new FftFrequencyOptions { CustomFrequency = 1000 }
                     );
+
+                    // Mapset and project files: read text files and load bitmaps relative to each
+                    // folder.
                     object mapset = ExampleHelpers.Attempt(
                         "Generator.loadMapset",
                         () => sb.LoadMapset(root)
                     );
+
                     object mapsetFile = ExampleHelpers.Attempt(
                         "Generator.readMapsetFile",
                         () => sb.ReadMapsetFile("map.osu").Length
                     );
+
                     object mapsetBitmap = ExampleHelpers.Attempt(
                         "Generator.getMapsetBitmap",
                         () => sb.GetMapsetBitmap("bg.png")
                     );
+
                     object projectBitmap = ExampleHelpers.Attempt(
                         "Generator.getProjectBitmap",
                         () => sb.GetProjectBitmap(projectFile)
                     );
+
                     object anyBitmap = ExampleHelpers.Attempt(
                         "Generator.getBitmap",
                         () => sb.GetBitmap(projectFile)

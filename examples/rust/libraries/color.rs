@@ -32,6 +32,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             easing: None,
         },
     ]);
+
     let stops = vec![
         ColorStop {
             offset: 0.0,
@@ -52,6 +53,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             },
         },
     ];
+
     let blue = Color4 {
         r: 0.0,
         g: 0.0,
@@ -77,6 +79,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let offset_channel = color::offset_channel(channel.clone(), "rgb", [0.1, 0.0, 0.0, 0.0])?;
     let opacify = color::opacify(RGB, 0.2)?;
     let randomize = color::randomize(RGB, "rgb", 1, [0.0, 0.0, 0.0, 0.0], [1.0, 1.0, 1.0, 1.0])?;
+
     let randomize_channel = color::randomize_channel(
         channel.clone(),
         "rgb",
@@ -84,6 +87,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         [0.0, 0.0, 0.0, 0.0],
         [1.0, 1.0, 1.0, 1.0],
     )?;
+
     let saturate = color::saturate(RGB, 0.2)?;
     let scale = color::scale(RGB, "rgb", [1.1, 1.0, 1.0, 1.0])?;
     let scale_channel = color::scale_channel(channel.clone(), "rgb", [1.1, 1.0, 1.0, 1.0])?;
@@ -122,6 +126,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "transparentize": transparentize,
         "withAlpha": with_alpha,
     });
+
     println!("{}", serde_json::to_string_pretty(&summary)?);
     Ok(())
 }

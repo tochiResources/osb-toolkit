@@ -58,6 +58,7 @@ public static class Procedural
                             ],
                         }
                     );
+
                     return tochiRes.osbTK.Client.Libraries.Procedural.Generate(
                         new SpriteGenerateOptions
                         {
@@ -71,6 +72,7 @@ public static class Procedural
                                     slicesY: 2
                                 )
                             ),
+
                             SourcePath = shapeOutput,
                             OutDir = Path.Combine(root, "procedural"),
                         }
@@ -80,6 +82,7 @@ public static class Procedural
 
             object proceduralSummary =
                 procedural is SpriteManifestResult manifest ? manifest.Cells.Count : procedural;
+
             ExampleHelpers.Print(new { procedural = proceduralSummary });
         }
         finally

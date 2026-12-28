@@ -61,6 +61,7 @@ use std::time::Instant;
 use angelic::build_angelic_layer;
 use osb_sdk::io::{set_filesystem, FilesystemContext};
 use osb_sdk::models::{OptimizeOptions, VideoPreset};
+
 use osb_sdk::osb_client::{
     Client, Diagnostics, Engine, ExportStoryboardOptions, IoWriteTextOptions, Media, Optimize,
     OptimizeRequestOptions, Parsing, PathOptions, StoryboardVideoOptions, TextRequestOptions, IO,
@@ -93,8 +94,10 @@ fn storyboard() -> String {
             return std::fs::read_to_string(path).expect("OSBTK_BENCH_OSB is readable");
         }
     }
+
     let commands = setting("OSBTK_BENCH_COMMANDS", 24);
     let mut osb = String::from("[Events]\n");
+
     for i in 0..setting("OSBTK_BENCH_SPRITES", 4000) {
         writeln!(
             osb,
@@ -102,9 +105,11 @@ fn storyboard() -> String {
             i % 50
         )
         .unwrap();
+
         for k in 0..commands {
             let c = k / 2;
             let s = i * 10 + c * 500;
+
             if k % 2 == 0 {
                 writeln!(osb, " F,0,{s},{},0,1", s + 500).unwrap();
             } else {
@@ -120,15 +125,18 @@ fn storyboard() -> String {
             }
         }
     }
+
     osb
 }
 
 /// The median of the timed runs after the warm-ups, in milliseconds.
 fn median(mut action: impl FnMut() -> Result<(), Box<dyn std::error::Error>>) -> f64 {
     let runs = setting("OSBTK_BENCH_RUNS", 7).max(1);
+
     for _ in 0..setting("OSBTK_BENCH_WARMUPS", 1) {
         action().expect("warm-up run");
     }
+
     let mut times: Vec<f64> = (0..runs)
         .map(|_| {
             let start = Instant::now();
@@ -136,6 +144,7 @@ fn median(mut action: impl FnMut() -> Result<(), Box<dyn std::error::Error>>) ->
             start.elapsed().as_secs_f64() * 1000.0
         })
         .collect();
+
     times.sort_by(f64::total_cmp);
     times[runs / 2]
 }
@@ -228,11 +237,14 @@ fn optimize_profiles() -> Vec<OptimizeProfile> {
 fn optimization_profiles(osb: &str) -> String {
     let bytes_before = osb.len();
     let mut json = String::from("[");
+
     for (index, profile) in optimize_profiles().iter().enumerate() {
         if index > 0 {
             json.push(',');
         }
+
         let mut result = None;
+
         let ms = median(|| {
             result = Some(
                 Optimize::optimize_osb(OptimizeRequestOptions {
@@ -242,10 +254,13 @@ fn optimization_profiles(osb: &str) -> String {
                 })
                 .expect("optimize storyboard"),
             );
+
             Ok(())
         });
+
         let result = result.expect("optimize result");
         let stats = &result.stats;
+
         write!(
             json,
             "{{\"id\":\"{}\",\"ms\":{:.1},\"commandsBefore\":{},\"commandsAfter\":{},\"bytesBefore\":{},\"bytesAfter\":{}}}",
@@ -258,6 +273,7 @@ fn optimization_profiles(osb: &str) -> String {
         )
         .unwrap();
     }
+
     json.push(']');
     json
 }
@@ -273,17 +289,22 @@ fn measure_io_context(
     osb: &str,
 ) -> Result<IoContextBench, Box<dyn std::error::Error>> {
     set_filesystem(context);
+
     let write_ms = median(|| {
         IO::write_string(IoWriteTextOptions::new(path.to_string(), osb.to_string()))?;
         Ok(())
     });
+
     let read_ms = median(|| {
         let text = IO::read_string(PathOptions::new(path.to_string()))?;
+
         if text.len() != osb.len() {
             return Err("IO read returned a different length".into());
         }
+
         Ok(())
     });
+
     let _ = IO::remove_file(PathOptions::new(path.to_string()));
     Ok(IoContextBench { write_ms, read_ms })
 }
@@ -295,6 +316,7 @@ fn io_benchmarks(
         .join(format!("osbtk-bench-io-{}.osb", std::process::id()))
         .to_string_lossy()
         .into_owned();
+
     let native = measure_io_context(FilesystemContext::Native, &native_path, osb)?;
     let memory = measure_io_context(FilesystemContext::Memory, "/osbtk-bench-io.osb", osb)?;
     set_filesystem(FilesystemContext::Native);
@@ -304,38 +326,47 @@ fn io_benchmarks(
 fn main() {
     let _client = Client::new();
     let osb = storyboard();
+
     let optimize_options = OptimizeOptions {
         deduplicate: Some(Some(true)),
         ..Default::default()
     };
 
     let version_calls = setting("OSBTK_BENCH_VERSION_CALLS", 10000);
+
     let version_ms = median(|| {
         for _ in 0..version_calls {
             Engine::version()?;
         }
+
         Ok(())
     });
+
     let parse_ms = median(|| {
         Parsing::parse_osb(TextRequestOptions {
             text: osb.clone(),
             ..Default::default()
         })?;
+
         Ok(())
     });
+
     let diagnose_ms = median(|| {
         Diagnostics::diagnose_osb(TextRequestOptions {
             text: osb.clone(),
             ..Default::default()
         })?;
+
         Ok(())
     });
+
     let optimize_ms = median(|| {
         Optimize::optimize_osb(OptimizeRequestOptions {
             text: osb.clone(),
             options: optimize_options.clone(),
             export_settings: None,
         })?;
+
         Ok(())
     });
 
@@ -348,37 +379,48 @@ fn main() {
     } else {
         Parsing::parse_storyboard(osb.clone()).expect("parse")
     };
+
     let export_path = std::env::temp_dir().join(format!("osbtk-bench-{}.osb", std::process::id()));
+
     let export_ms = median(|| {
         let text = IO::export_storyboard(ExportStoryboardOptions::new(model.clone()))?;
+
         IO::write_string(IoWriteTextOptions {
             path: export_path.to_string_lossy().into_owned(),
             content: text,
         })?;
+
         Ok(())
     });
+
     let _ = std::fs::remove_file(&export_path);
 
     let source = std::env::var("OSBTK_BENCH_OSB").ok();
+
     let resource_dir = source
         .as_deref()
         .filter(|path| !path.is_empty())
         .and_then(|path| std::path::Path::new(path).parent())
         .map(|dir| dir.to_string_lossy().into_owned())
         .unwrap_or_else(|| ".".to_string());
+
     let video_width = positive_setting("OSBTK_BENCH_VIDEO_WIDTH", 320.0)
         .round()
         .max(1.0) as i32;
+
     let video_height = positive_setting("OSBTK_BENCH_VIDEO_HEIGHT", 180.0)
         .round()
         .max(1.0) as i32;
+
     let video_fps = positive_setting("OSBTK_BENCH_VIDEO_FPS", 24.0);
     let video_seconds = positive_setting("OSBTK_BENCH_VIDEO_SECONDS", 0.0);
     let mut preview_ms = 0.0;
     let mut beatmap = None;
+
     if let Ok(path) = std::env::var("OSBTK_BENCH_BEATMAP") {
         if !path.is_empty() {
             let text = std::fs::read_to_string(&path).expect("OSBTK_BENCH_BEATMAP is readable");
+
             let parsed = Parsing::parse_osu(TextRequestOptions {
                 text,
                 ..Default::default()
@@ -388,8 +430,10 @@ fn main() {
             beatmap = Some(parsed);
         }
     }
+
     let video_output =
         std::env::temp_dir().join(format!("osbtk-bench-video-{}.mp4", std::process::id()));
+
     let options = StoryboardVideoOptions {
         text: osb.clone(),
         resource_dir,
@@ -403,27 +447,35 @@ fn main() {
         } else {
             None
         },
+
         crf: Some(40),
         preset: Some(VideoPreset::Ultrafast),
         ..Default::default()
     };
+
     let mut duration = 0.0;
+
     let video_ms = median(|| {
         let info = Media::export_storyboard_video(options.clone())?;
         duration = info.duration;
         Ok(())
     });
+
     let _ = std::fs::remove_file(&video_output);
     let video_frames = ((duration * video_fps).round() as u64).max(1);
+
     let video = format!(
         ",\"videoExportMs\":{video_ms:.1},\"videoFrames\":{video_frames},\"videoSeconds\":{duration:.3}"
     );
+
     let optimization = if flag_enabled("OSBTK_BENCH_OPTIMIZE") {
         format!(",\"optimization\":{}", optimization_profiles(&osb))
     } else {
         String::new()
     };
+
     let (io_native, io_memory) = io_benchmarks(&osb).expect("IO context benchmark");
+
     let io = format!(
         ",\"io\":{{\"native\":{{\"writeMs\":{:.1},\"readMs\":{:.1}}},\"memory\":{{\"writeMs\":{:.1},\"readMs\":{:.1}}}}}",
         io_native.write_ms, io_native.read_ms, io_memory.write_ms, io_memory.read_ms
@@ -448,6 +500,7 @@ use std::time::Instant;
 use angelic::build_angelic_layer;
 use osb_sdk::io::{set_filesystem, FilesystemContext};
 use osb_sdk::models::{OptimizeOptions, VideoPreset};
+
 use osb_sdk::osb_client::{
     Client, Diagnostics, Engine, ExportStoryboardOptions, IoWriteTextOptions, Media, Optimize,
     OptimizeRequestOptions, Parsing, PathOptions, StoryboardVideoOptions, TextRequestOptions, IO,
@@ -480,8 +533,10 @@ fn storyboard() -> String {
             return std::fs::read_to_string(path).expect("OSBTK_BENCH_OSB is readable");
         }
     }
+
     let commands = setting("OSBTK_BENCH_COMMANDS", 24);
     let mut osb = String::from("[Events]\n");
+
     for i in 0..setting("OSBTK_BENCH_SPRITES", 4000) {
         writeln!(
             osb,
@@ -489,9 +544,11 @@ fn storyboard() -> String {
             i % 50
         )
         .unwrap();
+
         for k in 0..commands {
             let c = k / 2;
             let s = i * 10 + c * 500;
+
             if k % 2 == 0 {
                 writeln!(osb, " F,0,{s},{},0,1", s + 500).unwrap();
             } else {
@@ -507,15 +564,18 @@ fn storyboard() -> String {
             }
         }
     }
+
     osb
 }
 
 /// The median of the timed runs after the warm-ups, in milliseconds.
 fn median(mut action: impl FnMut() -> Result<(), Box<dyn std::error::Error>>) -> f64 {
     let runs = setting("OSBTK_BENCH_RUNS", 7).max(1);
+
     for _ in 0..setting("OSBTK_BENCH_WARMUPS", 1) {
         action().expect("warm-up run");
     }
+
     let mut times: Vec<f64> = (0..runs)
         .map(|_| {
             let start = Instant::now();
@@ -523,6 +583,7 @@ fn median(mut action: impl FnMut() -> Result<(), Box<dyn std::error::Error>>) ->
             start.elapsed().as_secs_f64() * 1000.0
         })
         .collect();
+
     times.sort_by(f64::total_cmp);
     times[runs / 2]
 }
@@ -615,11 +676,14 @@ fn optimize_profiles() -> Vec<OptimizeProfile> {
 fn optimization_profiles(osb: &str) -> String {
     let bytes_before = osb.len();
     let mut json = String::from("[");
+
     for (index, profile) in optimize_profiles().iter().enumerate() {
         if index > 0 {
             json.push(',');
         }
+
         let mut result = None;
+
         let ms = median(|| {
             result = Some(
                 Optimize::optimize_osb(OptimizeRequestOptions {
@@ -629,10 +693,13 @@ fn optimization_profiles(osb: &str) -> String {
                 })
                 .expect("optimize storyboard"),
             );
+
             Ok(())
         });
+
         let result = result.expect("optimize result");
         let stats = &result.stats;
+
         write!(
             json,
             "{{\"id\":\"{}\",\"ms\":{:.1},\"commandsBefore\":{},\"commandsAfter\":{},\"bytesBefore\":{},\"bytesAfter\":{}}}",
@@ -645,6 +712,7 @@ fn optimization_profiles(osb: &str) -> String {
         )
         .unwrap();
     }
+
     json.push(']');
     json
 }
@@ -660,17 +728,22 @@ fn measure_io_context(
     osb: &str,
 ) -> Result<IoContextBench, Box<dyn std::error::Error>> {
     set_filesystem(context);
+
     let write_ms = median(|| {
         IO::write_string(IoWriteTextOptions::new(path.to_string(), osb.to_string()))?;
         Ok(())
     });
+
     let read_ms = median(|| {
         let text = IO::read_string(PathOptions::new(path.to_string()))?;
+
         if text.len() != osb.len() {
             return Err("IO read returned a different length".into());
         }
+
         Ok(())
     });
+
     let _ = IO::remove_file(PathOptions::new(path.to_string()));
     Ok(IoContextBench { write_ms, read_ms })
 }
@@ -682,6 +755,7 @@ fn io_benchmarks(
         .join(format!("osbtk-bench-io-{}.osb", std::process::id()))
         .to_string_lossy()
         .into_owned();
+
     let native = measure_io_context(FilesystemContext::Native, &native_path, osb)?;
     let memory = measure_io_context(FilesystemContext::Memory, "/osbtk-bench-io.osb", osb)?;
     set_filesystem(FilesystemContext::Native);
@@ -691,38 +765,47 @@ fn io_benchmarks(
 fn main() {
     let _client = Client::new();
     let osb = storyboard();
+
     let optimize_options = OptimizeOptions {
         deduplicate: Some(Some(true)),
         ..Default::default()
     };
 
     let version_calls = setting("OSBTK_BENCH_VERSION_CALLS", 10000);
+
     let version_ms = median(|| {
         for _ in 0..version_calls {
             Engine::version()?;
         }
+
         Ok(())
     });
+
     let parse_ms = median(|| {
         Parsing::parse_osb(TextRequestOptions {
             text: osb.clone(),
             ..Default::default()
         })?;
+
         Ok(())
     });
+
     let diagnose_ms = median(|| {
         Diagnostics::diagnose_osb(TextRequestOptions {
             text: osb.clone(),
             ..Default::default()
         })?;
+
         Ok(())
     });
+
     let optimize_ms = median(|| {
         Optimize::optimize_osb(OptimizeRequestOptions {
             text: osb.clone(),
             options: optimize_options.clone(),
             export_settings: None,
         })?;
+
         Ok(())
     });
 ```
@@ -735,37 +818,48 @@ let model = if flag_enabled("OSBTK_BENCH_PIPELINE") {
 } else {
     Parsing::parse_storyboard(osb.clone()).expect("parse")
 };
+
 let export_path = std::env::temp_dir().join(format!("osbtk-bench-{}.osb", std::process::id()));
+
 let export_ms = median(|| {
     let text = IO::export_storyboard(ExportStoryboardOptions::new(model.clone()))?;
+
     IO::write_string(IoWriteTextOptions {
         path: export_path.to_string_lossy().into_owned(),
         content: text,
     })?;
+
     Ok(())
 });
+
 let _ = std::fs::remove_file(&export_path);
 
 let source = std::env::var("OSBTK_BENCH_OSB").ok();
+
 let resource_dir = source
     .as_deref()
     .filter(|path| !path.is_empty())
     .and_then(|path| std::path::Path::new(path).parent())
     .map(|dir| dir.to_string_lossy().into_owned())
     .unwrap_or_else(|| ".".to_string());
+
 let video_width = positive_setting("OSBTK_BENCH_VIDEO_WIDTH", 320.0)
     .round()
     .max(1.0) as i32;
+
 let video_height = positive_setting("OSBTK_BENCH_VIDEO_HEIGHT", 180.0)
     .round()
     .max(1.0) as i32;
+
 let video_fps = positive_setting("OSBTK_BENCH_VIDEO_FPS", 24.0);
 let video_seconds = positive_setting("OSBTK_BENCH_VIDEO_SECONDS", 0.0);
 let mut preview_ms = 0.0;
 let mut beatmap = None;
+
 if let Ok(path) = std::env::var("OSBTK_BENCH_BEATMAP") {
     if !path.is_empty() {
         let text = std::fs::read_to_string(&path).expect("OSBTK_BENCH_BEATMAP is readable");
+
         let parsed = Parsing::parse_osu(TextRequestOptions {
             text,
             ..Default::default()
@@ -775,8 +869,10 @@ if let Ok(path) = std::env::var("OSBTK_BENCH_BEATMAP") {
         beatmap = Some(parsed);
     }
 }
+
 let video_output =
     std::env::temp_dir().join(format!("osbtk-bench-video-{}.mp4", std::process::id()));
+
 let options = StoryboardVideoOptions {
     text: osb.clone(),
     resource_dir,
@@ -790,27 +886,35 @@ let options = StoryboardVideoOptions {
     } else {
         None
     },
+
     crf: Some(40),
     preset: Some(VideoPreset::Ultrafast),
     ..Default::default()
 };
+
 let mut duration = 0.0;
+
 let video_ms = median(|| {
     let info = Media::export_storyboard_video(options.clone())?;
     duration = info.duration;
     Ok(())
 });
+
 let _ = std::fs::remove_file(&video_output);
 let video_frames = ((duration * video_fps).round() as u64).max(1);
+
 let video = format!(
     ",\"videoExportMs\":{video_ms:.1},\"videoFrames\":{video_frames},\"videoSeconds\":{duration:.3}"
 );
+
 let optimization = if flag_enabled("OSBTK_BENCH_OPTIMIZE") {
     format!(",\"optimization\":{}", optimization_profiles(&osb))
 } else {
     String::new()
 };
+
 let (io_native, io_memory) = io_benchmarks(&osb).expect("IO context benchmark");
+
 let io = format!(
     ",\"io\":{{\"native\":{{\"writeMs\":{:.1},\"readMs\":{:.1}}},\"memory\":{{\"writeMs\":{:.1},\"readMs\":{:.1}}}}}",
     io_native.write_ms, io_native.read_ms, io_memory.write_ms, io_memory.read_ms

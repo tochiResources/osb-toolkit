@@ -20,12 +20,16 @@ public final class Scene3d {
                         new moe.tochi.osbtk.client.runtime.Scene3d()) {
             moe.tochi.osbtk.client.runtime.Node3d node =
                     sceneClient.createNode(OsbLayer.FOREGROUND, "root3d");
+
             moe.tochi.osbtk.client.runtime.Sprite3d sprite =
                     sceneClient.getLayer3d("main").createSprite("sb/dot3d.png", 4);
+
             moe.tochi.osbtk.client.runtime.Line3d line =
                     sceneClient.getLayer3d("main").createLine("sb/line3d.png");
+
             moe.tochi.osbtk.client.runtime.Triangle3d triangle =
                     sceneClient.getLayer3d("main").createTriangle("sb/tri3d.png");
+
             moe.tochi.osbtk.client.runtime.Mesh3d mesh =
                     sceneClient.getLayer3d("main").createMesh("mesh3d");
 
@@ -35,22 +39,29 @@ public final class Scene3d {
                                     .kind(node.value() instanceof Node3d value
                                             ? value.getKind()
                                             : null)
-                                    .children(List.of(Examples.asModel(node.value(), Node3d.class))))) {
+                                    .children(
+                                            List.of(
+                                                    Examples.asModel(
+                                                            node.value(), Node3d.class))))) {
                 moe.tochi.osbtk.client.runtime.Object3d withChildren =
                         root.addChild(Examples.asModel(sprite.value(), Node3d.class))
                                 .addChild(Examples.asModel(line.value(), Node3d.class))
                                 .addChild(Examples.asModel(triangle.value(), Node3d.class))
                                 .addChild(Examples.asModel(mesh.value(), Node3d.class));
+
                 List<Node3d> nodes =
                         Examples.asModel(
                                         withChildren.value(),
                                         moe.tochi.osbtk.model.Object3d.class)
                                 .getChildren();
+
                 moe.tochi.osbtk.model.Scene3d model =
                         new moe.tochi.osbtk.model.Scene3d().nodes(nodes);
+
                 try (moe.tochi.osbtk.client.runtime.Scene3d bound =
                         new moe.tochi.osbtk.client.runtime.Scene3d(model)) {
                     TimeRangeResult range = bound.timeRange();
+
                     Storyboard baked =
                             generator.generateScene(new Scene().scene3d(model));
 
@@ -59,6 +70,7 @@ public final class Scene3d {
                                     "sprites", baked.getLayers().stream()
                                             .mapToInt(layer -> layer.getSprites().size())
                                             .sum(),
+
                                     "range",
                                             Examples.map(
                                                     "start", range.getStart(),

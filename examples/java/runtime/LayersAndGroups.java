@@ -28,10 +28,14 @@ public final class LayersAndGroups {
                 sb -> {
                     Layer foreground =
                             sb.getLayer("Foreground");
+
+                    // Layers hold sprites, animations and samples.
                     Sprite sprite =
                             foreground.createSprite(
                                     "sb/dot.png", OsbOrigin.CENTRE, new Vector2().x(320.0).y(240.0));
+
                     SpriteInfo spriteInfo = sprite.info();
+
                     Animation animation =
                             foreground.createAnimation(
                                     CreateAnimationOptions.builder()
@@ -42,12 +46,16 @@ public final class LayersAndGroups {
                                             .origin(OsbOrigin.CENTRE)
                                             .position(new Vector2().x(100.0).y(100.0))
                                             .build());
+
                     SpriteInfo animationInfo = animation.info();
+
                     Sprite animationSprite =
                             sb.sprite(animationInfo.getLayer(), animationInfo.getSprite());
+
                     animationSprite.fade(OsbEasing.NONE, 0.0, 1000.0, 0.0, 1.0);
                     foreground.createSample("audio/hit.wav", 500.0, 80.0);
 
+                    // List what the layer holds, then change its draw order among the other layers.
                     SpritesResult sprites = foreground.sprites();
                     SamplesResult samples = foreground.samples();
                     GroupIndexesResult indexesBefore = foreground.indexes();
@@ -55,11 +63,20 @@ public final class LayersAndGroups {
                     foreground.moveToBottom();
                     foreground.reverseDepth(true);
                     foreground.changePosition(OsbLayer.FOREGROUND);
+
+                    // A group collects sprites inside the layer and is moved, flushed or discarded
+                    // as one.
                     Group group = foreground.createGroup();
                     group.addIndex(2.0);
                     GroupIndexesResult groupIndexes = group.indexes();
+
+                    // `flush` writes pending objects to the storyboard; `discardSprite` and
+                    // `discard` remove them instead.
                     int flushed = foreground.flush();
-                    Sprite discardTarget = foreground.createSprite("sb/extra.png", OsbOrigin.CENTRE);
+
+                    Sprite discardTarget = foreground.createSprite(
+                            "sb/extra.png", OsbOrigin.CENTRE);
+
                     SpriteInfo discardTargetInfo = discardTarget.info();
                     boolean discardedSprite = foreground.discardSprite(discardTargetInfo.getSprite());
                     Sprite groupChild = group.createSprite("sb/group.png", OsbOrigin.CENTRE);

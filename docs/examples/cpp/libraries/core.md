@@ -40,8 +40,10 @@ int main() {
         origin_options.origin = osbtk::sdk::OsbOrigin::Centre;
         origin_options.width = 100.0;
         origin_options.height = 100.0;
+
         const osbtk::sdk::Vector2 origin_vector =
             osbtk::osb_client::Origin::get_origin_vector(origin_options);
+
         examples::print_field("originVector", origin_vector);
 
         osbtk::osb_client::OriginInScreenBoundsOptions bounds;
@@ -59,18 +61,36 @@ int main() {
 
         // Vectors and colors have their own bridge classes next to Math.
         examples::print_field("vec2Add",
-                              osbtk::osb_client::core::Vector2::add(osbtk::sdk::Vector2::One, osbtk::sdk::Vector2{3.0, 4.0}));
-        examples::print_field("vec2Dot", osbtk::sdk::Vector2{1.0, 2.0}.dot(osbtk::sdk::Vector2{3.0, 4.0}));
+                              osbtk::osb_client::core::Vector2::add(
+                                  osbtk::sdk::Vector2::One,
+                                  osbtk::sdk::Vector2{3.0, 4.0}
+                              ));
+
+        examples::print_field(
+            "vec2Dot",
+            osbtk::sdk::Vector2{1.0, 2.0}.dot(osbtk::sdk::Vector2{3.0, 4.0})
+        );
+
         examples::print_field("vec2Length", osbtk::sdk::Vector2{3.0, 4.0}.length());
 
         examples::print_field("colorLerp",
-                              osbtk::osb_client::Color::lerp(osbtk::sdk::Color4::Red, osbtk::sdk::Color4::Blue, 0.5));
-        examples::print_field("colorMix", osbtk::sdk::Color4::Red.lerp(osbtk::sdk::Color4::Blue, 0.5));
+                              osbtk::osb_client::Color::lerp(
+                                  osbtk::sdk::Color4::Red,
+                                  osbtk::sdk::Color4::Blue,
+                                  0.5
+                              ));
+
+        examples::print_field(
+            "colorMix",
+            osbtk::sdk::Color4::Red.lerp(osbtk::sdk::Color4::Blue, 0.5)
+        );
+
         examples::print_field("pi", osbtk::osb_client::Math::PI);
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }
 ```
@@ -101,8 +121,10 @@ int main() {
         origin_options.origin = osbtk::sdk::OsbOrigin::Centre;
         origin_options.width = 100.0;
         origin_options.height = 100.0;
+
         const osbtk::sdk::Vector2 origin_vector =
             osbtk::osb_client::Origin::get_origin_vector(origin_options);
+
         examples::print_field("originVector", origin_vector);
 
         osbtk::osb_client::OriginInScreenBoundsOptions bounds;
@@ -123,17 +145,35 @@ Vectors and colors have their own bridge classes next to Math.
 
 ```cpp
     examples::print_field("vec2Add",
-                          osbtk::osb_client::core::Vector2::add(osbtk::sdk::Vector2::One, osbtk::sdk::Vector2{3.0, 4.0}));
-    examples::print_field("vec2Dot", osbtk::sdk::Vector2{1.0, 2.0}.dot(osbtk::sdk::Vector2{3.0, 4.0}));
+                          osbtk::osb_client::core::Vector2::add(
+                              osbtk::sdk::Vector2::One,
+                              osbtk::sdk::Vector2{3.0, 4.0}
+                          ));
+
+    examples::print_field(
+        "vec2Dot",
+        osbtk::sdk::Vector2{1.0, 2.0}.dot(osbtk::sdk::Vector2{3.0, 4.0})
+    );
+
     examples::print_field("vec2Length", osbtk::sdk::Vector2{3.0, 4.0}.length());
 
     examples::print_field("colorLerp",
-                          osbtk::osb_client::Color::lerp(osbtk::sdk::Color4::Red, osbtk::sdk::Color4::Blue, 0.5));
-    examples::print_field("colorMix", osbtk::sdk::Color4::Red.lerp(osbtk::sdk::Color4::Blue, 0.5));
+                          osbtk::osb_client::Color::lerp(
+                              osbtk::sdk::Color4::Red,
+                              osbtk::sdk::Color4::Blue,
+                              0.5
+                          ));
+
+    examples::print_field(
+        "colorMix",
+        osbtk::sdk::Color4::Red.lerp(osbtk::sdk::Color4::Blue, 0.5)
+    );
+
     examples::print_field("pi", osbtk::osb_client::Math::PI);
 } catch (const std::exception& error) {
     std::cerr << "FAIL: " << error.what() << "\n";
     return 1;
 }
+
 return 0;
 ```

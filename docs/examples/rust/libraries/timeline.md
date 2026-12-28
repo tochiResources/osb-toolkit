@@ -24,6 +24,7 @@ use osb_sdk::helpers::timeline::{
     add, all_clips, clip_count, duration, flush, group, merge, repeat, reverse, scale, shift,
     slice, stagger, time_range, Timeline, TimelineClip,
 };
+
 use osb_sdk::helpers::{call, Channel, ChannelKey};
 use serde_json::json;
 
@@ -40,6 +41,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             easing: None,
         },
     ]);
+
     let timeline = Timeline {
         clips: vec![
             TimelineClip {
@@ -62,6 +64,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 channel: channel.clone(),
             },
         ],
+
         children: Vec::new(),
     };
 
@@ -99,6 +102,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "stagger": clip_count(&staggered)?,
         "call": raw,
     });
+
     println!("{}", serde_json::to_string_pretty(&summary)?);
     Ok(())
 }

@@ -21,7 +21,9 @@ from osbtk import (
     Generator,
     client,
 )
+
 from osbtk.client import Object3d
+
 from osbtk.client.options import (
     Mesh3dRotationFlipOptions,
     Node3dCreateOptions,
@@ -29,6 +31,7 @@ from osbtk.client.options import (
     ParseBytesOptions,
     ParseObjOptions,
 )
+
 from osbtk.models import (
     Node3d,
     Object3d as Object3dModel,
@@ -38,9 +41,13 @@ from osbtk.models import (
 
 def main() -> None:
     with Generator() as generator:
+        # Every 3D object is created on a 3D layer and projected through the camera when baked.
         sprite3d = generator.get_layer3d("Foreground").create_sprite("sb/3d.png", 4)
+
+        # Triangles, lines and meshes are drawn with stretched sprites.
         triangle3d = generator.get_layer3d("Foreground").create_triangle("sb/tri3d.png")
         line3d = generator.get_layer3d("Foreground").create_line("sb/body3d.png")
+
         line3d_ex = generator.get_layer3d("Foreground").create_line_ex(
             "sb/body3d.png",
             "sb/edge.png",
@@ -49,7 +56,11 @@ def main() -> None:
             endThickness=3,
             orientedCaps=True,
         )
+
+        # Meshes take their faces from an OBJ, STL or glTF model.
         mesh3d = generator.get_layer3d("Foreground").create_mesh("mesh")
+
+        # Nodes group objects and pass their transform on to their children.
         node3d = generator.create_node3d(
             Node3dCreateOptions(name="root3d", layer=OsbLayer.FOREGROUND)
         )
@@ -64,16 +75,17 @@ def main() -> None:
             with_child = root.add_child(sprite_model)
             node3d_range = with_child.time_range()
             object3d_state = with_child.state_at(Object3dStateOptions(time=0))
-        flipped = mesh3d.rotation_flip(
-            Mesh3dRotationFlipOptions(state=object3d_state, flip=True)
-        )
+        flipped = mesh3d.rotation_flip(Mesh3dRotationFlipOptions(state=object3d_state, flip=True))
+
         parsed_obj = client.parsing.parse_obj(
             ParseObjOptions(text="v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n")
         )
+
         parsed_stl = attempt(
             "Parsing.parseStl",
             lambda: client.parsing.parse_stl(ParseBytesOptions(bytes=[0])),
         )
+
         gltf_json = json.dumps(
             {
                 "asset": {"version": "2.0"},
@@ -97,6 +109,7 @@ def main() -> None:
                 ],
             }
         )
+
         parsed_gltf = attempt(
             "Parsing.parseGltf",
             lambda: client.parsing.parse_gltf(
@@ -118,14 +131,10 @@ def main() -> None:
             "flipped": flipped,
             "parsedObj": parsed_obj.kind,
             "parsedStl": (
-                parsed_stl["unavailable"]
-                if isinstance(parsed_stl, dict)
-                else parsed_stl.kind
+                parsed_stl["unavailable"] if isinstance(parsed_stl, dict) else parsed_stl.kind
             ),
             "parsedGltf": (
-                parsed_gltf["unavailable"]
-                if isinstance(parsed_gltf, dict)
-                else parsed_gltf.kind
+                parsed_gltf["unavailable"] if isinstance(parsed_gltf, dict) else parsed_gltf.kind
             ),
         }
     )

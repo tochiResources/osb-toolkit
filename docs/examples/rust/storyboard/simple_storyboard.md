@@ -42,10 +42,12 @@ mod helpers;
 
 use helpers::{create_temp_root, OSU};
 use osb_sdk::io;
+
 use osb_sdk::models::{
     CommandRequestKind, CommandValue, CubicBezierEasing, OptimizeOptions, OsbEasing, OsbLoopType,
     OsbOrigin, Vector2,
 };
+
 use osb_sdk::osb_client::{
     CommandOptions, CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions,
     DiagnoseStoryboardOptions, Diagnostics, GroupAddIndexOptions, GroupCommandOptions,
@@ -60,13 +62,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             //
             // Sprites are created on 2D layers; commands follow the runtime sprite API.
             {
+                // The background sprite fades in and slowly zooms and drifts.
                 let mut background = generator.get_layer("Background")?;
+
                 let mut backdrop = background.create_sprite(CreateSpriteOptions {
                     path: "sb/bg.png".to_string(),
                     origin: OsbOrigin::Centre,
                     position: None,
                     layer: None,
                 })?;
+
                 backdrop.command(CommandOptions {
                     kind: CommandRequestKind::Move,
                     start_time: 0.0,
@@ -76,6 +81,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     end: Some(CommandValue::vector2(Vector2::new(320.0, 240.0))),
                     parameter: None,
                 })?;
+
                 backdrop.command(CommandOptions {
                     kind: CommandRequestKind::Fade,
                     start_time: 0.0,
@@ -85,6 +91,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     end: Some(CommandValue::scalar(1.0)),
                     parameter: None,
                 })?;
+
                 backdrop.command(CommandOptions {
                     kind: CommandRequestKind::Scale,
                     start_time: 0.0,
@@ -94,6 +101,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     end: Some(CommandValue::scalar(1.0)),
                     parameter: None,
                 })?;
+
                 backdrop.command(CommandOptions {
                     kind: CommandRequestKind::Move,
                     start_time: 0.0,
@@ -106,7 +114,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
 
             {
+                // The title pops in on the foreground layer.
                 let mut foreground = generator.get_layer("Foreground")?;
+
                 {
                     let mut title = foreground.create_sprite(CreateSpriteOptions {
                         path: "sb/title.png".to_string(),
@@ -114,6 +124,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         position: None,
                         layer: None,
                     })?;
+
                     title.command(CommandOptions {
                         kind: CommandRequestKind::Move,
                         start_time: 0.0,
@@ -123,6 +134,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         end: Some(CommandValue::vector2(Vector2::new(320.0, 220.0))),
                         parameter: None,
                     })?;
+
                     title.command(CommandOptions {
                         kind: CommandRequestKind::Fade,
                         start_time: 500.0,
@@ -132,6 +144,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         end: Some(CommandValue::scalar(1.0)),
                         parameter: None,
                     })?;
+
                     title.command(CommandOptions {
                         kind: CommandRequestKind::ScaleVec,
                         start_time: 0.0,
@@ -141,6 +154,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         end: Some(CommandValue::vector2(Vector2::new(0.8, 0.8))),
                         parameter: None,
                     })?;
+
                     title.command(CommandOptions {
                         kind: CommandRequestKind::Anchor,
                         start_time: 500.0,
@@ -155,6 +169,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     //
                     // A looping pulse, then a trigger-group flash.
                     title.start_loop_group(StartLoopGroupOptions::new(1500.0, 3.0))?;
+
                     title.command(CommandOptions {
                         kind: CommandRequestKind::Fade,
                         start_time: 0.0,
@@ -164,6 +179,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         end: Some(CommandValue::scalar(0.35)),
                         parameter: None,
                     })?;
+
                     title.command(CommandOptions {
                         kind: CommandRequestKind::Fade,
                         start_time: 250.0,
@@ -173,6 +189,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         end: Some(CommandValue::scalar(1.0)),
                         parameter: None,
                     })?;
+
                     title.end_group()?;
 
                     title.start_trigger_group(StartTriggerGroupOptions::new(
@@ -181,6 +198,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         3200.0,
                         1,
                     ))?;
+
                     title.command(CommandOptions {
                         kind: CommandRequestKind::Fade,
                         start_time: 0.0,
@@ -190,6 +208,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         end: Some(CommandValue::scalar(0.0)),
                         parameter: None,
                     })?;
+
                     title.end_group()?;
                 }
 
@@ -205,6 +224,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         OsbOrigin::Centre,
                         Vector2::new(0.0, 0.0),
                     ))?;
+
                     particle.command(CommandOptions {
                         kind: CommandRequestKind::Move,
                         start_time: 0.0,
@@ -214,6 +234,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         end: Some(CommandValue::vector2(Vector2::new(160.0, 320.0))),
                         parameter: None,
                     })?;
+
                     particle.command(CommandOptions {
                         kind: CommandRequestKind::Move,
                         start_time: 0.0,
@@ -223,6 +244,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         end: Some(CommandValue::vector2(Vector2::new(500.0, 120.0))),
                         parameter: None,
                     })?;
+
                     particle.command(CommandOptions {
                         kind: CommandRequestKind::Scale,
                         start_time: 0.0,
@@ -232,6 +254,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         end: Some(CommandValue::scalar(0.0)),
                         parameter: None,
                     })?;
+
                     particle.command(CommandOptions {
                         kind: CommandRequestKind::Additive,
                         start_time: 0.0,
@@ -242,6 +265,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         parameter: None,
                     })?;
                 }
+
                 foreground.create_sample(CreateSampleOptions {
                     path: "audio/hit.wav".to_string(),
                     time: 2500.0,
@@ -259,6 +283,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 child.reverse_depth(GroupReverseDepthOptions::new(true))?;
                 child.add_index(GroupAddIndexOptions::new(3.0))?;
                 child.add_index(GroupAddIndexOptions::new(-1.0))?;
+
                 child.command(GroupCommandOptions {
                     kind: CommandRequestKind::Rotate,
                     start_time: 0.0,
@@ -268,6 +293,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     end: Some(CommandValue::scalar(0.35)),
                     parameter: None,
                 })?;
+
                 child.command(GroupCommandOptions {
                     kind: CommandRequestKind::Fade,
                     start_time: 0.0,
@@ -277,12 +303,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     end: Some(CommandValue::scalar(0.8)),
                     parameter: None,
                 })?;
+
                 let mut accent = child.create_sprite(CreateSpriteOptions {
                     path: "sb/accent.png".to_string(),
                     origin: OsbOrigin::Centre,
                     position: None,
                     layer: None,
                 })?;
+
                 accent.command(CommandOptions {
                     kind: CommandRequestKind::Move,
                     start_time: 0.0,
@@ -299,6 +327,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             // Inspect the live model and helper-created handles.
             let storyboard = generator.storyboard()?;
             let sprite_count = generator.sprite_count()?;
+
             let report = Diagnostics::diagnose_storyboard(DiagnoseStoryboardOptions {
                 storyboard: storyboard.clone(),
             })?;
@@ -309,6 +338,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 options: OptimizeOptions::default(),
                 export_settings: None,
             })?;
+
             let parsed = Parsing::parse_osb(TextRequestOptions {
                 text: exported.osb.clone(),
             })?;
@@ -317,9 +347,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let beatmap = Parsing::parse_osu(TextRequestOptions {
                 text: OSU.to_string(),
             })?;
+
             let loaded = generator.load_beatmap(TextRequestOptions {
                 text: OSU.to_string(),
             })?;
+
             let beatmap_count = generator.beatmap_count()? as i32;
 
             // Write the generated `.osb` with the shared toolkit IO surface.
@@ -339,11 +371,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     "errors": report.error_count,
                     "warnings": report.warning_count,
                 },
+
                 "stats": exported.stats,
                 "bytes": bytes,
             }))
         },
     )?;
+
     println!("{}", serde_json::to_string_pretty(&summary)?);
     Ok(())
 }
@@ -357,10 +391,12 @@ mod helpers;
 
 use helpers::{create_temp_root, OSU};
 use osb_sdk::io;
+
 use osb_sdk::models::{
     CommandRequestKind, CommandValue, CubicBezierEasing, OptimizeOptions, OsbEasing, OsbLoopType,
     OsbOrigin, Vector2,
 };
+
 use osb_sdk::osb_client::{
     CommandOptions, CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions,
     DiagnoseStoryboardOptions, Diagnostics, GroupAddIndexOptions, GroupCommandOptions,
@@ -379,13 +415,20 @@ Sprites are created on 2D layers; commands follow the runtime sprite API.
 
 ```rust
 {
+```
+
+The background sprite fades in and slowly zooms and drifts.
+
+```rust
     let mut background = generator.get_layer("Background")?;
+
     let mut backdrop = background.create_sprite(CreateSpriteOptions {
         path: "sb/bg.png".to_string(),
         origin: OsbOrigin::Centre,
         position: None,
         layer: None,
     })?;
+
     backdrop.command(CommandOptions {
         kind: CommandRequestKind::Move,
         start_time: 0.0,
@@ -395,6 +438,7 @@ Sprites are created on 2D layers; commands follow the runtime sprite API.
         end: Some(CommandValue::vector2(Vector2::new(320.0, 240.0))),
         parameter: None,
     })?;
+
     backdrop.command(CommandOptions {
         kind: CommandRequestKind::Fade,
         start_time: 0.0,
@@ -404,6 +448,7 @@ Sprites are created on 2D layers; commands follow the runtime sprite API.
         end: Some(CommandValue::scalar(1.0)),
         parameter: None,
     })?;
+
     backdrop.command(CommandOptions {
         kind: CommandRequestKind::Scale,
         start_time: 0.0,
@@ -413,6 +458,7 @@ Sprites are created on 2D layers; commands follow the runtime sprite API.
         end: Some(CommandValue::scalar(1.0)),
         parameter: None,
     })?;
+
     backdrop.command(CommandOptions {
         kind: CommandRequestKind::Move,
         start_time: 0.0,
@@ -425,50 +471,60 @@ Sprites are created on 2D layers; commands follow the runtime sprite API.
 }
 
 {
-    let mut foreground = generator.get_layer("Foreground")?;
-    {
-        let mut title = foreground.create_sprite(CreateSpriteOptions {
-            path: "sb/title.png".to_string(),
-            origin: OsbOrigin::Centre,
-            position: None,
-            layer: None,
-        })?;
-        title.command(CommandOptions {
-            kind: CommandRequestKind::Move,
-            start_time: 0.0,
-            end_time: 0.0,
-            easing: Some(OsbEasing::None.into()),
-            start: Some(CommandValue::vector2(Vector2::new(320.0, 220.0))),
-            end: Some(CommandValue::vector2(Vector2::new(320.0, 220.0))),
-            parameter: None,
-        })?;
-        title.command(CommandOptions {
-            kind: CommandRequestKind::Fade,
-            start_time: 500.0,
-            end_time: 1200.0,
-            easing: Some(OsbEasing::OutBack.into()),
-            start: Some(CommandValue::scalar(0.0)),
-            end: Some(CommandValue::scalar(1.0)),
-            parameter: None,
-        })?;
-        title.command(CommandOptions {
-            kind: CommandRequestKind::ScaleVec,
-            start_time: 0.0,
-            end_time: 0.0,
-            easing: Some(OsbEasing::None.into()),
-            start: Some(CommandValue::vector2(Vector2::new(0.8, 0.8))),
-            end: Some(CommandValue::vector2(Vector2::new(0.8, 0.8))),
-            parameter: None,
-        })?;
-        title.command(CommandOptions {
-            kind: CommandRequestKind::Anchor,
-            start_time: 500.0,
-            end_time: 1200.0,
-            easing: Some(OsbEasing::OutQuad.into()),
-            start: Some(CommandValue::vector2(Vector2::new(0.0, 0.0))),
-            end: Some(CommandValue::vector2(Vector2::new(12.0, 6.0))),
-            parameter: None,
-        })?;
+```
+
+The title pops in on the foreground layer.
+
+```rust
+let mut foreground = generator.get_layer("Foreground")?;
+
+{
+    let mut title = foreground.create_sprite(CreateSpriteOptions {
+        path: "sb/title.png".to_string(),
+        origin: OsbOrigin::Centre,
+        position: None,
+        layer: None,
+    })?;
+
+    title.command(CommandOptions {
+        kind: CommandRequestKind::Move,
+        start_time: 0.0,
+        end_time: 0.0,
+        easing: Some(OsbEasing::None.into()),
+        start: Some(CommandValue::vector2(Vector2::new(320.0, 220.0))),
+        end: Some(CommandValue::vector2(Vector2::new(320.0, 220.0))),
+        parameter: None,
+    })?;
+
+    title.command(CommandOptions {
+        kind: CommandRequestKind::Fade,
+        start_time: 500.0,
+        end_time: 1200.0,
+        easing: Some(OsbEasing::OutBack.into()),
+        start: Some(CommandValue::scalar(0.0)),
+        end: Some(CommandValue::scalar(1.0)),
+        parameter: None,
+    })?;
+
+    title.command(CommandOptions {
+        kind: CommandRequestKind::ScaleVec,
+        start_time: 0.0,
+        end_time: 0.0,
+        easing: Some(OsbEasing::None.into()),
+        start: Some(CommandValue::vector2(Vector2::new(0.8, 0.8))),
+        end: Some(CommandValue::vector2(Vector2::new(0.8, 0.8))),
+        parameter: None,
+    })?;
+
+    title.command(CommandOptions {
+        kind: CommandRequestKind::Anchor,
+        start_time: 500.0,
+        end_time: 1200.0,
+        easing: Some(OsbEasing::OutQuad.into()),
+        start: Some(CommandValue::vector2(Vector2::new(0.0, 0.0))),
+        end: Some(CommandValue::vector2(Vector2::new(12.0, 6.0))),
+        parameter: None,
+    })?;
 ```
 
 ## Loops and triggers
@@ -477,6 +533,7 @@ A looping pulse, then a trigger-group flash.
 
 ```rust
 title.start_loop_group(StartLoopGroupOptions::new(1500.0, 3.0))?;
+
 title.command(CommandOptions {
     kind: CommandRequestKind::Fade,
     start_time: 0.0,
@@ -486,6 +543,7 @@ title.command(CommandOptions {
     end: Some(CommandValue::scalar(0.35)),
     parameter: None,
 })?;
+
 title.command(CommandOptions {
     kind: CommandRequestKind::Fade,
     start_time: 250.0,
@@ -495,6 +553,7 @@ title.command(CommandOptions {
     end: Some(CommandValue::scalar(1.0)),
     parameter: None,
 })?;
+
 title.end_group()?;
 
 title.start_trigger_group(StartTriggerGroupOptions::new(
@@ -503,6 +562,7 @@ title.start_trigger_group(StartTriggerGroupOptions::new(
     3200.0,
     1,
 ))?;
+
 title.command(CommandOptions {
     kind: CommandRequestKind::Fade,
     start_time: 0.0,
@@ -512,6 +572,7 @@ title.command(CommandOptions {
     end: Some(CommandValue::scalar(0.0)),
     parameter: None,
 })?;
+
 title.end_group()?;
 ```
 
@@ -529,6 +590,7 @@ A typed animation handle plus a typed sound sample.
         OsbOrigin::Centre,
         Vector2::new(0.0, 0.0),
     ))?;
+
     particle.command(CommandOptions {
         kind: CommandRequestKind::Move,
         start_time: 0.0,
@@ -538,6 +600,7 @@ A typed animation handle plus a typed sound sample.
         end: Some(CommandValue::vector2(Vector2::new(160.0, 320.0))),
         parameter: None,
     })?;
+
     particle.command(CommandOptions {
         kind: CommandRequestKind::Move,
         start_time: 0.0,
@@ -547,6 +610,7 @@ A typed animation handle plus a typed sound sample.
         end: Some(CommandValue::vector2(Vector2::new(500.0, 120.0))),
         parameter: None,
     })?;
+
     particle.command(CommandOptions {
         kind: CommandRequestKind::Scale,
         start_time: 0.0,
@@ -556,6 +620,7 @@ A typed animation handle plus a typed sound sample.
         end: Some(CommandValue::scalar(0.0)),
         parameter: None,
     })?;
+
     particle.command(CommandOptions {
         kind: CommandRequestKind::Additive,
         start_time: 0.0,
@@ -566,6 +631,7 @@ A typed animation handle plus a typed sound sample.
         parameter: None,
     })?;
 }
+
 foreground.create_sample(CreateSampleOptions {
     path: "audio/hit.wav".to_string(),
     time: 2500.0,
@@ -585,6 +651,7 @@ A nested group with a transform, reversed depth and custom indices.
     child.reverse_depth(GroupReverseDepthOptions::new(true))?;
     child.add_index(GroupAddIndexOptions::new(3.0))?;
     child.add_index(GroupAddIndexOptions::new(-1.0))?;
+
     child.command(GroupCommandOptions {
         kind: CommandRequestKind::Rotate,
         start_time: 0.0,
@@ -594,6 +661,7 @@ A nested group with a transform, reversed depth and custom indices.
         end: Some(CommandValue::scalar(0.35)),
         parameter: None,
     })?;
+
     child.command(GroupCommandOptions {
         kind: CommandRequestKind::Fade,
         start_time: 0.0,
@@ -603,12 +671,14 @@ A nested group with a transform, reversed depth and custom indices.
         end: Some(CommandValue::scalar(0.8)),
         parameter: None,
     })?;
+
     let mut accent = child.create_sprite(CreateSpriteOptions {
         path: "sb/accent.png".to_string(),
         origin: OsbOrigin::Centre,
         position: None,
         layer: None,
     })?;
+
     accent.command(CommandOptions {
         kind: CommandRequestKind::Move,
         start_time: 0.0,
@@ -628,6 +698,7 @@ Inspect the live model and helper-created handles.
 ```rust
 let storyboard = generator.storyboard()?;
 let sprite_count = generator.sprite_count()?;
+
 let report = Diagnostics::diagnose_storyboard(DiagnoseStoryboardOptions {
     storyboard: storyboard.clone(),
 })?;
@@ -641,6 +712,7 @@ let exported = Optimize::optimize_storyboard(OptimizeStoryboardOptions {
     options: OptimizeOptions::default(),
     export_settings: None,
 })?;
+
 let parsed = Parsing::parse_osb(TextRequestOptions {
     text: exported.osb.clone(),
 })?;
@@ -652,9 +724,11 @@ Parse `.osu` text, and load it into the live generator context.
 let beatmap = Parsing::parse_osu(TextRequestOptions {
     text: OSU.to_string(),
 })?;
+
 let loaded = generator.load_beatmap(TextRequestOptions {
     text: OSU.to_string(),
 })?;
+
 let beatmap_count = generator.beatmap_count()? as i32;
 ```
 
@@ -677,11 +751,13 @@ Write the generated `.osb` with the shared toolkit IO surface.
                 "errors": report.error_count,
                 "warnings": report.warning_count,
             },
+
             "stats": exported.stats,
             "bytes": bytes,
         }))
     },
 )?;
+
 println!("{}", serde_json::to_string_pretty(&summary)?);
 Ok(())
 ```

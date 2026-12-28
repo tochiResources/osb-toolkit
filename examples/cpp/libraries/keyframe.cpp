@@ -65,7 +65,11 @@ int main() {
         osbtk::osb_client::KeyframeResampleKeyframesOptions resample;
         resample.channel = channel;
         resample.count = 5;
-        examples::print_field("resample", osbtk::osb_client::Keyframe::resample_keyframes(resample));
+
+        examples::print_field(
+            "resample",
+            osbtk::osb_client::Keyframe::resample_keyframes(resample)
+        );
 
         osbtk::osb_client::KeyframeReverseKeyframesOptions reverse;
         reverse.channel = channel;
@@ -84,7 +88,11 @@ int main() {
         osbtk::osb_client::KeyframeSimplifyKeyframesOptions simplify;
         simplify.channel = channel;
         simplify.tolerance = 0.5;
-        examples::print_field("simplify", osbtk::osb_client::Keyframe::simplify_keyframes(simplify));
+
+        examples::print_field(
+            "simplify",
+            osbtk::osb_client::Keyframe::simplify_keyframes(simplify)
+        );
 
         osbtk::osb_client::KeyframeSmoothKeyframesOptions smooth;
         smooth.channel = channel;
@@ -98,12 +106,15 @@ int main() {
 
         osbtk::osb_client::HelperOptions call;
         call.name = "keyframe.scaleKeyframes";
+
         call.input_json =
             "{\"channel\":" + osbtk::osb_client::json(channel) + ",\"factor\":2}";
+
         examples::print_field("call", osbtk::osb_client::Keyframe::call(call));
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }

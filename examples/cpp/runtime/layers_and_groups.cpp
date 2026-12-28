@@ -4,6 +4,7 @@
 int main() {
     try {
         examples::Library lib(examples::find_library());
+
         osbtk::osb_client::create_storyboard(
             lib,
             osbtk::sdk::StoryboardOptions{640.0, 480.0},
@@ -14,6 +15,8 @@ int main() {
                 sprite_options.path = "sb/dot.png";
                 sprite_options.origin = osbtk::sdk::OsbOrigin::Centre;
                 sprite_options.position = osbtk::sdk::Vector2{320.0, 240.0};
+
+                // Layers hold sprites, animations and samples.
                 auto sprite = foreground.create_sprite(sprite_options);
                 const osbtk::sdk::Json sprite_info = sprite.info();
 
@@ -41,6 +44,7 @@ int main() {
                 sample_options.volume = 80.0;
                 foreground.create_sample(sample_options);
 
+                // List what the layer holds, then change its draw order among the other layers.
                 const osbtk::sdk::Json sprites = foreground.sprites();
                 const osbtk::sdk::Json samples = foreground.samples();
                 const osbtk::sdk::Json indexes_before = foreground.indexes();
@@ -53,11 +57,15 @@ int main() {
                 position.osb_layer = osbtk::sdk::OsbLayer::Foreground;
                 foreground.change_position(position);
 
+                // one.
                 auto group = foreground.create_group();
                 osbtk::osb_client::GroupAddIndexOptions group_index;
                 group_index.index = 2.0;
                 group.add_index(group_index);
                 const osbtk::sdk::Json group_indexes = group.indexes();
+
+                // `flush` writes pending objects to the storyboard; `discardSprite` and `discard`
+                // remove them instead.
                 const int flushed = foreground.flush();
 
                 osbtk::osb_client::CreateSpriteOptions discard_options;
@@ -65,8 +73,11 @@ int main() {
                 discard_options.origin = osbtk::sdk::OsbOrigin::Centre;
                 auto discard_target = foreground.create_sprite(discard_options);
                 const osbtk::sdk::Json discard_target_info = discard_target.info();
+
                 const bool discarded_sprite =
-                    foreground.discard_sprite(static_cast<int>(discard_target_info.at("sprite").number()));
+                    foreground.discard_sprite(
+                        static_cast<int>(discard_target_info.at("sprite").number())
+                    );
 
                 osbtk::osb_client::CreateSpriteOptions child_options;
                 child_options.path = "sb/group.png";
@@ -77,8 +88,17 @@ int main() {
 
                 examples::print_field("spriteName", sprite_info.at("name").string());
                 examples::print_field("animation", animation_info.at("texturePath").string());
-                examples::print_field("sprites", static_cast<int>(sprites.at("sprites").array().size()));
-                examples::print_field("samples", static_cast<int>(samples.at("samples").array().size()));
+
+                examples::print_field(
+                    "sprites",
+                    static_cast<int>(sprites.at("sprites").array().size())
+                );
+
+                examples::print_field(
+                    "samples",
+                    static_cast<int>(samples.at("samples").array().size())
+                );
+
                 examples::print_field("indexesBefore", indexes_before);
                 examples::print_field("groupIndexes", group_indexes);
                 examples::print_field("flushed", flushed);
@@ -90,5 +110,6 @@ int main() {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;
     }
+
     return 0;
 }

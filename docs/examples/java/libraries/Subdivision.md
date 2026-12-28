@@ -29,13 +29,13 @@ public final class Subdivision {
     private Subdivision() {}
 
     public static void main(String[] args) throws Exception {
-
         SpriteProjection projection =
                 new SpriteProjection(
                         new SpriteProjectionGrid()
                                 .mode(SpriteProjectionGrid.ModeEnum.GRID)
                                 .slicesX(2)
                                 .slicesY(2));
+
         Object subdivided =
                 Examples.attempt(
                         "Subdivision.sprite",
