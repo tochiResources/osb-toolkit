@@ -1,8 +1,27 @@
 # Changelog
 
-## 0.18.6 (December 2026)
+## 0.19.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>New features</summary>
+
+#### Sdk
+- Drop the hand-written SDK runtimes, speed up media exports and comment the examples ([#ae8b620](https://github.com/tochiResources/osb-toolkit/commit/ae8b620) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+### Package changes
+
+#### Updated
+- `@tochii/osb-toolkit`
+  - `@deltabox/toolchain` `^3.4.14` → `^3.5.0`
+
+<!-- release:end -->
+
+
+## 0.18.6 (December 2026)
 
 <details>
 <summary>Build system</summary>
@@ -17,9 +36,6 @@
 #### Updated
 - `@tochii/osb-toolkit`
   - `@deltabox/toolchain` `^3.4.3` → `^3.4.14`
-
-<!-- release:end -->
-
 
 ## 0.18.5 (December 2026)
 

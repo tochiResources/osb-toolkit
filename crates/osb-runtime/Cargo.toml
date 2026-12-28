@@ -1,7 +1,7 @@
 [package]
 name = "osb-runtime"
 description = "Effect-script runtime: mapset, storyboard, animations, audio and the sprite compositor."
-version = "0.18.2"
+version = "0.19.0"
 edition = "2021"
 license = "MIT"
 repository = "https://github.com/tochiResources/osb-toolkit"
@@ -9,9 +9,9 @@ authors = ["T0chi"]
 
 [dependencies]
 smallvec = "1"
-osb-core = { version = "0.18.2", path = "../osb-core" }
-osb-ae = { version = "0.18.2", path = "../osb-ae" }
-osb-gpu = { version = "0.18.2", path = "../osb-gpu" }
+osb-core = { version = "0.19.0", path = "../osb-core" }
+osb-ae = { version = "0.19.0", path = "../osb-ae" }
+osb-gpu = { version = "0.19.0", path = "../osb-gpu" }
 thiserror = "2"
 rustfft = "6"
 rayon = "1"

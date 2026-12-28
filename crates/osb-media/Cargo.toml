@@ -1,18 +1,18 @@
 [package]
 name = "osb-media"
 description = "Media library: video/audio probing, frame extraction and image-sequence encoding, over the ffmpeg/ffprobe binaries (M26)."
-version = "0.18.2"
+version = "0.19.0"
 edition = "2021"
 license = "MIT"
 repository = "https://github.com/tochiResources/osb-toolkit"
 authors = ["T0chi"]
 
 [dependencies]
-osb-api = { version = "0.18.2", path = "../osb-api" }
-osb-core = { version = "0.18.2", path = "../osb-core" }
-osb-gameplay = { version = "0.18.2", path = "../osb-gameplay" }
-osb-gpu = { version = "0.18.2", path = "../osb-gpu" }
-osb-runtime = { version = "0.18.2", path = "../osb-runtime" }
+osb-api = { version = "0.19.0", path = "../osb-api" }
+osb-core = { version = "0.19.0", path = "../osb-core" }
+osb-gameplay = { version = "0.19.0", path = "../osb-gameplay" }
+osb-gpu = { version = "0.19.0", path = "../osb-gpu" }
+osb-runtime = { version = "0.19.0", path = "../osb-runtime" }
 craft-audio = { git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264", default-features = false, features = [
     "decode-native",
     "symphonia",

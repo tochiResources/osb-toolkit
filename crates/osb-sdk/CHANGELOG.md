@@ -1,8 +1,21 @@
 # Changelog
 
-## 0.18.2 (December 2026)
+## 0.19.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>New features</summary>
+
+#### Sdk
+- Drop the hand-written SDK runtimes, speed up media exports and comment the examples ([#ae8b620](https://github.com/tochiResources/osb-toolkit/commit/ae8b620) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.18.2 (December 2026)
 
 <details>
 <summary>Bug fixes</summary>
@@ -15,8 +28,6 @@
 - Key the value a layer holds before its first command in `.aep` builds ([#1b58791](https://github.com/tochiResources/osb-toolkit/commit/1b58791) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
 
 
 ## 0.18.1 (December 2026)
