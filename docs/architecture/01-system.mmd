@@ -5,8 +5,9 @@ flowchart TB
     classDef bind fill:#fff4e6,stroke:#c98a3b,color:#123
 
     subgraph foundation["Foundation"]
-        core["osb-core<br/>math · host-aware io (native / memory) · io-wasm · curve"]:::core
+        core["osb-core<br/>math · host-aware io (native / memory) · io-wasm · curve · binary · progress"]:::core
         ae["osb-ae<br/>After Effects .aep / .aepx reader"]:::core
+        gpu["osb-gpu<br/>wgpu compute · GPU detection · effect kernels · GPU-only effects"]:::core
     end
 
     subgraph engine["Engine"]
@@ -14,13 +15,15 @@ flowchart TB
     end
 
     subgraph contract["Contract"]
-        api["osb-api<br/>typed wire models + OpenAPI metadata<br/>command factories · text · image effects · layer factories<br/>interop (After Effects · import plans · scriptgen · masks) · project<br/>StoryboardField / OsuPlayfield conventions"]:::core
+        api["osb-api<br/>typed wire models + OpenAPI metadata<br/>command factories · text · image effects · layer factories<br/>interop (After Effects · import plans · scriptgen · masks) · project<br/>gameplay · media · sqlite wire models<br/>StoryboardField / OsuPlayfield conventions"]:::core
     end
 
     subgraph capabilities["Capability libraries"]
         image["osb-image<br/>decode · encode · filters · effects"]:::lib
         imagegen["osb-image-gen<br/>shapes · atlases · text rendering"]:::lib
         media["osb-media<br/>ffmpeg probe · frames · encode"]:::lib
+        gameplay["osb-gameplay<br/>osu! skins · hit objects as sprites · spinners · sliders · replay cursors"]:::lib
+        sqlite["osb-sqlite<br/>SQLite over the toolkit's io · JSON params / rows · mountable fs"]:::lib
         project["osb-project<br/>project containers · manifests · database · adapters"]:::lib
         scriptgen["osb-scriptgen<br/>storybrew / AeBrew C# + SDK script generation"]:::lib
     end
@@ -43,13 +46,20 @@ flowchart TB
     core --> runtime
     runtime --> api
     image --> api
-    media --> api
     core --> image
     core --> imagegen
     image --> imagegen
     api --> imagegen
     core --> media
     runtime --> media
+    api --> media
+    gameplay --> media
+    gpu --> media
+    gpu --> runtime
+    gpu --> imagegen
+    core --> gameplay
+    runtime --> gameplay
+    core --> sqlite
     core --> ae
     ae --> runtime
     core --> project
@@ -67,12 +77,16 @@ flowchart TB
     ae --> native
     project --> native
     scriptgen --> native
+    gameplay --> native
+    sqlite --> native
 
     native --> rustsdk
     core --> rustsdk
     ae --> rustsdk
     native --> wasm
     core --> wasm
+    api --> wasm
+    media --> wasm
     wasm --> nbind
     nbind --> ts
     native --> bindings

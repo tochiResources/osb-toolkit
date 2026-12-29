@@ -11,8 +11,12 @@ classDiagram
         +createWorld3d() World3d
         +createScene2d() Scene2d
         +createScene3d() Scene3d
+        +createWorld() World
         +createTimeline()
+        +createCamera2d / createCamera3d(...)
+        +createGroup() Group
         +createAudio(path) Audio
+        +loadBeatmap / getBeatmap(...) Beatmap
         +storyboard()
         +dispose()
     }
@@ -22,6 +26,7 @@ classDiagram
         +createSample(...) Sample
         +createGroup() Group
         +createText(text, position, unit, style) Group
+        +createGameplayCursor / Hitobjects / Spinners(...)
         +getSprite(index) Sprite
     }
     class Group {
@@ -42,20 +47,37 @@ classDiagram
         +stateAt(time)
         +dispose()
     }
-    class Animation
+    class Animation {
+        +frameAt(time)
+        +texturePathAt(time)
+    }
     class Sample
-    class Audio
+    class Audio {
+        +getFft / getFftFrequency(...)
+    }
+    class Beatmap {
+        +hitObjects / timingPoints / controlPoints()
+        +bpmAt / beatDurationAt(time)
+    }
+    class ControlPoint
+    class EffectLayer {
+        +addEffect / getEffect / removeEffect(...)
+    }
+    class EffectLayer2d
+    class EffectLayer3d
 
     class Layer2d {
         +createSprite / createAnimation(...) Sprite2d
         +createLine / createTriangle / createMesh(...)
         +createText(text, position, unit, style) Node2d
+        +createGameplayCursor2d / Hitobjects2d / Spinners2d(...)
         +getSprite(index | name) Sprite2d
     }
     class Layer3d {
         +createSprite / createAnimation(...) Sprite3d
         +createLine / createLineEx / createTriangle / createMesh(...)
         +createText(text, position, unit, style) Node3d
+        +createGameplayCursor3d / Hitobjects3d / Spinners3d(...)
         +getSprite(index | name) Sprite3d
     }
 
@@ -84,7 +106,8 @@ classDiagram
         +fade / color / colorHsb(...)
     }
     class Node3d {
-        +move / moveZ / scale / rotate / orientation(...)
+        +move / moveZ / scale / rotate / rotateZ / orientation(...)
+        +zDepthAt / dimensionsAt(time)
         +additive / flipH / flipV(time | startTime, endTime)
     }
     class Sprite3d
@@ -97,6 +120,7 @@ classDiagram
     class StoryboardObjectGenerator {
         +getLayer2d(name) Layer2d
         +getLayer3d(name) Layer3d
+        +createEffectLayer / 2d / 3d(...)
     }
     class World {
         +addScene / addCamera / addTimeline
@@ -121,6 +145,11 @@ classDiagram
         +createCamera2d / createCamera3d
         +addTimeline
     }
+
+    Sprite <|-- Animation
+    Layer <|-- EffectLayer
+    Layer2d <|-- EffectLayer2d
+    Layer3d <|-- EffectLayer3d
 
     Object2d <|-- Node2d
     Node2d <|-- Sprite2d
@@ -155,6 +184,8 @@ classDiagram
     Generator --> Scene2d : createScene2d
     Generator --> Scene3d : createScene3d
     Generator --> Audio : createAudio
+    Generator --> Beatmap : loadBeatmap / getBeatmap
+    Beatmap --> ControlPoint : controlPoints
     Layer --> Group : createGroup / createText
     Group --> Group : createGroup / createText
     Layer --> Sprite : createSprite
@@ -167,6 +198,7 @@ classDiagram
     Layer3d --> Node3d : createText
     StoryboardObjectGenerator --> Layer2d : getLayer2d
     StoryboardObjectGenerator --> Layer3d : getLayer3d
+    StoryboardObjectGenerator --> EffectLayer : createEffectLayer
     World o-- Scene2d : scenes
     World o-- Scene3d : scenes
     Scene2d o-- Node2d : nodes

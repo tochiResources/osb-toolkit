@@ -8,12 +8,15 @@ flowchart BT
     core["osb-core<br/>math · host-aware io · io-wasm · curve"]:::base
 
     ae["osb-ae<br/>.aep / .aepx reader"]:::base
+    gpu["osb-gpu<br/>wgpu compute · effect kernels"]:::base
 
     runtime["osb-runtime<br/>common · animations · storyboarding · storyboarding3d · world<br/>preview · render · mapset · assets · audio · diagnostics · optimize<br/>import · after_effects · context · host · instance · params"]:::core
     api["osb-api<br/>wire models · scene child conversion · OpenAPI metadata<br/>command factories · text · image effects · conventions<br/>interop · project"]:::core
     image["osb-image"]:::lib
     imagegen["osb-image-gen<br/>shapes · atlases · text"]:::lib
     media["osb-media"]:::lib
+    gameplay["osb-gameplay<br/>skins · hit objects · replays"]:::lib
+    sqlite["osb-sqlite<br/>databases · SQLite fs"]:::lib
     project["osb-project<br/>containers · manifests · database · adapters"]:::lib
     scriptgen["osb-scriptgen<br/>C# / SDK scripts"]:::lib
 
@@ -29,7 +32,17 @@ flowchart BT
 
     core --> media
     runtime --> media
-    media --> api
+    api --> media
+    gameplay --> media
+    gpu --> media
+
+    gpu --> runtime
+    gpu --> imagegen
+
+    core --> gameplay
+    runtime --> gameplay
+
+    core --> sqlite
 
     core --> imagegen
     image --> imagegen
@@ -54,6 +67,8 @@ flowchart BT
     ae --> native
     project --> native
     scriptgen --> native
+    gameplay --> native
+    sqlite --> native
 
     native --> sdk
     core --> sdk
@@ -61,3 +76,5 @@ flowchart BT
 
     native --> wasm
     core --> wasm
+    api --> wasm
+    media --> wasm
