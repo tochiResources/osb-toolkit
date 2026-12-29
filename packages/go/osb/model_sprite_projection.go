@@ -54,92 +54,39 @@ func SpriteProjectionStripsAsSpriteProjection(v *SpriteProjectionStrips) SpriteP
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *SpriteProjection) UnmarshalJSON(data []byte) error {
 	var err error
-	match := 0
-	// try to unmarshal data into SpriteProjectionAdaptive
-	err = newStrictDecoder(data).Decode(&dst.SpriteProjectionAdaptive)
-	if err == nil {
-		jsonSpriteProjectionAdaptive, _ := json.Marshal(dst.SpriteProjectionAdaptive)
-		if string(jsonSpriteProjectionAdaptive) == "{}" { // empty struct
-			dst.SpriteProjectionAdaptive = nil
-		} else {
-			if err = validator.Validate(dst.SpriteProjectionAdaptive); err != nil {
-				dst.SpriteProjectionAdaptive = nil
-			} else {
-				match++
+	// The `mode` value names the branch: decode only that one.
+	var tagged struct {
+		Tag *string `json:"mode"`
+	}
+	if err = json.Unmarshal(data, &tagged); err != nil {
+		return err
+	}
+	*dst = SpriteProjection{}
+	if tagged.Tag != nil {
+		switch *tagged.Tag {
+		case "affine":
+			if err = json.Unmarshal(data, &dst.SpriteProjectionAffine); err != nil {
+				return err
 			}
-		}
-	} else {
-		dst.SpriteProjectionAdaptive = nil
-	}
-
-	// try to unmarshal data into SpriteProjectionAffine
-	err = newStrictDecoder(data).Decode(&dst.SpriteProjectionAffine)
-	if err == nil {
-		jsonSpriteProjectionAffine, _ := json.Marshal(dst.SpriteProjectionAffine)
-		if string(jsonSpriteProjectionAffine) == "{}" { // empty struct
-			dst.SpriteProjectionAffine = nil
-		} else {
-			if err = validator.Validate(dst.SpriteProjectionAffine); err != nil {
-				dst.SpriteProjectionAffine = nil
-			} else {
-				match++
+			return validator.Validate(dst.SpriteProjectionAffine)
+		case "strips":
+			if err = json.Unmarshal(data, &dst.SpriteProjectionStrips); err != nil {
+				return err
 			}
-		}
-	} else {
-		dst.SpriteProjectionAffine = nil
-	}
-
-	// try to unmarshal data into SpriteProjectionGrid
-	err = newStrictDecoder(data).Decode(&dst.SpriteProjectionGrid)
-	if err == nil {
-		jsonSpriteProjectionGrid, _ := json.Marshal(dst.SpriteProjectionGrid)
-		if string(jsonSpriteProjectionGrid) == "{}" { // empty struct
-			dst.SpriteProjectionGrid = nil
-		} else {
-			if err = validator.Validate(dst.SpriteProjectionGrid); err != nil {
-				dst.SpriteProjectionGrid = nil
-			} else {
-				match++
+			return validator.Validate(dst.SpriteProjectionStrips)
+		case "grid":
+			if err = json.Unmarshal(data, &dst.SpriteProjectionGrid); err != nil {
+				return err
 			}
-		}
-	} else {
-		dst.SpriteProjectionGrid = nil
-	}
-
-	// try to unmarshal data into SpriteProjectionStrips
-	err = newStrictDecoder(data).Decode(&dst.SpriteProjectionStrips)
-	if err == nil {
-		jsonSpriteProjectionStrips, _ := json.Marshal(dst.SpriteProjectionStrips)
-		if string(jsonSpriteProjectionStrips) == "{}" { // empty struct
-			dst.SpriteProjectionStrips = nil
-		} else {
-			if err = validator.Validate(dst.SpriteProjectionStrips); err != nil {
-				dst.SpriteProjectionStrips = nil
-			} else {
-				match++
+			return validator.Validate(dst.SpriteProjectionGrid)
+		case "adaptive":
+			if err = json.Unmarshal(data, &dst.SpriteProjectionAdaptive); err != nil {
+				return err
 			}
+			return validator.Validate(dst.SpriteProjectionAdaptive)
 		}
-	} else {
-		dst.SpriteProjectionStrips = nil
 	}
-
-	if match > 1 { // more than 1 match
-		// reset to nil
-		dst.SpriteProjectionAdaptive = nil
-		dst.SpriteProjectionAffine = nil
-		dst.SpriteProjectionGrid = nil
-		dst.SpriteProjectionStrips = nil
-
-		return fmt.Errorf("data matches more than one schema in oneOf(SpriteProjection)")
-	} else if match == 1 {
-		return nil // exactly one match
-	} else { // no match
-		if err != nil {
-			return fmt.Errorf("data failed to match schemas in oneOf(SpriteProjection): %v", err)
-		}
-
-		return fmt.Errorf("data failed to match schemas in oneOf(SpriteProjection)")
-	}
+	return fmt.Errorf("data has no known `mode` for SpriteProjection")
 }
 
 // Marshal data from the first non-nil pointers in the struct to JSON

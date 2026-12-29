@@ -26,6 +26,51 @@ func (dst *{{classname}}) UnmarshalJSON(data []byte) error {
 	}
 
 	{{/isNullable}}
+{{#vendorExtensions.x-osbtk-oneof-tag}}
+	// The `{{{property}}}` value names the branch: decode only that one.
+	var tagged struct {
+		Tag *string `json:"{{{property}}}"`
+	}
+	if err = json.Unmarshal(data, &tagged); err != nil {
+		return err
+	}
+	*dst = {{classname}}{}
+	if tagged.Tag != nil {
+		switch *tagged.Tag {
+		{{#branches}}
+		case "{{{tag}}}":
+			if err = json.Unmarshal(data, &dst.{{{model}}}); err != nil {
+				return err
+			}
+			return validator.Validate(dst.{{{model}}})
+		{{/branches}}
+		}
+	}
+	return fmt.Errorf("data has no known `{{{property}}}` for {{classname}}")
+{{/vendorExtensions.x-osbtk-oneof-tag}}
+{{#vendorExtensions.x-osbtk-oneof-keyed}}
+{{#-first}}
+	// The object's single key names the branch: decode only that one.
+	var keyed map[string]json.RawMessage
+	if err = json.Unmarshal(data, &keyed); err != nil {
+		return err
+	}
+	*dst = {{classname}}{}
+	if len(keyed) == 1 {
+		{{/-first}}
+		if _, ok := keyed["{{{key}}}"]; ok {
+			if err = json.Unmarshal(data, &dst.{{{model}}}); err != nil {
+				return err
+			}
+			return validator.Validate(dst.{{{model}}})
+		}
+		{{#-last}}
+	}
+	return fmt.Errorf("data matches no {{classname}} branch")
+{{/-last}}
+{{/vendorExtensions.x-osbtk-oneof-keyed}}
+{{^vendorExtensions.x-osbtk-oneof-tag}}
+{{^vendorExtensions.x-osbtk-oneof-keyed}}
 	{{#useOneOfDiscriminatorLookup}}
 	{{#discriminator}}
 	{{#mappedModels}}
@@ -126,6 +171,8 @@ func (dst *{{classname}}) UnmarshalJSON(data []byte) error {
 		return fmt.Errorf("data failed to match schemas in oneOf({{classname}})")
 	}
 	{{/useOneOfDiscriminatorLookup}}
+{{/vendorExtensions.x-osbtk-oneof-keyed}}
+{{/vendorExtensions.x-osbtk-oneof-tag}}
 }
 
 {{/vendorExtensions.x-go-generate-unmarshal-json}}

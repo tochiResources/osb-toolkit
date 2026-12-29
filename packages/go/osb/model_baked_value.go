@@ -46,74 +46,34 @@ func BakedValueVector2AsBakedValue(v *BakedValueVector2) BakedValue {
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *BakedValue) UnmarshalJSON(data []byte) error {
 	var err error
-	match := 0
-	// try to unmarshal data into BakedValueColor
-	err = newStrictDecoder(data).Decode(&dst.BakedValueColor)
-	if err == nil {
-		jsonBakedValueColor, _ := json.Marshal(dst.BakedValueColor)
-		if string(jsonBakedValueColor) == "{}" { // empty struct
-			dst.BakedValueColor = nil
-		} else {
-			if err = validator.Validate(dst.BakedValueColor); err != nil {
-				dst.BakedValueColor = nil
-			} else {
-				match++
+	// The `kind` value names the branch: decode only that one.
+	var tagged struct {
+		Tag *string `json:"kind"`
+	}
+	if err = json.Unmarshal(data, &tagged); err != nil {
+		return err
+	}
+	*dst = BakedValue{}
+	if tagged.Tag != nil {
+		switch *tagged.Tag {
+		case "scalar":
+			if err = json.Unmarshal(data, &dst.BakedValueScalar); err != nil {
+				return err
 			}
-		}
-	} else {
-		dst.BakedValueColor = nil
-	}
-
-	// try to unmarshal data into BakedValueScalar
-	err = newStrictDecoder(data).Decode(&dst.BakedValueScalar)
-	if err == nil {
-		jsonBakedValueScalar, _ := json.Marshal(dst.BakedValueScalar)
-		if string(jsonBakedValueScalar) == "{}" { // empty struct
-			dst.BakedValueScalar = nil
-		} else {
-			if err = validator.Validate(dst.BakedValueScalar); err != nil {
-				dst.BakedValueScalar = nil
-			} else {
-				match++
+			return validator.Validate(dst.BakedValueScalar)
+		case "vector2":
+			if err = json.Unmarshal(data, &dst.BakedValueVector2); err != nil {
+				return err
 			}
-		}
-	} else {
-		dst.BakedValueScalar = nil
-	}
-
-	// try to unmarshal data into BakedValueVector2
-	err = newStrictDecoder(data).Decode(&dst.BakedValueVector2)
-	if err == nil {
-		jsonBakedValueVector2, _ := json.Marshal(dst.BakedValueVector2)
-		if string(jsonBakedValueVector2) == "{}" { // empty struct
-			dst.BakedValueVector2 = nil
-		} else {
-			if err = validator.Validate(dst.BakedValueVector2); err != nil {
-				dst.BakedValueVector2 = nil
-			} else {
-				match++
+			return validator.Validate(dst.BakedValueVector2)
+		case "color":
+			if err = json.Unmarshal(data, &dst.BakedValueColor); err != nil {
+				return err
 			}
+			return validator.Validate(dst.BakedValueColor)
 		}
-	} else {
-		dst.BakedValueVector2 = nil
 	}
-
-	if match > 1 { // more than 1 match
-		// reset to nil
-		dst.BakedValueColor = nil
-		dst.BakedValueScalar = nil
-		dst.BakedValueVector2 = nil
-
-		return fmt.Errorf("data matches more than one schema in oneOf(BakedValue)")
-	} else if match == 1 {
-		return nil // exactly one match
-	} else { // no match
-		if err != nil {
-			return fmt.Errorf("data failed to match schemas in oneOf(BakedValue): %v", err)
-		}
-
-		return fmt.Errorf("data failed to match schemas in oneOf(BakedValue)")
-	}
+	return fmt.Errorf("data has no known `kind` for BakedValue")
 }
 
 // Marshal data from the first non-nil pointers in the struct to JSON

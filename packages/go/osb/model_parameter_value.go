@@ -46,74 +46,33 @@ func ParameterValueFlipVerticalAsParameterValue(v *ParameterValueFlipVertical) P
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *ParameterValue) UnmarshalJSON(data []byte) error {
 	var err error
-	match := 0
-	// try to unmarshal data into ParameterValueAdditive
-	err = newStrictDecoder(data).Decode(&dst.ParameterValueAdditive)
-	if err == nil {
-		jsonParameterValueAdditive, _ := json.Marshal(dst.ParameterValueAdditive)
-		if string(jsonParameterValueAdditive) == "{}" { // empty struct
-			dst.ParameterValueAdditive = nil
-		} else {
-			if err = validator.Validate(dst.ParameterValueAdditive); err != nil {
-				dst.ParameterValueAdditive = nil
-			} else {
-				match++
+	// The object's single key names the branch: decode only that one.
+	var keyed map[string]json.RawMessage
+	if err = json.Unmarshal(data, &keyed); err != nil {
+		return err
+	}
+	*dst = ParameterValue{}
+	if len(keyed) == 1 {
+		if _, ok := keyed["flipHorizontal"]; ok {
+			if err = json.Unmarshal(data, &dst.ParameterValueFlipHorizontal); err != nil {
+				return err
 			}
+			return validator.Validate(dst.ParameterValueFlipHorizontal)
 		}
-	} else {
-		dst.ParameterValueAdditive = nil
-	}
-
-	// try to unmarshal data into ParameterValueFlipHorizontal
-	err = newStrictDecoder(data).Decode(&dst.ParameterValueFlipHorizontal)
-	if err == nil {
-		jsonParameterValueFlipHorizontal, _ := json.Marshal(dst.ParameterValueFlipHorizontal)
-		if string(jsonParameterValueFlipHorizontal) == "{}" { // empty struct
-			dst.ParameterValueFlipHorizontal = nil
-		} else {
-			if err = validator.Validate(dst.ParameterValueFlipHorizontal); err != nil {
-				dst.ParameterValueFlipHorizontal = nil
-			} else {
-				match++
+		if _, ok := keyed["flipVertical"]; ok {
+			if err = json.Unmarshal(data, &dst.ParameterValueFlipVertical); err != nil {
+				return err
 			}
+			return validator.Validate(dst.ParameterValueFlipVertical)
 		}
-	} else {
-		dst.ParameterValueFlipHorizontal = nil
-	}
-
-	// try to unmarshal data into ParameterValueFlipVertical
-	err = newStrictDecoder(data).Decode(&dst.ParameterValueFlipVertical)
-	if err == nil {
-		jsonParameterValueFlipVertical, _ := json.Marshal(dst.ParameterValueFlipVertical)
-		if string(jsonParameterValueFlipVertical) == "{}" { // empty struct
-			dst.ParameterValueFlipVertical = nil
-		} else {
-			if err = validator.Validate(dst.ParameterValueFlipVertical); err != nil {
-				dst.ParameterValueFlipVertical = nil
-			} else {
-				match++
+		if _, ok := keyed["additive"]; ok {
+			if err = json.Unmarshal(data, &dst.ParameterValueAdditive); err != nil {
+				return err
 			}
+			return validator.Validate(dst.ParameterValueAdditive)
 		}
-	} else {
-		dst.ParameterValueFlipVertical = nil
 	}
-
-	if match > 1 { // more than 1 match
-		// reset to nil
-		dst.ParameterValueAdditive = nil
-		dst.ParameterValueFlipHorizontal = nil
-		dst.ParameterValueFlipVertical = nil
-
-		return fmt.Errorf("data matches more than one schema in oneOf(ParameterValue)")
-	} else if match == 1 {
-		return nil // exactly one match
-	} else { // no match
-		if err != nil {
-			return fmt.Errorf("data failed to match schemas in oneOf(ParameterValue): %v", err)
-		}
-
-		return fmt.Errorf("data failed to match schemas in oneOf(ParameterValue)")
-	}
+	return fmt.Errorf("data matches no ParameterValue branch")
 }
 
 // Marshal data from the first non-nil pointers in the struct to JSON

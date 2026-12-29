@@ -502,7 +502,14 @@ func (o *{{{classname}}}) UnmarshalJSON(data []byte) (err error) {
 	}
 	var defaultValueApplied bool
 {{/useDefaultValuesForRequiredVars}}
+{{#useDefaultValuesForRequiredVars}}
 	allProperties := make(map[string]interface{})
+{{/useDefaultValuesForRequiredVars}}
+{{^useDefaultValuesForRequiredVars}}
+	// Only the keys are checked here: raw values keep nested objects from being
+	// decoded once per enclosing model.
+	allProperties := make(map[string]json.RawMessage)
+{{/useDefaultValuesForRequiredVars}}
 
 	err = json.Unmarshal(data, &allProperties)
 

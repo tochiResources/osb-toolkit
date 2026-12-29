@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { execFormatterWithRetry } from '../fs-retry';
 import { emitGoClient } from '../osb_client';
 import { runGenerator, targets, templateDir } from '../shared';
-import { annotateAllOfInheritance } from '../spec-extensions';
+import { annotateAllOfInheritance, annotateOneOfDispatch } from '../spec-extensions';
 
 const GO_MATH_MODELS: Record<string, string> = {
     Vector2: 'vector2',
@@ -29,6 +29,7 @@ const GO_CUSTOM_CONSTRUCTORS: Record<string, string> = {
 /** Annotates the temporary generation spec for the custom templates. */
 function annotateGoSpec(document: any): void {
     annotateAllOfInheritance(document);
+    annotateOneOfDispatch(document);
     const annotate = (name: string, schema: any): void => {
         if (!schema || typeof schema !== 'object') return;
         const math = GO_MATH_MODELS[name];

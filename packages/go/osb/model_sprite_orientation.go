@@ -70,128 +70,49 @@ func SpriteOrientationMeshAsSpriteOrientation(v *SpriteOrientationMesh) SpriteOr
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *SpriteOrientation) UnmarshalJSON(data []byte) error {
 	var err error
-	match := 0
-	// try to unmarshal data into SpriteOrientationAutoFlip
-	err = newStrictDecoder(data).Decode(&dst.SpriteOrientationAutoFlip)
-	if err == nil {
-		jsonSpriteOrientationAutoFlip, _ := json.Marshal(dst.SpriteOrientationAutoFlip)
-		if string(jsonSpriteOrientationAutoFlip) == "{}" { // empty struct
-			dst.SpriteOrientationAutoFlip = nil
-		} else {
-			if err = validator.Validate(dst.SpriteOrientationAutoFlip); err != nil {
-				dst.SpriteOrientationAutoFlip = nil
-			} else {
-				match++
+	// The `mode` value names the branch: decode only that one.
+	var tagged struct {
+		Tag *string `json:"mode"`
+	}
+	if err = json.Unmarshal(data, &tagged); err != nil {
+		return err
+	}
+	*dst = SpriteOrientation{}
+	if tagged.Tag != nil {
+		switch *tagged.Tag {
+		case "legacy":
+			if err = json.Unmarshal(data, &dst.SpriteOrientationLegacy); err != nil {
+				return err
 			}
-		}
-	} else {
-		dst.SpriteOrientationAutoFlip = nil
-	}
-
-	// try to unmarshal data into SpriteOrientationBillboard
-	err = newStrictDecoder(data).Decode(&dst.SpriteOrientationBillboard)
-	if err == nil {
-		jsonSpriteOrientationBillboard, _ := json.Marshal(dst.SpriteOrientationBillboard)
-		if string(jsonSpriteOrientationBillboard) == "{}" { // empty struct
-			dst.SpriteOrientationBillboard = nil
-		} else {
-			if err = validator.Validate(dst.SpriteOrientationBillboard); err != nil {
-				dst.SpriteOrientationBillboard = nil
-			} else {
-				match++
+			return validator.Validate(dst.SpriteOrientationLegacy)
+		case "autoFlip":
+			if err = json.Unmarshal(data, &dst.SpriteOrientationAutoFlip); err != nil {
+				return err
 			}
-		}
-	} else {
-		dst.SpriteOrientationBillboard = nil
-	}
-
-	// try to unmarshal data into SpriteOrientationFree
-	err = newStrictDecoder(data).Decode(&dst.SpriteOrientationFree)
-	if err == nil {
-		jsonSpriteOrientationFree, _ := json.Marshal(dst.SpriteOrientationFree)
-		if string(jsonSpriteOrientationFree) == "{}" { // empty struct
-			dst.SpriteOrientationFree = nil
-		} else {
-			if err = validator.Validate(dst.SpriteOrientationFree); err != nil {
-				dst.SpriteOrientationFree = nil
-			} else {
-				match++
+			return validator.Validate(dst.SpriteOrientationAutoFlip)
+		case "free":
+			if err = json.Unmarshal(data, &dst.SpriteOrientationFree); err != nil {
+				return err
 			}
-		}
-	} else {
-		dst.SpriteOrientationFree = nil
-	}
-
-	// try to unmarshal data into SpriteOrientationHybrid
-	err = newStrictDecoder(data).Decode(&dst.SpriteOrientationHybrid)
-	if err == nil {
-		jsonSpriteOrientationHybrid, _ := json.Marshal(dst.SpriteOrientationHybrid)
-		if string(jsonSpriteOrientationHybrid) == "{}" { // empty struct
-			dst.SpriteOrientationHybrid = nil
-		} else {
-			if err = validator.Validate(dst.SpriteOrientationHybrid); err != nil {
-				dst.SpriteOrientationHybrid = nil
-			} else {
-				match++
+			return validator.Validate(dst.SpriteOrientationFree)
+		case "mesh":
+			if err = json.Unmarshal(data, &dst.SpriteOrientationMesh); err != nil {
+				return err
 			}
-		}
-	} else {
-		dst.SpriteOrientationHybrid = nil
-	}
-
-	// try to unmarshal data into SpriteOrientationLegacy
-	err = newStrictDecoder(data).Decode(&dst.SpriteOrientationLegacy)
-	if err == nil {
-		jsonSpriteOrientationLegacy, _ := json.Marshal(dst.SpriteOrientationLegacy)
-		if string(jsonSpriteOrientationLegacy) == "{}" { // empty struct
-			dst.SpriteOrientationLegacy = nil
-		} else {
-			if err = validator.Validate(dst.SpriteOrientationLegacy); err != nil {
-				dst.SpriteOrientationLegacy = nil
-			} else {
-				match++
+			return validator.Validate(dst.SpriteOrientationMesh)
+		case "billboard":
+			if err = json.Unmarshal(data, &dst.SpriteOrientationBillboard); err != nil {
+				return err
 			}
-		}
-	} else {
-		dst.SpriteOrientationLegacy = nil
-	}
-
-	// try to unmarshal data into SpriteOrientationMesh
-	err = newStrictDecoder(data).Decode(&dst.SpriteOrientationMesh)
-	if err == nil {
-		jsonSpriteOrientationMesh, _ := json.Marshal(dst.SpriteOrientationMesh)
-		if string(jsonSpriteOrientationMesh) == "{}" { // empty struct
-			dst.SpriteOrientationMesh = nil
-		} else {
-			if err = validator.Validate(dst.SpriteOrientationMesh); err != nil {
-				dst.SpriteOrientationMesh = nil
-			} else {
-				match++
+			return validator.Validate(dst.SpriteOrientationBillboard)
+		case "hybrid":
+			if err = json.Unmarshal(data, &dst.SpriteOrientationHybrid); err != nil {
+				return err
 			}
+			return validator.Validate(dst.SpriteOrientationHybrid)
 		}
-	} else {
-		dst.SpriteOrientationMesh = nil
 	}
-
-	if match > 1 { // more than 1 match
-		// reset to nil
-		dst.SpriteOrientationAutoFlip = nil
-		dst.SpriteOrientationBillboard = nil
-		dst.SpriteOrientationFree = nil
-		dst.SpriteOrientationHybrid = nil
-		dst.SpriteOrientationLegacy = nil
-		dst.SpriteOrientationMesh = nil
-
-		return fmt.Errorf("data matches more than one schema in oneOf(SpriteOrientation)")
-	} else if match == 1 {
-		return nil // exactly one match
-	} else { // no match
-		if err != nil {
-			return fmt.Errorf("data failed to match schemas in oneOf(SpriteOrientation): %v", err)
-		}
-
-		return fmt.Errorf("data failed to match schemas in oneOf(SpriteOrientation)")
-	}
+	return fmt.Errorf("data has no known `mode` for SpriteOrientation")
 }
 
 // Marshal data from the first non-nil pointers in the struct to JSON

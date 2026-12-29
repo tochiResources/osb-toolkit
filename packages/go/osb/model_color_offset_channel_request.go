@@ -167,7 +167,9 @@ func (o *ColorOffsetChannelRequest) UnmarshalJSON(data []byte) (err error) {
 		"delta",
 	}
 
-	allProperties := make(map[string]interface{})
+	// Only the keys are checked here: raw values keep nested objects from being
+	// decoded once per enclosing model.
+	allProperties := make(map[string]json.RawMessage)
 
 	err = json.Unmarshal(data, &allProperties)
 

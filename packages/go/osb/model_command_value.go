@@ -62,110 +62,44 @@ func CommandValueVector2AsCommandValue(v *CommandValueVector2) CommandValue {
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *CommandValue) UnmarshalJSON(data []byte) error {
 	var err error
-	match := 0
-	// try to unmarshal data into CommandValueColor
-	err = newStrictDecoder(data).Decode(&dst.CommandValueColor)
-	if err == nil {
-		jsonCommandValueColor, _ := json.Marshal(dst.CommandValueColor)
-		if string(jsonCommandValueColor) == "{}" { // empty struct
-			dst.CommandValueColor = nil
-		} else {
-			if err = validator.Validate(dst.CommandValueColor); err != nil {
-				dst.CommandValueColor = nil
-			} else {
-				match++
+	// The `kind` value names the branch: decode only that one.
+	var tagged struct {
+		Tag *string `json:"kind"`
+	}
+	if err = json.Unmarshal(data, &tagged); err != nil {
+		return err
+	}
+	*dst = CommandValue{}
+	if tagged.Tag != nil {
+		switch *tagged.Tag {
+		case "scalar":
+			if err = json.Unmarshal(data, &dst.CommandValueScalar); err != nil {
+				return err
 			}
-		}
-	} else {
-		dst.CommandValueColor = nil
-	}
-
-	// try to unmarshal data into CommandValueNone
-	err = newStrictDecoder(data).Decode(&dst.CommandValueNone)
-	if err == nil {
-		jsonCommandValueNone, _ := json.Marshal(dst.CommandValueNone)
-		if string(jsonCommandValueNone) == "{}" { // empty struct
-			dst.CommandValueNone = nil
-		} else {
-			if err = validator.Validate(dst.CommandValueNone); err != nil {
-				dst.CommandValueNone = nil
-			} else {
-				match++
+			return validator.Validate(dst.CommandValueScalar)
+		case "vector2":
+			if err = json.Unmarshal(data, &dst.CommandValueVector2); err != nil {
+				return err
 			}
-		}
-	} else {
-		dst.CommandValueNone = nil
-	}
-
-	// try to unmarshal data into CommandValueParameter
-	err = newStrictDecoder(data).Decode(&dst.CommandValueParameter)
-	if err == nil {
-		jsonCommandValueParameter, _ := json.Marshal(dst.CommandValueParameter)
-		if string(jsonCommandValueParameter) == "{}" { // empty struct
-			dst.CommandValueParameter = nil
-		} else {
-			if err = validator.Validate(dst.CommandValueParameter); err != nil {
-				dst.CommandValueParameter = nil
-			} else {
-				match++
+			return validator.Validate(dst.CommandValueVector2)
+		case "color":
+			if err = json.Unmarshal(data, &dst.CommandValueColor); err != nil {
+				return err
 			}
-		}
-	} else {
-		dst.CommandValueParameter = nil
-	}
-
-	// try to unmarshal data into CommandValueScalar
-	err = newStrictDecoder(data).Decode(&dst.CommandValueScalar)
-	if err == nil {
-		jsonCommandValueScalar, _ := json.Marshal(dst.CommandValueScalar)
-		if string(jsonCommandValueScalar) == "{}" { // empty struct
-			dst.CommandValueScalar = nil
-		} else {
-			if err = validator.Validate(dst.CommandValueScalar); err != nil {
-				dst.CommandValueScalar = nil
-			} else {
-				match++
+			return validator.Validate(dst.CommandValueColor)
+		case "parameter":
+			if err = json.Unmarshal(data, &dst.CommandValueParameter); err != nil {
+				return err
 			}
-		}
-	} else {
-		dst.CommandValueScalar = nil
-	}
-
-	// try to unmarshal data into CommandValueVector2
-	err = newStrictDecoder(data).Decode(&dst.CommandValueVector2)
-	if err == nil {
-		jsonCommandValueVector2, _ := json.Marshal(dst.CommandValueVector2)
-		if string(jsonCommandValueVector2) == "{}" { // empty struct
-			dst.CommandValueVector2 = nil
-		} else {
-			if err = validator.Validate(dst.CommandValueVector2); err != nil {
-				dst.CommandValueVector2 = nil
-			} else {
-				match++
+			return validator.Validate(dst.CommandValueParameter)
+		case "none":
+			if err = json.Unmarshal(data, &dst.CommandValueNone); err != nil {
+				return err
 			}
+			return validator.Validate(dst.CommandValueNone)
 		}
-	} else {
-		dst.CommandValueVector2 = nil
 	}
-
-	if match > 1 { // more than 1 match
-		// reset to nil
-		dst.CommandValueColor = nil
-		dst.CommandValueNone = nil
-		dst.CommandValueParameter = nil
-		dst.CommandValueScalar = nil
-		dst.CommandValueVector2 = nil
-
-		return fmt.Errorf("data matches more than one schema in oneOf(CommandValue)")
-	} else if match == 1 {
-		return nil // exactly one match
-	} else { // no match
-		if err != nil {
-			return fmt.Errorf("data failed to match schemas in oneOf(CommandValue): %v", err)
-		}
-
-		return fmt.Errorf("data failed to match schemas in oneOf(CommandValue)")
-	}
+	return fmt.Errorf("data has no known `kind` for CommandValue")
 }
 
 // Marshal data from the first non-nil pointers in the struct to JSON
