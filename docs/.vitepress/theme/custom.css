@@ -1,3 +1,23 @@
+/* Architecture diagrams: light/dark SVGs swap with VitePress's theme class. */
+.vp-doc .osbtk-diagram {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 16px auto;
+}
+
+.vp-doc .osbtk-diagram-dark {
+    display: none;
+}
+
+.dark .vp-doc .osbtk-diagram-dark {
+    display: block;
+}
+
+.dark .vp-doc .osbtk-diagram-light {
+    display: none;
+}
+
 /* Code-block folding (docs/.vitepress/theme/code-fold.ts). */
 .vp-doc div[class*='language-'].osbtk-code-foldable {
     padding-bottom: 42px;

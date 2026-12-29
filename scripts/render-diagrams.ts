@@ -6,6 +6,7 @@ import { join } from 'node:path';
 
 const root = process.cwd();
 const dir = join(root, 'docs', 'architecture');
+const outputDir = join(root, 'docs', 'public', 'architecture');
 const cli = join(root, 'node_modules', '@mermaid-js', 'mermaid-cli', 'src', 'cli.js');
 
 // mermaid-cli needs a Chromium. The repo ships no absolute browser path: detect
@@ -143,9 +144,10 @@ function hslToHex(h: number, s: number, l: number): string {
 
 for (const file of files) {
     const input = join(dir, file);
-    const lightOutput = input.replace(/\.mmd$/, '.svg');
-    const darkOutput = input.replace(/\.mmd$/, '.dark.svg');
-    const darkSource = input.replace(/\.mmd$/, '.dark.mmd');
+    const base = file.replace(/\.mmd$/, '');
+    const lightOutput = join(outputDir, `${base}.svg`);
+    const darkOutput = join(outputDir, `${base}.dark.svg`);
+    const darkSource = join(dir, `${base}.dark.mmd`);
 
     render(input, lightOutput, 'default', LIGHT_BG);
 

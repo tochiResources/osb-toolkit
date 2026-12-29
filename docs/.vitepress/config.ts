@@ -31,6 +31,7 @@ export default defineConfig({
                         { text: 'Getting started', link: '/getting-started' },
                         { text: 'Authoring and exporting', link: '/authoring' },
                         { text: 'How it works', link: '/how-it-works' },
+                        { text: 'Architecture', link: '/architecture' },
                         { text: 'Benchmarks', link: '/benchmarks' },
                     ],
                 },
