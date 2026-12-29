@@ -1,8 +1,29 @@
 # Changelog
 
-## 0.21.0 (December 2026)
+## 0.21.1 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Bug fixes</summary>
+
+#### Csharp
+- Start optional options at their spec default so `HardwareAcceleration` keeps the GPU on ([#8fd0813](https://github.com/tochiResources/osb-toolkit/commit/8fd0813) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Chores</summary>
+
+#### Openapi
+- Regenerate the SDK clients and reference for `0.20.1` ([#397593b](https://github.com/tochiResources/osb-toolkit/commit/397593b) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.21.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -26,9 +47,6 @@
 - Update the example lockfile to `0.20.0` ([#685f545](https://github.com/tochiResources/osb-toolkit/commit/685f545) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.20.1 (December 2026)
 

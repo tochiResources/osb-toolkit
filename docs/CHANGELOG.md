@@ -1,8 +1,21 @@
 # Changelog
 
-## 0.19.2 (December 2026)
+## 0.19.3 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Chores</summary>
+
+#### Openapi
+- Regenerate the SDK clients and reference for `0.20.1` ([#397593b](https://github.com/tochiResources/osb-toolkit/commit/397593b) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.19.2 (December 2026)
 
 <details>
 <summary>Documentation</summary>
@@ -10,9 +23,6 @@
 - Update the benchmark results for `0.20.0` ([#ca4fa5a](https://github.com/tochiResources/osb-toolkit/commit/ca4fa5a) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.19.1 (December 2026)
 
