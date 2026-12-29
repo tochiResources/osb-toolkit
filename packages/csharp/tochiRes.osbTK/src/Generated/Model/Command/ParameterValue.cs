@@ -163,86 +163,35 @@ namespace tochiRes.osbTK.Model
         /// <returns>An instance of ParameterValue</returns>
         public static ParameterValue FromJson(string jsonString)
         {
-            ParameterValue newParameterValue = null;
+            return string.IsNullOrEmpty(jsonString) ? null : FromJToken(JToken.Parse(jsonString));
+        }
 
-            if (string.IsNullOrEmpty(jsonString))
-            {
-                return newParameterValue;
-            }
-            int match = 0;
-            List<string> matchedTypes = new List<string>();
+        private static readonly JsonSerializer BranchSerializer = JsonSerializer.Create(ParameterValue.SerializerSettings);
 
-            try
+        /// <summary>
+        /// Reads the branch named by the object's single key.
+        /// </summary>
+        /// <param name="token">The parsed JSON value</param>
+        /// <returns>An instance of ParameterValue</returns>
+        public static ParameterValue FromJToken(JToken token)
+        {
+            if (token == null || token.Type == JTokenType.Null)
             {
-                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(ParameterValueAdditive).GetProperty("AdditionalProperties") == null)
+                return null;
+            }
+            if (token is JObject obj && obj.Count == 1)
+            {
+                switch (obj.Properties().First().Name)
                 {
-                    newParameterValue = new ParameterValue(JsonConvert.DeserializeObject<ParameterValueAdditive>(jsonString, ParameterValue.SerializerSettings));
+                    case "flipHorizontal":
+                        return new ParameterValue(token.ToObject<ParameterValueFlipHorizontal>(BranchSerializer));
+                    case "flipVertical":
+                        return new ParameterValue(token.ToObject<ParameterValueFlipVertical>(BranchSerializer));
+                    case "additive":
+                        return new ParameterValue(token.ToObject<ParameterValueAdditive>(BranchSerializer));
                 }
-                else
-                {
-                    newParameterValue = new ParameterValue(JsonConvert.DeserializeObject<ParameterValueAdditive>(jsonString, ParameterValue.AdditionalPropertiesSerializerSettings));
-                }
-                matchedTypes.Add("ParameterValueAdditive");
-                match++;
             }
-            catch (Exception exception)
-            {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into ParameterValueAdditive: {1}", jsonString, exception.ToString()));
-            }
-
-            try
-            {
-                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(ParameterValueFlipHorizontal).GetProperty("AdditionalProperties") == null)
-                {
-                    newParameterValue = new ParameterValue(JsonConvert.DeserializeObject<ParameterValueFlipHorizontal>(jsonString, ParameterValue.SerializerSettings));
-                }
-                else
-                {
-                    newParameterValue = new ParameterValue(JsonConvert.DeserializeObject<ParameterValueFlipHorizontal>(jsonString, ParameterValue.AdditionalPropertiesSerializerSettings));
-                }
-                matchedTypes.Add("ParameterValueFlipHorizontal");
-                match++;
-            }
-            catch (Exception exception)
-            {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into ParameterValueFlipHorizontal: {1}", jsonString, exception.ToString()));
-            }
-
-            try
-            {
-                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(ParameterValueFlipVertical).GetProperty("AdditionalProperties") == null)
-                {
-                    newParameterValue = new ParameterValue(JsonConvert.DeserializeObject<ParameterValueFlipVertical>(jsonString, ParameterValue.SerializerSettings));
-                }
-                else
-                {
-                    newParameterValue = new ParameterValue(JsonConvert.DeserializeObject<ParameterValueFlipVertical>(jsonString, ParameterValue.AdditionalPropertiesSerializerSettings));
-                }
-                matchedTypes.Add("ParameterValueFlipVertical");
-                match++;
-            }
-            catch (Exception exception)
-            {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into ParameterValueFlipVertical: {1}", jsonString, exception.ToString()));
-            }
-
-            if (match == 0)
-            {
-                throw new InvalidDataException("The JSON string `" + jsonString + "` cannot be deserialized into any schema defined.");
-            }
-            else if (match > 1)
-            {
-                throw new InvalidDataException("The JSON string `" + jsonString + "` incorrectly matches more than one schema (should be exactly one match): " + String.Join(",", matchedTypes));
-            }
-
-            // deserialization is considered successful at this point if no exception has been thrown.
-            return newParameterValue;
+            throw new InvalidDataException("The JSON value `" + token.ToString(Formatting.None) + "` matches no ParameterValue branch.");
         }
 
 
@@ -283,15 +232,7 @@ namespace tochiRes.osbTK.Model
         /// <returns>The object converted from the JSON string</returns>
         public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
         {
-            switch(reader.TokenType) 
-            {
-                case JsonToken.StartObject:
-                    return ParameterValue.FromJson(JObject.Load(reader).ToString(Formatting.None));
-                case JsonToken.StartArray:
-                    return ParameterValue.FromJson(JArray.Load(reader).ToString(Formatting.None));
-                default:
-                    return null;
-            }
+            return reader.TokenType == JsonToken.Null ? null : ParameterValue.FromJToken(reader.TokenType == JsonToken.Raw ? JToken.Parse((string)reader.Value) : JToken.Load(reader));
         }
 
         /// <summary>

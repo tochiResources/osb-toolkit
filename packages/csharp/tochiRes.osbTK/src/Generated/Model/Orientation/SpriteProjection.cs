@@ -189,106 +189,36 @@ namespace tochiRes.osbTK.Model
         /// <returns>An instance of SpriteProjection</returns>
         public static SpriteProjection FromJson(string jsonString)
         {
-            SpriteProjection newSpriteProjection = null;
+            return string.IsNullOrEmpty(jsonString) ? null : FromJToken(JToken.Parse(jsonString));
+        }
 
-            if (string.IsNullOrEmpty(jsonString))
-            {
-                return newSpriteProjection;
-            }
-            int match = 0;
-            List<string> matchedTypes = new List<string>();
+        private static readonly JsonSerializer BranchSerializer = JsonSerializer.Create(SpriteProjection.SerializerSettings);
 
-            try
+        /// <summary>
+        /// Reads the branch named by the `mode` property.
+        /// </summary>
+        /// <param name="token">The parsed JSON value</param>
+        /// <returns>An instance of SpriteProjection</returns>
+        public static SpriteProjection FromJToken(JToken token)
+        {
+            if (token == null || token.Type == JTokenType.Null)
             {
-                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(SpriteProjectionAdaptive).GetProperty("AdditionalProperties") == null)
-                {
-                    newSpriteProjection = new SpriteProjection(JsonConvert.DeserializeObject<SpriteProjectionAdaptive>(jsonString, SpriteProjection.SerializerSettings));
-                }
-                else
-                {
-                    newSpriteProjection = new SpriteProjection(JsonConvert.DeserializeObject<SpriteProjectionAdaptive>(jsonString, SpriteProjection.AdditionalPropertiesSerializerSettings));
-                }
-                matchedTypes.Add("SpriteProjectionAdaptive");
-                match++;
+                return null;
             }
-            catch (Exception exception)
+            string tag = token.Type == JTokenType.Object ? (string)token["mode"] : null;
+            switch (tag)
             {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteProjectionAdaptive: {1}", jsonString, exception.ToString()));
+                case "affine":
+                    return new SpriteProjection(token.ToObject<SpriteProjectionAffine>(BranchSerializer));
+                case "strips":
+                    return new SpriteProjection(token.ToObject<SpriteProjectionStrips>(BranchSerializer));
+                case "grid":
+                    return new SpriteProjection(token.ToObject<SpriteProjectionGrid>(BranchSerializer));
+                case "adaptive":
+                    return new SpriteProjection(token.ToObject<SpriteProjectionAdaptive>(BranchSerializer));
+                default:
+                    throw new InvalidDataException("The JSON value `" + token.ToString(Formatting.None) + "` has no known `mode` for SpriteProjection.");
             }
-
-            try
-            {
-                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(SpriteProjectionAffine).GetProperty("AdditionalProperties") == null)
-                {
-                    newSpriteProjection = new SpriteProjection(JsonConvert.DeserializeObject<SpriteProjectionAffine>(jsonString, SpriteProjection.SerializerSettings));
-                }
-                else
-                {
-                    newSpriteProjection = new SpriteProjection(JsonConvert.DeserializeObject<SpriteProjectionAffine>(jsonString, SpriteProjection.AdditionalPropertiesSerializerSettings));
-                }
-                matchedTypes.Add("SpriteProjectionAffine");
-                match++;
-            }
-            catch (Exception exception)
-            {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteProjectionAffine: {1}", jsonString, exception.ToString()));
-            }
-
-            try
-            {
-                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(SpriteProjectionGrid).GetProperty("AdditionalProperties") == null)
-                {
-                    newSpriteProjection = new SpriteProjection(JsonConvert.DeserializeObject<SpriteProjectionGrid>(jsonString, SpriteProjection.SerializerSettings));
-                }
-                else
-                {
-                    newSpriteProjection = new SpriteProjection(JsonConvert.DeserializeObject<SpriteProjectionGrid>(jsonString, SpriteProjection.AdditionalPropertiesSerializerSettings));
-                }
-                matchedTypes.Add("SpriteProjectionGrid");
-                match++;
-            }
-            catch (Exception exception)
-            {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteProjectionGrid: {1}", jsonString, exception.ToString()));
-            }
-
-            try
-            {
-                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(SpriteProjectionStrips).GetProperty("AdditionalProperties") == null)
-                {
-                    newSpriteProjection = new SpriteProjection(JsonConvert.DeserializeObject<SpriteProjectionStrips>(jsonString, SpriteProjection.SerializerSettings));
-                }
-                else
-                {
-                    newSpriteProjection = new SpriteProjection(JsonConvert.DeserializeObject<SpriteProjectionStrips>(jsonString, SpriteProjection.AdditionalPropertiesSerializerSettings));
-                }
-                matchedTypes.Add("SpriteProjectionStrips");
-                match++;
-            }
-            catch (Exception exception)
-            {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteProjectionStrips: {1}", jsonString, exception.ToString()));
-            }
-
-            if (match == 0)
-            {
-                throw new InvalidDataException("The JSON string `" + jsonString + "` cannot be deserialized into any schema defined.");
-            }
-            else if (match > 1)
-            {
-                throw new InvalidDataException("The JSON string `" + jsonString + "` incorrectly matches more than one schema (should be exactly one match): " + String.Join(",", matchedTypes));
-            }
-
-            // deserialization is considered successful at this point if no exception has been thrown.
-            return newSpriteProjection;
         }
 
 
@@ -329,15 +259,7 @@ namespace tochiRes.osbTK.Model
         /// <returns>The object converted from the JSON string</returns>
         public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
         {
-            switch(reader.TokenType) 
-            {
-                case JsonToken.StartObject:
-                    return SpriteProjection.FromJson(JObject.Load(reader).ToString(Formatting.None));
-                case JsonToken.StartArray:
-                    return SpriteProjection.FromJson(JArray.Load(reader).ToString(Formatting.None));
-                default:
-                    return null;
-            }
+            return reader.TokenType == JsonToken.Null ? null : SpriteProjection.FromJToken(reader.TokenType == JsonToken.Raw ? JToken.Parse((string)reader.Value) : JToken.Load(reader));
         }
 
         /// <summary>

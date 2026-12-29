@@ -215,126 +215,38 @@ namespace tochiRes.osbTK.Model
         /// <returns>An instance of CommandValue</returns>
         public static CommandValue FromJson(string jsonString)
         {
-            CommandValue newCommandValue = null;
+            return string.IsNullOrEmpty(jsonString) ? null : FromJToken(JToken.Parse(jsonString));
+        }
 
-            if (string.IsNullOrEmpty(jsonString))
-            {
-                return newCommandValue;
-            }
-            int match = 0;
-            List<string> matchedTypes = new List<string>();
+        private static readonly JsonSerializer BranchSerializer = JsonSerializer.Create(CommandValue.SerializerSettings);
 
-            try
+        /// <summary>
+        /// Reads the branch named by the `kind` property.
+        /// </summary>
+        /// <param name="token">The parsed JSON value</param>
+        /// <returns>An instance of CommandValue</returns>
+        public static CommandValue FromJToken(JToken token)
+        {
+            if (token == null || token.Type == JTokenType.Null)
             {
-                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(CommandValueColor).GetProperty("AdditionalProperties") == null)
-                {
-                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueColor>(jsonString, CommandValue.SerializerSettings));
-                }
-                else
-                {
-                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueColor>(jsonString, CommandValue.AdditionalPropertiesSerializerSettings));
-                }
-                matchedTypes.Add("CommandValueColor");
-                match++;
+                return null;
             }
-            catch (Exception exception)
+            string tag = token.Type == JTokenType.Object ? (string)token["kind"] : null;
+            switch (tag)
             {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into CommandValueColor: {1}", jsonString, exception.ToString()));
+                case "scalar":
+                    return new CommandValue(token.ToObject<CommandValueScalar>(BranchSerializer));
+                case "vector2":
+                    return new CommandValue(token.ToObject<CommandValueVector2>(BranchSerializer));
+                case "color":
+                    return new CommandValue(token.ToObject<CommandValueColor>(BranchSerializer));
+                case "parameter":
+                    return new CommandValue(token.ToObject<CommandValueParameter>(BranchSerializer));
+                case "none":
+                    return new CommandValue(token.ToObject<CommandValueNone>(BranchSerializer));
+                default:
+                    throw new InvalidDataException("The JSON value `" + token.ToString(Formatting.None) + "` has no known `kind` for CommandValue.");
             }
-
-            try
-            {
-                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(CommandValueNone).GetProperty("AdditionalProperties") == null)
-                {
-                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueNone>(jsonString, CommandValue.SerializerSettings));
-                }
-                else
-                {
-                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueNone>(jsonString, CommandValue.AdditionalPropertiesSerializerSettings));
-                }
-                matchedTypes.Add("CommandValueNone");
-                match++;
-            }
-            catch (Exception exception)
-            {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into CommandValueNone: {1}", jsonString, exception.ToString()));
-            }
-
-            try
-            {
-                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(CommandValueParameter).GetProperty("AdditionalProperties") == null)
-                {
-                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueParameter>(jsonString, CommandValue.SerializerSettings));
-                }
-                else
-                {
-                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueParameter>(jsonString, CommandValue.AdditionalPropertiesSerializerSettings));
-                }
-                matchedTypes.Add("CommandValueParameter");
-                match++;
-            }
-            catch (Exception exception)
-            {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into CommandValueParameter: {1}", jsonString, exception.ToString()));
-            }
-
-            try
-            {
-                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(CommandValueScalar).GetProperty("AdditionalProperties") == null)
-                {
-                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueScalar>(jsonString, CommandValue.SerializerSettings));
-                }
-                else
-                {
-                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueScalar>(jsonString, CommandValue.AdditionalPropertiesSerializerSettings));
-                }
-                matchedTypes.Add("CommandValueScalar");
-                match++;
-            }
-            catch (Exception exception)
-            {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into CommandValueScalar: {1}", jsonString, exception.ToString()));
-            }
-
-            try
-            {
-                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(CommandValueVector2).GetProperty("AdditionalProperties") == null)
-                {
-                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueVector2>(jsonString, CommandValue.SerializerSettings));
-                }
-                else
-                {
-                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueVector2>(jsonString, CommandValue.AdditionalPropertiesSerializerSettings));
-                }
-                matchedTypes.Add("CommandValueVector2");
-                match++;
-            }
-            catch (Exception exception)
-            {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into CommandValueVector2: {1}", jsonString, exception.ToString()));
-            }
-
-            if (match == 0)
-            {
-                throw new InvalidDataException("The JSON string `" + jsonString + "` cannot be deserialized into any schema defined.");
-            }
-            else if (match > 1)
-            {
-                throw new InvalidDataException("The JSON string `" + jsonString + "` incorrectly matches more than one schema (should be exactly one match): " + String.Join(",", matchedTypes));
-            }
-
-            // deserialization is considered successful at this point if no exception has been thrown.
-            return newCommandValue;
         }
 
 
@@ -375,15 +287,7 @@ namespace tochiRes.osbTK.Model
         /// <returns>The object converted from the JSON string</returns>
         public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
         {
-            switch(reader.TokenType) 
-            {
-                case JsonToken.StartObject:
-                    return CommandValue.FromJson(JObject.Load(reader).ToString(Formatting.None));
-                case JsonToken.StartArray:
-                    return CommandValue.FromJson(JArray.Load(reader).ToString(Formatting.None));
-                default:
-                    return null;
-            }
+            return reader.TokenType == JsonToken.Null ? null : CommandValue.FromJToken(reader.TokenType == JsonToken.Raw ? JToken.Parse((string)reader.Value) : JToken.Load(reader));
         }
 
         /// <summary>

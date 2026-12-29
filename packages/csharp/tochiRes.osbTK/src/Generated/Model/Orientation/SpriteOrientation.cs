@@ -241,146 +241,40 @@ namespace tochiRes.osbTK.Model
         /// <returns>An instance of SpriteOrientation</returns>
         public static SpriteOrientation FromJson(string jsonString)
         {
-            SpriteOrientation newSpriteOrientation = null;
+            return string.IsNullOrEmpty(jsonString) ? null : FromJToken(JToken.Parse(jsonString));
+        }
 
-            if (string.IsNullOrEmpty(jsonString))
-            {
-                return newSpriteOrientation;
-            }
-            int match = 0;
-            List<string> matchedTypes = new List<string>();
+        private static readonly JsonSerializer BranchSerializer = JsonSerializer.Create(SpriteOrientation.SerializerSettings);
 
-            try
+        /// <summary>
+        /// Reads the branch named by the `mode` property.
+        /// </summary>
+        /// <param name="token">The parsed JSON value</param>
+        /// <returns>An instance of SpriteOrientation</returns>
+        public static SpriteOrientation FromJToken(JToken token)
+        {
+            if (token == null || token.Type == JTokenType.Null)
             {
-                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(SpriteOrientationAutoFlip).GetProperty("AdditionalProperties") == null)
-                {
-                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationAutoFlip>(jsonString, SpriteOrientation.SerializerSettings));
-                }
-                else
-                {
-                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationAutoFlip>(jsonString, SpriteOrientation.AdditionalPropertiesSerializerSettings));
-                }
-                matchedTypes.Add("SpriteOrientationAutoFlip");
-                match++;
+                return null;
             }
-            catch (Exception exception)
+            string tag = token.Type == JTokenType.Object ? (string)token["mode"] : null;
+            switch (tag)
             {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteOrientationAutoFlip: {1}", jsonString, exception.ToString()));
+                case "legacy":
+                    return new SpriteOrientation(token.ToObject<SpriteOrientationLegacy>(BranchSerializer));
+                case "autoFlip":
+                    return new SpriteOrientation(token.ToObject<SpriteOrientationAutoFlip>(BranchSerializer));
+                case "free":
+                    return new SpriteOrientation(token.ToObject<SpriteOrientationFree>(BranchSerializer));
+                case "mesh":
+                    return new SpriteOrientation(token.ToObject<SpriteOrientationMesh>(BranchSerializer));
+                case "billboard":
+                    return new SpriteOrientation(token.ToObject<SpriteOrientationBillboard>(BranchSerializer));
+                case "hybrid":
+                    return new SpriteOrientation(token.ToObject<SpriteOrientationHybrid>(BranchSerializer));
+                default:
+                    throw new InvalidDataException("The JSON value `" + token.ToString(Formatting.None) + "` has no known `mode` for SpriteOrientation.");
             }
-
-            try
-            {
-                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(SpriteOrientationBillboard).GetProperty("AdditionalProperties") == null)
-                {
-                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationBillboard>(jsonString, SpriteOrientation.SerializerSettings));
-                }
-                else
-                {
-                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationBillboard>(jsonString, SpriteOrientation.AdditionalPropertiesSerializerSettings));
-                }
-                matchedTypes.Add("SpriteOrientationBillboard");
-                match++;
-            }
-            catch (Exception exception)
-            {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteOrientationBillboard: {1}", jsonString, exception.ToString()));
-            }
-
-            try
-            {
-                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(SpriteOrientationFree).GetProperty("AdditionalProperties") == null)
-                {
-                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationFree>(jsonString, SpriteOrientation.SerializerSettings));
-                }
-                else
-                {
-                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationFree>(jsonString, SpriteOrientation.AdditionalPropertiesSerializerSettings));
-                }
-                matchedTypes.Add("SpriteOrientationFree");
-                match++;
-            }
-            catch (Exception exception)
-            {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteOrientationFree: {1}", jsonString, exception.ToString()));
-            }
-
-            try
-            {
-                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(SpriteOrientationHybrid).GetProperty("AdditionalProperties") == null)
-                {
-                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationHybrid>(jsonString, SpriteOrientation.SerializerSettings));
-                }
-                else
-                {
-                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationHybrid>(jsonString, SpriteOrientation.AdditionalPropertiesSerializerSettings));
-                }
-                matchedTypes.Add("SpriteOrientationHybrid");
-                match++;
-            }
-            catch (Exception exception)
-            {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteOrientationHybrid: {1}", jsonString, exception.ToString()));
-            }
-
-            try
-            {
-                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(SpriteOrientationLegacy).GetProperty("AdditionalProperties") == null)
-                {
-                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationLegacy>(jsonString, SpriteOrientation.SerializerSettings));
-                }
-                else
-                {
-                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationLegacy>(jsonString, SpriteOrientation.AdditionalPropertiesSerializerSettings));
-                }
-                matchedTypes.Add("SpriteOrientationLegacy");
-                match++;
-            }
-            catch (Exception exception)
-            {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteOrientationLegacy: {1}", jsonString, exception.ToString()));
-            }
-
-            try
-            {
-                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(SpriteOrientationMesh).GetProperty("AdditionalProperties") == null)
-                {
-                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationMesh>(jsonString, SpriteOrientation.SerializerSettings));
-                }
-                else
-                {
-                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationMesh>(jsonString, SpriteOrientation.AdditionalPropertiesSerializerSettings));
-                }
-                matchedTypes.Add("SpriteOrientationMesh");
-                match++;
-            }
-            catch (Exception exception)
-            {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteOrientationMesh: {1}", jsonString, exception.ToString()));
-            }
-
-            if (match == 0)
-            {
-                throw new InvalidDataException("The JSON string `" + jsonString + "` cannot be deserialized into any schema defined.");
-            }
-            else if (match > 1)
-            {
-                throw new InvalidDataException("The JSON string `" + jsonString + "` incorrectly matches more than one schema (should be exactly one match): " + String.Join(",", matchedTypes));
-            }
-
-            // deserialization is considered successful at this point if no exception has been thrown.
-            return newSpriteOrientation;
         }
 
 
@@ -421,15 +315,7 @@ namespace tochiRes.osbTK.Model
         /// <returns>The object converted from the JSON string</returns>
         public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
         {
-            switch(reader.TokenType) 
-            {
-                case JsonToken.StartObject:
-                    return SpriteOrientation.FromJson(JObject.Load(reader).ToString(Formatting.None));
-                case JsonToken.StartArray:
-                    return SpriteOrientation.FromJson(JArray.Load(reader).ToString(Formatting.None));
-                default:
-                    return null;
-            }
+            return reader.TokenType == JsonToken.Null ? null : SpriteOrientation.FromJToken(reader.TokenType == JsonToken.Raw ? JToken.Parse((string)reader.Value) : JToken.Load(reader));
         }
 
         /// <summary>

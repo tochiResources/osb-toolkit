@@ -178,23 +178,34 @@ namespace tochiRes.osbTK.Model
         /// <returns>An instance of EasingValue</returns>
         public static EasingValue FromJson(string jsonString)
         {
-            if (string.IsNullOrEmpty(jsonString))
+            return string.IsNullOrEmpty(jsonString) ? null : FromJToken(JToken.Parse(jsonString));
+        }
+
+        private static readonly JsonSerializer BranchSerializer = JsonSerializer.Create(EasingValue.SerializerSettings);
+
+        /// <summary>
+        /// Reads a named easing, an `Easing` or a cubic bezier from a parsed JSON value.
+        /// </summary>
+        /// <param name="token">The parsed JSON value</param>
+        /// <returns>An instance of EasingValue</returns>
+        public static EasingValue FromJToken(JToken token)
+        {
+            if (token == null || token.Type == JTokenType.Null)
             {
                 return null;
             }
-            JToken token = JToken.Parse(jsonString);
             if (token.Type == JTokenType.String)
             {
-                return new EasingValue(JsonConvert.DeserializeObject<OsbEasing>(jsonString, EasingValue.SerializerSettings));
+                return new EasingValue(token.ToObject<OsbEasing>(BranchSerializer));
             }
             if (token.Type == JTokenType.Object)
             {
                 JObject obj = (JObject)token;
                 if (obj["x1"] == null && (obj["value"] != null || obj["intensity"] != null))
                 {
-                    return new EasingValue(JsonConvert.DeserializeObject<Easing>(jsonString, EasingValue.SerializerSettings));
+                    return new EasingValue(token.ToObject<Easing>(BranchSerializer));
                 }
-                return new EasingValue(JsonConvert.DeserializeObject<CubicBezierEasing>(jsonString, EasingValue.SerializerSettings));
+                return new EasingValue(token.ToObject<CubicBezierEasing>(BranchSerializer));
             }
             if (token.Type == JTokenType.Array)
             {
@@ -205,7 +216,7 @@ namespace tochiRes.osbTK.Model
                     return new EasingValue(new CubicBezierEasing(points[0], points[1], points[2], points[3]));
                 }
             }
-            throw new InvalidDataException("The JSON string " + jsonString + " cannot be deserialized into any schema defined.");
+            throw new InvalidDataException("The JSON value " + token.ToString(Formatting.None) + " cannot be deserialized into any schema defined.");
         }
 
         /// <summary>
@@ -254,8 +265,7 @@ namespace tochiRes.osbTK.Model
             {
                 return null;
             }
-            JToken token = JToken.Load(reader);
-            return EasingValue.FromJson(token.ToString(Formatting.None));
+            return EasingValue.FromJToken(reader.TokenType == JsonToken.Raw ? JToken.Parse((string)reader.Value) : JToken.Load(reader));
         }
         /// <summary>
         /// Check if the object can be converted

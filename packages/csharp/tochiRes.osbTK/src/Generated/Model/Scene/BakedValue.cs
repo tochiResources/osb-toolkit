@@ -163,86 +163,34 @@ namespace tochiRes.osbTK.Model
         /// <returns>An instance of BakedValue</returns>
         public static BakedValue FromJson(string jsonString)
         {
-            BakedValue newBakedValue = null;
+            return string.IsNullOrEmpty(jsonString) ? null : FromJToken(JToken.Parse(jsonString));
+        }
 
-            if (string.IsNullOrEmpty(jsonString))
-            {
-                return newBakedValue;
-            }
-            int match = 0;
-            List<string> matchedTypes = new List<string>();
+        private static readonly JsonSerializer BranchSerializer = JsonSerializer.Create(BakedValue.SerializerSettings);
 
-            try
+        /// <summary>
+        /// Reads the branch named by the `kind` property.
+        /// </summary>
+        /// <param name="token">The parsed JSON value</param>
+        /// <returns>An instance of BakedValue</returns>
+        public static BakedValue FromJToken(JToken token)
+        {
+            if (token == null || token.Type == JTokenType.Null)
             {
-                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(BakedValueColor).GetProperty("AdditionalProperties") == null)
-                {
-                    newBakedValue = new BakedValue(JsonConvert.DeserializeObject<BakedValueColor>(jsonString, BakedValue.SerializerSettings));
-                }
-                else
-                {
-                    newBakedValue = new BakedValue(JsonConvert.DeserializeObject<BakedValueColor>(jsonString, BakedValue.AdditionalPropertiesSerializerSettings));
-                }
-                matchedTypes.Add("BakedValueColor");
-                match++;
+                return null;
             }
-            catch (Exception exception)
+            string tag = token.Type == JTokenType.Object ? (string)token["kind"] : null;
+            switch (tag)
             {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into BakedValueColor: {1}", jsonString, exception.ToString()));
+                case "scalar":
+                    return new BakedValue(token.ToObject<BakedValueScalar>(BranchSerializer));
+                case "vector2":
+                    return new BakedValue(token.ToObject<BakedValueVector2>(BranchSerializer));
+                case "color":
+                    return new BakedValue(token.ToObject<BakedValueColor>(BranchSerializer));
+                default:
+                    throw new InvalidDataException("The JSON value `" + token.ToString(Formatting.None) + "` has no known `kind` for BakedValue.");
             }
-
-            try
-            {
-                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(BakedValueScalar).GetProperty("AdditionalProperties") == null)
-                {
-                    newBakedValue = new BakedValue(JsonConvert.DeserializeObject<BakedValueScalar>(jsonString, BakedValue.SerializerSettings));
-                }
-                else
-                {
-                    newBakedValue = new BakedValue(JsonConvert.DeserializeObject<BakedValueScalar>(jsonString, BakedValue.AdditionalPropertiesSerializerSettings));
-                }
-                matchedTypes.Add("BakedValueScalar");
-                match++;
-            }
-            catch (Exception exception)
-            {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into BakedValueScalar: {1}", jsonString, exception.ToString()));
-            }
-
-            try
-            {
-                // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(BakedValueVector2).GetProperty("AdditionalProperties") == null)
-                {
-                    newBakedValue = new BakedValue(JsonConvert.DeserializeObject<BakedValueVector2>(jsonString, BakedValue.SerializerSettings));
-                }
-                else
-                {
-                    newBakedValue = new BakedValue(JsonConvert.DeserializeObject<BakedValueVector2>(jsonString, BakedValue.AdditionalPropertiesSerializerSettings));
-                }
-                matchedTypes.Add("BakedValueVector2");
-                match++;
-            }
-            catch (Exception exception)
-            {
-                // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into BakedValueVector2: {1}", jsonString, exception.ToString()));
-            }
-
-            if (match == 0)
-            {
-                throw new InvalidDataException("The JSON string `" + jsonString + "` cannot be deserialized into any schema defined.");
-            }
-            else if (match > 1)
-            {
-                throw new InvalidDataException("The JSON string `" + jsonString + "` incorrectly matches more than one schema (should be exactly one match): " + String.Join(",", matchedTypes));
-            }
-
-            // deserialization is considered successful at this point if no exception has been thrown.
-            return newBakedValue;
         }
 
 
@@ -283,15 +231,7 @@ namespace tochiRes.osbTK.Model
         /// <returns>The object converted from the JSON string</returns>
         public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
         {
-            switch(reader.TokenType) 
-            {
-                case JsonToken.StartObject:
-                    return BakedValue.FromJson(JObject.Load(reader).ToString(Formatting.None));
-                case JsonToken.StartArray:
-                    return BakedValue.FromJson(JArray.Load(reader).ToString(Formatting.None));
-                default:
-                    return null;
-            }
+            return reader.TokenType == JsonToken.Null ? null : BakedValue.FromJToken(reader.TokenType == JsonToken.Raw ? JToken.Parse((string)reader.Value) : JToken.Load(reader));
         }
 
         /// <summary>

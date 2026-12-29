@@ -100,3 +100,68 @@ export function annotateAllOfInheritance(document: Document): void {
         };
     }
 }
+
+/** The required property every branch fixes to its own single value (`kind`, `mode`), if any. */
+function oneOfTag(
+    branches: any[]
+): { property: string; branches: { tag: string; model: string }[] } | null {
+    const fixed = (branch: any, property: string): string | undefined => {
+        const definition = branch?.properties?.[property];
+        const values =
+            definition?.enum ?? (definition?.const !== undefined ? [definition.const] : []);
+        return (branch?.required ?? []).includes(property) && values.length === 1
+            ? String(values[0])
+            : undefined;
+    };
+    for (const property of Object.keys(branches[0]?.properties ?? {})) {
+        const tags = branches.map(branch => fixed(branch, property));
+        if (tags.every(tag => tag !== undefined) && new Set(tags).size === tags.length) {
+            return {
+                property,
+                branches: branches.map((branch, index) => ({
+                    tag: tags[index]!,
+                    model: branch.title,
+                })),
+            };
+        }
+    }
+    return null;
+}
+
+/** Branches that are each an object with exactly one required, distinct property (`{ "additive": true }`). */
+function oneOfKeys(branches: any[]): { key: string; model: string }[] | null {
+    const keys = branches.map(branch => {
+        const properties = Object.keys(branch?.properties ?? {});
+        return properties.length === 1 && (branch.required ?? []).includes(properties[0])
+            ? properties[0]
+            : undefined;
+    });
+    if (keys.some(key => key === undefined) || new Set(keys).size !== keys.length) return null;
+    return branches.map((branch, index) => ({ key: keys[index]!, model: branch.title }));
+}
+
+/**
+ * Marks `oneOf` schemas whose branch can be read off the JSON: `x-osbtk-oneof-tag`
+ * (a property every branch fixes to its own value, e.g. `kind`) or
+ * `x-osbtk-oneof-keyed` (each branch is an object with one distinct key). The
+ * templates dispatch on it instead of the generators' default of decoding every
+ * branch in turn (C# and Java throw for each miss: about 0.5 ms per value).
+ */
+export function annotateOneOfDispatch(document: Document): void {
+    for (const schema of Object.values<any>(document.components?.schemas ?? {})) {
+        const branches: any[] = schema?.oneOf ?? [];
+        if (
+            branches.length < 2 ||
+            branches.some(branch => !branch?.title || branch.type !== 'object')
+        ) {
+            continue;
+        }
+        const tag = oneOfTag(branches);
+        if (tag) {
+            schema['x-osbtk-oneof-tag'] = tag;
+            continue;
+        }
+        const keys = oneOfKeys(branches);
+        if (keys) schema['x-osbtk-oneof-keyed'] = keys;
+    }
+}

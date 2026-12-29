@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { emitCSharpClient } from '../osb_client';
 import { placementCSharp } from '../placement';
 import { runGenerator, targets, templateDir } from '../shared';
-import { annotateAllOfInheritance } from '../spec-extensions';
+import { annotateAllOfInheritance, annotateOneOfDispatch } from '../spec-extensions';
 
 const CS_MATH_MODELS = ['Vector2', 'Vector3', 'Vector4', 'Box2', 'Quaternion', 'Color4', 'Matrix4'];
 
@@ -89,7 +89,10 @@ function annotateCSharpSpec(document: any): void {
             if (part?.title) annotate(part.title, part);
         }
     };
-    for (const [name, schema] of Object.entries<any>(schemas)) annotate(name, schema);
+    for (const [name, schema] of Object.entries<any>(schemas)) {
+        annotate(name, schema);
+    }
+    annotateOneOfDispatch(document);
 }
 
 /** Generates the C# SDK (models + one API class per tag + the client). */
