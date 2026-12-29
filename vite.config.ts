@@ -168,11 +168,23 @@ export default defineConfig({
                                         'cache-dependency-path': 'packages/java/pom.xml',
                                     },
                                 },
+                                {
+                                    uses: 'actions/setup-python@v7',
+                                    with: {
+                                        'python-version': '3.13',
+                                        cache: 'pip',
+                                        'cache-dependency-path': 'packages/python/pyproject.toml',
+                                    },
+                                },
                                 nugetCache(),
                                 cargoRegistryCache(),
                             ],
                             after: [
                                 { run: 'dotnet tool restore' },
+                                {
+                                    name: 'Install the Python SDK dependencies',
+                                    run: 'python -m pip install pydantic urllib3 python-dateutil typing-extensions',
+                                },
                                 // One step per script; the umbrella scripts (test:all,
                                 // check:all) are for local runs.
                                 { name: 'Typecheck', run: 'yarn typecheck' },
