@@ -1,8 +1,20 @@
 # Changelog
 
-## 0.19.4 (December 2026)
+## 0.19.5 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Documentation</summary>
+
+- Refresh the C# benchmark results now that video exports use the GPU ([#68d5421](https://github.com/tochiResources/osb-toolkit/commit/68d5421) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.19.4 (December 2026)
 
 <details>
 <summary>Tests</summary>
@@ -11,9 +23,6 @@
 - Accept any `@deltabox/toolchain` version in the catalog layout test ([#8c1bcbb](https://github.com/tochiResources/osb-toolkit/commit/8c1bcbb) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.19.3 (December 2026)
 

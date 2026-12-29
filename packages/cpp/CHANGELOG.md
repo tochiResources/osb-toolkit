@@ -1,8 +1,21 @@
 # Changelog
 
-## 0.21.1 (December 2026)
+## 0.21.3 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Bug fixes</summary>
+
+#### Cpp
+- Run the C++ SDK tests with `pwsh` so `test:cpp` also works on Linux CI ([#62edc0a](https://github.com/tochiResources/osb-toolkit/commit/62edc0a) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.21.1 (December 2026)
 
 <details>
 <summary>Bug fixes</summary>
@@ -19,8 +32,6 @@
 - Regenerate the SDK clients and reference for `0.20.1` ([#397593b](https://github.com/tochiResources/osb-toolkit/commit/397593b) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
 
 
 ## 0.20.1 (December 2026)
