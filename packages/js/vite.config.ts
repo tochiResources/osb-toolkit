@@ -1,3 +1,4 @@
+import { baseTsdownConfig } from '@deltabox/toolchain/pack';
 import { dbx } from '@deltabox/toolchain/vite';
 import { defineConfig } from 'vite-plus';
 import type { PackUserConfig } from 'vite-plus/pack';
@@ -43,11 +44,20 @@ export default defineConfig({
   // build runs first and cleans `dist/`. `@tochii/errors` is ESM-only, so the
   // CommonJS build bundles it for hosts that cannot `require` ES modules.
   pack: [
-    { ...pack, format: ['esm'], clean: true, deps: { neverBundle } },
     {
+      ...baseTsdownConfig,
+      ...pack,
+      format: ['esm'],
+      clean: true,
+      exports: false,
+      deps: { neverBundle },
+    },
+    {
+      ...baseTsdownConfig,
       ...pack,
       format: ['cjs'],
       clean: false,
+      exports: false,
       deps: { neverBundle, alwaysBundle: [/^@tochii\/errors(\/|$)/] },
     },
   ],

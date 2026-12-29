@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url';
 
+import { baseTsdownConfig } from '@deltabox/toolchain/pack';
 import { dbx } from '@deltabox/toolchain/vite';
 import { defineConfig } from 'vite-plus';
 import type { PackUserConfig } from 'vite-plus/pack';
@@ -52,17 +53,21 @@ export default defineConfig({
   // the CJS build uses its real module `require`.
   pack: [
     {
+      ...baseTsdownConfig,
       ...pack,
       format: ['esm'],
       clean: true,
+      exports: false,
       alias: {
         './require-host.js': sourceFile('./src/runtime/require-host-esm.ts'),
       },
     },
     {
+      ...baseTsdownConfig,
       ...pack,
       format: ['cjs'],
       clean: false,
+      exports: false,
       alias: {
         './require-host.js': sourceFile('./src/runtime/require-host-cjs.ts'),
       },

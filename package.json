@@ -91,6 +91,7 @@
         "@openapitools/openapi-generator-cli": "^2.45.0",
         "@types/node": "catalog:",
         "mermaid": "^13.0.0",
+        "publint": "^0.3.25",
         "puppeteer": "^26.3.0",
         "tsx": "catalog:",
         "typescript": "catalog:",
