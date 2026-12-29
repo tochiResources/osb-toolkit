@@ -133,6 +133,26 @@ function xmlMethodDoc(
     return `${lines.join('\n')}\n`;
 }
 
+/**
+ * The initializer for an optional non-nullable `bool`/`int`/`double` option with a
+ * spec default. The wrappers always send these fields, so without it an unset
+ * option would send the type's zero value (`HardwareAcceleration = false` turned
+ * the GPU off) instead of letting the default apply.
+ */
+function csharpDefault(type: string, property: { required: boolean; schema: any }): string {
+    if (property.required) {
+        return '';
+    }
+    const value = property.schema?.default;
+    if (type === 'bool' && typeof value === 'boolean') {
+        return value ? ' = true;' : '';
+    }
+    if ((type === 'int' || type === 'double') && typeof value === 'number' && value !== 0) {
+        return ` = ${value};`;
+    }
+    return '';
+}
+
 function emitCSharpOptions(dir: string, contract: Contract): void {
     const classes = [...contract.options.values()]
         .filter(option => option.properties.length > 0)
@@ -148,7 +168,7 @@ function emitCSharpOptions(dir: string, contract: Contract): void {
                         contract
                     );
                     const description = property.description || `The \`${property.name}\` value.`;
-                    return `${xml(description)}    public ${type} ${pascal(property.name)} { get; set; }`;
+                    return `${xml(description)}    public ${type} ${pascal(property.name)} { get; set; }${csharpDefault(type, property)}`;
                 })
                 .join('\n\n');
             const order = orderedProperties(option);

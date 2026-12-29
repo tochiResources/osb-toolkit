@@ -98899,7 +98899,7 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Use Adobe After Effects disk-cache composition frames (default true).
     /// </summary>
-    public bool AdobeDiskCache { get; set; }
+    public bool AdobeDiskCache { get; set; } = true;
 
     /// <summary>
     /// Additional Adobe After Effects disk-cache folders to search.
@@ -98925,7 +98925,7 @@ public sealed class GenerateOptionsCreateOptions
     /// Cache generated results in the shared memory/disk cache (true by
     /// default; false disables cache reads and writes).
     /// </summary>
-    public bool Cache { get; set; }
+    public bool Cache { get; set; } = true;
 
     /// <summary>
     /// Cache folder paths.
@@ -98971,7 +98971,7 @@ public sealed class GenerateOptionsCreateOptions
     /// Enable GPU hardware acceleration where available (default true; false
     /// forces CPU processing and reports GPU-only effects as skipped).
     /// </summary>
-    public bool HardwareAcceleration { get; set; }
+    public bool HardwareAcceleration { get; set; } = true;
 
     /// <summary>
     /// What to keep, from `Generator.createGenerateFilter`.
@@ -99006,7 +99006,7 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Generate concurrently with multiple threads (default `true`).
     /// </summary>
-    public bool Multithreaded { get; set; }
+    public bool Multithreaded { get; set; } = true;
 
     /// <summary>
     /// Occlusion culling / hidden-surface removal / visible-surface
@@ -99028,13 +99028,13 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Fade/clip layers near or behind the camera (default true).
     /// </summary>
-    public bool ProjectionDepthFade { get; set; }
+    public bool ProjectionDepthFade { get; set; } = true;
 
     /// <summary>
     /// Perspective-correctly warp baked 3D textures into screen space (default
     /// true).
     /// </summary>
-    public bool ProjectionWarp { get; set; }
+    public bool ProjectionWarp { get; set; } = true;
 
     /// <summary>
     /// The command sampling, from `Generator.createSampling`.
@@ -122795,7 +122795,7 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Use GPU hardware acceleration for frame rendering when available (default `true`).
     /// </summary>
-    public bool HardwareAcceleration { get; set; }
+    public bool HardwareAcceleration { get; set; } = true;
 
     /// <summary>
     /// The output height in pixels.
