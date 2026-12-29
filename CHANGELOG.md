@@ -1,8 +1,21 @@
 # Changelog
 
-## 0.21.6 (December 2026)
+## 0.21.7 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Build system</summary>
+
+#### Docs
+- Skip the dbx sync check in the Railway build, which has no `.git` to find the root ([#8f44eb8](https://github.com/tochiResources/osb-toolkit/commit/8f44eb8) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.21.6 (December 2026)
 
 <details>
 <summary>Build system</summary>
@@ -17,9 +30,6 @@
 #### Added
 - `@tochii/osb-toolkit-docs`
   - `cross-env` `catalog:`
-
-<!-- release:end -->
-
 
 ## 0.21.5 (December 2026)
 
