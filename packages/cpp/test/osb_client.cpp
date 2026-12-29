@@ -229,7 +229,9 @@ int main() {
         animation.info().at("index").number() != 1) {
         return fail("client runtime layer listings indexes");
     }
-    const std::vector<osbtk::sdk::Json>& layers = generator.storyboard().at("layers").array();
+    // Keep the storyboard alive: a reference into the temporary would dangle.
+    const osbtk::sdk::Json storyboard_json = generator.storyboard();
+    const std::vector<osbtk::sdk::Json>& layers = storyboard_json.at("layers").array();
     for (std::size_t index = 0; index < layers.size(); index++) {
         if (layers[index].at("index").number() != static_cast<double>(index)) {
             return fail("client runtime storyboard layer index");
