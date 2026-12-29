@@ -379,7 +379,7 @@ impl Build<'_> {
             return false;
         }
         if self.textures.get("@osb/white.png").is_none() {
-            self.textures.insert(
+            self.textures.insert_smooth(
                 "@osb/white.png",
                 Texture::new(1, 1, vec![255, 255, 255, 255]),
             );

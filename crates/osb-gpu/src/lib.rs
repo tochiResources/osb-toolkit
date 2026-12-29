@@ -164,6 +164,8 @@ pub struct SpriteTexture<'a> {
     /// The texture store id and texture name this upload may be cached under
     /// (see [`SpriteTexture::cached`]); `None` uploads it for one frame only.
     pub cache: Option<(u64, &'a str)>,
+    /// Sample with bilinear filtering instead of nearest-neighbour.
+    pub smooth: bool,
 }
 
 impl<'a> SpriteTexture<'a> {
@@ -173,7 +175,14 @@ impl<'a> SpriteTexture<'a> {
             height,
             pixels,
             cache: None,
+            smooth: false,
         }
+    }
+
+    /// Samples this texture bilinearly (gameplay and skin textures).
+    pub fn smooth(mut self) -> Self {
+        self.smooth = true;
+        self
     }
 
     /// Lets the GPU keep this texture uploaded across frames under `name`. `store`

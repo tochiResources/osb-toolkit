@@ -21,6 +21,7 @@ const DEFAULT_TEXTURE_BUDGET: u64 = 1024 * 1024 * 1024;
 #[derive(Default)]
 pub(crate) struct FrameCache {
     sampler: Option<wgpu::Sampler>,
+    smooth_sampler: Option<wgpu::Sampler>,
     globals: Option<([f32; 2], wgpu::Buffer, wgpu::BindGroup)>,
     output: Option<((u32, u32), wgpu::Texture, wgpu::TextureView)>,
     readback: Option<(u64, wgpu::Buffer)>,
@@ -33,8 +34,42 @@ pub(crate) struct FrameCache {
 
 struct CachedTexture {
     size: (u32, u32),
+    smooth: bool,
     bind: wgpu::BindGroup,
     _texture: wgpu::Texture,
+}
+
+impl FrameCache {
+    fn sampler(&mut self, device: &wgpu::Device, smooth: bool) -> wgpu::Sampler {
+        let slot = if smooth {
+            &mut self.smooth_sampler
+        } else {
+            &mut self.sampler
+        };
+        slot.get_or_insert_with(|| {
+            device.create_sampler(&wgpu::SamplerDescriptor {
+                label: Some(if smooth {
+                    "osb-gpu smooth sprite sampler"
+                } else {
+                    "osb-gpu sprite sampler"
+                }),
+                mag_filter: if smooth {
+                    wgpu::FilterMode::Linear
+                } else {
+                    wgpu::FilterMode::Nearest
+                },
+                min_filter: if smooth {
+                    wgpu::FilterMode::Linear
+                } else {
+                    wgpu::FilterMode::Nearest
+                },
+                address_mode_u: wgpu::AddressMode::ClampToEdge,
+                address_mode_v: wgpu::AddressMode::ClampToEdge,
+                ..Default::default()
+            })
+        })
+        .clone()
+    }
 }
 
 impl Inner {
@@ -61,20 +96,6 @@ impl Inner {
             .unwrap_or_else(|error| error.into_inner());
         let cache = &mut *cache;
 
-        let sampler = cache
-            .sampler
-            .get_or_insert_with(|| {
-                self.device.create_sampler(&wgpu::SamplerDescriptor {
-                    label: Some("osb-gpu sprite sampler"),
-                    mag_filter: wgpu::FilterMode::Nearest,
-                    min_filter: wgpu::FilterMode::Nearest,
-                    address_mode_u: wgpu::AddressMode::ClampToEdge,
-                    address_mode_v: wgpu::AddressMode::ClampToEdge,
-                    ..Default::default()
-                })
-            })
-            .clone();
-
         // Bind every texture this frame uses: cached uploads when the caller
         // names its store, a one-frame upload otherwise.
         let mut frame_bindings: Vec<Option<wgpu::BindGroup>> = Vec::with_capacity(textures.len());
@@ -83,6 +104,7 @@ impl Inner {
                 frame_bindings.push(None);
                 continue;
             }
+            let sampler = cache.sampler(&self.device, texture.smooth);
             let Some((store, name)) = texture.cache else {
                 frame_bindings.push(Some(self.upload_texture(texture, &sampler).0));
                 continue;
@@ -96,7 +118,7 @@ impl Inner {
             if let Some(cached) = cache
                 .textures
                 .get(name)
-                .filter(|cached| cached.size == size)
+                .filter(|cached| cached.size == size && cached.smooth == texture.smooth)
             {
                 frame_bindings.push(Some(cached.bind.clone()));
                 continue;
@@ -115,6 +137,7 @@ impl Inner {
                 name.to_string(),
                 CachedTexture {
                     size,
+                    smooth: texture.smooth,
                     bind: bind.clone(),
                     _texture: handle,
                 },

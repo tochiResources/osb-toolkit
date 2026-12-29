@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::path::Path;
 
 use crate::error::{RuntimeError, RuntimeResult};
@@ -75,6 +75,45 @@ impl Texture {
             self.pixels[index + 3],
         ]
     }
+
+    /// Bilinear sample with clamp-to-edge, in the same edge-based texel
+    /// coordinates as [`Texture::sample`]: texel `(i, j)` is centred at
+    /// `(i + 0.5, j + 0.5)`.
+    pub fn sample_linear(&self, x: f64, y: f64) -> [u8; 4] {
+        if self.width == 0 || self.height == 0 {
+            return [0, 0, 0, 0];
+        }
+        let max_x = (self.width - 1) as f64;
+        let max_y = (self.height - 1) as f64;
+        let u = x - 0.5;
+        let v = y - 0.5;
+        let left = u.floor();
+        let top = v.floor();
+        let tx = u - left;
+        let ty = v - top;
+        let x0 = left.clamp(0.0, max_x) as usize;
+        let x1 = (left + 1.0).clamp(0.0, max_x) as usize;
+        let y0 = top.clamp(0.0, max_y) as usize;
+        let y1 = (top + 1.0).clamp(0.0, max_y) as usize;
+        let texel = |ix: usize, iy: usize| -> [u8; 4] {
+            let index = (iy * self.width as usize + ix) * 4;
+            [
+                self.pixels[index],
+                self.pixels[index + 1],
+                self.pixels[index + 2],
+                self.pixels[index + 3],
+            ]
+        };
+        let (c00, c10, c01, c11) = (texel(x0, y0), texel(x1, y0), texel(x0, y1), texel(x1, y1));
+        let mut out = [0u8; 4];
+        for channel in 0..4 {
+            let top_value = f64::from(c00[channel]) * (1.0 - tx) + f64::from(c10[channel]) * tx;
+            let bottom_value = f64::from(c01[channel]) * (1.0 - tx) + f64::from(c11[channel]) * tx;
+            let value = top_value * (1.0 - ty) + bottom_value * ty;
+            out[channel] = value.round().clamp(0.0, 255.0) as u8;
+        }
+        out
+    }
 }
 
 /// Hands out [`TextureStore::id`] values; never reused within a process.
@@ -88,6 +127,9 @@ fn next_store_id() -> u64 {
 #[derive(Debug, Clone)]
 pub struct TextureStore {
     textures: HashMap<String, Texture>,
+    /// Paths sampled with bilinear filtering (gameplay and skin textures);
+    /// every other texture keeps nearest-neighbour sampling (storyboard).
+    smooth: HashSet<String>,
     id: u64,
 }
 
@@ -101,6 +143,7 @@ impl TextureStore {
     pub fn new() -> Self {
         TextureStore {
             textures: HashMap::new(),
+            smooth: HashSet::new(),
             id: next_store_id(),
         }
     }
@@ -113,8 +156,24 @@ impl TextureStore {
     }
 
     pub fn insert(&mut self, path: impl Into<String>, texture: Texture) {
-        self.textures.insert(normalize(&path.into()), texture);
+        let key = normalize(&path.into());
+        self.smooth.remove(&key);
+        self.textures.insert(key, texture);
         self.id = next_store_id();
+    }
+
+    /// Inserts a texture sampled with bilinear filtering, like osu!'s skin and
+    /// gameplay sprites (storyboard sprites keep nearest-neighbour sampling).
+    pub fn insert_smooth(&mut self, path: impl Into<String>, texture: Texture) {
+        let key = normalize(&path.into());
+        self.textures.insert(key.clone(), texture);
+        self.smooth.insert(key);
+        self.id = next_store_id();
+    }
+
+    /// Whether `path` is sampled smoothly (bilinear) instead of nearest.
+    pub fn is_smooth(&self, path: &str) -> bool {
+        self.smooth.contains(&normalize(path))
     }
 
     /// Registers an override so a script's default path resolves to a host asset.
@@ -174,5 +233,27 @@ mod tests {
         let texture = Texture::new(1, 1, vec![255, 255, 255, 255]);
         assert_eq!(texture.sample(-1.0, 0.0), [0, 0, 0, 0]);
         assert_eq!(texture.sample(0.0, 0.0), [255, 255, 255, 255]);
+    }
+
+    #[test]
+    fn linear_sampling_interpolates_between_texels() {
+        let texture = Texture::new(2, 1, vec![0, 0, 0, 255, 255, 255, 255, 255]);
+        assert_eq!(texture.sample_linear(0.5, 0.5), [0, 0, 0, 255]);
+        assert_eq!(texture.sample_linear(1.5, 0.5), [255, 255, 255, 255]);
+        assert_eq!(texture.sample_linear(1.0, 0.5), [128, 128, 128, 255]);
+        assert_eq!(texture.sample_linear(-10.0, 0.5), [0, 0, 0, 255]);
+        assert_eq!(texture.sample_linear(10.0, 0.5), [255, 255, 255, 255]);
+    }
+
+    #[test]
+    fn smooth_textures_are_tracked_per_path() {
+        let mut store = TextureStore::new();
+        let white = || Texture::new(1, 1, vec![255, 255, 255, 255]);
+        store.insert("sb/plain.png", white());
+        store.insert_smooth("@skin\\HitCircle.png", white());
+        assert!(!store.is_smooth("SB/Plain.png"));
+        assert!(store.is_smooth("@skin/hitcircle.png"));
+        store.insert("@skin/hitcircle.png", white());
+        assert!(!store.is_smooth("@skin/hitcircle.png"));
     }
 }

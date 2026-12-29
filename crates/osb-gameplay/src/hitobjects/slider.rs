@@ -791,7 +791,7 @@ fn rasterize_body_chunks(
         let chunk_height = pixels.len() / (chunk_width * 4).max(1);
         let key = body_texture_key(chunk_width as u32, chunk_height as u32, &pixels);
         if ctx.textures.get(&key).is_none() {
-            ctx.textures.insert(
+            ctx.textures.insert_smooth(
                 &key,
                 Texture::new(chunk_width as u32, chunk_height as u32, pixels),
             );

@@ -73,7 +73,7 @@ fn add_flashlight(
     frames.sort_by(|a, b| a.time.total_cmp(&b.time));
     let key = "@osb/flashlight.png";
     if textures.get(key).is_none() {
-        textures.insert(key, spotlight_texture(1280, 960, 420.0));
+        textures.insert_smooth(key, spotlight_texture(1280, 960, 420.0));
     }
     let first = frames[0];
     let start = first.time;
@@ -165,7 +165,7 @@ fn add_blinds(
 ) -> usize {
     let key = "@osb/white.png";
     if textures.get(key).is_none() {
-        textures.insert(key, Texture::new(1, 1, vec![255, 255, 255, 255]));
+        textures.insert_smooth(key, Texture::new(1, 1, vec![255, 255, 255, 255]));
     }
     let (origin, screen) = fullscreen_bounds(options.resolution);
     let width = screen.x;

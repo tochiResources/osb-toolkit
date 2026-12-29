@@ -35,6 +35,21 @@ fn builds_circles_sliders_and_spinners_as_sprites() {
 }
 
 #[test]
+fn gameplay_textures_are_sampled_smoothly() {
+    let source = "osu file format v14\n\n[General]\nAudioFilename: song.mp3\n\n[TimingPoints]\n0,500,4,2,0,80,1,0\n\n[HitObjects]\n128,96,1000,1,0,0:0:0:0:\n256,192,2000,2,0,B|300:240|350:192,1,120\n256,192,4000,8,0,5000,0:0:0:0:\n";
+    let map = parse_osu(source).unwrap();
+    let options = GameplayOptions {
+        storyboard_dim: 0.5,
+        ..Default::default()
+    };
+    let scene = build_hitobject_storyboard(&map, Some(""), &options).unwrap();
+    assert!(scene.textures.len() > 3);
+    for (path, _) in scene.textures.entries() {
+        assert!(scene.textures.is_smooth(path), "{path} should be smooth");
+    }
+}
+
+#[test]
 fn element_toggles_suppress_approach_circles() {
     let map = beatmap(vec![circle(1000.0, 256.0, 192.0)]);
     let mut options = GameplayOptions::default();

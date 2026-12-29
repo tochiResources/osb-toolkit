@@ -175,15 +175,26 @@ pub fn render(
                         continue;
                     }
                     let animation_path = sprite.animation_texture_path_at(options.time);
-                    let texture = animation_path
+                    let (key, texture) = match animation_path
                         .as_deref()
-                        .and_then(|path| textures.get(path))
-                        .or_else(|| textures.get(&sprite.texture_path));
-                    let Some(texture) = texture else {
-                        continue;
+                        .and_then(|path| textures.get(path).map(|texture| (path, texture)))
+                    {
+                        Some(found) => found,
+                        None => match textures.get(&sprite.texture_path) {
+                            Some(texture) => (sprite.texture_path.as_str(), texture),
+                            None => continue,
+                        },
                     };
                     draw_sprite(
-                        chunk, width, row_start, band_rows, &options, sprite, texture, scale,
+                        chunk,
+                        width,
+                        row_start,
+                        band_rows,
+                        &options,
+                        sprite,
+                        texture,
+                        textures.is_smooth(key),
+                        scale,
                         offset,
                     );
                 }
@@ -269,10 +280,13 @@ fn render_gpu(
                     let index = gpu_textures.len();
                     texture_indices.insert(key.to_string(), index);
                     // Uploaded once per texture store, not on every frame.
-                    gpu_textures.push(
+                    let mut uploaded =
                         osb_gpu::SpriteTexture::new(texture.width, texture.height, &texture.pixels)
-                            .cached(textures.id(), cache_name),
-                    );
+                            .cached(textures.id(), cache_name);
+                    if textures.is_smooth(key) {
+                        uploaded = uploaded.smooth();
+                    }
+                    gpu_textures.push(uploaded);
                     index
                 }
             };
@@ -339,6 +353,7 @@ fn draw_sprite(
     options: &RenderOptions,
     sprite: &crate::storyboarding::OsbSprite,
     texture: &crate::assets::Texture,
+    smooth: bool,
     view_scale: f64,
     offset: Vec2,
 ) {
@@ -436,17 +451,31 @@ fn draw_sprite(
             let Some(texel) = to_texel(x as f64 + 0.5, y as f64 + 0.5) else {
                 continue;
             };
-            let sample_x = if flip_h {
-                texture.width as f64 - 1.0 - texel.x.floor()
+            let [r, g, b, a] = if smooth {
+                let sample_x = if flip_h {
+                    texture.width as f64 - texel.x
+                } else {
+                    texel.x
+                };
+                let sample_y = if flip_v {
+                    texture.height as f64 - texel.y
+                } else {
+                    texel.y
+                };
+                texture.sample_linear(sample_x, sample_y)
             } else {
-                texel.x
+                let sample_x = if flip_h {
+                    texture.width as f64 - 1.0 - texel.x.floor()
+                } else {
+                    texel.x
+                };
+                let sample_y = if flip_v {
+                    texture.height as f64 - 1.0 - texel.y.floor()
+                } else {
+                    texel.y
+                };
+                texture.sample(sample_x.floor(), sample_y.floor())
             };
-            let sample_y = if flip_v {
-                texture.height as f64 - 1.0 - texel.y.floor()
-            } else {
-                texel.y
-            };
-            let [r, g, b, a] = texture.sample(sample_x.floor(), sample_y.floor());
             let alpha = (a as f64 / 255.0) * opacity * color.a;
             if alpha <= 0.0 {
                 continue;
@@ -750,6 +779,51 @@ mod tests {
         );
         // Half-opaque blue over opaque red blends the two passes over each other.
         assert_eq!(&frame[0..4], &[128, 0, 128, 255]);
+    }
+
+    fn ramp_frame(smooth: bool) -> Vec<u8> {
+        let mut storyboard = Storyboard::new();
+        let sprite = storyboard.layer(OsbLayer::Foreground).create_sprite_at(
+            "sb/ramp.png",
+            OsbOrigin::TopLeft,
+            Vec2::ZERO,
+        );
+        sprite.initial_scale = Vec2::new(2.0, 2.0);
+        let mut textures = TextureStore::new();
+        let ramp = Texture::new(2, 1, vec![0, 0, 0, 255, 255, 255, 255, 255]);
+        if smooth {
+            textures.insert_smooth("sb/ramp.png", ramp);
+        } else {
+            textures.insert("sb/ramp.png", ramp);
+        }
+        render(
+            &storyboard,
+            Vec2::new(4.0, 2.0),
+            &textures,
+            RenderOptions {
+                width: 4,
+                height: 2,
+                time: 0.0,
+                concurrency: Concurrency::Off,
+                gpu: None,
+            },
+        )
+    }
+
+    #[test]
+    fn storyboard_sprites_keep_nearest_sampling() {
+        let frame = ramp_frame(false);
+        let row: Vec<u8> = (0..4).map(|x| frame[x * 4]).collect();
+        assert_eq!(row, vec![0, 0, 255, 255]);
+    }
+
+    #[test]
+    fn smooth_textures_are_bilinear_filtered() {
+        let frame = ramp_frame(true);
+        let row: Vec<u8> = (0..4).map(|x| frame[x * 4]).collect();
+        assert_eq!(row, vec![0, 64, 191, 255]);
+        let alpha: Vec<u8> = (0..4).map(|x| frame[x * 4 + 3]).collect();
+        assert_eq!(alpha, vec![255; 4]);
     }
 
     #[test]

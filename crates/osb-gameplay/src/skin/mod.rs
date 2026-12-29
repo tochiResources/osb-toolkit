@@ -218,7 +218,7 @@ impl Skin {
                 image_extension(&file_key)
             );
             let (width, height) = (texture.width as f64, texture.height as f64);
-            store.insert(path.clone(), texture);
+            store.insert_smooth(path.clone(), texture);
             return Some(SkinSprite {
                 path,
                 scale_adjust: 1.0 / ratio,
@@ -238,7 +238,7 @@ impl Skin {
             cache_key.replace(['/', '\\', ' ', ':'], "_")
         );
         let (width, height) = (texture.width as f64, texture.height as f64);
-        store.insert(path.clone(), texture);
+        store.insert_smooth(path.clone(), texture);
         Some(SkinSprite {
             path,
             scale_adjust: 1.0,
@@ -288,9 +288,9 @@ impl Skin {
         for (index, (file_key, texture, _ratio)) in frames.iter().enumerate() {
             let _ = file_key;
             let key = format!("{stem}{index}.png");
-            store.insert(key, texture.clone());
+            store.insert_smooth(key, texture.clone());
         }
-        store.insert(base.clone(), frames[0].1.clone());
+        store.insert_smooth(base.clone(), frames[0].1.clone());
         let frame_count = frames.len() as u32;
         let first_ratio = frames[0].2;
         let frame_delay = if let Some(length) = frame_length {
