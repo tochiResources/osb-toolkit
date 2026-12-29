@@ -237,6 +237,39 @@ fn bake_source(
     }
 }
 
+/// Bake an AE project, then reduce the baked commands with the request's
+/// command sampling (e.g. Douglas-Peucker or `EasingFit`) and easing
+/// conversion. Loops are detected after the reduction, on fewer commands.
+fn bake_and_reduce(
+    project: &osb_runtime::after_effects::AeProject,
+    options: &osb_api::import_plan::AeStoryboardOptions,
+    generate: Option<&osb_api::GenerateOptions>,
+) -> Result<
+    (
+        osb_runtime::storyboarding::Storyboard,
+        osb_runtime::import::AeBakeReport,
+    ),
+    String,
+> {
+    let mut rasterizer = ImageGenRaster;
+    let Some(generate) = generate else {
+        return osb_runtime::import::from_ae_project_with(project, options, Some(&mut rasterizer));
+    };
+    let mut deferred = options.clone();
+    deferred.detect_loops = false;
+    let (mut storyboard, report) =
+        osb_runtime::import::from_ae_project_with(project, &deferred, Some(&mut rasterizer))?;
+    crate::generate::apply_sampling_to_storyboard(
+        &mut storyboard,
+        &osb_api::CommandSampling::default(),
+        generate,
+    );
+    if options.detect_loops {
+        osb_runtime::optimize::detect_command_loops(&mut storyboard);
+    }
+    Ok((storyboard, report))
+}
+
 pub(super) fn import_plan_from_ae_project(value: &Value) -> String {
     let request: osb_api::import_plan::ImportPlanFromAeProjectRequest = request!(value);
     let source = match bake_source(
@@ -248,8 +281,7 @@ pub(super) fn import_plan_from_ae_project(value: &Value) -> String {
         Err(error) => return error_json(&error),
     };
     let (project, options) = bake_ae(source, request.options, request.generate.as_ref());
-    let mut rasterizer = ImageGenRaster;
-    match osb_runtime::import::from_ae_project_with(&project, &options, Some(&mut rasterizer)) {
+    match bake_and_reduce(&project, &options, request.generate.as_ref()) {
         Ok((storyboard, _report)) => to_json(&osb_api::Storyboard::from(&storyboard)),
         Err(error) => error_json(&error),
     }
@@ -266,9 +298,7 @@ pub(super) fn import_plan_bake_ae_project(value: &Value) -> String {
         Err(error) => return error_json(&error),
     };
     let (project, options) = bake_ae(source, request.options, request.generate.as_ref());
-    let mut rasterizer = ImageGenRaster;
-    let baked =
-        osb_runtime::import::from_ae_project_with(&project, &options, Some(&mut rasterizer));
+    let baked = bake_and_reduce(&project, &options, request.generate.as_ref());
     drop(project);
     match baked {
         Ok((storyboard, report)) => to_json(&match request.export_settings {
