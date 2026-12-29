@@ -78,6 +78,8 @@ pub struct OptimizeStats {
 #[cfg(test)]
 mod tests;
 
+mod loops;
+pub use loops::*;
 mod passes;
 pub use passes::*;
 mod format;
