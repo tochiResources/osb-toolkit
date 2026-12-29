@@ -83,8 +83,8 @@ fn parses_the_golden_osb_into_the_golden_objects() {
         .flat_map(|layer| layer["sprites"].as_array().unwrap())
         .find(|sprite| sprite["texturePath"] == "sb/seq/seq_.png")
         .unwrap();
-    assert_eq!(animation["animation"]["frames"], 59);
-    assert_eq!(animation["animation"]["frameDelay"], 17.0);
+    assert_eq!(animation["animation"]["frames"], 60);
+    assert_eq!(animation["animation"]["frameDelay"], 1000.0 / 60.0);
 }
 
 #[test]
@@ -1023,7 +1023,7 @@ fn bakes_the_golden_snapshot_into_the_golden_osb() {
         " M,4,0,1000,0,0,100,50",
         " F,4,0,1000,0,1",
         " P,0,0,1000,A",
-        "Animation,Foreground,TopLeft,\"sb/seq/seq_.png\",0,0,59,17,LoopForever",
+        "Animation,Foreground,TopLeft,\"sb/seq/seq_.png\",0,0,60,16.666666666666668,LoopForever",
         " V,0,0,500,1,1,2,0.5",
         "Sample,0,Background,\"sb/hit.wav\",100",
     ] {

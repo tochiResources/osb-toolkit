@@ -79,7 +79,7 @@ public static partial class OsbScriptSource
         public static OsbSprite CreateSeq(StoryboardObjectGenerator generator, SeqOptions options = default)
         {
             var layer = generator.GetLayer("Foreground", OsbLayer.Foreground);
-            var sprite = layer.CreateAnimation(options.TexturePath ?? "sb/seq/seq_.png", options.FrameCount ?? 59, options.FrameDelay ?? 17, options.LoopType ?? OsbLoopType.LoopForever, options.Origin ?? OsbOrigin.TopLeft, options.Position ?? new Vector2(0, 0));
+            var sprite = layer.CreateAnimation(options.TexturePath ?? "sb/seq/seq_.png", options.FrameCount ?? 60, options.FrameDelay ?? 16.666667, options.LoopType ?? OsbLoopType.LoopForever, options.Origin ?? OsbOrigin.TopLeft, options.Position ?? new Vector2(0, 0));
             sprite.ScaleVec(OsbEasing.None, 0, 500, 1, 1, 2, 0.5);
             return sprite;
         }

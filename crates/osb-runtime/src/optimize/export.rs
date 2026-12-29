@@ -1,32 +1,40 @@
 #[allow(unused_imports)]
 use super::*;
 
-fn export_prepared(storyboard: &Storyboard, settings: &ExportSettings) -> Option<Storyboard> {
-    if !storyboard.has_active_spans() && !settings.detect_loops {
-        return None;
-    }
+fn export_prepared(storyboard: &Storyboard, settings: &ExportSettings) -> Storyboard {
     let mut copy = storyboard.clone();
     if copy.has_active_spans() {
         copy.apply_in_out_points();
     }
+    crate::optimize::compact_storyboard_holds(&mut copy);
     if settings.detect_loops {
         crate::optimize::detect_command_loops(&mut copy);
     }
-    Some(copy)
+    copy
 }
 
-/// Exports a storyboard to `.osb` text with explicit writer settings.
+/// The group comment osu! stable writes above each layer, in draw order.
+const LAYER_COMMENTS: [&str; 5] = [
+    "//Storyboard Layer 0 (Background)\n",
+    "//Storyboard Layer 1 (Fail)\n",
+    "//Storyboard Layer 2 (Pass)\n",
+    "//Storyboard Layer 3 (Foreground)\n",
+    "//Storyboard Layer 4 (Overlay)\n",
+];
+
+/// Exports a storyboard to `.osb` text with explicit writer settings, in the
+/// layout osu! stable writes: `[Events]`, each layer's group comment followed
+/// by its objects in draw order, then the sound samples.
 pub fn export_osb_with_settings(storyboard: &Storyboard, settings: &ExportSettings) -> String {
     // Active spans (in/out points, texture switches) are cut on a copy.
-    let applied = export_prepared(storyboard, settings);
-    let storyboard = applied.as_ref().unwrap_or(storyboard);
+    let storyboard = export_prepared(storyboard, settings);
     let formatter = Formatter::new(settings);
-    let mut out = String::with_capacity(1 << 16);
-    out.push_str("osu file format v14\n\n[Events]\n");
     let items = storyboard.resolved_export_items_cow();
-    let total = items.len();
+    let total = items.len() as f64;
     let tracking = osb_core::progress::active();
-    osb_core::progress::report("export", 0.0, Some(total as f64));
+    osb_core::progress::report("export", 0.0, Some(total));
+    let mut groups: [String; 5] = Default::default();
+    let mut samples = String::new();
     for (index, item) in items.into_iter().enumerate() {
         match item {
             crate::storyboarding::ResolvedExportItem::Sprite { layer, sprite } => {
@@ -34,7 +42,7 @@ pub fn export_osb_with_settings(storyboard: &Storyboard, settings: &ExportSettin
                     osb_core::progress::report_with_message(
                         "export",
                         (index + 1) as f64,
-                        Some(total as f64),
+                        Some(total),
                         Some(format!(
                             "layer {} · {} \"{}\"",
                             layer.name(),
@@ -47,14 +55,15 @@ pub fn export_osb_with_settings(storyboard: &Storyboard, settings: &ExportSettin
                         )),
                     );
                 }
-                export_sprite_into(&mut out, layer.name(), sprite.as_ref(), &formatter);
+                let group = &mut groups[usize::from(layer.osb_id()).min(4)];
+                export_sprite_into(group, layer.name(), sprite.as_ref(), &formatter);
             }
             crate::storyboarding::ResolvedExportItem::Sample { layer, sample } => {
                 if tracking {
                     osb_core::progress::report_with_message(
                         "export",
                         (index + 1) as f64,
-                        Some(total as f64),
+                        Some(total),
                         Some(format!(
                             "layer {} · sample \"{}\"",
                             layer.name(),
@@ -62,10 +71,19 @@ pub fn export_osb_with_settings(storyboard: &Storyboard, settings: &ExportSettin
                         )),
                     );
                 }
-                out.push_str(&export_sample_text(layer.name(), sample, &formatter));
+                samples.push_str(&export_sample_text(layer.name(), sample, &formatter));
             }
         }
     }
+    let size = groups.iter().map(String::len).sum::<usize>() + samples.len();
+    let mut out = String::with_capacity(size + 256);
+    out.push_str("[Events]\n//Background and Video events\n");
+    for (comment, group) in LAYER_COMMENTS.iter().zip(&groups) {
+        out.push_str(comment);
+        out.push_str(group);
+    }
+    out.push_str("//Storyboard Sound Samples\n");
+    out.push_str(&samples);
     out
 }
 
@@ -77,8 +95,7 @@ pub fn export_osu_events(
     settings: &ExportSettings,
     layers: Option<&[OsbLayer]>,
 ) -> String {
-    let applied = export_prepared(storyboard, settings);
-    let storyboard = applied.as_ref().unwrap_or(storyboard);
+    let storyboard = export_prepared(storyboard, settings);
     let formatter = Formatter::new(settings);
     let selected = |layer: &OsbLayer| layers.is_none_or(|layers| layers.contains(layer));
     let mut out = String::new();
@@ -417,53 +434,69 @@ fn write_command_line(
         use std::fmt::Write;
         let _ = write!(out, "{letter},{easing},");
     }
-    formatter.push_time(out, command.start_time);
+    // osu!'s shorthand: an empty end time when it equals the start, and one
+    // value set when the end values equal the start values.
+    let mut start_time = String::new();
+    let mut end_time = String::new();
+    formatter.push_time(&mut start_time, command.start_time);
+    formatter.push_time(&mut end_time, command.end_time);
+    out.push_str(&start_time);
     out.push(',');
-    formatter.push_time(out, command.end_time);
-    let number = |out: &mut String, value: f64| {
+    if end_time != start_time {
+        out.push_str(&end_time);
+    }
+    if kind == CommandType::Parameter {
         out.push(',');
-        formatter.push_number(out, value);
-    };
-    match kind {
-        CommandType::Move => {
-            let (start, end) = (command.start_value.as_vec2(), command.end_value.as_vec2());
-            for value in [start.x, start.y, end.x, end.y] {
-                out.push(',');
-                formatter.push_move(out, value);
-            }
-        }
-        CommandType::ScaleVec => {
-            let (start, end) = (command.start_value.as_vec2(), command.end_value.as_vec2());
-            for value in [start.x, start.y, end.x, end.y] {
-                number(out, value);
-            }
-        }
-        CommandType::Color | CommandType::ColorHsb => {
-            let (start, end) = (command.start_value.as_color(), command.end_value.as_color());
-            let (start, end) = if kind == CommandType::ColorHsb {
-                (
-                    Color4::from_hsb(start.r, start.g, start.b, start.a),
-                    Color4::from_hsb(end.r, end.g, end.b, end.a),
-                )
-            } else {
-                (start, end)
-            };
-            use std::fmt::Write;
-            for value in [start.r, start.g, start.b, end.r, end.g, end.b] {
-                let _ = write!(out, ",{}", channel_value(value));
-            }
-        }
-        CommandType::Parameter => {
-            out.push(',');
-            out.push_str(parameter.unwrap_or_default());
-        }
-        _ => {
-            number(out, command.start_value.as_scalar());
-            number(out, command.end_value.as_scalar());
-        }
+        out.push_str(parameter.unwrap_or_default());
+        out.push('\n');
+        return true;
+    }
+    let start = command_values(kind, &command.start_value, formatter);
+    let end = command_values(kind, &command.end_value, formatter);
+    out.push_str(&start);
+    if end != start {
+        out.push_str(&end);
     }
     out.push('\n');
     true
+}
+
+/// One value set of a command (`,x,y` for a move), as written to `.osb`.
+fn command_values(kind: CommandType, value: &CommandValue, formatter: &Formatter<'_>) -> String {
+    use std::fmt::Write;
+    let mut out = String::new();
+    match kind {
+        CommandType::Move => {
+            let value = value.as_vec2();
+            for component in [value.x, value.y] {
+                out.push(',');
+                formatter.push_move(&mut out, component);
+            }
+        }
+        CommandType::ScaleVec => {
+            let value = value.as_vec2();
+            for component in [value.x, value.y] {
+                out.push(',');
+                formatter.push_number(&mut out, component);
+            }
+        }
+        CommandType::Color | CommandType::ColorHsb => {
+            let color = value.as_color();
+            let color = if kind == CommandType::ColorHsb {
+                Color4::from_hsb(color.r, color.g, color.b, color.a)
+            } else {
+                color
+            };
+            for channel in [color.r, color.g, color.b] {
+                let _ = write!(out, ",{}", channel_value(channel));
+            }
+        }
+        _ => {
+            out.push(',');
+            formatter.push_number(&mut out, value.as_scalar());
+        }
+    }
+    out
 }
 
 pub(super) fn parameter_letter(value: &CommandValue) -> Option<&'static str> {
