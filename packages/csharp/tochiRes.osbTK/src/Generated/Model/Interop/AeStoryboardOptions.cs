@@ -100,6 +100,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="gpuIndex">Explicit GPU adapter index..</param>
         /// <param name="hardwareAcceleration">Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped). (default to true).</param>
         /// <param name="includeInvisible">Include layers that are not visible. (default to false).</param>
+        /// <param name="mapsetRoot">The beatmap folder the storyboard is written to. Footage inside it keeps its path relative to it, without &#x60;asset_prefix&#x60;, and image sequences in it are counted on disk..</param>
         /// <param name="maxBakedFrames">Maximum number of frames generated for one layer (default 600)..</param>
         /// <param name="maxCpuCores">Maximum CPU worker threads..</param>
         /// <param name="maxGeneratedSprites">Most sprites one computed effect may produce (default 256): bars, waveform samples, pooled particle, bubble, ripple or wave-edge sprites, weather items, star discs, layer pieces or cards, bolt segments, glyphs, stroke and scribble bars or dabs..</param>
@@ -117,7 +118,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="textureDirectory">Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files..</param>
         /// <param name="texturePrefix">Storyboard path prefix for generated textures (default &#x60;assetPrefix&#x60; + &#x60;ae/&#x60;)..</param>
         /// <param name="textureSupersample">Supersampling factor used for generated shape/solid textures. (default to 1).</param>
-        public AeStoryboardOptions(bool adobeDiskCache = true, List<string> adobeDiskCacheDirectories = default, string adobeDiskCacheDirectory = default, double? animationFrameRate = default, double? animationScale = default, string assetPrefix = @"", string assetStripPrefix = @"", bool autoBakeFrames = true, ProcessingBackend? backend = default, AeBakeFilter bakeFilter = default, bool bakeTextures = true, bool cache = true, List<string> cacheDirectories = default, bool clipToLayer = false, string composition = default, List<int> cpuCores = default, OsbLayer? defaultLayer = default, bool detectLoops = true, bool diskCache = false, bool expandPrecompositions = true, bool expressionEnabled = true, AeExpressionErrorMode? expressionErrors = default, int? expressionMaxSteps = default, double? expressionSampleStepMs = default, AeGeneratorEffectMode? generatorEffects = default, string gpuAdapter = default, int? gpuIndex = default, bool hardwareAcceleration = true, bool includeInvisible = false, int? maxBakedFrames = default, int? maxCpuCores = default, int? maxGeneratedSprites = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, OcclusionOptions occlusion = default, bool perGlyphText = false, AeProjectionMode? projection = default, bool projectionDepthFade = true, bool projectionWarp = true, double segmentBleedMs = 0D, double segmentOverlapMs = 0D, double? spriteScale = default, string textureDirectory = default, string texturePrefix = default, int textureSupersample = 1)
+        public AeStoryboardOptions(bool adobeDiskCache = true, List<string> adobeDiskCacheDirectories = default, string adobeDiskCacheDirectory = default, double? animationFrameRate = default, double? animationScale = default, string assetPrefix = @"", string assetStripPrefix = @"", bool autoBakeFrames = true, ProcessingBackend? backend = default, AeBakeFilter bakeFilter = default, bool bakeTextures = true, bool cache = true, List<string> cacheDirectories = default, bool clipToLayer = false, string composition = default, List<int> cpuCores = default, OsbLayer? defaultLayer = default, bool detectLoops = true, bool diskCache = false, bool expandPrecompositions = true, bool expressionEnabled = true, AeExpressionErrorMode? expressionErrors = default, int? expressionMaxSteps = default, double? expressionSampleStepMs = default, AeGeneratorEffectMode? generatorEffects = default, string gpuAdapter = default, int? gpuIndex = default, bool hardwareAcceleration = true, bool includeInvisible = false, string mapsetRoot = default, int? maxBakedFrames = default, int? maxCpuCores = default, int? maxGeneratedSprites = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, OcclusionOptions occlusion = default, bool perGlyphText = false, AeProjectionMode? projection = default, bool projectionDepthFade = true, bool projectionWarp = true, double segmentBleedMs = 0D, double segmentOverlapMs = 0D, double? spriteScale = default, string textureDirectory = default, string texturePrefix = default, int textureSupersample = 1)
         {
             this.AdobeDiskCache = adobeDiskCache;
             this.AdobeDiskCacheDirectories = adobeDiskCacheDirectories;
@@ -150,6 +151,7 @@ namespace tochiRes.osbTK.Model
             this.GpuIndex = gpuIndex;
             this.HardwareAcceleration = hardwareAcceleration;
             this.IncludeInvisible = includeInvisible;
+            this.MapsetRoot = mapsetRoot;
             this.MaxBakedFrames = maxBakedFrames;
             this.MaxCpuCores = maxCpuCores;
             this.MaxGeneratedSprites = maxGeneratedSprites;
@@ -345,6 +347,13 @@ namespace tochiRes.osbTK.Model
         public bool IncludeInvisible { get; set; }
 
         /// <summary>
+        /// The beatmap folder the storyboard is written to. Footage inside it keeps its path relative to it, without &#x60;asset_prefix&#x60;, and image sequences in it are counted on disk.
+        /// </summary>
+        /// <value>The beatmap folder the storyboard is written to. Footage inside it keeps its path relative to it, without &#x60;asset_prefix&#x60;, and image sequences in it are counted on disk.</value>
+        [DataMember(Name = "mapsetRoot", EmitDefaultValue = true)]
+        public string MapsetRoot { get; set; }
+
+        /// <summary>
         /// Maximum number of frames generated for one layer (default 600).
         /// </summary>
         /// <value>Maximum number of frames generated for one layer (default 600).</value>
@@ -493,6 +502,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  GpuIndex: ").Append(GpuIndex).Append("\n");
             sb.Append("  HardwareAcceleration: ").Append(HardwareAcceleration).Append("\n");
             sb.Append("  IncludeInvisible: ").Append(IncludeInvisible).Append("\n");
+            sb.Append("  MapsetRoot: ").Append(MapsetRoot).Append("\n");
             sb.Append("  MaxBakedFrames: ").Append(MaxBakedFrames).Append("\n");
             sb.Append("  MaxCpuCores: ").Append(MaxCpuCores).Append("\n");
             sb.Append("  MaxGeneratedSprites: ").Append(MaxGeneratedSprites).Append("\n");

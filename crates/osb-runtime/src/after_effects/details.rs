@@ -608,8 +608,9 @@ pub(super) fn color_hex(values: &[f64]) -> Option<String> {
     ))
 }
 
-/// Normalize an asset path to a project-relative path (AeToOsb's rule: never
-/// persist an absolute path; paths outside the root keep their file name).
+/// Normalize an asset path to a project-relative path. A path outside the root
+/// stays absolute (with `/` separators), so the bake can still find the file and
+/// map it into the beatmap folder.
 pub fn project_relative_path(root: Option<&str>, path: &str) -> String {
     let normalize = |value: &str| {
         value
@@ -655,5 +656,5 @@ pub fn project_relative_path(root: Option<&str>, path: &str) -> String {
             return normalize_relative(&abs[lower_prefix.len()..]);
         }
     }
-    abs.rsplit('/').next().unwrap_or(&abs).to_string()
+    abs
 }

@@ -322,7 +322,7 @@ fn static_sequence_layers_keep_animation_metadata_and_path() {
     assert_eq!(sprites.len(), 1);
     assert_eq!(sprites[0].texture_path, "assets/frame_.png");
     let animation = sprites[0].animation.expect("sequence animation");
-    assert_eq!(animation.frame_delay, 42.0);
+    assert_eq!(animation.frame_delay, 1000.0 / 24.0);
     assert_eq!(animation.frame_count, 24);
 }
 

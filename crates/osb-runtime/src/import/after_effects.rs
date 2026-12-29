@@ -226,6 +226,11 @@ pub struct AeStoryboardOptions {
     /// stroke and scribble bars or dabs.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub max_generated_sprites: Option<u32>,
+    /// The beatmap folder the storyboard is written to. Footage inside it keeps
+    /// its path relative to it, without `asset_prefix`, and image sequences
+    /// in it are counted on disk.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mapset_root: Option<String>,
 }
 
 impl Default for AeStoryboardOptions {
@@ -277,6 +282,7 @@ impl Default for AeStoryboardOptions {
             occlusion: None,
             generator_effects: super::AeGeneratorEffectMode::Computed,
             max_generated_sprites: None,
+            mapset_root: None,
         }
     }
 }
@@ -640,15 +646,7 @@ pub(super) fn resolve_path(layer: &AeLayer, options: &AeStoryboardOptions) -> St
             return original;
         }
     }
-    let raw = crate::after_effects::project_relative_path(None, &raw);
-    let stripped = if !options.asset_strip_prefix.is_empty() {
-        raw.strip_prefix(&options.asset_strip_prefix)
-            .unwrap_or(&raw)
-            .to_string()
-    } else {
-        raw
-    };
-    format!("{}{}", options.asset_prefix, stripped)
+    super::ae_paths::storyboard_path(&raw, options)
 }
 
 /// A baked storyboard object.
@@ -885,10 +883,21 @@ pub(super) fn bake_layer_with_layer(
     sprite.initial_position = position;
     if layer.layer_type == AeLayerType::Sequence || layer.auto_gen {
         let frame_rate = layer.frame_rate.filter(|rate| *rate > 0.0).unwrap_or(30.0);
-        let frame_delay = (1000.0 / frame_rate).round().max(1.0);
-        let frame_count = ((layer.end_time - layer.start_time) / frame_delay)
-            .round()
-            .max(1.0) as i32;
+        let frame_delay = (1000.0 / frame_rate).max(1.0);
+        let frames = layer
+            .path
+            .as_deref()
+            .filter(|_| layer.layer_type == AeLayerType::Sequence)
+            .and_then(|source| super::ae_paths::sequence_frames(source, &layer.name, options));
+        let frame_count = match &frames {
+            Some(frames) => {
+                sprite.texture_path = frames.path.clone();
+                frames.frame_count
+            }
+            None => ((layer.end_time - layer.start_time) / frame_delay)
+                .round()
+                .max(1.0) as i32,
+        };
         sprite.animation = Some(crate::storyboarding::AnimationMeta {
             frame_count,
             frame_delay,

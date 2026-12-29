@@ -63,6 +63,7 @@ class AeStoryboardOptions(BaseModel):
     gpu_index: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Explicit GPU adapter index.", alias="gpuIndex")
     hardware_acceleration: Optional[StrictBool] = Field(default=True, description="Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped).", alias="hardwareAcceleration")
     include_invisible: Optional[StrictBool] = Field(default=False, description="Include layers that are not visible.", alias="includeInvisible")
+    mapset_root: Optional[StrictStr] = Field(default=None, description="The beatmap folder the storyboard is written to. Footage inside it keeps its path relative to it, without `asset_prefix`, and image sequences in it are counted on disk.", alias="mapsetRoot")
     max_baked_frames: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum number of frames generated for one layer (default 600).", alias="maxBakedFrames")
     max_cpu_cores: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum CPU worker threads.", alias="maxCpuCores")
     max_generated_sprites: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Most sprites one computed effect may produce (default 256): bars, waveform samples, pooled particle, bubble, ripple or wave-edge sprites, weather items, star discs, layer pieces or cards, bolt segments, glyphs, stroke and scribble bars or dabs.", alias="maxGeneratedSprites")
@@ -80,7 +81,7 @@ class AeStoryboardOptions(BaseModel):
     texture_directory: Optional[StrictStr] = Field(default=None, description="Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files.", alias="textureDirectory")
     texture_prefix: Optional[StrictStr] = Field(default=None, description="Storyboard path prefix for generated textures (default `assetPrefix` + `ae/`).", alias="texturePrefix")
     texture_supersample: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=1, description="Supersampling factor used for generated shape/solid textures.", alias="textureSupersample")
-    __properties: ClassVar[List[str]] = ["adobeDiskCache", "adobeDiskCacheDirectories", "adobeDiskCacheDirectory", "animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cache", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "detectLoops", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "generatorEffects", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGeneratedSprites", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "occlusion", "perGlyphText", "projection", "projectionDepthFade", "projectionWarp", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"]
+    __properties: ClassVar[List[str]] = ["adobeDiskCache", "adobeDiskCacheDirectories", "adobeDiskCacheDirectory", "animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cache", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "detectLoops", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "generatorEffects", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "includeInvisible", "mapsetRoot", "maxBakedFrames", "maxCpuCores", "maxGeneratedSprites", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "occlusion", "perGlyphText", "projection", "projectionDepthFade", "projectionWarp", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -199,6 +200,11 @@ class AeStoryboardOptions(BaseModel):
         if self.gpu_index is None and "gpu_index" in self.model_fields_set:
             _dict['gpuIndex'] = None
 
+        # set to None if mapset_root (nullable) is None
+        # and model_fields_set contains the field
+        if self.mapset_root is None and "mapset_root" in self.model_fields_set:
+            _dict['mapsetRoot'] = None
+
         # set to None if max_baked_frames (nullable) is None
         # and model_fields_set contains the field
         if self.max_baked_frames is None and "max_baked_frames" in self.model_fields_set:
@@ -290,6 +296,7 @@ class AeStoryboardOptions(BaseModel):
             "gpuIndex": obj.get("gpuIndex"),
             "hardwareAcceleration": obj.get("hardwareAcceleration") if obj.get("hardwareAcceleration") is not None else True,
             "includeInvisible": obj.get("includeInvisible") if obj.get("includeInvisible") is not None else False,
+            "mapsetRoot": obj.get("mapsetRoot"),
             "maxBakedFrames": obj.get("maxBakedFrames"),
             "maxCpuCores": obj.get("maxCpuCores"),
             "maxGeneratedSprites": obj.get("maxGeneratedSprites"),

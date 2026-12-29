@@ -203,6 +203,12 @@ export interface AeStoryboardOptions {
      */
     includeInvisible?: boolean;
     /**
+     * The beatmap folder the storyboard is written to. Footage inside it keeps
+     * its path relative to it, without `asset_prefix`, and image sequences
+     * in it are counted on disk.
+     */
+    mapsetRoot?: string | null;
+    /**
      * Maximum number of frames generated for one layer (default 600).
      */
     maxBakedFrames?: number | null;
@@ -338,6 +344,7 @@ export function AeStoryboardOptionsFromWireTyped(json: any, ignoreDiscriminator:
         'gpuIndex': json['gpuIndex'] === undefined ? undefined : json['gpuIndex'] === null ? null : json['gpuIndex'],
         'hardwareAcceleration': json['hardwareAcceleration'] == null ? undefined : json['hardwareAcceleration'],
         'includeInvisible': json['includeInvisible'] == null ? undefined : json['includeInvisible'],
+        'mapsetRoot': json['mapsetRoot'] === undefined ? undefined : json['mapsetRoot'] === null ? null : json['mapsetRoot'],
         'maxBakedFrames': json['maxBakedFrames'] === undefined ? undefined : json['maxBakedFrames'] === null ? null : json['maxBakedFrames'],
         'maxCpuCores': json['maxCpuCores'] === undefined ? undefined : json['maxCpuCores'] === null ? null : json['maxCpuCores'],
         'maxGeneratedSprites': json['maxGeneratedSprites'] === undefined ? undefined : json['maxGeneratedSprites'] === null ? null : json['maxGeneratedSprites'],
@@ -404,6 +411,7 @@ export function AeStoryboardOptionsToWireTyped(value?: AeStoryboardOptions | nul
         'gpuIndex': value['gpuIndex'],
         'hardwareAcceleration': value['hardwareAcceleration'],
         'includeInvisible': value['includeInvisible'],
+        'mapsetRoot': value['mapsetRoot'],
         'maxBakedFrames': value['maxBakedFrames'],
         'maxCpuCores': value['maxCpuCores'],
         'maxGeneratedSprites': value['maxGeneratedSprites'],

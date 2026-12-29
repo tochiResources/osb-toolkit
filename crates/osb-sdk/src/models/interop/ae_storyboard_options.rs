@@ -163,6 +163,14 @@ pub struct AeStoryboardOptions {
     /// Include layers that are not visible.
     #[serde(rename = "includeInvisible", skip_serializing_if = "Option::is_none")]
     pub include_invisible: Option<bool>,
+    /// The beatmap folder the storyboard is written to. Footage inside it keeps its path relative to it, without `asset_prefix`, and image sequences in it are counted on disk.
+    #[serde(
+        rename = "mapsetRoot",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub mapset_root: Option<Option<String>>,
     /// Maximum number of frames generated for one layer (default 600).
     #[serde(
         rename = "maxBakedFrames",
@@ -302,6 +310,7 @@ impl AeStoryboardOptions {
             gpu_index: None,
             hardware_acceleration: None,
             include_invisible: None,
+            mapset_root: None,
             max_baked_frames: None,
             max_cpu_cores: None,
             max_generated_sprites: None,

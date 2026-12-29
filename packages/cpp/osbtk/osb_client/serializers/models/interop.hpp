@@ -749,6 +749,7 @@ inline std::string json(const AeStoryboardOptions& value) {
     if (value.gpu_index) add("gpuIndex", std::to_string(*value.gpu_index));
     if (value.hardware_acceleration) add("hardwareAcceleration", (*value.hardware_acceleration ? "true" : "false"));
     if (value.include_invisible) add("includeInvisible", (*value.include_invisible ? "true" : "false"));
+    if (value.mapset_root) add("mapsetRoot", sdk::detail::quote(*value.mapset_root));
     if (value.max_baked_frames) add("maxBakedFrames", std::to_string(*value.max_baked_frames));
     if (value.max_cpu_cores) add("maxCpuCores", std::to_string(*value.max_cpu_cores));
     if (value.max_generated_sprites) add("maxGeneratedSprites", std::to_string(*value.max_generated_sprites));

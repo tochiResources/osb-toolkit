@@ -2294,6 +2294,8 @@ struct AeStoryboardOptions {
     std::optional<bool> hardware_acceleration;
     /// Include layers that are not visible.
     std::optional<bool> include_invisible;
+    /// The beatmap folder the storyboard is written to. Footage inside it keeps its path relative to it, without `asset_prefix`, and image sequences in it are counted on disk.
+    std::optional<std::string> mapset_root;
     /// Maximum number of frames generated for one layer (default 600).
     std::optional<int> max_baked_frames;
     /// Maximum CPU worker threads.

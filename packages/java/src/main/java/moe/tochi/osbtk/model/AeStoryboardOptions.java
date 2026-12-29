@@ -204,6 +204,11 @@ public class AeStoryboardOptions {
   @javax.annotation.Nullable
   private Boolean includeInvisible = false;
 
+  public static final String SERIALIZED_NAME_MAPSET_ROOT = "mapsetRoot";
+  @SerializedName(SERIALIZED_NAME_MAPSET_ROOT)
+  @javax.annotation.Nullable
+  private String mapsetRoot;
+
   public static final String SERIALIZED_NAME_MAX_BAKED_FRAMES = "maxBakedFrames";
   @SerializedName(SERIALIZED_NAME_MAX_BAKED_FRAMES)
   @javax.annotation.Nullable
@@ -869,6 +874,25 @@ public class AeStoryboardOptions {
   }
 
 
+  public AeStoryboardOptions mapsetRoot(@javax.annotation.Nullable String mapsetRoot) {
+    this.mapsetRoot = mapsetRoot;
+    return this;
+  }
+
+  /**
+   * The beatmap folder the storyboard is written to. Footage inside it keeps its path relative to it, without &#x60;asset_prefix&#x60;, and image sequences in it are counted on disk.
+   * @return mapsetRoot
+   */
+  @javax.annotation.Nullable
+  public String getMapsetRoot() {
+    return mapsetRoot;
+  }
+
+  public void setMapsetRoot(@javax.annotation.Nullable String mapsetRoot) {
+    this.mapsetRoot = mapsetRoot;
+  }
+
+
   public AeStoryboardOptions maxBakedFrames(@javax.annotation.Nullable Integer maxBakedFrames) {
     this.maxBakedFrames = maxBakedFrames;
     return this;
@@ -1238,6 +1262,7 @@ public class AeStoryboardOptions {
         Objects.equals(this.gpuIndex, aeStoryboardOptions.gpuIndex) &&
         Objects.equals(this.hardwareAcceleration, aeStoryboardOptions.hardwareAcceleration) &&
         Objects.equals(this.includeInvisible, aeStoryboardOptions.includeInvisible) &&
+        Objects.equals(this.mapsetRoot, aeStoryboardOptions.mapsetRoot) &&
         Objects.equals(this.maxBakedFrames, aeStoryboardOptions.maxBakedFrames) &&
         Objects.equals(this.maxCpuCores, aeStoryboardOptions.maxCpuCores) &&
         Objects.equals(this.maxGeneratedSprites, aeStoryboardOptions.maxGeneratedSprites) &&
@@ -1263,7 +1288,7 @@ public class AeStoryboardOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(adobeDiskCache, adobeDiskCacheDirectories, adobeDiskCacheDirectory, animationFrameRate, animationScale, assetPrefix, assetStripPrefix, autoBakeFrames, backend, bakeFilter, bakeTextures, cache, cacheDirectories, clipToLayer, composition, cpuCores, defaultLayer, detectLoops, diskCache, expandPrecompositions, expressionEnabled, expressionErrors, expressionMaxSteps, expressionSampleStepMs, generatorEffects, gpuAdapter, gpuIndex, hardwareAcceleration, includeInvisible, maxBakedFrames, maxCpuCores, maxGeneratedSprites, maxGpuFrames, maxGpuVramMb, maxMemoryMb, occlusion, perGlyphText, projection, projectionDepthFade, projectionWarp, segmentBleedMs, segmentOverlapMs, spriteScale, textureDirectory, texturePrefix, textureSupersample);
+    return Objects.hash(adobeDiskCache, adobeDiskCacheDirectories, adobeDiskCacheDirectory, animationFrameRate, animationScale, assetPrefix, assetStripPrefix, autoBakeFrames, backend, bakeFilter, bakeTextures, cache, cacheDirectories, clipToLayer, composition, cpuCores, defaultLayer, detectLoops, diskCache, expandPrecompositions, expressionEnabled, expressionErrors, expressionMaxSteps, expressionSampleStepMs, generatorEffects, gpuAdapter, gpuIndex, hardwareAcceleration, includeInvisible, mapsetRoot, maxBakedFrames, maxCpuCores, maxGeneratedSprites, maxGpuFrames, maxGpuVramMb, maxMemoryMb, occlusion, perGlyphText, projection, projectionDepthFade, projectionWarp, segmentBleedMs, segmentOverlapMs, spriteScale, textureDirectory, texturePrefix, textureSupersample);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1306,6 +1331,7 @@ public class AeStoryboardOptions {
     sb.append("    gpuIndex: ").append(toIndentedString(gpuIndex)).append("\n");
     sb.append("    hardwareAcceleration: ").append(toIndentedString(hardwareAcceleration)).append("\n");
     sb.append("    includeInvisible: ").append(toIndentedString(includeInvisible)).append("\n");
+    sb.append("    mapsetRoot: ").append(toIndentedString(mapsetRoot)).append("\n");
     sb.append("    maxBakedFrames: ").append(toIndentedString(maxBakedFrames)).append("\n");
     sb.append("    maxCpuCores: ").append(toIndentedString(maxCpuCores)).append("\n");
     sb.append("    maxGeneratedSprites: ").append(toIndentedString(maxGeneratedSprites)).append("\n");
@@ -1341,7 +1367,7 @@ public class AeStoryboardOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("adobeDiskCache", "adobeDiskCacheDirectories", "adobeDiskCacheDirectory", "animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cache", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "detectLoops", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "generatorEffects", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGeneratedSprites", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "occlusion", "perGlyphText", "projection", "projectionDepthFade", "projectionWarp", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"));
+    openapiFields = new HashSet<String>(Arrays.asList("adobeDiskCache", "adobeDiskCacheDirectories", "adobeDiskCacheDirectory", "animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cache", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "detectLoops", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "generatorEffects", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "includeInvisible", "mapsetRoot", "maxBakedFrames", "maxCpuCores", "maxGeneratedSprites", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "occlusion", "perGlyphText", "projection", "projectionDepthFade", "projectionWarp", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -1414,6 +1440,9 @@ public class AeStoryboardOptions {
       }
       if ((jsonObj.get("gpuAdapter") != null && !jsonObj.get("gpuAdapter").isJsonNull()) && !jsonObj.get("gpuAdapter").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `gpuAdapter` to be a primitive type in the JSON string but got `%s`", jsonObj.get("gpuAdapter").toString()));
+      }
+      if ((jsonObj.get("mapsetRoot") != null && !jsonObj.get("mapsetRoot").isJsonNull()) && !jsonObj.get("mapsetRoot").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mapsetRoot` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mapsetRoot").toString()));
       }
       // validate the optional field `occlusion`
       if (jsonObj.get("occlusion") != null && !jsonObj.get("occlusion").isJsonNull()) {

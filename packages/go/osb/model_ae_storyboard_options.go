@@ -76,6 +76,8 @@ type AeStoryboardOptions struct {
 	HardwareAcceleration *bool `json:"hardwareAcceleration,omitempty"`
 	// Include layers that are not visible.
 	IncludeInvisible *bool `json:"includeInvisible,omitempty"`
+	// The beatmap folder the storyboard is written to. Footage inside it keeps its path relative to it, without `asset_prefix`, and image sequences in it are counted on disk.
+	MapsetRoot NullableString `json:"mapsetRoot,omitempty"`
 	// Maximum number of frames generated for one layer (default 600).
 	MaxBakedFrames NullableInt32 `json:"maxBakedFrames,omitempty"`
 	// Maximum CPU worker threads.
@@ -1266,6 +1268,49 @@ func (o *AeStoryboardOptions) SetIncludeInvisible(v bool) {
 	o.IncludeInvisible = &v
 }
 
+// GetMapsetRoot returns the MapsetRoot field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeStoryboardOptions) GetMapsetRoot() string {
+	if o == nil || IsNil(o.MapsetRoot.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.MapsetRoot.Get()
+}
+
+// GetMapsetRootOk returns a tuple with the MapsetRoot field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeStoryboardOptions) GetMapsetRootOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MapsetRoot.Get(), o.MapsetRoot.IsSet()
+}
+
+// HasMapsetRoot returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasMapsetRoot() bool {
+	if o != nil && o.MapsetRoot.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMapsetRoot gets a reference to the given NullableString and assigns it to the MapsetRoot field.
+func (o *AeStoryboardOptions) SetMapsetRoot(v string) {
+	o.MapsetRoot.Set(&v)
+}
+
+// SetMapsetRootNil sets the value for MapsetRoot to be an explicit nil
+func (o *AeStoryboardOptions) SetMapsetRootNil() {
+	o.MapsetRoot.Set(nil)
+}
+
+// UnsetMapsetRoot ensures that no value is present for MapsetRoot, not even an explicit nil
+func (o *AeStoryboardOptions) UnsetMapsetRoot() {
+	o.MapsetRoot.Unset()
+}
+
 // GetMaxBakedFrames returns the MaxBakedFrames field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AeStoryboardOptions) GetMaxBakedFrames() int32 {
 	if o == nil || IsNil(o.MaxBakedFrames.Get()) {
@@ -2016,6 +2061,9 @@ func (o AeStoryboardOptions) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.IncludeInvisible) {
 		toSerialize["includeInvisible"] = o.IncludeInvisible
+	}
+	if o.MapsetRoot.IsSet() {
+		toSerialize["mapsetRoot"] = o.MapsetRoot.Get()
 	}
 	if o.MaxBakedFrames.IsSet() {
 		toSerialize["maxBakedFrames"] = o.MaxBakedFrames.Get()
