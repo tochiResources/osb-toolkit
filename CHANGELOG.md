@@ -1,8 +1,36 @@
 # Changelog
 
-## 0.20.1 (December 2026)
+## 0.21.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>New features</summary>
+
+#### Docs
+- Add `--full` to `bench:media` to keep a whole-length video of each storyboard ([#071a607](https://github.com/tochiResources/osb-toolkit/commit/071a607) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Documentation</summary>
+
+- Update the benchmark results for `0.20.0` ([#ca4fa5a](https://github.com/tochiResources/osb-toolkit/commit/ca4fa5a) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Chores</summary>
+
+#### Rust
+- Update the example lockfile to `0.20.0` ([#685f545](https://github.com/tochiResources/osb-toolkit/commit/685f545) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.20.1 (December 2026)
 
 <details>
 <summary>Performance</summary>
@@ -25,9 +53,6 @@
 - Regenerate the SDK clients and reference for `0.19.2` ([#1e6fa16](https://github.com/tochiResources/osb-toolkit/commit/1e6fa16) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.20.0 (December 2026)
 
