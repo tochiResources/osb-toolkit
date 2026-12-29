@@ -948,11 +948,23 @@ pub(super) fn filtered_project<'a>(
     project: &'a AeProject,
     options: &AeStoryboardOptions,
 ) -> std::borrow::Cow<'a, AeProject> {
-    let Some(filter) = options.bake_filter.as_ref() else {
+    let filter = options.bake_filter.as_ref();
+    let has_guides = project
+        .items
+        .iter()
+        .any(|item| item.layers.iter().any(|layer| layer.guide));
+    if filter.is_none() && !has_guides {
         return prepared_project(project, options);
-    };
+    }
+    // Guide layers are never rendered by After Effects, so they leave no
+    // storyboard object either.
     let mut filtered = prepared_project(project, options).into_owned();
-    super::ae_filter::apply(&mut filtered, filter);
+    for item in &mut filtered.items {
+        item.layers.retain(|layer| !layer.guide);
+    }
+    if let Some(filter) = filter {
+        super::ae_filter::apply(&mut filtered, filter);
+    }
     std::borrow::Cow::Owned(filtered)
 }
 

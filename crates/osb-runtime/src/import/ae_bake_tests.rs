@@ -1855,3 +1855,4 @@ fn ae_bake_detects_repeating_command_loops_and_option_disables_it() {
 }
 
 mod colour;
+mod guide;
