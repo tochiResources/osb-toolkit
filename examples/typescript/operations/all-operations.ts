@@ -8097,6 +8097,13 @@ export const OPERATIONS: OperationCoverage[] = [
         call: 'client.method(options)',
     },
     {
+        operation: 'Project.clearData',
+        tag: 'Project',
+        client: 'client',
+        method: 'clearData',
+        call: 'client.method(options)',
+    },
+    {
         operation: 'Project.list',
         tag: 'Project',
         client: 'client',

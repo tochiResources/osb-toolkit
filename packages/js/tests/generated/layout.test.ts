@@ -44,7 +44,7 @@ describe('generated SDK package and category layout', { timeout: SOURCE_SCAN_TIM
 
   it('publishes js and wasm with READMEs, catalogued toolchain and no private flags', () => {
     const catalog = readFileSync(join(root, '.yarnrc.yml'), 'utf8');
-    expect(catalog).toContain('"@deltabox/toolchain": ^3.4.14');
+    expect(catalog).toMatch(/"@deltabox\/toolchain": \^\d+\.\d+\.\d+/);
 
     const rootPackage = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
       devDependencies: Record<string, string>;

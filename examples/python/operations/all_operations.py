@@ -1171,6 +1171,7 @@ OPERATIONS: tuple[OperationCoverage, ...] = (
     OperationCoverage("PerspectiveEffects.createSphereWrap", "PerspectiveEffects", "client", "create_sphere_wrap", "client.create_sphere_wrap(options)"),
     OperationCoverage("PerspectiveEffects.createSurfaceSpotlight", "PerspectiveEffects", "client", "create_surface_spotlight", "client.create_surface_spotlight(options)"),
     OperationCoverage("Procedural.generate", "Procedural", "client", "generate", "client.generate(options)"),
+    OperationCoverage("Project.clearData", "Project", "client", "clear_data", "client.clear_data(options)"),
     OperationCoverage("Project.list", "Project", "client", "list", "client.list(options)"),
     OperationCoverage("Project.open", "Project", "client", "open", "client.open(options)"),
     OperationCoverage("Project.pack", "Project", "client", "pack", "client.pack(options)"),

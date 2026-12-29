@@ -1181,6 +1181,7 @@ var operations = []operationCoverage{
 	{operation: "PerspectiveEffects.createSphereWrap", tag: "PerspectiveEffects", client: "client", method: "CreateSphereWrap", call: "client.CreateSphereWrap(ctx, options)"},
 	{operation: "PerspectiveEffects.createSurfaceSpotlight", tag: "PerspectiveEffects", client: "client", method: "CreateSurfaceSpotlight", call: "client.CreateSurfaceSpotlight(ctx, options)"},
 	{operation: "Procedural.generate", tag: "Procedural", client: "client", method: "Generate", call: "client.Generate(ctx, options)"},
+	{operation: "Project.clearData", tag: "Project", client: "client", method: "ClearData", call: "client.ClearData(ctx, options)"},
 	{operation: "Project.list", tag: "Project", client: "client", method: "List", call: "client.List(ctx, options)"},
 	{operation: "Project.open", tag: "Project", client: "client", method: "Open", call: "client.Open(ctx, options)"},
 	{operation: "Project.pack", tag: "Project", client: "client", method: "Pack", call: "client.Pack(ctx, options)"},

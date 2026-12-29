@@ -1162,6 +1162,7 @@ public final class AllOperations {
                     new OperationCoverage("PerspectiveEffects.createSphereWrap", "PerspectiveEffects", "client", "createSphereWrap", "client.createSphereWrap(options)"),
                     new OperationCoverage("PerspectiveEffects.createSurfaceSpotlight", "PerspectiveEffects", "client", "createSurfaceSpotlight", "client.createSurfaceSpotlight(options)"),
                     new OperationCoverage("Procedural.generate", "Procedural", "client", "generate", "client.generate(options)"),
+                    new OperationCoverage("Project.clearData", "Project", "client", "clearData", "client.clearData(options)"),
                     new OperationCoverage("Project.list", "Project", "client", "list", "client.list(options)"),
                     new OperationCoverage("Project.open", "Project", "client", "open", "client.open(options)"),
                     new OperationCoverage("Project.pack", "Project", "client", "pack", "client.pack(options)"),

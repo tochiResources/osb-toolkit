@@ -8103,6 +8103,13 @@ const OPERATIONS: &[OperationCoverage] = &[
         call: "client.generate(options)",
     },
     OperationCoverage {
+        operation: "Project.clearData",
+        tag: "Project",
+        client: "client",
+        method: "clear_data",
+        call: "client.clear_data(options)",
+    },
+    OperationCoverage {
         operation: "Project.list",
         tag: "Project",
         client: "client",
