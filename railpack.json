@@ -1,0 +1,12 @@
+{
+    "$schema": "https://schema.railpack.com",
+    "provider": "node",
+    "steps": {
+        "build": {
+            "commands": ["yarn docs:build"]
+        }
+    },
+    "deploy": {
+        "startCommand": "yarn workspace @tochii/osb-toolkit-docs preview --port $PORT"
+    }
+}

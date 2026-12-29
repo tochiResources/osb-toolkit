@@ -5,6 +5,8 @@ import sdkReferenceSidebar from '../reference/sdk/sidebar.json' with { type: 'js
 
 /** osbTK documentation site. */
 export default defineConfig({
+    // `vitepress build` and `vitepress preview` both read this (preview has no `--outDir`).
+    outDir: 'dist',
     title: 'osbTK',
     description: 'SDKs and tools for osu! storyboard development.',
     cleanUrls: true,

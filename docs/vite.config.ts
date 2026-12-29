@@ -19,12 +19,13 @@ export default defineConfig({
   resolve: { tsconfigPaths: true },
   run: {
     tasks: {
+      // Bundling the ~1,400 SDK reference pages needs more than Node's default 4 GB heap.
       build: {
-        command: 'vitepress build --outDir dist',
+        command: 'cross-env NODE_OPTIONS=--max-old-space-size=8192 vitepress build',
         cache: { input: [{ auto: true }], output: ['dist/**'] },
       },
       'build:release': {
-        command: 'vitepress build --outDir dist',
+        command: 'cross-env NODE_OPTIONS=--max-old-space-size=8192 vitepress build',
         cache: { input: [{ auto: true }], output: ['dist/**'] },
       },
       test: {

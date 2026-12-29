@@ -6,11 +6,12 @@
     "description": "osbTK docs.",
     "scripts": {
         "dev": "vitepress dev",
-        "preview": "vitepress preview --outDir dist"
+        "preview": "vitepress preview"
     },
     "devDependencies": {
         "@types/node": "catalog:",
         "chart.js": "^4.6.4",
+        "cross-env": "catalog:",
         "tsx": "catalog:",
         "typescript": "catalog:",
         "vitepress": "^1.6.4",
