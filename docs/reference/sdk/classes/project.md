@@ -9,6 +9,7 @@ A library class: its methods are called on the class itself.
 
 | Method                          | Summary                                                                                                                                            |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [clearData](#clearData)         | Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay.                             |
 | [list](#list)                   | List a project archive's entries without extracting them.                                                                                          |
 | [open](#open)                   | Open a project folder: its manifest, asset files and whether its database exists.                                                                  |
 | [pack](#pack)                   | Pack files into a gzipped project archive.                                                                                                         |
@@ -19,6 +20,61 @@ A library class: its methods are called on the class itself.
 | [unpack](#unpack)               | Unpack a project archive's files (unsafe paths are rejected).                                                                                      |
 | [unpackFolder](#unpackFolder)   | Extract a project archive (bytes or file) into a folder and return its manifest.                                                                   |
 | [writeManifest](#writeManifest) | Write a project manifest as YAML.                                                                                                                  |
+
+## clearData {#clearData}
+
+Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay.
+
+::: code-group
+
+```ts [TypeScript]
+const result = Project.clearData(root);
+const result = Project.clearData(root, options);
+```
+
+```ts [WebAssembly]
+const result = Project.clearData(options);
+```
+
+```csharp [C#]
+var result = Project.ClearData(root);
+var result = Project.ClearData(root, options);
+```
+
+```java [Java]
+var result = Project.clearData(root);
+var result = Project.clearData(root, options);
+```
+
+```python [Python]
+result = Project.clear_data(root)
+result = Project.clear_data(root, options)
+```
+
+```go [Go]
+result, _, err := client.Project.ClearData(ctx, options.ProjectClearDataOptions{Root: root})
+```
+
+```rust [Rust]
+let result = Project::clear_data(ProjectClearDataOptions::new(root))?;
+```
+
+```cpp [C++]
+auto result = Project::clear_data(root);
+auto result = Project::clear_data(root, options);
+```
+
+:::
+
+**Parameters** (the fields of `ProjectClearDataOptions`)
+
+| Name                                                                                                           | Type               | Required | Description                                                                |
+| -------------------------------------------------------------------------------------------------------------- | ------------------ | -------- | -------------------------------------------------------------------------- |
+| `keep` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Keep` (C#, Go)                                    | `string`[]         |          | Tables to leave untouched (ignoring ASCII case), such as a settings table. |
+| `manifestFile` (TypeScript, WebAssembly, Java, Python) · `ManifestFile` (C#, Go) · `manifest_file` (Rust, C++) | `string` \| `null` |          | The manifest file name (`osbp.yaml` by default).                           |
+| `root` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Root` (C#, Go)                                    | `string`           | yes      | The project root.                                                          |
+
+**Returns** [ProjectClearDataResult](/reference/sdk/models/p#ProjectClearDataResult): What was removed
 
 ## list {#list}
 

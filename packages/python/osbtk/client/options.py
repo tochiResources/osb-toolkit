@@ -12639,6 +12639,16 @@ class ProjectBytesOptions:
     bytes: List[int]
 
 @dataclass
+class ProjectClearDataOptions:
+    """`Project.clearData`: a project folder and the tables whose rows stay."""
+    # The project root.
+    root: str
+    # Tables to leave untouched (ignoring ASCII case), such as a settings table.
+    keep: Optional[List[str]] = None
+    # The manifest file name (`osbp.yaml` by default).
+    manifestFile: Optional[str] = None
+
+@dataclass
 class ProjectFolderOptions:
     """A project folder."""
     # The project root.

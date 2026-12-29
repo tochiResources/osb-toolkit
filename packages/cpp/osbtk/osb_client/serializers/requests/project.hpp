@@ -62,6 +62,21 @@ inline std::string request_json(const ProjectBytesOptions& value) {
     return body;
 }
 
+inline std::string request_json(const ProjectClearDataOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.keep) add("keep", json(*value.keep));
+    if (value.manifest_file) add("manifestFile", sdk::detail::quote(*value.manifest_file));
+    add("root", sdk::detail::quote(value.root));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const ProjectFolderOptions& value) {
     std::string body = "{";
     bool first = true;

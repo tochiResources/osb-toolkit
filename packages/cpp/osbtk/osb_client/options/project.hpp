@@ -40,6 +40,16 @@ struct ProjectBytesOptions {
     std::vector<int> bytes = {};
 };
 
+/// `Project.clearData`: a project folder and the tables whose rows stay.
+struct ProjectClearDataOptions {
+    /// Tables to leave untouched (ignoring ASCII case), such as a settings table.
+    std::optional<std::vector<std::string>> keep;
+    /// The manifest file name (`osbp.yaml` by default).
+    std::optional<std::string> manifest_file;
+    /// The project root.
+    std::string root = "";
+};
+
 /// A project folder.
 struct ProjectFolderOptions {
     /// The manifest file name (`osbp.yaml` by default).

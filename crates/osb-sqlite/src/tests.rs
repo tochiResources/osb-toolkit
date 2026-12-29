@@ -503,3 +503,37 @@ fn refuses_injection_and_file_access_by_default() {
     assert!(query(db, "SELECT \"not a column\"", None).is_err());
     close(db).unwrap();
 }
+
+#[test]
+fn clears_every_table_except_the_kept_ones() {
+    let db = open(Some(":memory:"), OpenOptions::default()).unwrap();
+    execute_batch(
+        db,
+        "CREATE TABLE meta (id INTEGER PRIMARY KEY, settings TEXT);
+         CREATE TABLE layers (id INTEGER PRIMARY KEY, name TEXT);
+         CREATE TABLE \"key frames\" (id INTEGER PRIMARY KEY AUTOINCREMENT, t REAL);
+         INSERT INTO meta (settings) VALUES ('{}');
+         INSERT INTO layers (name) VALUES ('a'), ('b');
+         INSERT INTO \"key frames\" (t) VALUES (1), (2), (3);",
+    )
+    .unwrap();
+
+    let cleared = clear_tables(db, &["META".to_string()]).unwrap();
+    assert_eq!(
+        cleared,
+        ClearedTables {
+            tables: vec!["layers".to_string(), "key frames".to_string()],
+            rows: 5,
+        }
+    );
+    let count = |table: &str| {
+        query(db, &format!("SELECT COUNT(*) AS n FROM {table}"), None)
+            .unwrap()
+            .objects()[0]["n"]
+            .clone()
+    };
+    assert_eq!(count("meta"), json!(1));
+    assert_eq!(count("layers"), json!(0));
+    assert_eq!(count("\"key frames\""), json!(0));
+    close(db).unwrap();
+}

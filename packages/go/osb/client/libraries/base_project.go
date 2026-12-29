@@ -15,6 +15,23 @@ func (c projectBase) api() *osb.ProjectService {
 	return osb.StatelessAPI().ProjectAPI
 }
 
+// ClearData: Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay.
+//
+// ctx: The request context.
+// options: `Project.clearData`: a project folder and the tables whose rows stay.
+//
+// returns: What was removed
+func (c projectBase) ClearData(ctx context.Context, options osbClient.ProjectClearDataOptions) (*osb.ProjectClearDataResult, *http.Response, error) {
+	body := osb.NewProjectClearDataRequest(options.Root)
+	if options.Keep != nil {
+		body.SetKeep(options.Keep)
+	}
+	if options.ManifestFile != nil {
+		body.SetManifestFile(*options.ManifestFile)
+	}
+	return c.api().ClearData(ctx).ProjectClearDataRequest(*body).Execute()
+}
+
 // List: List a project archive's entries without extracting them.
 //
 // ctx: The request context.

@@ -347,6 +347,66 @@ pub fn save(handle: u64) -> Result<bool, String> {
     Ok(true)
 }
 
+/// What [`clear_tables`] removed.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct ClearedTables {
+    /// The tables emptied, in schema order.
+    pub tables: Vec<String>,
+    /// The rows deleted across them.
+    pub rows: u64,
+}
+
+/// Deletes every row of the database's tables, except SQLite's own and those
+/// named in `keep` (ignoring ASCII case), in one transaction, then compacts the
+/// file with `VACUUM`. The tables themselves stay. A buffered database is
+/// written back by [`save`] or [`close`].
+pub fn clear_tables(handle: u64, keep: &[String]) -> Result<ClearedTables, String> {
+    with_database(handle, |database| {
+        if database.readonly {
+            return Err("the SQLite database is read-only".to_string());
+        }
+        let connection = &database.connection;
+        let names: Vec<String> = {
+            let mut statement = connection
+                .prepare(
+                    "SELECT name FROM sqlite_master WHERE type = 'table' \
+                     AND name NOT LIKE 'sqlite\\_%' ESCAPE '\\' ORDER BY rowid",
+                )
+                .map_err(sql_error)?;
+            let rows = statement
+                .query_map([], |row| row.get::<_, String>(0))
+                .map_err(sql_error)?;
+            rows.collect::<Result<_, _>>().map_err(sql_error)?
+        };
+        let mut cleared = ClearedTables::default();
+        let transaction = connection.unchecked_transaction().map_err(sql_error)?;
+        for name in names {
+            if keep.iter().any(|kept| kept.eq_ignore_ascii_case(&name)) {
+                continue;
+            }
+            let quoted = name.replace('"', "\"\"");
+            let deleted = transaction
+                .execute(&format!("DELETE FROM \"{quoted}\""), [])
+                .map_err(sql_error)?;
+            cleared.rows += deleted as u64;
+            cleared.tables.push(name);
+        }
+        transaction.commit().map_err(sql_error)?;
+        // `VACUUM` builds the compacted copy in an attached temporary database,
+        // which the hardening forbids; lift that for this one fixed statement.
+        use rusqlite::limits::Limit;
+        connection
+            .set_limit(Limit::SQLITE_LIMIT_ATTACHED, 1)
+            .map_err(sql_error)?;
+        let vacuumed = connection.execute_batch("VACUUM").map_err(sql_error);
+        connection
+            .set_limit(Limit::SQLITE_LIMIT_ATTACHED, 0)
+            .map_err(sql_error)?;
+        vacuumed?;
+        Ok(cleared)
+    })
+}
+
 /// Saves a buffered database (see [`save`]) and closes it. A mounted database
 /// is unmounted first.
 pub fn close(handle: u64) -> Result<(), String> {

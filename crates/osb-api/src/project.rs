@@ -121,6 +121,30 @@ pub struct ProjectFolderRequest {
     pub manifest_file: Option<String>,
 }
 
+/// `Project.clearData`: a project folder and the tables whose rows stay.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct ProjectClearDataRequest {
+    /// The project root.
+    pub root: String,
+    /// The manifest file name (`osbp.yaml` by default).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub manifest_file: Option<String>,
+    /// Tables to leave untouched (ignoring ASCII case), such as a settings table.
+    #[serde(default)]
+    pub keep: Vec<String>,
+}
+
+/// What `Project.clearData` removed.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct ProjectClearDataResult {
+    /// The tables emptied, in schema order.
+    pub tables: Vec<String>,
+    /// The rows deleted across them.
+    pub rows: u64,
+}
+
 /// A manifest.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]

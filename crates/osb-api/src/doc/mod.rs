@@ -84,6 +84,7 @@ use crate::{conventions, curve, enums, mapset, math, model, request, response, s
         crate::paths::project_pack_folder,
         crate::paths::project_unpack_folder,
         crate::paths::project_open,
+        crate::paths::project_clear_data,
         crate::paths::project_parse_manifest,
         crate::paths::project_write_manifest,
         crate::paths::project_set_extension,

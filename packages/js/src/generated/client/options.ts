@@ -28567,6 +28567,31 @@ export function isProjectBytesOptions(value: unknown): value is ProjectBytesOpti
 }
 
 /**
+ * `Project.clearData`: a project folder and the tables whose rows stay.
+ */
+export interface ProjectClearDataOptions {
+    /**
+     * Tables to leave untouched (ignoring ASCII case), such as a settings table.
+     */
+    keep?: string[];
+    /**
+     * The manifest file name (`osbp.yaml` by default).
+     */
+    manifestFile?: string | null;
+    /**
+     * The project root.
+     */
+    root: string;
+    /** Receives progress events for long-running export/import operations. */
+    onProgress?: ProgressCallback;
+}
+
+/** Type guard for {@link ProjectClearDataOptions}. */
+export function isProjectClearDataOptions(value: unknown): value is ProjectClearDataOptions {
+    return typeof value === 'object' && value !== null && ('root' in value);
+}
+
+/**
  * A project folder.
  */
 export interface ProjectFolderOptions {

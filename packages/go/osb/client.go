@@ -39,7 +39,7 @@ var (
 	queryDescape    = strings.NewReplacer("%5B", "[", "%5D", "]")
 )
 
-// ClientAPI manages communication with the osbTK Native Bridge API v0.18.2
+// ClientAPI manages communication with the osbTK Native Bridge API v0.19.1
 // In most cases there should be only one, shared, ClientAPI.
 type ClientAPI struct {
 	cfg    *Configuration

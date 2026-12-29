@@ -5522,6 +5522,14 @@
             "description": "Include layers that are not visible.",
             "type": "boolean"
           },
+          "mapsetRoot": {
+            "default": null,
+            "description": "The beatmap folder the storyboard is written to. Footage inside it keeps\nits path relative to it, without `asset_prefix`, and image sequences\nin it are counted on disk.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "maxBakedFrames": {
             "default": null,
             "description": "Maximum number of frames generated for one layer (default 600).",
@@ -62573,6 +62581,56 @@
         ],
         "type": "object"
       },
+      "ProjectClearDataRequest": {
+        "description": "`Project.clearData`: a project folder and the tables whose rows stay.",
+        "properties": {
+          "keep": {
+            "description": "Tables to leave untouched (ignoring ASCII case), such as a settings table.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "manifestFile": {
+            "description": "The manifest file name (`osbp.yaml` by default).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "root": {
+            "description": "The project root.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "root"
+        ],
+        "type": "object"
+      },
+      "ProjectClearDataResult": {
+        "description": "What `Project.clearData` removed.",
+        "properties": {
+          "rows": {
+            "description": "The rows deleted across them.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "tables": {
+            "description": "The tables emptied, in schema order.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "tables",
+          "rows"
+        ],
+        "type": "object"
+      },
       "ProjectComposition": {
         "description": "A composition listed in the manifest.",
         "properties": {
@@ -72791,7 +72849,7 @@
       "name": "MIT"
     },
     "title": "osbTK Native Bridge",
-    "version": "0.18.2"
+    "version": "0.19.1"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -92299,6 +92357,38 @@
           "Procedural"
         ],
         "summary": "Generate procedural sprite resources and return the manifest of written files."
+      }
+    },
+    "/bridge/Project.clearData": {
+      "post": {
+        "description": "Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay.",
+        "operationId": "Project.clearData",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectClearDataRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectClearDataResult"
+                }
+              }
+            },
+            "description": "What was removed"
+          }
+        },
+        "tags": [
+          "Project"
+        ],
+        "summary": "Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay."
       }
     },
     "/bridge/Project.list": {

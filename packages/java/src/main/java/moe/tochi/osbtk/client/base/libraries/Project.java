@@ -12,6 +12,8 @@ import moe.tochi.osbtk.model.ProjectArchive;
 import moe.tochi.osbtk.model.ProjectArchiveEntries;
 import moe.tochi.osbtk.model.ProjectArchiveListing;
 import moe.tochi.osbtk.model.ProjectBytesRequest;
+import moe.tochi.osbtk.model.ProjectClearDataRequest;
+import moe.tochi.osbtk.model.ProjectClearDataResult;
 import moe.tochi.osbtk.model.ProjectFolderRequest;
 import moe.tochi.osbtk.model.ProjectInfo;
 import moe.tochi.osbtk.model.ProjectManifest;
@@ -22,6 +24,7 @@ import moe.tochi.osbtk.model.ProjectSetExtensionRequest;
 import moe.tochi.osbtk.model.ProjectUnpackFolderRequest;
 import moe.tochi.osbtk.model.TextRequest;
 import moe.tochi.osbtk.client.ProjectBytesOptions;
+import moe.tochi.osbtk.client.ProjectClearDataOptions;
 import moe.tochi.osbtk.client.ProjectFolderOptions;
 import moe.tochi.osbtk.client.ProjectManifestOptions;
 import moe.tochi.osbtk.client.ProjectPackFolderOptions;
@@ -43,6 +46,43 @@ public abstract class Project {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
+    }
+
+    /**
+     * Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay.
+     *
+     * @param root The project root.
+     *
+     * @return What was removed
+     */
+    public static moe.tochi.osbtk.model.ProjectClearDataResult clearData(String root) throws ApiException {
+        return clearData(ProjectClearDataOptions.builder().root(root).build());
+    }
+
+    /**
+     * Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay.
+     *
+     * @param root The project root.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return What was removed
+     */
+    public static moe.tochi.osbtk.model.ProjectClearDataResult clearData(String root, ProjectClearDataOptions.Builder options) throws ApiException {
+        return clearData(options.root(root).build());
+    }
+
+    /**
+     * Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay.
+     *
+     * @param options `Project.clearData`: a project folder and the tables whose rows stay.
+     *
+     * @return What was removed
+     */
+    public static moe.tochi.osbtk.model.ProjectClearDataResult clearData(ProjectClearDataOptions options) throws ApiException {
+        return new ProjectAPI(configuration()).clearData(new ProjectClearDataRequest()
+            .keep(options.keep)
+            .manifestFile(options.manifestFile)
+            .root(options.root));
     }
 
     /**

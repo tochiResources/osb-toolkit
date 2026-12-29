@@ -10,6 +10,8 @@ from osbtk.models.project.project_archive import ProjectArchive
 from osbtk.models.project.project_archive_entries import ProjectArchiveEntries
 from osbtk.models.project.project_archive_listing import ProjectArchiveListing
 from osbtk.models.api.project.project_bytes_request import ProjectBytesRequest
+from osbtk.models.api.project.project_clear_data_request import ProjectClearDataRequest
+from osbtk.models.api.project.project_clear_data_result import ProjectClearDataResult
 from osbtk.models.api.project.project_folder_request import ProjectFolderRequest
 from osbtk.models.project.project_info import ProjectInfo
 from osbtk.models.project.project_manifest import ProjectManifest
@@ -19,7 +21,7 @@ from osbtk.models.api.project.project_pack_request import ProjectPackRequest
 from osbtk.models.api.project.project_set_extension_request import ProjectSetExtensionRequest
 from osbtk.models.api.project.project_unpack_folder_request import ProjectUnpackFolderRequest
 from osbtk.models.api.text.text_request import TextRequest
-from osbtk.client.options import ProjectBytesOptions, ProjectFolderOptions, ProjectManifestOptions, ProjectPackFolderOptions, ProjectPackOptions, ProjectSetExtensionOptions, ProjectUnpackFolderOptions, TextRequestOptions, to_kwargs
+from osbtk.client.options import ProjectBytesOptions, ProjectClearDataOptions, ProjectFolderOptions, ProjectManifestOptions, ProjectPackFolderOptions, ProjectPackOptions, ProjectSetExtensionOptions, ProjectUnpackFolderOptions, TextRequestOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
@@ -37,6 +39,55 @@ class Project(ABC):
     def _api(cls) -> ProjectAPI:
         """Returns the generated `Project` API bound to the stateless native bridge."""
         return ProjectAPI(cls._configuration())
+
+    @overload
+    @classmethod
+    def clear_data(cls, root: str) -> ProjectClearDataResult:
+        """Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay.
+
+        Args:
+            root: The project root.
+
+        Returns:
+            What was removed
+        """
+        ...
+
+    @overload
+    @classmethod
+    def clear_data(cls, root: str, *, keep: Optional[List[str]] = None, manifestFile: Optional[str] = None) -> ProjectClearDataResult:
+        """Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay.
+
+        Args:
+            root: The project root.
+
+        Returns:
+            What was removed
+        """
+        ...
+
+    @overload
+    @classmethod
+    def clear_data(cls, options: ProjectClearDataOptions) -> ProjectClearDataResult:
+        """Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay.
+
+        Args:
+            options: `Project.clearData`: a project folder and the tables whose rows stay.
+
+        Returns:
+            What was removed
+        """
+        ...
+
+    @classmethod
+    def clear_data(cls, *args: object, **kwargs: object) -> ProjectClearDataResult:
+        """Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay.
+
+        Returns:
+            What was removed
+        """
+        options = args[0] if args and isinstance(args[0], ProjectClearDataOptions) else ProjectClearDataOptions(*args, **kwargs)
+        return ProjectAPI(cls._configuration()).clear_data(ProjectClearDataRequest(**to_kwargs(options)))
 
     @overload
     @classmethod

@@ -5,10 +5,11 @@ import type { ArchiveEntry } from '../../../../models/project/ArchiveEntry';
 import type { ProjectArchive } from '../../../../models/project/ProjectArchive';
 import type { ProjectArchiveEntries } from '../../../../models/project/ProjectArchiveEntries';
 import type { ProjectArchiveListing } from '../../../../models/project/ProjectArchiveListing';
+import type { ProjectClearDataResult } from '../../../../models/api/project/ProjectClearDataResult';
 import type { ProjectInfo } from '../../../../models/project/ProjectInfo';
 import type { ProjectManifest } from '../../../../models/project/ProjectManifest';
-import type { ProjectBytesOptions, ProjectFolderOptions, ProjectManifestOptions, ProjectPackFolderOptions, ProjectPackOptions, ProjectSetExtensionOptions, ProjectUnpackFolderOptions, TextRequestOptions } from '../../../options';
-import { isProjectBytesOptions, isProjectFolderOptions, isProjectManifestOptions, isProjectPackFolderOptions, isProjectPackOptions, isProjectSetExtensionOptions, isProjectUnpackFolderOptions, isTextRequestOptions } from '../../../options';
+import type { ProjectBytesOptions, ProjectClearDataOptions, ProjectFolderOptions, ProjectManifestOptions, ProjectPackFolderOptions, ProjectPackOptions, ProjectSetExtensionOptions, ProjectUnpackFolderOptions, TextRequestOptions } from '../../../options';
+import { isProjectBytesOptions, isProjectClearDataOptions, isProjectFolderOptions, isProjectManifestOptions, isProjectPackFolderOptions, isProjectPackOptions, isProjectSetExtensionOptions, isProjectUnpackFolderOptions, isTextRequestOptions } from '../../../options';
 
 /**
  * The stateless osbClient `Project` base client.
@@ -22,6 +23,52 @@ export abstract class Project {
     /** The generated `Project` API client bound to the stateless native bridge. */
     protected static get api(): object {
         throw new Error('osbClient `Project` must be bound to a stateless native bridge.');
+    }
+
+    /**
+     * Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay.
+     *
+     * @param root The project root.
+     *
+     * @returns What was removed
+     */
+    static clearData(root: string): ProjectClearDataResult;
+    /**
+     * Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay.
+     *
+     * @param root The project root.
+     * @param options The remaining options (`keep`, `manifestFile`).
+     *
+     * @returns What was removed
+     */
+    static clearData(root: string, options?: Omit<ProjectClearDataOptions, 'root'>): ProjectClearDataResult;
+    /**
+     * Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay.
+     *
+     * @param options `Project.clearData`: a project folder and the tables whose rows stay.
+     *
+     * @returns What was removed
+     */
+    static clearData(options: ProjectClearDataOptions): ProjectClearDataResult;
+    /**
+     * Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay.
+     *
+     * @param options `Project.clearData`: a project folder and the tables whose rows stay.
+     *
+     * @returns What was removed
+     */
+    static clearData(...args: unknown[]): ProjectClearDataResult {
+        const options: ProjectClearDataOptions =
+            args.length === 1 && isProjectClearDataOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ root: args[0] } as ProjectClearDataOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), root: args[0] } as ProjectClearDataOptions)
+            : (() => {
+                  throw new TypeError(`clearData: unsupported arguments`);
+              })();
+        return new ProjectAPI(this.configuration).clearData(options);
     }
 
     /**

@@ -795,6 +795,8 @@ _EXPORTS = {
     "PathRequest": "curve.path_request",
     "PointListResult": "curve.point_list_result",
     "ProjectBytesRequest": "project.project_bytes_request",
+    "ProjectClearDataRequest": "project.project_clear_data_request",
+    "ProjectClearDataResult": "project.project_clear_data_result",
     "ProjectFolderRequest": "project.project_folder_request",
     "ProjectManifestRequest": "project.project_manifest_request",
     "ProjectPackFolderRequest": "project.project_pack_folder_request",

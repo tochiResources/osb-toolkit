@@ -185,6 +185,36 @@ pub(super) fn project_open(value: &Value) -> String {
     ))
 }
 
+pub(super) fn project_clear_data(value: &Value) -> String {
+    let request: osb_api::project::ProjectClearDataRequest = request!(value);
+    let root = std::path::Path::new(&request.root);
+    let manifest = match osb_project::package::read_manifest(root, request.manifest_file.as_deref())
+    {
+        Ok(manifest) => manifest,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let path = root.join(&manifest.db_file);
+    // Fold a write-ahead log in first, so its rows are cleared too.
+    osb_project::database::checkpoint(&path);
+    let options = osb_sqlite::OpenOptions {
+        readonly: false,
+        create: false,
+    };
+    let handle = match osb_sqlite::open(Some(&path.to_string_lossy()), options) {
+        Ok(handle) => handle,
+        Err(error) => return error_json(&error),
+    };
+    let cleared = osb_sqlite::clear_tables(handle, &request.keep);
+    let closed = osb_sqlite::close(handle);
+    match (cleared, closed) {
+        (Ok(cleared), Ok(())) => to_json(&osb_api::project::ProjectClearDataResult {
+            tables: cleared.tables,
+            rows: cleared.rows,
+        }),
+        (Err(error), _) | (_, Err(error)) => error_json(&error),
+    }
+}
+
 pub(super) fn project_parse_manifest(value: &Value) -> String {
     let Some(text) = value.get("text").and_then(Value::as_str) else {
         return error_json("Project.parseManifest requires `text`");

@@ -165,6 +165,25 @@ An archive's bytes.
 | ----------------------------------------------------------------------------- | ----------- | -------- | ------------------ |
 | `bytes` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Bytes` (C#, Go) | `integer`[] | yes      | The archive bytes. |
 
+## ProjectClearDataRequest {#ProjectClearDataRequest}
+
+`Project.clearData`: a project folder and the tables whose rows stay.
+
+| Name                                                                                                           | Type               | Required | Description                                                                |
+| -------------------------------------------------------------------------------------------------------------- | ------------------ | -------- | -------------------------------------------------------------------------- |
+| `keep` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Keep` (C#, Go)                                    | `string`[]         |          | Tables to leave untouched (ignoring ASCII case), such as a settings table. |
+| `manifestFile` (TypeScript, WebAssembly, Java, Python) · `ManifestFile` (C#, Go) · `manifest_file` (Rust, C++) | `string` \| `null` |          | The manifest file name (`osbp.yaml` by default).                           |
+| `root` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Root` (C#, Go)                                    | `string`           | yes      | The project root.                                                          |
+
+## ProjectClearDataResult {#ProjectClearDataResult}
+
+What `Project.clearData` removed.
+
+| Name                                                                            | Type       | Required | Description                          |
+| ------------------------------------------------------------------------------- | ---------- | -------- | ------------------------------------ |
+| `rows` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Rows` (C#, Go)     | `integer`  | yes      | The rows deleted across them.        |
+| `tables` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tables` (C#, Go) | `string`[] | yes      | The tables emptied, in schema order. |
+
 ## ProjectComposition {#ProjectComposition}
 
 A composition listed in the manifest.

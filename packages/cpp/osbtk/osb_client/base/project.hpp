@@ -52,6 +52,15 @@ class ProjectBase {
 public:
     /// Pure virtual destructor so the stateless base client cannot be instantiated.
     virtual ~ProjectBase() = 0;
+    /// Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay.
+    static Json clear_data(const ProjectClearDataOptions& options);
+
+    /// Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json clear_data(T&& value);
+
+    /// Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay.
+    static Json clear_data(std::string root, ProjectClearDataOptions positional_options);
+
     /// List a project archive's entries without extracting them.
     static Json list(const ProjectBytesOptions& options);
 

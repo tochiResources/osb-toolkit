@@ -6,6 +6,21 @@
 
 namespace osbtk::osb_client::detail {
 
+inline Json ProjectBase::clear_data(const ProjectClearDataOptions& options) {
+    return detail::call(configuration(), "Project.clearData", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json ProjectBase::clear_data(T&& value) {
+    ProjectClearDataOptions positional_options;
+    positional_options.root = std::forward<T>(value);
+    return ProjectBase::clear_data(positional_options);
+}
+
+inline Json ProjectBase::clear_data(std::string root, ProjectClearDataOptions positional_options) {
+    positional_options.root = root;
+    return ProjectBase::clear_data(positional_options);
+}
+
 inline Json ProjectBase::list(const ProjectBytesOptions& options) {
     return detail::call(configuration(), "Project.list", request_json(options));
 }

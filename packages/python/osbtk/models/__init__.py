@@ -707,6 +707,8 @@ from osbtk.models.api.project.asset_copy_plan_request import AssetCopyPlanReques
 from osbtk.models.api.project.asset_copy_request import AssetCopyRequest
 from osbtk.models.api.project.asset_manifest_request import AssetManifestRequest
 from osbtk.models.api.project.project_bytes_request import ProjectBytesRequest
+from osbtk.models.api.project.project_clear_data_request import ProjectClearDataRequest
+from osbtk.models.api.project.project_clear_data_result import ProjectClearDataResult
 from osbtk.models.api.project.project_folder_request import ProjectFolderRequest
 from osbtk.models.api.project.project_manifest_request import ProjectManifestRequest
 from osbtk.models.api.project.project_pack_folder_request import ProjectPackFolderRequest

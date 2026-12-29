@@ -30,6 +30,8 @@ import moe.tochi.osbtk.model.ProjectArchive;
 import moe.tochi.osbtk.model.ProjectArchiveEntries;
 import moe.tochi.osbtk.model.ProjectArchiveListing;
 import moe.tochi.osbtk.model.ProjectBytesRequest;
+import moe.tochi.osbtk.model.ProjectClearDataRequest;
+import moe.tochi.osbtk.model.ProjectClearDataResult;
 import moe.tochi.osbtk.model.ProjectFolderRequest;
 import moe.tochi.osbtk.model.ProjectInfo;
 import moe.tochi.osbtk.model.ProjectManifest;
@@ -208,6 +210,133 @@ public class ProjectAPI {
 
         okhttp3.Call localVarCall = callListValidateBeforeCall(projectBytesRequest, _callback);
         Type localVarReturnType = new TypeToken<ProjectArchiveListing>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for clearData
+     * @param projectClearDataRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> What was removed </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call clearDataCall(@javax.annotation.Nonnull ProjectClearDataRequest projectClearDataRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = projectClearDataRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Project.clearData";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call clearDataValidateBeforeCall(@javax.annotation.Nonnull ProjectClearDataRequest projectClearDataRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'projectClearDataRequest' is set
+        if (projectClearDataRequest == null) {
+            throw new ApiException("Missing the required parameter 'projectClearDataRequest' when calling clearData(Async)");
+        }
+
+        return clearDataCall(projectClearDataRequest, _callback);
+
+    }
+
+    /**
+     * Delete the rows of every table in a project&#39;s database except those in &#x60;keep&#x60;, then compact the file. The tables stay.
+     * Delete the rows of every table in a project&#39;s database except those in &#x60;keep&#x60;, then compact the file. The tables stay.
+     * @param projectClearDataRequest  (required)
+     * @return ProjectClearDataResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> What was removed </td><td>  -  </td></tr>
+     </table>
+     */
+    public ProjectClearDataResult clearData(@javax.annotation.Nonnull ProjectClearDataRequest projectClearDataRequest) throws ApiException {
+        ApiResponse<ProjectClearDataResult> localVarResp = _clearDataWithHttpInfo(projectClearDataRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Delete the rows of every table in a project&#39;s database except those in &#x60;keep&#x60;, then compact the file. The tables stay.
+     * Delete the rows of every table in a project&#39;s database except those in &#x60;keep&#x60;, then compact the file. The tables stay.
+     * @param projectClearDataRequest  (required)
+     * @return ApiResponse&lt;ProjectClearDataResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> What was removed </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ProjectClearDataResult> _clearDataWithHttpInfo(@javax.annotation.Nonnull ProjectClearDataRequest projectClearDataRequest) throws ApiException {
+        okhttp3.Call localVarCall = clearDataValidateBeforeCall(projectClearDataRequest, null);
+        Type localVarReturnType = new TypeToken<ProjectClearDataResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Delete the rows of every table in a project&#39;s database except those in &#x60;keep&#x60;, then compact the file. The tables stay. (asynchronously)
+     * Delete the rows of every table in a project&#39;s database except those in &#x60;keep&#x60;, then compact the file. The tables stay.
+     * @param projectClearDataRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> What was removed </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call clearDataAsync(@javax.annotation.Nonnull ProjectClearDataRequest projectClearDataRequest, final ApiCallback<ProjectClearDataResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = clearDataValidateBeforeCall(projectClearDataRequest, _callback);
+        Type localVarReturnType = new TypeToken<ProjectClearDataResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

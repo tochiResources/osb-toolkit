@@ -992,6 +992,7 @@ inline std::string request_json(const ParseBytesOptions& value);
 inline std::string request_json(const ParseObjOptions& value);
 inline std::string request_json(const ParseStoryboardOptions& value);
 inline std::string request_json(const ProjectBytesOptions& value);
+inline std::string request_json(const ProjectClearDataOptions& value);
 inline std::string request_json(const ProjectFolderOptions& value);
 inline std::string request_json(const ProjectManifestOptions& value);
 inline std::string request_json(const ProjectPackFolderOptions& value);

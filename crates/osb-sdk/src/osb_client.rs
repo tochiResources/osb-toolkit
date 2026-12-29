@@ -27568,6 +27568,48 @@ impl From<(Vec<i32>,)> for ProjectBytesOptions {
     }
 }
 
+/// `Project.clearData`: a project folder and the tables whose rows stay.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ProjectClearDataOptions {
+    /// The project root.
+    pub root: String,
+    /// Tables to leave untouched (ignoring ASCII case), such as a settings table.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub keep: Option<Vec<String>>,
+    /// The manifest file name (`osbp.yaml` by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub manifest_file: Option<String>,
+}
+
+impl ProjectClearDataOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(root: String) -> Self {
+        Self {
+            root,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<String> for ProjectClearDataOptions {
+    fn from(value: String) -> Self {
+        Self {
+            root: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(String,)> for ProjectClearDataOptions {
+    fn from(value: (String,)) -> Self {
+        Self {
+            root: value.0,
+            ..Self::default()
+        }
+    }
+}
+
 /// A project folder.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -60029,6 +60071,18 @@ impl Procedural {
 pub struct Project;
 
 impl Project {
+    /// Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay.
+    pub fn clear_data(
+        options: impl Into<ProjectClearDataOptions>,
+    ) -> Result<models::ProjectClearDataResult, Error> {
+        let options: ProjectClearDataOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Project.clearData"));
+        }
+        crate::client::call::<models::ProjectClearDataResult>(request)
+    }
+
     /// List a project archive's entries without extracting them.
     pub fn list(
         options: impl Into<ProjectBytesOptions>,

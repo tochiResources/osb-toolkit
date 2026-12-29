@@ -8,6 +8,13 @@ import { invoke } from '../wasm.js';
  */
 export class Project {
     /**
+     * Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay.
+     */
+    static clearData(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Project.clearData' });
+    }
+
+    /**
      * List a project archive's entries without extracting them.
      */
     static list(request: StatelessRequest = {}): Json {

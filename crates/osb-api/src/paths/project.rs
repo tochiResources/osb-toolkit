@@ -111,6 +111,18 @@ pub(crate) fn project_open() {}
 
 #[utoipa::path(
     post,
+    path = "/bridge/Project.clearData",
+    tag = "Project",
+    operation_id = "Project.clearData",
+    description = "Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay.",
+    request_body = crate::project::ProjectClearDataRequest,
+    responses((status = 200, description = "What was removed", body = crate::project::ProjectClearDataResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn project_clear_data() {}
+
+#[utoipa::path(
+    post,
     path = "/bridge/Project.parseManifest",
     tag = "Project",
     operation_id = "Project.parseManifest",

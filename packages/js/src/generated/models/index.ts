@@ -1099,6 +1099,8 @@ export * from './project/ProjectArchive';
 export * from './project/ProjectArchiveEntries';
 export * from './project/ProjectArchiveListing';
 export * from './api/project/ProjectBytesRequest';
+export * from './api/project/ProjectClearDataRequest';
+export * from './api/project/ProjectClearDataResult';
 export * from './project/ProjectComposition';
 export * from './api/project/ProjectFolderRequest';
 export * from './project/ProjectInfo';

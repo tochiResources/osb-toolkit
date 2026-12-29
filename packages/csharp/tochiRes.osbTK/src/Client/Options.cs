@@ -116115,6 +116115,59 @@ public sealed class ProjectBytesOptions
 }
 
 /// <summary>
+/// `Project.clearData`: a project folder and the tables whose rows stay.
+/// </summary>
+public sealed class ProjectClearDataOptions
+{
+    /// <summary>
+    /// Tables to leave untouched (ignoring ASCII case), such as a settings table.
+    /// </summary>
+    public List<string> Keep { get; set; }
+
+    /// <summary>
+    /// The manifest file name (`osbp.yaml` by default).
+    /// </summary>
+    public string ManifestFile { get; set; }
+
+    /// <summary>
+    /// The project root.
+    /// </summary>
+    public string Root { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectClearDataOptions.
+    /// </summary>
+    public ProjectClearDataOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectClearDataOptions with positional values.
+    /// </summary>
+    public ProjectClearDataOptions(string Root)
+    {
+        this.Root = Root;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectClearDataOptions with positional values.
+    /// </summary>
+    public ProjectClearDataOptions(string Root, List<string> Keep)
+    {
+        this.Root = Root;
+        this.Keep = Keep;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectClearDataOptions with positional values.
+    /// </summary>
+    public ProjectClearDataOptions(string Root, List<string> Keep, string ManifestFile)
+    {
+        this.Root = Root;
+        this.Keep = Keep;
+        this.ManifestFile = ManifestFile;
+    }
+}
+
+/// <summary>
 /// A project folder.
 /// </summary>
 public sealed class ProjectFolderOptions

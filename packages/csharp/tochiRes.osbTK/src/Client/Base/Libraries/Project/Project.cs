@@ -21,6 +21,33 @@ public abstract class Project
         new ProjectAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 
     /// <summary>
+    /// Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay.
+    /// </summary>
+    /// <param name="root">The project root.</param>
+    /// <returns>What was removed</returns>
+    public static Model.ProjectClearDataResult ClearData(string root) =>
+        ClearData(new ProjectClearDataOptions { Root = root });
+
+    /// <summary>
+    /// Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay.
+    /// </summary>
+    /// <param name="root">The project root.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>What was removed</returns>
+    public static Model.ProjectClearDataResult ClearData(string root, ProjectClearDataOptions options)
+    {
+        options.Root = root;
+        return ClearData(options);
+    }
+
+    /// <summary>
+    /// Delete the rows of every table in a project's database except those in `keep`, then compact the file. The tables stay.
+    /// </summary>
+    /// <param name="options">`Project.clearData`: a project folder and the tables whose rows stay.</param>
+    /// <returns>What was removed</returns>
+    public static Model.ProjectClearDataResult ClearData(ProjectClearDataOptions options) => Api.ClearData(new Model.ProjectClearDataRequest(keep: options.Keep, manifestFile: options.ManifestFile, root: options.Root));
+
+    /// <summary>
     /// List a project archive's entries without extracting them.
     /// </summary>
     /// <param name="bytes">The archive bytes.</param>

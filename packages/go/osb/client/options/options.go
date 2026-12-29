@@ -14050,6 +14050,21 @@ func NewProjectBytesOptions(bytes []int32) ProjectBytesOptions {
 	return ProjectBytesOptions{Bytes: bytes}
 }
 
+// `Project.clearData`: a project folder and the tables whose rows stay.
+type ProjectClearDataOptions struct {
+	// Tables to leave untouched (ignoring ASCII case), such as a settings table.
+	Keep []string
+	// The manifest file name (`osbp.yaml` by default).
+	ManifestFile *string
+	// The project root.
+	Root string
+}
+
+// NewProjectClearDataOptions creates ProjectClearDataOptions with its required fields populated.
+func NewProjectClearDataOptions(root string) ProjectClearDataOptions {
+	return ProjectClearDataOptions{Root: root}
+}
+
 // A project folder.
 type ProjectFolderOptions struct {
 	// The manifest file name (`osbp.yaml` by default).

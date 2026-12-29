@@ -8,6 +8,8 @@ _EXPORTS = {
     "AssetCopyRequest": "asset_copy_request",
     "AssetManifestRequest": "asset_manifest_request",
     "ProjectBytesRequest": "project_bytes_request",
+    "ProjectClearDataRequest": "project_clear_data_request",
+    "ProjectClearDataResult": "project_clear_data_result",
     "ProjectFolderRequest": "project_folder_request",
     "ProjectManifestRequest": "project_manifest_request",
     "ProjectPackFolderRequest": "project_pack_folder_request",

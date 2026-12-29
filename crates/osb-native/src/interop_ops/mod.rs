@@ -169,6 +169,10 @@ pub(crate) fn dispatch_binary(operation_id: u32, request: &[u8]) -> Option<Strin
         OP_PROJECT_OPEN => {
             typed_dispatch::<osb_api::project::ProjectFolderRequest>(request, "Project.open")
         }
+        OP_PROJECT_CLEAR_DATA => typed_dispatch::<osb_api::project::ProjectClearDataRequest>(
+            request,
+            "Project.clearData",
+        ),
         OP_PROJECT_PARSE_MANIFEST => {
             typed_dispatch::<osb_api::TextRequest>(request, "Project.parseManifest")
         }
@@ -231,6 +235,7 @@ pub(crate) fn dispatch(op: &str, value: &Value) -> Option<String> {
         "Project.packFolder" => project::project_pack_folder(value),
         "Project.unpackFolder" => project::project_unpack_folder(value),
         "Project.open" => project::project_open(value),
+        "Project.clearData" => project::project_clear_data(value),
         "Project.parseManifest" => project::project_parse_manifest(value),
         "Project.writeManifest" => project::project_write_manifest(value),
         "Project.setExtension" => project::project_set_extension(value),

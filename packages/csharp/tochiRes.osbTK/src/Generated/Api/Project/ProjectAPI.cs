@@ -29,6 +29,26 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
+        /// Delete the rows of every table in a project&#39;s database except those in &#x60;keep&#x60;, then compact the file. The tables stay.
+        /// </summary>
+        /// <remarks>
+        /// Delete the rows of every table in a project&#39;s database except those in &#x60;keep&#x60;, then compact the file. The tables stay.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="projectClearDataRequest"></param>
+        /// <returns>ProjectClearDataResult</returns>
+        ProjectClearDataResult ClearData(ProjectClearDataRequest projectClearDataRequest);
+
+        /// <summary>
+        /// Delete the rows of every table in a project&#39;s database except those in &#x60;keep&#x60;, then compact the file. The tables stay.
+        /// </summary>
+        /// <remarks>
+        /// Delete the rows of every table in a project&#39;s database except those in &#x60;keep&#x60;, then compact the file. The tables stay.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="projectClearDataRequest"></param>
+        /// <returns>ApiResponse of ProjectClearDataResult</returns>
+        /// <summary>
         /// List a project archive&#39;s entries without extracting them.
         /// </summary>
         /// <remarks>
@@ -237,6 +257,28 @@ namespace tochiRes.osbTK.Api
     public interface IProjectAPIAsync : IApiAccessor
     {
         #region Asynchronous Operations
+        /// <summary>
+        /// Delete the rows of every table in a project&#39;s database except those in &#x60;keep&#x60;, then compact the file. The tables stay.
+        /// </summary>
+        /// <remarks>
+        /// Delete the rows of every table in a project&#39;s database except those in &#x60;keep&#x60;, then compact the file. The tables stay.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="projectClearDataRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ProjectClearDataResult</returns>
+        System.Threading.Tasks.Task<ProjectClearDataResult> ClearDataAsync(ProjectClearDataRequest projectClearDataRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Delete the rows of every table in a project&#39;s database except those in &#x60;keep&#x60;, then compact the file. The tables stay.
+        /// </summary>
+        /// <remarks>
+        /// Delete the rows of every table in a project&#39;s database except those in &#x60;keep&#x60;, then compact the file. The tables stay.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="projectClearDataRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ProjectClearDataResult)</returns>
         /// <summary>
         /// List a project archive&#39;s entries without extracting them.
         /// </summary>
@@ -668,6 +710,123 @@ namespace tochiRes.osbTK.Api
                 return _exceptionFactory;
             }
             set { _exceptionFactory = value; }
+        }
+
+        /// <summary>
+        /// Delete the rows of every table in a project&#39;s database except those in &#x60;keep&#x60;, then compact the file. The tables stay. Delete the rows of every table in a project&#39;s database except those in &#x60;keep&#x60;, then compact the file. The tables stay.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="projectClearDataRequest"></param>
+        /// <returns>ProjectClearDataResult</returns>
+        public ProjectClearDataResult ClearData(ProjectClearDataRequest projectClearDataRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ProjectClearDataResult> localVarResponse = _ClearDataWithHttpInfo(projectClearDataRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Delete the rows of every table in a project&#39;s database except those in &#x60;keep&#x60;, then compact the file. The tables stay. Delete the rows of every table in a project&#39;s database except those in &#x60;keep&#x60;, then compact the file. The tables stay.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="projectClearDataRequest"></param>
+        /// <returns>ApiResponse of ProjectClearDataResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ProjectClearDataResult> _ClearDataWithHttpInfo(ProjectClearDataRequest projectClearDataRequest)
+        {
+            // verify the required parameter 'projectClearDataRequest' is set
+            if (projectClearDataRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'projectClearDataRequest' when calling ProjectAPI->ClearData");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = projectClearDataRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ProjectClearDataResult>("/bridge/Project.clearData", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ClearData", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Delete the rows of every table in a project&#39;s database except those in &#x60;keep&#x60;, then compact the file. The tables stay. Delete the rows of every table in a project&#39;s database except those in &#x60;keep&#x60;, then compact the file. The tables stay.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="projectClearDataRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ProjectClearDataResult</returns>
+        public async System.Threading.Tasks.Task<ProjectClearDataResult> ClearDataAsync(ProjectClearDataRequest projectClearDataRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ProjectClearDataResult> localVarResponse = await _ClearDataWithHttpInfoAsync(projectClearDataRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Delete the rows of every table in a project&#39;s database except those in &#x60;keep&#x60;, then compact the file. The tables stay. Delete the rows of every table in a project&#39;s database except those in &#x60;keep&#x60;, then compact the file. The tables stay.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="projectClearDataRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ProjectClearDataResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ProjectClearDataResult>> _ClearDataWithHttpInfoAsync(ProjectClearDataRequest projectClearDataRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'projectClearDataRequest' is set
+            if (projectClearDataRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'projectClearDataRequest' when calling ProjectAPI->ClearData");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = projectClearDataRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ProjectClearDataResult>("/bridge/Project.clearData", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ClearData", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
         }
 
         /// <summary>

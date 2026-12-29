@@ -37,6 +37,16 @@ import {
     ProjectBytesRequestToWire,
 } from '../../models/index';
 import {
+    type ProjectClearDataRequest,
+    ProjectClearDataRequestFromWire,
+    ProjectClearDataRequestToWire,
+} from '../../models/index';
+import {
+    type ProjectClearDataResult,
+    ProjectClearDataResultFromWire,
+    ProjectClearDataResultToWire,
+} from '../../models/index';
+import {
     type ProjectFolderRequest,
     ProjectFolderRequestFromWire,
     ProjectFolderRequestToWire,
@@ -92,6 +102,34 @@ import {
  */
 export class ProjectAPI {
     constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
+
+    /**
+     * Delete the rows of every table in a project\'s database except those in `keep`, then compact the file. The tables stay.
+     * @summary Delete the rows of every table in a project\'s database except those in `keep`, then compact the file. The tables stay.
+     * @param projectClearDataRequest 
+     */
+    clearData(
+        projectClearDataRequest: ProjectClearDataRequest
+    ): ProjectClearDataResult {
+        if (projectClearDataRequest == null) {
+            throw new runtime.RequiredError(
+                'projectClearDataRequest',
+                'Required parameter "projectClearDataRequest" was null or undefined when calling clearData().'
+            );
+        }
+
+        const requestParameters = { projectClearDataRequest: projectClearDataRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Project.clearData`,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: ProjectClearDataRequestToWire(projectClearDataRequest),
+            onProgress: (projectClearDataRequest as { onProgress?: (event: any) => void } | null | undefined)?.onProgress,
+        });
+        return ProjectClearDataResultFromWire(response.json());
+    }
 
     /**
      * List a project archive\'s entries without extracting them.
