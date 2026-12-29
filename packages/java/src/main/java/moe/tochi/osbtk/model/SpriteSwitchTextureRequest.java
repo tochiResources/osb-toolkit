@@ -297,8 +297,16 @@ public class SpriteSwitchTextureRequest {
            @Override
            public SpriteSwitchTextureRequest read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
-             validateJsonElement(jsonElement);
-             return thisAdapter.fromJsonTree(jsonElement);
+             // Only the outermost read validates: the check covers the whole subtree.
+             boolean outermost = moe.tochi.osbtk.ReadValidation.enter();
+             try {
+               if (outermost) {
+                 validateJsonElement(jsonElement);
+               }
+               return thisAdapter.fromJsonTree(jsonElement);
+             } finally {
+               moe.tochi.osbtk.ReadValidation.exit();
+             }
            }
 
        }.nullSafe();

@@ -124,6 +124,23 @@ public class CommandValue extends AbstractOpenApiSchema {
                 public CommandValue read(JsonReader in) throws IOException {
                     Object deserialized = null;
                     JsonElement jsonElement = elementAdapter.read(in);
+                    // The `kind` value names the branch: decode only that one.
+                    if (jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("kind")) {
+                        switch (jsonElement.getAsJsonObject().get("kind").getAsString()) {
+                            case "scalar":
+                                return new CommandValue(adapterCommandValueScalar.fromJsonTree(jsonElement));
+                            case "vector2":
+                                return new CommandValue(adapterCommandValueVector2.fromJsonTree(jsonElement));
+                            case "color":
+                                return new CommandValue(adapterCommandValueColor.fromJsonTree(jsonElement));
+                            case "parameter":
+                                return new CommandValue(adapterCommandValueParameter.fromJsonTree(jsonElement));
+                            case "none":
+                                return new CommandValue(adapterCommandValueNone.fromJsonTree(jsonElement));
+                            default:
+                                break;
+                        }
+                    }
 
                     int match = 0;
                     ArrayList<String> errorMessages = new ArrayList<>();
@@ -369,6 +386,28 @@ public class CommandValue extends AbstractOpenApiSchema {
 
 
     public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+        // The `kind` value names the branch: validate only that one.
+        if (jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("kind")) {
+            switch (jsonElement.getAsJsonObject().get("kind").getAsString()) {
+                case "scalar":
+                    CommandValueScalar.validateJsonElement(jsonElement);
+                    return;
+                case "vector2":
+                    CommandValueVector2.validateJsonElement(jsonElement);
+                    return;
+                case "color":
+                    CommandValueColor.validateJsonElement(jsonElement);
+                    return;
+                case "parameter":
+                    CommandValueParameter.validateJsonElement(jsonElement);
+                    return;
+                case "none":
+                    CommandValueNone.validateJsonElement(jsonElement);
+                    return;
+                default:
+                    break;
+            }
+        }
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();

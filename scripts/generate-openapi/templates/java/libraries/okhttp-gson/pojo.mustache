@@ -563,34 +563,42 @@ public class {{classname}} {{#parent}}extends {{{.}}} {{/parent}}{{^parent}}{{#v
            @Override
            public {{classname}} read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
-             validateJsonElement(jsonElement);
-             {{#isAdditionalPropertiesTrue}}
-             JsonObject jsonObj = jsonElement.getAsJsonObject();
-             // store additional fields in the deserialized instance
-             {{classname}} instance = thisAdapter.fromJsonTree(jsonObj);
-             for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
-               if (!openapiFields.contains(entry.getKey())) {
-                 if (entry.getValue().isJsonPrimitive()) { // primitive type
-                   if (entry.getValue().getAsJsonPrimitive().isString())
-                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsString());
-                   else if (entry.getValue().getAsJsonPrimitive().isNumber())
-                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsNumber());
-                   else if (entry.getValue().getAsJsonPrimitive().isBoolean())
-                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsBoolean());
-                   else
-                     throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` has unknown primitive type. Value: %s", entry.getKey(), entry.getValue().toString()));
-                 } else if (entry.getValue().isJsonArray()) {
-                     instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), List.class));
-                 } else { // JSON object
-                     instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), HashMap.class));
+             // Only the outermost read validates: the check covers the whole subtree.
+             boolean outermost = {{invokerPackage}}.ReadValidation.enter();
+             try {
+               if (outermost) {
+                 validateJsonElement(jsonElement);
+               }
+               {{#isAdditionalPropertiesTrue}}
+               JsonObject jsonObj = jsonElement.getAsJsonObject();
+               // store additional fields in the deserialized instance
+               {{classname}} instance = thisAdapter.fromJsonTree(jsonObj);
+               for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
+                 if (!openapiFields.contains(entry.getKey())) {
+                   if (entry.getValue().isJsonPrimitive()) { // primitive type
+                     if (entry.getValue().getAsJsonPrimitive().isString())
+                       instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsString());
+                     else if (entry.getValue().getAsJsonPrimitive().isNumber())
+                       instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsNumber());
+                     else if (entry.getValue().getAsJsonPrimitive().isBoolean())
+                       instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsBoolean());
+                     else
+                       throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` has unknown primitive type. Value: %s", entry.getKey(), entry.getValue().toString()));
+                   } else if (entry.getValue().isJsonArray()) {
+                       instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), List.class));
+                   } else { // JSON object
+                       instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), HashMap.class));
+                   }
                  }
                }
+               return instance;
+               {{/isAdditionalPropertiesTrue}}
+               {{^isAdditionalPropertiesTrue}}
+               return thisAdapter.fromJsonTree(jsonElement);
+               {{/isAdditionalPropertiesTrue}}
+             } finally {
+               {{invokerPackage}}.ReadValidation.exit();
              }
-             return instance;
-             {{/isAdditionalPropertiesTrue}}
-             {{^isAdditionalPropertiesTrue}}
-             return thisAdapter.fromJsonTree(jsonElement);
-             {{/isAdditionalPropertiesTrue}}
            }
 
        }.nullSafe();

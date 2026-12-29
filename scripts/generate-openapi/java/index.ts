@@ -12,7 +12,7 @@ import { join } from 'node:path';
 
 import { emitJavaClient } from '../osb_client';
 import { runGenerator, targets, templateDir } from '../shared';
-import { annotateAllOfInheritance } from '../spec-extensions';
+import { annotateAllOfInheritance, annotateOneOfDispatch } from '../spec-extensions';
 
 /** Generates the Java SDK (models + one API class per tag + supporting files). */
 const JAVA_MATH_MODELS = [
@@ -29,6 +29,7 @@ const JAVA_MATH_MODELS = [
 function annotateJavaSpec(document: any): void {
     const schemas = document.components?.schemas ?? {};
     annotateAllOfInheritance(document);
+    annotateOneOfDispatch(document);
 
     const flatten = (
         schema: any,

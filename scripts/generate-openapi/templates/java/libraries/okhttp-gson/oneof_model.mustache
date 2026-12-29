@@ -121,6 +121,32 @@ public class {{classname}} extends AbstractOpenApiSchema{{#vendorExtensions.x-im
                 public {{classname}} read(JsonReader in) throws IOException {
                     Object deserialized = null;
                     JsonElement jsonElement = elementAdapter.read(in);
+{{#vendorExtensions.x-osbtk-oneof-tag}}
+                    // The `{{{property}}}` value names the branch: decode only that one.
+                    if (jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("{{{property}}}")) {
+                        switch (jsonElement.getAsJsonObject().get("{{{property}}}").getAsString()) {
+                        {{#branches}}
+                            case "{{{tag}}}":
+                                return new {{classname}}(adapter{{{model}}}.fromJsonTree(jsonElement));
+                        {{/branches}}
+                            default:
+                                break;
+                        }
+                    }
+{{/vendorExtensions.x-osbtk-oneof-tag}}
+{{#vendorExtensions.x-osbtk-oneof-keyed}}
+{{#-first}}
+                    // The object's single key names the branch: decode only that one.
+                    if (jsonElement.isJsonObject() && jsonElement.getAsJsonObject().size() == 1) {
+                        JsonObject keyed = jsonElement.getAsJsonObject();
+{{/-first}}
+                        if (keyed.has("{{{key}}}")) {
+                            return new {{classname}}(adapter{{{model}}}.fromJsonTree(jsonElement));
+                        }
+{{#-last}}
+                    }
+{{/-last}}
+{{/vendorExtensions.x-osbtk-oneof-keyed}}
 
                     {{#useOneOfDiscriminatorLookup}}
                     {{#discriminator}}
@@ -392,6 +418,34 @@ public class {{classname}} extends AbstractOpenApiSchema{{#vendorExtensions.x-im
 {{>javaCommandValueFactories}}
 {{/vendorExtensions.x-osbtk-java-command-factories}}
     public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+{{#vendorExtensions.x-osbtk-oneof-tag}}
+        // The `{{{property}}}` value names the branch: validate only that one.
+        if (jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("{{{property}}}")) {
+            switch (jsonElement.getAsJsonObject().get("{{{property}}}").getAsString()) {
+            {{#branches}}
+                case "{{{tag}}}":
+                    {{{model}}}.validateJsonElement(jsonElement);
+                    return;
+            {{/branches}}
+                default:
+                    break;
+            }
+        }
+{{/vendorExtensions.x-osbtk-oneof-tag}}
+{{#vendorExtensions.x-osbtk-oneof-keyed}}
+{{#-first}}
+        // The object's single key names the branch: validate only that one.
+        if (jsonElement.isJsonObject() && jsonElement.getAsJsonObject().size() == 1) {
+            JsonObject keyed = jsonElement.getAsJsonObject();
+{{/-first}}
+            if (keyed.has("{{{key}}}")) {
+                {{{model}}}.validateJsonElement(jsonElement);
+                return;
+            }
+{{#-last}}
+        }
+{{/-last}}
+{{/vendorExtensions.x-osbtk-oneof-keyed}}
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();

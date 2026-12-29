@@ -135,6 +135,25 @@ public class SpriteOrientation extends AbstractOpenApiSchema {
                 public SpriteOrientation read(JsonReader in) throws IOException {
                     Object deserialized = null;
                     JsonElement jsonElement = elementAdapter.read(in);
+                    // The `mode` value names the branch: decode only that one.
+                    if (jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("mode")) {
+                        switch (jsonElement.getAsJsonObject().get("mode").getAsString()) {
+                            case "legacy":
+                                return new SpriteOrientation(adapterSpriteOrientationLegacy.fromJsonTree(jsonElement));
+                            case "autoFlip":
+                                return new SpriteOrientation(adapterSpriteOrientationAutoFlip.fromJsonTree(jsonElement));
+                            case "free":
+                                return new SpriteOrientation(adapterSpriteOrientationFree.fromJsonTree(jsonElement));
+                            case "mesh":
+                                return new SpriteOrientation(adapterSpriteOrientationMesh.fromJsonTree(jsonElement));
+                            case "billboard":
+                                return new SpriteOrientation(adapterSpriteOrientationBillboard.fromJsonTree(jsonElement));
+                            case "hybrid":
+                                return new SpriteOrientation(adapterSpriteOrientationHybrid.fromJsonTree(jsonElement));
+                            default:
+                                break;
+                        }
+                    }
 
                     int match = 0;
                     ArrayList<String> errorMessages = new ArrayList<>();
@@ -384,6 +403,31 @@ public class SpriteOrientation extends AbstractOpenApiSchema {
      * @throws IOException if the JSON Element is invalid with respect to SpriteOrientation
      */
     public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+        // The `mode` value names the branch: validate only that one.
+        if (jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("mode")) {
+            switch (jsonElement.getAsJsonObject().get("mode").getAsString()) {
+                case "legacy":
+                    SpriteOrientationLegacy.validateJsonElement(jsonElement);
+                    return;
+                case "autoFlip":
+                    SpriteOrientationAutoFlip.validateJsonElement(jsonElement);
+                    return;
+                case "free":
+                    SpriteOrientationFree.validateJsonElement(jsonElement);
+                    return;
+                case "mesh":
+                    SpriteOrientationMesh.validateJsonElement(jsonElement);
+                    return;
+                case "billboard":
+                    SpriteOrientationBillboard.validateJsonElement(jsonElement);
+                    return;
+                case "hybrid":
+                    SpriteOrientationHybrid.validateJsonElement(jsonElement);
+                    return;
+                default:
+                    break;
+            }
+        }
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();

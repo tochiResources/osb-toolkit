@@ -108,6 +108,19 @@ public class BakedValue extends AbstractOpenApiSchema {
                 public BakedValue read(JsonReader in) throws IOException {
                     Object deserialized = null;
                     JsonElement jsonElement = elementAdapter.read(in);
+                    // The `kind` value names the branch: decode only that one.
+                    if (jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("kind")) {
+                        switch (jsonElement.getAsJsonObject().get("kind").getAsString()) {
+                            case "scalar":
+                                return new BakedValue(adapterBakedValueScalar.fromJsonTree(jsonElement));
+                            case "vector2":
+                                return new BakedValue(adapterBakedValueVector2.fromJsonTree(jsonElement));
+                            case "color":
+                                return new BakedValue(adapterBakedValueColor.fromJsonTree(jsonElement));
+                            default:
+                                break;
+                        }
+                    }
 
                     int match = 0;
                     ArrayList<String> errorMessages = new ArrayList<>();
@@ -267,6 +280,22 @@ public class BakedValue extends AbstractOpenApiSchema {
      * @throws IOException if the JSON Element is invalid with respect to BakedValue
      */
     public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+        // The `kind` value names the branch: validate only that one.
+        if (jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("kind")) {
+            switch (jsonElement.getAsJsonObject().get("kind").getAsString()) {
+                case "scalar":
+                    BakedValueScalar.validateJsonElement(jsonElement);
+                    return;
+                case "vector2":
+                    BakedValueVector2.validateJsonElement(jsonElement);
+                    return;
+                case "color":
+                    BakedValueColor.validateJsonElement(jsonElement);
+                    return;
+                default:
+                    break;
+            }
+        }
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();

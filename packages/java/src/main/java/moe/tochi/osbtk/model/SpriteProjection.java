@@ -115,6 +115,21 @@ public class SpriteProjection extends AbstractOpenApiSchema {
                 public SpriteProjection read(JsonReader in) throws IOException {
                     Object deserialized = null;
                     JsonElement jsonElement = elementAdapter.read(in);
+                    // The `mode` value names the branch: decode only that one.
+                    if (jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("mode")) {
+                        switch (jsonElement.getAsJsonObject().get("mode").getAsString()) {
+                            case "affine":
+                                return new SpriteProjection(adapterSpriteProjectionAffine.fromJsonTree(jsonElement));
+                            case "strips":
+                                return new SpriteProjection(adapterSpriteProjectionStrips.fromJsonTree(jsonElement));
+                            case "grid":
+                                return new SpriteProjection(adapterSpriteProjectionGrid.fromJsonTree(jsonElement));
+                            case "adaptive":
+                                return new SpriteProjection(adapterSpriteProjectionAdaptive.fromJsonTree(jsonElement));
+                            default:
+                                break;
+                        }
+                    }
 
                     int match = 0;
                     ArrayList<String> errorMessages = new ArrayList<>();
@@ -304,6 +319,25 @@ public class SpriteProjection extends AbstractOpenApiSchema {
      * @throws IOException if the JSON Element is invalid with respect to SpriteProjection
      */
     public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+        // The `mode` value names the branch: validate only that one.
+        if (jsonElement.isJsonObject() && jsonElement.getAsJsonObject().has("mode")) {
+            switch (jsonElement.getAsJsonObject().get("mode").getAsString()) {
+                case "affine":
+                    SpriteProjectionAffine.validateJsonElement(jsonElement);
+                    return;
+                case "strips":
+                    SpriteProjectionStrips.validateJsonElement(jsonElement);
+                    return;
+                case "grid":
+                    SpriteProjectionGrid.validateJsonElement(jsonElement);
+                    return;
+                case "adaptive":
+                    SpriteProjectionAdaptive.validateJsonElement(jsonElement);
+                    return;
+                default:
+                    break;
+            }
+        }
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();

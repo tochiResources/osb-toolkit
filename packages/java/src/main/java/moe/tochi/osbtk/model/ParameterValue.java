@@ -107,6 +107,19 @@ public class ParameterValue extends AbstractOpenApiSchema {
                 public ParameterValue read(JsonReader in) throws IOException {
                     Object deserialized = null;
                     JsonElement jsonElement = elementAdapter.read(in);
+                    // The object's single key names the branch: decode only that one.
+                    if (jsonElement.isJsonObject() && jsonElement.getAsJsonObject().size() == 1) {
+                        JsonObject keyed = jsonElement.getAsJsonObject();
+                        if (keyed.has("flipHorizontal")) {
+                            return new ParameterValue(adapterParameterValueFlipHorizontal.fromJsonTree(jsonElement));
+                        }
+                        if (keyed.has("flipVertical")) {
+                            return new ParameterValue(adapterParameterValueFlipVertical.fromJsonTree(jsonElement));
+                        }
+                        if (keyed.has("additive")) {
+                            return new ParameterValue(adapterParameterValueAdditive.fromJsonTree(jsonElement));
+                        }
+                    }
 
                     int match = 0;
                     ArrayList<String> errorMessages = new ArrayList<>();
@@ -266,6 +279,22 @@ public class ParameterValue extends AbstractOpenApiSchema {
      * @throws IOException if the JSON Element is invalid with respect to ParameterValue
      */
     public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+        // The object's single key names the branch: validate only that one.
+        if (jsonElement.isJsonObject() && jsonElement.getAsJsonObject().size() == 1) {
+            JsonObject keyed = jsonElement.getAsJsonObject();
+            if (keyed.has("flipHorizontal")) {
+                ParameterValueFlipHorizontal.validateJsonElement(jsonElement);
+                return;
+            }
+            if (keyed.has("flipVertical")) {
+                ParameterValueFlipVertical.validateJsonElement(jsonElement);
+                return;
+            }
+            if (keyed.has("additive")) {
+                ParameterValueAdditive.validateJsonElement(jsonElement);
+                return;
+            }
+        }
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();
