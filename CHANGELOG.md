@@ -1,8 +1,20 @@
 # Changelog
 
-## 0.21.4 (December 2026)
+## 0.21.5 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>CI</summary>
+
+- Set up Python and install the Python SDK dependencies before `test:python` ([#40b3380](https://github.com/tochiResources/osb-toolkit/commit/40b3380) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.21.4 (December 2026)
 
 <details>
 <summary>Bug fixes</summary>
@@ -11,9 +23,6 @@
 - Keep the storyboard alive in the `osb_client` test instead of reading a dangling reference ([#e23cf38](https://github.com/tochiResources/osb-toolkit/commit/e23cf38) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.21.3 (December 2026)
 
