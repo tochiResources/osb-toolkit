@@ -1,3 +1,4 @@
+use super::ae_loops::fold_loop_expressions;
 #[allow(unused_imports)]
 use super::*;
 use crate::after_effects::{
@@ -721,99 +722,6 @@ fn audio_volume(layer: &AeLayer) -> f64 {
     } else {
         (100.0 * 10f64.powf(decibels / 20.0)).clamp(0.0, 100.0)
     }
-}
-
-/// Tags the transform property expressions the AEP builder writes to replay a
-/// storyboard loop (`L` group): `// AeToOsb.loop [[start,period,end],...]`
-/// in storyboard milliseconds, the first iteration keyed from `start`.
-pub const LOOP_EXPRESSION_TAG: &str = "// AeToOsb.loop";
-
-/// The loop windows (`[first iteration start, period, end]`, ms) of an
-/// expression tagged [`LOOP_EXPRESSION_TAG`], or `None` for any other source.
-pub fn loop_expression_windows(source: &str) -> Option<Vec<[f64; 3]>> {
-    let header = source.trim_start().lines().next()?;
-    let list = header.strip_prefix(LOOP_EXPRESSION_TAG)?.trim();
-    let windows: Vec<[f64; 3]> = serde_json::from_str(list).ok()?;
-    let valid = windows
-        .iter()
-        .all(|[start, span, end]| start.is_finite() && *span > 0.0 && end > start);
-    (valid && !windows.is_empty()).then_some(windows)
-}
-
-/// The command kinds a transform property's expression drives.
-fn loop_expression_kinds(property: &str) -> &'static [CommandType] {
-    let property = property.to_ascii_lowercase();
-    if property.contains("position") {
-        &[CommandType::Move, CommandType::MoveX, CommandType::MoveY]
-    } else if property.contains("scale") {
-        &[CommandType::Scale, CommandType::ScaleVec]
-    } else if property.contains("rotat") {
-        &[CommandType::Rotate]
-    } else if property.contains("opacity") {
-        &[CommandType::Fade]
-    } else {
-        &[]
-    }
-}
-
-/// Folds the keyed first iteration of each loop the AEP builder kept as a
-/// [`LOOP_EXPRESSION_TAG`] expression back into an `L` group, so a storyboard
-/// round-trips through After Effects with its loops intact. Channels sharing a
-/// window share one group.
-fn fold_loop_expressions(sprite: &mut OsbSprite, layer: &AeLayer) {
-    // Keys are snapped to composition frames; allow half a 30 fps frame.
-    const TOLERANCE: f64 = 17.0;
-    let mut groups: Vec<([f64; 3], Vec<CommandType>)> = Vec::new();
-    for expression in &layer.expressions {
-        let Some(windows) = loop_expression_windows(&expression.source) else {
-            continue;
-        };
-        let property = expression
-            .match_name
-            .as_deref()
-            .unwrap_or(expression.property.as_str());
-        let kinds = loop_expression_kinds(property);
-        for window in windows {
-            match groups.iter_mut().find(|(existing, _)| {
-                existing
-                    .iter()
-                    .zip(&window)
-                    .all(|(a, b)| (a - b).abs() < 1e-6)
-            }) {
-                Some((_, existing)) => existing.extend_from_slice(kinds),
-                None => groups.push((window, kinds.to_vec())),
-            }
-        }
-    }
-    for ([start, span, end], kinds) in groups {
-        let count = ((end - start) / span).round().max(1.0) as i32;
-        let mut group = crate::storyboarding::Loop::new(start, end, count, OsbLoopType::LoopOnce);
-        for kind in kinds {
-            let Some(commands) = sprite.commands_mut().get_mut(&kind) else {
-                continue;
-            };
-            let (inside, outside): (Vec<_>, Vec<_>) = commands.drain(..).partition(|command| {
-                command.start_time >= start - TOLERANCE
-                    && command.end_time <= start + span + TOLERANCE
-            });
-            *commands = outside;
-            for mut command in inside {
-                command.start_time = (command.start_time - start).max(0.0);
-                command.end_time = (command.end_time - start).max(command.start_time);
-                group.commands_mut().entry(kind).or_default().push(command);
-            }
-        }
-        if group
-            .commands()
-            .values()
-            .any(|commands| !commands.is_empty())
-        {
-            sprite.push_loop(group);
-        }
-    }
-    sprite
-        .commands_mut()
-        .retain(|_, commands| !commands.is_empty());
 }
 
 /// The loop mode encoded by a sequence layer's Time Remapping expression.

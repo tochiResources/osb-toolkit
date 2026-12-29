@@ -209,10 +209,16 @@ mod ae_camera;
 mod ae_filter;
 mod ae_frames;
 mod ae_generators;
+mod ae_loops;
+#[cfg(test)]
+mod ae_loops_tests;
 mod ae_paths;
 pub use ae_generators::AeGeneratorEffectMode;
 mod ae_projection;
 mod ae_warp;
 mod after_effects;
+pub use ae_loops::{
+    is_cycle_loop_out, is_loop_expression, loop_expression_windows, LOOP_EXPRESSION_TAG,
+};
 pub use ae_projection::AeProjectionMode;
 pub use after_effects::*;

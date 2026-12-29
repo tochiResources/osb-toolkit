@@ -124,7 +124,9 @@ fn host_project() -> AeProject {
     let mut looping = layer(11, "Loop");
     looping.end_time = 2000.0;
     looping.channels = vec![channel("opacity", "", &[(0.0, 0.0), (1000.0, 1.0)])];
-    looping.expressions = vec![expression("opacity", "loopOut(\"cycle\")")];
+    // A bare `loopOut("cycle")` folds into an `L` group instead of being sampled
+    // (see `import::ae_loops`), so wrap it to exercise the engine's evaluation.
+    looping.expressions = vec![expression("opacity", "var v = loopOut(\"cycle\"); v")];
 
     let mut disabled = layer(12, "Disabled");
     disabled.channels = vec![channel("opacity", "", &[(0.0, 0.25)])];

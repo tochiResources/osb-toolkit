@@ -794,7 +794,7 @@ pub fn bake_ae_expressions(
                     continue;
                 }
                 // Loop replays fold back into `L` groups when the layer bakes.
-                if crate::import::loop_expression_windows(&expression.source).is_some() {
+                if crate::import::is_loop_expression(&expression.source) {
                     continue;
                 }
                 let mut mark_disabled = true;
