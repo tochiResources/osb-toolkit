@@ -15,13 +15,13 @@ function Stop-BuildTelemetry {
         Stop-Process -Force -ErrorAction SilentlyContinue
 }
 trap { Stop-BuildTelemetry; break }
-$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
-$out = Join-Path $PSScriptRoot "test\build"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "../..")).Path
+$out = Join-Path $PSScriptRoot "test/build"
 New-Item -ItemType Directory -Force $out | Out-Null
 
 $cargoProfile = if ($Release) { "release" } else { "debug" }
 $libraryName = if ($IsWindows -or $env:OS -eq "Windows_NT") { "osb_native.dll" } else { "libosb_native.so" }
-$nativeLibrary = Join-Path $root "target\$cargoProfile\$libraryName"
+$nativeLibrary = Join-Path $root "target/$cargoProfile/$libraryName"
 if (-not (Test-Path $nativeLibrary)) {
     $cargoArgs = @("build", "-p", "osb-native")
     if ($Release) { $cargoArgs += "--release" }
@@ -30,8 +30,8 @@ if (-not (Test-Path $nativeLibrary)) {
 }
 $env:OSBTK_NATIVE_LIB = $nativeLibrary
 
-$isWindows = $IsWindows -or $env:OS -eq "Windows_NT"
-if ($isWindows) {
+$onWindows = $IsWindows -or $env:OS -eq "Windows_NT"
+if ($onWindows) {
     $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
     $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
     if (-not $vs) { throw "MSVC (VC.Tools.x86.x64) not found via vswhere" }
@@ -43,9 +43,9 @@ if ($isWindows) {
 }
 
 foreach ($name in @("main", "sdk", "osb_client")) {
-    $source = Join-Path $PSScriptRoot "test\$name.cpp"
+    $source = Join-Path $PSScriptRoot "test/$name.cpp"
     $exe = Join-Path $out "osbtk_cpp_$name.exe"
-    if ($isWindows) {
+    if ($onWindows) {
         $command = "call `"$devcmd`" -arch=x64 -no_logo >nul && cl /nologo /std:c++17 /EHsc /I `"$PSScriptRoot`" `"$source`" /Fe:`"$exe`""
         cmd /c $command
     } else {

@@ -43,7 +43,7 @@
         "clean:partial": "tsx scripts/clean.ts --partial",
         "test:csharp": "tsx scripts/ensure-native.ts && MSBUILDDISABLENODEREUSE=1 dotnet test packages/csharp/tochiRes.osbTK.Native.Tests -c Release",
         "test:sdk": "tsx scripts/ensure-native.ts && MSBUILDDISABLENODEREUSE=1 dotnet test packages/csharp/tochiRes.osbTK.Tests -c Release",
-        "test:cpp": "tsx scripts/ensure-native.ts && powershell -NoProfile -File packages/cpp/build.ps1",
+        "test:cpp": "tsx scripts/ensure-native.ts && pwsh -NoProfile -File packages/cpp/build.ps1",
         "test:python": "tsx scripts/ensure-native.ts && python -m unittest discover -s packages/python/tests -t packages/python",
         "test:go": "tsx scripts/ensure-native.ts && cd packages/go && go test ./...",
         "test:java": "tsx scripts/ensure-native.ts && mvn -B -f packages/java/pom.xml test",
