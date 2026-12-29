@@ -3,7 +3,7 @@
     "provider": "node",
     "steps": {
         "build": {
-            "commands": ["CI= yarn docs:build"]
+            "commands": ["yarn docs:build"]
         }
     },
     "deploy": {
