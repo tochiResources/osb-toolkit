@@ -1,8 +1,21 @@
 # Changelog
 
-## 0.19.3 (December 2026)
+## 0.19.4 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Tests</summary>
+
+#### Js
+- Accept any `@deltabox/toolchain` version in the catalog layout test ([#8c1bcbb](https://github.com/tochiResources/osb-toolkit/commit/8c1bcbb) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.19.3 (December 2026)
 
 <details>
 <summary>Chores</summary>
@@ -11,9 +24,6 @@
 - Regenerate the SDK clients and reference for `0.20.1` ([#397593b](https://github.com/tochiResources/osb-toolkit/commit/397593b) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.19.2 (December 2026)
 

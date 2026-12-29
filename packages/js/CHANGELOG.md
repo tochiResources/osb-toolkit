@@ -1,8 +1,21 @@
 # Changelog
 
-## 0.20.0 (December 2026)
+## 0.20.1 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Tests</summary>
+
+#### Js
+- Accept any `@deltabox/toolchain` version in the catalog layout test ([#8c1bcbb](https://github.com/tochiResources/osb-toolkit/commit/8c1bcbb) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.20.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -14,9 +27,6 @@
 - Add `Project.clearData` to drop the stored project rows while keeping settings ([#d6e02ce](https://github.com/tochiResources/osb-toolkit/commit/d6e02ce) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.19.1 (December 2026)
 
