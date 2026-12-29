@@ -489,6 +489,6 @@ pub use expressions::{
 pub mod keyframes;
 mod native_effects;
 pub use native_effects::{
-    apply_native_effect_channels, has_native_fill_animation, is_native_fill_effect,
-    prepare_raster_layer,
+    apply_native_effect_channels, has_native_fill_animation, is_command_only_effect,
+    is_native_fill_effect, prepare_raster_layer,
 };

@@ -1853,3 +1853,5 @@ fn ae_bake_detects_repeating_command_loops_and_option_disables_it() {
     assert!(sprite.loops().is_empty(), "{sprite:?}");
     assert_eq!(sprite.commands()[&CommandType::Fade].len(), 5);
 }
+
+mod colour;

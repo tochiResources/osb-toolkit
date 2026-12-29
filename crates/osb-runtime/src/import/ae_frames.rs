@@ -65,7 +65,13 @@ pub(super) fn adjustment_layers<'a>(comp: &'a AeItem, layer: &AeLayer) -> Vec<&'
 }
 
 pub(super) fn has_active_effects(comp: &AeItem, layer: &AeLayer) -> bool {
-    enabled_effects(layer)
+    // An adjustment layer's colour effect tints what is below it, so only the
+    // layer's own command-only effects are skipped.
+    (layer.effects_enabled
+        && layer
+            .effects
+            .iter()
+            .any(|effect| effect.enabled && !crate::after_effects::is_command_only_effect(effect)))
         || adjustment_layers(comp, layer)
             .iter()
             .any(|adjustment| enabled_effects(adjustment))

@@ -404,6 +404,36 @@ fn combine_opacity(base: Option<&AeChannel>, fill: &AeChannel) -> AeChannel {
     }
 }
 
+/// Whether an effect is fully expressed by the layer's colour commands, so it
+/// needs no rendered texture: a Gamma/Pedestal/Gain colour alias with default
+/// gamma, pedestal and black stretch only multiplies each channel, which is
+/// exactly what the osu! `C` command does.
+pub fn is_command_only_effect(effect: &AeEffect) -> bool {
+    if !(is_gamma_gain(effect) && is_native_fill_effect(effect) && effect_native_animated(effect)) {
+        return false;
+    }
+    let Some(params) = effect.params.as_ref().and_then(Value::as_object) else {
+        return true;
+    };
+    params.iter().all(|(key, value)| {
+        let default = match key.rsplit('-').next().unwrap_or("") {
+            "0001" | "0002" | "0005" | "0008" => 1.0,
+            "0003" | "0006" | "0009" => 0.0,
+            _ => return true,
+        };
+        let at_default = |value: &Value| {
+            value
+                .as_f64()
+                .or_else(|| value.get("value").and_then(Value::as_f64))
+                .is_none_or(|number| (number - default).abs() <= 1e-9)
+        };
+        match value {
+            Value::Array(keys) => keys.iter().all(at_default),
+            other => at_default(other),
+        }
+    })
+}
+
 /// Whether the layer has an animated native Fill effect that will be represented
 /// through channels instead of rasterized frames.
 pub fn has_native_fill_animation(layer: &AeLayer) -> bool {
